@@ -68,6 +68,7 @@ include_once paths::MODEL_REF . 'source.php';
 include_once paths::MODEL_REF . 'source_list.php';
 include_once paths::MODEL_RESULT . 'result.php';
 include_once paths::MODEL_SANDBOX . 'sandbox.php';
+include_once paths::MODEL_SANDBOX . 'sandbox_translation.php';
 include_once paths::MODEL_USER . 'user.php';
 include_once paths::MODEL_USER . 'user_db.php';
 include_once paths::MODEL_USER . 'user_message.php';
@@ -110,6 +111,7 @@ use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\cfg\ref\source;
 use Zukunft\ZukunftCom\main\php\cfg\ref\source_list;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox;
+use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_translation;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_value_list;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
@@ -208,7 +210,7 @@ class value_list extends sandbox_value_list
      * set the group id of every value of this list based on its phrase list
      * a value without a phrase is an internal inconsistency that the user cannot fix,
      * so the user is only told that the admin has been informed
-     * the given name and the description of the group are kept, because e.g. the import sets
+     * the given name, the description and the translations of the group are kept, because e.g. the import sets
      * them on the group of the value (see value_base::import_mapper) and the save writes them
      * @param user_message $msg to report a value without phrase or a problem of the creation of a group
      * @return void
@@ -240,6 +242,7 @@ class value_list extends sandbox_value_list
         if ($old_grp->has_description()) {
             $grp->set_description($old_grp->get_description());
         }
+        $grp->trl_lst = $old_grp->trl_lst;
     }
 
     function grp_ids(): group_list
@@ -1911,6 +1914,10 @@ class value_list extends sandbox_value_list
             // if the group id is not yet set
             $imp->step_start(msg_id::PREPARE, value::class);
             $this->set_grp_ids($msg);
+
+            // no query if no value has a translation
+            $trl_grp_lst = array_map(fn(value_base $val) => $val->grp(), $this->lst());
+            new sandbox_translation()->load_for_save($trl_grp_lst, $msg);
 
             // load the values already in the database
             $grp_lst = $this->grp_ids();

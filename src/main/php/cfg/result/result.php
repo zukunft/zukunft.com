@@ -1068,6 +1068,24 @@ class result extends sandbox_value
     }
 
     /**
+     * the row also from the table that the source group has moved the result to
+     * @param user_message $msg to report that the row is missing or of another formula, which must not be changed
+     * @return result the standard row of this result as it is in the database
+     */
+    protected function standard_row(user_message $msg): result
+    {
+        $result = $this->clone_reset(true);
+        $row_id = $result->load_by_id($this->id(), $msg);
+        if ($row_id === 0 or $result->formula_id() != $this->formula_id()) {
+            $msg->add(msg_id::LOAD_STANDARD_MAPPING_FAILED, [
+                msg_id::VAR_CLASS_NAME => new library()->class_to_name($this::class),
+                msg_id::VAR_NAME => $this->dsp_id()
+            ]);
+        }
+        return $result;
+    }
+
+    /**
      * the query of the fallback load by id in a table that the source group may have moved the
      * result to; public, because the query must match its fixture, so it is unit tested
      *

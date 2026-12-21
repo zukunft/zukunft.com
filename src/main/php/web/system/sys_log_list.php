@@ -117,7 +117,12 @@ class sys_log_list
      */
     function set_from_json(string $json_api_msg, user_message $msg): bool
     {
-        return $this->set_from_json_array(json_decode($json_api_msg, true), $msg);
+        $result = false;
+        $json_array = rest_call::json_of_message($json_api_msg, $this::class, $msg);
+        if ($json_array !== null) {
+            $result = $this->set_from_json_array($json_array, $msg);
+        }
+        return $result;
     }
 
     /**
@@ -542,7 +547,7 @@ class sys_log_list
     function get_html_navbar(): string
     {
         $html = new html_base();
-        return $html->navbar(views::SYSTEM_LOG_ID);
+        return $html->navbar(url_var::view_id(views::SYSTEM_LOG));
     }
 
     function get_html_footer(): string

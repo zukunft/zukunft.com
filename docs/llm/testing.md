@@ -1112,10 +1112,11 @@ Both flags are in `src/test/php/const/files.php`.
    change is tested upfront with `test/test_part.php`*) and fix any errors, if needed step by
    step in a debug run with a break on the error; a full `test/test.php` takes almost an hour, so
    it is not the run to find the errors of one change.
-6. Once all errors are fixed, set `AUTO_UPDATE_TEST_FILES` to `false` and do the final run with
-   the full `test/test.php`, which must be error free and also shows that no test case is
-   volatile. If it is fine, do a final code review, which an LLM may support, and commit with a
-   matching commit message.
+6. Once all errors are fixed, do the final run with the full `test/test.php`, which must be error
+   free and also shows that no test case is volatile; `AUTO_UPDATE_TEST_FILES` may still be `true`,
+   because each update of an expected file is reported as an error. If it is fine, set
+   `AUTO_UPDATE_TEST_FILES` to `false`, do a final code review, which an LLM may support, and
+   commit with a matching commit message.
 
 Two traps that make the drift look smaller than it is:
 

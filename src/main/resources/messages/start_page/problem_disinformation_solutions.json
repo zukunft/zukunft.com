@@ -9,7 +9,7 @@
     "potential gain",
     "initial effort"
   ],
-  "description": "The 31 compared solutions of disinformation, each a part of the solution platform regulation. Chain per solution: the share of the loss of disinformation that the solution avoids if it is fully in place (reduction potential) times the probability that it is fully in place (fulfillment probability) gives the loss reduction; the loss reduction times the welfare loss share of disinformation, the world htp and the disinformation gain factor gives the potential gain in billion htp; the cost to set up the solution worldwide in billion USD times the person years per billion USD gives the initial effort in person years. Every reduction potential, probability and cost is assumed and has its own 80 percent probability range; where a study anchors a number, the description of the value names it. The inputs of the welfare loss share of disinformation are repeated from problem_disinformation.json, so that the gain can be calculated within this file, and the gain factor is the one of the start page solution platform regulation. The table of the disinformation solutions has its own columns, the solution, the loss reduction in percent, the potential gain in htp and the initial effort in person years, sorted by the biggest potential gain on top.",
+  "description": "The 31 compared solutions of disinformation, each a part of the solution platform regulation. Chain per solution: the share of the loss of disinformation that the solution avoids if it is fully in place (reduction potential) times the probability that it is fully in place (fulfillment probability) gives the loss reduction; the loss reduction times the welfare loss share of disinformation, the world HTP and the disinformation gain factor gives the potential gain in billion HTP; the cost to set up the solution worldwide in billion USD times the person years per billion USD gives the initial effort in person years. Every reduction potential, probability and cost is assumed and has its own 80 percent probability range; where a study anchors a number, the description of the value names it. The inputs of the welfare loss share of disinformation are repeated from problem_disinformation.json, so that the gain can be calculated within this file, and the gain factor is the one of the start page solution platform regulation. The table of the disinformation solutions has its own columns, the solution, the loss reduction in percent, the potential gain in HTP and the initial effort in person years, sorted by the biggest potential gain on top.",
   "words": [
     {
       "name": "disinformation"
@@ -57,7 +57,7 @@
       "name": "annual"
     },
     {
-      "name": "htp"
+      "name": "HTP"
     },
     {
       "name": "GDP"
@@ -2851,10 +2851,10 @@
       "to": "potential"
     },
     {
-      "name": "percent htp",
+      "name": "percent HTP",
       "from": "percent",
       "verb": "of",
-      "to": "htp",
+      "to": "HTP",
       "type": "percent"
     },
     {
@@ -2913,7 +2913,7 @@
     {
       "from": "potential gain",
       "verb": "in",
-      "to": "htp"
+      "to": "HTP"
     },
     {
       "from": "initial effort",
@@ -3006,28 +3006,28 @@
       }
     },
     {
-      "name": "disinformation solution columns potential gain in htp",
+      "name": "disinformation solution columns potential gain in HTP",
       "from": "disinformation solution columns",
       "verb": "has a",
-      "to": "potential gain in htp",
+      "to": "potential gain in HTP",
       "translations": {
         "de": {
-          "name": "Spalte potenzieller Gewinn in htp der Lösungen gegen Desinformation"
+          "name": "Spalte potenzieller Gewinn in HTP der Lösungen gegen Desinformation"
         },
         "it": {
-          "name": "colonna guadagno potenziale in htp delle soluzioni alla disinformazione"
+          "name": "colonna guadagno potenziale in HTP delle soluzioni alla disinformazione"
         },
         "fr": {
-          "name": "colonne gain potentiel en htp des solutions à la désinformation"
+          "name": "colonne gain potentiel en HTP des solutions à la désinformation"
         },
         "es": {
-          "name": "columna ganancia potencial en htp de las soluciones a la desinformación"
+          "name": "columna ganancia potencial en HTP de las soluciones a la desinformación"
         },
         "zh": {
-          "name": "虚假信息解决方案的以 htp 计潜在增益列"
+          "name": "虚假信息解决方案的以 HTP 计潜在增益列"
         },
         "ar": {
-          "name": "عمود الكسب المحتمل بـ htp لحلول التضليل الإعلامي"
+          "name": "عمود الكسب المحتمل بـ HTP لحلول التضليل الإعلامي"
         }
       }
     },
@@ -3063,19 +3063,19 @@
       "to": "disinformation solution columns solution"
     },
     {
-      "from": "disinformation solution columns potential gain in htp",
+      "from": "disinformation solution columns potential gain in HTP",
       "verb": "is follower of",
       "to": "disinformation solution columns loss reduction"
     },
     {
       "from": "disinformation solution columns initial effort",
       "verb": "is follower of",
-      "to": "disinformation solution columns potential gain in htp"
+      "to": "disinformation solution columns potential gain in HTP"
     },
     {
       "from": "numeric descending",
       "verb": "of",
-      "to": "potential gain in htp"
+      "to": "potential gain in HTP"
     },
     {
       "name": "disinformation solution sort",
@@ -3086,7 +3086,7 @@
       "translations": {
         "de": {
           "name": "Sortierung der Lösungen gegen Desinformation",
-          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen Desinformation, der größte potenzielle Gewinn oben"
+          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen Desinformation, der grösste potenzielle Gewinn oben"
         },
         "it": {
           "name": "ordinamento delle soluzioni alla disinformazione",
@@ -3111,28 +3111,28 @@
       }
     },
     {
-      "name": "disinformation solution sort numeric descending of potential gain in htp",
+      "name": "disinformation solution sort numeric descending of potential gain in HTP",
       "from": "disinformation solution sort",
       "verb": "has a",
-      "to": "numeric descending of potential gain in htp",
+      "to": "numeric descending of potential gain in HTP",
       "translations": {
         "de": {
-          "name": "Sortierung der Lösungen gegen Desinformation numerisch absteigend nach potenziellem Gewinn in htp"
+          "name": "Sortierung der Lösungen gegen Desinformation numerisch absteigend nach potenziellem Gewinn in HTP"
         },
         "it": {
-          "name": "ordinamento delle soluzioni alla disinformazione numerico decrescente per guadagno potenziale in htp"
+          "name": "ordinamento delle soluzioni alla disinformazione numerico decrescente per guadagno potenziale in HTP"
         },
         "fr": {
-          "name": "tri des solutions à la désinformation numérique décroissant selon le gain potentiel en htp"
+          "name": "tri des solutions à la désinformation numérique décroissant selon le gain potentiel en HTP"
         },
         "es": {
-          "name": "ordenación de las soluciones a la desinformación numérica descendente por ganancia potencial en htp"
+          "name": "ordenación de las soluciones a la desinformación numérica descendente por ganancia potencial en HTP"
         },
         "zh": {
-          "name": "虚假信息解决方案按以 htp 计潜在增益数值降序排序"
+          "name": "虚假信息解决方案按以 HTP 计潜在增益数值降序排序"
         },
         "ar": {
-          "name": "فرز تنازلي رقمي لحلول التضليل الإعلامي حسب الكسب المحتمل بـ htp"
+          "name": "فرز تنازلي رقمي لحلول التضليل الإعلامي حسب الكسب المحتمل بـ HTP"
         }
       }
     }
@@ -3161,16 +3161,16 @@
     },
     {
       "name": "welfare damage share",
-      "description": "the share of the global happy time points that a problem costs, the share of the GDP it costs multiplied by the factor by which the welfare damage exceeds the money damage, because htp counts the healthy life years that the GDP does not (concept paper introduction)",
-      "expression": "\"potential loss\",\"percent htp\" = \"potential loss\",\"percent\",\"GDP\" * \"welfare weight\",\"factor\"",
-      "latex": "d_{htp} = d_{GDP} \\cdot w",
+      "description": "the share of the global happy time points that a problem costs, the share of the GDP it costs multiplied by the factor by which the welfare damage exceeds the money damage, because HTP counts the healthy life years that the GDP does not (concept paper introduction)",
+      "expression": "\"potential loss\",\"percent HTP\" = \"potential loss\",\"percent\",\"GDP\" * \"welfare weight\",\"factor\"",
+      "latex": "d_{HTP} = d_{GDP} \\cdot w",
       "assigned_word": "welfare weight"
     },
     {
       "name": "avoided welfare loss with a gain factor",
-      "description": "the happy time points that a solution saves, the world htp multiplied by the share of them that the problem costs, by the share of that loss which the solution avoids and by the gain share of the problem, which is 1 for every problem; the result is stated positive, because it is a gain",
-      "expression": "\"potential gain\",\"billion\",\"htp\" = 0 - \"potential loss\",\"percent htp\" * \"world\",\"htp\",\"billion\" * \"loss reduction\",\"percent\" * \"gain share\",\"factor\"",
-      "latex": "G = -d_{htp} \\cdot HTP_{world} \\cdot r \\cdot k",
+      "description": "the happy time points that a solution saves, the world HTP multiplied by the share of them that the problem costs, by the share of that loss which the solution avoids and by the gain share of the problem, which is 1 for every problem; the result is stated positive, because it is a gain",
+      "expression": "\"potential gain\",\"billion\",\"HTP\" = 0 - \"potential loss\",\"percent HTP\" * \"world\",\"HTP\",\"billion\" * \"loss reduction\",\"percent\" * \"gain share\",\"factor\"",
+      "latex": "G = -d_{HTP} \\cdot HTP_{world} \\cdot r \\cdot k",
       "assigned_word": "loss reduction"
     },
     {
@@ -3484,7 +3484,7 @@
         "assumed"
       ],
       "number": "16",
-      "description": "how many times bigger the long run loss is than the loss per year; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
+      "description": "how many times bigger the long run loss is than the loss per year; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world HTP that is based on global warming"
     },
     {
       "words": [
@@ -3494,17 +3494,17 @@
         "assumed"
       ],
       "number": "1.15625",
-      "description": "how much bigger the loss in happy time points is than the loss in GDP; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
+      "description": "how much bigger the loss in happy time points is than the loss in GDP; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world HTP that is based on global warming"
     },
     {
       "words": [
         "world",
-        "htp",
+        "HTP",
         "billion",
         "assumed"
       ],
       "number": "1189.19",
-      "description": "the happy time points of the whole world over the horizon of the ranking, the same placeholder as in problem_global_warming.json, where it sets the scale of the htp gains of every problem"
+      "description": "the happy time points of the whole world over the horizon of the ranking, the same placeholder as in problem_global_warming.json, where it sets the scale of the HTP gains of every problem"
     },
     {
       "words": [
@@ -3514,7 +3514,7 @@
         "assumed"
       ],
       "number": "1",
-      "description": "1 for every problem: the gain is the share of the world htp that the loss reduction avoids, without a factor of its own"
+      "description": "1 for every problem: the gain is the share of the world HTP that the loss reduction avoids, without a factor of its own"
     },
     {
       "words": [
@@ -5063,7 +5063,7 @@
       "words": [
         "disinformation",
         "potential loss",
-        "percent htp",
+        "percent HTP",
         "assumed"
       ],
       "number": "-0.299811",
@@ -5134,13 +5134,13 @@
         "accuracy prompts (disinformation solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -5148,18 +5148,18 @@
         "accuracy prompts (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "5.34798",
-      "note": "0 - -0.299811 * 1189.19 billion htp * 0.015 * 1"
+      "note": "0 - -0.299811 * 1189.19 billion HTP * 0.015 * 1"
     },
     {
       "context": [
         "accuracy prompts (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -5169,7 +5169,7 @@
         "accuracy prompts (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -5181,7 +5181,7 @@
         "accuracy prompts (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -5191,7 +5191,7 @@
         "accuracy prompts (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -5323,13 +5323,13 @@
         "prebunking (disinformation solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -5337,18 +5337,18 @@
         "prebunking (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "8.91331",
-      "note": "0 - -0.299811 * 1189.19 billion htp * 0.025 * 1"
+      "note": "0 - -0.299811 * 1189.19 billion HTP * 0.025 * 1"
     },
     {
       "context": [
         "prebunking (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -5358,7 +5358,7 @@
         "prebunking (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -5370,7 +5370,7 @@
         "prebunking (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -5380,7 +5380,7 @@
         "prebunking (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -5512,13 +5512,13 @@
         "fact-checking (disinformation solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -5526,18 +5526,18 @@
         "fact-checking (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "14.9744",
-      "note": "0 - -0.299811 * 1189.19 billion htp * 0.042 * 1"
+      "note": "0 - -0.299811 * 1189.19 billion HTP * 0.042 * 1"
     },
     {
       "context": [
         "fact-checking (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -5547,7 +5547,7 @@
         "fact-checking (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -5559,7 +5559,7 @@
         "fact-checking (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -5569,7 +5569,7 @@
         "fact-checking (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -5701,13 +5701,13 @@
         "media literacy (disinformation solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -5715,18 +5715,18 @@
         "media literacy (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "17.8266",
-      "note": "0 - -0.299811 * 1189.19 billion htp * 0.05 * 1"
+      "note": "0 - -0.299811 * 1189.19 billion HTP * 0.05 * 1"
     },
     {
       "context": [
         "media literacy (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -5736,7 +5736,7 @@
         "media literacy (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -5748,7 +5748,7 @@
         "media literacy (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -5758,7 +5758,7 @@
         "media literacy (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -5890,13 +5890,13 @@
         "lateral reading (disinformation solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -5904,18 +5904,18 @@
         "lateral reading (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "7.13064",
-      "note": "0 - -0.299811 * 1189.19 billion htp * 0.02 * 1"
+      "note": "0 - -0.299811 * 1189.19 billion HTP * 0.02 * 1"
     },
     {
       "context": [
         "lateral reading (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -5925,7 +5925,7 @@
         "lateral reading (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -5937,7 +5937,7 @@
         "lateral reading (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -5947,7 +5947,7 @@
         "lateral reading (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -6079,13 +6079,13 @@
         "warning labels (disinformation solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -6093,18 +6093,18 @@
         "warning labels (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "14.9744",
-      "note": "0 - -0.299811 * 1189.19 billion htp * 0.042 * 1"
+      "note": "0 - -0.299811 * 1189.19 billion HTP * 0.042 * 1"
     },
     {
       "context": [
         "warning labels (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -6114,7 +6114,7 @@
         "warning labels (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -6126,7 +6126,7 @@
         "warning labels (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -6136,7 +6136,7 @@
         "warning labels (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -6268,13 +6268,13 @@
         "community notes (disinformation solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -6282,18 +6282,18 @@
         "community notes (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "8.91331",
-      "note": "0 - -0.299811 * 1189.19 billion htp * 0.025 * 1"
+      "note": "0 - -0.299811 * 1189.19 billion HTP * 0.025 * 1"
     },
     {
       "context": [
         "community notes (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -6303,7 +6303,7 @@
         "community notes (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -6315,7 +6315,7 @@
         "community notes (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -6325,7 +6325,7 @@
         "community notes (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -6457,13 +6457,13 @@
         "sharing friction (disinformation solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -6471,18 +6471,18 @@
         "sharing friction (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "4.27839",
-      "note": "0 - -0.299811 * 1189.19 billion htp * 0.012 * 1"
+      "note": "0 - -0.299811 * 1189.19 billion HTP * 0.012 * 1"
     },
     {
       "context": [
         "sharing friction (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -6492,7 +6492,7 @@
         "sharing friction (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -6504,7 +6504,7 @@
         "sharing friction (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -6514,7 +6514,7 @@
         "sharing friction (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -6646,13 +6646,13 @@
         "deplatforming (disinformation solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -6660,18 +6660,18 @@
         "deplatforming (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "8.55677",
-      "note": "0 - -0.299811 * 1189.19 billion htp * 0.024 * 1"
+      "note": "0 - -0.299811 * 1189.19 billion HTP * 0.024 * 1"
     },
     {
       "context": [
         "deplatforming (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -6681,7 +6681,7 @@
         "deplatforming (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -6693,7 +6693,7 @@
         "deplatforming (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -6703,7 +6703,7 @@
         "deplatforming (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -6835,13 +6835,13 @@
         "demonetization (disinformation solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -6849,18 +6849,18 @@
         "demonetization (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "11.409",
-      "note": "0 - -0.299811 * 1189.19 billion htp * 0.032 * 1"
+      "note": "0 - -0.299811 * 1189.19 billion HTP * 0.032 * 1"
     },
     {
       "context": [
         "demonetization (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -6870,7 +6870,7 @@
         "demonetization (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -6882,7 +6882,7 @@
         "demonetization (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -6892,7 +6892,7 @@
         "demonetization (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7024,13 +7024,13 @@
         "platform algorithm transparency (disinformation solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7038,18 +7038,18 @@
         "platform algorithm transparency (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "8.91331",
-      "note": "0 - -0.299811 * 1189.19 billion htp * 0.025 * 1"
+      "note": "0 - -0.299811 * 1189.19 billion HTP * 0.025 * 1"
     },
     {
       "context": [
         "platform algorithm transparency (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7059,7 +7059,7 @@
         "platform algorithm transparency (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7071,7 +7071,7 @@
         "platform algorithm transparency (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7081,7 +7081,7 @@
         "platform algorithm transparency (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7213,13 +7213,13 @@
         "downranking (disinformation solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7227,18 +7227,18 @@
         "downranking (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "14.2613",
-      "note": "0 - -0.299811 * 1189.19 billion htp * 0.04 * 1"
+      "note": "0 - -0.299811 * 1189.19 billion HTP * 0.04 * 1"
     },
     {
       "context": [
         "downranking (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7248,7 +7248,7 @@
         "downranking (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7260,7 +7260,7 @@
         "downranking (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7270,7 +7270,7 @@
         "downranking (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7402,13 +7402,13 @@
         "bot detection (disinformation solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7416,18 +7416,18 @@
         "bot detection (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "7.13064",
-      "note": "0 - -0.299811 * 1189.19 billion htp * 0.02 * 1"
+      "note": "0 - -0.299811 * 1189.19 billion HTP * 0.02 * 1"
     },
     {
       "context": [
         "bot detection (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7437,7 +7437,7 @@
         "bot detection (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7449,7 +7449,7 @@
         "bot detection (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7459,7 +7459,7 @@
         "bot detection (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7591,13 +7591,13 @@
         "content provenance (disinformation solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7605,18 +7605,18 @@
         "content provenance (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "7.13064",
-      "note": "0 - -0.299811 * 1189.19 billion htp * 0.02 * 1"
+      "note": "0 - -0.299811 * 1189.19 billion HTP * 0.02 * 1"
     },
     {
       "context": [
         "content provenance (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7626,7 +7626,7 @@
         "content provenance (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7638,7 +7638,7 @@
         "content provenance (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7648,7 +7648,7 @@
         "content provenance (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7780,13 +7780,13 @@
         "AI watermarking (disinformation solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7794,18 +7794,18 @@
         "AI watermarking (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "4.99145",
-      "note": "0 - -0.299811 * 1189.19 billion htp * 0.014 * 1"
+      "note": "0 - -0.299811 * 1189.19 billion HTP * 0.014 * 1"
     },
     {
       "context": [
         "AI watermarking (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7815,7 +7815,7 @@
         "AI watermarking (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7827,7 +7827,7 @@
         "AI watermarking (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7837,7 +7837,7 @@
         "AI watermarking (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7969,13 +7969,13 @@
         "deepfake labeling (disinformation solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7983,18 +7983,18 @@
         "deepfake labeling (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "4.27839",
-      "note": "0 - -0.299811 * 1189.19 billion htp * 0.012 * 1"
+      "note": "0 - -0.299811 * 1189.19 billion HTP * 0.012 * 1"
     },
     {
       "context": [
         "deepfake labeling (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8004,7 +8004,7 @@
         "deepfake labeling (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8016,7 +8016,7 @@
         "deepfake labeling (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8026,7 +8026,7 @@
         "deepfake labeling (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8158,13 +8158,13 @@
         "political ad library (disinformation solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8172,18 +8172,18 @@
         "political ad library (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "4.27839",
-      "note": "0 - -0.299811 * 1189.19 billion htp * 0.012 * 1"
+      "note": "0 - -0.299811 * 1189.19 billion HTP * 0.012 * 1"
     },
     {
       "context": [
         "political ad library (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8193,7 +8193,7 @@
         "political ad library (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8205,7 +8205,7 @@
         "political ad library (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8215,7 +8215,7 @@
         "political ad library (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8347,13 +8347,13 @@
         "influence operation takedowns (disinformation solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8361,18 +8361,18 @@
         "influence operation takedowns (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "8.91331",
-      "note": "0 - -0.299811 * 1189.19 billion htp * 0.025 * 1"
+      "note": "0 - -0.299811 * 1189.19 billion HTP * 0.025 * 1"
     },
     {
       "context": [
         "influence operation takedowns (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8382,7 +8382,7 @@
         "influence operation takedowns (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8394,7 +8394,7 @@
         "influence operation takedowns (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8404,7 +8404,7 @@
         "influence operation takedowns (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8536,13 +8536,13 @@
         "researcher data access (disinformation solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8550,18 +8550,18 @@
         "researcher data access (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "2.85226",
-      "note": "0 - -0.299811 * 1189.19 billion htp * 0.008 * 1"
+      "note": "0 - -0.299811 * 1189.19 billion HTP * 0.008 * 1"
     },
     {
       "context": [
         "researcher data access (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8571,7 +8571,7 @@
         "researcher data access (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8583,7 +8583,7 @@
         "researcher data access (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8593,7 +8593,7 @@
         "researcher data access (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8725,13 +8725,13 @@
         "independent public broadcasting (disinformation solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8739,18 +8739,18 @@
         "independent public broadcasting (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "14.2613",
-      "note": "0 - -0.299811 * 1189.19 billion htp * 0.04 * 1"
+      "note": "0 - -0.299811 * 1189.19 billion HTP * 0.04 * 1"
     },
     {
       "context": [
         "independent public broadcasting (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8760,7 +8760,7 @@
         "independent public broadcasting (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8772,7 +8772,7 @@
         "independent public broadcasting (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8782,7 +8782,7 @@
         "independent public broadcasting (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8914,13 +8914,13 @@
         "local journalism funding (disinformation solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8928,18 +8928,18 @@
         "local journalism funding (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "8.55677",
-      "note": "0 - -0.299811 * 1189.19 billion htp * 0.024 * 1"
+      "note": "0 - -0.299811 * 1189.19 billion HTP * 0.024 * 1"
     },
     {
       "context": [
         "local journalism funding (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8949,7 +8949,7 @@
         "local journalism funding (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8961,7 +8961,7 @@
         "local journalism funding (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8971,7 +8971,7 @@
         "local journalism funding (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9103,13 +9103,13 @@
         "press freedom (disinformation solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9117,18 +9117,18 @@
         "press freedom (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "10.696",
-      "note": "0 - -0.299811 * 1189.19 billion htp * 0.03 * 1"
+      "note": "0 - -0.299811 * 1189.19 billion HTP * 0.03 * 1"
     },
     {
       "context": [
         "press freedom (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9138,7 +9138,7 @@
         "press freedom (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9150,7 +9150,7 @@
         "press freedom (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9160,7 +9160,7 @@
         "press freedom (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9292,13 +9292,13 @@
         "critical thinking education (disinformation solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9306,18 +9306,18 @@
         "critical thinking education (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "11.409",
-      "note": "0 - -0.299811 * 1189.19 billion htp * 0.032 * 1"
+      "note": "0 - -0.299811 * 1189.19 billion HTP * 0.032 * 1"
     },
     {
       "context": [
         "critical thinking education (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9327,7 +9327,7 @@
         "critical thinking education (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9339,7 +9339,7 @@
         "critical thinking education (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9349,7 +9349,7 @@
         "critical thinking education (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9481,13 +9481,13 @@
         "trusted messengers (disinformation solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9495,18 +9495,18 @@
         "trusted messengers (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "8.91331",
-      "note": "0 - -0.299811 * 1189.19 billion htp * 0.025 * 1"
+      "note": "0 - -0.299811 * 1189.19 billion HTP * 0.025 * 1"
     },
     {
       "context": [
         "trusted messengers (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9516,7 +9516,7 @@
         "trusted messengers (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9528,7 +9528,7 @@
         "trusted messengers (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9538,7 +9538,7 @@
         "trusted messengers (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9670,13 +9670,13 @@
         "debunking (disinformation solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9684,18 +9684,18 @@
         "debunking (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "8.55677",
-      "note": "0 - -0.299811 * 1189.19 billion htp * 0.024 * 1"
+      "note": "0 - -0.299811 * 1189.19 billion HTP * 0.024 * 1"
     },
     {
       "context": [
         "debunking (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9705,7 +9705,7 @@
         "debunking (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9717,7 +9717,7 @@
         "debunking (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9727,7 +9727,7 @@
         "debunking (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9859,13 +9859,13 @@
         "source credibility labels (disinformation solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9873,18 +9873,18 @@
         "source credibility labels (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "2.85226",
-      "note": "0 - -0.299811 * 1189.19 billion htp * 0.008 * 1"
+      "note": "0 - -0.299811 * 1189.19 billion HTP * 0.008 * 1"
     },
     {
       "context": [
         "source credibility labels (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9894,7 +9894,7 @@
         "source credibility labels (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9906,7 +9906,7 @@
         "source credibility labels (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9916,7 +9916,7 @@
         "source credibility labels (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10048,13 +10048,13 @@
         "transparent government data (disinformation solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10062,18 +10062,18 @@
         "transparent government data (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "7.13064",
-      "note": "0 - -0.299811 * 1189.19 billion htp * 0.02 * 1"
+      "note": "0 - -0.299811 * 1189.19 billion HTP * 0.02 * 1"
     },
     {
       "context": [
         "transparent government data (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10083,7 +10083,7 @@
         "transparent government data (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10095,7 +10095,7 @@
         "transparent government data (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10105,7 +10105,7 @@
         "transparent government data (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10237,13 +10237,13 @@
         "forwarding limits (disinformation solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10251,18 +10251,18 @@
         "forwarding limits (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "5.34798",
-      "note": "0 - -0.299811 * 1189.19 billion htp * 0.015 * 1"
+      "note": "0 - -0.299811 * 1189.19 billion HTP * 0.015 * 1"
     },
     {
       "context": [
         "forwarding limits (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10272,7 +10272,7 @@
         "forwarding limits (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10284,7 +10284,7 @@
         "forwarding limits (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10294,7 +10294,7 @@
         "forwarding limits (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10426,13 +10426,13 @@
         "account verification (disinformation solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10440,18 +10440,18 @@
         "account verification (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "4.27839",
-      "note": "0 - -0.299811 * 1189.19 billion htp * 0.012 * 1"
+      "note": "0 - -0.299811 * 1189.19 billion HTP * 0.012 * 1"
     },
     {
       "context": [
         "account verification (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10461,7 +10461,7 @@
         "account verification (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10473,7 +10473,7 @@
         "account verification (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10483,7 +10483,7 @@
         "account verification (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10615,13 +10615,13 @@
         "crisis communication (disinformation solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10629,18 +10629,18 @@
         "crisis communication (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "8.91331",
-      "note": "0 - -0.299811 * 1189.19 billion htp * 0.025 * 1"
+      "note": "0 - -0.299811 * 1189.19 billion HTP * 0.025 * 1"
     },
     {
       "context": [
         "crisis communication (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10650,7 +10650,7 @@
         "crisis communication (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10662,7 +10662,7 @@
         "crisis communication (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10672,7 +10672,7 @@
         "crisis communication (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10804,13 +10804,13 @@
         "open knowledge bases (disinformation solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10818,18 +10818,18 @@
         "open knowledge bases (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "5.70452",
-      "note": "0 - -0.299811 * 1189.19 billion htp * 0.016 * 1"
+      "note": "0 - -0.299811 * 1189.19 billion HTP * 0.016 * 1"
     },
     {
       "context": [
         "open knowledge bases (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10839,7 +10839,7 @@
         "open knowledge bases (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10851,7 +10851,7 @@
         "open knowledge bases (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10861,7 +10861,7 @@
         "open knowledge bases (disinformation solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],

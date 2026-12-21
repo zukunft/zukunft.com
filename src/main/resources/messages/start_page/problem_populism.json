@@ -75,7 +75,7 @@
       "name": "year"
     },
     {
-      "name": "htp"
+      "name": "HTP"
     },
     {
       "name": "EUR"
@@ -332,7 +332,7 @@
       "description": "one-click hide is the populism solution with the biggest gain, so the start page ranking names it as the solution of populism; it is the leading measure of the solution avoid wrong decisions",
       "translations": {
         "de": {
-          "description": "Ausblenden mit einem Klick ist die Lösung des Populismus mit dem größten Gewinn, deshalb nennt die Rangfolge der Startseite es als die Lösung des Populismus; es ist die wichtigste Maßnahme der Lösung falsche Entscheidungen vermeiden"
+          "description": "Ausblenden mit einem Klick ist die Lösung des Populismus mit dem grössten Gewinn, deshalb nennt die Rangfolge der Startseite es als die Lösung des Populismus; es ist die wichtigste Massnahme der Lösung falsche Entscheidungen vermeiden"
         },
         "it": {
           "description": "l'occultamento con un clic è la soluzione del populismo con il guadagno maggiore, perciò la classifica della pagina iniziale la indica come la soluzione del populismo; è la misura principale della soluzione evitare decisioni sbagliate"
@@ -376,10 +376,10 @@
       "to": "potential"
     },
     {
-      "name": "percent htp",
+      "name": "percent HTP",
       "from": "percent",
       "verb": "of",
-      "to": "htp",
+      "to": "HTP",
       "type": "percent"
     },
     {
@@ -402,34 +402,34 @@
     },
     {
       "name": "gain share",
-      "description": "the share of the world htp that the gain of a problem uses",
+      "description": "the share of the world HTP that the gain of a problem uses",
       "from": "share",
       "verb": "kind of",
       "to": "gain",
       "translations": {
         "de": {
           "name": "Gewinnanteil",
-          "description": "der Anteil an den htp der Welt, den der Gewinn eines Problems nutzt"
+          "description": "der Anteil an den HTP der Welt, den der Gewinn eines Problems nutzt"
         },
         "it": {
           "name": "quota di guadagno",
-          "description": "la quota degli htp mondiali che il guadagno di un problema utilizza"
+          "description": "la quota degli HTP mondiali che il guadagno di un problema utilizza"
         },
         "fr": {
           "name": "quote-part du gain",
-          "description": "la part des htp mondiaux que le gain d'un problème utilise"
+          "description": "la part des HTP mondiaux que le gain d'un problème utilise"
         },
         "es": {
           "name": "cuota de ganancia",
-          "description": "la proporción de los htp mundiales que utiliza la ganancia de un problema"
+          "description": "la proporción de los HTP mundiales que utiliza la ganancia de un problema"
         },
         "zh": {
           "name": "增益份额",
-          "description": "某个问题的增益所占用的世界 htp 的份额"
+          "description": "某个问题的增益所占用的世界 HTP 的份额"
         },
         "ar": {
           "name": "حصة الكسب",
-          "description": "حصة htp العالمية التي يستخدمها كسب مشكلة ما"
+          "description": "حصة HTP العالمية التي يستخدمها كسب مشكلة ما"
         }
       }
     }
@@ -465,7 +465,7 @@
       "translations": {
         "de": {
           "name": "Verlustreduktion durch Ausblenden mit einem Klick",
-          "description": "der Anteil des potenziellen Verlusts, den das Ausblenden mit einem Klick als wichtigste Maßnahme der Lösung falsche Entscheidungen vermeiden verhindert, der BIP-Gewinn der Lösung geteilt durch den gemessenen BIP-Rückgang des Problems; der Rückgang ist negativ, weil er ein Verlust ist, während der vermiedene Anteil des Verlusts positiv angegeben wird"
+          "description": "der Anteil des potenziellen Verlusts, den das Ausblenden mit einem Klick als wichtigste Massnahme der Lösung falsche Entscheidungen vermeiden verhindert, der BIP-Gewinn der Lösung geteilt durch den gemessenen BIP-Rückgang des Problems; der Rückgang ist negativ, weil er ein Verlust ist, während der vermiedene Anteil des Verlusts positiv angegeben wird"
         },
         "it": {
           "name": "riduzione della perdita tramite occultamento con un clic",
@@ -498,9 +498,9 @@
     },
     {
       "name": "welfare damage share",
-      "description": "the share of the global happy time points that a problem costs, the share of the GDP it costs multiplied by the factor by which the welfare damage exceeds the money damage, because htp counts the healthy life years that the GDP does not (concept paper introduction)",
-      "expression": "\"potential loss\",\"percent htp\" = \"potential loss\",\"percent\",\"GDP\" * \"welfare weight\",\"factor\"",
-      "latex": "d_{htp} = d_{GDP} \\cdot w",
+      "description": "the share of the global happy time points that a problem costs, the share of the GDP it costs multiplied by the factor by which the welfare damage exceeds the money damage, because HTP counts the healthy life years that the GDP does not (concept paper introduction)",
+      "expression": "\"potential loss\",\"percent HTP\" = \"potential loss\",\"percent\",\"GDP\" * \"welfare weight\",\"factor\"",
+      "latex": "d_{HTP} = d_{GDP} \\cdot w",
       "assigned_word": "welfare weight"
     },
     {
@@ -512,34 +512,34 @@
     },
     {
       "name": "avoided welfare loss with a gain factor",
-      "description": "the happy time points that a solution saves, the world htp multiplied by the share of them that the problem costs, by the share of that loss which the solution avoids and by the gain share of the problem, which is 1 for every problem; the result is stated positive, because it is a gain",
-      "expression": "\"potential gain\",\"billion\",\"htp\" = 0 - \"potential loss\",\"percent htp\" * \"world\",\"htp\",\"billion\" * \"loss reduction\",\"percent\" * \"gain share\",\"factor\"",
-      "latex": "G = -d_{htp} \\cdot HTP_{world} \\cdot r \\cdot k",
+      "description": "the happy time points that a solution saves, the world HTP multiplied by the share of them that the problem costs, by the share of that loss which the solution avoids and by the gain share of the problem, which is 1 for every problem; the result is stated positive, because it is a gain",
+      "expression": "\"potential gain\",\"billion\",\"HTP\" = 0 - \"potential loss\",\"percent HTP\" * \"world\",\"HTP\",\"billion\" * \"loss reduction\",\"percent\" * \"gain share\",\"factor\"",
+      "latex": "G = -d_{HTP} \\cdot HTP_{world} \\cdot r \\cdot k",
       "assigned_word": "loss reduction",
       "translations": {
         "de": {
           "name": "vermiedener Wohlfahrtsverlust mit einem Gewinnfaktor",
-          "description": "die zeitgewichteten Glückspunkte, die eine Lösung einspart, die htp der Welt multipliziert mit dem Anteil davon, den das Problem kostet, mit dem Anteil dieses Verlusts, den die Lösung vermeidet, und mit dem Gewinnanteil des Problems, der für jedes Problem 1 ist; das Ergebnis wird positiv angegeben, weil es ein Gewinn ist"
+          "description": "die zeitgewichteten Glückspunkte, die eine Lösung einspart, die HTP der Welt multipliziert mit dem Anteil davon, den das Problem kostet, mit dem Anteil dieses Verlusts, den die Lösung vermeidet, und mit dem Gewinnanteil des Problems, der für jedes Problem 1 ist; das Ergebnis wird positiv angegeben, weil es ein Gewinn ist"
         },
         "it": {
           "name": "perdita di benessere evitata con un fattore di guadagno",
-          "description": "i punti felicità ponderati nel tempo che una soluzione risparmia, gli htp mondiali moltiplicati per la quota di essi che il problema costa, per la quota di tale perdita che la soluzione evita e per la quota di guadagno del problema, che è 1 per ogni problema; il risultato è indicato come positivo, perché è un guadagno"
+          "description": "i punti felicità ponderati nel tempo che una soluzione risparmia, gli HTP mondiali moltiplicati per la quota di essi che il problema costa, per la quota di tale perdita che la soluzione evita e per la quota di guadagno del problema, che è 1 per ogni problema; il risultato è indicato come positivo, perché è un guadagno"
         },
         "fr": {
           "name": "perte de bien-être évitée avec un facteur de gain",
-          "description": "les points de bonheur pondérés par le temps qu'une solution épargne, les htp mondiaux multipliés par la part de ceux-ci que coûte le problème, par la part de cette perte que la solution évite et par la quote-part du gain du problème, qui vaut 1 pour chaque problème ; le résultat est indiqué positif, car c'est un gain"
+          "description": "les points de bonheur pondérés par le temps qu'une solution épargne, les HTP mondiaux multipliés par la part de ceux-ci que coûte le problème, par la part de cette perte que la solution évite et par la quote-part du gain du problème, qui vaut 1 pour chaque problème ; le résultat est indiqué positif, car c'est un gain"
         },
         "es": {
           "name": "pérdida de bienestar evitada con un factor de ganancia",
-          "description": "los puntos de felicidad ponderados por el tiempo que ahorra una solución, los htp mundiales multiplicados por la proporción de ellos que cuesta el problema, por la proporción de esa pérdida que evita la solución y por la cuota de ganancia del problema, que es 1 para cada problema; el resultado se indica como positivo, porque es una ganancia"
+          "description": "los puntos de felicidad ponderados por el tiempo que ahorra una solución, los HTP mundiales multiplicados por la proporción de ellos que cuesta el problema, por la proporción de esa pérdida que evita la solución y por la cuota de ganancia del problema, que es 1 para cada problema; el resultado se indica como positivo, porque es una ganancia"
         },
         "zh": {
           "name": "带增益系数的已避免福利损失",
-          "description": "一个解决方案所节省的时间加权快乐点数，即世界 htp 乘以该问题所造成的份额、乘以该解决方案所避免的这部分损失的份额，再乘以该问题的增益份额，该份额对每个问题均为 1；结果以正值表示，因为它是增益"
+          "description": "一个解决方案所节省的时间加权快乐点数，即世界 HTP 乘以该问题所造成的份额、乘以该解决方案所避免的这部分损失的份额，再乘以该问题的增益份额，该份额对每个问题均为 1；结果以正值表示，因为它是增益"
         },
         "ar": {
           "name": "خسارة الرفاه المتجنبة مع عامل كسب",
-          "description": "نقاط السعادة المرجحة زمنيا التي يوفرها حل ما، أي htp العالمية مضروبة في حصتها التي تكلفها المشكلة، وفي حصة تلك الخسارة التي يتجنبها الحل، وفي حصة الكسب للمشكلة، وهي 1 لكل مشكلة؛ وتُذكر النتيجة موجبة لأنها كسب"
+          "description": "نقاط السعادة المرجحة زمنيا التي يوفرها حل ما، أي HTP العالمية مضروبة في حصتها التي تكلفها المشكلة، وفي حصة تلك الخسارة التي يتجنبها الحل، وفي حصة الكسب للمشكلة، وهي 1 لكل مشكلة؛ وتُذكر النتيجة موجبة لأنها كسب"
         }
       }
     },
@@ -636,7 +636,7 @@
         "assumed"
       ],
       "number": "16",
-      "description": "how many times bigger the long run loss is than the loss per year; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
+      "description": "how many times bigger the long run loss is than the loss per year; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world HTP that is based on global warming"
     },
     {
       "words": [
@@ -646,7 +646,7 @@
         "assumed"
       ],
       "number": "1.15625",
-      "description": "how much bigger the loss in happy time points is than the loss in GDP; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
+      "description": "how much bigger the loss in happy time points is than the loss in GDP; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world HTP that is based on global warming"
     },
     {
       "words": [
@@ -660,12 +660,12 @@
     {
       "words": [
         "world",
-        "htp",
+        "HTP",
         "billion",
         "assumed"
       ],
       "number": "1189.19",
-      "description": "the happy time points of the whole world over the horizon of the ranking, the same placeholder as in problem_global_warming.json, where it sets the scale of the htp gains of every problem"
+      "description": "the happy time points of the whole world over the horizon of the ranking, the same placeholder as in problem_global_warming.json, where it sets the scale of the HTP gains of every problem"
     },
     {
       "words": [
@@ -675,7 +675,7 @@
         "assumed"
       ],
       "number": "1",
-      "description": "1 for every problem: the gain is the share of the world htp that the loss reduction avoids, without a factor of its own"
+      "description": "1 for every problem: the gain is the share of the world HTP that the loss reduction avoids, without a factor of its own"
     },
     {
       "words": [
@@ -722,7 +722,7 @@
     {
       "words": [
         "populism",
-        "percent htp",
+        "percent HTP",
         "probability range factor",
         "variance low (system)"
       ],
@@ -732,7 +732,7 @@
     {
       "words": [
         "populism",
-        "percent htp",
+        "percent HTP",
         "probability range factor",
         "variance high (system)"
       ],
@@ -744,7 +744,7 @@
         "populism",
         "one-click hide",
         "billion",
-        "htp",
+        "HTP",
         "probability range factor",
         "variance low (system)"
       ],
@@ -756,7 +756,7 @@
         "populism",
         "one-click hide",
         "billion",
-        "htp",
+        "HTP",
         "probability range factor",
         "variance high (system)"
       ],
@@ -891,7 +891,7 @@
       "words": [
         "populism",
         "potential loss",
-        "percent htp",
+        "percent HTP",
         "assumed"
       ],
       "number": "-0.984385",
@@ -924,13 +924,13 @@
         "one-click hide",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -939,11 +939,11 @@
         "one-click hide",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "1170.62",
-      "note": "0 - -0.984385 * 1189.19 billion htp * 100 percent * 1"
+      "note": "0 - -0.984385 * 1189.19 billion HTP * 100 percent * 1"
     },
     {
       "context": [
@@ -1060,7 +1060,7 @@
       "context": [
         "populism",
         "potential loss",
-        "percent htp",
+        "percent HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -1069,7 +1069,7 @@
       "words": [
         "populism",
         "potential loss",
-        "percent htp",
+        "percent HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -1080,7 +1080,7 @@
       "context": [
         "populism",
         "potential loss",
-        "percent htp",
+        "percent HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -1089,7 +1089,7 @@
       "words": [
         "populism",
         "potential loss",
-        "percent htp",
+        "percent HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -1102,7 +1102,7 @@
         "one-click hide",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -1113,7 +1113,7 @@
         "one-click hide",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -1126,7 +1126,7 @@
         "one-click hide",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -1137,7 +1137,7 @@
         "one-click hide",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],

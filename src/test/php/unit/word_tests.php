@@ -57,6 +57,7 @@ include_once test_paths::CREATE . 'test_users.php';
 include_once paths::SHARED_CONST_FIELDS . 'fields.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\component\component_link;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
@@ -169,6 +170,13 @@ class word_tests
         $db_con->db_type = sql_db::POSTGRES;
         $qp = $wrd->view_sql($db_con);
         $t->assert_text_contains($test_name, $qp->sql, $lan_cond);
+        $test_name = '... and selects the word by its id';
+        $wrd_zh = $t_wrd->word_zh();
+        $par_txt = implode(',', $wrd_zh->view_sql($db_con)->par);
+        $t->assert($test_name, $par_txt, (string)$wrd_zh->id());
+        // negative: the query is the same for each user
+        $test_name = '... and not by the id of the user';
+        $t->assert_false($test_name, $par_txt == (string)$t->usr1->id());
         // negative: the count of a user table without a row per language has no language
         $test_name = '... but the count of the user rows of a component link has no language';
         $db_con = new sql_db();
@@ -176,7 +184,7 @@ class word_tests
         $db_con->set_class(component_link::class);
         $db_con->set_usr($t->usr1->id());
         $db_con->set_fields([component_link::FLD_ORDER_NBR]);
-        $db_con->set_join_usr_count_fields([user_db::FLD_ID], component_link::class);
+        $db_con->set_join_usr_count_fields([user_db::FLD_ID], component_link::class, 1);
         $db_con->set_name('component_link_count_test');
         $cnt_sql = $db_con->select_by_set_id();
         $t->assert_text_not_contains($test_name, $cnt_sql, language::FLD_ID);
@@ -342,6 +350,12 @@ class word_tests
         $wrd_de_chg = $wrd->translation_object($trl_chg);
         $t->assert_sql_update($sc_trl, $wrd_de_chg, $wrd_de, [sql_type::LOG, sql_type::USER]);
         $t->assert_sql_delete($sc_trl, $wrd_de, [sql_type::LOG, sql_type::USER]);
+        $t->assert_sql_translation_moved($wrd, $trl);
+        // negative: a translation that the user saves is logged with the user of the row
+        $test_name = 'the save of an own translation has no separate requesting user';
+        $sc_trl->reset(sql_db::POSTGRES);
+        $qp = $wrd_de->sql_insert($sc_trl, $msg_trl, new sql_type_list([sql_type::LOG, sql_type::USER]));
+        $t->assert_text_not_contains($test_name, $qp->sql, sql::FLD_LOG_REQ_USER);
         $test_name = 'the translations of all users of a word are loaded together';
         $sc_trl->reset(sql_db::POSTGRES);
         $t->assert_qp($wrd->load_sql_translations($sc_trl), $sc_trl->db_type, $test_name);
@@ -834,6 +848,23 @@ class word_tests
         $wrd_imp->fill($wrd_db, $t->usr1);
         $non_db_fld_names = $wrd_db->db_fields_changed($wrd_imp, $msg)->names();
         $t->assert($t->name . 'fill id: ' . $test_name, $non_db_fld_names, []);
+        // e.g. the use case "companies" only names the word "prior", which is the word of the formula "prior"
+        $test_name = 'an imported word without type gets the type of the formula word in the database';
+        $msg_typ = new user_message($t->usr1);
+        $wrd_imp = new word($t->usr1);
+        $wrd_imp->import_mapper([json_fields::NAME => word_names::PRIOR_NAME], $msg_typ);
+        $wrd_db = $t_wrd->word_prior();
+        $wrd_db->set_type(phrase_types::FORMULA_LINK, $msg_typ);
+        $wrd_imp->fill($wrd_db, $t->usr1);
+        $t->assert($test_name, $wrd_imp->type_id($msg_typ), phrase_types::FORMULA_LINK_ID);
+        $test_name = '... so that the database does not need to be updated';
+        $t->assert_false($test_name, $wrd_imp->needs_db_update($wrd_db, $msg_typ));
+        // negative: the type of the import is kept
+        $test_name = '... but an imported type is not overwritten by the type of the formula word';
+        $wrd_imp = $t_wrd->word_prior();
+        $typ_id = $wrd_imp->type_id($msg_typ);
+        $wrd_imp->fill($wrd_db, $t->usr1);
+        $t->assert($test_name, $wrd_imp->type_id($msg_typ), $typ_id);
         $test_name = 'check if description can be set to an empty string';
         $wrd_imp = $t_wrd->word();
         $wrd_imp->set_description('');

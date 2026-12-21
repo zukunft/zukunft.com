@@ -378,7 +378,7 @@ class test_results
     }
 
     /**
-     * a result of the list function test (formula_calc::list_values): the inhabitants and the mayor within the context
+     * a result of the list function test (formula_calc::list_values): the inhabitants and the major within the context
      * of result_zh_sum_ui, so that a list of the inhabitants takes it next to test_values::value_list_list_function_ui
      *
      * @param bool $in_context false for the result without the context phrases of result_zh_sum_ui, which no list takes
@@ -389,7 +389,7 @@ class test_results
     {
         $t_wrd = new test_words($this->env);
         $t_trp = new test_triples($this->env);
-        $phrases = [$t_wrd->word_inhabitant()->phrase(), $t_wrd->word_mayor()->phrase()];
+        $phrases = [$t_wrd->word_inhabitant()->phrase(), $t_wrd->word_major()->phrase()];
         if ($in_context) {
             $phrases[] = $t_wrd->word_zh()->phrase();
             $phrases[] = $t_trp->zh_city_low_impact()->phrase();

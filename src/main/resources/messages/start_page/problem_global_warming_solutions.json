@@ -9,7 +9,7 @@
     "initial effort",
     "gain per effort"
   ],
-  "description": "47 climate solutions ranked by potential gain per initial effort. Chain per solution: reduction potential at full deployment (gigatonne CO2-eq per year) times the effective years of the period 2025 to 2050 gives the avoided emissions; times the social cost of carbon (Rennert et al. 2022, converted to EUR) gives the gain in trillion EUR; times the welfare cost of carbon (Bressler 2021 mortality cost, times life years lost per death, times the Maslow extension to the two lowest need levels) gives the gain in billion htp; divided by the initial effort in person years gives the ratio the solutions are sorted by. Potentials are gross and not additive: instruments and the hardware they finance avoid the same tonnes. Anchors with a source: coal and total fossil CO2 (Global Carbon Budget 2024), methane (UNEP CCAC 2021 with IPCC AR6 GWP100), solar and wind ranges (IPCC AR6 WG3), the 2030 potentials of efficiency, buildings, transport, materials and food (IPCC AR6 WG3 Figure SPM.7), fossil fuel price reform (IMF 2023). Every other potential and every effort is assumed with its own confidence.",
+  "description": "47 climate solutions ranked by potential gain per initial effort. Chain per solution: reduction potential at full deployment (gigatonne CO2-eq per year) times the effective years of the period 2025 to 2050 gives the avoided emissions; times the social cost of carbon (Rennert et al. 2022, converted to EUR) gives the gain in trillion EUR; times the welfare cost of carbon (Bressler 2021 mortality cost, times life years lost per death, times the Maslow extension to the two lowest need levels) gives the gain in billion HTP; divided by the initial effort in person years gives the ratio the solutions are sorted by. Potentials are gross and not additive: instruments and the hardware they finance avoid the same tonnes. Anchors with a source: coal and total fossil CO2 (Global Carbon Budget 2024), methane (UNEP CCAC 2021 with IPCC AR6 GWP100), solar and wind ranges (IPCC AR6 WG3), the 2030 potentials of efficiency, buildings, transport, materials and food (IPCC AR6 WG3 Figure SPM.7), fossil fuel price reform (IMF 2023). Every other potential and every effort is assumed with its own confidence.",
   "words": [
     {
       "name": "trillion"
@@ -138,7 +138,7 @@
       "type": "time"
     },
     {
-      "name": "htp"
+      "name": "HTP"
     },
     {
       "name": "happy"
@@ -1632,7 +1632,7 @@
       "to": "time point"
     },
     {
-      "from": "htp",
+      "from": "HTP",
       "verb": "is an acronym for",
       "to": "happy time point"
     },
@@ -1685,7 +1685,7 @@
       "type": "measure_unit"
     },
     {
-      "from": "htp",
+      "from": "HTP",
       "verb": "per",
       "to": "person year",
       "description": "welfare gain per person year of initial effort",
@@ -1868,7 +1868,7 @@
       "type": "measure_unit",
       "translations": {
         "de": {
-          "description": "zusätzliche Todesfälle bis 2100, verursacht durch eine im Jahr 2020 ausgestoßene Tonne CO2"
+          "description": "zusätzliche Todesfälle bis 2100, verursacht durch eine im Jahr 2020 ausgestossene Tonne CO2"
         },
         "it": {
           "description": "decessi in eccesso fino al 2100 causati da una tonnellata di CO2 emessa nel 2020"
@@ -1921,7 +1921,7 @@
       "type": "measure_unit"
     },
     {
-      "from": "htp",
+      "from": "HTP",
       "verb": "per",
       "to": "tonne",
       "type": "measure_unit"
@@ -2088,31 +2088,31 @@
       "from": "extension",
       "verb": "of",
       "to": "Maslow",
-      "description": "ratio of the welfare loss in htp (physiological and safety needs: hunger, water, shelter, displacement) to the health loss in DALY from the same tonne of CO2",
+      "description": "ratio of the welfare loss in HTP (physiological and safety needs: hunger, water, shelter, displacement) to the health loss in DALY from the same tonne of CO2",
       "translations": {
         "de": {
           "name": "Maslow-Erweiterung",
-          "description": "Verhältnis des Wohlfahrtsverlusts in htp (physiologische Bedürfnisse und Sicherheitsbedürfnisse: Hunger, Wasser, Unterkunft, Vertreibung) zum Gesundheitsverlust in DALY durch dieselbe Tonne CO2"
+          "description": "Verhältnis des Wohlfahrtsverlusts in HTP (physiologische Bedürfnisse und Sicherheitsbedürfnisse: Hunger, Wasser, Unterkunft, Vertreibung) zum Gesundheitsverlust in DALY durch dieselbe Tonne CO2"
         },
         "it": {
           "name": "estensione di Maslow",
-          "description": "rapporto tra la perdita di benessere in htp (bisogni fisiologici e di sicurezza: fame, acqua, alloggio, sfollamento) e la perdita di salute in DALY dovute alla stessa tonnellata di CO2"
+          "description": "rapporto tra la perdita di benessere in HTP (bisogni fisiologici e di sicurezza: fame, acqua, alloggio, sfollamento) e la perdita di salute in DALY dovute alla stessa tonnellata di CO2"
         },
         "fr": {
           "name": "extension de Maslow",
-          "description": "rapport entre la perte de bien-être en htp (besoins physiologiques et de sécurité : faim, eau, abri, déplacement) et la perte de santé en AVCI dues à la même tonne de CO2"
+          "description": "rapport entre la perte de bien-être en HTP (besoins physiologiques et de sécurité : faim, eau, abri, déplacement) et la perte de santé en AVCI dues à la même tonne de CO2"
         },
         "es": {
           "name": "extensión de Maslow",
-          "description": "razón entre la pérdida de bienestar en htp (necesidades fisiológicas y de seguridad: hambre, agua, refugio, desplazamiento) y la pérdida de salud en AVAD causadas por la misma tonelada de CO2"
+          "description": "razón entre la pérdida de bienestar en HTP (necesidades fisiológicas y de seguridad: hambre, agua, refugio, desplazamiento) y la pérdida de salud en AVAD causadas por la misma tonelada de CO2"
         },
         "zh": {
           "name": "马斯洛扩展",
-          "description": "同一吨CO2造成的以 htp 计的福祉损失（生理和安全需求：饥饿、水、住所、流离失所）与以 DALY 计的健康损失之比"
+          "description": "同一吨CO2造成的以 HTP 计的福祉损失（生理和安全需求：饥饿、水、住所、流离失所）与以 DALY 计的健康损失之比"
         },
         "ar": {
           "name": "تمديد ماسلو",
-          "description": "نسبة خسارة الرفاه بـ htp (الاحتياجات الفسيولوجية واحتياجات الأمان: الجوع والماء والمأوى والنزوح) إلى الخسارة الصحية بـ DALY الناجمتين عن الطن نفسه من CO2"
+          "description": "نسبة خسارة الرفاه بـ HTP (الاحتياجات الفسيولوجية واحتياجات الأمان: الجوع والماء والمأوى والنزوح) إلى الخسارة الصحية بـ DALY الناجمتين عن الطن نفسه من CO2"
         }
       }
     },
@@ -4747,7 +4747,7 @@
     {
       "from": "potential gain",
       "verb": "in",
-      "to": "htp"
+      "to": "HTP"
     },
     {
       "from": "initial effort",
@@ -4762,7 +4762,7 @@
     {
       "from": "gain per effort",
       "verb": "in",
-      "to": "htp per person year"
+      "to": "HTP per person year"
     },
     {
       "name": "global warming solution columns",
@@ -4876,28 +4876,28 @@
       }
     },
     {
-      "name": "global warming solution columns potential gain in htp",
+      "name": "global warming solution columns potential gain in HTP",
       "from": "global warming solution columns",
       "verb": "has a",
-      "to": "potential gain in htp",
+      "to": "potential gain in HTP",
       "translations": {
         "de": {
-          "name": "Spalte potenzieller Gewinn in htp der Lösungen gegen die globale Erwärmung"
+          "name": "Spalte potenzieller Gewinn in HTP der Lösungen gegen die globale Erwärmung"
         },
         "it": {
-          "name": "colonna guadagno potenziale in htp delle soluzioni al riscaldamento globale"
+          "name": "colonna guadagno potenziale in HTP delle soluzioni al riscaldamento globale"
         },
         "fr": {
-          "name": "colonne gain potentiel en htp des solutions au réchauffement climatique"
+          "name": "colonne gain potentiel en HTP des solutions au réchauffement climatique"
         },
         "es": {
-          "name": "columna ganancia potencial en htp de las soluciones al calentamiento global"
+          "name": "columna ganancia potencial en HTP de las soluciones al calentamiento global"
         },
         "zh": {
-          "name": "全球变暖解决方案的以 htp 计潜在增益列"
+          "name": "全球变暖解决方案的以 HTP 计潜在增益列"
         },
         "ar": {
-          "name": "عمود الكسب المحتمل بـ htp لحلول الاحترار العالمي"
+          "name": "عمود الكسب المحتمل بـ HTP لحلول الاحترار العالمي"
         }
       }
     },
@@ -4954,28 +4954,28 @@
       }
     },
     {
-      "name": "global warming solution columns gain per effort in htp",
+      "name": "global warming solution columns gain per effort in HTP",
       "from": "global warming solution columns",
       "verb": "has a",
-      "to": "gain per effort in htp per person year",
+      "to": "gain per effort in HTP per person year",
       "translations": {
         "de": {
-          "name": "Spalte Gewinn pro Aufwand in htp der Lösungen gegen die globale Erwärmung"
+          "name": "Spalte Gewinn pro Aufwand in HTP der Lösungen gegen die globale Erwärmung"
         },
         "it": {
-          "name": "colonna guadagno per sforzo in htp delle soluzioni al riscaldamento globale"
+          "name": "colonna guadagno per sforzo in HTP delle soluzioni al riscaldamento globale"
         },
         "fr": {
-          "name": "colonne gain par effort en htp des solutions au réchauffement climatique"
+          "name": "colonne gain par effort en HTP des solutions au réchauffement climatique"
         },
         "es": {
-          "name": "columna ganancia por esfuerzo en htp de las soluciones al calentamiento global"
+          "name": "columna ganancia por esfuerzo en HTP de las soluciones al calentamiento global"
         },
         "zh": {
-          "name": "全球变暖解决方案的以 htp 计单位工作量增益列"
+          "name": "全球变暖解决方案的以 HTP 计单位工作量增益列"
         },
         "ar": {
-          "name": "عمود الكسب لكل جهد بـ htp لحلول الاحترار العالمي"
+          "name": "عمود الكسب لكل جهد بـ HTP لحلول الاحترار العالمي"
         }
       }
     },
@@ -4990,14 +4990,14 @@
       "to": "global warming solution columns reduction potential"
     },
     {
-      "from": "global warming solution columns potential gain in htp",
+      "from": "global warming solution columns potential gain in HTP",
       "verb": "is follower of",
       "to": "global warming solution columns potential gain in EUR"
     },
     {
       "from": "global warming solution columns initial effort",
       "verb": "is follower of",
-      "to": "global warming solution columns potential gain in htp"
+      "to": "global warming solution columns potential gain in HTP"
     },
     {
       "from": "global warming solution columns gain per effort in EUR",
@@ -5005,7 +5005,7 @@
       "to": "global warming solution columns initial effort"
     },
     {
-      "from": "global warming solution columns gain per effort in htp",
+      "from": "global warming solution columns gain per effort in HTP",
       "verb": "is follower of",
       "to": "global warming solution columns gain per effort in EUR"
     },
@@ -5023,7 +5023,7 @@
       "translations": {
         "de": {
           "name": "Sortierung der Lösungen gegen die globale Erwärmung",
-          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen die globale Erwärmung, der größte Gewinn pro Aufwand oben"
+          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen die globale Erwärmung, der grösste Gewinn pro Aufwand oben"
         },
         "it": {
           "name": "ordinamento delle soluzioni al riscaldamento globale",
@@ -5129,8 +5129,8 @@
     },
     {
       "name": "welfare cost of carbon formula",
-      "expression": "\"htp per tonne\" = \"DALY per tonne\" * \"factor\"",
-      "latex": "\\text{htp per tonne} = \\text{DALY per tonne} \\cdot \\text{factor}",
+      "expression": "\"HTP per tonne\" = \"DALY per tonne\" * \"factor\"",
+      "latex": "\\text{HTP per tonne} = \\text{DALY per tonne} \\cdot \\text{factor}",
       "assigned_word": "DALY per tonne",
       "translations": {
         "de": {
@@ -5334,8 +5334,8 @@
     },
     {
       "name": "welfare gain",
-      "expression": "\"potential gain\" = \"avoided emission\" * \"htp per tonne\"",
-      "latex": "\\text{potential gain} = \\text{avoided emission} \\cdot \\text{htp per tonne}",
+      "expression": "\"potential gain\" = \"avoided emission\" * \"HTP per tonne\"",
+      "latex": "\\text{potential gain} = \\text{avoided emission} \\cdot \\text{HTP per tonne}",
       "assigned_word": "avoided emission",
       "translations": {
         "de": {
@@ -5715,7 +5715,7 @@
         "assumed"
       ],
       "number": "3",
-      "description": "the welfare loss from hunger, water stress, displacement and loss of safety is taken as twice the mortality loss on top of it; no study operationalises the htp, so this is the weakest link of the chain"
+      "description": "the welfare loss from hunger, water stress, displacement and loss of safety is taken as twice the mortality loss on top of it; no study operationalises the HTP, so this is the weakest link of the chain"
     },
     {
       "words": [
@@ -7847,7 +7847,7 @@
       "formula": "welfare cost of carbon formula",
       "words": [
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central",
         "assumed"
@@ -8051,7 +8051,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -8060,7 +8060,7 @@
         "coal phase-out",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "1.187686"
@@ -8090,7 +8090,7 @@
         "coal phase-out",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -8100,7 +8100,7 @@
         "coal phase-out",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "23.75373"
@@ -8155,7 +8155,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -8164,7 +8164,7 @@
         "methane reduction",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.608674"
@@ -8194,7 +8194,7 @@
         "methane reduction",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -8204,7 +8204,7 @@
         "methane reduction",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "15.216862"
@@ -8259,7 +8259,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -8268,7 +8268,7 @@
         "energy efficiency",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.35595"
@@ -8298,7 +8298,7 @@
         "energy efficiency",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -8308,7 +8308,7 @@
         "energy efficiency",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "5.9325"
@@ -8363,7 +8363,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -8372,7 +8372,7 @@
         "building retrofit",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.11865"
@@ -8402,7 +8402,7 @@
         "building retrofit",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -8412,7 +8412,7 @@
         "building retrofit",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "3.955"
@@ -8467,7 +8467,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -8476,7 +8476,7 @@
         "heat pump",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.177975"
@@ -8506,7 +8506,7 @@
         "heat pump",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -8516,7 +8516,7 @@
         "heat pump",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "11.865"
@@ -8571,7 +8571,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -8580,7 +8580,7 @@
         "district heating",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.059325"
@@ -8610,7 +8610,7 @@
         "district heating",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -8620,7 +8620,7 @@
         "district heating",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "2.96625"
@@ -8675,7 +8675,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -8684,7 +8684,7 @@
         "solar energy",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.7119"
@@ -8714,7 +8714,7 @@
         "solar energy",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -8724,7 +8724,7 @@
         "solar energy",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "71.19"
@@ -8779,7 +8779,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -8788,7 +8788,7 @@
         "wind energy",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.59325"
@@ -8818,7 +8818,7 @@
         "wind energy",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -8828,7 +8828,7 @@
         "wind energy",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "39.55"
@@ -8883,7 +8883,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -8892,7 +8892,7 @@
         "hydropower",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.09492"
@@ -8922,7 +8922,7 @@
         "hydropower",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -8932,7 +8932,7 @@
         "hydropower",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "3.164"
@@ -8987,7 +8987,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -8996,7 +8996,7 @@
         "nuclear energy",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.177975"
@@ -9026,7 +9026,7 @@
         "nuclear energy",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -9036,7 +9036,7 @@
         "nuclear energy",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "0.088987"
@@ -9091,7 +9091,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -9100,7 +9100,7 @@
         "geothermal energy",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.059325"
@@ -9130,7 +9130,7 @@
         "geothermal energy",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -9140,7 +9140,7 @@
         "geothermal energy",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "1.1865"
@@ -9195,7 +9195,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -9204,7 +9204,7 @@
         "energy storage",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.11865"
@@ -9234,7 +9234,7 @@
         "energy storage",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -9244,7 +9244,7 @@
         "energy storage",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "3.955"
@@ -9299,7 +9299,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -9308,7 +9308,7 @@
         "grid expansion",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.11865"
@@ -9338,7 +9338,7 @@
         "grid expansion",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -9348,7 +9348,7 @@
         "grid expansion",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "1.1865"
@@ -9403,7 +9403,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -9412,7 +9412,7 @@
         "electrification",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.296625"
@@ -9442,7 +9442,7 @@
         "electrification",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -9452,7 +9452,7 @@
         "electrification",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "7.415625"
@@ -9507,7 +9507,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -9516,7 +9516,7 @@
         "public transit",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.059325"
@@ -9546,7 +9546,7 @@
         "public transit",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -9556,7 +9556,7 @@
         "public transit",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "1.9775"
@@ -9611,7 +9611,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -9620,7 +9620,7 @@
         "bicycle traffic",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.035595"
@@ -9650,7 +9650,7 @@
         "bicycle traffic",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -9660,7 +9660,7 @@
         "bicycle traffic",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "7.119"
@@ -9715,7 +9715,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -9724,7 +9724,7 @@
         "speed limit",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.011865"
@@ -9754,7 +9754,7 @@
         "speed limit",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -9764,7 +9764,7 @@
         "speed limit",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "11.865"
@@ -9819,7 +9819,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -9828,7 +9828,7 @@
         "CO2 price",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.482007"
@@ -9858,7 +9858,7 @@
         "CO2 price",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -9868,7 +9868,7 @@
         "CO2 price",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "24.100336"
@@ -9923,7 +9923,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -9932,7 +9932,7 @@
         "climate allowance",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.059325"
@@ -9962,7 +9962,7 @@
         "climate allowance",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -9972,7 +9972,7 @@
         "climate allowance",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "2.96625"
@@ -10027,7 +10027,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -10036,7 +10036,7 @@
         "climate tariff",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.2373"
@@ -10066,7 +10066,7 @@
         "climate tariff",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -10076,7 +10076,7 @@
         "climate tariff",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "2.373"
@@ -10131,7 +10131,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -10140,7 +10140,7 @@
         "emissions trading",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.347045"
@@ -10170,7 +10170,7 @@
         "emissions trading",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -10180,7 +10180,7 @@
         "emissions trading",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "3.470448"
@@ -10235,7 +10235,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -10244,7 +10244,7 @@
         "electric mobility",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.296625"
@@ -10274,7 +10274,7 @@
         "electric mobility",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -10284,7 +10284,7 @@
         "electric mobility",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "14.83125"
@@ -10339,7 +10339,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -10348,7 +10348,7 @@
         "freight transport",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.09492"
@@ -10378,7 +10378,7 @@
         "freight transport",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -10388,7 +10388,7 @@
         "freight transport",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "3.164"
@@ -10443,7 +10443,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -10452,7 +10452,7 @@
         "circular economy",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.177975"
@@ -10482,7 +10482,7 @@
         "circular economy",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -10492,7 +10492,7 @@
         "circular economy",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "3.5595"
@@ -10547,7 +10547,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -10556,7 +10556,7 @@
         "recycling",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.059325"
@@ -10586,7 +10586,7 @@
         "recycling",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -10596,7 +10596,7 @@
         "recycling",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "3.955"
@@ -10651,7 +10651,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -10660,7 +10660,7 @@
         "material efficiency",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.09492"
@@ -10690,7 +10690,7 @@
         "material efficiency",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -10700,7 +10700,7 @@
         "material efficiency",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "4.746"
@@ -10755,7 +10755,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -10764,7 +10764,7 @@
         "sufficiency",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.2373"
@@ -10794,7 +10794,7 @@
         "sufficiency",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -10804,7 +10804,7 @@
         "sufficiency",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "23.73"
@@ -10859,7 +10859,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -10868,7 +10868,7 @@
         "reforestation",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.2373"
@@ -10898,7 +10898,7 @@
         "reforestation",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -10908,7 +10908,7 @@
         "reforestation",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "11.865"
@@ -10963,7 +10963,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -10972,7 +10972,7 @@
         "wetland restoration",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.059325"
@@ -11002,7 +11002,7 @@
         "wetland restoration",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -11012,7 +11012,7 @@
         "wetland restoration",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "3.955"
@@ -11067,7 +11067,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -11076,7 +11076,7 @@
         "humus formation",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.177975"
@@ -11106,7 +11106,7 @@
         "humus formation",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -11116,7 +11116,7 @@
         "humus formation",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "8.89875"
@@ -11171,7 +11171,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -11180,7 +11180,7 @@
         "CCS",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.177975"
@@ -11210,7 +11210,7 @@
         "CCS",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -11220,7 +11220,7 @@
         "CCS",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "0.177975"
@@ -11275,7 +11275,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -11284,7 +11284,7 @@
         "CCU",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.035595"
@@ -11314,7 +11314,7 @@
         "CCU",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -11324,7 +11324,7 @@
         "CCU",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "0.07119"
@@ -11379,7 +11379,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -11388,7 +11388,7 @@
         "green hydrogen",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.177975"
@@ -11418,7 +11418,7 @@
         "green hydrogen",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -11428,7 +11428,7 @@
         "green hydrogen",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "0.35595"
@@ -11483,7 +11483,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -11492,7 +11492,7 @@
         "sustainable agriculture",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.11865"
@@ -11522,7 +11522,7 @@
         "sustainable agriculture",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -11532,7 +11532,7 @@
         "sustainable agriculture",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "2.373"
@@ -11587,7 +11587,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -11596,7 +11596,7 @@
         "reduced meat consumption",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.2373"
@@ -11626,7 +11626,7 @@
         "reduced meat consumption",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -11636,7 +11636,7 @@
         "reduced meat consumption",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "23.73"
@@ -11691,7 +11691,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -11700,7 +11700,7 @@
         "food waste",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.154245"
@@ -11730,7 +11730,7 @@
         "food waste",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -11740,7 +11740,7 @@
         "food waste",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "15.4245"
@@ -11795,7 +11795,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -11804,7 +11804,7 @@
         "air travel",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.059325"
@@ -11834,7 +11834,7 @@
         "air travel",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -11844,7 +11844,7 @@
         "air travel",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "5.9325"
@@ -11899,7 +11899,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -11908,7 +11908,7 @@
         "CO2 standard",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.177975"
@@ -11938,7 +11938,7 @@
         "CO2 standard",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -11948,7 +11948,7 @@
         "CO2 standard",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "5.9325"
@@ -12003,7 +12003,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -12012,7 +12012,7 @@
         "climate research",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.11865"
@@ -12042,7 +12042,7 @@
         "climate research",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -12052,7 +12052,7 @@
         "climate research",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "5.9325"
@@ -12107,7 +12107,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -12116,7 +12116,7 @@
         "innovation",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.177975"
@@ -12146,7 +12146,7 @@
         "innovation",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -12156,7 +12156,7 @@
         "innovation",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "8.89875"
@@ -12211,7 +12211,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -12220,7 +12220,7 @@
         "climate finance",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.2373"
@@ -12250,7 +12250,7 @@
         "climate finance",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -12260,7 +12260,7 @@
         "climate finance",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "2.373"
@@ -12315,7 +12315,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -12324,7 +12324,7 @@
         "supply chain law",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.035595"
@@ -12354,7 +12354,7 @@
         "supply chain law",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -12364,7 +12364,7 @@
         "supply chain law",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "1.1865"
@@ -12419,7 +12419,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -12428,7 +12428,7 @@
         "subsidy reduction",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.231363"
@@ -12458,7 +12458,7 @@
         "subsidy reduction",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -12468,7 +12468,7 @@
         "subsidy reduction",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "23.136323"
@@ -12523,7 +12523,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -12532,7 +12532,7 @@
         "climate education",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.059325"
@@ -12562,7 +12562,7 @@
         "climate education",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -12572,7 +12572,7 @@
         "climate education",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "2.96625"
@@ -12627,7 +12627,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -12636,7 +12636,7 @@
         "digitalization",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.059325"
@@ -12666,7 +12666,7 @@
         "digitalization",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -12676,7 +12676,7 @@
         "digitalization",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "1.1865"
@@ -12731,7 +12731,7 @@
         "2025 to 2050",
         "assumed",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -12740,7 +12740,7 @@
         "international agreement",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.35595"
@@ -12770,7 +12770,7 @@
         "international agreement",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "initial effort",
         "person year",
         "assumed"
@@ -12780,7 +12780,7 @@
         "international agreement",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed"
       ],
       "number": "0.35595"
@@ -12840,7 +12840,7 @@
         "assumed",
         "base",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -12849,7 +12849,7 @@
         "CBAM calculation",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "base"
       ],
@@ -12882,7 +12882,7 @@
         "CBAM calculation",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "base",
         "initial effort",
         "person year",
@@ -12893,7 +12893,7 @@
         "CBAM calculation",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed",
         "base"
       ],
@@ -12954,7 +12954,7 @@
         "assumed",
         "high",
         "welfare cost of carbon",
-        "htp per tonne",
+        "HTP per tonne",
         "2020",
         "central"
       ],
@@ -12963,7 +12963,7 @@
         "CBAM calculation",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "high"
       ],
@@ -12996,7 +12996,7 @@
         "CBAM calculation",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "high",
         "initial effort",
         "person year",
@@ -13007,7 +13007,7 @@
         "CBAM calculation",
         "gain per effort",
         "million",
-        "htp per person year",
+        "HTP per person year",
         "assumed",
         "high"
       ],

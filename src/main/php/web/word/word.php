@@ -151,9 +151,6 @@ class word extends sandbox_code_id
     const string VIEW_ADD = views::WORD_ADD_DETAIL;
     const string VIEW_EDIT = views::WORD_EDIT;
     const string VIEW_DEL = views::WORD_DEL;
-    const int VIEW_ADD_ID = views::WORD_ADD_DETAIL_ID;
-    const int VIEW_EDIT_ID = views::WORD_EDIT_ID;
-    const int VIEW_DEL_ID = views::WORD_DEL_ID;
 
     // crud message id
     const msg_id MSG_ADD = msg_id::WORD_ADD;
@@ -788,13 +785,13 @@ class word extends sandbox_code_id
      * display a word with a link to the main page for the word
      * @param array $url_arr the url parameters of the calling page, which become the back part of the link
      * @param string $style the CSS style that should be used
-     * @param int $msk_id database id of the view that should be shown
+     * @param int|string $msk_id database id or code id of the view that should be shown
      * @returns string the html code
      */
     function name_link(
         array  $url_arr = [],
         string $style = '',
-        int $msk_id = views::WORD_ID,
+        int|string $msk_id = views::WORD,
         string $base_url = ''
     ): string
     {
@@ -810,7 +807,7 @@ class word extends sandbox_code_id
         string  $lan = languages::DEFAULT,
         array   $url_arr = [],
         string  $style = '',
-        int     $msk_id = views::WORD_ID,
+        int|string $msk_id = views::WORD,
         string  $base_url = ''
     ): string
     {
@@ -830,8 +827,8 @@ class word extends sandbox_code_id
     function btn_unlink(int $link_id, array $url_arr = []): string
     {
         // after the unlink the user returns to this word
-        $url = new html_base()->url_back(views::TRIPLE_DEL_ID, $link_id,
-            [url_var::MASK => views::PHRASE_ID, url_var::ID => $this->id()]);
+        $url = new html_base()->url_back(views::TRIPLE_DEL, $link_id,
+            [url_var::MASK => html_base::view_for_url(views::PHRASE), url_var::ID => $this->id()]);
         return new button($url, $url_arr)->del(msg_id::WORD_UNLINK);
     }
 
@@ -1147,8 +1144,8 @@ class word extends sandbox_code_id
     {
         $html = new html_base();
         $url = $html->url_with_back(
-            $html->url_back(views::WORD_EDIT_ID, $this->id()),
-            [url_var::MASK => views::WORD_ID, url_var::ID => $this->id()]
+            $html->url_back(views::WORD_EDIT, $this->id()),
+            [url_var::MASK => html_base::view_for_url(views::WORD), url_var::ID => $this->id()]
         );
         $pre = $html->pre_url_part([
             url_var::NAME => $this->name(),

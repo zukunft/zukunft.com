@@ -92,12 +92,9 @@ class user extends db_object
 
     // TODO Prio 1 allow only admin users to add or change other users
     // curl views
-    const string VIEW_ADD = views::USER_ADD;
-    const string VIEW_EDIT = views::USER_EDIT;
-    const string VIEW_DEL = views::USER_DEL;
-    const int VIEW_ADD_ID = views::USER_ADMIN_ADD_ID;
-    const int VIEW_EDIT_ID = views::USER_ADMIN_EDIT_ID;
-    const int VIEW_DEL_ID = views::USER_ADMIN_DEL_ID;
+    const string VIEW_ADD = views::USER_ADMIN_ADD;
+    const string VIEW_EDIT = views::USER_ADMIN_EDIT;
+    const string VIEW_DEL = views::USER_ADMIN_DEL;
 
     // curl message id
     const msg_id MSG_ADD = msg_id::USER_ADD;
@@ -244,7 +241,7 @@ class user extends db_object
             // an unchecked checkbox is not part of the form post,
             // so the flag is false if it is missing in a post of the admin user edit form
             // and it stays unchanged for all other posts e.g. the user settings
-            if (($url_array[url_var::MASK] ?? 0) == views::USER_ADMIN_EDIT_ID) {
+            if (url_var::view_code_id($url_array[url_var::MASK] ?? 0) === views::USER_ADMIN_EDIT) {
                 $this->uses_sandbox = array_key_exists(url_var::USER_USES_SANDBOX, $url_array);
             }
         }
@@ -795,7 +792,7 @@ class user extends db_object
     function name_link(
         array  $url_arr = [],
         string $style = '',
-        int $msk_id = views::USER_ID,
+        int|string $msk_id = views::USER,
         string $base_url = ''
     ): string
     {
@@ -1005,7 +1002,7 @@ class user extends db_object
     function display(): string
     {
         $html = new html_base();
-        return $html->ref_view(views::USER_ID, $this->id, $this->name ?? '');
+        return $html->ref_view(views::USER, $this->id, $this->name ?? '');
     }
 
 

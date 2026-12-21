@@ -44,7 +44,7 @@ class triple_names
     const string MATH_CONST_GIVEN = 'math const';
     const int MATH_CONST_ID = 1;
     const string MATH_CONST_COM = 'A mathematical constant that never changes e.g. Pi';
-    // only used in memory by the frontend unit tests, because the seed import has no triple plural
+    // only used in memory, because the seed import has no plural for this triple
     const string MATH_CONST_PLURAL = 'mathematical constants';
     const string PI_SYMBOL = 'π (unit symbol)';
     const string PI_SYMBOL_NAME = 'π (unit symbol)';
@@ -129,6 +129,8 @@ class triple_names
     // the given name that overwrites the generated '<from> <verb> <to>' name of the test triple
     const string SYSTEM_TEST_ADD_GIVEN = 'System Test Triple Name Given';
     const string SYSTEM_TEST_ADD_AUTO = 'System Test Triple';
+    // the plural of the filled test triple, so that its change log does not show the plural of a seeded triple
+    const string SYSTEM_TEST_ADD_PLURAL = 'System Test Triples';
     const string SYSTEM_TEST_ADD_CODE_ID = 'System Test Triple Code Id';
     const int SYSTEM_TEST_ADD_USAGE = 12;
     const float SYSTEM_TEST_ADD_IMPACT = 23.4;
@@ -141,6 +143,9 @@ class triple_names
     // the frontend needs the name of this triple too, so it is defined in the shared const
     const string GLOBAL_PROBLEM = shared_triples::GLOBAL_PROBLEM;
     const int GLOBAL_PROBLEM_ID = 197;
+    // the plural of solution_prio.json, which heads the column and the chart of the start page
+    const string GLOBAL_PROBLEM_PLURAL = 'global problems';
+    const string GLOBAL_PROBLEM_PLURAL_DE = 'globale Probleme';
     const string GLOBAL_WARMING = 'global warming';
     const int GLOBAL_WARMING_ID = 225;
     const string GLOBAL_WARMING_COM = "the long-term rise in Earth's average surface temperature, driven mainly by human greenhouse-gas emissions, measured relative to the 1850-1900 pre-industrial baseline.";
@@ -266,10 +271,10 @@ class triple_names
     const string FREE_SOFTWARE_COM = 'free, secure and transparent software in the public sector following the principle public money, public code (concept paper section 9)';
     const string SYSTEM_COLUMN = shared_triples::SYSTEM_COLUMN;
     const int SYSTEM_COLUMN_ID = 244;
-    const string SYSTEM_COLUMN_MAYOR = 'mayor column (system)';
-    const int SYSTEM_COLUMN_MAYOR_ID = 302;
-    // the German name of the mayor column tier (solution_prio.json), which the api sends for a page in German
-    const string SYSTEM_COLUMN_MAYOR_DE = 'wichtige Spalte (System)';
+    const string SYSTEM_COLUMN_MAJOR = 'major column (system)';
+    const int SYSTEM_COLUMN_MAJOR_ID = 302;
+    // the German name of the major column tier (solution_prio.json), which the api sends for a page in German
+    const string SYSTEM_COLUMN_MAJOR_DE = 'wichtige Spalte (System)';
     // the building block of the process catch field keyword of process_catch_fields.json, which has no code id
     const string PROCESS_CATCH_FIELD = 'process catch field';
     // the value phrase of the geolocator component of process_catch_views.json, an unnamed "of" triple
@@ -297,11 +302,11 @@ class triple_names
     const string SYSTEM_CHART_TYPE_DEFAULT_DE = 'Standard-Diagrammtyp (System)';
     const string SYSTEM_CHART_TYPE_ALTERNATIVE = shared_triples::SYSTEM_CHART_TYPE_ALTERNATIVE;
     const int SYSTEM_CHART_TYPE_ALTERNATIVE_ID = 380;
-    // the chart of the table with the mayor columns only from start_page_charts.json, which the
+    // the chart of the table with the major columns only from start_page_charts.json, which the
     // db setup imports last, so the ids follow the highest triple id of the seed data in the
     // order of the import levels; check them in the triple list.csv
-    const string SYSTEM_CHART_TYPE_MAYOR = shared_triples::SYSTEM_CHART_TYPE_MAYOR;
-    const int SYSTEM_CHART_TYPE_MAYOR_ID = 3543;
+    const string SYSTEM_CHART_TYPE_MAJOR = shared_triples::SYSTEM_CHART_TYPE_MAJOR;
+    const int SYSTEM_CHART_TYPE_MAJOR_ID = 3543;
     const string GAIN_AND_LOSS = 'potential gain and potential loss';
     const int GAIN_AND_LOSS_ID = 3544;
     const string LEVERAGE_OF_GAIN_AND_LOSS = 'leverage plot of potential gain and potential loss';
@@ -534,11 +539,11 @@ class triple_names
     // the gain columns per unit
     const string POTENTIAL_GAIN_IN_EUR = 'potential gain in EUR';
     const int POTENTIAL_GAIN_IN_EUR_ID = 306;
-    const string POTENTIAL_GAIN_IN_HTP = 'potential gain in htp';
+    const string POTENTIAL_GAIN_IN_HTP = 'potential gain in HTP';
     const int POTENTIAL_GAIN_IN_HTP_ID = 307;
     const string COLUMN_POTENTIAL_GAIN_IN_EUR = 'column potential gain in EUR';
     const int COLUMN_POTENTIAL_GAIN_IN_EUR_ID = 362;
-    const string COLUMN_POTENTIAL_GAIN_IN_HTP = 'column potential gain in htp';
+    const string COLUMN_POTENTIAL_GAIN_IN_HTP = 'column potential gain in HTP';
     const int COLUMN_POTENTIAL_GAIN_IN_HTP_ID = 366;
     const string SYSTEM_COLUMN_MINOR = 'minor column (system)';
     const int SYSTEM_COLUMN_MINOR_ID = 304;
@@ -822,7 +827,7 @@ class triple_names
     const string PERCENT_SYMBOL = '% is symbol for percent';
     const int PERCENT_SYMBOL_ID = 162;
     // the share of the happy time points of the start page problem files, one number type per value
-    const string PERCENT_HTP = 'percent htp';
+    const string PERCENT_HTP = 'percent HTP';
     const int PERCENT_HTP_ID = 1206;
     const string CHF_SYMBOL = "CHF is symbol for Swiss franc";
     const int CHF_SYMBOL_ID = 579;

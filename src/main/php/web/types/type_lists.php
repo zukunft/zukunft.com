@@ -43,6 +43,7 @@ use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 //include_once html_paths::COMPONENT . 'component.php';
 //include_once html_paths::FORMULA . 'formula.php';
 //include_once html_paths::FORMULA . 'formula_list.php';
+include_once html_paths::HTML . 'rest_call.php';
 //include_once html_paths::PHRASE . 'phrase_list.php';
 //include_once html_paths::REF . 'ref.php';
 //include_once html_paths::REF . 'source.php';
@@ -94,6 +95,7 @@ include_once html_paths::SHARED . 'url_var.php';
 
 use Zukunft\ZukunftCom\main\php\web\component\component;
 use Zukunft\ZukunftCom\main\php\web\formula\formula;
+use Zukunft\ZukunftCom\main\php\web\html\rest_call;
 use Zukunft\ZukunftCom\main\php\web\ref\ref;
 use Zukunft\ZukunftCom\main\php\web\ref\source;
 use Zukunft\ZukunftCom\main\php\web\system\language;
@@ -150,6 +152,8 @@ class type_lists
     public ?change_table_list $cng_tbl = null;
     public ?change_field_list $cng_fld = null;
     public ?view_list_ui $msk_sys = null;
+    // the code id of each system view by its database id, because every link of a page reads one (url_var::view_code_id)
+    private array $msk_code_ids = [];
     // the phrases of the initial cache load e.g. the symbol triples (see verbs::PRELOAD_VERBS)
     public ?phrase_list_ui $phr_sys = null;
     // the formulas that convert the measure units of the system phrases e.g. "kg" = "tonne" * 1000
@@ -290,16 +294,17 @@ class type_lists
     function set_from_json(string $json_api_msg, user_message $msg): bool
     {
         $ctrl = new api();
-        $json_array = json_decode($json_api_msg, true);
-        if ($json_array == null) {
+        $result = false;
+        $json_array = rest_call::json_of_message($json_api_msg, self::class, $msg);
+        if ($json_array === []) {
             $msg->add(msg_id::API_MESSAGE_EMPTY, [
                 msg_id::VAR_REQUEST => 'type_lists'
             ]);
-        } else {
+        } elseif ($json_array !== null) {
             $type_lists_json = $ctrl->check_api_msg($json_array, json_fields::BODY);
-            return $this->set_from_json_array($type_lists_json, $msg);
+            $result = $this->set_from_json_array($type_lists_json, $msg);
         }
-        return $msg->is_ok();
+        return $result;
     }
 
     /**
@@ -636,6 +641,15 @@ class type_lists
     {
         $this->msk_sys = new view_list_ui();
         $this->msk_sys->api_mapper($json_array);
+        $this->msk_code_ids = array_column($json_array ?? [], json_fields::CODE_ID, json_fields::ID);
+    }
+
+    /**
+     * @return array the code id of each system view by its database id on this pod, empty if the views are not loaded
+     */
+    function view_code_ids(): array
+    {
+        return $this->msk_code_ids;
     }
 
     /**

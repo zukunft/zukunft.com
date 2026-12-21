@@ -38,6 +38,7 @@ include_once paths::SHARED_CONST . 'words.php';
 include_once paths::SHARED . 'url_var.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\term;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\term_list;
@@ -116,6 +117,15 @@ class term_list_tests
         $t->assert_sql_by_ids($test_name, $sc, $trm_lst, $trm_ids);
         $lst = $t_trm->term_list();
         $t->assert_sql_like($sc, $lst);
+        $test_name = 'the terms are read with the changes of the user of the list';
+        $sc->reset(sql_db::POSTGRES);
+        $trm_lst = new term_list($t->usr2);
+        $qp = $trm_lst->load_sql_by_ids($sc, $trm_ids);
+        $usr_id = intval(reset($qp->par));
+        $t->assert($test_name, $usr_id, $t->usr2->id());
+        // negative: not with the changes of another user, e.g. the default user of the sql creator
+        $test_name = '... and not with the changes of another user';
+        $t->assert_false($test_name, $usr_id == $t->usr1->id());
 
         /*
          * TODO Prio 2 activate

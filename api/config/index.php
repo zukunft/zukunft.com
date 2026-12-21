@@ -34,9 +34,6 @@
   
 */
 
-// TODO Prio 2 remove this speed testing code
-$start_time = microtime(true);
-
 global $debug;
 global $sys;
 
@@ -160,14 +157,6 @@ if ($db_con->is_open()) {
     $ctrl = new controller();
     $ctrl->cache_header($cac_hit, $cac_page->not_saved);
     $ctrl->get_json($result, $msg);
-
-    if ($debug == url_var::DEBUG_EXE_TIME_REPORT) {
-        // TODO Prio 2 remove this speed testing code
-        $end_time = microtime(true);
-        $duration = $end_time - $start_time;
-        $report = $sys->times->report($duration);
-        echo $report;
-    }
 
     $app->end_api($db_con, $msg);
 }

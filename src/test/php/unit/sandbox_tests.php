@@ -1990,14 +1990,35 @@ class sandbox_tests
         $wrd = $t_wrd->word();
         $wrd_owned = clone $wrd;
         $wrd_owned->set_user($t->usr2);
+        $msg_adm = new user_message($t->usr_admin);
         foreach ([sql_db::POSTGRES, sql_db::MYSQL] as $db_type) {
             $sc->reset($db_type);
-            $qp = $wrd_owned->sql_update_standard($sc, $wrd, $msg);
+            $qp = $wrd_owned->sql_update_standard($sc, $wrd, $msg_adm);
             if ($t->assert_true($test_name, $qp != null)) {
                 $t->assert_qp($qp, $sc->db_type);
             }
         }
-        $msg->reset();
+        $test_name = 'the log of the new owner names the admin who has requested the change';
+        $log_usr_id = $qp?->par[0] ?? null;
+        $t->assert($test_name, $log_usr_id, $t->usr_admin->id());
+        // negative: a normal change is still logged with the user of the changed object
+        $test_name = '... but the log of another change has no separate requesting user';
+        $wrd_chg = clone $wrd;
+        $wrd_chg->set_description(word_names::PI_COM);
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $wrd_chg->sql_update_standard($sc, $wrd, $msg_adm);
+        $qp_sql = $qp?->sql ?? '';
+        $t->assert_text_contains($test_name, $qp_sql, sql::PAR_PREFIX . user_db::FLD_ID);
+        $t->assert_text_not_contains($test_name, $qp_sql, sql::FLD_LOG_REQ_USER);
+        // negative: the audit trail is never written without the requesting user
+        $test_name = 'without a requesting user the owner is not changed';
+        $msg_no_usr = new user_message(); // without user to check the refusal
+        $qp = $wrd_owned->sql_update_standard($sc, $wrd, $msg_no_usr);
+        $qp_sql = $qp?->sql;
+        $t->assert_null($test_name, $qp_sql);
+        $test_name = '... which is reported to the user';
+        $is_ok = $msg_no_usr->is_ok();
+        $t->assert_false($test_name, $is_ok);
         $test_name = 'the standard row of an unchanged word is not updated';
         $qp = $wrd->sql_update_standard($sc, clone $wrd, $msg);
         $qp_sql = $qp?->sql;

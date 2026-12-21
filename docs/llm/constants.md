@@ -9,7 +9,7 @@ constant, never as a literal — IDs, URL parameters, field names, any value wit
 a canonical name in the codebase.
 
 - **Wrong**: `'61'`, `'m'`, `'?'`, `'/http/view.php'`
-- **Right**: `views::LOGIN_ID`, `url_var::MASK`, `url_var::PAR`, `api::MAIN_SCRIPT`
+- **Right**: `views::LOGIN`, `url_var::MASK`, `url_var::PAR`, `api::MAIN_SCRIPT`
 
 When a constant from another class cannot yet be referenced (missing `use` or
 include chain), add a `// TODO: replace literal with ConstClass::CONST_NAME`
@@ -77,8 +77,8 @@ const / enum class first, then reference it.
 ## A const array spreads another const by its class name, never by `self::`
 
 When a const array is built from another const array with the spread operator,
-the spread names the class (`...views::EDIT_MASKS_IDS`), not `...self::`. A search
-for `views::EDIT_MASKS_IDS` then finds every place that depends on the list, also
+the spread names the class (`...views::EDIT_MASKS_CODE_IDS`), not `...self::`. A search
+for `views::EDIT_MASKS_CODE_IDS` then finds every place that depends on the list, also
 the ones inside the owning class, so a change of the list shows all its users at
 once; a `...self::` spread is invisible to that search.
 
@@ -216,7 +216,21 @@ $t->assert($wrd->name(), words::CHF);
 name. Both drift per pod — the id when seeded under a different version, the name
 on rename/translation. The `code_id` is the stable identity that survives
 migrations, renames, and pod-to-pod import/export, because the import resolver
-matches by code_id alone.
+matches by code_id alone. So a missing re-pin of the ids can break a test, but not
+the program.
+
+**Speed**: the code_id is also used in a loop e.g. `calculator::kinds`, which
+compares `get_verb()?->get_code_id() == verbs::IS`. It is as fast as the id,
+because
+- the verb of a triple is an object of the type cache that has the id and the
+  code_id, so `get_code_id()` only returns a field, without a search or a database read
+- the code_ids are short, so the text compare takes about as long as the number
+  compare: both about 45 ns with the call
+
+Measured 2026-12-20 offline with the NPP page: 8,160 compares in `kinds` take less
+than 1 ms of about 1.1 s cpu, and the page needs the same time with both (median of
+24 runs each). Only a lookup of the code_id inside a loop would be slow e.g.
+`$sys->typ_lst->vrb->id(verbs::IS)` per row: do it once before the loop.
 
 Keep the const name `sources::TRUST_ME_BRO_ID` (the source "my estimates"):
 never rename it, even if a re-pin or a cleanup suggests a more formal name.

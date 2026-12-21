@@ -390,10 +390,16 @@ class files
     ];
     // the allow-list of the extensionless forward pages in the docroot
     CONST string HTACCESS = test_paths::DOCROOT . DIRECTORY_SEPARATOR . '.htaccess';
+    // the server admin page, which a test only runs as a copy in a temp folder (see server_admin_tests)
+    CONST string SERVER_ADMIN_PAGE = test_paths::DOCROOT . DIRECTORY_SEPARATOR . 'http' . DIRECTORY_SEPARATOR
+        . 'server_admin.php';
+    CONST string SERVER_ADMIN_SCRIPT = test_paths::SHELL_SCRIPTS . 'server_admin.sh';
     // the install of a pod on the server itself and its twin, the main tasks of the ansible role, which import the
     // other task files of the role; both run the same scripts of the program (see install_steps_tests)
     CONST string INSTALL_SCRIPT = test_paths::SHELL_SCRIPTS . 'install.sh';
     CONST string ANSIBLE_MAIN_TASKS = test_paths::ANSIBLE_TASKS . 'main.yml';
+    // the tasks of the role that install the program with the sudoers entry of the web user
+    CONST string ANSIBLE_PROGRAM_TASKS = test_paths::ANSIBLE_TASKS . 'program.yml';
 
     // the snapshots that no test of a run writes, but that must never be removed by the
     // cleanup of the unused test files e.g. the initial test page created before the

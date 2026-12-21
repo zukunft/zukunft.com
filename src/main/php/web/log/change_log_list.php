@@ -115,9 +115,7 @@ class change_log_list extends ListBase
     ): user_message
     {
         $json = $this->load_api_by_object_field($class, $msg, $id, $fld, $usr, $size, $page);
-        $actual = json_decode($json, true);
-
-        $this->set_from_json($actual);
+        $msg->merge($this->set_from_json($json));
 
         return $msg;
     }

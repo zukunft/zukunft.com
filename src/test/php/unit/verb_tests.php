@@ -241,7 +241,7 @@ class verb_tests
         $vrb = $t_vrb->verb_is();
         $t->assert($test_name, $vrb->name_translated($mtr_de), $mtr_de->txt(msg_id::VERB_NAME_IS));
         $test_name = '... and its German reverse name';
-        $vrb = new verb(verbs::PART_ID, verbs::PART_NAME, verbs::PART);
+        $vrb = $t_vrb->verb_part();
         $t->assert($test_name, $vrb->name_translated($mtr_de, true), $mtr_de->txt(msg_id::VERB_NAME_REVERSE_CONTAINS));
         $test_name = 'the verb list gives the German name of a verb by its id';
         $vrb_name = $sys->typ_lst->vrb->name_in_language(verbs::PART_ID, languages::TRANSLATE_ID, $msg_de);

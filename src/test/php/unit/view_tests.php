@@ -340,9 +340,9 @@ class view_tests
 
         $t->subheader($ts . 'base view of a change mask');
         $test_name = 'the word edit mask shows the word view';
-        $t->assert($test_name, new views()->id_to_base_id(views::WORD_EDIT_ID), views::WORD_ID);
+        $t->assert($test_name, new views()->system_to_base(views::WORD_EDIT), views::WORD);
         $test_name = 'a view that is no change mask has no base view';
-        $t->assert($test_name, new views()->id_to_base_id(views::WORD_ID), 0);
+        $t->assert($test_name, new views()->system_to_base(views::WORD), '');
 
         $t->subheader($ts . 'with components api');
         $msk = $t_msk->view_with_components();

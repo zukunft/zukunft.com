@@ -78,7 +78,7 @@ use Zukunft\ZukunftCom\main\php\shared\library;
 class translation
 {
 
-    // the json fields that every named object can translate; a word adds the plural (word::translation_fields)
+    // the json fields that every named object can translate; a word and a triple add the plural (word::translation_fields)
     const array JSON_FIELDS = [json_fields::NAME, json_fields::DESCRIPTION];
     // a warning of the system log with one of these statuses is done, so a new warning of the same text is written
     const array LOG_DONE_STATUS_IDS = [sys_log_statuum::RESOLVED_ID, sys_log_statuum::CLOSED_ID];
@@ -146,10 +146,21 @@ class translation
     }
 
     /**
-     * @param string $fld the json field e.g. json_fields::NAME
-     * @param string $txt the text in the language
+     * remove the text of one field, so that the text in the default language is shown again;
+     * null, because mysql would show an empty text as the text in the language
+     *
+     * @param string $fld the json field e.g. json_fields::DESCRIPTION
      */
-    private function set_text(string $fld, string $txt): void
+    function clear_text(string $fld): void
+    {
+        $this->set_text($fld, null);
+    }
+
+    /**
+     * @param string $fld the json field e.g. json_fields::NAME
+     * @param string|null $txt the text in the language or null if this translation does not set the field
+     */
+    private function set_text(string $fld, ?string $txt): void
     {
         if ($fld == json_fields::NAME) {
             $this->name = $txt;
@@ -189,6 +200,17 @@ class translation
                 and $this->description === $trl->description);
         }
         return $result;
+    }
+
+    /**
+     * @param translation|null $std the standard translation, whose text is shown for a field that this one does not set
+     * @return bool true if the user sees the same texts without this translation, so it is not needed
+     */
+    function is_covered_by(?translation $std): bool
+    {
+        return (($this->name ?? '') == '' or $this->name === $std?->name)
+            and (($this->plural ?? '') == '' or $this->plural === $std?->plural)
+            and (($this->description ?? '') == '' or $this->description === $std?->description);
     }
 
 

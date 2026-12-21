@@ -40,7 +40,8 @@ class views
     // code_id, database id and name of internal views used by the system
     // these views used by the program that are never supposed to be changed
     // *_CODE or * is the view / mask code id that is expected never to change
-    // *_ID is the view / mask id that is expected never to change
+    // *_ID is the view / mask id of a new pod; test-only, because the id of the same view can differ on another pod,
+    //      so production code always uses the code id (see html_base::view_for_url and url_var::view_code_id)
     // *_NAME is the name of the view if it differs from the code id
     // *_COM is the comment or description used for the tooltip
 
@@ -669,28 +670,28 @@ class views
     );
 
     // system masks that have a user as the main object
-    const array USER_MASKS_IDS = [
-        self::USER_ADMIN_ADD_ID,
-        self::USER_ADMIN_EDIT_ID,
-        self::USER_ADMIN_DEL_ID,
-        self::BASE_UNITS_ID,
-        self::USER_CONFIG_ID,
-        self::SYSTEM_CONFIG_ID,
-        self::USER_QUARANTINE_ID,
-        self::USER_JOBS_ID,
+    const array USER_MASKS_CODE_IDS = [
+        self::USER_ADMIN_ADD,
+        self::USER_ADMIN_EDIT,
+        self::USER_ADMIN_DEL,
+        self::BASE_UNITS,
+        self::USER_CONFIG,
+        self::SYSTEM_CONFIG,
+        self::USER_QUARANTINE,
+        self::USER_JOBS,
         // a job as main object needs a show url of the unit test mapper, so the job skeleton views use the user
-        self::JOB_DETAIL_ID,
-        self::CALC_STATUS_ID,
+        self::JOB_DETAIL,
+        self::CALC_STATUS,
     ];
 
     // system masks that handle user authentication or user profile
-    const array USER_LOGIN_MASK_IDS = [
-        self::SIGNUP_ID,
-        self::LOGIN_ID,
-        self::LOGIN_ACTIVATE_ID,
-        self::LOGIN_RESET_ID,
-        self::LOGOUT_ID,
-        self::USER_ID,
+    const array USER_LOGIN_MASK_CODE_IDS = [
+        self::SIGNUP,
+        self::LOGIN,
+        self::LOGIN_ACTIVATE,
+        self::LOGIN_RESET,
+        self::LOGOUT,
+        self::USER,
     ];
 
     // system and base views whose page-title renderer does NOT show the category subtitle
@@ -728,101 +729,101 @@ class views
     // detail, range and detail with range, so that the edit menu of the navbar offers the four
     // versions in this order (sandbox::menu_views_ui)
     const array DEFAULT_VIEW_VERSIONS = [
-        [self::WORD_ID, self::WORD_DEFAULT_DETAIL_ID, self::WORD_DEFAULT_RANGE_ID, self::WORD_DEFAULT_DETAIL_RANGE_ID],
-        [self::TRIPLE_ID, self::TRIPLE_DEFAULT_DETAIL_ID, self::TRIPLE_DEFAULT_RANGE_ID, self::TRIPLE_DEFAULT_DETAIL_RANGE_ID],
-        [self::VALUE_DEFAULT_ID, self::VALUE_DEFAULT_DETAIL_ID, self::VALUE_DEFAULT_RANGE_ID, self::VALUE_DEFAULT_DETAIL_RANGE_ID],
-        [self::SOURCE_ID, self::SOURCE_DEFAULT_DETAIL_ID, self::SOURCE_DEFAULT_RANGE_ID, self::SOURCE_DEFAULT_DETAIL_RANGE_ID],
-        [self::REF_ID, self::REF_DEFAULT_DETAIL_ID, self::REF_DEFAULT_RANGE_ID, self::REF_DEFAULT_DETAIL_RANGE_ID],
-        [self::FORMULA_ID, self::FORMULA_DEFAULT_DETAIL_ID, self::FORMULA_DEFAULT_RANGE_ID, self::FORMULA_DEFAULT_DETAIL_RANGE_ID],
-        [self::RESULT_ID, self::RESULT_DEFAULT_DETAIL_ID, self::RESULT_DEFAULT_RANGE_ID, self::RESULT_DEFAULT_DETAIL_RANGE_ID],
-        [self::VERB_ID, self::VERB_DEFAULT_DETAIL_ID, self::VERB_DEFAULT_RANGE_ID, self::VERB_DEFAULT_DETAIL_RANGE_ID],
+        [self::WORD, self::WORD_DEFAULT_DETAIL, self::WORD_DEFAULT_RANGE, self::WORD_DEFAULT_DETAIL_RANGE],
+        [self::TRIPLE, self::TRIPLE_DEFAULT_DETAIL, self::TRIPLE_DEFAULT_RANGE, self::TRIPLE_DEFAULT_DETAIL_RANGE],
+        [self::VALUE, self::VALUE_DEFAULT_DETAIL, self::VALUE_DEFAULT_RANGE, self::VALUE_DEFAULT_DETAIL_RANGE],
+        [self::SOURCE, self::SOURCE_DEFAULT_DETAIL, self::SOURCE_DEFAULT_RANGE, self::SOURCE_DEFAULT_DETAIL_RANGE],
+        [self::REF, self::REF_DEFAULT_DETAIL, self::REF_DEFAULT_RANGE, self::REF_DEFAULT_DETAIL_RANGE],
+        [self::FORMULA, self::FORMULA_DEFAULT_DETAIL, self::FORMULA_DEFAULT_RANGE, self::FORMULA_DEFAULT_DETAIL_RANGE],
+        [self::RESULT, self::RESULT_DEFAULT_DETAIL, self::RESULT_DEFAULT_RANGE, self::RESULT_DEFAULT_DETAIL_RANGE],
+        [self::VERB, self::VERB_DEFAULT_DETAIL, self::VERB_DEFAULT_RANGE, self::VERB_DEFAULT_DETAIL_RANGE],
     ];
 
     // system masks that only admin user can see
-    const array ADMIN_MASK_IDS = [
-        self::USER_ADMIN_ADD_ID,
-        self::USER_ADMIN_EDIT_ID,
-        self::USER_ADMIN_DEL_ID,
-        self::ADMIN_MAIN_ID,
-        self::COMPLETE_ID,
-        self::ADMIN_CONFIG_ID,
-        self::ALL_QUARANTINE_ID,
-        self::ALL_JOBS_ID,
-        self::FIND_DUPLICATES_ID,
+    const array ADMIN_MASK_CODE_IDS = [
+        self::USER_ADMIN_ADD,
+        self::USER_ADMIN_EDIT,
+        self::USER_ADMIN_DEL,
+        self::ADMIN_MAIN,
+        self::COMPLETE,
+        self::ADMIN_CONFIG,
+        self::ALL_QUARANTINE,
+        self::ALL_JOBS,
+        self::FIND_DUPLICATES,
     ];
 
     // system masks that have a word as the main object
-    const array WORD_MASKS_IDS = [
-        self::WORD_ADD_DETAIL_ID,
-        self::WORD_EDIT_ID,
-        self::WORD_DEL_ID,
-        self::WORD_ID,
-        self::WORD_DEFAULT_DETAIL_ID,
-        self::WORD_DEFAULT_RANGE_ID,
-        self::WORD_DEFAULT_DETAIL_RANGE_ID,
-        self::WORD_LOG_ID,
-        self::WORD_RELATED_ID,
-        self::PHRASE_VALUES_ID,
-        self::WORD_ADD_ID,
-        self::CURRENCY_ID,
-        self::LIST_WORDS_ID,
+    const array WORD_MASKS_CODE_IDS = [
+        self::WORD_ADD_DETAIL,
+        self::WORD_EDIT,
+        self::WORD_DEL,
+        self::WORD,
+        self::WORD_DEFAULT_DETAIL,
+        self::WORD_DEFAULT_RANGE,
+        self::WORD_DEFAULT_DETAIL_RANGE,
+        self::WORD_LOG,
+        self::WORD_RELATED,
+        self::PHRASE_VALUES,
+        self::WORD_ADD,
+        self::CURRENCY,
+        self::LIST_WORDS,
     ];
 
     // system masks that have a verb as the main object
-    const array VERB_MASKS_IDS = [
-        self::VERB_ADD_ID,
-        self::VERB_EDIT_ID,
-        self::VERB_DEL_ID,
-        self::VERBS_ID,
-        self::VERB_ID,
-        self::VERB_DEFAULT_DETAIL_ID,
-        self::VERB_DEFAULT_RANGE_ID,
-        self::VERB_DEFAULT_DETAIL_RANGE_ID,
+    const array VERB_MASKS_CODE_IDS = [
+        self::VERB_ADD,
+        self::VERB_EDIT,
+        self::VERB_DEL,
+        self::VERBS,
+        self::VERB,
+        self::VERB_DEFAULT_DETAIL,
+        self::VERB_DEFAULT_RANGE,
+        self::VERB_DEFAULT_DETAIL_RANGE,
     ];
 
     // system masks that have a triple as the main object
-    const array TRIPLE_MASKS_IDS = [
-        self::TRIPLE_ADD_DETAIL_ID,
-        self::TRIPLE_EDIT_ID,
-        self::TRIPLE_DEL_ID,
-        self::TRIPLE_ID,
-        self::TRIPLE_DEFAULT_DETAIL_ID,
-        self::TRIPLE_DEFAULT_RANGE_ID,
-        self::TRIPLE_DEFAULT_DETAIL_RANGE_ID,
-        self::LIST_TRIPLES_ID,
-        self::TRIPLE_ADD_ID,
+    const array TRIPLE_MASKS_CODE_IDS = [
+        self::TRIPLE_ADD_DETAIL,
+        self::TRIPLE_EDIT,
+        self::TRIPLE_DEL,
+        self::TRIPLE,
+        self::TRIPLE_DEFAULT_DETAIL,
+        self::TRIPLE_DEFAULT_RANGE,
+        self::TRIPLE_DEFAULT_DETAIL_RANGE,
+        self::LIST_TRIPLES,
+        self::TRIPLE_ADD,
     ];
 
     // the default views of a word and a triple, i.e. the page that shows the phrase and not a change form
     // of it, so only there the subtitles offer to add e.g. a formula or a value for the phrase
-    const array PHRASE_DEFAULT_IDS = [
-        self::WORD_ID,
-        self::TRIPLE_ID,
-        self::WORD_DEFAULT_DETAIL_ID,
-        self::TRIPLE_DEFAULT_DETAIL_ID,
-        self::WORD_DEFAULT_RANGE_ID,
-        self::TRIPLE_DEFAULT_RANGE_ID,
-        self::WORD_DEFAULT_DETAIL_RANGE_ID,
-        self::TRIPLE_DEFAULT_DETAIL_RANGE_ID,
+    const array PHRASE_DEFAULT_CODE_IDS = [
+        self::WORD,
+        self::TRIPLE,
+        self::WORD_DEFAULT_DETAIL,
+        self::TRIPLE_DEFAULT_DETAIL,
+        self::WORD_DEFAULT_RANGE,
+        self::TRIPLE_DEFAULT_RANGE,
+        self::WORD_DEFAULT_DETAIL_RANGE,
+        self::TRIPLE_DEFAULT_DETAIL_RANGE,
     ];
 
     // default view for a phrase and the views that show a word or a triple the same way
     // e.g. the table of the reasons of global warming, which is the triple "global warming reason"
     // and the table editor, which the navbar opens with the phrase id of the table
-    const array PHRASE_MASKS_IDS = [
-        self::PHRASE_ID,
-        self::TERM_ID,
-        self::TABLE_ID,
-        self::CALCULATOR_ID,
-        self::COMPARISON_TABLE_ID,
-        ...views::EDITOR_MASKS_IDS,
+    const array PHRASE_MASKS_CODE_IDS = [
+        self::PHRASE,
+        self::TERM,
+        self::TABLE,
+        self::CALCULATOR,
+        self::COMPARISON_TABLE,
+        ...views::EDITOR_MASKS_CODE_IDS,
     ];
 
     // the editors of a phrase view, which change the database with their save e.g. the calculator editor
-    const array EDITOR_MASKS_IDS = [
-        self::TABLE_EDITOR_ID,
-        self::CALCULATOR_EDITOR_ID,
-        self::FORMULA_EDITOR_ID,
+    const array EDITOR_MASKS_CODE_IDS = [
+        self::TABLE_EDITOR,
+        self::CALCULATOR_EDITOR,
+        self::FORMULA_EDITOR,
     ];
 
     // the code ids of the editors, which are no test views, so TEST_VIEW_IDS does not have them
@@ -833,222 +834,228 @@ class views
     ];
 
     // system masks that have a source as the main object
-    const array SOURCE_MASKS_IDS = [
-        self::SOURCE_ADD_ID,
-        self::SOURCE_EDIT_ID,
-        self::SOURCE_DEL_ID,
-        self::SOURCE_ID,
-        self::SOURCE_DEFAULT_DETAIL_ID,
-        self::SOURCE_DEFAULT_RANGE_ID,
-        self::SOURCE_DEFAULT_DETAIL_RANGE_ID,
-        self::LIST_SOURCES_ID,
+    const array SOURCE_MASKS_CODE_IDS = [
+        self::SOURCE_ADD,
+        self::SOURCE_EDIT,
+        self::SOURCE_DEL,
+        self::SOURCE,
+        self::SOURCE_DEFAULT_DETAIL,
+        self::SOURCE_DEFAULT_RANGE,
+        self::SOURCE_DEFAULT_DETAIL_RANGE,
+        self::LIST_SOURCES,
     ];
 
     // system masks that have a reference as the main object
-    const array REF_MASKS_IDS = [
-        self::REF_ADD_ID,
-        self::REF_EDIT_ID,
-        self::REF_DEL_ID,
-        self::REF_ID,
-        self::REF_DEFAULT_DETAIL_ID,
-        self::REF_DEFAULT_RANGE_ID,
-        self::REF_DEFAULT_DETAIL_RANGE_ID,
-        self::LIST_REFS_ID,
+    const array REF_MASKS_CODE_IDS = [
+        self::REF_ADD,
+        self::REF_EDIT,
+        self::REF_DEL,
+        self::REF,
+        self::REF_DEFAULT_DETAIL,
+        self::REF_DEFAULT_RANGE,
+        self::REF_DEFAULT_DETAIL_RANGE,
+        self::LIST_REFS,
     ];
 
     // system masks that have a group as the main object
-    const array GROUP_MASKS_IDS = [
-        self::GROUP_ADD_ID,
-        self::GROUP_EDIT_ID,
-        self::GROUP_DEL_ID,
+    const array GROUP_MASKS_CODE_IDS = [
+        self::GROUP_ADD,
+        self::GROUP_EDIT,
+        self::GROUP_DEL,
     ];
 
     // system masks that have a value as the main object
-    const array VALUE_MASKS_IDS = [
-        self::VALUE_ADD_DETAIL_ID,
-        self::VALUE_EDIT_ID,
-        self::VALUE_DEL_ID,
-        self::VALUE_DETAIL_ID,
-        self::VALUE_DEFAULT_ID,
-        self::VALUE_DEFAULT_DETAIL_ID,
-        self::VALUE_DEFAULT_RANGE_ID,
-        self::VALUE_DEFAULT_DETAIL_RANGE_ID,
-        self::VALUE_ADD_NO_JS_ID,
-        self::VALUE_ADD_ID,
-        self::VALUE_OVERWRITE_ID,
+    const array VALUE_MASKS_CODE_IDS = [
+        self::VALUE_ADD_DETAIL,
+        self::VALUE_EDIT,
+        self::VALUE_DEL,
+        self::VALUE_DETAIL,
+        self::VALUE,
+        self::VALUE_DEFAULT_DETAIL,
+        self::VALUE_DEFAULT_RANGE,
+        self::VALUE_DEFAULT_DETAIL_RANGE,
+        self::VALUE_ADD_NO_JS,
+        self::VALUE_ADD,
+        self::VALUE_OVERWRITE,
     ];
 
     // system masks that have a formula as the main object
-    const array FORMULA_MASKS_IDS = [
-        self::FORMULA_ADD_ID,
-        self::FORMULA_EDIT_ID,
-        self::FORMULA_DEL_ID,
-        self::FORMULA_TEST_ID,
-        self::FORMULA_ID,
-        self::FORMULA_DEFAULT_DETAIL_ID,
-        self::FORMULA_DEFAULT_RANGE_ID,
-        self::FORMULA_DEFAULT_DETAIL_RANGE_ID,
-        self::LIST_FORMULAS_ID,
+    const array FORMULA_MASKS_CODE_IDS = [
+        self::FORMULA_ADD,
+        self::FORMULA_EDIT,
+        self::FORMULA_DEL,
+        self::FORMULA_TEST,
+        self::FORMULA,
+        self::FORMULA_DEFAULT_DETAIL,
+        self::FORMULA_DEFAULT_RANGE,
+        self::FORMULA_DEFAULT_DETAIL_RANGE,
+        self::LIST_FORMULAS,
     ];
 
     // system masks that have a result as the main object
-    const array RESULT_MASKS_IDS = [
-        self::RESULT_ADD_ID,
-        self::RESULT_EDIT_ID,
-        self::RESULT_DEL_ID,
-        self::RESULT_EXPLAIN_ID,
-        self::RESULT_ID,
-        self::RESULT_DEFAULT_DETAIL_ID,
-        self::RESULT_DEFAULT_RANGE_ID,
-        self::RESULT_DEFAULT_DETAIL_RANGE_ID,
-        self::RESULT_OVERWRITE_ID,
+    const array RESULT_MASKS_CODE_IDS = [
+        self::RESULT_ADD,
+        self::RESULT_EDIT,
+        self::RESULT_DEL,
+        self::RESULT_EXPLAIN,
+        self::RESULT,
+        self::RESULT_DEFAULT_DETAIL,
+        self::RESULT_DEFAULT_RANGE,
+        self::RESULT_DEFAULT_DETAIL_RANGE,
+        self::RESULT_OVERWRITE,
     ];
 
     // system masks whose main object is selected by a group id, which a url names in its short
     // form (see shared/group_id_url.php); the id of every other mask is left as it is, so that
     // a short name like "A-" is never read as a group id
-    const array GROUP_ID_MASKS_IDS = [...views::VALUE_MASKS_IDS, ...views::GROUP_MASKS_IDS, ...views::RESULT_MASKS_IDS];
+    const array GROUP_ID_MASKS_CODE_IDS = [
+        ...views::VALUE_MASKS_CODE_IDS,
+        ...views::GROUP_MASKS_CODE_IDS,
+        ...views::RESULT_MASKS_CODE_IDS,
+    ];
 
     // system masks that have a view as the main object
-    const array VIEW_MASKS_IDS = [
-        self::VIEW_ADD_ID,
-        self::VIEW_EDIT_ID,
-        self::VIEW_DEL_ID,
-        self::VIEW_DEFAULT_ID,
-        self::LIST_VIEWS_ID,
+    const array VIEW_MASKS_CODE_IDS = [
+        self::VIEW_ADD,
+        self::VIEW_EDIT,
+        self::VIEW_DEL,
+        self::VIEW,
+        self::LIST_VIEWS,
     ];
 
     // system masks that have a component as the main object
-    const array COMPONENT_MASKS_IDS = [
-        self::COMPONENT_ADD_ID,
-        self::COMPONENT_EDIT_ID,
-        self::COMPONENT_DEL_ID,
-        self::COMPONENT_DEFAULT_ID,
-        self::LIST_COMPONENTS_ID,
+    const array COMPONENT_MASKS_CODE_IDS = [
+        self::COMPONENT_ADD,
+        self::COMPONENT_EDIT,
+        self::COMPONENT_DEL,
+        self::COMPONENT,
+        self::LIST_COMPONENTS,
     ];
 
     // system masks that have a term to view link as the main object
-    const array VIEW_LINK_MASKS_IDS = [
-        self::VIEW_LINK_ADD_ID,
-        self::VIEW_LINK_EDIT_ID,
-        self::VIEW_LINK_DEL_ID,
-        self::TERM_VIEW_DEFAULT_ID,
+    const array VIEW_LINK_MASKS_CODE_IDS = [
+        self::VIEW_LINK_ADD,
+        self::VIEW_LINK_EDIT,
+        self::VIEW_LINK_DEL,
+        self::TERM_VIEW_DEFAULT,
     ];
 
     // system masks that have a component to view link as the main object
-    const array COMPONENT_LINK_MASKS_IDS = [
-        self::COMPONENT_LINK_ADD_ID,
-        self::COMPONENT_LINK_EDIT_ID,
-        self::COMPONENT_LINK_DEL_ID,
-        self::COMPONENT_LINK_DEFAULT_ID,
+    const array COMPONENT_LINK_MASKS_CODE_IDS = [
+        self::COMPONENT_LINK_ADD,
+        self::COMPONENT_LINK_EDIT,
+        self::COMPONENT_LINK_DEL,
+        self::COMPONENT_LINK_DEFAULT,
     ];
 
     // system masks that have a phrase to formula link as the main object
-    const array FORMULA_LINK_MASKS_IDS = [
-        self::FORMULA_LINK_ADD_ID,
-        self::FORMULA_LINK_EDIT_ID,
-        self::FORMULA_LINK_DEL_ID,
-        self::FORMULA_LINK_DEFAULT_ID,
+    const array FORMULA_LINK_MASKS_CODE_IDS = [
+        self::FORMULA_LINK_ADD,
+        self::FORMULA_LINK_EDIT,
+        self::FORMULA_LINK_DEL,
+        self::FORMULA_LINK_DEFAULT,
     ];
 
     // system masks that have a view to view link as the main object
-    const array VIEW_RELATION_MASKS_IDS = [
-        self::VIEW_RELATION_ADD_ID,
-        self::VIEW_RELATION_EDIT_ID,
-        self::VIEW_RELATION_DEL_ID,
-        self::VIEW_RELATION_DEFAULT_ID,
+    const array VIEW_RELATION_MASKS_CODE_IDS = [
+        self::VIEW_RELATION_ADD,
+        self::VIEW_RELATION_EDIT,
+        self::VIEW_RELATION_DEL,
+        self::VIEW_RELATION_DEFAULT,
     ];
 
     // system masks that have a language as the main object
-    const array LANGUAGE_MASKS_IDS = [
-        self::LANGUAGE_ADD_ID,
-        self::LANGUAGE_EDIT_ID,
-        self::LANGUAGE_DEL_ID,
-        self::LANGUAGE_ID,
-        self::LANGUAGE_SELECT_ID,
-        self::PHRASE_TRANSLATIONS_ID,
-        self::LANGUAGE_FORMS_ID,
-        self::TRANSLATIONS_MISSING_ID,
-        self::LIST_LANGUAGES_ID,
+    const array LANGUAGE_MASKS_CODE_IDS = [
+        self::LANGUAGE_ADD,
+        self::LANGUAGE_EDIT,
+        self::LANGUAGE_DEL,
+        self::LANGUAGE,
+        self::LANGUAGE_SELECT,
+        self::PHRASE_TRANSLATIONS,
+        self::LANGUAGE_FORMS,
+        self::TRANSLATIONS_MISSING,
+        self::LIST_LANGUAGES,
     ];
 
     // system masks that have a system batch job as the main object
-    const array JOB_MASKS_IDS = [
-        self::JOB_ASYNC_ID,
-        self::JOB_CONTROL_ID,
-        self::JOB_CHECK_ID,
+    const array JOB_MASKS_CODE_IDS = [
+        self::JOB_ASYNC,
+        self::JOB_CONTROL,
+        self::JOB_CHECK,
     ];
 
     // system masks that are used for all objects to confirm a change
     // sandbox is included because the user sandbox can be confirmed
-    const array CONFIRM_MASKS_IDS = [
-        self::CONFIRM_ADD_ID,
-        self::CONFIRM_EDIT_ID,
-        self::CONFIRM_DEL_ID,
-        self::CONFIRM_VIEWS_ID,
-        self::SANDBOX_ID,
-        self::UNDO_ID,
+    const array CONFIRM_MASKS_CODE_IDS = [
+        self::CONFIRM_ADD,
+        self::CONFIRM_EDIT,
+        self::CONFIRM_DEL,
+        self::CONFIRM_VIEW,
+        self::SANDBOX,
+        self::UNDO,
     ];
 
     // general and static system views
+    // test-only, because an id can differ between the pods
     const array STATIC_VIEW_IDS = [
         self::ABOUT_ID,
         self::SETUP_ID,
     ];
 
     // system log views
-    const array SYSTEM_LOG_VIEW_IDS = [
-        self::ERROR_LOG_ID,
-        self::ERROR_UPDATE_ID,
-        self::SYSTEM_LOG_ID,
-        self::SYS_LOG_DETAIL_ID,
+    const array SYSTEM_LOG_VIEW_CODE_IDS = [
+        self::ERROR_LOG,
+        self::ERROR_UPDATE,
+        self::SYSTEM_LOG,
+        self::SYS_LOG_DETAIL,
     ];
 
     // change log views, which show the changes of the requesting user or of any user
-    const array CHANGE_LOG_VIEW_IDS = [
-        self::CHANGE_LOG_USER_ID,
-        self::CHANGE_LOG_RECENT_ID,
-        self::OBJECT_HISTORY_ID,
-        self::CHANGE_DETAIL_ID,
+    const array CHANGE_LOG_VIEW_CODE_IDS = [
+        self::CHANGE_LOG_USER,
+        self::CHANGE_LOG_RECENT,
+        self::OBJECT_HISTORY,
+        self::CHANGE_DETAIL,
     ];
 
     // system views that are using a phrase list as a context e.g. that use the phrases as preselection for search
-    const array CONTEXT_VIEW_IDS = [
-        self::WORD_FIND_ID,
-        self::SEARCH_FULL_ID,
-        self::PASTE_TABLE_ID,
-        self::IMPORT_ID,
-        self::EXPORT_ID,
-        self::EXPORT_JSON_ID,
-        self::EXPORT_XML_ID,
-        self::EXPORT_CSV_ID,
-        self::EXPORT_ODS_ID,
-        self::GRAPH_ID,
-        self::SIMPLE_ID,
-        self::IMPORT_PREVIEW_ID,
-        self::IMPORT_RESULT_ID,
-        self::IMPORT_URL_ID,
-        self::IMPORT_WIKIDATA_ID,
-        self::EXPORT_SELECTIONS_ID,
-        self::EXPORT_OBJECT_ID,
-        self::EXPORT_READY_ID,
-        self::VALUE_FIND_ID,
-        self::REF_FIND_ID,
+    const array CONTEXT_VIEW_CODE_IDS = [
+        self::WORD_FIND,
+        self::SEARCH_FULL,
+        self::PASTE_TABLE,
+        self::IMPORT,
+        self::EXPORT,
+        self::EXPORT_JSON,
+        self::EXPORT_XML,
+        self::EXPORT_CSV,
+        self::EXPORT_ODS,
+        self::GRAPH,
+        self::SIMPLE,
+        self::IMPORT_PREVIEW,
+        self::IMPORT_RESULT,
+        self::IMPORT_URL,
+        self::IMPORT_WIKIDATA,
+        self::EXPORT_SELECTIONS,
+        self::EXPORT_OBJECT,
+        self::EXPORT_READY,
+        self::VALUE_FIND,
+        self::REF_FIND,
     ];
 
     // views that the user can change and are not used for a system process that use a single phrase as stating point
-    const array CHANGEABLE_PHRASE_VIEW_IDS = [
-        self::RANKING_ID,
-        self::SCIENCE_ID,
-        self::HISTORIC_ID,
-        self::BIOLOGICAL_ID,
-        self::EDUCATION_ID,
-        self::TOURISTIC_ID,
-        self::MATH_CONST_ID,
-        self::GLOBAL_PROBLEM_ID,
+    const array CHANGEABLE_PHRASE_VIEW_CODE_IDS = [
+        self::RANKING,
+        self::SCIENCE,
+        self::HISTORIC,
+        self::BIOLOGICAL,
+        self::EDUCATION,
+        self::TOURISTIC,
+        self::MATH_CONST,
+        self::GLOBAL_PROBLEM,
     ];
 
     // system forms for interactive and complex object selection
+    // test-only, because an id can differ between the pods
     const array SEARCH_MASKS_IDS = [
         self::WORD_FIND_ID,
         self::SEARCH_FULL_ID,
@@ -1059,6 +1066,7 @@ class views
     ];
 
     // system forms to im- and export a data selection
+    // test-only, because an id can differ between the pods
     const array IM_EXPORT_MASKS_IDS = [
         self::PASTE_TABLE_ID,
         self::IMPORT_ID,
@@ -1076,15 +1084,16 @@ class views
         self::EXPORT_READY_ID,
     ];
 
-    // the export format of the export views with a fixed format; the view EXPORT_ID has a format selector
+    // the export format by the code id of the export views with a fixed format; the view EXPORT has a format selector
     // and the ods view none, because nothing exports ods yet (docs/llm/pending_prio_2.md)
     const array EXPORT_FORMATS = [
-        self::EXPORT_JSON_ID => url_var::EXPORT_FORMAT_JSON,
-        self::EXPORT_XML_ID => url_var::EXPORT_FORMAT_XML,
-        self::EXPORT_CSV_ID => url_var::EXPORT_FORMAT_CSV,
+        self::EXPORT_JSON => url_var::EXPORT_FORMAT_JSON,
+        self::EXPORT_XML => url_var::EXPORT_FORMAT_XML,
+        self::EXPORT_CSV => url_var::EXPORT_FORMAT_CSV,
     ];
 
     // system masks that only used to display a sandbox object
+    // test-only, because an id can differ between the pods
     // TODO Prio 1 review SETUP_ID seems to be not correct
     const array SHOW_MASKS_IDS = [
         self::START_ID,
@@ -1194,179 +1203,181 @@ class views
     ];
 
     // system masks that add a sandbox object
-    const array ADD_MASKS_IDS = [
-        self::WORD_ADD_DETAIL_ID,
-        self::VERB_ADD_ID,
-        self::TRIPLE_ADD_DETAIL_ID,
-        self::SOURCE_ADD_ID,
-        self::REF_ADD_ID,
-        self::VALUE_ADD_DETAIL_ID,
-        self::GROUP_ADD_ID,
-        self::FORMULA_ADD_ID,
-        self::RESULT_ADD_ID,
-        self::VIEW_ADD_ID,
-        self::COMPONENT_ADD_ID,
-        self::VIEW_LINK_ADD_ID,
-        self::COMPONENT_LINK_ADD_ID,
-        self::FORMULA_LINK_ADD_ID,
-        self::VIEW_RELATION_ADD_ID,
-        self::USER_ADMIN_ADD_ID,
-        self::LANGUAGE_ADD_ID,
-        self::CONFIRM_ADD_ID,
-        self::VALUE_ADD_NO_JS_ID,
-        self::WORD_ADD_ID,
-        self::TRIPLE_ADD_ID,
-        self::VALUE_ADD_ID,
+    const array ADD_MASKS_CODE_IDS = [
+        self::WORD_ADD_DETAIL,
+        self::VERB_ADD,
+        self::TRIPLE_ADD_DETAIL,
+        self::SOURCE_ADD,
+        self::REF_ADD,
+        self::VALUE_ADD_DETAIL,
+        self::GROUP_ADD,
+        self::FORMULA_ADD,
+        self::RESULT_ADD,
+        self::VIEW_ADD,
+        self::COMPONENT_ADD,
+        self::VIEW_LINK_ADD,
+        self::COMPONENT_LINK_ADD,
+        self::FORMULA_LINK_ADD,
+        self::VIEW_RELATION_ADD,
+        self::USER_ADMIN_ADD,
+        self::LANGUAGE_ADD,
+        self::CONFIRM_ADD,
+        self::VALUE_ADD_NO_JS,
+        self::WORD_ADD,
+        self::TRIPLE_ADD,
+        self::VALUE_ADD,
     ];
 
     // system masks that change a sandbox object
-    const array EDIT_MASKS_IDS = [
-        self::WORD_EDIT_ID,
-        self::VERB_EDIT_ID,
-        self::TRIPLE_EDIT_ID,
-        self::SOURCE_EDIT_ID,
-        self::REF_EDIT_ID,
-        self::VALUE_EDIT_ID,
-        self::GROUP_EDIT_ID,
-        self::FORMULA_EDIT_ID,
-        self::RESULT_EDIT_ID,
-        self::VIEW_EDIT_ID,
-        self::COMPONENT_EDIT_ID,
-        self::VIEW_LINK_EDIT_ID,
-        self::COMPONENT_LINK_EDIT_ID,
-        self::FORMULA_LINK_EDIT_ID,
-        self::VIEW_RELATION_EDIT_ID,
-        self::USER_ADMIN_EDIT_ID,
-        self::LANGUAGE_EDIT_ID,
-        self::CONFIRM_EDIT_ID,
-        self::CONFIRM_VIEWS_ID,
-        self::ERROR_UPDATE_ID,
-        self::VALUE_OVERWRITE_ID,
-        self::RESULT_OVERWRITE_ID,
+    const array EDIT_MASKS_CODE_IDS = [
+        self::WORD_EDIT,
+        self::VERB_EDIT,
+        self::TRIPLE_EDIT,
+        self::SOURCE_EDIT,
+        self::REF_EDIT,
+        self::VALUE_EDIT,
+        self::GROUP_EDIT,
+        self::FORMULA_EDIT,
+        self::RESULT_EDIT,
+        self::VIEW_EDIT,
+        self::COMPONENT_EDIT,
+        self::VIEW_LINK_EDIT,
+        self::COMPONENT_LINK_EDIT,
+        self::FORMULA_LINK_EDIT,
+        self::VIEW_RELATION_EDIT,
+        self::USER_ADMIN_EDIT,
+        self::LANGUAGE_EDIT,
+        self::CONFIRM_EDIT,
+        self::CONFIRM_VIEW,
+        self::ERROR_UPDATE,
+        self::VALUE_OVERWRITE,
+        self::RESULT_OVERWRITE,
     ];
 
     // system masks that delete a sandbox object
-    const array DEL_MASKS_IDS = [
-        self::WORD_DEL_ID,
-        self::VERB_DEL_ID,
-        self::TRIPLE_DEL_ID,
-        self::SOURCE_DEL_ID,
-        self::REF_DEL_ID,
-        self::VALUE_DEL_ID,
-        self::GROUP_DEL_ID,
-        self::FORMULA_DEL_ID,
-        self::RESULT_DEL_ID,
-        self::VIEW_DEL_ID,
-        self::COMPONENT_DEL_ID,
-        self::VIEW_LINK_DEL_ID,
-        self::COMPONENT_LINK_DEL_ID,
-        self::FORMULA_LINK_DEL_ID,
-        self::VIEW_RELATION_DEL_ID,
-        self::USER_ADMIN_DEL_ID,
-        self::LANGUAGE_DEL_ID,
-        self::CONFIRM_DEL_ID,
+    const array DEL_MASKS_CODE_IDS = [
+        self::WORD_DEL,
+        self::VERB_DEL,
+        self::TRIPLE_DEL,
+        self::SOURCE_DEL,
+        self::REF_DEL,
+        self::VALUE_DEL,
+        self::GROUP_DEL,
+        self::FORMULA_DEL,
+        self::RESULT_DEL,
+        self::VIEW_DEL,
+        self::COMPONENT_DEL,
+        self::VIEW_LINK_DEL,
+        self::COMPONENT_LINK_DEL,
+        self::FORMULA_LINK_DEL,
+        self::VIEW_RELATION_DEL,
+        self::USER_ADMIN_DEL,
+        self::LANGUAGE_DEL,
+        self::CONFIRM_DEL,
     ];
 
     // system masks that add, change or delete data incl. the confirm steps
     // used to block a user without login from any data change (see https://wiki.php.net/rfc/spread_operator_for_array )
-    const array CHANGE_MASKS_IDS = [
-        ...views::ADD_MASKS_IDS,
-        ...views::EDIT_MASKS_IDS,
-        ...views::DEL_MASKS_IDS,
+    const array CHANGE_MASKS_CODE_IDS = [
+        ...views::ADD_MASKS_CODE_IDS,
+        ...views::EDIT_MASKS_CODE_IDS,
+        ...views::DEL_MASKS_CODE_IDS,
     ];
 
     // system masks that should not have the standard zukunft header
-    const array NO_NAVBAR_IDS = [
-        self::SIGNUP_ID,
-        self::LOGIN_ID,
+    const array NO_NAVBAR_CODE_IDS = [
+        self::SIGNUP,
+        self::LOGIN,
     ];
 
     // system masks that are used to modify other system masks
+    // test-only, because an id can differ between the pods
     const array SUB_MASKS_IDS = [
         self::WORD_LOG_ID,
     ];
 
     // system masks that change or delete a sandbox object (see https://wiki.php.net/rfc/spread_operator_for_array )
-    const array EDIT_DEL_MASKS_IDS = [
-        ...views::EDIT_MASKS_IDS,
-        ...views::DEL_MASKS_IDS,
+    const array EDIT_DEL_MASKS_CODE_IDS = [
+        ...views::EDIT_MASKS_CODE_IDS,
+        ...views::DEL_MASKS_CODE_IDS,
     ];
 
     // system masks that change data and are therefore blocked for a user without login
     // if this pod does not permit the changes of an ip user (see /http/view.php);
     // beside the add, edit and del masks also the process masks that change data,
     // but never the login, signup and export masks that an ip user must be able to use
-    const array IP_BLOCKED_MASKS_IDS = [
-        ...views::CHANGE_MASKS_IDS,
-        ...views::EDITOR_MASKS_IDS,
-        self::FORMULA_TEST_ID,
-        self::UNDO_ID,
-        self::PASTE_TABLE_ID,
-        self::IMPORT_ID,
-        self::JOB_ASYNC_ID,
-        self::JOB_CONTROL_ID,
-        self::JOB_CHECK_ID,
-        self::IMPORT_URL_ID,
-        self::IMPORT_WIKIDATA_ID,
+    const array IP_BLOCKED_MASKS_CODE_IDS = [
+        ...views::CHANGE_MASKS_CODE_IDS,
+        ...views::EDITOR_MASKS_CODE_IDS,
+        self::FORMULA_TEST,
+        self::UNDO,
+        self::PASTE_TABLE,
+        self::IMPORT,
+        self::JOB_ASYNC,
+        self::JOB_CONTROL,
+        self::JOB_CHECK,
+        self::IMPORT_URL,
+        self::IMPORT_WIKIDATA,
     ];
 
     // system masks that are used to modify other system masks
-    const array PROCESS_STEP_MASKS_IDS = [
-        self::SIGNUP_ID,
-        self::LOGIN_ID,
-        self::LOGIN_ACTIVATE_ID,
-        self::LOGIN_RESET_ID,
-        self::LOGOUT_ID,
-        self::SETUP_ID,
-        self::UNDO_ID,
-        self::PASTE_TABLE_ID,
-        self::IMPORT_ID,
-        self::EXPORT_ID,
-        self::EXPORT_JSON_ID,
-        self::EXPORT_XML_ID,
-        self::EXPORT_CSV_ID,
-        self::EXPORT_ODS_ID,
-        self::JOB_ASYNC_ID,
-        self::JOB_CONTROL_ID,
-        self::JOB_CHECK_ID,
-        self::FORMULA_TEST_ID,
+    const array PROCESS_STEP_MASKS_CODE_IDS = [
+        self::SIGNUP,
+        self::LOGIN,
+        self::LOGIN_ACTIVATE,
+        self::LOGIN_RESET,
+        self::LOGOUT,
+        self::SETUP,
+        self::UNDO,
+        self::PASTE_TABLE,
+        self::IMPORT,
+        self::EXPORT,
+        self::EXPORT_JSON,
+        self::EXPORT_XML,
+        self::EXPORT_CSV,
+        self::EXPORT_ODS,
+        self::JOB_ASYNC,
+        self::JOB_CONTROL,
+        self::JOB_CHECK,
+        self::FORMULA_TEST,
     ];
 
     // process masks whose plain view page (the form before any process step is started) may still be
     // read from and written to the html page cache; the per-session anti-csrf token is stripped and
     // restored per request by db_cache_page and the submit is a POST action that is never cached, so
     // only the static login / signup form is served from the cache (see frontend->url_cache_key)
-    const array PAGE_CACHE_ALLOWED_MASKS_IDS = [
-        self::LOGIN_ID,
-        self::SIGNUP_ID,
+    const array PAGE_CACHE_ALLOWED_MASKS_CODE_IDS = [
+        self::LOGIN,
+        self::SIGNUP,
     ];
 
     // views that show the live state of the pod, which a cached page would show as it has been at the
     // time of the caching, so they are never read from or written to the html page cache
-    const array LIVE_MASKS_IDS = [
-        self::ADMIN_MAIN_ID,
+    const array LIVE_MASKS_CODE_IDS = [
+        self::ADMIN_MAIN,
     ];
 
     // system masks that trigger an action via GET (no form submission required)
-    const array GET_ACTION_IDS = [
-        self::LOGOUT_ID,
-        self::ERROR_UPDATE_ID,
+    const array GET_ACTION_CODE_IDS = [
+        self::LOGOUT,
+        self::ERROR_UPDATE,
     ];
 
     // the views that select the user to show or change by url_var::USER_TO_EDIT and not by url_var::ID,
     // because url_var::USER is always the logged-in user (see url_var::id_var); the other views of a
     // user (e.g. the config, the jobs or the own changes) show the logged-in user and select no user
-    const array USER_TO_EDIT_MASKS_IDS = [
-        self::USER_ID,
-        self::USER_ADMIN_ADD_ID,
-        self::USER_ADMIN_EDIT_ID,
-        self::USER_ADMIN_DEL_ID,
+    const array USER_TO_EDIT_MASKS_CODE_IDS = [
+        self::USER,
+        self::USER_ADMIN_ADD,
+        self::USER_ADMIN_EDIT,
+        self::USER_ADMIN_DEL,
         // the user who sets the password with the activation link of the signup or reset mail
-        self::LOGIN_ACTIVATE_ID,
+        self::LOGIN_ACTIVATE,
     ];
 
     // list of views where the id or the code is used for system testing,
-    // as a map from the id to the code id for code_id_to_id and id_to_code_id
+    // as a map from the id to the code id for code_id_to_id and id_to_code_id;
+    // test-only, because an id can differ between the pods (see url_var::view_code_id for the code id on this pod)
     const array TEST_VIEW_IDS = [
         self::START_ID => self::START_CODE,
         self::WORD_ADD_DETAIL_ID => self::WORD_ADD_DETAIL,
@@ -1692,7 +1703,7 @@ class views
     // it should be checked during the build process that the word, triples and views exists
     // and that the result with the base setup still looks fine
     const array PHRASE_VIEWS = [
-        words::CURRENCY => self::CONFIRM_MASKS_IDS
+        words::CURRENCY => self::CONFIRM_MASKS_CODE_IDS
     ];
 
 
@@ -1725,39 +1736,23 @@ class views
     }
 
     /**
-     * the database id of the base view that shows the object of an add, edit or del mask
-     * e.g. for the formula link add mask the formula link default view
-     *
-     * @param int $msk_id the database id of the add, edit or del mask
-     * @return int the database id of the base view or 0 if the mask has no base view
-     */
-    function id_to_base_id(int $msk_id): int
-    {
-        $base_code_id = $this->system_to_base($this->id_to_code_id($msk_id));
-        $result = 0;
-        if ($base_code_id != '') {
-            $result = $this->code_id_to_id($base_code_id);
-        }
-        return $result;
-    }
-
-    /**
-     * @param int $msk_id the database id of a view e.g. views::WORD_ID, the default view of a word
-     * @return array the ids of the four versions of the default view that the given view is one of
+     * @param string $msk_code_id the code id of a view e.g. views::WORD, the default view of a word
+     * @return array the code ids of the four versions of the default view that the given view is one of
      *               e.g. the default, detail, range and detail with range view of a word, or an empty
      *               array if the view is not a version of a default view
      */
-    function default_versions(int $msk_id): array
+    function default_versions(string $msk_code_id): array
     {
         $result = [];
         foreach (self::DEFAULT_VIEW_VERSIONS as $versions) {
-            if (in_array($msk_id, $versions)) {
+            if (in_array($msk_code_id, $versions, true)) {
                 $result = $versions;
             }
         }
         return $result;
     }
 
+    // test-only, because the id can differ between the pods (see url_var::view_id)
     function code_id_to_id(string $code_id): int
     {
         $msk_codes = array_flip(self::TEST_VIEW_IDS);
@@ -1773,6 +1768,7 @@ class views
         }
     }
 
+    // test-only, because the id can differ between the pods (see url_var::view_code_id)
     function id_to_code_id(int $id): string
     {
         $msk_ids = self::TEST_VIEW_IDS;
@@ -1786,123 +1782,121 @@ class views
 
     /**
      * @param string $class the class name including the path
-     * @return int the database id of the view to add the object or -1 if no view is assigned yet
+     * @return string the code id of the view to add the object or an empty string if no view is assigned yet
      */
-    function class_to_add(string $class): int
+    function class_to_add(string $class): string
     {
         $short = substr(strrchr($class, '\\'), 1) ?: $class;
         return match ($short) {
-            'word' => self::WORD_ADD_DETAIL_ID,
-            'verb' => self::VERB_ADD_ID,
-            'triple' => self::TRIPLE_ADD_DETAIL_ID,
-            'source' => self::SOURCE_ADD_ID,
-            'ref' => self::REF_ADD_ID,
-            'value' => self::VALUE_ADD_DETAIL_ID,
-            'group' => self::GROUP_ADD_ID,
-            'formula' => self::FORMULA_ADD_ID,
-            'formula_link' => self::FORMULA_LINK_ADD_ID,
-            'result' => self::RESULT_ADD_ID,
-            'view' => self::VIEW_ADD_ID,
-            'component' => self::COMPONENT_ADD_ID,
-            'view_link' => self::VIEW_LINK_ADD_ID,
-            'component_link' => self::COMPONENT_LINK_ADD_ID,
-            'view_relation' => self::VIEW_RELATION_ADD_ID,
-            'user' => self::USER_ADMIN_ADD_ID,
-            'language' => self::LANGUAGE_ADD_ID,
-            default => -1
+            'word' => self::WORD_ADD_DETAIL,
+            'verb' => self::VERB_ADD,
+            'triple' => self::TRIPLE_ADD_DETAIL,
+            'source' => self::SOURCE_ADD,
+            'ref' => self::REF_ADD,
+            'value' => self::VALUE_ADD_DETAIL,
+            'group' => self::GROUP_ADD,
+            'formula' => self::FORMULA_ADD,
+            'formula_link' => self::FORMULA_LINK_ADD,
+            'result' => self::RESULT_ADD,
+            'view' => self::VIEW_ADD,
+            'component' => self::COMPONENT_ADD,
+            'view_link' => self::VIEW_LINK_ADD,
+            'component_link' => self::COMPONENT_LINK_ADD,
+            'view_relation' => self::VIEW_RELATION_ADD,
+            'user' => self::USER_ADMIN_ADD,
+            'language' => self::LANGUAGE_ADD,
+            default => ''
         };
     }
 
     /**
      * @param string $class the class name including the path
-     * @return int the database id of the view to edit the object or -1 if no view is assigned yet
+     * @return string the code id of the view to edit the object or an empty string if no view is assigned yet
      */
-    function class_to_edit(string $class): int
+    function class_to_edit(string $class): string
     {
         $short = substr(strrchr($class, '\\'), 1) ?: $class;
         return match ($short) {
-            'word' => self::WORD_EDIT_ID,
-            'verb' => self::VERB_EDIT_ID,
-            'triple' => self::TRIPLE_EDIT_ID,
-            'source' => self::SOURCE_EDIT_ID,
-            'ref' => self::REF_EDIT_ID,
-            'value' => self::VALUE_EDIT_ID,
-            'group' => self::GROUP_EDIT_ID,
-            'formula' => self::FORMULA_EDIT_ID,
-            'formula_link' => self::FORMULA_LINK_EDIT_ID,
-            'result' => self::RESULT_EDIT_ID,
-            'view' => self::VIEW_EDIT_ID,
-            'component' => self::COMPONENT_EDIT_ID,
-            'view_link' => self::VIEW_LINK_EDIT_ID,
-            'component_link' => self::COMPONENT_LINK_EDIT_ID,
-            'view_relation' => self::VIEW_RELATION_EDIT_ID,
-            'user' => self::USER_ADMIN_EDIT_ID,
-            'language' => self::LANGUAGE_EDIT_ID,
-            default => -1
+            'word' => self::WORD_EDIT,
+            'verb' => self::VERB_EDIT,
+            'triple' => self::TRIPLE_EDIT,
+            'source' => self::SOURCE_EDIT,
+            'ref' => self::REF_EDIT,
+            'value' => self::VALUE_EDIT,
+            'group' => self::GROUP_EDIT,
+            'formula' => self::FORMULA_EDIT,
+            'formula_link' => self::FORMULA_LINK_EDIT,
+            'result' => self::RESULT_EDIT,
+            'view' => self::VIEW_EDIT,
+            'component' => self::COMPONENT_EDIT,
+            'view_link' => self::VIEW_LINK_EDIT,
+            'component_link' => self::COMPONENT_LINK_EDIT,
+            'view_relation' => self::VIEW_RELATION_EDIT,
+            'user' => self::USER_ADMIN_EDIT,
+            'language' => self::LANGUAGE_EDIT,
+            default => ''
         };
     }
 
     /**
      * @param string $class the class name including the path
-     * @return int the database id of the view to delete the object or -1 if no view is assigned yet
+     * @return string the code id of the view to delete the object or an empty string if no view is assigned yet
      */
-    function class_to_del(string $class): int
+    function class_to_del(string $class): string
     {
         $short = substr(strrchr($class, '\\'), 1) ?: $class;
         return match ($short) {
-            'word' => self::WORD_DEL_ID,
-            'verb' => self::VERB_DEL_ID,
-            'triple' => self::TRIPLE_DEL_ID,
-            'source' => self::SOURCE_DEL_ID,
-            'ref' => self::REF_DEL_ID,
-            'value' => self::VALUE_DEL_ID,
-            'group' => self::GROUP_DEL_ID,
-            'formula' => self::FORMULA_DEL_ID,
-            'formula_link' => self::FORMULA_LINK_DEL_ID,
-            'result' => self::RESULT_DEL_ID,
-            'view' => self::VIEW_DEL_ID,
-            'component' => self::COMPONENT_DEL_ID,
-            'view_link' => self::VIEW_LINK_DEL_ID,
-            'component_link' => self::COMPONENT_LINK_DEL_ID,
-            'view_relation' => self::VIEW_RELATION_DEL_ID,
-            'user' => self::USER_ADMIN_DEL_ID,
-            'language' => self::LANGUAGE_DEL_ID,
-            default => -1
+            'word' => self::WORD_DEL,
+            'verb' => self::VERB_DEL,
+            'triple' => self::TRIPLE_DEL,
+            'source' => self::SOURCE_DEL,
+            'ref' => self::REF_DEL,
+            'value' => self::VALUE_DEL,
+            'group' => self::GROUP_DEL,
+            'formula' => self::FORMULA_DEL,
+            'formula_link' => self::FORMULA_LINK_DEL,
+            'result' => self::RESULT_DEL,
+            'view' => self::VIEW_DEL,
+            'component' => self::COMPONENT_DEL,
+            'view_link' => self::VIEW_LINK_DEL,
+            'component_link' => self::COMPONENT_LINK_DEL,
+            'view_relation' => self::VIEW_RELATION_DEL,
+            'user' => self::USER_ADMIN_DEL,
+            'language' => self::LANGUAGE_DEL,
+            default => ''
         };
     }
 
     /**
-     * TODO Prio 3 use code id instead of database id
      * the mask to show the main object of a blocked change mask
      * e.g. if this pod does not allow an ip user to open the word edit mask
      *      show the word default view with the blocked message instead (see /http/view.php)
      *
-     * @param int $msk_id the id of the blocked change mask
-     * @return int the id of the default mask that shows the object
-     *             or the start mask id for masks without an object view e.g. undo or import
+     * @param string $msk_code_id the code id of the blocked change mask
+     * @return string the code id of the default mask that shows the object
+     *                or of the start mask for masks without an object view e.g. undo or import
      */
-    function change_to_show_id(int $msk_id): int
+    function change_to_show(string $msk_code_id): string
     {
-        return match ($msk_id) {
-            self::WORD_ADD_DETAIL_ID, self::WORD_EDIT_ID, self::WORD_DEL_ID => self::WORD_ID,
-            self::VERB_ADD_ID, self::VERB_EDIT_ID, self::VERB_DEL_ID => self::VERB_ID,
-            self::TRIPLE_ADD_DETAIL_ID, self::TRIPLE_EDIT_ID, self::TRIPLE_DEL_ID => self::TRIPLE_ID,
-            self::SOURCE_ADD_ID, self::SOURCE_EDIT_ID, self::SOURCE_DEL_ID => self::SOURCE_ID,
-            self::REF_ADD_ID, self::REF_EDIT_ID, self::REF_DEL_ID => self::REF_ID,
-            self::VALUE_ADD_DETAIL_ID, self::VALUE_EDIT_ID, self::VALUE_DEL_ID => self::VALUE_DEFAULT_ID,
-            self::FORMULA_ADD_ID, self::FORMULA_EDIT_ID, self::FORMULA_DEL_ID,
-            self::FORMULA_TEST_ID => self::FORMULA_ID,
-            self::RESULT_ADD_ID, self::RESULT_EDIT_ID, self::RESULT_DEL_ID => self::RESULT_ID,
-            self::LANGUAGE_ADD_ID, self::LANGUAGE_EDIT_ID, self::LANGUAGE_DEL_ID => self::LANGUAGE_ID,
-            self::VIEW_ADD_ID, self::VIEW_EDIT_ID, self::VIEW_DEL_ID => self::VIEW_DEFAULT_ID,
-            self::COMPONENT_ADD_ID, self::COMPONENT_EDIT_ID, self::COMPONENT_DEL_ID => self::COMPONENT_DEFAULT_ID,
-            self::FORMULA_LINK_ADD_ID, self::FORMULA_LINK_EDIT_ID, self::FORMULA_LINK_DEL_ID => self::FORMULA_LINK_DEFAULT_ID,
-            self::VIEW_LINK_ADD_ID, self::VIEW_LINK_EDIT_ID, self::VIEW_LINK_DEL_ID => self::TERM_VIEW_DEFAULT_ID,
-            self::COMPONENT_LINK_ADD_ID, self::COMPONENT_LINK_EDIT_ID, self::COMPONENT_LINK_DEL_ID => self::COMPONENT_LINK_DEFAULT_ID,
-            self::VIEW_RELATION_ADD_ID, self::VIEW_RELATION_EDIT_ID, self::VIEW_RELATION_DEL_ID => self::VIEW_RELATION_DEFAULT_ID,
-            self::TABLE_EDITOR_ID => self::TABLE_ID,
-            self::CALCULATOR_EDITOR_ID, self::FORMULA_EDITOR_ID => self::CALCULATOR_ID,
-            default => self::START_ID
+        return match ($msk_code_id) {
+            self::WORD_ADD_DETAIL, self::WORD_EDIT, self::WORD_DEL => self::WORD,
+            self::VERB_ADD, self::VERB_EDIT, self::VERB_DEL => self::VERB,
+            self::TRIPLE_ADD_DETAIL, self::TRIPLE_EDIT, self::TRIPLE_DEL => self::TRIPLE,
+            self::SOURCE_ADD, self::SOURCE_EDIT, self::SOURCE_DEL => self::SOURCE,
+            self::REF_ADD, self::REF_EDIT, self::REF_DEL => self::REF,
+            self::VALUE_ADD_DETAIL, self::VALUE_EDIT, self::VALUE_DEL => self::VALUE,
+            self::FORMULA_ADD, self::FORMULA_EDIT, self::FORMULA_DEL, self::FORMULA_TEST => self::FORMULA,
+            self::RESULT_ADD, self::RESULT_EDIT, self::RESULT_DEL => self::RESULT,
+            self::LANGUAGE_ADD, self::LANGUAGE_EDIT, self::LANGUAGE_DEL => self::LANGUAGE,
+            self::VIEW_ADD, self::VIEW_EDIT, self::VIEW_DEL => self::VIEW,
+            self::COMPONENT_ADD, self::COMPONENT_EDIT, self::COMPONENT_DEL => self::COMPONENT,
+            self::FORMULA_LINK_ADD, self::FORMULA_LINK_EDIT, self::FORMULA_LINK_DEL => self::FORMULA_LINK_DEFAULT,
+            self::VIEW_LINK_ADD, self::VIEW_LINK_EDIT, self::VIEW_LINK_DEL => self::TERM_VIEW_DEFAULT,
+            self::COMPONENT_LINK_ADD, self::COMPONENT_LINK_EDIT, self::COMPONENT_LINK_DEL => self::COMPONENT_LINK_DEFAULT,
+            self::VIEW_RELATION_ADD, self::VIEW_RELATION_EDIT, self::VIEW_RELATION_DEL => self::VIEW_RELATION_DEFAULT,
+            self::TABLE_EDITOR => self::TABLE,
+            self::CALCULATOR_EDITOR, self::FORMULA_EDITOR => self::CALCULATOR,
+            default => self::START_CODE
         };
     }
 

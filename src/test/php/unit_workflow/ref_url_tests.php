@@ -292,7 +292,7 @@ class ref_url_tests extends url_test_base
 
         // confirmed: confirm the pending change so it is actually written to the database (with do_it
         // true); the confirm form posts the confirm update mask, because url_to_action only routes a
-        // confirmed change of an edit mask to the database write (see views::EDIT_MASKS_IDS)
+        // confirmed change of an edit mask to the database write (see views::EDIT_MASKS_CODE_IDS)
         $this->assert_step(workflows::CONFIRMED, $url_arr, views::CONFIRM_EDIT_ID);
 
         // a write run must actually persist the change, so check the new url in the database;

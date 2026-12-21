@@ -520,7 +520,8 @@ class term_view extends sandbox_link
 
     /**
      * set this new link to the link of the word mathematics to the start view, which the database setup adds,
-     * with the shared consts only, because the setup is production code that must not use the test folder
+     * with the shared consts only, because the setup is production code that must not use the test folder;
+     * the pinned ids are right here, because the setup has just filled an empty database
      * @return void
      */
     function set_math_start(): void

@@ -326,7 +326,12 @@ class ListBase extends ListOfIdObjects
      */
     function set_from_json(string $json_api_msg): user_message
     {
-        return $this->api_mapper(json_decode($json_api_msg, true));
+        $msg = new user_message(); // the message IS the return value, so the caller merges it
+        $json_array = rest_call::json_of_message($json_api_msg, $this::class, $msg);
+        if ($json_array !== null) {
+            $msg = $this->api_mapper($json_array);
+        }
+        return $msg;
     }
 
     /**

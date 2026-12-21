@@ -133,7 +133,7 @@ class language extends type_object
     function name_link(
         array  $url_arr = [],
         string $style = '',
-        int $msk_id = views::LANGUAGE_ID,
+        int|string $msk_id = views::LANGUAGE,
         string $base_url = ''
     ): string
     {

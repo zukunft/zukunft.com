@@ -147,14 +147,14 @@ class pod_check_tests
         $issue = $pod_chk->page_issue(pod_check::HTTP_OK, $other, '');
         $t->assert($test_name, $issue, '');
         $test_name = '... but a page without title is named';
-        $no_title = $html->forward_page(views::CALCULATOR_ID);
+        $no_title = $html->forward_page(views::CALCULATOR);
         $issue = $pod_chk->page_issue(pod_check::HTTP_OK, $no_title, '');
         $t->assert($test_name, $issue, pod_check::ISSUE_NO_TITLE);
 
         $t->subheader($ts . 'forward page');
         $test_name = 'the forward page of a short url names the view that it opens';
-        $fwd_page = $html->forward_page(views::LOGIN_ID);
-        $login_url = $html->page_url([url_var::MASK => views::LOGIN_ID]);
+        $fwd_page = $html->forward_page(views::LOGIN);
+        $login_url = $html->page_url([url_var::MASK => views::LOGIN]);
         $target = $pod_chk->forward_url($fwd_page);
         $t->assert($test_name, $target, $login_url);
         // the url of a pinned view has an escaped & in the forward page

@@ -55,6 +55,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\groups;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\shared\const\values;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\value_types;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\group_id_url;
@@ -116,6 +117,13 @@ class value_list_tests
         $test_name = '... and the given name of the group';
         $name_given = $desc_lst->lst()[0]->grp()->name_given();
         $t->assert($test_name, $name_given, groups::TN_READ);
+        // else the block save of an import would drop the translations, which the save of a single value writes
+        $test_name = '... and the translations of the group';
+        $trl_lst = new value_list($t->usr1);
+        $trl_lst->add($t_val->value_translated());
+        $trl_lst->set_grp_ids($msg);
+        $trl = $trl_lst->lst()[0]->grp()->trl_lst?->get(languages::TRANSLATE_ID);
+        $t->assert($test_name, $trl?->description, groups::TN_READ_COM . ' ' . languages::TRANSLATE);
         // negative: a value without a description and name gets none from the new group
         $test_name = '... but adds no description to a group without one';
         $plain_lst = new value_list($t->usr1);
@@ -123,6 +131,8 @@ class value_list_tests
         $plain_lst->set_grp_ids($msg);
         $plain_desc = $plain_lst->lst()[0]->get_description() ?? '';
         $t->assert($test_name, $plain_desc, '');
+        $test_name = '... and no translations';
+        $t->assert_null($test_name, $plain_lst->lst()[0]->grp()->trl_lst);
 
         $t->subheader($ts . 'modify value list');
         $time_val_lst = $t_val->value_list($msg)->filter_by_time($msg, $t_phr->phrase_list());

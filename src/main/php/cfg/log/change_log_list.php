@@ -39,6 +39,7 @@ use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 include_once paths::MODEL_HELPER . 'type_object.php';
 include_once paths::MODEL_SYSTEM . 'list_db_read.php';
 //include_once paths::MODEL_COMPONENT . 'component.php';
+include_once paths::MODEL_CONST . 'def.php';
 include_once paths::DB . 'sql.php';
 include_once paths::DB . 'sql_db.php';
 include_once paths::DB . 'sql_creator.php';
@@ -108,6 +109,7 @@ use Zukunft\ZukunftCom\main\php\cfg\system\list_db_read;
 use Zukunft\ZukunftCom\main\php\cfg\component\component;
 use Zukunft\ZukunftCom\main\php\cfg\component\component_link_list;
 use Zukunft\ZukunftCom\main\php\cfg\component\component_list;
+use Zukunft\ZukunftCom\main\php\cfg\const\def;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
@@ -786,6 +788,8 @@ class change_log_list extends list_db_read
     function load_sql_by_user(sql_creator $sc, user $usr): sql_par
     {
         $qp = $this->load_sql($sc, 'user_last', self::class);
+        // with the language, because the undo of a translation must change the text of the same language
+        $sc->set_fields(array_merge(change::FLD_NAMES, [language::FLD_ID]));
 
         $sc->add_where(user_db::FLD_ID, $usr->id);
         // TODO Prio 2 replace 'l2' with a var or const (like load_sql_by_obj_fld)
@@ -987,7 +991,7 @@ class change_log_list extends list_db_read
         } else {
             $table_field_id = $table_id;
         }
-        $log_class = $this->change_class($class, $id);
+        $log_class = $this->change_class($class, $id, $field_name);
         $log_named = new $log_class($usr);
         $query_ext = $this->table_field_to_query_name($class, $field_name);
         if ($field_name == '' and $usr_table_id > 0) {
@@ -1012,7 +1016,8 @@ class change_log_list extends list_db_read
                 $sc->add_where(change_field::FLD_TABLE, $table_field_id, null, 'l2');
             }
         }
-        if ($by_group_id) {
+        // only the value change tables have a group id, not the tables of the linked names (see change_class)
+        if ($log_named instanceof change_value) {
             $sc->add_where(group_fields::FLD_ID, $id);
         } else {
             $sc->add_where(change_log::FLD_ROW_ID, $id);
@@ -1134,14 +1139,18 @@ class change_log_list extends list_db_read
      *
      * @param string $class the class of the changed object e.g. value::class
      * @param int|string $id the database id or, for a value, a result or a group, the group id
+     * @param string $field_name the changed field, because a linked name e.g. of the owner of a value
+     *                           is logged like a group (see def::NAMED_ID_FIELDS), or empty for the other fields
      * @return string the change log class e.g. change_values_prime::class
      */
-    function change_class(string $class, int|string $id): string
+    function change_class(string $class, int|string $id, string $field_name = ''): string
     {
         $result = change::class;
-        if ($class == value::class or $class == result::class) {
+        $is_val = ($class == value::class or $class == result::class);
+        $is_named = in_array($field_name, def::NAMED_ID_FIELDS);
+        if ($is_val and !$is_named) {
             $result = self::VALUE_CHANGE_CLASSES[$this->group_size($id)];
-        } elseif ($class == group::class) {
+        } elseif ($is_val or $class == group::class) {
             $result = self::GROUP_CHANGE_CLASSES[$this->group_size($id)];
         }
         return $result;

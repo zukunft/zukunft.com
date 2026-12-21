@@ -181,3 +181,13 @@ objects of wave T8 that the translation found wrong", "names of the translation 
 - the chain notes are worth extending during the wave: the reports of the finished files named words of a later
   list (e.g. "magnification" by biology, "core" by geology), which the next agent of the chain then took
 - a commit during the wave works, but the check that compares with HEAD then needs the rule of decision 8
+
+## The answers of the developer (2026-12-20)
+
+- `mayor` is `major` in the code, the code ids, the data and the tests; `htp` is `HTP`
+- a triple has a `plural` per language in the database, the json and the column headers
+- all German texts incl. the import files use the Swiss "ss" except in names (Gauß, Janßen) and High German quotes
+  and law titles; "groß" of `npp_ch_vote.json` is "gross (Grösse)", because "gross" is a word
+- "trial" is "Studie (Versuch)" and "default" is "Standard (Vorgabe)", because "Studie" and "Standard" are the names of
+  "study" and "standard"
+- five triples of `solution_prio.json` no longer repeat their generated name

@@ -525,6 +525,11 @@ class value_base extends sandbox_value
             $this->set_description($in_ex_json[json_fields::DESCRIPTION]);
         }
 
+        // ... and so are the texts in other languages, mapped after the name, which the messages show
+        if (key_exists(json_fields::TRANSLATIONS, $in_ex_json)) {
+            $this->grp()->import_translations($in_ex_json[json_fields::TRANSLATIONS], $msg);
+        }
+
         if (key_exists(json_fields::SOURCE_NAME, $in_ex_json)) {
             $src_name = $in_ex_json[json_fields::SOURCE_NAME];
             // a null source simply names no source; guard any other non-string type before the
@@ -1605,6 +1610,11 @@ class value_base extends sandbox_value
         if ($this->grp()->has_description()) {
             $vars[json_fields::DESCRIPTION] = $this->get_description();
         }
+        // ... and its texts in other languages
+        $trl_json = $this->grp()->export_translations($msg, $exp_typ, $do_load);
+        if ($trl_json != []) {
+            $vars[json_fields::TRANSLATIONS] = $trl_json;
+        }
 
         return $vars;
     }
@@ -2438,8 +2448,8 @@ class value_base extends sandbox_value
 
             }
 
-            // a name given by the user or a description is written to the group row, the name generated from the phrases never
-            if ($msg->is_ok() and ($this->grp()->name_given() != '' or $this->get_description() !== null)) {
+            // the texts given by the user are written to the group row, the name generated from the phrases never
+            if ($msg->is_ok() and $this->grp()->has_texts()) {
                 $this->grp()->save($msg);
             }
 

@@ -431,7 +431,7 @@
   },
   {
    "id": 352,
-   "name": "mayor",
+   "name": "major",
    "type_code_id": "default"
   },
   {
@@ -1622,45 +1622,45 @@
    "type": "time"
   },
   {
-   "id": 793,
+   "id": 792,
    "protection": "admin_protection",
    "name": "file",
    "type_code_id": "default"
   },
   {
-   "id": 799,
+   "id": 798,
    "protection": "admin_protection",
    "name": "import",
    "description": "a good or service brought into one country from another.",
    "type_code_id": "default"
   },
   {
-   "id": 805,
+   "id": 804,
    "protection": "admin_protection",
    "name": "page",
    "type_code_id": "default"
   },
   {
-   "id": 806,
+   "id": 805,
    "protection": "admin_protection",
    "name": "phrase",
    "description": "a word or a triple, which selects or stores a value",
    "type_code_id": "default"
   },
   {
-   "id": 809,
+   "id": 808,
    "protection": "admin_protection",
    "name": "read",
    "type_code_id": "default"
   },
   {
-   "id": 813,
+   "id": 812,
    "protection": "admin_protection",
    "name": "size",
    "type_code_id": "default"
   },
   {
-   "id": 816,
+   "id": 815,
    "protection": "admin_protection",
    "name": "table",
    "type_code_id": "default"
@@ -1672,91 +1672,91 @@
    "type_code_id": "default"
   },
   {
-   "id": 820,
+   "id": 819,
    "protection": "admin_protection",
    "name": "value",
    "type_code_id": "default"
   },
   {
-   "id": 827,
+   "id": 826,
    "name": "row",
    "type_code_id": "default"
   },
   {
-   "id": 912,
+   "id": 911,
    "name": "check",
    "type_code_id": "default"
   },
   {
-   "id": 925,
+   "id": 924,
    "name": "warning",
    "type_code_id": "default"
   },
   {
-   "id": 942,
+   "id": 941,
    "name": "calculator",
    "description": "a page that calculates results from the inputs of the user for one initial phrase e.g. a PV installation",
    "type_code_id": "default"
   },
   {
-   "id": 956,
+   "id": 955,
    "name": "width",
    "type_code_id": "default"
   },
   {
-   "id": 970,
+   "id": 969,
    "name": "input",
    "description": "the data that the user enters for a calculation",
    "type_code_id": "default"
   },
   {
-   "id": 973,
+   "id": 972,
    "name": "highlight",
    "description": "a mark that makes an item stand out e.g. a key row of a result table",
    "type_code_id": "default"
   },
   {
-   "id": 977,
+   "id": 976,
    "name": "label",
    "description": "the text that names an input field for the user",
    "type_code_id": "default"
   },
   {
-   "id": 994,
+   "id": 993,
    "name": "section",
    "description": "a part of a page that can be opened and closed",
    "type_code_id": "default"
   },
   {
-   "id": 1007,
+   "id": 1006,
    "name": "density",
    "description": "quantity per unit area or volume",
    "type_code_id": "default"
   },
   {
-   "id": 1009,
+   "id": 1008,
    "name": "welfare",
    "type_code_id": "default"
   },
   {
-   "id": 1010,
+   "id": 1009,
    "name": "waking",
    "description": "waking, net-positive part of lived time",
    "type_code_id": "default"
   },
   {
-   "id": 1011,
+   "id": 1010,
    "name": "fraction",
    "type_code_id": "default"
   },
   {
-   "id": 1012,
+   "id": 1011,
    "name": "count",
    "description": "the number of items of the kind that the count is of",
    "type_code_id": "default"
   },
   {
-   "id": 1013,
+   "id": 1012,
    "name": "national",
    "description": "a citizen of a country",
    "type_code_id": "default"
@@ -1768,31 +1768,31 @@
    "type_code_id": "default"
   },
   {
-   "id": 1023,
+   "id": 1022,
    "name": "male",
    "description": "sex category",
    "type_code_id": "default"
   },
   {
-   "id": 1024,
+   "id": 1023,
    "name": "female",
    "description": "sex category",
    "type_code_id": "default"
   },
   {
-   "id": 1028,
+   "id": 1027,
    "name": "salary",
    "description": "fixed regular payment for work",
    "type_code_id": "default"
   },
   {
-   "id": 1031,
+   "id": 1030,
    "name": "rent",
    "description": "payment for use of property",
    "type_code_id": "default"
   },
   {
-   "id": 1051,
+   "id": 1050,
    "name": "budget",
    "description": "plan of income and expenditure over a period",
    "type_code_id": "default"
@@ -1804,19 +1804,19 @@
    "type_code_id": "default"
   },
   {
-   "id": 1101,
+   "id": 1100,
    "name": "product",
    "description": "the goods and services that are produced",
    "type_code_id": "default"
   },
   {
-   "id": 1124,
+   "id": 1123,
    "name": "debt",
    "description": "sum of money owed",
    "type_code_id": "default"
   },
   {
-   "id": 1162,
+   "id": 1161,
    "name": "excess",
    "description": "the amount by which a quantity exceeds a reference or baseline level",
    "type_code_id": "default"
@@ -1828,7 +1828,7 @@
    "type_code_id": "default"
   },
   {
-   "id": 1264,
+   "id": 1263,
    "name": "difference",
    "description": "arithmetic difference between two values",
    "type_code_id": "default"
@@ -1839,12 +1839,12 @@
    "type_code_id": "default"
   },
   {
-   "id": 1313,
+   "id": 1312,
    "name": "dividend",
    "type_code_id": "default"
   },
   {
-   "id": 1317,
+   "id": 1316,
    "name": "finance",
    "type_code_id": "default"
   },
@@ -1854,12 +1854,12 @@
    "type_code_id": "default"
   },
   {
-   "id": 1330,
+   "id": 1329,
    "name": "maximum",
    "type_code_id": "default"
   },
   {
-   "id": 1333,
+   "id": 1332,
    "name": "minimum",
    "type_code_id": "default"
   },
@@ -1880,43 +1880,43 @@
    "type_code_id": "default"
   },
   {
-   "id": 1509,
+   "id": 1508,
    "name": "independent",
    "type_code_id": "default"
   },
   {
-   "id": 1564,
+   "id": 1563,
    "name": "fair",
    "type_code_id": "default"
   },
   {
-   "id": 1610,
+   "id": 1609,
    "name": "first",
    "type_code_id": "default"
   },
   {
-   "id": 1414,
+   "id": 1413,
    "name": "yield",
    "type_code_id": "default"
   },
   {
-   "id": 1632,
+   "id": 1631,
    "name": "result",
    "description": "the outcome of a study as measured",
    "type_code_id": "default"
   },
   {
-   "id": 1722,
+   "id": 1721,
    "name": "parent",
    "type_code_id": "default"
   },
   {
-   "id": 1806,
+   "id": 1805,
    "name": "stock",
    "type_code_id": "default"
   },
   {
-   "id": 1450,
+   "id": 1449,
    "name": "cumulative",
    "type_code_id": "default"
   },
@@ -1926,149 +1926,149 @@
    "type_code_id": "default"
   },
   {
-   "id": 2136,
+   "id": 2135,
    "name": "example",
    "type_code_id": "default"
   },
   {
-   "id": 1791,
+   "id": 1790,
    "name": "quantity",
    "type_code_id": "default"
   },
   {
-   "id": 2417,
+   "id": 2416,
    "name": "process",
    "description": "a series of steps that leads to a result e.g. the guided input of the numbers of a calculation",
    "type_code_id": "default"
   },
   {
-   "id": 2418,
+   "id": 2417,
    "name": "catch",
    "description": "the guided collection of the input of a calculation step by step, from one easy question on the start page to the result",
    "type_code_id": "default"
   },
   {
-   "id": 2092,
+   "id": 2091,
    "name": "step",
    "description": "the increment by which the number of an input field changes",
    "type_code_id": "default"
   },
   {
-   "id": 2420,
+   "id": 2419,
    "name": "selector",
    "description": "an input field to select one phrase of a list of phrases",
    "type_code_id": "default"
   },
   {
-   "id": 2424,
+   "id": 2423,
    "name": "hint",
    "description": "a short help text shown next to or below a label",
    "type_code_id": "default"
   },
   {
-   "id": 2425,
+   "id": 2424,
    "name": "sign",
    "description": "whether a number is positive or negative",
    "type_code_id": "default"
   },
   {
-   "id": 2426,
+   "id": 2425,
    "name": "assumption",
    "type_code_id": "default"
   },
   {
-   "id": 2427,
+   "id": 2426,
    "name": "repeat",
    "description": "an input that the user can add and remove several times e.g. one target weight per child",
    "type_code_id": "default"
   },
   {
-   "id": 2428,
+   "id": 2427,
    "name": "checkbox",
    "type_code_id": "default"
   },
   {
-   "id": 2429,
+   "id": 2428,
    "name": "only",
    "type_code_id": "default"
   },
   {
-   "id": 2393,
+   "id": 2392,
    "name": "editable",
    "type_code_id": "default"
   },
   {
-   "id": 2430,
+   "id": 2429,
    "name": "decimals",
    "type_code_id": "default"
   },
   {
-   "id": 2431,
+   "id": 2430,
    "name": "note",
    "type_code_id": "default"
   },
   {
-   "id": 2432,
+   "id": 2431,
    "name": "diagram",
    "type_code_id": "default"
   },
   {
-   "id": 2433,
+   "id": 2432,
    "name": "download",
    "type_code_id": "default"
   },
   {
-   "id": 2434,
+   "id": 2433,
    "name": "printable",
    "type_code_id": "default"
   },
   {
-   "id": 2435,
+   "id": 2434,
    "name": "copy",
    "type_code_id": "default"
   },
   {
-   "id": 2583,
+   "id": 2582,
    "name": "portfolio",
    "description": "a grouping of financial assets such as stocks, bonds and cash held by an investor",
    "type_code_id": "default"
   },
   {
-   "id": 2584,
+   "id": 2583,
    "name": "split",
    "type_code_id": "default"
   },
   {
-   "id": 2585,
+   "id": 2584,
    "name": "original",
    "description": "the state before the split, as reported by the bank",
    "type_code_id": "default"
   },
   {
-   "id": 2586,
+   "id": 2585,
    "name": "realised",
    "description": "what a beneficiary actually receives after the rounding to the lot size",
    "type_code_id": "default"
   },
   {
-   "id": 2587,
+   "id": 2586,
    "name": "lot",
    "description": "the smallest tradable quantity of a security, e.g. one share or 5000 CHF face value of a bond",
    "type_code_id": "default"
   },
   {
-   "id": 2588,
+   "id": 2587,
    "name": "face",
    "type_code_id": "default"
   },
   {
-   "id": 2589,
+   "id": 2588,
    "name": "holding",
    "description": "the quantity of one security or currency in a portfolio, also called a position",
    "type_code_id": "default"
   },
   {
-   "id": 2590,
+   "id": 2589,
    "name": "bond",
    "type_code_id": "default"
   },
@@ -2083,13 +2083,13 @@
    "type_code_id": "default"
   },
   {
-   "id": 2591,
+   "id": 2590,
    "name": "mirror",
    "description": "every child gets exactly the share count of the first child, which needs equal target shares",
    "type_code_id": "default"
   },
   {
-   "id": 2592,
+   "id": 2591,
    "name": "walk",
    "description": "the visit of the holdings one after the other, which carries the rounding deviation of a holding into the next",
    "type_code_id": "default"
@@ -2100,216 +2100,216 @@
    "type_code_id": "default"
   },
   {
-   "id": 2593,
+   "id": 2592,
    "name": "bank",
    "type_code_id": "default"
   },
   {
-   "id": 2625,
+   "id": 2624,
    "name": "LISP",
    "description": "the SIX ticker of the participation certificate of Lindt & Sprüngli AG",
    "type_code_id": "default"
   },
   {
-   "id": 2626,
+   "id": 2625,
    "name": "LISN",
    "description": "the SIX ticker of the registered share of Lindt & Sprüngli AG",
    "type_code_id": "default"
   },
   {
-   "id": 2627,
+   "id": 2626,
    "name": "GIVN",
    "description": "the SIX ticker of the share of Givaudan SA",
    "type_code_id": "default"
   },
   {
-   "id": 2628,
+   "id": 2627,
    "name": "PGHN",
    "description": "the SIX ticker of the share of Partners Group Holding AG",
    "type_code_id": "default"
   },
   {
-   "id": 2629,
+   "id": 2628,
    "name": "GEBN",
    "description": "the SIX ticker of the share of Geberit AG",
    "type_code_id": "default"
   },
   {
-   "id": 2630,
+   "id": 2629,
    "name": "LONN",
    "description": "the SIX ticker of the share of Lonza Group AG",
    "type_code_id": "default"
   },
   {
-   "id": 2631,
+   "id": 2630,
    "name": "ZURN",
    "description": "the SIX ticker of the share of Zurich Insurance Group AG",
    "type_code_id": "default"
   },
   {
-   "id": 2632,
+   "id": 2631,
    "name": "SCMN",
    "description": "the SIX ticker of the share of Swisscom AG",
    "type_code_id": "default"
   },
   {
-   "id": 2633,
+   "id": 2632,
    "name": "VACN",
    "description": "the SIX ticker of the share of VAT Group AG",
    "type_code_id": "default"
   },
   {
-   "id": 2634,
+   "id": 2633,
    "name": "ROG",
    "description": "the SIX ticker of the share of Roche Holding AG",
    "type_code_id": "default"
   },
   {
-   "id": 2635,
+   "id": 2634,
    "name": "SOON",
    "description": "the SIX ticker of the share of Sonova Holding AG",
    "type_code_id": "default"
   },
   {
-   "id": 2636,
+   "id": 2635,
    "name": "SCHP",
    "description": "the SIX ticker of the participation certificate of Schindler Holding AG",
    "type_code_id": "default"
   },
   {
-   "id": 2637,
+   "id": 2636,
    "name": "SIKA",
    "description": "the SIX ticker of the share of Sika AG",
    "type_code_id": "default"
   },
   {
-   "id": 2638,
+   "id": 2637,
    "name": "KNIN",
    "description": "the SIX ticker of the share of Kuehne + Nagel International AG",
    "type_code_id": "default"
   },
   {
-   "id": 2639,
+   "id": 2638,
    "name": "UHR",
    "description": "the SIX ticker of the share of The Swatch Group AG",
    "type_code_id": "default"
   },
   {
-   "id": 2640,
+   "id": 2639,
    "name": "CFR",
    "description": "the SIX ticker of the share of Compagnie Financière Richemont SA",
    "type_code_id": "default"
   },
   {
-   "id": 2641,
+   "id": 2640,
    "name": "SREN",
    "description": "the SIX ticker of the share of Swiss Re AG",
    "type_code_id": "default"
   },
   {
-   "id": 2642,
+   "id": 2641,
    "name": "STMN",
    "description": "the SIX ticker of the share of Straumann Holding AG",
    "type_code_id": "default"
   },
   {
-   "id": 2643,
+   "id": 2642,
    "name": "LOGN",
    "description": "the SIX ticker of the share of Logitech International SA",
    "type_code_id": "default"
   },
   {
-   "id": 2644,
+   "id": 2643,
    "name": "NOVN",
    "description": "the SIX ticker of the share of Novartis AG",
    "type_code_id": "default"
   },
   {
-   "id": 2645,
+   "id": 2644,
    "name": "SGSN",
    "description": "the SIX ticker of the share of SGS SA",
    "type_code_id": "default"
   },
   {
-   "id": 2646,
+   "id": 2645,
    "name": "HOLN",
    "description": "the SIX ticker of the share of Holcim AG",
    "type_code_id": "default"
   },
   {
-   "id": 2647,
+   "id": 2646,
    "name": "NESN",
    "description": "the SIX ticker of the share of Nestlé S.A.",
    "type_code_id": "default"
   },
   {
-   "id": 2648,
+   "id": 2647,
    "name": "ALC",
    "description": "the SIX ticker of the share of Alcon AG",
    "type_code_id": "default"
   },
   {
-   "id": 2649,
+   "id": 2648,
    "name": "BAER",
    "description": "the SIX ticker of the share of Julius Bär Group AG",
    "type_code_id": "default"
   },
   {
-   "id": 2650,
+   "id": 2649,
    "name": "BANB",
    "description": "the SIX ticker of the share of Bachem Holding AG",
    "type_code_id": "default"
   },
   {
-   "id": 2651,
+   "id": 2650,
    "name": "ABBN",
    "description": "the SIX ticker of the share of ABB Ltd",
    "type_code_id": "default"
   },
   {
-   "id": 2652,
+   "id": 2651,
    "name": "SDZ",
    "description": "the SIX ticker of the share of Sandoz Group AG",
    "type_code_id": "default"
   },
   {
-   "id": 2653,
+   "id": 2652,
    "name": "ADEN",
    "description": "the SIX ticker of the share of Adecco Group AG",
    "type_code_id": "default"
   },
   {
-   "id": 2654,
+   "id": 2653,
    "name": "UBSG",
    "description": "the SIX ticker of the share of UBS Group AG",
    "type_code_id": "default"
   },
   {
-   "id": 2655,
+   "id": 2654,
    "name": "ConfedBond30",
    "description": "the bond Swiss Confederation 1.25% 2030 in CHF",
    "type_code_id": "default"
   },
   {
-   "id": 2656,
+   "id": 2655,
    "name": "NestleBond27",
    "description": "the bond Nestlé Holdings 0.875% 2027 in CHF",
    "type_code_id": "default"
   },
   {
-   "id": 2657,
+   "id": 2656,
    "name": "RocheBond28",
    "description": "the bond Roche Holdings 1.0% 2028 in CHF",
    "type_code_id": "default"
   },
   {
-   "id": 2658,
+   "id": 2657,
    "name": "BundDE30",
    "description": "the bond Bund 0% 2030 in EUR",
    "type_code_id": "default"
   },
   {
-   "id": 2659,
+   "id": 2658,
    "name": "TreasuryUS27",
    "description": "the bond US Treasury 2.5% 2027 in USD",
    "type_code_id": "default"
@@ -2325,69 +2325,69 @@
    "type_code_id": "default"
   },
   {
-   "id": 2783,
+   "id": 2782,
    "name": "EPS",
    "type_code_id": "default"
   },
   {
-   "id": 2784,
+   "id": 2783,
    "name": "trailing",
    "type_code_id": "default"
   },
   {
-   "id": 2790,
+   "id": 2789,
    "name": "enterprise",
    "type_code_id": "default"
   },
   {
-   "id": 1790,
+   "id": 1789,
    "name": "multiple",
    "type_code_id": "default"
   },
   {
-   "id": 775,
+   "id": 774,
    "name": "weighted",
    "type_code_id": "default"
   },
   {
-   "id": 2796,
+   "id": 2795,
    "name": "upside",
    "type_code_id": "default"
   },
   {
-   "id": 2798,
+   "id": 2797,
    "name": "capitalisation",
    "type_code_id": "default"
   },
   {
-   "id": 2799,
+   "id": 2798,
    "name": "outstanding",
    "type_code_id": "default"
   },
   {
-   "id": 2800,
+   "id": 2799,
    "name": "guidance",
    "type_code_id": "default"
   },
   {
-   "id": 2801,
+   "id": 2800,
    "name": "operational",
    "type_code_id": "default"
   },
   {
-   "id": 2804,
+   "id": 2803,
    "name": "EBITA",
    "description": "earnings before interest, taxes and amortisation, the operating profit measure ABB reports",
    "type_code_id": "default"
   },
   {
-   "id": 2806,
+   "id": 2805,
    "name": "EV",
    "description": "the usual acronym for enterprise value",
    "type_code_id": "default"
   },
   {
-   "id": 2807,
+   "id": 2806,
    "name": "P/E",
    "description": "the price-earnings ratio: the share price divided by the earnings per share",
    "type_code_id": "default"
@@ -2632,11 +2632,11 @@
   },
   {
    "id": 302,
-   "name": "mayor column (system)",
+   "name": "major column (system)",
    "description": "keyword for columns that should be shown in a table even if the screen is small",
    "from": "column (system)",
    "verb": "can be",
-   "to": "mayor"
+   "to": "major"
   },
   {
    "id": 410,
@@ -5973,7 +5973,7 @@
    "description": "the table column with the numbers of the parent portfolio",
    "from": "parent portfolio",
    "verb": "can be",
-   "to": "mayor column (system)"
+   "to": "major column (system)"
   },
   {
    "id": 4834,
@@ -6379,7 +6379,7 @@
    "description": "the table column with the numbers of the first child portfolio",
    "from": "first child portfolio",
    "verb": "can be",
-   "to": "mayor column (system)"
+   "to": "major column (system)"
   },
   {
    "id": 4898,
@@ -6387,7 +6387,7 @@
    "description": "the table column with the numbers of the second child portfolio",
    "from": "second child portfolio",
    "verb": "can be",
-   "to": "mayor column (system)"
+   "to": "major column (system)"
   },
   {
    "id": 4899,
@@ -8437,7 +8437,7 @@
    "number": 0.5
   },
   {
-   "id": 169447067,
+   "id": 169381531,
    "words": [
     "original",
     "calculator decimals"
@@ -9646,7 +9646,7 @@
    "number": 4
   },
   {
-   "id": 11102514680368,
+   "id": 11098219713072,
    "words": [
     "EUR",
     "original",
@@ -9656,7 +9656,7 @@
    "number": 1800000
   },
   {
-   "id": 11102526083633,
+   "id": 11098231116337,
    "words": [
     "original",
     "USD",
@@ -9666,7 +9666,7 @@
    "number": 500000
   },
   {
-   "id": 11102526411315,
+   "id": 11098231444019,
    "words": [
     "JPY",
     "original",
@@ -9676,7 +9676,7 @@
    "number": 30000000
   },
   {
-   "id": 11102526476850,
+   "id": 11098231509554,
    "words": [
     "GBP",
     "original",
@@ -9686,7 +9686,7 @@
    "number": 200000
   },
   {
-   "id": 11102526935599,
+   "id": 11098231968303,
    "words": [
     "CHF",
     "original",
@@ -9696,7 +9696,7 @@
    "number": 1000000
   },
   {
-   "id": 11102527263285,
+   "id": 11098232295989,
    "words": [
     "original",
     "SEK",
@@ -9706,7 +9706,7 @@
    "number": 1000000
   },
   {
-   "id": 11102528311860,
+   "id": 11098233344564,
    "words": [
     "DKK",
     "original",
@@ -9716,7 +9716,7 @@
    "number": 1000000
   },
   {
-   "id": 11102536240795,
+   "id": 11098241273499,
    "words": [
     "cash",
     "original",
@@ -9725,7 +9725,7 @@
    "number": 2
   },
   {
-   "id": 11128286909143,
+   "id": 11123991941847,
    "words": [
     "assumed",
     "mirror",
@@ -9735,7 +9735,7 @@
    "number": 1
   },
   {
-   "id": 11274325627429,
+   "id": 11270030660133,
    "words": [
     "CHF",
     "LISP",
@@ -9745,7 +9745,7 @@
    "number": 117000
   },
   {
-   "id": 11274337227303,
+   "id": 11270042260007,
    "words": [
     "LISP",
     "shares",
@@ -9755,7 +9755,7 @@
    "number": 1
   },
   {
-   "id": 11274458563293,
+   "id": 11270163530461,
    "words": [
     "LISP",
     "original",
@@ -9765,7 +9765,7 @@
    "number": 10
   },
   {
-   "id": 11278620594725,
+   "id": 11274325627429,
    "words": [
     "CHF",
     "LISN",
@@ -9775,7 +9775,7 @@
    "number": 11000
   },
   {
-   "id": 11278632194599,
+   "id": 11274337227303,
    "words": [
     "LISN",
     "shares",
@@ -9785,7 +9785,7 @@
    "number": 1
   },
   {
-   "id": 11278753530589,
+   "id": 11274458497757,
    "words": [
     "LISN",
     "original",
@@ -9795,7 +9795,7 @@
    "number": 40
   },
   {
-   "id": 11282915562021,
+   "id": 11278620594725,
    "words": [
     "CHF",
     "GIVN",
@@ -9805,7 +9805,7 @@
    "number": 3700
   },
   {
-   "id": 11282927161895,
+   "id": 11278632194599,
    "words": [
     "GIVN",
     "shares",
@@ -9815,7 +9815,7 @@
    "number": 1
   },
   {
-   "id": 11283048497885,
+   "id": 11278753465053,
    "words": [
     "GIVN",
     "original",
@@ -9825,7 +9825,7 @@
    "number": 100
   },
   {
-   "id": 11287210529317,
+   "id": 11282915562021,
    "words": [
     "CHF",
     "PGHN",
@@ -9835,7 +9835,7 @@
    "number": 1200
   },
   {
-   "id": 11287222129191,
+   "id": 11282927161895,
    "words": [
     "PGHN",
     "shares",
@@ -9845,7 +9845,7 @@
    "number": 1
   },
   {
-   "id": 11287343465181,
+   "id": 11283048432349,
    "words": [
     "original",
     "PGHN",
@@ -9855,7 +9855,7 @@
    "number": 250
   },
   {
-   "id": 11291505496613,
+   "id": 11287210529317,
    "words": [
     "CHF",
     "GEBN",
@@ -9865,7 +9865,7 @@
    "number": 590
   },
   {
-   "id": 11291517096487,
+   "id": 11287222129191,
    "words": [
     "GEBN",
     "shares",
@@ -9875,7 +9875,7 @@
    "number": 1
   },
   {
-   "id": 11291638432477,
+   "id": 11287343399645,
    "words": [
     "GEBN",
     "original",
@@ -9885,7 +9885,7 @@
    "number": 500
   },
   {
-   "id": 11295800463909,
+   "id": 11291505496613,
    "words": [
     "CHF",
     "LONN",
@@ -9895,7 +9895,7 @@
    "number": 530
   },
   {
-   "id": 11295812063783,
+   "id": 11291517096487,
    "words": [
     "LONN",
     "shares",
@@ -9905,7 +9905,7 @@
    "number": 1
   },
   {
-   "id": 11295933399773,
+   "id": 11291638366941,
    "words": [
     "LONN",
     "original",
@@ -9915,7 +9915,7 @@
    "number": 600
   },
   {
-   "id": 11300095431205,
+   "id": 11295800463909,
    "words": [
     "CHF",
     "ZURN",
@@ -9925,7 +9925,7 @@
    "number": 530
   },
   {
-   "id": 11300107031079,
+   "id": 11295812063783,
    "words": [
     "shares",
     "ZURN",
@@ -9935,7 +9935,7 @@
    "number": 1
   },
   {
-   "id": 11300228367069,
+   "id": 11295933334237,
    "words": [
     "original",
     "shares",
@@ -9945,7 +9945,7 @@
    "number": 600
   },
   {
-   "id": 11304390398501,
+   "id": 11300095431205,
    "words": [
     "CHF",
     "SCMN",
@@ -9955,7 +9955,7 @@
    "number": 530
   },
   {
-   "id": 11304401998375,
+   "id": 11300107031079,
    "words": [
     "SCMN",
     "shares",
@@ -9965,7 +9965,7 @@
    "number": 1
   },
   {
-   "id": 11304523334365,
+   "id": 11300228301533,
    "words": [
     "original",
     "SCMN",
@@ -9975,7 +9975,7 @@
    "number": 600
   },
   {
-   "id": 11308685365797,
+   "id": 11304390398501,
    "words": [
     "CHF",
     "VACN",
@@ -9985,7 +9985,7 @@
    "number": 380
   },
   {
-   "id": 11308696965671,
+   "id": 11304401998375,
    "words": [
     "shares",
     "VACN",
@@ -9995,7 +9995,7 @@
    "number": 1
   },
   {
-   "id": 11308818301661,
+   "id": 11304523268829,
    "words": [
     "original",
     "shares",
@@ -10005,7 +10005,7 @@
    "number": 800
   },
   {
-   "id": 11312980333093,
+   "id": 11308685365797,
    "words": [
     "CHF",
     "ROG",
@@ -10015,7 +10015,7 @@
    "number": 240
   },
   {
-   "id": 11312991932967,
+   "id": 11308696965671,
    "words": [
     "ROG",
     "shares",
@@ -10025,7 +10025,7 @@
    "number": 1
   },
   {
-   "id": 11313113268957,
+   "id": 11308818236125,
    "words": [
     "original",
     "ROG",
@@ -10035,7 +10035,7 @@
    "number": 2000
   },
   {
-   "id": 11317275300389,
+   "id": 11312980333093,
    "words": [
     "CHF",
     "SOON",
@@ -10045,7 +10045,7 @@
    "number": 240
   },
   {
-   "id": 11317286900263,
+   "id": 11312991932967,
    "words": [
     "shares",
     "SOON",
@@ -10055,7 +10055,7 @@
    "number": 1
   },
   {
-   "id": 11317408236253,
+   "id": 11313113203421,
    "words": [
     "original",
     "shares",
@@ -10065,7 +10065,7 @@
    "number": 1200
   },
   {
-   "id": 11321570267685,
+   "id": 11317275300389,
    "words": [
     "CHF",
     "SCHP",
@@ -10075,7 +10075,7 @@
    "number": 230
   },
   {
-   "id": 11321581867559,
+   "id": 11317286900263,
    "words": [
     "SCHP",
     "shares",
@@ -10085,7 +10085,7 @@
    "number": 1
   },
   {
-   "id": 11321703203549,
+   "id": 11317408170717,
    "words": [
     "original",
     "SCHP",
@@ -10095,7 +10095,7 @@
    "number": 1200
   },
   {
-   "id": 11325865234981,
+   "id": 11321570267685,
    "words": [
     "CHF",
     "SIKA",
@@ -10105,7 +10105,7 @@
    "number": 220
   },
   {
-   "id": 11325876834855,
+   "id": 11321581867559,
    "words": [
     "shares",
     "SIKA",
@@ -10115,7 +10115,7 @@
    "number": 1
   },
   {
-   "id": 11325998170845,
+   "id": 11321703138013,
    "words": [
     "original",
     "shares",
@@ -10125,7 +10125,7 @@
    "number": 1300
   },
   {
-   "id": 11330160202277,
+   "id": 11325865234981,
    "words": [
     "CHF",
     "KNIN",
@@ -10135,7 +10135,7 @@
    "number": 220
   },
   {
-   "id": 11330171802151,
+   "id": 11325876834855,
    "words": [
     "KNIN",
     "shares",
@@ -10145,7 +10145,7 @@
    "number": 1
   },
   {
-   "id": 11330293138141,
+   "id": 11325998105309,
    "words": [
     "KNIN",
     "original",
@@ -10155,7 +10155,7 @@
    "number": 1300
   },
   {
-   "id": 11334455169573,
+   "id": 11330160202277,
    "words": [
     "CHF",
     "UHR",
@@ -10165,7 +10165,7 @@
    "number": 180
   },
   {
-   "id": 11334466769447,
+   "id": 11330171802151,
    "words": [
     "shares",
     "UHR",
@@ -10175,7 +10175,7 @@
    "number": 1
   },
   {
-   "id": 11334588105437,
+   "id": 11330293072605,
    "words": [
     "original",
     "shares",
@@ -10185,7 +10185,7 @@
    "number": 1500
   },
   {
-   "id": 11338750136869,
+   "id": 11334455169573,
    "words": [
     "CFR",
     "CHF",
@@ -10195,7 +10195,7 @@
    "number": 130
   },
   {
-   "id": 11338761736743,
+   "id": 11334466769447,
    "words": [
     "CFR",
     "shares",
@@ -10205,7 +10205,7 @@
    "number": 1
   },
   {
-   "id": 11338883072733,
+   "id": 11334588039901,
    "words": [
     "CFR",
     "original",
@@ -10215,7 +10215,7 @@
    "number": 2000
   },
   {
-   "id": 11343045104165,
+   "id": 11338750136869,
    "words": [
     "CHF",
     "SREN",
@@ -10225,7 +10225,7 @@
    "number": 130
   },
   {
-   "id": 11343056704039,
+   "id": 11338761736743,
    "words": [
     "shares",
     "SREN",
@@ -10235,7 +10235,7 @@
    "number": 1
   },
   {
-   "id": 11343178040029,
+   "id": 11338883007197,
    "words": [
     "original",
     "shares",
@@ -10245,7 +10245,7 @@
    "number": 2000
   },
   {
-   "id": 11347340071461,
+   "id": 11343045104165,
    "words": [
     "CHF",
     "STMN",
@@ -10255,7 +10255,7 @@
    "number": 110
   },
   {
-   "id": 11347351671335,
+   "id": 11343056704039,
    "words": [
     "shares",
     "STMN",
@@ -10265,7 +10265,7 @@
    "number": 1
   },
   {
-   "id": 11347473007325,
+   "id": 11343177974493,
    "words": [
     "original",
     "shares",
@@ -10275,7 +10275,7 @@
    "number": 2500
   },
   {
-   "id": 11351635038757,
+   "id": 11347340071461,
    "words": [
     "CHF",
     "LOGN",
@@ -10285,7 +10285,7 @@
    "number": 90
   },
   {
-   "id": 11351646638631,
+   "id": 11347351671335,
    "words": [
     "LOGN",
     "shares",
@@ -10295,9 +10295,39 @@
    "number": 1
   },
   {
-   "id": 11351767974621,
+   "id": 11347472941789,
    "words": [
     "LOGN",
+    "original",
+    "shares"
+   ],
+   "source": "bank reporting bank leu client xy",
+   "number": 3000
+  },
+  {
+   "id": 11351635038757,
+   "words": [
+    "CHF",
+    "NOVN",
+    "stock price"
+   ],
+   "source": "bank reporting bank leu client xy",
+   "number": 90
+  },
+  {
+   "id": 11351646638631,
+   "words": [
+    "NOVN",
+    "shares",
+    "lot size"
+   ],
+   "source": "bank reporting bank leu client xy",
+   "number": 1
+  },
+  {
+   "id": 11351767909085,
+   "words": [
+    "NOVN",
     "original",
     "shares"
    ],
@@ -10308,16 +10338,16 @@
    "id": 11355930006053,
    "words": [
     "CHF",
-    "NOVN",
+    "SGSN",
     "stock price"
    ],
    "source": "bank reporting bank leu client xy",
-   "number": 90
+   "number": 87
   },
   {
    "id": 11355941605927,
    "words": [
-    "NOVN",
+    "SGSN",
     "shares",
     "lot size"
    ],
@@ -10325,10 +10355,10 @@
    "number": 1
   },
   {
-   "id": 11356062941917,
+   "id": 11356062876381,
    "words": [
-    "NOVN",
     "original",
+    "SGSN",
     "shares"
    ],
    "source": "bank reporting bank leu client xy",
@@ -10338,16 +10368,16 @@
    "id": 11360224973349,
    "words": [
     "CHF",
-    "SGSN",
+    "HOLN",
     "stock price"
    ],
    "source": "bank reporting bank leu client xy",
-   "number": 87
+   "number": 80
   },
   {
    "id": 11360236573223,
    "words": [
-    "SGSN",
+    "HOLN",
     "shares",
     "lot size"
    ],
@@ -10355,20 +10385,20 @@
    "number": 1
   },
   {
-   "id": 11360357909213,
+   "id": 11360357843677,
    "words": [
+    "HOLN",
     "original",
-    "SGSN",
     "shares"
    ],
    "source": "bank reporting bank leu client xy",
-   "number": 3000
+   "number": 3500
   },
   {
    "id": 11364519940645,
    "words": [
     "CHF",
-    "HOLN",
+    "NESN",
     "stock price"
    ],
    "source": "bank reporting bank leu client xy",
@@ -10377,7 +10407,7 @@
   {
    "id": 11364531540519,
    "words": [
-    "HOLN",
+    "NESN",
     "shares",
     "lot size"
    ],
@@ -10385,9 +10415,9 @@
    "number": 1
   },
   {
-   "id": 11364652876509,
+   "id": 11364652810973,
    "words": [
-    "HOLN",
+    "NESN",
     "original",
     "shares"
    ],
@@ -10397,17 +10427,17 @@
   {
    "id": 11368814907941,
    "words": [
+    "ALC",
     "CHF",
-    "NESN",
     "stock price"
    ],
    "source": "bank reporting bank leu client xy",
-   "number": 80
+   "number": 75
   },
   {
    "id": 11368826507815,
    "words": [
-    "NESN",
+    "ALC",
     "shares",
     "lot size"
    ],
@@ -10415,9 +10445,9 @@
    "number": 1
   },
   {
-   "id": 11368947843805,
+   "id": 11368947778269,
    "words": [
-    "NESN",
+    "ALC",
     "original",
     "shares"
    ],
@@ -10427,17 +10457,17 @@
   {
    "id": 11373109875237,
    "words": [
-    "ALC",
+    "BAER",
     "CHF",
     "stock price"
    ],
    "source": "bank reporting bank leu client xy",
-   "number": 75
+   "number": 60
   },
   {
    "id": 11373121475111,
    "words": [
-    "ALC",
+    "BAER",
     "shares",
     "lot size"
    ],
@@ -10445,19 +10475,19 @@
    "number": 1
   },
   {
-   "id": 11373242811101,
+   "id": 11373242745565,
    "words": [
-    "ALC",
+    "BAER",
     "original",
     "shares"
    ],
    "source": "bank reporting bank leu client xy",
-   "number": 3500
+   "number": 4500
   },
   {
    "id": 11377404842533,
    "words": [
-    "BAER",
+    "BANB",
     "CHF",
     "stock price"
    ],
@@ -10467,7 +10497,7 @@
   {
    "id": 11377416442407,
    "words": [
-    "BAER",
+    "BANB",
     "shares",
     "lot size"
    ],
@@ -10475,9 +10505,9 @@
    "number": 1
   },
   {
-   "id": 11377537778397,
+   "id": 11377537712861,
    "words": [
-    "BAER",
+    "BANB",
     "original",
     "shares"
    ],
@@ -10487,36 +10517,6 @@
   {
    "id": 11381699809829,
    "words": [
-    "BANB",
-    "CHF",
-    "stock price"
-   ],
-   "source": "bank reporting bank leu client xy",
-   "number": 60
-  },
-  {
-   "id": 11381711409703,
-   "words": [
-    "BANB",
-    "shares",
-    "lot size"
-   ],
-   "source": "bank reporting bank leu client xy",
-   "number": 1
-  },
-  {
-   "id": 11381832745693,
-   "words": [
-    "BANB",
-    "original",
-    "shares"
-   ],
-   "source": "bank reporting bank leu client xy",
-   "number": 4500
-  },
-  {
-   "id": 11385994777125,
-   "words": [
     "ABBN",
     "CHF",
     "stock price"
@@ -10525,7 +10525,7 @@
    "number": 50
   },
   {
-   "id": 11386006376999,
+   "id": 11381711409703,
    "words": [
     "ABBN",
     "shares",
@@ -10535,7 +10535,7 @@
    "number": 1
   },
   {
-   "id": 11386127712989,
+   "id": 11381832680157,
    "words": [
     "ABBN",
     "original",
@@ -10545,7 +10545,7 @@
    "number": 5500
   },
   {
-   "id": 11390289744421,
+   "id": 11385994777125,
    "words": [
     "CHF",
     "SDZ",
@@ -10555,7 +10555,7 @@
    "number": 38
   },
   {
-   "id": 11390301344295,
+   "id": 11386006376999,
    "words": [
     "SDZ",
     "shares",
@@ -10565,7 +10565,7 @@
    "number": 1
   },
   {
-   "id": 11390422680285,
+   "id": 11386127647453,
    "words": [
     "original",
     "SDZ",
@@ -10575,7 +10575,7 @@
    "number": 7000
   },
   {
-   "id": 11394584711717,
+   "id": 11390289744421,
    "words": [
     "ADEN",
     "CHF",
@@ -10585,7 +10585,7 @@
    "number": 30
   },
   {
-   "id": 11394596311591,
+   "id": 11390301344295,
    "words": [
     "ADEN",
     "shares",
@@ -10595,7 +10595,7 @@
    "number": 1
   },
   {
-   "id": 11394717647581,
+   "id": 11390422614749,
    "words": [
     "ADEN",
     "original",
@@ -10605,7 +10605,7 @@
    "number": 9000
   },
   {
-   "id": 11398879679013,
+   "id": 11394584711717,
    "words": [
     "CHF",
     "UBSG",
@@ -10615,7 +10615,7 @@
    "number": 28
   },
   {
-   "id": 11398891278887,
+   "id": 11394596311591,
    "words": [
     "shares",
     "UBSG",
@@ -10625,7 +10625,7 @@
    "number": 1
   },
   {
-   "id": 11399012614877,
+   "id": 11394717582045,
    "words": [
     "original",
     "shares",
@@ -10635,7 +10635,7 @@
    "number": 10000
   },
   {
-   "id": 11403153085144,
+   "id": 11398858117848,
    "words": [
     "ConfedBond30",
     "percent",
@@ -10645,7 +10645,7 @@
    "number": 1.005
   },
   {
-   "id": 11403174646311,
+   "id": 11398879679015,
    "words": [
     "CHF",
     "ConfedBond30",
@@ -10655,7 +10655,7 @@
    "number": 5000
   },
   {
-   "id": 11407448052440,
+   "id": 11403153085144,
    "words": [
     "NestleBond27",
     "percent",
@@ -10665,7 +10665,7 @@
    "number": 0.998
   },
   {
-   "id": 11407469613607,
+   "id": 11403174646311,
    "words": [
     "CHF",
     "NestleBond27",
@@ -10675,7 +10675,7 @@
    "number": 5000
   },
   {
-   "id": 11411743019736,
+   "id": 11407448052440,
    "words": [
     "percent",
     "RocheBond28",
@@ -10685,7 +10685,7 @@
    "number": 0.99
   },
   {
-   "id": 11411764580903,
+   "id": 11407469613607,
    "words": [
     "CHF",
     "RocheBond28",
@@ -10695,7 +10695,7 @@
    "number": 5000
   },
   {
-   "id": 11416037987032,
+   "id": 11411743019736,
    "words": [
     "BundDE30",
     "percent",
@@ -10705,7 +10705,7 @@
    "number": 0.96
   },
   {
-   "id": 11416047292967,
+   "id": 11411752325671,
    "words": [
     "BundDE30",
     "EUR",
@@ -10715,7 +10715,7 @@
    "number": 1000
   },
   {
-   "id": 11420332954328,
+   "id": 11416037987032,
    "words": [
     "percent",
     "TreasuryUS27",
@@ -10725,7 +10725,7 @@
    "number": 0.99
   },
   {
-   "id": 11420353663527,
+   "id": 11416058696231,
    "words": [
     "TreasuryUS27",
     "USD",
@@ -10838,7 +10838,7 @@
    "number": 0.01
   },
   {
-   "id": "\/9L-\/6e-1X+cN+",
+   "id": "\/9L-\/6e-1X+cM+",
    "words": [
     "original",
     "percent",
@@ -10850,7 +10850,7 @@
    "number": 1
   },
   {
-   "id": "\/9L-\/6d-6g+cN+",
+   "id": "\/9L-\/6d-6g+cM+",
    "words": [
     "CHF",
     "original",
@@ -10861,7 +10861,7 @@
    "number": 19610900
   },
   {
-   "id": "\/8h-\/6X-2r+d\/+",
+   "id": "\/8h-\/6X-2r+d.+",
    "words": [
     "expected",
     "LISP",
@@ -10873,7 +10873,7 @@
    "number": 2
   },
   {
-   "id": "\/9J-\/8h-2r+d\/+",
+   "id": "\/9J-\/8h-2r+d.+",
    "words": [
     "expected",
     "LISP",
@@ -10885,7 +10885,7 @@
    "number": 4
   },
   {
-   "id": "\/9K-\/8h-2r+d\/+",
+   "id": "\/9K-\/8h-2r+d.+",
    "words": [
     "expected",
     "LISP",
@@ -10897,7 +10897,7 @@
    "number": 4
   },
   {
-   "id": "\/8h-\/6X-2r+d0+",
+   "id": "\/8h-\/6X-2r+d\/+",
    "words": [
     "expected",
     "LISN",
@@ -10909,7 +10909,7 @@
    "number": 22
   },
   {
-   "id": "\/9J-\/8h-2r+d0+",
+   "id": "\/9J-\/8h-2r+d\/+",
    "words": [
     "expected",
     "LISN",
@@ -10921,7 +10921,7 @@
    "number": 9
   },
   {
-   "id": "\/9K-\/8h-2r+d0+",
+   "id": "\/9K-\/8h-2r+d\/+",
    "words": [
     "expected",
     "LISN",
@@ -10933,7 +10933,7 @@
    "number": 9
   },
   {
-   "id": "\/6a-6g+cN+dT+",
+   "id": "\/6a-6g+cM+dS+",
    "words": [
     "CHF",
     "ConfedBond30",
@@ -10944,7 +10944,7 @@
    "number": 1500000
   },
   {
-   "id": "\/6a-6g+cN+dU+",
+   "id": "\/6a-6g+cM+dT+",
    "words": [
     "CHF",
     "NestleBond27",
@@ -10955,7 +10955,7 @@
    "number": 1500000
   },
   {
-   "id": "\/6a-6g+cN+dV+",
+   "id": "\/6a-6g+cM+dU+",
    "words": [
     "CHF",
     "original",
@@ -10966,7 +10966,7 @@
    "number": 1000000
   },
   {
-   "id": "\/6a-3l+cN+dW+",
+   "id": "\/6a-3l+cM+dV+",
    "words": [
     "BundDE30",
     "EUR",
@@ -10977,7 +10977,7 @@
    "number": 1000000
   },
   {
-   "id": "\/6a-6T+cN+dX+",
+   "id": "\/6a-6T+cM+dW+",
    "words": [
     "original",
     "TreasuryUS27",
@@ -11328,7 +11328,7 @@
    "number": 1811400
   },
   {
-   "id": "\/9L-\/6d-2r+6g+cN+",
+   "id": "\/9L-\/6d-2r+6g+cM+",
    "words": [
     "CHF",
     "expected",

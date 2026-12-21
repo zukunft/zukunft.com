@@ -19,10 +19,10 @@
                 "to": "sector of revenue columns confidence"
             },
             {
-                "name": "sector of revenue columns confidence mayor",
+                "name": "sector of revenue columns confidence major",
                 "from": "sector of revenue columns confidence",
                 "verb": "has a",
-                "to": "mayor"
+                "to": "major"
             }
         ],
         "formulas": [],

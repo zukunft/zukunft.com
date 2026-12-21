@@ -29,6 +29,7 @@ use Zukunft\ZukunftCom\main\php\cfg\db\sql;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
 use Zukunft\ZukunftCom\main\php\cfg\helper\data_object;
 use Zukunft\ZukunftCom\main\php\cfg\language\translation;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
@@ -197,6 +198,34 @@ class triple_tests
         $t->assert_sql_update($sc, $trp_excl, $trp, [sql_type::LOG]);
         $t->assert_sql_update($sc, $trp_excl, $trp, [sql_type::LOG, sql_type::USER]);
 
+        // the plural is a text that a user can change like the plural of a word
+        $t->subheader($ts . 'sql write of the plural');
+        $trp_plural = $t_trp->triple();
+        $trp_plural->plural = triple_names::MATH_CONST_PLURAL;
+        $t->assert_sql_update($sc, $trp_plural, $trp, [sql_type::LOG]);
+        $t->assert_sql_update($sc, $trp_plural, $trp, [sql_type::LOG, sql_type::USER]);
+        $test_name = 'a new plural of a triple is saved';
+        $fld_names = $trp_plural->db_fields_changed($trp, new user_message($t->usr1))->names();
+        $t->assert_contains($test_name, $fld_names, [triple_fields::FLD_PLURAL]);
+        $test_name = '... and is part of the user changes compared with the standard';
+        $trp_delta = $trp_plural->delta($trp, new triple($t->usr1));
+        $t->assert($test_name, $trp_delta->plural, triple_names::MATH_CONST_PLURAL);
+        // negative: the same plural and a triple without plural are no change
+        $test_name = '... but not the same plural again';
+        $fld_names = $trp_plural->db_fields_changed(clone $trp_plural, new user_message($t->usr1))->names();
+        $t->assert_contains_not($test_name, $fld_names, [triple_fields::FLD_PLURAL]);
+        $test_name = '... and not the missing plural of two triples';
+        $fld_names = $t_trp->triple()->db_fields_changed($trp, new user_message($t->usr1))->names();
+        $t->assert_contains_not($test_name, $fld_names, [triple_fields::FLD_PLURAL]);
+        $test_name = 'the change log has a field for the plural of the triple';
+        $fld_id = $sys->typ_lst->cng_fld->id($sc->table_id(triple::class) . triple_fields::FLD_PLURAL);
+        $t->assert_greater_zero($test_name, $fld_id);
+        $test_name = '... and another one for the plural in the user table';
+        $usr_fld_id = $sys->typ_lst->cng_fld->id(
+            $sc->table_id(triple::class, new sql_type_list([sql_type::USER])) . triple_fields::FLD_PLURAL);
+        $t->assert_greater_zero($test_name, $usr_fld_id);
+        $t->assert_false($test_name . ' with another id', $usr_fld_id == $fld_id);
+
         $t->subheader($ts . 'do not update a link guard');
         $t_wrd = new test_words($t);
         $t_vrb = new test_verbs($t);
@@ -257,6 +286,23 @@ class triple_tests
         $t->assert_null($test_name, $trp_de_com->name_given());
         $test_name = 'a triple has texts to translate';
         $t->assert_true($test_name, $trp->is_translatable());
+        // the plural is a translated text like the one of a word
+        $test_name = 'the translated plural of a triple is written to the row of the language';
+        $trl_plural = clone $trl;
+        $trl_plural->plural = triple_names::MATH_CONST_PLURAL . ' ' . languages::TRANSLATE;
+        $trp_de_plural = $trp->translation_object($trl_plural);
+        $t->assert($test_name, $trp_de_plural->plural, $trl_plural->plural);
+        $t->assert_sql_insert($sc_trl, $trp_de_plural, [sql_type::LOG, sql_type::USER]);
+        $test_name = '... and read from the row again';
+        $sc_trl->reset(sql_db::POSTGRES);
+        $t->assert_text_contains($test_name, $trp->load_sql_translations($sc_trl)->sql, triple_fields::FLD_PLURAL);
+        $test_name = 'a triple in a language is read with the plural in the language';
+        $sc_lan->reset(sql_db::POSTGRES);
+        $sql_lan = $trp->load_sql_by_id($sc_lan, $trp->id())->sql;
+        $t->assert_text_contains($test_name, $sql_lan, ' ' . sql::AS . ' ' . triple_fields::FLD_PLURAL);
+        // negative: a translation without plural clears the plural of the default language
+        $test_name = '... but a translation without plural has no plural';
+        $t->assert_null($test_name, $trp_de->plural);
 
         $t->subheader($ts . 'view base object handling');
         $trp = $t_trp->triple_filled_add_name();
@@ -355,6 +401,24 @@ class triple_tests
         $trp = new triple($t->usr1);
         $trp->row_mapper_sandbox($db_row, $msg);
         $t->assert($test_name, $trp->get_view_id(), 0);
+        $msg->reset();
+
+        $t->subheader($ts . 'plural on load');
+        $test_name = 'the plural of a triple is read from the database';
+        $db_row = [
+            triple_fields::FLD_ID => triple_names::MATH_CONST_ID,
+            triple_fields::FLD_PLURAL => triple_names::MATH_CONST_PLURAL
+        ];
+        $trp = new triple($t->usr1);
+        $trp->row_mapper_sandbox($db_row, $msg);
+        $t->assert($test_name, $trp->plural, triple_names::MATH_CONST_PLURAL);
+        $msg->reset();
+        // negative: no plural is guessed if the database has none
+        $test_name = '... and a triple without a plural has none';
+        $db_row[triple_fields::FLD_PLURAL] = null;
+        $trp = new triple($t->usr1);
+        $trp->row_mapper_sandbox($db_row, $msg);
+        $t->assert_null($test_name, $trp->plural);
         $msg->reset();
 
         $t->subheader($ts . 'unit triple on load');
@@ -458,6 +522,15 @@ class triple_tests
         $t->assert($test_name, $trp_req->type_code_id($msg), phrase_types::TIME);
         $test_name = '... but takes over the given name, because the name is not requested';
         $t->assert($test_name, $trp_req->name_given(), triple_names::MATH_CONST_GIVEN);
+        // e.g. an import file that repeats the triple without the plural does not remove it
+        $test_name = '... and the plural';
+        $t->assert($test_name, $trp_req->plural, triple_names::MATH_CONST_PLURAL);
+        // negative: a requested plural is the change and is not overwritten by the database
+        $test_name = 'the fill keeps a requested plural';
+        $trp_plu = new triple($t->usr1);
+        $trp_plu->plural = triple_names::SYSTEM_TEST_ADD_PLURAL;
+        $trp_plu->fill($trp_db, $t->usr1);
+        $t->assert($test_name, $trp_plu->plural, triple_names::SYSTEM_TEST_ADD_PLURAL);
         $trp_ren = new triple($t->usr1);
         $trp_ren->set_name(triple_names::SYSTEM_TEST_RENAMED);
         $trp_ren->fill($trp_db, $t->usr1);
@@ -626,6 +699,23 @@ class triple_tests
         $t->assert_false($test_name, $trp_map->api_mapper($api_json, $msg));
         $msg->reset();
 
+        $test_name = 'the api mapper sets the plural of the triple';
+        $trp_map = new triple($t->usr1);
+        $api_json = [
+            json_fields::ID => triple_names::MATH_CONST_ID,
+            json_fields::PLURAL => triple_names::MATH_CONST_PLURAL
+        ];
+        $trp_map->api_mapper($api_json, $msg);
+        $t->assert($test_name, $trp_map->plural, triple_names::MATH_CONST_PLURAL);
+        $msg->reset();
+        // negative: an empty plural is no change like for a word
+        $test_name = '... but not an empty one';
+        $trp_map = new triple($t->usr1);
+        $api_json[json_fields::PLURAL] = '';
+        $trp_map->api_mapper($api_json, $msg);
+        $t->assert_null($test_name, $trp_map->plural);
+        $msg->reset();
+
         $t->subheader($ts . 'api json array');
 
         // with the phrases the from phrase is sent with its name for the page title
@@ -683,6 +773,21 @@ class triple_tests
         $trp = $t_trp->triple();
         $vars = $trp->api_json_array([], $msg);
         $t->assert_key_not_exists($test_name, json_fields::WEIGHT, $vars);
+        $msg->reset();
+
+        // the plural is only sent if set like the weight
+        $test_name = 'the plural is sent if set';
+        $trp = $t_trp->triple();
+        $trp->plural = triple_names::MATH_CONST_PLURAL;
+        $vars = $trp->api_json_array([], $msg);
+        $t->assert($test_name, $vars[json_fields::PLURAL] ?? '', triple_names::MATH_CONST_PLURAL);
+        $msg->reset();
+
+        // negative: a triple without plural sends no plural
+        $test_name = 'no plural is sent if not set';
+        $trp = $t_trp->triple();
+        $vars = $trp->api_json_array([], $msg);
+        $t->assert_key_not_exists($test_name, json_fields::PLURAL, $vars);
         $msg->reset();
 
         $t->subheader($ts . 'frontend');
@@ -762,6 +867,12 @@ class triple_tests
         $t->assert($test_name, $trp_url[url_var::WEIGHT], 0.5);
         $t->assert($test_name . ' and the plural', $trp_url[url_var::PLURAL], triple_names::MATH_CONST_PLURAL);
         $t->assert($test_name . ' and the impact', $trp_url[url_var::IMPACT], impacts::MAX);
+
+        // e.g. the undo link of an overwritten plural needs the url var of the field
+        $test_name = 'the change preview of a triple knows the url var of the plural';
+        $t->assert($test_name, $trp_ui->db_fld_to_url()[triple_fields::FLD_PLURAL] ?? '', url_var::PLURAL);
+        $test_name = '... and the position of the plural';
+        $t->assert_contains($test_name, $trp_ui->sandbox_fld_order(), [triple_fields::FLD_PLURAL]);
 
         // the usage and the impact are never null, so both are dropped by their value like in the
         // word url array, which leaves the id as the only field of a triple that is always sent
@@ -880,6 +991,34 @@ class triple_tests
         $trp = $t_trp->triple_link_only();
         $exp = $trp->export_json($msg, [], false);
         $t->assert_key_not_exists($test_name, json_fields::DESCRIPTION, $exp);
+        $msg->reset();
+
+        // the plural is imported and exported again
+        $test_name = 'the import and export includes the plural';
+        $imp_json = [
+            json_fields::NAME => triple_names::MATH_CONST,
+            json_fields::PLURAL => triple_names::MATH_CONST_PLURAL,
+            json_fields::EX_FROM => word_names::CONST_NAME,
+            json_fields::EX_VERB => verbs::PART_NAME,
+            json_fields::EX_TO => word_names::MATH,
+            json_fields::TRANSLATIONS => [languages::TRANSLATE => [
+                json_fields::PLURAL => triple_names::MATH_CONST_PLURAL . ' ' . languages::TRANSLATE
+            ]]
+        ];
+        $trp = new triple($t->usr1);
+        $trp->import_mapper($imp_json, $msg, new data_object($t->usr1));
+        $exp = $trp->export_json($msg, [], false);
+        $t->assert($test_name, $exp[json_fields::PLURAL] ?? '', triple_names::MATH_CONST_PLURAL);
+        $test_name = '... and the plural in another language';
+        $t->assert($test_name, json_encode($exp[json_fields::TRANSLATIONS] ?? null),
+            json_encode($imp_json[json_fields::TRANSLATIONS]));
+        $msg->reset();
+
+        // negative: a triple without plural exports no plural
+        $test_name = 'export without plural';
+        $trp = $t_trp->triple();
+        $exp = $trp->export_json($msg, [], false);
+        $t->assert_key_not_exists($test_name, json_fields::PLURAL, $exp);
         $msg->reset();
 
         // a not default phrase type is exported by its name

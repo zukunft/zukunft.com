@@ -9,7 +9,7 @@
     "potential gain",
     "initial effort"
   ],
-  "description": "The 34 compared solutions of poverty, each a part of the solution poverty research. Chain per solution: the share of the loss of poverty that the solution avoids if it is fully in place (reduction potential) times the probability that it is fully in place (fulfillment probability) gives the loss reduction; the loss reduction times the welfare loss share of poverty, the world htp and the poverty gain factor gives the potential gain in billion htp; the cost to set up the solution worldwide in billion USD times the person years per billion USD gives the initial effort in person years. Every reduction potential, probability and cost is assumed and has its own 80 percent probability range. The inputs of the welfare loss share of poverty are repeated from problem_poverty.json, so that the gain can be calculated within this file. The table of the poverty solutions has its own columns, the solution, the loss reduction in percent, the potential gain in htp and the initial effort in person years, sorted by the biggest potential gain on top.",
+  "description": "The 34 compared solutions of poverty, each a part of the solution poverty research. Chain per solution: the share of the loss of poverty that the solution avoids if it is fully in place (reduction potential) times the probability that it is fully in place (fulfillment probability) gives the loss reduction; the loss reduction times the welfare loss share of poverty, the world HTP and the poverty gain factor gives the potential gain in billion HTP; the cost to set up the solution worldwide in billion USD times the person years per billion USD gives the initial effort in person years. Every reduction potential, probability and cost is assumed and has its own 80 percent probability range. The inputs of the welfare loss share of poverty are repeated from problem_poverty.json, so that the gain can be calculated within this file. The table of the poverty solutions has its own columns, the solution, the loss reduction in percent, the potential gain in HTP and the initial effort in person years, sorted by the biggest potential gain on top.",
   "words": [
     {
       "name": "poverty"
@@ -55,7 +55,7 @@
       "name": "annual"
     },
     {
-      "name": "htp"
+      "name": "HTP"
     },
     {
       "name": "GDP"
@@ -660,7 +660,7 @@
       "name": "roads",
       "translations": {
         "de": {
-          "name": "Straßen"
+          "name": "Strassen"
         },
         "it": {
           "name": "strade"
@@ -1131,7 +1131,7 @@
       "translations": {
         "de": {
           "name": "Lösung gegen Armut",
-          "description": "eine Maßnahme, die den Verlust der Armut verringert, hier nach ihrem Anteil am vermiedenen Verlust eingestuft"
+          "description": "eine Massnahme, die den Verlust der Armut verringert, hier nach ihrem Anteil am vermiedenen Verlust eingestuft"
         },
         "it": {
           "name": "soluzione alla povertà",
@@ -1201,7 +1201,7 @@
       "translations": {
         "de": {
           "name": "Wirtschaftswachstum",
-          "description": "Maß für die Zunahme des Marktwerts von Gütern. siehe Wikipedia: Economic growth (Q189833)"
+          "description": "Mass für die Zunahme des Marktwerts von Gütern. siehe Wikipedia: Economic growth (Q189833)"
         },
         "it": {
           "name": "crescita economica",
@@ -1403,8 +1403,8 @@
       "description": "'anti-corruption measures' is one of the compared poverty solutions.",
       "translations": {
         "de": {
-          "name": "Maßnahmen zur Korruptionsbekämpfung (Lösung gegen Armut)",
-          "description": "„Maßnahmen zur Korruptionsbekämpfung“ ist eine der verglichenen Lösungen gegen Armut."
+          "name": "Massnahmen zur Korruptionsbekämpfung (Lösung gegen Armut)",
+          "description": "„Massnahmen zur Korruptionsbekämpfung“ ist eine der verglichenen Lösungen gegen Armut."
         },
         "it": {
           "name": "misure anticorruzione (soluzione alla povertà)",
@@ -1463,7 +1463,7 @@
       "translations": {
         "de": {
           "name": "allgemeine Grundschulbildung",
-          "description": "jedes Kind schließt die Grundschule ab"
+          "description": "jedes Kind schliesst die Grundschule ab"
         },
         "it": {
           "name": "istruzione primaria universale",
@@ -2304,7 +2304,7 @@
       "translations": {
         "de": {
           "name": "bedingungsloses Grundeinkommen",
-          "description": "eine regelmäßige Zahlung an jeden Bürger ohne Bedingungen, das Grundeinkommen von problem_wealth_concentration.json angewandt auf die Armut; umfasst die negative Einkommensteuer"
+          "description": "eine regelmässige Zahlung an jeden Bürger ohne Bedingungen, das Grundeinkommen von problem_wealth_concentration.json angewandt auf die Armut; umfasst die negative Einkommensteuer"
         },
         "it": {
           "name": "reddito di base universale",
@@ -2605,8 +2605,8 @@
       "description": "all-season roads that connect the villages to the markets",
       "translations": {
         "de": {
-          "name": "ländliche Straßen",
-          "description": "ganzjährig befahrbare Straßen, die die Dörfer mit den Märkten verbinden"
+          "name": "ländliche Strassen",
+          "description": "ganzjährig befahrbare Strassen, die die Dörfer mit den Märkten verbinden"
         },
         "it": {
           "name": "strade rurali",
@@ -2638,8 +2638,8 @@
       "description": "'rural roads' is one of the compared poverty solutions.",
       "translations": {
         "de": {
-          "name": "ländliche Straßen (Lösung gegen Armut)",
-          "description": "„ländliche Straßen“ ist eine der verglichenen Lösungen gegen Armut."
+          "name": "ländliche Strassen (Lösung gegen Armut)",
+          "description": "„ländliche Strassen“ ist eine der verglichenen Lösungen gegen Armut."
         },
         "it": {
           "name": "strade rurali (soluzione alla povertà)",
@@ -3444,7 +3444,7 @@
     {
       "from": "potential gain",
       "verb": "in",
-      "to": "htp"
+      "to": "HTP"
     },
     {
       "from": "initial effort",
@@ -3537,28 +3537,28 @@
       }
     },
     {
-      "name": "poverty solution columns potential gain in htp",
+      "name": "poverty solution columns potential gain in HTP",
       "from": "poverty solution columns",
       "verb": "has a",
-      "to": "potential gain in htp",
+      "to": "potential gain in HTP",
       "translations": {
         "de": {
-          "name": "Spalte potenzieller Gewinn in htp der Lösungen gegen Armut"
+          "name": "Spalte potenzieller Gewinn in HTP der Lösungen gegen Armut"
         },
         "it": {
-          "name": "colonna guadagno potenziale in htp delle soluzioni alla povertà"
+          "name": "colonna guadagno potenziale in HTP delle soluzioni alla povertà"
         },
         "fr": {
-          "name": "colonne gain potentiel en htp des solutions à la pauvreté"
+          "name": "colonne gain potentiel en HTP des solutions à la pauvreté"
         },
         "es": {
-          "name": "columna ganancia potencial en htp de las soluciones a la pobreza"
+          "name": "columna ganancia potencial en HTP de las soluciones a la pobreza"
         },
         "zh": {
-          "name": "贫困解决方案的以 htp 计潜在增益列"
+          "name": "贫困解决方案的以 HTP 计潜在增益列"
         },
         "ar": {
-          "name": "عمود الكسب المحتمل بـ htp لحلول الفقر"
+          "name": "عمود الكسب المحتمل بـ HTP لحلول الفقر"
         }
       }
     },
@@ -3594,19 +3594,19 @@
       "to": "poverty solution columns solution"
     },
     {
-      "from": "poverty solution columns potential gain in htp",
+      "from": "poverty solution columns potential gain in HTP",
       "verb": "is follower of",
       "to": "poverty solution columns loss reduction"
     },
     {
       "from": "poverty solution columns initial effort",
       "verb": "is follower of",
-      "to": "poverty solution columns potential gain in htp"
+      "to": "poverty solution columns potential gain in HTP"
     },
     {
       "from": "numeric descending",
       "verb": "of",
-      "to": "potential gain in htp"
+      "to": "potential gain in HTP"
     },
     {
       "name": "poverty solution sort",
@@ -3617,7 +3617,7 @@
       "translations": {
         "de": {
           "name": "Sortierung der Lösungen gegen Armut",
-          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen Armut, der größte potenzielle Gewinn oben"
+          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen Armut, der grösste potenzielle Gewinn oben"
         },
         "it": {
           "name": "ordinamento delle soluzioni alla povertà",
@@ -3642,28 +3642,28 @@
       }
     },
     {
-      "name": "poverty solution sort numeric descending of potential gain in htp",
+      "name": "poverty solution sort numeric descending of potential gain in HTP",
       "from": "poverty solution sort",
       "verb": "has a",
-      "to": "numeric descending of potential gain in htp",
+      "to": "numeric descending of potential gain in HTP",
       "translations": {
         "de": {
-          "name": "Sortierung der Lösungen gegen Armut numerisch absteigend nach potenziellem Gewinn in htp"
+          "name": "Sortierung der Lösungen gegen Armut numerisch absteigend nach potenziellem Gewinn in HTP"
         },
         "it": {
-          "name": "ordinamento delle soluzioni alla povertà numerico decrescente per guadagno potenziale in htp"
+          "name": "ordinamento delle soluzioni alla povertà numerico decrescente per guadagno potenziale in HTP"
         },
         "fr": {
-          "name": "tri des solutions à la pauvreté numérique décroissant selon le gain potentiel en htp"
+          "name": "tri des solutions à la pauvreté numérique décroissant selon le gain potentiel en HTP"
         },
         "es": {
-          "name": "ordenación de las soluciones a la pobreza numérica descendente por ganancia potencial en htp"
+          "name": "ordenación de las soluciones a la pobreza numérica descendente por ganancia potencial en HTP"
         },
         "zh": {
-          "name": "贫困解决方案按以 htp 计潜在增益数值降序排序"
+          "name": "贫困解决方案按以 HTP 计潜在增益数值降序排序"
         },
         "ar": {
-          "name": "فرز تنازلي رقمي لحلول الفقر حسب الكسب المحتمل بـ htp"
+          "name": "فرز تنازلي رقمي لحلول الفقر حسب الكسب المحتمل بـ HTP"
         }
       }
     },
@@ -3701,10 +3701,10 @@
       }
     },
     {
-      "name": "percent htp",
+      "name": "percent HTP",
       "from": "percent",
       "verb": "of",
-      "to": "htp",
+      "to": "HTP",
       "type": "percent"
     },
     {
@@ -3756,16 +3756,16 @@
     },
     {
       "name": "welfare damage share",
-      "description": "the share of the global happy time points that a problem costs, the share of the GDP it costs multiplied by the factor by which the welfare damage exceeds the money damage, because htp counts the healthy life years that the GDP does not (concept paper introduction)",
-      "expression": "\"potential loss\",\"percent htp\" = \"potential loss\",\"percent\",\"GDP\" * \"welfare weight\",\"factor\"",
-      "latex": "d_{htp} = d_{GDP} \\cdot w",
+      "description": "the share of the global happy time points that a problem costs, the share of the GDP it costs multiplied by the factor by which the welfare damage exceeds the money damage, because HTP counts the healthy life years that the GDP does not (concept paper introduction)",
+      "expression": "\"potential loss\",\"percent HTP\" = \"potential loss\",\"percent\",\"GDP\" * \"welfare weight\",\"factor\"",
+      "latex": "d_{HTP} = d_{GDP} \\cdot w",
       "assigned_word": "welfare weight"
     },
     {
       "name": "avoided welfare loss with a gain factor",
-      "description": "the happy time points that a solution saves, the world htp multiplied by the share of them that the problem costs, by the share of that loss which the solution avoids and by the gain share of the problem, which is 1 for every problem; the result is stated positive, because it is a gain",
-      "expression": "\"potential gain\",\"billion\",\"htp\" = 0 - \"potential loss\",\"percent htp\" * \"world\",\"htp\",\"billion\" * \"loss reduction\",\"percent\" * \"gain share\",\"factor\"",
-      "latex": "G = -d_{htp} \\cdot HTP_{world} \\cdot r \\cdot k",
+      "description": "the happy time points that a solution saves, the world HTP multiplied by the share of them that the problem costs, by the share of that loss which the solution avoids and by the gain share of the problem, which is 1 for every problem; the result is stated positive, because it is a gain",
+      "expression": "\"potential gain\",\"billion\",\"HTP\" = 0 - \"potential loss\",\"percent HTP\" * \"world\",\"HTP\",\"billion\" * \"loss reduction\",\"percent\" * \"gain share\",\"factor\"",
+      "latex": "G = -d_{HTP} \\cdot HTP_{world} \\cdot r \\cdot k",
       "assigned_word": "loss reduction"
     },
     {
@@ -4865,7 +4865,7 @@
         "assumed"
       ],
       "number": "16",
-      "description": "how many times bigger the long run loss is than the loss per year; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
+      "description": "how many times bigger the long run loss is than the loss per year; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world HTP that is based on global warming"
     },
     {
       "words": [
@@ -4875,17 +4875,17 @@
         "assumed"
       ],
       "number": "1.15625",
-      "description": "how much bigger the loss in happy time points is than the loss in GDP; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
+      "description": "how much bigger the loss in happy time points is than the loss in GDP; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world HTP that is based on global warming"
     },
     {
       "words": [
         "world",
-        "htp",
+        "HTP",
         "billion",
         "assumed"
       ],
       "number": "1189.19",
-      "description": "the happy time points of the whole world over the horizon of the ranking, the same placeholder as in problem_global_warming.json, where it sets the scale of the htp gains of every problem"
+      "description": "the happy time points of the whole world over the horizon of the ranking, the same placeholder as in problem_global_warming.json, where it sets the scale of the HTP gains of every problem"
     },
     {
       "words": [
@@ -4895,7 +4895,7 @@
         "assumed"
       ],
       "number": "1",
-      "description": "1 for every problem: the gain is the share of the world htp that the loss reduction avoids, without a factor of its own"
+      "description": "1 for every problem: the gain is the share of the world HTP that the loss reduction avoids, without a factor of its own"
     },
     {
       "words": [
@@ -6646,7 +6646,7 @@
       "words": [
         "poverty",
         "potential loss",
-        "percent htp",
+        "percent HTP",
         "assumed"
       ],
       "number": "-0.336219",
@@ -6717,13 +6717,13 @@
         "economic growth (poverty solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -6731,18 +6731,18 @@
         "economic growth (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "71.9691",
-      "note": "0 - -0.336219 * 1189.19 billion htp * 0.18 * 1"
+      "note": "0 - -0.336219 * 1189.19 billion HTP * 0.18 * 1"
     },
     {
       "context": [
         "economic growth (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -6752,7 +6752,7 @@
         "economic growth (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -6764,7 +6764,7 @@
         "economic growth (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -6774,7 +6774,7 @@
         "economic growth (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -6906,13 +6906,13 @@
         "property rights (poverty solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -6920,18 +6920,18 @@
         "property rights (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "15.9931",
-      "note": "0 - -0.336219 * 1189.19 billion htp * 0.04 * 1"
+      "note": "0 - -0.336219 * 1189.19 billion HTP * 0.04 * 1"
     },
     {
       "context": [
         "property rights (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -6941,7 +6941,7 @@
         "property rights (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -6953,7 +6953,7 @@
         "property rights (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -6963,7 +6963,7 @@
         "property rights (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7095,13 +7095,13 @@
         "rule of law (poverty solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7109,18 +7109,18 @@
         "rule of law (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "15.9931",
-      "note": "0 - -0.336219 * 1189.19 billion htp * 0.04 * 1"
+      "note": "0 - -0.336219 * 1189.19 billion HTP * 0.04 * 1"
     },
     {
       "context": [
         "rule of law (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7130,7 +7130,7 @@
         "rule of law (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7142,7 +7142,7 @@
         "rule of law (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7152,7 +7152,7 @@
         "rule of law (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7284,13 +7284,13 @@
         "anti-corruption measures (poverty solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7298,18 +7298,18 @@
         "anti-corruption measures (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "14.3938",
-      "note": "0 - -0.336219 * 1189.19 billion htp * 0.036 * 1"
+      "note": "0 - -0.336219 * 1189.19 billion HTP * 0.036 * 1"
     },
     {
       "context": [
         "anti-corruption measures (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7319,7 +7319,7 @@
         "anti-corruption measures (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7331,7 +7331,7 @@
         "anti-corruption measures (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7341,7 +7341,7 @@
         "anti-corruption measures (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7473,13 +7473,13 @@
         "universal primary education (poverty solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7487,18 +7487,18 @@
         "universal primary education (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "27.988",
-      "note": "0 - -0.336219 * 1189.19 billion htp * 0.07 * 1"
+      "note": "0 - -0.336219 * 1189.19 billion HTP * 0.07 * 1"
     },
     {
       "context": [
         "universal primary education (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7508,7 +7508,7 @@
         "universal primary education (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7520,7 +7520,7 @@
         "universal primary education (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7530,7 +7530,7 @@
         "universal primary education (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7662,13 +7662,13 @@
         "early childhood programs (poverty solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7676,18 +7676,18 @@
         "early childhood programs (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "15.9931",
-      "note": "0 - -0.336219 * 1189.19 billion htp * 0.04 * 1"
+      "note": "0 - -0.336219 * 1189.19 billion HTP * 0.04 * 1"
     },
     {
       "context": [
         "early childhood programs (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7697,7 +7697,7 @@
         "early childhood programs (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7709,7 +7709,7 @@
         "early childhood programs (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7719,7 +7719,7 @@
         "early childhood programs (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7851,13 +7851,13 @@
         "maternal and child health (poverty solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7865,18 +7865,18 @@
         "maternal and child health (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "22.3904",
-      "note": "0 - -0.336219 * 1189.19 billion htp * 0.056 * 1"
+      "note": "0 - -0.336219 * 1189.19 billion HTP * 0.056 * 1"
     },
     {
       "context": [
         "maternal and child health (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7886,7 +7886,7 @@
         "maternal and child health (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7898,7 +7898,7 @@
         "maternal and child health (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7908,7 +7908,7 @@
         "maternal and child health (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8040,13 +8040,13 @@
         "vaccination (poverty solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8054,18 +8054,18 @@
         "vaccination (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "19.1918",
-      "note": "0 - -0.336219 * 1189.19 billion htp * 0.048 * 1"
+      "note": "0 - -0.336219 * 1189.19 billion HTP * 0.048 * 1"
     },
     {
       "context": [
         "vaccination (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8075,7 +8075,7 @@
         "vaccination (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8087,7 +8087,7 @@
         "vaccination (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8097,7 +8097,7 @@
         "vaccination (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8229,13 +8229,13 @@
         "clean water (poverty solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8243,18 +8243,18 @@
         "clean water (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "14.3938",
-      "note": "0 - -0.336219 * 1189.19 billion htp * 0.036 * 1"
+      "note": "0 - -0.336219 * 1189.19 billion HTP * 0.036 * 1"
     },
     {
       "context": [
         "clean water (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8264,7 +8264,7 @@
         "clean water (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8276,7 +8276,7 @@
         "clean water (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8286,7 +8286,7 @@
         "clean water (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8418,13 +8418,13 @@
         "sanitation (poverty solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8432,18 +8432,18 @@
         "sanitation (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "7.99657",
-      "note": "0 - -0.336219 * 1189.19 billion htp * 0.02 * 1"
+      "note": "0 - -0.336219 * 1189.19 billion HTP * 0.02 * 1"
     },
     {
       "context": [
         "sanitation (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8453,7 +8453,7 @@
         "sanitation (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8465,7 +8465,7 @@
         "sanitation (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8475,7 +8475,7 @@
         "sanitation (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8607,13 +8607,13 @@
         "nutrition programs (poverty solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8621,18 +8621,18 @@
         "nutrition programs (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "16.7928",
-      "note": "0 - -0.336219 * 1189.19 billion htp * 0.042 * 1"
+      "note": "0 - -0.336219 * 1189.19 billion HTP * 0.042 * 1"
     },
     {
       "context": [
         "nutrition programs (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8642,7 +8642,7 @@
         "nutrition programs (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8654,7 +8654,7 @@
         "nutrition programs (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8664,7 +8664,7 @@
         "nutrition programs (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8796,13 +8796,13 @@
         "unconditional cash transfers (poverty solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8810,18 +8810,18 @@
         "unconditional cash transfers (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "31.9863",
-      "note": "0 - -0.336219 * 1189.19 billion htp * 0.08 * 1"
+      "note": "0 - -0.336219 * 1189.19 billion HTP * 0.08 * 1"
     },
     {
       "context": [
         "unconditional cash transfers (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8831,7 +8831,7 @@
         "unconditional cash transfers (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8843,7 +8843,7 @@
         "unconditional cash transfers (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8853,7 +8853,7 @@
         "unconditional cash transfers (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8985,13 +8985,13 @@
         "conditional cash transfers (poverty solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8999,18 +8999,18 @@
         "conditional cash transfers (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "28.7876",
-      "note": "0 - -0.336219 * 1189.19 billion htp * 0.072 * 1"
+      "note": "0 - -0.336219 * 1189.19 billion HTP * 0.072 * 1"
     },
     {
       "context": [
         "conditional cash transfers (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9020,7 +9020,7 @@
         "conditional cash transfers (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9032,7 +9032,7 @@
         "conditional cash transfers (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9042,7 +9042,7 @@
         "conditional cash transfers (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9174,13 +9174,13 @@
         "graduation programs (poverty solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9188,18 +9188,18 @@
         "graduation programs (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "15.9931",
-      "note": "0 - -0.336219 * 1189.19 billion htp * 0.04 * 1"
+      "note": "0 - -0.336219 * 1189.19 billion HTP * 0.04 * 1"
     },
     {
       "context": [
         "graduation programs (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9209,7 +9209,7 @@
         "graduation programs (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9221,7 +9221,7 @@
         "graduation programs (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9231,7 +9231,7 @@
         "graduation programs (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9363,13 +9363,13 @@
         "earned income tax credit (poverty solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9377,18 +9377,18 @@
         "earned income tax credit (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "6.39725",
-      "note": "0 - -0.336219 * 1189.19 billion htp * 0.016 * 1"
+      "note": "0 - -0.336219 * 1189.19 billion HTP * 0.016 * 1"
     },
     {
       "context": [
         "earned income tax credit (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9398,7 +9398,7 @@
         "earned income tax credit (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9410,7 +9410,7 @@
         "earned income tax credit (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9420,7 +9420,7 @@
         "earned income tax credit (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9552,13 +9552,13 @@
         "child benefits (poverty solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9566,18 +9566,18 @@
         "child benefits (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "19.9914",
-      "note": "0 - -0.336219 * 1189.19 billion htp * 0.05 * 1"
+      "note": "0 - -0.336219 * 1189.19 billion HTP * 0.05 * 1"
     },
     {
       "context": [
         "child benefits (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9587,7 +9587,7 @@
         "child benefits (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9599,7 +9599,7 @@
         "child benefits (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9609,7 +9609,7 @@
         "child benefits (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9741,13 +9741,13 @@
         "universal basic income (poverty solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9755,18 +9755,18 @@
         "universal basic income (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "23.9897",
-      "note": "0 - -0.336219 * 1189.19 billion htp * 0.06 * 1"
+      "note": "0 - -0.336219 * 1189.19 billion HTP * 0.06 * 1"
     },
     {
       "context": [
         "universal basic income (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9776,7 +9776,7 @@
         "universal basic income (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9788,7 +9788,7 @@
         "universal basic income (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9798,7 +9798,7 @@
         "universal basic income (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9930,13 +9930,13 @@
         "pension coverage (poverty solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9944,18 +9944,18 @@
         "pension coverage (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "14.3938",
-      "note": "0 - -0.336219 * 1189.19 billion htp * 0.036 * 1"
+      "note": "0 - -0.336219 * 1189.19 billion HTP * 0.036 * 1"
     },
     {
       "context": [
         "pension coverage (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9965,7 +9965,7 @@
         "pension coverage (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9977,7 +9977,7 @@
         "pension coverage (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9987,7 +9987,7 @@
         "pension coverage (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10119,13 +10119,13 @@
         "health insurance (poverty solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10133,18 +10133,18 @@
         "health insurance (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "15.9931",
-      "note": "0 - -0.336219 * 1189.19 billion htp * 0.04 * 1"
+      "note": "0 - -0.336219 * 1189.19 billion HTP * 0.04 * 1"
     },
     {
       "context": [
         "health insurance (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10154,7 +10154,7 @@
         "health insurance (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10166,7 +10166,7 @@
         "health insurance (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10176,7 +10176,7 @@
         "health insurance (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10308,13 +10308,13 @@
         "social safety nets (poverty solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10322,18 +10322,18 @@
         "social safety nets (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "23.9897",
-      "note": "0 - -0.336219 * 1189.19 billion htp * 0.06 * 1"
+      "note": "0 - -0.336219 * 1189.19 billion HTP * 0.06 * 1"
     },
     {
       "context": [
         "social safety nets (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10343,7 +10343,7 @@
         "social safety nets (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10355,7 +10355,7 @@
         "social safety nets (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10365,7 +10365,7 @@
         "social safety nets (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10497,13 +10497,13 @@
         "access to electricity (poverty solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10511,18 +10511,18 @@
         "access to electricity (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "16.7928",
-      "note": "0 - -0.336219 * 1189.19 billion htp * 0.042 * 1"
+      "note": "0 - -0.336219 * 1189.19 billion HTP * 0.042 * 1"
     },
     {
       "context": [
         "access to electricity (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10532,7 +10532,7 @@
         "access to electricity (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10544,7 +10544,7 @@
         "access to electricity (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10554,7 +10554,7 @@
         "access to electricity (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10686,13 +10686,13 @@
         "rural roads (poverty solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10700,18 +10700,18 @@
         "rural roads (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "14.3938",
-      "note": "0 - -0.336219 * 1189.19 billion htp * 0.036 * 1"
+      "note": "0 - -0.336219 * 1189.19 billion HTP * 0.036 * 1"
     },
     {
       "context": [
         "rural roads (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10721,7 +10721,7 @@
         "rural roads (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10733,7 +10733,7 @@
         "rural roads (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10743,7 +10743,7 @@
         "rural roads (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10875,13 +10875,13 @@
         "financial inclusion (poverty solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10889,18 +10889,18 @@
         "financial inclusion (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "11.1952",
-      "note": "0 - -0.336219 * 1189.19 billion htp * 0.028 * 1"
+      "note": "0 - -0.336219 * 1189.19 billion HTP * 0.028 * 1"
     },
     {
       "context": [
         "financial inclusion (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10910,7 +10910,7 @@
         "financial inclusion (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10922,7 +10922,7 @@
         "financial inclusion (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10932,7 +10932,7 @@
         "financial inclusion (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -11064,13 +11064,13 @@
         "land titling (poverty solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -11078,18 +11078,18 @@
         "land titling (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "7.99657",
-      "note": "0 - -0.336219 * 1189.19 billion htp * 0.02 * 1"
+      "note": "0 - -0.336219 * 1189.19 billion HTP * 0.02 * 1"
     },
     {
       "context": [
         "land titling (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -11099,7 +11099,7 @@
         "land titling (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -11111,7 +11111,7 @@
         "land titling (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -11121,7 +11121,7 @@
         "land titling (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -11253,13 +11253,13 @@
         "agricultural extension (poverty solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -11267,18 +11267,18 @@
         "agricultural extension (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "14.3938",
-      "note": "0 - -0.336219 * 1189.19 billion htp * 0.036 * 1"
+      "note": "0 - -0.336219 * 1189.19 billion HTP * 0.036 * 1"
     },
     {
       "context": [
         "agricultural extension (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -11288,7 +11288,7 @@
         "agricultural extension (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -11300,7 +11300,7 @@
         "agricultural extension (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -11310,7 +11310,7 @@
         "agricultural extension (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -11442,13 +11442,13 @@
         "trade access (poverty solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -11456,18 +11456,18 @@
         "trade access (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "9.59588",
-      "note": "0 - -0.336219 * 1189.19 billion htp * 0.024 * 1"
+      "note": "0 - -0.336219 * 1189.19 billion HTP * 0.024 * 1"
     },
     {
       "context": [
         "trade access (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -11477,7 +11477,7 @@
         "trade access (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -11489,7 +11489,7 @@
         "trade access (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -11499,7 +11499,7 @@
         "trade access (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -11631,13 +11631,13 @@
         "minimum wage (poverty solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -11645,18 +11645,18 @@
         "minimum wage (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "9.59588",
-      "note": "0 - -0.336219 * 1189.19 billion htp * 0.024 * 1"
+      "note": "0 - -0.336219 * 1189.19 billion HTP * 0.024 * 1"
     },
     {
       "context": [
         "minimum wage (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -11666,7 +11666,7 @@
         "minimum wage (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -11678,7 +11678,7 @@
         "minimum wage (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -11688,7 +11688,7 @@
         "minimum wage (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -11820,13 +11820,13 @@
         "affordable housing (poverty solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -11834,18 +11834,18 @@
         "affordable housing (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "6.39725",
-      "note": "0 - -0.336219 * 1189.19 billion htp * 0.016 * 1"
+      "note": "0 - -0.336219 * 1189.19 billion HTP * 0.016 * 1"
     },
     {
       "context": [
         "affordable housing (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -11855,7 +11855,7 @@
         "affordable housing (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -11867,7 +11867,7 @@
         "affordable housing (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -11877,7 +11877,7 @@
         "affordable housing (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -12009,13 +12009,13 @@
         "housing first (poverty solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -12023,18 +12023,18 @@
         "housing first (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "3.99828",
-      "note": "0 - -0.336219 * 1189.19 billion htp * 0.01 * 1"
+      "note": "0 - -0.336219 * 1189.19 billion HTP * 0.01 * 1"
     },
     {
       "context": [
         "housing first (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -12044,7 +12044,7 @@
         "housing first (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -12056,7 +12056,7 @@
         "housing first (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -12066,7 +12066,7 @@
         "housing first (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -12198,13 +12198,13 @@
         "job training (poverty solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -12212,18 +12212,18 @@
         "job training (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "11.9948",
-      "note": "0 - -0.336219 * 1189.19 billion htp * 0.03 * 1"
+      "note": "0 - -0.336219 * 1189.19 billion HTP * 0.03 * 1"
     },
     {
       "context": [
         "job training (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -12233,7 +12233,7 @@
         "job training (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -12245,7 +12245,7 @@
         "job training (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -12255,7 +12255,7 @@
         "job training (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -12387,13 +12387,13 @@
         "public employment schemes (poverty solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -12401,18 +12401,18 @@
         "public employment schemes (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "15.9931",
-      "note": "0 - -0.336219 * 1189.19 billion htp * 0.04 * 1"
+      "note": "0 - -0.336219 * 1189.19 billion HTP * 0.04 * 1"
     },
     {
       "context": [
         "public employment schemes (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -12422,7 +12422,7 @@
         "public employment schemes (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -12434,7 +12434,7 @@
         "public employment schemes (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -12444,7 +12444,7 @@
         "public employment schemes (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -12576,13 +12576,13 @@
         "microfinance (poverty solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -12590,18 +12590,18 @@
         "microfinance (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "5.5976",
-      "note": "0 - -0.336219 * 1189.19 billion htp * 0.014 * 1"
+      "note": "0 - -0.336219 * 1189.19 billion HTP * 0.014 * 1"
     },
     {
       "context": [
         "microfinance (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -12611,7 +12611,7 @@
         "microfinance (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -12623,7 +12623,7 @@
         "microfinance (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -12633,7 +12633,7 @@
         "microfinance (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -12765,13 +12765,13 @@
         "food subsidies (poverty solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -12779,18 +12779,18 @@
         "food subsidies (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "11.1952",
-      "note": "0 - -0.336219 * 1189.19 billion htp * 0.028 * 1"
+      "note": "0 - -0.336219 * 1189.19 billion HTP * 0.028 * 1"
     },
     {
       "context": [
         "food subsidies (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -12800,7 +12800,7 @@
         "food subsidies (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -12812,7 +12812,7 @@
         "food subsidies (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -12822,7 +12822,7 @@
         "food subsidies (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -12954,13 +12954,13 @@
         "charity (poverty solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -12968,18 +12968,18 @@
         "charity (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "12.7945",
-      "note": "0 - -0.336219 * 1189.19 billion htp * 0.032 * 1"
+      "note": "0 - -0.336219 * 1189.19 billion HTP * 0.032 * 1"
     },
     {
       "context": [
         "charity (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -12989,7 +12989,7 @@
         "charity (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -13001,7 +13001,7 @@
         "charity (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -13011,7 +13011,7 @@
         "charity (poverty solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],

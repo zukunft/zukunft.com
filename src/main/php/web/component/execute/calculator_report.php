@@ -269,13 +269,13 @@ class calculator_report
         $tables = $calc->items(triples::CALCULATOR_DETAIL_TABLE);
         $cols = [];
         foreach ($tables as $tbl) {
-            $cols = [...$cols, ...$calc->columns($calc->sub_items($tbl, verbs::HAS_ID))];
+            $cols = [...$cols, ...$calc->columns($calc->sub_items($tbl, verbs::HAS))];
         }
         $unit_cols = array_values(array_filter($cols, fn($col) => $col[calculator::COLUMN_IS_PHRASE]));
         $is_first = true;
         foreach ($tables as $tbl) {
             $tbl_phr = $calc->item_phrase($tbl);
-            foreach ($calc->columns($calc->sub_items($tbl, verbs::HAS_ID)) as [, $col_phr, $flt]) {
+            foreach ($calc->columns($calc->sub_items($tbl, verbs::HAS)) as [, $col_phr, $flt]) {
                 if ($tbl_phr != null and $flt?->name() == self::SPLIT_COUNT) {
                     $rows = [];
                     foreach ($list->ranked_rows($calc, $tbl, $tbl_phr, $lst, $msg) as $row) {
@@ -336,7 +336,7 @@ class calculator_report
     private function isin(calculator $calc, phrase $row): string
     {
         $result = '';
-        foreach ($calc->sub_items($row, verbs::HAS_ID) as $item) {
+        foreach ($calc->sub_items($row, verbs::HAS) as $item) {
             $phr = $calc->item_phrase($item);
             $kinds = $phr == null ? [] : $calc->row_kinds($phr);
             if (in_array(self::ISIN, array_map(fn(phrase $kind) => $kind->name(), $kinds))) {

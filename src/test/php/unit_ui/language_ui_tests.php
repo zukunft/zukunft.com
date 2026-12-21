@@ -45,6 +45,8 @@ include_once html_paths::EXECUTE . 'system_form.php';
 include_once html_paths::EXECUTE . 'ui_preview.php';
 include_once html_paths::SYSTEM . 'language.php';
 include_once html_paths::VALUE . 'value_list.php';
+include_once html_paths::WORD . 'word.php';
+include_once paths::SHARED_CONST_FIELDS . 'word_fields.php';
 include_once paths::MODEL_HELPER . 'data_object.php';
 include_once paths::MODEL_HELPER . 'db_cache_page.php';
 include_once paths::MODEL_PHRASE . 'phrase.php';
@@ -75,6 +77,8 @@ use Zukunft\ZukunftCom\main\php\web\system\language;
 use Zukunft\ZukunftCom\main\php\web\user\user as user_ui;
 use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
 use Zukunft\ZukunftCom\main\php\web\value\value_list;
+use Zukunft\ZukunftCom\main\php\web\word\word;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\word_fields;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
@@ -321,10 +325,23 @@ class language_ui_tests
         $t->assert_text_not_contains($test_name, $static_link, $lan_par);
         $test_name = 'a link to the static start page carries no language';
         $t->assert_text_not_contains($test_name, $html->ref(api::START_PAGE, languages::TRANSLATE_NAME), $lan_par);
+        // the values of the overwrite tables are in the default language, so they are never saved as a translation
+        $undo_wrd = new word();
+        $undo_wrd->set_id(word_names::MATH_ID);
+        $undo_par = [url_var::LANGUAGE => languages::TRANSLATE];
+        $undo_en = url_var::LANGUAGE . url_var::EQ . languages::DEFAULT;
+        $test_name = 'the undo link of a page in German opens the confirm page in the default language';
+        $undo_url = $undo_wrd->field_change_confirm_url(word_fields::FLD_NAME, word_names::MATH, '', $undo_par);
+        $t->assert_text_contains($test_name, $undo_url, $undo_en);
+        $test_name = '... and not in German';
+        $t->assert_text_not_contains($test_name, $undo_url, $lan_par);
         // negative: a page in the default language or without language links and sends without it
         $ui_sys->lan = languages::DEFAULT;
         $test_name = 'a link of a page in the default language carries no language';
         $t->assert_text_not_contains($test_name, $html->ref($link_url, languages::DEFAULT_NAME), url_var::LANGUAGE . url_var::EQ);
+        $test_name = 'the undo link of a page in the default language carries no language';
+        $undo_url = $undo_wrd->field_change_confirm_url(word_fields::FLD_NAME, word_names::MATH, '');
+        $t->assert_text_not_contains($test_name, $undo_url, url_var::ADD . url_var::LANGUAGE . url_var::EQ);
         $test_name = 'a form of a page in the default language sends no language';
         $t->assert_text_not_contains($test_name, $html->form_user(), html_base::NAME . '="' . url_var::LANGUAGE . '"');
         $ui_sys->lan = null;
@@ -352,7 +369,7 @@ class language_ui_tests
         // the api answer names the objects in the language of the request, so its cache is keyed by the language
         $usr_id = $t->usr1->id();
         $par = [url_var::NAME => word_names::MATH];
-        $en_key = db_cache_page::api_key(phrase_list::class, $par, $usr_id);
+        $en_key = db_cache_page::api_key(phrase_list::class, $par, $usr_id, languages::DEFAULT_ID);
         $de_key = db_cache_page::api_key(phrase_list::class, $par, $usr_id, languages::TRANSLATE_ID);
         $test_name = 'the cached api answer of a request in German has its own key';
         $t->assert_text_contains($test_name, $de_key, rest_ctrl::LANGUAGE . url_var::EQ . languages::TRANSLATE);

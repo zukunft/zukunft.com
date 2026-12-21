@@ -9,7 +9,7 @@
     "potential gain",
     "initial effort"
   ],
-  "description": "The 30 compared solutions of proprietary software, each a part of the solution free software. Chain per solution: the share of the loss of proprietary software that the solution avoids if it is fully in place (reduction potential) times the probability that it is fully in place (fulfillment probability) gives the loss reduction; the loss reduction times the welfare loss share of proprietary software, the world htp and the proprietary software gain factor gives the potential gain in billion htp; the cost to set up the solution worldwide in billion USD times the person years per billion USD gives the initial effort in person years. Every reduction potential, probability and cost is assumed and has its own 80 percent probability range; where a study anchors a number, the description of the value names it. The inputs of the welfare loss share of proprietary software are repeated from problem_proprietary_software.json, so that the gain can be calculated within this file, and the gain factor is the one of the start page solution free software. The table of the proprietary software solutions has its own columns, the solution, the loss reduction in percent, the potential gain in htp and the initial effort in person years, sorted by the biggest potential gain on top.",
+  "description": "The 30 compared solutions of proprietary software, each a part of the solution free software. Chain per solution: the share of the loss of proprietary software that the solution avoids if it is fully in place (reduction potential) times the probability that it is fully in place (fulfillment probability) gives the loss reduction; the loss reduction times the welfare loss share of proprietary software, the world HTP and the proprietary software gain factor gives the potential gain in billion HTP; the cost to set up the solution worldwide in billion USD times the person years per billion USD gives the initial effort in person years. Every reduction potential, probability and cost is assumed and has its own 80 percent probability range; where a study anchors a number, the description of the value names it. The inputs of the welfare loss share of proprietary software are repeated from problem_proprietary_software.json, so that the gain can be calculated within this file, and the gain factor is the one of the start page solution free software. The table of the proprietary software solutions has its own columns, the solution, the loss reduction in percent, the potential gain in HTP and the initial effort in person years, sorted by the biggest potential gain on top.",
   "words": [
     {
       "name": "proprietary"
@@ -60,7 +60,7 @@
       "name": "year"
     },
     {
-      "name": "htp"
+      "name": "HTP"
     },
     {
       "name": "GDP"
@@ -1140,7 +1140,7 @@
       "translations": {
         "de": {
           "name": "Ausstiegsklausel",
-          "description": "jeder öffentliche Softwarevertrag legt im Voraus fest, wie und zu welchen Kosten der Kunde aussteigen kann, einschließlich des Exports aller Daten"
+          "description": "jeder öffentliche Softwarevertrag legt im Voraus fest, wie und zu welchen Kosten der Kunde aussteigen kann, einschliesslich des Exports aller Daten"
         },
         "it": {
           "name": "clausola di uscita",
@@ -1659,7 +1659,7 @@
       "translations": {
         "de": {
           "name": "gemeinsame Beschaffung",
-          "description": "viele Verwaltungen kaufen oder entwickeln Software gemeinsam, sodass sie als ein großer Kunde verhandeln"
+          "description": "viele Verwaltungen kaufen oder entwickeln Software gemeinsam, sodass sie als ein grosser Kunde verhandeln"
         },
         "it": {
           "name": "appalto congiunto",
@@ -1725,7 +1725,7 @@
       "translations": {
         "de": {
           "name": "Lebenszykluskostenrechnung",
-          "description": "eine Beschaffungsregel, welche die Gesamtkosten eines Produkts über seine Lebensdauer vergleicht, einschließlich der künftigen Lizenzen, Upgrades und des Ausstiegs"
+          "description": "eine Beschaffungsregel, welche die Gesamtkosten eines Produkts über seine Lebensdauer vergleicht, einschliesslich der künftigen Lizenzen, Upgrades und des Ausstiegs"
         },
         "it": {
           "name": "calcolo dei costi del ciclo di vita",
@@ -2112,7 +2112,7 @@
       "description": "owners can repair and keep using their devices, including installing another operating system when the vendor ends support",
       "translations": {
         "de": {
-          "description": "Eigentümer können ihre Geräte reparieren und weiter nutzen, einschließlich der Installation eines anderen Betriebssystems, wenn der Anbieter den Support beendet"
+          "description": "Eigentümer können ihre Geräte reparieren und weiter nutzen, einschliesslich der Installation eines anderen Betriebssystems, wenn der Anbieter den Support beendet"
         },
         "it": {
           "description": "i proprietari possono riparare i loro dispositivi e continuare a usarli, compresa l'installazione di un altro sistema operativo quando il fornitore termina l'assistenza"
@@ -3013,10 +3013,10 @@
       "to": "potential"
     },
     {
-      "name": "percent htp",
+      "name": "percent HTP",
       "from": "percent",
       "verb": "of",
-      "to": "htp",
+      "to": "HTP",
       "type": "percent"
     },
     {
@@ -3075,7 +3075,7 @@
     {
       "from": "potential gain",
       "verb": "in",
-      "to": "htp"
+      "to": "HTP"
     },
     {
       "from": "initial effort",
@@ -3168,28 +3168,28 @@
       }
     },
     {
-      "name": "proprietary software solution columns potential gain in htp",
+      "name": "proprietary software solution columns potential gain in HTP",
       "from": "proprietary software solution columns",
       "verb": "has a",
-      "to": "potential gain in htp",
+      "to": "potential gain in HTP",
       "translations": {
         "de": {
-          "name": "Spalte potenzieller Gewinn in htp der Lösungen gegen proprietäre Software"
+          "name": "Spalte potenzieller Gewinn in HTP der Lösungen gegen proprietäre Software"
         },
         "it": {
-          "name": "colonna guadagno potenziale in htp delle soluzioni al software proprietario"
+          "name": "colonna guadagno potenziale in HTP delle soluzioni al software proprietario"
         },
         "fr": {
-          "name": "colonne gain potentiel en htp des solutions au logiciel propriétaire"
+          "name": "colonne gain potentiel en HTP des solutions au logiciel propriétaire"
         },
         "es": {
-          "name": "columna ganancia potencial en htp de las soluciones al software propietario"
+          "name": "columna ganancia potencial en HTP de las soluciones al software propietario"
         },
         "zh": {
-          "name": "专有软件解决方案的以 htp 计潜在增益列"
+          "name": "专有软件解决方案的以 HTP 计潜在增益列"
         },
         "ar": {
-          "name": "عمود الكسب المحتمل بـ htp لحلول البرمجيات المملوكة"
+          "name": "عمود الكسب المحتمل بـ HTP لحلول البرمجيات المملوكة"
         }
       }
     },
@@ -3225,19 +3225,19 @@
       "to": "proprietary software solution columns solution"
     },
     {
-      "from": "proprietary software solution columns potential gain in htp",
+      "from": "proprietary software solution columns potential gain in HTP",
       "verb": "is follower of",
       "to": "proprietary software solution columns loss reduction"
     },
     {
       "from": "proprietary software solution columns initial effort",
       "verb": "is follower of",
-      "to": "proprietary software solution columns potential gain in htp"
+      "to": "proprietary software solution columns potential gain in HTP"
     },
     {
       "from": "numeric descending",
       "verb": "of",
-      "to": "potential gain in htp"
+      "to": "potential gain in HTP"
     },
     {
       "name": "proprietary software solution sort",
@@ -3248,7 +3248,7 @@
       "translations": {
         "de": {
           "name": "Sortierung der Lösungen gegen proprietäre Software",
-          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen proprietäre Software, der größte potenzielle Gewinn oben"
+          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen proprietäre Software, der grösste potenzielle Gewinn oben"
         },
         "it": {
           "name": "ordinamento delle soluzioni al software proprietario",
@@ -3273,28 +3273,28 @@
       }
     },
     {
-      "name": "proprietary software solution sort numeric descending of potential gain in htp",
+      "name": "proprietary software solution sort numeric descending of potential gain in HTP",
       "from": "proprietary software solution sort",
       "verb": "has a",
-      "to": "numeric descending of potential gain in htp",
+      "to": "numeric descending of potential gain in HTP",
       "translations": {
         "de": {
-          "name": "Sortierung der Lösungen gegen proprietäre Software numerisch absteigend nach potenziellem Gewinn in htp"
+          "name": "Sortierung der Lösungen gegen proprietäre Software numerisch absteigend nach potenziellem Gewinn in HTP"
         },
         "it": {
-          "name": "ordinamento delle soluzioni al software proprietario numerico decrescente per guadagno potenziale in htp"
+          "name": "ordinamento delle soluzioni al software proprietario numerico decrescente per guadagno potenziale in HTP"
         },
         "fr": {
-          "name": "tri des solutions au logiciel propriétaire numérique décroissant selon le gain potentiel en htp"
+          "name": "tri des solutions au logiciel propriétaire numérique décroissant selon le gain potentiel en HTP"
         },
         "es": {
-          "name": "ordenación de las soluciones al software propietario numérica descendente por ganancia potencial en htp"
+          "name": "ordenación de las soluciones al software propietario numérica descendente por ganancia potencial en HTP"
         },
         "zh": {
-          "name": "专有软件解决方案按以 htp 计潜在增益数值降序排序"
+          "name": "专有软件解决方案按以 HTP 计潜在增益数值降序排序"
         },
         "ar": {
-          "name": "فرز تنازلي رقمي لحلول البرمجيات المملوكة حسب الكسب المحتمل بـ htp"
+          "name": "فرز تنازلي رقمي لحلول البرمجيات المملوكة حسب الكسب المحتمل بـ HTP"
         }
       }
     }
@@ -3323,16 +3323,16 @@
     },
     {
       "name": "welfare damage share",
-      "description": "the share of the global happy time points that a problem costs, the share of the GDP it costs multiplied by the factor by which the welfare damage exceeds the money damage, because htp counts the healthy life years that the GDP does not (concept paper introduction)",
-      "expression": "\"potential loss\",\"percent htp\" = \"potential loss\",\"percent\",\"GDP\" * \"welfare weight\",\"factor\"",
-      "latex": "d_{htp} = d_{GDP} \\cdot w",
+      "description": "the share of the global happy time points that a problem costs, the share of the GDP it costs multiplied by the factor by which the welfare damage exceeds the money damage, because HTP counts the healthy life years that the GDP does not (concept paper introduction)",
+      "expression": "\"potential loss\",\"percent HTP\" = \"potential loss\",\"percent\",\"GDP\" * \"welfare weight\",\"factor\"",
+      "latex": "d_{HTP} = d_{GDP} \\cdot w",
       "assigned_word": "welfare weight"
     },
     {
       "name": "avoided welfare loss with a gain factor",
-      "description": "the happy time points that a solution saves, the world htp multiplied by the share of them that the problem costs, by the share of that loss which the solution avoids and by the gain share of the problem, which is 1 for every problem; the result is stated positive, because it is a gain",
-      "expression": "\"potential gain\",\"billion\",\"htp\" = 0 - \"potential loss\",\"percent htp\" * \"world\",\"htp\",\"billion\" * \"loss reduction\",\"percent\" * \"gain share\",\"factor\"",
-      "latex": "G = -d_{htp} \\cdot HTP_{world} \\cdot r \\cdot k",
+      "description": "the happy time points that a solution saves, the world HTP multiplied by the share of them that the problem costs, by the share of that loss which the solution avoids and by the gain share of the problem, which is 1 for every problem; the result is stated positive, because it is a gain",
+      "expression": "\"potential gain\",\"billion\",\"HTP\" = 0 - \"potential loss\",\"percent HTP\" * \"world\",\"HTP\",\"billion\" * \"loss reduction\",\"percent\" * \"gain share\",\"factor\"",
+      "latex": "G = -d_{HTP} \\cdot HTP_{world} \\cdot r \\cdot k",
       "assigned_word": "loss reduction"
     },
     {
@@ -3745,7 +3745,7 @@
         "assumed"
       ],
       "number": "16",
-      "description": "how many times bigger the long run loss is than the loss per year; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
+      "description": "how many times bigger the long run loss is than the loss per year; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world HTP that is based on global warming"
     },
     {
       "words": [
@@ -3755,17 +3755,17 @@
         "assumed"
       ],
       "number": "1.15625",
-      "description": "how much bigger the loss in happy time points is than the loss in GDP; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
+      "description": "how much bigger the loss in happy time points is than the loss in GDP; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world HTP that is based on global warming"
     },
     {
       "words": [
         "world",
-        "htp",
+        "HTP",
         "billion",
         "assumed"
       ],
       "number": "1189.19",
-      "description": "the happy time points of the whole world over the horizon of the ranking, the same placeholder as in problem_global_warming.json, where it sets the scale of the htp gains of every problem"
+      "description": "the happy time points of the whole world over the horizon of the ranking, the same placeholder as in problem_global_warming.json, where it sets the scale of the HTP gains of every problem"
     },
     {
       "words": [
@@ -3775,7 +3775,7 @@
         "assumed"
       ],
       "number": "1",
-      "description": "1 for every problem: the gain is the share of the world htp that the loss reduction avoids, without a factor of its own"
+      "description": "1 for every problem: the gain is the share of the world HTP that the loss reduction avoids, without a factor of its own"
     },
     {
       "words": [
@@ -5278,7 +5278,7 @@
       "words": [
         "proprietary software",
         "potential loss",
-        "percent htp",
+        "percent HTP",
         "assumed"
       ],
       "number": "-0.016811",
@@ -5349,13 +5349,13 @@
         "open standard (proprietary software solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -5363,18 +5363,18 @@
         "open standard (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "1.19949",
-      "note": "0 - -0.016811 * 1189.19 billion htp * 0.06 * 1"
+      "note": "0 - -0.016811 * 1189.19 billion HTP * 0.06 * 1"
     },
     {
       "context": [
         "open standard (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -5384,7 +5384,7 @@
         "open standard (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -5396,7 +5396,7 @@
         "open standard (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -5406,7 +5406,7 @@
         "open standard (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -5538,13 +5538,13 @@
         "open document format (proprietary software solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -5552,18 +5552,18 @@
         "open document format (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.439812",
-      "note": "0 - -0.016811 * 1189.19 billion htp * 0.022 * 1"
+      "note": "0 - -0.016811 * 1189.19 billion HTP * 0.022 * 1"
     },
     {
       "context": [
         "open document format (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -5573,7 +5573,7 @@
         "open document format (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -5585,7 +5585,7 @@
         "open document format (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -5595,7 +5595,7 @@
         "open document format (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -5727,13 +5727,13 @@
         "exit clause (proprietary software solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -5741,18 +5741,18 @@
         "exit clause (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.449808",
-      "note": "0 - -0.016811 * 1189.19 billion htp * 0.0225 * 1"
+      "note": "0 - -0.016811 * 1189.19 billion HTP * 0.0225 * 1"
     },
     {
       "context": [
         "exit clause (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -5762,7 +5762,7 @@
         "exit clause (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -5774,7 +5774,7 @@
         "exit clause (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -5784,7 +5784,7 @@
         "exit clause (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -5916,13 +5916,13 @@
         "data portability (proprietary software solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -5930,18 +5930,18 @@
         "data portability (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.499787",
-      "note": "0 - -0.016811 * 1189.19 billion htp * 0.025 * 1"
+      "note": "0 - -0.016811 * 1189.19 billion HTP * 0.025 * 1"
     },
     {
       "context": [
         "data portability (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -5951,7 +5951,7 @@
         "data portability (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -5963,7 +5963,7 @@
         "data portability (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -5973,7 +5973,7 @@
         "data portability (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -6105,13 +6105,13 @@
         "open-source preference (proprietary software solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -6119,18 +6119,18 @@
         "open-source preference (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "1.04955",
-      "note": "0 - -0.016811 * 1189.19 billion htp * 0.0525 * 1"
+      "note": "0 - -0.016811 * 1189.19 billion HTP * 0.0525 * 1"
     },
     {
       "context": [
         "open-source preference (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -6140,7 +6140,7 @@
         "open-source preference (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -6152,7 +6152,7 @@
         "open-source preference (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -6162,7 +6162,7 @@
         "open-source preference (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -6294,13 +6294,13 @@
         "sovereign tech fund (proprietary software solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -6308,18 +6308,18 @@
         "sovereign tech fund (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.319864",
-      "note": "0 - -0.016811 * 1189.19 billion htp * 0.016 * 1"
+      "note": "0 - -0.016811 * 1189.19 billion HTP * 0.016 * 1"
     },
     {
       "context": [
         "sovereign tech fund (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -6329,7 +6329,7 @@
         "sovereign tech fund (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -6341,7 +6341,7 @@
         "sovereign tech fund (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -6351,7 +6351,7 @@
         "sovereign tech fund (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -6483,13 +6483,13 @@
         "open-source program office (proprietary software solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -6497,18 +6497,18 @@
         "open-source program office (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.359847",
-      "note": "0 - -0.016811 * 1189.19 billion htp * 0.018 * 1"
+      "note": "0 - -0.016811 * 1189.19 billion HTP * 0.018 * 1"
     },
     {
       "context": [
         "open-source program office (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -6518,7 +6518,7 @@
         "open-source program office (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -6530,7 +6530,7 @@
         "open-source program office (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -6540,7 +6540,7 @@
         "open-source program office (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -6672,13 +6672,13 @@
         "public code repository (proprietary software solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -6686,18 +6686,18 @@
         "public code repository (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.329859",
-      "note": "0 - -0.016811 * 1189.19 billion htp * 0.0165 * 1"
+      "note": "0 - -0.016811 * 1189.19 billion HTP * 0.0165 * 1"
     },
     {
       "context": [
         "public code repository (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -6707,7 +6707,7 @@
         "public code repository (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -6719,7 +6719,7 @@
         "public code repository (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -6729,7 +6729,7 @@
         "public code repository (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -6861,13 +6861,13 @@
         "software reuse (proprietary software solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -6875,18 +6875,18 @@
         "software reuse (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.479795",
-      "note": "0 - -0.016811 * 1189.19 billion htp * 0.024 * 1"
+      "note": "0 - -0.016811 * 1189.19 billion HTP * 0.024 * 1"
     },
     {
       "context": [
         "software reuse (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -6896,7 +6896,7 @@
         "software reuse (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -6908,7 +6908,7 @@
         "software reuse (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -6918,7 +6918,7 @@
         "software reuse (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7050,13 +7050,13 @@
         "joint procurement (proprietary software solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7064,18 +7064,18 @@
         "joint procurement (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.349851",
-      "note": "0 - -0.016811 * 1189.19 billion htp * 0.0175 * 1"
+      "note": "0 - -0.016811 * 1189.19 billion HTP * 0.0175 * 1"
     },
     {
       "context": [
         "joint procurement (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7085,7 +7085,7 @@
         "joint procurement (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7097,7 +7097,7 @@
         "joint procurement (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7107,7 +7107,7 @@
         "joint procurement (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7239,13 +7239,13 @@
         "lifecycle costing (proprietary software solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7253,18 +7253,18 @@
         "lifecycle costing (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.359847",
-      "note": "0 - -0.016811 * 1189.19 billion htp * 0.018 * 1"
+      "note": "0 - -0.016811 * 1189.19 billion HTP * 0.018 * 1"
     },
     {
       "context": [
         "lifecycle costing (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7274,7 +7274,7 @@
         "lifecycle costing (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7286,7 +7286,7 @@
         "lifecycle costing (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7296,7 +7296,7 @@
         "lifecycle costing (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7428,13 +7428,13 @@
         "source code escrow (proprietary software solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7442,18 +7442,18 @@
         "source code escrow (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.149936",
-      "note": "0 - -0.016811 * 1189.19 billion htp * 0.0075 * 1"
+      "note": "0 - -0.016811 * 1189.19 billion HTP * 0.0075 * 1"
     },
     {
       "context": [
         "source code escrow (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7463,7 +7463,7 @@
         "source code escrow (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7475,7 +7475,7 @@
         "source code escrow (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7485,7 +7485,7 @@
         "source code escrow (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7617,13 +7617,13 @@
         "source code audit (proprietary software solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7631,18 +7631,18 @@
         "source code audit (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.20991",
-      "note": "0 - -0.016811 * 1189.19 billion htp * 0.0105 * 1"
+      "note": "0 - -0.016811 * 1189.19 billion HTP * 0.0105 * 1"
     },
     {
       "context": [
         "source code audit (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7652,7 +7652,7 @@
         "source code audit (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7664,7 +7664,7 @@
         "source code audit (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7674,7 +7674,7 @@
         "source code audit (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7806,13 +7806,13 @@
         "reproducible build (proprietary software solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7820,18 +7820,18 @@
         "reproducible build (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.0499787",
-      "note": "0 - -0.016811 * 1189.19 billion htp * 0.0025 * 1"
+      "note": "0 - -0.016811 * 1189.19 billion HTP * 0.0025 * 1"
     },
     {
       "context": [
         "reproducible build (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7841,7 +7841,7 @@
         "reproducible build (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7853,7 +7853,7 @@
         "reproducible build (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7863,7 +7863,7 @@
         "reproducible build (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7995,13 +7995,13 @@
         "SBOM (proprietary software solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8009,18 +8009,18 @@
         "SBOM (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.0999574",
-      "note": "0 - -0.016811 * 1189.19 billion htp * 0.005 * 1"
+      "note": "0 - -0.016811 * 1189.19 billion HTP * 0.005 * 1"
     },
     {
       "context": [
         "SBOM (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8030,7 +8030,7 @@
         "SBOM (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8042,7 +8042,7 @@
         "SBOM (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8052,7 +8052,7 @@
         "SBOM (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8184,13 +8184,13 @@
         "update guarantee (proprietary software solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8198,18 +8198,18 @@
         "update guarantee (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.479795",
-      "note": "0 - -0.016811 * 1189.19 billion htp * 0.024 * 1"
+      "note": "0 - -0.016811 * 1189.19 billion HTP * 0.024 * 1"
     },
     {
       "context": [
         "update guarantee (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8219,7 +8219,7 @@
         "update guarantee (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8231,7 +8231,7 @@
         "update guarantee (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8241,7 +8241,7 @@
         "update guarantee (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8373,13 +8373,13 @@
         "right to repair (proprietary software solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8387,18 +8387,18 @@
         "right to repair (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.239898",
-      "note": "0 - -0.016811 * 1189.19 billion htp * 0.012 * 1"
+      "note": "0 - -0.016811 * 1189.19 billion HTP * 0.012 * 1"
     },
     {
       "context": [
         "right to repair (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8408,7 +8408,7 @@
         "right to repair (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8420,7 +8420,7 @@
         "right to repair (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8430,7 +8430,7 @@
         "right to repair (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8562,13 +8562,13 @@
         "cloud switching (proprietary software solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8576,18 +8576,18 @@
         "cloud switching (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.449808",
-      "note": "0 - -0.016811 * 1189.19 billion htp * 0.0225 * 1"
+      "note": "0 - -0.016811 * 1189.19 billion HTP * 0.0225 * 1"
     },
     {
       "context": [
         "cloud switching (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8597,7 +8597,7 @@
         "cloud switching (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8609,7 +8609,7 @@
         "cloud switching (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8619,7 +8619,7 @@
         "cloud switching (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8751,13 +8751,13 @@
         "antitrust enforcement (proprietary software solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8765,18 +8765,18 @@
         "antitrust enforcement (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.359847",
-      "note": "0 - -0.016811 * 1189.19 billion htp * 0.018 * 1"
+      "note": "0 - -0.016811 * 1189.19 billion HTP * 0.018 * 1"
     },
     {
       "context": [
         "antitrust enforcement (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8786,7 +8786,7 @@
         "antitrust enforcement (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8798,7 +8798,7 @@
         "antitrust enforcement (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8808,7 +8808,7 @@
         "antitrust enforcement (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8940,13 +8940,13 @@
         "unbundling (proprietary software solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8954,18 +8954,18 @@
         "unbundling (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.13994",
-      "note": "0 - -0.016811 * 1189.19 billion htp * 0.007 * 1"
+      "note": "0 - -0.016811 * 1189.19 billion HTP * 0.007 * 1"
     },
     {
       "context": [
         "unbundling (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8975,7 +8975,7 @@
         "unbundling (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8987,7 +8987,7 @@
         "unbundling (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8997,7 +8997,7 @@
         "unbundling (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9129,13 +9129,13 @@
         "contract transparency (proprietary software solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9143,18 +9143,18 @@
         "contract transparency (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.299872",
-      "note": "0 - -0.016811 * 1189.19 billion htp * 0.015 * 1"
+      "note": "0 - -0.016811 * 1189.19 billion HTP * 0.015 * 1"
     },
     {
       "context": [
         "contract transparency (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9164,7 +9164,7 @@
         "contract transparency (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9176,7 +9176,7 @@
         "contract transparency (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9186,7 +9186,7 @@
         "contract transparency (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9318,13 +9318,13 @@
         "bug bounty (proprietary software solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9332,18 +9332,18 @@
         "bug bounty (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.0799659",
-      "note": "0 - -0.016811 * 1189.19 billion htp * 0.004 * 1"
+      "note": "0 - -0.016811 * 1189.19 billion HTP * 0.004 * 1"
     },
     {
       "context": [
         "bug bounty (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9353,7 +9353,7 @@
         "bug bounty (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9365,7 +9365,7 @@
         "bug bounty (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9375,7 +9375,7 @@
         "bug bounty (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9507,13 +9507,13 @@
         "staff training (proprietary software solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9521,18 +9521,18 @@
         "staff training (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.399829",
-      "note": "0 - -0.016811 * 1189.19 billion htp * 0.02 * 1"
+      "note": "0 - -0.016811 * 1189.19 billion HTP * 0.02 * 1"
     },
     {
       "context": [
         "staff training (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9542,7 +9542,7 @@
         "staff training (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9554,7 +9554,7 @@
         "staff training (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9564,7 +9564,7 @@
         "staff training (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9696,13 +9696,13 @@
         "in-house development (proprietary software solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9710,18 +9710,18 @@
         "in-house development (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.299872",
-      "note": "0 - -0.016811 * 1189.19 billion htp * 0.015 * 1"
+      "note": "0 - -0.016811 * 1189.19 billion HTP * 0.015 * 1"
     },
     {
       "context": [
         "in-house development (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9731,7 +9731,7 @@
         "in-house development (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9743,7 +9743,7 @@
         "in-house development (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9753,7 +9753,7 @@
         "in-house development (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9885,13 +9885,13 @@
         "desktop migration (proprietary software solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9899,18 +9899,18 @@
         "desktop migration (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.719693",
-      "note": "0 - -0.016811 * 1189.19 billion htp * 0.036 * 1"
+      "note": "0 - -0.016811 * 1189.19 billion HTP * 0.036 * 1"
     },
     {
       "context": [
         "desktop migration (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9920,7 +9920,7 @@
         "desktop migration (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9932,7 +9932,7 @@
         "desktop migration (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9942,7 +9942,7 @@
         "desktop migration (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10074,13 +10074,13 @@
         "sovereign workplace (proprietary software solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10088,18 +10088,18 @@
         "sovereign workplace (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.479795",
-      "note": "0 - -0.016811 * 1189.19 billion htp * 0.024 * 1"
+      "note": "0 - -0.016811 * 1189.19 billion HTP * 0.024 * 1"
     },
     {
       "context": [
         "sovereign workplace (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10109,7 +10109,7 @@
         "sovereign workplace (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10121,7 +10121,7 @@
         "sovereign workplace (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10131,7 +10131,7 @@
         "sovereign workplace (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10263,13 +10263,13 @@
         "sovereign cloud (proprietary software solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10277,18 +10277,18 @@
         "sovereign cloud (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.299872",
-      "note": "0 - -0.016811 * 1189.19 billion htp * 0.015 * 1"
+      "note": "0 - -0.016811 * 1189.19 billion HTP * 0.015 * 1"
     },
     {
       "context": [
         "sovereign cloud (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10298,7 +10298,7 @@
         "sovereign cloud (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10310,7 +10310,7 @@
         "sovereign cloud (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10320,7 +10320,7 @@
         "sovereign cloud (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10452,13 +10452,13 @@
         "open API (proprietary software solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10466,18 +10466,18 @@
         "open API (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.399829",
-      "note": "0 - -0.016811 * 1189.19 billion htp * 0.02 * 1"
+      "note": "0 - -0.016811 * 1189.19 billion HTP * 0.02 * 1"
     },
     {
       "context": [
         "open API (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10487,7 +10487,7 @@
         "open API (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10499,7 +10499,7 @@
         "open API (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10509,7 +10509,7 @@
         "open API (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10641,13 +10641,13 @@
         "interoperability assessment (proprietary software solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10655,18 +10655,18 @@
         "interoperability assessment (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.179923",
-      "note": "0 - -0.016811 * 1189.19 billion htp * 0.009 * 1"
+      "note": "0 - -0.016811 * 1189.19 billion HTP * 0.009 * 1"
     },
     {
       "context": [
         "interoperability assessment (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10676,7 +10676,7 @@
         "interoperability assessment (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10688,7 +10688,7 @@
         "interoperability assessment (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10698,7 +10698,7 @@
         "interoperability assessment (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10830,13 +10830,13 @@
         "security certification (proprietary software solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10844,18 +10844,18 @@
         "security certification (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.119949",
-      "note": "0 - -0.016811 * 1189.19 billion htp * 0.006 * 1"
+      "note": "0 - -0.016811 * 1189.19 billion HTP * 0.006 * 1"
     },
     {
       "context": [
         "security certification (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10865,7 +10865,7 @@
         "security certification (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10877,7 +10877,7 @@
         "security certification (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10887,7 +10887,7 @@
         "security certification (proprietary software solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],

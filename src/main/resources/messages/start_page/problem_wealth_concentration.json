@@ -122,7 +122,7 @@
       "name": "annual"
     },
     {
-      "name": "htp"
+      "name": "HTP"
     },
     {
       "name": "GDP"
@@ -409,10 +409,10 @@
       "to": "potential"
     },
     {
-      "name": "percent htp",
+      "name": "percent HTP",
       "from": "percent",
       "verb": "of",
-      "to": "htp",
+      "to": "HTP",
       "type": "percent"
     },
     {
@@ -504,9 +504,9 @@
     },
     {
       "name": "welfare damage share",
-      "description": "the share of the global happy time points that a problem costs, the share of the GDP it costs multiplied by the factor by which the welfare damage exceeds the money damage, because htp counts the healthy life years that the GDP does not (concept paper introduction)",
-      "expression": "\"potential loss\",\"percent htp\" = \"potential loss\",\"percent\",\"GDP\" * \"welfare weight\",\"factor\"",
-      "latex": "d_{htp} = d_{GDP} \\cdot w",
+      "description": "the share of the global happy time points that a problem costs, the share of the GDP it costs multiplied by the factor by which the welfare damage exceeds the money damage, because HTP counts the healthy life years that the GDP does not (concept paper introduction)",
+      "expression": "\"potential loss\",\"percent HTP\" = \"potential loss\",\"percent\",\"GDP\" * \"welfare weight\",\"factor\"",
+      "latex": "d_{HTP} = d_{GDP} \\cdot w",
       "assigned_word": "welfare weight"
     },
     {
@@ -518,9 +518,9 @@
     },
     {
       "name": "avoided welfare loss with a gain factor",
-      "description": "the happy time points that a solution saves, the world htp multiplied by the share of them that the problem costs, by the share of that loss which the solution avoids and by the gain share of the problem, which is 1 for every problem; the result is stated positive, because it is a gain",
-      "expression": "\"potential gain\",\"billion\",\"htp\" = 0 - \"potential loss\",\"percent htp\" * \"world\",\"htp\",\"billion\" * \"loss reduction\",\"percent\" * \"gain share\",\"factor\"",
-      "latex": "G = -d_{htp} \\cdot HTP_{world} \\cdot r \\cdot k",
+      "description": "the happy time points that a solution saves, the world HTP multiplied by the share of them that the problem costs, by the share of that loss which the solution avoids and by the gain share of the problem, which is 1 for every problem; the result is stated positive, because it is a gain",
+      "expression": "\"potential gain\",\"billion\",\"HTP\" = 0 - \"potential loss\",\"percent HTP\" * \"world\",\"HTP\",\"billion\" * \"loss reduction\",\"percent\" * \"gain share\",\"factor\"",
+      "latex": "G = -d_{HTP} \\cdot HTP_{world} \\cdot r \\cdot k",
       "assigned_word": "loss reduction"
     },
     {
@@ -636,7 +636,7 @@
         "assumed"
       ],
       "number": "16",
-      "description": "how many times bigger the long run loss is than the loss per year; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
+      "description": "how many times bigger the long run loss is than the loss per year; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world HTP that is based on global warming"
     },
     {
       "words": [
@@ -646,7 +646,7 @@
         "assumed"
       ],
       "number": "1.15625",
-      "description": "how much bigger the loss in happy time points is than the loss in GDP; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
+      "description": "how much bigger the loss in happy time points is than the loss in GDP; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world HTP that is based on global warming"
     },
     {
       "words": [
@@ -660,12 +660,12 @@
     {
       "words": [
         "world",
-        "htp",
+        "HTP",
         "billion",
         "assumed"
       ],
       "number": "1189.19",
-      "description": "the happy time points of the whole world over the horizon of the ranking, the same placeholder as in problem_global_warming.json, where it sets the scale of the htp gains of every problem"
+      "description": "the happy time points of the whole world over the horizon of the ranking, the same placeholder as in problem_global_warming.json, where it sets the scale of the HTP gains of every problem"
     },
     {
       "words": [
@@ -675,7 +675,7 @@
         "assumed"
       ],
       "number": "1",
-      "description": "1 for every problem: the gain is the share of the world htp that the loss reduction avoids, without a factor of its own"
+      "description": "1 for every problem: the gain is the share of the world HTP that the loss reduction avoids, without a factor of its own"
     },
     {
       "words": [
@@ -722,7 +722,7 @@
     {
       "words": [
         "wealth concentration",
-        "percent htp",
+        "percent HTP",
         "probability range factor",
         "variance low (system)"
       ],
@@ -732,7 +732,7 @@
     {
       "words": [
         "wealth concentration",
-        "percent htp",
+        "percent HTP",
         "probability range factor",
         "variance high (system)"
       ],
@@ -744,7 +744,7 @@
         "wealth concentration",
         "basic income",
         "billion",
-        "htp",
+        "HTP",
         "probability range factor",
         "variance low (system)"
       ],
@@ -756,7 +756,7 @@
         "wealth concentration",
         "basic income",
         "billion",
-        "htp",
+        "HTP",
         "probability range factor",
         "variance high (system)"
       ],
@@ -886,7 +886,7 @@
       "words": [
         "wealth concentration",
         "potential loss",
-        "percent htp",
+        "percent HTP",
         "assumed"
       ],
       "number": "-0.2035",
@@ -919,13 +919,13 @@
         "basic income",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -934,11 +934,11 @@
         "basic income",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "68.6876",
-      "note": "0 - -0.2035 * 1189.19 billion htp * 28.3833 percent * 1"
+      "note": "0 - -0.2035 * 1189.19 billion HTP * 28.3833 percent * 1"
     },
     {
       "context": [
@@ -1055,7 +1055,7 @@
       "context": [
         "wealth concentration",
         "potential loss",
-        "percent htp",
+        "percent HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -1064,7 +1064,7 @@
       "words": [
         "wealth concentration",
         "potential loss",
-        "percent htp",
+        "percent HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -1075,7 +1075,7 @@
       "context": [
         "wealth concentration",
         "potential loss",
-        "percent htp",
+        "percent HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -1084,7 +1084,7 @@
       "words": [
         "wealth concentration",
         "potential loss",
-        "percent htp",
+        "percent HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -1097,7 +1097,7 @@
         "basic income",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -1108,7 +1108,7 @@
         "basic income",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -1121,7 +1121,7 @@
         "basic income",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -1132,7 +1132,7 @@
         "basic income",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],

@@ -204,7 +204,7 @@
       "name": "year"
     },
     {
-      "name": "htp"
+      "name": "HTP"
     },
     {
       "name": "GDP"
@@ -267,7 +267,7 @@
       "translations": {
         "de": {
           "name": "Aufforstung",
-          "description": "Aufforstung und Wiederaufforstung als Kohlenstoffsenken. Große Bandbreite beim IPCC; Dauerhaftigkeit, Flächenkonkurrenz und Brandrisiko schränken die Verlässlichkeit ein. Übersetzung des deutschen Stichworts „Aufforstung“."
+          "description": "Aufforstung und Wiederaufforstung als Kohlenstoffsenken. Grosse Bandbreite beim IPCC; Dauerhaftigkeit, Flächenkonkurrenz und Brandrisiko schränken die Verlässlichkeit ein. Übersetzung des deutschen Stichworts „Aufforstung“."
         },
         "it": {
           "name": "imboschimento",
@@ -1678,7 +1678,7 @@
       "translations": {
         "de": {
           "name": "Wind (Luftbewegung)",
-          "description": "großräumige Strömung von Gasen oder Luft"
+          "description": "grossräumige Strömung von Gasen oder Luft"
         },
         "it": {
           "name": "vento",
@@ -1999,7 +1999,7 @@
       "translations": {
         "de": {
           "name": "öffentliche CBAM-Berechnung",
-          "description": "die Berechnung des CO2-Grenzausgleichs mit einem öffentlichen, an den Quellen überprüfbaren Werkzeug, damit jeder Importeur und Exporteur den Preis der enthaltenen Emissionen prüfen kann; die wichtigste Maßnahme der Lösung Klimagasemissionen reduzieren und der Teil des CO2-Grenzausgleichs, der sein Haupthindernis beseitigt, die Komplexität der Berechnung (Konzeptpapier Abschnitt 3)"
+          "description": "die Berechnung des CO2-Grenzausgleichs mit einem öffentlichen, an den Quellen überprüfbaren Werkzeug, damit jeder Importeur und Exporteur den Preis der enthaltenen Emissionen prüfen kann; die wichtigste Massnahme der Lösung Klimagasemissionen reduzieren und der Teil des CO2-Grenzausgleichs, der sein Haupthindernis beseitigt, die Komplexität der Berechnung (Konzeptpapier Abschnitt 3)"
         },
         "it": {
           "name": "calcolo pubblico del CBAM",
@@ -2030,7 +2030,7 @@
       "description": "the public CBAM calculation is the global warming solution with the biggest gain, so the start page ranking names it as the solution of global warming",
       "translations": {
         "de": {
-          "description": "die öffentliche CBAM-Berechnung ist die Lösung gegen die globale Erwärmung mit dem größten Gewinn, deshalb nennt die Rangfolge der Startseite sie als die Lösung gegen die globale Erwärmung"
+          "description": "die öffentliche CBAM-Berechnung ist die Lösung gegen die globale Erwärmung mit dem grössten Gewinn, deshalb nennt die Rangfolge der Startseite sie als die Lösung gegen die globale Erwärmung"
         },
         "it": {
           "description": "il calcolo pubblico del CBAM è la soluzione al riscaldamento globale con il guadagno maggiore, perciò la classifica della pagina iniziale lo indica come la soluzione al riscaldamento globale"
@@ -2218,7 +2218,6 @@
       "to": "reward"
     },
     {
-      "name": "EUR per person year",
       "from": "EUR",
       "verb": "per",
       "to": "person year"
@@ -2580,7 +2579,7 @@
       "translations": {
         "de": {
           "name": "Kohleausstieg",
-          "description": "Ersatz von Strom und Wärme aus Kohle durch kohlenstoffarme Erzeugung. Größte einzelne fossile Emissionsquelle. Überschneidet sich stark mit Solarenergie und Windenergie; die Potenziale dürfen nicht addiert werden. Übersetzung des deutschen Stichworts „Kohleausstieg“."
+          "description": "Ersatz von Strom und Wärme aus Kohle durch kohlenstoffarme Erzeugung. Grösste einzelne fossile Emissionsquelle. Überschneidet sich stark mit Solarenergie und Windenergie; die Potenziale dürfen nicht addiert werden. Übersetzung des deutschen Stichworts „Kohleausstieg“."
         },
         "it": {
           "name": "eliminazione graduale del carbone",
@@ -2613,7 +2612,7 @@
       "translations": {
         "de": {
           "name": "Methanreduktion",
-          "description": "Senkung von CH4 aus Öl, Gas, Kohle, Abfall und Landwirtschaft. UNEP/CCAC: bis zu 45 Prozent (180 Mt CH4/yr, etwa 5 Gt CO2-eq bei GWP100) bis 2030, wodurch bis in die 2040er-Jahre etwa 0,3 Grad Celsius vermieden werden; die Mehrheit der Maßnahmen zu niedrigen oder negativen Kosten. Übersetzung des deutschen Stichworts „Methanreduktion“."
+          "description": "Senkung von CH4 aus Öl, Gas, Kohle, Abfall und Landwirtschaft. UNEP/CCAC: bis zu 45 Prozent (180 Mt CH4/yr, etwa 5 Gt CO2-eq bei GWP100) bis 2030, wodurch bis in die 2040er-Jahre etwa 0,3 Grad Celsius vermieden werden; die Mehrheit der Massnahmen zu niedrigen oder negativen Kosten. Übersetzung des deutschen Stichworts „Methanreduktion“."
         },
         "it": {
           "name": "riduzione del metano",
@@ -2646,7 +2645,7 @@
       "translations": {
         "de": {
           "name": "Energieeffizienz",
-          "description": "Sektorübergreifende Effizienz in Industrie, Gebäuden, Geräten und Prozessen. Die IEA nennt sie den ersten Brennstoff; die meisten Maßnahmen haben negative Lebenszykluskosten. Übersetzung des deutschen Stichworts „Energieeffizienz“."
+          "description": "Sektorübergreifende Effizienz in Industrie, Gebäuden, Geräten und Prozessen. Die IEA nennt sie den ersten Brennstoff; die meisten Massnahmen haben negative Lebenszykluskosten. Übersetzung des deutschen Stichworts „Energieeffizienz“."
         },
         "it": {
           "name": "efficienza energetica",
@@ -2745,7 +2744,7 @@
       "translations": {
         "de": {
           "name": "Fernwärme",
-          "description": "Dekarbonisierte Wärmenetze mit Abwärme, großen Wärmepumpen, Geothermie und thermischen Speichern in dicht besiedelten Gebieten. Übersetzung des deutschen Stichworts „Fernwärme“."
+          "description": "Dekarbonisierte Wärmenetze mit Abwärme, grossen Wärmepumpen, Geothermie und thermischen Speichern in dicht besiedelten Gebieten. Übersetzung des deutschen Stichworts „Fernwärme“."
         },
         "it": {
           "name": "teleriscaldamento",
@@ -2778,7 +2777,7 @@
       "translations": {
         "de": {
           "name": "Solarenergie",
-          "description": "Photovoltaik im Kraftwerksmaßstab und auf Dächern. Größtes und günstigstes Potenzial für 2030 in IPCC AR6 Abbildung SPM.7; der Ausbau ist bereits auf einem steilen Wachstumspfad. Übersetzung des deutschen Stichworts „Solarenergie“."
+          "description": "Photovoltaik im Kraftwerksmassstab und auf Dächern. Grösstes und günstigstes Potenzial für 2030 in IPCC AR6 Abbildung SPM.7; der Ausbau ist bereits auf einem steilen Wachstumspfad. Übersetzung des deutschen Stichworts „Solarenergie“."
         },
         "it": {
           "name": "energia solare",
@@ -2811,7 +2810,7 @@
       "translations": {
         "de": {
           "name": "Windenergie",
-          "description": "Windkraft an Land und auf See. Zweitgrößtes kostengünstiges Potenzial für 2030 in IPCC AR6 Abbildung SPM.7. Übersetzung des deutschen Stichworts „Windenergie“."
+          "description": "Windkraft an Land und auf See. Zweitgrösstes kostengünstiges Potenzial für 2030 in IPCC AR6 Abbildung SPM.7. Übersetzung des deutschen Stichworts „Windenergie“."
         },
         "it": {
           "name": "energia eolica",
@@ -2877,7 +2876,7 @@
       "translations": {
         "de": {
           "name": "Geothermie",
-          "description": "Geothermischer Strom und direkte Wärmenutzung, einschließlich neu entstehender tiefer und stimulierter Systeme. Übersetzung des deutschen Stichworts „Geothermie“."
+          "description": "Geothermischer Strom und direkte Wärmenutzung, einschliesslich neu entstehender tiefer und stimulierter Systeme. Übersetzung des deutschen Stichworts „Geothermie“."
         },
         "it": {
           "name": "energia geotermica",
@@ -2910,7 +2909,7 @@
       "translations": {
         "de": {
           "name": "Energiespeicher",
-          "description": "Batterien, Pumpspeicher und Langzeitspeicher. Ermöglicher, der variable erneuerbare Energien erschließt, statt die Emissionen direkt zu senken; das Potenzial wird als ermöglichte Reduktion gezählt. Übersetzung des deutschen Stichworts „Energiespeicher“."
+          "description": "Batterien, Pumpspeicher und Langzeitspeicher. Ermöglicher, der variable erneuerbare Energien erschliesst, statt die Emissionen direkt zu senken; das Potenzial wird als ermöglichte Reduktion gezählt. Übersetzung des deutschen Stichworts „Energiespeicher“."
         },
         "it": {
           "name": "accumulo di energia",
@@ -3279,7 +3278,7 @@
       "translations": {
         "de": {
           "name": "Moorwiedervernässung",
-          "description": "Wiedervernässung entwässerter Moore, die derzeit weltweit in der Größenordnung von 1 bis 2 Gt CO2-eq/yr emittieren. Übersetzung des deutschen Stichworts „Wiedervernässung“."
+          "description": "Wiedervernässung entwässerter Moore, die derzeit weltweit in der Grössenordnung von 1 bis 2 Gt CO2-eq/yr emittieren. Übersetzung des deutschen Stichworts „Wiedervernässung“."
         },
         "it": {
           "name": "riumidificazione delle torbiere",
@@ -3576,7 +3575,7 @@
       "translations": {
         "de": {
           "name": "reduzierter Fleischkonsum",
-          "description": "Wandel hin zu pflanzenreicher Ernährung. Das IPCC-Potenzial nachhaltiger gesunder Ernährung schließt frei werdende Agrarflächen ein; finanziell sehr günstig, im Verhalten langsam. Übersetzung des deutschen Stichworts „Weniger Fleisch“."
+          "description": "Wandel hin zu pflanzenreicher Ernährung. Das IPCC-Potenzial nachhaltiger gesunder Ernährung schliesst frei werdende Agrarflächen ein; finanziell sehr günstig, im Verhalten langsam. Übersetzung des deutschen Stichworts „Weniger Fleisch“."
         },
         "it": {
           "name": "consumo di carne ridotto",
@@ -3774,7 +3773,7 @@
       "translations": {
         "de": {
           "name": "Klimafinanzierung",
-          "description": "Vergünstigte Finanzierung und Risikominderung für Klimaschutz in Entwicklungsländern; Ermöglicher, dessen Potenzial die Reduktion ist, die er erschließt. Übersetzung des deutschen Stichworts „Klimafinanzierung“."
+          "description": "Vergünstigte Finanzierung und Risikominderung für Klimaschutz in Entwicklungsländern; Ermöglicher, dessen Potenzial die Reduktion ist, die er erschliesst. Übersetzung des deutschen Stichworts „Klimafinanzierung“."
         },
         "it": {
           "name": "finanza climatica",
@@ -5872,36 +5871,36 @@
       }
     },
     {
-      "name": "percent htp",
-      "description": "a share of the happy time points of the world, one number type, so that a loss is shown in percent htp",
+      "name": "percent HTP",
+      "description": "a share of the happy time points of the world, one number type, so that a loss is shown in percent HTP",
       "from": "percent",
       "verb": "of",
-      "to": "htp",
+      "to": "HTP",
       "type": "percent",
       "translations": {
         "de": {
-          "name": "Prozent htp",
-          "description": "ein Anteil der zeitgewichteten Glückspunkte der Welt, ein Zahlentyp, damit ein Verlust in Prozent htp angezeigt wird"
+          "name": "Prozent HTP",
+          "description": "ein Anteil der zeitgewichteten Glückspunkte der Welt, ein Zahlentyp, damit ein Verlust in Prozent HTP angezeigt wird"
         },
         "it": {
-          "name": "percento htp",
-          "description": "una quota dei punti felicità ponderati nel tempo del mondo, un tipo di numero, in modo che una perdita sia mostrata in percento htp"
+          "name": "percento HTP",
+          "description": "una quota dei punti felicità ponderati nel tempo del mondo, un tipo di numero, in modo che una perdita sia mostrata in percento HTP"
         },
         "fr": {
-          "name": "pour cent htp",
-          "description": "une part des points de bonheur pondérés par le temps du monde, un type de nombre, de sorte qu'une perte soit affichée en pour cent htp"
+          "name": "pour cent HTP",
+          "description": "une part des points de bonheur pondérés par le temps du monde, un type de nombre, de sorte qu'une perte soit affichée en pour cent HTP"
         },
         "es": {
-          "name": "por ciento htp",
-          "description": "una parte de los puntos de felicidad ponderados por el tiempo del mundo, un tipo de número, de modo que una pérdida se muestre en por ciento htp"
+          "name": "por ciento HTP",
+          "description": "una parte de los puntos de felicidad ponderados por el tiempo del mundo, un tipo de número, de modo que una pérdida se muestre en por ciento HTP"
         },
         "zh": {
-          "name": "htp 百分比",
-          "description": "世界时间加权快乐点数的一部分，一种数字类型，使损失以 htp 百分比显示"
+          "name": "HTP 百分比",
+          "description": "世界时间加权快乐点数的一部分，一种数字类型，使损失以 HTP 百分比显示"
         },
         "ar": {
-          "name": "نسبة مئوية من htp",
-          "description": "حصة من نقاط السعادة المرجحة زمنيا في العالم، نوع رقمي واحد، بحيث تُعرض الخسارة بنسبة مئوية من htp"
+          "name": "نسبة مئوية من HTP",
+          "description": "حصة من نقاط السعادة المرجحة زمنيا في العالم، نوع رقمي واحد، بحيث تُعرض الخسارة بنسبة مئوية من HTP"
         }
       }
     },
@@ -5940,7 +5939,7 @@
       "translations": {
         "de": {
           "name": "langfristiges Wachstum",
-          "description": "wie viel Mal größer der langfristige Verlust ist als der Verlust pro Jahr"
+          "description": "wie viel Mal grösser der langfristige Verlust ist als der Verlust pro Jahr"
         },
         "it": {
           "name": "crescita di lungo periodo",
@@ -5973,7 +5972,7 @@
       "translations": {
         "de": {
           "name": "Wohlfahrtsgewicht",
-          "description": "wie viel Mal größer der Verlust in zeitgewichteten Glückspunkten ist als der Verlust im BIP"
+          "description": "wie viel Mal grösser der Verlust in zeitgewichteten Glückspunkten ist als der Verlust im BIP"
         },
         "it": {
           "name": "ponderazione del benessere",
@@ -6002,7 +6001,7 @@
     {
       "name": "global happy time points",
       "description": "convert a share of the global welfare given in percent into happy time points by multiplying it with the number of humans on earth, so that a percent loss or gain can be compared with absolute welfare numbers",
-      "expression": "\"htp\" = \"htp\",\"percent\" * \"global\",\"human\",\"population\"",
+      "expression": "\"HTP\" = \"HTP\",\"percent\" * \"global\",\"human\",\"population\"",
       "assigned_word": "population"
     },
     {
@@ -6160,34 +6159,34 @@
     },
     {
       "name": "welfare damage share",
-      "description": "the share of the global happy time points that a problem costs, the share of the GDP it costs multiplied by the factor by which the welfare damage exceeds the money damage, because htp counts the healthy life years that the GDP does not (concept paper introduction)",
-      "expression": "\"potential loss\",\"percent htp\" = \"potential loss\",\"percent\",\"GDP\" * \"welfare weight\",\"factor\"",
-      "latex": "d_{htp} = d_{GDP} \\cdot w",
+      "description": "the share of the global happy time points that a problem costs, the share of the GDP it costs multiplied by the factor by which the welfare damage exceeds the money damage, because HTP counts the healthy life years that the GDP does not (concept paper introduction)",
+      "expression": "\"potential loss\",\"percent HTP\" = \"potential loss\",\"percent\",\"GDP\" * \"welfare weight\",\"factor\"",
+      "latex": "d_{HTP} = d_{GDP} \\cdot w",
       "assigned_word": "welfare weight",
       "translations": {
         "de": {
           "name": "Wohlfahrtsschadensanteil",
-          "description": "der Anteil der globalen zeitgewichteten Glückspunkte, den ein Problem kostet, der Anteil des BIP, den es kostet, multipliziert mit dem Faktor, um den der Wohlfahrtsschaden den Geldschaden übersteigt, weil htp die gesunden Lebensjahre zählt, die das BIP nicht zählt (Einleitung des Konzeptpapiers)"
+          "description": "der Anteil der globalen zeitgewichteten Glückspunkte, den ein Problem kostet, der Anteil des BIP, den es kostet, multipliziert mit dem Faktor, um den der Wohlfahrtsschaden den Geldschaden übersteigt, weil HTP die gesunden Lebensjahre zählt, die das BIP nicht zählt (Einleitung des Konzeptpapiers)"
         },
         "it": {
           "name": "quota di danno al benessere",
-          "description": "la quota dei punti felicità globali ponderati nel tempo che un problema costa, la quota del PIL che costa moltiplicata per il fattore di cui il danno al benessere supera il danno monetario, perché htp conta gli anni di vita in salute che il PIL non conta (introduzione del documento di concetto)"
+          "description": "la quota dei punti felicità globali ponderati nel tempo che un problema costa, la quota del PIL che costa moltiplicata per il fattore di cui il danno al benessere supera il danno monetario, perché HTP conta gli anni di vita in salute che il PIL non conta (introduzione del documento di concetto)"
         },
         "fr": {
           "name": "quote-part des dommages au bien-être",
-          "description": "la part des points de bonheur mondiaux pondérés par le temps qu'un problème coûte, la part du PIB qu'il coûte multipliée par le facteur dont le dommage au bien-être dépasse le dommage monétaire, car htp compte les années de vie en bonne santé que le PIB ne compte pas (introduction du document de concept)"
+          "description": "la part des points de bonheur mondiaux pondérés par le temps qu'un problème coûte, la part du PIB qu'il coûte multipliée par le facteur dont le dommage au bien-être dépasse le dommage monétaire, car HTP compte les années de vie en bonne santé que le PIB ne compte pas (introduction du document de concept)"
         },
         "es": {
           "name": "cuota del daño al bienestar",
-          "description": "la proporción de los puntos de felicidad globales ponderados por el tiempo que un problema cuesta, la proporción del PIB que cuesta multiplicada por el factor en que el daño al bienestar supera al daño monetario, porque htp cuenta los años de vida saludable que el PIB no cuenta (introducción del documento conceptual)"
+          "description": "la proporción de los puntos de felicidad globales ponderados por el tiempo que un problema cuesta, la proporción del PIB que cuesta multiplicada por el factor en que el daño al bienestar supera al daño monetario, porque HTP cuenta los años de vida saludable que el PIB no cuenta (introducción del documento conceptual)"
         },
         "zh": {
           "name": "福祉损害份额",
-          "description": "某个问题所耗费的全球时间加权快乐点数份额，即其耗费的国内生产总值份额乘以福祉损害超过货币损害的倍数，因为 htp 计入了国内生产总值未计入的健康生命年（概念文件引言）"
+          "description": "某个问题所耗费的全球时间加权快乐点数份额，即其耗费的国内生产总值份额乘以福祉损害超过货币损害的倍数，因为 HTP 计入了国内生产总值未计入的健康生命年（概念文件引言）"
         },
         "ar": {
           "name": "حصة ضرر الرفاه",
-          "description": "حصة نقاط السعادة العالمية المرجحة زمنيًا التي تكلفها مشكلة ما، أي حصة الناتج المحلي الإجمالي التي تكلفها مضروبة في العامل الذي يتجاوز به ضرر الرفاه الضرر النقدي، لأن htp تحتسب سنوات الحياة الصحية التي لا يحتسبها الناتج المحلي الإجمالي (مقدمة ورقة المفهوم)"
+          "description": "حصة نقاط السعادة العالمية المرجحة زمنيًا التي تكلفها مشكلة ما، أي حصة الناتج المحلي الإجمالي التي تكلفها مضروبة في العامل الذي يتجاوز به ضرر الرفاه الضرر النقدي، لأن HTP تحتسب سنوات الحياة الصحية التي لا يحتسبها الناتج المحلي الإجمالي (مقدمة ورقة المفهوم)"
         }
       }
     },
@@ -6227,8 +6226,8 @@
     {
       "name": "avoided welfare loss",
       "description": "the happy time points that a solution saves, the world happy time points multiplied by the share of them that the problem costs and by the share of that loss which the solution avoids; the result is stated positive, because it is a gain",
-      "expression": "\"potential gain\",\"billion\",\"htp\" = 0 - \"potential loss\",\"percent htp\" * \"world\",\"htp\",\"billion\" * \"loss reduction\",\"percent\"",
-      "latex": "G = -d_{htp} \\cdot HTP_{world} \\cdot r",
+      "expression": "\"potential gain\",\"billion\",\"HTP\" = 0 - \"potential loss\",\"percent HTP\" * \"world\",\"HTP\",\"billion\" * \"loss reduction\",\"percent\"",
+      "latex": "G = -d_{HTP} \\cdot HTP_{world} \\cdot r",
       "assigned_word": "loss reduction",
       "translations": {
         "de": {
@@ -6266,7 +6265,7 @@
       "translations": {
         "de": {
           "name": "vermiedener Verlust in Billionen EUR",
-          "description": "der potenzielle Gewinn einer Lösung in Billionen EUR, der potenzielle Verlust des Problems multipliziert mit dem Anteil des Verlusts, den die Lösung vermeidet, sodass der Gewinn in der Einheit des Verlusts angegeben wird und nie größer als der Verlust ist"
+          "description": "der potenzielle Gewinn einer Lösung in Billionen EUR, der potenzielle Verlust des Problems multipliziert mit dem Anteil des Verlusts, den die Lösung vermeidet, sodass der Gewinn in der Einheit des Verlusts angegeben wird und nie grösser als der Verlust ist"
         },
         "it": {
           "name": "perdita evitata in migliaia di miliardi di EUR",
@@ -6405,7 +6404,7 @@
       "translations": {
         "de": {
           "name": "Verlustreduktion durch eine Klimalösung",
-          "description": "Der Anteil des potenziellen Verlusts der globalen Erwärmung, den eine Klimalösung vermeidet: ihre zentrale erwartete Rendite geteilt durch die globalen Treibhausgasemissionen; dasselbe Maß wie die Verlustreduktion der Lösung in problem_global_warming.json."
+          "description": "Der Anteil des potenziellen Verlusts der globalen Erwärmung, den eine Klimalösung vermeidet: ihre zentrale erwartete Rendite geteilt durch die globalen Treibhausgasemissionen; dasselbe Mass wie die Verlustreduktion der Lösung in problem_global_warming.json."
         },
         "it": {
           "name": "riduzione della perdita da parte di una soluzione climatica",
@@ -6700,7 +6699,7 @@
       "translations": {
         "de": {
           "name": "UNEP CCAC Global Methane Assessment 2021",
-          "description": "UNEP und Climate and Clean Air Coalition, 2021: Global Methane Assessment. Verfügbare Maßnahmen können das anthropogene Methan bis 2030 um etwa 45 Prozent (etwa 180 Mt CH4/yr) senken, wodurch bis in die 2040er-Jahre fast 0,3 Grad Celsius vermieden werden."
+          "description": "UNEP und Climate and Clean Air Coalition, 2021: Global Methane Assessment. Verfügbare Massnahmen können das anthropogene Methan bis 2030 um etwa 45 Prozent (etwa 180 Mt CH4/yr) senken, wodurch bis in die 2040er-Jahre fast 0,3 Grad Celsius vermieden werden."
         },
         "it": {
           "name": "UNEP CCAC Global Methane Assessment 2021",
@@ -7059,7 +7058,7 @@
     {
       "words": [
         "global warming",
-        "percent htp",
+        "percent HTP",
         "probability range factor",
         "variance low (system)"
       ],
@@ -7069,7 +7068,7 @@
     {
       "words": [
         "global warming",
-        "percent htp",
+        "percent HTP",
         "probability range factor",
         "variance high (system)"
       ],
@@ -7081,7 +7080,7 @@
         "global warming",
         "public CBAM calculation",
         "billion",
-        "htp",
+        "HTP",
         "probability range factor",
         "variance low (system)"
       ],
@@ -7093,7 +7092,7 @@
         "global warming",
         "public CBAM calculation",
         "billion",
-        "htp",
+        "HTP",
         "probability range factor",
         "variance high (system)"
       ],
@@ -7163,17 +7162,17 @@
         "assumed"
       ],
       "number": "1.15625",
-      "description": "how much bigger the loss in happy time points is than the loss in GDP, because htp counts the healthy life years that a warming costs and the GDP does not (concept paper: htp extends the lower two levels of Maslow by the DALY index); the factor that every problem uses"
+      "description": "how much bigger the loss in happy time points is than the loss in GDP, because HTP counts the healthy life years that a warming costs and the GDP does not (concept paper: HTP extends the lower two levels of Maslow by the DALY index); the factor that every problem uses"
     },
     {
       "words": [
         "world",
-        "htp",
+        "HTP",
         "billion",
         "assumed"
       ],
       "number": "1189.19",
-      "description": "the happy time points of the whole world over the horizon of the ranking, the healthy life years that all humans can live (concept paper: htp is the DALY index of the World Health Organization extended by the basic needs); a placeholder that sets the scale of the htp gains of every problem, to be replaced by the population times the horizon of the ranking"
+      "description": "the happy time points of the whole world over the horizon of the ranking, the healthy life years that all humans can live (concept paper: HTP is the DALY index of the World Health Organization extended by the basic needs); a placeholder that sets the scale of the HTP gains of every problem, to be replaced by the population times the horizon of the ranking"
     },
     {
       "words": [
@@ -14836,7 +14835,7 @@
       "words": [
         "global warming",
         "potential loss",
-        "percent htp",
+        "percent HTP",
         "assumed"
       ],
       "number": "-0.37",
@@ -14869,12 +14868,12 @@
         "public CBAM calculation",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "formula": "avoided welfare loss",
       "words": [
@@ -14882,11 +14881,11 @@
         "public CBAM calculation",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "320.01",
-      "note": "0 - -0.37 * 1189.19 billion htp * 72.73 percent"
+      "note": "0 - -0.37 * 1189.19 billion HTP * 72.73 percent"
     },
     {
       "context": [
@@ -15051,7 +15050,7 @@
       "context": [
         "global warming",
         "potential loss",
-        "percent htp",
+        "percent HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -15060,7 +15059,7 @@
       "words": [
         "global warming",
         "potential loss",
-        "percent htp",
+        "percent HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -15071,7 +15070,7 @@
       "context": [
         "global warming",
         "potential loss",
-        "percent htp",
+        "percent HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -15080,7 +15079,7 @@
       "words": [
         "global warming",
         "potential loss",
-        "percent htp",
+        "percent HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -15093,7 +15092,7 @@
         "public CBAM calculation",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -15104,7 +15103,7 @@
         "public CBAM calculation",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -15117,7 +15116,7 @@
         "public CBAM calculation",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -15128,7 +15127,7 @@
         "public CBAM calculation",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -15340,22 +15339,22 @@
         "coal phase-out (climate solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "words": [
         "coal phase-out (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": 26.6596,
-      "note": "0 - -0.37 * 1189.19 billion htp * 0.06059; the loss share and the world htp are numbers of problem_global_warming.json read from the database"
+      "note": "0 - -0.37 * 1189.19 billion HTP * 0.06059; the loss share and the world HTP are numbers of problem_global_warming.json read from the database"
     },
     {
       "formula": "probability range low",
@@ -15363,7 +15362,7 @@
         "coal phase-out (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -15372,7 +15371,7 @@
         "coal phase-out (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -15384,7 +15383,7 @@
         "coal phase-out (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -15393,7 +15392,7 @@
         "coal phase-out (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -15535,18 +15534,18 @@
         "methane reduction (climate solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "words": [
         "methane reduction (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": 16.4076
@@ -15557,7 +15556,7 @@
         "methane reduction (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -15566,7 +15565,7 @@
         "methane reduction (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -15578,7 +15577,7 @@
         "methane reduction (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -15587,7 +15586,7 @@
         "methane reduction (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -15729,18 +15728,18 @@
         "energy efficiency (climate solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "words": [
         "energy efficiency (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": 16.9664
@@ -15751,7 +15750,7 @@
         "energy efficiency (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -15760,7 +15759,7 @@
         "energy efficiency (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -15772,7 +15771,7 @@
         "energy efficiency (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -15781,7 +15780,7 @@
         "energy efficiency (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -15923,18 +15922,18 @@
         "building renovation",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "words": [
         "building renovation",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": 4.19496
@@ -15945,7 +15944,7 @@
         "building renovation",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -15954,7 +15953,7 @@
         "building renovation",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -15966,7 +15965,7 @@
         "building renovation",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -15975,7 +15974,7 @@
         "building renovation",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -16117,18 +16116,18 @@
         "heat pumps",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "words": [
         "heat pumps",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": 4.8488
@@ -16139,7 +16138,7 @@
         "heat pumps",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -16148,7 +16147,7 @@
         "heat pumps",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -16160,7 +16159,7 @@
         "heat pumps",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -16169,7 +16168,7 @@
         "heat pumps",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -16311,18 +16310,18 @@
         "district heating (climate solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "words": [
         "district heating (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": 2.0508
@@ -16333,7 +16332,7 @@
         "district heating (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -16342,7 +16341,7 @@
         "district heating (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -16354,7 +16353,7 @@
         "district heating (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -16363,7 +16362,7 @@
         "district heating (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -16505,18 +16504,18 @@
         "solar energy (climate solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "words": [
         "solar energy (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": 29.3656
@@ -16527,7 +16526,7 @@
         "solar energy (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -16536,7 +16535,7 @@
         "solar energy (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -16548,7 +16547,7 @@
         "solar energy (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -16557,7 +16556,7 @@
         "solar energy (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -16699,18 +16698,18 @@
         "wind energy (climate solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "words": [
         "wind energy (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": 22.968
@@ -16721,7 +16720,7 @@
         "wind energy (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -16730,7 +16729,7 @@
         "wind energy (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -16742,7 +16741,7 @@
         "wind energy (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -16751,7 +16750,7 @@
         "wind energy (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -16893,18 +16892,18 @@
         "hydropower (climate solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "words": [
         "hydropower (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": 2.9084
@@ -16915,7 +16914,7 @@
         "hydropower (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -16924,7 +16923,7 @@
         "hydropower (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -16936,7 +16935,7 @@
         "hydropower (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -16945,7 +16944,7 @@
         "hydropower (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -17087,18 +17086,18 @@
         "nuclear energy (climate solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "words": [
         "nuclear energy (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": 1.6782
@@ -17109,7 +17108,7 @@
         "nuclear energy (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -17118,7 +17117,7 @@
         "nuclear energy (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -17130,7 +17129,7 @@
         "nuclear energy (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -17139,7 +17138,7 @@
         "nuclear energy (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -17281,18 +17280,18 @@
         "geothermal energy (climate solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "words": [
         "geothermal energy (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": 1.6408
@@ -17303,7 +17302,7 @@
         "geothermal energy (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -17312,7 +17311,7 @@
         "geothermal energy (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -17324,7 +17323,7 @@
         "geothermal energy (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -17333,7 +17332,7 @@
         "geothermal energy (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -17475,18 +17474,18 @@
         "energy storage (climate solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "words": [
         "energy storage (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": 5.368
@@ -17497,7 +17496,7 @@
         "energy storage (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -17506,7 +17505,7 @@
         "energy storage (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -17518,7 +17517,7 @@
         "energy storage (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -17527,7 +17526,7 @@
         "energy storage (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -17669,18 +17668,18 @@
         "grid expansion (climate solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "words": [
         "grid expansion (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": 6.0588
@@ -17691,7 +17690,7 @@
         "grid expansion (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -17700,7 +17699,7 @@
         "grid expansion (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -17712,7 +17711,7 @@
         "grid expansion (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -17721,7 +17720,7 @@
         "grid expansion (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -17863,18 +17862,18 @@
         "electrification (climate solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "words": [
         "electrification (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": 9.6932
@@ -17885,7 +17884,7 @@
         "electrification (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -17894,7 +17893,7 @@
         "electrification (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -17906,7 +17905,7 @@
         "electrification (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -17915,7 +17914,7 @@
         "electrification (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -18057,18 +18056,18 @@
         "public transport",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "words": [
         "public transport",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": 1.2307
@@ -18079,7 +18078,7 @@
         "public transport",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -18088,7 +18087,7 @@
         "public transport",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -18100,7 +18099,7 @@
         "public transport",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -18109,7 +18108,7 @@
         "public transport",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -18251,18 +18250,18 @@
         "cycling",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "words": [
         "cycling",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": 0.9693
@@ -18273,7 +18272,7 @@
         "cycling",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -18282,7 +18281,7 @@
         "cycling",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -18294,7 +18293,7 @@
         "cycling",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -18303,7 +18302,7 @@
         "cycling",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -18445,18 +18444,18 @@
         "speed limit (climate solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "words": [
         "speed limit (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": 0.1566
@@ -18467,7 +18466,7 @@
         "speed limit (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -18476,7 +18475,7 @@
         "speed limit (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -18488,7 +18487,7 @@
         "speed limit (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -18497,7 +18496,7 @@
         "speed limit (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -18639,18 +18638,18 @@
         "carbon price",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "words": [
         "carbon price",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": 13.4244
@@ -18661,7 +18660,7 @@
         "carbon price",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -18670,7 +18669,7 @@
         "carbon price",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -18682,7 +18681,7 @@
         "carbon price",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -18691,7 +18690,7 @@
         "carbon price",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -18833,18 +18832,18 @@
         "climate dividend",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "words": [
         "climate dividend",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": 2.4609
@@ -18855,7 +18854,7 @@
         "climate dividend",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -18864,7 +18863,7 @@
         "climate dividend",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -18876,7 +18875,7 @@
         "climate dividend",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -18885,7 +18884,7 @@
         "climate dividend",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -19027,18 +19026,18 @@
         "emissions trading (climate solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "words": [
         "emissions trading (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": 12.1176
@@ -19049,7 +19048,7 @@
         "emissions trading (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -19058,7 +19057,7 @@
         "emissions trading (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -19070,7 +19069,7 @@
         "emissions trading (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -19079,7 +19078,7 @@
         "emissions trading (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -19221,18 +19220,18 @@
         "electric mobility (climate solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "words": [
         "electric mobility (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": 11.9328
@@ -19243,7 +19242,7 @@
         "electric mobility (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -19252,7 +19251,7 @@
         "electric mobility (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -19264,7 +19263,7 @@
         "electric mobility (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -19273,7 +19272,7 @@
         "electric mobility (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -19415,18 +19414,18 @@
         "freight transport (climate solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "words": [
         "freight transport (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": 3.0765
@@ -19437,7 +19436,7 @@
         "freight transport (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -19446,7 +19445,7 @@
         "freight transport (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -19458,7 +19457,7 @@
         "freight transport (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -19467,7 +19466,7 @@
         "freight transport (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -19609,18 +19608,18 @@
         "circular economy (climate solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "words": [
         "circular economy (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": 6.1512
@@ -19631,7 +19630,7 @@
         "circular economy (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -19640,7 +19639,7 @@
         "circular economy (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -19652,7 +19651,7 @@
         "circular economy (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -19661,7 +19660,7 @@
         "circular economy (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -19803,18 +19802,18 @@
         "recycling (climate solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "words": [
         "recycling (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": 1.4542
@@ -19825,7 +19824,7 @@
         "recycling (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -19834,7 +19833,7 @@
         "recycling (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -19846,7 +19845,7 @@
         "recycling (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -19855,7 +19854,7 @@
         "recycling (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -19997,18 +19996,18 @@
         "material efficiency (climate solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "words": [
         "material efficiency (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": 2.2559
@@ -20019,7 +20018,7 @@
         "material efficiency (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -20028,7 +20027,7 @@
         "material efficiency (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -20040,7 +20039,7 @@
         "material efficiency (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -20049,7 +20048,7 @@
         "material efficiency (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -20191,18 +20190,18 @@
         "sufficiency (climate solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "words": [
         "sufficiency (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": 3.2626
@@ -20213,7 +20212,7 @@
         "sufficiency (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -20222,7 +20221,7 @@
         "sufficiency (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -20234,7 +20233,7 @@
         "sufficiency (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -20243,7 +20242,7 @@
         "sufficiency (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -20385,18 +20384,18 @@
         "afforestation",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "words": [
         "afforestation",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": 10.2564
@@ -20407,7 +20406,7 @@
         "afforestation",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -20416,7 +20415,7 @@
         "afforestation",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -20428,7 +20427,7 @@
         "afforestation",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -20437,7 +20436,7 @@
         "afforestation",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -20579,18 +20578,18 @@
         "peatland rewetting",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "words": [
         "peatland rewetting",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": 2.0134
@@ -20601,7 +20600,7 @@
         "peatland rewetting",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -20610,7 +20609,7 @@
         "peatland rewetting",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -20622,7 +20621,7 @@
         "peatland rewetting",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -20631,7 +20630,7 @@
         "peatland rewetting",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -20773,18 +20772,18 @@
         "soil carbon buildup",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "words": [
         "soil carbon buildup",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": 5.0336
@@ -20795,7 +20794,7 @@
         "soil carbon buildup",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -20804,7 +20803,7 @@
         "soil carbon buildup",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -20816,7 +20815,7 @@
         "soil carbon buildup",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -20825,7 +20824,7 @@
         "soil carbon buildup",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -20967,18 +20966,18 @@
         "carbon capture and storage",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "words": [
         "carbon capture and storage",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": 2.3492
@@ -20989,7 +20988,7 @@
         "carbon capture and storage",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -20998,7 +20997,7 @@
         "carbon capture and storage",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -21010,7 +21009,7 @@
         "carbon capture and storage",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -21019,7 +21018,7 @@
         "carbon capture and storage",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -21161,18 +21160,18 @@
         "carbon capture and utilization",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "words": [
         "carbon capture and utilization",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": 0.4567
@@ -21183,7 +21182,7 @@
         "carbon capture and utilization",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -21192,7 +21191,7 @@
         "carbon capture and utilization",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -21204,7 +21203,7 @@
         "carbon capture and utilization",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -21213,7 +21212,7 @@
         "carbon capture and utilization",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -21355,18 +21354,18 @@
         "green hydrogen (climate solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "words": [
         "green hydrogen (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": 3.0202
@@ -21377,7 +21376,7 @@
         "green hydrogen (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -21386,7 +21385,7 @@
         "green hydrogen (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -21398,7 +21397,7 @@
         "green hydrogen (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -21407,7 +21406,7 @@
         "green hydrogen (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -21549,18 +21548,18 @@
         "sustainable agriculture (climate solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "words": [
         "sustainable agriculture (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": 4.19496
@@ -21571,7 +21570,7 @@
         "sustainable agriculture (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -21580,7 +21579,7 @@
         "sustainable agriculture (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -21592,7 +21591,7 @@
         "sustainable agriculture (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -21601,7 +21600,7 @@
         "sustainable agriculture (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -21743,18 +21742,18 @@
         "reduced meat consumption (climate solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "words": [
         "reduced meat consumption (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": 4.8268
@@ -21765,7 +21764,7 @@
         "reduced meat consumption (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -21774,7 +21773,7 @@
         "reduced meat consumption (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -21786,7 +21785,7 @@
         "reduced meat consumption (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -21795,7 +21794,7 @@
         "reduced meat consumption (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -21937,18 +21936,18 @@
         "food waste reduction",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "words": [
         "food waste reduction",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": 5.126
@@ -21959,7 +21958,7 @@
         "food waste reduction",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -21968,7 +21967,7 @@
         "food waste reduction",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -21980,7 +21979,7 @@
         "food waste reduction",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -21989,7 +21988,7 @@
         "food waste reduction",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -22131,18 +22130,18 @@
         "aviation emission reduction",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "words": [
         "aviation emission reduction",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": 1.0441
@@ -22153,7 +22152,7 @@
         "aviation emission reduction",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -22162,7 +22161,7 @@
         "aviation emission reduction",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -22174,7 +22173,7 @@
         "aviation emission reduction",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -22183,7 +22182,7 @@
         "aviation emission reduction",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -22325,18 +22324,18 @@
         "emission standards",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "words": [
         "emission standards",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": 6.7584
@@ -22347,7 +22346,7 @@
         "emission standards",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -22356,7 +22355,7 @@
         "emission standards",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -22368,7 +22367,7 @@
         "emission standards",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -22377,7 +22376,7 @@
         "emission standards",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -22519,18 +22518,18 @@
         "research (climate solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "words": [
         "research (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": 8.4832
@@ -22541,7 +22540,7 @@
         "research (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -22550,7 +22549,7 @@
         "research (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -22562,7 +22561,7 @@
         "research (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -22571,7 +22570,7 @@
         "research (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -22713,18 +22712,18 @@
         "innovation (climate solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "words": [
         "innovation (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": 8.4832
@@ -22735,7 +22734,7 @@
         "innovation (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -22744,7 +22743,7 @@
         "innovation (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -22756,7 +22755,7 @@
         "innovation (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -22765,7 +22764,7 @@
         "innovation (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -22907,18 +22906,18 @@
         "climate finance (climate solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "words": [
         "climate finance (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": 8.3908
@@ -22929,7 +22928,7 @@
         "climate finance (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -22938,7 +22937,7 @@
         "climate finance (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -22950,7 +22949,7 @@
         "climate finance (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -22959,7 +22958,7 @@
         "climate finance (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -23101,18 +23100,18 @@
         "supply chain laws",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "words": [
         "supply chain laws",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": 1.0067
@@ -23123,7 +23122,7 @@
         "supply chain laws",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -23132,7 +23131,7 @@
         "supply chain laws",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -23144,7 +23143,7 @@
         "supply chain laws",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -23153,7 +23152,7 @@
         "supply chain laws",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -23295,18 +23294,18 @@
         "fossil subsidy removal",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "words": [
         "fossil subsidy removal",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": 5.874
@@ -23317,7 +23316,7 @@
         "fossil subsidy removal",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -23326,7 +23325,7 @@
         "fossil subsidy removal",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -23338,7 +23337,7 @@
         "fossil subsidy removal",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -23347,7 +23346,7 @@
         "fossil subsidy removal",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -23489,18 +23488,18 @@
         "education (climate solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "words": [
         "education (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": 4.7168
@@ -23511,7 +23510,7 @@
         "education (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -23520,7 +23519,7 @@
         "education (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -23532,7 +23531,7 @@
         "education (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -23541,7 +23540,7 @@
         "education (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -23683,18 +23682,18 @@
         "digitalization (climate solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "words": [
         "digitalization (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": 2.871
@@ -23705,7 +23704,7 @@
         "digitalization (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -23714,7 +23713,7 @@
         "digitalization (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -23726,7 +23725,7 @@
         "digitalization (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -23735,7 +23734,7 @@
         "digitalization (climate solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -23877,18 +23876,18 @@
         "international agreements",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "assumed",
-        "percent htp"
+        "percent HTP"
       ],
       "words": [
         "international agreements",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": 12.3068
@@ -23899,7 +23898,7 @@
         "international agreements",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -23908,7 +23907,7 @@
         "international agreements",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -23920,7 +23919,7 @@
         "international agreements",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -23929,7 +23928,7 @@
         "international agreements",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],

@@ -107,12 +107,13 @@
     - state.json
     - ip_whitelist.txt
 
-- name: Let the web user run exactly the two server admin actions as root
+- name: Let the web user run exactly the three server admin actions as root
   ansible.builtin.copy:
     dest: /etc/sudoers.d/zukunft-server-admin
     content: |
       # created by the zukunft.com ansible role: lets the server admin page update the program and upgrade the database
-      {{ zukunft_web_user }} ALL=(root) NOPASSWD: {{ zukunft_www_root }}/script/server_admin.sh update-program, {{ zukunft_www_root }}/script/server_admin.sh upgrade-database
+      # and write the pinned pages
+      {{ zukunft_web_user }} ALL=(root) NOPASSWD: {{ zukunft_www_root }}/script/server_admin.sh update-program, {{ zukunft_www_root }}/script/server_admin.sh upgrade-database, {{ zukunft_www_root }}/script/server_admin.sh update-pinned-pages
     mode: "0440"
     validate: visudo -cf %s
 

@@ -49,6 +49,7 @@ include_once html_paths::SANDBOX . 'sandbox.php';
 include_once html_paths::SANDBOX . 'db_object.php';
 include_once html_paths::SHARED_CONST . 'rest_ctrl.php';
 include_once html_paths::USER . 'user_message.php';
+//include_once html_paths::VERB . 'verb.php';
 include_once html_paths::SHARED_CONST . 'views.php';
 include_once html_paths::SHARED_ENUM . 'languages.php';
 include_once html_paths::SHARED_ENUM . 'messages.php';
@@ -64,6 +65,7 @@ use Zukunft\ZukunftCom\main\php\web\helper\data_object;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
 use Zukunft\ZukunftCom\main\php\web\html\rest_call;
 use Zukunft\ZukunftCom\main\php\web\user\user_message;
+use Zukunft\ZukunftCom\main\php\web\verb\verb;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
@@ -196,7 +198,7 @@ r     * unless it is being deleted or excluded (soft-deleted) which does not nee
     {
         $result = parent::input_valid($msg, $action, $url_array);
         if ($action != url_var::CRUD_DELETE and !$this->is_excluded()) {
-            if ($this->name == null or $this->name == '') {
+            if (($this->name == null or $this->name == '') and !$this->is_name_translation_cleared($msg, $action)) {
                 $msg->add_finding_with_vars(msg_id::NAME_EMPTY, [
                     msg_id::VAR_CLASS_NAME => library::class_to_name_translated($this::class)
                 ]);
@@ -204,6 +206,23 @@ r     * unless it is being deleted or excluded (soft-deleted) which does not nee
             }
         }
         return $result;
+    }
+
+    /**
+     * an emptied name on a page in another language removes only the name in this language e.g. by the undo of
+     * the first German name, so that the name in the default language is shown again
+     *
+     * @param user_message $msg with the language of the page
+     * @param string $action the crud action of the change
+     * @return bool true if only the translation of the name is removed
+     */
+    private function is_name_translation_cleared(user_message $msg, string $action): bool
+    {
+        // a verb has no translation, so there the name itself would be emptied
+        return ($action == url_var::CRUD_UPDATE
+            and ($msg->lan ?? languages::DEFAULT) != languages::DEFAULT
+            and $this->is_cleared(url_var::NAME)
+            and $this::class != verb::class);
     }
 
     /**
@@ -321,14 +340,14 @@ r     * unless it is being deleted or excluded (soft-deleted) which does not nee
      * display a word with a link to the main page for the word
      * @param array $url_arr the url parameters of the calling page, which become the back part of the link
      * @param string $style the CSS style that should be used
-     * @param int $msk_id the view that shows the object, overwritten by the child class
+     * @param int|string $msk_id the database id or the code id of the view that shows the object, overwritten by the child class
      * @param string $base_url to set an absolut html path for urls
      * @returns string the html code
      */
     function name_link(
         array  $url_arr = [],
         string $style = '',
-        int $msk_id = views::GROUP_EDIT_ID,
+        int|string $msk_id = views::GROUP_EDIT,
         string $base_url = ''
     ): string
     {
@@ -346,14 +365,14 @@ r     * unless it is being deleted or excluded (soft-deleted) which does not nee
      * @param string $lan the code of the user interface language e.g. "en"
      * @param array $url_arr the url parameters of the calling page, which become the back part of the link
      * @param string $style the CSS style that should be used
-     * @param int $msk_id database id of the view that should be shown
+     * @param int|string $msk_id database id or code id of the view that should be shown
      * @return string the html code of the link with the plural name
      */
     function name_link_plural(
         string  $lan = languages::DEFAULT,
         array   $url_arr = [],
         string  $style = '',
-        int     $msk_id = views::GROUP_EDIT_ID,
+        int|string $msk_id = views::GROUP_EDIT,
         string  $base_url = ''
     ): string
     {

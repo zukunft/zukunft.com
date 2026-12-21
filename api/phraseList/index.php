@@ -164,7 +164,7 @@ if ($db_con->is_open()) {
                 $phr->load_by_code_id($code_id, $msg);
             } else {
                 // a system phrase is requested by its name, because the frontend knows the name
-                // from a shared const but not the database id e.g. "mayor column (system)"
+                // from a shared const but not the database id e.g. "major column (system)"
                 $phr->load_by_name($phr_name, $msg);
             }
             if ($phr->id() != 0) {

@@ -89,6 +89,7 @@ use Zukunft\ZukunftCom\main\php\cfg\helper\data_object;
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_id_object_non_sandbox;
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_object_seq_id;
 use Zukunft\ZukunftCom\main\php\cfg\helper\type_object;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation;
 use Zukunft\ZukunftCom\main\php\cfg\log\change;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_field;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_link;
@@ -115,6 +116,7 @@ use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_list;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_list_named;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_multi;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_named;
+use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_translation;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_value;
 use Zukunft\ZukunftCom\main\php\cfg\system\ip_range;
 use Zukunft\ZukunftCom\main\php\cfg\system\job;
@@ -124,6 +126,7 @@ use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_db;
 use Zukunft\ZukunftCom\main\php\cfg\system\system_time_list;
 use Zukunft\ZukunftCom\main\php\shared\enum\sys_log_functions;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\value\value;
 use Zukunft\ZukunftCom\main\php\cfg\value\value_base;
 use Zukunft\ZukunftCom\main\php\cfg\value\value_time_series;
@@ -191,6 +194,8 @@ include_once paths::MODEL_FORMULA . 'formula_type.php';
 include_once paths::MODEL_FORMULA . 'formula_link_type.php';
 include_once paths::MODEL_LANGUAGE . 'language.php';
 include_once paths::MODEL_LANGUAGE . 'language_form.php';
+include_once paths::MODEL_LANGUAGE . 'translation.php';
+include_once paths::MODEL_SANDBOX . 'sandbox_translation.php';
 include_once paths::MODEL_LOG . 'change_action.php';
 include_once paths::MODEL_LOG . 'change_table.php';
 include_once paths::MODEL_LOG . 'change_field.php';
@@ -210,6 +215,7 @@ include_once paths::MODEL_REF . 'ref_list.php';
 include_once paths::MODEL_REF . 'ref_type.php';
 include_once paths::MODEL_REF . 'source_type.php';
 include_once paths::MODEL_USER . 'user.php';
+include_once paths::MODEL_USER . 'user_db.php';
 include_once paths::MODEL_USER . 'user_log_sum_list.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::MODEL_USER . 'user_official_type.php';
@@ -307,6 +313,7 @@ include_once test_paths::UNIT . 'change_log_tests.php';
 include_once test_paths::UNIT . 'sys_log_tests.php';
 include_once test_paths::UNIT . 'pinned_pages_tests.php';
 include_once test_paths::UNIT . 'install_steps_tests.php';
+include_once test_paths::UNIT . 'server_admin_tests.php';
 include_once test_paths::UNIT . 'import_tests.php';
 include_once test_paths::UNIT . 'json_key_scan_tests.php';
 include_once test_paths::UNIT . 'wikidata_tests.php';
@@ -444,6 +451,8 @@ class test_base
     // files from the first differing byte, because a char diff of a large binary file can take hours
     const string BINARY_SAME = 'the same bytes';
     const int BINARY_DIFF_CONTEXT = 60;
+    // the id of a user that no database has, to test a refused owner change
+    const int UNKNOWN_USER_ID = 2147483647;
     // the result of assert_page_complete for a complete page and the start of the result for a page that the pod has cut
     const string PAGE_COMPLETE = 'the page ends with its closing html tag';
     const string PAGE_CUT_AFTER = 'the page ends after the loading step ';
@@ -3089,37 +3098,39 @@ class test_base
     }
 
     /**
-     * check the SQL statement creation to update a database row
+     * check the SQL statement creation to change the owner of a value or result, which an admin has requested
      * for all allowed SQL database dialects
      *
      * @param sql_creator $sc a sql creator object that can be empty
-     * @param int $usr_id the user id of the target owner
-     * @param sandbox_named|sandbox_multi|CombineObject|db_object_seq_id|user $db_obj must be the same object as the $usr_obj but with the values from the database before the update
-     * @param array $sql_type_array the parameters for the sql statement creation
+     * @param user $usr the target owner
+     * @param sandbox_multi $db_obj the object with the values and the owner from the database before the update
+     * @param float|DateTime|null $val the value of the target owner if it becomes the standard too
      * @return bool true if all tests are fine
      */
     function assert_sql_update_owner(
-        sql_creator                                                     $sc,
-        user                                                            $usr,
-        sandbox_named|sandbox_multi|CombineObject|db_object_seq_id|user $db_obj,
-        array                                                           $sql_type_array = []
+        sql_creator         $sc,
+        user                $usr,
+        sandbox_multi       $db_obj,
+        float|DateTime|null $val = null
     ): bool
     {
-        $msg = new user_message();
-        $sc_par_lst = new sql_type_list($sql_type_array);
+        $msg = new user_message($this->usr_admin);
 
         $usr_obj = $db_obj->clone_all();
         $usr_obj->set_user($usr);
+        if ($val !== null) {
+            $usr_obj->set_value($val);
+        }
 
         // check the Postgres query syntax
         $sc->reset(sql_db::POSTGRES);
-        $qp = $usr_obj->sql_update($sc, $db_obj, $msg, $sc_par_lst);
+        $qp = $usr_obj->sql_update_owner($sc, $db_obj, $msg);
         $result = $this->assert_qp($qp, $sc->db_type);
 
         // ... and check the MySQL query syntax
         if ($result) {
             $sc->reset(sql_db::MYSQL);
-            $qp = $usr_obj->sql_update($sc, $db_obj, $msg, $sc_par_lst);
+            $qp = $usr_obj->sql_update_owner($sc, $db_obj, $msg);
             $result = $this->assert_qp($qp, $sc->db_type);
         }
         return $result;
@@ -4765,28 +4776,21 @@ class test_base
         }
 
         if ($result) {
-            // if the owner deletes it ...
-            $result = $this->write_named_del($sbx, $this->usr1);
-        }
-        /*
-        if ($result) {
-            // ... user 2 is the owner who can change for all users
-            $result = $this->write_sandbox_update_description($sbx, $this->usr2, $old_description);
+            // if the owner deletes it, it is excluded only for the owner ...
+            $sbx->set_user($this->usr1);
+            $result = $sbx->del(new user_message($this->usr1));
         }
         if ($result) {
-            // ... user 1 will also see the updated
-            $result = $this->write_sandbox_check_description($sbx, $this->usr1, $old_description);
+            $result = $this->write_named_check_excluded($sbx, $this->usr1);
         }
         if ($result) {
-            // ... and of course user 2
-            $result = $this->write_sandbox_check_description($sbx, $this->usr2, $old_description);
+            // ... and user 2 still sees the own description, which is the standard now
+            $result = $this->write_named_check_description($sbx, $this->usr2, $new_description);
         }
-
         if ($result) {
-            // if the new owner deletes
-            $result = $this->write_sandbox_del($sbx, $this->usr2);
+            // if the new owner deletes it too, no user uses it any more
+            $result = $this->write_named_del($sbx, $this->usr2);
         }
-        */
         if ($result) {
             // the name is empty and id is not used
             $result = $this->assert_not_exist($sbx, $name, $id);
@@ -5197,20 +5201,21 @@ class test_base
      * @param string $class the class of the test object e.g. word::class, ref::class or group::class
      * @param int|string $id the database (or group) id of the test object whose change log to remove
      * @param user|null $chg_usr null to remove the entries of every user, or only those of this test user
+     * @param string $fld the field whose entries are removed, or empty for the entries of every field
      * @return void
      */
-    private function delete_change_log_of_obj(string $class, int|string $id, ?user $chg_usr = null): void
+    private function delete_change_log_of_obj(string $class, int|string $id, ?user $chg_usr = null, string $fld = ''): void
     {
         global $db_con;
         $msg = new user_message();
         $log_lst = new change_log_list();
         // raise the default page limit so all change log entries of the test row are removed at once
         $log_lst->limit = sql_db::ROW_MAX;
-        $log_lst->load_by_obj_fld($class, $msg, $id, $this->usr_system);
+        $log_lst->load_by_obj_fld($class, $msg, $id, $this->usr_system, $fld);
         // the entries are deleted from the table that they are loaded from e.g. a change_values_* table for a
         // value, because the list loads every entry as a change and a change id is unique only within its table,
         // so a delete by the class of the loaded entry removes the changes of other objects with the same ids
-        $chg_class = $log_lst->change_class($class, $id);
+        $chg_class = $log_lst->change_class($class, $id, $fld);
         $ids = [];
         foreach ($log_lst->lst() as $chg) {
             if ($chg->id() != 0 and $this->is_change_of($chg, $chg_usr)) {
@@ -5479,6 +5484,9 @@ class test_base
         // the entries that the history of the value shows, removed by their ids like the log of a named object,
         // because the delete by the group id below has left them (value_write_url_tests::assert_no_value_history)
         $this->delete_change_log_of_obj(value::class, $grp_id);
+        // the owner changes are in the change tables of the groups (see change_log_list::change_class)
+        $this->delete_change_log_of_obj(value::class, $grp_id, null, user_db::FLD_ID);
+        $this->delete_change_log_of_obj(result::class, $grp_id, null, user_db::FLD_ID);
         $size = $this->value_change_log_size($grp_id);
         foreach (change_log::LOG_CLASSES as $chg_class) {
             if (is_subclass_of($chg_class, change_value::class)) {
@@ -6702,6 +6710,68 @@ class test_base
         }
 
         return $result;
+    }
+
+    /**
+     * check that the owner change of a value, a result or a group is written and logged and that a refused one is not;
+     * the owner at the end is the owner before the test
+     *
+     * @param sandbox_multi $sbx an object of the first test user as loaded from the database
+     * @param string $name the name of the object for the test name
+     * @return void
+     */
+    function write_multi_owner(sandbox_multi $sbx, string $name): void
+    {
+        // the admin requests the change, so the log must name the admin and neither the old nor the new owner
+        $msg = new user_message($this->usr_admin);
+        $owned = clone $sbx;
+
+        $test_name = 'the owner of ' . $name . ' is changed';
+        $t_ok = $owned->set_owner($this->usr2->id(), $msg);
+        $this->assert_true($test_name, $t_ok);
+        $this->assert_multi_owner($sbx, $this->usr2, 'the new owner of ' . $name . ' is in the database');
+        $test_name = '... and the log names the user who has requested the change';
+        $log_lst = new change_log_list();
+        $log_lst->load_by_obj_fld($sbx::class, $msg, $sbx->id(), $this->usr_admin, user_db::FLD_ID);
+        $log_usr = ($log_lst->lst()[0] ?? null)?->get_user()->id();
+        $this->assert($test_name, $log_usr, $this->usr_admin->id());
+        $test_name = '... and the first owner of ' . $name . ' again';
+        $this->assert_true($test_name, $owned->set_owner($this->usr1->id(), $msg));
+        $this->assert_multi_owner($sbx, $this->usr1, 'the first owner of ' . $name . ' is in the database');
+        $test_name = 'nothing is to change for the same owner of ' . $name;
+        $this->assert_true($test_name, $owned->set_owner($this->usr1->id(), $msg));
+        $this->assert_msg($test_name, $msg);
+
+        // negative: a refused owner change leaves the owner of the standard row and of the object unchanged
+        $test_name = 'the owner change of ' . $name . ' to a user who does not exist is refused';
+        $this->assert_false($test_name, $owned->set_owner(self::UNKNOWN_USER_ID, $msg));
+        $this->assert_multi_owner($sbx, $this->usr1, '... and the standard row of ' . $name . ' keeps its owner');
+        $test_name = '... and the object ' . $name . ' continues as its owner';
+        $this->assert($test_name, $owned->owner_id(), $this->usr1->id());
+        $test_name = 'a user who is no admin cannot take over the ownership of ' . $name;
+        $owned->set_user($this->usr2);
+        $this->assert_false($test_name, $owned->take_ownership(new user_message($this->usr2)));
+        $this->assert_multi_owner($sbx, $this->usr1, '... and ' . $name . ' keeps its owner');
+    }
+
+    /**
+     * @param sandbox_multi $sbx the value, result or group to check
+     * @param user $owner the expected owner of the standard row in the database
+     * @param string $test_name the unique description of the test
+     * @return void
+     */
+    function assert_multi_owner(sandbox_multi $sbx, user $owner, string $test_name): void
+    {
+        $msg = new user_message($this->usr1);
+        $chk = $sbx->clone_reset();
+        $chk->set_user($this->usr1);
+        // a result is selected by its group, because the standard load does not know the table of a prime result
+        if ($sbx instanceof result) {
+            $chk->load_by_id($sbx->id(), $msg);
+        } else {
+            $chk->load_standard($sbx->id(), $msg);
+        }
+        $this->assert($test_name, $chk->owner_id(), $owner->id(), self::TIMEOUT_LIMIT_DB, $msg->text());
     }
 
     /**
@@ -8226,6 +8296,40 @@ class test_base
             }
         }
         return $result;
+    }
+
+    /**
+     * check the sql that moves a translation from the first to the second test user on the request of the admin:
+     * the rows are the ones of the owners, but the change log names the admin
+     *
+     * @param sandbox|sandbox_multi $sbx the object whose owner has changed
+     * @param translation $trl the standard translation of one language
+     */
+    function assert_sql_translation_moved(sandbox|sandbox_multi $sbx, translation $trl): void
+    {
+        $sbx_trl = new sandbox_translation();
+        $name = library::class_to_name($sbx::class);
+        $log_usr = ' ' . sql::SELECT . '  ' . sql::PAR_PREFIX . sql::FLD_LOG_REQ_USER . ',';
+        foreach ([sql_db::POSTGRES, sql_db::MYSQL] as $db_type) {
+            $sc = new sql_creator($db_type);
+            $msg = new user_message($this->usr_admin);
+            $qp_add = $sbx_trl->sql_move_add($sbx, $trl, $this->usr2, $sc, $msg);
+            $qp_del = $sbx_trl->sql_move_del($sbx, $trl, $this->usr1, $sc, $msg);
+            foreach (['added' => $qp_add, 'removed' => $qp_del] as $action => $qp) {
+                $test_name = 'the translation of a ' . $name . ' moved to a new owner is ' . $action;
+                $this->assert_qp($qp, $db_type, $test_name);
+                $test_name = '... which the change log names as requested';
+                $this->assert_text_contains($test_name, $qp->sql, $log_usr);
+                $test_name = '... by the admin, who is the first parameter of the call';
+                $call = $qp->call_sql . $qp->call;
+                $this->assert_text_contains($test_name, $call, $qp->name . ' (' . $this->usr_admin->id());
+            }
+        }
+        // negative: without a requesting user nothing is moved, so this needs no database
+        $test_name = 'the translations of a ' . $name . ' are not moved without a requesting user';
+        $msg_no_usr = new user_message(); // without user to check the refusal
+        $is_moved = $sbx_trl->move($sbx, $this->usr1->id(), $this->usr2, $msg_no_usr);
+        $this->assert_false($test_name, $is_moved);
     }
 
 }

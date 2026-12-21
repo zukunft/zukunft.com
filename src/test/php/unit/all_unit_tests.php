@@ -132,6 +132,7 @@ class all_unit_tests extends test_cleanup
         new sys_log_tests()->run($this); // TODO Prio 2 add assert_api_to_ui
         new pinned_pages_tests()->run($this);
         new install_steps_tests()->run($this);
+        new server_admin_tests()->run($this);
         new pod_check_tests()->run($this);
         new test_processes_tests()->run($this);
         new change_log_tests()->run($this); // TODO Prio 2 add assert_api_to_ui  // TODO Prio 2 for version 0.0.6 add import test

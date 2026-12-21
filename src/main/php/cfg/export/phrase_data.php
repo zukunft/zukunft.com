@@ -298,24 +298,26 @@ class phrase_data
             $phr_lst->id_lst(),
             $this->value_phrase_ids($val_lst, $msg),
             $this->result_phrase_ids($res_lst));
-        $phr_lst = $this->complete_phrases($ids, $msg);
+        $all_lst = new phrase_list($usr);
+        $phr_lst = $this->complete_phrases($ids, $all_lst, $msg);
         // the "is a" links between two phrases of the data e.g. stock is a holding, because no value names such a link
         $lnk_ids = $this->parent_triple_ids($phr_lst, $msg);
         if ($lnk_ids != []) {
             // not added to the ids of the formulas below, because no value of the data names the link
-            $phr_lst = $this->complete_phrases(array_merge($phr_lst->id_lst(), $lnk_ids), $msg);
+            $phr_lst = $this->complete_phrases($lnk_ids, $all_lst, $msg);
         }
         // the formulas of the phrases of the data, but not of the sides that only name a triple, because a
         // formula that a page assigns to a shared word e.g. export would be added to every page that names it
-        $data_phr_lst = $this->phrases_by_ids(array_values(array_unique($ids)), $msg);
+        $data_phr_lst = $all_lst->filter_by_ids(new phr_ids(array_unique($ids)));
         $frm_lst = $data_phr_lst->frm_lst($msg);
         $frm_lst->filter_readable_by($usr);
         $this->debug_step('formulas loaded', $frm_lst->count());
-        $frm_ids = array_merge($phr_lst->id_lst(), $this->formula_phrase_ids($frm_lst));
-        $phr_lst = $this->complete_phrases($frm_ids, $msg);
+        $phr_lst = $this->complete_phrases($this->formula_phrase_ids($frm_lst), $all_lst, $msg);
         // the naming triples after the sides, because a side e.g. PV has its own label and acronym
-        $nam_ids = array_merge($phr_lst->id_lst(), $this->naming_triple_ids($phr_lst, $kwd_ids, $msg));
-        $phr_lst = $this->complete_phrases($nam_ids, $msg);
+        $this->complete_phrases($this->naming_triple_ids($phr_lst, $kwd_ids, $msg), $all_lst, $msg);
+        // one load of all phrases, because only the database knows the order of the answer (by usage and its name order)
+        $phr_lst = $this->phrases_by_ids($all_lst->id_lst(), $msg);
+        $phr_lst->filter_readable_by($usr);
         $this->report_missing_value_phrases($val_lst, $phr_lst, $msg);
         $trp_lst = $this->full_triples($phr_lst, $msg);
         $trp_lst->filter_readable_by($usr);
@@ -1076,25 +1078,29 @@ class phrase_data
     }
 
     /**
-     * reload the phrases fully and add the phrases that a triple is built from, until a step adds
+     * add the missing phrases fully loaded and the phrases that a triple is built from, until a step adds
      * no phrase, so that every triple of the data names only phrases that are part of the data;
      * each step checks only the triples of the phrases added by the step before, so a phrase that
      * cannot be loaded e.g. because it is excluded is asked for once and reported
      *
-     * @param array $ids the phrase ids of the data, which may contain an id more than once
+     * @param array $ids the phrase ids to add to the data, which may contain an id more than once
+     * @param phrase_list $all_lst all phrases loaded by the calls before, also the not readable, which is filled up here
      * @param user_message $msg with the requesting user
-     * @return phrase_list the readable phrases with all their fields and the sides of their triples
+     * @return phrase_list all readable phrases of the data with the sides of their triples, in no defined order
      */
-    private function complete_phrases(array $ids, user_message $msg): phrase_list
+    private function complete_phrases(array $ids, phrase_list $all_lst, user_message $msg): phrase_list
     {
-        $all_ids = array_values(array_unique($ids));
-        $load_lst = $this->phrases_by_ids($all_ids, $msg);
-        $not_loaded = array_diff($all_ids, $load_lst->id_lst());
-        $this->debug_step('phrases reloaded', $load_lst->count());
+        $new_ids = array_values(array_diff(array_unique($ids), $all_lst->id_lst()));
+        $all_ids = array_merge($all_lst->id_lst(), $new_ids);
+        $load_lst = $this->phrases_by_ids($new_ids, $msg);
+        $this->add_loaded($all_lst, $load_lst);
+        $not_loaded = array_diff($new_ids, $load_lst->id_lst());
+        $this->debug_step('missing phrases loaded', $load_lst->count());
         $loops = 0;
         while (!$load_lst->is_empty() and $loops < def::MAX_LOOP) {
             $missing = $this->missing_sides($load_lst, $all_ids, $msg);
             $load_lst = $this->phrases_by_ids($missing, $msg);
+            $this->add_loaded($all_lst, $load_lst);
             $not_loaded = array_merge($not_loaded, array_diff($missing, $load_lst->id_lst()));
             $all_ids = array_merge($all_ids, $load_lst->id_lst());
             $loops++;
@@ -1102,9 +1108,22 @@ class phrase_data
         }
         $this->report_loop_limit(!$load_lst->is_empty(), 'side completion', $msg);
         $this->report_not_loaded($not_loaded, $msg);
-        $result = $this->phrases_by_ids($all_ids, $msg);
+        // a copy, because the filter would remove the not readable phrases also from the loaded phrases
+        $result = clone $all_lst;
         $result->filter_readable_by($msg->usr);
         return $result;
+    }
+
+    /**
+     * add the phrases of a load of missing ids without a check for doubles, because no id is loaded twice
+     *
+     * @param phrase_list $all_lst the phrases loaded until now, which is filled up here
+     * @param phrase_list $load_lst the phrases just loaded
+     * @return void
+     */
+    private function add_loaded(phrase_list $all_lst, phrase_list $load_lst): void
+    {
+        $all_lst->set_lst(array_merge($all_lst->lst(), $load_lst->lst()));
     }
 
     /**
@@ -1649,7 +1668,7 @@ class phrase_data
                 if (($lan_obj->description ?? '') != '') {
                     $texts[json_fields::DESCRIPTION] = $lan_obj->description;
                 }
-                if ($lan_obj instanceof word and ($lan_obj->plural ?? '') != '') {
+                if (($lan_obj instanceof word or $lan_obj instanceof triple) and ($lan_obj->plural ?? '') != '') {
                     $texts[json_fields::PLURAL] = $lan_obj->plural;
                 }
                 $result[$part][$obj->name() ?? ''] = $texts;

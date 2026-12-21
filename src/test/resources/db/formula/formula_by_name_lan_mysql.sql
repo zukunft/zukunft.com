@@ -30,6 +30,9 @@ PREPARE formula_by_name_lan FROM
                                 AND lo.formula_name = ?)) OR ((u.formula_name = ? OR (s.formula_name = ?
                                 AND u.formula_name IS NULL)) IS TRUE
                                 AND NOT EXISTS (SELECT ns.formula_id FROM formulas ns
+     LEFT JOIN user_formulas nu  ON ns.formula_id = nu.formula_id
+                                AND nu.user_id = ?
+                                AND nu.language_id = 1
      LEFT JOIN user_formulas nlu ON ns.formula_id = nlu.formula_id
                                 AND nlu.user_id = ?
                                 AND nlu.language_id = ?
@@ -37,4 +40,5 @@ PREPARE formula_by_name_lan FROM
                                 AND nlo.user_id = ns.user_id
                                 AND nlo.language_id = ?
          WHERE (nlu.formula_name = COALESCE(u.formula_name, s.formula_name) OR (nlu.formula_name IS NULL
-           AND nlo.formula_name = COALESCE(u.formula_name, s.formula_name))))))';
+           AND nlo.formula_name = COALESCE(u.formula_name, s.formula_name)))
+           AND COALESCE(nu.excluded, ns.excluded, 0) = 0)))';

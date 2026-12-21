@@ -264,3 +264,22 @@ is done; the 30 s of php that cut the page on the pod are not changed by the tes
 | `main/php/cfg/sandbox/sandbox_list.php` (`rows_mapper_obj`), `main/php/cfg/value/value_list.php` (`rows_mapper_multi`), `main/php/cfg/result/result_list.php` (`load`), `main/php/cfg/export/phrase_data.php` (`next_phrases`) | loop without status | `progress_rows` per row and `end_rows` after the loop | follow-up request of 2026-12-18 (long php loops): the other row loops e.g. of the change log, the jobs and the users are not slow page steps and stay unchanged |
 | `test/php/unit_ui/language_ui_tests.php` (`run_npp_ch_vote_pod`) | the complete page within `TIMEOUT_LIMIT_IMPORT` (12 s) | within `NPP_POD_TIMEOUT` (120 s) | follow-up request of 2026-12-18 (120 s): an exception until task 6 is done |
 | `main/php/cfg/db/sql_db.php` | `stream_select` of `pg_wait_with_status` open to the alarm of the import note timer | the select within `import::without_note_timer`, which holds the alarm back for at most `STATUS_WAIT_MICROSEC` | follow-up request of 2026-12-18: the alarm ended the select with a php warning; the note is shown right after the wait |
+
+## 5. index of the request cache
+
+### Request
+
+"do the next task in pending.md" (2026-12-20): the first step of the proposed order of task 6.
+
+### Expected changes
+
+| file | before | after | reason |
+|------|--------|-------|--------|
+| `main/php/web/phrase/phrase_list.php` | `children` and `cached_phrase` go through all phrases per call | `children` uses an index by the from id, `cached_phrase` the id index of the list | the calculator page asks both per field and cell |
+| `test/php/unit/phrase_list_tests.php` | - | the children and the cached phrase, also after a change of the list (pos/neg) | written first |
+
+### Changes that the expected changes might cause
+
+- none in the html of a page, because the result and its order stay the same
+
+### Unexpected changes

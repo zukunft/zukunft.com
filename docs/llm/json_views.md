@@ -385,7 +385,7 @@ with its values (`component_exe::table_phrase`).
 A `table_with_own_columns` component is the same table, but its `column` and
 `column2` phrases are its columns, e.g. `lifetime` and `annual` for the main
 results of the PV balance page. A use case never defines a column with a
-system column tier (`... can be mayor column (system)`), because the tiers are
+system column tier (`... can be major column (system)`), because the tiers are
 shared by all tables and would add the column e.g. to the start page.
 
 The refresh form of the inputs (`process_catch_button_refresh`) shows the page

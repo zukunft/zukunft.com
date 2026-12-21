@@ -92,11 +92,12 @@ class url_mapper
         // the group id of a value or result is written short in a url (also as a '9'-prefixed
         // back target), but every object is loaded by the id as the database uses it; only the
         // id of a mask with a group id is read this way, because a short name of another object
-        // could look like a short group id (see views::GROUP_ID_MASKS_IDS)
+        // could look like a short group id (see views::GROUP_ID_MASKS_CODE_IDS)
         foreach ($std_array as $key => $value) {
             [$prefix, $base_key] = url_var::split_prefix((string)$key);
-            $msk_id = (int)($std_array[$prefix . url_var::MASK] ?? 0);
-            if ($base_key == url_var::ID and is_string($value) and in_array($msk_id, views::GROUP_ID_MASKS_IDS)) {
+            $msk_code_id = url_var::view_code_id($std_array[$prefix . url_var::MASK] ?? 0);
+            if ($base_key == url_var::ID and is_string($value)
+                and in_array($msk_code_id, views::GROUP_ID_MASKS_CODE_IDS, true)) {
                 $std_array[$key] = group_id_url::from_url($value);
             }
         }

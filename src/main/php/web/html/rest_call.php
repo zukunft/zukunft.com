@@ -332,6 +332,24 @@ class rest_call
     }
 
     /**
+     * the api message that fills a frontend object, so that a message that cannot be read is reported instead of
+     * ending in a php fatal of the mapper; unlike the answer of a call the message of an object is never empty
+     *
+     * @param string $api_json the api json message as a string
+     * @param string $class the frontend class that the message should fill, which the message to the user names
+     * @param user_message $msg to report an empty message or a message that is no json object or list
+     * @return array|null the message as an array or null if it is empty or cannot be read, so nothing can be mapped
+     */
+    static function json_of_message(string $api_json, string $class, user_message $msg): ?array
+    {
+        $api_name = new library()->class_to_api_route($class);
+        if ($api_json == '') {
+            $msg->add(msg_id::API_MESSAGE_EMPTY, [msg_id::VAR_REQUEST => $api_name]);
+        }
+        return self::json_of_answer($api_json, $api_name, $msg);
+    }
+
+    /**
      * show the step of the api call below the loading text of a slow page with the seconds since
      * the request start, so that the user sees what the page is waiting for; a step that is the same
      * as the step before is not sent again, because only the last step is shown anyway

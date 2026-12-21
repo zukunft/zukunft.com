@@ -57,10 +57,14 @@ include_once paths::MODEL_VIEW . 'term_view.php';
 include_once paths::MODEL_VIEW . 'view_relation_db.php';
 include_once paths::MODEL_USER . 'user_db.php';
 include_once paths::MODEL_USER . 'user_message.php';
+//include_once paths::MODEL_WORD . 'triple.php';
+//include_once paths::MODEL_WORD . 'word.php';
+include_once paths::MODEL_WORD . 'word_db.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED . 'library.php';
 include_once paths::SHARED_CONST_FIELDS . 'fields.php';
 include_once paths::SHARED_CONST_FIELDS . 'group_fields.php';
+include_once paths::SHARED_CONST_FIELDS . 'word_fields.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\component\component_link;
 use Zukunft\ZukunftCom\main\php\cfg\helper\combine_named;
@@ -78,10 +82,14 @@ use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\verb\verb_db;
 use Zukunft\ZukunftCom\main\php\cfg\view\term_view;
 use Zukunft\ZukunftCom\main\php\cfg\view\view_relation_db;
+use Zukunft\ZukunftCom\main\php\cfg\word\triple;
+use Zukunft\ZukunftCom\main\php\cfg\word\word;
+use Zukunft\ZukunftCom\main\php\cfg\word\word_db;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\group_fields;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\word_fields;
 use DateTime;
 use DateTimeInterface;
 
@@ -463,6 +471,37 @@ class sql_par_field_list
     }
 
     /**
+     * add the plural of a word or triple to this list
+     * TODO Prio 2 move to language forms
+     *
+     * @param word|triple $sbx_upd the word or triple with the plural that should be saved
+     * @param word|triple $sbx_db the same word or triple but with the plural in the db before the update
+     * @param bool $do_log true if the field for logging the change should be included
+     * @param int $table_id the id of the table for logging
+     * @return void
+     */
+    function add_plural(word|triple $sbx_upd, word|triple $sbx_db, bool $do_log, int $table_id): void
+    {
+        global $sys;
+
+        if ($sbx_db->plural !== $sbx_upd->plural) {
+            if ($do_log) {
+                $this->add_field(
+                    sql::FLD_LOG_FIELD_PREFIX . word_fields::FLD_PLURAL,
+                    $sys->typ_lst->cng_fld->id($table_id . word_fields::FLD_PLURAL),
+                    change::FLD_FIELD_ID_SQL_TYP
+                );
+            }
+            $this->add_field(
+                word_fields::FLD_PLURAL,
+                $sbx_upd->plural,
+                word_db::FLD_PLURAL_SQL_TYP,
+                $sbx_db->plural
+            );
+        }
+    }
+
+    /**
      * public only so that the unit tests can check it (see sandbox_tests)
      *
      * @param string|null $upd the description that should be saved, '' to clear it
@@ -739,9 +778,9 @@ class sql_par_field_list
     /**
      * get the old value for the given field name
      * @param string $name the name of the field to select
-     * @return string|int|float|null the value related to the given field name
+     * @return string|int|float|DateTime|null the value related to the given field name
      */
-    function get_old(string $name): string|int|float|null
+    function get_old(string $name): string|int|float|DateTime|null
     {
         $key = array_search($name, $this->names());
         return $this->lst[$key]->old;

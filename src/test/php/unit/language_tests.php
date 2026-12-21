@@ -580,6 +580,21 @@ class language_tests
         $t->assert_false($test_name, $trl->is_same(null));
         $test_name = 'a translation with a name is not empty';
         $t->assert_false($test_name, $trl->is_empty());
+        // a user who is not the owner needs an own row only for a text that differs from the standard
+        $test_name = 'a translation that sets only a text of the standard is covered by the standard';
+        $t->assert_true($test_name, $trl->is_covered_by($trl_same));
+        $test_name = '... but not the other way round, because the description would get lost';
+        $t->assert_false($test_name, $trl_same->is_covered_by($trl));
+        $test_name = '... and not without a standard';
+        $t->assert_false($test_name, $trl->is_covered_by(null));
+        $test_name = 'a cleared description is not set, so that the description in the default language is shown';
+        $trl_same->clear_text(json_fields::DESCRIPTION);
+        $t->assert_null($test_name, $trl_same->description);
+        $test_name = '... but the name is kept';
+        $t->assert($test_name, $trl_same->name, $name_de);
+        $test_name = '... and without name the translation is empty, which removes the row of the user';
+        $trl_same->clear_text(json_fields::NAME);
+        $t->assert_true($test_name, $trl_same->is_empty());
 
         $t->subheader($ts . 'missing translation');
         $t->resource_path = 'db/sys_log/';

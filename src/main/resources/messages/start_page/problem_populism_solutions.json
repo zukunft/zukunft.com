@@ -9,7 +9,7 @@
     "potential gain",
     "initial effort"
   ],
-  "description": "The 44 compared solutions of populism, each a part of the solution avoid wrong decisions. Chain per solution: the share of the loss of populism that the solution avoids if it is fully in place (reduction potential) times the probability that it is fully in place (fulfillment probability) gives the loss reduction; the loss reduction times the annual damage of populism in money gives the potential gain in trillion EUR, and times the welfare loss share of populism, the world htp and the populism gain factor the potential gain in billion htp; the cost to set up the solution worldwide in billion USD times the person years per billion USD gives the initial effort in person years. Every reduction potential, probability and cost is assumed and has its own 80 percent probability range. The inputs of the annual damage and the welfare loss share of populism are repeated from problem_populism.json, so that the gain can be calculated within this file. The table of the populism solutions has its own columns, the solution, the potential gain in EUR, the potential gain in htp and the initial effort in person years, sorted by the biggest potential gain in EUR on top.",
+  "description": "The 44 compared solutions of populism, each a part of the solution avoid wrong decisions. Chain per solution: the share of the loss of populism that the solution avoids if it is fully in place (reduction potential) times the probability that it is fully in place (fulfillment probability) gives the loss reduction; the loss reduction times the annual damage of populism in money gives the potential gain in trillion EUR, and times the welfare loss share of populism, the world HTP and the populism gain factor the potential gain in billion HTP; the cost to set up the solution worldwide in billion USD times the person years per billion USD gives the initial effort in person years. Every reduction potential, probability and cost is assumed and has its own 80 percent probability range. The inputs of the annual damage and the welfare loss share of populism are repeated from problem_populism.json, so that the gain can be calculated within this file. The table of the populism solutions has its own columns, the solution, the potential gain in EUR, the potential gain in HTP and the initial effort in person years, sorted by the biggest potential gain in EUR on top.",
   "words": [
     {
       "name": "populism"
@@ -60,7 +60,7 @@
       "name": "year"
     },
     {
-      "name": "htp"
+      "name": "HTP"
     },
     {
       "name": "EUR"
@@ -452,7 +452,7 @@
       "name": "measures",
       "translations": {
         "de": {
-          "name": "Maßnahmen"
+          "name": "Massnahmen"
         },
         "it": {
           "name": "misure"
@@ -2023,7 +2023,7 @@
       "translations": {
         "de": {
           "name": "Lösung gegen Populismus",
-          "description": "eine Maßnahme, die den BIP-Rückgang durch Populismus verringert, hier nach ihrem Anteil am vermiedenen Verlust geordnet"
+          "description": "eine Massnahme, die den BIP-Rückgang durch Populismus verringert, hier nach ihrem Anteil am vermiedenen Verlust geordnet"
         },
         "it": {
           "name": "soluzione al populismo",
@@ -2929,7 +2929,7 @@
       "description": "independent prosecution, asset disclosure and audits that limit the private use of public office",
       "translations": {
         "de": {
-          "name": "Maßnahmen zur Korruptionsbekämpfung",
+          "name": "Massnahmen zur Korruptionsbekämpfung",
           "description": "unabhängige Strafverfolgung, Offenlegung von Vermögen und Prüfungen, die die private Nutzung öffentlicher Ämter begrenzen"
         },
         "it": {
@@ -2962,8 +2962,8 @@
       "description": "'anti-corruption measures' is one of the compared populism solutions.",
       "translations": {
         "de": {
-          "name": "Maßnahmen zur Korruptionsbekämpfung (Lösung gegen Populismus)",
-          "description": "„Maßnahmen zur Korruptionsbekämpfung“ ist eine der verglichenen Lösungen gegen Populismus."
+          "name": "Massnahmen zur Korruptionsbekämpfung (Lösung gegen Populismus)",
+          "description": "„Massnahmen zur Korruptionsbekämpfung“ ist eine der verglichenen Lösungen gegen Populismus."
         },
         "it": {
           "name": "misure anticorruzione (soluzione al populismo)",
@@ -3602,7 +3602,7 @@
       "translations": {
         "de": {
           "name": "Reform des Wahlsystems",
-          "description": "die Änderung, wie Stimmen in Sitze umgewandelt werden, z. B. Präferenzwahl oder größere Wahlkreise, damit ein extremer Kandidat eine Mehrheit braucht"
+          "description": "die Änderung, wie Stimmen in Sitze umgewandelt werden, z. B. Präferenzwahl oder grössere Wahlkreise, damit ein extremer Kandidat eine Mehrheit braucht"
         },
         "it": {
           "name": "riforma del sistema elettorale",
@@ -4293,7 +4293,7 @@
       "translations": {
         "de": {
           "name": "Verringerung der Polarisierung",
-          "description": "Maßnahmen gegen die Aufspaltung der Gesellschaft in zwei feindliche Lager, von Medienregeln bis zu lagerübergreifenden Institutionen"
+          "description": "Massnahmen gegen die Aufspaltung der Gesellschaft in zwei feindliche Lager, von Medienregeln bis zu lagerübergreifenden Institutionen"
         },
         "it": {
           "name": "riduzione della polarizzazione",
@@ -4451,7 +4451,7 @@
       "translations": {
         "de": {
           "name": "Gemeinschaftsbildung",
-          "description": "lokale Vereinigungen, Vereine und Treffpunkte, die außerhalb der Politik Zugehörigkeit geben"
+          "description": "lokale Vereinigungen, Vereine und Treffpunkte, die ausserhalb der Politik Zugehörigkeit geben"
         },
         "it": {
           "name": "costruzione della comunità",
@@ -5208,7 +5208,7 @@
       "translations": {
         "de": {
           "name": "inklusive nationale Identität",
-          "description": "eine Erzählung der Nation, die Neuankömmlinge und Minderheiten einschließt, damit der populistische Anspruch, das Volk zu besitzen, einen Rivalen hat"
+          "description": "eine Erzählung der Nation, die Neuankömmlinge und Minderheiten einschliesst, damit der populistische Anspruch, das Volk zu besitzen, einen Rivalen hat"
         },
         "it": {
           "name": "identità nazionale inclusiva",
@@ -5505,7 +5505,7 @@
     {
       "from": "potential gain",
       "verb": "in",
-      "to": "htp"
+      "to": "HTP"
     },
     {
       "from": "initial effort",
@@ -5598,28 +5598,28 @@
       }
     },
     {
-      "name": "populism solution columns potential gain in htp",
+      "name": "populism solution columns potential gain in HTP",
       "from": "populism solution columns",
       "verb": "has a",
-      "to": "potential gain in htp",
+      "to": "potential gain in HTP",
       "translations": {
         "de": {
-          "name": "Spalte potenzieller Gewinn in htp der Lösungen gegen Populismus"
+          "name": "Spalte potenzieller Gewinn in HTP der Lösungen gegen Populismus"
         },
         "it": {
-          "name": "colonna guadagno potenziale in htp delle soluzioni al populismo"
+          "name": "colonna guadagno potenziale in HTP delle soluzioni al populismo"
         },
         "fr": {
-          "name": "colonne gain potentiel en htp des solutions au populisme"
+          "name": "colonne gain potentiel en HTP des solutions au populisme"
         },
         "es": {
-          "name": "columna ganancia potencial en htp de las soluciones al populismo"
+          "name": "columna ganancia potencial en HTP de las soluciones al populismo"
         },
         "zh": {
-          "name": "民粹主义解决方案的以 htp 计潜在增益列"
+          "name": "民粹主义解决方案的以 HTP 计潜在增益列"
         },
         "ar": {
-          "name": "عمود الكسب المحتمل بـ htp لحلول الشعبوية"
+          "name": "عمود الكسب المحتمل بـ HTP لحلول الشعبوية"
         }
       }
     },
@@ -5655,14 +5655,14 @@
       "to": "populism solution columns solution"
     },
     {
-      "from": "populism solution columns potential gain in htp",
+      "from": "populism solution columns potential gain in HTP",
       "verb": "is follower of",
       "to": "populism solution columns potential gain in EUR"
     },
     {
       "from": "populism solution columns initial effort",
       "verb": "is follower of",
-      "to": "populism solution columns potential gain in htp"
+      "to": "populism solution columns potential gain in HTP"
     },
     {
       "from": "numeric descending",
@@ -5678,7 +5678,7 @@
       "translations": {
         "de": {
           "name": "Sortierung der Lösungen gegen Populismus",
-          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen Populismus, der größte potenzielle Gewinn oben"
+          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen Populismus, der grösste potenzielle Gewinn oben"
         },
         "it": {
           "name": "ordinamento delle soluzioni al populismo",
@@ -5729,10 +5729,10 @@
       }
     },
     {
-      "name": "percent htp",
+      "name": "percent HTP",
       "from": "percent",
       "verb": "of",
-      "to": "htp",
+      "to": "HTP",
       "type": "percent"
     },
     {
@@ -5791,16 +5791,16 @@
     },
     {
       "name": "welfare damage share",
-      "description": "the share of the global happy time points that a problem costs, the share of the GDP it costs multiplied by the factor by which the welfare damage exceeds the money damage, because htp counts the healthy life years that the GDP does not (concept paper introduction)",
-      "expression": "\"potential loss\",\"percent htp\" = \"potential loss\",\"percent\",\"GDP\" * \"welfare weight\",\"factor\"",
-      "latex": "d_{htp} = d_{GDP} \\cdot w",
+      "description": "the share of the global happy time points that a problem costs, the share of the GDP it costs multiplied by the factor by which the welfare damage exceeds the money damage, because HTP counts the healthy life years that the GDP does not (concept paper introduction)",
+      "expression": "\"potential loss\",\"percent HTP\" = \"potential loss\",\"percent\",\"GDP\" * \"welfare weight\",\"factor\"",
+      "latex": "d_{HTP} = d_{GDP} \\cdot w",
       "assigned_word": "welfare weight"
     },
     {
       "name": "avoided welfare loss with a gain factor",
-      "description": "the happy time points that a solution saves, the world htp multiplied by the share of them that the problem costs, by the share of that loss which the solution avoids and by the gain share of the problem, which is 1 for every problem; the result is stated positive, because it is a gain",
-      "expression": "\"potential gain\",\"billion\",\"htp\" = 0 - \"potential loss\",\"percent htp\" * \"world\",\"htp\",\"billion\" * \"loss reduction\",\"percent\" * \"gain share\",\"factor\"",
-      "latex": "G = -d_{htp} \\cdot HTP_{world} \\cdot r \\cdot k",
+      "description": "the happy time points that a solution saves, the world HTP multiplied by the share of them that the problem costs, by the share of that loss which the solution avoids and by the gain share of the problem, which is 1 for every problem; the result is stated positive, because it is a gain",
+      "expression": "\"potential gain\",\"billion\",\"HTP\" = 0 - \"potential loss\",\"percent HTP\" * \"world\",\"HTP\",\"billion\" * \"loss reduction\",\"percent\" * \"gain share\",\"factor\"",
+      "latex": "G = -d_{HTP} \\cdot HTP_{world} \\cdot r \\cdot k",
       "assigned_word": "loss reduction"
     },
     {
@@ -5819,7 +5819,7 @@
       "translations": {
         "de": {
           "name": "Verlustreduktion eines Lösungsteils",
-          "description": "der Anteil des potenziellen Verlusts eines Problems, den ein Teil seiner Lösung vermeidet, der Anteil des Verlusts, den er vermeidet, wenn er vollständig umgesetzt ist, multipliziert mit der Wahrscheinlichkeit, dass er vollständig umgesetzt ist; dasselbe Maß wie die Verlustreduktion der gesamten Lösung in der Rangfolge der Startseite"
+          "description": "der Anteil des potenziellen Verlusts eines Problems, den ein Teil seiner Lösung vermeidet, der Anteil des Verlusts, den er vermeidet, wenn er vollständig umgesetzt ist, multipliziert mit der Wahrscheinlichkeit, dass er vollständig umgesetzt ist; dasselbe Mass wie die Verlustreduktion der gesamten Lösung in der Rangfolge der Startseite"
         },
         "it": {
           "name": "riduzione della perdita di una parte della soluzione",
@@ -6300,7 +6300,7 @@
       "translations": {
         "de": {
           "name": "OECD (2024) Drivers of Trust in Public Institutions",
-          "description": "OECD (2024): OECD Survey on Drivers of Trust in Public Institutions - 2024 Results. Umfrage in 30 OECD-Ländern im Oktober und November 2023, repräsentativ für die erwachsene Bevölkerung; „hohes oder mäßig hohes“ Vertrauen sind die Antworten 6 bis 10 auf einer Skala von 0 bis 10. Länderbericht Italien: 36 Prozent der Italiener geben hohes oder mäßig hohes Vertrauen in die nationale Regierung an, der OECD-Durchschnitt liegt bei 39 Prozent; 22 Prozent der Italiener glauben, dass das politische System Menschen wie ihnen ein Mitspracherecht bei dem gibt, was die Regierung tut, 8 Prozentpunkte unter dem OECD-Durchschnitt von 30 Prozent; die Italiener, die das Gefühl haben, dass das politische System Menschen wie ihnen kein Mitspracherecht gibt, vertrauen der nationalen Regierung 45 Prozentpunkte weniger als diejenigen, die das Gefühl haben, eine politische Stimme zu haben, der durchschnittliche Abstand in den OECD-Ländern beträgt 47 Prozentpunkte."
+          "description": "OECD (2024): OECD Survey on Drivers of Trust in Public Institutions - 2024 Results. Umfrage in 30 OECD-Ländern im Oktober und November 2023, repräsentativ für die erwachsene Bevölkerung; „hohes oder mässig hohes“ Vertrauen sind die Antworten 6 bis 10 auf einer Skala von 0 bis 10. Länderbericht Italien: 36 Prozent der Italiener geben hohes oder mässig hohes Vertrauen in die nationale Regierung an, der OECD-Durchschnitt liegt bei 39 Prozent; 22 Prozent der Italiener glauben, dass das politische System Menschen wie ihnen ein Mitspracherecht bei dem gibt, was die Regierung tut, 8 Prozentpunkte unter dem OECD-Durchschnitt von 30 Prozent; die Italiener, die das Gefühl haben, dass das politische System Menschen wie ihnen kein Mitspracherecht gibt, vertrauen der nationalen Regierung 45 Prozentpunkte weniger als diejenigen, die das Gefühl haben, eine politische Stimme zu haben, der durchschnittliche Abstand in den OECD-Ländern beträgt 47 Prozentpunkte."
         },
         "it": {
           "name": "OECD (2024) Drivers of Trust in Public Institutions",
@@ -6547,7 +6547,7 @@
         "assumed"
       ],
       "number": "16",
-      "description": "how many times bigger the long run loss is than the loss per year; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
+      "description": "how many times bigger the long run loss is than the loss per year; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world HTP that is based on global warming"
     },
     {
       "words": [
@@ -6557,17 +6557,17 @@
         "assumed"
       ],
       "number": "1.15625",
-      "description": "how much bigger the loss in happy time points is than the loss in GDP; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
+      "description": "how much bigger the loss in happy time points is than the loss in GDP; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world HTP that is based on global warming"
     },
     {
       "words": [
         "world",
-        "htp",
+        "HTP",
         "billion",
         "assumed"
       ],
       "number": "1189.19",
-      "description": "the happy time points of the whole world over the horizon of the ranking, the same placeholder as in problem_global_warming.json, where it sets the scale of the htp gains of every problem"
+      "description": "the happy time points of the whole world over the horizon of the ranking, the same placeholder as in problem_global_warming.json, where it sets the scale of the HTP gains of every problem"
     },
     {
       "words": [
@@ -6577,7 +6577,7 @@
         "assumed"
       ],
       "number": "1",
-      "description": "1 for every problem: the gain is the share of the world htp that the loss reduction avoids, without a factor of its own"
+      "description": "1 for every problem: the gain is the share of the world HTP that the loss reduction avoids, without a factor of its own"
     },
     {
       "words": [
@@ -8783,7 +8783,7 @@
       "words": [
         "populism",
         "potential loss",
-        "percent htp",
+        "percent HTP",
         "assumed"
       ],
       "number": "-0.984385",
@@ -8854,13 +8854,13 @@
         "one-click hide (populism solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8868,18 +8868,18 @@
         "one-click hide (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "112.38",
-      "note": "0 - -0.984385 * 1189.19 billion htp * 0.096 * 1"
+      "note": "0 - -0.984385 * 1189.19 billion HTP * 0.096 * 1"
     },
     {
       "context": [
         "one-click hide (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8889,7 +8889,7 @@
         "one-click hide (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8901,7 +8901,7 @@
         "one-click hide (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8911,7 +8911,7 @@
         "one-click hide (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9109,13 +9109,13 @@
         "civic education (populism solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9123,18 +9123,18 @@
         "civic education (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "70.2372",
-      "note": "0 - -0.984385 * 1189.19 billion htp * 0.06 * 1"
+      "note": "0 - -0.984385 * 1189.19 billion HTP * 0.06 * 1"
     },
     {
       "context": [
         "civic education (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9144,7 +9144,7 @@
         "civic education (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9156,7 +9156,7 @@
         "civic education (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9166,7 +9166,7 @@
         "civic education (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9364,13 +9364,13 @@
         "media literacy (populism solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9378,18 +9378,18 @@
         "media literacy (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "56.1898",
-      "note": "0 - -0.984385 * 1189.19 billion htp * 0.048 * 1"
+      "note": "0 - -0.984385 * 1189.19 billion HTP * 0.048 * 1"
     },
     {
       "context": [
         "media literacy (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9399,7 +9399,7 @@
         "media literacy (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9411,7 +9411,7 @@
         "media literacy (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9421,7 +9421,7 @@
         "media literacy (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9619,13 +9619,13 @@
         "fact-checking (populism solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9633,18 +9633,18 @@
         "fact-checking (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "24.583",
-      "note": "0 - -0.984385 * 1189.19 billion htp * 0.021 * 1"
+      "note": "0 - -0.984385 * 1189.19 billion HTP * 0.021 * 1"
     },
     {
       "context": [
         "fact-checking (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9654,7 +9654,7 @@
         "fact-checking (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9666,7 +9666,7 @@
         "fact-checking (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9676,7 +9676,7 @@
         "fact-checking (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9874,13 +9874,13 @@
         "independent public broadcasting (populism solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9888,18 +9888,18 @@
         "independent public broadcasting (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "46.8248",
-      "note": "0 - -0.984385 * 1189.19 billion htp * 0.04 * 1"
+      "note": "0 - -0.984385 * 1189.19 billion HTP * 0.04 * 1"
     },
     {
       "context": [
         "independent public broadcasting (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9909,7 +9909,7 @@
         "independent public broadcasting (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9921,7 +9921,7 @@
         "independent public broadcasting (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9931,7 +9931,7 @@
         "independent public broadcasting (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10129,13 +10129,13 @@
         "platform algorithm transparency (populism solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10143,18 +10143,18 @@
         "platform algorithm transparency (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "35.1186",
-      "note": "0 - -0.984385 * 1189.19 billion htp * 0.03 * 1"
+      "note": "0 - -0.984385 * 1189.19 billion HTP * 0.03 * 1"
     },
     {
       "context": [
         "platform algorithm transparency (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10164,7 +10164,7 @@
         "platform algorithm transparency (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10176,7 +10176,7 @@
         "platform algorithm transparency (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10186,7 +10186,7 @@
         "platform algorithm transparency (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10384,13 +10384,13 @@
         "reducing economic inequality (populism solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10398,18 +10398,18 @@
         "reducing economic inequality (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "70.2372",
-      "note": "0 - -0.984385 * 1189.19 billion htp * 0.06 * 1"
+      "note": "0 - -0.984385 * 1189.19 billion HTP * 0.06 * 1"
     },
     {
       "context": [
         "reducing economic inequality (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10419,7 +10419,7 @@
         "reducing economic inequality (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10431,7 +10431,7 @@
         "reducing economic inequality (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10441,7 +10441,7 @@
         "reducing economic inequality (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10639,13 +10639,13 @@
         "regional development (populism solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10653,18 +10653,18 @@
         "regional development (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "58.531",
-      "note": "0 - -0.984385 * 1189.19 billion htp * 0.05 * 1"
+      "note": "0 - -0.984385 * 1189.19 billion HTP * 0.05 * 1"
     },
     {
       "context": [
         "regional development (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10674,7 +10674,7 @@
         "regional development (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10686,7 +10686,7 @@
         "regional development (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10696,7 +10696,7 @@
         "regional development (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10894,13 +10894,13 @@
         "social safety nets (populism solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10908,18 +10908,18 @@
         "social safety nets (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "84.2847",
-      "note": "0 - -0.984385 * 1189.19 billion htp * 0.072 * 1"
+      "note": "0 - -0.984385 * 1189.19 billion HTP * 0.072 * 1"
     },
     {
       "context": [
         "social safety nets (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10929,7 +10929,7 @@
         "social safety nets (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10941,7 +10941,7 @@
         "social safety nets (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10951,7 +10951,7 @@
         "social safety nets (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -11149,13 +11149,13 @@
         "job retraining (populism solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -11163,18 +11163,18 @@
         "job retraining (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "42.1423",
-      "note": "0 - -0.984385 * 1189.19 billion htp * 0.036 * 1"
+      "note": "0 - -0.984385 * 1189.19 billion HTP * 0.036 * 1"
     },
     {
       "context": [
         "job retraining (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -11184,7 +11184,7 @@
         "job retraining (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -11196,7 +11196,7 @@
         "job retraining (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -11206,7 +11206,7 @@
         "job retraining (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -11404,13 +11404,13 @@
         "affordable housing (populism solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -11418,18 +11418,18 @@
         "affordable housing (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "37.4599",
-      "note": "0 - -0.984385 * 1189.19 billion htp * 0.032 * 1"
+      "note": "0 - -0.984385 * 1189.19 billion HTP * 0.032 * 1"
     },
     {
       "context": [
         "affordable housing (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -11439,7 +11439,7 @@
         "affordable housing (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -11451,7 +11451,7 @@
         "affordable housing (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -11461,7 +11461,7 @@
         "affordable housing (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -11659,13 +11659,13 @@
         "anti-corruption measures (populism solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -11673,18 +11673,18 @@
         "anti-corruption measures (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "70.2372",
-      "note": "0 - -0.984385 * 1189.19 billion htp * 0.06 * 1"
+      "note": "0 - -0.984385 * 1189.19 billion HTP * 0.06 * 1"
     },
     {
       "context": [
         "anti-corruption measures (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -11694,7 +11694,7 @@
         "anti-corruption measures (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -11706,7 +11706,7 @@
         "anti-corruption measures (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -11716,7 +11716,7 @@
         "anti-corruption measures (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -11914,13 +11914,13 @@
         "lobbying transparency (populism solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -11928,18 +11928,18 @@
         "lobbying transparency (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "32.7774",
-      "note": "0 - -0.984385 * 1189.19 billion htp * 0.028 * 1"
+      "note": "0 - -0.984385 * 1189.19 billion HTP * 0.028 * 1"
     },
     {
       "context": [
         "lobbying transparency (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -11949,7 +11949,7 @@
         "lobbying transparency (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -11961,7 +11961,7 @@
         "lobbying transparency (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -11971,7 +11971,7 @@
         "lobbying transparency (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -12169,13 +12169,13 @@
         "campaign finance reform (populism solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -12183,18 +12183,18 @@
         "campaign finance reform (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "28.0949",
-      "note": "0 - -0.984385 * 1189.19 billion htp * 0.024 * 1"
+      "note": "0 - -0.984385 * 1189.19 billion HTP * 0.024 * 1"
     },
     {
       "context": [
         "campaign finance reform (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -12204,7 +12204,7 @@
         "campaign finance reform (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -12216,7 +12216,7 @@
         "campaign finance reform (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -12226,7 +12226,7 @@
         "campaign finance reform (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -12424,13 +12424,13 @@
         "strong independent judiciary (populism solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -12438,18 +12438,18 @@
         "strong independent judiciary (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "46.8248",
-      "note": "0 - -0.984385 * 1189.19 billion htp * 0.04 * 1"
+      "note": "0 - -0.984385 * 1189.19 billion HTP * 0.04 * 1"
     },
     {
       "context": [
         "strong independent judiciary (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -12459,7 +12459,7 @@
         "strong independent judiciary (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -12471,7 +12471,7 @@
         "strong independent judiciary (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -12481,7 +12481,7 @@
         "strong independent judiciary (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -12679,13 +12679,13 @@
         "press freedom (populism solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -12693,18 +12693,18 @@
         "press freedom (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "46.8248",
-      "note": "0 - -0.984385 * 1189.19 billion htp * 0.04 * 1"
+      "note": "0 - -0.984385 * 1189.19 billion HTP * 0.04 * 1"
     },
     {
       "context": [
         "press freedom (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -12714,7 +12714,7 @@
         "press freedom (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -12726,7 +12726,7 @@
         "press freedom (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -12736,7 +12736,7 @@
         "press freedom (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -12934,13 +12934,13 @@
         "direct democracy (populism solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -12948,18 +12948,18 @@
         "direct democracy (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "21.0712",
-      "note": "0 - -0.984385 * 1189.19 billion htp * 0.018 * 1"
+      "note": "0 - -0.984385 * 1189.19 billion HTP * 0.018 * 1"
     },
     {
       "context": [
         "direct democracy (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -12969,7 +12969,7 @@
         "direct democracy (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -12981,7 +12981,7 @@
         "direct democracy (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -12991,7 +12991,7 @@
         "direct democracy (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -13189,13 +13189,13 @@
         "citizens' assemblies (populism solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -13203,18 +13203,18 @@
         "citizens' assemblies (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "23.4124",
-      "note": "0 - -0.984385 * 1189.19 billion htp * 0.02 * 1"
+      "note": "0 - -0.984385 * 1189.19 billion HTP * 0.02 * 1"
     },
     {
       "context": [
         "citizens' assemblies (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -13224,7 +13224,7 @@
         "citizens' assemblies (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -13236,7 +13236,7 @@
         "citizens' assemblies (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -13246,7 +13246,7 @@
         "citizens' assemblies (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -13444,13 +13444,13 @@
         "deliberative polling (populism solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -13458,18 +13458,18 @@
         "deliberative polling (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "14.0474",
-      "note": "0 - -0.984385 * 1189.19 billion htp * 0.012 * 1"
+      "note": "0 - -0.984385 * 1189.19 billion HTP * 0.012 * 1"
     },
     {
       "context": [
         "deliberative polling (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -13479,7 +13479,7 @@
         "deliberative polling (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -13491,7 +13491,7 @@
         "deliberative polling (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -13501,7 +13501,7 @@
         "deliberative polling (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -13699,13 +13699,13 @@
         "participatory budgeting (populism solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -13713,18 +13713,18 @@
         "participatory budgeting (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "28.0949",
-      "note": "0 - -0.984385 * 1189.19 billion htp * 0.024 * 1"
+      "note": "0 - -0.984385 * 1189.19 billion HTP * 0.024 * 1"
     },
     {
       "context": [
         "participatory budgeting (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -13734,7 +13734,7 @@
         "participatory budgeting (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -13746,7 +13746,7 @@
         "participatory budgeting (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -13756,7 +13756,7 @@
         "participatory budgeting (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -13954,13 +13954,13 @@
         "electoral system reform (populism solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -13968,18 +13968,18 @@
         "electoral system reform (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "21.0712",
-      "note": "0 - -0.984385 * 1189.19 billion htp * 0.018 * 1"
+      "note": "0 - -0.984385 * 1189.19 billion HTP * 0.018 * 1"
     },
     {
       "context": [
         "electoral system reform (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -13989,7 +13989,7 @@
         "electoral system reform (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -14001,7 +14001,7 @@
         "electoral system reform (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -14011,7 +14011,7 @@
         "electoral system reform (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -14209,13 +14209,13 @@
         "proportional representation (populism solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -14223,18 +14223,18 @@
         "proportional representation (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "21.0712",
-      "note": "0 - -0.984385 * 1189.19 billion htp * 0.018 * 1"
+      "note": "0 - -0.984385 * 1189.19 billion HTP * 0.018 * 1"
     },
     {
       "context": [
         "proportional representation (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -14244,7 +14244,7 @@
         "proportional representation (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -14256,7 +14256,7 @@
         "proportional representation (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -14266,7 +14266,7 @@
         "proportional representation (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -14464,13 +14464,13 @@
         "decentralization (populism solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -14478,18 +14478,18 @@
         "decentralization (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "35.1186",
-      "note": "0 - -0.984385 * 1189.19 billion htp * 0.03 * 1"
+      "note": "0 - -0.984385 * 1189.19 billion HTP * 0.03 * 1"
     },
     {
       "context": [
         "decentralization (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -14499,7 +14499,7 @@
         "decentralization (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -14511,7 +14511,7 @@
         "decentralization (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -14521,7 +14521,7 @@
         "decentralization (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -14719,13 +14719,13 @@
         "responsive mainstream parties (populism solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -14733,18 +14733,18 @@
         "responsive mainstream parties (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "56.1898",
-      "note": "0 - -0.984385 * 1189.19 billion htp * 0.048 * 1"
+      "note": "0 - -0.984385 * 1189.19 billion HTP * 0.048 * 1"
     },
     {
       "context": [
         "responsive mainstream parties (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -14754,7 +14754,7 @@
         "responsive mainstream parties (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -14766,7 +14766,7 @@
         "responsive mainstream parties (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -14776,7 +14776,7 @@
         "responsive mainstream parties (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -14974,13 +14974,13 @@
         "addressing migration concerns (populism solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -14988,18 +14988,18 @@
         "addressing migration concerns (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "70.2372",
-      "note": "0 - -0.984385 * 1189.19 billion htp * 0.06 * 1"
+      "note": "0 - -0.984385 * 1189.19 billion HTP * 0.06 * 1"
     },
     {
       "context": [
         "addressing migration concerns (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -15009,7 +15009,7 @@
         "addressing migration concerns (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -15021,7 +15021,7 @@
         "addressing migration concerns (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -15031,7 +15031,7 @@
         "addressing migration concerns (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -15229,13 +15229,13 @@
         "integration policies (populism solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -15243,18 +15243,18 @@
         "integration policies (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "56.1898",
-      "note": "0 - -0.984385 * 1189.19 billion htp * 0.048 * 1"
+      "note": "0 - -0.984385 * 1189.19 billion HTP * 0.048 * 1"
     },
     {
       "context": [
         "integration policies (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -15264,7 +15264,7 @@
         "integration policies (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -15276,7 +15276,7 @@
         "integration policies (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -15286,7 +15286,7 @@
         "integration policies (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -15484,13 +15484,13 @@
         "evidence-based policymaking (populism solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -15498,18 +15498,18 @@
         "evidence-based policymaking (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "46.8248",
-      "note": "0 - -0.984385 * 1189.19 billion htp * 0.04 * 1"
+      "note": "0 - -0.984385 * 1189.19 billion HTP * 0.04 * 1"
     },
     {
       "context": [
         "evidence-based policymaking (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -15519,7 +15519,7 @@
         "evidence-based policymaking (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -15531,7 +15531,7 @@
         "evidence-based policymaking (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -15541,7 +15541,7 @@
         "evidence-based policymaking (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -15739,13 +15739,13 @@
         "transparent government data (populism solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -15753,18 +15753,18 @@
         "transparent government data (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "32.7774",
-      "note": "0 - -0.984385 * 1189.19 billion htp * 0.028 * 1"
+      "note": "0 - -0.984385 * 1189.19 billion HTP * 0.028 * 1"
     },
     {
       "context": [
         "transparent government data (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -15774,7 +15774,7 @@
         "transparent government data (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -15786,7 +15786,7 @@
         "transparent government data (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -15796,7 +15796,7 @@
         "transparent government data (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -15994,13 +15994,13 @@
         "trust-building institutions (populism solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -16008,18 +16008,18 @@
         "trust-building institutions (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "46.8248",
-      "note": "0 - -0.984385 * 1189.19 billion htp * 0.04 * 1"
+      "note": "0 - -0.984385 * 1189.19 billion HTP * 0.04 * 1"
     },
     {
       "context": [
         "trust-building institutions (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -16029,7 +16029,7 @@
         "trust-building institutions (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -16041,7 +16041,7 @@
         "trust-building institutions (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -16051,7 +16051,7 @@
         "trust-building institutions (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -16249,13 +16249,13 @@
         "reducing polarization (populism solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -16263,18 +16263,18 @@
         "reducing polarization (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "35.1186",
-      "note": "0 - -0.984385 * 1189.19 billion htp * 0.03 * 1"
+      "note": "0 - -0.984385 * 1189.19 billion HTP * 0.03 * 1"
     },
     {
       "context": [
         "reducing polarization (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -16284,7 +16284,7 @@
         "reducing polarization (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -16296,7 +16296,7 @@
         "reducing polarization (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -16306,7 +16306,7 @@
         "reducing polarization (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -16504,13 +16504,13 @@
         "cross-partisan dialogue (populism solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -16518,18 +16518,18 @@
         "cross-partisan dialogue (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "23.4124",
-      "note": "0 - -0.984385 * 1189.19 billion htp * 0.02 * 1"
+      "note": "0 - -0.984385 * 1189.19 billion HTP * 0.02 * 1"
     },
     {
       "context": [
         "cross-partisan dialogue (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -16539,7 +16539,7 @@
         "cross-partisan dialogue (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -16551,7 +16551,7 @@
         "cross-partisan dialogue (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -16561,7 +16561,7 @@
         "cross-partisan dialogue (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -16759,13 +16759,13 @@
         "community building (populism solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -16773,18 +16773,18 @@
         "community building (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "35.1186",
-      "note": "0 - -0.984385 * 1189.19 billion htp * 0.03 * 1"
+      "note": "0 - -0.984385 * 1189.19 billion HTP * 0.03 * 1"
     },
     {
       "context": [
         "community building (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -16794,7 +16794,7 @@
         "community building (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -16806,7 +16806,7 @@
         "community building (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -16816,7 +16816,7 @@
         "community building (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -17014,13 +17014,13 @@
         "civil society support (populism solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -17028,18 +17028,18 @@
         "civil society support (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "42.1423",
-      "note": "0 - -0.984385 * 1189.19 billion htp * 0.036 * 1"
+      "note": "0 - -0.984385 * 1189.19 billion HTP * 0.036 * 1"
     },
     {
       "context": [
         "civil society support (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -17049,7 +17049,7 @@
         "civil society support (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -17061,7 +17061,7 @@
         "civil society support (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -17071,7 +17071,7 @@
         "civil society support (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -17269,13 +17269,13 @@
         "lifelong learning (populism solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -17283,18 +17283,18 @@
         "lifelong learning (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "42.1423",
-      "note": "0 - -0.984385 * 1189.19 billion htp * 0.036 * 1"
+      "note": "0 - -0.984385 * 1189.19 billion HTP * 0.036 * 1"
     },
     {
       "context": [
         "lifelong learning (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -17304,7 +17304,7 @@
         "lifelong learning (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -17316,7 +17316,7 @@
         "lifelong learning (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -17326,7 +17326,7 @@
         "lifelong learning (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -17524,13 +17524,13 @@
         "critical thinking education (populism solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -17538,18 +17538,18 @@
         "critical thinking education (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "46.8248",
-      "note": "0 - -0.984385 * 1189.19 billion htp * 0.04 * 1"
+      "note": "0 - -0.984385 * 1189.19 billion HTP * 0.04 * 1"
     },
     {
       "context": [
         "critical thinking education (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -17559,7 +17559,7 @@
         "critical thinking education (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -17571,7 +17571,7 @@
         "critical thinking education (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -17581,7 +17581,7 @@
         "critical thinking education (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -17779,13 +17779,13 @@
         "counter-disinformation campaigns (populism solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -17793,18 +17793,18 @@
         "counter-disinformation campaigns (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "28.0949",
-      "note": "0 - -0.984385 * 1189.19 billion htp * 0.024 * 1"
+      "note": "0 - -0.984385 * 1189.19 billion HTP * 0.024 * 1"
     },
     {
       "context": [
         "counter-disinformation campaigns (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -17814,7 +17814,7 @@
         "counter-disinformation campaigns (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -17826,7 +17826,7 @@
         "counter-disinformation campaigns (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -17836,7 +17836,7 @@
         "counter-disinformation campaigns (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -18034,13 +18034,13 @@
         "prebunking (populism solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -18048,18 +18048,18 @@
         "prebunking (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "28.0949",
-      "note": "0 - -0.984385 * 1189.19 billion htp * 0.024 * 1"
+      "note": "0 - -0.984385 * 1189.19 billion HTP * 0.024 * 1"
     },
     {
       "context": [
         "prebunking (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -18069,7 +18069,7 @@
         "prebunking (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -18081,7 +18081,7 @@
         "prebunking (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -18091,7 +18091,7 @@
         "prebunking (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -18289,13 +18289,13 @@
         "crisis preparedness (populism solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -18303,18 +18303,18 @@
         "crisis preparedness (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "46.8248",
-      "note": "0 - -0.984385 * 1189.19 billion htp * 0.04 * 1"
+      "note": "0 - -0.984385 * 1189.19 billion HTP * 0.04 * 1"
     },
     {
       "context": [
         "crisis preparedness (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -18324,7 +18324,7 @@
         "crisis preparedness (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -18336,7 +18336,7 @@
         "crisis preparedness (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -18346,7 +18346,7 @@
         "crisis preparedness (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -18544,13 +18544,13 @@
         "fair globalization (populism solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -18558,18 +18558,18 @@
         "fair globalization (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "35.1186",
-      "note": "0 - -0.984385 * 1189.19 billion htp * 0.03 * 1"
+      "note": "0 - -0.984385 * 1189.19 billion HTP * 0.03 * 1"
     },
     {
       "context": [
         "fair globalization (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -18579,7 +18579,7 @@
         "fair globalization (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -18591,7 +18591,7 @@
         "fair globalization (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -18601,7 +18601,7 @@
         "fair globalization (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -18799,13 +18799,13 @@
         "trade adjustment assistance (populism solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -18813,18 +18813,18 @@
         "trade adjustment assistance (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "28.0949",
-      "note": "0 - -0.984385 * 1189.19 billion htp * 0.024 * 1"
+      "note": "0 - -0.984385 * 1189.19 billion HTP * 0.024 * 1"
     },
     {
       "context": [
         "trade adjustment assistance (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -18834,7 +18834,7 @@
         "trade adjustment assistance (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -18846,7 +18846,7 @@
         "trade adjustment assistance (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -18856,7 +18856,7 @@
         "trade adjustment assistance (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -19054,13 +19054,13 @@
         "cordon sanitaire (populism solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -19068,18 +19068,18 @@
         "cordon sanitaire (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "28.0949",
-      "note": "0 - -0.984385 * 1189.19 billion htp * 0.024 * 1"
+      "note": "0 - -0.984385 * 1189.19 billion HTP * 0.024 * 1"
     },
     {
       "context": [
         "cordon sanitaire (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -19089,7 +19089,7 @@
         "cordon sanitaire (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -19101,7 +19101,7 @@
         "cordon sanitaire (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -19111,7 +19111,7 @@
         "cordon sanitaire (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -19309,13 +19309,13 @@
         "inclusive national identity (populism solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -19323,18 +19323,18 @@
         "inclusive national identity (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "28.0949",
-      "note": "0 - -0.984385 * 1189.19 billion htp * 0.024 * 1"
+      "note": "0 - -0.984385 * 1189.19 billion HTP * 0.024 * 1"
     },
     {
       "context": [
         "inclusive national identity (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -19344,7 +19344,7 @@
         "inclusive national identity (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -19356,7 +19356,7 @@
         "inclusive national identity (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -19366,7 +19366,7 @@
         "inclusive national identity (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -19564,13 +19564,13 @@
         "accountable elites (populism solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -19578,18 +19578,18 @@
         "accountable elites (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "37.4599",
-      "note": "0 - -0.984385 * 1189.19 billion htp * 0.032 * 1"
+      "note": "0 - -0.984385 * 1189.19 billion HTP * 0.032 * 1"
     },
     {
       "context": [
         "accountable elites (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -19599,7 +19599,7 @@
         "accountable elites (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -19611,7 +19611,7 @@
         "accountable elites (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -19621,7 +19621,7 @@
         "accountable elites (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -19819,13 +19819,13 @@
         "digital public sphere regulation (populism solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -19833,18 +19833,18 @@
         "digital public sphere regulation (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "46.8248",
-      "note": "0 - -0.984385 * 1189.19 billion htp * 0.04 * 1"
+      "note": "0 - -0.984385 * 1189.19 billion HTP * 0.04 * 1"
     },
     {
       "context": [
         "digital public sphere regulation (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -19854,7 +19854,7 @@
         "digital public sphere regulation (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -19866,7 +19866,7 @@
         "digital public sphere regulation (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -19876,7 +19876,7 @@
         "digital public sphere regulation (populism solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],

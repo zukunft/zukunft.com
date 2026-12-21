@@ -120,6 +120,14 @@ class install_steps_tests
         . '    runAndCountErrors php "$WWW_ROOT/' . self::INSTALLATION_CHECK_STEP . '"' . "\n}\n";
     // a command of the role that runs no script of the program
     const string ROLE_COMMAND_COMPOSER = 'composer install --no-dev --no-interaction';
+    // the line of the sudoers entry of the web user with its commands and the path of the script in each command, which
+    // is "$ADMIN_SCRIPT" in install.sh and "{{ zukunft_www_root }}/script/server_admin.sh" in the role
+    const string SUDO_ENTRY_PATTERN = '/^.* ALL=\(root\) NOPASSWD: (.*)$/m';
+    const string SUDO_SCRIPT_PATTERN = '/(\$ADMIN_SCRIPT|\{\{ zukunft_www_root \}\}\/script\/server_admin\.sh) /';
+    // the only sub-commands of server_admin.sh that the web user may run as root
+    const array SUDO_COMMANDS = ['update-program', 'upgrade-database', 'update-pinned-pages'];
+    const string SUDO_WILDCARD = 'update-program *';
+    const string SAMPLE_SUDO_WILDCARD = '$WEB_USER ALL=(root) NOPASSWD: $ADMIN_SCRIPT ' . self::SUDO_WILDCARD;
     // the question of install.sh for the database user and its creation, because a second install keeps the user,
     // so creating it again fails and counts as an error, while the role ensures the user (postgresql_user)
     const string INSTALL_USER_CHECK = 'SELECT 1 FROM pg_roles WHERE rolname';
@@ -215,6 +223,17 @@ class install_steps_tests
         $test_name = '... and a command of the role without a script of the program e.g. the composer install';
         $composer_steps = $this->role_command_steps(self::ROLE_COMMAND_COMPOSER);
         $t->assert($test_name, $composer_steps, []);
+
+        $t->subheader($ts . 'commands of the web user as root');
+        // any other command or a parameter that the web user can choose would widen the rights of the web user
+        $test_name = 'install.sh allows the web user exactly the three pinned commands of server_admin.sh as root';
+        $t->assert($test_name, $this->sudo_commands($install_text), self::SUDO_COMMANDS);
+        $test_name = '... and the ansible role the same';
+        $role_text = (string)file_get_contents(test_files::ANSIBLE_PROGRAM_TASKS);
+        $t->assert($test_name, $this->sudo_commands($role_text), self::SUDO_COMMANDS);
+        // negative: a command with a wildcard, which allows any parameter, is found
+        $test_name = '... but an entry with a wildcard differs';
+        $t->assert($test_name, $this->sudo_commands(self::SAMPLE_SUDO_WILDCARD), [self::SUDO_WILDCARD]);
 
         $t->subheader($ts . 'second install');
         // e.g. a second install would else end with "finished with 1 error(s)" by the existing database user
@@ -460,6 +479,18 @@ class install_steps_tests
         $steps = array_map(fn(array $match) => $match[1] . ($match[2] ?? ''), $matches);
         // install.sh runs the tests twice until the errors of the first run are fixed (testZukunft), which is one step
         return array_values(array_unique($steps));
+    }
+
+    /**
+     * @param string $script the text of install.sh or of the tasks of the role
+     * @return array the commands that the sudoers entries allow the web user, each without the path of server_admin.sh,
+     *               so that a command of another script keeps its path
+     */
+    private function sudo_commands(string $script): array
+    {
+        preg_match_all(self::SUDO_ENTRY_PATTERN, $script, $matches);
+        $commands = explode(', ', implode(', ', $matches[1]));
+        return preg_replace(self::SUDO_SCRIPT_PATTERN, '', $commands);
     }
 
     /**

@@ -49,6 +49,7 @@ the object structure is:
 ├── id_list - a base object for a list of database IDs
 ├── object_mapper - $map - a library class to collect the backend object mappings
 ├── server_guard - enforce the tls, session and file based IP / user whitelist guards
+├── startup_config - $cfg_sta - the configuration of the start page read directly from the database
 ├── system_object - $sys - a header object for the system data cache and execution time tracking
 ├── type_lists - helper class to combine all preloaded types in one class for the API
 ├── convert_csv - $fmt_conv - convert a csv to a zukunft.com import by the phrases of its format
@@ -455,7 +456,7 @@ the object structure is:
 ├── markdownUi - show a markdown document of /docs/ as html
 ├── pdf_fontUi - a TrueType font that a pdf embeds as a subset with the Identity-H encoding
 ├── pdf_writerUi - a minimal writer for a pdf with text, tables and one jpeg image
-├── pinned_pagesUi - $pin_pag - the static pages of the pinned views of config.yaml in the docroot
+├── pinned_pagesUi - $pin_pag - the static pages of the pinned views of the configuration in the docroot
 ├── rest_callUi - functions used by the frontend to call the backend api of zukunft.com
 ├── scopesUi - scope constants used for html frontend
 ├── sheetUi - create the html code to display a spreadsheet

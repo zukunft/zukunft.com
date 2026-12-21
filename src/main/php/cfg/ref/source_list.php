@@ -100,6 +100,7 @@ class source_list extends sandbox_list_named
 
         $sc->set_class(source::class);
         $sc->set_name($qp->name);
+        $sc->set_usr($this->get_user()->id);
         // before the user fields, because the joins of the language are created with them
         $qp->name .= $sc->add_language();
 

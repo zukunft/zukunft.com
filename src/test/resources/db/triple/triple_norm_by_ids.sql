@@ -9,6 +9,7 @@ PREPARE triple_norm_by_ids (bigint[]) AS
                triple_name,
                name_given,
                name_generated,
+               plural,
                description,
                weight,
                phrase_type_id,

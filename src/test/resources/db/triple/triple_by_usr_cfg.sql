@@ -3,6 +3,7 @@ PREPARE triple_by_usr_cfg (bigint, bigint) AS
                triple_name,
                name_given,
                name_generated,
+               plural,
                description,
                weight,
                phrase_type_id,

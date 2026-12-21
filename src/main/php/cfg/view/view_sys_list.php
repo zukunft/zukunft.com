@@ -172,6 +172,19 @@ class view_sys_list extends type_list
     }
 
     /**
+     * read only the code ids of the system views, i.e. without the components that load_list adds to each view
+     * @param sql_db $db_con the open database connection
+     * @param user_message $msg to report a problem of the load
+     * @return array the code id of each system view by its database id
+     */
+    function load_code_ids(sql_db $db_con, user_message $msg): array
+    {
+        $qp = $this->load_sql_list($db_con->sql_creator());
+        $db_rows = $db_con->get($qp, $msg, 'system view code ids');
+        return array_column($db_rows === false ? [] : $db_rows, fields::FLD_CODE_ID, view_fields::FLD_ID);
+    }
+
+    /**
      * overwrite the general user sys list load function to keep the link to the table sys capsuled
      * @param sql_db $db_con the database connection that can be either the real database connection or a simulation used for testing
      * @return bool true if a load was successful

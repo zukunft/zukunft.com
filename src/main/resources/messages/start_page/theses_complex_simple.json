@@ -410,7 +410,6 @@
     },
     {
       "name": "HTP",
-      "description": "Happy Time Point, the zukunft.com DALY-extended wellbeing unit",
       "type": "measure_unit"
     },
     {
@@ -481,7 +480,7 @@
       "name": "column"
     },
     {
-      "name": "mayor"
+      "name": "major"
     },
     {
       "name": "main"
@@ -777,7 +776,7 @@
       "translations": {
         "de": {
           "name": "Ausgangswert des globalen Wohlergehens",
-          "description": "Referenzgröße des Wohlergehens pro Jahr"
+          "description": "Referenzgrösse des Wohlergehens pro Jahr"
         },
         "it": {
           "name": "valore di riferimento del benessere globale",
@@ -1184,11 +1183,11 @@
       "to": "zukunft.com system"
     },
     {
-      "name": "mayor column (system)",
+      "name": "major column (system)",
       "description": "keyword for columns that should be shown in a table even if the screen is small",
       "from": "column (system)",
       "verb": "can be",
-      "to": "mayor"
+      "to": "major"
     },
     {
       "name": "main column (system)",
@@ -1216,7 +1215,7 @@
       "description": "the 'low' column of the chain link table, the lower bound of the range",
       "from": "variance low (system)",
       "verb": "can be",
-      "to": "mayor column (system)",
+      "to": "major column (system)",
       "translations": {
         "de": {
           "name": "Spalte niedrig",
@@ -1249,7 +1248,7 @@
       "description": "the 'centre' column of the chain link table and the base variant column of the sensitivity table",
       "from": "centre",
       "verb": "can be",
-      "to": "mayor column (system)",
+      "to": "major column (system)",
       "translations": {
         "de": {
           "name": "Spalte Mitte",
@@ -1348,7 +1347,7 @@
       "description": "the 'high' column of the chain link table, the upper bound of the range",
       "from": "variance high (system)",
       "verb": "can be",
-      "to": "mayor column (system)",
+      "to": "major column (system)",
       "translations": {
         "de": {
           "name": "Spalte hoch",
@@ -1381,7 +1380,7 @@
       "description": "the 'share' column of the channel table with the attributed share per channel",
       "from": "share",
       "verb": "can be",
-      "to": "mayor column (system)",
+      "to": "major column (system)",
       "translations": {
         "de": {
           "name": "Spalte Anteil",

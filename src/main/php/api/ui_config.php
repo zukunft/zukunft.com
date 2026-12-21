@@ -186,7 +186,8 @@ class ui_config
                 $time_offset = $lib->unquote(CACHE_MAX_AGE);
                 $cut_time->modify($time_offset);
             } catch (Exception $e) {
-                echo 'Error: ' . $e->getMessage();
+                // not sent to the client, because a text in front of the answer makes the json unreadable
+                log_err('cannot apply the max cache age ' . CACHE_MAX_AGE . ': ' . $e->getMessage());
             }
             if ($cac->last_update >= $cut_time) {
                 if (is_string($cac->data)) {

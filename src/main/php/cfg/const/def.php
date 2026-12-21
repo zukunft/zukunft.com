@@ -622,6 +622,7 @@ class def
     // e.g. if the source_id of an value is changed the related source name should be included in the log
     const array NAMED_ID_FIELDS = [
         source_fields::FLD_ID,
+        user_db::FLD_ID, // the owner, whose name does not fit into the number, time or geo change log tables
     ];
 
     // TODO Prio 1 review and combine with CLASSES_NO_CHANGE_LOG

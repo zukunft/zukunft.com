@@ -300,7 +300,8 @@ class ui_preview extends ui_base
         }
         // an add creates the object, so it has no previous values: the 'from' column would be empty
         // in every row and is therefore left out, which makes the table a two column field / to list
-        $ex_from = in_array($url_array[url_var::MASK] ?? 0, views::ADD_MASKS_IDS);
+        $msk_code_id = url_var::view_code_id($url_array[url_var::MASK] ?? 0);
+        $ex_from = in_array($msk_code_id, views::ADD_MASKS_CODE_IDS, true);
         $rows = $this->change_rows($url_array, $dbo, $msg, $ex_from, $test_mode);
         $result = $hidden;
         if ($rows != '') {

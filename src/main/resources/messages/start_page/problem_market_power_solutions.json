@@ -9,7 +9,7 @@
     "potential gain",
     "initial effort"
   ],
-  "description": "The 32 compared solutions of market power, each a part of the solution market share tax. Chain per solution: the share of the loss of market power that the solution avoids if it is fully in place (reduction potential) times the probability that it is fully in place (fulfillment probability) gives the loss reduction; the loss reduction times the welfare loss share of market power, the world htp and the market power gain factor gives the potential gain in billion htp; the cost to set up the solution worldwide in billion USD times the person years per billion USD gives the initial effort in person years. Every reduction potential, probability and cost is assumed and has its own 80 percent probability range; where a study anchors a number, the description of the value names it. The inputs of the welfare loss share of market power are repeated from problem_market_power.json, so that the gain can be calculated within this file, and the gain factor is the one of the start page solution market share tax. The table of the market power solutions has its own columns, the solution, the loss reduction in percent, the potential gain in htp and the initial effort in person years, sorted by the biggest potential gain on top.",
+  "description": "The 32 compared solutions of market power, each a part of the solution market share tax. Chain per solution: the share of the loss of market power that the solution avoids if it is fully in place (reduction potential) times the probability that it is fully in place (fulfillment probability) gives the loss reduction; the loss reduction times the welfare loss share of market power, the world HTP and the market power gain factor gives the potential gain in billion HTP; the cost to set up the solution worldwide in billion USD times the person years per billion USD gives the initial effort in person years. Every reduction potential, probability and cost is assumed and has its own 80 percent probability range; where a study anchors a number, the description of the value names it. The inputs of the welfare loss share of market power are repeated from problem_market_power.json, so that the gain can be calculated within this file, and the gain factor is the one of the start page solution market share tax. The table of the market power solutions has its own columns, the solution, the loss reduction in percent, the potential gain in HTP and the initial effort in person years, sorted by the biggest potential gain on top.",
   "words": [
     {
       "name": "market"
@@ -63,7 +63,7 @@
       "name": "year"
     },
     {
-      "name": "htp"
+      "name": "HTP"
     },
     {
       "name": "GDP"
@@ -1322,7 +1322,7 @@
       "translations": {
         "de": {
           "name": "Kronzeugenprogramme",
-          "description": "der Erlass der Geldbuße für das erste Kartellmitglied, das das Kartell der Behörde meldet"
+          "description": "der Erlass der Geldbusse für das erste Kartellmitglied, das das Kartell der Behörde meldet"
         },
         "it": {
           "name": "programmi di clemenza",
@@ -1737,7 +1737,7 @@
       "translations": {
         "de": {
           "name": "Torwächter-Regulierung",
-          "description": "Ex-ante-Regeln für die größten digitalen Plattformen, die die Selbstbevorzugung und die Kopplung von Diensten verbieten"
+          "description": "Ex-ante-Regeln für die grössten digitalen Plattformen, die die Selbstbevorzugung und die Kopplung von Diensten verbieten"
         },
         "it": {
           "name": "regolamentazione dei gatekeeper",
@@ -3253,7 +3253,7 @@
       "translations": {
         "de": {
           "name": "Algorithmen-Audits",
-          "description": "die Prüfung der Preisalgorithmen großer Unternehmen, um stillschweigende Kollusion und Selbstbevorzugung aufzudecken"
+          "description": "die Prüfung der Preisalgorithmen grosser Unternehmen, um stillschweigende Kollusion und Selbstbevorzugung aufzudecken"
         },
         "it": {
           "name": "audit degli algoritmi",
@@ -3467,10 +3467,10 @@
       "to": "potential"
     },
     {
-      "name": "percent htp",
+      "name": "percent HTP",
       "from": "percent",
       "verb": "of",
-      "to": "htp",
+      "to": "HTP",
       "type": "percent"
     },
     {
@@ -3529,7 +3529,7 @@
     {
       "from": "potential gain",
       "verb": "in",
-      "to": "htp"
+      "to": "HTP"
     },
     {
       "from": "initial effort",
@@ -3622,28 +3622,28 @@
       }
     },
     {
-      "name": "market power solution columns potential gain in htp",
+      "name": "market power solution columns potential gain in HTP",
       "from": "market power solution columns",
       "verb": "has a",
-      "to": "potential gain in htp",
+      "to": "potential gain in HTP",
       "translations": {
         "de": {
-          "name": "Spalte potenzieller Gewinn in htp der Lösungen gegen Marktmacht"
+          "name": "Spalte potenzieller Gewinn in HTP der Lösungen gegen Marktmacht"
         },
         "it": {
-          "name": "colonna guadagno potenziale in htp delle soluzioni al potere di mercato"
+          "name": "colonna guadagno potenziale in HTP delle soluzioni al potere di mercato"
         },
         "fr": {
-          "name": "colonne gain potentiel en htp des solutions au pouvoir de marché"
+          "name": "colonne gain potentiel en HTP des solutions au pouvoir de marché"
         },
         "es": {
-          "name": "columna ganancia potencial en htp de las soluciones al poder de mercado"
+          "name": "columna ganancia potencial en HTP de las soluciones al poder de mercado"
         },
         "zh": {
-          "name": "市场支配力解决方案的以 htp 计潜在增益列"
+          "name": "市场支配力解决方案的以 HTP 计潜在增益列"
         },
         "ar": {
-          "name": "عمود الكسب المحتمل بـ htp لحلول القوة السوقية"
+          "name": "عمود الكسب المحتمل بـ HTP لحلول القوة السوقية"
         }
       }
     },
@@ -3679,19 +3679,19 @@
       "to": "market power solution columns solution"
     },
     {
-      "from": "market power solution columns potential gain in htp",
+      "from": "market power solution columns potential gain in HTP",
       "verb": "is follower of",
       "to": "market power solution columns loss reduction"
     },
     {
       "from": "market power solution columns initial effort",
       "verb": "is follower of",
-      "to": "market power solution columns potential gain in htp"
+      "to": "market power solution columns potential gain in HTP"
     },
     {
       "from": "numeric descending",
       "verb": "of",
-      "to": "potential gain in htp"
+      "to": "potential gain in HTP"
     },
     {
       "name": "market power solution sort",
@@ -3702,7 +3702,7 @@
       "translations": {
         "de": {
           "name": "Sortierung der Lösungen gegen Marktmacht",
-          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen Marktmacht, der größte potenzielle Gewinn oben"
+          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen Marktmacht, der grösste potenzielle Gewinn oben"
         },
         "it": {
           "name": "ordinamento delle soluzioni al potere di mercato",
@@ -3727,28 +3727,28 @@
       }
     },
     {
-      "name": "market power solution sort numeric descending of potential gain in htp",
+      "name": "market power solution sort numeric descending of potential gain in HTP",
       "from": "market power solution sort",
       "verb": "has a",
-      "to": "numeric descending of potential gain in htp",
+      "to": "numeric descending of potential gain in HTP",
       "translations": {
         "de": {
-          "name": "Sortierung der Lösungen gegen Marktmacht numerisch absteigend nach potenziellem Gewinn in htp"
+          "name": "Sortierung der Lösungen gegen Marktmacht numerisch absteigend nach potenziellem Gewinn in HTP"
         },
         "it": {
-          "name": "ordinamento delle soluzioni al potere di mercato numerico decrescente per guadagno potenziale in htp"
+          "name": "ordinamento delle soluzioni al potere di mercato numerico decrescente per guadagno potenziale in HTP"
         },
         "fr": {
-          "name": "tri des solutions au pouvoir de marché numérique décroissant selon le gain potentiel en htp"
+          "name": "tri des solutions au pouvoir de marché numérique décroissant selon le gain potentiel en HTP"
         },
         "es": {
-          "name": "ordenación de las soluciones al poder de mercado numérica descendente por ganancia potencial en htp"
+          "name": "ordenación de las soluciones al poder de mercado numérica descendente por ganancia potencial en HTP"
         },
         "zh": {
-          "name": "市场支配力解决方案按以 htp 计潜在增益数值降序排序"
+          "name": "市场支配力解决方案按以 HTP 计潜在增益数值降序排序"
         },
         "ar": {
-          "name": "فرز تنازلي رقمي لحلول القوة السوقية حسب الكسب المحتمل بـ htp"
+          "name": "فرز تنازلي رقمي لحلول القوة السوقية حسب الكسب المحتمل بـ HTP"
         }
       }
     }
@@ -3777,16 +3777,16 @@
     },
     {
       "name": "welfare damage share",
-      "description": "the share of the global happy time points that a problem costs, the share of the GDP it costs multiplied by the factor by which the welfare damage exceeds the money damage, because htp counts the healthy life years that the GDP does not (concept paper introduction)",
-      "expression": "\"potential loss\",\"percent htp\" = \"potential loss\",\"percent\",\"GDP\" * \"welfare weight\",\"factor\"",
-      "latex": "d_{htp} = d_{GDP} \\cdot w",
+      "description": "the share of the global happy time points that a problem costs, the share of the GDP it costs multiplied by the factor by which the welfare damage exceeds the money damage, because HTP counts the healthy life years that the GDP does not (concept paper introduction)",
+      "expression": "\"potential loss\",\"percent HTP\" = \"potential loss\",\"percent\",\"GDP\" * \"welfare weight\",\"factor\"",
+      "latex": "d_{HTP} = d_{GDP} \\cdot w",
       "assigned_word": "welfare weight"
     },
     {
       "name": "avoided welfare loss with a gain factor",
-      "description": "the happy time points that a solution saves, the world htp multiplied by the share of them that the problem costs, by the share of that loss which the solution avoids and by the gain share of the problem, which is 1 for every problem; the result is stated positive, because it is a gain",
-      "expression": "\"potential gain\",\"billion\",\"htp\" = 0 - \"potential loss\",\"percent htp\" * \"world\",\"htp\",\"billion\" * \"loss reduction\",\"percent\" * \"gain share\",\"factor\"",
-      "latex": "G = -d_{htp} \\cdot HTP_{world} \\cdot r \\cdot k",
+      "description": "the happy time points that a solution saves, the world HTP multiplied by the share of them that the problem costs, by the share of that loss which the solution avoids and by the gain share of the problem, which is 1 for every problem; the result is stated positive, because it is a gain",
+      "expression": "\"potential gain\",\"billion\",\"HTP\" = 0 - \"potential loss\",\"percent HTP\" * \"world\",\"HTP\",\"billion\" * \"loss reduction\",\"percent\" * \"gain share\",\"factor\"",
+      "latex": "G = -d_{HTP} \\cdot HTP_{world} \\cdot r \\cdot k",
       "assigned_word": "loss reduction"
     },
     {
@@ -4168,7 +4168,7 @@
         "assumed"
       ],
       "number": "16",
-      "description": "how many times bigger the long run loss is than the loss per year; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
+      "description": "how many times bigger the long run loss is than the loss per year; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world HTP that is based on global warming"
     },
     {
       "words": [
@@ -4178,17 +4178,17 @@
         "assumed"
       ],
       "number": "1.15625",
-      "description": "how much bigger the loss in happy time points is than the loss in GDP; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
+      "description": "how much bigger the loss in happy time points is than the loss in GDP; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world HTP that is based on global warming"
     },
     {
       "words": [
         "world",
-        "htp",
+        "HTP",
         "billion",
         "assumed"
       ],
       "number": "1189.19",
-      "description": "the happy time points of the whole world over the horizon of the ranking, the same placeholder as in problem_global_warming.json, where it sets the scale of the htp gains of every problem"
+      "description": "the happy time points of the whole world over the horizon of the ranking, the same placeholder as in problem_global_warming.json, where it sets the scale of the HTP gains of every problem"
     },
     {
       "words": [
@@ -4198,7 +4198,7 @@
         "assumed"
       ],
       "number": "1",
-      "description": "1 for every problem: the gain is the share of the world htp that the loss reduction avoids, without a factor of its own"
+      "description": "1 for every problem: the gain is the share of the world HTP that the loss reduction avoids, without a factor of its own"
     },
     {
       "words": [
@@ -5793,7 +5793,7 @@
       "words": [
         "market power",
         "potential loss",
-        "percent htp",
+        "percent HTP",
         "assumed"
       ],
       "number": "-0.268971",
@@ -5864,13 +5864,13 @@
         "antitrust enforcement (market power solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -5878,18 +5878,18 @@
         "antitrust enforcement (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "23.9893",
-      "note": "0 - -0.268971 * 1189.19 billion htp * 0.075 * 1"
+      "note": "0 - -0.268971 * 1189.19 billion HTP * 0.075 * 1"
     },
     {
       "context": [
         "antitrust enforcement (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -5899,7 +5899,7 @@
         "antitrust enforcement (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -5911,7 +5911,7 @@
         "antitrust enforcement (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -5921,7 +5921,7 @@
         "antitrust enforcement (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -6053,13 +6053,13 @@
         "merger control (market power solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -6067,18 +6067,18 @@
         "merger control (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "19.1915",
-      "note": "0 - -0.268971 * 1189.19 billion htp * 0.06 * 1"
+      "note": "0 - -0.268971 * 1189.19 billion HTP * 0.06 * 1"
     },
     {
       "context": [
         "merger control (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -6088,7 +6088,7 @@
         "merger control (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -6100,7 +6100,7 @@
         "merger control (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -6110,7 +6110,7 @@
         "merger control (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -6242,13 +6242,13 @@
         "leniency programs (market power solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -6256,18 +6256,18 @@
         "leniency programs (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "6.71701",
-      "note": "0 - -0.268971 * 1189.19 billion htp * 0.021 * 1"
+      "note": "0 - -0.268971 * 1189.19 billion HTP * 0.021 * 1"
     },
     {
       "context": [
         "leniency programs (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -6277,7 +6277,7 @@
         "leniency programs (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -6289,7 +6289,7 @@
         "leniency programs (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -6299,7 +6299,7 @@
         "leniency programs (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -6431,13 +6431,13 @@
         "non-compete ban (market power solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -6445,18 +6445,18 @@
         "non-compete ban (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "4.47801",
-      "note": "0 - -0.268971 * 1189.19 billion htp * 0.014 * 1"
+      "note": "0 - -0.268971 * 1189.19 billion HTP * 0.014 * 1"
     },
     {
       "context": [
         "non-compete ban (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -6466,7 +6466,7 @@
         "non-compete ban (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -6478,7 +6478,7 @@
         "non-compete ban (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -6488,7 +6488,7 @@
         "non-compete ban (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -6620,13 +6620,13 @@
         "no-poach ban (market power solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -6634,18 +6634,18 @@
         "no-poach ban (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "2.39893",
-      "note": "0 - -0.268971 * 1189.19 billion htp * 0.0075 * 1"
+      "note": "0 - -0.268971 * 1189.19 billion HTP * 0.0075 * 1"
     },
     {
       "context": [
         "no-poach ban (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -6655,7 +6655,7 @@
         "no-poach ban (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -6667,7 +6667,7 @@
         "no-poach ban (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -6677,7 +6677,7 @@
         "no-poach ban (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -6809,13 +6809,13 @@
         "interoperability (market power solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -6823,18 +6823,18 @@
         "interoperability (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "6.39715",
-      "note": "0 - -0.268971 * 1189.19 billion htp * 0.02 * 1"
+      "note": "0 - -0.268971 * 1189.19 billion HTP * 0.02 * 1"
     },
     {
       "context": [
         "interoperability (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -6844,7 +6844,7 @@
         "interoperability (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -6856,7 +6856,7 @@
         "interoperability (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -6866,7 +6866,7 @@
         "interoperability (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -6998,13 +6998,13 @@
         "data portability (market power solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7012,18 +7012,18 @@
         "data portability (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "4.47801",
-      "note": "0 - -0.268971 * 1189.19 billion htp * 0.014 * 1"
+      "note": "0 - -0.268971 * 1189.19 billion HTP * 0.014 * 1"
     },
     {
       "context": [
         "data portability (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7033,7 +7033,7 @@
         "data portability (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7045,7 +7045,7 @@
         "data portability (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7055,7 +7055,7 @@
         "data portability (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7187,13 +7187,13 @@
         "open banking (market power solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7201,18 +7201,18 @@
         "open banking (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "3.19858",
-      "note": "0 - -0.268971 * 1189.19 billion htp * 0.01 * 1"
+      "note": "0 - -0.268971 * 1189.19 billion HTP * 0.01 * 1"
     },
     {
       "context": [
         "open banking (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7222,7 +7222,7 @@
         "open banking (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7234,7 +7234,7 @@
         "open banking (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7244,7 +7244,7 @@
         "open banking (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7376,13 +7376,13 @@
         "gatekeeper regulation (market power solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7390,18 +7390,18 @@
         "gatekeeper regulation (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "8.95601",
-      "note": "0 - -0.268971 * 1189.19 billion htp * 0.028 * 1"
+      "note": "0 - -0.268971 * 1189.19 billion HTP * 0.028 * 1"
     },
     {
       "context": [
         "gatekeeper regulation (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7411,7 +7411,7 @@
         "gatekeeper regulation (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7423,7 +7423,7 @@
         "gatekeeper regulation (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7433,7 +7433,7 @@
         "gatekeeper regulation (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7565,13 +7565,13 @@
         "trade liberalisation (market power solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7579,18 +7579,18 @@
         "trade liberalisation (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "11.5149",
-      "note": "0 - -0.268971 * 1189.19 billion htp * 0.036 * 1"
+      "note": "0 - -0.268971 * 1189.19 billion HTP * 0.036 * 1"
     },
     {
       "context": [
         "trade liberalisation (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7600,7 +7600,7 @@
         "trade liberalisation (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7612,7 +7612,7 @@
         "trade liberalisation (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7622,7 +7622,7 @@
         "trade liberalisation (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7754,13 +7754,13 @@
         "occupational licensing reform (market power solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7768,18 +7768,18 @@
         "occupational licensing reform (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "2.87872",
-      "note": "0 - -0.268971 * 1189.19 billion htp * 0.009 * 1"
+      "note": "0 - -0.268971 * 1189.19 billion HTP * 0.009 * 1"
     },
     {
       "context": [
         "occupational licensing reform (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7789,7 +7789,7 @@
         "occupational licensing reform (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7801,7 +7801,7 @@
         "occupational licensing reform (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7811,7 +7811,7 @@
         "occupational licensing reform (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7943,13 +7943,13 @@
         "patent reform (market power solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7957,18 +7957,18 @@
         "patent reform (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "3.19858",
-      "note": "0 - -0.268971 * 1189.19 billion htp * 0.01 * 1"
+      "note": "0 - -0.268971 * 1189.19 billion HTP * 0.01 * 1"
     },
     {
       "context": [
         "patent reform (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7978,7 +7978,7 @@
         "patent reform (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7990,7 +7990,7 @@
         "patent reform (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8000,7 +8000,7 @@
         "patent reform (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8132,13 +8132,13 @@
         "pay-for-delay ban (market power solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8146,18 +8146,18 @@
         "pay-for-delay ban (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "1.91915",
-      "note": "0 - -0.268971 * 1189.19 billion htp * 0.006 * 1"
+      "note": "0 - -0.268971 * 1189.19 billion HTP * 0.006 * 1"
     },
     {
       "context": [
         "pay-for-delay ban (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8167,7 +8167,7 @@
         "pay-for-delay ban (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8179,7 +8179,7 @@
         "pay-for-delay ban (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8189,7 +8189,7 @@
         "pay-for-delay ban (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8321,13 +8321,13 @@
         "common ownership limits (market power solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8335,18 +8335,18 @@
         "common ownership limits (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "1.43936",
-      "note": "0 - -0.268971 * 1189.19 billion htp * 0.0045 * 1"
+      "note": "0 - -0.268971 * 1189.19 billion HTP * 0.0045 * 1"
     },
     {
       "context": [
         "common ownership limits (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8356,7 +8356,7 @@
         "common ownership limits (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8368,7 +8368,7 @@
         "common ownership limits (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8378,7 +8378,7 @@
         "common ownership limits (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8510,13 +8510,13 @@
         "minimum wage (market power solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8524,18 +8524,18 @@
         "minimum wage (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "6.39715",
-      "note": "0 - -0.268971 * 1189.19 billion htp * 0.02 * 1"
+      "note": "0 - -0.268971 * 1189.19 billion HTP * 0.02 * 1"
     },
     {
       "context": [
         "minimum wage (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8545,7 +8545,7 @@
         "minimum wage (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8557,7 +8557,7 @@
         "minimum wage (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8567,7 +8567,7 @@
         "minimum wage (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8699,13 +8699,13 @@
         "collective bargaining (market power solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8713,18 +8713,18 @@
         "collective bargaining (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "5.75744",
-      "note": "0 - -0.268971 * 1189.19 billion htp * 0.018 * 1"
+      "note": "0 - -0.268971 * 1189.19 billion HTP * 0.018 * 1"
     },
     {
       "context": [
         "collective bargaining (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8734,7 +8734,7 @@
         "collective bargaining (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8746,7 +8746,7 @@
         "collective bargaining (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8756,7 +8756,7 @@
         "collective bargaining (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8888,13 +8888,13 @@
         "procurement transparency (market power solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8902,18 +8902,18 @@
         "procurement transparency (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "4.79786",
-      "note": "0 - -0.268971 * 1189.19 billion htp * 0.015 * 1"
+      "note": "0 - -0.268971 * 1189.19 billion HTP * 0.015 * 1"
     },
     {
       "context": [
         "procurement transparency (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8923,7 +8923,7 @@
         "procurement transparency (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8935,7 +8935,7 @@
         "procurement transparency (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8945,7 +8945,7 @@
         "procurement transparency (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9077,13 +9077,13 @@
         "state aid control (market power solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9091,18 +9091,18 @@
         "state aid control (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "1.91915",
-      "note": "0 - -0.268971 * 1189.19 billion htp * 0.006 * 1"
+      "note": "0 - -0.268971 * 1189.19 billion HTP * 0.006 * 1"
     },
     {
       "context": [
         "state aid control (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9112,7 +9112,7 @@
         "state aid control (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9124,7 +9124,7 @@
         "state aid control (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9134,7 +9134,7 @@
         "state aid control (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9266,13 +9266,13 @@
         "competition advocacy (market power solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9280,18 +9280,18 @@
         "competition advocacy (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "4.79786",
-      "note": "0 - -0.268971 * 1189.19 billion htp * 0.015 * 1"
+      "note": "0 - -0.268971 * 1189.19 billion HTP * 0.015 * 1"
     },
     {
       "context": [
         "competition advocacy (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9301,7 +9301,7 @@
         "competition advocacy (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9313,7 +9313,7 @@
         "competition advocacy (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9323,7 +9323,7 @@
         "competition advocacy (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9455,13 +9455,13 @@
         "price transparency (market power solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9469,18 +9469,18 @@
         "price transparency (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "4.79786",
-      "note": "0 - -0.268971 * 1189.19 billion htp * 0.015 * 1"
+      "note": "0 - -0.268971 * 1189.19 billion HTP * 0.015 * 1"
     },
     {
       "context": [
         "price transparency (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9490,7 +9490,7 @@
         "price transparency (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9502,7 +9502,7 @@
         "price transparency (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9512,7 +9512,7 @@
         "price transparency (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9644,13 +9644,13 @@
         "structural separation (market power solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9658,18 +9658,18 @@
         "structural separation (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "2.87872",
-      "note": "0 - -0.268971 * 1189.19 billion htp * 0.009 * 1"
+      "note": "0 - -0.268971 * 1189.19 billion HTP * 0.009 * 1"
     },
     {
       "context": [
         "structural separation (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9679,7 +9679,7 @@
         "structural separation (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9691,7 +9691,7 @@
         "structural separation (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9701,7 +9701,7 @@
         "structural separation (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9833,13 +9833,13 @@
         "net neutrality (market power solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9847,18 +9847,18 @@
         "net neutrality (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "1.27943",
-      "note": "0 - -0.268971 * 1189.19 billion htp * 0.004 * 1"
+      "note": "0 - -0.268971 * 1189.19 billion HTP * 0.004 * 1"
     },
     {
       "context": [
         "net neutrality (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9868,7 +9868,7 @@
         "net neutrality (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9880,7 +9880,7 @@
         "net neutrality (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9890,7 +9890,7 @@
         "net neutrality (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10022,13 +10022,13 @@
         "spectrum auctions (market power solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10036,18 +10036,18 @@
         "spectrum auctions (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "3.19858",
-      "note": "0 - -0.268971 * 1189.19 billion htp * 0.01 * 1"
+      "note": "0 - -0.268971 * 1189.19 billion HTP * 0.01 * 1"
     },
     {
       "context": [
         "spectrum auctions (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10057,7 +10057,7 @@
         "spectrum auctions (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10069,7 +10069,7 @@
         "spectrum auctions (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10079,7 +10079,7 @@
         "spectrum auctions (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10211,13 +10211,13 @@
         "open standards (market power solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10225,18 +10225,18 @@
         "open standards (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "4.47801",
-      "note": "0 - -0.268971 * 1189.19 billion htp * 0.014 * 1"
+      "note": "0 - -0.268971 * 1189.19 billion HTP * 0.014 * 1"
     },
     {
       "context": [
         "open standards (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10246,7 +10246,7 @@
         "open standards (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10258,7 +10258,7 @@
         "open standards (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10268,7 +10268,7 @@
         "open standards (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10400,13 +10400,13 @@
         "switching rights (market power solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10414,18 +10414,18 @@
         "switching rights (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "4.39804",
-      "note": "0 - -0.268971 * 1189.19 billion htp * 0.01375 * 1"
+      "note": "0 - -0.268971 * 1189.19 billion HTP * 0.01375 * 1"
     },
     {
       "context": [
         "switching rights (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10435,7 +10435,7 @@
         "switching rights (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10447,7 +10447,7 @@
         "switching rights (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10457,7 +10457,7 @@
         "switching rights (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10589,13 +10589,13 @@
         "class actions (market power solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10603,18 +10603,18 @@
         "class actions (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "2.87872",
-      "note": "0 - -0.268971 * 1189.19 billion htp * 0.009 * 1"
+      "note": "0 - -0.268971 * 1189.19 billion HTP * 0.009 * 1"
     },
     {
       "context": [
         "class actions (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10624,7 +10624,7 @@
         "class actions (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10636,7 +10636,7 @@
         "class actions (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10646,7 +10646,7 @@
         "class actions (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10778,13 +10778,13 @@
         "whistleblower rewards (market power solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10792,18 +10792,18 @@
         "whistleblower rewards (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.959573",
-      "note": "0 - -0.268971 * 1189.19 billion htp * 0.003 * 1"
+      "note": "0 - -0.268971 * 1189.19 billion HTP * 0.003 * 1"
     },
     {
       "context": [
         "whistleblower rewards (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10813,7 +10813,7 @@
         "whistleblower rewards (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10825,7 +10825,7 @@
         "whistleblower rewards (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10835,7 +10835,7 @@
         "whistleblower rewards (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10967,13 +10967,13 @@
         "criminal cartel sanctions (market power solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10981,18 +10981,18 @@
         "criminal cartel sanctions (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "1.59929",
-      "note": "0 - -0.268971 * 1189.19 billion htp * 0.005 * 1"
+      "note": "0 - -0.268971 * 1189.19 billion HTP * 0.005 * 1"
     },
     {
       "context": [
         "criminal cartel sanctions (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -11002,7 +11002,7 @@
         "criminal cartel sanctions (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -11014,7 +11014,7 @@
         "criminal cartel sanctions (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -11024,7 +11024,7 @@
         "criminal cartel sanctions (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -11156,13 +11156,13 @@
         "independent competition authority (market power solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -11170,18 +11170,18 @@
         "independent competition authority (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "10.2354",
-      "note": "0 - -0.268971 * 1189.19 billion htp * 0.032 * 1"
+      "note": "0 - -0.268971 * 1189.19 billion HTP * 0.032 * 1"
     },
     {
       "context": [
         "independent competition authority (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -11191,7 +11191,7 @@
         "independent competition authority (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -11203,7 +11203,7 @@
         "independent competition authority (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -11213,7 +11213,7 @@
         "independent competition authority (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -11345,13 +11345,13 @@
         "algorithm audits (market power solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -11359,18 +11359,18 @@
         "algorithm audits (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "1.59929",
-      "note": "0 - -0.268971 * 1189.19 billion htp * 0.005 * 1"
+      "note": "0 - -0.268971 * 1189.19 billion HTP * 0.005 * 1"
     },
     {
       "context": [
         "algorithm audits (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -11380,7 +11380,7 @@
         "algorithm audits (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -11392,7 +11392,7 @@
         "algorithm audits (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -11402,7 +11402,7 @@
         "algorithm audits (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -11534,13 +11534,13 @@
         "public option (market power solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -11548,18 +11548,18 @@
         "public option (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "1.91915",
-      "note": "0 - -0.268971 * 1189.19 billion htp * 0.006 * 1"
+      "note": "0 - -0.268971 * 1189.19 billion HTP * 0.006 * 1"
     },
     {
       "context": [
         "public option (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -11569,7 +11569,7 @@
         "public option (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -11581,7 +11581,7 @@
         "public option (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -11591,7 +11591,7 @@
         "public option (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -11723,13 +11723,13 @@
         "price caps (market power solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -11737,18 +11737,18 @@
         "price caps (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "9.59573",
-      "note": "0 - -0.268971 * 1189.19 billion htp * 0.03 * 1"
+      "note": "0 - -0.268971 * 1189.19 billion HTP * 0.03 * 1"
     },
     {
       "context": [
         "price caps (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -11758,7 +11758,7 @@
         "price caps (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -11770,7 +11770,7 @@
         "price caps (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -11780,7 +11780,7 @@
         "price caps (market power solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],

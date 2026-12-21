@@ -39,6 +39,7 @@ use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 include_once paths::DB . 'sql_creator.php';
 include_once paths::DB . 'sql_db.php';
 include_once paths::MODEL_FORMULA . 'formula_db.php';
+include_once paths::MODEL_IMPORT . 'update_put.php';
 include_once paths::MODEL_LANGUAGE . 'translation.php';
 include_once paths::MODEL_LANGUAGE . 'translation_list.php';
 include_once paths::MODEL_LOG . 'change.php';
@@ -56,6 +57,7 @@ use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_db;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_list;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_type;
+use Zukunft\ZukunftCom\main\php\cfg\import\update_put;
 use Zukunft\ZukunftCom\main\php\cfg\language\translation;
 use Zukunft\ZukunftCom\main\php\cfg\language\translation_list;
 use Zukunft\ZukunftCom\main\php\cfg\log\change;
@@ -69,6 +71,7 @@ use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\web\formula\formula as formula_ui;
 use Zukunft\ZukunftCom\main\php\web\log\change_log_named;
 use Zukunft\ZukunftCom\main\php\web\phrase\term_list as term_list_ui;
+use Zukunft\ZukunftCom\main\php\web\user\user as user_ui;
 use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
 use Zukunft\ZukunftCom\test\php\const\formula_names;
 use Zukunft\ZukunftCom\test\php\const\word_names;
@@ -712,9 +715,51 @@ class formula_write_tests
         $frm_typed->reload_objects($msg_de);
         $t->assert_text_contains($test_name, $frm_typed->usr_text,
             chars::TERM_DELIMITER . word_names::TEST_EARNING . chars::TERM_DELIMITER);
+        $test_name = '... and the spaces between the terms as typed';
+        $t->assert($test_name, $frm_typed->usr_text, formula_names::SYSTEM_TEST_RATIO_EXP);
         // negative: the German name is only shown, never stored
         $test_name = '... but not the German name';
         $t->assert_text_not_contains($test_name, $frm_typed->usr_text, $wrd_name_de);
+        // the edit form of a page in German sends the expression with the German name
+        $test_name = 'the form on a page in German saves an expression with a German name';
+        $msg_ui_de = new user_message_ui();
+        $usr_ui = new user_ui();
+        $usr_ui->set_from_json($t->usr1->api_json(), $msg_ui_de);
+        $msg_ui_de->usr = $usr_ui;
+        $msg_ui_de->lan = languages::TRANSLATE;
+        $frm_ui = new formula_ui($frm_de->api_json([], $msg_de));
+        $t->assert_msg($test_name, $frm_ui->update($msg_ui_de), $t::TIMEOUT_LIMIT_DB_MULTI);
+        $frm_saved = new formula($t->usr1);
+        $frm_saved->load_by_id($frm_id, $msg);
+        $test_name = '... with the same reference text';
+        $t->assert($test_name, $frm_saved->ref_text, $frm_en->ref_text);
+        $test_name = '... and the user text with the English name';
+        $t->assert($test_name, $frm_saved->usr_text, formula_names::SYSTEM_TEST_RATIO_EXP);
+        // negative: the German name of the form does not overwrite the name in the default language
+        $test_name = '... and the English name of the formula';
+        $t->assert($test_name, $frm_saved->name(), formula_names::SYSTEM_TEST_RATIO);
+        // the calculator editor sends only the expression
+        $test_name = 'an update put on a page in German saves an expression with a German name';
+        $upd = new update_put();
+        $put_json = [json_fields::FORMULAS => [[json_fields::ID => $frm_id, json_fields::USR_TEXT => $usr_txt_de]]];
+        $put_msg = $msg_de->clone_reset(); // the verdict of this put
+        $upd->put($put_json, $put_msg);
+        $t->assert_msg($test_name, $put_msg, $t::TIMEOUT_LIMIT_DB_MULTI);
+        $frm_saved = new formula($t->usr1);
+        $frm_saved->load_by_id($frm_id, $msg);
+        $test_name = '... with the same reference text';
+        $t->assert($test_name, $frm_saved->ref_text, $frm_en->ref_text);
+        $test_name = '... and the user text with the English name';
+        $t->assert($test_name, $frm_saved->usr_text, formula_names::SYSTEM_TEST_RATIO_EXP);
+        // negative: a page in English knows only the English names
+        $test_name = 'an update put on a page in English reports the German name as missing';
+        $put_msg = $msg->clone_reset(); // the verdict of this put
+        $upd->put($put_json, $put_msg);
+        $t->assert_msg_false($test_name, $put_msg, $wrd_name_de, $t::TIMEOUT_LIMIT_DB_MULTI);
+        $test_name = '... and keeps the expression';
+        $frm_saved = new formula($t->usr1);
+        $frm_saved->load_by_id($frm_id, $msg);
+        $t->assert($test_name, $frm_saved->ref_text, $frm_en->ref_text);
         // the default name is the fallback of the load by name in a language (follow-up of the log)
         $test_name = 'the English name of a word with a German name typed in German gives the same reference text';
         $fb_msg = new user_message($t->usr1);

@@ -602,28 +602,28 @@ class term extends combine_named
 
         $html = new html_base();
         $url = $html->url_with_back(
-            $html->url_back($this->edit_view_id(), $this->obj_id()),
+            $html->url_back($this->edit_view_code_id(), $this->obj_id()),
             $url_array
         );
         return $html->change_icon($url, icons::EDIT, $mtr->txt($this->obj()::MSG_EDIT), '');
     }
 
     /**
-     * @return int the database id of the edit view that matches the wrapped object type
-     *             so that the edit link points to the right edit page (word, triple, formula or verb)
+     * @return string the code id of the edit view that matches the wrapped object type
+     *                so that the edit link points to the right edit page (word, triple, formula or verb)
      */
-    private function edit_view_id(): int
+    private function edit_view_code_id(): string
     {
         if ($this->is_triple()) {
-            $view_id = views::TRIPLE_EDIT_ID;
+            $code_id = views::TRIPLE_EDIT;
         } elseif ($this->is_formula()) {
-            $view_id = views::FORMULA_EDIT_ID;
+            $code_id = views::FORMULA_EDIT;
         } elseif ($this->is_verb()) {
-            $view_id = views::VERB_EDIT_ID;
+            $code_id = views::VERB_EDIT;
         } else {
-            $view_id = views::WORD_EDIT_ID;
+            $code_id = views::WORD_EDIT;
         }
-        return $view_id;
+        return $code_id;
     }
 
     /**
@@ -648,8 +648,8 @@ class term extends combine_named
         $btn = new button();
         $html = new html_base();
         // after the unlink the user returns to this phrase
-        $del_call = $html->url_back(views::TRIPLE_DEL_ID, $link_id,
-            [url_var::MASK => views::PHRASE_ID, url_var::ID => $this->id()]);
+        $del_call = $html->url_back(views::TRIPLE_DEL, $link_id,
+            [url_var::MASK => html_base::view_for_url(views::PHRASE), url_var::ID => $this->id()]);
         $result = '    <td>' . "\n";
         $result .= $btn->del(msg_id::WORD_UNLINK, $del_call);
         $result .= '    </td>' . "\n";

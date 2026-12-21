@@ -641,7 +641,7 @@ products and sources.
 
 ### Translations
 
-The `name`, `description` and (for a word) `plural` of an object are in the
+The `name`, `description` and (for a word or triple) `plural` of an object are in the
 default language, English. The texts in another language are an object
 `translations` keyed by the `code_id` of the language in `languages.csv`
 (`de`, `en_us`, the same as the url var `q`), never the `wikimedia_code`, which
@@ -660,8 +660,8 @@ is not unique:
 }
 ```
 
-- an entry holds only the texts: `name` and `description`, for a word also
-  `plural`; any other field, an unknown code and the default language `en` as a
+- an entry holds only the texts: `name` and `description`, for a word or triple
+  also `plural`; any other field, an unknown code and the default language `en` as a
   key are reported and the entry is not imported
 - one entry per language: a language given twice is reported by the duplicate
   key check of the import (`json_key_scan`), because the decode would keep only
@@ -672,7 +672,8 @@ is not unique:
   of the main data give differently or both, and a name that two objects have
   in one language, with the home file of the object, and per home file the
   objects without a name or description in one of the main languages besides
-  English (`languages::DATA_LANGUAGES`: de, it, fr, es, zh, ar)
+  English (`languages::DATA_LANGUAGES`: de, it, fr, es, zh, ar), and the
+  values whose description has no translation in one of them
 - a language that the file does not name keeps its translation; an empty entry
   (`"de": {}`) removes the translation of the importing user
 - who writes the standard: the row of the **owner** of the object in its user
@@ -684,7 +685,11 @@ is not unique:
   translations to the new owner
 - a translated name is unique within its language like the English name within
   the terms (checked within the words until triples, formulas and verbs can be
-  translated); the change log names the language (`changes.language_id`)
+  translated); the change log names the language (`changes.language_id`). The
+  translated `name` of a value, which names its group, is unique among the group
+  names that the importing user sees in this language
+- German texts use the Swiss "ss", "ß" only in names (e.g. Gauß) and in High
+  German quotes and law titles
 - a name without translation is shown in English and written once to the
   system log as a warning, so that the missing translations can be listed
 - the export (`api/json`, `sandbox_named::export_json`) writes the same format,
@@ -699,7 +704,7 @@ is not unique:
   name of the `word-list`), so that the export keeps the translation
 - the phrase data of a page has no `translations` (`export_type::EXCL_TRANSLATIONS`),
   which also spares the query per object
-- a **triple** has `translations` with `name` and `description` like a word.
+- a **triple** has `translations` with `name`, `plural` and `description` like a word.
   A triple without an explicit `name` gets no translated `name`, because its
   name in a language is generated from the translated `from`, the verb in the
   language and the translated `to` (e.g. "Pi ist Teil von Mathematik"); give
@@ -730,6 +735,24 @@ is not unique:
 - a **source** and a **component** have `translations` with `name` and
   `description` like a word; a translated name is unique within the objects of
   its class in the language
+- a **value** has `translations` with the `description` per language, and the
+  `name` if the value gives its phrase group a name. The texts of a value are
+  the texts of its phrase group, so they are saved as the translations of the
+  group and every value of the same phrases shares them.
+
+  ```json
+  {
+    "words": ["Pi"],
+    "number": 3.14159265358979,
+    "description": "rounded to 14 digits",
+    "translations": {
+      "de": {
+        "description": "auf 14 Stellen gerundet"
+      }
+    }
+  }
+  ```
+
 - a link without name, a **reference** (`refs`), a **formula link**, a **view
   relation** and a **term view**, has `translations` with only the
   `description`; a `name` in its entry is reported and the entry is not
@@ -779,6 +802,10 @@ A triple combines two phrases with a verb:
   same file).
 - `verb` must be one of the predicates in `src/main/resources/verbs.json`.
 - `name` is the unique display name of the triple.
+- `plural` is optional like for a word and names the triple where several items
+  are shown, e.g. "global problems" as the header of the start table and the
+  title of its chart. Without it the plural is guessed in English only, so give
+  it with its `translations` to a triple that heads a table or a chart.
 
 ### Allowed verbs
 
@@ -1105,7 +1132,7 @@ to these triples, so a new calculator or table needs a json import and no code.
    no verb of *Allowed verbs* gets a verb by *Adding a new verb*, never a free
    text or a description that the code would have to parse.
 3. **A type**: `<type property> can be <qualifier>`, like the column tiers
-   (`mayor column (system)` = `column (system)` `can be` `mayor`), e.g. `number
+   (`major column (system)` = `column (system)` `can be` `major`), e.g. `number
    with limits` = `field type` `can be` `number`, or `<keyword> can be
    <qualifier>` if the keyword has no type property, e.g. `next button` =
    `process catch button (system)` `can be` `proceed`.

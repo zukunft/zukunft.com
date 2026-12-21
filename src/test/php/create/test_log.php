@@ -1305,6 +1305,24 @@ class test_log
     }
 
     /**
+     * @param int|null $lan_id the language of the changed description; null for the default language
+     * @return change_log_list_ui the description that a user has added to a word in the user sandbox
+     *                            as an api mapped frontend list e.g. to test the language of the undo
+     */
+    function log_list_word_overwrite_ui(?int $lan_id = null): change_log_list_ui
+    {
+        $msg = new user_message(); // a test builder is an entry point, so it creates the message the log setters report into
+        $tl = new test_lib();
+        $chg = $this->log_word_add_description();
+        $chg->set_table(change_tables::WORD_USR, $msg);
+        $chg->set_field(fields::FLD_DESCRIPTION, $msg);
+        $chg->language_id = $lan_id;
+        $log_lst = new change_log_list();
+        $log_lst->add($chg);
+        return $tl->list_to_ui($log_lst);
+    }
+
+    /**
      * @return change_log_list_ui the sandbox overwrites of one user on more than one object type
      *                            as an api mapped frontend list e.g. to test the all user
      *                            overwrites column of the user page

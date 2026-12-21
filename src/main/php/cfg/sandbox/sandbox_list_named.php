@@ -184,23 +184,34 @@ class sandbox_list_named extends sandbox_list
     {
         $result = array();
         if ($this->is_name_list_dirty()) {
-            // the names that an object has got by the language of the request, which win over the same default name
-            // of another object like the load by name in a language (sql_creator::where_language)
-            $lan_names = [];
-            foreach ($this->lst() as $key => $obj) {
-                foreach ($this->name_index_keys($obj) as $name) {
-                    $is_lan_name = $this->is_name_of_language($name, $obj);
-                    if ($is_lan_name or !array_key_exists($name ?? '', $lan_names)) {
-                        $result[$name] = $key;
-                    }
-                    if ($is_lan_name) {
-                        $lan_names[$name] = true;
-                    }
-                }
-            }
+            $result = $this->name_index(fn(object $obj) => $this->name_index_keys($obj));
             $this->set_name_pos_list($result);
         } else {
             $result = $this->name_pos_lst;
+        }
+        return $result;
+    }
+
+    /**
+     * @param callable $names_of gives the names by which one entry is found e.g. ["Zurich"]
+     * @return array the keys within this list by the names of the entries
+     */
+    private function name_index(callable $names_of): array
+    {
+        $result = [];
+        // the names that an object has got by the language of the request, which win over the same default name
+        // of another object like the load by name in a language (sql_creator::where_language)
+        $lan_names = [];
+        foreach ($this->lst() as $key => $obj) {
+            foreach ($names_of($obj) as $name) {
+                $is_lan_name = $this->is_name_of_language($name, $obj);
+                if ($is_lan_name or !array_key_exists($name ?? '', $lan_names)) {
+                    $result[$name] = $key;
+                }
+                if ($is_lan_name) {
+                    $lan_names[$name] = true;
+                }
+            }
         }
         return $result;
     }
@@ -246,7 +257,13 @@ class sandbox_list_named extends sandbox_list
      */
     private function is_name_of_language(?string $name, object $obj): bool
     {
-        return $this->dft_name_lst != [] and ($name ?? '') != '' and ($this->dft_name_lst[$name] ?? null) !== $obj;
+        $result = false;
+        if ($this->dft_name_lst != [] and ($name ?? '') != '') {
+            // an excluded object shows no name, so its default name has not been kept (keep_default_names)
+            $is_shown = ($obj->name() ?? '') != '';
+            $result = ($is_shown and ($this->dft_name_lst[$name] ?? null) !== $obj);
+        }
+        return $result;
     }
 
     /**
@@ -272,9 +289,7 @@ class sandbox_list_named extends sandbox_list
     {
         $result = array();
         if ($this->is_all_name_list_dirty()) {
-            foreach ($this->lst() as $key => $obj) {
-                $result[$obj->name(true)] = $key;
-            }
+            $result = $this->name_index(fn(object $obj) => [$obj->name(true)]);
             $this->name_pos_lst_all = $result;
             $this->lst_name_dirty_all = false;
         } else {
@@ -784,8 +799,18 @@ class sandbox_list_named extends sandbox_list
     function merge(sandbox_list_named $lst_to_add): sandbox_list_named
     {
         if (!$lst_to_add->is_empty()) {
+            $is_in_language = ($lst_to_add->dft_name_lst != []);
+            if ($is_in_language) {
+                // the names of this list before the objects with a name in the language are added
+                $this->keep_default_names();
+            }
             foreach ($lst_to_add->lst() as $obj_to_add) {
                 $this->add($obj_to_add);
+            }
+            if ($is_in_language) {
+                // so that get_by_name finds also the added objects by their default name
+                $this->dft_name_lst += $lst_to_add->dft_name_lst;
+                $this->set_hash_dirty();
             }
         }
         return $this;

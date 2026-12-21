@@ -1,7 +1,5 @@
 # Konzept
 
-[in English](concept.md)
-
 Eine Idee ist ein Konzept "aus einem Guss" für Berechnungen und Entscheidungen.
 Für Berechnungen braucht es Zahlen, aber für Menschen sind Zahlen ohne Worte fast nutzlos,
 deshalb ist jede Zahl mit einer Liste von Wörtern verknüpft. Ein Wort kann mehr als eine Bedeutung haben;

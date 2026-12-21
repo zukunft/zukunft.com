@@ -51,14 +51,13 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
 - [warning] `column potential loss` / `column potential gain` describe the loss as a share of the world GDP or of the
   global happy time points, but the losses are in trillion EUR per year
 - [warning] the `view-validation` result holds a review memo (range factor rationale, "health and poverty are swapped"
-  of replaced htp values, "populism at the top" while global warming has the highest ratio) → only the rendered output
+  of replaced HTP values, "populism at the top" while global warming has the highest ratio) → only the rendered output
 - [warning] `expected return` has a climate only description ("Unit: Gt CO2-eq per year") on a general phrase
 - [warning] the word `2024` has no `"type": "time"` like the years of `units.json`
 - [warning] values use loose words where the file defines the triple: [global, human, population] instead of `world
   population` (and no 2030, although the description says "projected for 2030"), [GDP, decline] instead of `GDP
   decline`
 - [warning] `taxes` and `tax` both carry the ref Tax → one word with a plural
-- [warning] `mayor` is a typo for major (`mayor column (system)`, `mayor chart type (system)`; see cross-file)
 - [info] typo "effizient" in the file description; `mio` has the type scaling, `m`, `b`, `bn` and `tn` none
 
 ### base_phrases.json
@@ -439,15 +438,15 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
   one user has the same factor in two groups → drop the solution phrase like the other problems ("shared by the solution
   and its parts")
 - [warning] gain share factors above 1: education 2.186364, disinformation 1.261363, biased information 1.00909; since
-  G = -d_htp · HTP · r · k, a full loss reduction gains k times the whole welfare loss (the education parts sum to 218.7
-  billion htp against a loss of 130.8, biased information 71.3 against 59.5) → cap k at 1 or fix the world htp and the
+  G = -d_HTP · HTP · r · k, a full loss reduction gains k times the whole welfare loss (the education parts sum to 218.7
+  billion HTP against a loss of 130.8, biased information 71.3 against 59.5) → cap k at 1 or fix the world HTP and the
   horizon
 - [warning] the own estimates of all six `_solutions.json` of biased information … GDP mismeasurement (33 / 33 / 10 / 13
   / 17 / 18 values) and `gross domestic usage` 0.0011 of `problem_gdp_mismeasurement.json` carry both `assumed` and a
   `source` (e.g. `independent judgment aggregation (biased information solution)` with `Lorenz et al. 2011`), but the
   study is only the rationale → keep `assumed` and name the study in the description
 - [warning] the loss in trillion EUR of biased information, black-box AI, citizen participation and disinformation has
-  the range factors 0.3333 / 3.0 (confidence below 15 %), the same estimate as `percent GDP` and `percent htp` 0.4 / 2.5
+  the range factors 0.3333 / 3.0 (confidence below 15 %), the same estimate as `percent GDP` and `percent HTP` 0.4 / 2.5
   → 0.3333 / 3.0 there too, or state why the range is narrower
 - [warning] source types: `api` on plain web pages (Linstone & Turoff book page, HIIG blog index, bk.admin.ch, the
   Wikipedia article Referendum, OWID, `World Bank international poverty line`, `FSFE (2017)`, `Konrad, Mueller & Morath
@@ -471,10 +470,10 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
   tariff, reforestation, wetland restoration, humus formation, CCS/CCU, air travel, CO2 standard, supply chain law,
   international agreement, subsidy reduction, climate research, climate education), linked by `is part of climate
   solution` instead of `is a`, with other numbers (coal 10.01 vs 3 - 8 Gt, nuclear 1.5 vs 0.1 - 0.9, climate tariff 2 vs
-  carbon border tariff 5 - 9, efforts up to 3000 × apart, gains 263.7 trillion EUR / 10.5 billion htp vs 1.5 trillion EUR
-  / 306 billion htp) → one phrase set and one model
-- [warning] `CBAM calculation` (1 Gt, high 5.5 Gt → 0.12 / 0.65 billion htp) is the public calculation by its
-  description, but a second `global warming solution` next to `public CBAM calculation` (320 billion htp) → one phrase
+  carbon border tariff 5 - 9, efforts up to 3000 × apart, gains 263.7 trillion EUR / 10.5 billion HTP vs 1.5 trillion EUR
+  / 306 billion HTP) → one phrase set and one model
+- [warning] `CBAM calculation` (1 Gt, high 5.5 Gt → 0.12 / 0.65 billion HTP) is the public calculation by its
+  description, but a second `global warming solution` next to `public CBAM calculation` (320 billion HTP) → one phrase
 - [warning] 18 solutions of `problem_global_warming.json` keep their values on the bare phrase (building renovation,
   heat pumps, public transport, cycling, carbon price, climate dividend, carbon border tariff, afforestation, …), the
   other 28 on `<x> (climate solution)`; `carbon price` is both the measured 19 USD/t and a solution → the `(climate
@@ -489,7 +488,7 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
 - [warning] the SCC bounds use the bare words `low` / `high` (9 values, 5 calc-validations), the reasons file and 41
   other files `variance low (system)` / `variance high (system)`; the Bressler descriptions say "below the 10th / above
   the 90th percentile" for the percentile values
-- [warning] values[172] of the reasons file gives the public CBAM gain as 319.88 billion htp, calc-validation[5] of the
+- [warning] values[172] of the reasons file gives the public CBAM gain as 319.88 billion HTP, calc-validation[5] of the
   problem file 320.01; values[172..179] are calculated numbers stored as plain assumed values without formula
 - [warning] values[113] of the reasons file stores 216 million climate migrants as `world`, but the source covers six
   World Bank regions without the high income countries → a scope phrase
@@ -575,7 +574,7 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
 
 - [warning] `health percent GDP annual` 0.04998 of `problem_health.json`, while the reasons file states 15 % of the
   world GDP per year (McKinsey 2020) → the McKinsey number as a second value with a reason phrase
-- [warning] `health welfare weight factor` 0.7741935 is below 1, against the `welfare damage share` formula ("htp counts
+- [warning] `health welfare weight factor` 0.7741935 is below 1, against the `welfare damage share` formula ("HTP counts
   the healthy life years that the GDP does not"; poverty uses 2, wealth 1.5) → revisit it or state why
 - [warning] `health taxes, economic capacity` 0.1, the share of the household income up to which contributions are
   linked, is used as the share of the health loss avoided → a separate assumed loss reduction with a description
@@ -928,9 +927,7 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
 
 ### one concept under several names
 
-- [warning] happy time points: `htp` (`solution_prio.json`, problem files) and `HTP` (`zurich.json`,
-  `zurich_htp_impact.json`, `fermi_internet_pro_contra.json`, `theses_complex_simple.json`) are not linked; `happy time
-  point` / `happy time points` and `time point` / `time points` split the same way → one unit phrase and one symbol
+- [warning] `happy time point` / `happy time points` and `time point` / `time points` are split → one unit phrase
 - [warning] British pound: `Sterling` / `sterling` (currencies), `Pound (sterling)` (company), `£` with two targets;
   `Yen` / `yen` → one phrase each
 - [warning] `earth` (`units.json`, the planet with refs) vs `Earth` (`global_warming.json`, `meteorology.json`) →
@@ -984,9 +981,6 @@ order (see cross-file), so the home of a phrase is confirmed by the import order
   ref `Climate_change` (Q125928) in `solution_prio.json`, `problem_global_warming_solutions.json`,
   `climate_change_costs.json` and `global_warming_gain.json`, and `quality` of `theses_complex_simple.json` Q1207505
   (philosophy) with `Quality_(business)` → decide the pair and use it in every file
-- [warning] the typo `mayor` (major) of `solution_prio.json` is also in `table_editor_sample.json`,
-  `pv_switzerland_co2.json`, `portfolio_split_calculator.json`, `theses_complex_simple.json` and 41 php lines → the
-  rename needs the code consts too
 - [info] `assigned_views.json` gives the triple `mathematical constant` the view `Mathematical constant`, which only
   `base_views.json` defines
 - [warning] `standard deviation` is `deviation` `can be` `standard` in `math.json` / `solution_prio.json` (home),
