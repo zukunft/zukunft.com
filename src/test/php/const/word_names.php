@@ -215,7 +215,7 @@ class word_names
     const string SPENDING = 'spending';
     const int SPENDING_ID = 348;
     const string SPENDING_COM = 'an outlay of money for goods or services';
-    const string HTP = 'htp';
+    const string HTP = 'HTP';
     const int HTP_ID = 364;
     const string TRILLION = 'trillion';
     const int TRILLION_ID = 365;
@@ -224,8 +224,8 @@ class word_names
     // the chart types of solution_prio.json and the tiers they are assigned to (see triples::SYSTEM_CHART_TYPE)
     const string DEFAULT = 'default';
     const int DEFAULT_ID = 296;
-    const string MAYOR = 'mayor';
-    const int MAYOR_ID = 352;
+    const string MAJOR = 'major';
+    const int MAJOR_ID = 352;
     const string MINOR = 'minor';
     const int MINOR_ID = 354;
     const string ALTERNATIVE = 'alternative';

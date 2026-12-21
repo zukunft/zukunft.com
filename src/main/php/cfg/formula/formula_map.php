@@ -100,6 +100,7 @@ include_once paths::MODEL_FORMULA . 'formula_link.php';
 include_once paths::MODEL_FORMULA . 'formula_link_type.php';
 include_once paths::MODEL_FORMULA . 'expression.php';
 include_once paths::SHARED_TYPES . 'phrase_types.php';
+include_once paths::SHARED_CONST . 'chars.php';
 include_once paths::SHARED_CONST . 'formulas.php';
 include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
@@ -146,6 +147,7 @@ use Zukunft\ZukunftCom\main\php\cfg\view\view;
 use Zukunft\ZukunftCom\main\php\cfg\view\view_db;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
+use Zukunft\ZukunftCom\main\php\shared\const\chars;
 use Zukunft\ZukunftCom\main\php\shared\const\formulas;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
@@ -192,7 +194,7 @@ class formula_map extends sandbox_code_id
     public ?string $ref_text = null;       // the formula expression with the names replaced by database references
     protected bool $ref_text_dirty;          // true if the human-readable text has been updated and not yet converted
     public ?string $usr_text = null;       // the formula expression in the user format
-    private bool $usr_text_dirty;          // true if the reference text has been updated and not yet converted
+    protected bool $usr_text_dirty;         // true if the reference text has been updated and not yet converted
     // the language of the term names of the user text e.g. German after a conversion of a text typed in German;
     // the save sets the user text again with the names of the default language, which the database keeps
     protected int $usr_text_lan_id = languages::DEFAULT_ID;
@@ -637,7 +639,36 @@ class formula_map extends sandbox_code_id
             $exp->set_ref_text($this->ref_text, $conv_msg, $trm_lst);
             $lan_txt = $exp->user_text($conv_msg, $trm_lst);
             if ($conv_msg->is_ok() and $lan_txt != '') {
-                $result = $lan_txt;
+                $result = $this->with_spaces_of($this->usr_text ?? '', $lan_txt);
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * a user text built from the reference text has no spaces between the terms, because the reference text has none
+     *
+     * @param string $typed_txt the expression with the spaces as typed by the user
+     * @param string $built_txt the same expression with the names of another language built from the reference text
+     * @return string the built text with the spaces of the typed text or unchanged if it is not the same expression
+     */
+    protected function with_spaces_of(string $typed_txt, string $built_txt): string
+    {
+        $result = $built_txt;
+        $typed = explode(chars::TERM_DELIMITER, $typed_txt);
+        $built = explode(chars::TERM_DELIMITER, $built_txt);
+        if (count($typed) == count($built)) {
+            $is_same = true;
+            foreach ($built as $pos => $part) {
+                // every second part is a name and the parts between the names are the operators
+                if ($pos % 2 == 1) {
+                    $typed[$pos] = $part;
+                } elseif (str_replace(' ', '', $typed[$pos]) != str_replace(' ', '', $part)) {
+                    $is_same = false;
+                }
+            }
+            if ($is_same) {
+                $result = implode(chars::TERM_DELIMITER, $typed);
             }
         }
         return $result;

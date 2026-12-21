@@ -14,6 +14,7 @@ PREPARE triple_list_by_ids_lan FROM
                IF(lu.language_id IS NULL, IF(lo.language_id IS NULL, 0, 1), 1) AS triple_name_translated,
                IF(lu.name_given IS NULL, IF(lo.name_given IS NULL, IF(u.name_given IS NULL, s.name_given, u.name_given), lo.name_given), lu.name_given) AS name_given,
                IF(lu.name_generated IS NULL, IF(lo.name_generated IS NULL, IF(u.name_generated IS NULL, s.name_generated, u.name_generated), lo.name_generated), lu.name_generated) AS name_generated,
+               IF(lu.plural IS NULL, IF(lo.plural IS NULL, IF(u.plural IS NULL, s.plural, u.plural), lo.plural), lu.plural) AS plural,
                IF(lu.description IS NULL, IF(lo.description IS NULL, IF(u.description IS NULL, s.description, u.description), lo.description), lu.description) AS description,
                IF(u.weight          IS NULL, s.weight,         u.weight)          AS weight,
                IF(u.phrase_type_id  IS NULL, s.phrase_type_id, u.phrase_type_id)  AS phrase_type_id,

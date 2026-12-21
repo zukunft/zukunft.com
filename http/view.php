@@ -91,7 +91,7 @@ if (!empty($_POST)) {
 }
 
 // TODO Prio 3 remove overwrite suggestion for online debugging
-//$url_array = [url_var::MASK => views::ERROR_UPDATE_ID, url_var::ID => views::START_ID];
+//$url_array = [url_var::MASK => views::ERROR_UPDATE, url_var::ID => 1];
 if ($debug > 10) {
     log_debug('url array: ' . library::dsp_array(url_var::without_secrets($url_array), true));
 }
@@ -169,15 +169,16 @@ if ($db_con->is_open()) {
         // answered with the cached page and the message is added to it (see cached_page_or_null);
         // like the refusal of a user change it is only told to the user and not written to the
         // system log, because the admin cannot act on it
-        $mask_id = $url_array[url_var::MASK] ?? 0;
-        if (in_array($mask_id, views::IP_BLOCKED_MASKS_IDS) and $usr->is_blocked()) {
+        $mask = url_var::view_of_url($url_array);
+        if (frontend::view_blocked_for_ip($mask) and $usr->is_blocked()) {
             $msg_ui->add(msg_id::CHANGE_BLOCKED_FOR_IP_USER, []);
             $back_url = html_base::url_par_from_back_part($url_array);
             $back_msk_id = (int)($back_url[url_var::MASK] ?? 0);
-            if ($back_msk_id > 0 and !in_array($back_msk_id, views::IP_BLOCKED_MASKS_IDS)) {
+            if ($back_msk_id > 0 and !frontend::view_blocked_for_ip($back_msk_id)) {
                 $url_array = $back_url;
             } else {
-                $show_url = [url_var::MASK => new views()->change_to_show_id($mask_id)];
+                $show_code_id = new views()->change_to_show(url_var::view_code_id($mask));
+                $show_url = [url_var::MASK => html_base::view_for_url($show_code_id)];
                 // e.g. the admin user edit names its user by url_var::USER_TO_EDIT or by the id of an old link
                 $obj_id = url_var::object_id($url_array);
                 if ($obj_id != 0) {
@@ -216,7 +217,7 @@ if ($db_con->is_open()) {
             // a plain view is started before the setup, so that the user sees at once each step of the setup;
             // an action needs its redirect and a download or a report its own start as the first output
             $is_post_action = isset($url_array[url_var::POST_SUBMIT]);
-            $is_get_action = in_array($url_array[url_var::MASK] ?? 0, views::GET_ACTION_IDS);
+            $is_get_action = frontend::is_get_action($url_array);
             $is_csv = url_var::is_csv_export($url_array);
             $is_export = url_var::is_file_export($url_array);
             // the loading end closes the html elements of the loading start, so it is added only after it

@@ -23,11 +23,13 @@ Valid for word, triple, formula, view, component, source, ref and the link objec
    - the requesting user is not the owner, or
    - another user has a changed user row of the object (`changer`), or
    - for a word or triple only: the object is used by data (`used_by_data`, see 3).
-3. **The owner deletes a used object** → the median user becomes the owner (`set_owner`;
-   a link object writes its standard row with the reloaded linked objects), the user row
-   of the new owner is removed (`del_usr_cfg_exe`), and the check of 2 is repeated: if
-   nothing uses the object any more, it is deleted.
-4. **Otherwise → exclude only for the requesting user** (`exclude_exe`): the user row gets
+3. **The owner deletes an object that another user has changed** → this user becomes the
+   owner, and the object as this user sees it, with the translations, becomes the standard
+   (`hand_over`; a link object writes its standard row with the reloaded linked objects).
+   The user row of the new owner is removed (`del_usr_cfg_exe`), because it no longer
+   differs. The object is then excluded for the deleting user as in 4 and never deleted.
+   If the hand-over fails, nothing is excluded or deleted.
+4. **Used by someone else → exclude only for the requesting user** (`exclude_exe`): the user row gets
    `excluded = 1` with its change log entry, and the user gets the notice
    `DELETE_EXCLUDED_IN_USE` with `ok = true`. If the user already sees the object as
    excluded, nothing is written. The standard row and all other users keep the object.
@@ -81,7 +83,7 @@ value, triple, formula or link never deletes a word, triple or formula it refers
 
 ## 6. Values
 
-- Owner, changer and median user as in section 2; a value has no data usage check.
+- Owner and changer as in section 2; a value has no data usage check.
 - With `NO_USER_SANDBOX` (the value is deleted because a phrase of its group is deleted) a
   value still used by another user is refused with an error instead of excluded, because
   without the phrase no user could select it any more.
@@ -101,6 +103,9 @@ Only derived rows that the next read recreates, guarded as described in
   the renamed name, and then `write_named_cleanup_force`: all user rows are removed and the
   owner deletes. By section 2 a test row that is still used by data stays as an exclusion
   of the owner, so the rows that use it are removed first.
+- The other deletes of the cleanup first remove the user rows of the other test users
+  (`test_cleanup::del_changer_rows`), because by section 2 a changed test row would go to
+  the user who has changed it.
 - The full cleanup `test_cleanup::cleanup` removes in dependency order: the values of
   `test_val_ids`, the test groups, term views, views and components, …, triples, words.
 - The rows of `create_test_db_entries` belong to the whole write section: only the full

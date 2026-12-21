@@ -42,6 +42,7 @@ use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
 include_once test_paths::UNIT_WORKFLOW . 'word_url_tests.php';
 include_once html_paths::HELPER . 'user_request.php';
+include_once html_paths::HTML . 'html_base.php';
 include_once html_paths::HTML . 'styles.php';
 include_once html_paths::USER . 'user.php';
 include_once html_paths::USER . 'user_message.php';
@@ -54,7 +55,6 @@ include_once paths::MODEL_WORD . 'word.php';
 include_once paths::SHARED_CONST . 'users.php';
 include_once paths::SHARED_CONST . 'views.php';
 include_once paths::SHARED_ENUM . 'messages.php';
-include_once paths::SHARED . 'api.php';
 include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED . 'url_var.php';
 include_once test_paths::CONST . 'word_names.php';
@@ -71,9 +71,9 @@ use Zukunft\ZukunftCom\main\php\web\user\user as user_ui;
 use DateTime;
 use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
 use Zukunft\ZukunftCom\main\php\web\helper\user_request;
+use Zukunft\ZukunftCom\main\php\web\html\html_base;
 use Zukunft\ZukunftCom\main\php\web\html\styles;
 use Zukunft\ZukunftCom\main\php\web\word\word as word_ui;
-use Zukunft\ZukunftCom\main\php\shared\api;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
@@ -646,7 +646,8 @@ class word_write_url_tests extends word_url_tests
             url_var::MASK => views::WORD_ID,
             url_var::ID => (string)word_names::MATH_ID,
         ];
-        $login_to_page = api::LOGIN_SCRIPT . '&amp;' . url_var::BACK . url_var::MASK . '=' . views::WORD_ID;
+        $html_base = new html_base();
+        $login_to_page = $html_base->view_url(views::LOGIN) . '&amp;' . url_var::BACK . url_var::MASK . '=' . views::WORD_ID;
 
         $test_name = 'the login link of a normal page carries the page as back target';
         $html_page = $this->ui->url_to_html($page_url, new user_message_ui(), $this->ui->dto, true);
@@ -658,7 +659,7 @@ class word_write_url_tests extends word_url_tests
         $test_name = '... and after the login the logout link keeps the page as back target';
         $html_logged = $this->ui->url_to_html($page_url, $msg1, $this->ui->dto, true);
         $t->assert_text_contains($test_name, $html_logged,
-            api::LOGOUT_SCRIPT . '&amp;' . url_var::BACK . url_var::MASK . '=' . views::WORD_ID,
+            $html_base->view_url(views::LOGOUT) . '&amp;' . url_var::BACK . url_var::MASK . '=' . views::WORD_ID,
             $t::TIMEOUT_LIMIT_PAGE_LONG);
 
         // the logout writes the logoff time of the account (see frontend::action_logout), which is checked
@@ -697,7 +698,7 @@ class word_write_url_tests extends word_url_tests
         $html_logout_page = $this->ui->url_to_html($next_url, new user_message_ui(), $this->ui->dto, true);
         $t->assert_text_contains($test_name, $html_logout_page, $login_to_page, $t::TIMEOUT_LIMIT_PAGE_LONG);
         $t->assert_text_not_contains($test_name, $html_logout_page,
-            api::LOGIN_SCRIPT . '&amp;' . url_var::BACK . url_var::MASK . '=' . views::LOGOUT_ID);
+            $html_base->view_url(views::LOGIN) . '&amp;' . url_var::BACK . url_var::MASK . '=' . views::LOGOUT_ID);
 
         // the second user can log in after the logout
         $this->login_as($t, 'user 2 can log in after the logout', users::SYSTEM_TEST_PARTNER_NAME);

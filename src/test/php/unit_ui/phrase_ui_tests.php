@@ -615,15 +615,15 @@ class phrase_ui_tests
         $test_name = '... and not by a reason column too';
         $t->assert($test_name, substr_count($hdr_reasons, '>' . word_names::REASON . '</a>'), 1);
         // the row column names the reason, so the loss of a reason is the potential loss of the row,
-        // which is a mayor column, and the simple table shows it
+        // which is a major column, and the simple table shows it
         $test_name = 'the simple reasons table shows the loss of the reason';
-        $mayor_url = [url_var::DISPLAY_LIST_COLUMNS => value_list_ui::COLUMN_TIERS_EX_MAIN];
-        $tbl_mayor = $list->table_with_related_columns(
-            $t_trp->global_warming_reason_ui(), $msg, $dto_reasons, false, true, $mayor_url);
-        $t->assert_text_contains($test_name, $lib->html_to_text($tbl_mayor), '31.5');
+        $major_url = [url_var::DISPLAY_LIST_COLUMNS => value_list_ui::COLUMN_TIERS_EX_MAIN];
+        $tbl_major = $list->table_with_related_columns(
+            $t_trp->global_warming_reason_ui(), $msg, $dto_reasons, false, true, $major_url);
+        $t->assert_text_contains($test_name, $lib->html_to_text($tbl_major), '31.5');
         // negative: the main column of the loss of a reason is left to the start page
         $test_name = '... in the potential loss column and not in the column of the loss of a reason';
-        $t->assert_text_not_contains($test_name, $lib->str_left_of($tbl_mayor, '</tr>'), triple_names::POTENTIAL_LOSS_OF_REASON);
+        $t->assert_text_not_contains($test_name, $lib->str_left_of($tbl_major, '</tr>'), triple_names::POTENTIAL_LOSS_OF_REASON);
         // the gain of the solution of a reason, which the start page leaves out, is shown here
         $test_name = 'the reasons page shows the solution of a reason';
         $dto_rsn_sol = new data_object();
@@ -720,7 +720,7 @@ class phrase_ui_tests
         $col_html = $list->triples_of_types($t_trp->populism_solution_ui(), $typ_id, $msg, $dto_col);
         $t->assert_text_contains($test_name, $col_html, triple_names::COLUMN_PROBLEM);
         $test_name = '... below the name of the tier';
-        $t->assert_text_contains($test_name, $col_html, triple_names::SYSTEM_COLUMN_MAYOR);
+        $t->assert_text_contains($test_name, $col_html, triple_names::SYSTEM_COLUMN_MAJOR);
         $test_name = '... and the columns of the next tier below its name';
         $t->assert_text_contains($test_name,
             $lib->str_right_of($col_html, triple_names::SYSTEM_COLUMN_MINOR), triple_names::COLUMN_COST);
@@ -728,22 +728,23 @@ class phrase_ui_tests
         $t->assert_text_not_contains($test_name,
             $lib->str_left_of($col_html, triple_names::SYSTEM_COLUMN_MINOR), triple_names::COLUMN_COST);
         $test_name = 'the columns of one tier are shown behind each other';
-        $col_mayor = $lib->str_left_of($col_html, triple_names::SYSTEM_COLUMN_MINOR);
-        $t->assert_text_order($test_name, $col_mayor,
-            triple_names::COLUMN_PROBLEM, ', ', triple_names::COLUMN_SOLUTION);
+        $col_major = $lib->str_left_of($col_html, triple_names::SYSTEM_COLUMN_MINOR);
+        // right of the first column, because e.g. the style of the tier box can contain a comma too
+        $t->assert_text_order($test_name, $lib->str_right_of($col_major, triple_names::COLUMN_PROBLEM),
+            ', ', triple_names::COLUMN_SOLUTION);
         $test_name = '... each with a delete icon';
         $del_url = url_var::MASK . '=' . views::TRIPLE_DEL_ID . '&amp;' . url_var::ID . '=';
-        $t->assert_text_contains($test_name, $col_mayor, $del_url . triple_names::COLUMN_PROBLEM_ID);
-        $t->assert_text_contains($test_name, $col_mayor, $del_url . triple_names::COLUMN_SOLUTION_ID);
+        $t->assert_text_contains($test_name, $col_major, $del_url . triple_names::COLUMN_PROBLEM_ID);
+        $t->assert_text_contains($test_name, $col_major, $del_url . triple_names::COLUMN_SOLUTION_ID);
         // negative: the delete icon of a column is only shown in the column of its tier
         $test_name = '... but not for a column of another tier';
-        $t->assert_text_not_contains($test_name, $col_mayor, $del_url . triple_names::COLUMN_COST_ID);
+        $t->assert_text_not_contains($test_name, $col_major, $del_url . triple_names::COLUMN_COST_ID);
         $test_name = 'the tier has an add icon for a new column of the tier';
-        $t->assert_text_contains($test_name, $col_mayor,
-            url_var::MASK . '=' . views::TRIPLE_ADD_ID . '&amp;' . url_var::PHRASE_TO . '=' . -triple_names::SYSTEM_COLUMN_MAYOR_ID);
-        // negative: the add icon of the mayor tier does not add a column to the minor tier
+        $t->assert_text_contains($test_name, $col_major,
+            url_var::MASK . '=' . views::TRIPLE_ADD_ID . '&amp;' . url_var::PHRASE_TO . '=' . -triple_names::SYSTEM_COLUMN_MAJOR_ID);
+        // negative: the add icon of the major tier does not add a column to the minor tier
         $test_name = '... but not for a column of another tier';
-        $t->assert_text_not_contains($test_name, $col_mayor,
+        $t->assert_text_not_contains($test_name, $col_major,
             url_var::PHRASE_TO . '=' . -triple_names::SYSTEM_COLUMN_MINOR_ID);
         $test_name = 'without a phrase nothing is listed';
         $t->assert($test_name, $list->triples_of_types(null, $typ_id, $msg, $dto_col), '');

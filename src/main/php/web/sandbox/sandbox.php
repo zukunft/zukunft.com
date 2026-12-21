@@ -292,8 +292,12 @@ class sandbox extends db_object
         $this->add_view_once_ui($msk_lst, $this->own_view_ui(), $msg);
         $this->add_views_by_name_ui($msk_lst, $this->view_assigned_lst, $msg);
         $this->add_views_by_name_ui($msk_lst, $this->view_lst, $msg);
-        foreach ($this->type_view_ids_ui() as $msk_id) {
-            $this->add_view_once_ui($msk_lst, $typ_lst->get_view_by_id($msk_id), $msg);
+        foreach ($this->type_view_code_ids_ui() as $msk_code_id) {
+            $msk = $typ_lst->get_view($msk_code_id);
+            // get_view returns an empty view if this pod does not have the view
+            if ($msk != null and $msk->id() != 0) {
+                $this->add_view_once_ui($msk_lst, $msk, $msg);
+            }
         }
         return $msk_lst;
     }
@@ -323,7 +327,7 @@ class sandbox extends db_object
                 $links = $msk->open_link($this->id(), $obj_name);
             }
             if ($msk->id() != $this->view_id and static::HAS_EDIT_VIEW) {
-                $links .= $msk->switch_link($this->id(), static::VIEW_EDIT_ID, $obj_name);
+                $links .= $msk->switch_link($this->id(), static::VIEW_EDIT, $obj_name);
             }
             // in one row, because the menu shows each link of a list item as a block
             $result .= $html->list_item($links, styles::FLEX_ROW) . "\n";
@@ -353,14 +357,14 @@ class sandbox extends db_object
     }
 
     /**
-     * @return array the ids of the default views of the type of this object e.g. of a word its
+     * @return array the code ids of the default views of the type of this object e.g. of a word its
      *               default, detail, range and detail with range view, empty for a type without them
      */
-    private function type_view_ids_ui(): array
+    private function type_view_code_ids_ui(): array
     {
         $msk_lst = new view_list();
         $views = new views();
-        return $views->default_versions($msk_lst->default_id($this));
+        return $views->default_versions($msk_lst->default_code_id($this));
     }
 
     /**

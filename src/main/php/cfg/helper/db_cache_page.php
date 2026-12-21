@@ -300,7 +300,7 @@ class db_cache_page extends db_object_seq_id
      *                    so that its key stays the key of a request without language
      * @return string the key that ends with the user like a personal page, so that del_by_user drops it
      */
-    static function api_key(string $class, array $par, int $usr_id, int $lan_id = languages::DEFAULT_ID): string
+    static function api_key(string $class, array $par, int $usr_id, int $lan_id): string
     {
         global $sys;
 

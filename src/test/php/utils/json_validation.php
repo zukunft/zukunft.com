@@ -261,6 +261,12 @@ class json_validation
     const string OBJ_PLAIN = 'plain';
     const string OBJ_DESC = 'description';
     const string OBJ_TEXTS = 'texts';
+    // the English name of a group, which is identified by its phrases and not by its name
+    const string OBJ_NAME = 'name';
+    // in front of the phrases of a value in a finding of the missing translations
+    const string SPACE_VALUE = 'value';
+    // in front of the name of two groups in a finding of the translated names
+    const string SPACE_GROUP = 'group';
     // the objects named per home file in the finding of the missing translations, because the file has thousands
     const int MISSING_SAMPLES = 3;
     // in front of the home file of the object in a finding of the translation checks
@@ -524,10 +530,10 @@ class json_validation
             . ' each line names behind the files, also if the home file does not have it yet');
         $md_txt .= $this->section_md(self::CHK_TRL_CLASH, $find_lst,
             'a name is unique within its language like the English name within its namespace (a word and a triple'
-            . ' are one phrase), so the import refuses a translated name that another object already has in the'
-            . ' language with "already has this name" and the import of its file fails, and if the other object'
-            . ' comes later, a page in the language shows two objects with one name; an object without a translation'
-            . ' shows its English name in the'
+            . ' are one phrase, the groups named by a value are a namespace of their own), so the import refuses'
+            . ' a translated name that another object already has in the language with "already has this name" and the'
+            . ' import of its file fails, and if the other object comes later, a page in the language shows two objects'
+            . ' with one name; an object without a translation shows its English name in the'
             . ' language, while a triple without an explicit name is not compared, because its name in a language is'
             . ' generated from the translated from and to and the verb; the names are compared as they are, and the'
             . ' words of config.yaml are no json file, so a clash with them is not found here');
@@ -537,7 +543,8 @@ class json_validation
             . ' description in a language; each line names a home file, the objects of the file that miss the name or,'
             . ' if one of their files gives an English description, the description in at least one of these'
             . ' languages, the number per language and the first ' . self::MISSING_SAMPLES . ' of them; a triple'
-            . ' without an explicit name needs only the description, because its name in a language is generated');
+            . ' without an explicit name needs only the description, because its name in a language is generated, and'
+            . ' a value, which is named by its phrases, is listed only for its description');
         $md_txt .= $this->section_md(self::CHK_CROSS_SOURCE, $find_lst,
             'the import merges a source by its name, so a second url or doi for the same name'
             . ' is either rejected by the system import (no_upd) or silently replaces the first'
@@ -722,21 +729,89 @@ class json_validation
      *                            first file that declares an object is its home
      * @return array map of the check e.g. self::CHK_TRL_DIFF to its findings: the translations that two files give
      *               differently, the ones that more than one file gives, the names that two objects have in a language
-     *               and per home file the objects without a translation in a main language
+     *               and per home file the objects and the described values without a translation in a main language
      */
     function translation_hits(array $json_by_file): array
     {
         $obj_lst = [];
+        $val_lst = [];
+        $grp_lst = [];
         foreach ($json_by_file as $file_name => $json_array) {
             $this->add_translations($json_array, (string)$file_name, $obj_lst);
+            $this->add_value_translations($json_array, (string)$file_name, $val_lst);
+            $this->add_group_names($json_array, (string)$file_name, $grp_lst);
         }
         $result = [
             self::CHK_TRL_DIFF => $this->translation_diff_hits($obj_lst),
             self::CHK_TRL_REPEAT => $this->translation_repeat_hits($obj_lst),
-            self::CHK_TRL_CLASH => $this->translation_clash_hits($obj_lst),
-            self::CHK_TRL_MISSING => $this->translation_missing_hits($obj_lst),
+            self::CHK_TRL_CLASH => $this->translation_clash_hits($obj_lst + $grp_lst),
+            self::CHK_TRL_MISSING => $this->translation_missing_hits($obj_lst + $val_lst),
         ];
         return $result;
+    }
+
+    /**
+     * a value is named by its phrases, so only its description can miss a translation; the name that a value gives its
+     * group is collected by add_group_names
+     *
+     * @param array $json_array a decoded json file of the main data
+     * @param string $file_name the name of the file for the findings
+     * @param array $val_lst (in/out) the values with an English description like the objects of add_translations
+     * @return void
+     */
+    private function add_value_translations(array $json_array, string $file_name, array &$val_lst): void
+    {
+        foreach ($json_array[json_fields::VALUES] ?? [] as $entry) {
+            $desc = is_array($entry) ? ($entry[json_fields::DESCRIPTION] ?? '') : '';
+            if (is_string($desc) and trim($desc) != '') {
+                $phr_names = (array)($entry[json_fields::WORDS] ?? []);
+                // the order of the phrases does not matter for the group
+                sort($phr_names);
+                $name = implode(', ', $phr_names);
+                $val_lst[self::SPACE_VALUE][$name] ??= [
+                    self::OBJ_HOME => $file_name,
+                    self::OBJ_PLAIN => false,
+                    self::OBJ_DESC => true,
+                    self::OBJ_TEXTS => []
+                ];
+                $this->add_translation_texts($entry, $file_name, $val_lst[self::SPACE_VALUE][$name]);
+            }
+        }
+    }
+
+    /**
+     * the name of a value is the name of its group, which is unique within its language
+     *
+     * @param array $json_array a decoded json file of the main data
+     * @param string $file_name the name of the file for the findings
+     * @param array $grp_lst (in/out) the groups with a name in any language like the objects of add_translations
+     * @return void
+     */
+    private function add_group_names(array $json_array, string $file_name, array &$grp_lst): void
+    {
+        foreach ($json_array[json_fields::VALUES] ?? [] as $entry) {
+            $name = is_array($entry) ? $this->translation_text($entry, json_fields::NAME) : '';
+            $has_trl = is_array($entry)
+                && array_filter(array_column($this->translation_list($entry), json_fields::NAME)) != [];
+            if ($name != '' or $has_trl) {
+                $phr_names = (array)($entry[json_fields::WORDS] ?? []);
+                // the order of the phrases does not matter for the group
+                sort($phr_names);
+                $key = implode(', ', $phr_names);
+                $grp_lst[self::SPACE_GROUP][$key] ??= [
+                    self::OBJ_HOME => $file_name,
+                    self::OBJ_PLAIN => false,
+                    self::OBJ_DESC => false,
+                    self::OBJ_TEXTS => []
+                ];
+                // without any English name the group shows a generated name in a language
+                if ($name != '') {
+                    $grp_lst[self::SPACE_GROUP][$key][self::OBJ_PLAIN] = true;
+                    $grp_lst[self::SPACE_GROUP][$key][self::OBJ_NAME] = $name;
+                }
+                $this->add_translation_texts($entry, $file_name, $grp_lst[self::SPACE_GROUP][$key]);
+            }
+        }
     }
 
     /**
@@ -925,7 +1000,7 @@ class json_validation
     }
 
     /**
-     * @param array $obj_lst the objects of add_translations
+     * @param array $obj_lst the objects of add_translations and the values of add_value_translations
      * @return array per home file the number of its objects without a translation in a main language besides English,
      *               the number per language and the first of these objects, because a line per object would be
      *               thousands e.g. of the XBRL fileset
@@ -1005,7 +1080,8 @@ class json_validation
                 // e.g. the word "nucleare" without an Italian name next to the Italian name "nucleare" of "nuclear"
                 if ($trl_names == [] and $obj[self::OBJ_PLAIN]) {
                     $home = $obj[self::OBJ_HOME];
-                    $result[$lan][$name][$name] = '"' . $name . '" without translation (' . $home . ')';
+                    $en_name = $obj[self::OBJ_NAME] ?? $name;
+                    $result[$lan][$en_name][$name] = '"' . $name . '" without translation (' . $home . ')';
                 }
             }
         }

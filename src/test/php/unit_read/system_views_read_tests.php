@@ -39,6 +39,7 @@ use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
 include_once paths::MODEL_HELPER . 'config_numbers.php';
+include_once paths::MODEL_HELPER . 'startup_config.php';
 include_once paths::SHARED_CONST . 'components.php';
 include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_CONST . 'refs.php';
@@ -82,6 +83,7 @@ use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\web\frontend;
 use Zukunft\ZukunftCom\main\php\web\helper\data_object as data_object_ui;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
+use Zukunft\ZukunftCom\main\php\web\html\markdown;
 use Zukunft\ZukunftCom\main\php\web\html\pinned_pages;
 use Zukunft\ZukunftCom\main\php\web\html\styles;
 use Zukunft\ZukunftCom\main\php\shared\const\components;
@@ -94,6 +96,7 @@ use Zukunft\ZukunftCom\main\php\shared\helper\Config;
 use Zukunft\ZukunftCom\main\php\shared\helper\Translator;
 use Zukunft\ZukunftCom\main\php\web\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\helper\config_numbers;
+use Zukunft\ZukunftCom\main\php\cfg\helper\startup_config;
 use Zukunft\ZukunftCom\main\php\web\helper\config as config_ui;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message as user_message_cfg;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
@@ -234,10 +237,6 @@ class system_views_read_tests
     // the start of the welcome text of config.yaml and of its translation in de.yaml
     const string WELCOME_TEXT_START = 'Welcome to zukunft.com.';
     const string WELCOME_TEXT_START_DE = 'Willkommen bei zukunft.com.';
-    // a welcome text that en.yaml does not have and the key of a text of the start page that config.yaml does not have,
-    // which the check of the translations of the start page lists
-    const string WELCOME_TEXT_CHANGED = 'Welcome to a changed zukunft.com.';
-    const string START_TEXT_NEW = 'new text';
     // a cell of the csv of the tables with the price that the case download_tables_changed has typed for LISP
     const string CHANGED_PRICE_CELL = '/(^|;)120000(;|$)/m';
     // the header of the csv of the rates, which the csv of the tables does not have
@@ -462,8 +461,8 @@ class system_views_read_tests
             $cfg, [url_var::DISPLAY_LIST_SIZE => Config::LIMIT_MORE_LIST,
                 url_var::DISPLAY_LIST_COLUMNS => value_list_ui::COLUMN_TIERS_ALL,
                 url_var::DISPLAY_LIST_VARIANCE => url_var::TRUE]);
-        // the full table with the short list, and the two switches on their own: the mayor
-        // columns with the variance, and the mayor columns explicitly without the variance
+        // the full table with the short list, and the two switches on their own: the major
+        // columns with the variance, and the major columns explicitly without the variance
         $t->assert_view(views::START_CODE, $t->usr1, new triple($t->usr1), triple_names::GLOBAL_PROBLEM_ID,
             $cfg, [url_var::DISPLAY_LIST_COLUMNS => value_list_ui::COLUMN_TIERS_ALL,
                 url_var::DISPLAY_LIST_VARIANCE => url_var::TRUE]);
@@ -475,7 +474,7 @@ class system_views_read_tests
             $cfg, [url_var::DISPLAY_LIST_SIZE => Config::LIMIT_MORE_LIST,
                 url_var::DISPLAY_LIST_COLUMNS => value_list_ui::COLUMN_TIERS_EX_MAIN,
                 url_var::DISPLAY_LIST_VARIANCE => url_var::FALSE]);
-        // the steps between the mayor columns and the full table, which the "..." clicks
+        // the steps between the major columns and the full table, which the "..." clicks
         // request: one tier is added per step, but still one unit per column and no variance
         $t->assert_view(views::START_CODE, $t->usr1, new triple($t->usr1), triple_names::GLOBAL_PROBLEM_ID,
             $cfg, [url_var::DISPLAY_LIST_SIZE => Config::LIMIT_MORE_LIST,
@@ -805,8 +804,21 @@ class system_views_read_tests
             $test_name = 'the outdated page ' . basename($page_file) . ' is removed';
             $t->assert_no_file($test_name, $page_file);
         }
-        $this->run_start_texts_translated($t);
         $this->run_start_pages($t, $pin_urls, $lan_lst, $pages);
+        // the script of a pod takes the pinned views, the ids and the texts from the database without the api
+        $test_name = 'the configuration of the database is loaded with each view and phrase of a pinned view';
+        $cfg_msg = new user_message_cfg($t->usr1);
+        $db_pag = new pinned_pages(new startup_config()->load($cfg_msg));
+        $t->assert_msg($test_name, $cfg_msg);
+        $test_name = '... and gives the same pages as config.yaml with the ids of the api';
+        $db_urls = $db_pag->urls($msg);
+        $db_pages = $db_pag->pages(test_files::PINNED_PAGE_PATH, $db_urls, $lan_lst, $msg);
+        $t->assert($test_name, array_keys($db_pages), array_keys($pages));
+        foreach (array_keys(array_diff_assoc($pages, $db_pages)) as $page_file) {
+            $test_name = '... also the code of ' . basename($page_file);
+            $t->assert($test_name, $db_pages[$page_file] ?? '', $pages[$page_file]);
+        }
+        $msg->reset();
         $test_name = 'a pinned view without url opens the view of its view name with its phrase';
         $pin_by_names = [triples::VIEW_NAME => views::CALCULATOR_NAME, triples::PHRASE_NAME => triple_names::EXAMPLE_PV_INSTALLATION];
         // the id of the backend, so that the id that the api gives the frontend is checked
@@ -837,38 +849,6 @@ class system_views_read_tests
     }
 
     /**
-     * the check of the texts of the start page of config.yaml in a translation file: en.yaml repeats the English text
-     * of config.yaml, which stays unchanged to keep the ids of the seed, so a text changed in one file only is listed,
-     * and every other translation file needs a text of each, so that a start page is never partly English
-     *
-     * @param test_cleanup $t the test environment with the test users
-     * @return void
-     */
-    private function run_start_texts_translated(test_cleanup $t): void
-    {
-        $pin_pag = new pinned_pages();
-        // the message id of a text is its config.yaml key path, so the id of a new text of the start page follows from config.yaml
-        $test_name = 'the message id of the welcome text is its config.yaml key';
-        $id_txt = $pin_pag->startup_msg_id([triples::WELCOME_TEXT]);
-        $t->assert($test_name, $id_txt, msg_id::STARTUP_WELCOME_TEXT->value);
-        // e.g. a moved yaml key would else check no text in any language
-        $test_name = 'config.yaml has texts of the start page by their message id';
-        $text_count = count($t->startup_texts_by_msg_id());
-        $t->assert_greater_zero($test_name, $text_count);
-        // negative: a text of config.yaml that en.yaml does not repeat is listed
-        $test_name = 'the check of the translations lists a text of config.yaml that differs from en.yaml';
-        $changed = [msg_id::STARTUP_WELCOME_TEXT->value => self::WELCOME_TEXT_CHANGED];
-        $diff = implode(', ', $t->startup_translation_diff($changed, languages::DEFAULT));
-        $t->assert_text_contains($test_name, $diff, self::WELCOME_TEXT_CHANGED);
-        // negative: e.g. a new text of the start page in config.yaml without its message id is listed
-        $test_name = '... and a text without a message id';
-        $id_txt = $pin_pag->startup_msg_id([self::START_TEXT_NEW]);
-        $new_text = [$id_txt => self::WELCOME_TEXT_CHANGED];
-        $diff = implode(', ', $t->startup_translation_diff($new_text, languages::TRANSLATE));
-        $t->assert_text_contains($test_name, $diff, $id_txt);
-    }
-
-    /**
      * the static start page of each major language with a translation file from the template index.html, so that e.g.
      * the footer link "Deutsch" opens index_de.html; a language without a translation file has no start page, because
      * its texts would be English, so its footer link opens the main script in the language (see run_pinned_views)
@@ -888,13 +868,9 @@ class system_views_read_tests
         // negative: the page of another language never overwrites the template
         $test_name = '... but the German start page is another file';
         $t->assert_not($test_name, test_files::start_page_file(languages::TRANSLATE), test_files::START_PAGE);
-        $texts = $t->startup_texts_by_msg_id();
         foreach (array_keys($lan_lst) as $lan) {
             $page_file = test_files::start_page_file($lan);
             if (Translator::has_language_file($lan)) {
-                $test_name = 'the translation of ' . $lan . ' has each text of the start page of config.yaml';
-                $diff = implode(', ', $t->startup_translation_diff($texts, $lan));
-                $t->assert($test_name, $diff, '');
                 // e.g. not the NPP vote by nnp and by akw, which only the url created from the view and the phrase shows
                 $test_name = 'the start page in ' . $lan . ' links each view once';
                 $pin_lst = $pin_pag->pinned_views_linked($pin_urls, $lan);
@@ -1478,7 +1454,7 @@ class system_views_read_tests
         $t->assert($test_name, ($export['coal phase-out']['reduction potential in gigatonne CO2-eq per year'] ?? '') != '', true);
         // the gain per effort uses the calculated gain of this table, the numbers are the calc-validation of the json
         $eur_col = 'gain per effort in billion EUR per person year';
-        $htp_col = 'gain per effort in million htp per person year';
+        $htp_col = 'gain per effort in million HTP per person year';
         foreach ([
                      ['circular economy', 89.82, 3.56],
                      ['digitalization', 29.94, 1.19],
@@ -1486,7 +1462,7 @@ class system_views_read_tests
                  ] as [$row, $eur, $htp]) {
             $test_name = 'the gain per effort of ' . $row . ' in EUR uses the calculated gain';
             $t->assert($test_name, round((float)($export[$row][$eur_col] ?? 0), 2), $eur);
-            $test_name = 'the gain per effort of ' . $row . ' in htp uses the calculated gain';
+            $test_name = 'the gain per effort of ' . $row . ' in HTP uses the calculated gain';
             $t->assert($test_name, round((float)($export[$row][$htp_col] ?? 0), 2), $htp);
         }
         // problem_global_warming.json states its numbers for "<solution> (climate solution)", so
@@ -1516,7 +1492,7 @@ class system_views_read_tests
     {
         $ctd = new csv_table_diff();
         $eur_col = 'potential gain in trillion EUR';
-        $own_cols = [$eur_col, 'potential gain in billion htp', 'initial effort in person year'];
+        $own_cols = [$eur_col, 'potential gain in billion HTP', 'initial effort in person year'];
 
         $cfg = $t->view_context();
         $t->assert_view_by_name(views::TABLE_NAME, $t->usr1, new triple($t->usr1), triple_names::POPULISM_SOLUTION,
@@ -2855,9 +2831,14 @@ class system_views_read_tests
         // $t->dsp_contains(', frontend about.php '.$result.' contains at least ' . $target, $target, $result, $t::TIMEOUT_LIMIT_PAGE);
 
         $is_connected = $t->dsp_web_test(
-            api::SCRIPT_PATH_NAME . 'privacy_policy.html',
+            ltrim(new markdown()->doc_url(markdown::DOC_PRIVACY), DIRECTORY_SEPARATOR),
             'Swiss purpose of data protection',
-            ', frontend privacy_policy.php contains at least');
+            ', frontend docs.php of the privacy policy contains at least');
+        // an old link leads to the document
+        $is_connected = $t->dsp_web_test(
+            api::SCRIPT_PATH_NAME . 'privacy_policy.html',
+            new markdown()->doc_url(markdown::DOC_PRIVACY),
+            ', the former url of the privacy policy contains at least', $is_connected);
         // the error update view is a get action mask; a request without the anti-csrf session token
         // no longer runs the action (see frontend::request_token_valid + http/view.php, the action is
         // gated on the token), so an ip user without a login is shown the 'log in to change' message

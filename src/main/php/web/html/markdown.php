@@ -41,6 +41,7 @@ use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 include_once html_paths::SHARED . 'api.php';
 include_once html_paths::SHARED_CONST . 'def.php';
 include_once html_paths::SHARED_CONST . 'files.php';
+include_once html_paths::SHARED_ENUM . 'languages.php';
 include_once html_paths::SHARED_ENUM . 'messages.php';
 include_once html_paths::SHARED . 'library.php';
 include_once html_paths::SHARED . 'url_var.php';
@@ -48,6 +49,7 @@ include_once html_paths::SHARED . 'url_var.php';
 use Zukunft\ZukunftCom\main\php\shared\api;
 use Zukunft\ZukunftCom\main\php\shared\const\def;
 use Zukunft\ZukunftCom\main\php\shared\const\files;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
@@ -65,6 +67,8 @@ class markdown
     const string DOC_INTRO = 'idea_and_intro';
     const string DOC_CONCEPT = 'concept';
     const string DOC_FAQ = 'faq';
+    // the document that the footer of each page links
+    const string DOC_PRIVACY = 'privacy_policy';
     // the format of the json file of a calculator page, which the calculator editor links next to its import button
     const string DOC_CALCULATOR_JSON = 'json_structure';
     // the documents that the about page links in this order with the message id of the link text
@@ -95,6 +99,11 @@ class markdown
     // the html tags of a list, the same as html_base::UL and html_base::OL, which includes this class
     const string LIST_BULLETS = 'ul';
     const string LIST_NUMBERS = 'ol';
+
+    // the code id of the language of the page, which the links between the documents keep
+    private string $lan = languages::DEFAULT;
+    // the rows of files::DOC_TRANSLATIONS, read only once, because each link between two documents uses them
+    private ?array $translations = null;
 
     /**
      * @param string $doc the name of the document without the extension e.g. "faq"
@@ -132,11 +141,43 @@ class markdown
 
     /**
      * @param string $doc the name of the document without the extension e.g. "faq"
-     * @return string the url of http/docs.php that shows the document
+     * @param string $lan the code id of the language of the page, the default language is not added
+     * @return string the url of http/docs.php that shows the document in the language if it is translated
      */
-    function doc_url(string $doc): string
+    function doc_url(string $doc, string $lan = languages::DEFAULT): string
     {
-        return api::DOCS_SCRIPT . url_var::PAR . url_var::DOC . url_var::EQ . $doc;
+        $result = api::DOCS_SCRIPT . url_var::PAR . url_var::DOC . url_var::EQ . $doc;
+        if ($lan != languages::DEFAULT) {
+            $result .= url_var::ADD . url_var::LANGUAGE . url_var::EQ . rawurlencode($lan);
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $doc the name of the document or of a translation without the extension e.g. "concept"
+     * @param string $lan the code id of the language of the page, which only selects an entry of the translations, so
+     *                    e.g. a path as language is never part of the path of a file
+     * @return string the name of the translation e.g. "konzept_de" or the given name if there is none
+     */
+    function doc_in_language(string $doc, string $lan): string
+    {
+        $translations = $this->doc_translations();
+        return $translations[$this->doc_of_translation($doc)][$lan] ?? $doc;
+    }
+
+    /**
+     * @param string $doc the name of a document or of a translation without the extension e.g. "konzept_de"
+     * @return string the name of the translated document e.g. "concept" or the given name if it is no translation
+     */
+    function doc_of_translation(string $doc): string
+    {
+        $result = $doc;
+        foreach ($this->doc_translations() as $original => $lan_lst) {
+            if (in_array($doc, $lan_lst, true)) {
+                $result = $original;
+            }
+        }
+        return $result;
     }
 
     /**
@@ -147,6 +188,17 @@ class markdown
      *               empty if the csv files::DOC_TRANSLATIONS cannot be read
      */
     function doc_translations(): array
+    {
+        if ($this->translations === null) {
+            $this->translations = $this->read_translations();
+        }
+        return $this->translations;
+    }
+
+    /**
+     * @return array the document translations of the csv (see doc_translations)
+     */
+    private function read_translations(): array
     {
         $lib = new library();
         $result = [];
@@ -186,10 +238,12 @@ class markdown
 
     /**
      * @param string $md the markdown text e.g. of a file of /docs/
+     * @param string $lan the code id of the language of the page, which the links to other documents keep
      * @return string the html code of the text without the page frame
      */
-    function to_html(string $md): string
+    function to_html(string $md, string $lan = languages::DEFAULT): string
     {
+        $this->lan = $lan;
         $lines = explode("\n", str_replace(["\r\n", "\r"], "\n", $md));
         return $this->blocks($lines);
     }
@@ -437,8 +491,10 @@ class markdown
     {
         $result = '';
         if (preg_match(self::DOC_LINK, $url, $match)) {
-            // a document of /docs/ is shown by http/docs.php
-            $result = $this->doc_url($match[1]) . ($match[2] ?? '');
+            // a document of /docs/ is shown by http/docs.php in the language of the page, which the menu can change;
+            // in the default language the name of a translation stays, so that the link opens this translation
+            $doc = $this->lan == languages::DEFAULT ? $match[1] : $this->doc_of_translation($match[1]);
+            $result = $this->doc_url($doc, $this->lan) . ($match[2] ?? '');
         } elseif (preg_match('/^(https?:|mailto:|#)/i', $url)) {
             $result = $url;
         } elseif (!preg_match('/^[a-z][a-z0-9+.-]*:/i', $url) and !str_starts_with($url, '/')) {

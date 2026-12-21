@@ -50,7 +50,9 @@ include_once html_paths::USER . 'user_log_sum_list.php';
 include_once paths::MODEL_CONST . 'def.php';
 include_once paths::API_OBJECT . 'controller.php';
 include_once paths::MODEL_SYSTEM . 'system_time_list.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_TYPES . 'system_time_type.php';
+include_once paths::SHARED_TYPES . 'view_types.php';
 include_once paths::MODEL_HELPER . 'combine_object.php';
 include_once paths::MODEL_HELPER . 'db_object.php';
 include_once paths::MODEL_COMPONENT . 'component.php';
@@ -78,6 +80,7 @@ include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED . 'url_var.php';
 include_once paths::SHARED_HELPER . 'Config.php';
 include_once test_paths::CONST . 'files.php';
+include_once test_paths::CONST . 'triple_names.php';
 include_once test_paths::CONST . 'word_names.php';
 include_once test_paths::CREATE . 'test_admin_dashboard.php';
 include_once test_paths::UNIT . 'sys_log_tests.php';
@@ -149,9 +152,12 @@ use Zukunft\ZukunftCom\main\php\web\helper\config as config_ui;
 use Zukunft\ZukunftCom\main\php\web\component\execute\ui_list;
 use Zukunft\ZukunftCom\main\php\shared\enum\change_actions;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\types\system_time_type;
+use Zukunft\ZukunftCom\main\php\shared\types\view_types;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\test\php\const\files as test_files;
+use Zukunft\ZukunftCom\test\php\const\triple_names;
 use Zukunft\ZukunftCom\test\php\const\word_names;
 use Zukunft\ZukunftCom\test\php\create\test_admin_dashboard;
 use Zukunft\ZukunftCom\test\php\create\test_config_trees;
@@ -177,6 +183,10 @@ class system_view_ui_tests
     const string ADMIN_EMPTY_FILE = test_paths::HTML . test_paths::VIEWS_ADMIN . 'admin_main_empty';
     const string ADMIN_MIXED_FILE = test_paths::HTML . test_paths::VIEWS_ADMIN . 'admin_main_mixed';
     const string ADMIN_CRITICAL_FILE = test_paths::HTML . test_paths::VIEWS_ADMIN . 'admin_main_critical';
+
+    // added to the ids of the system views for a pod whose data has changed before an upgrade, so that each pinned id is the id of a view of a user
+    // TODO Prio 1 why 1000 ?
+    const int VIEW_ID_SHIFT = 1000;
 
     // the snapshot folder and name of the start page
     const string START_PAGE_FILE_NAME = 'start_page';
@@ -272,15 +282,15 @@ class system_view_ui_tests
         $t->subheader($ts . 'view versions');
         $msk_const = new views();
         $test_name = 'the default word view is one of the four versions of the word';
-        $versions = $msk_const->default_versions(views::WORD_ID);
-        $t->assert($test_name, $versions, [views::WORD_ID, views::WORD_DEFAULT_DETAIL_ID,
-            views::WORD_DEFAULT_RANGE_ID, views::WORD_DEFAULT_DETAIL_RANGE_ID]);
+        $versions = $msk_const->default_versions(views::WORD);
+        $t->assert($test_name, $versions, [views::WORD, views::WORD_DEFAULT_DETAIL,
+            views::WORD_DEFAULT_RANGE, views::WORD_DEFAULT_DETAIL_RANGE]);
         $test_name = '... and the detail with range view of the word too';
-        $versions = $msk_const->default_versions(views::WORD_DEFAULT_DETAIL_RANGE_ID);
-        $t->assert_contains($test_name, $versions, views::WORD_ID);
+        $versions = $msk_const->default_versions(views::WORD_DEFAULT_DETAIL_RANGE);
+        $t->assert_contains($test_name, $versions, views::WORD);
         // negative: a view that is not a version of a default view e.g. an edit view has none
         $test_name = 'the word edit view has no versions';
-        $versions = $msk_const->default_versions(views::WORD_EDIT_ID);
+        $versions = $msk_const->default_versions(views::WORD_EDIT);
         $t->assert($test_name, $versions, []);
         // a triple gets the default views of a triple and not the ones of a word
         $test_name = 'the edit menu of a triple offers the detail view of a triple';
@@ -410,66 +420,112 @@ class system_view_ui_tests
         // the data changing masks are blocked for an ip user if the pod does not permit changes,
         // but the login, signup and export masks must always stay open for an ip user
         $test_name = 'the import view is blocked for an ip user';
-        $t->assert_true($test_name, in_array(views::IMPORT_ID, views::IP_BLOCKED_MASKS_IDS));
+        $t->assert_true($test_name, frontend::view_blocked_for_ip(views::IMPORT_ID));
         $test_name = 'the undo view is blocked for an ip user';
-        $t->assert_true($test_name, in_array(views::UNDO_ID, views::IP_BLOCKED_MASKS_IDS));
+        $t->assert_true($test_name, frontend::view_blocked_for_ip(views::UNDO_ID));
         $test_name = 'the paste table view is blocked for an ip user';
-        $t->assert_true($test_name, in_array(views::PASTE_TABLE_ID, views::IP_BLOCKED_MASKS_IDS));
+        $t->assert_true($test_name, frontend::view_blocked_for_ip(views::PASTE_TABLE_ID));
         $test_name = 'the job view is blocked for an ip user';
-        $t->assert_true($test_name, in_array(views::JOB_ASYNC_ID, views::IP_BLOCKED_MASKS_IDS));
+        $t->assert_true($test_name, frontend::view_blocked_for_ip(views::JOB_ASYNC_ID));
         $test_name = 'the word add view is blocked for an ip user';
-        $t->assert_true($test_name, in_array(views::WORD_ADD_DETAIL_ID, views::IP_BLOCKED_MASKS_IDS));
+        $t->assert_true($test_name, frontend::view_blocked_for_ip(views::WORD_ADD_DETAIL_ID));
         $test_name = 'the login view is never blocked for an ip user';
-        $t->assert_false($test_name, in_array(views::LOGIN_ID, views::IP_BLOCKED_MASKS_IDS));
+        $t->assert_false($test_name, frontend::view_blocked_for_ip(views::LOGIN_ID));
         $test_name = 'the signup view is never blocked for an ip user';
-        $t->assert_false($test_name, in_array(views::SIGNUP_ID, views::IP_BLOCKED_MASKS_IDS));
+        $t->assert_false($test_name, frontend::view_blocked_for_ip(views::SIGNUP_ID));
         $test_name = 'the export view is not blocked for an ip user';
-        $t->assert_false($test_name, in_array(views::EXPORT_ID, views::IP_BLOCKED_MASKS_IDS));
+        $t->assert_false($test_name, frontend::view_blocked_for_ip(views::EXPORT_ID));
         $test_name = 'the start view is not blocked for an ip user';
-        $t->assert_false($test_name, in_array(views::START_ID, views::IP_BLOCKED_MASKS_IDS));
+        $t->assert_false($test_name, frontend::view_blocked_for_ip(views::START_ID));
         // the editors are blocked like the edit views, because their save changes the database
         $test_name = 'the calculator editor is blocked for an ip user';
-        $t->assert_true($test_name, in_array(views::CALCULATOR_EDITOR_ID, views::IP_BLOCKED_MASKS_IDS));
+        $t->assert_true($test_name, frontend::view_blocked_for_ip(views::CALCULATOR_EDITOR_ID));
         $test_name = 'the table editor is blocked for an ip user';
-        $t->assert_true($test_name, in_array(views::TABLE_EDITOR_ID, views::IP_BLOCKED_MASKS_IDS));
+        $t->assert_true($test_name, frontend::view_blocked_for_ip(views::TABLE_EDITOR_ID));
         $test_name = 'the formula editor is blocked for an ip user';
-        $t->assert_true($test_name, in_array(views::FORMULA_EDITOR_ID, views::IP_BLOCKED_MASKS_IDS));
+        $t->assert_true($test_name, frontend::view_blocked_for_ip(views::FORMULA_EDITOR_ID));
         $test_name = 'the calculator is not blocked for an ip user';
-        $t->assert_false($test_name, in_array(views::CALCULATOR_ID, views::IP_BLOCKED_MASKS_IDS));
+        $t->assert_false($test_name, frontend::view_blocked_for_ip(views::CALCULATOR_ID));
+        // http/view.php blocks the view of the url before the view cache is loaded, so in any way to name it
+        $test_name = 'the view of a url is found by its id';
+        $mask = url_var::view_of_url([url_var::MASK => (string)views::WORD_EDIT_ID]);
+        $t->assert($test_name, url_var::view_code_id($mask), views::WORD_EDIT);
+        $test_name = '... and by its code id';
+        $mask = url_var::view_of_url([url_var::MASK => views::WORD_EDIT]);
+        $t->assert($test_name, $mask, views::WORD_EDIT);
+        $test_name = '... also in the human format of the url';
+        $mask = url_var::view_of_url([url_var::MASK_HUMAN => views::WORD_EDIT]);
+        $t->assert($test_name, $mask, views::WORD_EDIT);
+        $test_name = '... and in the pod independent format';
+        $mask = url_var::view_of_url([url_var::MASK_POD => views::WORD_EDIT]);
+        $t->assert($test_name, $mask, views::WORD_EDIT);
+        $test_name = '... which counts if the url names both, like in url_mapper::url_to_standard';
+        $both = [url_var::MASK => views::START_ID, url_var::MASK_HUMAN => views::WORD_EDIT];
+        $mask = url_var::view_of_url($both);
+        $t->assert($test_name, $mask, views::WORD_EDIT);
+        $test_name = 'each view blocked for an ip user is blocked by its code id';
+        $open = array_filter(views::IP_BLOCKED_MASKS_CODE_IDS, fn($msk) => !frontend::view_blocked_for_ip($msk));
+        $t->assert($test_name, $open, []);
+        $test_name = '... and by its id on this pod';
+        $open = array_filter(views::IP_BLOCKED_MASKS_CODE_IDS,
+            fn($msk) => !frontend::view_blocked_for_ip((string)url_var::view_id($msk)));
+        $t->assert($test_name, $open, []);
+        // negative: no view, an unknown code id and a list of views, which is user input too
+        $test_name = 'a url without a view has no view';
+        $mask = url_var::view_of_url([]);
+        $t->assert($test_name, $mask, 0);
+        $test_name = '... and a url with a list of views';
+        $mask = url_var::view_of_url([url_var::MASK => [views::WORD_EDIT_ID]]);
+        $t->assert($test_name, $mask, 0);
+        $test_name = '... and the list has no code id';
+        $t->assert($test_name, url_var::view_code_id([views::WORD_EDIT_ID]), '');
+        $test_name = 'an unknown code id has no id';
+        $t->assert($test_name, url_var::view_id(views::START_NAME), 0);
         // the calculator editor of a triple e.g. the example PV installation gets the phrase of the url
         $test_name = 'the calculator editor shows a word or a triple';
-        $t->assert_true($test_name, in_array(views::CALCULATOR_EDITOR_ID, views::PHRASE_MASKS_IDS));
+        $t->assert_true($test_name, in_array(views::CALCULATOR_EDITOR, views::PHRASE_MASKS_CODE_IDS, true));
         $test_name = 'the formula editor shows a word or a triple';
-        $t->assert_true($test_name, in_array(views::FORMULA_EDITOR_ID, views::PHRASE_MASKS_IDS));
+        $t->assert_true($test_name, in_array(views::FORMULA_EDITOR, views::PHRASE_MASKS_CODE_IDS, true));
+
+        $t->subheader($ts . 'view of a phrase without a phrase');
+        $this->test_view_without_phrase($t, $ui);
+
+        // a pod whose data has changed before an upgrade gives the same views other ids
+        $t->subheader($ts . 'views with other ids');
+        $this->test_views_with_other_ids($t, $ui);
+        $this->test_views_not_loaded($t, $ui);
 
         // a blocked change mask is answered with the calling page from the '9'-prefixed back
         // params or, if the request has no back e.g. a typed url, with the default view of
         // the target object so the user stays on the object (see /http/view.php)
         $msk = new views();
         $test_name = 'a blocked word edit shows the word default view again';
-        $t->assert_true($test_name, $msk->change_to_show_id(views::WORD_EDIT_ID) == views::WORD_ID);
+        $t->assert($test_name, $msk->change_to_show(views::WORD_EDIT), views::WORD);
         $test_name = 'a blocked formula test shows the formula default view';
-        $t->assert_true($test_name, $msk->change_to_show_id(views::FORMULA_TEST_ID) == views::FORMULA_ID);
+        $t->assert($test_name, $msk->change_to_show(views::FORMULA_TEST), views::FORMULA);
         $test_name = 'a blocked view edit shows the view default view';
-        $t->assert_true($test_name, $msk->change_to_show_id(views::VIEW_EDIT_ID) == views::VIEW_DEFAULT_ID);
+        $t->assert($test_name, $msk->change_to_show(views::VIEW_EDIT), views::VIEW);
         $test_name = 'a blocked component edit shows the component default view';
-        $t->assert_true($test_name, $msk->change_to_show_id(views::COMPONENT_EDIT_ID) == views::COMPONENT_DEFAULT_ID);
+        $t->assert($test_name, $msk->change_to_show(views::COMPONENT_EDIT), views::COMPONENT);
         $test_name = 'a blocked formula link edit shows the formula link default view';
-        $t->assert_true($test_name, $msk->change_to_show_id(views::FORMULA_LINK_EDIT_ID) == views::FORMULA_LINK_DEFAULT_ID);
+        $t->assert($test_name, $msk->change_to_show(views::FORMULA_LINK_EDIT), views::FORMULA_LINK_DEFAULT);
         $test_name = 'a blocked view link edit shows the term view default view';
-        $t->assert_true($test_name, $msk->change_to_show_id(views::VIEW_LINK_EDIT_ID) == views::TERM_VIEW_DEFAULT_ID);
+        $t->assert($test_name, $msk->change_to_show(views::VIEW_LINK_EDIT), views::TERM_VIEW_DEFAULT);
         $test_name = 'a blocked component link edit shows the component link default view';
-        $t->assert_true($test_name, $msk->change_to_show_id(views::COMPONENT_LINK_EDIT_ID) == views::COMPONENT_LINK_DEFAULT_ID);
+        $t->assert($test_name, $msk->change_to_show(views::COMPONENT_LINK_EDIT), views::COMPONENT_LINK_DEFAULT);
         $test_name = 'a blocked view relation edit shows the view relation default view';
-        $t->assert_true($test_name, $msk->change_to_show_id(views::VIEW_RELATION_EDIT_ID) == views::VIEW_RELATION_DEFAULT_ID);
+        $t->assert($test_name, $msk->change_to_show(views::VIEW_RELATION_EDIT), views::VIEW_RELATION_DEFAULT);
         $test_name = 'a blocked calculator editor shows the calculator of the phrase';
-        $t->assert_true($test_name, $msk->change_to_show_id(views::CALCULATOR_EDITOR_ID) == views::CALCULATOR_ID);
+        $t->assert($test_name, $msk->change_to_show(views::CALCULATOR_EDITOR), views::CALCULATOR);
         $test_name = 'a blocked formula editor shows the calculator of the phrase';
-        $t->assert_true($test_name, $msk->change_to_show_id(views::FORMULA_EDITOR_ID) == views::CALCULATOR_ID);
+        $t->assert($test_name, $msk->change_to_show(views::FORMULA_EDITOR), views::CALCULATOR);
         $test_name = 'a blocked table editor shows the table of the phrase';
-        $t->assert_true($test_name, $msk->change_to_show_id(views::TABLE_EDITOR_ID) == views::TABLE_ID);
+        $t->assert($test_name, $msk->change_to_show(views::TABLE_EDITOR), views::TABLE);
         $test_name = 'a blocked mask without an object view falls back to the start view';
-        $t->assert_true($test_name, $msk->change_to_show_id(views::UNDO_ID) == views::START_ID);
+        $t->assert($test_name, $msk->change_to_show(views::UNDO), views::START_CODE);
+        // negative: an unknown view and a view of a user, which has no code id
+        $test_name = '... and a view that is not known';
+        $t->assert($test_name, $msk->change_to_show(''), views::START_CODE);
 
         // the edit form's cancel button returns to the object's default view, so the base view
         // of the view and the component change masks is their new default view
@@ -583,7 +639,7 @@ class system_view_ui_tests
         $t->assert($test_name, $empty_msg->get_last_info(), '');
         $test_name = 'an html info is the last html info';
         // e.g. the confirmation of a calculator save, whose new number links to the value
-        $info_html = $html_base->ref($html_base->url_back(views::VALUE, values::PI_MATH_ID), $saved_txt);
+        $info_html = $html_base->ref($html_base->url_back_as_named(views::VALUE, values::PI_MATH_ID), $saved_txt);
         $msg->add_info_html($info_html);
         $t->assert($test_name, $msg->get_last_info_html(), $info_html);
         $msg->reset();
@@ -847,7 +903,7 @@ class system_view_ui_tests
         $t->assert($test_name, $ui->url_with_selected_phrase($empty_url, views::TABLE_EDITOR, $dto, $msg), $empty_url);
         $msg->reset();
 
-        // the admin only masks (views::ADMIN_MASK_IDS) must be authorized centrally so the admin
+        // the admin only masks (views::ADMIN_MASK_CODE_IDS) must be authorized centrally so the admin
         // content is not rendered to just anyone (see frontend::admin_mask_denied)
         $t->subheader($ts . 'admin mask authorization');
         $admin_url = [url_var::MASK => views::ADMIN_MAIN_ID];
@@ -888,6 +944,184 @@ class system_view_ui_tests
         // restore the normal usr1 so the following tests run with the email profile user again
         $t->usr1 = $usr1_saved;
 
+    }
+
+    /**
+     * a view of a phrase whose url names no phrase: the search with a hint is shown and the page never stops
+     * after the loading start, which would show "Collecting data" without an end
+     *
+     * @param test_cleanup $t test runner for assertions
+     * @param frontend $ui the frontend with the loaded view cache
+     * @return void
+     */
+    private function test_view_without_phrase(test_cleanup $t, frontend $ui): void
+    {
+        global $mtr;
+        $hint = htmlspecialchars($mtr->txt(msg_id::SEARCH_PHRASE_FIRST, languages::DEFAULT));
+        $hint_de = htmlspecialchars($mtr->txt(msg_id::SEARCH_PHRASE_FIRST, languages::TRANSLATE));
+        $search_title = '<h4>' . $mtr->txt(msg_id::FORM_TITLE_SEARCH, languages::DEFAULT) . '</h4>';
+
+        $table_url = [url_var::MASK => views::TABLE];
+        $page = $ui->url_to_html($table_url, new user_message(), $ui->dto, true);
+        $test_name = 'the table without a phrase shows the search';
+        $t->assert_text_contains($test_name, $page, $search_title);
+        $test_name = '... with the hint to select a phrase';
+        $t->assert_text_contains($test_name, $page, $hint);
+        $test_name = '... also in the language of the user';
+        $msg_de = new user_message();
+        $msg_de->lan = languages::TRANSLATE;
+        $t->assert_text_contains($test_name, $ui->url_to_html($table_url, $msg_de, $ui->dto, true), $hint_de);
+        $test_name = '... and is not cached, because a cached page has no hint';
+        $t->assert($test_name, $ui->url_cache_key($table_url), '');
+
+        // the type of the view decides and not a list of views
+        $test_name = 'each view of a phrase shows the hint if the url names no phrase';
+        $typ_id = $ui->dto->typ_lst_cache->msk_typ->id(view_types::PHRASE);
+        $without_hint = [];
+        foreach ($ui->dto->typ_lst_cache->msk_sys->lst() as $msk) {
+            if ($msk->type_id(new user_message()) == $typ_id) {
+                $page = $ui->url_to_html([url_var::MASK => $msk->id()], new user_message(), $ui->dto, true);
+                if (!str_contains($page, $hint)) {
+                    $without_hint[] = $msk->code_id;
+                }
+            }
+        }
+        $t->assert($test_name, implode(', ', $without_hint), '');
+
+        // negative: the page of a phrase, the search itself and the pages that work without a phrase have no hint;
+        // the table editor selects the phrase itself, but has stopped without a phrase like the table
+        $no_hint_urls = [
+            'the table of a word' => [url_var::MASK => views::TABLE, url_var::ID => word_names::ZH_ID],
+            'the table of a triple' => [url_var::MASK => views::TABLE, url_var::ID => -triple_names::CITY_ZH_ID],
+            'the search' => [url_var::MASK => views::WORD_FIND],
+            'the start page' => [url_var::MASK => views::START_CODE],
+            'the page to add a word' => [url_var::MASK => views::WORD_ADD],
+            'the table editor without a phrase' => [url_var::MASK => views::TABLE_EDITOR],
+            'the calculator editor without a phrase' => [url_var::MASK => views::CALCULATOR_EDITOR]
+        ];
+        foreach ($no_hint_urls as $name => $url) {
+            $page = $ui->url_to_html($url, new user_message(), $ui->dto, true);
+            $test_name = $name . ' is shown completely';
+            $t->assert_text_contains($test_name, $page, '</html>');
+            $test_name = '... without the hint to select a phrase';
+            $t->assert_text_not_contains($test_name, $page, $hint);
+        }
+        $test_name = 'the table of a word is cached';
+        $t->assert_true($test_name, $ui->url_cache_key($no_hint_urls['the table of a word']) != '');
+    }
+
+    /**
+     * the urls and the decisions on a pod whose system views have other ids than the pinned ones (VIEW_ID_SHIFT):
+     * a url gets the id of this pod and the rights follow the code id, never the pinned id
+     *
+     * @param test_cleanup $t test runner for assertions
+     * @param frontend $ui the frontend whose view cache is replaced for these tests
+     * @return void
+     */
+    private function test_views_with_other_ids(test_cleanup $t, frontend $ui): void
+    {
+        global $ui_sys;
+        $html = new html_base();
+        $sys_keep = $ui_sys->typ_lst_cache;
+        $ui_keep = $ui->dto->typ_lst_cache;
+        $rows = [];
+        foreach (views::TEST_VIEW_IDS + views::EDITOR_CODE_IDS as $id => $code_id) {
+            $rows[] = [json_fields::ID => $id + self::VIEW_ID_SHIFT, json_fields::CODE_ID => $code_id, json_fields::NAME => $code_id];
+        }
+        $cac = clone $sys_keep;
+        $cac->set_system_views($rows);
+        $ui_sys->typ_lst_cache = $cac;
+        $ui->dto->typ_lst_cache = $cac;
+        $word_edit_id = views::WORD_EDIT_ID + self::VIEW_ID_SHIFT;
+        $admin_id = views::ADMIN_MAIN_ID + self::VIEW_ID_SHIFT;
+        $logout_id = views::LOGOUT_ID + self::VIEW_ID_SHIFT;
+
+        $test_name = 'a url names a view by its id on this pod';
+        $t->assert($test_name, html_base::view_for_url(views::WORD_EDIT), $word_edit_id);
+        $test_name = '... also in a link';
+        $t->assert_text_contains($test_name, $html->url_back(views::WORD_EDIT, 1), url_var::MASK . url_var::EQ . $word_edit_id);
+        $test_name = '... and in the hidden field of a form';
+        $t->assert_text_contains($test_name, $html->form_view(views::WORD_EDIT), '"' . $word_edit_id . '"');
+        $test_name = 'the id of a view of a user stays as it is';
+        $t->assert($test_name, html_base::view_for_url(views::WORD_EDIT_ID), views::WORD_EDIT_ID);
+        // negative: the url mapper accepts the code id of a view that this pod does not know and reports it
+        $test_name = 'a view that this pod does not know is named by its code id';
+        $t->assert($test_name, html_base::view_for_url(views::START_NAME), views::START_NAME);
+
+        $test_name = 'a change view with another id is blocked for an ip user';
+        $t->assert_true($test_name, frontend::view_blocked_for_ip($word_edit_id));
+        $test_name = '... but not the view of a user with the pinned id of a change view';
+        $t->assert_false($test_name, frontend::view_blocked_for_ip(views::WORD_EDIT_ID));
+        $test_name = 'the logout with another id needs the session token';
+        $t->assert_false($test_name, frontend::request_token_valid([url_var::MASK => $logout_id], test_const::DUMMY_SESSION_TOKEN));
+        $test_name = '... but not the view of a user with the pinned id of the logout';
+        $t->assert_true($test_name, frontend::request_token_valid([url_var::MASK => views::LOGOUT_ID], test_const::DUMMY_SESSION_TOKEN));
+        $test_name = 'a change view with another id is not cached';
+        $t->assert($test_name, $ui->url_cache_key([url_var::MASK => $word_edit_id]), '');
+
+        // a fresh frontend user has the ip-only profile
+        $usr_msg = new user_message();
+        $usr_msg->usr = new user_ui();
+        $test_name = 'an admin view with another id is refused for a normal user';
+        $next_url = $ui->url_to_action([url_var::MASK => $admin_id], $usr_msg, $ui->dto, false);
+        $t->assert($test_name, $next_url, [url_var::MASK => views::START_ID + self::VIEW_ID_SHIFT]);
+        $test_name = '... with the reason';
+        $t->assert_true($test_name, $usr_msg->has_msg_id(msg_id::ADMIN_MASK_DENIED));
+        $usr_msg = new user_message();
+        $usr_msg->usr = new user_ui();
+        $test_name = '... but not the view of a user with the pinned id of an admin view';
+        $ui->url_to_action([url_var::MASK => views::ADMIN_MAIN_ID], $usr_msg, $ui->dto, false);
+        $t->assert_false($test_name, $usr_msg->has_msg_id(msg_id::ADMIN_MASK_DENIED));
+
+        $ui_sys->typ_lst_cache = $sys_keep;
+        $ui->dto->typ_lst_cache = $ui_keep;
+    }
+
+    /**
+     * the checks of a request whose view ids cannot be translated, because neither the frontend nor the backend has
+     * loaded the system views: an id could be any view, so it is blocked and needs the session token
+     *
+     * @param test_cleanup $t test runner for assertions
+     * @param frontend $ui decides if the user may open a view
+     * @return void
+     */
+    private function test_views_not_loaded(test_cleanup $t, frontend $ui): void
+    {
+        global $sys;
+        global $ui_sys;
+        $ui_keep = $ui_sys->typ_lst_cache;
+        $sys_keep = $sys->typ_lst;
+        $ui_sys->typ_lst_cache = null;
+        $sys->typ_lst = clone $sys_keep;
+        $sys->typ_lst->fill_view_code_ids([]);
+
+        $test_name = 'without a loaded view cache a url names a view by its code id';
+        $t->assert($test_name, html_base::view_for_url(views::WORD_EDIT), views::WORD_EDIT);
+        $test_name = '... and each view id is blocked for an ip user';
+        $t->assert_true($test_name, frontend::view_blocked_for_ip((string)views::START_ID));
+        $test_name = '... and needs the session token';
+        $t->assert_false($test_name, frontend::request_token_valid([url_var::MASK => views::START_ID], test_const::DUMMY_SESSION_TOKEN));
+        $test_name = '... and is refused for a normal user, because it can be an admin view';
+        $usr_msg = new user_message();
+        $usr_msg->usr = new user_ui();
+        $ui->url_to_action([url_var::MASK => views::ADMIN_MAIN_ID], $usr_msg, $ui->dto, false);
+        $t->assert_true($test_name, $usr_msg->has_msg_id(msg_id::ADMIN_MASK_DENIED));
+        // negative: the start page without a view and a view named by its code id need no view cache
+        $test_name = '... but not a request without a view';
+        $t->assert_false($test_name, frontend::view_blocked_for_ip(0));
+        $test_name = '... and not the login named by its code id';
+        $t->assert_false($test_name, frontend::view_blocked_for_ip(views::LOGIN));
+        $test_name = '... whereas a change view is blocked by its code id';
+        $t->assert_true($test_name, frontend::view_blocked_for_ip(views::WORD_EDIT));
+
+        // until the frontend cache is loaded the ids come from the types that the backend has loaded
+        $row = [json_fields::ID => views::LOGIN_ID, json_fields::CODE_ID => views::WORD_EDIT];
+        $sys->typ_lst->fill_view_code_ids([json_fields::LIST_SYSTEM_VIEWS => [$row]]);
+        $test_name = 'the ip block uses the view ids of the backend before the frontend cache is loaded';
+        $t->assert_true($test_name, frontend::view_blocked_for_ip((string)views::LOGIN_ID));
+
+        $sys->typ_lst = $sys_keep;
+        $ui_sys->typ_lst_cache = $ui_keep;
     }
 
     /**
@@ -1230,7 +1464,7 @@ class system_view_ui_tests
                 // because of this the admin mask snapshots show the logged-in user menu (logout)
                 // instead of the anonymous login/signup menu
                 if (in_array($id, views::TEST_LOGIN_VIEW_IDS)
-                    or in_array($id, views::ADMIN_MASK_IDS)) {
+                    or in_array(url_var::view_code_id($id), views::ADMIN_MASK_CODE_IDS, true)) {
                     $msg->usr = $usr_sys_ui;
                 } else {
                     $msg->usr = null;
@@ -1366,6 +1600,7 @@ class system_view_ui_tests
     ): array
     {
         $prefix = $id . '_';
+        $msk = url_var::view_code_id($id);
         if ($class == db_object::class) {
             $result = $this->db_object_file_info($id, $action, $prefix);
         } elseif (in_array($id, views::SEARCH_MASKS_IDS)) {
@@ -1385,7 +1620,7 @@ class system_view_ui_tests
                 }
             }
             if ($action != change_actions::SHOW) {
-                if (in_array($id, views::PROCESS_STEP_MASKS_IDS)) {
+                if (in_array($msk, views::PROCESS_STEP_MASKS_CODE_IDS, true)) {
                     $dbo_name .= '_' . (views::TEST_VIEW_IDS[$id] ?? $action);
                 } else {
                     $dbo_name .= '_' . $action;
@@ -1415,16 +1650,17 @@ class system_view_ui_tests
     private function db_object_file_info(int $id, string $action, string $prefix): array
     {
         $result = ['other' . DIRECTORY_SEPARATOR, $prefix . 'other', 'other view'];
+        $msk = url_var::view_code_id($id);
         if ($id == views::START_ID) {
             $result = [self::START_PAGE_FILE_NAME . DIRECTORY_SEPARATOR,
                 $prefix . self::START_PAGE_FILE_NAME, self::START_PAGE_FILE_NAME . ' view'];
-        } elseif (in_array($id, views::CONFIRM_MASKS_IDS)) {
+        } elseif (in_array($msk, views::CONFIRM_MASKS_CODE_IDS, true)) {
             $result = $this->confirm_file_info($id, $action, $prefix);
         } elseif (in_array($id, views::STATIC_VIEW_IDS)) {
-            // checked before PROCESS_STEP_MASKS_IDS because SETUP_ID appears in both
+            // checked before PROCESS_STEP_MASKS_CODE_IDS because SETUP appears in both
             $name = views::TEST_VIEW_IDS[$id] ?? 'static';
             $result = ['static' . DIRECTORY_SEPARATOR, $prefix . $name, $name . ' view'];
-        } elseif (in_array($id, views::PROCESS_STEP_MASKS_IDS)) {
+        } elseif (in_array($msk, views::PROCESS_STEP_MASKS_CODE_IDS, true)) {
             $name = views::TEST_VIEW_IDS[$id] ?? 'process_step';
             $result = ['process' . DIRECTORY_SEPARATOR, $prefix . $name, $name . ' view'];
         }
@@ -1477,59 +1713,60 @@ class system_view_ui_tests
         //                 ref_types, position_types, view_types, view_link_types,
         //                 component_types, component_link_types, pod_types, pod_status)
         //     (at least all curl views)
-        if (in_array($view_id, view_shared::WORD_MASKS_IDS)) {
+        $msk = url_var::view_code_id($view_id);
+        if (in_array($msk, view_shared::WORD_MASKS_CODE_IDS, true)) {
             $dbo = new word($usr);
-        } elseif (in_array($view_id, view_shared::VERB_MASKS_IDS)) {
+        } elseif (in_array($msk, view_shared::VERB_MASKS_CODE_IDS, true)) {
             $dbo = new verb();
-        } elseif (in_array($view_id, view_shared::TRIPLE_MASKS_IDS)) {
+        } elseif (in_array($msk, view_shared::TRIPLE_MASKS_CODE_IDS, true)) {
             $dbo = new triple($usr);
-        } elseif (in_array($view_id, view_shared::SOURCE_MASKS_IDS)) {
+        } elseif (in_array($msk, view_shared::SOURCE_MASKS_CODE_IDS, true)) {
             $dbo = new source($usr);
-        } elseif (in_array($view_id, view_shared::REF_MASKS_IDS)) {
+        } elseif (in_array($msk, view_shared::REF_MASKS_CODE_IDS, true)) {
             $dbo = new ref($usr);
-        } elseif (in_array($view_id, view_shared::VALUE_MASKS_IDS)) {
+        } elseif (in_array($msk, view_shared::VALUE_MASKS_CODE_IDS, true)) {
             $dbo = new value($usr);
-        } elseif (in_array($view_id, view_shared::GROUP_MASKS_IDS)) {
+        } elseif (in_array($msk, view_shared::GROUP_MASKS_CODE_IDS, true)) {
             $dbo = new group($usr);
-        } elseif (in_array($view_id, view_shared::FORMULA_MASKS_IDS)) {
+        } elseif (in_array($msk, view_shared::FORMULA_MASKS_CODE_IDS, true)) {
             $dbo = new formula($usr);
-        } elseif (in_array($view_id, view_shared::RESULT_MASKS_IDS)) {
+        } elseif (in_array($msk, view_shared::RESULT_MASKS_CODE_IDS, true)) {
             $dbo = new result($usr);
-        } elseif (in_array($view_id, view_shared::VIEW_MASKS_IDS)) {
+        } elseif (in_array($msk, view_shared::VIEW_MASKS_CODE_IDS, true)) {
             $dbo = new view($usr);
-        } elseif (in_array($view_id, view_shared::COMPONENT_MASKS_IDS)) {
+        } elseif (in_array($msk, view_shared::COMPONENT_MASKS_CODE_IDS, true)) {
             $dbo = new component($usr);
-        } elseif (in_array($view_id, view_shared::VIEW_LINK_MASKS_IDS)) {
+        } elseif (in_array($msk, view_shared::VIEW_LINK_MASKS_CODE_IDS, true)) {
             $dbo = new term_view($usr);
-        } elseif (in_array($view_id, view_shared::COMPONENT_LINK_MASKS_IDS)) {
+        } elseif (in_array($msk, view_shared::COMPONENT_LINK_MASKS_CODE_IDS, true)) {
             $dbo = new component_link($usr);
-        } elseif (in_array($view_id, view_shared::FORMULA_LINK_MASKS_IDS)) {
+        } elseif (in_array($msk, view_shared::FORMULA_LINK_MASKS_CODE_IDS, true)) {
             $dbo = new formula_link($usr);
-        } elseif (in_array($view_id, view_shared::VIEW_RELATION_MASKS_IDS)) {
+        } elseif (in_array($msk, view_shared::VIEW_RELATION_MASKS_CODE_IDS, true)) {
             $dbo = new view_relation($usr);
-        } elseif (in_array($view_id, view_shared::USER_MASKS_IDS)) {
+        } elseif (in_array($msk, view_shared::USER_MASKS_CODE_IDS, true)) {
             $dbo = new user();
-        } elseif (in_array($view_id, view_shared::CHANGE_LOG_VIEW_IDS)) {
+        } elseif (in_array($msk, view_shared::CHANGE_LOG_VIEW_CODE_IDS, true)) {
             $dbo = new user();
-        } elseif (in_array($view_id, view_shared::USER_LOGIN_MASK_IDS)) {
+        } elseif (in_array($msk, view_shared::USER_LOGIN_MASK_CODE_IDS, true)) {
             $dbo = new user();
-        } elseif (in_array($view_id, view_shared::ADMIN_MASK_IDS)) {
+        } elseif (in_array($msk, view_shared::ADMIN_MASK_CODE_IDS, true)) {
             $dbo = new user();
-        } elseif (in_array($view_id, view_shared::LANGUAGE_MASKS_IDS)) {
+        } elseif (in_array($msk, view_shared::LANGUAGE_MASKS_CODE_IDS, true)) {
             $dbo = new language();
-        } elseif (in_array($view_id, view_shared::CONFIRM_MASKS_IDS)) {
+        } elseif (in_array($msk, view_shared::CONFIRM_MASKS_CODE_IDS, true)) {
             $dbo = new db_object();
         } elseif (in_array($view_id, view_shared::STATIC_VIEW_IDS)) {
             $dbo = new db_object();
-        } elseif (in_array($view_id, view_shared::SYSTEM_LOG_VIEW_IDS)) {
+        } elseif (in_array($msk, view_shared::SYSTEM_LOG_VIEW_CODE_IDS, true)) {
             $dbo = new sys_log();
-        } elseif (in_array($view_id, view_shared::PHRASE_MASKS_IDS)) {
+        } elseif (in_array($msk, view_shared::PHRASE_MASKS_CODE_IDS, true)) {
             $dbo = new phrase($usr);
-        } elseif (in_array($view_id, view_shared::CHANGEABLE_PHRASE_VIEW_IDS)) {
+        } elseif (in_array($msk, view_shared::CHANGEABLE_PHRASE_VIEW_CODE_IDS, true)) {
             $dbo = new phrase($usr);
-        } elseif (in_array($view_id, view_shared::CONTEXT_VIEW_IDS)) {
+        } elseif (in_array($msk, view_shared::CONTEXT_VIEW_CODE_IDS, true)) {
             $dbo = new phrase_list($usr);
-        } elseif (in_array($view_id, view_shared::JOB_MASKS_IDS)) {
+        } elseif (in_array($msk, view_shared::JOB_MASKS_CODE_IDS, true)) {
             $dbo = new job($usr);
         } else {
             $dbo = new db_object();
@@ -1544,17 +1781,18 @@ class system_view_ui_tests
     private function view_id_to_url_action(int $view_id): string
     {
         // select the backend object to display
+        $msk = url_var::view_code_id($view_id);
         if (in_array($view_id, view_shared::SHOW_MASKS_IDS)) {
             $action = change_actions::SHOW;
-        } elseif (in_array($view_id, view_shared::ADD_MASKS_IDS)) {
+        } elseif (in_array($msk, view_shared::ADD_MASKS_CODE_IDS, true)) {
             $action = change_actions::ADD;
-        } elseif (in_array($view_id, view_shared::EDIT_MASKS_IDS)) {
+        } elseif (in_array($msk, view_shared::EDIT_MASKS_CODE_IDS, true)) {
             $action = change_actions::UPDATE;
-        } elseif (in_array($view_id, view_shared::DEL_MASKS_IDS)) {
+        } elseif (in_array($msk, view_shared::DEL_MASKS_CODE_IDS, true)) {
             $action = change_actions::DELETE;
         } elseif (in_array($view_id, view_shared::SUB_MASKS_IDS)) {
             $action = change_actions::SUB;
-        } elseif (in_array($view_id, view_shared::PROCESS_STEP_MASKS_IDS)) {
+        } elseif (in_array($msk, view_shared::PROCESS_STEP_MASKS_CODE_IDS, true)) {
             $action = change_actions::STEP;
         } elseif (in_array($view_id, view_shared::SEARCH_MASKS_IDS)) {
             $action = change_actions::SEARCH;

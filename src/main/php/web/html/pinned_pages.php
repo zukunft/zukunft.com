@@ -2,7 +2,7 @@
 
 /*
 
-    web/html/pinned_pages.php - the static pages of the pinned views of config.yaml in the docroot
+    web/html/pinned_pages.php - the static pages of the pinned views of the configuration in the docroot
     -------------------------
 
     $pin_pag is the suggested var name
@@ -11,7 +11,10 @@
     link the pinned views, and per pinned view its short url page e.g. /pv, which forwards to the view; written by
     bin/pinned_pages.php e.g. after a program update (script/server_admin.sh) and compared with the files of the
     repository by the test run (system_views_read_tests::run_pinned_views), because the url of a pinned view without
-    url is created from the ids of its view name and phrase name, which differ by pod and which the api gives
+    url is created from the ids of its view name and phrase name, which differ by pod
+
+    the configuration of the pod with these ids comes from the database (cfg/helper/startup_config.php), which this
+    class never reads itself; a caller without a database takes config.yaml and gets the ids from the api
 
 
     This file is part of zukunft.com - calc with words
@@ -52,14 +55,18 @@ include_once html_paths::SHARED_CONST . 'words.php';
 include_once html_paths::SHARED_ENUM . 'languages.php';
 include_once html_paths::SHARED_ENUM . 'messages.php';
 include_once html_paths::SHARED_HELPER . 'Translator.php';
+include_once html_paths::SHARED . 'api.php';
+include_once html_paths::SHARED . 'json_fields.php';
 include_once html_paths::SHARED . 'url_var.php';
 
+use Zukunft\ZukunftCom\main\php\shared\api;
 use Zukunft\ZukunftCom\main\php\shared\const\files;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\helper\Translator;
+use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\web\user\user_message;
@@ -76,6 +83,25 @@ class pinned_pages
     // the message id of a text of the start page is its config.yaml key path below startup joined by this char,
     // which also replaces the spaces of a key e.g. startup_welcome_text
     const string STARTUP_MSG_ID_SEP = '_';
+    // a url name is also a file name in the docroot, so it has no path, no file extension and no capital letter
+    const string URL_NAME_FORMAT = '/^[a-z][a-z0-9_-]*$/D';
+
+    // the part "startup" of the configuration in the form of config.yaml, null to read it from config.yaml
+    public ?array $startup;
+
+
+    /*
+     * construct
+     */
+
+    /**
+     * @param array|null $startup the part "startup" of the configuration of the pod e.g. of startup_config::load,
+     *                            null for a caller without a database e.g. the unit tests, which take config.yaml
+     */
+    function __construct(?array $startup = null)
+    {
+        $this->startup = $startup;
+    }
 
 
     /*
@@ -93,13 +119,33 @@ class pinned_pages
      */
     function update(string $docroot, array $lan_lst, user_message $msg): void
     {
-        // e.g. a config.yaml that cannot be parsed would else replace every start page by one without pinned views
-        if ($this->has_pinned_views(files::CONFIG_YAML, $msg)) {
+        // e.g. a configuration that cannot be loaded would else replace every start page by one without pinned views
+        if ($this->has_pinned_views($msg)) {
+            $this->check_url_names($msg);
             $pin_urls = $this->urls($msg);
             $pages = $this->pages($docroot, $pin_urls, $lan_lst, $msg);
             if ($msg->is_ok()) {
                 $old_paths = $this->outdated_pages($docroot, $lan_lst);
                 $this->write($pages, $old_paths, $msg);
+            }
+        }
+    }
+
+    /**
+     * the url name is the file name of a page that root writes or removes, but an admin of the pod can change it in the
+     * database, so a name that leaves the docroot or that is another page e.g. of the login is reported and nothing is
+     * written
+     *
+     * @param user_message $msg to report each url name that cannot be used
+     * @return void
+     */
+    private function check_url_names(user_message $msg): void
+    {
+        $used = [...array_keys(api::FORWARD_VIEWS), api::RESET_FORWARD];
+        foreach (array_keys($this->pinned_views_all()) as $url_name) {
+            $is_file_name = preg_match(self::URL_NAME_FORMAT, (string)$url_name) === 1;
+            if (!$is_file_name or in_array(DIRECTORY_SEPARATOR . $url_name, $used, true)) {
+                $msg->add(msg_id::PINNED_URL_NAME_INVALID, [msg_id::VAR_NAME => $url_name]);
             }
         }
     }
@@ -154,7 +200,8 @@ class pinned_pages
     }
 
     /**
-     * @param array $pin the url or the view name and the phrase name of a pinned view of config.yaml
+     * @param array $pin the url or the view name and the phrase name of a pinned view, with the ids of the view and the
+     *                   phrase if the configuration is from the database (see startup_config)
      * @param user_message $msg to report a view or a phrase that the api cannot find
      * @return string the url of the pinned view or the url of its view name with its phrase if the url is empty
      */
@@ -163,23 +210,43 @@ class pinned_pages
         $url = (string)($pin[words::URL] ?? '');
         if ($url == '') {
             $msk_name = (string)($pin[triples::VIEW_NAME] ?? '');
-            $msk = new view();
-            if (!$msk->load_by_name($msk_name, $msg)) {
-                $msg->add(msg_id::VIEW_NAME_NOT_FOUND, [msg_id::VAR_NAME => $msk_name]);
-            }
-            $url_array = [url_var::MASK => $msk->id()];
+            $url_array = [url_var::MASK => $pin[json_fields::VIEW_ID] ?? $this->view_id($msk_name, $msg)];
             $phr_name = (string)($pin[triples::PHRASE_NAME] ?? '');
             if ($phr_name != '') {
-                $phr = new phrase();
-                if (!$phr->load_by_name($phr_name, $msg)) {
-                    $msg->add(msg_id::PHRASE_NAME_NOT_FOUND, [msg_id::VAR_NAME => $phr_name]);
-                }
                 // the phrase id of a triple is negative, so the view shows the triple
-                $url_array[url_var::ID] = $phr->id();
+                $url_array[url_var::ID] = $pin[json_fields::PHRASE_ID] ?? $this->phrase_id($phr_name, $msg);
             }
             $url = new html_base()->page_url($url_array);
         }
         return $url;
+    }
+
+    /**
+     * @param string $name the name of the view of a pinned view of config.yaml
+     * @param user_message $msg to report a view that the api cannot find
+     * @return int the id of the view in the database of the api
+     */
+    private function view_id(string $name, user_message $msg): int
+    {
+        $msk = new view();
+        if (!$msk->load_by_name($name, $msg)) {
+            $msg->add(msg_id::VIEW_NAME_NOT_FOUND, [msg_id::VAR_NAME => $name]);
+        }
+        return $msk->id();
+    }
+
+    /**
+     * @param string $name the name of the phrase of a pinned view of config.yaml
+     * @param user_message $msg to report a phrase that the api cannot find
+     * @return int the id of the phrase in the database of the api
+     */
+    private function phrase_id(string $name, user_message $msg): int
+    {
+        $phr = new phrase();
+        if (!$phr->load_by_name($name, $msg)) {
+            $msg->add(msg_id::PHRASE_NAME_NOT_FOUND, [msg_id::VAR_NAME => $name]);
+        }
+        return $phr->id();
     }
 
     /**
@@ -267,20 +334,18 @@ class pinned_pages
 
 
     /*
-     * config.yaml
+     * configuration
      */
 
     /**
-     * @param string $file the configuration with the part of the start page e.g. files::CONFIG_YAML
-     * @param user_message $msg to report a file without pinned views e.g. one that cannot be parsed, for which the php
-     *                          warning of yaml_parse_file names the line
-     * @return bool true if the file has pinned views, so that the start pages can link them
+     * @param user_message $msg to report a configuration without pinned views e.g. one that could not be loaded
+     * @return bool true if the configuration has pinned views, so that the start pages can link them
      */
-    function has_pinned_views(string $file, user_message $msg): bool
+    function has_pinned_views(user_message $msg): bool
     {
-        $result = $this->pinned_views_of($file) != [];
+        $result = $this->pinned_views_all() != [];
         if (!$result) {
-            $msg->add(msg_id::PINNED_VIEWS_NOT_FOUND, [msg_id::VAR_FILE_NAME => $file]);
+            $msg->add_id(msg_id::PINNED_VIEWS_NOT_FOUND);
         }
         return $result;
     }
@@ -380,11 +445,12 @@ class pinned_pages
     }
 
     /**
-     * @return array the active and the inactive pinned views of config.yaml by url name
+     * @return array the active and the inactive pinned views of the configuration by url name, [] if it has none
      */
     function pinned_views_all(): array
     {
-        $pin_lst = $this->pinned_views_of(files::CONFIG_YAML);
+        $pin_lst = $this->startup_config()[triples::PINNED_VIEWS] ?? [];
+        unset($pin_lst[words::TOOLTIP_COMMENT]);
         return $pin_lst;
     }
 
@@ -396,7 +462,7 @@ class pinned_pages
      */
     function start_texts(string $lan = languages::DEFAULT): array
     {
-        $startup = $this->startup_config(files::CONFIG_YAML);
+        $startup = $this->startup_config();
         $mtr = new Translator($lan);
         $result = [];
         foreach (triples::START_TEXTS as $key) {
@@ -482,25 +548,18 @@ class pinned_pages
     }
 
     /**
-     * @param string $file the configuration with the part of the start page e.g. files::CONFIG_YAML
-     * @return array the active and the inactive pinned views of the file by url name, [] if it has none
+     * @return array the part of the start page with e.g. the pinned views and the welcome text, of config.yaml if no
+     *               other configuration is set, [] if the configuration has no such part (see has_pinned_views)
      */
-    private function pinned_views_of(string $file): array
+    private function startup_config(): array
     {
-        $pin_lst = $this->startup_config($file)[triples::PINNED_VIEWS] ?? [];
-        unset($pin_lst[words::TOOLTIP_COMMENT]);
-        return $pin_lst;
-    }
-
-    /**
-     * @param string $file the configuration with the part of the start page e.g. files::CONFIG_YAML
-     * @return array the part of the start page with e.g. the pinned views and the welcome text, [] if the file cannot
-     *               be parsed or has no such part (see has_pinned_views)
-     */
-    private function startup_config(string $file): array
-    {
-        $yaml = yaml_parse_file($file);
-        return $yaml[words::THIS_SYSTEM][triples::SYSTEM_CONFIG][words::SYSTEM][words::VIEW][words::STARTUP] ?? [];
+        $result = $this->startup;
+        if ($result === null) {
+            $yaml = yaml_parse_file(files::CONFIG_YAML);
+            $system = $yaml[words::THIS_SYSTEM][triples::SYSTEM_CONFIG][words::SYSTEM] ?? [];
+            $result = $system[words::VIEW][words::STARTUP] ?? [];
+        }
+        return $result;
     }
 
 }

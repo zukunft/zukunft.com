@@ -671,7 +671,7 @@ Keep this removal: a page that passes the foreign `u` on shows the notice again
 on every following page. A user
 that is shown or changed is therefore never named by `u`, but by `ue`
 (`url_var::USER_TO_EDIT`, human `user_to_edit`). The views of
-`views::USER_TO_EDIT_MASKS_IDS` (the user page, the admin user add, edit
+`views::USER_TO_EDIT_MASKS_CODE_IDS` (the user page, the admin user add, edit
 and delete and the activation page of the mail link) select their user by `ue`; the other views of a user (config, jobs,
 quarantine, own changes) show the logged-in user and select no user
 (`url_var::id_var`). The url builders keep writing `url_var::ID`,

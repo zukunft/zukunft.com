@@ -9,7 +9,7 @@
     "potential gain",
     "initial effort"
   ],
-  "description": "The 30 compared solutions of GDP mismeasurement, each a part of the solution gross domestic usage. Chain per solution: the share of the loss of GDP mismeasurement that the solution avoids if it is fully in place (reduction potential) times the probability that it is fully in place (fulfillment probability) gives the loss reduction; the loss reduction times the welfare loss share of GDP mismeasurement, the world htp and the GDP mismeasurement gain factor gives the potential gain in billion htp; the cost to set up the solution worldwide in billion USD times the person years per billion USD gives the initial effort in person years. Every reduction potential, probability and cost is assumed and has its own 80 percent probability range; where a study anchors a number, the description of the value names it. The inputs of the welfare loss share of GDP mismeasurement are repeated from problem_gdp_mismeasurement.json, so that the gain can be calculated within this file, and the gain factor is the one of the start page solution gross domestic usage. The table of the GDP mismeasurement solutions has its own columns, the solution, the loss reduction in percent, the potential gain in htp and the initial effort in person years, sorted by the biggest potential gain on top.",
+  "description": "The 30 compared solutions of GDP mismeasurement, each a part of the solution gross domestic usage. Chain per solution: the share of the loss of GDP mismeasurement that the solution avoids if it is fully in place (reduction potential) times the probability that it is fully in place (fulfillment probability) gives the loss reduction; the loss reduction times the welfare loss share of GDP mismeasurement, the world HTP and the GDP mismeasurement gain factor gives the potential gain in billion HTP; the cost to set up the solution worldwide in billion USD times the person years per billion USD gives the initial effort in person years. Every reduction potential, probability and cost is assumed and has its own 80 percent probability range; where a study anchors a number, the description of the value names it. The inputs of the welfare loss share of GDP mismeasurement are repeated from problem_gdp_mismeasurement.json, so that the gain can be calculated within this file, and the gain factor is the one of the start page solution gross domestic usage. The table of the GDP mismeasurement solutions has its own columns, the solution, the loss reduction in percent, the potential gain in HTP and the initial effort in person years, sorted by the biggest potential gain on top.",
   "words": [
     {
       "name": "GDP"
@@ -73,7 +73,7 @@
       "name": "year"
     },
     {
-      "name": "htp"
+      "name": "HTP"
     },
     {
       "name": "billion"
@@ -648,7 +648,7 @@
       "name": "regular",
       "translations": {
         "de": {
-          "name": "regelmäßig",
+          "name": "regelmässig",
           "description": "beschreibt ein Polygon, dessen Seiten und Winkel alle gleich sind"
         },
         "it": {
@@ -1311,7 +1311,7 @@
       "translations": {
         "de": {
           "name": "Zeitverwendungserhebung",
-          "description": "eine regelmäßige Erhebung, in der Menschen festhalten, wie sie jede Stunde eines Tages verbringen, die Grundlage für die Bewertung der unbezahlten Arbeit"
+          "description": "eine regelmässige Erhebung, in der Menschen festhalten, wie sie jede Stunde eines Tages verbringen, die Grundlage für die Bewertung der unbezahlten Arbeit"
         },
         "it": {
           "name": "indagine sull'uso del tempo",
@@ -1416,7 +1416,7 @@
       "translations": {
         "de": {
           "name": "Bewertung kostenloser Güter",
-          "description": "die regelmäßige amtliche Schätzung dessen, was die Nutzer verlangen würden, um auf einen kostenlosen digitalen Dienst zu verzichten, veröffentlicht als Ergänzungstabelle"
+          "description": "die regelmässige amtliche Schätzung dessen, was die Nutzer verlangen würden, um auf einen kostenlosen digitalen Dienst zu verzichten, veröffentlicht als Ergänzungstabelle"
         },
         "it": {
           "name": "valutazione dei beni gratuiti",
@@ -1573,7 +1573,7 @@
       "description": "the update of the base year and of the data sources of the national accounts at least every five years",
       "translations": {
         "de": {
-          "name": "regelmäßige BIP-Umbasierung",
+          "name": "regelmässige BIP-Umbasierung",
           "description": "die Aktualisierung des Basisjahres und der Datenquellen der volkswirtschaftlichen Gesamtrechnungen mindestens alle fünf Jahre"
         },
         "it": {
@@ -1606,8 +1606,8 @@
       "description": "'regular GDP rebasing' is one of the compared GDP mismeasurement solutions.",
       "translations": {
         "de": {
-          "name": "regelmäßige BIP-Umbasierung (Lösung gegen die BIP-Fehlmessung)",
-          "description": "„regelmäßige BIP-Umbasierung“ ist eine der verglichenen Lösungen gegen die BIP-Fehlmessung."
+          "name": "regelmässige BIP-Umbasierung (Lösung gegen die BIP-Fehlmessung)",
+          "description": "„regelmässige BIP-Umbasierung“ ist eine der verglichenen Lösungen gegen die BIP-Fehlmessung."
         },
         "it": {
           "name": "ribasamento regolare del PIL (soluzione alla misurazione errata del PIL)",
@@ -2344,7 +2344,7 @@
       "translations": {
         "de": {
           "name": "Nettoinlandsprodukt",
-          "description": "die Verwendung des BIP abzüglich der Abschreibungen auf das produzierte Kapital als Hauptmaß der Wirtschaftsleistung"
+          "description": "die Verwendung des BIP abzüglich der Abschreibungen auf das produzierte Kapital als Hauptmass der Wirtschaftsleistung"
         },
         "it": {
           "name": "prodotto interno netto",
@@ -2572,7 +2572,7 @@
       "translations": {
         "de": {
           "name": "Nachhaltigkeitsberichterstattung von Unternehmen",
-          "description": "der verpflichtende Bericht der großen Unternehmen über ihre Emissionen, ihren Ressourcenverbrauch und ihre sozialen Auswirkungen nach geprüften Standards"
+          "description": "der verpflichtende Bericht der grossen Unternehmen über ihre Emissionen, ihren Ressourcenverbrauch und ihre sozialen Auswirkungen nach geprüften Standards"
         },
         "it": {
           "name": "rendicontazione societaria di sostenibilità",
@@ -2828,7 +2828,7 @@
       "translations": {
         "de": {
           "name": "Erhebung zum subjektiven Wohlbefinden",
-          "description": "eine regelmäßige amtliche Erhebung der Lebenszufriedenheit und der Stimmung einer repräsentativen Stichprobe der Bevölkerung"
+          "description": "eine regelmässige amtliche Erhebung der Lebenszufriedenheit und der Stimmung einer repräsentativen Stichprobe der Bevölkerung"
         },
         "it": {
           "name": "indagine sul benessere soggettivo",
@@ -3462,10 +3462,10 @@
       "to": "potential"
     },
     {
-      "name": "percent htp",
+      "name": "percent HTP",
       "from": "percent",
       "verb": "of",
-      "to": "htp",
+      "to": "HTP",
       "type": "percent"
     },
     {
@@ -3524,7 +3524,7 @@
     {
       "from": "potential gain",
       "verb": "in",
-      "to": "htp"
+      "to": "HTP"
     },
     {
       "from": "initial effort",
@@ -3617,28 +3617,28 @@
       }
     },
     {
-      "name": "GDP mismeasurement solution columns potential gain in htp",
+      "name": "GDP mismeasurement solution columns potential gain in HTP",
       "from": "GDP mismeasurement solution columns",
       "verb": "has a",
-      "to": "potential gain in htp",
+      "to": "potential gain in HTP",
       "translations": {
         "de": {
-          "name": "Spalte potenzieller Gewinn in htp der Lösungen gegen die BIP-Fehlmessung"
+          "name": "Spalte potenzieller Gewinn in HTP der Lösungen gegen die BIP-Fehlmessung"
         },
         "it": {
-          "name": "colonna guadagno potenziale in htp delle soluzioni alla misurazione errata del PIL"
+          "name": "colonna guadagno potenziale in HTP delle soluzioni alla misurazione errata del PIL"
         },
         "fr": {
-          "name": "colonne gain potentiel en htp des solutions à la mauvaise mesure du PIB"
+          "name": "colonne gain potentiel en HTP des solutions à la mauvaise mesure du PIB"
         },
         "es": {
-          "name": "columna ganancia potencial en htp de las soluciones a la medición errónea del PIB"
+          "name": "columna ganancia potencial en HTP de las soluciones a la medición errónea del PIB"
         },
         "zh": {
-          "name": "国内生产总值误测解决方案的以 htp 计潜在增益列"
+          "name": "国内生产总值误测解决方案的以 HTP 计潜在增益列"
         },
         "ar": {
-          "name": "عمود الكسب المحتمل بـ htp لحلول القياس الخاطئ للناتج المحلي الإجمالي"
+          "name": "عمود الكسب المحتمل بـ HTP لحلول القياس الخاطئ للناتج المحلي الإجمالي"
         }
       }
     },
@@ -3674,19 +3674,19 @@
       "to": "GDP mismeasurement solution columns solution"
     },
     {
-      "from": "GDP mismeasurement solution columns potential gain in htp",
+      "from": "GDP mismeasurement solution columns potential gain in HTP",
       "verb": "is follower of",
       "to": "GDP mismeasurement solution columns loss reduction"
     },
     {
       "from": "GDP mismeasurement solution columns initial effort",
       "verb": "is follower of",
-      "to": "GDP mismeasurement solution columns potential gain in htp"
+      "to": "GDP mismeasurement solution columns potential gain in HTP"
     },
     {
       "from": "numeric descending",
       "verb": "of",
-      "to": "potential gain in htp"
+      "to": "potential gain in HTP"
     },
     {
       "name": "GDP mismeasurement solution sort",
@@ -3697,7 +3697,7 @@
       "translations": {
         "de": {
           "name": "Sortierung der Lösungen gegen die BIP-Fehlmessung",
-          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen die BIP-Fehlmessung, der größte potenzielle Gewinn oben"
+          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen die BIP-Fehlmessung, der grösste potenzielle Gewinn oben"
         },
         "it": {
           "name": "ordinamento delle soluzioni alla misurazione errata del PIL",
@@ -3722,28 +3722,28 @@
       }
     },
     {
-      "name": "GDP mismeasurement solution sort numeric descending of potential gain in htp",
+      "name": "GDP mismeasurement solution sort numeric descending of potential gain in HTP",
       "from": "GDP mismeasurement solution sort",
       "verb": "has a",
-      "to": "numeric descending of potential gain in htp",
+      "to": "numeric descending of potential gain in HTP",
       "translations": {
         "de": {
-          "name": "Sortierung der Lösungen gegen die BIP-Fehlmessung numerisch absteigend nach potenziellem Gewinn in htp"
+          "name": "Sortierung der Lösungen gegen die BIP-Fehlmessung numerisch absteigend nach potenziellem Gewinn in HTP"
         },
         "it": {
-          "name": "ordinamento delle soluzioni alla misurazione errata del PIL numerico decrescente per guadagno potenziale in htp"
+          "name": "ordinamento delle soluzioni alla misurazione errata del PIL numerico decrescente per guadagno potenziale in HTP"
         },
         "fr": {
-          "name": "tri des solutions à la mauvaise mesure du PIB numérique décroissant selon le gain potentiel en htp"
+          "name": "tri des solutions à la mauvaise mesure du PIB numérique décroissant selon le gain potentiel en HTP"
         },
         "es": {
-          "name": "ordenación de las soluciones a la medición errónea del PIB numérica descendente por ganancia potencial en htp"
+          "name": "ordenación de las soluciones a la medición errónea del PIB numérica descendente por ganancia potencial en HTP"
         },
         "zh": {
-          "name": "国内生产总值误测解决方案按以 htp 计潜在增益数值降序排序"
+          "name": "国内生产总值误测解决方案按以 HTP 计潜在增益数值降序排序"
         },
         "ar": {
-          "name": "فرز تنازلي رقمي لحلول القياس الخاطئ للناتج المحلي الإجمالي حسب الكسب المحتمل بـ htp"
+          "name": "فرز تنازلي رقمي لحلول القياس الخاطئ للناتج المحلي الإجمالي حسب الكسب المحتمل بـ HTP"
         }
       }
     }
@@ -3772,16 +3772,16 @@
     },
     {
       "name": "welfare damage share",
-      "description": "the share of the global happy time points that a problem costs, the share of the GDP it costs multiplied by the factor by which the welfare damage exceeds the money damage, because htp counts the healthy life years that the GDP does not (concept paper introduction)",
-      "expression": "\"potential loss\",\"percent htp\" = \"potential loss\",\"percent\",\"GDP\" * \"welfare weight\",\"factor\"",
-      "latex": "d_{htp} = d_{GDP} \\cdot w",
+      "description": "the share of the global happy time points that a problem costs, the share of the GDP it costs multiplied by the factor by which the welfare damage exceeds the money damage, because HTP counts the healthy life years that the GDP does not (concept paper introduction)",
+      "expression": "\"potential loss\",\"percent HTP\" = \"potential loss\",\"percent\",\"GDP\" * \"welfare weight\",\"factor\"",
+      "latex": "d_{HTP} = d_{GDP} \\cdot w",
       "assigned_word": "welfare weight"
     },
     {
       "name": "avoided welfare loss with a gain factor",
-      "description": "the happy time points that a solution saves, the world htp multiplied by the share of them that the problem costs, by the share of that loss which the solution avoids and by the gain share of the problem, which is 1 for every problem; the result is stated positive, because it is a gain",
-      "expression": "\"potential gain\",\"billion\",\"htp\" = 0 - \"potential loss\",\"percent htp\" * \"world\",\"htp\",\"billion\" * \"loss reduction\",\"percent\" * \"gain share\",\"factor\"",
-      "latex": "G = -d_{htp} \\cdot HTP_{world} \\cdot r \\cdot k",
+      "description": "the happy time points that a solution saves, the world HTP multiplied by the share of them that the problem costs, by the share of that loss which the solution avoids and by the gain share of the problem, which is 1 for every problem; the result is stated positive, because it is a gain",
+      "expression": "\"potential gain\",\"billion\",\"HTP\" = 0 - \"potential loss\",\"percent HTP\" * \"world\",\"HTP\",\"billion\" * \"loss reduction\",\"percent\" * \"gain share\",\"factor\"",
+      "latex": "G = -d_{HTP} \\cdot HTP_{world} \\cdot r \\cdot k",
       "assigned_word": "loss reduction"
     },
     {
@@ -4380,7 +4380,7 @@
         "assumed"
       ],
       "number": "16",
-      "description": "how many times bigger the long run loss is than the loss per year; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
+      "description": "how many times bigger the long run loss is than the loss per year; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world HTP that is based on global warming"
     },
     {
       "words": [
@@ -4390,17 +4390,17 @@
         "assumed"
       ],
       "number": "1.15625",
-      "description": "how much bigger the loss in happy time points is than the loss in GDP; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
+      "description": "how much bigger the loss in happy time points is than the loss in GDP; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world HTP that is based on global warming"
     },
     {
       "words": [
         "world",
-        "htp",
+        "HTP",
         "billion",
         "assumed"
       ],
       "number": "1189.19",
-      "description": "the happy time points of the whole world over the horizon of the ranking, the same placeholder as in problem_global_warming.json, where it sets the scale of the htp gains of every problem"
+      "description": "the happy time points of the whole world over the horizon of the ranking, the same placeholder as in problem_global_warming.json, where it sets the scale of the HTP gains of every problem"
     },
     {
       "words": [
@@ -4410,7 +4410,7 @@
         "assumed"
       ],
       "number": "1",
-      "description": "1 for every problem: the gain is the share of the world htp that the loss reduction avoids, without a factor of its own"
+      "description": "1 for every problem: the gain is the share of the world HTP that the loss reduction avoids, without a factor of its own"
     },
     {
       "words": [
@@ -5916,7 +5916,7 @@
       "words": [
         "GDP mismeasurement",
         "potential loss",
-        "percent htp",
+        "percent HTP",
         "assumed"
       ],
       "number": "-0.0477626",
@@ -5987,13 +5987,13 @@
         "natural capital accounting (GDP mismeasurement solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -6001,18 +6001,18 @@
         "natural capital accounting (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "3.06714",
-      "note": "0 - -0.0477626 * 1189.19 billion htp * 0.054 * 1"
+      "note": "0 - -0.0477626 * 1189.19 billion HTP * 0.054 * 1"
     },
     {
       "context": [
         "natural capital accounting (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -6022,7 +6022,7 @@
         "natural capital accounting (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -6034,7 +6034,7 @@
         "natural capital accounting (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -6044,7 +6044,7 @@
         "natural capital accounting (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -6176,13 +6176,13 @@
         "ecosystem accounting (GDP mismeasurement solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -6190,18 +6190,18 @@
         "ecosystem accounting (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.993979",
-      "note": "0 - -0.0477626 * 1189.19 billion htp * 0.0175 * 1"
+      "note": "0 - -0.0477626 * 1189.19 billion HTP * 0.0175 * 1"
     },
     {
       "context": [
         "ecosystem accounting (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -6211,7 +6211,7 @@
         "ecosystem accounting (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -6223,7 +6223,7 @@
         "ecosystem accounting (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -6233,7 +6233,7 @@
         "ecosystem accounting (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -6365,13 +6365,13 @@
         "household satellite account (GDP mismeasurement solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -6379,18 +6379,18 @@
         "household satellite account (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "2.27195",
-      "note": "0 - -0.0477626 * 1189.19 billion htp * 0.04 * 1"
+      "note": "0 - -0.0477626 * 1189.19 billion HTP * 0.04 * 1"
     },
     {
       "context": [
         "household satellite account (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -6400,7 +6400,7 @@
         "household satellite account (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -6412,7 +6412,7 @@
         "household satellite account (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -6422,7 +6422,7 @@
         "household satellite account (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -6554,13 +6554,13 @@
         "time use survey (GDP mismeasurement solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -6568,18 +6568,18 @@
         "time use survey (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.93718",
-      "note": "0 - -0.0477626 * 1189.19 billion htp * 0.0165 * 1"
+      "note": "0 - -0.0477626 * 1189.19 billion HTP * 0.0165 * 1"
     },
     {
       "context": [
         "time use survey (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -6589,7 +6589,7 @@
         "time use survey (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -6601,7 +6601,7 @@
         "time use survey (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -6611,7 +6611,7 @@
         "time use survey (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -6743,13 +6743,13 @@
         "GDP-B (GDP mismeasurement solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -6757,18 +6757,18 @@
         "GDP-B (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.681586",
-      "note": "0 - -0.0477626 * 1189.19 billion htp * 0.012 * 1"
+      "note": "0 - -0.0477626 * 1189.19 billion HTP * 0.012 * 1"
     },
     {
       "context": [
         "GDP-B (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -6778,7 +6778,7 @@
         "GDP-B (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -6790,7 +6790,7 @@
         "GDP-B (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -6800,7 +6800,7 @@
         "GDP-B (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -6932,13 +6932,13 @@
         "free good valuation (GDP mismeasurement solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -6946,18 +6946,18 @@
         "free good valuation (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.681586",
-      "note": "0 - -0.0477626 * 1189.19 billion htp * 0.012 * 1"
+      "note": "0 - -0.0477626 * 1189.19 billion HTP * 0.012 * 1"
     },
     {
       "context": [
         "free good valuation (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -6967,7 +6967,7 @@
         "free good valuation (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -6979,7 +6979,7 @@
         "free good valuation (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -6989,7 +6989,7 @@
         "free good valuation (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7121,13 +7121,13 @@
         "informality statistics (GDP mismeasurement solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7135,18 +7135,18 @@
         "informality statistics (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "1.41997",
-      "note": "0 - -0.0477626 * 1189.19 billion htp * 0.025 * 1"
+      "note": "0 - -0.0477626 * 1189.19 billion HTP * 0.025 * 1"
     },
     {
       "context": [
         "informality statistics (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7156,7 +7156,7 @@
         "informality statistics (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7168,7 +7168,7 @@
         "informality statistics (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7178,7 +7178,7 @@
         "informality statistics (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7310,13 +7310,13 @@
         "regular GDP rebasing (GDP mismeasurement solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7324,18 +7324,18 @@
         "regular GDP rebasing (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "1.02238",
-      "note": "0 - -0.0477626 * 1189.19 billion htp * 0.018 * 1"
+      "note": "0 - -0.0477626 * 1189.19 billion HTP * 0.018 * 1"
     },
     {
       "context": [
         "regular GDP rebasing (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7345,7 +7345,7 @@
         "regular GDP rebasing (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7357,7 +7357,7 @@
         "regular GDP rebasing (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7367,7 +7367,7 @@
         "regular GDP rebasing (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7499,13 +7499,13 @@
         "SNA update (GDP mismeasurement solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7513,18 +7513,18 @@
         "SNA update (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "1.70396",
-      "note": "0 - -0.0477626 * 1189.19 billion htp * 0.03 * 1"
+      "note": "0 - -0.0477626 * 1189.19 billion HTP * 0.03 * 1"
     },
     {
       "context": [
         "SNA update (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7534,7 +7534,7 @@
         "SNA update (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7546,7 +7546,7 @@
         "SNA update (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7556,7 +7556,7 @@
         "SNA update (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7688,13 +7688,13 @@
         "adjusted net savings (GDP mismeasurement solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7702,18 +7702,18 @@
         "adjusted net savings (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "1.36317",
-      "note": "0 - -0.0477626 * 1189.19 billion htp * 0.024 * 1"
+      "note": "0 - -0.0477626 * 1189.19 billion HTP * 0.024 * 1"
     },
     {
       "context": [
         "adjusted net savings (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7723,7 +7723,7 @@
         "adjusted net savings (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7735,7 +7735,7 @@
         "adjusted net savings (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7745,7 +7745,7 @@
         "adjusted net savings (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7877,13 +7877,13 @@
         "inclusive wealth accounting (GDP mismeasurement solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7891,18 +7891,18 @@
         "inclusive wealth accounting (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "1.13598",
-      "note": "0 - -0.0477626 * 1189.19 billion htp * 0.02 * 1"
+      "note": "0 - -0.0477626 * 1189.19 billion HTP * 0.02 * 1"
     },
     {
       "context": [
         "inclusive wealth accounting (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7912,7 +7912,7 @@
         "inclusive wealth accounting (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7924,7 +7924,7 @@
         "inclusive wealth accounting (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7934,7 +7934,7 @@
         "inclusive wealth accounting (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8066,13 +8066,13 @@
         "genuine progress indicator (GDP mismeasurement solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8080,18 +8080,18 @@
         "genuine progress indicator (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.511189",
-      "note": "0 - -0.0477626 * 1189.19 billion htp * 0.009 * 1"
+      "note": "0 - -0.0477626 * 1189.19 billion HTP * 0.009 * 1"
     },
     {
       "context": [
         "genuine progress indicator (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8101,7 +8101,7 @@
         "genuine progress indicator (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8113,7 +8113,7 @@
         "genuine progress indicator (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8123,7 +8123,7 @@
         "genuine progress indicator (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8255,13 +8255,13 @@
         "wellbeing budget (GDP mismeasurement solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8269,18 +8269,18 @@
         "wellbeing budget (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.908781",
-      "note": "0 - -0.0477626 * 1189.19 billion htp * 0.016 * 1"
+      "note": "0 - -0.0477626 * 1189.19 billion HTP * 0.016 * 1"
     },
     {
       "context": [
         "wellbeing budget (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8290,7 +8290,7 @@
         "wellbeing budget (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8302,7 +8302,7 @@
         "wellbeing budget (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8312,7 +8312,7 @@
         "wellbeing budget (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8444,13 +8444,13 @@
         "progress dashboard (GDP mismeasurement solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8458,18 +8458,18 @@
         "progress dashboard (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "1.39157",
-      "note": "0 - -0.0477626 * 1189.19 billion htp * 0.0245 * 1"
+      "note": "0 - -0.0477626 * 1189.19 billion HTP * 0.0245 * 1"
     },
     {
       "context": [
         "progress dashboard (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8479,7 +8479,7 @@
         "progress dashboard (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8491,7 +8491,7 @@
         "progress dashboard (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8501,7 +8501,7 @@
         "progress dashboard (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8633,13 +8633,13 @@
         "environmental damage accounting (GDP mismeasurement solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8647,18 +8647,18 @@
         "environmental damage accounting (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "1.19277",
-      "note": "0 - -0.0477626 * 1189.19 billion htp * 0.021 * 1"
+      "note": "0 - -0.0477626 * 1189.19 billion HTP * 0.021 * 1"
     },
     {
       "context": [
         "environmental damage accounting (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8668,7 +8668,7 @@
         "environmental damage accounting (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8680,7 +8680,7 @@
         "environmental damage accounting (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8690,7 +8690,7 @@
         "environmental damage accounting (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8822,13 +8822,13 @@
         "emission accounts (GDP mismeasurement solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8836,18 +8836,18 @@
         "emission accounts (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "1.02238",
-      "note": "0 - -0.0477626 * 1189.19 billion htp * 0.018 * 1"
+      "note": "0 - -0.0477626 * 1189.19 billion HTP * 0.018 * 1"
     },
     {
       "context": [
         "emission accounts (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8857,7 +8857,7 @@
         "emission accounts (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8869,7 +8869,7 @@
         "emission accounts (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8879,7 +8879,7 @@
         "emission accounts (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9011,13 +9011,13 @@
         "green GDP (GDP mismeasurement solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9025,18 +9025,18 @@
         "green GDP (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.681586",
-      "note": "0 - -0.0477626 * 1189.19 billion htp * 0.012 * 1"
+      "note": "0 - -0.0477626 * 1189.19 billion HTP * 0.012 * 1"
     },
     {
       "context": [
         "green GDP (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9046,7 +9046,7 @@
         "green GDP (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9058,7 +9058,7 @@
         "green GDP (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9068,7 +9068,7 @@
         "green GDP (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9200,13 +9200,13 @@
         "net domestic product (GDP mismeasurement solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9214,18 +9214,18 @@
         "net domestic product (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.511189",
-      "note": "0 - -0.0477626 * 1189.19 billion htp * 0.009 * 1"
+      "note": "0 - -0.0477626 * 1189.19 billion HTP * 0.009 * 1"
     },
     {
       "context": [
         "net domestic product (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9235,7 +9235,7 @@
         "net domestic product (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9247,7 +9247,7 @@
         "net domestic product (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9257,7 +9257,7 @@
         "net domestic product (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9389,13 +9389,13 @@
         "social cost of carbon (GDP mismeasurement solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9403,18 +9403,18 @@
         "social cost of carbon (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.851982",
-      "note": "0 - -0.0477626 * 1189.19 billion htp * 0.015 * 1"
+      "note": "0 - -0.0477626 * 1189.19 billion HTP * 0.015 * 1"
     },
     {
       "context": [
         "social cost of carbon (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9424,7 +9424,7 @@
         "social cost of carbon (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9436,7 +9436,7 @@
         "social cost of carbon (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9446,7 +9446,7 @@
         "social cost of carbon (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9578,13 +9578,13 @@
         "true cost accounting (GDP mismeasurement solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9592,18 +9592,18 @@
         "true cost accounting (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.340793",
-      "note": "0 - -0.0477626 * 1189.19 billion htp * 0.006 * 1"
+      "note": "0 - -0.0477626 * 1189.19 billion HTP * 0.006 * 1"
     },
     {
       "context": [
         "true cost accounting (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9613,7 +9613,7 @@
         "true cost accounting (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9625,7 +9625,7 @@
         "true cost accounting (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9635,7 +9635,7 @@
         "true cost accounting (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9767,13 +9767,13 @@
         "corporate sustainability reporting (GDP mismeasurement solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9781,18 +9781,18 @@
         "corporate sustainability reporting (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.681586",
-      "note": "0 - -0.0477626 * 1189.19 billion htp * 0.012 * 1"
+      "note": "0 - -0.0477626 * 1189.19 billion HTP * 0.012 * 1"
     },
     {
       "context": [
         "corporate sustainability reporting (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9802,7 +9802,7 @@
         "corporate sustainability reporting (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9814,7 +9814,7 @@
         "corporate sustainability reporting (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9824,7 +9824,7 @@
         "corporate sustainability reporting (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9956,13 +9956,13 @@
         "distributional national accounts (GDP mismeasurement solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9970,18 +9970,18 @@
         "distributional national accounts (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.908781",
-      "note": "0 - -0.0477626 * 1189.19 billion htp * 0.016 * 1"
+      "note": "0 - -0.0477626 * 1189.19 billion HTP * 0.016 * 1"
     },
     {
       "context": [
         "distributional national accounts (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9991,7 +9991,7 @@
         "distributional national accounts (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10003,7 +10003,7 @@
         "distributional national accounts (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10013,7 +10013,7 @@
         "distributional national accounts (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10145,13 +10145,13 @@
         "median income reporting (GDP mismeasurement solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10159,18 +10159,18 @@
         "median income reporting (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.851982",
-      "note": "0 - -0.0477626 * 1189.19 billion htp * 0.015 * 1"
+      "note": "0 - -0.0477626 * 1189.19 billion HTP * 0.015 * 1"
     },
     {
       "context": [
         "median income reporting (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10180,7 +10180,7 @@
         "median income reporting (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10192,7 +10192,7 @@
         "median income reporting (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10202,7 +10202,7 @@
         "median income reporting (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10334,13 +10334,13 @@
         "subjective wellbeing survey (GDP mismeasurement solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10348,18 +10348,18 @@
         "subjective wellbeing survey (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.851982",
-      "note": "0 - -0.0477626 * 1189.19 billion htp * 0.015 * 1"
+      "note": "0 - -0.0477626 * 1189.19 billion HTP * 0.015 * 1"
     },
     {
       "context": [
         "subjective wellbeing survey (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10369,7 +10369,7 @@
         "subjective wellbeing survey (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10381,7 +10381,7 @@
         "subjective wellbeing survey (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10391,7 +10391,7 @@
         "subjective wellbeing survey (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10523,13 +10523,13 @@
         "quality-adjusted price index (GDP mismeasurement solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10537,18 +10537,18 @@
         "quality-adjusted price index (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.851982",
-      "note": "0 - -0.0477626 * 1189.19 billion htp * 0.015 * 1"
+      "note": "0 - -0.0477626 * 1189.19 billion HTP * 0.015 * 1"
     },
     {
       "context": [
         "quality-adjusted price index (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10558,7 +10558,7 @@
         "quality-adjusted price index (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10570,7 +10570,7 @@
         "quality-adjusted price index (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10580,7 +10580,7 @@
         "quality-adjusted price index (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10712,13 +10712,13 @@
         "statistical capacity building (GDP mismeasurement solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10726,18 +10726,18 @@
         "statistical capacity building (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "1.36317",
-      "note": "0 - -0.0477626 * 1189.19 billion htp * 0.024 * 1"
+      "note": "0 - -0.0477626 * 1189.19 billion HTP * 0.024 * 1"
     },
     {
       "context": [
         "statistical capacity building (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10747,7 +10747,7 @@
         "statistical capacity building (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10759,7 +10759,7 @@
         "statistical capacity building (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10769,7 +10769,7 @@
         "statistical capacity building (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10901,13 +10901,13 @@
         "independent statistics office (GDP mismeasurement solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10915,18 +10915,18 @@
         "independent statistics office (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "1.13598",
-      "note": "0 - -0.0477626 * 1189.19 billion htp * 0.02 * 1"
+      "note": "0 - -0.0477626 * 1189.19 billion HTP * 0.02 * 1"
     },
     {
       "context": [
         "independent statistics office (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10936,7 +10936,7 @@
         "independent statistics office (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10948,7 +10948,7 @@
         "independent statistics office (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10958,7 +10958,7 @@
         "independent statistics office (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -11090,13 +11090,13 @@
         "satellite imagery (GDP mismeasurement solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -11104,18 +11104,18 @@
         "satellite imagery (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.567988",
-      "note": "0 - -0.0477626 * 1189.19 billion htp * 0.01 * 1"
+      "note": "0 - -0.0477626 * 1189.19 billion HTP * 0.01 * 1"
     },
     {
       "context": [
         "satellite imagery (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -11125,7 +11125,7 @@
         "satellite imagery (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -11137,7 +11137,7 @@
         "satellite imagery (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -11147,7 +11147,7 @@
         "satellite imagery (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -11279,13 +11279,13 @@
         "gross national happiness (GDP mismeasurement solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -11293,18 +11293,18 @@
         "gross national happiness (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.170396",
-      "note": "0 - -0.0477626 * 1189.19 billion htp * 0.003 * 1"
+      "note": "0 - -0.0477626 * 1189.19 billion HTP * 0.003 * 1"
     },
     {
       "context": [
         "gross national happiness (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -11314,7 +11314,7 @@
         "gross national happiness (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -11326,7 +11326,7 @@
         "gross national happiness (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -11336,7 +11336,7 @@
         "gross national happiness (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -11468,13 +11468,13 @@
         "future generations commissioner (GDP mismeasurement solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -11482,18 +11482,18 @@
         "future generations commissioner (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.255595",
-      "note": "0 - -0.0477626 * 1189.19 billion htp * 0.0045 * 1"
+      "note": "0 - -0.0477626 * 1189.19 billion HTP * 0.0045 * 1"
     },
     {
       "context": [
         "future generations commissioner (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -11503,7 +11503,7 @@
         "future generations commissioner (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -11515,7 +11515,7 @@
         "future generations commissioner (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -11525,7 +11525,7 @@
         "future generations commissioner (GDP mismeasurement solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],

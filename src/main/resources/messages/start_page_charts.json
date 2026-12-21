@@ -6,7 +6,7 @@
   "selection": [
     "the charts of the start page ranking added after solution_prio.json"
   ],
-  "description": "The leverage plot as a chart type and as the chart of the start page ranking that shows the mayor columns only: one labelled point per problem with the potential gain of its solution up and its potential loss to the right, the quadrants of the big and the small numbers and the dashed lines of an equal gain per loss, like global-problems-top4_scatter.svg. A chart of the mayor chart type tier is shown instead of the default charts if the table shows the mayor columns only, because a default chart may plot a column that the table does not show. The borrowed system phrases are repeated without their code id; this file is imported as the last step of the db setup, so that no database id of a tested phrase moves.",
+  "description": "The leverage plot as a chart type and as the chart of the start page ranking that shows the major columns only: one labelled point per problem with the potential gain of its solution up and its potential loss to the right, the quadrants of the big and the small numbers and the dashed lines of an equal gain per loss, like global-problems-top4_scatter.svg. A chart of the major chart type tier is shown instead of the default charts if the table shows the major columns only, because a default chart may plot a column that the table does not show. The borrowed system phrases are repeated without their code id; this file is imported as the last step of the db setup, so that no database id of a tested phrase moves.",
   "words": [
     {
       "name": "chart"
@@ -53,7 +53,7 @@
       "name": "system"
     },
     {
-      "name": "mayor"
+      "name": "major"
     },
     {
       "name": "potential"
@@ -119,12 +119,12 @@
       "to": "zukunft.com system"
     },
     {
-      "name": "mayor chart type (system)",
-      "description": "keyword for the charts that are shown instead of the default charts if a table shows the mayor columns only",
+      "name": "major chart type (system)",
+      "description": "keyword for the charts that are shown instead of the default charts if a table shows the major columns only",
       "from": "chart type (system)",
       "verb": "can be",
-      "to": "mayor",
-      "code_id": "system_chart_type_mayor",
+      "to": "major",
+      "code_id": "system_chart_type_major",
       "translations": {
         "de": {
           "name": "wichtiger Diagrammtyp (System)",
@@ -232,10 +232,10 @@
     },
     {
       "name": "chart leverage plot of potential gain and potential loss",
-      "description": "the leverage plot is the chart of the global problems table that shows the mayor columns only",
+      "description": "the leverage plot is the chart of the global problems table that shows the major columns only",
       "from": "leverage plot of potential gain and potential loss",
       "verb": "can be",
-      "to": "mayor chart type (system)",
+      "to": "major chart type (system)",
       "translations": {
         "de": {
           "name": "Diagramm Hebelwirkungs-Plot von potenziellem Gewinn und potenziellem Verlust",

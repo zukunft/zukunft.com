@@ -51,7 +51,9 @@ include_once paths::MODEL_REF . 'source.php';
 include_once paths::MODEL_REF . 'source_list.php';
 include_once paths::MODEL_VIEW . 'view.php';
 include_once paths::MODEL_VIEW . 'view_relation_list.php';
+include_once paths::MODEL_WORD . 'triple_list.php';
 include_once paths::MODEL_WORD . 'word.php';
+include_once paths::MODEL_WORD . 'word_list.php';
 include_once paths::SHARED_ENUM . 'languages.php';
 include_once test_paths::CONST . 'files.php';
 include_once test_paths::CREATE . 'test_components.php';
@@ -102,6 +104,9 @@ use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\verb\verb_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple;
+use Zukunft\ZukunftCom\main\php\cfg\word\triple_list;
+use Zukunft\ZukunftCom\main\php\cfg\word\word_list;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\triple_fields;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\word_fields;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
@@ -427,10 +432,11 @@ class sql_tests
         $name_par = word_names::MATH;
 
         // the name in the language of the user and of the owner and in the default language of the user and of the
-        // standard row, then the user and the language of the check that no word has a translation with this name
+        // standard row, then the user, again the user and the language of the check that no word, which the user has not
+        // excluded, has a translation with this name
         $test_name = 'a word by name in a language has a mysql parameter for each placeholder';
         $expected = implode(',', [$usr_par, $usr_par, $lan_par, $lan_par, $name_par, $name_par, $name_par, $name_par,
-            $usr_par, $lan_par, $lan_par]);
+            $usr_par, $usr_par, $lan_par, $lan_par]);
         $qp = $wrd->load_sql_by_name($sc_my, word_names::MATH);
         $par_txt = implode(',', $qp->par);
         $t->assert($test_name, $par_txt, $expected);
@@ -445,6 +451,59 @@ class sql_tests
         $qp = $wrd->load_sql_by_name($sc_my_def, word_names::MATH);
         $par_txt = implode(',', $qp->par);
         $t->assert($test_name, $par_txt, $expected);
+        // the joins of the linked phrases are in the sql text before the where, so their users are too
+        $test_name = 'a triple list by ids has the users of the joined phrases before the ids';
+        $trp_lst = new triple_list($t->usr1);
+        $ids_par = '{' . $trp->id() . '}';
+        $expected = implode(',', [$usr_par, $usr_par, $usr_par, $ids_par]);
+        $sc_my_def->reset(sql_db::MYSQL);
+        $qp = $trp_lst->load_sql_by_ids($sc_my_def, [$trp->id()]);
+        $par_txt = implode(',', $qp->par);
+        $t->assert($test_name, $par_txt, $expected);
+        $test_name = '... and in a language after the user and the language of the triple';
+        $expected = implode(',', [$usr_par, $usr_par, $lan_par, $lan_par, $usr_par, $usr_par, $ids_par]);
+        $sc_my->reset(sql_db::MYSQL);
+        $qp = $trp_lst->load_sql_by_ids($sc_my, [$trp->id()]);
+        $par_txt = implode(',', $qp->par);
+        $t->assert($test_name, $par_txt, $expected);
+        $test_name = '... and postgres has the user only once';
+        $expected = implode(',', [$usr_par, $ids_par]);
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $trp_lst->load_sql_by_ids($sc, [$trp->id()]);
+        $par_txt = implode(',', $qp->par);
+        $t->assert($test_name, $par_txt, $expected);
+
+        // the statement itself can only be executed with a mysql server
+        $test_name = 'mysql gets the type of any number of parameters';
+        $db_con = new sql_db();
+        $t->assert($test_name, $db_con->mysql_array_to_types([1, '2', 3.5, null, 5]), 'isdsi');
+        $test_name = '... but no type without a parameter';
+        $t->assert($test_name, $db_con->mysql_array_to_types([]), '');
+        $test_name = 'mysql gets one placeholder for each entry of a list';
+        $sc_my_def->reset(sql_db::MYSQL);
+        $qp = $trp_lst->load_sql_by_ids($sc_my_def, [1, 2, 3]);
+        $qp_my = $db_con->mysql_prepared_par($qp->sql, $qp->name, $qp->par);
+        $t->assert_text_contains($test_name, $qp_my->sql, sql::IN . ' (?,?,?)');
+        $test_name = '... with the entry as the value';
+        $par_txt = implode(',', $qp_my->par);
+        $t->assert($test_name, $par_txt, implode(',', [$usr_par, $usr_par, $usr_par, 1, 2, 3]));
+        $test_name = '... and an own name, because another number of entries is another statement';
+        $t->assert($test_name, $qp_my->name, $qp->name . sql::NAME_SEP . 3);
+        $test_name = '... and without the prepare, which mysqli adds itself';
+        $t->assert_text_not_contains($test_name, $qp_my->sql, sql::PREPARE);
+        $test_name = 'a name with a comma is one entry of the list';
+        $qp = new word_list($t->usr1)->load_sql_by_names($sc_my_def, ['a, b', 'c']);
+        $qp_my = $db_con->mysql_prepared_par($qp->sql, $qp->name, $qp->par);
+        $t->assert($test_name, array_slice($qp_my->par, -2), ['a, b', 'c']);
+        // negative: only a list is split
+        $test_name = 'a name that looks like a list is one value';
+        $sc_my_def->reset(sql_db::MYSQL);
+        $qp = $wrd->load_sql_by_name($sc_my_def, '{1,2}');
+        $qp_my = $db_con->mysql_prepared_par($qp->sql, $qp->name, $qp->par);
+        $t->assert($test_name, $qp_my->par, $qp->par);
+        $test_name = '... so the statement keeps its name';
+        $t->assert($test_name, $qp_my->name, $qp->name);
+
         // negative: postgres numbers the placeholders, so each value is given once
         $test_name = 'a word by name in a language has each postgres parameter once';
         $expected = implode(',', [$usr_par, $lan_par, $name_par]);
@@ -467,6 +526,11 @@ class sql_tests
         $default_name = sql::COALESCE . '(' . sql_db::USR_TBL . '.' . $wrd_fld . ', ' . sql_db::STD_TBL . '.' . $wrd_fld . ')';
         $chk_match = sql_creator::LAN_CHK_USR_TBL . '.' . $wrd_fld . ' = ' . $default_name;
         $t->assert_text_contains($test_name, $qp->sql, $chk_match);
+        $test_name = '... and that is not excluded, because the user never sees an excluded word';
+        $excluded_fld = '.' . fields::FLD_EXCLUDED . ', ';
+        $not_excluded = sql::COALESCE . '(' . sql_creator::LAN_CHK_DEF_TBL . $excluded_fld
+            . sql_creator::LAN_CHK_STD_TBL . $excluded_fld . sql::FALSE . ') = ' . sql::FALSE;
+        $t->assert_text_contains($test_name, $qp->sql, $not_excluded);
         $test_name = '... and the translation of the user wins over the standard translation';
         $lan_match = sql_creator::LAN_USR_TBL . '.' . $wrd_fld . ' ' . sql::IS_NULL . ' ' . sql::AND . ' '
             . sql_creator::LAN_OWN_TBL . '.' . $wrd_fld . ' = ';
@@ -484,6 +548,8 @@ class sql_tests
         $sc->reset(sql_db::POSTGRES);
         $qp = $wrd->load_sql_by_name($sc, word_names::MATH);
         $t->assert_text_not_contains($test_name, $qp->sql, sql::NOT_EXISTS);
+        $test_name = '... and so also no check of the excluded words';
+        $t->assert_text_not_contains($test_name, $qp->sql, $not_excluded);
         $test_name = '... and a word by id in a language neither';
         $sc_lan->reset(sql_db::POSTGRES);
         $qp = $wrd->load_sql_by_id($sc_lan, word_names::MATH_ID);

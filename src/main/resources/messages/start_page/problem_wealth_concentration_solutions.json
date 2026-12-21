@@ -9,7 +9,7 @@
     "potential gain",
     "initial effort"
   ],
-  "description": "The 31 compared solutions of wealth concentration, each a part of the solution basic income. Chain per solution: the share of the loss of wealth concentration that the solution avoids if it is fully in place (reduction potential) times the probability that it is fully in place (fulfillment probability) gives the loss reduction; the loss reduction times the welfare loss share of wealth concentration, the world htp and the wealth concentration gain factor gives the potential gain in billion htp; the cost to set up the solution worldwide in billion USD times the person years per billion USD gives the initial effort in person years. Every reduction potential, probability and cost is assumed and has its own 80 percent probability range. The inputs of the welfare loss share of wealth concentration are repeated from problem_wealth_concentration.json, so that the gain can be calculated within this file. The table of the wealth concentration solutions has its own columns, the solution, the loss reduction in percent, the potential gain in htp and the initial effort in person years, sorted by the biggest potential gain on top.",
+  "description": "The 31 compared solutions of wealth concentration, each a part of the solution basic income. Chain per solution: the share of the loss of wealth concentration that the solution avoids if it is fully in place (reduction potential) times the probability that it is fully in place (fulfillment probability) gives the loss reduction; the loss reduction times the welfare loss share of wealth concentration, the world HTP and the wealth concentration gain factor gives the potential gain in billion HTP; the cost to set up the solution worldwide in billion USD times the person years per billion USD gives the initial effort in person years. Every reduction potential, probability and cost is assumed and has its own 80 percent probability range. The inputs of the welfare loss share of wealth concentration are repeated from problem_wealth_concentration.json, so that the gain can be calculated within this file. The table of the wealth concentration solutions has its own columns, the solution, the loss reduction in percent, the potential gain in HTP and the initial effort in person years, sorted by the biggest potential gain on top.",
   "words": [
     {
       "name": "wealth"
@@ -64,7 +64,7 @@
       "name": "annual"
     },
     {
-      "name": "htp"
+      "name": "HTP"
     },
     {
       "name": "GDP"
@@ -245,7 +245,7 @@
       "name": "closing",
       "translations": {
         "de": {
-          "name": "Schließung"
+          "name": "Schliessung"
         },
         "it": {
           "name": "chiusura"
@@ -503,7 +503,7 @@
       "translations": {
         "de": {
           "name": "Mitbestimmung",
-          "description": "die Arbeitnehmer haben Sitze im Aufsichtsrat großer Unternehmen"
+          "description": "die Arbeitnehmer haben Sitze im Aufsichtsrat grosser Unternehmen"
         },
         "it": {
           "name": "codeterminazione",
@@ -771,7 +771,7 @@
       "translations": {
         "de": {
           "name": "Lösung gegen Vermögenskonzentration",
-          "description": "eine Maßnahme, die den Verlust der Vermögenskonzentration verringert, hier nach ihrem Anteil am vermiedenen Verlust geordnet"
+          "description": "eine Massnahme, die den Verlust der Vermögenskonzentration verringert, hier nach ihrem Anteil am vermiedenen Verlust geordnet"
         },
         "it": {
           "name": "soluzione alla concentrazione della ricchezza",
@@ -1254,8 +1254,8 @@
       "description": "removing the exemptions and structures that let large wealth pay a lower rate than income from work",
       "translations": {
         "de": {
-          "name": "Schließung von Steuerschlupflöchern",
-          "description": "Beseitigung der Ausnahmen und Konstrukte, durch die große Vermögen einen niedrigeren Satz zahlen als Einkommen aus Arbeit"
+          "name": "Schliessung von Steuerschlupflöchern",
+          "description": "Beseitigung der Ausnahmen und Konstrukte, durch die grosse Vermögen einen niedrigeren Satz zahlen als Einkommen aus Arbeit"
         },
         "it": {
           "name": "chiusura delle scappatoie fiscali",
@@ -1287,8 +1287,8 @@
       "description": "'closing tax loopholes' is one of the compared wealth concentration solutions.",
       "translations": {
         "de": {
-          "name": "Schließung von Steuerschlupflöchern (Lösung gegen Vermögenskonzentration)",
-          "description": "„Schließung von Steuerschlupflöchern“ ist eine der verglichenen Lösungen gegen Vermögenskonzentration."
+          "name": "Schliessung von Steuerschlupflöchern (Lösung gegen Vermögenskonzentration)",
+          "description": "„Schliessung von Steuerschlupflöchern“ ist eine der verglichenen Lösungen gegen Vermögenskonzentration."
         },
         "it": {
           "name": "chiusura delle scappatoie fiscali (soluzione alla concentrazione della ricchezza)",
@@ -1321,7 +1321,7 @@
       "translations": {
         "de": {
           "name": "Erbschaftsteuer",
-          "description": "eine Steuer auf das, was beim Tod weitergegeben wird, den Punkt, an dem die Konzentration an die nächste Generation übergeben wird; schließt die Nachlasssteuer ein"
+          "description": "eine Steuer auf das, was beim Tod weitergegeben wird, den Punkt, an dem die Konzentration an die nächste Generation übergeben wird; schliesst die Nachlasssteuer ein"
         },
         "it": {
           "name": "imposta di successione",
@@ -1628,7 +1628,7 @@
       "translations": {
         "de": {
           "name": "Mindeststeuer für Milliardäre",
-          "description": "eine Mindeststeuer auf das Einkommen einschließlich der nicht realisierten Gewinne der allergrößten Vermögen"
+          "description": "eine Mindeststeuer auf das Einkommen einschliesslich der nicht realisierten Gewinne der allergrössten Vermögen"
         },
         "it": {
           "name": "imposta minima sui miliardari",
@@ -2278,7 +2278,7 @@
       "translations": {
         "de": {
           "name": "universelles Basiskapital",
-          "description": "eine Kapitalzuwendung an jeden Bürger bei der Geburt oder bei Erreichen der Volljährigkeit, damit jeder mit etwas Vermögen startet; schließt Baby Bonds ein"
+          "description": "eine Kapitalzuwendung an jeden Bürger bei der Geburt oder bei Erreichen der Volljährigkeit, damit jeder mit etwas Vermögen startet; schliesst Baby Bonds ein"
         },
         "it": {
           "name": "capitale di base universale",
@@ -2764,7 +2764,7 @@
       "translations": {
         "de": {
           "name": "Vermögensobergrenze beim Wert eines statistischen Lebens",
-          "description": "der Vermögenszuschlag des Konzeptpapiers: ein progressiver Zuschlag auf die Vermögenssteuer für den Teil des Nettovermögens, der den Wert eines statistischen Lebens übersteigt, begrenzt auf den Satz, der das größte Vermögen über 30 Jahre halbiert"
+          "description": "der Vermögenszuschlag des Konzeptpapiers: ein progressiver Zuschlag auf die Vermögenssteuer für den Teil des Nettovermögens, der den Wert eines statistischen Lebens übersteigt, begrenzt auf den Satz, der das grösste Vermögen über 30 Jahre halbiert"
         },
         "it": {
           "name": "tetto alla ricchezza al valore di una vita statistica",
@@ -3195,8 +3195,8 @@
       "description": "'anti-corruption measures' is one of the compared wealth concentration solutions.",
       "translations": {
         "de": {
-          "name": "Maßnahmen zur Korruptionsbekämpfung (Lösung gegen Vermögenskonzentration)",
-          "description": "„Maßnahmen zur Korruptionsbekämpfung“ ist eine der verglichenen Lösungen gegen Vermögenskonzentration."
+          "name": "Massnahmen zur Korruptionsbekämpfung (Lösung gegen Vermögenskonzentration)",
+          "description": "„Massnahmen zur Korruptionsbekämpfung“ ist eine der verglichenen Lösungen gegen Vermögenskonzentration."
         },
         "it": {
           "name": "misure anticorruzione (soluzione alla concentrazione della ricchezza)",
@@ -3276,7 +3276,7 @@
     {
       "from": "potential gain",
       "verb": "in",
-      "to": "htp"
+      "to": "HTP"
     },
     {
       "from": "initial effort",
@@ -3369,28 +3369,28 @@
       }
     },
     {
-      "name": "wealth concentration solution columns potential gain in htp",
+      "name": "wealth concentration solution columns potential gain in HTP",
       "from": "wealth concentration solution columns",
       "verb": "has a",
-      "to": "potential gain in htp",
+      "to": "potential gain in HTP",
       "translations": {
         "de": {
-          "name": "Spalte potenzieller Gewinn in htp der Lösungen gegen Vermögenskonzentration"
+          "name": "Spalte potenzieller Gewinn in HTP der Lösungen gegen Vermögenskonzentration"
         },
         "it": {
-          "name": "colonna guadagno potenziale in htp delle soluzioni alla concentrazione della ricchezza"
+          "name": "colonna guadagno potenziale in HTP delle soluzioni alla concentrazione della ricchezza"
         },
         "fr": {
-          "name": "colonne gain potentiel en htp des solutions à la concentration de la richesse"
+          "name": "colonne gain potentiel en HTP des solutions à la concentration de la richesse"
         },
         "es": {
-          "name": "columna ganancia potencial en htp de las soluciones a la concentración de la riqueza"
+          "name": "columna ganancia potencial en HTP de las soluciones a la concentración de la riqueza"
         },
         "zh": {
-          "name": "财富集中解决方案的以 htp 计潜在增益列"
+          "name": "财富集中解决方案的以 HTP 计潜在增益列"
         },
         "ar": {
-          "name": "عمود الكسب المحتمل بـ htp لحلول تركز الثروة"
+          "name": "عمود الكسب المحتمل بـ HTP لحلول تركز الثروة"
         }
       }
     },
@@ -3426,19 +3426,19 @@
       "to": "wealth concentration solution columns solution"
     },
     {
-      "from": "wealth concentration solution columns potential gain in htp",
+      "from": "wealth concentration solution columns potential gain in HTP",
       "verb": "is follower of",
       "to": "wealth concentration solution columns loss reduction"
     },
     {
       "from": "wealth concentration solution columns initial effort",
       "verb": "is follower of",
-      "to": "wealth concentration solution columns potential gain in htp"
+      "to": "wealth concentration solution columns potential gain in HTP"
     },
     {
       "from": "numeric descending",
       "verb": "of",
-      "to": "potential gain in htp"
+      "to": "potential gain in HTP"
     },
     {
       "name": "wealth concentration solution sort",
@@ -3449,7 +3449,7 @@
       "translations": {
         "de": {
           "name": "Sortierung der Lösungen gegen Vermögenskonzentration",
-          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen Vermögenskonzentration, der größte potenzielle Gewinn oben"
+          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen Vermögenskonzentration, der grösste potenzielle Gewinn oben"
         },
         "it": {
           "name": "ordinamento delle soluzioni alla concentrazione della ricchezza",
@@ -3474,36 +3474,36 @@
       }
     },
     {
-      "name": "wealth concentration solution sort numeric descending of potential gain in htp",
+      "name": "wealth concentration solution sort numeric descending of potential gain in HTP",
       "from": "wealth concentration solution sort",
       "verb": "has a",
-      "to": "numeric descending of potential gain in htp",
+      "to": "numeric descending of potential gain in HTP",
       "translations": {
         "de": {
-          "name": "Sortierung der Lösungen gegen Vermögenskonzentration numerisch absteigend nach potenziellem Gewinn in htp"
+          "name": "Sortierung der Lösungen gegen Vermögenskonzentration numerisch absteigend nach potenziellem Gewinn in HTP"
         },
         "it": {
-          "name": "ordinamento delle soluzioni alla concentrazione della ricchezza numerico decrescente per guadagno potenziale in htp"
+          "name": "ordinamento delle soluzioni alla concentrazione della ricchezza numerico decrescente per guadagno potenziale in HTP"
         },
         "fr": {
-          "name": "tri des solutions à la concentration de la richesse numérique décroissant selon le gain potentiel en htp"
+          "name": "tri des solutions à la concentration de la richesse numérique décroissant selon le gain potentiel en HTP"
         },
         "es": {
-          "name": "ordenación de las soluciones a la concentración de la riqueza numérica descendente por ganancia potencial en htp"
+          "name": "ordenación de las soluciones a la concentración de la riqueza numérica descendente por ganancia potencial en HTP"
         },
         "zh": {
-          "name": "财富集中解决方案按以 htp 计潜在增益数值降序排序"
+          "name": "财富集中解决方案按以 HTP 计潜在增益数值降序排序"
         },
         "ar": {
-          "name": "فرز تنازلي رقمي لحلول تركز الثروة حسب الكسب المحتمل بـ htp"
+          "name": "فرز تنازلي رقمي لحلول تركز الثروة حسب الكسب المحتمل بـ HTP"
         }
       }
     },
     {
-      "name": "percent htp",
+      "name": "percent HTP",
       "from": "percent",
       "verb": "of",
-      "to": "htp",
+      "to": "HTP",
       "type": "percent"
     },
     {
@@ -3555,16 +3555,16 @@
     },
     {
       "name": "welfare damage share",
-      "description": "the share of the global happy time points that a problem costs, the share of the GDP it costs multiplied by the factor by which the welfare damage exceeds the money damage, because htp counts the healthy life years that the GDP does not (concept paper introduction)",
-      "expression": "\"potential loss\",\"percent htp\" = \"potential loss\",\"percent\",\"GDP\" * \"welfare weight\",\"factor\"",
-      "latex": "d_{htp} = d_{GDP} \\cdot w",
+      "description": "the share of the global happy time points that a problem costs, the share of the GDP it costs multiplied by the factor by which the welfare damage exceeds the money damage, because HTP counts the healthy life years that the GDP does not (concept paper introduction)",
+      "expression": "\"potential loss\",\"percent HTP\" = \"potential loss\",\"percent\",\"GDP\" * \"welfare weight\",\"factor\"",
+      "latex": "d_{HTP} = d_{GDP} \\cdot w",
       "assigned_word": "welfare weight"
     },
     {
       "name": "avoided welfare loss with a gain factor",
-      "description": "the happy time points that a solution saves, the world htp multiplied by the share of them that the problem costs, by the share of that loss which the solution avoids and by the gain share of the problem, which is 1 for every problem; the result is stated positive, because it is a gain",
-      "expression": "\"potential gain\",\"billion\",\"htp\" = 0 - \"potential loss\",\"percent htp\" * \"world\",\"htp\",\"billion\" * \"loss reduction\",\"percent\" * \"gain share\",\"factor\"",
-      "latex": "G = -d_{htp} \\cdot HTP_{world} \\cdot r \\cdot k",
+      "description": "the happy time points that a solution saves, the world HTP multiplied by the share of them that the problem costs, by the share of that loss which the solution avoids and by the gain share of the problem, which is 1 for every problem; the result is stated positive, because it is a gain",
+      "expression": "\"potential gain\",\"billion\",\"HTP\" = 0 - \"potential loss\",\"percent HTP\" * \"world\",\"HTP\",\"billion\" * \"loss reduction\",\"percent\" * \"gain share\",\"factor\"",
+      "latex": "G = -d_{HTP} \\cdot HTP_{world} \\cdot r \\cdot k",
       "assigned_word": "loss reduction"
     },
     {
@@ -4219,7 +4219,7 @@
         "assumed"
       ],
       "number": "16",
-      "description": "how many times bigger the long run loss is than the loss per year; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
+      "description": "how many times bigger the long run loss is than the loss per year; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world HTP that is based on global warming"
     },
     {
       "words": [
@@ -4229,17 +4229,17 @@
         "assumed"
       ],
       "number": "1.15625",
-      "description": "how much bigger the loss in happy time points is than the loss in GDP; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
+      "description": "how much bigger the loss in happy time points is than the loss in GDP; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world HTP that is based on global warming"
     },
     {
       "words": [
         "world",
-        "htp",
+        "HTP",
         "billion",
         "assumed"
       ],
       "number": "1189.19",
-      "description": "the happy time points of the whole world over the horizon of the ranking, the same placeholder as in problem_global_warming.json, where it sets the scale of the htp gains of every problem"
+      "description": "the happy time points of the whole world over the horizon of the ranking, the same placeholder as in problem_global_warming.json, where it sets the scale of the HTP gains of every problem"
     },
     {
       "words": [
@@ -4249,7 +4249,7 @@
         "assumed"
       ],
       "number": "1",
-      "description": "1 for every problem: the gain is the share of the world htp that the loss reduction avoids, without a factor of its own"
+      "description": "1 for every problem: the gain is the share of the world HTP that the loss reduction avoids, without a factor of its own"
     },
     {
       "words": [
@@ -5819,7 +5819,7 @@
       "words": [
         "wealth concentration",
         "potential loss",
-        "percent htp",
+        "percent HTP",
         "assumed"
       ],
       "number": "-0.2035",
@@ -5890,13 +5890,13 @@
         "international tax coordination (wealth concentration solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -5904,18 +5904,18 @@
         "international tax coordination (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "9.68001",
-      "note": "0 - -0.2035 * 1189.19 billion htp * 0.04 * 1"
+      "note": "0 - -0.2035 * 1189.19 billion HTP * 0.04 * 1"
     },
     {
       "context": [
         "international tax coordination (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -5925,7 +5925,7 @@
         "international tax coordination (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -5937,7 +5937,7 @@
         "international tax coordination (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -5947,7 +5947,7 @@
         "international tax coordination (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -6079,13 +6079,13 @@
         "automatic exchange of tax information (wealth concentration solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -6093,18 +6093,18 @@
         "automatic exchange of tax information (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "11.616",
-      "note": "0 - -0.2035 * 1189.19 billion htp * 0.048 * 1"
+      "note": "0 - -0.2035 * 1189.19 billion HTP * 0.048 * 1"
     },
     {
       "context": [
         "automatic exchange of tax information (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -6114,7 +6114,7 @@
         "automatic exchange of tax information (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -6126,7 +6126,7 @@
         "automatic exchange of tax information (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -6136,7 +6136,7 @@
         "automatic exchange of tax information (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -6268,13 +6268,13 @@
         "global asset registry (wealth concentration solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -6282,18 +6282,18 @@
         "global asset registry (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "7.26",
-      "note": "0 - -0.2035 * 1189.19 billion htp * 0.03 * 1"
+      "note": "0 - -0.2035 * 1189.19 billion HTP * 0.03 * 1"
     },
     {
       "context": [
         "global asset registry (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -6303,7 +6303,7 @@
         "global asset registry (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -6315,7 +6315,7 @@
         "global asset registry (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -6325,7 +6325,7 @@
         "global asset registry (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -6457,13 +6457,13 @@
         "beneficial ownership registers (wealth concentration solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -6471,18 +6471,18 @@
         "beneficial ownership registers (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "10.164",
-      "note": "0 - -0.2035 * 1189.19 billion htp * 0.042 * 1"
+      "note": "0 - -0.2035 * 1189.19 billion HTP * 0.042 * 1"
     },
     {
       "context": [
         "beneficial ownership registers (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -6492,7 +6492,7 @@
         "beneficial ownership registers (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -6504,7 +6504,7 @@
         "beneficial ownership registers (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -6514,7 +6514,7 @@
         "beneficial ownership registers (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -6646,13 +6646,13 @@
         "closing tax loopholes (wealth concentration solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -6660,18 +6660,18 @@
         "closing tax loopholes (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "12.1",
-      "note": "0 - -0.2035 * 1189.19 billion htp * 0.05 * 1"
+      "note": "0 - -0.2035 * 1189.19 billion HTP * 0.05 * 1"
     },
     {
       "context": [
         "closing tax loopholes (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -6681,7 +6681,7 @@
         "closing tax loopholes (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -6693,7 +6693,7 @@
         "closing tax loopholes (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -6703,7 +6703,7 @@
         "closing tax loopholes (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -6835,13 +6835,13 @@
         "inheritance tax (wealth concentration solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -6849,18 +6849,18 @@
         "inheritance tax (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "14.52",
-      "note": "0 - -0.2035 * 1189.19 billion htp * 0.06 * 1"
+      "note": "0 - -0.2035 * 1189.19 billion HTP * 0.06 * 1"
     },
     {
       "context": [
         "inheritance tax (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -6870,7 +6870,7 @@
         "inheritance tax (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -6882,7 +6882,7 @@
         "inheritance tax (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -6892,7 +6892,7 @@
         "inheritance tax (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7024,13 +7024,13 @@
         "ending step-up in basis (wealth concentration solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7038,18 +7038,18 @@
         "ending step-up in basis (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "3.872",
-      "note": "0 - -0.2035 * 1189.19 billion htp * 0.016 * 1"
+      "note": "0 - -0.2035 * 1189.19 billion HTP * 0.016 * 1"
     },
     {
       "context": [
         "ending step-up in basis (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7059,7 +7059,7 @@
         "ending step-up in basis (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7071,7 +7071,7 @@
         "ending step-up in basis (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7081,7 +7081,7 @@
         "ending step-up in basis (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7213,13 +7213,13 @@
         "taxing capital gains as income (wealth concentration solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7227,18 +7227,18 @@
         "taxing capital gains as income (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "7.74401",
-      "note": "0 - -0.2035 * 1189.19 billion htp * 0.032 * 1"
+      "note": "0 - -0.2035 * 1189.19 billion HTP * 0.032 * 1"
     },
     {
       "context": [
         "taxing capital gains as income (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7248,7 +7248,7 @@
         "taxing capital gains as income (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7260,7 +7260,7 @@
         "taxing capital gains as income (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7270,7 +7270,7 @@
         "taxing capital gains as income (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7402,13 +7402,13 @@
         "billionaire minimum tax (wealth concentration solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7416,18 +7416,18 @@
         "billionaire minimum tax (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "7.74401",
-      "note": "0 - -0.2035 * 1189.19 billion htp * 0.032 * 1"
+      "note": "0 - -0.2035 * 1189.19 billion HTP * 0.032 * 1"
     },
     {
       "context": [
         "billionaire minimum tax (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7437,7 +7437,7 @@
         "billionaire minimum tax (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7449,7 +7449,7 @@
         "billionaire minimum tax (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7459,7 +7459,7 @@
         "billionaire minimum tax (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7591,13 +7591,13 @@
         "exit tax (wealth concentration solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7605,18 +7605,18 @@
         "exit tax (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "5.808",
-      "note": "0 - -0.2035 * 1189.19 billion htp * 0.024 * 1"
+      "note": "0 - -0.2035 * 1189.19 billion HTP * 0.024 * 1"
     },
     {
       "context": [
         "exit tax (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7626,7 +7626,7 @@
         "exit tax (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7638,7 +7638,7 @@
         "exit tax (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7648,7 +7648,7 @@
         "exit tax (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7780,13 +7780,13 @@
         "land value tax (wealth concentration solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7794,18 +7794,18 @@
         "land value tax (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "5.808",
-      "note": "0 - -0.2035 * 1189.19 billion htp * 0.024 * 1"
+      "note": "0 - -0.2035 * 1189.19 billion HTP * 0.024 * 1"
     },
     {
       "context": [
         "land value tax (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7815,7 +7815,7 @@
         "land value tax (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7827,7 +7827,7 @@
         "land value tax (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7837,7 +7837,7 @@
         "land value tax (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7969,13 +7969,13 @@
         "progressive property tax (wealth concentration solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7983,18 +7983,18 @@
         "progressive property tax (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "7.26",
-      "note": "0 - -0.2035 * 1189.19 billion htp * 0.03 * 1"
+      "note": "0 - -0.2035 * 1189.19 billion HTP * 0.03 * 1"
     },
     {
       "context": [
         "progressive property tax (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8004,7 +8004,7 @@
         "progressive property tax (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8016,7 +8016,7 @@
         "progressive property tax (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8026,7 +8026,7 @@
         "progressive property tax (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8158,13 +8158,13 @@
         "universal public education (wealth concentration solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8172,18 +8172,18 @@
         "universal public education (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "14.52",
-      "note": "0 - -0.2035 * 1189.19 billion htp * 0.06 * 1"
+      "note": "0 - -0.2035 * 1189.19 billion HTP * 0.06 * 1"
     },
     {
       "context": [
         "universal public education (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8193,7 +8193,7 @@
         "universal public education (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8205,7 +8205,7 @@
         "universal public education (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8215,7 +8215,7 @@
         "universal public education (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8347,13 +8347,13 @@
         "affordable housing (wealth concentration solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8361,18 +8361,18 @@
         "affordable housing (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "5.808",
-      "note": "0 - -0.2035 * 1189.19 billion htp * 0.024 * 1"
+      "note": "0 - -0.2035 * 1189.19 billion HTP * 0.024 * 1"
     },
     {
       "context": [
         "affordable housing (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8382,7 +8382,7 @@
         "affordable housing (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8394,7 +8394,7 @@
         "affordable housing (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8404,7 +8404,7 @@
         "affordable housing (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8536,13 +8536,13 @@
         "codetermination (wealth concentration solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8550,18 +8550,18 @@
         "codetermination (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "5.808",
-      "note": "0 - -0.2035 * 1189.19 billion htp * 0.024 * 1"
+      "note": "0 - -0.2035 * 1189.19 billion HTP * 0.024 * 1"
     },
     {
       "context": [
         "codetermination (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8571,7 +8571,7 @@
         "codetermination (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8583,7 +8583,7 @@
         "codetermination (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8593,7 +8593,7 @@
         "codetermination (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8725,13 +8725,13 @@
         "collective bargaining (wealth concentration solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8739,18 +8739,18 @@
         "collective bargaining (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "12.1",
-      "note": "0 - -0.2035 * 1189.19 billion htp * 0.05 * 1"
+      "note": "0 - -0.2035 * 1189.19 billion HTP * 0.05 * 1"
     },
     {
       "context": [
         "collective bargaining (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8760,7 +8760,7 @@
         "collective bargaining (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8772,7 +8772,7 @@
         "collective bargaining (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8782,7 +8782,7 @@
         "collective bargaining (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8914,13 +8914,13 @@
         "minimum wage (wealth concentration solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8928,18 +8928,18 @@
         "minimum wage (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "11.616",
-      "note": "0 - -0.2035 * 1189.19 billion htp * 0.048 * 1"
+      "note": "0 - -0.2035 * 1189.19 billion HTP * 0.048 * 1"
     },
     {
       "context": [
         "minimum wage (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8949,7 +8949,7 @@
         "minimum wage (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8961,7 +8961,7 @@
         "minimum wage (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8971,7 +8971,7 @@
         "minimum wage (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9103,13 +9103,13 @@
         "employee ownership (wealth concentration solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9117,18 +9117,18 @@
         "employee ownership (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "9.68001",
-      "note": "0 - -0.2035 * 1189.19 billion htp * 0.04 * 1"
+      "note": "0 - -0.2035 * 1189.19 billion HTP * 0.04 * 1"
     },
     {
       "context": [
         "employee ownership (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9138,7 +9138,7 @@
         "employee ownership (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9150,7 +9150,7 @@
         "employee ownership (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9160,7 +9160,7 @@
         "employee ownership (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9292,13 +9292,13 @@
         "universal basic capital (wealth concentration solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9306,18 +9306,18 @@
         "universal basic capital (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "7.26",
-      "note": "0 - -0.2035 * 1189.19 billion htp * 0.03 * 1"
+      "note": "0 - -0.2035 * 1189.19 billion HTP * 0.03 * 1"
     },
     {
       "context": [
         "universal basic capital (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9327,7 +9327,7 @@
         "universal basic capital (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9339,7 +9339,7 @@
         "universal basic capital (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9349,7 +9349,7 @@
         "universal basic capital (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9481,13 +9481,13 @@
         "sovereign wealth fund (wealth concentration solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9495,18 +9495,18 @@
         "sovereign wealth fund (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "9.68001",
-      "note": "0 - -0.2035 * 1189.19 billion htp * 0.04 * 1"
+      "note": "0 - -0.2035 * 1189.19 billion HTP * 0.04 * 1"
     },
     {
       "context": [
         "sovereign wealth fund (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9516,7 +9516,7 @@
         "sovereign wealth fund (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9528,7 +9528,7 @@
         "sovereign wealth fund (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9538,7 +9538,7 @@
         "sovereign wealth fund (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9670,13 +9670,13 @@
         "citizen dividend (wealth concentration solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9684,18 +9684,18 @@
         "citizen dividend (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "5.808",
-      "note": "0 - -0.2035 * 1189.19 billion htp * 0.024 * 1"
+      "note": "0 - -0.2035 * 1189.19 billion HTP * 0.024 * 1"
     },
     {
       "context": [
         "citizen dividend (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9705,7 +9705,7 @@
         "citizen dividend (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9717,7 +9717,7 @@
         "citizen dividend (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9727,7 +9727,7 @@
         "citizen dividend (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9859,13 +9859,13 @@
         "antitrust enforcement (wealth concentration solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9873,18 +9873,18 @@
         "antitrust enforcement (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "12.1",
-      "note": "0 - -0.2035 * 1189.19 billion htp * 0.05 * 1"
+      "note": "0 - -0.2035 * 1189.19 billion HTP * 0.05 * 1"
     },
     {
       "context": [
         "antitrust enforcement (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9894,7 +9894,7 @@
         "antitrust enforcement (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9906,7 +9906,7 @@
         "antitrust enforcement (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9916,7 +9916,7 @@
         "antitrust enforcement (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10048,13 +10048,13 @@
         "patent reform (wealth concentration solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10062,18 +10062,18 @@
         "patent reform (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "2.904",
-      "note": "0 - -0.2035 * 1189.19 billion htp * 0.012 * 1"
+      "note": "0 - -0.2035 * 1189.19 billion HTP * 0.012 * 1"
     },
     {
       "context": [
         "patent reform (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10083,7 +10083,7 @@
         "patent reform (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10095,7 +10095,7 @@
         "patent reform (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10105,7 +10105,7 @@
         "patent reform (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10237,13 +10237,13 @@
         "progressive income tax (wealth concentration solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10251,18 +10251,18 @@
         "progressive income tax (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "14.52",
-      "note": "0 - -0.2035 * 1189.19 billion htp * 0.06 * 1"
+      "note": "0 - -0.2035 * 1189.19 billion HTP * 0.06 * 1"
     },
     {
       "context": [
         "progressive income tax (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10272,7 +10272,7 @@
         "progressive income tax (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10284,7 +10284,7 @@
         "progressive income tax (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10294,7 +10294,7 @@
         "progressive income tax (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10426,13 +10426,13 @@
         "annual wealth tax (wealth concentration solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10440,18 +10440,18 @@
         "annual wealth tax (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "11.616",
-      "note": "0 - -0.2035 * 1189.19 billion htp * 0.048 * 1"
+      "note": "0 - -0.2035 * 1189.19 billion HTP * 0.048 * 1"
     },
     {
       "context": [
         "annual wealth tax (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10461,7 +10461,7 @@
         "annual wealth tax (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10473,7 +10473,7 @@
         "annual wealth tax (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10483,7 +10483,7 @@
         "annual wealth tax (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10615,13 +10615,13 @@
         "wealth cap at the value of a statistical life (wealth concentration solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10629,18 +10629,18 @@
         "wealth cap at the value of a statistical life (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "10.164",
-      "note": "0 - -0.2035 * 1189.19 billion htp * 0.042 * 1"
+      "note": "0 - -0.2035 * 1189.19 billion HTP * 0.042 * 1"
     },
     {
       "context": [
         "wealth cap at the value of a statistical life (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10650,7 +10650,7 @@
         "wealth cap at the value of a statistical life (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10662,7 +10662,7 @@
         "wealth cap at the value of a statistical life (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10672,7 +10672,7 @@
         "wealth cap at the value of a statistical life (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10804,13 +10804,13 @@
         "windfall taxes (wealth concentration solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10818,18 +10818,18 @@
         "windfall taxes (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "5.808",
-      "note": "0 - -0.2035 * 1189.19 billion htp * 0.024 * 1"
+      "note": "0 - -0.2035 * 1189.19 billion HTP * 0.024 * 1"
     },
     {
       "context": [
         "windfall taxes (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10839,7 +10839,7 @@
         "windfall taxes (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10851,7 +10851,7 @@
         "windfall taxes (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10861,7 +10861,7 @@
         "windfall taxes (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10993,13 +10993,13 @@
         "financial transaction tax (wealth concentration solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -11007,18 +11007,18 @@
         "financial transaction tax (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "3.872",
-      "note": "0 - -0.2035 * 1189.19 billion htp * 0.016 * 1"
+      "note": "0 - -0.2035 * 1189.19 billion HTP * 0.016 * 1"
     },
     {
       "context": [
         "financial transaction tax (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -11028,7 +11028,7 @@
         "financial transaction tax (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -11040,7 +11040,7 @@
         "financial transaction tax (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -11050,7 +11050,7 @@
         "financial transaction tax (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -11182,13 +11182,13 @@
         "executive pay ratio caps (wealth concentration solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -11196,18 +11196,18 @@
         "executive pay ratio caps (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "3.872",
-      "note": "0 - -0.2035 * 1189.19 billion htp * 0.016 * 1"
+      "note": "0 - -0.2035 * 1189.19 billion HTP * 0.016 * 1"
     },
     {
       "context": [
         "executive pay ratio caps (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -11217,7 +11217,7 @@
         "executive pay ratio caps (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -11229,7 +11229,7 @@
         "executive pay ratio caps (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -11239,7 +11239,7 @@
         "executive pay ratio caps (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -11371,13 +11371,13 @@
         "campaign finance limits (wealth concentration solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -11385,18 +11385,18 @@
         "campaign finance limits (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "5.808",
-      "note": "0 - -0.2035 * 1189.19 billion htp * 0.024 * 1"
+      "note": "0 - -0.2035 * 1189.19 billion HTP * 0.024 * 1"
     },
     {
       "context": [
         "campaign finance limits (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -11406,7 +11406,7 @@
         "campaign finance limits (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -11418,7 +11418,7 @@
         "campaign finance limits (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -11428,7 +11428,7 @@
         "campaign finance limits (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -11560,13 +11560,13 @@
         "anti-corruption measures (wealth concentration solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -11574,18 +11574,18 @@
         "anti-corruption measures (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "8.71201",
-      "note": "0 - -0.2035 * 1189.19 billion htp * 0.036 * 1"
+      "note": "0 - -0.2035 * 1189.19 billion HTP * 0.036 * 1"
     },
     {
       "context": [
         "anti-corruption measures (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -11595,7 +11595,7 @@
         "anti-corruption measures (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -11607,7 +11607,7 @@
         "anti-corruption measures (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -11617,7 +11617,7 @@
         "anti-corruption measures (wealth concentration solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],

@@ -9,7 +9,7 @@
     "potential gain",
     "initial effort"
   ],
-  "description": "The 32 compared solutions of health, each a part of the solution taxes. Chain per solution: the share of the loss of health that the solution avoids if it is fully in place (reduction potential) times the probability that it is fully in place (fulfillment probability) gives the loss reduction; the loss reduction times the welfare loss share of health, the world htp and the health gain factor gives the potential gain in billion htp; the cost to set up the solution worldwide in billion USD times the person years per billion USD gives the initial effort in person years. Every reduction potential, probability and cost is assumed and has its own 80 percent probability range; where a study anchors a number, the description of the value names it. The inputs of the welfare loss share of health are repeated from problem_health.json, so that the gain can be calculated within this file, and the gain factor is the one of the start page solution taxes. The table of the health solutions has its own columns, the solution, the loss reduction in percent, the potential gain in htp and the initial effort in person years, sorted by the biggest potential gain on top.",
+  "description": "The 32 compared solutions of health, each a part of the solution taxes. Chain per solution: the share of the loss of health that the solution avoids if it is fully in place (reduction potential) times the probability that it is fully in place (fulfillment probability) gives the loss reduction; the loss reduction times the welfare loss share of health, the world HTP and the health gain factor gives the potential gain in billion HTP; the cost to set up the solution worldwide in billion USD times the person years per billion USD gives the initial effort in person years. Every reduction potential, probability and cost is assumed and has its own 80 percent probability range; where a study anchors a number, the description of the value names it. The inputs of the welfare loss share of health are repeated from problem_health.json, so that the gain can be calculated within this file, and the gain factor is the one of the start page solution taxes. The table of the health solutions has its own columns, the solution, the loss reduction in percent, the potential gain in HTP and the initial effort in person years, sorted by the biggest potential gain on top.",
   "words": [
     {
       "name": "health"
@@ -54,7 +54,7 @@
       "name": "annual"
     },
     {
-      "name": "htp"
+      "name": "HTP"
     },
     {
       "name": "GDP"
@@ -1261,7 +1261,7 @@
       "translations": {
         "de": {
           "name": "Zuckersteuer",
-          "description": "eine nach dem Zuckergehalt gestaffelte Steuer auf zuckergesüßte Getränke"
+          "description": "eine nach dem Zuckergehalt gestaffelte Steuer auf zuckergesüsste Getränke"
         },
         "it": {
           "name": "imposta sullo zucchero",
@@ -1511,7 +1511,7 @@
       "translations": {
         "de": {
           "name": "Förderung körperlicher Aktivität",
-          "description": "Radwege, fußgängerfreundliche Städte, Schulsport und Kampagnen, die die Menschen dazu bringen, sich jeden Tag zu bewegen"
+          "description": "Radwege, fussgängerfreundliche Städte, Schulsport und Kampagnen, die die Menschen dazu bringen, sich jeden Tag zu bewegen"
         },
         "it": {
           "name": "promozione dell'attività fisica",
@@ -1577,7 +1577,7 @@
       "translations": {
         "de": {
           "name": "Kinderimpfung",
-          "description": "der vollständige Impfplan der Routineimpfstoffe für jedes Kind, einschließlich der bisher nicht erreichten Kinder"
+          "description": "der vollständige Impfplan der Routineimpfstoffe für jedes Kind, einschliesslich der bisher nicht erreichten Kinder"
         },
         "it": {
           "name": "vaccinazione infantile",
@@ -3166,7 +3166,7 @@
       "translations": {
         "de": {
           "name": "Verkehrssicherheit",
-          "description": "Tempolimits, Gesetze zur Helm- und Gurtpflicht, sichere Straßengestaltung und Durchsetzung"
+          "description": "Tempolimits, Gesetze zur Helm- und Gurtpflicht, sichere Strassengestaltung und Durchsetzung"
         },
         "it": {
           "name": "sicurezza stradale",
@@ -3314,10 +3314,10 @@
       "to": "potential"
     },
     {
-      "name": "percent htp",
+      "name": "percent HTP",
       "from": "percent",
       "verb": "of",
-      "to": "htp",
+      "to": "HTP",
       "type": "percent"
     },
     {
@@ -3376,7 +3376,7 @@
     {
       "from": "potential gain",
       "verb": "in",
-      "to": "htp"
+      "to": "HTP"
     },
     {
       "from": "initial effort",
@@ -3469,28 +3469,28 @@
       }
     },
     {
-      "name": "health solution columns potential gain in htp",
+      "name": "health solution columns potential gain in HTP",
       "from": "health solution columns",
       "verb": "has a",
-      "to": "potential gain in htp",
+      "to": "potential gain in HTP",
       "translations": {
         "de": {
-          "name": "Spalte potenzieller Gewinn in htp der Lösungen für die Gesundheit"
+          "name": "Spalte potenzieller Gewinn in HTP der Lösungen für die Gesundheit"
         },
         "it": {
-          "name": "colonna guadagno potenziale in htp delle soluzioni per la salute"
+          "name": "colonna guadagno potenziale in HTP delle soluzioni per la salute"
         },
         "fr": {
-          "name": "colonne gain potentiel en htp des solutions pour la santé"
+          "name": "colonne gain potentiel en HTP des solutions pour la santé"
         },
         "es": {
-          "name": "columna ganancia potencial en htp de las soluciones para la salud"
+          "name": "columna ganancia potencial en HTP de las soluciones para la salud"
         },
         "zh": {
-          "name": "健康解决方案的以 htp 计潜在增益列"
+          "name": "健康解决方案的以 HTP 计潜在增益列"
         },
         "ar": {
-          "name": "عمود الكسب المحتمل بـ htp لحلول الصحة"
+          "name": "عمود الكسب المحتمل بـ HTP لحلول الصحة"
         }
       }
     },
@@ -3526,19 +3526,19 @@
       "to": "health solution columns solution"
     },
     {
-      "from": "health solution columns potential gain in htp",
+      "from": "health solution columns potential gain in HTP",
       "verb": "is follower of",
       "to": "health solution columns loss reduction"
     },
     {
       "from": "health solution columns initial effort",
       "verb": "is follower of",
-      "to": "health solution columns potential gain in htp"
+      "to": "health solution columns potential gain in HTP"
     },
     {
       "from": "numeric descending",
       "verb": "of",
-      "to": "potential gain in htp"
+      "to": "potential gain in HTP"
     },
     {
       "name": "health solution sort",
@@ -3549,7 +3549,7 @@
       "translations": {
         "de": {
           "name": "Sortierung der Lösungen für die Gesundheit",
-          "description": "die eigene Standardsortierung der Tabelle der Lösungen für die Gesundheit, der größte potenzielle Gewinn oben"
+          "description": "die eigene Standardsortierung der Tabelle der Lösungen für die Gesundheit, der grösste potenzielle Gewinn oben"
         },
         "it": {
           "name": "ordinamento delle soluzioni per la salute",
@@ -3574,28 +3574,28 @@
       }
     },
     {
-      "name": "health solution sort numeric descending of potential gain in htp",
+      "name": "health solution sort numeric descending of potential gain in HTP",
       "from": "health solution sort",
       "verb": "has a",
-      "to": "numeric descending of potential gain in htp",
+      "to": "numeric descending of potential gain in HTP",
       "translations": {
         "de": {
-          "name": "Sortierung der Lösungen für die Gesundheit numerisch absteigend nach potenziellem Gewinn in htp"
+          "name": "Sortierung der Lösungen für die Gesundheit numerisch absteigend nach potenziellem Gewinn in HTP"
         },
         "it": {
-          "name": "ordinamento delle soluzioni per la salute numerico decrescente per guadagno potenziale in htp"
+          "name": "ordinamento delle soluzioni per la salute numerico decrescente per guadagno potenziale in HTP"
         },
         "fr": {
-          "name": "tri des solutions pour la santé numérique décroissant selon le gain potentiel en htp"
+          "name": "tri des solutions pour la santé numérique décroissant selon le gain potentiel en HTP"
         },
         "es": {
-          "name": "ordenación de las soluciones para la salud numérica descendente por ganancia potencial en htp"
+          "name": "ordenación de las soluciones para la salud numérica descendente por ganancia potencial en HTP"
         },
         "zh": {
-          "name": "健康解决方案按以 htp 计潜在增益数值降序排序"
+          "name": "健康解决方案按以 HTP 计潜在增益数值降序排序"
         },
         "ar": {
-          "name": "فرز تنازلي رقمي لحلول الصحة حسب الكسب المحتمل بـ htp"
+          "name": "فرز تنازلي رقمي لحلول الصحة حسب الكسب المحتمل بـ HTP"
         }
       }
     }
@@ -3624,16 +3624,16 @@
     },
     {
       "name": "welfare damage share",
-      "description": "the share of the global happy time points that a problem costs, the share of the GDP it costs multiplied by the factor by which the welfare damage exceeds the money damage, because htp counts the healthy life years that the GDP does not (concept paper introduction)",
-      "expression": "\"potential loss\",\"percent htp\" = \"potential loss\",\"percent\",\"GDP\" * \"welfare weight\",\"factor\"",
-      "latex": "d_{htp} = d_{GDP} \\cdot w",
+      "description": "the share of the global happy time points that a problem costs, the share of the GDP it costs multiplied by the factor by which the welfare damage exceeds the money damage, because HTP counts the healthy life years that the GDP does not (concept paper introduction)",
+      "expression": "\"potential loss\",\"percent HTP\" = \"potential loss\",\"percent\",\"GDP\" * \"welfare weight\",\"factor\"",
+      "latex": "d_{HTP} = d_{GDP} \\cdot w",
       "assigned_word": "welfare weight"
     },
     {
       "name": "avoided welfare loss with a gain factor",
-      "description": "the happy time points that a solution saves, the world htp multiplied by the share of them that the problem costs, by the share of that loss which the solution avoids and by the gain share of the problem, which is 1 for every problem; the result is stated positive, because it is a gain",
-      "expression": "\"potential gain\",\"billion\",\"htp\" = 0 - \"potential loss\",\"percent htp\" * \"world\",\"htp\",\"billion\" * \"loss reduction\",\"percent\" * \"gain share\",\"factor\"",
-      "latex": "G = -d_{htp} \\cdot HTP_{world} \\cdot r \\cdot k",
+      "description": "the happy time points that a solution saves, the world HTP multiplied by the share of them that the problem costs, by the share of that loss which the solution avoids and by the gain share of the problem, which is 1 for every problem; the result is stated positive, because it is a gain",
+      "expression": "\"potential gain\",\"billion\",\"HTP\" = 0 - \"potential loss\",\"percent HTP\" * \"world\",\"HTP\",\"billion\" * \"loss reduction\",\"percent\" * \"gain share\",\"factor\"",
+      "latex": "G = -d_{HTP} \\cdot HTP_{world} \\cdot r \\cdot k",
       "assigned_word": "loss reduction"
     },
     {
@@ -3943,7 +3943,7 @@
       "translations": {
         "de": {
           "name": "Teng et al. 2019",
-          "description": "Teng et al. (2019) Auswirkung von Steuern auf zuckergesüßte Getränke auf Käufe und Nahrungsaufnahme: systematische Übersicht und Metaanalyse"
+          "description": "Teng et al. (2019) Auswirkung von Steuern auf zuckergesüsste Getränke auf Käufe und Nahrungsaufnahme: systematische Übersicht und Metaanalyse"
         },
         "it": {
           "name": "Teng et al. 2019",
@@ -4067,7 +4067,7 @@
       "translations": {
         "de": {
           "name": "WHO 2023 road safety",
-          "description": "WHO (2023) Weltstatusbericht zur Straßenverkehrssicherheit 2023: Die Zahl der jährlichen Verkehrstoten ist leicht auf 1,19 Millionen gesunken"
+          "description": "WHO (2023) Weltstatusbericht zur Strassenverkehrssicherheit 2023: Die Zahl der jährlichen Verkehrstoten ist leicht auf 1,19 Millionen gesunken"
         },
         "it": {
           "name": "WHO 2023 road safety",
@@ -4206,7 +4206,7 @@
         "assumed"
       ],
       "number": "16",
-      "description": "how many times bigger the long run loss is than the loss per year; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
+      "description": "how many times bigger the long run loss is than the loss per year; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world HTP that is based on global warming"
     },
     {
       "words": [
@@ -4216,17 +4216,17 @@
         "assumed"
       ],
       "number": "1.15625",
-      "description": "how much bigger the loss in happy time points is than the loss in GDP; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
+      "description": "how much bigger the loss in happy time points is than the loss in GDP; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world HTP that is based on global warming"
     },
     {
       "words": [
         "world",
-        "htp",
+        "HTP",
         "billion",
         "assumed"
       ],
       "number": "1189.19",
-      "description": "the happy time points of the whole world over the horizon of the ranking, the same placeholder as in problem_global_warming.json, where it sets the scale of the htp gains of every problem"
+      "description": "the happy time points of the whole world over the horizon of the ranking, the same placeholder as in problem_global_warming.json, where it sets the scale of the HTP gains of every problem"
     },
     {
       "words": [
@@ -4236,7 +4236,7 @@
         "assumed"
       ],
       "number": "1",
-      "description": "1 for every problem: the gain is the share of the world htp that the loss reduction avoids, without a factor of its own"
+      "description": "1 for every problem: the gain is the share of the world HTP that the loss reduction avoids, without a factor of its own"
     },
     {
       "words": [
@@ -5845,7 +5845,7 @@
       "words": [
         "health",
         "potential loss",
-        "percent htp",
+        "percent HTP",
         "assumed"
       ],
       "number": "-0.92463",
@@ -5916,13 +5916,13 @@
         "tobacco tax (health solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -5930,18 +5930,18 @@
         "tobacco tax (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "38.4846",
-      "note": "0 - -0.92463 * 1189.19 billion htp * 0.035 * 1"
+      "note": "0 - -0.92463 * 1189.19 billion HTP * 0.035 * 1"
     },
     {
       "context": [
         "tobacco tax (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -5951,7 +5951,7 @@
         "tobacco tax (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -5963,7 +5963,7 @@
         "tobacco tax (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -5973,7 +5973,7 @@
         "tobacco tax (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -6105,13 +6105,13 @@
         "smoke-free laws (health solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -6119,18 +6119,18 @@
         "smoke-free laws (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "11.5454",
-      "note": "0 - -0.92463 * 1189.19 billion htp * 0.0105 * 1"
+      "note": "0 - -0.92463 * 1189.19 billion HTP * 0.0105 * 1"
     },
     {
       "context": [
         "smoke-free laws (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -6140,7 +6140,7 @@
         "smoke-free laws (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -6152,7 +6152,7 @@
         "smoke-free laws (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -6162,7 +6162,7 @@
         "smoke-free laws (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -6294,13 +6294,13 @@
         "alcohol tax (health solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -6308,18 +6308,18 @@
         "alcohol tax (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "13.1947",
-      "note": "0 - -0.92463 * 1189.19 billion htp * 0.012 * 1"
+      "note": "0 - -0.92463 * 1189.19 billion HTP * 0.012 * 1"
     },
     {
       "context": [
         "alcohol tax (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -6329,7 +6329,7 @@
         "alcohol tax (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -6341,7 +6341,7 @@
         "alcohol tax (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -6351,7 +6351,7 @@
         "alcohol tax (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -6483,13 +6483,13 @@
         "sugar tax (health solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -6497,18 +6497,18 @@
         "sugar tax (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "8.79649",
-      "note": "0 - -0.92463 * 1189.19 billion htp * 0.008 * 1"
+      "note": "0 - -0.92463 * 1189.19 billion HTP * 0.008 * 1"
     },
     {
       "context": [
         "sugar tax (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -6518,7 +6518,7 @@
         "sugar tax (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -6530,7 +6530,7 @@
         "sugar tax (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -6540,7 +6540,7 @@
         "sugar tax (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -6672,13 +6672,13 @@
         "salt reduction (health solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -6686,18 +6686,18 @@
         "salt reduction (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "16.4934",
-      "note": "0 - -0.92463 * 1189.19 billion htp * 0.015 * 1"
+      "note": "0 - -0.92463 * 1189.19 billion HTP * 0.015 * 1"
     },
     {
       "context": [
         "salt reduction (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -6707,7 +6707,7 @@
         "salt reduction (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -6719,7 +6719,7 @@
         "salt reduction (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -6729,7 +6729,7 @@
         "salt reduction (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -6861,13 +6861,13 @@
         "trans fat ban (health solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -6875,18 +6875,18 @@
         "trans fat ban (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "7.69693",
-      "note": "0 - -0.92463 * 1189.19 billion htp * 0.007 * 1"
+      "note": "0 - -0.92463 * 1189.19 billion HTP * 0.007 * 1"
     },
     {
       "context": [
         "trans fat ban (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -6896,7 +6896,7 @@
         "trans fat ban (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -6908,7 +6908,7 @@
         "trans fat ban (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -6918,7 +6918,7 @@
         "trans fat ban (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7050,13 +7050,13 @@
         "physical activity promotion (health solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7064,18 +7064,18 @@
         "physical activity promotion (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "8.79649",
-      "note": "0 - -0.92463 * 1189.19 billion htp * 0.008 * 1"
+      "note": "0 - -0.92463 * 1189.19 billion HTP * 0.008 * 1"
     },
     {
       "context": [
         "physical activity promotion (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7085,7 +7085,7 @@
         "physical activity promotion (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7097,7 +7097,7 @@
         "physical activity promotion (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7107,7 +7107,7 @@
         "physical activity promotion (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7239,13 +7239,13 @@
         "childhood vaccination (health solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7253,18 +7253,18 @@
         "childhood vaccination (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "43.9824",
-      "note": "0 - -0.92463 * 1189.19 billion htp * 0.04 * 1"
+      "note": "0 - -0.92463 * 1189.19 billion HTP * 0.04 * 1"
     },
     {
       "context": [
         "childhood vaccination (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7274,7 +7274,7 @@
         "childhood vaccination (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7286,7 +7286,7 @@
         "childhood vaccination (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7296,7 +7296,7 @@
         "childhood vaccination (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7428,13 +7428,13 @@
         "HPV vaccination (health solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7442,18 +7442,18 @@
         "HPV vaccination (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "6.59736",
-      "note": "0 - -0.92463 * 1189.19 billion htp * 0.006 * 1"
+      "note": "0 - -0.92463 * 1189.19 billion HTP * 0.006 * 1"
     },
     {
       "context": [
         "HPV vaccination (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7463,7 +7463,7 @@
         "HPV vaccination (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7475,7 +7475,7 @@
         "HPV vaccination (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7485,7 +7485,7 @@
         "HPV vaccination (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7617,13 +7617,13 @@
         "bed nets (health solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7631,18 +7631,18 @@
         "bed nets (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "13.1947",
-      "note": "0 - -0.92463 * 1189.19 billion htp * 0.012 * 1"
+      "note": "0 - -0.92463 * 1189.19 billion HTP * 0.012 * 1"
     },
     {
       "context": [
         "bed nets (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7652,7 +7652,7 @@
         "bed nets (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7664,7 +7664,7 @@
         "bed nets (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7674,7 +7674,7 @@
         "bed nets (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7806,13 +7806,13 @@
         "HIV treatment (health solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7820,18 +7820,18 @@
         "HIV treatment (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "19.7921",
-      "note": "0 - -0.92463 * 1189.19 billion htp * 0.018 * 1"
+      "note": "0 - -0.92463 * 1189.19 billion HTP * 0.018 * 1"
     },
     {
       "context": [
         "HIV treatment (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7841,7 +7841,7 @@
         "HIV treatment (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7853,7 +7853,7 @@
         "HIV treatment (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7863,7 +7863,7 @@
         "HIV treatment (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7995,13 +7995,13 @@
         "breastfeeding promotion (health solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8009,18 +8009,18 @@
         "breastfeeding promotion (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "8.24671",
-      "note": "0 - -0.92463 * 1189.19 billion htp * 0.0075 * 1"
+      "note": "0 - -0.92463 * 1189.19 billion HTP * 0.0075 * 1"
     },
     {
       "context": [
         "breastfeeding promotion (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8030,7 +8030,7 @@
         "breastfeeding promotion (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8042,7 +8042,7 @@
         "breastfeeding promotion (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8052,7 +8052,7 @@
         "breastfeeding promotion (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8184,13 +8184,13 @@
         "child nutrition (health solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8198,18 +8198,18 @@
         "child nutrition (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "16.4934",
-      "note": "0 - -0.92463 * 1189.19 billion htp * 0.015 * 1"
+      "note": "0 - -0.92463 * 1189.19 billion HTP * 0.015 * 1"
     },
     {
       "context": [
         "child nutrition (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8219,7 +8219,7 @@
         "child nutrition (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8231,7 +8231,7 @@
         "child nutrition (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8241,7 +8241,7 @@
         "child nutrition (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8373,13 +8373,13 @@
         "maternal care (health solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8387,18 +8387,18 @@
         "maternal care (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "13.1947",
-      "note": "0 - -0.92463 * 1189.19 billion htp * 0.012 * 1"
+      "note": "0 - -0.92463 * 1189.19 billion HTP * 0.012 * 1"
     },
     {
       "context": [
         "maternal care (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8408,7 +8408,7 @@
         "maternal care (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8420,7 +8420,7 @@
         "maternal care (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8430,7 +8430,7 @@
         "maternal care (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8562,13 +8562,13 @@
         "hypertension control (health solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8576,18 +8576,18 @@
         "hypertension control (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "35.1859",
-      "note": "0 - -0.92463 * 1189.19 billion htp * 0.032 * 1"
+      "note": "0 - -0.92463 * 1189.19 billion HTP * 0.032 * 1"
     },
     {
       "context": [
         "hypertension control (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8597,7 +8597,7 @@
         "hypertension control (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8609,7 +8609,7 @@
         "hypertension control (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8619,7 +8619,7 @@
         "hypertension control (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8751,13 +8751,13 @@
         "polypill (health solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8765,18 +8765,18 @@
         "polypill (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "13.1947",
-      "note": "0 - -0.92463 * 1189.19 billion htp * 0.012 * 1"
+      "note": "0 - -0.92463 * 1189.19 billion HTP * 0.012 * 1"
     },
     {
       "context": [
         "polypill (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8786,7 +8786,7 @@
         "polypill (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8798,7 +8798,7 @@
         "polypill (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8808,7 +8808,7 @@
         "polypill (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8940,13 +8940,13 @@
         "cancer screening (health solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8954,18 +8954,18 @@
         "cancer screening (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "13.1947",
-      "note": "0 - -0.92463 * 1189.19 billion htp * 0.012 * 1"
+      "note": "0 - -0.92463 * 1189.19 billion HTP * 0.012 * 1"
     },
     {
       "context": [
         "cancer screening (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8975,7 +8975,7 @@
         "cancer screening (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8987,7 +8987,7 @@
         "cancer screening (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8997,7 +8997,7 @@
         "cancer screening (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9129,13 +9129,13 @@
         "mental health care (health solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9143,18 +9143,18 @@
         "mental health care (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "35.1859",
-      "note": "0 - -0.92463 * 1189.19 billion htp * 0.032 * 1"
+      "note": "0 - -0.92463 * 1189.19 billion HTP * 0.032 * 1"
     },
     {
       "context": [
         "mental health care (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9164,7 +9164,7 @@
         "mental health care (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9176,7 +9176,7 @@
         "mental health care (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9186,7 +9186,7 @@
         "mental health care (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9318,13 +9318,13 @@
         "primary health care (health solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9332,18 +9332,18 @@
         "primary health care (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "65.9736",
-      "note": "0 - -0.92463 * 1189.19 billion htp * 0.06 * 1"
+      "note": "0 - -0.92463 * 1189.19 billion HTP * 0.06 * 1"
     },
     {
       "context": [
         "primary health care (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9353,7 +9353,7 @@
         "primary health care (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9365,7 +9365,7 @@
         "primary health care (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9375,7 +9375,7 @@
         "primary health care (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9507,13 +9507,13 @@
         "community health workers (health solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9521,18 +9521,18 @@
         "community health workers (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "27.489",
-      "note": "0 - -0.92463 * 1189.19 billion htp * 0.025 * 1"
+      "note": "0 - -0.92463 * 1189.19 billion HTP * 0.025 * 1"
     },
     {
       "context": [
         "community health workers (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9542,7 +9542,7 @@
         "community health workers (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9554,7 +9554,7 @@
         "community health workers (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9564,7 +9564,7 @@
         "community health workers (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9696,13 +9696,13 @@
         "universal health coverage (health solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9710,18 +9710,18 @@
         "universal health coverage (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "65.9736",
-      "note": "0 - -0.92463 * 1189.19 billion htp * 0.06 * 1"
+      "note": "0 - -0.92463 * 1189.19 billion HTP * 0.06 * 1"
     },
     {
       "context": [
         "universal health coverage (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9731,7 +9731,7 @@
         "universal health coverage (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9743,7 +9743,7 @@
         "universal health coverage (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9753,7 +9753,7 @@
         "universal health coverage (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9885,13 +9885,13 @@
         "essential medicines (health solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9899,18 +9899,18 @@
         "essential medicines (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "21.9912",
-      "note": "0 - -0.92463 * 1189.19 billion htp * 0.02 * 1"
+      "note": "0 - -0.92463 * 1189.19 billion HTP * 0.02 * 1"
     },
     {
       "context": [
         "essential medicines (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9920,7 +9920,7 @@
         "essential medicines (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9932,7 +9932,7 @@
         "essential medicines (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9942,7 +9942,7 @@
         "essential medicines (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10074,13 +10074,13 @@
         "digital health records (health solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10088,18 +10088,18 @@
         "digital health records (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "13.1947",
-      "note": "0 - -0.92463 * 1189.19 billion htp * 0.012 * 1"
+      "note": "0 - -0.92463 * 1189.19 billion HTP * 0.012 * 1"
     },
     {
       "context": [
         "digital health records (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10109,7 +10109,7 @@
         "digital health records (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10121,7 +10121,7 @@
         "digital health records (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10131,7 +10131,7 @@
         "digital health records (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10263,13 +10263,13 @@
         "pandemic preparedness (health solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10277,18 +10277,18 @@
         "pandemic preparedness (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "26.3895",
-      "note": "0 - -0.92463 * 1189.19 billion htp * 0.024 * 1"
+      "note": "0 - -0.92463 * 1189.19 billion HTP * 0.024 * 1"
     },
     {
       "context": [
         "pandemic preparedness (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10298,7 +10298,7 @@
         "pandemic preparedness (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10310,7 +10310,7 @@
         "pandemic preparedness (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10320,7 +10320,7 @@
         "pandemic preparedness (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10452,13 +10452,13 @@
         "antibiotic stewardship (health solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10466,18 +10466,18 @@
         "antibiotic stewardship (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "13.1947",
-      "note": "0 - -0.92463 * 1189.19 billion htp * 0.012 * 1"
+      "note": "0 - -0.92463 * 1189.19 billion HTP * 0.012 * 1"
     },
     {
       "context": [
         "antibiotic stewardship (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10487,7 +10487,7 @@
         "antibiotic stewardship (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10499,7 +10499,7 @@
         "antibiotic stewardship (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10509,7 +10509,7 @@
         "antibiotic stewardship (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10641,13 +10641,13 @@
         "medical research (health solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10655,18 +10655,18 @@
         "medical research (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "65.9736",
-      "note": "0 - -0.92463 * 1189.19 billion htp * 0.06 * 1"
+      "note": "0 - -0.92463 * 1189.19 billion HTP * 0.06 * 1"
     },
     {
       "context": [
         "medical research (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10676,7 +10676,7 @@
         "medical research (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10688,7 +10688,7 @@
         "medical research (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10698,7 +10698,7 @@
         "medical research (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10830,13 +10830,13 @@
         "clean air (health solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10844,18 +10844,18 @@
         "clean air (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "30.7877",
-      "note": "0 - -0.92463 * 1189.19 billion htp * 0.028 * 1"
+      "note": "0 - -0.92463 * 1189.19 billion HTP * 0.028 * 1"
     },
     {
       "context": [
         "clean air (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10865,7 +10865,7 @@
         "clean air (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10877,7 +10877,7 @@
         "clean air (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10887,7 +10887,7 @@
         "clean air (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -11019,13 +11019,13 @@
         "clean cooking (health solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -11033,18 +11033,18 @@
         "clean cooking (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "21.9912",
-      "note": "0 - -0.92463 * 1189.19 billion htp * 0.02 * 1"
+      "note": "0 - -0.92463 * 1189.19 billion HTP * 0.02 * 1"
     },
     {
       "context": [
         "clean cooking (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -11054,7 +11054,7 @@
         "clean cooking (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -11066,7 +11066,7 @@
         "clean cooking (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -11076,7 +11076,7 @@
         "clean cooking (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -11208,13 +11208,13 @@
         "lead elimination (health solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -11222,18 +11222,18 @@
         "lead elimination (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "21.9912",
-      "note": "0 - -0.92463 * 1189.19 billion htp * 0.02 * 1"
+      "note": "0 - -0.92463 * 1189.19 billion HTP * 0.02 * 1"
     },
     {
       "context": [
         "lead elimination (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -11243,7 +11243,7 @@
         "lead elimination (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -11255,7 +11255,7 @@
         "lead elimination (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -11265,7 +11265,7 @@
         "lead elimination (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -11397,13 +11397,13 @@
         "clean water (health solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -11411,18 +11411,18 @@
         "clean water (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "19.7921",
-      "note": "0 - -0.92463 * 1189.19 billion htp * 0.018 * 1"
+      "note": "0 - -0.92463 * 1189.19 billion HTP * 0.018 * 1"
     },
     {
       "context": [
         "clean water (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -11432,7 +11432,7 @@
         "clean water (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -11444,7 +11444,7 @@
         "clean water (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -11454,7 +11454,7 @@
         "clean water (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -11586,13 +11586,13 @@
         "road safety (health solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -11600,18 +11600,18 @@
         "road safety (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "10.9956",
-      "note": "0 - -0.92463 * 1189.19 billion htp * 0.01 * 1"
+      "note": "0 - -0.92463 * 1189.19 billion HTP * 0.01 * 1"
     },
     {
       "context": [
         "road safety (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -11621,7 +11621,7 @@
         "road safety (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -11633,7 +11633,7 @@
         "road safety (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -11643,7 +11643,7 @@
         "road safety (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -11775,13 +11775,13 @@
         "health literacy (health solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -11789,18 +11789,18 @@
         "health literacy (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "10.9956",
-      "note": "0 - -0.92463 * 1189.19 billion htp * 0.01 * 1"
+      "note": "0 - -0.92463 * 1189.19 billion HTP * 0.01 * 1"
     },
     {
       "context": [
         "health literacy (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -11810,7 +11810,7 @@
         "health literacy (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -11822,7 +11822,7 @@
         "health literacy (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -11832,7 +11832,7 @@
         "health literacy (health solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],

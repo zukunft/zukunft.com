@@ -157,7 +157,7 @@ class ref_list extends ListBase
         // a phrase without a db id cannot be linked, so there is nothing to add a reference to
         if ($phr->id() != 0) {
             $html = new html_base();
-            $url = $html->url_back(ref::VIEW_ADD_ID, 0, $url_arr, url_var::PHRASE . '=' . $phr->id());
+            $url = $html->url_back(ref::VIEW_ADD, 0, $url_arr, url_var::PHRASE . '=' . $phr->id());
             $result = $html->change_icon($url, icons::ADD, $mtr->txt(ref::MSG_ADD));
         }
         return $result;

@@ -7458,6 +7458,27 @@
                 "description": "",
                 "id": 919,
                 "table_id": 104
+            },
+            {
+                "name": "30plural",
+                "code_id": "30plural",
+                "description": "",
+                "id": 920,
+                "table_id": 30
+            },
+            {
+                "name": "31plural",
+                "code_id": "31plural",
+                "description": "",
+                "id": 921,
+                "table_id": 31
+            },
+            {
+                "name": "94user_id",
+                "code_id": "94user_id",
+                "description": "",
+                "id": 922,
+                "table_id": 94
             }
         ],
         "db_cache_types": [
@@ -31969,9 +31990,9 @@
             {
                 "id": 3037,
                 "name": "9 780674 000780 is symbol for A Theory of Justice, revised edition",
-                "from_id": 2117,
+                "from_id": 2116,
                 "from_phrase": {
-                    "id": 2117,
+                    "id": 2116,
                     "name": "9 780674 000780",
                     "description": null,
                     "type_id": 1,
@@ -32006,9 +32027,9 @@
             {
                 "id": 3036,
                 "name": "978-0-674-00078-0 is symbol for A Theory of Justice, revised edition",
-                "from_id": 2116,
+                "from_id": 2115,
                 "from_phrase": {
-                    "id": 2116,
+                    "id": 2115,
                     "name": "978-0-674-00078-0",
                     "description": null,
                     "type_id": 1,
@@ -32043,10 +32064,47 @@
             {
                 "id": 3026,
                 "name": "978-0-679-73373-7 is symbol for The Myth of Sisyphus",
+                "from_id": 2113,
+                "from_phrase": {
+                    "id": 2113,
+                    "name": "978-0-679-73373-7",
+                    "description": null,
+                    "type_id": 1,
+                    "plural": null,
+                    "impact": null,
+                    "class": "word"
+                },
+                "verb_id": {
+                    "name": "is symbol for",
+                    "code_id": "symbol",
+                    "description": "is used as a symbol for",
+                    "plural": "are symbols for",
+                    "reverse": "can have symbol",
+                    "rev_plural": "can have symbols",
+                    "name_in_formula": null,
+                    "usage": null,
+                    "impact": null,
+                    "id": 18
+                },
+                "to_id": 2119,
+                "to_phrase": {
+                    "id": 2119,
+                    "name": "The Myth of Sisyphus",
+                    "description": "the essay by Albert Camus, first published in French in 1942, here in its English translation",
+                    "type_id": 1,
+                    "plural": null,
+                    "impact": null,
+                    "class": "word"
+                },
+                "class": "triple"
+            },
+            {
+                "id": 3028,
+                "name": "978-0-8021-3098-3 is symbol for Rhinoceros and Other Plays",
                 "from_id": 2114,
                 "from_phrase": {
                     "id": 2114,
-                    "name": "978-0-679-73373-7",
+                    "name": "978-0-8021-3098-3",
                     "description": null,
                     "type_id": 1,
                     "plural": null,
@@ -32068,43 +32126,6 @@
                 "to_id": 2120,
                 "to_phrase": {
                     "id": 2120,
-                    "name": "The Myth of Sisyphus",
-                    "description": "the essay by Albert Camus, first published in French in 1942, here in its English translation",
-                    "type_id": 1,
-                    "plural": null,
-                    "impact": null,
-                    "class": "word"
-                },
-                "class": "triple"
-            },
-            {
-                "id": 3028,
-                "name": "978-0-8021-3098-3 is symbol for Rhinoceros and Other Plays",
-                "from_id": 2115,
-                "from_phrase": {
-                    "id": 2115,
-                    "name": "978-0-8021-3098-3",
-                    "description": null,
-                    "type_id": 1,
-                    "plural": null,
-                    "impact": null,
-                    "class": "word"
-                },
-                "verb_id": {
-                    "name": "is symbol for",
-                    "code_id": "symbol",
-                    "description": "is used as a symbol for",
-                    "plural": "are symbols for",
-                    "reverse": "can have symbol",
-                    "rev_plural": "can have symbols",
-                    "name_in_formula": null,
-                    "usage": null,
-                    "impact": null,
-                    "id": 18
-                },
-                "to_id": 2121,
-                "to_phrase": {
-                    "id": 2121,
                     "name": "Rhinoceros and Other Plays",
                     "description": "the book of Grove Press with the play Rhinoceros by Eug\u00e8ne Ionesco in the English translation of Derek Prouse",
                     "type_id": 1,
@@ -32155,9 +32176,9 @@
                 "id": 5494,
                 "name": "ABBN (ticker)",
                 "description": "the ticker symbol under which the ABB share is traded on SIX",
-                "from_id": 2651,
+                "from_id": 2650,
                 "from_phrase": {
-                    "id": 2651,
+                    "id": 2650,
                     "name": "ABBN",
                     "description": "the SIX ticker of the share of ABB Ltd",
                     "type_id": 1,
@@ -32389,7 +32410,7 @@
                 "class": "triple"
             },
             {
-                "id": 2117,
+                "id": 2116,
                 "name": "9 780674 000780",
                 "type_id": 1,
                 "class": "word"
@@ -32401,32 +32422,32 @@
                 "class": "triple"
             },
             {
-                "id": 2116,
+                "id": 2115,
                 "name": "978-0-674-00078-0",
                 "type_id": 1,
                 "class": "word"
             },
             {
-                "id": 2114,
+                "id": 2113,
                 "name": "978-0-679-73373-7",
                 "type_id": 1,
                 "class": "word"
             },
             {
-                "id": 2120,
+                "id": 2119,
                 "name": "The Myth of Sisyphus",
                 "description": "the essay by Albert Camus, first published in French in 1942, here in its English translation",
                 "type_id": 1,
                 "class": "word"
             },
             {
-                "id": 2115,
+                "id": 2114,
                 "name": "978-0-8021-3098-3",
                 "type_id": 1,
                 "class": "word"
             },
             {
-                "id": 2121,
+                "id": 2120,
                 "name": "Rhinoceros and Other Plays",
                 "description": "the book of Grove Press with the play Rhinoceros by Eug\u00e8ne Ionesco in the English translation of Derek Prouse",
                 "type_id": 1,
@@ -32446,7 +32467,7 @@
                 "class": "triple"
             },
             {
-                "id": 2651,
+                "id": 2650,
                 "name": "ABBN",
                 "description": "the SIX ticker of the share of ABB Ltd",
                 "type_id": 1,
@@ -32512,9 +32533,9 @@
             {
                 "id": 5570,
                 "name": "%\/a is symbol for percent per year",
-                "from_id": 2839,
+                "from_id": 2838,
                 "from_phrase": {
-                    "id": 2839,
+                    "id": 2838,
                     "name": "%\/a",
                     "description": "the symbol shown behind a number that is a percentage per year",
                     "type_id": 1,
@@ -32534,9 +32555,9 @@
                     "impact": null,
                     "id": 18
                 },
-                "to_id": 2838,
+                "to_id": 2837,
                 "to_phrase": {
-                    "id": 2838,
+                    "id": 2837,
                     "name": "percent per year",
                     "description": "a growth or a return as a share of the number per year, stored as the ratio like percent and shown times 100 with the symbol %\/a; a word, because a percent typed triple is a ratio unit, which is never shown times 100",
                     "type_id": 9,
@@ -32549,9 +32570,9 @@
             {
                 "id": 3935,
                 "name": "a is symbol for year (duration unit)",
-                "from_id": 1271,
+                "from_id": 1270,
                 "from_phrase": {
-                    "id": 1271,
+                    "id": 1270,
                     "name": "a",
                     "description": null,
                     "type_id": 1,
@@ -32737,9 +32758,9 @@
                 "id": 3842,
                 "name": "a (year)",
                 "description": "a as the symbol of the year in a unit per year e.g. kWh\/kWp\u00b7a",
-                "from_id": 1271,
+                "from_id": 1270,
                 "from_phrase": {
-                    "id": 1271,
+                    "id": 1270,
                     "name": "a",
                     "description": null,
                     "type_id": 1,
@@ -33114,9 +33135,9 @@
             {
                 "id": 3038,
                 "name": "CH0038863350 is symbol for Nestl\u00e9 registered share",
-                "from_id": 2119,
+                "from_id": 2118,
                 "from_phrase": {
-                    "id": 2119,
+                    "id": 2118,
                     "name": "CH0038863350",
                     "description": null,
                     "type_id": 1,
@@ -33236,21 +33257,21 @@
                 "class": "triple"
             },
             {
-                "id": 2839,
+                "id": 2838,
                 "name": "%\/a",
                 "description": "the symbol shown behind a number that is a percentage per year",
                 "type_id": 1,
                 "class": "word"
             },
             {
-                "id": 2838,
+                "id": 2837,
                 "name": "percent per year",
                 "description": "a growth or a return as a share of the number per year, stored as the ratio like percent and shown times 100 with the symbol %\/a; a word, because a percent typed triple is a ratio unit, which is never shown times 100",
                 "type_id": 9,
                 "class": "word"
             },
             {
-                "id": 1271,
+                "id": 1270,
                 "name": "a",
                 "type_id": 1,
                 "class": "word"
@@ -33427,7 +33448,7 @@
                 "class": "word"
             },
             {
-                "id": 2119,
+                "id": 2118,
                 "name": "CH0038863350",
                 "type_id": 1,
                 "class": "word"
@@ -33769,9 +33790,9 @@
             {
                 "id": 3035,
                 "name": "DE0007100000 is symbol for Mercedes-Benz Group share",
-                "from_id": 2118,
+                "from_id": 2117,
                 "from_phrase": {
-                    "id": 2118,
+                    "id": 2117,
                     "name": "DE0007100000",
                     "description": null,
                     "type_id": 1,
@@ -33883,9 +33904,9 @@
                 "id": 4079,
                 "name": "ETH (Ethiopia)",
                 "description": "ETH as the ISO 3166 alpha-3 code of Ethiopia",
-                "from_id": 2522,
+                "from_id": 2521,
                 "from_phrase": {
-                    "id": 2522,
+                    "id": 2521,
                     "name": "ETH",
                     "description": null,
                     "type_id": 1,
@@ -33905,9 +33926,9 @@
                     "impact": null,
                     "id": 18
                 },
-                "to_id": 2523,
+                "to_id": 2522,
                 "to_phrase": {
-                    "id": 2523,
+                    "id": 2522,
                     "name": "Ethiopia",
                     "description": null,
                     "type_id": 1,
@@ -33921,9 +33942,9 @@
                 "id": 4080,
                 "name": "ETH (university)",
                 "description": "ETH as the abbreviation of the Eidgen\u00f6ssische Technische Hochschule",
-                "from_id": 2522,
+                "from_id": 2521,
                 "from_phrase": {
-                    "id": 2522,
+                    "id": 2521,
                     "name": "ETH",
                     "description": null,
                     "type_id": 1,
@@ -33943,9 +33964,9 @@
                     "impact": null,
                     "id": 18
                 },
-                "to_id": 1120,
+                "to_id": 1119,
                 "to_phrase": {
-                    "id": 1120,
+                    "id": 1119,
                     "name": "Eidgen\u00f6ssische Technische Hochschule",
                     "description": "the Swiss federal institute of technology, abbreviated ETH, in Zurich and as EPFL in Lausanne",
                     "type_id": 1,
@@ -34318,7 +34339,7 @@
                 "class": "triple"
             },
             {
-                "id": 2118,
+                "id": 2117,
                 "name": "DE0007100000",
                 "type_id": 1,
                 "class": "word"
@@ -34359,19 +34380,19 @@
                 "class": "word"
             },
             {
-                "id": 2522,
+                "id": 2521,
                 "name": "ETH",
                 "type_id": 1,
                 "class": "word"
             },
             {
-                "id": 2523,
+                "id": 2522,
                 "name": "Ethiopia",
                 "type_id": 1,
                 "class": "word"
             },
             {
-                "id": 1120,
+                "id": 1119,
                 "name": "Eidgen\u00f6ssische Technische Hochschule",
                 "description": "the Swiss federal institute of technology, abbreviated ETH, in Zurich and as EPFL in Lausanne",
                 "type_id": 1,
@@ -34813,11 +34834,11 @@
             },
             {
                 "id": 348,
-                "name": "htp is symbol for happy time points",
+                "name": "HTP is symbol for happy time points",
                 "from_id": 364,
                 "from_phrase": {
                     "id": 364,
-                    "name": "htp",
+                    "name": "HTP",
                     "description": "the symbol used in formulas for happy time points",
                     "type_id": 2,
                     "plural": null,
@@ -35358,7 +35379,7 @@
             },
             {
                 "id": 364,
-                "name": "htp",
+                "name": "HTP",
                 "description": "the symbol used in formulas for happy time points",
                 "type_id": 2,
                 "class": "word"
@@ -38086,9 +38107,9 @@
                     "impact": null,
                     "id": 18
                 },
-                "to_id": 2494,
+                "to_id": 2493,
                 "to_phrase": {
-                    "id": 2494,
+                    "id": 2493,
                     "name": "Rappen",
                     "description": "the hundredth part of a Swiss franc",
                     "type_id": 1,
@@ -38448,7 +38469,7 @@
                 "class": "word"
             },
             {
-                "id": 2494,
+                "id": 2493,
                 "name": "Rappen",
                 "description": "the hundredth part of a Swiss franc",
                 "type_id": 1,
@@ -40589,9 +40610,9 @@
             {
                 "id": 4130,
                 "name": "ETH can be symbol for ETH (Ethiopia)",
-                "from_id": 2522,
+                "from_id": 2521,
                 "from_phrase": {
-                    "id": 2522,
+                    "id": 2521,
                     "name": "ETH",
                     "description": null,
                     "type_id": 1,
@@ -40626,9 +40647,9 @@
             {
                 "id": 4131,
                 "name": "ETH can be symbol for ETH (university)",
-                "from_id": 2522,
+                "from_id": 2521,
                 "from_phrase": {
-                    "id": 2522,
+                    "id": 2521,
                     "name": "ETH",
                     "description": null,
                     "type_id": 1,
@@ -40824,14 +40845,7 @@
                 "class": "word"
             },
             {
-                "id": 774,
-                "name": "HTP",
-                "description": "Happy Time Point, the zukunft.com DALY-extended wellbeing unit",
-                "type_id": 2,
-                "class": "word"
-            },
-            {
-                "id": 2131,
+                "id": 2130,
                 "name": "kWp",
                 "description": "kilowatt peak, the nominal power of photovoltaic panels under the standard test conditions of 1000 W per m2 at 25 degree Celsius",
                 "type_id": 2,
@@ -40864,7 +40878,7 @@
                 "class": "word"
             },
             {
-                "id": 1159,
+                "id": 1158,
                 "name": "CO2",
                 "description": "a colourless greenhouse gas with the formula CO2, the main driver of present-day global warming.",
                 "type_id": 34,

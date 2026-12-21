@@ -85,8 +85,6 @@ class result extends sandbox_value
     // curl views
     const string VIEW_EDIT = views::RESULT_EDIT;
     const string VIEW_DEL = views::RESULT_DEL;
-    const int VIEW_EDIT_ID = views::RESULT_EDIT_ID;
-    const int VIEW_DEL_ID = views::RESULT_DEL_ID;
 
     // curl message id
     const msg_id MSG_EDIT = msg_id::RESULT_EDIT;
@@ -286,11 +284,11 @@ class result extends sandbox_value
 
     /**
      * a result is shown by its own page, which names the formula that has calculated it
-     * @return int the view id of the default page of a result
+     * @return string the code id of the default page of a result
      */
-    protected function default_view_id(): int
+    protected function default_view_code_id(): string
     {
-        return views::RESULT_ID;
+        return views::RESULT;
     }
 
     /**

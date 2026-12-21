@@ -109,3 +109,17 @@ the move and the take of the ownership in the database; the changes are rows of 
   saves the standard, another user an own row, then one with only a description, which the removal logs with the
   description, a user who is no admin cannot take over, an admin takes over and removes the standard, and the first
   user is the owner again for the delete test; switched on in `a_selected_test`
+
+## Waves 2 and 3 and the group rules (2026-12-20)
+
+decided by the developer: only the 114 descriptions of `npp_ch_vote.json`, a unique translated group name, the delete of
+a group with its user rows, the own name also in the default language, and the owner change is written
+
+- a value of the import json takes `translations`, saved with one read per import list
+- a translated group name that another group has is refused with `TRANSLATION_NAME_USED`
+- `group::del` removes the own texts with log; a group that another user owns, named or translated is refused with
+  `DELETE_IN_USE`, because the group tables have no field `excluded`
+- `sandbox_multi::set_owner` writes the owner of a value, result or group; the log names the requesting user
+- `value_time::set_value` and the debug id of a time value stopped with a type error
+- tests: `group_tests`, `value_tests`, `result_tests`, `json_translation_tests`, the write tests of group, value and result
+- open: the questions 1 to 3 of `docs/llm/pending.md`

@@ -27,6 +27,9 @@ PREPARE word_list_by_names_lan FROM
                              AND lo.word_name IN (?))) OR ((u.word_name IN (?) OR (s.word_name IN (?)
                              AND u.word_name IS NULL)) IS TRUE
                              AND NOT EXISTS (SELECT ns.word_id FROM words ns
+     LEFT JOIN user_words nu  ON ns.word_id = nu.word_id
+                             AND nu.user_id = ?
+                             AND nu.language_id = 1
      LEFT JOIN user_words nlu ON ns.word_id = nlu.word_id
                              AND nlu.user_id = ?
                              AND nlu.language_id = ?
@@ -34,6 +37,7 @@ PREPARE word_list_by_names_lan FROM
                              AND nlo.user_id = ns.user_id
                              AND nlo.language_id = ?
          WHERE (nlu.word_name = COALESCE(u.word_name, s.word_name) OR (nlu.word_name IS NULL
-           AND nlo.word_name = COALESCE(u.word_name, s.word_name))))))
+           AND nlo.word_name = COALESCE(u.word_name, s.word_name)))
+           AND COALESCE(nu.excluded, ns.excluded, 0) = 0)))
       ORDER BY s.`usage` DESC,
                word_name';

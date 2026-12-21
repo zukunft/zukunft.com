@@ -131,7 +131,7 @@ class url_var
     const string VIEW_TERM_LINK = 'dl'; // to link a view to a term
     const string DISPLAY_LIST_PAGE = 'dlp'; // the page of a list that is longer than the display list size, starting with 0
     const string DISPLAY_LIST_SIZE = 'dls'; // the number of rows of a list shown on a page, which a "... more" link raises to the next level (docs/llm/frontend.md "Short, more and all")
-    const string DISPLAY_LIST_COLUMNS = 'dlc'; // the number of column tiers of a table left out, which the edit menu of the navbar selects from the mayor columns (3, ex main) over ex minor (2) and ex marginal (1) to every column (0)
+    const string DISPLAY_LIST_COLUMNS = 'dlc'; // the number of column tiers of a table left out, which the edit menu of the navbar selects from the major columns (3, ex main) over ex minor (2) and ex marginal (1) to every column (0)
     const string DISPLAY_LIST_VARIANCE = 'dlv'; // 1 to show the variance low and high behind each number of a list or table, 0 for the numbers only
     const string DISPLAY_LIST_AS = 'dla'; // how a value table is shown: as a table, as its default charts or both (table_forms), selected by the "as" entries of the edit menu of the navbar
     const string DISPLAY_LIST_UNMATCHED = 'dlu'; // 1 to show also the values that fit no own column of a table, which are hidden by default
@@ -860,7 +860,6 @@ class url_var
     // third is the default value
     // third is the default value
     // fourth is true if the url key a mandatory
-    // views::START_ID is the database id of the view to display
     // views::START_CODE is the code id of the view to display
     const array HUMAN_TO_STD = [
         // init
@@ -868,7 +867,7 @@ class url_var
         [self::CONFIG_KEY_HUMAN, self::CONFIG_KEY],
 
         // control
-        [self::MASK_HUMAN, self::MASK, views::START_ID, true],
+        [self::MASK_HUMAN, self::MASK, views::START_CODE, true],
         [self::ORIGIN_MASK_HUMAN, self::ORIGIN_MASK],
         [self::ACTION_HUMAN, self::ACTION],
         [self::STEP_HUMAN, self::STEP],
@@ -1154,7 +1153,7 @@ class url_var
     // first entry is the from array key,
     // second is the default value
     const array STD_DEFAULT = [
-        [self::MASK, views::START_ID, true],
+        [self::MASK, views::START_CODE, true],
         [self::STEP, 0]
     ];
 
@@ -1410,23 +1409,81 @@ class url_var
 
     /**
      * the url var that selects the object of a view, which is the user to edit for the user views of
-     * views::USER_TO_EDIT_MASKS_IDS, because the url var USER is always the logged-in user
+     * views::USER_TO_EDIT_MASKS_CODE_IDS, because the url var USER is always the logged-in user
      *
-     * @param mixed $msk the id or the code id of the view e.g. views::USER_ADMIN_EDIT_ID;
+     * @param mixed $msk the id or the code id of the view e.g. views::USER_ADMIN_EDIT;
      *                   mixed, because it is user input that may also be an array e.g. from m[]=1
      * @return string e.g. USER_TO_EDIT for the admin user edit view or ID for all other views
      */
     static function id_var(mixed $msk): string
     {
-        $msk_id = 0;
-        if (is_numeric($msk)) {
-            $msk_id = (int)$msk;
-        } elseif (is_string($msk)) {
-            $msk_id = array_flip(views::TEST_VIEW_IDS)[$msk] ?? 0;
-        }
         $result = self::ID;
-        if (in_array($msk_id, views::USER_TO_EDIT_MASKS_IDS)) {
+        if (in_array(self::view_code_id($msk), views::USER_TO_EDIT_MASKS_CODE_IDS, true)) {
             $result = self::USER_TO_EDIT;
+        }
+        return $result;
+    }
+
+    /**
+     * the view of a url before url_mapper::url_to_standard, which needs the view cache e.g. for the ip block
+     *
+     * @param array $url_array the url of a request in the standard, the human or the pod independent format
+     * @return int|string the id or the code id of the view as the url names it, 0 if it names none or a list of views
+     */
+    static function view_of_url(array $url_array): int|string
+    {
+        $msk = $url_array[self::MASK_HUMAN] ?? $url_array[self::MASK_POD] ?? $url_array[self::MASK] ?? 0;
+        return (is_int($msk) or is_string($msk)) ? $msk : 0;
+    }
+
+    /**
+     * the code id of a view, by which each decision on a view is made, because the database id of a system view can
+     * differ between the pods; only for the comparison with a code id, so an unknown view is never reported
+     *
+     * @param mixed $msk the id or the code id of a view as in id_var
+     * @return string the code id of the view; an empty string for an id that is no system view or a list of views
+     */
+    static function view_code_id(mixed $msk): string
+    {
+        $result = '';
+        if (is_numeric($msk)) {
+            $result = self::view_code_ids()[(int)$msk] ?? '';
+        } elseif (is_string($msk)) {
+            $result = $msk;
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $code_id the code id of a system view e.g. views::WORD_EDIT
+     * @return int the database id of the view on this pod, 0 if it is not known (yet)
+     */
+    static function view_id(string $code_id): int
+    {
+        return (int)array_search($code_id, self::view_code_ids(), true);
+    }
+
+    /**
+     * @param mixed $msk the id or the code id of a view as in id_var
+     * @return bool true if the views of this pod are not loaded, so that an id can be any view; false for an id without
+     *              a code id if they are loaded, because it is the view of a user
+     */
+    static function is_view_unknown(mixed $msk): bool
+    {
+        return (is_numeric($msk) and (int)$msk != 0 and self::view_code_ids() == []);
+    }
+
+    /**
+     * @return array the code id of each system view by its database id: from the frontend cache of the request or until
+     *               it is loaded (e.g. for the ip block) from the types that the backend has loaded, else empty
+     */
+    private static function view_code_ids(): array
+    {
+        global $ui_sys;
+        global $sys;
+        $result = $ui_sys?->typ_lst_cache?->view_code_ids() ?? [];
+        if ($result == []) {
+            $result = $sys?->typ_lst?->view_code_ids() ?? [];
         }
         return $result;
     }
@@ -1434,7 +1491,7 @@ class url_var
     /**
      * the object id of a url before url_mapper::url_to_standard has moved e.g. the user to edit to the id
      *
-     * @param array $url_array the url of a request e.g. [MASK => views::USER_ID, USER_TO_EDIT => 6]
+     * @param array $url_array the url of a request e.g. [MASK => views::USER, USER_TO_EDIT => 6]
      * @return int|string the id by the url var of the view (see id_var) or else by the id of an
      *                    old link e.g. 'm=99&id=6', 0 if the url names no object
      */

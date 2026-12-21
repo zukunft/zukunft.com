@@ -310,15 +310,15 @@ enum messages: string
     case AND_MORE = '... more';
     // the entries of the edit menu of the navbar that select the column tiers of a table to show
     // and whether each number is shown with its variance
-    case TABLE_COLUMNS_MAYOR = 'table_columns_mayor';
+    case TABLE_COLUMNS_MAJOR = 'table_columns_major';
     case TABLE_COLUMNS_MAIN = 'table_columns_main';
     case TABLE_COLUMNS_MINOR = 'table_columns_minor';
     case TABLE_COLUMNS_ALL = 'table_columns_all';
     // added to the entry above for the same columns with the variance of each number
     case TABLE_COLUMNS_WITH_VARIANCE = 'table_columns_with_variance';
     // the tooltips of the column tier entries, each without and with the variance
-    case TABLE_COLUMNS_MAYOR_TIP = 'table_columns_mayor_tip';
-    case TABLE_COLUMNS_MAYOR_VARIANCE_TIP = 'table_columns_mayor_variance_tip';
+    case TABLE_COLUMNS_MAJOR_TIP = 'table_columns_major_tip';
+    case TABLE_COLUMNS_MAJOR_VARIANCE_TIP = 'table_columns_major_variance_tip';
     case TABLE_COLUMNS_MAIN_TIP = 'table_columns_main_tip';
     case TABLE_COLUMNS_MAIN_VARIANCE_TIP = 'table_columns_main_variance_tip';
     case TABLE_COLUMNS_MINOR_TIP = 'table_columns_minor_tip';
@@ -912,10 +912,8 @@ enum messages: string
     case FILE_REMOVE_FAILED = 'could not remove the file "'
         . self::VAR_START . self::VAR_FILE_NAME . self::VAR_END
         . '"';
-    // e.g. a config.yaml that cannot be parsed, so the static start pages are not replaced by pages without pinned views
-    case PINNED_VIEWS_NOT_FOUND = 'no pinned views found in the file "'
-        . self::VAR_START . self::VAR_FILE_NAME . self::VAR_END
-        . '"';
+    // e.g. a config that could not be loaded, so the static start pages are not replaced by pages without pinned views
+    case PINNED_VIEWS_NOT_FOUND = 'no pinned views found in the configuration of the pod below "system view startup"';
     case FORMULA_ID_MISSING = 'formula id is missing in the import message '
         . self::VAR_START . self::VAR_JSON_TEXT . self::VAR_END;
     case FORMULA_JSON_MISSING = 'formula JSON is missing in the import message '
@@ -2610,8 +2608,8 @@ enum messages: string
     // the label of a parameter group or field of the table editor is table_editor_<key> and its hint table_editor_<key>_hint
     case TABLE_EDITOR_GROUP_COLUMNS = 'table_editor_group_columns';
     case TABLE_EDITOR_COLUMN_LEVEL = 'table_editor_column_level';
-    case TABLE_EDITOR_COLUMN_MAYOR = 'table_editor_column_mayor';
-    case TABLE_EDITOR_COLUMN_MAYOR_HINT = 'table_editor_column_mayor_hint';
+    case TABLE_EDITOR_COLUMN_MAJOR = 'table_editor_column_major';
+    case TABLE_EDITOR_COLUMN_MAJOR_HINT = 'table_editor_column_major_hint';
     case TABLE_EDITOR_COLUMN_MAIN = 'table_editor_column_main';
     case TABLE_EDITOR_COLUMN_MAIN_HINT = 'table_editor_column_main_hint';
     case TABLE_EDITOR_GROUP_COLUMN_DETAILS = 'table_editor_group_column_details';
@@ -2950,6 +2948,8 @@ enum messages: string
     case FORM_TITLE_SEARCH_RESULT = 'system_title_search_result';
     // the button of a search without a result that suggests to add the pattern as a new word
     case SEARCH_ADD_WORD = 'system_search_add_word';
+    // the hint of the search that is shown instead of a view of a phrase if the url names no phrase
+    case SEARCH_PHRASE_FIRST = 'system_search_phrase_first';
     case FORM_TITLE_SEARCH_FULL = 'system_title_search_full';
     case FORM_TITLE_SANDBOX = 'system_title_sandbox';
     case FORM_TITLE_UNDO = 'system_title_undo';
@@ -3152,6 +3152,8 @@ enum messages: string
     case JOB_LIST_ALL_ONLY_ADMIN = 'job_list_all_only_admin';
     // the value of a value update job e.g. deleted after the request (job::value_of_row)
     case JOB_VALUE_MISSING = 'job_value_missing';
+    // e.g. "../login", because the url name of a pinned view is the name of a file that is written into the docroot
+    case PINNED_URL_NAME_INVALID = 'pinned_url_name_invalid';
     case SYS_LOG_LIST_ONLY_ADMIN = 'sys_log_list_only_admin';
     case SYSTEM_TIME_LIST_ONLY_ADMIN = 'system_time_list_only_admin';
     case USER_LOG_SUM_LIST_ONLY_ADMIN = 'user_log_sum_list_only_admin';
@@ -3566,7 +3568,7 @@ enum messages: string
     case NAVBAR_LIGHT_MODE = 'navbar_light_mode';
     case NAVBAR_LIGHT_MODE_TIP = 'navbar_light_mode_tip';
     case NAVBAR_SETTINGS = 'navbar_settings';
-    // the job dashboard of a logged-in user (views::USER_JOBS_ID, see system_page::user_jobs)
+    // the job dashboard of a logged-in user (views::USER_JOBS, see system_page::user_jobs)
     case NAVBAR_JOBS = 'navbar_jobs';
     case NAVBAR_DASHBOARD = 'navbar_dashboard';
     case NAVBAR_LOGOUT = 'navbar_logout';

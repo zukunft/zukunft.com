@@ -37,6 +37,8 @@ use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
 include_once paths::MODEL_HELPER . 'config_numbers.php';
+include_once paths::MODEL_LANGUAGE . 'translation.php';
+include_once paths::MODEL_LANGUAGE . 'translation_list.php';
 include_once paths::MODEL_PHRASE . 'phrase.php';
 include_once paths::MODEL_PHRASE . 'phrase_list.php';
 include_once paths::MODEL_RESULT . 'result_list.php';
@@ -49,6 +51,7 @@ include_once paths::MODEL_VALUE . 'value_time.php';
 include_once paths::MODEL_VALUE . 'value_time_series.php';
 include_once paths::MODEL_VALUE . 'value_ts_data.php';
 include_once paths::MODEL_VALUE . 'value_list.php';
+include_once paths::SHARED_CONST . 'groups.php';
 include_once paths::SHARED_CONST . 'sources.php';
 include_once paths::SHARED_CONST . 'triples.php';
 include_once paths::SHARED_CONST . 'values.php';
@@ -71,6 +74,8 @@ include_once test_paths::UTILS . 'test_cleanup.php';
 include_once test_paths::UTILS . 'test_lib.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\helper\config_numbers;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation_list;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\cfg\result\result_list;
@@ -84,6 +89,7 @@ use Zukunft\ZukunftCom\main\php\cfg\value\value_text;
 use Zukunft\ZukunftCom\main\php\cfg\value\value_time;
 use Zukunft\ZukunftCom\main\php\cfg\value\value_time_series;
 use Zukunft\ZukunftCom\main\php\cfg\value\value_ts_data;
+use Zukunft\ZukunftCom\main\php\shared\const\groups;
 use Zukunft\ZukunftCom\main\php\shared\const\sources;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\const\values;
@@ -140,6 +146,19 @@ class test_values extends test_objects
         $t_grp = new test_groups($this->env);
         $grp = $t_grp->group_filled();
         return new value($this->env->usr1, round(values::PI_LONG, 13), $grp);
+    }
+
+    /**
+     * @return value the test value whose description also has a German translation e.g. as imported
+     */
+    function value_translated(): value
+    {
+        $trl = new translation(languages::TRANSLATE_ID);
+        $trl->description = groups::TN_READ_COM . ' ' . languages::TRANSLATE;
+        $val = $this->value_with_description();
+        $val->grp()->trl_lst = new translation_list();
+        $val->grp()->trl_lst->add($trl);
+        return $val;
     }
 
     /**
@@ -460,6 +479,54 @@ class test_values extends test_objects
         $t_phr = new test_phrases($this->env);
         $grp = $t_phr->list_cache_switch($names)->get_grp_id($msg, false);
         return new value($this->env->usr1, (float)$allowed, $grp);
+    }
+
+    /**
+     * the values that the import of the part of the start page of config.yaml creates, the last one first, because the
+     * database gives them in any order
+     *
+     * @param array $startup the part "startup" of config.yaml
+     * @return array the text values with their phrases, where each phrase name has the same id in every value
+     */
+    function startup_values(array $startup): array
+    {
+        $msg = new user_message(); // a test builder is an entry point, so it creates the message the conversion reports into
+        $t_wrd = new test_words($this->env);
+        $entries = $this->startup_entries($startup, triples::CONFIG_STARTUP_PATH);
+        $key_names = array_unique(array_merge(...array_column($entries, 0)));
+        $key_ids = array_flip(array_values($key_names));
+        $result = [];
+        foreach (array_reverse($entries) as [$names, $text]) {
+            $phr_lst = new phrase_list($this->env->usr1);
+            foreach ($names as $name) {
+                $id = test_words::CONFIG_KEY_ID_OFFSET + $key_ids[$name];
+                $phr_lst->add_by_name_direct($t_wrd->word_config_key($name, $id)->phrase(), $msg);
+            }
+            $grp = $phr_lst->get_grp_id($msg, false);
+            $result[] = new value_text($this->env->usr1, $text, $grp);
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $part a part of config.yaml
+     * @param array $path the config.yaml keys above the part
+     * @return array the key path and the text of each value of the part, without the empty texts, which are not imported
+     */
+    private function startup_entries(array $part, array $path): array
+    {
+        $result = [];
+        unset($part[words::TOOLTIP_COMMENT]);
+        foreach ($part as $key => $entry) {
+            if ($key == words::SYS_CONF_VALUE) {
+                $result[] = [$path, $entry];
+            } elseif (is_array($entry)) {
+                $result = array_merge($result, $this->startup_entries($entry, [...$path, $key]));
+            } elseif ($entry != '') {
+                $result[] = [[...$path, $key], $entry];
+            }
+        }
+        return $result;
     }
 
     /**
@@ -872,7 +939,7 @@ class test_values extends test_objects
      * the potential loss and the potential gain of every global problem of solution_prio.json,
      * so that the start page table of the global issues can be tested with the data that the
      * import creates: per problem the loss in trillion EUR and the gain of its solution in
-     * billion htp, the eight problems whose numbers are an estimate marked with "assumed"
+     * billion HTP, the eight problems whose numbers are an estimate marked with "assumed"
      *
      * @return value_list the cost and gain values of the global problems as defined in
      *         solution_prio.json, e.g. to test the start page table of the global issues
@@ -1007,7 +1074,7 @@ class test_values extends test_objects
      * @param phrase $problem the problem of the row
      * @param phrase $solution the solution of the row
      * @param bool $is_assumed true if the number is an estimate and not taken from a source
-     * @return array the phrases of the potential gain in billion htp
+     * @return array the phrases of the potential gain in billion HTP
      */
     function solution_prio_gain_phrases(phrase $problem, phrase $solution, bool $is_assumed): array
     {
@@ -1261,7 +1328,7 @@ class test_values extends test_objects
      * the ranking values with the loss of the reason, the variance of the loss of the first problem
      * and per problem a number in each minor and marginal column, so that every selection of the
      * start page sub menus shows its own columns: the main tier the reason columns, the minor
-     * tier the loss in percent of the GDP and of the htp, the initial effort and the loss
+     * tier the loss in percent of the GDP and of the HTP, the initial effort and the loss
      * reduction, the full table the reward ratio, and the variance selection the bounds
      *
      * @return value_list the ranking values plus the numbers of every column tier and the variance bounds
@@ -1361,7 +1428,7 @@ class test_values extends test_objects
 
     /**
      * the ranking values of the start page plus a number of a problem whose only column is the
-     * "cost" column, which is a main column, so that the simple table of the mayor columns
+     * "cost" column, which is a main column, so that the simple table of the major columns
      * would show the row of that number without any number
      *
      * @return value_list the ranking values plus one number in a main column
@@ -1503,7 +1570,7 @@ class test_values extends test_objects
      * the absolute loss in trillion EUR and the loss as a share of the global happy time points,
      * so that a table with one column per unit can be tested
      *
-     * @return value_list the potential loss in trillion EUR and in percent htp
+     * @return value_list the potential loss in trillion EUR and in percent HTP
      */
     function value_list_two_units(): value_list
     {
@@ -1531,10 +1598,10 @@ class test_values extends test_objects
     }
 
     /**
-     * the potential loss like on the start page: in trillion EUR for two problems and in htp only
+     * the potential loss like on the start page: in trillion EUR for two problems and in HTP only
      * for global warming but with the biggest number, so that the unit of most values must lead
      *
-     * @return value_list the potential loss in trillion EUR of two problems and in htp of one
+     * @return value_list the potential loss in trillion EUR of two problems and in HTP of one
      */
     function value_list_unit_majority(): value_list
     {
@@ -1563,10 +1630,10 @@ class test_values extends test_objects
     }
 
     /**
-     * the potential gain like on the start page: in billion htp for two problems and in trillion
+     * the potential gain like on the start page: in billion HTP for two problems and in trillion
      * EUR only for global warming, so that only a unit definition can let the EUR column lead
      *
-     * @return value_list the potential gain in billion htp of two problems and in trillion EUR of one
+     * @return value_list the potential gain in billion HTP of two problems and in trillion EUR of one
      */
     function value_list_gain_units(): value_list
     {
@@ -1586,7 +1653,7 @@ class test_values extends test_objects
     }
 
     /**
-     * @return value_list_ui the potential gain mostly in billion htp for frontend unit testing
+     * @return value_list_ui the potential gain mostly in billion HTP for frontend unit testing
      */
     function value_list_gain_units_ui(): value_list_ui
     {

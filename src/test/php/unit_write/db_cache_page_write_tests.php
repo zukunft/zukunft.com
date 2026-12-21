@@ -42,6 +42,7 @@ include_once paths::SHARED . 'api.php';
 include_once paths::SHARED . 'url_var.php';
 include_once paths::SHARED_CONST . 'users.php';
 include_once paths::SHARED_CONST . 'views.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::WEB . 'frontend.php';
 include_once test_paths::CONST . 'word_names.php';
@@ -57,6 +58,7 @@ use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\api;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\web\frontend;
 use Zukunft\ZukunftCom\test\php\const\word_names;
@@ -128,7 +130,7 @@ class db_cache_page_write_tests
         // an api message is cached in the same url keyed table, keyed by the api, its parameters and the user
         $test_name = 'an api message that has not been cached returns null';
         $par = [api::JSON_LIST_PHRASE_IDS => db_cache_tests::TV_PHRASE_IDS];
-        $api_key = db_cache_page::api_key(result_list::class, $par, $t->usr1->id());
+        $api_key = db_cache_page::api_key(result_list::class, $par, $t->usr1->id(), languages::DEFAULT_ID);
         $t->assert_true($test_name, $cac_check->json_by_key($api_key, $msg) === null);
 
         $test_name = 'the cached api message is returned for the key';
@@ -172,8 +174,8 @@ class db_cache_page_write_tests
 
         // an import changes the standard data, so the answers of the data apis are dropped
         $test_name = 'an import removes the cached answer of a data api';
-        $data_key = db_cache_page::api_key(phrase_data::class, [url_var::ID => word_names::TEST_ADD_ID], users::SYSTEM_TEST_ID);
-        $other_key = db_cache_page::api_key(user::class, [url_var::ID => word_names::TEST_ADD_ID], users::SYSTEM_TEST_ID);
+        $data_key = db_cache_page::api_key(phrase_data::class, [url_var::ID => word_names::TEST_ADD_ID], users::SYSTEM_TEST_ID, languages::DEFAULT_ID);
+        $other_key = db_cache_page::api_key(user::class, [url_var::ID => word_names::TEST_ADD_ID], users::SYSTEM_TEST_ID, languages::DEFAULT_ID);
         $cac_page->save_json($data_key, self::TV_API_JSON, new DateTime(), $msg);
         $cac_page->save_json($other_key, self::TV_API_JSON, new DateTime(), $msg);
         $cac_page->del_data_answers($msg);

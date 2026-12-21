@@ -1185,7 +1185,7 @@ class test_words extends test_objects
     }
 
     /**
-     * @return word "cost" used e.g. as a mayor table column of the global problems
+     * @return word "cost" used e.g. as a major table column of the global problems
      */
     function word_cost(): word
     {
@@ -1268,12 +1268,12 @@ class test_words extends test_objects
     }
 
     /**
-     * @return word "mayor" that names the column tier and the chart type tier of the mayor columns
+     * @return word "major" that names the column tier and the chart type tier of the major columns
      */
-    function word_mayor(): word
+    function word_major(): word
     {
         $wrd = new word($this->env->usr1);
-        $wrd->set(word_names::MAYOR_ID, word_names::MAYOR);
+        $wrd->set(word_names::MAJOR_ID, word_names::MAJOR);
         return $wrd;
     }
 

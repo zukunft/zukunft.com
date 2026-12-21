@@ -602,7 +602,7 @@ class sandbox_value extends sandbox
         $behind = $mark_html;
         $url = $this->phr_lst()->calculator_url($calc_refines, $url_arr);
         if ($url == '') {
-            $url = $html->url_back($this->default_view_id(), $this->id(), $url_arr);
+            $url = $html->url_back($this->default_view_code_id(), $this->id(), $url_arr);
         } else {
             // the mark is inside the link, so that a click on any part of the number opens the calculator
             $txt .= $mark_html;
@@ -708,11 +708,11 @@ class sandbox_value extends sandbox
      * page; the class to view map of view_list::default_id cannot be used here, because
      * including the view list would close the circle value -> sandbox_value -> view_list -> value
      *
-     * @return int the view id of the default page of a value
+     * @return string the code id of the default page of a value
      */
-    protected function default_view_id(): int
+    protected function default_view_code_id(): string
     {
-        return views::VALUE_DEFAULT_ID;
+        return views::VALUE;
     }
 
     /**

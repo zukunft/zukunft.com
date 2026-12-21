@@ -1,4 +1,4 @@
-PREPARE value_big_by_user_list_by_ids_2 (text[]) AS
+PREPARE value_big_by_user_list_by_ids_2 (bigint[]) AS
     SELECT     s.group_id,
                s.excluded,
                l.user_id,

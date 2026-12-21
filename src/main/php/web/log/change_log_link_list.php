@@ -90,7 +90,7 @@ class change_log_link_list extends ListBase
     function load_by_object(string $class, user_message $msg, int|string $id = 1, user|null $usr = null): user_message
     {
         $json = $this->load_api_by_object($class, $msg, $id, $usr);
-        $this->set_from_json(json_decode($json, true));
+        $msg->merge($this->set_from_json($json));
         return $msg;
     }
 

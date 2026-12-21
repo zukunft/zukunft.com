@@ -337,6 +337,7 @@ class user_ui_tests
         $test_name = '... but no icon to the values of the other users';
         $t->assert_text_not_contains($test_name, $undo_page, icons::OTHERS);
         $t->html_page_test($undo_page, 'user', 'user_log_undo', $msg, $base_url, $lan);
+        $this->run_undo_language($t);
 
         $others_page = $log->all_user_overwrites(
             $usr_sys_ui, new change_log_list_ui(), $msg, true, msg_id::ALL_USER_OVERWRITES,
@@ -847,6 +848,76 @@ class user_ui_tests
         $sum_ui = $t_usr->log_sum_ui();
         $added = $sum_lst->add($sum_ui);
         $t->assert_true($test_name, $added);
+    }
+
+    /**
+     * the undo of the all user overwrites column changes the text of the language of the change, which
+     * can differ from the language of the page
+     *
+     * @param test_cleanup $t the test environment
+     */
+    private function run_undo_language(test_cleanup $t): void
+    {
+        global $ui_sys;
+
+        $t_log = new test_log($t);
+        // the url builders read the language of the page from the request cache
+        $lan_keep = $ui_sys->lan ?? null;
+        $par_en = url_var::LANGUAGE . url_var::EQ . languages::DEFAULT;
+        $par_de = url_var::LANGUAGE . url_var::EQ . languages::TRANSLATE;
+
+        $ui_sys->lan = languages::TRANSLATE;
+        $test_name = 'the undo of an English change on a German page opens the English confirm page';
+        $undo_html = $this->undo_html($t, $t_log->log_list_word_overwrite_ui());
+        $t->assert_text_contains($test_name, $undo_html, $par_en);
+        $test_name = '... and not the German one';
+        $t->assert_text_not_contains($test_name, $undo_html, $par_de);
+        $test_name = 'the undo of a German change on a German page opens the German confirm page';
+        $undo_html = $this->undo_html($t, $t_log->log_list_word_overwrite_ui(languages::TRANSLATE_ID));
+        $t->assert_text_contains($test_name, $undo_html, $par_de);
+        $test_name = '... and not the English one';
+        $t->assert_text_not_contains($test_name, $undo_html, $par_en);
+
+        $ui_sys->lan = null;
+        $test_name = 'the undo of a German change on an English page opens the German confirm page';
+        $undo_html = $this->undo_html($t, $t_log->log_list_word_overwrite_ui(languages::TRANSLATE_ID));
+        $t->assert_text_contains($test_name, $undo_html, $par_de);
+        // the first German text has no old value, so its undo opens the form with an empty text
+        $test_name = '... with the empty old text';
+        $t->assert_text_contains($test_name, $undo_html,
+            url_var::DESCRIPTION . '=&amp;' . url_var::PRE . url_var::DESCRIPTION . '=');
+        // negative: a page in the default language links the undo of its own language without it
+        $test_name = 'the undo of an English change on an English page names no language';
+        $undo_html = $this->undo_html($t, $t_log->log_list_word_overwrite_ui());
+        $t->assert_text_not_contains($test_name, $undo_html, ';' . url_var::LANGUAGE . url_var::EQ);
+        $test_name = '... but has the undo icon';
+        $t->assert_text_contains($test_name, $undo_html, icons::UNDO);
+
+        $ui_sys->lan = $lan_keep;
+    }
+
+    /**
+     * @param test_cleanup $t the test environment
+     * @param change_log_list_ui $chg_lst the changes of the system user
+     * @return string the link of the undo icon in the all user overwrites column, because the other links
+     *                of the column are always in the language of the page
+     */
+    private function undo_html(test_cleanup $t, change_log_list_ui $chg_lst): string
+    {
+        $log = new ui_log();
+        $msg = new user_message(); // only for the config of the column, which reports nothing here
+        $usr_ui = new user_ui($t->usr_system->api_json());
+        $usr_ui->chg_log = $chg_lst;
+        $result = $log->all_user_overwrites(
+            $usr_ui, new change_log_list_ui(), $msg, true, msg_id::ALL_USER_OVERWRITES,
+            [], [change_log_actions::UNDO]);
+        $icon_pos = strpos($result, icons::UNDO);
+        if ($icon_pos !== false) {
+            $icon_end = $icon_pos + strlen(icons::UNDO);
+            $link_start = (int)strrpos(substr($result, 0, $icon_pos), '<' . html_base::A . ' ');
+            $result = substr($result, $link_start, $icon_end - $link_start);
+        }
+        return $result;
     }
 
 }

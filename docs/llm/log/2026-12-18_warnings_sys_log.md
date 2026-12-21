@@ -100,6 +100,7 @@ which each one that a test or a page reaches writes a row.
 | `cfg/helper/db_object_seq_id_user.php` | user id warning | with class and id |
 | `cfg/helper/db_object_seq_id_user.php`, `unit/sandbox_tests.php`, `unit/change_log_tests.php` | `row_mapper`: `log_warning` of the user id mismatch | `log_warning_on_msg` with `USER_ID_MISMATCH` | the tests of the removed `row_user_is_owner` are replaced (developer request of 2026-12-19): a word row of another owner and a change row of another author map without the warning, with the owner or author; negative: an element row of another user still warns | after the fixes of sandbox, change_log and job the warning remains, and no other caller is found in the code (db_cache and element load only rows of their own user), so the next run names the object |
 | `api/config/index.php` | error answer | `log_warning_msg` with part, user and message text | the user cannot fix a config that is not sent, so the admin gets the cause that was lost with the header warning |
+| `cfg/helper/db_object_seq_id.php`, `unit_write/import_write_tests.php` | `load_db`: `reset()` | `reset(true)` | the caller that the new text names ("object user id 0 … of db_cache 44"): the reload before an update lost the user, unlike the reload of `sandbox`, `sandbox_multi`, `value_base` and `ip_range`, so each update of a cached config row warned |
 
 ### Lessons learned
 

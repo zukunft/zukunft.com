@@ -1042,19 +1042,19 @@ class use_case_ui_tests
         $t->assert_text_contains($test_name, $editor_html, $html->script_data(system_page::CALC_EDITOR_SEED_ID, []));
         $test_name = '... and the session token, which the save sends to the api in the csrf header';
         $t->assert_text_contains($test_name, $editor_html, $html->form_session_token());
-        // a save refused for the session links to the login, which names the pinned id of the login view
+        // a save refused for the session links to the login, which names the id of the login view on this pod
         $test_name = '... and the login url with the editor page as its way back, for a save refused for the session';
         $editor_url = [url_var::MASK => views::CALCULATOR_EDITOR_ID, url_var::ID => $wrd->id()];
         $editor_login = new system_page()->calculator_editor($wrd, $msg, $dto, $editor_url);
         // the import of the editor links the format of its json file next to the button
         $docs_url = new markdown()->doc_url(markdown::DOC_CALCULATOR_JSON);
         $t->assert_text_contains($test_name, $editor_login, $html->script_data(system_page::CALC_EDITOR_LINKS_ID, [
-            system_page::CALC_EDITOR_LOGIN => $html->url_with_back(api::LOGIN_SCRIPT, $editor_url),
+            system_page::CALC_EDITOR_LOGIN => $html->url_with_back($html->view_url(views::LOGIN), $editor_url),
             system_page::CALC_EDITOR_DOCS => $docs_url]));
         // negative: without the url of the page the login returns to the start page
         $test_name = '... but the plain login url without the url of the page';
         $t->assert_text_contains($test_name, $editor_html, $html->script_data(system_page::CALC_EDITOR_LINKS_ID, [
-            system_page::CALC_EDITOR_LOGIN => api::LOGIN_SCRIPT,
+            system_page::CALC_EDITOR_LOGIN => $html->view_url(views::LOGIN),
             system_page::CALC_EDITOR_DOCS => $docs_url]));
         // a selected formula is changed in the formula editor, which the calculator editor starts with its own hosts
         $test_name = '... with the formula editor script before the calculator editor script, which starts it';
@@ -1201,6 +1201,21 @@ class use_case_ui_tests
         $test_name = '... which is no input item';
         $t->assert($test_name, $this->zh_input_names($cac_kwd, $msg), [
             triple_names::CALC_ZH_INPUT_INHABITANTS, triple_names::CALC_ZH_INPUT_CANTON, triple_names::CALC_ZH_INPUT_YEAR]);
+        // the database id of a verb can differ per pod, so the verbs are selected by their code id
+        $test_name = 'the items are the same on a pod with other verb ids';
+        $cac_pod = $t_phr->list_calculator_ui();
+        foreach ($cac_pod->lst() as $phr) {
+            $phr->get_verb()?->set_id($phr->get_verb()->id() * -1);
+        }
+        $pod_names = $this->zh_input_names($cac_pod, $msg);
+        $t->assert($test_name, $pod_names, [
+            triple_names::CALC_ZH_INPUT_INHABITANTS, triple_names::CALC_ZH_INPUT_CANTON, triple_names::CALC_ZH_INPUT_YEAR]);
+        // negative: a verb of the user has no code id, so it links no item
+        $test_name = '... but a verb without a code id links no item';
+        foreach ($cac_pod->lst() as $phr) {
+            $phr->get_verb()?->set_code_id('');
+        }
+        $t->assert($test_name, $this->zh_input_names($cac_pod, $msg), []);
         $test_name = 'an item without a label shows the label of its phrase';
         $t->assert($test_name, $calc->label($inputs[0]), triple_names::CALC_INHABITANTS_LABEL_COM);
         $test_name = 'the label of the item wins over the label of its phrase';
@@ -1212,13 +1227,13 @@ class use_case_ui_tests
         $test_name = '... and nothing if its phrase has none';
         $t->assert($test_name, $calc->hint($inputs[1]), '');
         $grp = $calc->items(triples::CALCULATOR_ROW_GROUP)[0];
-        $rows = $calc->sub_items($grp, verbs::HAS_ID);
+        $rows = $calc->sub_items($grp, verbs::HAS);
         $test_name = 'the rows of a row group follow the order chain';
         $t->assert($test_name, array_map(fn($item) => $item->name(), $rows), [
             triple_names::CALC_ZH_ROW_BE, triple_names::CALC_ZH_ROW_INHABITANTS]);
         // negative: the row group has no filter, so it has no sub-items with the filter verb
         $test_name = 'a row group has no filter sub-items';
-        $grp_flt = $calc->sub_items($grp, verbs::WITH_ID);
+        $grp_flt = $calc->sub_items($grp, verbs::WITH);
         $t->assert($test_name, $grp_flt, []);
         $test_name = 'a row built from the group phrase shows the other phrase';
         $t->assert($test_name, $calc->label($rows[0], $grp), word_names::BE);
@@ -2783,8 +2798,8 @@ class use_case_ui_tests
 
         $lib = new library();
         $html = new html_base();
-        // the new number links to the default view of the saved value
-        $val_url = $html->url_back(views::VALUE, (string)values::PI_MATH_ID, $form);
+        // the new number links to the default view of the saved value, named by its code id like on every pod
+        $val_url = $html->url_back_as_named(views::VALUE, (string)values::PI_MATH_ID, $form);
         $test_name = 'the confirmation names the label, the new number as a link and the old number with the unit';
         $saved_txt = $lib->msg_var_text([$ui->calculator_saved_text($form, $changed)]);
         $expected = triple_names::CALC_INHABITANTS_LABEL_COM . ' changed to '

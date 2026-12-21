@@ -215,6 +215,16 @@ class phrase_data_read_tests
             $this->names($vars[json_fields::WORDS] ?? []),
             $this->names($vars[json_fields::TRIPLES] ?? []));
         $t->assert($test_name, $this->result_names_not_in($res_objs, $phr_names), []);
+        // the phrases are collected in several steps, of which each loads only the missing phrases
+        $test_name = '... like the phrases that each triple is built from';
+        $sides = $this->triple_sides($vars[json_fields::TRIPLES] ?? []);
+        $t->assert($test_name, array_values(array_diff($sides, $phr_names)), []);
+        // negative: a phrase found by more than one step is not added twice
+        $test_name = '... and no phrase is part of the data twice';
+        $wrd_ids = array_column($vars[json_fields::WORDS] ?? [], json_fields::ID);
+        $trp_ids = array_column($vars[json_fields::TRIPLES] ?? [], json_fields::ID);
+        $doubles = count($wrd_ids) - count(array_unique($wrd_ids)) + count($trp_ids) - count(array_unique($trp_ids));
+        $t->assert($test_name, $doubles, 0);
         // negative: no result of another page e.g. the stored result of a use case value of a walked phrase
         $test_name = '... and that names the requested phrase';
         $other_res = $this->values_by_phrase($res_objs, triple_names::EXAMPLE_PV_INSTALLATION, false);
@@ -290,14 +300,17 @@ class phrase_data_read_tests
         $phr_tbl->load_by_name($tbl_sample[json_fields::SELECTION][0] ?? '', $msg);
         $tbl_vars = $phd->export_json($phr_tbl->id(), phrase_data_walks::FROM, true, $msg);
         $t->write_api_actual_file(test_files::PHRASE_DATA_TABLE_EDITOR, $tbl_vars);
-        $t->assert_contains($test_name, $this->names($tbl_vars[json_fields::WORDS] ?? []), $this->names($tbl_sample[json_fields::WORDS]), $t::TIMEOUT_LIMIT_IMPORT);
+        // a word of an expression that is also a formula e.g. prior is part of the data as the formula
+        $tbl_frm_names = $this->names($tbl_vars[json_fields::FORMULAS] ?? []);
+        $tbl_wrd_names = array_merge($this->names($tbl_vars[json_fields::WORDS] ?? []), $tbl_frm_names);
+        $t->assert_contains($test_name, $tbl_wrd_names, $this->names($tbl_sample[json_fields::WORDS]), $t::TIMEOUT_LIMIT_IMPORT);
         $t->assert_msg($test_name, $msg);
         $msg->reset();
         $test_name = '... every triple, also the rows below the phrase';
         $tbl_trp_keys = $this->triple_keys($tbl_vars[json_fields::TRIPLES] ?? []);
         $t->assert_contains($test_name, $tbl_trp_keys, $this->triple_keys($tbl_sample[json_fields::TRIPLES]));
         $test_name = '... every formula';
-        $t->assert_contains($test_name, $this->names($tbl_vars[json_fields::FORMULAS] ?? []), $this->names($tbl_sample[json_fields::FORMULAS]));
+        $t->assert_contains($test_name, $tbl_frm_names, $this->names($tbl_sample[json_fields::FORMULAS]));
         $test_name = '... every source';
         $t->assert_contains($test_name, $this->names($tbl_vars[json_fields::SOURCES] ?? []), $this->names($tbl_sample[json_fields::SOURCES]));
         $test_name = '... every value, also of the parent rows';
@@ -316,7 +329,6 @@ class phrase_data_read_tests
         $t->assert_contains_not($test_name, $tbl_trp_names, [triple_names::PUBLIC_SECTOR]);
         // negative: export is only a side of the keyword export (system), so the formula that the PV page assigns to it is not added
         $test_name = '... and no formula of a word that only names a triple';
-        $tbl_frm_names = $this->names($tbl_vars[json_fields::FORMULAS] ?? []);
         $t->assert_contains_not($test_name, $tbl_frm_names, [formula_names::DELIVERED_ELECTRICITY]);
 
         // a text of a calculator page names its sources by a placeholder, also a source of which the page has no

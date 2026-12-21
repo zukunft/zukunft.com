@@ -28,6 +28,9 @@ PREPARE source_by_name_lan (bigint, bigint, text) AS
                                AND lo.source_name = $3)) OR ((u.source_name = $3 OR (s.source_name = $3
                                AND u.source_name IS NULL)) IS TRUE
                                AND NOT EXISTS (SELECT ns.source_id FROM sources ns
+     LEFT JOIN user_sources nu  ON ns.source_id = nu.source_id
+                               AND nu.user_id = $1
+                               AND nu.language_id = 1
      LEFT JOIN user_sources nlu ON ns.source_id = nlu.source_id
                                AND nlu.user_id = $1
                                AND nlu.language_id = $2
@@ -35,4 +38,5 @@ PREPARE source_by_name_lan (bigint, bigint, text) AS
                                AND nlo.user_id = ns.user_id
                                AND nlo.language_id = $2
          WHERE (nlu.source_name = COALESCE(u.source_name, s.source_name) OR (nlu.source_name IS NULL
-           AND nlo.source_name = COALESCE(u.source_name, s.source_name))))));
+           AND nlo.source_name = COALESCE(u.source_name, s.source_name)))
+           AND COALESCE(nu.excluded, ns.excluded, 0) = 0)));

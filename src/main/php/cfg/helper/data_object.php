@@ -2180,9 +2180,6 @@ class data_object
                             // TODO Prio 3 the import intentionally tolerates first-try element refresh
                             //   failures, so $msg_elm is dropped instead of merged into $msg;
                             //   log the dropped messages as a warning so they are not lost for review
-                            // TODO Prio 1 fix the stored reference text of e.g. formula "increase", which does not
-                            //   match its expression ("{w227}=({f43}-{f45})/{f45}" with the missing terms f43, f45
-                            //   and w227), so that the element refresh no longer fails and the formula is saved again
                             log_warning('formula element refresh failed for ' . $frm->dsp_id()
                                 . ' and the messages are dropped because ' . $msg_elm->all_message_text());
                         }

@@ -263,6 +263,37 @@ class config_tests
         $cfg = $cfg_pod;
 
 
+        $t->subheader($ts . 'of the yaml');
+
+        // the setup imports the system data before the config, so it reads the settings direct from config.yaml
+        $cfg_yaml = $t_val->config_empty();
+        $yml_arr = new test_config_trees($t)->yaml();
+        $test_name = 'a parsed config.yaml fills the lookup rows';
+        $t->assert_true($test_name, $cfg_yaml->set_yaml($yml_arr));
+        $test_name = '... with a plain setting';
+        $names = [test_config_trees::RETRY, test_config_trees::START_DELAY, test_config_trees::SEC];
+        $t->assert($test_name, $cfg_yaml->get_by($names), (float)test_config_trees::START_DELAY_VALUE);
+        $test_name = '... with a boolean of a sys-conf-value as a number like the import';
+        $t->assert($test_name, $cfg_yaml->get_by([test_config_trees::CACHE, test_config_trees::PAGE]), (float)true);
+        $test_name = '... with a text of a sys-conf-value';
+        $names = [test_config_trees::USER, test_config_trees::LANGUAGE];
+        $t->assert($test_name, $cfg_yaml->get_by($names), test_config_trees::LANGUAGE_VALUE);
+        // negative: a tooltip only describes its key and an empty text is no setting
+        $test_name = '... but a tooltip is no setting';
+        $t->assert_null($test_name, $cfg_yaml->get_by_names([words::TOOLTIP_COMMENT]));
+        $test_name = '... and neither an empty text';
+        $t->assert_null($test_name, $cfg_yaml->get_by_names([test_config_trees::PV, test_config_trees::VIEW_NAME]));
+        $test_name = 'the config of the setup has the import settings without a database';
+        $cfg_setup = $t_val->config_empty();
+        $cfg_setup->load_yaml($msg);
+        $max_err = (int)$cfg_setup->get_by([triples::MAX_ERRORS, words::IMPORT]);
+        // reading and parsing config.yaml takes longer than a normal unit function
+        $t->assert_greater_zero($test_name, $max_err, $t::TIMEOUT_LIMIT_FILE);
+        // negative: an empty config.yaml
+        $test_name = 'an empty config.yaml does not fill the lookup rows';
+        $t->assert_false($test_name, $t_val->config_empty()->set_yaml([]));
+
+
         $t->subheader($ts . 'tree');
 
         // the tree of config.yaml keeps the key order and the tooltips for the frontend

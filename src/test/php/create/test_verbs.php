@@ -238,7 +238,7 @@ class test_verbs extends test_objects
      */
     static function verb_part(): verb
     {
-        return new verb(verbs::PART_ID, verbs::PART_NAME, verbs::PART_NAME);
+        return new verb(verbs::PART_ID, verbs::PART_NAME, verbs::PART);
     }
 
     /**
@@ -304,7 +304,7 @@ class test_verbs extends test_objects
      */
     function verb_with(): verb
     {
-        $vrb = new verb(verbs::WITH_ID, verbs::WITH, verbs::CAN_CONTAIN_NAME_REVERSE);
+        $vrb = new verb(verbs::WITH_ID, verbs::WITH_NAME, verbs::WITH);
         $vrb->set_user($this->env->usr1);
         return $vrb;
     }

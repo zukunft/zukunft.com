@@ -42,6 +42,7 @@ use Zukunft\ZukunftCom\main\php\cfg\group\group;
 use Zukunft\ZukunftCom\main\php\cfg\language\translation;
 use Zukunft\ZukunftCom\main\php\cfg\language\translation_list;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
+use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
@@ -49,6 +50,8 @@ use Zukunft\ZukunftCom\main\php\cfg\word\word_list;
 use Zukunft\ZukunftCom\main\php\shared\const\groups;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\test\php\const\triple_names;
 use Zukunft\ZukunftCom\test\php\const\word_names;
 use Zukunft\ZukunftCom\test\php\create\test_db_load;
@@ -108,6 +111,10 @@ class group_write_tests
         // phrases to changes_big (docs/llm/log/2026-12-14_group_translation.md)
         $this->run_translations($t, groups::TN_ADD_PRIME_FUNC);
         $this->run_translations($t, groups::TN_ADD_BIG_FUNC);
+        $this->run_translated_name_used($t, groups::TN_ADD_PRIME_FUNC, groups::TN_ADD_BIG_FUNC);
+        $this->run_user_name($t, groups::TN_ADD_PRIME_FUNC);
+        $this->run_user_name($t, groups::TN_ADD_MOST_FUNC);
+        $this->run_del_used($t, groups::TN_ADD_PRIME_FUNC);
 
         $t->subheader($ts . 'rename');
         $i = 0;
@@ -275,7 +282,9 @@ class group_write_tests
         $test_name = 'an admin takes over the standard translation of ' . $grp_name;
         $grp_adm = new group($t->usr_admin);
         $grp_adm->load_by_id($grp_id, $msg_adm);
-        $grp_adm->take_ownership($msg_adm);
+        $t->assert_true('... with the ownership', $grp_adm->take_ownership($msg_adm));
+        $t->assert_multi_owner($grp_adm, $t->usr_admin, 'the admin is the owner of ' . $grp_name);
+        $test_name = 'the standard translation of ' . $grp_name . ' is moved to the admin';
         $trl_usr = $this->translation_users($grp, $msg);
         $t->assert($test_name, $trl_usr, [$t->usr_admin->id()], $t::TIMEOUT_LIMIT_DB, $msg_adm->text());
 
@@ -284,8 +293,173 @@ class group_write_tests
         $trl_usr = $this->translation_users($grp, $msg);
         $t->assert($test_name, $trl_usr, [], $t::TIMEOUT_LIMIT_DB, $msg_adm->text());
         // the first user is the owner again, so that the delete test below removes the group
-        $grp_adm->set_owner($t->usr1->id(), $msg_adm);
+        $test_name = 'the first user is the owner of ' . $grp_name . ' again';
+        $t->assert_true($test_name, $grp_adm->set_owner($t->usr1->id(), $msg_adm));
+        $t->write_multi_owner($grp, $grp_name);
         $msg->reset();
+    }
+
+    /**
+     * a translated name of a group is refused if another group, also one of another table, has this name in the
+     * language, either as a translation or as the default name of a group without a translation
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @param string $grp_name the name of a group of this test with the first test user as owner
+     * @param string $other_name the name of another group of this test
+     * @return void
+     */
+    function run_translated_name_used(test_cleanup $t, string $grp_name, string $other_name): void
+    {
+        $t->subheader('db write group translated name of ' . $grp_name . ' is unique');
+        $msg = new user_message($t->usr1);
+        $grp = new group($t->usr1);
+        $grp->load_by_name($grp_name, $msg);
+        $other = new group($t->usr1);
+        $other->load_by_name($other_name, $msg);
+        $name_de = $grp_name . ' ' . languages::TRANSLATE;
+        $this->save_translation($grp, $name_de, '', $msg);
+
+        $test_name = 'the translated name of ' . $grp_name . ' is refused for ' . $other_name;
+        $used_txt = $this->name_used_text($t->usr1, $grp->id(), $name_de);
+        $this->save_translation($other, $name_de, '', $msg);
+        $t->assert_msg_false($test_name, $msg, $used_txt, $t::TIMEOUT_LIMIT_DB);
+        $test_name = '... and not saved';
+        $t->assert($test_name, $this->translation_users($other, $msg), [], $t::TIMEOUT_LIMIT_DB);
+        $test_name = '... like the default name of a group without a translation';
+        $used_txt = $this->name_used_text($t->usr1, $other->id(), $other_name);
+        $this->save_translation($grp, $other_name, '', $msg);
+        $t->assert_msg_false($test_name, $msg, $used_txt, $t::TIMEOUT_LIMIT_DB);
+        // negative: the group itself keeps its name and another name is free
+        $test_name = 'the same translated name is saved again for ' . $grp_name;
+        $this->save_translation($grp, $name_de, groups::TN_READ_COM, $msg);
+        $t->assert_msg($test_name, $msg);
+        $test_name = 'another translated name is saved for ' . $other_name;
+        $this->save_translation($other, $other_name . ' ' . languages::TRANSLATE, '', $msg);
+        $t->assert_msg($test_name, $msg);
+
+        $this->save_translation($grp, '', '', $msg);
+        $this->save_translation($other, '', '', $msg);
+    }
+
+    /**
+     * the own name that a user gives a group of another user is shown to this user also in the default language
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @param string $grp_name the name of a group of this test with the first test user as owner
+     * @return void
+     */
+    function run_user_name(test_cleanup $t, string $grp_name): void
+    {
+        $t->subheader('db write group own name of ' . $grp_name);
+        $msg = new user_message($t->usr1);
+        $msg2 = new user_message($t->usr2);
+        $grp = new group($t->usr1);
+        $grp->load_by_name($grp_name, $msg);
+        $own_name = $grp_name . ' ' . $t->usr2->id();
+
+        $test_name = 'another user sees the own name of ' . $grp_name;
+        $this->save_name($t->usr2, $grp->id(), $own_name, $msg2);
+        $grp2 = new group($t->usr2);
+        $grp2->load_by_id($grp->id(), $msg2);
+        $t->assert($test_name, $grp2->name(), $own_name, $t::TIMEOUT_LIMIT_DB, $msg2->text());
+        // negative: the standard name is not changed by another user
+        $test_name = '... but the owner still sees ' . $grp_name;
+        $grp1 = new group($t->usr1);
+        $grp1->load_by_id($grp->id(), $msg);
+        $t->assert($test_name, $grp1->name(), $grp_name);
+        // the second change updates the user row of the first one
+        $test_name = 'the other user changes the own name of ' . $grp_name . ' again';
+        $this->save_name($t->usr2, $grp->id(), $own_name . ' 2', $msg2);
+        $grp2 = new group($t->usr2);
+        $grp2->load_by_id($grp->id(), $msg2);
+        $t->assert($test_name, $grp2->name(), $own_name . ' 2', $t::TIMEOUT_LIMIT_DB, $msg2->text());
+        $test_name = 'the own name is removed with the standard name ' . $grp_name;
+        $this->save_name($t->usr2, $grp->id(), $grp_name, $msg2);
+        $grp2 = new group($t->usr2);
+        $grp2->load_by_id($grp->id(), $msg2);
+        $t->assert_false($test_name, $grp2->has_usr_cfg());
+    }
+
+    /**
+     * a group is not deleted as long as another user has a translation or an own name of it, because the delete
+     * would remove the texts of the other user
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @param string $grp_name the name of a group of this test with the first test user as owner
+     * @return void
+     */
+    function run_del_used(test_cleanup $t, string $grp_name): void
+    {
+        $t->subheader('db write group del of the used ' . $grp_name);
+        $msg = new user_message($t->usr1);
+        $msg2 = new user_message($t->usr2);
+        $grp = new group($t->usr1);
+        $grp->load_by_name($grp_name, $msg);
+        $grp_id = $grp->id();
+        $grp2 = new group($t->usr2);
+        $grp2->load_by_id($grp_id, $msg2);
+        $this->save_translation($grp2, $grp_name . ' ' . languages::TRANSLATE, '', $msg2);
+
+        $test_name = 'the group ' . $grp_name . ' with the translation of another user is not deleted';
+        $t->assert_false($test_name, $grp->del($msg));
+        $test_name = '... and the user is told why';
+        $exp_msg = new user_message($t->usr1);
+        $exp_msg->add(msg_id::DELETE_IN_USE, [
+            msg_id::VAR_CLASS_NAME => library::class_to_name_translated(group::class),
+            msg_id::VAR_NAME => $grp_name
+        ]);
+        $t->assert_msg_false($test_name, $msg, $exp_msg->text());
+        $test_name = '... and the translation of the other user is kept';
+        $t->assert($test_name, $this->translation_users($grp, $msg), [$t->usr2->id()], $t::TIMEOUT_LIMIT_DB);
+        $this->save_translation($grp2, '', '', $msg2);
+
+        $test_name = 'the group ' . $grp_name . ' with an own name of another user is not deleted';
+        $this->save_name($t->usr2, $grp_id, $grp_name . ' ' . $t->usr2->id(), $msg2);
+        $t->assert_false($test_name, $grp->del($msg));
+        $msg->reset();
+        $this->save_name($t->usr2, $grp_id, $grp_name, $msg2);
+        $test_name = 'the group ' . $grp_name . ' is not deleted by another user than the owner';
+        $t->assert_false($test_name, $grp2->del($msg2));
+
+        // the delete test below removes the group with this translation of the owner
+        $test_name = 'the owner adds a translation to ' . $grp_name . ' before the delete';
+        $this->save_translation($grp, $grp_name . ' ' . languages::TRANSLATE, '', $msg);
+        $t->assert_msg($test_name, $msg);
+    }
+
+    /**
+     * @param user $usr the user who saves the translation
+     * @param int|string $grp_id the id of the group that already has the name
+     * @param string $name the name in the language
+     * @return string the message that the name is already used by this group
+     */
+    private function name_used_text(user $usr, int|string $grp_id, string $name): string
+    {
+        $msg_de = new user_message($usr);
+        $msg_de->lan_id = languages::TRANSLATE_ID;
+        $chk = new group($usr);
+        $chk->load_by_id($grp_id, $msg_de);
+        $msg = new user_message($usr);
+        $msg->add(msg_id::TRANSLATION_NAME_USED, [
+            msg_id::VAR_NAME => $name,
+            msg_id::VAR_LANGUAGE => languages::TRANSLATE,
+            msg_id::VAR_NAME_CHK => $chk->dsp_id()
+        ]);
+        return $msg->text();
+    }
+
+    /**
+     * @param user $usr the user who names the group
+     * @param int|string $grp_id the id of a group in the database
+     * @param string $name the name in the default language
+     * @param user_message $msg to collect the problems of the save
+     */
+    private function save_name(user $usr, int|string $grp_id, string $name, user_message $msg): void
+    {
+        $grp = new group($usr);
+        $grp->load_by_id($grp_id, $msg);
+        $grp->set_name($name);
+        $grp->save($msg);
     }
 
     /**
@@ -495,6 +669,8 @@ class group_write_tests
             $grp->load_by_id($id, $msg);
             // the delete and reload above write to and read from the database, so a db timeout is used
             $t->assert($test_name, $grp->name(), $grp->name_generated(), $t::TIMEOUT_LIMIT_DB);
+            $test_name = '... including its translations';
+            $t->assert($test_name, $this->translation_users($grp, $msg), [], $t::TIMEOUT_LIMIT_DB);
         }
     }
 

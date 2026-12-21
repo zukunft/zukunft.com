@@ -6,7 +6,7 @@
   "selection": [
     "solution priorities"
   ],
-  "description": "the main data used for start page with the global problems and most effizient solutions. Contains also the words and triples with description and reference used for unit testing to fix the id that are not part of the other files loaded before the config.yaml. The potential loss values are own estimates in trillion EUR per year, each with a basis in the note and a separate confidence value; they replace the earlier values that were derived from the htp share.",
+  "description": "the main data used for start page with the global problems and most effizient solutions. Contains also the words and triples with description and reference used for unit testing to fix the id that are not part of the other files loaded before the config.yaml. The potential loss values are own estimates in trillion EUR per year, each with a basis in the note and a separate confidence value; they replace the earlier values that were derived from the HTP share.",
   "words": [
     {
       "name": "problem",
@@ -58,7 +58,7 @@
       "translations": {
         "de": {
           "name": "Lösung",
-          "description": "eine Maßnahme, die ein Problem löst oder verringert"
+          "description": "eine Massnahme, die ein Problem löst oder verringert"
         },
         "it": {
           "name": "soluzione",
@@ -163,7 +163,7 @@
       "translations": {
         "de": {
           "name": "Wahrscheinlichkeit",
-          "description": "Die Wahrscheinlichkeit ist ein allgemeines Maß dafür, wie sehr ein unsicheres Ereignis zu erwarten ist; die Mathematik behandelt sie in der Wahrscheinlichkeitstheorie."
+          "description": "Die Wahrscheinlichkeit ist ein allgemeines Mass dafür, wie sehr ein unsicheres Ereignis zu erwarten ist; die Mathematik behandelt sie in der Wahrscheinlichkeitstheorie."
         },
         "it": {
           "name": "probabilità",
@@ -325,7 +325,7 @@
       "translations": {
         "de": {
           "name": "Abweichung",
-          "description": "In Mathematik und Statistik ist die Abweichung ein Maß für den Unterschied zwischen dem beobachteten Wert einer Variablen und einem anderen Wert, oft dem Mittelwert dieser Variablen."
+          "description": "In Mathematik und Statistik ist die Abweichung ein Mass für den Unterschied zwischen dem beobachteten Wert einer Variablen und einem anderen Wert, oft dem Mittelwert dieser Variablen."
         },
         "it": {
           "name": "deviazione",
@@ -365,7 +365,7 @@
       "translations": {
         "de": {
           "name": "Potenzial",
-          "description": "die Größe, die eine Wirkung erreichen kann, wenn ihr nichts entgegenwirkt"
+          "description": "die Grösse, die eine Wirkung erreichen kann, wenn ihr nichts entgegenwirkt"
         },
         "it": {
           "name": "potenziale",
@@ -490,7 +490,7 @@
       "translations": {
         "de": {
           "name": "Prozent",
-          "description": "Ein Prozentsatz ist eine Zahl oder ein Verhältnis, ausgedrückt als Bruchteil von 100; das Maß Prozent skaliert automatisch, sodass eine Formel, die ein Verhältnis ergibt, dem Benutzer ohne Multiplikation mit 100 als Prozentwert angezeigt wird."
+          "description": "Ein Prozentsatz ist eine Zahl oder ein Verhältnis, ausgedrückt als Bruchteil von 100; das Mass Prozent skaliert automatisch, sodass eine Formel, die ein Verhältnis ergibt, dem Benutzer ohne Multiplikation mit 100 als Prozentwert angezeigt wird."
         },
         "it": {
           "name": "percento",
@@ -530,7 +530,7 @@
       "translations": {
         "de": {
           "name": "Klima",
-          "description": "Das Klima ist der mit meteorologischen Methoden ermittelte Durchschnitt der Vorgänge in der Erdatmosphäre, der das Wetter eines Ortes oder eines größeren Gebiets samt seinen Schwankungen im Jahresverlauf zusammenfasst."
+          "description": "Das Klima ist der mit meteorologischen Methoden ermittelte Durchschnitt der Vorgänge in der Erdatmosphäre, der das Wetter eines Ortes oder eines grösseren Gebiets samt seinen Schwankungen im Jahresverlauf zusammenfasst."
         },
         "it": {
           "name": "clima",
@@ -660,7 +660,7 @@
       "translations": {
         "de": {
           "name": "reduzieren",
-          "description": "etwas in Größe oder Menge kleiner machen"
+          "description": "etwas in Grösse oder Menge kleiner machen"
         },
         "it": {
           "name": "ridurre",
@@ -700,7 +700,7 @@
       "translations": {
         "de": {
           "name": "Gas",
-          "description": "Neben fest und flüssig ist gasförmig einer der drei klassischen Aggregatzustände, in dem sich die Teilchen in großem Abstand frei bewegen und den verfügbaren Raum ausfüllen."
+          "description": "Neben fest und flüssig ist gasförmig einer der drei klassischen Aggregatzustände, in dem sich die Teilchen in grossem Abstand frei bewegen und den verfügbaren Raum ausfüllen."
         },
         "it": {
           "name": "gas",
@@ -1657,7 +1657,7 @@
       }
     },
     {
-      "name": "mayor",
+      "name": "major",
       "translations": {
         "de": {
           "name": "wichtig"
@@ -1831,7 +1831,7 @@
       "translations": {
         "de": {
           "name": "Rente",
-          "description": "ein regelmäßig ausgezahltes Einkommen zur Altersversorgung einer Person nach dem Eintritt in den Ruhestand"
+          "description": "ein regelmässig ausgezahltes Einkommen zur Altersversorgung einer Person nach dem Eintritt in den Ruhestand"
         },
         "it": {
           "name": "pensione",
@@ -2098,32 +2098,32 @@
       }
     },
     {
-      "name": "htp",
+      "name": "HTP",
       "type": "measure_unit",
       "description": "the symbol used in formulas for happy time points",
       "translations": {
         "de": {
-          "name": "htp",
-          "description": "das in Formeln verwendete Symbol für glückliche Zeitpunkte (happy time points)"
+          "name": "HTP",
+          "description": "das in Formeln verwendete Symbol für zeitgewichtete Glückspunkte (happy time points)"
         },
         "it": {
-          "name": "htp",
+          "name": "HTP",
           "description": "il simbolo usato nelle formule per i punti felicità ponderati nel tempo (happy time points)"
         },
         "fr": {
-          "name": "htp",
+          "name": "HTP",
           "description": "le symbole utilisé dans les formules pour les points de bonheur pondérés par le temps (happy time points)"
         },
         "es": {
-          "name": "htp",
+          "name": "HTP",
           "description": "el símbolo usado en las fórmulas para los puntos de felicidad ponderados por el tiempo (happy time points)"
         },
         "zh": {
-          "name": "htp",
+          "name": "HTP",
           "description": "公式中用于表示时间加权快乐点数（happy time points）的符号"
         },
         "ar": {
-          "name": "htp",
+          "name": "HTP",
           "description": "الرمز المستخدم في الصيغ لنقاط السعادة المرجحة زمنيًا (happy time points)"
         }
       }
@@ -2497,7 +2497,7 @@
       "translations": {
         "de": {
           "name": "BIP",
-          "description": "ein monetäres Maß für den Marktwert aller Endprodukte und Dienstleistungen, die ein Land in einem bestimmten Zeitraum herstellt und erbringt."
+          "description": "ein monetäres Mass für den Marktwert aller Endprodukte und Dienstleistungen, die ein Land in einem bestimmten Zeitraum herstellt und erbringt."
         },
         "it": {
           "name": "PIL",
@@ -2527,7 +2527,7 @@
       "translations": {
         "de": {
           "name": "Rückgang",
-          "description": "Abnahme einer Größe über einen Zeitraum"
+          "description": "Abnahme einer Grösse über einen Zeitraum"
         },
         "it": {
           "name": "calo",
@@ -2851,7 +2851,7 @@
       "translations": {
         "de": {
           "name": "Kasten",
-          "description": "ein geschlossener Behälter, dessen Inhalt von außen nicht zu sehen ist"
+          "description": "ein geschlossener Behälter, dessen Inhalt von aussen nicht zu sehen ist"
         },
         "it": {
           "name": "scatola",
@@ -3077,7 +3077,7 @@
       "translations": {
         "de": {
           "name": "Reduktion",
-          "description": "der Vorgang oder das Ausmaß, etwas kleiner zu machen, z. B. einen Verlust oder Emissionen"
+          "description": "der Vorgang oder das Ausmass, etwas kleiner zu machen, z. B. einen Verlust oder Emissionen"
         },
         "it": {
           "name": "riduzione",
@@ -3454,7 +3454,7 @@
       "description": "changing continuously instead of only at fixed points in time",
       "translations": {
         "de": {
-          "name": "fließend",
+          "name": "fliessend",
           "description": "sich laufend verändernd statt nur zu festen Zeitpunkten"
         },
         "it": {
@@ -3769,7 +3769,7 @@
       "translations": {
         "de": {
           "name": "anfänglich",
-          "description": "das erste einer Reihe: bei einer Arbeit der erste Schritt vor jeder Wiederholung oder Einführung, bei einer Messgröße der Wert vor jeder Korrektur oder jedem Ausschluss"
+          "description": "das erste einer Reihe: bei einer Arbeit der erste Schritt vor jeder Wiederholung oder Einführung, bei einer Messgrösse der Wert vor jeder Korrektur oder jedem Ausschluss"
         },
         "it": {
           "name": "iniziale",
@@ -4154,7 +4154,7 @@
       "translations": {
         "de": {
           "name": "Experte",
-          "description": "eine Person mit umfassendem und maßgeblichem Wissen in einem bestimmten Gebiet"
+          "description": "eine Person mit umfassendem und massgeblichem Wissen in einem bestimmten Gebiet"
         },
         "it": {
           "name": "esperto",
@@ -4427,7 +4427,7 @@
       "translations": {
         "de": {
           "name": "Messung",
-          "description": "das Bestimmen der Größe einer Menge durch den Vergleich mit einer Einheit"
+          "description": "das Bestimmen der Grösse einer Menge durch den Vergleich mit einer Einheit"
         },
         "it": {
           "name": "misurazione",
@@ -4818,7 +4818,7 @@
       "translations": {
         "de": {
           "name": "Qualität",
-          "description": "das Maß, in dem etwas gut ist"
+          "description": "das Mass, in dem etwas gut ist"
         },
         "it": {
           "name": "qualità",
@@ -4907,7 +4907,7 @@
       "description": "a test of the performance or the effect of something e.g. of a medical treatment",
       "translations": {
         "de": {
-          "name": "Versuch",
+          "name": "Studie (Versuch)",
           "description": "eine Prüfung der Leistung oder der Wirkung von etwas, z. B. einer medizinischen Behandlung"
         },
         "it": {
@@ -5027,7 +5027,7 @@
       "translations": {
         "de": {
           "name": "doppelt",
-          "description": "das Zweifache einer gegebenen Größe, z. B. ein doppelter Winkel"
+          "description": "das Zweifache einer gegebenen Grösse, z. B. ein doppelter Winkel"
         },
         "it": {
           "name": "doppio",
@@ -5475,7 +5475,7 @@
       "description": "the one used if nothing else is selected",
       "translations": {
         "de": {
-          "name": "Vorgabe",
+          "name": "Standard (Vorgabe)",
           "description": "das, was verwendet wird, wenn nichts anderes ausgewählt ist"
         },
         "it": {
@@ -5766,7 +5766,7 @@
       "translations": {
         "de": {
           "name": "Bereichsbalken",
-          "description": "Diagramm mit einer Zeile pro Tabellenzeile, mit einem Punkt für die Zahl und einem Balken für ihren Bereich, die größte Zahl oben"
+          "description": "Diagramm mit einer Zeile pro Tabellenzeile, mit einem Punkt für die Zahl und einem Balken für ihren Bereich, die grösste Zahl oben"
         },
         "it": {
           "name": "barre di intervallo",
@@ -5833,7 +5833,7 @@
       "translations": {
         "de": {
           "name": "Sortierreihenfolge",
-          "description": "wie die Zeilen einer Tabelle sortiert werden, z. B. nach der größten Zahl einer Spalte zuerst"
+          "description": "wie die Zeilen einer Tabelle sortiert werden, z. B. nach der grössten Zahl einer Spalte zuerst"
         },
         "it": {
           "name": "criterio di ordinamento",
@@ -5867,7 +5867,7 @@
       "translations": {
         "de": {
           "name": "numerisch absteigend",
-          "description": "Sortierbedingung: nach der Zahl der Spalte, die größte Zahl oben"
+          "description": "Sortierbedingung: nach der Zahl der Spalte, die grösste Zahl oben"
         },
         "it": {
           "name": "numerico decrescente",
@@ -5957,6 +5957,7 @@
     },
     {
       "name": "global problem",
+      "plural": "global problems",
       "from": "problem",
       "verb": "can be",
       "to": "global",
@@ -5973,26 +5974,32 @@
       "translations": {
         "de": {
           "name": "globales Problem",
+          "plural": "globale Probleme",
           "description": "hier eher ein persönliches Anliegen (Wikipedia passt nicht wirklich)"
         },
         "it": {
           "name": "problema globale",
+          "plural": "problemi globali",
           "description": "qui piuttosto una questione personale (Wikipedia non corrisponde davvero)"
         },
         "fr": {
           "name": "problème mondial",
+          "plural": "problèmes mondiaux",
           "description": "ici plutôt une question personnelle (Wikipedia ne correspond pas vraiment)"
         },
         "es": {
           "name": "problema global",
+          "plural": "problemas globales",
           "description": "aquí más bien un asunto personal (Wikipedia no encaja realmente)"
         },
         "zh": {
           "name": "全球性问题",
+          "plural": "全球性问题",
           "description": "这里更多是指个人问题（Wikipedia 的条目并不真正吻合）"
         },
         "ar": {
           "name": "مشكلة عالمية",
+          "plural": "مشكلات عالمية",
           "description": "هنا أقرب إلى قضية شخصية (لا تتطابق Wikipedia حقًا)"
         }
       }
@@ -6064,7 +6071,7 @@
       "translations": {
         "de": {
           "name": "Treibhauspotenzial",
-          "description": "Das Treibhauspotenzial einer chemischen Verbindung ist eine Maßzahl für ihren relativen Beitrag zum Treibhauseffekt, also ihre mittlere Erwärmungswirkung der Erdatmosphäre über einen bestimmten Zeitraum, in der Regel 100 Jahre; es gibt an, wie viel eine bestimmte Masse eines Treibhausgases im Vergleich zur gleichen Masse CO2 zur globalen Erwärmung beiträgt."
+          "description": "Das Treibhauspotenzial einer chemischen Verbindung ist eine Masszahl für ihren relativen Beitrag zum Treibhauseffekt, also ihre mittlere Erwärmungswirkung der Erdatmosphäre über einen bestimmten Zeitraum, in der Regel 100 Jahre; es gibt an, wie viel eine bestimmte Masse eines Treibhausgases im Vergleich zur gleichen Masse CO2 zur globalen Erwärmung beiträgt."
         },
         "it": {
           "name": "potenziale di riscaldamento globale",
@@ -6237,7 +6244,7 @@
       }
     },
     {
-      "from": "htp",
+      "from": "HTP",
       "verb": "is symbol for",
       "to": "happy time points"
     },
@@ -6712,12 +6719,12 @@
       }
     },
     {
-      "name": "mayor column (system)",
+      "name": "major column (system)",
       "description": "keyword for columns that should be shown in a table even if the screen is small",
       "from": "column (system)",
       "verb": "can be",
-      "to": "mayor",
-      "code_id": "system_column_mayor",
+      "to": "major",
+      "code_id": "system_column_major",
       "translations": {
         "de": {
           "name": "wichtige Spalte (System)",
@@ -6852,7 +6859,7 @@
       "description": "the table column 'problem' that should be shown also on small screens",
       "from": "problem",
       "verb": "can be",
-      "to": "mayor column (system)",
+      "to": "major column (system)",
       "translations": {
         "de": {
           "name": "Spalte Problem (hohe Prio)",
@@ -6882,10 +6889,10 @@
     },
     {
       "name": "column potential loss",
-      "description": "the table column 'potential loss' with the loss of the problem as a share of the world GDP or of the global happy time points; a mayor column, so the simple start page shows it",
+      "description": "the table column 'potential loss' with the loss of the problem as a share of the world GDP or of the global happy time points; a major column, so the simple start page shows it",
       "from": "potential loss",
       "verb": "can be",
-      "to": "mayor column (system)",
+      "to": "major column (system)",
       "translations": {
         "de": {
           "name": "Spalte potenzieller Verlust",
@@ -6923,7 +6930,7 @@
       "description": "the table column 'solution' that should be shown also on small screens",
       "from": "solution",
       "verb": "can be",
-      "to": "mayor column (system)",
+      "to": "major column (system)",
       "translations": {
         "de": {
           "name": "Spalte Lösung (hohe Prio)",
@@ -6953,10 +6960,10 @@
     },
     {
       "name": "column potential gain",
-      "description": "the table column 'potential gain' with the gain of the solution as a share of the global happy time points; a mayor column, so the simple start page shows it",
+      "description": "the table column 'potential gain' with the gain of the solution as a share of the global happy time points; a major column, so the simple start page shows it",
       "from": "potential gain",
       "verb": "can be",
-      "to": "mayor column (system)",
+      "to": "major column (system)",
       "translations": {
         "de": {
           "name": "Spalte potenzieller Gewinn",
@@ -6987,7 +6994,7 @@
     {
       "from": "potential gain",
       "verb": "in",
-      "to": "htp"
+      "to": "HTP"
     },
     {
       "name": "column ranking",
@@ -7135,7 +7142,7 @@
       "translations": {
         "de": {
           "name": "Standardabweichung",
-          "description": "ein Maß für das Ausmaß der Variation oder Streuung einer Menge von Werten."
+          "description": "ein Mass für das Ausmass der Variation oder Streuung einer Menge von Werten."
         },
         "it": {
           "name": "deviazione standard",
@@ -7332,10 +7339,10 @@
     },
     {
       "name": "column potential gain in EUR",
-      "description": "the table column 'potential gain' with the gain of the solution in EUR, the unit of the potential loss; a mayor column, so the simple start page shows it",
+      "description": "the table column 'potential gain' with the gain of the solution in EUR, the unit of the potential loss; a major column, so the simple start page shows it",
       "from": "potential gain in EUR",
       "verb": "can be",
-      "to": "mayor column (system)",
+      "to": "major column (system)",
       "translations": {
         "de": {
           "name": "Spalte potenzieller Gewinn in EUR",
@@ -7564,7 +7571,7 @@
       "translations": {
         "de": {
           "name": "Blackbox",
-          "description": "von außen nutzbar, während die innere Funktionsweise verborgen bleibt"
+          "description": "von aussen nutzbar, während die innere Funktionsweise verborgen bleibt"
         },
         "it": {
           "name": "scatola nera",
@@ -7786,7 +7793,7 @@
       "translations": {
         "de": {
           "name": "Klimagasemissionen reduzieren",
-          "description": "ein transparenter, öffentlich berechneter Klimazoll, der die Emissionen von Importen und Exporten bepreist und so die Verlagerung von CO2-Emissionen (Carbon Leakage) stoppt (Konzeptpapier Abschnitt 3); allgemein ist Klimaschutz der Sammelbegriff für Maßnahmen, die der durch den Menschen verursachten globalen Erwärmung entgegenwirken und ihre möglichen Folgen abmildern oder verhindern sollen"
+          "description": "ein transparenter, öffentlich berechneter Klimazoll, der die Emissionen von Importen und Exporten bepreist und so die Verlagerung von CO2-Emissionen (Carbon Leakage) stoppt (Konzeptpapier Abschnitt 3); allgemein ist Klimaschutz der Sammelbegriff für Massnahmen, die der durch den Menschen verursachten globalen Erwärmung entgegenwirken und ihre möglichen Folgen abmildern oder verhindern sollen"
         },
         "it": {
           "name": "ridurre le emissioni di gas climalteranti",
@@ -7895,7 +7902,7 @@
       "translations": {
         "de": {
           "name": "Armutsforschung",
-          "description": "die Erforschung, welche Maßnahmen Menschen tatsächlich über die Grenze der extremen Armut heben; die Lösung, die auf der Startseite für die Armut gezeigt wird"
+          "description": "die Erforschung, welche Massnahmen Menschen tatsächlich über die Grenze der extremen Armut heben; die Lösung, die auf der Startseite für die Armut gezeigt wird"
         },
         "it": {
           "name": "ricerca sulla povertà",
@@ -8159,7 +8166,7 @@
       "translations": {
         "de": {
           "name": "Marktanteil",
-          "description": "Als Marktanteil bezeichnet man den in Prozent ausgedrückten mengenmäßigen oder wertmäßigen Anteil eines Unternehmens oder Produkts am gesamten Marktvolumen zu einem bestimmten Zeitpunkt."
+          "description": "Als Marktanteil bezeichnet man den in Prozent ausgedrückten mengenmässigen oder wertmässigen Anteil eines Unternehmens oder Produkts am gesamten Marktvolumen zu einem bestimmten Zeitpunkt."
         },
         "it": {
           "name": "quota di mercato",
@@ -8267,8 +8274,8 @@
       "to": "fluid",
       "translations": {
         "de": {
-          "name": "fließende Demokratie",
-          "description": "ein strukturierter, argumentbasierter und iterativer Prozess, in dem jeder Bürger verbindliche Regeln vorschlagen, diskutieren und beschließen kann (Konzeptpapier Abschnitt 10)"
+          "name": "fliessende Demokratie",
+          "description": "ein strukturierter, argumentbasierter und iterativer Prozess, in dem jeder Bürger verbindliche Regeln vorschlagen, diskutieren und beschliessen kann (Konzeptpapier Abschnitt 10)"
         },
         "it": {
           "name": "democrazia fluida",
@@ -8334,7 +8341,7 @@
       "translations": {
         "de": {
           "name": "Bruttoinlandsnutzung",
-          "description": "ein Maß der tatsächlichen Nutzung statt des Marktumsatzes, sodass kostenlose Güter und vermiedene Schäden Teil des Ergebnisses sind (Konzeptpapier Abschnitt 11)"
+          "description": "ein Mass der tatsächlichen Nutzung statt des Marktumsatzes, sodass kostenlose Güter und vermiedene Schäden Teil des Ergebnisses sind (Konzeptpapier Abschnitt 11)"
         },
         "it": {
           "name": "utilizzo interno lordo",
@@ -8379,34 +8386,34 @@
       "to": "column priority"
     },
     {
-      "name": "column potential gain in htp",
+      "name": "column potential gain in HTP",
       "description": "the table column 'potential gain' with the gain of the solution in happy time points; a minor column, so only the wide table shows it",
-      "from": "potential gain in htp",
+      "from": "potential gain in HTP",
       "verb": "can be",
       "to": "minor column (system)",
       "translations": {
         "de": {
-          "name": "Spalte potenzieller Gewinn in htp",
+          "name": "Spalte potenzieller Gewinn in HTP",
           "description": "die Tabellenspalte 'potenzieller Gewinn' mit dem Gewinn der Lösung in zeitgewichteten Glückspunkten; eine Nebenspalte, darum zeigt sie nur die breite Tabelle"
         },
         "it": {
-          "name": "colonna guadagno potenziale in htp",
+          "name": "colonna guadagno potenziale in HTP",
           "description": "la colonna della tabella 'guadagno potenziale' con il guadagno della soluzione in punti felicità ponderati nel tempo; una colonna secondaria, perciò solo la tabella larga la mostra"
         },
         "fr": {
-          "name": "colonne gain potentiel en htp",
+          "name": "colonne gain potentiel en HTP",
           "description": "la colonne de tableau 'gain potentiel' avec le gain de la solution en points de bonheur pondérés par le temps ; une colonne secondaire, c'est pourquoi seul le tableau large l'affiche"
         },
         "es": {
-          "name": "columna ganancia potencial en htp",
+          "name": "columna ganancia potencial en HTP",
           "description": "la columna de tabla 'ganancia potencial' con la ganancia de la solución en puntos de felicidad ponderados por el tiempo; una columna secundaria, por eso solo la tabla ancha la muestra"
         },
         "zh": {
-          "name": "以 htp 计的潜在增益列",
+          "name": "以 HTP 计的潜在增益列",
           "description": "表格列“潜在增益”，以时间加权快乐点数显示该解决方案的增益；这是一个次要列，因此只有宽表格会显示它"
         },
         "ar": {
-          "name": "عمود الكسب المحتمل بـ htp",
+          "name": "عمود الكسب المحتمل بـ HTP",
           "description": "عمود الجدول «كسب محتمل» الذي يعرض كسب الحل بنقاط السعادة المرجحة زمنيًا؛ وهو عمود ثانوي، ولذلك لا يعرضه إلا الجدول العريض"
         }
       }
@@ -8432,7 +8439,7 @@
       "to": "column problem (high prio)"
     },
     {
-      "from": "column potential gain in htp",
+      "from": "column potential gain in HTP",
       "verb": "is explaining column for",
       "to": "column solution (high prio)"
     },
@@ -8526,7 +8533,7 @@
       "translations": {
         "de": {
           "name": "Ertragsverhältnis",
-          "description": "der vermiedene potenzielle Verlust pro Einheit des Anfangsaufwands, verwendet, um die Lösungen nach Effizienz statt nach Problemgröße zu sortieren"
+          "description": "der vermiedene potenzielle Verlust pro Einheit des Anfangsaufwands, verwendet, um die Lösungen nach Effizienz statt nach Problemgrösse zu sortieren"
         },
         "it": {
           "name": "rapporto di ricompensa",
@@ -8585,34 +8592,27 @@
       }
     },
     {
-      "name": "EUR per person year",
       "description": "the unit of the reward ratio",
       "from": "EUR",
       "verb": "per",
       "to": "person year",
       "translations": {
         "de": {
-          "name": "EUR pro Personenjahr",
           "description": "die Einheit des Ertragsverhältnisses"
         },
         "it": {
-          "name": "EUR per anno-persona",
           "description": "l'unità del rapporto di ricompensa"
         },
         "fr": {
-          "name": "EUR par année-personne",
           "description": "l'unité du ratio de récompense"
         },
         "es": {
-          "name": "EUR por año-persona",
           "description": "la unidad de la razón de recompensa"
         },
         "zh": {
-          "name": "EUR/人年",
           "description": "回报比率的单位"
         },
         "ar": {
-          "name": "EUR لكل شخص-سنة",
           "description": "وحدة نسبة المردود"
         }
       }
@@ -9659,100 +9659,79 @@
       }
     },
     {
-      "name": "range bars of potential loss",
       "description": "the potential loss of each problem as a range bar with the estimate as the dot, like global-problems-loss.svg",
       "from": "range bars",
       "verb": "of",
       "to": "potential loss",
       "translations": {
         "de": {
-          "name": "Bereichsbalken des potenziellen Verlusts",
           "description": "der potenzielle Verlust jedes Problems als Bereichsbalken mit der Schätzung als Punkt, wie global-problems-loss.svg"
         },
         "it": {
-          "name": "barre di intervallo della perdita potenziale",
           "description": "la perdita potenziale di ogni problema come barra di intervallo con la stima come punto, come global-problems-loss.svg"
         },
         "fr": {
-          "name": "barres d'intervalle de la perte potentielle",
           "description": "la perte potentielle de chaque problème sous forme de barre d'intervalle avec l'estimation comme point, comme global-problems-loss.svg"
         },
         "es": {
-          "name": "barras de rango de la pérdida potencial",
           "description": "la pérdida potencial de cada problema como barra de rango con la estimación como punto, como global-problems-loss.svg"
         },
         "zh": {
-          "name": "潜在损失范围条形图",
           "description": "以范围条形表示每个问题的潜在损失，并以点表示估计值，如 global-problems-loss.svg"
         },
         "ar": {
-          "name": "أشرطة نطاق الخسارة المحتملة",
           "description": "الخسارة المحتملة لكل مشكلة على شكل شريط نطاق تمثل فيه النقطة التقدير، مثل global-problems-loss.svg"
         }
       }
     },
     {
-      "name": "potential gain and initial effort",
       "description": "the two numbers of a solution that a chart plots against each other, the gain up and the effort to the right",
       "from": "potential gain",
       "verb": "and",
       "to": "initial effort",
       "translations": {
         "de": {
-          "name": "potenzieller Gewinn und Anfangsaufwand",
           "description": "die zwei Zahlen einer Lösung, die ein Diagramm gegeneinander aufträgt, den Gewinn nach oben und den Aufwand nach rechts"
         },
         "it": {
-          "name": "guadagno potenziale e sforzo iniziale",
           "description": "i due numeri di una soluzione che un grafico riporta l'uno rispetto all'altro, il guadagno verso l'alto e lo sforzo verso destra"
         },
         "fr": {
-          "name": "gain potentiel et effort initial",
           "description": "les deux nombres d'une solution qu'un graphique trace l'un par rapport à l'autre, le gain vers le haut et l'effort vers la droite"
         },
         "es": {
-          "name": "ganancia potencial y esfuerzo inicial",
           "description": "los dos números de una solución que un gráfico representa uno frente al otro, la ganancia hacia arriba y el esfuerzo hacia la derecha"
         },
         "zh": {
-          "name": "潜在增益与初始工作量",
           "description": "图表中相互对照绘制的某个解决方案的两个数字，增益向上，工作量向右"
         },
         "ar": {
-          "name": "الكسب المحتمل والجهد الأولي",
           "description": "الرقمان الخاصان بحل ما اللذان يرسمهما مخطط أحدهما مقابل الآخر، الكسب إلى الأعلى والجهد إلى اليمين"
         }
       }
     },
     {
-      "name": "scatter plot of potential gain and initial effort",
       "description": "each solution as a numbered point by its potential gain and its initial effort, like global-problems-solutions.svg",
       "from": "scatter plot",
       "verb": "of",
       "to": "potential gain and initial effort",
       "translations": {
         "de": {
-          "name": "Streudiagramm von potenziellem Gewinn und Anfangsaufwand",
           "description": "jede Lösung als nummerierter Punkt nach ihrem potenziellen Gewinn und ihrem Anfangsaufwand, wie global-problems-solutions.svg"
         },
         "it": {
-          "name": "grafico a dispersione di guadagno potenziale e sforzo iniziale",
           "description": "ogni soluzione come punto numerato secondo il suo guadagno potenziale e il suo sforzo iniziale, come global-problems-solutions.svg"
         },
         "fr": {
-          "name": "nuage de points du gain potentiel et de l'effort initial",
           "description": "chaque solution sous forme de point numéroté selon son gain potentiel et son effort initial, comme global-problems-solutions.svg"
         },
         "es": {
-          "name": "diagrama de dispersión de ganancia potencial y esfuerzo inicial",
           "description": "cada solución como un punto numerado según su ganancia potencial y su esfuerzo inicial, como global-problems-solutions.svg"
         },
         "zh": {
-          "name": "潜在增益与初始工作量散点图",
           "description": "每个解决方案按其潜在增益和初始工作量显示为一个带编号的点，如 global-problems-solutions.svg"
         },
         "ar": {
-          "name": "مخطط تشتت الكسب المحتمل والجهد الأولي",
           "description": "كل حل على شكل نقطة مرقمة بحسب كسبه المحتمل وجهده الأولي، مثل global-problems-solutions.svg"
         }
       }
@@ -9892,34 +9871,27 @@
       }
     },
     {
-      "name": "numeric descending of potential loss",
       "description": "the rows by the potential loss, the biggest loss on top",
       "from": "numeric descending",
       "verb": "of",
       "to": "potential loss",
       "translations": {
         "de": {
-          "name": "numerisch absteigend nach potenziellem Verlust",
-          "description": "die Zeilen nach dem potenziellen Verlust, der größte Verlust oben"
+          "description": "die Zeilen nach dem potenziellen Verlust, der grösste Verlust oben"
         },
         "it": {
-          "name": "numerico decrescente per perdita potenziale",
           "description": "le righe secondo la perdita potenziale, la perdita maggiore in alto"
         },
         "fr": {
-          "name": "numérique décroissant selon la perte potentielle",
           "description": "les lignes selon la perte potentielle, la plus grande perte en haut"
         },
         "es": {
-          "name": "numérico descendente por pérdida potencial",
           "description": "las filas según la pérdida potencial, la mayor pérdida arriba"
         },
         "zh": {
-          "name": "按潜在损失数值降序",
           "description": "按潜在损失排列各行，损失最大的在最上方"
         },
         "ar": {
-          "name": "تنازلي رقمي حسب الخسارة المحتملة",
           "description": "الصفوف بحسب الخسارة المحتملة، والخسارة الأكبر في الأعلى"
         }
       }
@@ -9933,7 +9905,7 @@
       "translations": {
         "de": {
           "name": "Sortierung numerisch absteigend nach potenziellem Verlust",
-          "description": "der größte potenzielle Verlust oben ist die Standardreihenfolge der Tabelle der globalen Probleme"
+          "description": "der grösste potenzielle Verlust oben ist die Standardreihenfolge der Tabelle der globalen Probleme"
         },
         "it": {
           "name": "ordinamento numerico decrescente per perdita potenziale",
@@ -10885,7 +10857,7 @@
     {
       "name": "global happy time points",
       "description": "convert a share of the global welfare given in percent into happy time points by multiplying it with the number of humans on earth, so that a percent loss or gain can be compared with absolute welfare numbers",
-      "expression": "\"htp\" = \"htp\",\"percent\" * \"global\",\"human\",\"population\"",
+      "expression": "\"HTP\" = \"HTP\",\"percent\" * \"global\",\"human\",\"population\"",
       "assigned_word": "population",
       "translations": {
         "de": {
@@ -11730,7 +11702,7 @@
   "view-validation": [
     {
       "url": "mask=solution priority validation&words=problem,global",
-      "result": "# Global problems ranked by potential loss\n \nCompanion overview to `solution_prio.json`. Global scope, annual values.\nEvery figure is given as centre (low - high). The bounds are the 80 percent\nprobability range and are stored as separate values tagged `variance low (system)` and `variance high (system)`;\na value without a variance bound is the centre.\n \n## Ranking\n \n| rank | problem | potential loss (trillion EUR / year) | solution | loss reduction | initial effort (million person years) | reward ratio (EUR per person year) |\n| ---: | --- | --- | --- | --- | --- | --- |\n| 1 | populism | 5.9 (2.9 – 12) | avoid wrong decisions | 100% (40% – 100%) | 16 (6.6 – 41) | 360,000 (29,000 – 1,800,000) |\n| 2 | health | 5.5 (2.2 – 14) | health taxes | 10% (4% – 25%) | 18 (7.1 – 45) | 31,000 (2,000 – 480,000) |\n| 3 | global warming | 2.2 (0.88 – 5.5) | reduce climate gas emissions | 72.7% (29% – 100%) | 220 (89 – 560) | 7,200 (460 – 62,000) |\n| 4 | poverty | 2.0 (1.0 – 4.0) | poverty research | 1% (0.4% – 2.5%) | 23 (9.2 – 58) | 870 (69 – 11,000) |\n| 5 | disinformation | 1.8 (0.59 – 5.4) | platform regulation | 10% (4% – 25%) | 1.2 (0.48 – 3.0) | 150,000 (8,000 – 2,800,000) |\n| 6 | market power | 1.6 (0.64 – 4.0) | market share tax | 30% (12% – 75%) | 1.5 (0.61 – 3.8) | 310,000 (20,000 – 4,900,000) |\n| 7 | wealth concentration | 1.2 (0.40 – 3.6) | basic income | 28% (11% – 71%) | 4.3 (1.7 – 11) | 80,000 (4,300 – 1,500,000) |\n| 8 | biased information | 0.87 (0.29 – 2.6) | Delphi method | 15% (6% – 37.5%) | 0.48 (0.19 – 1.2) | 270,000 (14,000 – 5,000,000) |\n| 9 | education | 0.55 (0.22 – 1.4) | education spending | 10% (4% – 25%) | 1.4 (0.58 – 3.6) | 38,000 (2,400 – 600,000) |\n| 10 | black-box AI | 0.45 (0.15 – 1.3) | public AI | 50% (20% – 100%) | 1.5 (0.60 – 3.7) | 150,000 (8,000 – 2,200,000) |\n| 11 | GDP mismeasurement | 0.28 (0.11 – 0.71) | gross domestic usage | 100% (40% – 100%) | 0.59 (0.24 – 1.5) | 480,000 (31,000 – 3,000,000) |\n| 12 | citizen participation | 0.24 (0.08 – 0.73) | fluid democracy | 50% (20% – 100%) | 1.4 (0.54 – 3.4) | 90,000 (4,800 – 1,400,000) |\n| 13 | proprietary software | 0.1 (0.04 – 0.25) | free software | 50% (20% – 100%) | 0.11 (0.046 – 0.29) | 440,000 (28,000 – 5,500,000) |\n \n## Probability range\n \nThe range is not a measured dispersion. It is derived from the confidence of the\nvalue by a multiplicative factor around the centre, `[x / f, x * f]`:\n \n| kind of value | factor |\n| --- | ---: |\n| taken from a source, not assumed | 1.2 |\n| assumed, confidence at least 0.25 | 2.0 |\n| assumed, confidence 0.15 to 0.25 | 2.5 |\n| assumed, confidence below 0.15 | 3.0 |\n| definitional or structural | 1.5 |\n \nShares are clamped at 1, which is why the loss reduction of populism and of GDP\nmismeasurement has an upper bound equal to its centre and the one of global\nwarming an upper bound of 100%. Confidence values carry no\nrange of their own. The factor table is itself an assumption: it makes the ranges\ncomparable across the file, but it does not make any single range empirical, and\ntwo values with the same factor are not equally well known.\n \n## Reward ratio\n \n`reward ratio = potential loss * loss reduction * 1000000 / initial effort`\n \nThe ratio is the avoided loss in EUR per person year of effort; the factor converts\nthe potential loss in trillion EUR per initial effort in million person years to EUR\nper person year. By the centre the order is GDP\nmismeasurement, proprietary software, populism, market power, biased information,\ndisinformation, black-box AI, citizen participation, wealth concentration,\neducation, health, global warming and poverty.\n \nThe range of the ratio combines the worst corner (low loss, low reduction, high\neffort) with the best corner (high loss, high reduction, low effort). This is a\ncorner combination and not a convolution, so the interval is far wider than 80\npercent: it assumes the three errors move together, which is the pessimistic\nreading. The ranges of the problems overlap, so the ranking by reward ratio is\nmostly not resolved by this data. Only poverty is separated: its high bound lies\nbelow the low bound of GDP mismeasurement, populism, proprietary software, market\npower and biased information.\n \nThe initial effort is the sum of the person years of the solution parts in the\n`problem_*_solutions.json` files, each part weighted with its fulfillment\nprobability; the parts of global warming are converted from their cost with\n10000 person years per billion USD. The costs of the parts are own estimates, so\nthe initial effort remains the weakest column, with a uniform confidence of 0.2.\nThe two loss reduction figures at the share limit are the weakest rows: populism\nassumes that the solution fully offsets the measured GDP decline, which is what\nthe value in `problem_populism.json` implies but is a very strong claim for a\nknowledge infrastructure.\n \nTwo errors of the earlier data should be corrected independently of this table:\nhealth and poverty are swapped both in the potential loss and in the potential\ngain. The htp shares give -0.24 for health and -0.16 for poverty, which yield\n20.4 and 13.6, while the file carried 13.6 for health and 20.4 for poverty.\n"
+      "result": "# Global problems ranked by potential loss\n \nCompanion overview to `solution_prio.json`. Global scope, annual values.\nEvery figure is given as centre (low - high). The bounds are the 80 percent\nprobability range and are stored as separate values tagged `variance low (system)` and `variance high (system)`;\na value without a variance bound is the centre.\n \n## Ranking\n \n| rank | problem | potential loss (trillion EUR / year) | solution | loss reduction | initial effort (million person years) | reward ratio (EUR per person year) |\n| ---: | --- | --- | --- | --- | --- | --- |\n| 1 | populism | 5.9 (2.9 – 12) | avoid wrong decisions | 100% (40% – 100%) | 16 (6.6 – 41) | 360,000 (29,000 – 1,800,000) |\n| 2 | health | 5.5 (2.2 – 14) | health taxes | 10% (4% – 25%) | 18 (7.1 – 45) | 31,000 (2,000 – 480,000) |\n| 3 | global warming | 2.2 (0.88 – 5.5) | reduce climate gas emissions | 72.7% (29% – 100%) | 220 (89 – 560) | 7,200 (460 – 62,000) |\n| 4 | poverty | 2.0 (1.0 – 4.0) | poverty research | 1% (0.4% – 2.5%) | 23 (9.2 – 58) | 870 (69 – 11,000) |\n| 5 | disinformation | 1.8 (0.59 – 5.4) | platform regulation | 10% (4% – 25%) | 1.2 (0.48 – 3.0) | 150,000 (8,000 – 2,800,000) |\n| 6 | market power | 1.6 (0.64 – 4.0) | market share tax | 30% (12% – 75%) | 1.5 (0.61 – 3.8) | 310,000 (20,000 – 4,900,000) |\n| 7 | wealth concentration | 1.2 (0.40 – 3.6) | basic income | 28% (11% – 71%) | 4.3 (1.7 – 11) | 80,000 (4,300 – 1,500,000) |\n| 8 | biased information | 0.87 (0.29 – 2.6) | Delphi method | 15% (6% – 37.5%) | 0.48 (0.19 – 1.2) | 270,000 (14,000 – 5,000,000) |\n| 9 | education | 0.55 (0.22 – 1.4) | education spending | 10% (4% – 25%) | 1.4 (0.58 – 3.6) | 38,000 (2,400 – 600,000) |\n| 10 | black-box AI | 0.45 (0.15 – 1.3) | public AI | 50% (20% – 100%) | 1.5 (0.60 – 3.7) | 150,000 (8,000 – 2,200,000) |\n| 11 | GDP mismeasurement | 0.28 (0.11 – 0.71) | gross domestic usage | 100% (40% – 100%) | 0.59 (0.24 – 1.5) | 480,000 (31,000 – 3,000,000) |\n| 12 | citizen participation | 0.24 (0.08 – 0.73) | fluid democracy | 50% (20% – 100%) | 1.4 (0.54 – 3.4) | 90,000 (4,800 – 1,400,000) |\n| 13 | proprietary software | 0.1 (0.04 – 0.25) | free software | 50% (20% – 100%) | 0.11 (0.046 – 0.29) | 440,000 (28,000 – 5,500,000) |\n \n## Probability range\n \nThe range is not a measured dispersion. It is derived from the confidence of the\nvalue by a multiplicative factor around the centre, `[x / f, x * f]`:\n \n| kind of value | factor |\n| --- | ---: |\n| taken from a source, not assumed | 1.2 |\n| assumed, confidence at least 0.25 | 2.0 |\n| assumed, confidence 0.15 to 0.25 | 2.5 |\n| assumed, confidence below 0.15 | 3.0 |\n| definitional or structural | 1.5 |\n \nShares are clamped at 1, which is why the loss reduction of populism and of GDP\nmismeasurement has an upper bound equal to its centre and the one of global\nwarming an upper bound of 100%. Confidence values carry no\nrange of their own. The factor table is itself an assumption: it makes the ranges\ncomparable across the file, but it does not make any single range empirical, and\ntwo values with the same factor are not equally well known.\n \n## Reward ratio\n \n`reward ratio = potential loss * loss reduction * 1000000 / initial effort`\n \nThe ratio is the avoided loss in EUR per person year of effort; the factor converts\nthe potential loss in trillion EUR per initial effort in million person years to EUR\nper person year. By the centre the order is GDP\nmismeasurement, proprietary software, populism, market power, biased information,\ndisinformation, black-box AI, citizen participation, wealth concentration,\neducation, health, global warming and poverty.\n \nThe range of the ratio combines the worst corner (low loss, low reduction, high\neffort) with the best corner (high loss, high reduction, low effort). This is a\ncorner combination and not a convolution, so the interval is far wider than 80\npercent: it assumes the three errors move together, which is the pessimistic\nreading. The ranges of the problems overlap, so the ranking by reward ratio is\nmostly not resolved by this data. Only poverty is separated: its high bound lies\nbelow the low bound of GDP mismeasurement, populism, proprietary software, market\npower and biased information.\n \nThe initial effort is the sum of the person years of the solution parts in the\n`problem_*_solutions.json` files, each part weighted with its fulfillment\nprobability; the parts of global warming are converted from their cost with\n10000 person years per billion USD. The costs of the parts are own estimates, so\nthe initial effort remains the weakest column, with a uniform confidence of 0.2.\nThe two loss reduction figures at the share limit are the weakest rows: populism\nassumes that the solution fully offsets the measured GDP decline, which is what\nthe value in `problem_populism.json` implies but is a very strong claim for a\nknowledge infrastructure.\n \nTwo errors of the earlier data should be corrected independently of this table:\nhealth and poverty are swapped both in the potential loss and in the potential\ngain. The HTP shares give -0.24 for health and -0.16 for poverty, which yield\n20.4 and 13.6, while the file carried 13.6 for health and 20.4 for poverty.\n"
     }
   ]
 }

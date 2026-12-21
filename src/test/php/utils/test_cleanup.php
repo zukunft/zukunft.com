@@ -40,6 +40,8 @@ include_once test_paths::CREATE . 'test_const.php';
 include_once paths::MODEL_CONST . 'def.php';
 include_once paths::MODEL_GROUP . 'group.php';
 include_once paths::MODEL_LANGUAGE . 'translation.php';
+include_once paths::MODEL_SANDBOX . 'sandbox.php';
+include_once paths::MODEL_SANDBOX . 'sandbox_multi.php';
 include_once paths::MODEL_SYSTEM . 'sys_log.php';
 include_once paths::MODEL_SYSTEM . 'sys_log_db.php';
 include_once paths::MODEL_SYSTEM . 'sys_log_function_list.php';
@@ -55,6 +57,8 @@ use Zukunft\ZukunftCom\main\php\cfg\component\component_link;
 use Zukunft\ZukunftCom\main\php\cfg\const\def;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_par;
 use Zukunft\ZukunftCom\main\php\cfg\language\translation;
+use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox;
+use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_multi;
 use Zukunft\ZukunftCom\main\php\cfg\system\sys_log;
 use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_db;
 use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_function_list;
@@ -275,9 +279,12 @@ class test_cleanup extends test_api
      * TODO Prio 2 split and use more internal functions for the parts
      * to remove all system test rows from the database
      *
+     * @param user_message $msg with the user messages that occurred until now
+     * @param bool $keep_section_rows true for the emergency cleanup of a single write test, so that a row of
+     *                                create_test_db_entries that a later test adds again is still no leftover
      * @return bool true if all test rows have been successfully deleted
      */
-    function cleanup(user_message $msg): bool
+    function cleanup(user_message $msg, bool $keep_section_rows = false): bool
     {
         global $db_con;
 
@@ -290,7 +297,9 @@ class test_cleanup extends test_api
         $ts = 'db cleanup ';
         $this->header($ts);
         // the full cleanup removes also the rows of create_test_db_entries, so the next check covers them again
-        $this->created_row_keys = [];
+        if (!$keep_section_rows) {
+            $this->created_row_keys = [];
+        }
 
         $this->cleanup_test_values($this->test_val_ids, $msg);
 
@@ -393,6 +402,7 @@ class test_cleanup extends test_api
                 // with a message of its own, because the shared message may already carry e.g. the
                 // leftover report of check_cleanup, which is no problem of this delete
                 $usr_msg_del = $msg->clone_reset();
+                $this->del_changer_rows($msk, $usr_msg_del);
                 $msk->del($usr_msg_del);
                 $result .= $usr_msg_del->get_last_message();
                 // deleting the view writes to the database, so a db timeout is used to avoid a false timeout
@@ -509,6 +519,7 @@ class test_cleanup extends test_api
                 $src = $t_db->load_source($src_name);
                 if ($src->id() > 0) {
                     $stp_msg = $msg->clone_reset(); // a buffer of this cleanup step, merged below
+                    $this->del_changer_rows($src, $stp_msg);
                     $this->assert_true($test_name, $src->del($stp_msg), self::TIMEOUT_LIMIT_DB);
                     $msg->merge($stp_msg);
                 }
@@ -529,6 +540,7 @@ class test_cleanup extends test_api
             $frm = $t_db->load_formula($frm_name);
             if ($frm->id() > 0) {
                 $stp_msg = $msg->clone_reset(); // a buffer of this cleanup step, merged below
+                $this->del_changer_rows($frm, $stp_msg);
                 $this->assert_true($test_name, $frm->del($stp_msg), self::TIMEOUT_LIMIT_DB);
                 $msg->merge($stp_msg);
             }
@@ -595,6 +607,7 @@ class test_cleanup extends test_api
                     // reload the word as owner
                     // TODO Prio 1 also reload the other objects as owner before trying to delete them
                     $wrd = $t_db->load_word($stp_msg, $wrd_name);
+                    $this->del_changer_rows($wrd, $stp_msg);
                     $wrd->del($stp_msg);
                     $this->assert_msg($test_name, $stp_msg, self::TIMEOUT_LIMIT_DB);
                 } else {
@@ -851,9 +864,32 @@ class test_cleanup extends test_api
     function del_value(value $val, user_message $msg): bool
     {
         $grp_id = $val->grp()->id();
+        $this->del_changer_rows($val, $msg);
         $val->del($msg, false);
         $this->del_group_row($grp_id, $msg);
         return $msg->is_ok();
+    }
+
+    /**
+     * remove the changes of the other test users, because a changed object goes to the user who has changed it
+     * if the owner deletes it, so that the test row would survive the cleanup
+     *
+     * @param sandbox|sandbox_multi $sbx the loaded test object that is deleted next
+     * @param user_message $msg to collect the messages of the delete
+     * @return void
+     */
+    private function del_changer_rows(sandbox|sandbox_multi $sbx, user_message $msg): void
+    {
+        foreach ([$this->usr1, $this->usr2, $this->usr_normal] as $usr) {
+            if ($usr->id() != $sbx->get_user()->id()) {
+                // a new object and no clone, because the reset of a cloned value clears also the group of the original
+                $usr_sbx = new ($sbx::class)($usr);
+                $usr_sbx->load_by_id($sbx->id(), $msg);
+                if ($usr_sbx->has_usr_cfg()) {
+                    $usr_sbx->del_usr_cfg($msg);
+                }
+            }
+        }
     }
 
     /**
@@ -901,7 +937,7 @@ class test_cleanup extends test_api
         if (!$this->cleanup_check_queries($chk_msg, $class)) {
             $msg_start = 'there are ';
             $msg_text = 'unexpected system test rows in the database that could ';
-            if ($this->cleanup($msg)) {
+            if ($this->cleanup($msg, true)) {
                 if ($this->cleanup_check_queries($msg, $class)) {
                     $msg_start = 'there have been ';
                     $msg_text .= 'habe been removed: ';

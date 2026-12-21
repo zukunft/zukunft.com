@@ -1508,7 +1508,18 @@ class word extends sandbox_code_id
      */
     function fill(word|CombineObject|db_object_seq_id $obj, user $usr_req): user_message
     {
+        global $sys;
+
         $msg = parent::fill($obj, $usr_req);
+        // an import without type has the default type, but an expression must find the formula of a formula word;
+        // the types are only looked up for two different types, because e.g. the config load fills words before the types are loaded
+        $obj_typ_id = $obj->type_id($msg);
+        if ($obj_typ_id !== null and $obj_typ_id !== $this->type_id) {
+            $frm_typ_id = $sys->typ_lst->phr_typ->id(phrase_types::FORMULA_LINK);
+            if ($obj_typ_id === $frm_typ_id and $this->type_id === $sys->typ_lst->phr_typ->default_id()) {
+                $this->type_id = $frm_typ_id;
+            }
+        }
         if ($this->plural === null and $obj->plural != null) {
             $this->plural = $obj->plural;
         }
@@ -1855,7 +1866,7 @@ class word extends sandbox_code_id
         $db_con->set_class(word::class);
         $db_con->set_usr($this->get_user()->id);
         $db_con->set_fields(array(fields::FLD_VIEW));
-        $db_con->set_join_usr_count_fields(array(user_db::FLD_ID), word::class);
+        $db_con->set_join_usr_count_fields(array(user_db::FLD_ID), word::class, $this->id());
         $qp = new sql_par(self::class);
         $qp->name = 'word_view_most_used';
         $db_con->set_name($qp->name);
@@ -2296,22 +2307,7 @@ class word extends sandbox_code_id
                 $obj->view
             );
         }
-        // TODO Prio 2 move to language forms
-        if ($obj->plural !== $this->plural) {
-            if ($do_log) {
-                $lst->add_field(
-                    sql::FLD_LOG_FIELD_PREFIX . word_fields::FLD_PLURAL,
-                    $sys->typ_lst->cng_fld->id($table_id . word_fields::FLD_PLURAL),
-                    change::FLD_FIELD_ID_SQL_TYP
-                );
-            }
-            $lst->add_field(
-                word_fields::FLD_PLURAL,
-                $this->plural,
-                word_db::FLD_PLURAL_SQL_TYP,
-                $obj->plural
-            );
-        }
+        $lst->add_plural($this, $obj, $do_log, $table_id);
         if ($obj->impact !== $this->impact) {
             if ($do_log) {
                 $lst->add_field(

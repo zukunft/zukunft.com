@@ -546,6 +546,23 @@ class expression_tests
         $t->assert($test_name, $trm_lst_cf->get_by_name($vrb_of_de, $msg_de)?->id_obj(), verbs::OF_ID);
         $test_name = '... and the English name still finds the verb';
         $t->assert($test_name, $trm_lst_cf->get_by_name(verbs::OF_NAME, $msg_de)?->id_obj(), verbs::OF_ID);
+        $test_name = '... also if the excluded terms are included in the search';
+        $t->assert($test_name, $trm_lst_cf->get_by_name($vrb_of_de, $msg_de, true)?->id_obj(), verbs::OF_ID);
+        // terms added to a list after they have been named in German like by term_list::load_additional_by_id
+        $trm_lst_add = new term_list($t->usr1);
+        $trm_lst_add->add($wrd_von->term());
+        $trm_lst_add->merge($trm_lst_de);
+        $test_name = 'a verb named in German and added to a term list is found by its English name';
+        $t->assert($test_name, $trm_lst_add->get_by_name(verbs::OF_NAME, $msg_de)?->id_obj(), verbs::OF_ID);
+        $test_name = '... and by its German name, which wins over the English name of the word in the list';
+        $t->assert($test_name, $trm_lst_add->get_by_name($vrb_of_de, $msg_de)?->id_obj(), verbs::OF_ID);
+        // negative: a name of no added term and a list whose added terms have no name in a language
+        $test_name = '... but a name that no added term has finds no term';
+        $t->assert_null($test_name, $trm_lst_add->get_by_name(word_names::TEST_EARNING, $msg_de)?->id());
+        $test_name = 'terms added with their English names are not found by a German name';
+        $trm_lst_add = new term_list($t->usr1);
+        $trm_lst_add->merge($trm_lst_en);
+        $t->assert_null($test_name, $trm_lst_add->get_by_name($vrb_of_de, $msg_de)?->id());
         $t->assert_msg($ts . 'the term lookup in a language has no message', $msg_de);
 
         $t->subheader($ts . 'debug id');

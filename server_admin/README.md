@@ -122,6 +122,13 @@ never grant the web user broader sudo. `update-program` pulls from the
 repository configured as `SOURCE_REPO_URL` in `.env`, so an update can only ever
 come from that source.
 
+The **Update the pinned pages** button writes the start pages and the short url
+pages again with the pinned views of the configuration. A change of a pinned
+config value is shown only after this button or the next `update-program`.
+It uses the same sudo rule with the sub-command `update-pinned-pages`, so a pod
+whose `/etc/sudoers.d/zukunft-server-admin` lists the sub-commands without this
+one needs it added there.
+
 If the rule is missing (or a script is not executable) the admin page shows
 *"… could not be started (exit code 1); the web server user is likely not
 permitted to run \"sudo -n server_admin.sh\" without a password."*

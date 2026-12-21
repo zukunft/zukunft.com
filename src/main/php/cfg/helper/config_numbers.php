@@ -37,6 +37,7 @@ use DateTime;
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::MODEL_CONST . 'files.php';
+include_once paths::MODEL_HELPER . 'config_tree.php';
 include_once paths::MODEL_HELPER . 'db_cache.php';
 include_once paths::MODEL_HELPER . 'db_cache_type.php';
 include_once paths::MODEL_PHRASE . 'phrase.php';
@@ -455,6 +456,64 @@ class config_numbers extends value_list
             }
         }
         return $this->lookup_rows != [];
+    }
+
+    /**
+     * use the settings of config.yaml for the value lookups without a database read, e.g. for the setup,
+     * which imports the system data before the config itself
+     *
+     * @param user_message $msg to report that config.yaml cannot be read
+     * @return bool true if at least one config lookup row has been found
+     */
+    function load_yaml(user_message $msg): bool
+    {
+        $result = false;
+        $yml_arr = yaml_parse_file(files::SYSTEM_CONFIG);
+        if (is_array($yml_arr)) {
+            $result = $this->set_yaml($yml_arr);
+        } else {
+            $msg->add_id(msg_id::CONFIG_NOT_LOADED);
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $yml_arr the parsed config.yaml
+     * @return bool true if at least one config lookup row has been found
+     */
+    function set_yaml(array $yml_arr): bool
+    {
+        $this->cache_json = null;
+        $this->lookup_rows = $this->yaml_rows($yml_arr, []);
+        return $this->lookup_rows != [];
+    }
+
+    /**
+     * the settings below one key of config.yaml with the same names and values as the import of the yaml
+     * (see import::get_data_object_yaml_loop), but without the phrases, which need the types of the database
+     *
+     * @param array $yml_arr the parsed yaml below one key
+     * @param array $names the yaml keys above the given part as the keys of the array
+     * @return array the lookup rows of the settings (see lookup_rows), without a value id
+     */
+    private function yaml_rows(array $yml_arr, array $names): array
+    {
+        $result = [];
+        foreach ($yml_arr as $key => $entry) {
+            $is_value = ($key === words::SYS_CONF_VALUE);
+            // the other meta keys only describe their parent key
+            if ($is_value or !in_array($key, config_tree::META_KEYS, true)) {
+                $row_names = $is_value ? $names : $names + [$key => true];
+                if (is_array($entry)) {
+                    $result = array_merge($result, $this->yaml_rows($entry, $row_names));
+                } elseif (is_string($entry) and $entry !== '') {
+                    $result[] = [$row_names, $entry, true, 0];
+                } elseif (is_scalar($entry) and !is_string($entry)) {
+                    $result[] = [$row_names, (float)$entry, false, 0];
+                }
+            }
+        }
+        return $result;
     }
 
     /**

@@ -45,6 +45,7 @@ include_once paths::MODEL_LANGUAGE . 'language.php';
 //include_once paths::MODEL_PHRASE . 'phrase.php';
 include_once paths::MODEL_PHRASE . 'phrase_type.php';
 include_once paths::MODEL_SANDBOX . 'sandbox.php';
+include_once paths::MODEL_WORD . 'word_db.php';
 include_once paths::SHARED_CONST_FIELDS . 'fields.php';
 include_once paths::SHARED_CONST_FIELDS . 'word_fields.php';
 include_once paths::SHARED_CONST_FIELDS . 'triple_fields.php';
@@ -104,6 +105,7 @@ class triple_db
         [triple_fields::FLD_NAME, sql_field_type::NAME, sql_field_default::NULL, sql::INDEX, '', triple_fields::FLD_NAME_COM],
         [triple_fields::FLD_NAME_GIVEN, self::FLD_NAME_GIVEN_SQL_TYP, sql_field_default::NULL, sql::INDEX, '', triple_fields::FLD_NAME_GIVEN_COM],
         [triple_fields::FLD_NAME_AUTO, self::FLD_NAME_AUTO_SQL_TYP, sql_field_default::NULL, sql::INDEX, '', triple_fields::FLD_NAME_AUTO_COM],
+        [triple_fields::FLD_PLURAL, word_db::FLD_PLURAL_SQL_TYP, sql_field_default::NULL, sql::INDEX, '', word_fields::FLD_PLURAL_COM],
         [fields::FLD_DESCRIPTION, sql_db::FLD_DESCRIPTION_SQL_TYP, sql_field_default::NULL, '', '', triple_fields::FLD_DESCRIPTION_COM],
         [triple_fields::FLD_WIGHT, sql_field_type::NUMERIC_FLOAT, sql_field_default::NULL, sql::INDEX, '', triple_fields::FLD_WIGHT_COM],
         [triple_fields::FLD_COND_ID, sql_field_type::INT, sql_field_default::NULL, '', '', triple_fields::FLD_COND_ID_COM],
@@ -136,6 +138,7 @@ class triple_db
         triple_fields::FLD_NAME,
         triple_fields::FLD_NAME_GIVEN,
         triple_fields::FLD_NAME_AUTO,
+        triple_fields::FLD_PLURAL,
         fields::FLD_DESCRIPTION
     );
     // list of the user-specific numeric database field names

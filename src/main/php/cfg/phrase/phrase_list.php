@@ -571,7 +571,7 @@ class phrase_list extends sandbox_list_named
     }
 
     /**
-     * a phrase is found by the name of its word or triple, a word also by its plural and a triple
+     * a phrase is found by the name and the plural of its word or triple, a triple
      * also by its generated name; used by the rebuild and the add of the name hash table
      *
      * @param object $obj a phrase of this list
@@ -590,6 +590,7 @@ class phrase_list extends sandbox_list_named
                 $result[] = $phr_obj->plural;
             }
             if ($phr_obj::class == triple::class) {
+                $result[] = $phr_obj->plural;
                 $result[] = $phr_obj->name_generated();
             }
         }

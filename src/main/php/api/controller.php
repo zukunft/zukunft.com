@@ -193,6 +193,7 @@ class controller
         $api_json = $upd->texts_in_language($dbo, $id, $api_json, $trl_lst, $msg);
         $sav_msg = $upd->in_default_language($msg); // the problems of the save, merged into $msg below
         $dbo->api_mapper($api_json, $sav_msg);
+        $upd->expression_in_language($dbo, $msg);
         $dbo->id = $id;
         // set after the mapper, which starts from an object without translation
         if ($dbo instanceof sandbox and !$trl_lst->is_empty()) {

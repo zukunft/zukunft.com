@@ -2144,7 +2144,7 @@ class formula extends formula_map
             $exp->set_ref_text($this->ref_text, $def_msg);
             $def_txt = $exp->user_text($def_msg);
             if ($def_msg->is_ok() and $def_txt != '') {
-                $this->usr_text = $def_txt;
+                $this->usr_text = $this->with_spaces_of($this->usr_text ?? '', $def_txt);
                 $this->usr_text_lan_id = languages::DEFAULT_ID;
             }
             $msg->merge($def_msg);
@@ -2156,7 +2156,7 @@ class formula extends formula_map
      * update the user text based on the database reference text
      *
      * @param term_list|null $trm_lst a list of preloaded terms that should be used for the transformation
-     * @return string which is empty if the update of the reference text was successful and otherwise the error message that should be shown to the user
+     * @return string which is empty if the update of the user text was successful and otherwise the error message that should be shown to the user
      */
     function generate_usr_text(?term_list $trm_lst = null): string
     {
@@ -2165,9 +2165,15 @@ class formula extends formula_map
         // TODO Prio 2 thread the message from the callers of get_usr_text
         $conv_msg = new user_message($this->get_user()); // not reported, see the TODO above
         $exp = new expression($this);
-        $exp->set_user_text($this->usr_text, $conv_msg);
-        $this->ref_text = $exp->ref_text($conv_msg, $trm_lst);
-        $this->ref_text_dirty = false;
+        $exp->set_ref_text($this->ref_text, $conv_msg, $trm_lst);
+        $usr_txt = $exp->user_text($conv_msg, $trm_lst) ?? '';
+        if (!$conv_msg->is_ok()) {
+            $result = $conv_msg->all_message_text();
+        } elseif ($usr_txt != '') {
+            $this->usr_text = $usr_txt;
+            $this->usr_text_lan_id = languages::DEFAULT_ID;
+            $this->usr_text_dirty = false;
+        }
         return $result;
     }
 

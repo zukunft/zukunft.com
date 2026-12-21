@@ -139,6 +139,7 @@ use Zukunft\ZukunftCom\main\php\shared\helper\TextIdObject;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use DateTime;
+use DateTimeInterface;
 use Exception;
 use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
@@ -640,20 +641,6 @@ class sandbox_value extends sandbox_multi
     }
 
     /**
-     * the group id that selects the table of this value or result: the database id if it is set,
-     * else the id created from the phrase list, so that the table name, its key fields and the
-     * matching change log table are always derived from the same id (see group::id_or_phrase_list_id)
-     * e.g. a result with a phrase list but without a group id is not a prime result with zero
-     * phrases, because the table of its group is selected by the phrase list
-     *
-     * @return int|string the group id used to select the table and the key fields
-     */
-    function grp_key_id(): int|string
-    {
-        return $this->grp()->id_or_phrase_list_id();
-    }
-
-    /**
      * always returns zero, but overwritten by the result object
      * @return int the formula id of the result
      */
@@ -1108,6 +1095,9 @@ class sandbox_value extends sandbox_multi
         $sc->set_id_field($this->id_field());
         $sc->set_fields(array(user_db::FLD_ID));
         $this->load_sql_where_id($qp, $sc, true);
+        if ($this->owner_id() > 0) {
+            $sc->add_where(user_db::FLD_ID, $this->owner_id(), sql_par_type::INT_NOT);
+        }
         $sc->add_where(fields::FLD_EXCLUDED, 1, sql_par_type::INT_NOT_OR_NULL);
         $qp->sql = $sc->sql();
         $qp->par = $sc->get_par();
@@ -2246,7 +2236,7 @@ class sandbox_value extends sandbox_multi
                         value_fields::FLD_VALUE_TIME,
                         $this->get_value(),
                         sql_field_type::TIME,
-                        $sbx->number()
+                        $sbx->get_value()
                     );
                 } else {
                     $lst->add_field(
@@ -2499,12 +2489,20 @@ class sandbox_value extends sandbox_multi
         if ($this->grp()->name() != '') {
             $result .= $this->grp()->name() . ': ';
         }
-        if ($this->number() != null) {
-            $result .= $this->number();
-        } else {
-            $result .= 'null';
-        }
+        $result .= $this->dsp_value();
         return $result;
+    }
+
+    /**
+     * @return string the value for the debug id, also of a time value, whose value is an object and no number
+     */
+    private function dsp_value(): string
+    {
+        $val = $this->get_value();
+        if ($val instanceof DateTime) {
+            $val = $val->format(DateTimeInterface::ATOM);
+        }
+        return $val != null ? (string)$val : 'null';
     }
 
     /**
@@ -2516,11 +2514,7 @@ class sandbox_value extends sandbox_multi
         if ($this->grp()->name() != '') {
             $result .= $this->grp()->name() . ': ';
         }
-        if ($this->number() != null) {
-            $result .= $this->number();
-        } else {
-            $result .= 'null';
-        }
+        $result .= $this->dsp_value();
         if ($this->grp()->id() != '') {
             $result .= ' (db id ' . $this->grp()->id() . ')';
         }

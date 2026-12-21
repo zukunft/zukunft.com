@@ -36,6 +36,9 @@ PREPARE component_by_name_lan FROM
                                   AND lo.component_name = ?)) OR ((u.component_name = ? OR (s.component_name = ?
                                   AND u.component_name IS NULL)) IS TRUE
                                   AND NOT EXISTS (SELECT ns.component_id FROM components ns
+     LEFT JOIN user_components nu  ON ns.component_id = nu.component_id
+                                  AND nu.user_id = ?
+                                  AND nu.language_id = 1
      LEFT JOIN user_components nlu ON ns.component_id = nlu.component_id
                                   AND nlu.user_id = ?
                                   AND nlu.language_id = ?
@@ -43,4 +46,5 @@ PREPARE component_by_name_lan FROM
                                   AND nlo.user_id = ns.user_id
                                   AND nlo.language_id = ?
          WHERE (nlu.component_name = COALESCE(u.component_name, s.component_name) OR (nlu.component_name IS NULL
-           AND nlo.component_name = COALESCE(u.component_name, s.component_name))))))';
+           AND nlo.component_name = COALESCE(u.component_name, s.component_name)))
+           AND COALESCE(nu.excluded, ns.excluded, 0) = 0)))';

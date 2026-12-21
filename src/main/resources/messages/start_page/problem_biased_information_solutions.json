@@ -9,7 +9,7 @@
     "potential gain",
     "initial effort"
   ],
-  "description": "The 35 compared solutions of biased information, each a part of the solution Delphi method. Chain per solution: the share of the loss of biased information that the solution avoids if it is fully in place (reduction potential) times the probability that it is fully in place (fulfillment probability) gives the loss reduction; the loss reduction times the welfare loss share of biased information, the world htp and the biased information gain factor gives the potential gain in billion htp; the cost to set up the solution worldwide in billion USD times the person years per billion USD gives the initial effort in person years. Every reduction potential, probability and cost is assumed and has its own 80 percent probability range. The inputs of the welfare loss share of biased information are repeated from problem_biased_information.json, so that the gain can be calculated within this file. The table of the biased information solutions has its own columns, the solution, the loss reduction in percent, the potential gain in htp and the initial effort in person years, sorted by the biggest potential gain on top.",
+  "description": "The 35 compared solutions of biased information, each a part of the solution Delphi method. Chain per solution: the share of the loss of biased information that the solution avoids if it is fully in place (reduction potential) times the probability that it is fully in place (fulfillment probability) gives the loss reduction; the loss reduction times the welfare loss share of biased information, the world HTP and the biased information gain factor gives the potential gain in billion HTP; the cost to set up the solution worldwide in billion USD times the person years per billion USD gives the initial effort in person years. Every reduction potential, probability and cost is assumed and has its own 80 percent probability range. The inputs of the welfare loss share of biased information are repeated from problem_biased_information.json, so that the gain can be calculated within this file. The table of the biased information solutions has its own columns, the solution, the loss reduction in percent, the potential gain in HTP and the initial effort in person years, sorted by the biggest potential gain on top.",
   "words": [
     {
       "name": "biased"
@@ -57,7 +57,7 @@
       "name": "annual"
     },
     {
-      "name": "htp"
+      "name": "HTP"
     },
     {
       "name": "GDP"
@@ -723,7 +723,7 @@
       "translations": {
         "de": {
           "name": "Kalibrierung",
-          "description": "der Grad, in dem prognostizierte Größen mit den beobachteten Ergebnissen übereinstimmen."
+          "description": "der Grad, in dem prognostizierte Grössen mit den beobachteten Ergebnissen übereinstimmen."
         },
         "it": {
           "name": "calibrazione",
@@ -1441,7 +1441,7 @@
       "translations": {
         "de": {
           "name": "Lösung gegen einseitige Information",
-          "description": "eine Maßnahme, die den Verlust durch Entscheidungen auf der Grundlage einseitiger Information verringert, hier nach ihrem Anteil am vermiedenen Verlust eingestuft"
+          "description": "eine Massnahme, die den Verlust durch Entscheidungen auf der Grundlage einseitiger Information verringert, hier nach ihrem Anteil am vermiedenen Verlust eingestuft"
         },
         "it": {
           "name": "soluzione all'informazione distorta",
@@ -1538,7 +1538,7 @@
       "translations": {
         "de": {
           "name": "unabhängige Urteilsaggregation",
-          "description": "das unabhängige Erheben der Schätzungen vieler Menschen und deren Kombination, damit sich individuelle Verzerrungen aufheben; schließt die Weisheit der Vielen ein"
+          "description": "das unabhängige Erheben der Schätzungen vieler Menschen und deren Kombination, damit sich individuelle Verzerrungen aufheben; schliesst die Weisheit der Vielen ein"
         },
         "it": {
           "name": "aggregazione indipendente dei giudizi",
@@ -3929,7 +3929,7 @@
     {
       "from": "potential gain",
       "verb": "in",
-      "to": "htp"
+      "to": "HTP"
     },
     {
       "from": "initial effort",
@@ -4022,28 +4022,28 @@
       }
     },
     {
-      "name": "biased information solution columns potential gain in htp",
+      "name": "biased information solution columns potential gain in HTP",
       "from": "biased information solution columns",
       "verb": "has a",
-      "to": "potential gain in htp",
+      "to": "potential gain in HTP",
       "translations": {
         "de": {
-          "name": "Spalte potenzieller Gewinn in htp der Lösungen gegen einseitige Information"
+          "name": "Spalte potenzieller Gewinn in HTP der Lösungen gegen einseitige Information"
         },
         "it": {
-          "name": "colonna guadagno potenziale in htp delle soluzioni all'informazione distorta"
+          "name": "colonna guadagno potenziale in HTP delle soluzioni all'informazione distorta"
         },
         "fr": {
-          "name": "colonne gain potentiel en htp des solutions à l'information biaisée"
+          "name": "colonne gain potentiel en HTP des solutions à l'information biaisée"
         },
         "es": {
-          "name": "columna ganancia potencial en htp de las soluciones a la información sesgada"
+          "name": "columna ganancia potencial en HTP de las soluciones a la información sesgada"
         },
         "zh": {
-          "name": "有偏信息解决方案的以 htp 计潜在增益列"
+          "name": "有偏信息解决方案的以 HTP 计潜在增益列"
         },
         "ar": {
-          "name": "عمود الكسب المحتمل بـ htp لحلول المعلومات المتحيزة"
+          "name": "عمود الكسب المحتمل بـ HTP لحلول المعلومات المتحيزة"
         }
       }
     },
@@ -4079,19 +4079,19 @@
       "to": "biased information solution columns solution"
     },
     {
-      "from": "biased information solution columns potential gain in htp",
+      "from": "biased information solution columns potential gain in HTP",
       "verb": "is follower of",
       "to": "biased information solution columns loss reduction"
     },
     {
       "from": "biased information solution columns initial effort",
       "verb": "is follower of",
-      "to": "biased information solution columns potential gain in htp"
+      "to": "biased information solution columns potential gain in HTP"
     },
     {
       "from": "numeric descending",
       "verb": "of",
-      "to": "potential gain in htp"
+      "to": "potential gain in HTP"
     },
     {
       "name": "biased information solution sort",
@@ -4102,7 +4102,7 @@
       "translations": {
         "de": {
           "name": "Sortierung der Lösungen gegen einseitige Information",
-          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen einseitige Information, der größte potenzielle Gewinn oben"
+          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen einseitige Information, der grösste potenzielle Gewinn oben"
         },
         "it": {
           "name": "ordinamento delle soluzioni all'informazione distorta",
@@ -4127,36 +4127,36 @@
       }
     },
     {
-      "name": "biased information solution sort numeric descending of potential gain in htp",
+      "name": "biased information solution sort numeric descending of potential gain in HTP",
       "from": "biased information solution sort",
       "verb": "has a",
-      "to": "numeric descending of potential gain in htp",
+      "to": "numeric descending of potential gain in HTP",
       "translations": {
         "de": {
-          "name": "Sortierung der Lösungen gegen einseitige Information numerisch absteigend nach potenziellem Gewinn in htp"
+          "name": "Sortierung der Lösungen gegen einseitige Information numerisch absteigend nach potenziellem Gewinn in HTP"
         },
         "it": {
-          "name": "ordinamento delle soluzioni all'informazione distorta numerico decrescente per guadagno potenziale in htp"
+          "name": "ordinamento delle soluzioni all'informazione distorta numerico decrescente per guadagno potenziale in HTP"
         },
         "fr": {
-          "name": "tri des solutions à l'information biaisée numérique décroissant selon le gain potentiel en htp"
+          "name": "tri des solutions à l'information biaisée numérique décroissant selon le gain potentiel en HTP"
         },
         "es": {
-          "name": "ordenación de las soluciones a la información sesgada numérica descendente por ganancia potencial en htp"
+          "name": "ordenación de las soluciones a la información sesgada numérica descendente por ganancia potencial en HTP"
         },
         "zh": {
-          "name": "有偏信息解决方案按以 htp 计潜在增益数值降序排序"
+          "name": "有偏信息解决方案按以 HTP 计潜在增益数值降序排序"
         },
         "ar": {
-          "name": "فرز تنازلي رقمي لحلول المعلومات المتحيزة حسب الكسب المحتمل بـ htp"
+          "name": "فرز تنازلي رقمي لحلول المعلومات المتحيزة حسب الكسب المحتمل بـ HTP"
         }
       }
     },
     {
-      "name": "percent htp",
+      "name": "percent HTP",
       "from": "percent",
       "verb": "of",
-      "to": "htp",
+      "to": "HTP",
       "type": "percent"
     },
     {
@@ -4208,16 +4208,16 @@
     },
     {
       "name": "welfare damage share",
-      "description": "the share of the global happy time points that a problem costs, the share of the GDP it costs multiplied by the factor by which the welfare damage exceeds the money damage, because htp counts the healthy life years that the GDP does not (concept paper introduction)",
-      "expression": "\"potential loss\",\"percent htp\" = \"potential loss\",\"percent\",\"GDP\" * \"welfare weight\",\"factor\"",
-      "latex": "d_{htp} = d_{GDP} \\cdot w",
+      "description": "the share of the global happy time points that a problem costs, the share of the GDP it costs multiplied by the factor by which the welfare damage exceeds the money damage, because HTP counts the healthy life years that the GDP does not (concept paper introduction)",
+      "expression": "\"potential loss\",\"percent HTP\" = \"potential loss\",\"percent\",\"GDP\" * \"welfare weight\",\"factor\"",
+      "latex": "d_{HTP} = d_{GDP} \\cdot w",
       "assigned_word": "welfare weight"
     },
     {
       "name": "avoided welfare loss with a gain factor",
-      "description": "the happy time points that a solution saves, the world htp multiplied by the share of them that the problem costs, by the share of that loss which the solution avoids and by the gain share of the problem, which is 1 for every problem; the result is stated positive, because it is a gain",
-      "expression": "\"potential gain\",\"billion\",\"htp\" = 0 - \"potential loss\",\"percent htp\" * \"world\",\"htp\",\"billion\" * \"loss reduction\",\"percent\" * \"gain share\",\"factor\"",
-      "latex": "G = -d_{htp} \\cdot HTP_{world} \\cdot r \\cdot k",
+      "description": "the happy time points that a solution saves, the world HTP multiplied by the share of them that the problem costs, by the share of that loss which the solution avoids and by the gain share of the problem, which is 1 for every problem; the result is stated positive, because it is a gain",
+      "expression": "\"potential gain\",\"billion\",\"HTP\" = 0 - \"potential loss\",\"percent HTP\" * \"world\",\"HTP\",\"billion\" * \"loss reduction\",\"percent\" * \"gain share\",\"factor\"",
+      "latex": "G = -d_{HTP} \\cdot HTP_{world} \\cdot r \\cdot k",
       "assigned_word": "loss reduction"
     },
     {
@@ -5054,7 +5054,7 @@
       "translations": {
         "de": {
           "name": "Vosoughi, Roy & Aral (2018)",
-          "description": "Vosoughi, S., Roy, D., Aral, S. (2018): The spread of true and false news online. Science 359(6380), 1146-1151. Alle rund 126.000 faktengeprüften Nachrichtenkaskaden auf Twitter von 2006 bis 2017, von rund 3 Millionen Menschen mehr als 4,5 Millionen Mal getwittert: Die Unwahrheit verbreitete sich in allen Kategorien signifikant weiter, schneller, tiefer und breiter als die Wahrheit; falsche Nachrichten wurden mit 70 Prozent höherer Wahrscheinlichkeit retweetet als die Wahrheit, und die Wahrheit brauchte etwa sechsmal so lange wie die Unwahrheit, um 1.500 Menschen zu erreichen (Zahlen gemäß der MIT-Forschungszusammenfassung der Autoren)."
+          "description": "Vosoughi, S., Roy, D., Aral, S. (2018): The spread of true and false news online. Science 359(6380), 1146-1151. Alle rund 126.000 faktengeprüften Nachrichtenkaskaden auf Twitter von 2006 bis 2017, von rund 3 Millionen Menschen mehr als 4,5 Millionen Mal getwittert: Die Unwahrheit verbreitete sich in allen Kategorien signifikant weiter, schneller, tiefer und breiter als die Wahrheit; falsche Nachrichten wurden mit 70 Prozent höherer Wahrscheinlichkeit retweetet als die Wahrheit, und die Wahrheit brauchte etwa sechsmal so lange wie die Unwahrheit, um 1.500 Menschen zu erreichen (Zahlen gemäss der MIT-Forschungszusammenfassung der Autoren)."
         },
         "it": {
           "name": "Vosoughi, Roy & Aral (2018)",
@@ -5229,7 +5229,7 @@
         "assumed"
       ],
       "number": "16",
-      "description": "how many times bigger the long run loss is than the loss per year; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
+      "description": "how many times bigger the long run loss is than the loss per year; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world HTP that is based on global warming"
     },
     {
       "words": [
@@ -5239,17 +5239,17 @@
         "assumed"
       ],
       "number": "1.15625",
-      "description": "how much bigger the loss in happy time points is than the loss in GDP; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
+      "description": "how much bigger the loss in happy time points is than the loss in GDP; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world HTP that is based on global warming"
     },
     {
       "words": [
         "world",
-        "htp",
+        "HTP",
         "billion",
         "assumed"
       ],
       "number": "1189.19",
-      "description": "the happy time points of the whole world over the horizon of the ranking, the same placeholder as in problem_global_warming.json, where it sets the scale of the htp gains of every problem"
+      "description": "the happy time points of the whole world over the horizon of the ranking, the same placeholder as in problem_global_warming.json, where it sets the scale of the HTP gains of every problem"
     },
     {
       "words": [
@@ -5259,7 +5259,7 @@
         "assumed"
       ],
       "number": "1",
-      "description": "1 for every problem: the gain is the share of the world htp that the loss reduction avoids, without a factor of its own"
+      "description": "1 for every problem: the gain is the share of the world HTP that the loss reduction avoids, without a factor of its own"
     },
     {
       "words": [
@@ -7020,7 +7020,7 @@
       "words": [
         "biased information",
         "potential loss",
-        "percent htp",
+        "percent HTP",
         "assumed"
       ],
       "number": "-0.145854",
@@ -7091,13 +7091,13 @@
         "independent judgment aggregation (biased information solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7105,18 +7105,18 @@
         "independent judgment aggregation (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "10.4069",
-      "note": "0 - -0.145854 * 1189.19 billion htp * 0.06 * 1"
+      "note": "0 - -0.145854 * 1189.19 billion HTP * 0.06 * 1"
     },
     {
       "context": [
         "independent judgment aggregation (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7126,7 +7126,7 @@
         "independent judgment aggregation (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7138,7 +7138,7 @@
         "independent judgment aggregation (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7148,7 +7148,7 @@
         "independent judgment aggregation (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7280,13 +7280,13 @@
         "superforecasting teams (biased information solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7294,18 +7294,18 @@
         "superforecasting teams (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "5.20344",
-      "note": "0 - -0.145854 * 1189.19 billion htp * 0.03 * 1"
+      "note": "0 - -0.145854 * 1189.19 billion HTP * 0.03 * 1"
     },
     {
       "context": [
         "superforecasting teams (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7315,7 +7315,7 @@
         "superforecasting teams (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7327,7 +7327,7 @@
         "superforecasting teams (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7337,7 +7337,7 @@
         "superforecasting teams (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7469,13 +7469,13 @@
         "prediction markets (biased information solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7483,18 +7483,18 @@
         "prediction markets (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "3.12207",
-      "note": "0 - -0.145854 * 1189.19 billion htp * 0.018 * 1"
+      "note": "0 - -0.145854 * 1189.19 billion HTP * 0.018 * 1"
     },
     {
       "context": [
         "prediction markets (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7504,7 +7504,7 @@
         "prediction markets (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7516,7 +7516,7 @@
         "prediction markets (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7526,7 +7526,7 @@
         "prediction markets (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7658,13 +7658,13 @@
         "reference class forecasting (biased information solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7672,18 +7672,18 @@
         "reference class forecasting (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "8.32551",
-      "note": "0 - -0.145854 * 1189.19 billion htp * 0.048 * 1"
+      "note": "0 - -0.145854 * 1189.19 billion HTP * 0.048 * 1"
     },
     {
       "context": [
         "reference class forecasting (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7693,7 +7693,7 @@
         "reference class forecasting (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7705,7 +7705,7 @@
         "reference class forecasting (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7715,7 +7715,7 @@
         "reference class forecasting (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7847,13 +7847,13 @@
         "pre-registration (biased information solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7861,18 +7861,18 @@
         "pre-registration (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "7.28482",
-      "note": "0 - -0.145854 * 1189.19 billion htp * 0.042 * 1"
+      "note": "0 - -0.145854 * 1189.19 billion HTP * 0.042 * 1"
     },
     {
       "context": [
         "pre-registration (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7882,7 +7882,7 @@
         "pre-registration (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7894,7 +7894,7 @@
         "pre-registration (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7904,7 +7904,7 @@
         "pre-registration (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8036,13 +8036,13 @@
         "blinding (biased information solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8050,18 +8050,18 @@
         "blinding (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "5.55034",
-      "note": "0 - -0.145854 * 1189.19 billion htp * 0.032 * 1"
+      "note": "0 - -0.145854 * 1189.19 billion HTP * 0.032 * 1"
     },
     {
       "context": [
         "blinding (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8071,7 +8071,7 @@
         "blinding (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8083,7 +8083,7 @@
         "blinding (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8093,7 +8093,7 @@
         "blinding (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8225,13 +8225,13 @@
         "double-blind review (biased information solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8239,18 +8239,18 @@
         "double-blind review (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "2.77517",
-      "note": "0 - -0.145854 * 1189.19 billion htp * 0.016 * 1"
+      "note": "0 - -0.145854 * 1189.19 billion HTP * 0.016 * 1"
     },
     {
       "context": [
         "double-blind review (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8260,7 +8260,7 @@
         "double-blind review (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8272,7 +8272,7 @@
         "double-blind review (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8282,7 +8282,7 @@
         "double-blind review (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8414,13 +8414,13 @@
         "systematic reviews (biased information solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8428,18 +8428,18 @@
         "systematic reviews (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "9.71309",
-      "note": "0 - -0.145854 * 1189.19 billion htp * 0.056 * 1"
+      "note": "0 - -0.145854 * 1189.19 billion HTP * 0.056 * 1"
     },
     {
       "context": [
         "systematic reviews (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8449,7 +8449,7 @@
         "systematic reviews (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8461,7 +8461,7 @@
         "systematic reviews (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8471,7 +8471,7 @@
         "systematic reviews (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8603,13 +8603,13 @@
         "meta-analysis (biased information solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8617,18 +8617,18 @@
         "meta-analysis (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "7.28482",
-      "note": "0 - -0.145854 * 1189.19 billion htp * 0.042 * 1"
+      "note": "0 - -0.145854 * 1189.19 billion HTP * 0.042 * 1"
     },
     {
       "context": [
         "meta-analysis (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8638,7 +8638,7 @@
         "meta-analysis (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8650,7 +8650,7 @@
         "meta-analysis (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8660,7 +8660,7 @@
         "meta-analysis (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8792,13 +8792,13 @@
         "replication studies (biased information solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8806,18 +8806,18 @@
         "replication studies (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "6.93792",
-      "note": "0 - -0.145854 * 1189.19 billion htp * 0.04 * 1"
+      "note": "0 - -0.145854 * 1189.19 billion HTP * 0.04 * 1"
     },
     {
       "context": [
         "replication studies (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8827,7 +8827,7 @@
         "replication studies (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8839,7 +8839,7 @@
         "replication studies (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8849,7 +8849,7 @@
         "replication studies (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8981,13 +8981,13 @@
         "adversarial collaboration (biased information solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8995,18 +8995,18 @@
         "adversarial collaboration (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "2.77517",
-      "note": "0 - -0.145854 * 1189.19 billion htp * 0.016 * 1"
+      "note": "0 - -0.145854 * 1189.19 billion HTP * 0.016 * 1"
     },
     {
       "context": [
         "adversarial collaboration (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9016,7 +9016,7 @@
         "adversarial collaboration (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9028,7 +9028,7 @@
         "adversarial collaboration (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9038,7 +9038,7 @@
         "adversarial collaboration (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9170,13 +9170,13 @@
         "red teaming (biased information solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9184,18 +9184,18 @@
         "red teaming (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "8.32551",
-      "note": "0 - -0.145854 * 1189.19 billion htp * 0.048 * 1"
+      "note": "0 - -0.145854 * 1189.19 billion HTP * 0.048 * 1"
     },
     {
       "context": [
         "red teaming (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9205,7 +9205,7 @@
         "red teaming (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9217,7 +9217,7 @@
         "red teaming (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9227,7 +9227,7 @@
         "red teaming (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9359,13 +9359,13 @@
         "analysis of competing hypotheses (biased information solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9373,18 +9373,18 @@
         "analysis of competing hypotheses (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "5.20344",
-      "note": "0 - -0.145854 * 1189.19 billion htp * 0.03 * 1"
+      "note": "0 - -0.145854 * 1189.19 billion HTP * 0.03 * 1"
     },
     {
       "context": [
         "analysis of competing hypotheses (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9394,7 +9394,7 @@
         "analysis of competing hypotheses (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9406,7 +9406,7 @@
         "analysis of competing hypotheses (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9416,7 +9416,7 @@
         "analysis of competing hypotheses (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9548,13 +9548,13 @@
         "pre-mortem (biased information solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9562,18 +9562,18 @@
         "pre-mortem (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "4.85655",
-      "note": "0 - -0.145854 * 1189.19 billion htp * 0.028 * 1"
+      "note": "0 - -0.145854 * 1189.19 billion HTP * 0.028 * 1"
     },
     {
       "context": [
         "pre-mortem (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9583,7 +9583,7 @@
         "pre-mortem (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9595,7 +9595,7 @@
         "pre-mortem (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9605,7 +9605,7 @@
         "pre-mortem (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9737,13 +9737,13 @@
         "devil's advocate (biased information solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9751,18 +9751,18 @@
         "devil's advocate (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "4.16275",
-      "note": "0 - -0.145854 * 1189.19 billion htp * 0.024 * 1"
+      "note": "0 - -0.145854 * 1189.19 billion HTP * 0.024 * 1"
     },
     {
       "context": [
         "devil's advocate (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9772,7 +9772,7 @@
         "devil's advocate (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9784,7 +9784,7 @@
         "devil's advocate (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9794,7 +9794,7 @@
         "devil's advocate (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9926,13 +9926,13 @@
         "calibration training (biased information solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9940,18 +9940,18 @@
         "calibration training (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "6.24413",
-      "note": "0 - -0.145854 * 1189.19 billion htp * 0.036 * 1"
+      "note": "0 - -0.145854 * 1189.19 billion HTP * 0.036 * 1"
     },
     {
       "context": [
         "calibration training (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9961,7 +9961,7 @@
         "calibration training (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9973,7 +9973,7 @@
         "calibration training (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9983,7 +9983,7 @@
         "calibration training (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10115,13 +10115,13 @@
         "base rate usage (biased information solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10129,18 +10129,18 @@
         "base rate usage (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "6.24413",
-      "note": "0 - -0.145854 * 1189.19 billion htp * 0.036 * 1"
+      "note": "0 - -0.145854 * 1189.19 billion HTP * 0.036 * 1"
     },
     {
       "context": [
         "base rate usage (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10150,7 +10150,7 @@
         "base rate usage (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10162,7 +10162,7 @@
         "base rate usage (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10172,7 +10172,7 @@
         "base rate usage (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10304,13 +10304,13 @@
         "source triangulation (biased information solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10318,18 +10318,18 @@
         "source triangulation (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "7.28482",
-      "note": "0 - -0.145854 * 1189.19 billion htp * 0.042 * 1"
+      "note": "0 - -0.145854 * 1189.19 billion HTP * 0.042 * 1"
     },
     {
       "context": [
         "source triangulation (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10339,7 +10339,7 @@
         "source triangulation (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10351,7 +10351,7 @@
         "source triangulation (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10361,7 +10361,7 @@
         "source triangulation (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10493,13 +10493,13 @@
         "lateral reading (biased information solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10507,18 +10507,18 @@
         "lateral reading (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "4.85655",
-      "note": "0 - -0.145854 * 1189.19 billion htp * 0.028 * 1"
+      "note": "0 - -0.145854 * 1189.19 billion HTP * 0.028 * 1"
     },
     {
       "context": [
         "lateral reading (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10528,7 +10528,7 @@
         "lateral reading (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10540,7 +10540,7 @@
         "lateral reading (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10550,7 +10550,7 @@
         "lateral reading (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10682,13 +10682,13 @@
         "provenance tracking (biased information solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10696,18 +10696,18 @@
         "provenance tracking (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "6.93792",
-      "note": "0 - -0.145854 * 1189.19 billion htp * 0.04 * 1"
+      "note": "0 - -0.145854 * 1189.19 billion HTP * 0.04 * 1"
     },
     {
       "context": [
         "provenance tracking (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10717,7 +10717,7 @@
         "provenance tracking (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10729,7 +10729,7 @@
         "provenance tracking (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10739,7 +10739,7 @@
         "provenance tracking (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10871,13 +10871,13 @@
         "source transparency (biased information solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10885,18 +10885,18 @@
         "source transparency (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "7.28482",
-      "note": "0 - -0.145854 * 1189.19 billion htp * 0.042 * 1"
+      "note": "0 - -0.145854 * 1189.19 billion HTP * 0.042 * 1"
     },
     {
       "context": [
         "source transparency (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10906,7 +10906,7 @@
         "source transparency (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10918,7 +10918,7 @@
         "source transparency (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10928,7 +10928,7 @@
         "source transparency (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -11060,13 +11060,13 @@
         "conflict-of-interest disclosure (biased information solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -11074,18 +11074,18 @@
         "conflict-of-interest disclosure (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "8.32551",
-      "note": "0 - -0.145854 * 1189.19 billion htp * 0.048 * 1"
+      "note": "0 - -0.145854 * 1189.19 billion HTP * 0.048 * 1"
     },
     {
       "context": [
         "conflict-of-interest disclosure (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -11095,7 +11095,7 @@
         "conflict-of-interest disclosure (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -11107,7 +11107,7 @@
         "conflict-of-interest disclosure (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -11117,7 +11117,7 @@
         "conflict-of-interest disclosure (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -11249,13 +11249,13 @@
         "open data (biased information solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -11263,18 +11263,18 @@
         "open data (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "8.32551",
-      "note": "0 - -0.145854 * 1189.19 billion htp * 0.048 * 1"
+      "note": "0 - -0.145854 * 1189.19 billion HTP * 0.048 * 1"
     },
     {
       "context": [
         "open data (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -11284,7 +11284,7 @@
         "open data (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -11296,7 +11296,7 @@
         "open data (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -11306,7 +11306,7 @@
         "open data (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -11438,13 +11438,13 @@
         "open methods (biased information solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -11452,18 +11452,18 @@
         "open methods (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "6.24413",
-      "note": "0 - -0.145854 * 1189.19 billion htp * 0.036 * 1"
+      "note": "0 - -0.145854 * 1189.19 billion HTP * 0.036 * 1"
     },
     {
       "context": [
         "open methods (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -11473,7 +11473,7 @@
         "open methods (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -11485,7 +11485,7 @@
         "open methods (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -11495,7 +11495,7 @@
         "open methods (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -11627,13 +11627,13 @@
         "traceable calculations (biased information solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -11641,18 +11641,18 @@
         "traceable calculations (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "6.93792",
-      "note": "0 - -0.145854 * 1189.19 billion htp * 0.04 * 1"
+      "note": "0 - -0.145854 * 1189.19 billion HTP * 0.04 * 1"
     },
     {
       "context": [
         "traceable calculations (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -11662,7 +11662,7 @@
         "traceable calculations (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -11674,7 +11674,7 @@
         "traceable calculations (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -11684,7 +11684,7 @@
         "traceable calculations (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -11816,13 +11816,13 @@
         "structured argument mapping (biased information solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -11830,18 +11830,18 @@
         "structured argument mapping (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "3.46896",
-      "note": "0 - -0.145854 * 1189.19 billion htp * 0.02 * 1"
+      "note": "0 - -0.145854 * 1189.19 billion HTP * 0.02 * 1"
     },
     {
       "context": [
         "structured argument mapping (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -11851,7 +11851,7 @@
         "structured argument mapping (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -11863,7 +11863,7 @@
         "structured argument mapping (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -11873,7 +11873,7 @@
         "structured argument mapping (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -12005,13 +12005,13 @@
         "diverse expert panels (biased information solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -12019,18 +12019,18 @@
         "diverse expert panels (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "8.32551",
-      "note": "0 - -0.145854 * 1189.19 billion htp * 0.048 * 1"
+      "note": "0 - -0.145854 * 1189.19 billion HTP * 0.048 * 1"
     },
     {
       "context": [
         "diverse expert panels (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -12040,7 +12040,7 @@
         "diverse expert panels (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -12052,7 +12052,7 @@
         "diverse expert panels (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -12062,7 +12062,7 @@
         "diverse expert panels (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -12194,13 +12194,13 @@
         "anonymous feedback (biased information solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -12208,18 +12208,18 @@
         "anonymous feedback (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "4.85655",
-      "note": "0 - -0.145854 * 1189.19 billion htp * 0.028 * 1"
+      "note": "0 - -0.145854 * 1189.19 billion HTP * 0.028 * 1"
     },
     {
       "context": [
         "anonymous feedback (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -12229,7 +12229,7 @@
         "anonymous feedback (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -12241,7 +12241,7 @@
         "anonymous feedback (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -12251,7 +12251,7 @@
         "anonymous feedback (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -12383,13 +12383,13 @@
         "prebunking (biased information solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -12397,18 +12397,18 @@
         "prebunking (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "4.16275",
-      "note": "0 - -0.145854 * 1189.19 billion htp * 0.024 * 1"
+      "note": "0 - -0.145854 * 1189.19 billion HTP * 0.024 * 1"
     },
     {
       "context": [
         "prebunking (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -12418,7 +12418,7 @@
         "prebunking (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -12430,7 +12430,7 @@
         "prebunking (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -12440,7 +12440,7 @@
         "prebunking (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -12572,13 +12572,13 @@
         "fact-checking (biased information solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -12586,18 +12586,18 @@
         "fact-checking (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "4.85655",
-      "note": "0 - -0.145854 * 1189.19 billion htp * 0.028 * 1"
+      "note": "0 - -0.145854 * 1189.19 billion HTP * 0.028 * 1"
     },
     {
       "context": [
         "fact-checking (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -12607,7 +12607,7 @@
         "fact-checking (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -12619,7 +12619,7 @@
         "fact-checking (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -12629,7 +12629,7 @@
         "fact-checking (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -12761,13 +12761,13 @@
         "correction notices (biased information solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -12775,18 +12775,18 @@
         "correction notices (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "2.77517",
-      "note": "0 - -0.145854 * 1189.19 billion htp * 0.016 * 1"
+      "note": "0 - -0.145854 * 1189.19 billion HTP * 0.016 * 1"
     },
     {
       "context": [
         "correction notices (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -12796,7 +12796,7 @@
         "correction notices (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -12808,7 +12808,7 @@
         "correction notices (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -12818,7 +12818,7 @@
         "correction notices (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -12950,13 +12950,13 @@
         "accuracy nudges (biased information solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -12964,18 +12964,18 @@
         "accuracy nudges (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "2.42827",
-      "note": "0 - -0.145854 * 1189.19 billion htp * 0.014 * 1"
+      "note": "0 - -0.145854 * 1189.19 billion HTP * 0.014 * 1"
     },
     {
       "context": [
         "accuracy nudges (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -12985,7 +12985,7 @@
         "accuracy nudges (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -12997,7 +12997,7 @@
         "accuracy nudges (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -13007,7 +13007,7 @@
         "accuracy nudges (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -13139,13 +13139,13 @@
         "media literacy (biased information solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -13153,18 +13153,18 @@
         "media literacy (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "6.24413",
-      "note": "0 - -0.145854 * 1189.19 billion htp * 0.036 * 1"
+      "note": "0 - -0.145854 * 1189.19 billion HTP * 0.036 * 1"
     },
     {
       "context": [
         "media literacy (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -13174,7 +13174,7 @@
         "media literacy (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -13186,7 +13186,7 @@
         "media literacy (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -13196,7 +13196,7 @@
         "media literacy (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -13328,13 +13328,13 @@
         "bias awareness training (biased information solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -13342,18 +13342,18 @@
         "bias awareness training (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "4.16275",
-      "note": "0 - -0.145854 * 1189.19 billion htp * 0.024 * 1"
+      "note": "0 - -0.145854 * 1189.19 billion HTP * 0.024 * 1"
     },
     {
       "context": [
         "bias awareness training (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -13363,7 +13363,7 @@
         "bias awareness training (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -13375,7 +13375,7 @@
         "bias awareness training (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -13385,7 +13385,7 @@
         "bias awareness training (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -13517,13 +13517,13 @@
         "warning labels (biased information solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -13531,18 +13531,18 @@
         "warning labels (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "4.16275",
-      "note": "0 - -0.145854 * 1189.19 billion htp * 0.024 * 1"
+      "note": "0 - -0.145854 * 1189.19 billion HTP * 0.024 * 1"
     },
     {
       "context": [
         "warning labels (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -13552,7 +13552,7 @@
         "warning labels (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -13564,7 +13564,7 @@
         "warning labels (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -13574,7 +13574,7 @@
         "warning labels (biased information solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],

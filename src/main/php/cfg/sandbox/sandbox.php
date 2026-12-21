@@ -221,6 +221,10 @@ class sandbox extends db_object_seq_id_user
     const sql_field_type FLD_PROTECT_SQL_TYP = sql_field_type::INT_SMALL;
     // the name extension of the statement that loads the translations of all users e.g. word_by_translations
     const string QUERY_TRANSLATIONS = 'translations';
+    // ... and of the statement for many objects of one table e.g. group_prime_by_translations_ids
+    const string QUERY_TRANSLATIONS_IDS = 'translations_ids';
+    // ... and of the statement for the objects that have one of the translated names e.g. group_by_translated_names
+    const string QUERY_TRANSLATED_NAMES = 'translated_names';
 
     // field lists for the table creation
     const array FLD_ALL_OWNER = array(
@@ -1828,10 +1832,15 @@ class sandbox extends db_object_seq_id_user
      * any calling function should make sure that taking setting the owner is allowed
      * and that all user values
      * TODO Prio 2 review sql and object field compare of user and standard
+     * @param int $new_owner_id the id of the user who gets the object
+     * @param user_message $msg with the user who has requested the change and to report a failed write
+     * @param bool $with_content true to write this object as the new owner sees it to the standard row too
+     * @return bool true if the standard row has the new owner
      */
     function set_owner(
         int          $new_owner_id,
-        user_message $msg
+        user_message $msg,
+        bool         $with_content = false
     ): bool
     {
         log_debug($this->dsp_id() . ' to ' . $new_owner_id);
@@ -1854,7 +1863,7 @@ class sandbox extends db_object_seq_id_user
                 $old_owner = new user;
                 $old_owner->id = (int)$std->owner_id();
                 $std->set_user($old_owner);
-                $std_owned = clone $std;
+                $std_owned = $with_content ? clone $this : clone $std;
                 $std_owned->set_user($new_owner);
                 // the verdict of the update only, like sandbox_multi::set_owner, because a message that the
                 // caller has collected before must not turn a written owner change into a failure
@@ -3509,9 +3518,12 @@ class sandbox extends db_object_seq_id_user
                     // the problem is shown to the user by the calling interactive script
                     if ($msg->is_ok()) {
                         // make sure that only an admin user reduces the protection level
+                        $req_protect_id = $this->protection_id();
                         $this->check_protection_change($db_rec, $msg);
+                        // a refused protection change without any other change writes nothing, e.g. no user row
+                        $is_refused_only = ($this->protection_id() != $req_protect_id and $this->no_diff($db_rec, $msg));
                         // e.g. rename the formula word together with the formula
-                        if ($this->save_related($msg, $db_rec)) {
+                        if (!$is_refused_only and $this->save_related($msg, $db_rec)) {
                             // if the user may change the standard row e.g. because no other user has used it
                             if ($this->can_change($msg)) {
                                 $this->save_standard_row($db_con, $db_rec, $std_rec, $msg, $sc_par_lst);
@@ -3866,7 +3878,7 @@ class sandbox extends db_object_seq_id_user
     {
         global $db_con;
 
-        // reloaded, because an owner change before may have removed the user row
+        // reloaded, because an owner change before may have changed the standard row
         $db_rec = $this->clone_reset(true);
         $db_rec->load_by_id($this->id(), $msg);
         // already excluded as the user sees it, so there is no change to write
@@ -3887,8 +3899,60 @@ class sandbox extends db_object_seq_id_user
     }
 
     /**
+     * the owner removes an object that another user has changed, so the other user gets it: the object as this user
+     * sees it becomes the standard and the user row with the changes is removed
+     * TODO Prio 3 rename also the word of a formula that the new owner has renamed
+     *
+     * @param user_message $msg with the old owner as the requesting user and to report a failed write
+     * @return bool true if the new owner is written or if no other user has changed the object e.g. if only data use it
+     */
+    private function hand_over(user_message $msg): bool
+    {
+        global $db_con;
+
+        $result = true;
+        $new_owner_id = $this->changer($msg);
+        if ($new_owner_id > 0) {
+            $class_name = new library()->class_to_name($this::class);
+            $old_owner_id = $this->owner_id();
+            $new_owner = new user;
+            $obj = $this->clone_reset();
+            $result = ($new_owner->load_by_id($new_owner_id, $msg) != 0);
+            $obj->set_user($new_owner);
+            $result = ($result and $obj->load_by_id($this->id(), $msg) != 0);
+            if ($result and $obj->is_link_obj()) {
+                $result = $obj->reload_objects($msg);
+            }
+            $result = ($result and $obj->set_owner($new_owner_id, $msg, true));
+            if ($result and $obj->is_translatable()) {
+                $result = new sandbox_translation()->move($obj, $old_owner_id, $new_owner, $msg);
+            }
+            if (!$result) {
+                $msg_txt = 'Setting of owner while deleting ' . $class_name . ' failed';
+                $msg->add_message_text($msg_txt);
+                log_err_reported($msg_txt, $class_name . '->del');
+            } else {
+                // with the change log entry of the removed user row
+                $row_msg = new user_message($msg->usr); // the verdict of this delete only, because del_usr_cfg_exe fails with any message
+                $result = $obj->del_usr_cfg_exe($db_con, $row_msg);
+                $msg->merge($row_msg);
+                if (!$result) {
+                    $msg->add_message_text('Deleting of ' . $class_name . ' failed');
+                }
+            }
+            // the standard row has changed, so that the caller compares with the new one
+            if ($result) {
+                $this->load_by_id($this->id(), $msg);
+                if ($this->is_link_obj()) {
+                    $this->reload_objects($msg);
+                }
+            }
+        }
+        return $result;
+    }
+
+    /**
      * exclude or delete an object
-     * TODO Prio 2 if the owner deletes it, change the owner to the new median user
      * TODO Prio 2 check if all have deleted the object
      *      does not remove the user excluding if no one else is using it
      *
@@ -3904,8 +3968,6 @@ class sandbox extends db_object_seq_id_user
         log_debug($this->dsp_id());
         $lib = new library();
         $class_name = $lib->class_to_name($this::class);
-
-        global $db_con;
         $msg_txt = '';
 
         // del is the single entry point for all user data deletions (frontend, api and import)
@@ -3941,51 +4003,21 @@ class sandbox extends db_object_seq_id_user
                 if (!$this->used_by_someone_else($msg)) {
                     $this->del_exe($msg);
                 } else {
-                    // if the owner deletes the object, find a new owner or delete the object completely
+                    // the name as the user knows it, because the hand over may change it
+                    // TODO Prio 1 check if $this->used_by_someone_else($msg) is still checked correctly and all possible test cases are checked by the automatic tests
+                    $name = $this->name();
+                    // the object of an owner goes to the user who has changed it
+                    $is_free = true;
                     if ($this->owner_id() == $this->get_user()->id) {
-                        log_debug('owner has requested the deletion');
-                        // get median user
-                        $new_owner_id = $this->median_user($msg);
-                        if ($new_owner_id == 0) {
-                            log_err('Delete failed', $class_name . '->del', 'Delete failed, because no median user found for ' . $class_name . ' ' . $this->dsp_id() . ' but change is nevertheless not allowed.', (new Exception)->getTraceAsString(), $this->get_user());
-                        } else {
-                            log_debug('set owner for ' . $this->dsp_id() . ' to user id "' . $new_owner_id . '"');
-
-                            // TODO Prio 2 change the original object, so that it uses the configuration of the new owner
-
-                            // set owner
-                            if (!$this->set_owner($new_owner_id, $msg)) {
-                                $msg_txt .= 'Setting of owner while deleting ' . $class_name . ' failed';
-                                // reported with $msg_txt at the end of del
-                                log_err_reported($msg_txt, $class_name . '->del');
-
-                            }
-
-                            // delete all user records of the new owner
-                            // with the change log entry of the removed user row (del_usr_cfg_exe)
-                            if ($msg_txt == '') {
-                                if (!$this->del_usr_cfg_exe($db_con, $msg)) {
-                                    $msg_txt .= 'Deleting of ' . $class_name . ' failed';
-                                }
-                            }
-
-                        }
+                        $is_free = $this->hand_over($msg);
                     }
-                    // check again after the owner change if the object simply can be deleted, because it has never been used
-                    // TODO Prio 2 check if "if ($this->can_change() AND $this->not_used()) {" would be correct
-                    if (!$this->used_by_someone_else($msg)) {
-                        log_debug('can delete ' . $this->dsp_id() . ' after owner change');
-                        $this->del_exe($msg);
-                    } else {
-                        log_debug('exclude ' . $this->dsp_id());
-                        $name = $this->name();
-                        if ($this->exclude_exe($msg)) {
-                            // ok = true, because the exclusion is the normal answer to the delete of a used object
-                            $msg->add(msg_id::DELETE_EXCLUDED_IN_USE, [
-                                msg_id::VAR_CLASS_NAME => library::class_to_name_translated($this::class),
-                                msg_id::VAR_NAME => $name
-                            ], true);
-                        }
+                    // the other users keep the object, so it is excluded only for the user who deletes it
+                    if ($is_free and $this->exclude_exe($msg)) {
+                        // ok = true, because the exclusion is the normal answer to the delete of a used object
+                        $msg->add(msg_id::DELETE_EXCLUDED_IN_USE, [
+                            msg_id::VAR_CLASS_NAME => library::class_to_name_translated($this::class),
+                            msg_id::VAR_NAME => $name
+                        ], true);
                     }
                 }
             }
@@ -4147,7 +4179,9 @@ class sandbox extends db_object_seq_id_user
         string        $ext = ''): sql_par
     {
         if ($this->is_translation()) {
-            $ext .= sql_creator::SEP . sql_creator::LAN;
+            // the own log user is one more parameter, so it needs another function than a normal save
+            $lan_ext = $sc_par_lst->has_requesting_user() ? sql_creator::LAN_REQ : sql_creator::LAN;
+            $ext .= sql_creator::SEP . $lan_ext;
         }
         $qp = parent::sql_common($sc, $sc_par_lst, $ext);
         $sc->set_language($this->lan_id);
@@ -4426,6 +4460,12 @@ class sandbox extends db_object_seq_id_user
         // create the queries for the log entries
         $func_body_change = '';
 
+        // the user who has requested the delete of the row of another user e.g. the admin who sets a new owner
+        $log_usr = $sc_par_lst->has_requesting_user() ? $msg->usr : $this->get_user();
+        if ($sc_par_lst->has_requesting_user()) {
+            $fvt_lst_out->add_field(sql::FLD_LOG_REQ_USER, $log_usr->id(), sql_par_type::INT);
+        }
+
         // add the user_id if needed
         $fvt_lst_out->add_field(
             user_db::FLD_ID,
@@ -4466,7 +4506,7 @@ class sandbox extends db_object_seq_id_user
         // create the insert log statement
         $sc_log = clone $sc;
         if ($txt_log) {
-            $log = new change($this->get_user());
+            $log = new change($log_usr);
             $log->language_id = $sc->log_language();
             $log->set_class($this::class, $msg);
             $log->set_field($name_fld, $msg);
@@ -4897,9 +4937,14 @@ class sandbox extends db_object_seq_id_user
 
         // create the query parameters for the log entries for the single fields
         if ($msg->is_ok()) {
-            $qp_log = $sc->sql_func_log($this::class, $this->get_user(), $fld_lst_log, $fvt_lst, $msg, $sc_par_lst_log);
+            $log_usr = $sc_par_lst_log->has_requesting_user() ? $msg->usr : $this->get_user();
+            $qp_log = $sc->sql_func_log($this::class, $log_usr, $fld_lst_log, $fvt_lst, $msg, $sc_par_lst_log);
             $sql .= ' ' . $qp_log->sql;
             $par_lst_out->add_list($qp_log->par_fld_lst);
+            // the log has the requesting user, so the user of the new row is an own parameter
+            if ($sc_par_lst_log->has_requesting_user()) {
+                $par_lst_out->add_field(user_db::FLD_ID, $this->get_user_id(), sql_par_type::INT);
+            }
             if ($this->is_translation()) {
                 $par_lst_out->add($fvt_lst->get(language::FLD_ID, $msg));
             }
@@ -5017,6 +5062,24 @@ class sandbox extends db_object_seq_id_user
     }
 
     /**
+     * the change log of a new owner names the requesting user of the message, e.g. the admin, and not the new owner
+     *
+     * @param sql_type_list $sc_par_lst the parameters for the sql statement creation, which get the requesting user
+     * @param user_message $msg with the requesting user and to report that this user is missing
+     * @return bool false if the requesting user is missing, so that the owner must not be changed
+     */
+    private function add_requesting_user(sql_type_list $sc_par_lst, user_message $msg): bool
+    {
+        $result = ($msg->usr?->id() != 0);
+        if ($result) {
+            $sc_par_lst->add(sql_type::REQUESTING_USER);
+        } else {
+            $msg->add(msg_id::USER_MISSING, [msg_id::VAR_NAME => $this->dsp_id()]);
+        }
+        return $result;
+    }
+
+    /**
      * create the sql statement to change or exclude a sandbox object e.g. word to the database
      * either via a prepared SQL statement or via a function that includes the logging
      * similar to sandbox_multi->sql_write but for objects that are stored in one tables like words
@@ -5051,6 +5114,10 @@ class sandbox extends db_object_seq_id_user
         // the user id counts as internal, except if it is the new owner of the standard row
         $is_new_owner = ($owner_change and $fvt_lst->has_name(user_db::FLD_ID));
         if ($fvt_lst->is_empty_except_internal_fields() and !$is_new_owner) {
+            return null;
+        }
+
+        if ($is_new_owner and !$this->add_requesting_user($sc_par_lst, $msg)) {
             return null;
         }
 
@@ -5156,7 +5223,8 @@ class sandbox extends db_object_seq_id_user
             db_object_seq_id::FLD_ID_SQL_TYP);
 
         // create the query parameters for the log entries for the single fields
-        $qp_log = $sc->sql_func_log_update($this::class, $this->get_user(), $fld_lst_log, $fvt_lst, $sc_par_lst_log, $this->id(), $msg);
+        $log_usr = $sc_par_lst_log->has_requesting_user() ? $msg->usr : $this->get_user();
+        $qp_log = $sc->sql_func_log_update($this::class, $log_usr, $fld_lst_log, $fvt_lst, $sc_par_lst_log, $this->id(), $msg);
         $sql .= ' ' . $qp_log->sql;
         $par_lst_out->add_list($qp_log->par_fld_lst);
         // the language of a translation selects the user row to update and is part of every change log entry

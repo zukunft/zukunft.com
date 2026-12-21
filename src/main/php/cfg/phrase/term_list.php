@@ -103,8 +103,8 @@ class term_list extends sandbox_list_named
      */
 
     /**
-     * a term is found by the name of its object, a word also by its plural, a triple also by its
-     * generated name and a verb also by its other forms; used by the rebuild and the add of the
+     * a term is found by the name of its object, a word and a triple also by the plural, a triple also by
+     * its generated name and a verb also by its other forms; used by the rebuild and the add of the
      * name hash table
      *
      * @param object $obj a term of this list
@@ -123,6 +123,7 @@ class term_list extends sandbox_list_named
                 $names[] = $trm_obj->plural;
             }
             if ($trm_obj::class == triple::class) {
+                $names[] = $trm_obj->plural;
                 $names[] = $trm_obj->name_generated();
             }
             if ($trm_obj::class == verb::class) {
@@ -397,6 +398,7 @@ class term_list extends sandbox_list_named
         $sc->set_class(term::class);
         $sc->set_name($qp->name);
 
+        $sc->set_usr($this->get_user()->id);
         $sc->set_fields(term::FLD_NAMES);
         $sc->set_usr_fields(term::FLD_NAMES_USR);
         $sc->set_usr_num_fields(term::FLD_NAMES_NUM_USR);

@@ -187,9 +187,9 @@ class calculator
      */
     function arguments(bool $pro): array
     {
-        $vrb_id = $pro ? verbs::SUPPORTS_ID : verbs::LIMITS_ID;
+        $vrb_code = $pro ? verbs::SUPPORTS : verbs::LIMITS;
         return array_values(array_filter($this->items(triples::CALCULATOR_ARGUMENT),
-            fn(phrase $item) => $this->item_phrase($item)?->get_verb()?->id() == $vrb_id));
+            fn(phrase $item) => $this->item_phrase($item)?->get_verb()?->get_code_id() == $vrb_code));
     }
 
     /**
@@ -214,7 +214,7 @@ class calculator
         $result = null;
         $grp = $this->property($row, triples::CALCULATOR_CELL);
         if ($grp != null and $col_phr != null) {
-            foreach ($this->sub_items($grp, verbs::HAS_ID) as $cell) {
+            foreach ($this->sub_items($grp, verbs::HAS) as $cell) {
                 if ($this->filter($cell)?->name() == $col_phr->name()) {
                     $result = $cell;
                 }
@@ -308,7 +308,7 @@ class calculator
     private function table_items(string $keyword): array
     {
         $grp = $this->property($this->phr, $keyword);
-        return $grp == null ? [] : $this->sub_items($grp, verbs::HAS_ID);
+        return $grp == null ? [] : $this->sub_items($grp, verbs::HAS);
     }
 
     /**
@@ -331,7 +331,7 @@ class calculator
     function items(string $list): array
     {
         $grp = $this->group($list);
-        return $grp == null ? [] : $this->sub_items($grp, verbs::HAS_ID);
+        return $grp == null ? [] : $this->sub_items($grp, verbs::HAS);
     }
 
     /**
@@ -339,14 +339,14 @@ class calculator
      * triple, e.g. the rows of a row group (has a) or the filter of a row (with)
      *
      * @param phrase $item the group or the item e.g. PV installation rows saving
-     * @param int $vrb_id the id of the verb e.g. verbs::HAS_ID for the rows or verbs::WITH_ID for a filter
+     * @param string $vrb_code the code id of the verb e.g. verbs::HAS for the rows or verbs::WITH for a filter
      * @return phrase[] the sub-items in the order of the follower chain
      */
-    function sub_items(phrase $item, int $vrb_id): array
+    function sub_items(phrase $item, string $vrb_code): array
     {
         $result = [];
         foreach ($this->triples_from($item) as $trp) {
-            if ($trp->get_verb()?->id() == $vrb_id and !$this->is_keyword($trp->get_to())) {
+            if ($trp->get_verb()?->get_code_id() == $vrb_code and !$this->is_keyword($trp->get_to())) {
                 $result[] = $trp;
             }
         }
@@ -359,7 +359,7 @@ class calculator
      */
     function filter(phrase $item): ?phrase
     {
-        $flt = $this->sub_items($item, verbs::WITH_ID);
+        $flt = $this->sub_items($item, verbs::WITH);
         return $flt == [] ? null : $this->cached($flt[0]->get_to());
     }
 
@@ -445,7 +445,7 @@ class calculator
      */
     function case_name(): string
     {
-        $is_case = ($this->phr->is_triple() and $this->phr->get_verb()?->id() == verbs::OF_ID);
+        $is_case = ($this->phr->is_triple() and $this->phr->get_verb()?->get_code_id() == verbs::OF);
         return $is_case ? ($this->phr->get_to()?->name() ?? '') : '';
     }
 
@@ -501,7 +501,7 @@ class calculator
      */
     function row_kinds(phrase $row): array
     {
-        return array_filter(array_map(fn(phrase $trp) => $this->item_phrase($trp), $this->sub_items($this->cached($row), verbs::IS_ID)));
+        return array_filter(array_map(fn(phrase $trp) => $this->item_phrase($trp), $this->sub_items($this->cached($row), verbs::IS)));
     }
 
     /**
@@ -603,7 +603,7 @@ class calculator
             if ($phr != null) {
                 foreach ($this->triples_from($phr) as $trp) {
                     $to = $trp->get_to();
-                    if ($trp->get_verb()?->id() == verbs::HAS_ID and $to != null and !$this->is_keyword($to)) {
+                    if ($trp->get_verb()?->get_code_id() == verbs::HAS and $to != null and !$this->is_keyword($to)) {
                         $result[] = $this->cached($to);
                     }
                 }
@@ -669,7 +669,7 @@ class calculator
                 $result[] = [$opt, $this->phrase_label($opt)];
             }
         } else {
-            foreach ($this->sub_items($phr, verbs::HAS_ID) as $opt) {
+            foreach ($this->sub_items($phr, verbs::HAS) as $opt) {
                 $result[] = [$this->item_phrase($opt), $this->label($opt)];
             }
         }
@@ -684,7 +684,7 @@ class calculator
      */
     function options_are_kinds(phrase $phr): bool
     {
-        return $this->sub_items($phr, verbs::HAS_ID) == [];
+        return $this->sub_items($phr, verbs::HAS) == [];
     }
 
     /**
@@ -724,7 +724,7 @@ class calculator
             $is_phrase = $this->has_flag($col, triples::CALCULATOR_PHRASE_COLUMN);
             // a column can name an instance shorter e.g. First for the first child
             $short = [];
-            foreach ($repeated ? $this->sub_items($col, verbs::HAS_ID) : [] as $sub) {
+            foreach ($repeated ? $this->sub_items($col, verbs::HAS) : [] as $sub) {
                 $short[$this->item_phrase($sub)?->id()] = $this->label($sub);
             }
             foreach (array_values($repeated ? $this->kinds($phr) : [$phr]) as $pos => $col_phr) {
@@ -749,9 +749,9 @@ class calculator
     {
         $below = [];
         foreach ($this->cac->lst() as $trp) {
-            $vrb_id = $trp->is_triple() ? $trp->get_verb()?->id() : null;
+            $vrb_code = $trp->is_triple() ? $trp->get_verb()?->get_code_id() : null;
             $from = $trp->is_triple() ? $trp->get_from() : null;
-            $is_level = ($vrb_id == verbs::IS_ID or $vrb_id == verbs::PART_ID);
+            $is_level = ($vrb_code == verbs::IS or $vrb_code == verbs::PART);
             if ($is_level and $from != null and $trp->get_to()?->id() == $phr->id() and !in_array($from->id(), $seen)) {
                 $below[] = $this->cached($from);
             }
@@ -812,7 +812,7 @@ class calculator
             $result = [];
             $repeated = $this->is_repeated($phr);
             foreach ($this->cac->lst() as $trp) {
-                if ($trp->is_triple() and $trp->get_verb()?->id() == verbs::IS_ID
+                if ($trp->is_triple() and $trp->get_verb()?->get_code_id() == verbs::IS
                     and $trp->get_to()?->id() == $phr->id() and $trp->get_from() != null) {
                     $kind = $this->cached($trp->get_from());
                     if (!$repeated or $this->is_instance($phr, $kind)) {
@@ -836,7 +836,7 @@ class calculator
     {
         $result = true;
         if ($this->val_lst != null) {
-            $has = $this->sub_items($phr, verbs::HAS_ID)[0] ?? null;
+            $has = $this->sub_items($phr, verbs::HAS)[0] ?? null;
             $val_phr = $this->item_phrase($has) ?? $phr;
             $names = [$this->phr->name(), $ins->name()];
             if ($val_phr->id() != $phr->id()) {
@@ -855,7 +855,7 @@ class calculator
     {
         $ids = array_map(fn($opt) => $opt->id(), $phr_lst);
         foreach ($this->triples_from($this->phr) as $trp) {
-            if ($trp->get_verb()?->id() == verbs::USES_ID and in_array($trp->get_to()?->id(), $ids)) {
+            if ($trp->get_verb()?->get_code_id() == verbs::USES and in_array($trp->get_to()?->id(), $ids)) {
                 return $this->cached($trp->get_to());
             }
         }
@@ -893,7 +893,7 @@ class calculator
                 if ($phr != null) {
                     array_push($result, ...array_column($this->options($phr), 0));
                 }
-                foreach ([...$this->sub_items($item, verbs::HAS_ID), ...$this->sub_items($item, verbs::WITH_ID)] as $sub) {
+                foreach ([...$this->sub_items($item, verbs::HAS), ...$this->sub_items($item, verbs::WITH)] as $sub) {
                     $sub_phr = $this->item_phrase($sub);
                     array_push($result, $sub_phr, $this->filter($sub), $this->other_phrase($sub_phr, $phr));
                 }
@@ -952,7 +952,7 @@ class calculator
     {
         $result = null;
         foreach ($this->cac->lst() as $trp) {
-            if ($result == null and $trp->is_triple() and $trp->get_verb()?->id() == verbs::ACRONYM_ID
+            if ($result == null and $trp->is_triple() and $trp->get_verb()?->get_code_id() == verbs::ACRONYM
                 and $trp->get_to()?->id() == $phr->id() and $trp->get_from() != null) {
                 $result = $this->cached($trp->get_from())->name();
             }
@@ -1040,7 +1040,7 @@ class calculator
         foreach ($items as $item) {
             foreach ($this->triples_from($item) as $trp) {
                 $prev_id = $trp->get_to()?->id();
-                if ($trp->get_verb()?->id() == verbs::FOLLOW_ID and in_array($prev_id, $ids)) {
+                if ($trp->get_verb()?->get_code_id() == verbs::FOLLOW and in_array($prev_id, $ids)) {
                     $next[$prev_id] = $item->id();
                 }
             }
@@ -1090,7 +1090,7 @@ class calculator
         while ($cur != null and $result === null) {
             $prev = null;
             foreach ($this->triples_from($cur) as $trp) {
-                if ($trp->get_verb()?->id() == verbs::FOLLOW_ID and !in_array($trp->get_to()?->id(), $seen)) {
+                if ($trp->get_verb()?->get_code_id() == verbs::FOLLOW and !in_array($trp->get_to()?->id(), $seen)) {
                     $prev = $trp->get_to();
                 }
             }

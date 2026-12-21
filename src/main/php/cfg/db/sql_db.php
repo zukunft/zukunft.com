@@ -313,6 +313,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 use Exception;
 use mysqli;
 use mysqli_result;
+use mysqli_stmt;
 use PDOException;
 use PgSql\Connection;
 
@@ -715,6 +716,7 @@ class sql_db
     private ?array $join4_usr_num_field_lst = [];   // same as $join_usr_num_field_lst but for the fourth join
     private ?array $join_usr_count_field_lst = [];  // list of fields that should be returned to the next select query where the count are taken from a joined table
     private bool $join_usr_count_lan = false;       // true if the user table of the count join has one row per language, so only the default language is counted
+    private int $join_usr_count_id = 0;             // the id of the object whose user rows are counted
     private ?string $join_type = '';                // the type name of the table to join
     private ?string $join2_type = '';               // the type name of the second table to join (maybe later switch to join n tables)
     private ?string $join3_type = '';               // the type name of the third table to join (maybe later switch to join n tables)
@@ -816,6 +818,7 @@ class sql_db
         $this->join4_usr_num_field_lst = [];
         $this->join_usr_count_field_lst = [];
         $this->join_usr_count_lan = false;
+        $this->join_usr_count_id = 0;
         $this->join_type = '';
         $this->join2_type = '';
         $this->join3_type = '';
@@ -1248,6 +1251,7 @@ class sql_db
             // because no user yet exists here echo instead of log_echo() is used
             $log_txt->echo_text_log('Create system users');
             $this->reset_config();
+            $this->use_yaml_config($sys_msg);
             $this->import_system_users($sys_msg);
 
             // use the requesting user of the message for the database updates: the entry point
@@ -1339,6 +1343,20 @@ class sql_db
             $msg->merge($sys_msg);
         }
         return $msg->is_ok();
+    }
+
+    /**
+     * replace the config of a dropped database by the settings of config.yaml, because the system data is
+     * imported before the config, so a new key of config.yaml would be missing
+     *
+     * @param user_message $msg with the system user and to report that config.yaml cannot be read
+     * @return void
+     */
+    private function use_yaml_config(user_message $msg): void
+    {
+        global $cfg;
+        $cfg = new config_numbers($msg->usr);
+        $cfg->load_yaml($msg);
     }
 
     /**
@@ -2002,8 +2020,15 @@ class sql_db
         }
     }
 
+    /**
+     * count the user rows of one object e.g. to get the most used view of a word
+     * @param array $join_field_lst the fields of the user table that should be counted
+     * @param string $join_type the class of the user table
+     * @param int $id the id of the object whose user rows are counted
+     */
     function set_join_usr_count_fields(array  $join_field_lst,
-                                       string $join_type): void
+                                       string $join_type,
+                                       int    $id): void
     {
         // the class before it is converted to the type name, which does no longer name the class
         $has_lan = $this->sql_creator()->has_language_key($join_type);
@@ -2012,6 +2037,7 @@ class sql_db
             $this->join_type = $join_type;
             $this->join_usr_count_field_lst = $join_field_lst;
             $this->join_usr_count_lan = $has_lan;
+            $this->join_usr_count_id = $id;
             $this->join_usr_query = true;
         } else {
             log_err('Max one table count joins expected in version ' . def::PRG_VERSION);
@@ -2933,7 +2959,7 @@ class sql_db
             $this->prepared_stmt[$sql_name] = $stmt;
         }
         if ($stmt == null) {
-            $err_txt = pg_last_error($this->postgres_link);
+            $err_txt = mysqli_error($this->mysql);
             $trace_link = $this->log_db_error_message('prepare mysql query', $err_txt, $sql, $log_level);
             $msg->add(msg_id::DB_SQL_EXE_PREPARE_ERROR, [
                 msg_id::VAR_SQL => $sql,
@@ -2941,11 +2967,9 @@ class sql_db
                 msg_id::VAR_TRACE_LINK => $trace_link,
             ]);
         } else {
-            // TODO Prio 2 review to use a generic transformation for $sql_array
-            if (count($sql_array) == 1) {
-                $stmt->bind_param($this->mysql_array_to_types($sql_array), $sql_array[0]);
-            } elseif (count($sql_array) == 2) {
-                $stmt->bind_param($this->mysql_array_to_types($sql_array), $sql_array[0], $sql_array[1]);
+            if ($this->mysql_bind_values($stmt, $sql_array)) {
+                $stmt->execute();
+                $result = $stmt->get_result();
             } else {
                 $err_txt = 'Unexpected number of parameters (' . implode(',', $sql_array) . ')';
                 $trace_link = $this->log_db_error_message('Unexpected number of parameters', $err_txt, $sql, $log_level);
@@ -2955,8 +2979,6 @@ class sql_db
                     msg_id::VAR_TRACE_LINK => $trace_link,
                 ]);
             }
-            $stmt->execute();
-            $result = $stmt->get_result();
         }
         return $msg->is_ok();
     }
@@ -3036,11 +3058,9 @@ class sql_db
 
         $stmt = $this->prepared_stmt[$sql_name];
 
-        // TODO Prio 2 review to use a generic transformation for $sql_array
-        if (count($sql_array) == 1) {
-            $stmt->bind_param($this->mysql_array_to_types($sql_array), $sql_array[0]);
-        } elseif (count($sql_array) == 2) {
-            $stmt->bind_param($this->mysql_array_to_types($sql_array), $sql_array[0], $sql_array[1]);
+        if ($this->mysql_bind_values($stmt, $sql_array)) {
+            $stmt->execute();
+            $result = $stmt->get_result();
         } else {
             $msg_txt = 'Unexpected number of parameters in ' . $sql;
             $trace_link = $this->log_db_error_message('execute MySQL direct', $msg_txt, $qp->name, $log_level);
@@ -3050,8 +3070,6 @@ class sql_db
                 msg_id::VAR_TRACE_LINK => $trace_link,
             ]);
         }
-        $stmt->execute();
-        $result = $stmt->get_result();
         return $msg->is_ok();
     }
 
@@ -3130,21 +3148,26 @@ class sql_db
             try {
                 $result = pg_query($this->postgres_link, $sql);
             } catch (Exception $e) {
-                $trace_link = $this->log_db_exception('execute script', $e, $sql, $log_level);
+                $trace_link = $this->log_db_exception('execute script', $e, $sql);
                 $msg->set_url($trace_link);
             }
         } elseif ($this->db_type == sql_db::MYSQL) {
             try {
                 $result = mysqli_query($this->mysql, $sql);
             } catch (Exception $e) {
-                $trace_link = $this->log_db_exception('execute script', $e, $sql, $log_level);
+                $trace_link = $this->log_db_exception('execute script', $e, $sql);
                 $msg->set_url($trace_link);
             }
         } else {
             log_fatal('Unknown database type "' . $this->db_type . '"', 'exe_script');
         }
         if ($result === false) {
-            $msg->add_message_text(pg_last_error($this->postgres_link));
+            if ($this->db_type == sql_db::MYSQL) {
+                $err_txt = mysqli_error($this->mysql);
+            } else {
+                $err_txt = pg_last_error($this->postgres_link);
+            }
+            $msg->add_message_text($err_txt);
         }
         return $msg;
     }
@@ -3366,6 +3389,10 @@ class sql_db
             if ($sql_name == '') {
                 $result = mysqli_query($this->mysql, $sql);
             } else {
+                $qp = $this->mysql_prepared_par($sql, $sql_name, $sql_array);
+                $sql = $qp->sql;
+                $sql_name = $qp->name;
+                $sql_array = $qp->par;
                 // TODO Prio 1 use function exe_prepare_mysql
                 if ($this->has_query($sql_name)) {
                     $stmt = $this->prepared_stmt[$sql_name];
@@ -3375,14 +3402,9 @@ class sql_db
                     $this->prepared_stmt[$sql_name] = $stmt;
                 }
                 if ($stmt == null) {
-                    throw new Exception('Database error ' . pg_last_error($this->postgres_link) . ' when executing ' . $sql);
+                    throw new Exception('Database error ' . mysqli_error($this->mysql) . ' when executing ' . $sql);
                 } else {
-                    // TODO Prio 2 review to use a generic transformation for $sql_array
-                    if (count($sql_array) == 1) {
-                        $stmt->bind_param($this->mysql_array_to_types($sql_array), $sql_array[0]);
-                    } elseif (count($sql_array) == 2) {
-                        $stmt->bind_param($this->mysql_array_to_types($sql_array), $sql_array[0], $sql_array[1]);
-                    } else {
+                    if (!$this->mysql_bind_values($stmt, $sql_array)) {
                         throw new Exception('Unexpected number of parameters in ' . $sql);
                     }
                     $stmt->execute();
@@ -3507,7 +3529,81 @@ class sql_db
       technical function to finally get data from the MySQL database
     */
 
-    private
+    /**
+     * the statement and the parameters as mysqli takes them, because
+     * - mysqli prepares the statement itself, so it does not accept the text PREPARE ... FROM '...'
+     * - mysql has no list parameter, so each list gets one placeholder per entry e.g. IN (?,?) for {1,2}
+     * a statement with another number of entries is another prepared statement, so it has an own name
+     *
+     * @param string $sql the statement of the sql creator with one placeholder per parameter
+     * @param string $sql_name the unique name of the statement
+     * @param array $sql_array the parameters in the order of the placeholders
+     * @return sql_par with only the statement, its name and the parameters set
+     */
+    function mysql_prepared_par(string $sql, string $sql_name, array $sql_array): sql_par
+    {
+        $result = new sql_par('');
+        $result->name = $sql_name;
+        if (str_starts_with($sql, sql::PREPARE . ' ')) {
+            $start = strpos($sql, "'") + 1;
+            $sql = substr($sql, $start, strrpos($sql, "'") - $start);
+        }
+        $values = array_values($sql_array);
+        // the text in front of each placeholder and at the end the text behind the last one
+        $parts = explode('?', $sql);
+        $last = array_pop($parts);
+        foreach ($parts as $pos => $part) {
+            $result->sql .= $part;
+            if (str_ends_with($part, sql::IN . ' (') and array_key_exists($pos, $values)) {
+                $entries = $this->mysql_list_entries($values[$pos]);
+                $result->sql .= implode(',', array_fill(0, count($entries), '?'));
+                $result->name .= sql::NAME_SEP . count($entries);
+            } else {
+                $entries = array_slice($values, $pos, 1);
+                $result->sql .= '?';
+            }
+            $result->par = array_merge($result->par, $entries);
+        }
+        $result->sql .= $last;
+        // more values than placeholders are kept, so that the execution reports them
+        $result->par = array_merge($result->par, array_slice($values, count($parts)));
+        return $result;
+    }
+
+    /**
+     * @param string|int $list a list parameter of the sql creator e.g. {1,2} or {a,"b, c"}, or a single value
+     * @return array the entries as text, or only null for an empty list, because IN (null) selects nothing
+     */
+    private function mysql_list_entries(string|int $list): array
+    {
+        $result = [$list];
+        if (str_starts_with($list, '{') and str_ends_with($list, '}')) {
+            $result = str_getcsv(substr($list, 1, -1), ',', '"', '');
+        }
+        return $result;
+    }
+
+    /**
+     * bind the values to the placeholders of a prepared mysql statement
+     *
+     * @param mysqli_stmt $stmt the prepared statement
+     * @param array $sql_array the values in the order of the placeholders, with any keys
+     * @return bool false if the statement does not have exactly one placeholder per value
+     */
+    private function mysql_bind_values(mysqli_stmt $stmt, array $sql_array): bool
+    {
+        $values = array_values($sql_array);
+        $result = ($stmt->param_count == count($values));
+        if ($result and count($values) > 0) {
+            $result = $stmt->bind_param($this->mysql_array_to_types($values), ...$values);
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $sql_array the values of a prepared mysql statement
+     * @return string one type letter per value e.g. "is" for an integer and a text
+     */
     function mysql_array_to_types(array $sql_array): string
     {
         $result = '';
@@ -4367,7 +4463,7 @@ class sql_db
                     if ($this->join_usr_count_lan) {
                         $this->from .= ' ' . sql::AND . ' ' . sql_db::LNK_TBL . '.' . language::FLD_ID . ' = ' . languages::DEFAULT_ID;
                     }
-                    $this->add_par(sql_par_type::INT, $this->usr_id);
+                    $this->add_par(sql_par_type::INT, $this->join_usr_count_id);
                     $this->from .= ' WHERE ' . sql_db::STD_TBL . '.' . $join_from_id_field . ' = ' . $this->par_name() . ' ';
                     $this->from .= ' GROUP BY ' . $this->fields . ' ';
                     $this->from .= ' ) AS ' . sql_db::STD_TBL;
@@ -4376,7 +4472,7 @@ class sql_db
                     $this->from = ' FROM ( SELECT ' . $this->name_sql_esc($this->table);
                     $this->from .= ' LEFT JOIN ' . $join_table_name . ' ' . sql_db::LNK_TBL;
                     $this->from .= ' ON ' . sql_db::STD_TBL . '.' . $join_from_id_field . ' = ' . sql_db::LNK_TBL . '.' . $join_id_field;
-                    $this->add_par(sql_par_type::INT, $this->usr_id);
+                    $this->add_par(sql_par_type::INT, $this->join_usr_count_id);
                     $this->from .= ' WHERE ' . sql_db::STD_TBL . '.' . $join_from_id_field . ' = ' . $this->par_name() . ' ';
                     $this->from .= ' GROUP BY ' . $field_sql . ' ';
                     $this->from .= ' ) AS c1';

@@ -244,7 +244,7 @@
       "name": "column"
     },
     {
-      "name": "mayor"
+      "name": "major"
     }
   ],
   "triples": [
@@ -269,11 +269,11 @@
       "to": "zukunft.com system"
     },
     {
-      "name": "mayor column (system)",
+      "name": "major column (system)",
       "description": "keyword for columns that should be shown in a table even if the screen is small",
       "from": "column (system)",
       "verb": "can be",
-      "to": "mayor"
+      "to": "major"
     },
     {
       "name": "union (political)",
@@ -334,7 +334,7 @@
       "translations": {
         "de": {
           "name": "Verbrauchermix",
-          "description": "der durchschnittliche Mix der in einem Land verbrauchten Elektrizität einschließlich der Importe; die Referenz des klassischen Vergleichs ohne das Verdrängungskonzept"
+          "description": "der durchschnittliche Mix der in einem Land verbrauchten Elektrizität einschliesslich der Importe; die Referenz des klassischen Vergleichs ohne das Verdrängungskonzept"
         },
         "it": {
           "name": "mix di consumo",
@@ -482,7 +482,7 @@
       "description": "the table column 'consumption mix' with the figures of the comparison without the displacement concept, shown on every screen",
       "from": "consumption mix",
       "verb": "can be",
-      "to": "mayor column (system)",
+      "to": "major column (system)",
       "translations": {
         "de": {
           "name": "Spalte Verbrauchermix",
@@ -515,7 +515,7 @@
       "description": "the table column 'displacement mix' with the figures of the comparison with the displacement concept, shown on every screen",
       "from": "displacement mix",
       "verb": "can be",
-      "to": "mayor column (system)",
+      "to": "major column (system)",
       "translations": {
         "de": {
           "name": "Spalte Verdrängungsmix",

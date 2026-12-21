@@ -114,3 +114,12 @@ have, and whether the English texts of the start page also come from the databas
 | `web/html/pinned_pages.php` | `update()` writes the pages also if `config.yaml` cannot be read; `startup_config()` reads `files::CONFIG_YAML` | `update()` writes only if `has_pinned_views(files::CONFIG_YAML)`; `startup_config($file)` and `pinned_views_of($file)`, which `pinned_views_all()` calls with `files::CONFIG_YAML` | a broken `config.yaml` would overwrite every start page without its pinned views and report success |
 | `shared/enum/messages.php`, the translations de, it, fr, es, zh, ar | — | `PINNED_VIEWS_NOT_FOUND` | the message of `has_pinned_views` |
 | `unit/pinned_pages_tests.php` | — | `has_pinned_views` with `config.yaml` and with a yaml file without pinned views | test of the check |
+
+## The pages from the database and the button (2026-12-20)
+
+decided by the developer: a button on the server admin page and `update-program` write the pages, no job
+
+- `cfg/helper/startup_config.php` loads the pinned views, the ids and the texts from the database
+- the button "update the pinned pages" calls `script/server_admin.sh update-pinned-pages`, which needs its sudoers line
+- the tooltips of `config.yaml` name the button and the program update
+- tests: `pinned_pages_tests`, `server_admin_tests`, `install_steps_tests`, `system_views_read_tests::run_pinned_views`

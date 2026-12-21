@@ -13,6 +13,7 @@ PREPARE triple_list_by_phr (bigint, bigint, bigint) AS
                CASE WHEN (u.triple_name    <> ''  IS NOT TRUE) THEN s.triple_name    ELSE u.triple_name     END AS triple_name,
                CASE WHEN (u.name_given     <> ''  IS NOT TRUE) THEN s.name_given     ELSE u.name_given      END AS name_given,
                CASE WHEN (u.name_generated <> ''  IS NOT TRUE) THEN s.name_generated ELSE u.name_generated  END AS name_generated,
+               CASE WHEN (u.plural         <> ''  IS NOT TRUE) THEN s.plural         ELSE u.plural          END AS plural,
                CASE WHEN (u.description           IS     NULL) THEN s.description    ELSE u.description     END AS description,
                CASE WHEN (u.weight                IS     NULL) THEN s.weight         ELSE u.weight          END AS weight,
                CASE WHEN (u.phrase_type_id        IS     NULL) THEN s.phrase_type_id ELSE u.phrase_type_id  END AS phrase_type_id,

@@ -9,7 +9,7 @@
     "potential gain",
     "initial effort"
   ],
-  "description": "The 35 compared solutions of black-box AI, each a part of the solution public AI. Chain per solution: the share of the loss of black-box AI that the solution avoids if it is fully in place (reduction potential) times the probability that it is fully in place (fulfillment probability) gives the loss reduction; the loss reduction times the welfare loss share of black-box AI, the world htp and the black-box AI gain factor gives the potential gain in billion htp; the cost to set up the solution worldwide in billion USD times the person years per billion USD gives the initial effort in person years. Every reduction potential, probability and cost is assumed and has its own 80 percent probability range. The inputs of the welfare loss share of black-box AI are repeated from problem_black_box_ai.json, so that the gain can be calculated within this file. The table of the black-box AI solutions has its own columns, the solution, the loss reduction in percent, the potential gain in htp and the initial effort in person years, sorted by the biggest potential gain on top.",
+  "description": "The 35 compared solutions of black-box AI, each a part of the solution public AI. Chain per solution: the share of the loss of black-box AI that the solution avoids if it is fully in place (reduction potential) times the probability that it is fully in place (fulfillment probability) gives the loss reduction; the loss reduction times the welfare loss share of black-box AI, the world HTP and the black-box AI gain factor gives the potential gain in billion HTP; the cost to set up the solution worldwide in billion USD times the person years per billion USD gives the initial effort in person years. Every reduction potential, probability and cost is assumed and has its own 80 percent probability range. The inputs of the welfare loss share of black-box AI are repeated from problem_black_box_ai.json, so that the gain can be calculated within this file. The table of the black-box AI solutions has its own columns, the solution, the loss reduction in percent, the potential gain in HTP and the initial effort in person years, sorted by the biggest potential gain on top.",
   "words": [
     {
       "name": "artificial"
@@ -63,7 +63,7 @@
       "name": "annual"
     },
     {
-      "name": "htp"
+      "name": "HTP"
     },
     {
       "name": "GDP"
@@ -1221,7 +1221,7 @@
       "translations": {
         "de": {
           "name": "Lösung gegen Blackbox-KI",
-          "description": "eine Maßnahme, die den Verlust durch Entscheidungen auf der Grundlage von Blackbox-KI verringert, hier nach ihrem Anteil am vermiedenen Verlust eingestuft"
+          "description": "eine Massnahme, die den Verlust durch Entscheidungen auf der Grundlage von Blackbox-KI verringert, hier nach ihrem Anteil am vermiedenen Verlust eingestuft"
         },
         "it": {
           "name": "soluzione all'IA a scatola nera",
@@ -1555,7 +1555,7 @@
       "translations": {
         "de": {
           "name": "Governance der Rechenleistung",
-          "description": "Regeln dazu, wer die größten Modelle mit wie viel Rechenleistung trainieren darf"
+          "description": "Regeln dazu, wer die grössten Modelle mit wie viel Rechenleistung trainieren darf"
         },
         "it": {
           "name": "governance della potenza di calcolo",
@@ -3610,7 +3610,7 @@
       "translations": {
         "de": {
           "name": "internationale KI-Verträge",
-          "description": "Abkommen zwischen Staaten über die Regeln für die größten Modelle"
+          "description": "Abkommen zwischen Staaten über die Regeln für die grössten Modelle"
         },
         "it": {
           "name": "trattati internazionali sull'IA",
@@ -3855,7 +3855,7 @@
     {
       "from": "potential gain",
       "verb": "in",
-      "to": "htp"
+      "to": "HTP"
     },
     {
       "from": "initial effort",
@@ -3948,28 +3948,28 @@
       }
     },
     {
-      "name": "black-box AI solution columns potential gain in htp",
+      "name": "black-box AI solution columns potential gain in HTP",
       "from": "black-box AI solution columns",
       "verb": "has a",
-      "to": "potential gain in htp",
+      "to": "potential gain in HTP",
       "translations": {
         "de": {
-          "name": "Spalte potenzieller Gewinn in htp der Lösungen gegen Blackbox-KI"
+          "name": "Spalte potenzieller Gewinn in HTP der Lösungen gegen Blackbox-KI"
         },
         "it": {
-          "name": "colonna guadagno potenziale in htp delle soluzioni all'IA a scatola nera"
+          "name": "colonna guadagno potenziale in HTP delle soluzioni all'IA a scatola nera"
         },
         "fr": {
-          "name": "colonne gain potentiel en htp des solutions à l'IA boîte noire"
+          "name": "colonne gain potentiel en HTP des solutions à l'IA boîte noire"
         },
         "es": {
-          "name": "columna ganancia potencial en htp de las soluciones a la IA de caja negra"
+          "name": "columna ganancia potencial en HTP de las soluciones a la IA de caja negra"
         },
         "zh": {
-          "name": "黑箱人工智能解决方案的以 htp 计潜在增益列"
+          "name": "黑箱人工智能解决方案的以 HTP 计潜在增益列"
         },
         "ar": {
-          "name": "عمود الكسب المحتمل بـ htp لحلول الذكاء الاصطناعي ذي الصندوق الأسود"
+          "name": "عمود الكسب المحتمل بـ HTP لحلول الذكاء الاصطناعي ذي الصندوق الأسود"
         }
       }
     },
@@ -4005,19 +4005,19 @@
       "to": "black-box AI solution columns solution"
     },
     {
-      "from": "black-box AI solution columns potential gain in htp",
+      "from": "black-box AI solution columns potential gain in HTP",
       "verb": "is follower of",
       "to": "black-box AI solution columns loss reduction"
     },
     {
       "from": "black-box AI solution columns initial effort",
       "verb": "is follower of",
-      "to": "black-box AI solution columns potential gain in htp"
+      "to": "black-box AI solution columns potential gain in HTP"
     },
     {
       "from": "numeric descending",
       "verb": "of",
-      "to": "potential gain in htp"
+      "to": "potential gain in HTP"
     },
     {
       "name": "black-box AI solution sort",
@@ -4028,7 +4028,7 @@
       "translations": {
         "de": {
           "name": "Sortierung der Lösungen gegen Blackbox-KI",
-          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen Blackbox-KI, der größte potenzielle Gewinn oben"
+          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen Blackbox-KI, der grösste potenzielle Gewinn oben"
         },
         "it": {
           "name": "ordinamento delle soluzioni all'IA a scatola nera",
@@ -4053,36 +4053,36 @@
       }
     },
     {
-      "name": "black-box AI solution sort numeric descending of potential gain in htp",
+      "name": "black-box AI solution sort numeric descending of potential gain in HTP",
       "from": "black-box AI solution sort",
       "verb": "has a",
-      "to": "numeric descending of potential gain in htp",
+      "to": "numeric descending of potential gain in HTP",
       "translations": {
         "de": {
-          "name": "Sortierung der Lösungen gegen Blackbox-KI numerisch absteigend nach potenziellem Gewinn in htp"
+          "name": "Sortierung der Lösungen gegen Blackbox-KI numerisch absteigend nach potenziellem Gewinn in HTP"
         },
         "it": {
-          "name": "ordinamento delle soluzioni all'IA a scatola nera numerico decrescente per guadagno potenziale in htp"
+          "name": "ordinamento delle soluzioni all'IA a scatola nera numerico decrescente per guadagno potenziale in HTP"
         },
         "fr": {
-          "name": "tri des solutions à l'IA boîte noire numérique décroissant selon le gain potentiel en htp"
+          "name": "tri des solutions à l'IA boîte noire numérique décroissant selon le gain potentiel en HTP"
         },
         "es": {
-          "name": "ordenación de las soluciones a la IA de caja negra numérica descendente por ganancia potencial en htp"
+          "name": "ordenación de las soluciones a la IA de caja negra numérica descendente por ganancia potencial en HTP"
         },
         "zh": {
-          "name": "黑箱人工智能解决方案按以 htp 计潜在增益数值降序排序"
+          "name": "黑箱人工智能解决方案按以 HTP 计潜在增益数值降序排序"
         },
         "ar": {
-          "name": "فرز تنازلي رقمي لحلول الذكاء الاصطناعي ذي الصندوق الأسود حسب الكسب المحتمل بـ htp"
+          "name": "فرز تنازلي رقمي لحلول الذكاء الاصطناعي ذي الصندوق الأسود حسب الكسب المحتمل بـ HTP"
         }
       }
     },
     {
-      "name": "percent htp",
+      "name": "percent HTP",
       "from": "percent",
       "verb": "of",
-      "to": "htp",
+      "to": "HTP",
       "type": "percent"
     },
     {
@@ -4134,16 +4134,16 @@
     },
     {
       "name": "welfare damage share",
-      "description": "the share of the global happy time points that a problem costs, the share of the GDP it costs multiplied by the factor by which the welfare damage exceeds the money damage, because htp counts the healthy life years that the GDP does not (concept paper introduction)",
-      "expression": "\"potential loss\",\"percent htp\" = \"potential loss\",\"percent\",\"GDP\" * \"welfare weight\",\"factor\"",
-      "latex": "d_{htp} = d_{GDP} \\cdot w",
+      "description": "the share of the global happy time points that a problem costs, the share of the GDP it costs multiplied by the factor by which the welfare damage exceeds the money damage, because HTP counts the healthy life years that the GDP does not (concept paper introduction)",
+      "expression": "\"potential loss\",\"percent HTP\" = \"potential loss\",\"percent\",\"GDP\" * \"welfare weight\",\"factor\"",
+      "latex": "d_{HTP} = d_{GDP} \\cdot w",
       "assigned_word": "welfare weight"
     },
     {
       "name": "avoided welfare loss with a gain factor",
-      "description": "the happy time points that a solution saves, the world htp multiplied by the share of them that the problem costs, by the share of that loss which the solution avoids and by the gain share of the problem, which is 1 for every problem; the result is stated positive, because it is a gain",
-      "expression": "\"potential gain\",\"billion\",\"htp\" = 0 - \"potential loss\",\"percent htp\" * \"world\",\"htp\",\"billion\" * \"loss reduction\",\"percent\" * \"gain share\",\"factor\"",
-      "latex": "G = -d_{htp} \\cdot HTP_{world} \\cdot r \\cdot k",
+      "description": "the happy time points that a solution saves, the world HTP multiplied by the share of them that the problem costs, by the share of that loss which the solution avoids and by the gain share of the problem, which is 1 for every problem; the result is stated positive, because it is a gain",
+      "expression": "\"potential gain\",\"billion\",\"HTP\" = 0 - \"potential loss\",\"percent HTP\" * \"world\",\"HTP\",\"billion\" * \"loss reduction\",\"percent\" * \"gain share\",\"factor\"",
+      "latex": "G = -d_{HTP} \\cdot HTP_{world} \\cdot r \\cdot k",
       "assigned_word": "loss reduction"
     },
     {
@@ -4970,7 +4970,7 @@
         "assumed"
       ],
       "number": "16",
-      "description": "how many times bigger the long run loss is than the loss per year; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
+      "description": "how many times bigger the long run loss is than the loss per year; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world HTP that is based on global warming"
     },
     {
       "words": [
@@ -4980,17 +4980,17 @@
         "assumed"
       ],
       "number": "1.15625",
-      "description": "how much bigger the loss in happy time points is than the loss in GDP; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
+      "description": "how much bigger the loss in happy time points is than the loss in GDP; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world HTP that is based on global warming"
     },
     {
       "words": [
         "world",
-        "htp",
+        "HTP",
         "billion",
         "assumed"
       ],
       "number": "1189.19",
-      "description": "the happy time points of the whole world over the horizon of the ranking, the same placeholder as in problem_global_warming.json, where it sets the scale of the htp gains of every problem"
+      "description": "the happy time points of the whole world over the horizon of the ranking, the same placeholder as in problem_global_warming.json, where it sets the scale of the HTP gains of every problem"
     },
     {
       "words": [
@@ -5000,7 +5000,7 @@
         "assumed"
       ],
       "number": "1",
-      "description": "1 for every problem: the gain is the share of the world htp that the loss reduction avoids, without a factor of its own"
+      "description": "1 for every problem: the gain is the share of the world HTP that the loss reduction avoids, without a factor of its own"
     },
     {
       "words": [
@@ -6761,7 +6761,7 @@
       "words": [
         "black-box AI",
         "potential loss",
-        "percent htp",
+        "percent HTP",
         "assumed"
       ],
       "number": "-0.0751514",
@@ -6832,13 +6832,13 @@
         "safety evaluations before deployment (black-box AI solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -6846,18 +6846,18 @@
         "safety evaluations before deployment (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "5.00468",
-      "note": "0 - -0.0751514 * 1189.19 billion htp * 0.056 * 1"
+      "note": "0 - -0.0751514 * 1189.19 billion HTP * 0.056 * 1"
     },
     {
       "context": [
         "safety evaluations before deployment (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -6867,7 +6867,7 @@
         "safety evaluations before deployment (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -6879,7 +6879,7 @@
         "safety evaluations before deployment (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -6889,7 +6889,7 @@
         "safety evaluations before deployment (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7021,13 +7021,13 @@
         "red teaming (black-box AI solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7035,18 +7035,18 @@
         "red teaming (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "3.75351",
-      "note": "0 - -0.0751514 * 1189.19 billion htp * 0.042 * 1"
+      "note": "0 - -0.0751514 * 1189.19 billion HTP * 0.042 * 1"
     },
     {
       "context": [
         "red teaming (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7056,7 +7056,7 @@
         "red teaming (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7068,7 +7068,7 @@
         "red teaming (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7078,7 +7078,7 @@
         "red teaming (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7210,13 +7210,13 @@
         "liability rules (black-box AI solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7224,18 +7224,18 @@
         "liability rules (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "4.46846",
-      "note": "0 - -0.0751514 * 1189.19 billion htp * 0.05 * 1"
+      "note": "0 - -0.0751514 * 1189.19 billion HTP * 0.05 * 1"
     },
     {
       "context": [
         "liability rules (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7245,7 +7245,7 @@
         "liability rules (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7257,7 +7257,7 @@
         "liability rules (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7267,7 +7267,7 @@
         "liability rules (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7399,13 +7399,13 @@
         "incident reporting (black-box AI solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7413,18 +7413,18 @@
         "incident reporting (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "2.50234",
-      "note": "0 - -0.0751514 * 1189.19 billion htp * 0.028 * 1"
+      "note": "0 - -0.0751514 * 1189.19 billion HTP * 0.028 * 1"
     },
     {
       "context": [
         "incident reporting (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7434,7 +7434,7 @@
         "incident reporting (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7446,7 +7446,7 @@
         "incident reporting (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7456,7 +7456,7 @@
         "incident reporting (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7588,13 +7588,13 @@
         "compute governance (black-box AI solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7602,18 +7602,18 @@
         "compute governance (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "1.42991",
-      "note": "0 - -0.0751514 * 1189.19 billion htp * 0.016 * 1"
+      "note": "0 - -0.0751514 * 1189.19 billion HTP * 0.016 * 1"
     },
     {
       "context": [
         "compute governance (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7623,7 +7623,7 @@
         "compute governance (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7635,7 +7635,7 @@
         "compute governance (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7645,7 +7645,7 @@
         "compute governance (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7777,13 +7777,13 @@
         "export controls (black-box AI solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7791,18 +7791,18 @@
         "export controls (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "1.25117",
-      "note": "0 - -0.0751514 * 1189.19 billion htp * 0.014 * 1"
+      "note": "0 - -0.0751514 * 1189.19 billion HTP * 0.014 * 1"
     },
     {
       "context": [
         "export controls (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7812,7 +7812,7 @@
         "export controls (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7824,7 +7824,7 @@
         "export controls (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7834,7 +7834,7 @@
         "export controls (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7966,13 +7966,13 @@
         "model access controls (black-box AI solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7980,18 +7980,18 @@
         "model access controls (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "2.14486",
-      "note": "0 - -0.0751514 * 1189.19 billion htp * 0.024 * 1"
+      "note": "0 - -0.0751514 * 1189.19 billion HTP * 0.024 * 1"
     },
     {
       "context": [
         "model access controls (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8001,7 +8001,7 @@
         "model access controls (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8013,7 +8013,7 @@
         "model access controls (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8023,7 +8023,7 @@
         "model access controls (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8155,13 +8155,13 @@
         "staged deployment (black-box AI solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8169,18 +8169,18 @@
         "staged deployment (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "2.50234",
-      "note": "0 - -0.0751514 * 1189.19 billion htp * 0.028 * 1"
+      "note": "0 - -0.0751514 * 1189.19 billion HTP * 0.028 * 1"
     },
     {
       "context": [
         "staged deployment (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8190,7 +8190,7 @@
         "staged deployment (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8202,7 +8202,7 @@
         "staged deployment (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8212,7 +8212,7 @@
         "staged deployment (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8344,13 +8344,13 @@
         "human oversight (black-box AI solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8358,18 +8358,18 @@
         "human oversight (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "5.36216",
-      "note": "0 - -0.0751514 * 1189.19 billion htp * 0.06 * 1"
+      "note": "0 - -0.0751514 * 1189.19 billion HTP * 0.06 * 1"
     },
     {
       "context": [
         "human oversight (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8379,7 +8379,7 @@
         "human oversight (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8391,7 +8391,7 @@
         "human oversight (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8401,7 +8401,7 @@
         "human oversight (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8533,13 +8533,13 @@
         "audit trails (black-box AI solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8547,18 +8547,18 @@
         "audit trails (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "3.75351",
-      "note": "0 - -0.0751514 * 1189.19 billion htp * 0.042 * 1"
+      "note": "0 - -0.0751514 * 1189.19 billion HTP * 0.042 * 1"
     },
     {
       "context": [
         "audit trails (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8568,7 +8568,7 @@
         "audit trails (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8580,7 +8580,7 @@
         "audit trails (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8590,7 +8590,7 @@
         "audit trails (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8722,13 +8722,13 @@
         "mechanistic interpretability (black-box AI solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8736,18 +8736,18 @@
         "mechanistic interpretability (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "2.14486",
-      "note": "0 - -0.0751514 * 1189.19 billion htp * 0.024 * 1"
+      "note": "0 - -0.0751514 * 1189.19 billion HTP * 0.024 * 1"
     },
     {
       "context": [
         "mechanistic interpretability (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8757,7 +8757,7 @@
         "mechanistic interpretability (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8769,7 +8769,7 @@
         "mechanistic interpretability (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8779,7 +8779,7 @@
         "mechanistic interpretability (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8911,13 +8911,13 @@
         "alignment research (black-box AI solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8925,18 +8925,18 @@
         "alignment research (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "2.85982",
-      "note": "0 - -0.0751514 * 1189.19 billion htp * 0.032 * 1"
+      "note": "0 - -0.0751514 * 1189.19 billion HTP * 0.032 * 1"
     },
     {
       "context": [
         "alignment research (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8946,7 +8946,7 @@
         "alignment research (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8958,7 +8958,7 @@
         "alignment research (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8968,7 +8968,7 @@
         "alignment research (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9100,13 +9100,13 @@
         "human transparent expert systems (black-box AI solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9114,18 +9114,18 @@
         "human transparent expert systems (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "3.57477",
-      "note": "0 - -0.0751514 * 1189.19 billion htp * 0.04 * 1"
+      "note": "0 - -0.0751514 * 1189.19 billion HTP * 0.04 * 1"
     },
     {
       "context": [
         "human transparent expert systems (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9135,7 +9135,7 @@
         "human transparent expert systems (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9147,7 +9147,7 @@
         "human transparent expert systems (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9157,7 +9157,7 @@
         "human transparent expert systems (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9289,13 +9289,13 @@
         "traceable reasoning (black-box AI solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9303,18 +9303,18 @@
         "traceable reasoning (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "5.36216",
-      "note": "0 - -0.0751514 * 1189.19 billion htp * 0.06 * 1"
+      "note": "0 - -0.0751514 * 1189.19 billion HTP * 0.06 * 1"
     },
     {
       "context": [
         "traceable reasoning (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9324,7 +9324,7 @@
         "traceable reasoning (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9336,7 +9336,7 @@
         "traceable reasoning (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9346,7 +9346,7 @@
         "traceable reasoning (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9478,13 +9478,13 @@
         "source citation (black-box AI solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9492,18 +9492,18 @@
         "source citation (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "6.25585",
-      "note": "0 - -0.0751514 * 1189.19 billion htp * 0.07 * 1"
+      "note": "0 - -0.0751514 * 1189.19 billion HTP * 0.07 * 1"
     },
     {
       "context": [
         "source citation (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9513,7 +9513,7 @@
         "source citation (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9525,7 +9525,7 @@
         "source citation (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9535,7 +9535,7 @@
         "source citation (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9667,13 +9667,13 @@
         "content provenance (black-box AI solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9681,18 +9681,18 @@
         "content provenance (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "1.78739",
-      "note": "0 - -0.0751514 * 1189.19 billion htp * 0.02 * 1"
+      "note": "0 - -0.0751514 * 1189.19 billion HTP * 0.02 * 1"
     },
     {
       "context": [
         "content provenance (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9702,7 +9702,7 @@
         "content provenance (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9714,7 +9714,7 @@
         "content provenance (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9724,7 +9724,7 @@
         "content provenance (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9856,13 +9856,13 @@
         "watermarking (black-box AI solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9870,18 +9870,18 @@
         "watermarking (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.893693",
-      "note": "0 - -0.0751514 * 1189.19 billion htp * 0.01 * 1"
+      "note": "0 - -0.0751514 * 1189.19 billion HTP * 0.01 * 1"
     },
     {
       "context": [
         "watermarking (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9891,7 +9891,7 @@
         "watermarking (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9903,7 +9903,7 @@
         "watermarking (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9913,7 +9913,7 @@
         "watermarking (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10045,13 +10045,13 @@
         "independent audits (black-box AI solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10059,18 +10059,18 @@
         "independent audits (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "4.28973",
-      "note": "0 - -0.0751514 * 1189.19 billion htp * 0.048 * 1"
+      "note": "0 - -0.0751514 * 1189.19 billion HTP * 0.048 * 1"
     },
     {
       "context": [
         "independent audits (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10080,7 +10080,7 @@
         "independent audits (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10092,7 +10092,7 @@
         "independent audits (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10102,7 +10102,7 @@
         "independent audits (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10234,13 +10234,13 @@
         "third-party certification (black-box AI solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10248,18 +10248,18 @@
         "third-party certification (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "2.68108",
-      "note": "0 - -0.0751514 * 1189.19 billion htp * 0.03 * 1"
+      "note": "0 - -0.0751514 * 1189.19 billion HTP * 0.03 * 1"
     },
     {
       "context": [
         "third-party certification (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10269,7 +10269,7 @@
         "third-party certification (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10281,7 +10281,7 @@
         "third-party certification (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10291,7 +10291,7 @@
         "third-party certification (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10423,13 +10423,13 @@
         "risk-based regulation (black-box AI solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10437,18 +10437,18 @@
         "risk-based regulation (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "7.14954",
-      "note": "0 - -0.0751514 * 1189.19 billion htp * 0.08 * 1"
+      "note": "0 - -0.0751514 * 1189.19 billion HTP * 0.08 * 1"
     },
     {
       "context": [
         "risk-based regulation (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10458,7 +10458,7 @@
         "risk-based regulation (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10470,7 +10470,7 @@
         "risk-based regulation (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10480,7 +10480,7 @@
         "risk-based regulation (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10612,13 +10612,13 @@
         "whistleblower protection (black-box AI solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10626,18 +10626,18 @@
         "whistleblower protection (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "2.14486",
-      "note": "0 - -0.0751514 * 1189.19 billion htp * 0.024 * 1"
+      "note": "0 - -0.0751514 * 1189.19 billion HTP * 0.024 * 1"
     },
     {
       "context": [
         "whistleblower protection (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10647,7 +10647,7 @@
         "whistleblower protection (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10659,7 +10659,7 @@
         "whistleblower protection (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10669,7 +10669,7 @@
         "whistleblower protection (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10801,13 +10801,13 @@
         "open model documentation (black-box AI solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10815,18 +10815,18 @@
         "open model documentation (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "4.28973",
-      "note": "0 - -0.0751514 * 1189.19 billion htp * 0.048 * 1"
+      "note": "0 - -0.0751514 * 1189.19 billion HTP * 0.048 * 1"
     },
     {
       "context": [
         "open model documentation (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10836,7 +10836,7 @@
         "open model documentation (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10848,7 +10848,7 @@
         "open model documentation (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10858,7 +10858,7 @@
         "open model documentation (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10990,13 +10990,13 @@
         "data governance (black-box AI solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -11004,18 +11004,18 @@
         "data governance (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "3.21729",
-      "note": "0 - -0.0751514 * 1189.19 billion htp * 0.036 * 1"
+      "note": "0 - -0.0751514 * 1189.19 billion HTP * 0.036 * 1"
     },
     {
       "context": [
         "data governance (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -11025,7 +11025,7 @@
         "data governance (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -11037,7 +11037,7 @@
         "data governance (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -11047,7 +11047,7 @@
         "data governance (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -11179,13 +11179,13 @@
         "copyright licensing (black-box AI solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -11193,18 +11193,18 @@
         "copyright licensing (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.893693",
-      "note": "0 - -0.0751514 * 1189.19 billion htp * 0.01 * 1"
+      "note": "0 - -0.0751514 * 1189.19 billion HTP * 0.01 * 1"
     },
     {
       "context": [
         "copyright licensing (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -11214,7 +11214,7 @@
         "copyright licensing (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -11226,7 +11226,7 @@
         "copyright licensing (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -11236,7 +11236,7 @@
         "copyright licensing (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -11368,13 +11368,13 @@
         "privacy by design (black-box AI solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -11382,18 +11382,18 @@
         "privacy by design (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "1.25117",
-      "note": "0 - -0.0751514 * 1189.19 billion htp * 0.014 * 1"
+      "note": "0 - -0.0751514 * 1189.19 billion HTP * 0.014 * 1"
     },
     {
       "context": [
         "privacy by design (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -11403,7 +11403,7 @@
         "privacy by design (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -11415,7 +11415,7 @@
         "privacy by design (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -11425,7 +11425,7 @@
         "privacy by design (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -11557,13 +11557,13 @@
         "bias testing (black-box AI solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -11571,18 +11571,18 @@
         "bias testing (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "5.00468",
-      "note": "0 - -0.0751514 * 1189.19 billion htp * 0.056 * 1"
+      "note": "0 - -0.0751514 * 1189.19 billion HTP * 0.056 * 1"
     },
     {
       "context": [
         "bias testing (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -11592,7 +11592,7 @@
         "bias testing (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -11604,7 +11604,7 @@
         "bias testing (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -11614,7 +11614,7 @@
         "bias testing (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -11746,13 +11746,13 @@
         "energy efficiency standards (black-box AI solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -11760,18 +11760,18 @@
         "energy efficiency standards (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.536216",
-      "note": "0 - -0.0751514 * 1189.19 billion htp * 0.006 * 1"
+      "note": "0 - -0.0751514 * 1189.19 billion HTP * 0.006 * 1"
     },
     {
       "context": [
         "energy efficiency standards (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -11781,7 +11781,7 @@
         "energy efficiency standards (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -11793,7 +11793,7 @@
         "energy efficiency standards (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -11803,7 +11803,7 @@
         "energy efficiency standards (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -11935,13 +11935,13 @@
         "antitrust for AI (black-box AI solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -11949,18 +11949,18 @@
         "antitrust for AI (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "2.14486",
-      "note": "0 - -0.0751514 * 1189.19 billion htp * 0.024 * 1"
+      "note": "0 - -0.0751514 * 1189.19 billion HTP * 0.024 * 1"
     },
     {
       "context": [
         "antitrust for AI (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -11970,7 +11970,7 @@
         "antitrust for AI (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -11982,7 +11982,7 @@
         "antitrust for AI (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -11992,7 +11992,7 @@
         "antitrust for AI (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -12124,13 +12124,13 @@
         "public AI infrastructure (black-box AI solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -12138,18 +12138,18 @@
         "public AI infrastructure (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "4.46846",
-      "note": "0 - -0.0751514 * 1189.19 billion htp * 0.05 * 1"
+      "note": "0 - -0.0751514 * 1189.19 billion HTP * 0.05 * 1"
     },
     {
       "context": [
         "public AI infrastructure (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -12159,7 +12159,7 @@
         "public AI infrastructure (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -12171,7 +12171,7 @@
         "public AI infrastructure (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -12181,7 +12181,7 @@
         "public AI infrastructure (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -12313,13 +12313,13 @@
         "open-source models (black-box AI solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -12327,18 +12327,18 @@
         "open-source models (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "7.50702",
-      "note": "0 - -0.0751514 * 1189.19 billion htp * 0.084 * 1"
+      "note": "0 - -0.0751514 * 1189.19 billion HTP * 0.084 * 1"
     },
     {
       "context": [
         "open-source models (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -12348,7 +12348,7 @@
         "open-source models (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -12360,7 +12360,7 @@
         "open-source models (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -12370,7 +12370,7 @@
         "open-source models (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -12502,13 +12502,13 @@
         "AI literacy (black-box AI solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -12516,18 +12516,18 @@
         "AI literacy (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "3.21729",
-      "note": "0 - -0.0751514 * 1189.19 billion htp * 0.036 * 1"
+      "note": "0 - -0.0751514 * 1189.19 billion HTP * 0.036 * 1"
     },
     {
       "context": [
         "AI literacy (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -12537,7 +12537,7 @@
         "AI literacy (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -12549,7 +12549,7 @@
         "AI literacy (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -12559,7 +12559,7 @@
         "AI literacy (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -12691,13 +12691,13 @@
         "labor transition support (black-box AI solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -12705,18 +12705,18 @@
         "labor transition support (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.893693",
-      "note": "0 - -0.0751514 * 1189.19 billion htp * 0.01 * 1"
+      "note": "0 - -0.0751514 * 1189.19 billion HTP * 0.01 * 1"
     },
     {
       "context": [
         "labor transition support (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -12726,7 +12726,7 @@
         "labor transition support (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -12738,7 +12738,7 @@
         "labor transition support (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -12748,7 +12748,7 @@
         "labor transition support (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -12880,13 +12880,13 @@
         "international AI treaties (black-box AI solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -12894,18 +12894,18 @@
         "international AI treaties (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "1.60865",
-      "note": "0 - -0.0751514 * 1189.19 billion htp * 0.018 * 1"
+      "note": "0 - -0.0751514 * 1189.19 billion HTP * 0.018 * 1"
     },
     {
       "context": [
         "international AI treaties (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -12915,7 +12915,7 @@
         "international AI treaties (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -12927,7 +12927,7 @@
         "international AI treaties (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -12937,7 +12937,7 @@
         "international AI treaties (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -13069,13 +13069,13 @@
         "voluntary commitments (black-box AI solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -13083,18 +13083,18 @@
         "voluntary commitments (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "1.42991",
-      "note": "0 - -0.0751514 * 1189.19 billion htp * 0.016 * 1"
+      "note": "0 - -0.0751514 * 1189.19 billion HTP * 0.016 * 1"
     },
     {
       "context": [
         "voluntary commitments (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -13104,7 +13104,7 @@
         "voluntary commitments (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -13116,7 +13116,7 @@
         "voluntary commitments (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -13126,7 +13126,7 @@
         "voluntary commitments (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -13258,13 +13258,13 @@
         "AI detectors (black-box AI solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -13272,18 +13272,18 @@
         "AI detectors (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.536216",
-      "note": "0 - -0.0751514 * 1189.19 billion htp * 0.006 * 1"
+      "note": "0 - -0.0751514 * 1189.19 billion HTP * 0.006 * 1"
     },
     {
       "context": [
         "AI detectors (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -13293,7 +13293,7 @@
         "AI detectors (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -13305,7 +13305,7 @@
         "AI detectors (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -13315,7 +13315,7 @@
         "AI detectors (black-box AI solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],

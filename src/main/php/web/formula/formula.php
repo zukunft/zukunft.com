@@ -134,9 +134,6 @@ class formula extends sandbox_code_id
     const string VIEW_ADD = views::FORMULA_ADD;
     const string VIEW_EDIT = views::FORMULA_EDIT;
     const string VIEW_DEL = views::FORMULA_DEL;
-    const int VIEW_ADD_ID = views::FORMULA_ADD_ID;
-    const int VIEW_EDIT_ID = views::FORMULA_EDIT_ID;
-    const int VIEW_DEL_ID = views::FORMULA_DEL_ID;
 
     // curl message id
     const msg_id MSG_ADD = msg_id::FORMULA_ADD;
@@ -501,7 +498,7 @@ class formula extends sandbox_code_id
     function name_link(
         array  $url_arr = [],
         string $style = '',
-        int $msk_id = views::FORMULA_ID,
+        int|string $msk_id = views::FORMULA,
         string $base_url = ''
     ): string
     {
@@ -515,7 +512,7 @@ class formula extends sandbox_code_id
      */
     function edit_link(array $url_arr = []): string
     {
-        $url = $this->obj_url(views::FORMULA_EDIT_ID, $url_arr);
+        $url = $this->obj_url(views::FORMULA_EDIT, $url_arr);
         $html = new html_base();
         return $html->ref($url, $this->name(), $this->name());
     }

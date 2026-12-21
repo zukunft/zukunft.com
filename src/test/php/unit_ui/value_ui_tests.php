@@ -241,13 +241,13 @@ class value_ui_tests
         $t->subheader($ts . 'add value view');
         $test_name = 'a pure html frontend adds a value by selecting its phrases step by step';
         $pure_view = config::value_add_view(shared_config::FRONTEND_PURE_HTML);
-        $t->assert($test_name, $pure_view, views::VALUE_ADD_NO_JS_ID);
+        $t->assert($test_name, $pure_view, views::VALUE_ADD_NO_JS);
         $test_name = 'a frontend with js phrase selection adds a value in the add value form';
         $js_phr_view = config::value_add_view(shared_config::FRONTEND_HTML_JS_PHRASE);
-        $t->assert($test_name, $js_phr_view, views::VALUE_ADD_DETAIL_ID);
+        $t->assert($test_name, $js_phr_view, views::VALUE_ADD_DETAIL);
         $test_name = 'a full js frontend adds a value in the add value form';
         $full_js_view = config::value_add_view(shared_config::FRONTEND_FULL_JS);
-        $t->assert($test_name, $full_js_view, views::VALUE_ADD_DETAIL_ID);
+        $t->assert($test_name, $full_js_view, views::VALUE_ADD_DETAIL);
 
         // the form that selects the phrases of a new value step by step, in the test mode with the phrases of
         // the request cache instead of the backend

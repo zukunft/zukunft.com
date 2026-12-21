@@ -383,14 +383,14 @@ configureServerAdmin() {
     # --system (/etc/gitconfig) not --global, because sudo may keep the caller HOME
     git config --system --add safe.directory "$WWW_ROOT"
 
-    # allow the web server user to run exactly the two admin page actions as root without a
+    # allow the web server user to run exactly the three admin page actions as root without a
     # password; the sub-commands are pinned so that code-exec as the web user cannot pass other
     # arguments (e.g. maintenance-on with a crafted page) to escalate further (defense in depth)
     cat > "$SUDOERS_FILE" <<EOF
 # created by zukunft.com install.sh
-# lets the server admin page update the program and upgrade the database;
-# the maintenance page switching happens inside these two pinned commands
-$WEB_USER ALL=(root) NOPASSWD: $ADMIN_SCRIPT update-program, $ADMIN_SCRIPT upgrade-database
+# lets the server admin page update the program, upgrade the database and write the pinned pages;
+# the maintenance page switching happens inside the first two pinned commands
+$WEB_USER ALL=(root) NOPASSWD: $ADMIN_SCRIPT update-program, $ADMIN_SCRIPT upgrade-database, $ADMIN_SCRIPT update-pinned-pages
 EOF
     chmod 0440 "$SUDOERS_FILE"
 

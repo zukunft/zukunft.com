@@ -33,6 +33,7 @@
 namespace Zukunft\ZukunftCom\test\php\unit;
 
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\ref\source_list;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
@@ -57,6 +58,15 @@ class source_list_tests
         $t->assert_sql_by_ids($test_name, $sc, $src_lst, $trm_ids);
         $src_lst = new source_list($t->usr1);
         $t->assert_sql_like($sc, $src_lst);
+        $test_name = 'the sources are read with the changes of the user of the list';
+        $sc->reset(sql_db::POSTGRES);
+        $src_lst = new source_list($t->usr2);
+        $qp = $src_lst->load_sql_by_ids($sc, $trm_ids);
+        $usr_id = intval(reset($qp->par));
+        $t->assert($test_name, $usr_id, $t->usr2->id());
+        // negative: not with the changes of another user, e.g. the default user of the sql creator
+        $test_name = '... and not with the changes of another user';
+        $t->assert_false($test_name, $usr_id == $t->usr1->id());
 
     }
 

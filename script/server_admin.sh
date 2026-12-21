@@ -12,16 +12,18 @@
 #   maintenance-off               restore index.html from the backup
 #   update-program  [git args]    show program_upgrade page, git update, restore,
 #                                 then update-pinned-pages
-#   upgrade-database              show database_upgrade page, run db upgrade, restore
+#   upgrade-database              show database_upgrade page, run db upgrade, restore,
+#                                 then update-pinned-pages
 #   update-pinned-pages           write the start pages e.g. index_de.html and the short
-#                                 url pages e.g. /pv of the pinned views of config.yaml
+#                                 url pages e.g. /pv of the pinned views of the pod config,
+#                                 refused while a maintenance page is live
 #   status                        print whether a maintenance page is currently live
 #
 # The server admin page (http/server_admin.php) calls this via sudo, e.g.
 #   sudo -n /var/www/html/script/server_admin.sh update-program
 # so the web user needs a matching sudoers entry running the script as root;
-# install.sh pins that entry to the update-program and upgrade-database
-# sub-commands, so the other sub-commands only run for a shell user.
+# install.sh pins that entry to the update-program, upgrade-database and
+# update-pinned-pages sub-commands, so the other sub-commands only run for a shell user.
 #
 # This file is part of zukunft.com - calc with words, GNU AGPL v3.
 
@@ -111,6 +113,8 @@ update_program() {
 # the url of a pinned view needs the ids of the database of this pod, so the pages of
 # the repository are those of the developer pod (see bin/pinned_pages.php)
 update_pinned_pages() {
+    # index.html is also the template of these pages e.g. of index_de.html
+    [[ ! -f "$BACKUP" ]] || die "a maintenance page is live, so the pages of the pinned views are not written"
     log "updating the pages of the pinned views ..."
     php "$ROOT/bin/pinned_pages.php"
 }
@@ -122,6 +126,10 @@ upgrade_database() {
     log "upgrading database ..."
     php "$ADMIN_DIR/db_upgrade.php"
     log "database upgrade done"
+    # like after the program update, because the restored index.html has the ids of the repository
+    maintenance_off
+    trap - EXIT
+    update_pinned_pages || die "the database is upgraded, but not the pages of the pinned views"
 }
 
 cmd="${1:-}"

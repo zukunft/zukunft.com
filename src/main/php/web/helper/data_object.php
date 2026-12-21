@@ -42,6 +42,7 @@ use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 //include_once html_paths::FORMULA . 'formula.php';
 //include_once html_paths::FORMULA . 'formula_list.php';
 //include_once html_paths::FORMULA . 'formula_link_list.php';
+include_once html_paths::HTML . 'rest_call.php';
 //include_once html_paths::LOG . 'change_log_list.php';
 //include_once html_paths::PHRASE . 'phrase_list.php';
 //include_once html_paths::REF . 'ref.php';
@@ -74,6 +75,7 @@ use Zukunft\ZukunftCom\main\php\web\component\component_list;
 use Zukunft\ZukunftCom\main\php\web\formula\formula;
 use Zukunft\ZukunftCom\main\php\web\formula\formula_link_list;
 use Zukunft\ZukunftCom\main\php\web\formula\formula_list;
+use Zukunft\ZukunftCom\main\php\web\html\rest_call;
 use Zukunft\ZukunftCom\main\php\web\log\change_log_list;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\web\ref\ref;
@@ -384,7 +386,7 @@ class data_object
     function set_from_json(string $json_api_msg, user_message $usr_msg): bool
     {
         $this->reset();
-        $json_array = json_decode($json_api_msg, true);
+        $json_array = rest_call::json_of_message($json_api_msg, $this::class, $usr_msg) ?? [];
         if (array_key_exists(json_fields::WORDS, $json_array)) {
             $msg = $this->wrd_lst->api_mapper($json_array[json_fields::WORDS]);
             $usr_msg->merge($msg);

@@ -57,6 +57,7 @@ include_once paths::SHARED_TYPES . 'db_cache_types.php';
 include_once paths::SHARED_CONST . 'triples.php';
 include_once paths::SHARED_CONST . 'views.php';
 include_once paths::SHARED_ENUM . 'foaf_direction.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 
 use Zukunft\ZukunftCom\main\php\api\ui_config;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
@@ -73,6 +74,7 @@ use Zukunft\ZukunftCom\main\php\shared\api;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\enum\foaf_direction;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
@@ -331,20 +333,20 @@ class db_cache_tests
         // the user is the end of the key like of a personal page, so del_by_user drops it
         $test_name = 'the api key names the api, every parameter and the user';
         $par = [api::JSON_LIST_PHRASE_IDS => self::TV_PHRASE_IDS];
-        $cac_key = db_cache_page::api_key(result_list::class, $par, $t->usr1->id());
+        $cac_key = db_cache_page::api_key(result_list::class, $par, $t->usr1->id(), languages::DEFAULT_ID);
         $t->assert($test_name, $cac_key, self::TV_API_KEY . $t->usr1->id());
 
         $test_name = 'the api key of another user differs';
-        $cac_key_usr2 = db_cache_page::api_key(result_list::class, $par, $t->usr2->id());
+        $cac_key_usr2 = db_cache_page::api_key(result_list::class, $par, $t->usr2->id(), languages::DEFAULT_ID);
         $t->assert_not($test_name, $cac_key_usr2, $cac_key);
 
         $test_name = 'the api key of the value list names the value list api';
-        $cac_key_val = db_cache_page::api_key(value_list::class, $par, $t->usr1->id());
+        $cac_key_val = db_cache_page::api_key(value_list::class, $par, $t->usr1->id(), languages::DEFAULT_ID);
         $t->assert($test_name, $cac_key_val, self::TV_API_KEY_VALUE . $t->usr1->id());
 
         $test_name = 'a parameter cannot name another user, because the values are url encoded';
         $par = [api::JSON_LIST_PHRASE_IDS => self::TV_PHRASE_IDS_WITH_USER];
-        $cac_key = db_cache_page::api_key(result_list::class, $par, $t->usr1->id());
+        $cac_key = db_cache_page::api_key(result_list::class, $par, $t->usr1->id(), languages::DEFAULT_ID);
         $t->assert($test_name, $cac_key, self::TV_API_KEY_WITH_USER . $t->usr1->id());
 
         // the phrase list api has many selection parameters of which a request uses only a few
@@ -359,19 +361,19 @@ class db_cache_tests
             url_var::PATTERN => '',
             url_var::VERB => ''
         ];
-        $cac_key = db_cache_page::api_key(phrase_list::class, $par, $t->usr1->id());
+        $cac_key = db_cache_page::api_key(phrase_list::class, $par, $t->usr1->id(), languages::DEFAULT_ID);
         $t->assert($test_name, $cac_key, self::TV_API_KEY_PHRASE . $t->usr1->id());
 
         // e.g. the start view selects the related phrases of a system phrase by its code id in every language
         $test_name = '... but a code id is a used parameter that changes the key';
         $par_code_id = $par;
         $par_code_id[url_var::CODE_ID] = triples::SYSTEM_SORT_ORDER_CODE_ID;
-        $cac_key_code_id = db_cache_page::api_key(phrase_list::class, $par_code_id, $t->usr1->id());
+        $cac_key_code_id = db_cache_page::api_key(phrase_list::class, $par_code_id, $t->usr1->id(), languages::DEFAULT_ID);
         $t->assert_not($test_name, $cac_key_code_id, $cac_key);
 
         $test_name = '... and a zero is a used parameter that changes the key';
         $par[url_var::VERB] = '0';
-        $cac_key_zero = db_cache_page::api_key(phrase_list::class, $par, $t->usr1->id());
+        $cac_key_zero = db_cache_page::api_key(phrase_list::class, $par, $t->usr1->id(), languages::DEFAULT_ID);
         $t->assert_not($test_name, $cac_key_zero, $cac_key);
 
         // the answer of a failed request is not cached, and the cache header names the message as the reason
@@ -393,7 +395,7 @@ class db_cache_tests
         $starts_like = fn(string $pattern, string $key): bool
             => preg_match('/^' . str_replace('%', '.*', preg_quote($pattern, '/')) . '/', $key) === 1;
         $par = [api::JSON_LIST_PHRASE_IDS => self::TV_PHRASE_IDS];
-        $res_key = db_cache_page::api_key(result_list::class, $par, $t->usr1->id());
+        $res_key = db_cache_page::api_key(result_list::class, $par, $t->usr1->id(), languages::DEFAULT_ID);
         $test_name = 'the cached result list of a user is dropped with the result lists of that user';
         $t->assert_true($test_name, $starts_like(db_cache_page::api_key_pattern(result_list::class, $t->usr1->id()), $res_key));
         $test_name = '... and with the result lists of all users';

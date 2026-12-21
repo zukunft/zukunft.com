@@ -601,7 +601,8 @@ class system_form extends component
         $html = new html_base();
         // on a confirm view the next submit is the confirmation that writes the change, so advance the
         // step to confirmed; on the edit / add / del view it is the save that first asks to confirm
-        $step = in_array($msk_id, views::CONFIRM_MASKS_IDS) ? url_var::STEP_CONFIRMED : url_var::STEP_CONFIRM;
+        $is_confirm = in_array(url_var::view_code_id($msk_id), views::CONFIRM_MASKS_CODE_IDS, true);
+        $step = $is_confirm ? url_var::STEP_CONFIRMED : url_var::STEP_CONFIRM;
         return $html->input(url_var::STEP, msg_id::FORM_FIELD_CONFIRM, $step, html_base::INPUT_HIDDEN);
     }
 
@@ -904,7 +905,7 @@ class system_form extends component
             // api message only carry the component id
             $cmp = $ui_sys?->typ_lst_cache?->get_component_by_id($dbo->linked_component_id);
             // name_link() returns safe html, so it is added behind the label unescaped
-            $html_code = $cmp?->name_link([], '', views::COMPONENT_DEFAULT_ID) ?? '';
+            $html_code = $cmp?->name_link([], '', views::COMPONENT) ?? '';
             $type_name = $ui_sys?->typ_lst_cache?->cmp_lnk_typ?->name($dbo->component_link_type_id);
             // the link type says how the two components belong together, so it is only useful
             // behind the name of the linked component
@@ -1526,9 +1527,9 @@ class system_form extends component
         $html = new html_base();
         global $mtr;
         $result = $html->form_field(url_var::NAME, msg_id::FORM_FIELD_NAME, '', html_base::INPUT_TEXT, '', $style_text);
-        $result .= $html->form_hidden(url_var::MASK, (string)views::WORD_ADD_DETAIL_ID);
+        $result .= $html->form_view(views::WORD_ADD_DETAIL);
         $result .= $html->form_hidden(url_var::STEP, url_var::STEP_CONFIRMED);
-        $result .= $html->form_hidden(url_var::BACK . url_var::MASK, (string)views::WORD_ID);
+        $result .= $html->form_view(views::WORD, prefix: url_var::BACK);
         $result .= $html->button_bs($mtr->txt(msg_id::SYSTEM_BUTTON_ADD), '', '', url_var::POST_SUBMIT);
         return $result;
     }
@@ -1546,9 +1547,9 @@ class system_form extends component
         $html = new html_base();
         global $mtr;
         $result = $html->form_field(url_var::NAME, msg_id::FORM_FIELD_NAME, '', html_base::INPUT_TEXT, '', $style_text);
-        $result .= $html->form_hidden(url_var::MASK, (string)views::TRIPLE_ADD_DETAIL_ID);
+        $result .= $html->form_view(views::TRIPLE_ADD_DETAIL);
         $result .= $html->form_hidden(url_var::STEP, url_var::STEP_CONFIRMED);
-        $result .= $html->form_hidden(url_var::BACK . url_var::MASK, (string)views::TRIPLE_ID);
+        $result .= $html->form_view(views::TRIPLE, prefix: url_var::BACK);
         $result .= $html->button_bs($mtr->txt(msg_id::SYSTEM_BUTTON_ADD), '', '', url_var::POST_SUBMIT);
         return $result;
     }
@@ -1815,18 +1816,18 @@ class system_form extends component
     private function form_value_overwrite_fields(sandbox_value $dbo, string $style_text): string
     {
         $html = new html_base();
-        $edit_mask = views::VALUE_EDIT_ID;
-        $back_mask = views::VALUE_DEFAULT_ID;
+        $edit_mask = views::VALUE_EDIT;
+        $back_mask = views::VALUE;
         if ($dbo instanceof result) {
-            $edit_mask = views::RESULT_EDIT_ID;
-            $back_mask = views::RESULT_ID;
+            $edit_mask = views::RESULT_EDIT;
+            $back_mask = views::RESULT;
         }
         $id = (string)$dbo->id();
         $result = $this->form_field_value_by_type($dbo, $style_text);
-        $result .= $html->form_hidden(url_var::MASK, (string)$edit_mask);
+        $result .= $html->form_view($edit_mask);
         $result .= $html->form_hidden(url_var::ID, $id);
         $result .= $html->form_hidden(url_var::STEP, url_var::STEP_CONFIRMED);
-        $result .= $html->form_hidden(url_var::BACK . url_var::MASK, (string)$back_mask);
+        $result .= $html->form_view($back_mask, prefix: url_var::BACK);
         $result .= $html->form_hidden(url_var::BACK . url_var::ID, $id);
         $result .= $this->button_save();
         return $result;
@@ -3356,11 +3357,12 @@ class system_form extends component
     ): string
     {
         $html = new html_base();
-        $base_id = new views()->id_to_base_id($msk_id);
+        $base_code_id = new views()->system_to_base(url_var::view_code_id($msk_id));
+        $base_id = html_base::view_for_url($base_code_id);
         $id = $dbo?->id() ?? 0;
         // a generic confirm view has no base mapping of its own, so return to the '9'-prefixed back
         // target (the object's own default view + id set when the confirm view was opened)
-        if ($base_id == 0) {
+        if ($base_code_id == '') {
             $base_id = (int)($url_array[url_var::BACK . url_var::MASK] ?? 0);
             $id = (int)($url_array[url_var::BACK . url_var::ID] ?? $id);
         }
@@ -3429,8 +3431,9 @@ class system_form extends component
         global $mtr;
         $html = new html_base();
         $result = $html->form_hidden(url_var::MASK, (string)$msk_id);
-        if (array_key_exists($msk_id, views::EXPORT_FORMATS)) {
-            $result .= $html->form_hidden(url_var::EXPORT_FORMAT, views::EXPORT_FORMATS[$msk_id]);
+        $msk_code_id = url_var::view_code_id($msk_id);
+        if (array_key_exists($msk_code_id, views::EXPORT_FORMATS)) {
+            $result .= $html->form_hidden(url_var::EXPORT_FORMAT, views::EXPORT_FORMATS[$msk_code_id]);
         }
         $txt = $mtr->txt(msg_id::SYSTEM_BUTTON_EXPORT);
         $result .= $html->button_bs($txt, html_base::BS_BTN_EXPORT, '', url_var::EXPORT_FILE, '', url_var::TRUE);
@@ -3449,7 +3452,7 @@ class system_form extends component
         $usr = $msg->usr;
         if ($usr != null and $usr->is_admin()) {
             $html = new html_base();
-            $url = html_base::url(views::LANGUAGE_ADD_ID);
+            $url = html_base::url(views::LANGUAGE_ADD);
             $result = $html->ref($url, $mtr->txt(msg_id::BUTTON_ADD_LANGUAGES), '', html_base::BS_BTN);
         }
         return $result;

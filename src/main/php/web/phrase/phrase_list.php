@@ -134,6 +134,10 @@ class phrase_list extends sandbox_list_named
     // the linked phrases keyed by their id by direction and phrase id of a copy for the build of
     // one table (see with_link_index) or null if each request scans the list
     private ?array $link_index = null;
+    // the number of changes of this list (ListOf::changes) and the triples by the id of their from phrase at that time
+    private ?array $from_index = null;
+    // the number of changes of this list with the id of the symbol verb and the symbol triples at that time
+    private ?array $symbol_index = null;
 
     /*
      * set and get
@@ -383,7 +387,7 @@ class phrase_list extends sandbox_list_named
      * add the triples that define the table columns to this list
      *
      * a column is defined by a triple that links a phrase to a system column tier, e.g. the
-     * triple "column loss" links "loss" to "mayor column (system)", so the definitions of one
+     * triple "column loss" links "loss" to "major column (system)", so the definitions of one
      * tier are the triples that point to the tier phrase; without them a value table falls back
      * to the impact ranking instead of the column order the tiers and the order triples give
      *
@@ -421,23 +425,23 @@ class phrase_list extends sandbox_list_named
      * and <column>" assigned to the default chart type tier, e.g. "range bars of potential
      * loss" and "scatter plot of potential gain and initial effort" for the start page ranking
      *
-     * a table that shows the mayor columns only, e.g. the initial start page, shows the charts
-     * of the mayor chart type tier instead, e.g. the leverage plot of the gain against the loss,
-     * because a default chart may plot a column that this table does not show; without a mayor
+     * a table that shows the major columns only, e.g. the initial start page, shows the charts
+     * of the major chart type tier instead, e.g. the leverage plot of the gain against the loss,
+     * because a default chart may plot a column that this table does not show; without a major
      * chart the default charts are shown
      *
      * @param user_message $msg to report a chart type word without the code id of a chart type
-     * @param bool $mayor_only true if the table shows the mayor columns only
+     * @param bool $major_only true if the table shows the major columns only
      * @return array per chart the chart type and the phrases of the plotted columns, the y axis first, which select
      *               a column of the table by their id, because the api sends them in the language of the page
      */
-    function chart_definitions(user_message $msg, bool $mayor_only = false): array
+    function chart_definitions(user_message $msg, bool $major_only = false): array
     {
         $result = [];
         $charts = $this->tier_members(triples::SYSTEM_CHART_TYPE_DEFAULT_CODE_ID, $msg);
-        $mayor_charts = $mayor_only ? $this->tier_members(triples::SYSTEM_CHART_TYPE_MAYOR_CODE_ID, $msg) : [];
-        if ($mayor_charts != []) {
-            $charts = $mayor_charts;
+        $major_charts = $major_only ? $this->tier_members(triples::SYSTEM_CHART_TYPE_MAJOR_CODE_ID, $msg) : [];
+        if ($major_charts != []) {
+            $charts = $major_charts;
         }
         foreach ($charts as $chart) {
             // the chart type word nested in the chart triple carries the chart type as its code
@@ -831,7 +835,7 @@ class phrase_list extends sandbox_list_named
         if ($calc_id != 0) {
             $html = new html_base();
             // the calculator is a phrase view, so it is called with the phrase id, which is negative for a triple
-            $result = $html->url_back(views::CALCULATOR_ID, $calc_id, $url_arr);
+            $result = $html->url_back(views::CALCULATOR, $calc_id, $url_arr);
         }
         return $result;
     }
@@ -959,9 +963,9 @@ class phrase_list extends sandbox_list_named
      * TODO Prio 2 remove the fallback by the name once the phrase data answer sends the code id of a side
      *      (docs/llm/pending_prio_2.md "the tier of a phrase data answer by its code id")
      *
-     * @param phrase|null $phr a side of a triple e.g. the tier "mayor column (system)" of a column definition
+     * @param phrase|null $phr a side of a triple e.g. the tier "major column (system)" of a column definition
      * @param array $code_ids the code ids of this list keyed by the phrase id (see code_id_map)
-     * @return string the code id of the side e.g. triples::SYSTEM_COLUMN_MAYOR_CODE_ID or '' if it has none
+     * @return string the code id of the side e.g. triples::SYSTEM_COLUMN_MAJOR_CODE_ID or '' if it has none
      */
     private function side_code_id(?phrase $phr, array $code_ids): string
     {
@@ -1022,12 +1026,12 @@ class phrase_list extends sandbox_list_named
     }
 
     /**
-     * the sub types of the given type, e.g. the column tiers "mayor column (system)" to
+     * the sub types of the given type, e.g. the column tiers "major column (system)" to
      * "marginal column (system)" that "column (system)" can be, or the type itself if it has none
      *
      * @param phrase $typ the type phrase e.g. "column (system)"
      * @param user_message $msg to report a problem of reading a triple of this list
-     * @return array the sub type phrases in the order of their definition, e.g. from mayor to marginal
+     * @return array the sub type phrases in the order of their definition, e.g. from major to marginal
      */
     function sub_types(phrase $typ, user_message $msg): array
     {
@@ -1041,10 +1045,10 @@ class phrase_list extends sandbox_list_named
 
     /**
      * the triples of this list that link a phrase related to the given parents to the given type,
-     * e.g. "column problem (high prio)" for "mayor column (system)", because "problem" is a parent
+     * e.g. "column problem (high prio)" for "major column (system)", because "problem" is a parent
      * of "populism solution"; a triple is related if it is built from one of the parents
      *
-     * @param phrase $typ the type phrase that the triples point to e.g. "mayor column (system)"
+     * @param phrase $typ the type phrase that the triples point to e.g. "major column (system)"
      * @param phrase_list $par_lst the phrases that relate a triple e.g. all parents of "populism solution"
      * @param user_message $msg to report a problem of reading a triple of this list
      * @return phrase_list the related triples sorted by name
@@ -1159,14 +1163,14 @@ class phrase_list extends sandbox_list_named
     /**
      * the tier of the table column of the given phrase id
      *
-     * the tier says on which screens the column is shown: a mayor column on every screen, a main
+     * the tier says on which screens the column is shown: a major column on every screen, a main
      * column not on a small one and a minor column on a wide one only; a definition of the
      * column in one unit e.g. "potential gain in EUR" wins over the definition for any unit
      *
      * @param int $phr_id the phrase id of the column phrase e.g. of "loss"
      * @param array $unit_ids the phrase ids of the unit phrases of the column e.g. of "trillion" and "EUR"; empty for
      *                        any unit
-     * @return string the code id of the tier e.g. "system_column_mayor", because the api sends the name of the tier in
+     * @return string the code id of the tier e.g. "system_column_major", because the api sends the name of the tier in
      *                the language of the page, or '' if the column is not defined
      */
     function column_tier(int $phr_id, array $unit_ids = []): string
@@ -1468,7 +1472,7 @@ class phrase_list extends sandbox_list_named
     ): ?string
     {
         $html = new html_base();
-        $url = $html->url_back(views::WORD_RELATED_ID, $parent_id);
+        $url = $html->url_back(views::WORD_RELATED, $parent_id);
         return $html->ref($url, '...');
     }
 
@@ -1487,17 +1491,32 @@ class phrase_list extends sandbox_list_named
     function children(phrase $phr, user_message $msg, verb|null $vrb = null): phrase_list
     {
         $result = new phrase_list;
-        foreach ($this->lst() as $trp) {
-            if ($trp->is_triple()) {
-                // null-safe, because a triple that a link names only by its id has no verb and no sides
-                if ($trp->get_verb()?->id() == $vrb?->id() or $vrb == null) {
-                    if ($trp->get_from()?->id() == $phr->id()) {
-                        $result->add($trp, $msg);
-                    }
-                }
+        foreach ($this->from_index()[$phr->id()] ?? [] as $trp) {
+            // null-safe, because a triple that a link names only by its id has no verb
+            if ($trp->get_verb()?->id() == $vrb?->id() or $vrb == null) {
+                $result->add($trp, $msg);
             }
         }
         return $result;
+    }
+
+    /**
+     * @return array the triples of this list by the id of their from phrase, 0 for a triple without a from phrase; built
+     *               again if the list has changed since (ListOf::changes)
+     */
+    private function from_index(): array
+    {
+        if ($this->from_index === null or $this->from_index[0] != $this->changes()) {
+            $index = [];
+            foreach ($this->lst() as $phr) {
+                if ($phr->is_triple()) {
+                    $from_id = $phr->get_from()?->id() ?? 0;
+                    $index[$from_id][] = $phr;
+                }
+            }
+            $this->from_index = [$this->changes(), $index];
+        }
+        return $this->from_index[1];
     }
 
     /**
@@ -1511,10 +1530,8 @@ class phrase_list extends sandbox_list_named
     function cached_phrase(phrase $phr): phrase
     {
         $result = $phr;
-        foreach ($this->lst() as $cac_phr) {
-            if ($cac_phr->id() == $phr->id() and $result === $phr) {
-                $result = $cac_phr;
-            }
+        if ($this->has_id($phr->id())) {
+            $result = $this->get($phr->id());
         }
         return $result;
     }
@@ -1706,7 +1723,7 @@ class phrase_list extends sandbox_list_named
     }
 
     /**
-     * @return array the triples of this list with the verb "is symbol for"
+     * @return array the triples of this list with the verb "is symbol for"; searched again if the list has changed since
      */
     private function symbol_triples(): array
     {
@@ -1715,11 +1732,17 @@ class phrase_list extends sandbox_list_named
         $result = [];
         $vrb = $ui_sys?->typ_lst_cache?->vrb?->get_by_code_id(verbs::SYMBOL);
         if ($vrb != null) {
-            foreach ($this->lst() as $cac_phr) {
-                if ($cac_phr->is_triple() and $cac_phr->obj()->get_verb()?->id() == $vrb->id()) {
-                    $result[] = $cac_phr->obj();
+            $state = [$this->changes(), $vrb->id()];
+            if ($this->symbol_index === null or $this->symbol_index[0] != $state) {
+                $triples = [];
+                foreach ($this->lst() as $cac_phr) {
+                    if ($cac_phr->is_triple() and $cac_phr->obj()->get_verb()?->id() == $vrb->id()) {
+                        $triples[] = $cac_phr->obj();
+                    }
                 }
+                $this->symbol_index = [$state, $triples];
             }
+            $result = $this->symbol_index[1];
         }
         return $result;
     }
@@ -1863,7 +1886,7 @@ class phrase_list extends sandbox_list_named
     ): string
     {
         $msk_lst = $msk_lst->ex_system($msg);
-        return $msk_lst->selector($form, views::PHRASE_ID, $name, $msg_id);
+        return $msk_lst->selector($form, url_var::view_id(views::PHRASE), $name, $msg_id);
     }
 
     /**

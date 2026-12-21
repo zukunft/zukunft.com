@@ -114,9 +114,6 @@ class component extends sandbox_code_id
     const string VIEW_ADD = views::COMPONENT_ADD;
     const string VIEW_EDIT = views::COMPONENT_EDIT;
     const string VIEW_DEL = views::COMPONENT_DEL;
-    const int VIEW_ADD_ID = views::COMPONENT_ADD_ID;
-    const int VIEW_EDIT_ID = views::COMPONENT_EDIT_ID;
-    const int VIEW_DEL_ID = views::COMPONENT_DEL_ID;
 
     // crud message id
     const msg_id MSG_ADD = msg_id::COMPONENT_ADD;
@@ -527,13 +524,13 @@ class component extends sandbox_code_id
      * create the html code to show the component name with the link to change the component parameters
      * @param array $url_arr the url vars of the calling page for the back link
      * @param string $style the CSS style that should be used
-     * @param int $msk_id database id of the view that should be shown
+     * @param int|string $msk_id database id or code id of the view that should be shown
      * @returns string the html code
      */
     function name_link(
         array  $url_arr = [],
         string $style = '',
-        int $msk_id = views::COMPONENT_EDIT_ID,
+        int|string $msk_id = views::COMPONENT_EDIT,
         string $base_url = ''
     ): string
     {

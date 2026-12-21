@@ -108,13 +108,13 @@ class config extends value_list
      * new value step by step, while a frontend with javascript selects them in the add value form
      *
      * @param string $type the frontend type e.g. shared_config::FRONTEND_PURE_HTML
-     * @return int the id of the view that adds a value
+     * @return string the code id of the view that adds a value
      */
-    static function value_add_view(string $type): int
+    static function value_add_view(string $type): string
     {
-        $result = views::VALUE_ADD_DETAIL_ID;
+        $result = views::VALUE_ADD_DETAIL;
         if ($type == shared_config::FRONTEND_PURE_HTML) {
-            $result = views::VALUE_ADD_NO_JS_ID;
+            $result = views::VALUE_ADD_NO_JS;
         }
         return $result;
     }

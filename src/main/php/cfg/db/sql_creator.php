@@ -207,15 +207,18 @@ class sql_creator
     const string ID = 'id';
     // the statement that reads the texts in a language e.g. word_by_id_lan (docs/llm/log/2026-12-07_language_L2a.md)
     const string LAN = 'lan';
+    // the write of a translation that is logged with the user who has requested it and not with the user of the row
+    const string LAN_REQ = 'lan_req';
 
     // the aliases of the rows of a language: of the requesting user and of the owner, which is the standard
     // translation; not "ul", because that is the user row of a linked table (sql_db::ULK_TBL)
     const string LAN_USR_TBL = 'lu';
     const string LAN_OWN_TBL = 'lo';
     // the aliases of the sub-select of a name in a language that checks if any object has a translation with the name
-    // of the row in the default language: the standard row and the rows in the language of the user and of the owner
-    // (where_no_translation_of_default_name)
+    // of the row in the default language: the standard row, the row of the user in the default language and the rows
+    // in the language of the user and of the owner (where_no_translation_of_default_name)
     const string LAN_CHK_STD_TBL = 'ns';
+    const string LAN_CHK_DEF_TBL = 'nu';
     const string LAN_CHK_USR_TBL = 'nlu';
     const string LAN_CHK_OWN_TBL = 'nlo';
     // the extension of the result field that is 1 if a row of the language exists for the user or the owner;
@@ -356,6 +359,7 @@ class sql_creator
     private int $join3_select_id = 0;          // same as $join_select_id but for the third join
     private int $join4_select_id = 0;          // same as $join_select_id but for the fourth join
     private string $join_usr_par_name;         // the parameter name for the user id
+    private int $join_usr_par_pos;             // the position in the parameter list behind the parameters of the user joins (add_join_usr_par)
     private ?array $join_usr_field_lst;        // list of fields that should be returned to the next select query that are taken from a joined table
     private ?array $join2_usr_field_lst;       // same as $join_usr_field_lst but for the second join
     private ?array $join3_usr_field_lst;       // same as $join_usr_field_lst but for the third join
@@ -485,6 +489,7 @@ class sql_creator
         $this->join3_field_lst = [];
         $this->join4_field_lst = [];
         $this->join_usr_par_name = '';
+        $this->join_usr_par_pos = 0;
         $this->join_usr_field_lst = [];
         $this->join2_usr_field_lst = [];
         $this->join3_usr_field_lst = [];
@@ -1227,6 +1232,8 @@ class sql_creator
                 $this->add_par($par->type, $par->value);
             }
             if ($this->lan_query) {
+                // the user of the excluded flag and of the row in the language
+                $this->add_par(sql_par_type::INT, $this->usr_id);
                 $this->add_par(sql_par_type::INT, $this->usr_id);
                 $this->add_par(sql_par_type::INT, $this->lan_id);
                 $this->add_par(sql_par_type::INT, $this->lan_id);
@@ -1569,8 +1576,10 @@ class sql_creator
                         } else {
                             // a field emitted by its id (a link field like the value source) must
                             // bind the id parameter (_source_id), not its par_name (source_name) which
-                            // only names the value in the change log
-                            if ($par != '' and !$usr_tbl and !$use_id) {
+                            // only names the value in the change log;
+                            // the requesting user of the log is never the user of the row, also for a user table
+                            $is_req_usr = ($par == sql::PAR_PREFIX . sql::FLD_LOG_REQ_USER);
+                            if ($is_req_usr or ($par != '' and !$usr_tbl and !$use_id)) {
                                 $par_name = $par;
                             } else {
                                 if (($par_name == change::FLD_OLD_ID or $par_name == change::FLD_NEW_ID) and $par_name != '') {
@@ -2085,10 +2094,18 @@ class sql_creator
                 $usr_id = $fvt_lst->get_id(user_db::FLD_ID);
             }
             // add the user id to the field list
-            $par_lst_out->add_field(
-                user_db::FLD_ID,
-                $usr_id,
-                sql_par_type::INT);
+            if ($sc_par_lst->has_requesting_user()) {
+                // the user id is the new owner, so the user who has requested the change is an own parameter
+                $par_lst_out->add_field(
+                    sql::FLD_LOG_REQ_USER,
+                    $usr->id,
+                    sql_par_type::INT);
+            } else {
+                $par_lst_out->add_field(
+                    user_db::FLD_ID,
+                    $usr_id,
+                    sql_par_type::INT);
+            }
             // add the action id to the field list
             $par_lst_out->add_field(
                 change_action::FLD_ID,
@@ -2153,11 +2170,13 @@ class sql_creator
 
     /**
      * TODO Prio 2 combine with sandbox_value function
-     * @return bool true if the class is one of the value classes and not a result class
+     * @return bool true if the change log names the row by the group id: the value classes and the result class,
+     *              of which only the owner change is logged, because the calculation cannot reproduce it
      */
     private function is_value_class(string $class): bool
     {
         if ($class == value::class
+            or $class == result::class
             or $class == value_time::class
             or $class == value_text::class
             or $class == value_geo::class
@@ -2255,8 +2274,10 @@ class sql_creator
             if ($log_usr_id == null) {
                 $log_usr_id = $fvt_lst->get_value(user_db::FLD_ID);
             }
+            // the user id can be the new owner, so then the user who has requested the change is an own parameter
+            $log_usr_fld = $sc_par_lst->has_requesting_user() ? sql::FLD_LOG_REQ_USER : user_db::FLD_ID;
             $par_lst_out->add_field(
-                user_db::FLD_ID,
+                $log_usr_fld,
                 $log_usr_id,
                 db_object_seq_id::FLD_ID_SQL_TYP);
 
@@ -2564,8 +2585,14 @@ class sql_creator
         if ($usr_id == null) {
             $usr_id = $usr->id;
         }
+        $usr_fld = user_db::FLD_ID;
+        if ($sc_par_lst->has_requesting_user()) {
+            // like in sql_func_log the user id is the new owner, so the requesting user is an own parameter
+            $usr_fld = sql::FLD_LOG_REQ_USER;
+            $usr_id = $usr->id;
+        }
         $par_lst_out->add_field(
-            user_db::FLD_ID,
+            $usr_fld,
             $usr_id,
             sql_par_type::INT);
         $par_lst_out->add_field(
@@ -3120,8 +3147,28 @@ class sql_creator
                 if ($this->lan_query and !$this->all_query) {
                     $this->join .= $this->language_joins();
                 }
+                $this->join_usr_par_pos = $this->par_lst->count();
                 $this->join_usr_added = true;
             }
+        }
+    }
+
+    /**
+     * repeat the user for the join of the user table of a linked object, because mysql has one parameter value per
+     * placeholder in the order of the sql text: the joins are written after the where parameters have been added,
+     * so the user is inserted behind the parameters of the user joins and the where parameters move up by one
+     */
+    private function add_join_usr_par(): void
+    {
+        if ($this->db_type == sql_db::MYSQL) {
+            $pos = $this->join_usr_par_pos;
+            $this->par_lst->insert_field($pos, '', $this->usr_id, sql_par_type::INT);
+            foreach ($this->par_where->lst as $whr) {
+                if ($whr->pos >= $pos) {
+                    $whr->pos++;
+                }
+            }
+            $this->join_usr_par_pos++;
         }
     }
 
@@ -3928,10 +3975,7 @@ class sql_creator
                         if ($this->query_name == '') {
                             $this->join .= $this->usr_view_id;
                         } else {
-                            // for MySQL the parameter needs to be repeated
-                            if ($this->db_type == sql_db::MYSQL) {
-                                $this->add_par(sql_par_type::INT, $this->usr_id, '', true);
-                            }
+                            $this->add_join_usr_par();
                             $this->join .= $this->join_usr_par_name;
                         }
                     }
@@ -3971,10 +4015,7 @@ class sql_creator
                     if ($this->query_name == '') {
                         $this->join .= $this->usr_view_id;
                     } else {
-                        // for MySQL the parameter needs to be repeated
-                        if ($this->db_type == sql_db::MYSQL) {
-                            $this->add_par(sql_par_type::INT, $this->usr_id, '', true);
-                        }
+                        $this->add_join_usr_par();
                         $this->join .= $this->join_usr_par_name;
                     }
                 }
@@ -4013,10 +4054,7 @@ class sql_creator
                     if ($this->query_name == '') {
                         $this->join .= $this->usr_view_id;
                     } else {
-                        // for MySQL the parameter needs to be repeated
-                        if ($this->db_type == sql_db::MYSQL) {
-                            $this->add_par(sql_par_type::INT, $this->usr_id, '', true);
-                        }
+                        $this->add_join_usr_par();
                         $this->join .= $this->join_usr_par_name;
                     }
                 }
@@ -4055,10 +4093,7 @@ class sql_creator
                     if ($this->query_name == '') {
                         $this->join .= $this->usr_view_id;
                     } else {
-                        // for MySQL the parameter needs to be repeated
-                        if ($this->db_type == sql_db::MYSQL) {
-                            $this->add_par(sql_par_type::INT, $this->usr_id, '', true);
-                        }
+                        $this->add_join_usr_par();
                         $this->join .= $this->join_usr_par_name;
                     }
                 }
@@ -4361,10 +4396,11 @@ class sql_creator
     /**
      * the condition that no object of the class has a translation with the text of the row in the default language,
      * read by a sub-select with the same user and language as the joins of the language of the main query
+     * an object that is excluded for the user is never shown, so its translation does not hide another object
      * the placeholders of the user and the language are given again in mysql (add_where_par_mysql_repeat)
      *
      * @param string $fld the name of the text field e.g. word_name
-     * @return string e.g. "NOT EXISTS (SELECT ns.word_id FROM words ns LEFT JOIN user_words nlu ... WHERE (nlu.word_name = COALESCE(u.word_name, s.word_name) OR ...))"
+     * @return string e.g. "NOT EXISTS (SELECT ns.word_id FROM words ns LEFT JOIN user_words nu ... WHERE (nlu.word_name = COALESCE(u.word_name, s.word_name) OR ...) AND COALESCE(nu.excluded, ns.excluded, 0) = 0)"
      */
     private function where_no_translation_of_default_name(string $fld): string
     {
@@ -4373,10 +4409,18 @@ class sql_creator
         $chk_std = self::LAN_CHK_STD_TBL;
         $chk_where = $this->where_translation(
             $fld, $default_name, false, self::LAN_CHK_USR_TBL, self::LAN_CHK_OWN_TBL);
+        // the exclusion of the user is in the user row of the default language
+        $chk_usr = self::LAN_CHK_DEF_TBL;
+        $usr_join = ' ' . sql::LEFT_JOIN . ' ' . $this->name_sql_esc(sql_db::USER_PREFIX . $this->table) . ' ' . $chk_usr
+            . ' ' . sql::ON . ' ' . $chk_std . '.' . $this->id_field . ' = ' . $chk_usr . '.' . $this->id_field
+            . ' ' . sql::AND . ' ' . $chk_usr . '.' . user_db::FLD_ID . ' = ' . $this->join_usr_par_name
+            . $this->and_default_language($chk_usr);
+        $not_excluded = sql::COALESCE . '(' . $chk_usr . '.' . fields::FLD_EXCLUDED
+            . ', ' . $chk_std . '.' . fields::FLD_EXCLUDED . ', ' . sql::FALSE . ') = ' . sql::FALSE;
         return sql::NOT_EXISTS . ' (' . sql::SELECT . ' ' . $chk_std . '.' . $this->id_field
             . ' ' . sql::FROM . ' ' . $this->name_sql_esc($this->table) . ' ' . $chk_std
-            . $this->language_join_sql($chk_std, self::LAN_CHK_USR_TBL, self::LAN_CHK_OWN_TBL)
-            . ' ' . sql::WHERE . ' ' . $chk_where . ')';
+            . $usr_join . $this->language_join_sql($chk_std, self::LAN_CHK_USR_TBL, self::LAN_CHK_OWN_TBL)
+            . ' ' . sql::WHERE . ' ' . $chk_where . ' ' . sql::AND . ' ' . $not_excluded . ')';
     }
 
     /**

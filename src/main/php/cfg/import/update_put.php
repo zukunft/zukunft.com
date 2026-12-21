@@ -67,6 +67,7 @@ include_once paths::EXPORT . 'export_type.php';
 include_once paths::EXPORT . 'phrase_data.php';
 include_once paths::MODEL_FORMULA . 'formula.php';
 include_once paths::MODEL_HELPER . 'db_cache_page.php';
+include_once paths::MODEL_LANGUAGE . 'translation.php';
 include_once paths::MODEL_LANGUAGE . 'translation_list.php';
 include_once paths::MODEL_PHRASE . 'phrase.php';
 include_once paths::MODEL_PHRASE . 'phrase_list.php';
@@ -89,6 +90,7 @@ use Zukunft\ZukunftCom\main\php\api\api_message;
 use Zukunft\ZukunftCom\main\php\cfg\export\export_type;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache_page;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation;
 use Zukunft\ZukunftCom\main\php\cfg\language\translation_list;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\ref\source;
@@ -259,6 +261,7 @@ class update_put
         $sav_msg = $this->in_default_language($msg); // the problems of the save, merged into $msg below
         if ($msg->is_ok()) {
             $dbo->api_mapper($api_json, $sav_msg);
+            $this->expression_in_language($dbo, $msg);
         }
         // only for an id of the message, because e.g. a new value has the id of its phrase group
         $db_obj = null;
@@ -310,7 +313,6 @@ class update_put
         user_message     $msg
     ): array
     {
-        global $sys;
         $result = $api_json;
         $in_language = ($msg->lan_id != languages::DEFAULT_ID and $id != 0);
         if ($in_language and $dbo instanceof sandbox and $dbo->is_translatable()) {
@@ -327,8 +329,7 @@ class update_put
             foreach ($dbo->translation_fields() as $fld) {
                 if (array_key_exists($fld, $api_json)) {
                     $txt = $api_json[$fld];
-                    // an empty text does not remove the text of the language (docs/llm/log/2026-12-09_language_L4b.md)
-                    if (is_string($txt) and $txt != '' and $txt !== ($seen_json[$fld] ?? null)) {
+                    if (is_string($txt) and $txt !== ($seen_json[$fld] ?? '')) {
                         $changed[$fld] = $txt;
                     }
                     // a text that the standard row does not have stays unset, so that the save does not add it
@@ -341,14 +342,49 @@ class update_put
             }
             // a missing object is reported by the save
             if ($changed != [] and $seen->id() != 0) {
-                $trl = $seen->seen_translation($msg->lan_id, $std_msg);
-                $code_id = $sys->typ_lst->lan->code_id($msg->lan_id) ?? '';
-                $trl->import_mapper($changed, $dbo->translation_fields(), $seen->name() ?? '', $code_id, $std_msg);
-                $trl_lst->add($trl);
+                $trl_lst->add($this->changed_translation($seen, $changed, $msg->lan_id, $std_msg));
             }
             $msg->merge($std_msg);
         }
         return $result;
+    }
+
+    /**
+     * @param sandbox $seen the object as the user has seen it
+     * @param array $changed the changed texts by the json field, where an empty text removes the text of the language
+     * @param int $lan_id the language of the request
+     * @param user_message $msg to report a text that cannot be used
+     * @return translation the texts that the user has seen in the language with the changes
+     */
+    private function changed_translation(sandbox $seen, array $changed, int $lan_id, user_message $msg): translation
+    {
+        global $sys;
+        $texts = array_filter($changed, fn(string $txt) => $txt != '');
+        $result = $seen->seen_translation($lan_id, $msg);
+        $code_id = $sys->typ_lst->lan->code_id($lan_id) ?? '';
+        $result->import_mapper($texts, $seen->translation_fields(), $seen->name() ?? '', $code_id, $msg);
+        // a cleared text shows the text in the default language again
+        foreach (array_keys(array_diff_key($changed, $texts)) as $fld) {
+            $result->clear_text($fld);
+        }
+        return $result;
+    }
+
+    /**
+     * convert the expression of a formula before the save, because the names of the terms are typed in the
+     * language of the request, but the save runs in the default language
+     * nothing for the default language and for an object that is no formula
+     * public, because every save of a page in another language needs it (controller::put_json, MapObject)
+     *
+     * @param object $dbo the object filled with the api json e.g. a formula
+     * @param user_message $msg with the user and the language of the request
+     */
+    function expression_in_language(object $dbo, user_message $msg): void
+    {
+        if ($msg->lan_id != languages::DEFAULT_ID and $dbo instanceof formula) {
+            $exp_msg = $msg->clone_reset(); // not reported, because the save repeats and reports a failed conversion
+            $dbo->get_ref_text($exp_msg);
+        }
     }
 
     /**

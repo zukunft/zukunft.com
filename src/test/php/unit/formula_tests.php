@@ -45,6 +45,7 @@ include_once paths::MODEL_RESULT . 'result.php';
 include_once paths::MODEL_RESULT . 'result_list.php';
 include_once paths::MODEL_VALUE . 'value_list.php';
 include_once paths::SHARED_CONST . 'chars.php';
+include_once paths::SHARED_TYPES . 'verbs.php';
 include_once html_paths::ELEMENT . 'element_group.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
@@ -72,6 +73,7 @@ use Zukunft\ZukunftCom\main\php\shared\helper\Translator;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
+use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\web\component\execute\system_form;
 use Zukunft\ZukunftCom\main\php\web\formula\formula as formula_ui;
@@ -467,7 +469,7 @@ class formula_tests
         $val_lst = new value_list($t->usr1);
         $val_lst->add($t_val->value_for_phrases([$zh, $inh, $y19], 10));
         $res_lst = new result_list($t->usr1);
-        $res_other = $t_res->result_for_phrases([$zh, $inh, $t_wrd->word_mayor()->phrase()], 20);
+        $res_other = $t_res->result_for_phrases([$zh, $inh, $t_wrd->word_major()->phrase()], 20);
         $res_other->set_formula($frm_other);
         $res_lst->add($res_other);
         $no_kinds = new phrase_kinds();
@@ -481,7 +483,7 @@ class formula_tests
         $t->assert($test_name, $nums_fact, [10.0, 20.0]);
         // negative: a number with all phrases of another and more is the same fact with a qualifier e.g. the expected count
         $test_name = '... and not a number that includes all phrases of another number';
-        $res_lst->add($t_res->result_for_phrases([$zh, $inh, $t_wrd->word_mayor()->phrase(), $t_wrd->word_canton()->phrase()], 50));
+        $res_lst->add($t_res->result_for_phrases([$zh, $inh, $t_wrd->word_major()->phrase(), $t_wrd->word_canton()->phrase()], 50));
         $nums_more = array_map(fn($num) => $num->number(), $frm_sum->list_numbers($val_lst, $res_lst, $no_kinds, $wanted));
         $t->assert($test_name, $nums_more, [10.0, 20.0]);
         // negative: the stored number of the formula that is calculated is its result before this calculation
@@ -788,7 +790,18 @@ class formula_tests
         $frm->set_user_text(formula_names::PARTS_IN_PERCENT_EXP, $msg, $trm_lst);
         $test_name = 'a formula shown in German uses the German names of its terms';
         $usr_txt_de = $frm->usr_text_in_language($msg_de, $trm_lst_de);
-        $t->assert_text_contains($test_name, $usr_txt_de, chars::TERM_DELIMITER . $mtr_de->txt(msg_id::VERB_NAME_OF) . chars::TERM_DELIMITER);
+        $vrb_of_de = chars::TERM_DELIMITER . $mtr_de->txt(msg_id::VERB_NAME_OF) . chars::TERM_DELIMITER;
+        $t->assert_text_contains($test_name, $usr_txt_de, $vrb_of_de);
+        $test_name = '... and keeps the spaces between the terms';
+        $vrb_of_en = chars::TERM_DELIMITER . verbs::OF_NAME . chars::TERM_DELIMITER;
+        $t->assert($test_name, $usr_txt_de, str_replace($vrb_of_en, $vrb_of_de, formula_names::PARTS_IN_PERCENT_EXP));
+        // negative: the spaces of another expression are not used e.g. after a change of the reference text only
+        $test_name = '... but not the spaces of another expression';
+        $frm_dif = $t_frm->formula();
+        $frm_dif->set_user_text(formula_names::PARTS_IN_PERCENT_EXP, $msg, $trm_lst);
+        $frm_dif->usr_text = formula_names::SCALE_TO_SEC_EXP;
+        $usr_txt_dif = $frm_dif->usr_text_in_language($msg_de, $trm_lst_de);
+        $t->assert($test_name, $usr_txt_dif, str_replace($vrb_of_en, $vrb_of_de, formula_names::PARTS_IN_PERCENT_FROM_DB));
         $test_name = '... but the stored user text keeps the names of the default language';
         $t->assert($test_name, $frm->usr_text, formula_names::PARTS_IN_PERCENT_EXP);
         // negative: in the default language the stored user text is shown, also with terms of a language
@@ -799,6 +812,21 @@ class formula_tests
         $frm_de->set_user_text($usr_txt_de, $msg_de, $trm_lst_de);
         $t->assert($test_name, $frm_de->ref_text, formula_names::PARTS_IN_PERCENT_DB);
         $t->assert_msg($ts . 'the user text in a language has no message', $msg_de);
+        $test_name = 'the user text is created from the reference text';
+        $frm_ref = $t_frm->formula();
+        $frm_ref->usr_text = null;
+        $frm_ref->ref_text = formula_names::PARTS_IN_PERCENT_DB;
+        $frm_ref->generate_usr_text($trm_lst);
+        $t->assert($test_name, $frm_ref->usr_text, formula_names::PARTS_IN_PERCENT_FROM_DB);
+        $test_name = '... which does not change the reference text';
+        $t->assert($test_name, $frm_ref->ref_text, formula_names::PARTS_IN_PERCENT_DB);
+        // negative: without a reference text there is nothing to create the user text from
+        $test_name = '... but without a reference text the user text is kept';
+        $frm_ref = $t_frm->formula();
+        $frm_ref->usr_text = formula_names::PARTS_IN_PERCENT_EXP;
+        $frm_ref->ref_text = null;
+        $frm_ref->generate_usr_text($trm_lst);
+        $t->assert($test_name, $frm_ref->usr_text, formula_names::PARTS_IN_PERCENT_EXP);
         $msg->reset();
 
     }

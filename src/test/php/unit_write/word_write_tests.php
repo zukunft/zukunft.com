@@ -482,6 +482,10 @@ class word_write_tests
         $t->assert($test_name, $wrd_db->protection_id(), $sys->typ_lst->ptc_typ->id(protection_types::ADMIN), $t::TIMEOUT_LIMIT_DB);
         $test_name = '... and the denied reduction is reported to the user';
         $t->assert_text_contains($test_name, $msg->all_message_text(), word_names::TEST_ADD);
+        // negative: the refused change writes nothing, so the user does not use the word afterwards
+        $test_name = '... and leaves no user row';
+        $wrd_normal = $t_db->load_word($msg, word_names::TEST_ADD, $t->usr_normal);
+        $t->assert_false($test_name, $wrd_normal->has_usr_cfg());
 
         // the word name cannot be used for a verb, triple or formula any more; the message depends on the class,
         // so each save is checked to be refused with the word name, and a wrongly saved object is removed again
@@ -703,10 +707,13 @@ class word_write_tests
 
         $test_name = 'delete the word also for user 1';
         $del_id = $wrd_usr1_reloaded->id();
-        $wrd_usr1_reloaded->del($msg);
+        $del_msg = new user_message($t->usr1);
+        // the owner and the other user who still uses the word decide if the word is deleted or only excluded
+        $del_users = 'owner ' . $wrd_usr1_reloaded->owner_id() . ', changer ' . $wrd_usr1_reloaded->changer($del_msg) . ': ';
+        $wrd_usr1_reloaded->del($del_msg);
         $wrd_usr1_deleted = new word($t->usr1);
         $wrd_usr1_deleted->load_by_name(word_names::TEST_RENAMED, $msg);
-        $t->assert($test_name, $wrd_usr1_deleted->id(), 0);
+        $t->assert($test_name, $wrd_usr1_deleted->id(), 0, $t::TIMEOUT_LIMIT_DB, $del_users . $del_msg->all_message_text());
 
         // the frontend load of the deleted word reports a clean not-found message to the user
         // instead of mapping the backend error json (e.g. for a stale link to a deleted object)
@@ -893,12 +900,24 @@ class word_write_tests
 
         $test_name = 'a new owner takes over the standard translation';
         $wrd_adm = $t_db->load_word(new user_message($t->usr_admin), word_names::TEST_ADD);
-        $wrd_adm->take_ownership($t->usr2, $msg);
+        $msg_adm = new user_message($t->usr_admin);
+        $wrd_adm->take_ownership($t->usr2, $msg_adm);
         $rows = $this->translation_users($wrd, $msg);
-        $t->assert($test_name, $rows, [$t->usr2->id()]);
+        $t->assert($test_name, $rows, [$t->usr2->id()], $t::TIMEOUT_LIMIT_DB, $msg_adm->text());
+        $test_name = '... and the change log names the admin who has requested the new owner';
+        $log_ui = $t->log_last_ui_by_field($wrd, change_fields::FLD_USER_ID, $wrd_id, $msg);
+        $log_usr_id = $log_ui->usr?->id();
+        $t->assert($test_name, $log_usr_id, $t->usr_admin->id());
+        // negative: the new owner has not requested the change
+        $test_name = '... and not the new owner';
+        $t->assert_false($test_name, $log_usr_id == $t->usr2->id());
+        $test_name = '... also for the translation that is moved to the new owner';
+        $log_ui = $t->log_last_ui_by_field($wrd, change_fields::FLD_WORD_NAME, $wrd_id, $msg);
+        $log_usr_id = $log_ui->usr?->id();
+        $t->assert($test_name, $log_usr_id, $t->usr_admin->id());
         // the first user is the owner again for the following tests
         $wrd_adm = $t_db->load_word(new user_message($t->usr_admin), word_names::TEST_ADD);
-        $wrd_adm->take_ownership($t->usr1, $msg);
+        $wrd_adm->take_ownership($t->usr1, $msg_adm);
 
         $test_name = 'the owner removes the standard translation';
         $wrd = $t_db->load_word($msg, word_names::TEST_ADD);

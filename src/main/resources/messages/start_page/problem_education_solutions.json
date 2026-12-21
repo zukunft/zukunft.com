@@ -9,7 +9,7 @@
     "potential gain",
     "initial effort"
   ],
-  "description": "The 32 compared solutions of education, each a part of the solution spending. Chain per solution: the share of the loss of education that the solution avoids if it is fully in place (reduction potential) times the probability that it is fully in place (fulfillment probability) gives the loss reduction; the loss reduction times the welfare loss share of education, the world htp and the education gain factor gives the potential gain in billion htp; the cost to set up the solution worldwide in billion USD times the person years per billion USD gives the initial effort in person years. Every reduction potential, probability and cost is assumed and has its own 80 percent probability range; where a study anchors a number, the description of the value names it. The inputs of the welfare loss share of education are repeated from problem_education.json, so that the gain can be calculated within this file, and the gain factor is the one of the start page solution spending. The table of the education solutions has its own columns, the solution, the loss reduction in percent, the potential gain in htp and the initial effort in person years, sorted by the biggest potential gain on top.",
+  "description": "The 32 compared solutions of education, each a part of the solution spending. Chain per solution: the share of the loss of education that the solution avoids if it is fully in place (reduction potential) times the probability that it is fully in place (fulfillment probability) gives the loss reduction; the loss reduction times the welfare loss share of education, the world HTP and the education gain factor gives the potential gain in billion HTP; the cost to set up the solution worldwide in billion USD times the person years per billion USD gives the initial effort in person years. Every reduction potential, probability and cost is assumed and has its own 80 percent probability range; where a study anchors a number, the description of the value names it. The inputs of the welfare loss share of education are repeated from problem_education.json, so that the gain can be calculated within this file, and the gain factor is the one of the start page solution spending. The table of the education solutions has its own columns, the solution, the loss reduction in percent, the potential gain in HTP and the initial effort in person years, sorted by the biggest potential gain on top.",
   "words": [
     {
       "name": "education",
@@ -59,7 +59,7 @@
       "name": "annual"
     },
     {
-      "name": "htp"
+      "name": "HTP"
     },
     {
       "name": "GDP"
@@ -1094,7 +1094,7 @@
       "translations": {
         "de": {
           "name": "strukturierte Pädagogik",
-          "description": "Lehrkräfte erhalten tägliche Unterrichtspläne, passende Schülerbücher und regelmäßige Unterstützung, um Lesen und Mathematik Schritt für Schritt zu unterrichten"
+          "description": "Lehrkräfte erhalten tägliche Unterrichtspläne, passende Schülerbücher und regelmässige Unterstützung, um Lesen und Mathematik Schritt für Schritt zu unterrichten"
         },
         "it": {
           "name": "pedagogia strutturata",
@@ -1325,7 +1325,7 @@
       "translations": {
         "de": {
           "name": "Coaching von Lehrkräften",
-          "description": "ein erfahrener Coach beobachtet regelmäßig den Unterricht und gibt jeder Lehrkraft Rückmeldung"
+          "description": "ein erfahrener Coach beobachtet regelmässig den Unterricht und gibt jeder Lehrkraft Rückmeldung"
         },
         "it": {
           "name": "coaching degli insegnanti",
@@ -2306,7 +2306,7 @@
       "translations": {
         "de": {
           "name": "Förderunterricht",
-          "description": "Unterricht in kleinen Gruppen für die Kinder, die weit zurückgefallen sind, z. B. nach den Schulschließungen"
+          "description": "Unterricht in kleinen Gruppen für die Kinder, die weit zurückgefallen sind, z. B. nach den Schulschliessungen"
         },
         "it": {
           "name": "tutoraggio di recupero",
@@ -2438,7 +2438,7 @@
       "translations": {
         "de": {
           "name": "Lernstandserhebungen",
-          "description": "regelmäßige nationale Tests in Lesen und Mathematik, deren Ergebnisse den Schulen und Eltern mitgeteilt werden"
+          "description": "regelmässige nationale Tests in Lesen und Mathematik, deren Ergebnisse den Schulen und Eltern mitgeteilt werden"
         },
         "it": {
           "name": "valutazioni dell'apprendimento",
@@ -3199,10 +3199,10 @@
       "to": "potential"
     },
     {
-      "name": "percent htp",
+      "name": "percent HTP",
       "from": "percent",
       "verb": "of",
-      "to": "htp",
+      "to": "HTP",
       "type": "percent"
     },
     {
@@ -3261,7 +3261,7 @@
     {
       "from": "potential gain",
       "verb": "in",
-      "to": "htp"
+      "to": "HTP"
     },
     {
       "from": "initial effort",
@@ -3354,28 +3354,28 @@
       }
     },
     {
-      "name": "education solution columns potential gain in htp",
+      "name": "education solution columns potential gain in HTP",
       "from": "education solution columns",
       "verb": "has a",
-      "to": "potential gain in htp",
+      "to": "potential gain in HTP",
       "translations": {
         "de": {
-          "name": "Spalte potenzieller Gewinn in htp der Lösungen für die Bildung"
+          "name": "Spalte potenzieller Gewinn in HTP der Lösungen für die Bildung"
         },
         "it": {
-          "name": "colonna guadagno potenziale in htp delle soluzioni per l'istruzione"
+          "name": "colonna guadagno potenziale in HTP delle soluzioni per l'istruzione"
         },
         "fr": {
-          "name": "colonne gain potentiel en htp des solutions pour l'éducation"
+          "name": "colonne gain potentiel en HTP des solutions pour l'éducation"
         },
         "es": {
-          "name": "columna ganancia potencial en htp de las soluciones para la educación"
+          "name": "columna ganancia potencial en HTP de las soluciones para la educación"
         },
         "zh": {
-          "name": "教育解决方案的以 htp 计潜在增益列"
+          "name": "教育解决方案的以 HTP 计潜在增益列"
         },
         "ar": {
-          "name": "عمود الكسب المحتمل بـ htp لحلول التعليم"
+          "name": "عمود الكسب المحتمل بـ HTP لحلول التعليم"
         }
       }
     },
@@ -3411,19 +3411,19 @@
       "to": "education solution columns solution"
     },
     {
-      "from": "education solution columns potential gain in htp",
+      "from": "education solution columns potential gain in HTP",
       "verb": "is follower of",
       "to": "education solution columns loss reduction"
     },
     {
       "from": "education solution columns initial effort",
       "verb": "is follower of",
-      "to": "education solution columns potential gain in htp"
+      "to": "education solution columns potential gain in HTP"
     },
     {
       "from": "numeric descending",
       "verb": "of",
-      "to": "potential gain in htp"
+      "to": "potential gain in HTP"
     },
     {
       "name": "education solution sort",
@@ -3434,7 +3434,7 @@
       "translations": {
         "de": {
           "name": "Sortierung der Lösungen für die Bildung",
-          "description": "die eigene Standardsortierung der Tabelle der Lösungen für die Bildung, der größte potenzielle Gewinn oben"
+          "description": "die eigene Standardsortierung der Tabelle der Lösungen für die Bildung, der grösste potenzielle Gewinn oben"
         },
         "it": {
           "name": "ordinamento delle soluzioni per l'istruzione",
@@ -3459,28 +3459,28 @@
       }
     },
     {
-      "name": "education solution sort numeric descending of potential gain in htp",
+      "name": "education solution sort numeric descending of potential gain in HTP",
       "from": "education solution sort",
       "verb": "has a",
-      "to": "numeric descending of potential gain in htp",
+      "to": "numeric descending of potential gain in HTP",
       "translations": {
         "de": {
-          "name": "Sortierung der Lösungen für die Bildung numerisch absteigend nach potenziellem Gewinn in htp"
+          "name": "Sortierung der Lösungen für die Bildung numerisch absteigend nach potenziellem Gewinn in HTP"
         },
         "it": {
-          "name": "ordinamento delle soluzioni per l'istruzione numerico decrescente per guadagno potenziale in htp"
+          "name": "ordinamento delle soluzioni per l'istruzione numerico decrescente per guadagno potenziale in HTP"
         },
         "fr": {
-          "name": "tri des solutions pour l'éducation numérique décroissant selon le gain potentiel en htp"
+          "name": "tri des solutions pour l'éducation numérique décroissant selon le gain potentiel en HTP"
         },
         "es": {
-          "name": "ordenación de las soluciones para la educación numérica descendente por ganancia potencial en htp"
+          "name": "ordenación de las soluciones para la educación numérica descendente por ganancia potencial en HTP"
         },
         "zh": {
-          "name": "教育解决方案按以 htp 计潜在增益数值降序排序"
+          "name": "教育解决方案按以 HTP 计潜在增益数值降序排序"
         },
         "ar": {
-          "name": "فرز تنازلي رقمي لحلول التعليم حسب الكسب المحتمل بـ htp"
+          "name": "فرز تنازلي رقمي لحلول التعليم حسب الكسب المحتمل بـ HTP"
         }
       }
     }
@@ -3509,16 +3509,16 @@
     },
     {
       "name": "welfare damage share",
-      "description": "the share of the global happy time points that a problem costs, the share of the GDP it costs multiplied by the factor by which the welfare damage exceeds the money damage, because htp counts the healthy life years that the GDP does not (concept paper introduction)",
-      "expression": "\"potential loss\",\"percent htp\" = \"potential loss\",\"percent\",\"GDP\" * \"welfare weight\",\"factor\"",
-      "latex": "d_{htp} = d_{GDP} \\cdot w",
+      "description": "the share of the global happy time points that a problem costs, the share of the GDP it costs multiplied by the factor by which the welfare damage exceeds the money damage, because HTP counts the healthy life years that the GDP does not (concept paper introduction)",
+      "expression": "\"potential loss\",\"percent HTP\" = \"potential loss\",\"percent\",\"GDP\" * \"welfare weight\",\"factor\"",
+      "latex": "d_{HTP} = d_{GDP} \\cdot w",
       "assigned_word": "welfare weight"
     },
     {
       "name": "avoided welfare loss with a gain factor",
-      "description": "the happy time points that a solution saves, the world htp multiplied by the share of them that the problem costs, by the share of that loss which the solution avoids and by the gain share of the problem, which is 1 for every problem; the result is stated positive, because it is a gain",
-      "expression": "\"potential gain\",\"billion\",\"htp\" = 0 - \"potential loss\",\"percent htp\" * \"world\",\"htp\",\"billion\" * \"loss reduction\",\"percent\" * \"gain share\",\"factor\"",
-      "latex": "G = -d_{htp} \\cdot HTP_{world} \\cdot r \\cdot k",
+      "description": "the happy time points that a solution saves, the world HTP multiplied by the share of them that the problem costs, by the share of that loss which the solution avoids and by the gain share of the problem, which is 1 for every problem; the result is stated positive, because it is a gain",
+      "expression": "\"potential gain\",\"billion\",\"HTP\" = 0 - \"potential loss\",\"percent HTP\" * \"world\",\"HTP\",\"billion\" * \"loss reduction\",\"percent\" * \"gain share\",\"factor\"",
+      "latex": "G = -d_{HTP} \\cdot HTP_{world} \\cdot r \\cdot k",
       "assigned_word": "loss reduction"
     },
     {
@@ -4060,7 +4060,7 @@
         "assumed"
       ],
       "number": "16",
-      "description": "how many times bigger the long run loss is than the loss per year; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
+      "description": "how many times bigger the long run loss is than the loss per year; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world HTP that is based on global warming"
     },
     {
       "words": [
@@ -4070,17 +4070,17 @@
         "assumed"
       ],
       "number": "1.15625",
-      "description": "how much bigger the loss in happy time points is than the loss in GDP; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
+      "description": "how much bigger the loss in happy time points is than the loss in GDP; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world HTP that is based on global warming"
     },
     {
       "words": [
         "world",
-        "htp",
+        "HTP",
         "billion",
         "assumed"
       ],
       "number": "1189.19",
-      "description": "the happy time points of the whole world over the horizon of the ranking, the same placeholder as in problem_global_warming.json, where it sets the scale of the htp gains of every problem"
+      "description": "the happy time points of the whole world over the horizon of the ranking, the same placeholder as in problem_global_warming.json, where it sets the scale of the HTP gains of every problem"
     },
     {
       "words": [
@@ -4090,7 +4090,7 @@
         "assumed"
       ],
       "number": "1",
-      "description": "1 for every problem: the gain is the share of the world htp that the loss reduction avoids, without a factor of its own"
+      "description": "1 for every problem: the gain is the share of the world HTP that the loss reduction avoids, without a factor of its own"
     },
     {
       "words": [
@@ -5691,7 +5691,7 @@
       "words": [
         "education",
         "potential loss",
-        "percent htp",
+        "percent HTP",
         "assumed"
       ],
       "number": "-0.092463",
@@ -5762,13 +5762,13 @@
         "structured pedagogy (education solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -5776,18 +5776,18 @@
         "structured pedagogy (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "9.67613",
-      "note": "0 - -0.092463 * 1189.19 billion htp * 0.088 * 1"
+      "note": "0 - -0.092463 * 1189.19 billion HTP * 0.088 * 1"
     },
     {
       "context": [
         "structured pedagogy (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -5797,7 +5797,7 @@
         "structured pedagogy (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -5809,7 +5809,7 @@
         "structured pedagogy (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -5819,7 +5819,7 @@
         "structured pedagogy (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -5951,13 +5951,13 @@
         "targeted instruction (education solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -5965,18 +5965,18 @@
         "targeted instruction (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "7.69693",
-      "note": "0 - -0.092463 * 1189.19 billion htp * 0.07 * 1"
+      "note": "0 - -0.092463 * 1189.19 billion HTP * 0.07 * 1"
     },
     {
       "context": [
         "targeted instruction (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -5986,7 +5986,7 @@
         "targeted instruction (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -5998,7 +5998,7 @@
         "targeted instruction (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -6008,7 +6008,7 @@
         "targeted instruction (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -6140,13 +6140,13 @@
         "preschool (education solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -6154,18 +6154,18 @@
         "preschool (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "5.93763",
-      "note": "0 - -0.092463 * 1189.19 billion htp * 0.054 * 1"
+      "note": "0 - -0.092463 * 1189.19 billion HTP * 0.054 * 1"
     },
     {
       "context": [
         "preschool (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -6175,7 +6175,7 @@
         "preschool (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -6187,7 +6187,7 @@
         "preschool (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -6197,7 +6197,7 @@
         "preschool (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -6329,13 +6329,13 @@
         "parenting programs (education solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -6343,18 +6343,18 @@
         "parenting programs (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "2.30908",
-      "note": "0 - -0.092463 * 1189.19 billion htp * 0.021 * 1"
+      "note": "0 - -0.092463 * 1189.19 billion HTP * 0.021 * 1"
     },
     {
       "context": [
         "parenting programs (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -6364,7 +6364,7 @@
         "parenting programs (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -6376,7 +6376,7 @@
         "parenting programs (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -6386,7 +6386,7 @@
         "parenting programs (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -6518,13 +6518,13 @@
         "teacher coaching (education solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -6532,18 +6532,18 @@
         "teacher coaching (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "3.95842",
-      "note": "0 - -0.092463 * 1189.19 billion htp * 0.036 * 1"
+      "note": "0 - -0.092463 * 1189.19 billion HTP * 0.036 * 1"
     },
     {
       "context": [
         "teacher coaching (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -6553,7 +6553,7 @@
         "teacher coaching (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -6565,7 +6565,7 @@
         "teacher coaching (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -6575,7 +6575,7 @@
         "teacher coaching (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -6707,13 +6707,13 @@
         "teacher training (education solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -6721,18 +6721,18 @@
         "teacher training (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "3.29868",
-      "note": "0 - -0.092463 * 1189.19 billion htp * 0.03 * 1"
+      "note": "0 - -0.092463 * 1189.19 billion HTP * 0.03 * 1"
     },
     {
       "context": [
         "teacher training (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -6742,7 +6742,7 @@
         "teacher training (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -6754,7 +6754,7 @@
         "teacher training (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -6764,7 +6764,7 @@
         "teacher training (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -6896,13 +6896,13 @@
         "mother tongue instruction (education solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -6910,18 +6910,18 @@
         "mother tongue instruction (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "2.69392",
-      "note": "0 - -0.092463 * 1189.19 billion htp * 0.0245 * 1"
+      "note": "0 - -0.092463 * 1189.19 billion HTP * 0.0245 * 1"
     },
     {
       "context": [
         "mother tongue instruction (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -6931,7 +6931,7 @@
         "mother tongue instruction (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -6943,7 +6943,7 @@
         "mother tongue instruction (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -6953,7 +6953,7 @@
         "mother tongue instruction (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7085,13 +7085,13 @@
         "phonics (education solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7099,18 +7099,18 @@
         "phonics (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "3.62855",
-      "note": "0 - -0.092463 * 1189.19 billion htp * 0.033 * 1"
+      "note": "0 - -0.092463 * 1189.19 billion HTP * 0.033 * 1"
     },
     {
       "context": [
         "phonics (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7120,7 +7120,7 @@
         "phonics (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7132,7 +7132,7 @@
         "phonics (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7142,7 +7142,7 @@
         "phonics (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7274,13 +7274,13 @@
         "school meals (education solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7288,18 +7288,18 @@
         "school meals (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "3.29868",
-      "note": "0 - -0.092463 * 1189.19 billion htp * 0.03 * 1"
+      "note": "0 - -0.092463 * 1189.19 billion HTP * 0.03 * 1"
     },
     {
       "context": [
         "school meals (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7309,7 +7309,7 @@
         "school meals (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7321,7 +7321,7 @@
         "school meals (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7331,7 +7331,7 @@
         "school meals (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7463,13 +7463,13 @@
         "deworming (education solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7477,18 +7477,18 @@
         "deworming (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "1.64934",
-      "note": "0 - -0.092463 * 1189.19 billion htp * 0.015 * 1"
+      "note": "0 - -0.092463 * 1189.19 billion HTP * 0.015 * 1"
     },
     {
       "context": [
         "deworming (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7498,7 +7498,7 @@
         "deworming (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7510,7 +7510,7 @@
         "deworming (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7520,7 +7520,7 @@
         "deworming (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7652,13 +7652,13 @@
         "eyeglasses (education solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7666,18 +7666,18 @@
         "eyeglasses (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "1.20952",
-      "note": "0 - -0.092463 * 1189.19 billion htp * 0.011 * 1"
+      "note": "0 - -0.092463 * 1189.19 billion HTP * 0.011 * 1"
     },
     {
       "context": [
         "eyeglasses (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7687,7 +7687,7 @@
         "eyeglasses (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7699,7 +7699,7 @@
         "eyeglasses (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7709,7 +7709,7 @@
         "eyeglasses (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -7841,13 +7841,13 @@
         "conditional cash transfers (education solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -7855,18 +7855,18 @@
         "conditional cash transfers (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "2.96881",
-      "note": "0 - -0.092463 * 1189.19 billion htp * 0.027 * 1"
+      "note": "0 - -0.092463 * 1189.19 billion HTP * 0.027 * 1"
     },
     {
       "context": [
         "conditional cash transfers (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -7876,7 +7876,7 @@
         "conditional cash transfers (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -7888,7 +7888,7 @@
         "conditional cash transfers (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -7898,7 +7898,7 @@
         "conditional cash transfers (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8030,13 +8030,13 @@
         "free secondary education (education solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8044,18 +8044,18 @@
         "free secondary education (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "3.51859",
-      "note": "0 - -0.092463 * 1189.19 billion htp * 0.032 * 1"
+      "note": "0 - -0.092463 * 1189.19 billion HTP * 0.032 * 1"
     },
     {
       "context": [
         "free secondary education (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8065,7 +8065,7 @@
         "free secondary education (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8077,7 +8077,7 @@
         "free secondary education (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8087,7 +8087,7 @@
         "free secondary education (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8219,13 +8219,13 @@
         "school construction (education solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8233,18 +8233,18 @@
         "school construction (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "3.84846",
-      "note": "0 - -0.092463 * 1189.19 billion htp * 0.035 * 1"
+      "note": "0 - -0.092463 * 1189.19 billion HTP * 0.035 * 1"
     },
     {
       "context": [
         "school construction (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8254,7 +8254,7 @@
         "school construction (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8266,7 +8266,7 @@
         "school construction (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8276,7 +8276,7 @@
         "school construction (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8408,13 +8408,13 @@
         "returns information (education solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8422,18 +8422,18 @@
         "returns information (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "1.15454",
-      "note": "0 - -0.092463 * 1189.19 billion htp * 0.0105 * 1"
+      "note": "0 - -0.092463 * 1189.19 billion HTP * 0.0105 * 1"
     },
     {
       "context": [
         "returns information (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8443,7 +8443,7 @@
         "returns information (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8455,7 +8455,7 @@
         "returns information (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8465,7 +8465,7 @@
         "returns information (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8597,13 +8597,13 @@
         "teacher performance pay (education solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8611,18 +8611,18 @@
         "teacher performance pay (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "1.37445",
-      "note": "0 - -0.092463 * 1189.19 billion htp * 0.0125 * 1"
+      "note": "0 - -0.092463 * 1189.19 billion HTP * 0.0125 * 1"
     },
     {
       "context": [
         "teacher performance pay (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8632,7 +8632,7 @@
         "teacher performance pay (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8644,7 +8644,7 @@
         "teacher performance pay (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8654,7 +8654,7 @@
         "teacher performance pay (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8786,13 +8786,13 @@
         "teacher attendance monitoring (education solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8800,18 +8800,18 @@
         "teacher attendance monitoring (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "1.53939",
-      "note": "0 - -0.092463 * 1189.19 billion htp * 0.014 * 1"
+      "note": "0 - -0.092463 * 1189.19 billion HTP * 0.014 * 1"
     },
     {
       "context": [
         "teacher attendance monitoring (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -8821,7 +8821,7 @@
         "teacher attendance monitoring (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -8833,7 +8833,7 @@
         "teacher attendance monitoring (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -8843,7 +8843,7 @@
         "teacher attendance monitoring (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -8975,13 +8975,13 @@
         "computer-aided instruction (education solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -8989,18 +8989,18 @@
         "computer-aided instruction (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "2.30908",
-      "note": "0 - -0.092463 * 1189.19 billion htp * 0.021 * 1"
+      "note": "0 - -0.092463 * 1189.19 billion HTP * 0.021 * 1"
     },
     {
       "context": [
         "computer-aided instruction (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9010,7 +9010,7 @@
         "computer-aided instruction (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9022,7 +9022,7 @@
         "computer-aided instruction (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9032,7 +9032,7 @@
         "computer-aided instruction (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9164,13 +9164,13 @@
         "phone tutoring (education solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9178,18 +9178,18 @@
         "phone tutoring (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "1.64934",
-      "note": "0 - -0.092463 * 1189.19 billion htp * 0.015 * 1"
+      "note": "0 - -0.092463 * 1189.19 billion HTP * 0.015 * 1"
     },
     {
       "context": [
         "phone tutoring (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9199,7 +9199,7 @@
         "phone tutoring (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9211,7 +9211,7 @@
         "phone tutoring (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9221,7 +9221,7 @@
         "phone tutoring (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9353,13 +9353,13 @@
         "remedial tutoring (education solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9367,18 +9367,18 @@
         "remedial tutoring (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "2.63895",
-      "note": "0 - -0.092463 * 1189.19 billion htp * 0.024 * 1"
+      "note": "0 - -0.092463 * 1189.19 billion HTP * 0.024 * 1"
     },
     {
       "context": [
         "remedial tutoring (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9388,7 +9388,7 @@
         "remedial tutoring (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9400,7 +9400,7 @@
         "remedial tutoring (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9410,7 +9410,7 @@
         "remedial tutoring (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9542,13 +9542,13 @@
         "school bicycles (education solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9556,18 +9556,18 @@
         "school bicycles (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.824671",
-      "note": "0 - -0.092463 * 1189.19 billion htp * 0.0075 * 1"
+      "note": "0 - -0.092463 * 1189.19 billion HTP * 0.0075 * 1"
     },
     {
       "context": [
         "school bicycles (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9577,7 +9577,7 @@
         "school bicycles (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9589,7 +9589,7 @@
         "school bicycles (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9599,7 +9599,7 @@
         "school bicycles (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9731,13 +9731,13 @@
         "learning assessments (education solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9745,18 +9745,18 @@
         "learning assessments (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "2.63895",
-      "note": "0 - -0.092463 * 1189.19 billion htp * 0.024 * 1"
+      "note": "0 - -0.092463 * 1189.19 billion HTP * 0.024 * 1"
     },
     {
       "context": [
         "learning assessments (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9766,7 +9766,7 @@
         "learning assessments (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9778,7 +9778,7 @@
         "learning assessments (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9788,7 +9788,7 @@
         "learning assessments (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -9920,13 +9920,13 @@
         "teacher recruitment (education solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -9934,18 +9934,18 @@
         "teacher recruitment (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "2.69392",
-      "note": "0 - -0.092463 * 1189.19 billion htp * 0.0245 * 1"
+      "note": "0 - -0.092463 * 1189.19 billion HTP * 0.0245 * 1"
     },
     {
       "context": [
         "teacher recruitment (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -9955,7 +9955,7 @@
         "teacher recruitment (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -9967,7 +9967,7 @@
         "teacher recruitment (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -9977,7 +9977,7 @@
         "teacher recruitment (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10109,13 +10109,13 @@
         "textbooks (education solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10123,18 +10123,18 @@
         "textbooks (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "1.97921",
-      "note": "0 - -0.092463 * 1189.19 billion htp * 0.018 * 1"
+      "note": "0 - -0.092463 * 1189.19 billion HTP * 0.018 * 1"
     },
     {
       "context": [
         "textbooks (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10144,7 +10144,7 @@
         "textbooks (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10156,7 +10156,7 @@
         "textbooks (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10166,7 +10166,7 @@
         "textbooks (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10298,13 +10298,13 @@
         "school libraries (education solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10312,18 +10312,18 @@
         "school libraries (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "1.09956",
-      "note": "0 - -0.092463 * 1189.19 billion htp * 0.01 * 1"
+      "note": "0 - -0.092463 * 1189.19 billion HTP * 0.01 * 1"
     },
     {
       "context": [
         "school libraries (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10333,7 +10333,7 @@
         "school libraries (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10345,7 +10345,7 @@
         "school libraries (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10355,7 +10355,7 @@
         "school libraries (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10487,13 +10487,13 @@
         "school-based management (education solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10501,18 +10501,18 @@
         "school-based management (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "1.64934",
-      "note": "0 - -0.092463 * 1189.19 billion htp * 0.015 * 1"
+      "note": "0 - -0.092463 * 1189.19 billion HTP * 0.015 * 1"
     },
     {
       "context": [
         "school-based management (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10522,7 +10522,7 @@
         "school-based management (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10534,7 +10534,7 @@
         "school-based management (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10544,7 +10544,7 @@
         "school-based management (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10676,13 +10676,13 @@
         "instructional time (education solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10690,18 +10690,18 @@
         "instructional time (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "1.7593",
-      "note": "0 - -0.092463 * 1189.19 billion htp * 0.016 * 1"
+      "note": "0 - -0.092463 * 1189.19 billion HTP * 0.016 * 1"
     },
     {
       "context": [
         "instructional time (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10711,7 +10711,7 @@
         "instructional time (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10723,7 +10723,7 @@
         "instructional time (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10733,7 +10733,7 @@
         "instructional time (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -10865,13 +10865,13 @@
         "school sanitation (education solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -10879,18 +10879,18 @@
         "school sanitation (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "1.20952",
-      "note": "0 - -0.092463 * 1189.19 billion htp * 0.011 * 1"
+      "note": "0 - -0.092463 * 1189.19 billion HTP * 0.011 * 1"
     },
     {
       "context": [
         "school sanitation (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -10900,7 +10900,7 @@
         "school sanitation (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -10912,7 +10912,7 @@
         "school sanitation (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -10922,7 +10922,7 @@
         "school sanitation (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -11054,13 +11054,13 @@
         "merit scholarships (education solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -11068,18 +11068,18 @@
         "merit scholarships (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.907138",
-      "note": "0 - -0.092463 * 1189.19 billion htp * 0.00825 * 1"
+      "note": "0 - -0.092463 * 1189.19 billion HTP * 0.00825 * 1"
     },
     {
       "context": [
         "merit scholarships (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -11089,7 +11089,7 @@
         "merit scholarships (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -11101,7 +11101,7 @@
         "merit scholarships (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -11111,7 +11111,7 @@
         "merit scholarships (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -11243,13 +11243,13 @@
         "inclusive education (education solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -11257,18 +11257,18 @@
         "inclusive education (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.989605",
-      "note": "0 - -0.092463 * 1189.19 billion htp * 0.009 * 1"
+      "note": "0 - -0.092463 * 1189.19 billion HTP * 0.009 * 1"
     },
     {
       "context": [
         "inclusive education (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -11278,7 +11278,7 @@
         "inclusive education (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -11290,7 +11290,7 @@
         "inclusive education (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -11300,7 +11300,7 @@
         "inclusive education (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -11432,13 +11432,13 @@
         "refugee education (education solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -11446,18 +11446,18 @@
         "refugee education (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "0.824671",
-      "note": "0 - -0.092463 * 1189.19 billion htp * 0.0075 * 1"
+      "note": "0 - -0.092463 * 1189.19 billion HTP * 0.0075 * 1"
     },
     {
       "context": [
         "refugee education (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -11467,7 +11467,7 @@
         "refugee education (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -11479,7 +11479,7 @@
         "refugee education (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -11489,7 +11489,7 @@
         "refugee education (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -11621,13 +11621,13 @@
         "child marriage prevention (education solution)",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -11635,18 +11635,18 @@
         "child marriage prevention (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "1.15454",
-      "note": "0 - -0.092463 * 1189.19 billion htp * 0.0105 * 1"
+      "note": "0 - -0.092463 * 1189.19 billion HTP * 0.0105 * 1"
     },
     {
       "context": [
         "child marriage prevention (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -11656,7 +11656,7 @@
         "child marriage prevention (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -11668,7 +11668,7 @@
         "child marriage prevention (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -11678,7 +11678,7 @@
         "child marriage prevention (education solution)",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],

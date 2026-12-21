@@ -11,16 +11,16 @@
 const PUT_MESSAGE_ID = "putMessage";
 const messageElement = document.createElement("pre");
 /* the parameters of the rail that the scenarios change */
-const COLUMN_MAYOR = "column_mayor";
+const COLUMN_MAJOR = "column_major";
 const COLUMN_MARGINAL = "column_marginal";
 const COLUMN_ORDER_RULE = "column_order_rule";
 const HEADER_ROTATE = "header_rotate";
 const ROW_LIMIT = "row_limit";
 const HIERARCHY_EXPAND = "hierarchy_expand";
 const TITLE = "title";
-/* the own columns of the seed: 2024 is the first mayor column, 2025 the second, confidence the last marginal one */
-const FIRST_MAYOR_COLUMN = "2024";
-const SECOND_MAYOR_COLUMN = "2025";
+/* the own columns of the seed: 2024 is the first major column, 2025 the second, confidence the last marginal one */
+const FIRST_MAJOR_COLUMN = "2024";
+const SECOND_MAJOR_COLUMN = "2025";
 const MAIN_COLUMN = "growth";
 const MARGINAL_COLUMN = "confidence";
 /* the changed parameters, which match the messages of the write test (files::UPDATE_PUT_TABLE_*),
@@ -46,7 +46,7 @@ function click(selector) {
     document.querySelector(selector).click();
 }
 
-/* the token field of the own columns of the tier e.g. column_mayor */
+/* the token field of the own columns of the tier e.g. column_major */
 function tokenBox(key) {
     return document.getElementById("p_" + key);
 }
@@ -165,25 +165,25 @@ function pressExport() {
 
 const SCENARIOS = {
     /* the picker suggests only the own columns, which all have a tier, so the user removes the last marginal
-       column and adds it to the mayor columns */
+       column and adds it to the major columns */
     add_column_to_tier: function () {
         removeColumn(COLUMN_MARGINAL, MARGINAL_COLUMN);
-        addColumn(COLUMN_MAYOR, MARGINAL_COLUMN);
+        addColumn(COLUMN_MAJOR, MARGINAL_COLUMN);
         pressSave();
     },
     /* a column of another tier is not suggested, so Enter adds nothing and there is nothing to save */
     add_column_used: function () {
-        typeColumn(COLUMN_MAYOR, MAIN_COLUMN);
+        typeColumn(COLUMN_MAJOR, MAIN_COLUMN);
         pressSave();
     },
-    /* the user moves the second mayor column to the left, which replaces the follower triples of the columns */
+    /* the user moves the second major column to the left, which replaces the follower triples of the columns */
     move_column: function () {
-        moveColumnLeft(COLUMN_MAYOR, SECOND_MAYOR_COLUMN);
+        moveColumnLeft(COLUMN_MAJOR, SECOND_MAJOR_COLUMN);
         pressSave();
     },
     /* the first column can not move to the left, so there is nothing to save */
     move_column_first: function () {
-        moveColumnLeft(COLUMN_MAYOR, FIRST_MAYOR_COLUMN);
+        moveColumnLeft(COLUMN_MAJOR, FIRST_MAJOR_COLUMN);
         pressSave();
     },
     /* the user removes the last marginal column, which removes its triples */
@@ -199,7 +199,7 @@ const SCENARIOS = {
     },
     /* the user sorts the rows by a column in the header, which saves the sort order */
     sort_column: function () {
-        sortBy(FIRST_MAYOR_COLUMN);
+        sortBy(FIRST_MAJOR_COLUMN);
         pressSave();
     },
     /* the rows are sorted by their label already, so there is nothing to save */

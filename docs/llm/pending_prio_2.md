@@ -1,5 +1,116 @@
 # pending prio 2
 
+## the start page lost ", ..." after a test run
+
+Moved here by the developer until it happens again. After each `test/test_part.php` run of 2026-12-08 (12:04 and 12:17)
+the start page lost the ", ..." of the 13 cells of the effect column (e.g. "GDP per capita change" linked to its own
+page `m=4&id=1312` instead of the row page `m=2&id=-1578` with ", ..."), for every visitor and every url until about
+12:23, and was complete again from 12:25 without any change (four renders).
+
+- a broken render takes another api path: the first `valueList` of the 15 problems in `ui_list::add_start_page_cache`
+  returns its full answer, but the phrase list loaded next (`phraseList?il=406,...`) has only the phrases of the results,
+  so `$dto->val_lst` holds no usable value, the table finds no value in `value_related_list` and falls back to
+  `child_values` (a second `valueList` with 28 ids), whose values set no `phr_cells_more`
+- ruled out: an unreadable answer (no `API_ANSWER_UNREADABLE`, the fresh answers decode to `phrases` and `values`), the
+  type lists, the url (`dlp`, `nc`, `q`), a new guest user, a job and a new query plan (`pg_stat_user_tables`)
+- the self-healing points to a time limit, e.g. the cache age `CACHE_TIME`
+- next step: render the start page with a debug level within 15 minutes after a `test_part` run
+
+## the search in the language of the page
+
+The target is that the search finds also the names in the language of the page, so that the suggestions of the start page
+can be translated:
+
+- `term_list::load_sql_like` reads the view `terms`, a union of words, triples, formulas and verbs without a language, and
+  `user_terms` has only the default language; `load_like` does not translate the matches, so a German page lists them in
+  English
+- `sql_creator`: a pattern variant of `where_language` and `where_translation` with its parameter repeat for mysql
+- the language in `load_like` of words and formulas, a new `load_sql_like` for triples and the verbs matched in the
+  translation file; `term_list` adds these matches to the default ones without doubles and keeps the order by relevance
+- speed: up to three more reads per search, and `ilike` cannot use the name indexes of postgres
+- the suggestions in the `<datalist>` of `index.html` are hand-written, so they need a block per language; the import files
+  have translations of decision, ranking, global, problem, solution, climate and health, but nothing starts with "words"
+- smaller first step: `load_like` calls `translate`, so that at least the names are in the language of the page
+
+## missing features of the translations
+
+Found by the translation plan (logs `docs/llm/log/2026-12-07_language_L1a.md` to `2026-12-09_language_L4e.md`):
+
+- a page in German: a new object gets its German texts in the standard row; the editor builds the names of new items with
+  English parts ("option", "side result", ...); the source names in `refs` stay English; the types cache keeps units,
+  symbols and view names in English until `db_cache` has a language column (L4b, L4c)
+- an edit form: an empty plural in English is never sent, so it cannot be cleared; the edit form of a triple has no
+  plural, because the view needs a component row for `form_field_plural`; an add form in German saves the German name as the default name and does not find a German term name in the
+  expression of a new formula (`db_object::add_via_api`); an empty description of a formula link, component link, term view or view
+  relation is not sent; a verb has no translation of a user, so its form changes the standard text; after an undo or an
+  apply from a German page the user continues on the English page
+- the formula: the latex and its linked terms stay in the default language; the verb forms (plural, reverse) of a term
+  list stay in the default language; the formula word is not translated with the formula (L4e)
+- the numbers of a page follow the separators of the user settings (`config::thousand_sep`, `number_format`) and not the
+  language of the page ("5.86" instead of "5,86"); the target is a default per language, which the user setting overwrites
+- the about 3,700 value descriptions of the other import files are still English only (`docs/json_findings.md`); those of
+  the NPP page are translated
+- the job `page_refresh` is requested (`frontend::request_page_refresh`), but `job.php` has no branch that runs it, so it
+  probably ends as an unknown job type; once it renders a page, it must take the language from the cache key (L4c)
+- the lists: no production code uses `*_list_by_names_lan`, because `sandbox_list_named::load_by_names` must stay in the
+  default language for `save_block_wise`; the generated name search of a triple in a language costs up to five reads per
+  candidate split (L4d, L4e)
+- `sys_log::check` rejects nothing, so it has no negative unit test; a check e.g. that an update keeps the text of the
+  entry needs a new message id with its translations; the close of an error by an admin has no write test of its own, only
+  `language_write_tests::close_log` uses the same save (review fixes)
+- the five copies of `filter_readable_by` (`sandbox_list_named`, `sandbox_link_list`, `ref_list`, `figure_list`,
+  `sandbox_value_list`) could be one function of `sandbox_list` with a `static` return type
+
+## mysql does not work yet
+
+Found while the mysql parameters were fixed (2026-12-20, no test on a mysql server):
+
+- `exe_prepare_mysql` and `exe_direct_mysql` of the prepared block writes send the sql text `PREPARE x FROM '…'` to
+  `mysqli_prepare`, which cannot take it; the reads use `sql_db::mysql_prepared_par`
+- `exe_mysql` treats the `false` of a successful write as an error
+- `load_sql_by_phr_lst`, `_multi`, `by_frm`, `by_src` and `by_source` of the value and result lists pass another number of
+  parameters than placeholders, which is now reported as an error; `group::load_sql_median_user` passes a parameter
+  without placeholder
+
+## the unit and db read tests in parallel
+
+### 1. groups of read tests as own processes
+
+Open points of the test groups (`docs/llm/testing.md` "Groups of db read tests run beside the unit tests"):
+- "the login of the admin user for the web tests has failed" is in `docs/llm/log/2026-12-19_test_log.txt` for the main
+  process and for all six groups. The cause is open; the load of the groups is unlikely, because the main process fails
+  before the first group starts. So these tests are skipped although the run has 0 errors: the user api get tests (by id
+  and by text), the calculator pdf tests, the session check tests and the json api import tests
+- `db_caches` has no unique index, so two groups that miss the same page at the same time can each add a row
+
+## the slow import of many triples
+
+### 1. the save of the unchanged values of a repeated import
+
+There is no easy way yet: the second import of the ABB xbrl fileset saves the 2403 unchanged values with only about 36 per
+second (about 66 seconds, `docs/llm/log/2026-12-19_test_log.txt` line 5865 and following).
+
+## the read of the results by the source phrases
+
+### 1. the parameters and one pattern for the results of any source phrase
+
+Not urgent, because nothing calls `result_list::load_by_src` yet, only the unit tests call `load_sql_by_src`:
+- `load_by_src` calls `load_sql_by_src` without `$usr_tbl`, so each later parameter is used one too early: `$or` as
+  `$usr_tbl`, `$limit` as `$or`, which is then always true, and `$page` as `$limit`
+- `load_sql_by_src` does not use `$limit` and `$page`, so the read has no limit
+- `load_sql_by_src` with `$or` matches the `group_id` with one pattern per phrase. One pattern for all phrases like in
+  `sandbox_value_list::load_sql_by_phr_lst_multi` (`group_id_url::KEY_OR`) is faster: for 538 phrases on the 6397 rows
+  of `values` 0.11 instead of 5.0 seconds
+
+## the status line of a slow api call during one long step
+
+### 1. a status line also during a request to an external source
+
+A request to wikidata, wikipedia or conceptnet waits with a blocking `file_get_contents` (`import_wikidata`,
+`ref_link_wikipedia`, `ref_link_conceptnet`), so an api call sends no status line until the external answer is there. In
+`docs/llm/log/2026-12-19_test_log.txt` (line 5128) this is most likely the 5.8 seconds of `api_ctrl` in the call for the
+word suggestions. To check first: whether a page that asks for the status lines makes such a call.
+
 ## the period between two lines of the test log
 
 Based on `docs/llm/log/2026-12-19_test_log.txt` (6123 lines with a time, 4547 seconds), for the target of "test log"
@@ -494,16 +605,16 @@ sides, so a caller must call `load_phrases` first, as `api/valueList` and `api/r
 ## own sorting of a further unit column
 
 `table_model::col_id_of_phrase` returns no id for the further column of the same phrase in another unit
-(e.g. `potential gain` in htp next to `potential gain` in EUR), because the url names a column by its phrase
-id; so an own sorting `numeric descending of potential gain in htp` of a table that also shows the gain in EUR
+(e.g. `potential gain` in HTP next to `potential gain` in EUR), because the url names a column by its phrase
+id; so an own sorting `numeric descending of potential gain in HTP` of a table that also shows the gain in EUR
 is ignored with `TABLE_ORDER_UNKNOWN`. The populism solutions sort by the gain in EUR, which is the first unit,
-but the other `problem_*_solutions.json` sort by the gain in htp and fail once their table shows the gain in EUR
+but the other `problem_*_solutions.json` sort by the gain in HTP and fail once their table shows the gain in EUR
 too. A defined order needs the column id (int or string) in `row_orders`, `has_column`, `sort_key` and
 `order_url`, which builds a url only for an int id.
 
 The table of the populism solutions also shows the row "one-click hide, populism" of `problem_populism.json`; check
 whether it is a solution of populism or belongs to another table. The gain in EUR of a populism solution uses the
-annual damage of `problem_populism.json`, the gain in htp the long run share, so the two columns have a different
+annual damage of `problem_populism.json`, the gain in HTP the long run share, so the two columns have a different
 time horizon.
 
 A solution whose numbers name its link, e.g. "civic education (populism solution)", is a row of the table by
@@ -520,7 +631,7 @@ A solution whose numbers name its link, e.g. "civic education (populism solution
   following years; until the cause is found the phraseData answer has no results and the sample calculates the
   growth and the share in the browser
 - a verb of a view parameter (`row_verb`, `hierarchy_verb`) is a text in the description of its triple, because a triple cannot point to a verb
-- the tier of an own column is a choice triple from the column item to `mayor`, `main`, `minor` or `marginal`, the to side of the tier keyword, because a triple to `mayor column (system)` itself would be listed by `ui_list::triples_of_types` with the tiers of every table; no code reads the tier of an own column yet
+- the tier of an own column is a choice triple from the column item to `major`, `main`, `minor` or `marginal`, the to side of the tier keyword, because a triple to `major column (system)` itself would be listed by `ui_list::triples_of_types` with the tiers of every table; no code reads the tier of an own column yet
 - `order row (system)` and `table sort` both hold the default sorting of a table, and `order table column (system)` and `table column` both the order of the columns; the code reads `table sort` and `table column` only, so one of each pair should go; until then the sample sets `row_order` as `<column> asc|desc` and has no default sorting, so `row_order` has no triple
 - the phraseData walk of a phrase with own columns keeps every phrase below it as a row, also a kind with rows below it, because a parent row e.g. `ABB Electrification` has its own values; a shared word below the table phrase would add its values and results of every other page, so the rows of an own table must be triples of its owner e.g. `ABB` until the walk can limit the values of a row to the table
 - `row_filter` and `value_conditional_style` hold a minimum number only, although their keywords allow any condition and style rule
@@ -842,9 +953,6 @@ the import files of `src/main/resources/messages` get their translations in de, 
   `docs/llm/log/2026-12-14_data_translation_T8.md`), 28 of them in `accounting.json` e.g. "goodwill", "retained
   earnings" and "net income", which therefore stay English too; the words of a concept name that the main data has
   translated already can take the translation of the main data
-- the descriptions of the values (about 3,800): now the task "the descriptions of the values in every language" of
-  `docs/llm/pending.md`, because a value description is the description of its group, whose user table has the
-  language in its key already
 
 ### the keywords that a script finds by their English name
 
@@ -885,8 +993,7 @@ hold it, so the developer changes them with their fixtures:
   List"
 - `base_views.json`: "problem solutions" (most fastest), "related triples / words / phrases" (that are a this phrase),
   "Ranking" (where a better could be selected); `base_phrases.json`: "global" (effects), "Zurich" (prefered)
-- `solution_prio.json`: "mayor" for major (also the code id `system_column_mayor`), "main column (system)" and "minor
-  column (system)" (if the screen not small), "gain" and "power" with the physics text, "expected return" with a
+- `solution_prio.json`: "main column (system)" and "minor column (system)" (if the screen not small), "gain" and "power" with the physics text, "expected return" with a
   climate text, "table problem ranking by potential loss" outdated (five rows, no phrases of the file)
 - `units.json`: the wikipedia markers "[1]" of steradian, henry, volumetric, transition and Planck constant, the word
   joiners of metre, "Avogadro constant" ×1023 for ×10^23, the litre and volume texts contradict each other, several
@@ -936,8 +1043,8 @@ found by the agents of wave T2 (log `docs/llm/log/2026-12-11_data_translation_T2
 
 chosen by the agents to avoid a clash or deliberately and correct by the check, but a native speaker may prefer
 another name (log `docs/llm/log/2026-12-11_data_translation_T2.md`):
-- "Black" and "White" are "Schwarz" / "Weiß" in German and "Noir" / "Blanc" in French, which differ from the words
-  "black" and "white" only by the upper case; "Schwarze" / "Weiße" would be clearer in German
+- "Black" and "White" are "Schwarz" / "Weiss" in German and "Noir" / "Blanc" in French, which differ from the words
+  "black" and "white" only by the upper case; "Schwarze" / "Weisse" would be clearer in German
 - welfare: the word "welfare" is "Wohlergehen" (and "welfare gap" "Wohlergehenslücke"), but "welfare weight" is
   "Wohlfahrtsgewicht" and "deadweight loss" and the formula of the "avoided welfare loss" use "Wohlfahrtsverlust"
 - zh "gross domestic product" is "国内生产毛额" (the term of Taiwan), because "GDP" has "国内生产总值"; zh "positive"
@@ -997,9 +1104,6 @@ found by the agents of wave T4 (log `docs/llm/log/2026-12-13_data_translation_T4
   journal page number) for their table editor use in `editor_views.json`
 - two spellings as two objects: "polarisation" (`theses_complex_simple.json`) and "polarization" (`populism.json`),
   "life cycle" (the PV files) and "lifecycle" (`problem_proprietary_software_solutions.json`)
-- "mayor" for "major" in the tier names e.g. "mayor column (system)" and "mayor chart type (system)", also in the
-  code ids (`triples::SYSTEM_CHART_TYPE_MAYOR_CODE_ID`), while the description of "level table column (system)"
-  writes "major"
 - grammar: "calculator row group" ("a row has with filters"), "calculator copy" (the number of the verbs),
   "calculator repeat" ("the phrases that is a the item phrase"), "calculator alternative order" ("the operand
   prior"), "main column (system)" and "minor column (system)" (without "is"), "csv (system)" ("written once per
@@ -1045,8 +1149,7 @@ found by the agents of wave T5 and translated as written (log `docs/llm/log/2026
   the file means the discharge of a battery; "PV installation rows production emissions" points to "embodied
   emission"
 - `portfolio_split_calculator.json`: the word "split" has only the description of the MRI study; the "child
-  portfolio" description says "every child portfolio is a child portfolio"; "mayor column (system)" probably means
-  "major"
+  portfolio" description says "every child portfolio is a child portfolio"
 - `share_buy_sell_abb.json`: "net debt to EBITA" is modelled as EBITA per net debt, the inverse ratio, as its
   description says; "third quarter" is the same concept as the word "Q3" of `cbam_calculator.json`
 - the words "VAT" and "GLP" are the acronyms of `ahv_vat_vote.json` and the Alpha-3 codes of the Vatican and
@@ -1160,8 +1263,8 @@ another name (log `docs/llm/log/2026-12-14_data_translation_T6.md`):
 - "row per year" and "headline per year" are de "Jahreswert" (poverty and populism loss) and "pro Jahr" (market power
   and wealth concentration loss), with other words in it, fr, es and zh too; "<base> per year" is es "al año" and
   "por año", and zh and ar differ per file
-- "calculator measure" was aligned by the lead to de Messgröße, it grandezza, fr grandeur, es magnitud, zh 度量, ar
-  مقياس (the agents had chosen Kennzahl, metrica, Maßnahme, 指标 and 衡量指标 too); "global warming cost calculator
+- "calculator measure" was aligned by the lead to de Messgrösse, it grandezza, fr grandeur, es magnitud, zh 度量, ar
+  مقياس (the agents had chosen Kennzahl, metrica, Massnahme, 指标 and 衡量指标 too); "global warming cost calculator
   loss" of `climate_change_costs.json` is the same structure with another English name
 - "health loss" is named after its cause: de "Verlust durch Krankheit", it "perdita da malattia", fr "perte due à la
   maladie", es "pérdida por enfermedad", zh "疾病损失", ar "خسارة بسبب المرض"; the start page phrase "ill health" (de
@@ -1265,7 +1368,7 @@ another name (log `docs/llm/log/2026-12-14_data_translation_T7.md`):
 - the Digital Services Act is it "legge sui servizi digitali" in the texts (the name of an earlier wave) and
   "regolamento sui servizi digitali" in the official title of its source
 - new terms of the calculators: de "Diskursanteil", "Entscheidungsschaden", "fehlallokiert", "gebundene Ausgaben",
-  "Erwerbsleben", "unsichtbarer Anteil", "Anteil der einseitig begründeten Ausgaben" (long), "Anteil außerhalb der
+  "Erwerbsleben", "unsichtbarer Anteil", "Anteil der einseitig begründeten Ausgaben" (long), "Anteil ausserhalb der
   Leistungsgrenze des Verlusts durch Blackbox-KI" (genitive chain); it "quota rilevata", "redditi nell'arco della
   vita", "evidenze"; fr "part sous verrouillage", "dépenses captives", "quote-part captée", "données probantes"; es
   "cuota de dependencia", "desembolso cautivo", "gasto influido", "daño decisional"; zh "受影响支出", "捕捉份额",
@@ -1327,7 +1430,7 @@ doubtful names of wave T8 for a native speaker (log `docs/llm/log/2026-12-14_dat
   geology" de "Lagerstättenkunde"
 - a weaker word because the usual one is taken: "partial" de "teilweise" (de "partiell" is the verb "by parts");
   "reaction" ar "رد فعل"; "tau" de "Kreiskonstante Tau"; "perimeter" de "Umfang einer Figur"; "altitude" de "Höhe
-  (Geodäsie)"; "big" de "groß (Big Five)"; "mortality rate" it "indice di mortalità", zh "人口死亡率", ar "نسبة
+  (Geodäsie)"; "big" de "gross (Big Five)"; "mortality rate" it "indice di mortalità", zh "人口死亡率", ar "نسبة
   الوفيات"; "death rate" zh "死亡率（种群）", ar "معدل الوفاة"; "web" zh "网（交织）"; "magnification" es "aumento
   (óptica)"; "kinetic" ar "حركي (فيزياء)" (kinematic is physics too); the names with a bracket of "consciousness",
   "movement", "network", "social capital", "thought" and "stream"
@@ -1386,7 +1489,7 @@ database:
   (`value_list` confidence and quality marks); marking them changes the expected marks of `start_ui_tests` and
   `value_list_ui_tests` too
 - the potential gain of the first row is a result without a formula, because the gain of the factories is in
-  billion htp while the formula "avoided potential loss" of the database calculates it in trillion EUR from the
+  billion HTP while the formula "avoided potential loss" of the database calculates it in trillion EUR from the
   potential loss and the loss reduction; the gain of the factories needs the unit of the database first
 - only the first row is calculated; the other rows are values
 
@@ -1657,7 +1760,7 @@ make the formula column left aligned
 
 1. Poverty gain 34.1: it needs a tuned factor of 17.9, while the other problems need 0.10 to 2.2. Poverty's gain and bounds are exactly the same as populism's (34.1 / 22.73 / 51.15), and solution_prio.json notes a health/poverty swap. So 34.1 is probably a copy mistake. Only the gain factor value would change.
 2. Market power, wealth concentration and citizen participation loss reduction: in all three, the result only restates an assumed input (the markup share and the demand share = 0.3, the restored position share = 0.5). The row is formally a result, but nothing is derived.
-3. The same definitions are repeated in 7 files. The shared formulas, world GDP 110.047109 and world htp 1189.19 are copied into each problem file, because the importer only reads the file's own data. If one copy changes, the last imported file wins without any warning. The note on "one pair of formulas per file" in docs/llm/pending.md covers the range formulas only. It could be extended to these, and to the fact that the gain factors are placeholders for the missing horizon of the ranking.
+3. The same definitions are repeated in 7 files. The shared formulas, world GDP 110.047109 and world HTP 1189.19 are copied into each problem file, because the importer only reads the file's own data. If one copy changes, the last imported file wins without any warning. The note on "one pair of formulas per file" in docs/llm/pending.md covers the range formulas only. It could be extended to these, and to the fact that the gain factors are placeholders for the missing horizon of the ranking.
 4. The 2-decimal check is too coarse for the small bounds. At 2 decimals, numbers such as 0.004, 0.025, -0.032 and 0.0003 are hardly checked. The education high bound 1.375 → 1.38 only just passes, on half-up rounding.
 5. Stale test data: src/test/php/create/test_values.php:771 still uses the old populism loss of 23.8. It is in-memory test data, so it doesn't break anything, but it no longer matches the start page.
 6. The formula snapshots grow with each problem file. change_formula_wf15 and del_formula_wf16 went from 48 to 156 table rows, because the formula page lists every result. Each further problem file adds about 18 rows to about 15 snapshots.
@@ -2101,6 +2204,8 @@ include in the install.sh script the creation of a crontab job
 
 create a job that checks for some users (the number of users to check should be defined in the config.yaml) if the 'uses_sandbox' is still valid and if not switch off the flag and set the 'last_update' time so that always the least updated users are checked with the next job run
 
+set 'uses_sandbox' also when a user saves an own value: `sandbox_multi::save` inserts the user row without `set_uses_sandbox`, so a user who has changed only values may still get the standard page of the cache
+
 **4. Backend job: sandbox page generation**
 > Implement a backend job (queue-based) that regenerates the sandboxed HTML for a given user+view+object. On completion, write the result to the cache store keyed appropriately for that user's sandbox context, and mark it available for the frontend to fetch on next poll. Include a check to avoid enqueuing a duplicate job if one is already in flight for the same key.
 
@@ -2214,7 +2319,7 @@ before the database upgrade is executed the program should always be updated fir
 
 if ip and user whitelist configuration are switched off and the server is back to the normal stat copy the backup /optional/index.html page to the www root to restore the normal frontpage.
 
-create release scripts for mayor, main, minor and micro releases, which increase the specific release number and reset the minor release number e.g. main changes from 1.2.3.4 to 1.3.0.0
+create release scripts for major, main, minor and micro releases, which increase the specific release number and reset the minor release number e.g. main changes from 1.2.3.4 to 1.3.0.0
 
 Create a page named 'create_release.php' that can be started on a development pc and starts test.php and if successful, increase the version and created a merge request to the release branche. This script can only be started if the development branch is checked out
 
@@ -2522,8 +2627,6 @@ the import result view shows only the summary message; its description asks for 
 the counters of the import object (import::words_done ...) are filled only by import::put, not by import::put_json, which the api and the upload use (import::counts is filled from the data object instead); decide whether the old counters and import::status_text go
 
 the import view has the component "system form button import" next to the upload form, which is no part of the form and has no function, because the upload form has its own submit
-
-the upload form posts to /http/view.php?m=import, the code id of the view, which the frontend maps to the view id, but the check of http/view.php for a change of an ip user (views::IP_BLOCKED_MASKS_IDS) compares the raw mask and misses it; the upload is still refused by user::can_import, but the form should post the view id
 
 the put of api/json (the import of the calculator editor) does not check user::can_import (decided by the developer for the upload of the import view); decide whether a normal user may import only into the own sandbox
 
@@ -3324,9 +3427,9 @@ import above) with a positive and a negative unit test or remove the class; its 
 ## values with more than one number type phrase
 
 `docs/json_findings.md` still lists 105 main data entries with more than one measure unit, percent or factor
-phrase: `"percent","htp"` (65), `"htp","factor"` (25) and `"percent","factor"` (13) in the `problem_*.json` files
+phrase: `"percent","HTP"` (65), `"HTP","factor"` (25) and `"percent","factor"` (13) in the `problem_*.json` files
 and `"person","km2"` (2) in `zurich.json`. Each pair needs one triple with the one type, but the pairs are also
-the operands and results of the formulas of these files, e.g. `"potential loss","percent","htp"`, and of the test
+the operands and results of the formulas of these files, e.g. `"potential loss","percent","HTP"`, and of the test
 fixtures in `test_values.php`, so all of them change together in one step with a test run, and the column and unit
 logic of `value_list` has to show the new triple like the two phrases before.
 
@@ -3386,6 +3489,10 @@ table, with its fixtures and a unit test that compares the two.
 `sandbox::set_owner()` sets the user of the object to the new owner, so if the owner removes an object that other
 users still use, `del()` excludes it afterwards for the new owner and not for the user who removed it. Keep the
 requesting user for the exclude and add a write test with a second user that uses the object.
+
+`sandbox::del()` and `sandbox_multi::del()` also remove the user row of the new owner without writing its content to
+the standard row, so the new owner loses the own number or name, and if no third user has changed the object, the object
+is deleted for all (question 1 of `docs/llm/pending.md`).
 
 ## change log of an exclude without a user row
 
@@ -4510,6 +4617,11 @@ short url pages with the ids of the pod, so they differ from the repository; `sc
 merge and pops them after it, which leaves a stash entry and a warning if the update changes one of the pages, although
 `server_admin.sh update-program` writes them again right after; `update.sh` could restore these pages from the
 repository before the merge like the maintenance page instead of stashing them.
+
+## the automatic update of the pinned pages by a job
+
+Added on 2026-12-20: a job that writes the pinned pages after a change of a pinned config value needs a small root
+service, because `zukunft-jobs.service` blocks `sudo` (`NoNewPrivileges=true`).
 
 ## the docker install and the test run in the install docs
 

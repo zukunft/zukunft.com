@@ -19,6 +19,7 @@
       - activate / deactivate the file based IP  whitelist (else db blacklist)
       - update the program   (git) via script/server_admin.sh update-program
       - upgrade the database       via script/server_admin.sh upgrade-database
+      - update the pinned pages    via script/server_admin.sh update-pinned-pages
 
 
     This file is part of zukunft.com - calc with words
@@ -334,7 +335,7 @@ function page_foot(): string
     return '</main>' . "\n"
         . '<footer class="site-footer"><p>'
         . '<a href="/http/about.php">About</a> &middot; '
-        . '<a href="/http/privacy_policy.html">Privacy Policy</a> &middot; '
+        . '<a href="/http/docs.php?doc=privacy_policy">Privacy Policy</a> &middot; '
         . 'All structured data is available under the '
         . '<a href="https://creativecommons.org/publicdomain/zero/1.0/" title="CC0 License">Creative Commons CC0</a> '
         . 'Licence unless otherwise stated and the '
@@ -518,6 +519,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $error = run_error('Database upgrade', $output, $code);
                     }
                     break;
+                case 'update_pinned_pages':
+                    [$output, $code] = run_admin_script('update-pinned-pages');
+                    $notice = $code === 0 ? 'Update of the pinned pages finished.' : '';
+                    if ($code !== 0) {
+                        $error = run_error('Update of the pinned pages', $output, $code);
+                    }
+                    break;
                 default:
                     $error = 'Unknown action.';
             }
@@ -629,7 +637,8 @@ echo page_head('Server admin');
         <hr>
 
         <h5>Maintenance</h5>
-        <p class="subtitle">These put an offline fallback page live, run the operation, then restore the site.</p>
+        <p class="subtitle">The program update and the database upgrade put an offline fallback page live,
+            run the operation, then restore the site.</p>
 
         <p>
             environment <strong><?= h($env['ENV'] ?? '') ?></strong> &middot;
@@ -654,6 +663,16 @@ echo page_head('Server admin');
             <input type="hidden" name="csrf" value="<?= h($csrf) ?>">
             <input type="hidden" name="action" value="upgrade_database">
             <input type="submit" class="btn" value="Upgrade database">
+        </form>
+        <br>
+        <p>
+            The start pages and the short url pages are written again with the pinned views of the
+            configuration; the site stays online.
+        </p>
+        <form method="post" onsubmit="return confirm('Update the pinned pages now?');">
+            <input type="hidden" name="csrf" value="<?= h($csrf) ?>">
+            <input type="hidden" name="action" value="update_pinned_pages">
+            <input type="submit" class="btn" value="Update the pinned pages">
         </form>
 
         <?php if ($output !== ''): ?>

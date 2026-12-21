@@ -52,6 +52,7 @@ use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\value\value_list;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\result_fields;
 use Zukunft\ZukunftCom\main\php\shared\const\results;
+use Zukunft\ZukunftCom\main\php\shared\const\values;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
@@ -80,6 +81,7 @@ include_once paths::MODEL_GROUP . 'result_id.php';
 include_once paths::MODEL_RESULT . 'result_list.php';
 include_once paths::MODEL_VALUE . 'value_list.php';
 include_once paths::SHARED . 'json_fields.php';
+include_once paths::SHARED_CONST . 'values.php';
 include_once paths::SHARED_CONST . 'words.php';
 include_once paths::SHARED_CONST_FIELDS . 'result_fields.php';
 include_once paths::SHARED_ENUM . 'messages.php';
@@ -211,6 +213,29 @@ class result_tests
         $t->assert_sql_update_user($sc, $res_main, $db_res_main, []);
         $t->assert_sql_update_user($sc, $res, $db_res, []);
         $t->assert_sql_update_user($sc, $usr_res_big_ex, $usr_db_res_big, []);
+        // the owner cannot be calculated again, so only this change of a result is logged
+        foreach ([$t_res->result_prime(), $t_res->result_main(), $t_res->result(), $t_res->result_big()] as $res_own) {
+            $res_own->set_last_update(new DateTime(values::TIME));
+            $t->assert_sql_update_owner($sc, $t->usr2, $res_own);
+            // negative: no statement if the owner stays the same
+            $test_name = 'no statement for the same owner of ' . $res_own->dsp_id();
+            $msg_adm = new user_message($t->usr_admin);
+            $qp_name = $res_own->clone_all()->sql_update_owner($sc, $res_own, $msg_adm)?->name;
+            $t->assert_null($test_name, $qp_name);
+            // negative: no right, so the owner is not changed without any read or write
+            $test_name = '... and a user who is no admin cannot take it over';
+            $t->assert_false($test_name, $res_own->take_ownership($msg_adm));
+        }
+        // a result that its source group has moved to the standard table is selected and logged by its text key
+        $test_name = 'the owner change of a moved result selects and logs the row by its text key';
+        $db_moved = $t_res->result_src_grp_big();
+        $res_moved = $t_res->result_src_grp_big();
+        $res_moved->set_user($t->usr2);
+        $moved_par = $res_moved->sql_update_owner($sc, $db_moved, new user_message($t->usr_admin))?->par ?? [];
+        $t->assert_true($test_name, in_array($db_moved->id(), $moved_par, true));
+        // negative: the id of its prime group is no key of the standard table
+        $test_name = '... and not by the id of its prime group';
+        $t->assert_false($test_name, in_array($db_moved->grp()->id(), $moved_par, true));
         $test_name = 'no user row update of a result if the user row has already all overwrites';
         $qp = $usr_db_res_big->sql_update_user($sc, $usr_db_res_big, $msg, new sql_type_list());
         $qp_name = $qp?->name;

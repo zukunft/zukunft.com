@@ -127,9 +127,6 @@ class triple extends sandbox_code_id
     const string VIEW_ADD = views::TRIPLE_ADD_DETAIL;
     const string VIEW_EDIT = views::TRIPLE_EDIT;
     const string VIEW_DEL = views::TRIPLE_DEL;
-    const int VIEW_ADD_ID = views::TRIPLE_ADD_DETAIL_ID;
-    const int VIEW_EDIT_ID = views::TRIPLE_EDIT_ID;
-    const int VIEW_DEL_ID = views::TRIPLE_DEL_ID;
 
     // crud message id
     const msg_id MSG_ADD = msg_id::TRIPLE_ADD;
@@ -320,6 +317,7 @@ class triple extends sandbox_code_id
     {
         return [
             triple_fields::FLD_NAME_GIVEN => url_var::NAME,
+            triple_fields::FLD_PLURAL => url_var::PLURAL,
             fields::FLD_DESCRIPTION => url_var::DESCRIPTION,
             phrase_fields::FLD_TYPE => url_var::PHRASE_TYPE,
             triple_fields::FLD_WIGHT => url_var::WEIGHT,
@@ -854,7 +852,7 @@ class triple extends sandbox_code_id
     function name_link(
         array  $url_arr = [],
         string $style = '',
-        int $msk_id = views::TRIPLE_ID,
+        int|string $msk_id = views::TRIPLE,
         string $base_url = ''
     ): string
     {
@@ -870,7 +868,7 @@ class triple extends sandbox_code_id
         string  $lan = languages::DEFAULT,
         array   $url_arr = [],
         string  $style = '',
-        int     $msk_id = views::TRIPLE_ID,
+        int|string $msk_id = views::TRIPLE,
         string  $base_url = ''
     ): string
     {
@@ -1166,7 +1164,7 @@ class triple extends sandbox_code_id
         // linked phrase description when the triple has none (e.g. the "Swiss franc"
         // description for "CHF is symbol for Swiss franc")
         if ($lnk_phr != null) {
-            $url = $html->url_back(views::TRIPLE_ID, $this->id());
+            $url = $html->url_back(views::TRIPLE, $this->id());
             $title = $this->get_description();
             if ($title == '') {
                 $title = $lnk_phr->get_description() ?? '';
@@ -1229,7 +1227,7 @@ class triple extends sandbox_code_id
         $result = ''; // reset the html code var
 
         //$btn = new button();
-        //$result .= $btn->yes_no('Is "' . $this->display() . '" wrong?', new html_base()->url_back(views::TRIPLE_DEL_ID, $this->id(), $url_arr));
+        //$result .= $btn->yes_no('Is "' . $this->display() . '" wrong?', new html_base()->url_back(views::TRIPLE_DEL, $this->id(), $url_arr));
         $result .= '<br><br>... and "' . $this->dsp_r() . '" is also wrong.<br><br>If you press Yes, both rules will be removed.';
 
         return $result;

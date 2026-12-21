@@ -13,7 +13,7 @@
     have the title of its view, which the part of a slow page that is sent before the page does not have, so a page
     that stops after "Collecting data" is found (see html_base::loading_start)
 
-    only GET and never a form or a view whose get starts an action (views::GET_ACTION_IDS), so that the check is safe
+    only GET and never a form or a view whose get starts an action (views::GET_ACTION_CODE_IDS), so that the check is safe
     on a production pod; the check of one answer and the list of the pages are pure functions, which are unit tested
     without a pod (unit/pod_check_tests.php); only get asks the pod
 
@@ -106,9 +106,6 @@ class pod_check
     const string FORWARD_PATTERN = '#http-equiv="refresh" content="0; url=([^"]*)"#';
     // the languages of the static start pages, of which pinned_pages writes those with a translation file
     const array START_PAGE_LANGUAGES = [languages::DEFAULT, ...languages::DATA_LANGUAGES];
-    // the views that a visitor cannot open, so the pod decides which other view the visitor gets: the views of an
-    // admin and, with the default config.yaml, the views that change data
-    const array VISITOR_DENIED_IDS = [...views::ADMIN_MASK_IDS, ...views::IP_BLOCKED_MASKS_IDS];
     // what is named for a wrong page behind its url
     const string ISSUE_SEP = '; ';
     const string ISSUE_NO_ANSWER = 'gets no http answer within ' . self::PAGE_TIMEOUT . ' s';
@@ -294,10 +291,10 @@ class pod_check
     function forward_pages(array $view_names): array
     {
         $result = [];
-        foreach (api::FORWARD_VIEWS as $path => $msk_id) {
+        foreach (api::FORWARD_VIEWS as $path => $code_id) {
             // the get of the logout is an action, so it is never called
-            if (!in_array($msk_id, views::GET_ACTION_IDS)) {
-                $result[$path] = $this->view_title($view_names, $msk_id);
+            if (!in_array($code_id, views::GET_ACTION_CODE_IDS, true)) {
+                $result[$path] = $this->view_title($view_names, $code_id);
             }
         }
         $pin_pag = new pinned_pages();
@@ -488,8 +485,8 @@ class pod_check
         $result = [];
         foreach (views::TEST_VIEW_IDS as $msk_id => $code_id) {
             // the get of e.g. the logout is an action, so it is never called
-            if (!in_array($msk_id, views::GET_ACTION_IDS)) {
-                $title = $this->view_title($view_names, $msk_id);
+            if (!in_array($code_id, views::GET_ACTION_CODE_IDS, true)) {
+                $title = $this->view_title($view_names, $code_id);
                 $by_code = $html->page_url([url_var::MASK => $code_id]);
                 $by_id = $html->page_url([url_var::MASK => $msk_id]);
                 $result[$by_code] = $title;
@@ -518,16 +515,20 @@ class pod_check
 
     /**
      * @param array $view_names the name of each view by its code id e.g. of view_names()
-     * @param int $msk_id the pinned id of the view e.g. views::LOGIN_ID
-     * @return string the name of the view, '' for any title if a visitor gets another view or if the view has no name,
-     *                which views_without_name names
+     * @param string $code_id the code id of the view e.g. views::LOGIN
+     * @return string the name of the view that a visitor gets, '' for any title if config.yaml decides which one or if
+     *                the view has no name, which views_without_name names
      */
-    private function view_title(array $view_names, int $msk_id): string
+    private function view_title(array $view_names, string $code_id): string
     {
         $result = '';
-        $code_id = new views()->id_to_code_id($msk_id);
-        $denied = in_array($msk_id, self::VISITOR_DENIED_IDS);
-        if (!$denied and array_key_exists($code_id, $view_names)) {
+        // a visitor gets the start view instead of an admin view (frontend::admin_mask_denied)
+        if (in_array($code_id, views::ADMIN_MASK_CODE_IDS, true)) {
+            $code_id = views::START_CODE;
+        }
+        // the default config.yaml blocks the views that change data for a visitor
+        $may_be_blocked = in_array($code_id, views::IP_BLOCKED_MASKS_CODE_IDS, true);
+        if (!$may_be_blocked and array_key_exists($code_id, $view_names)) {
             $result = $view_names[$code_id];
         }
         return $result;

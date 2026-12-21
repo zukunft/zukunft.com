@@ -196,8 +196,9 @@ body {
 .doc-page {
     width: 100%;
     max-width: 50rem;
-    text-align: left;
+    text-align: start;
     line-height: 1.5;
+    overflow-wrap: anywhere; /* a long url wraps on a small screen */
 }
 
 .doc-page h1,
@@ -365,6 +366,72 @@ body {
 /* navbar logo */
 .logo-nav {
     height: 4em;
+}
+
+/* one column on the screen of a phone, below the width where bootstrap shows the col-md-* columns beside each other */
+@media (max-width: 767.98px) {
+    /* the search on a line of its own below the logo and the icons */
+    .site-header > form {
+        position: static;
+        transform: none;
+        order: 1;
+        flex-basis: 100%;
+        margin: 0.5rem 0 0 !important; /* wins over the bootstrap margin classes of the form */
+    }
+
+    .site-header > .col-md-2 {
+        width: auto;
+    }
+
+    /* an open menu stays inside the screen */
+    .view-menu,
+    .lang-menu,
+    .user-menu {
+        position: static;
+    }
+
+    .view-menu ul,
+    .lang-menu ul,
+    .user-menu ul {
+        top: 4rem;
+        right: 1rem;
+        max-width: calc(100vw - 2rem);
+        max-height: 80vh;
+        overflow: auto;
+    }
+
+    .view-menu ul a,
+    .lang-menu ul a,
+    .user-menu ul a {
+        white-space: normal;
+    }
+
+    /* the buttons of a form as wide as their text */
+    .main-container form .btn.col-1 {
+        flex: 0 0 auto;
+        width: auto;
+    }
+
+    /* the phrases of a value wrap beside its number */
+    .value-items .value-name {
+        white-space: normal;
+        text-align: start;
+    }
+
+    .value-items .value-num {
+        white-space: nowrap;
+    }
+
+    /* a long word of a table wraps, and a table that is still wider scrolls without moving the page */
+    .main-container > * {
+        max-width: 100%;
+    }
+
+    .main-container table {
+        display: block;
+        max-width: 100%;
+        overflow-x: auto;
+    }
 }
 
 /* logo on about page */

@@ -282,7 +282,7 @@ class files
     // the main reason of each problem with the loss it causes for the reason column of the ranking
     const string PROBLEM_MAIN_REASONS_FILE = self::DATA_START_PAGE_PATH . 'problem_main_reasons' . self::JSON;
     // the chart types and the charts of the start page added after solution_prio.json, e.g. the
-    // leverage plot of the table with the mayor columns only
+    // leverage plot of the table with the major columns only
     const string START_PAGE_CHARTS_FILE = self::MESSAGE_PATH . 'start_page_charts' . self::JSON;
     // the placeholder views of the table and the calculation editor (docs/table_creation.md)
     const string EDITOR_VIEWS_FILE = self::MESSAGE_PATH . 'editor_views' . self::JSON;

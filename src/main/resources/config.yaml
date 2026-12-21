@@ -314,7 +314,7 @@ zukunft.com:
         startup:
           welcome text:
             sys-conf-value: "Welcome to zukunft.com. This open source and open data system could help to avoid wrong decisions based on structured data. {intro} This early version {version} already contains some samples:"
-            tooltip-comment: "the text below the logo of the start page (index.html), which the test run writes like the pinned views; {version} is replaced by the version of version.txt, because a version number written here would be outdated by the next version, and {intro} by the intro link"
+            tooltip-comment: "the text below the logo of the start page (index.html), which like the pinned views is written by the button of the server admin page or the next program update; {version} is replaced by the version of version.txt, because a version number written here would be outdated by the next version, and {intro} by the intro link"
           intro link:
             sys-conf-value: "Click here for more details."
             tooltip-comment: "the text of the link to the idea and introduction of zukunft.com (docs/idea_and_intro.md) in the welcome text of the start page"
@@ -325,7 +325,7 @@ zukunft.com:
             sys-conf-value: "To be able to change data in this version {version}, please"
             tooltip-comment: "the text above the signup and the login button of the start page (index.html); {version} is replaced by the version of version.txt"
           pinned views:
-            tooltip-comment: "the views linked below the welcome text and above the search text of the start page (index.html), one paragraph per view with its name as the link and its tooltip in the line below; the key is the url name for direct typing e.g. zukunft.com/pv; with an empty url, which is not saved as a value, the test run creates the url from the view name and the phrase name, because their ids differ by pod; the description of the pinned view of the start view (problems) is shown by the start view above its table; languages lists the code ids of the languages whose start page links the view e.g. de for index_de.html, with the name, the tooltip and the description in English in the view itself and in each other language below its code id"
+            tooltip-comment: "the views linked below the welcome text and above the search text of the start page (index.html), one paragraph per view with its name as the link and its tooltip in the line below; the key is the url name for direct typing e.g. zukunft.com/pv; with an empty url, which is not saved as a value, the write of the pages creates the url from the view name and the phrase name, because their ids differ by pod; the description of the pinned view of the start view (problems) is shown by the start view above its table; languages lists the code ids of the languages whose start page links the view e.g. de for index_de.html, with the name, the tooltip and the description in English in the view itself and in each other language below its code id"
             problems:
               languages: "en, de, it, fr, es, zh, ar"
               url: "/http/view.php?m=1&dla=table_chart"
@@ -337,7 +337,7 @@ zukunft.com:
               de:
                 name: "Globale Probleme"
                 tooltip: "die globalen Probleme, die voraussichtlich die Schäden verursachen, mit der vorgeschlagenen Lösung des Problems"
-                description: "Dies ist eine Prioritätenliste der größten globalen Probleme, die gelöst werden sollten. Wenn Sie denken, dass diese Liste nicht stimmt, können Sie die zugrunde liegenden Annahmen anpassen, indem Sie sich die Berechnungen genauer ansehen und die Zahlen ändern. Im Moment müssen Sie sich zuerst anmelden, damit Ihre Annahme gespeichert werden kann, ohne die Liste für andere Benutzer direkt zu beeinflussen. Wenn Sie die Liste für richtig halten, ist der Vorschlag, bei der Lösung der Probleme mit den vorgeschlagenen Lösungen zu helfen."
+                description: "Dies ist eine Prioritätenliste der grössten globalen Probleme, die gelöst werden sollten. Wenn Sie denken, dass diese Liste nicht stimmt, können Sie die zugrunde liegenden Annahmen anpassen, indem Sie sich die Berechnungen genauer ansehen und die Zahlen ändern. Im Moment müssen Sie sich zuerst anmelden, damit Ihre Annahme gespeichert werden kann, ohne die Liste für andere Benutzer direkt zu beeinflussen. Wenn Sie die Liste für richtig halten, ist der Vorschlag, bei der Lösung der Probleme mit den vorgeschlagenen Lösungen zu helfen."
               it:
                 name: "Problemi globali"
                 tooltip: "i problemi globali che si prevede causino i danni, con la soluzione proposta per risolvere il problema"

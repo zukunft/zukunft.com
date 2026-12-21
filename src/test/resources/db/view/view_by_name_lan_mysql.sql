@@ -25,6 +25,9 @@ PREPARE view_by_name_lan FROM
                              AND lo.view_name = ?)) OR ((u.view_name = ? OR (s.view_name = ?
                              AND u.view_name IS NULL)) IS TRUE
                              AND NOT EXISTS (SELECT ns.view_id FROM views ns
+     LEFT JOIN user_views nu  ON ns.view_id = nu.view_id
+                             AND nu.user_id = ?
+                             AND nu.language_id = 1
      LEFT JOIN user_views nlu ON ns.view_id = nlu.view_id
                              AND nlu.user_id = ?
                              AND nlu.language_id = ?
@@ -32,4 +35,5 @@ PREPARE view_by_name_lan FROM
                              AND nlo.user_id = ns.user_id
                              AND nlo.language_id = ?
          WHERE (nlu.view_name = COALESCE(u.view_name, s.view_name) OR (nlu.view_name IS NULL
-           AND nlo.view_name = COALESCE(u.view_name, s.view_name))))))';
+           AND nlo.view_name = COALESCE(u.view_name, s.view_name)))
+           AND COALESCE(nu.excluded, ns.excluded, 0) = 0)))';

@@ -413,18 +413,18 @@ class phrase_list_tests
 
         // the tier of a column says on which screens it is shown, so the table can hide a column
         // per screen size instead of dropping it; the "loss" and the "potential loss" column are
-        // defined as mayor columns, the "reason" column as a main and the "cost" column as a
+        // defined as major columns, the "reason" column as a main and the "cost" column as a
         // minor column
         // the tier is named by its code id, because the api sends its name in the language of the page
         // the column and its units are named by their phrase id, because the api sends the related phrases in the
         // language of the page, but the phrases of the numbers in the default language
         $phr_lst_ui = $t_phr->list_columns_potential_loss_ui();
-        $test_name = 'the tier of a mayor column is returned';
+        $test_name = 'the tier of a major column is returned';
         $t->assert($test_name, $phr_lst_ui->column_tier(word_names::LOSS_ID),
-            triples::SYSTEM_COLUMN_MAYOR_CODE_ID);
+            triples::SYSTEM_COLUMN_MAJOR_CODE_ID);
         $test_name = '... also for a column built from a triple';
         $t->assert($test_name, $phr_lst_ui->column_tier($pot_loss_id),
-            triples::SYSTEM_COLUMN_MAYOR_CODE_ID);
+            triples::SYSTEM_COLUMN_MAJOR_CODE_ID);
         $test_name = 'the tier of a main column is returned';
         $t->assert($test_name, $t_phr->list_global_problems_ui()->column_tier(word_names::REASON_ID),
             triples::SYSTEM_COLUMN_MAIN_CODE_ID);
@@ -439,7 +439,7 @@ class phrase_list_tests
         $test_name = 'the tier with a name in another language is found by its code id';
         $phr_lst_ui = $t_phr->list_columns_loss_de_ui();
         $t->assert($test_name, $phr_lst_ui->column_tier(word_names::LOSS_ID),
-            triples::SYSTEM_COLUMN_MAYOR_CODE_ID);
+            triples::SYSTEM_COLUMN_MAJOR_CODE_ID);
         $test_name = '... so its column is named';
         $t->assert($test_name, $phr_lst_ui->column_ids(), [word_names::LOSS_ID]);
         $test_name = '... and has its column phrase';
@@ -448,7 +448,7 @@ class phrase_list_tests
         $test_name = 'the tier without code id is found by its name in the default language';
         $phr_lst_ui = $t_phr->list_columns_loss_tier_without_code_id_ui();
         $t->assert($test_name, $phr_lst_ui->column_tier(word_names::LOSS_ID),
-            triples::SYSTEM_COLUMN_MAYOR_CODE_ID);
+            triples::SYSTEM_COLUMN_MAJOR_CODE_ID);
         // negative: a triple named like a tier in German, but without the code id of the tier, is no tier
         $test_name = 'a phrase linked to a tier with a name in another language but without code id has no tier';
         $phr_lst_ui = $t_phr->list_columns_loss_de_without_code_id_ui();
@@ -458,13 +458,13 @@ class phrase_list_tests
         $test_name = '... and no column phrase';
         $t->assert($test_name, $phr_lst_ui->column_phrases(), []);
 
-        // a column can be defined per unit, e.g. the potential gain in EUR as a mayor and in htp
+        // a column can be defined per unit, e.g. the potential gain in EUR as a major and in HTP
         // as a minor column, where the unit names the measure whatever the scaling
         $phr_lst_ui = $t_phr->list_columns_gain_units_ui();
         $pot_gain_id = -triple_names::POTENTIAL_GAIN_ID;
         $test_name = 'the tier of a column in a unit is the tier of its unit definition';
         $t->assert($test_name, $phr_lst_ui->column_tier($pot_gain_id,
-            [word_names::TRILLION_ID, word_names::EUR_ID]), triples::SYSTEM_COLUMN_MAYOR_CODE_ID);
+            [word_names::TRILLION_ID, word_names::EUR_ID]), triples::SYSTEM_COLUMN_MAJOR_CODE_ID);
         $test_name = '... also for the other unit';
         $t->assert($test_name, $phr_lst_ui->column_tier($pot_gain_id,
             [word_names::BILLION_ID, word_names::HTP_ID]), triples::SYSTEM_COLUMN_MINOR_CODE_ID);
@@ -475,7 +475,7 @@ class phrase_list_tests
         // negative: a definition for any unit is the fallback for a unit without a definition
         $test_name = 'a column in an undefined unit has the tier of the definition for any unit';
         $t->assert($test_name, $t_phr->list_columns_potential_gain_ui()->column_tier(
-            $pot_gain_id, [$pct_id]), triples::SYSTEM_COLUMN_MAYOR_CODE_ID);
+            $pot_gain_id, [$pct_id]), triples::SYSTEM_COLUMN_MAJOR_CODE_ID);
         $test_name = 'the definitions per unit name the column phrase once';
         $t->assert($test_name, $phr_lst_ui->column_ids(), [$pot_gain_id]);
 
@@ -487,7 +487,7 @@ class phrase_list_tests
             word_names::SOLUTION_ID, -triple_names::POTENTIAL_GAIN_ID];
         $t->assert_contains($test_name, $ren_lst->column_ids(), $col_ids);
         $test_name = '... with the same tier';
-        $t->assert($test_name, $ren_lst->column_tier($pot_loss_id), triples::SYSTEM_COLUMN_MAYOR_CODE_ID);
+        $t->assert($test_name, $ren_lst->column_tier($pot_loss_id), triples::SYSTEM_COLUMN_MAJOR_CODE_ID);
         // negative: the name in the default language would select no column, so only the id joins the two answers
         $test_name = '... but no column phrase has the name in the default language';
         $ren_names = array_map(fn($phr) => $phr->name(), $ren_lst->column_phrases());
@@ -604,7 +604,7 @@ class phrase_list_tests
         $test_name = 'the sub types of a type are in the order of their definition';
         $typ = $phr_lst_ui->get_by_name(triple_names::SYSTEM_COLUMN, $msg_ui);
         $sub_names = array_map(fn($sub) => $sub->name(), $phr_lst_ui->sub_types($typ, $msg_ui));
-        $t->assert($test_name, $sub_names, [triple_names::SYSTEM_COLUMN_MAYOR, triple_names::SYSTEM_COLUMN_MINOR]);
+        $t->assert($test_name, $sub_names, [triple_names::SYSTEM_COLUMN_MAJOR, triple_names::SYSTEM_COLUMN_MINOR]);
         $msg_ui->reset();
         // the name of a phrase in the list is found without a backend call, e.g. the selected phrase of an editor
         $test_name = 'a phrase of the list is found by its name';
@@ -615,13 +615,13 @@ class phrase_list_tests
         $msg_ui->reset();
         // an unknown name would ask the backend, which a unit test has not, so only names of the list are tested
         $test_name = '... and another phrase of the list too';
-        $mayor_found = $phr_lst_ui->load_or_get_by_name(triple_names::SYSTEM_COLUMN_MAYOR, $msg_ui);
-        $t->assert($test_name, $mayor_found?->name(), triple_names::SYSTEM_COLUMN_MAYOR);
+        $major_found = $phr_lst_ui->load_or_get_by_name(triple_names::SYSTEM_COLUMN_MAJOR, $msg_ui);
+        $t->assert($test_name, $major_found?->name(), triple_names::SYSTEM_COLUMN_MAJOR);
         $msg_ui->reset();
         $test_name = 'a type without sub types is its own sub type';
-        $tier = $phr_lst_ui->get_by_name(triple_names::SYSTEM_COLUMN_MAYOR, $msg_ui);
+        $tier = $phr_lst_ui->get_by_name(triple_names::SYSTEM_COLUMN_MAJOR, $msg_ui);
         $sub_names = array_map(fn($sub) => $sub->name(), $phr_lst_ui->sub_types($tier, $msg_ui));
-        $t->assert($test_name, $sub_names, [triple_names::SYSTEM_COLUMN_MAYOR]);
+        $t->assert($test_name, $sub_names, [triple_names::SYSTEM_COLUMN_MAJOR]);
         $msg_ui->reset();
         $test_name = 'the triples of a type that are built from a parent are listed';
         $par_lst = $phr_lst_ui->parents_all($phr, $msg_ui);
@@ -678,6 +678,51 @@ class phrase_list_tests
         $t->assert($test_name, new phrase_list_ui()->with_link_index()->parent_names($phr), []);
 
 
+        $t->subheader($ts . 'request cache');
+
+        $msg_ui = new user_message_ui();
+        $phr_lst_ui = $t_phr->list_global_problems_ui();
+        $gwp = $t_phr->list_global_problems_second_parent_ui()->get(triple_names::GWP_ID * -1);
+        $test_name = 'the triples from a phrase are its children';
+        $t->assert($test_name, $phr_lst_ui->children($phr, $msg_ui)->ids(), [triple_names::GLOBAL_WARMING_PROBLEM_ID * -1]);
+        $test_name = '... also a triple that is added later';
+        $phr_lst_ui->add($gwp, $msg_ui);
+        $child_ids = [triple_names::GLOBAL_WARMING_PROBLEM_ID * -1, triple_names::GWP_ID * -1];
+        $t->assert($test_name, $phr_lst_ui->children($phr, $msg_ui)->ids(), $child_ids);
+        $test_name = '... and only those with the verb if one is given';
+        $t->assert($test_name, $phr_lst_ui->children($phr, $msg_ui, $gwp->get_verb())->ids(), $child_ids);
+        // negative: another verb, a phrase that is only the to side and a removed triple
+        $test_name = '... but none with another verb';
+        $other_vrb = $phr_lst_ui->get(triple_names::GLOBAL_WARMING_ID * -1)->get_verb();
+        $t->assert($test_name, $phr_lst_ui->children($phr, $msg_ui, $other_vrb)->ids(), []);
+        $test_name = 'a phrase without a triple from it has no children';
+        $t->assert($test_name, $phr_lst_ui->children($gwp->get_to(), $msg_ui)->ids(), []);
+        $test_name = 'a removed triple is no child any more';
+        $phr_lst_ui->unset_by_id($gwp->id());
+        $t->assert($test_name, $phr_lst_ui->children($phr, $msg_ui)->ids(), [triple_names::GLOBAL_WARMING_PROBLEM_ID * -1]);
+
+        $test_name = 'a phrase is replaced by the phrase of the cache with the same id';
+        $cac_phr = $phr_lst_ui->get($phr->id());
+        $t->assert_true($test_name, $phr_lst_ui->cached_phrase($phr) === $cac_phr);
+        // negative: a phrase that the cache does not have stays itself
+        $test_name = '... and stays itself if the cache does not have it';
+        $t->assert_true($test_name, $phr_lst_ui->cached_phrase($gwp) === $gwp);
+
+        $test_name = 'the symbols of a phrase';
+        $sym_lst = $t_phr->list_unit_symbol_cache_ui();
+        $mio = $sym_lst->get(word_names::MIO_ID);
+        $mio_symbol = $sym_lst->get(triple_names::MIO_SYMBOL_ID * -1);
+        $t->assert($test_name, $sym_lst->symbols_of($mio)->ids(), [word_names::MIO_SHORT_ID, word_names::M_ID]);
+        $test_name = '... but not of a symbol triple that is removed later';
+        $sym_lst->unset_by_id($mio_symbol->id());
+        $t->assert($test_name, $sym_lst->symbols_of($mio)->ids(), [word_names::M_ID]);
+        $test_name = '... and again if it is added';
+        $sym_lst->add($mio_symbol, $msg_ui);
+        $t->assert($test_name, $sym_lst->symbols_of($mio)->ids(), [word_names::M_ID, word_names::MIO_SHORT_ID]);
+        // negative: a phrase that is itself a symbol has none
+        $test_name = 'a symbol has no symbol';
+        $t->assert($test_name, $sym_lst->symbols_of($sym_lst->get(word_names::M_ID))->ids(), []);
+
 
         $t->subheader($ts . 'import names');
 
@@ -711,6 +756,18 @@ class phrase_list_tests
         $phr = $phr_lst->get_by_name(word_names::TEST_ADD_PLURAL, $msg);
         $t->assert($test_name, $phr?->name(), word_names::TEST_ADD);
         $t->assert_msg($test_name, $msg);
+        $test_name = '... and a triple by its plural';
+        $trp = new test_triples($t)->triple();
+        $trp->plural = triple_names::MATH_CONST_PLURAL;
+        $phr_lst->add_by_key($trp->phrase());
+        $phr = $phr_lst->get_by_name(triple_names::MATH_CONST_PLURAL, $msg);
+        $t->assert($test_name, $phr?->name(), triple_names::MATH_CONST);
+        // negative: a triple without plural is found only by its name
+        $test_name = '... but not a triple without plural';
+        $phr_lst = new phrase_list($t->usr1);
+        $phr_lst->add_by_key(new test_triples($t)->triple()->phrase());
+        $found = in_array(triple_names::MATH_CONST_PLURAL, array_keys($phr_lst->name_pos_lst()));
+        $t->assert_false($test_name, $found);
 
 
         $t->subheader($ts . 'combined objects like phrases should not be used for im- or export, so not tests is needed. Instead the single objects like word or triple should be im- and exported');

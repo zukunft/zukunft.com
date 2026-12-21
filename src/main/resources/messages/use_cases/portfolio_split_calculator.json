@@ -246,7 +246,7 @@
     {"name": "zukunft.com"},
     {"name": "system"},
     {"name": "column"},
-    {"name": "mayor"},
+    {"name": "major"},
     {"name": "calculator"},
     {"name": "label"},
     {"name": "hint"},
@@ -3006,8 +3006,8 @@
     {"from": "UBS Group AG", "verb": "issue", "to": "UBSG"},
     {"name": "zukunft.com system", "from": "zukunft.com", "verb": "is a", "to": "system", "description": "keyword for system internal triples such as the column definitions"},
     {"name": "column (system)", "from": "column", "verb": "can be", "to": "zukunft.com system", "description": "keyword for columns used by the system components"},
-    {"name": "mayor column (system)", "from": "column (system)", "verb": "can be", "to": "mayor", "description": "keyword for columns that should be shown in a table even if the screen is small"},
-    {"name": "column parent portfolio", "from": "parent portfolio", "verb": "can be", "to": "mayor column (system)", "description": "the table column with the numbers of the parent portfolio",
+    {"name": "major column (system)", "from": "column (system)", "verb": "can be", "to": "major", "description": "keyword for columns that should be shown in a table even if the screen is small"},
+    {"name": "column parent portfolio", "from": "parent portfolio", "verb": "can be", "to": "major column (system)", "description": "the table column with the numbers of the parent portfolio",
       "translations": {
         "de": {
           "name": "Spalte Portfolio des Elternteils",
@@ -3035,7 +3035,7 @@
         }
       }
     },
-    {"name": "column first child portfolio", "from": "first child portfolio", "verb": "can be", "to": "mayor column (system)", "description": "the table column with the numbers of the first child portfolio",
+    {"name": "column first child portfolio", "from": "first child portfolio", "verb": "can be", "to": "major column (system)", "description": "the table column with the numbers of the first child portfolio",
       "translations": {
         "de": {
           "name": "Spalte Portfolio des ersten Kindes",
@@ -3063,7 +3063,7 @@
         }
       }
     },
-    {"name": "column second child portfolio", "from": "second child portfolio", "verb": "can be", "to": "mayor column (system)", "description": "the table column with the numbers of the second child portfolio",
+    {"name": "column second child portfolio", "from": "second child portfolio", "verb": "can be", "to": "major column (system)", "description": "the table column with the numbers of the second child portfolio",
       "translations": {
         "de": {
           "name": "Spalte Portfolio des zweiten Kindes",

@@ -1385,7 +1385,7 @@ class test_mappers
                 break;
             case db_object::class:
                 if ($msk_id == views::START_ID
-                    or in_array($msk_id, views::CONFIRM_MASKS_IDS)) {
+                    or in_array(url_var::view_code_id($msk_id), views::CONFIRM_MASKS_CODE_IDS, true)) {
                     // for the start page no additional vars in the url are needed
                     $obj = new db_object();
                 } else {
@@ -1919,6 +1919,7 @@ class test_mappers
         $url_array[] = [url_var::TYPE, $trp->type_id($msg)];
         $url_array[] = [url_var::NAME, $trp->name()];
         $url_array[] = [url_var::NAME_GIVEN, $trp->name_given()];
+        $url_array[] = [url_var::PLURAL, $trp->plural];
         $url_array[] = [url_var::DESCRIPTION, $trp->get_description()];
         $url_array[] = [url_var::SHARE, $trp->share_id()];
         $url_array[] = [url_var::PROTECTION, $trp->protection_id()];
