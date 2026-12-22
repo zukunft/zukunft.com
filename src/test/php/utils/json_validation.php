@@ -122,6 +122,8 @@ class json_validation
         test_files::IMPORT_CURRENCY_WIKI,
         test_files::IMPORT_CURRENCY_CONTEXT,
         test_paths::RESOURCE . test_paths::IMPORT_FORMAT_TEST,
+        // the converted 0.0.2 data with the old names, which import_tests checks
+        test_paths::IMPORT_V002,
     ];
 
     // the classes that name a json file with a const, checked to tell a file that no const names
@@ -791,8 +793,8 @@ class json_validation
     {
         foreach ($json_array[json_fields::VALUES] ?? [] as $entry) {
             $name = is_array($entry) ? $this->translation_text($entry, json_fields::NAME) : '';
-            $has_trl = is_array($entry)
-                && array_filter(array_column($this->translation_list($entry), json_fields::NAME)) != [];
+            $has_trl = (is_array($entry)
+                and array_filter(array_column($this->translation_list($entry), json_fields::NAME)) != []);
             if ($name != '' or $has_trl) {
                 $phr_names = (array)($entry[json_fields::WORDS] ?? []);
                 // the order of the phrases does not matter for the group

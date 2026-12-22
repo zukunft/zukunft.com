@@ -150,6 +150,7 @@ class all_unit_read_tests extends all_unit_tests
     function run_test_group(all_tests $t, string $group): void
     {
         $msg = new user_message();
+        $t->set_parallel_groups(test_processes::groups_at_once($group));
         // the global frontend cache $ui_sys, which the unit tests have created before in a run in one process
         new test_lib()->ui_test_cache($t->usr_dev, $t, new user_message_ui());
         if ($group == test_processes::SYSTEM) {
@@ -171,7 +172,7 @@ class all_unit_read_tests extends all_unit_tests
     /**
      * the db read tests that need no test row and write nothing, so that an installed pod is checked without a
      * change of its database (test/test_installation.php); the read tests that are left out write or need a test
-     * row (see docs/llm/log/2026-12-12_installation_test.md)
+     * row (see docs/llm/dev-log/2026-12-12_installation_test.md)
      *
      * @param all_tests $t the test object to collect the errors and calculate the execution times
      * @param frontend $ui with the types of the test resources, because the types api writes the type cache

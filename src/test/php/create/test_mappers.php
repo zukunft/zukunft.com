@@ -533,7 +533,7 @@ class test_mappers
                 $obj = $t_wrd->word_filled_add();
                 break;
             case verb::class:
-                $obj = $t_vrb->verb_filled();
+                $obj = $t_vrb->verb_filled_add();
                 break;
             case triple::class:
                 $wrd = $cac->get_first_word();
@@ -547,7 +547,7 @@ class test_mappers
                 }
                 break;
             case source::class:
-                $obj = $t_src->source_filled();
+                $obj = $t_src->source_filled_add();
                 break;
             case ref::class:
                 $obj = $t_ref->reference_plus();
@@ -565,7 +565,7 @@ class test_mappers
                 $obj = $t_msk->view_filled_add();
                 break;
             case component::class:
-                $obj = $t_cmp->component_filled();
+                $obj = $t_cmp->component_filled_add();
                 break;
             case view_relation::class:
                 $obj = $t_msk->view_relation_filled();

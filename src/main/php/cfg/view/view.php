@@ -852,7 +852,7 @@ class view extends sandbox_code_id
     function load_sql(sql_creator $sc, string $query_name): sql_par
     {
         $sc->set_class($this::class);
-        // the texts of a view in the language of the request (docs/llm/log/2026-12-08_language_L3b.md)
+        // the texts of a view in the language of the request (docs/llm/dev-log/2026-12-08_language_L3b.md)
         return parent::load_sql_fields(
             $sc, $query_name,
             view_db::FLD_NAMES,

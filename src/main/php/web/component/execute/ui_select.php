@@ -408,7 +408,7 @@ class ui_select
         $html = new html_base();
 
         $result = $html->form_hidden(url_var::STEP, url_var::STEP_CONFIRMED);
-        $result .= $html->form_view(views::VALUE, prefix: url_var::BACK);
+        $result .= $html->form_view_hidden(views::VALUE, prefix: url_var::BACK);
         return $result;
     }
 

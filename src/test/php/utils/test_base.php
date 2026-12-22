@@ -120,6 +120,8 @@ use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_translation;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_value;
 use Zukunft\ZukunftCom\main\php\cfg\system\ip_range;
 use Zukunft\ZukunftCom\main\php\cfg\system\job;
+use Zukunft\ZukunftCom\main\php\cfg\system\job_db;
+use Zukunft\ZukunftCom\main\php\cfg\system\job_list;
 use Zukunft\ZukunftCom\main\php\cfg\system\pod;
 use Zukunft\ZukunftCom\main\php\cfg\system\sys_log;
 use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_db;
@@ -175,6 +177,7 @@ use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\test\php\create\test_const;
 use Zukunft\ZukunftCom\test\php\create\test_db_load;
 use Zukunft\ZukunftCom\test\php\create\test_users;
+use Closure;
 use DOMDocument;
 use DOMElement;
 use Exception;
@@ -204,6 +207,8 @@ include_once paths::MODEL_LOG . 'change_log_list.php';
 include_once paths::MODEL_LOG . 'change_log_link_list.php';
 include_once paths::MODEL_PHRASE . 'phrase_types.php';
 include_once paths::MODEL_SYSTEM . 'job_type.php';
+include_once paths::MODEL_SYSTEM . 'job_db.php';
+include_once paths::MODEL_SYSTEM . 'job_list.php';
 include_once paths::MODEL_SYSTEM . 'sys_log.php';
 include_once paths::MODEL_SYSTEM . 'sys_log_db.php';
 include_once paths::MODEL_SYSTEM . 'sys_log_status.php';
@@ -546,6 +551,9 @@ class test_base
     private float $progress_sec = 0;
     private int $progress_ob_level = 0; // the output buffers of the test run itself, so that a progress line is never collected
     private string $last_test_name = ''; // so that a progress line names where the test run is
+    private string $section_name = ''; // the last header or subheader, so that a progress line names the test step
+    // the test groups that run at the same time incl. this one, because they share the cpu and the database
+    private int $parallel_groups = 1;
 
     // the counter of the error for the summery
     private int $error_counter;
@@ -604,17 +612,20 @@ class test_base
 
     /**
      * let the backend timing and the frontend steps write a progress line to the test log, so that the log shows
-     * what a long test does; called again by each assert, because a test may replace the frontend cache and the
-     * line names the test object that runs
+     * what a long test does; called again by each assert and after a new frontend cache (test_lib::ui_test_cache),
+     * because a test may replace the frontend cache and the line names the test object that runs
      *
      * @return void
      */
-    private function attach_progress(): void
+    function attach_progress(): void
     {
         global $sys;
         global $ui_sys;
-        $running = fn(string $step) => $this->progress('running ' . $step . ', '
-            . round(microtime(true) - $this->section_start_time, 1) . ' sec after "' . $this->last_test_name . '"');
+        // the line as a closure, so that the detail of a frontend step e.g. the result that is calculated is
+        // only built if a line is due
+        $running = fn(string $step, ?Closure $detail = null) => $this->progress(fn() => self::progress_text(
+            $this->section_name, $this->last_test_name, microtime(true) - $this->section_start_time,
+            self::step_with_detail($step, $detail)));
         if ($sys?->times != null) {
             // the backend step with the sql that runs and its first parameters e.g. "db_read of sql word_by_id with 12"
             $times = $sys->times;
@@ -626,22 +637,53 @@ class test_base
     }
 
     /**
+     * @param string $section the header or subheader of the test step that runs e.g. "unit ui system views"
+     * @param string $last_test the name of the last test, empty before the first test
+     * @param float $sec the seconds since the last test
+     * @param string $step the backend or frontend step that runs, with the sql as its last part
+     * @return string the progress line that names the test step first and the sql last
+     *                e.g. 'db read phrase data after "a word is loaded", 2.1 sec, running db_read of sql word_by_id'
+     */
+    static function progress_text(string $section, string $last_test, float $sec, string $step): string
+    {
+        $where = trim($section);
+        if ($last_test != '') {
+            $where = trim($where . ' after "' . $last_test . '"');
+        }
+        return implode(', ', array_filter([$where, round($sec, 1) . ' sec', 'running ' . $step]));
+    }
+
+    /**
+     * @param string $step the name of the step that runs e.g. "calculator copies"
+     * @param Closure|null $detail returns the data that the step works on e.g. 'round 2: "x" (14 open)'; null for none
+     * @return string the step with its detail e.g. 'calculator copies round 2: "x" (14 open)'
+     */
+    static function step_with_detail(string $step, ?Closure $detail): string
+    {
+        return trim($step . ' ' . ($detail === null ? '' : $detail()));
+    }
+
+    /**
      * write a progress line if the test log has had no line for twice the response time target of config.yaml
      *
-     * @param string $text what runs at the moment
+     * @param string|Closure $text what runs at the moment, or a closure that returns it and is called only if a
+     *                             line is due, because the text can be costly e.g. the name of a result
      * @return bool true if the progress line has been written
      */
-    function progress(string $text): bool
+    function progress(string|Closure $text): bool
     {
         global $log_txt;
         global $sys;
-        // never within a collected output e.g. the echoed answer of an api call, which the line would change
-        if (ob_get_level() > $this->progress_ob_level) {
-            return false;
-        }
         // and not shortly after a line of the system log e.g. the own progress of an import
         $sys_log = isset($sys->log_txt) ? $sys->log_txt : null;
-        return $log_txt?->progress('progress ' . $text, $this->progress_sec, $sys_log) ?? false;
+        // never within a collected output e.g. the echoed answer of an api call, which the line would change
+        $due = (ob_get_level() <= $this->progress_ob_level
+            and ($log_txt?->progress_due($this->progress_sec, $sys_log) ?? false));
+        if ($due) {
+            $line = $text instanceof Closure ? $text() : $text;
+            $due = $log_txt->progress('progress ' . $line, $this->progress_sec, $sys_log);
+        }
+        return $due;
     }
 
     function set_users(): void
@@ -723,6 +765,7 @@ class test_base
         frontend::book_times();
         $this->check_time_section($header_text);
         $log_txt->header($header_text, $base_url);
+        $this->section_name = $header_text;
 
         // reset the test timer to avoid timeouts due to a delay in previous tests
         $new_start_time = microtime(true);
@@ -815,7 +858,8 @@ class test_base
      */
     private function limit_text(float $duration, float $exe_max_time): string
     {
-        return ', took ' . round($duration, 4) . ' of max ' . round($exe_max_time, 4) . ' sec';
+        $limit = self::timeout_limit($exe_max_time, $this->parallel_groups);
+        return ', took ' . round($duration, 4) . ' of max ' . round($limit, 4) . ' sec';
     }
 
     private function ok_msg(string $test_name): string
@@ -834,11 +878,37 @@ class test_base
     private
     function is_timeout(float $duration, float $exe_max_time): bool
     {
-        if ($duration > $exe_max_time) {
-            return true;
-        } else {
-            return false;
-        }
+        return self::exceeds_limit($duration, $exe_max_time, $this->parallel_groups);
+    }
+
+    /**
+     * @param float $duration the seconds of the test
+     * @param float $exe_max_time the seconds that the test may take if it runs alone
+     * @param int $groups the test groups that run at the same time incl. the one of the test
+     * @return bool true if the test has taken longer than its limit times the groups, so that a timeout line is due
+     */
+    static function exceeds_limit(float $duration, float $exe_max_time, int $groups): bool
+    {
+        return $duration > self::timeout_limit($exe_max_time, $groups);
+    }
+
+    /**
+     * @param float $exe_max_time the seconds that the test may take if it runs alone
+     * @param int $groups the test groups that run at the same time incl. the one of the test
+     * @return float the seconds that the test may take, because the groups share the cpu and the database
+     */
+    static function timeout_limit(float $exe_max_time, int $groups): float
+    {
+        return $exe_max_time * max(1, $groups);
+    }
+
+    /**
+     * @param int $groups the test groups that run at the same time incl. this one e.g. 1 after the parallel groups
+     * @return void
+     */
+    function set_parallel_groups(int $groups): void
+    {
+        $this->parallel_groups = $groups;
     }
 
     private
@@ -855,6 +925,7 @@ class test_base
         global $log_txt;
         $this->check_time_section($header_text);
         $log_txt->header($header_text);
+        $this->section_name = $header_text;
     }
 
     /**
@@ -4492,6 +4563,13 @@ class test_base
         $sc = $db_con->sql_creator();
         if ($dbo::class == formula::class) {
             $dbo->delete_elements($msg);
+            // the word of the formula name, which formula::del_links removes, and the change log of the word
+            $frm_wrd = new word($dbo->get_user());
+            $frm_wrd->load_by_name($dbo->name(), $msg);
+            if ($frm_wrd->is_loaded()) {
+                $dbo->wrd_del($msg);
+                $this->cleanup_change_log_of_deleted([$frm_wrd]);
+            }
         }
         $qp = $dbo->sql_delete($sc, $msg, new sql_type_list($sc_par_lst));
         if ($msg->is_ok()) {
@@ -5117,7 +5195,8 @@ class test_base
      */
     function write_cleanup(user|db_id_object_non_sandbox $obj, string $key, string $key_name, bool $check = false): void
     {
-        $msg = new user_message();
+        // the admin as the requesting user, because the permission check of del() reads it from the message
+        $msg = new user_message($this->usr_admin);
         $obj->load_by_key($key, $key_name, $msg);
         if ($check) {
             if ($obj->id() != 0) {
@@ -5348,7 +5427,8 @@ class test_base
             }
             $msg = new user_message($this->usr_system);
             $deleted = $chk->load_by_id($dbo->id(), $msg) == 0;
-            if ($deleted and $dbo instanceof value) {
+            // also a text value, whose change log is in the value change tables of its type
+            if ($deleted and $dbo instanceof value_base) {
                 $this->delete_value_change_log($dbo->id());
                 $this->delete_value_link_change_log($dbo->id());
                 $this->delete_value_time_series_change_log($dbo->grp());
@@ -5481,6 +5561,8 @@ class test_base
     private function delete_value_change_log(int|string $grp_id): void
     {
         global $db_con;
+        // before the delete entry goes, because the runner reports a job of a value without it (job::value_removed)
+        $this->delete_value_jobs($grp_id);
         // the entries that the history of the value shows, removed by their ids like the log of a named object,
         // because the delete by the group id below has left them (value_write_url_tests::assert_no_value_history)
         $this->delete_change_log_of_obj(value::class, $grp_id);
@@ -5505,6 +5587,35 @@ class test_base
                 }
             }
         }
+    }
+
+    /**
+     * remove the recalc jobs of a test value, so that no open job of a cleaned up test value is left for the runner;
+     * by the row id only, because the import of a test user requests no job with row ids
+     * (value_list::is_import_recalc_needed)
+     *
+     * @param int|string $grp_id the group id of the test value whose jobs should be removed
+     * @return void
+     */
+    private function delete_value_jobs(int|string $grp_id): void
+    {
+        global $db_con;
+        $msg = new user_message($this->usr_system);
+        $sc = $db_con->sql_creator();
+        $qp = new job($this->usr_system)->load_sql($sc, 'row', job_list::class);
+        // the row id is a text field, also for a prime group id
+        $sc->add_where(job_db::FLD_ROW, (string)$grp_id, sql_par_type::TEXT);
+        $qp->sql = $sc->sql();
+        $qp->par = $sc->get_par();
+        $db_rows = $db_con->get($qp, $msg, 'jobs of the test value ' . $grp_id) ?? [];
+        foreach ($db_rows as $db_row) {
+            $job = new job($this->usr_system);
+            $job->row_mapper($db_row, $msg);
+            // without the change log, because a job is a derived row
+            $job->del($msg);
+        }
+        // a job left over would be reported by the next job runner, so it fails the test
+        $this->assert_msg('the jobs of the test value ' . $grp_id . ' are removed', $msg);
     }
 
     /**
@@ -6735,22 +6846,31 @@ class test_base
         $log_lst->load_by_obj_fld($sbx::class, $msg, $sbx->id(), $this->usr_admin, user_db::FLD_ID);
         $log_usr = ($log_lst->lst()[0] ?? null)?->get_user()->id();
         $this->assert($test_name, $log_usr, $this->usr_admin->id());
+        // each owner change gets its own message, so that a message of the last change does not decide the next
         $test_name = '... and the first owner of ' . $name . ' again';
-        $this->assert_true($test_name, $owned->set_owner($this->usr1->id(), $msg));
+        $msg->reset();
+        $back_ok = $owned->set_owner($this->usr1->id(), $msg);
+        $this->assert_true($test_name, $back_ok);
         $this->assert_multi_owner($sbx, $this->usr1, 'the first owner of ' . $name . ' is in the database');
         $test_name = 'nothing is to change for the same owner of ' . $name;
-        $this->assert_true($test_name, $owned->set_owner($this->usr1->id(), $msg));
+        $msg->reset();
+        $same_ok = $owned->set_owner($this->usr1->id(), $msg);
+        $this->assert_true($test_name, $same_ok);
         $this->assert_msg($test_name, $msg);
 
         // negative: a refused owner change leaves the owner of the standard row and of the object unchanged
         $test_name = 'the owner change of ' . $name . ' to a user who does not exist is refused';
-        $this->assert_false($test_name, $owned->set_owner(self::UNKNOWN_USER_ID, $msg));
+        $msg->reset();
+        $unknown_ok = $owned->set_owner(self::UNKNOWN_USER_ID, $msg);
+        $this->assert_false($test_name, $unknown_ok);
         $this->assert_multi_owner($sbx, $this->usr1, '... and the standard row of ' . $name . ' keeps its owner');
         $test_name = '... and the object ' . $name . ' continues as its owner';
-        $this->assert($test_name, $owned->owner_id(), $this->usr1->id());
+        $owner_id = $owned->owner_id();
+        $this->assert($test_name, $owner_id, $this->usr1->id());
         $test_name = 'a user who is no admin cannot take over the ownership of ' . $name;
         $owned->set_user($this->usr2);
-        $this->assert_false($test_name, $owned->take_ownership(new user_message($this->usr2)));
+        $take_ok = $owned->take_ownership(new user_message($this->usr2));
+        $this->assert_false($test_name, $take_ok);
         $this->assert_multi_owner($sbx, $this->usr1, '... and ' . $name . ' keeps its owner');
     }
 

@@ -1140,7 +1140,7 @@
       "translations": {
         "de": {
           "name": "Ausstiegsklausel",
-          "description": "jeder öffentliche Softwarevertrag legt im Voraus fest, wie und zu welchen Kosten der Kunde aussteigen kann, einschliesslich des Exports aller Daten"
+          "description": "jeder öffentliche Softwarevertrag legt im Voraus fest, wie und zu welchen Kosten der Kunde aussteigen kann, einschließlich des Exports aller Daten"
         },
         "it": {
           "name": "clausola di uscita",
@@ -1659,7 +1659,7 @@
       "translations": {
         "de": {
           "name": "gemeinsame Beschaffung",
-          "description": "viele Verwaltungen kaufen oder entwickeln Software gemeinsam, sodass sie als ein grosser Kunde verhandeln"
+          "description": "viele Verwaltungen kaufen oder entwickeln Software gemeinsam, sodass sie als ein großer Kunde verhandeln"
         },
         "it": {
           "name": "appalto congiunto",
@@ -1725,7 +1725,7 @@
       "translations": {
         "de": {
           "name": "Lebenszykluskostenrechnung",
-          "description": "eine Beschaffungsregel, welche die Gesamtkosten eines Produkts über seine Lebensdauer vergleicht, einschliesslich der künftigen Lizenzen, Upgrades und des Ausstiegs"
+          "description": "eine Beschaffungsregel, welche die Gesamtkosten eines Produkts über seine Lebensdauer vergleicht, einschließlich der künftigen Lizenzen, Upgrades und des Ausstiegs"
         },
         "it": {
           "name": "calcolo dei costi del ciclo di vita",
@@ -2112,7 +2112,7 @@
       "description": "owners can repair and keep using their devices, including installing another operating system when the vendor ends support",
       "translations": {
         "de": {
-          "description": "Eigentümer können ihre Geräte reparieren und weiter nutzen, einschliesslich der Installation eines anderen Betriebssystems, wenn der Anbieter den Support beendet"
+          "description": "Eigentümer können ihre Geräte reparieren und weiter nutzen, einschließlich der Installation eines anderen Betriebssystems, wenn der Anbieter den Support beendet"
         },
         "it": {
           "description": "i proprietari possono riparare i loro dispositivi e continuare a usarli, compresa l'installazione di un altro sistema operativo quando il fornitore termina l'assistenza"
@@ -3248,7 +3248,7 @@
       "translations": {
         "de": {
           "name": "Sortierung der Lösungen gegen proprietäre Software",
-          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen proprietäre Software, der grösste potenzielle Gewinn oben"
+          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen proprietäre Software, der größte potenzielle Gewinn oben"
         },
         "it": {
           "name": "ordinamento delle soluzioni al software proprietario",

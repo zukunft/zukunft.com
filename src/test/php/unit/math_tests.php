@@ -234,6 +234,21 @@ class math_tests
         $t->assert($ts . 'calc min in a bracket "' . $math_text . '"', $calc->parse($math_text, $msg), 3);
         $math_text = "min(1;2) + min(3;4)";
         $t->assert($ts . 'calc two min "' . $math_text . '"', $calc->parse($math_text, $msg), 4);
+        // e.g. the excess wealth of the wealth cap calculator: a number of the max function is written back into the
+        // expression with all its digits, so the second decimal of a number above a billion is kept
+        $math_text = "max( max( 7860930000000 - 2232474 * 10637821.32 ; 0 ) ; 3153794000000 - 89567 * 10637821.32 )";
+        $num_txt = $calc->number_text($calc->parse($math_text, $msg));
+        $t->assert($ts . 'calc max of large numbers keeps the decimals "' . $math_text . '"', $num_txt, '2200996257831.56');
+        // negative: the digits that a float does not keep for sure are rounded, so a decimal number stays exact
+        $math_text = "0.29 * 100";
+        $num_txt = $calc->number_text($calc->parse($math_text, $msg));
+        $t->assert($ts . '... but not a rounding error e.g. "' . $math_text . '"', $num_txt, '29');
+        // e.g. the excess wealth as the operand of the taxable excess wealth (data_object::operand_text, formula)
+        $test_name = 'the operand text of a large number keeps its decimals';
+        $t->assert($test_name, calc_internal::number_text(2020139251182.87), '2020139251182.87');
+        // negative: the text of a number that is no float stays unchanged e.g. a part without a number
+        $test_name = '... and a text stays unchanged';
+        $t->assert($test_name, calc_internal::number_text(calc_internal::NO_NUMBER), calc_internal::NO_NUMBER);
         // the formula editor writes a blank between the tokens
         $math_text = "min ( 207.4 ; 157.5 )";
         $t->assert($ts . 'calc min with blanks "' . $math_text . '"', $calc->parse($math_text, $msg), 157.5);

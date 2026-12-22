@@ -466,7 +466,7 @@ class expression_tests
 
         // a formula typed in a language gives the same reference text as in the default language, because the
         // reference text has the ids of the terms; the user text shows the names of the terms in the language and
-        // a verb, which has no user rows, is named by the translation file (docs/llm/log/2026-12-09_language_L4e.md)
+        // a verb, which has no user rows, is named by the translation file (docs/llm/dev-log/2026-12-09_language_L4e.md)
         $t->subheader($ts . 'convert in a language');
         $msg_de = new user_message($t->usr1);
         $msg_de->lan_id = languages::TRANSLATE_ID;

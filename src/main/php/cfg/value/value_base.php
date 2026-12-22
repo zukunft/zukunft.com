@@ -230,7 +230,6 @@ use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\source_fields;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\value_fields;
 use DateTime;
-use Exception;
 
 class value_base extends sandbox_value
 {
@@ -271,6 +270,7 @@ class value_base extends sandbox_value
     // field for user interaction
     public ?string $usr_value = null;     // the raw value as the user has entered it including formatting chars such as the thousand separator
     public bool $set_default = false;     // true if an admin saves the value as the default of all users (see save_as_default)
+    public bool $recalc_on_save = true;   // false for an import, which brings the results with its file (see is_recalc_needed)
 
 
     /*
@@ -319,6 +319,7 @@ class value_base extends sandbox_value
 
         $this->usr_value = '';
         $this->set_default = false;
+        $this->recalc_on_save = true;
     }
 
     /**
@@ -1821,9 +1822,9 @@ class value_base extends sandbox_value
      * is one of the standard value, so that the job of a user value never changes the results of the other users
      *
      * @param user_message $msg to report why a result cannot be calculated again
-     * @return void
+     * @return bool true if the standard results may have changed, false if only the results of the user
      */
-    function update_depending(user_message $msg): void
+    function update_depending(user_message $msg): bool
     {
         // the change of a user who can change the value is saved in the standard row (sandbox_multi::save_changes)
         $std_changed = $this->can_change();
@@ -1835,6 +1836,7 @@ class value_base extends sandbox_value
             $res->update($std_changed, $frm_cac, $msg);
             $frm_cac->set_calculated($res);
         }
+        return $std_changed;
     }
 
 
@@ -2182,42 +2184,70 @@ class value_base extends sandbox_value
     */
 
     /**
-     * update the time stamp to trigger an update of the depending on results
+     * @param value_base|null $db_rec the value as the user has seen it before the save, null for a new value
+     * @return bool true if the results that use the value must be calculated again after the save
      */
-    function save_field_trigger_update($db_con): string
+    function is_recalc_needed(?value_base $db_rec): bool
+    {
+        $result = false;
+        if ($this->recalc_on_save) {
+            $result = ($db_rec === null or $db_rec->get_value() != $this->get_value());
+        }
+        return $result;
+    }
+
+    /**
+     * @param bool $deleted true if the delete or exclude of the value has been done
+     * @param sql_type_list $sc_par_lst with sql_type::NO_USER_SANDBOX if the value is deleted together with a phrase of
+     *                                  its group, whose results are removed with the phrase
+     * @return bool true if the results that have used the value must be calculated again without it
+     */
+    function is_recalc_needed_after_del(bool $deleted, sql_type_list $sc_par_lst): bool
+    {
+        return ($deleted and $this->is_id_set() and !$sc_par_lst->no_user_sandbox());
+    }
+
+    /**
+     * @param value_base $std_rec the standard row of this value with its owner
+     * @return user the owner of the standard row, whose value update job calculates the standard results again
+     *              (sandbox_multi::can_change), or the requesting user for a standard row without owner, which every
+     *              user can change
+     */
+    function standard_job_user(value_base $std_rec): user
+    {
+        $result = $this->get_user();
+        if ($std_rec->owner_id() > 0) {
+            // only the id, because the job saves only the id of its user and the job runner loads the user
+            $result = new user();
+            $result->id = $std_rec->owner_id();
+        }
+        return $result;
+    }
+
+    /**
+     * request the job of the job runner that calculates again the results that use this value, as the user who has
+     * saved it, so that the change of a user value changes only the results of this user (update_depending)
+     * the time of the last update is written by the save itself
+     *
+     * @param user_message $msg to report why the job cannot be requested
+     * @param user|null $job_usr the user whose results the job calculates, e.g. the owner of the standard row for the
+     *                           standard results (standard_job_user), null for the user of this value
+     * @return bool true if the job has been saved
+     */
+    function save_field_trigger_update(user_message $msg, ?user $job_usr = null): bool
     {
         $usr = $this->get_user();
-
-        $result = '';
-        $msg = new user_message($usr); // not reported: dead code (no caller), so nothing is dropped, see pending_prio_2.md
-
-        $this->set_last_update(new DateTime());
-        $ext = $this->grp()->table_extension();
-        $db_con->set_class(self::class, false, $ext);
-        $fvt_lst = new sql_par_field_list();
-        $fvt_lst->add_field(fields::FLD_LAST_UPDATE, sql::NOW, sql_field_type::TIME);
-        $qp = $this->sql_update_fields($db_con->sql_creator(), $fvt_lst);
-        try {
-            $db_con->exe_par($qp);
-        } catch (Exception $e) {
-            $result = 'setting of value update trigger failed';
-            $trace_link = log_err($result . log::MSG_ERR_USING . $qp->sql . log::MSG_ERR_BECAUSE . $e->getMessage());
-        }
-        log_debug('value->save_field_trigger_update timestamp of ' . $this->id() . ' updated to "' . $this->last_update()->format('Y-m-d H:i:s') . '"');
-
-        // trigger the batch job
-        // save the pending update to the database for the batch calculation
-        log_debug('value->save_field_trigger_update group id "' . $this->grp()->id() . '" for user ' . $this->get_user()->name . '');
         if ($this->is_id_set()) {
-            $job = new job($this->get_user());
+            $job = new job($job_usr ?? $usr);
+            // the type is set with the permission of the requesting user
             $job->set_type(job_types::VALUE_UPDATE, $usr);
             $job->row_id = $this->id();
             $job->save($msg);
         } else {
-            $result = 'initiating of value update job failed';
+            log_err_msg('initiating of value update job failed, because the value ' . $this->dsp_id()
+                . ' has no id', $msg);
         }
-        log_debug('done');
-        return $result;
+        return $msg->is_ok();
     }
 
     /**
@@ -2375,6 +2405,8 @@ class value_base extends sandbox_value
         $msg_fail = $mtr->txt(msg_id::FAILED);
         $lib = new library();
         $class_name = $lib->class_to_name($this::class);
+        // the value as the user has seen it before the save, null for a new value
+        $db_rec = null;
 
         // check if a new value is supposed to be added or updated
         // TODO Prio 2 combine this db call with the add or update to one SQL sequence with one commit at the end
@@ -2453,6 +2485,10 @@ class value_base extends sandbox_value
                 $this->grp()->save($msg);
             }
 
+            if ($msg->is_ok() and $this->is_recalc_needed($db_rec)) {
+                $this->save_field_trigger_update($msg);
+            }
+
             if (!$msg->is_ok()) {
                 log_err_msg($msg->text(), $msg);
             }
@@ -2489,6 +2525,10 @@ class value_base extends sandbox_value
                 $db_con->update($qp, 'update and log the default of ' . $this->dsp_id(), $msg);
             }
             $this->del_own_overwrite($msg);
+            // the job of the owner, because a job of the admin would change only the results of the admin
+            if ($msg->is_ok() and $this->is_recalc_needed($std_rec)) {
+                $this->save_field_trigger_update($msg, $this->standard_job_user($std_rec));
+            }
         }
         return $msg->is_ok();
     }
@@ -2506,6 +2546,10 @@ class value_base extends sandbox_value
             $db_rec->load_by_id($this->id(), $msg);
             if ($db_rec->has_usr_cfg()) {
                 $db_rec->del_usr_cfg($msg);
+                // the own results of the user used the removed number until now
+                if ($msg->is_ok() and $this->is_recalc_needed($db_rec)) {
+                    $this->save_field_trigger_update($msg);
+                }
             }
         }
     }
@@ -2530,7 +2574,13 @@ class value_base extends sandbox_value
         if ($this->change_blocked($msg)) {
             return false;
         }
-        return parent::del($msg, $must_exist, $sc_par_lst);
+        $result = parent::del($msg, $must_exist, $sc_par_lst);
+        // the results that have used the value are calculated again without it (job::value_removed);
+        // a job that cannot be requested is reported on $msg, but the value is deleted anyway
+        if ($this->is_recalc_needed_after_del($result, $sc_par_lst)) {
+            $this->save_field_trigger_update($msg);
+        }
+        return $result;
     }
 
 

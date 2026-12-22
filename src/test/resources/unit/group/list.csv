@@ -75,24 +75,134 @@ group_id,user_id,group_name,description
 0Nu-0B1-3h+3l+3p+,1,,"the IMF world GDP 2024 of solution_prio.json in trillion EUR, as the start page uses it for every problem; the IMF states it in US dollars, the EUR label is still open (see docs/llm/pending_prio_2.md)"
 0Nu-0Nt-I4-4K+,1,,the income at which the basic needs are met; assumed so that the default reproduces the potential loss of 2 trillion EUR per year of the start page table; the poverty line of the upper-middle-income countries of the World Bank is 8.30 USD at 2021 prices and gives 1.74 trillion EUR
 0Nv-0Nu-1V+2P+,1,,"people living on less than 3.00 USD per person and day in prices of 2021 (PPP) in 2026, one in ten of the world population"
+0oL-0no-0ng-4K+,1,,"an own example: the Swiss CO2 levy on heating fuels of 120 CHF per tonne CO2 minus the German national price of 55 EUR per tonne CO2 of 2025, rounded; a Swiss greenhouse with a reduction commitment can be exempted from the levy, which makes the difference zero"
+0oL-0nz-0ny-0ni-4K+,1,,"tomatoes from a Swiss greenhouse heated with fossil fuels in winter and spring; an own order of magnitude: Stoessel et al. 2012 (Environmental Science & Technology 46, 3253-3262, doi 10.1021/es2030577) find that a local tomato has the lower footprint only if no greenhouse is heated with fossil fuels, and Theurl et al. 2014 (Agronomy for Sustainable Development 34, 593-602, doi 10.1007/s13593-013-0171-8) find about twice the emissions of the Spanish and Italian imports for tomatoes from heated Austrian greenhouses"
+0oL-0o.-0ny-0ni-4K+,1,,tomatoes from a heated German greenhouse including the road transport to Switzerland; an own choice a little above the Swiss value for a heat supply with more natural gas and coal electricity
+0oL-0o/-0ny-0nj-4K+,1,,"tomatoes from the open field or an unheated tunnel in Spain including about 1500 km of road transport; an own choice at half of the Swiss value, in line with the factor of about two of Theurl et al. 2014"
+0oL-0oE-1X+4K+,1,,an own example of the shares of the origins before the price change
+0oL-0oF-1X+4K+,1,,an own example: the price difference moves part of the winter production from the Swiss to the German greenhouses
+0oL-0oG-1X+4K+,1,,an own example of the shares of the origins before the price change
+0oL-0oH-1X+4K+,1,,an own example: the price difference moves part of the winter production from the Swiss to the German greenhouses
 0PE-0PC-1X+4K+,1,,the share of the loss of the reached poor that a programme avoids in addition if its design follows the evidence; tuned so that the default inputs give the loss reduction of 1 % that the start page has used until now
 0PE-0PC-1X+4K+4O+,1,,the confidence of 20 percent that the start page uses for the loss reduction of the poverty research
 0PH-0PC-Jh-4K+,1,,"the years from 2026 to 2100 over which the gain per year is averaged, the end of the century as in the climate change cost calculator"
 0PI-0PC-3h+3l+4K+,1,,"the potential loss of poverty per year of the start page: 1.8174 percent of the world GDP of 110.047109 trillion EUR (IMF 2024), which is 1.999996 trillion EUR"
+0q5-0q1-1X+4K+,1,,"the whole revenue is returned in equal amounts per person, as the author's forum comments propose; the revenue of the German emissions trading goes to the Climate and Transformation Fund today"
+0q5-0q2-1X+4K+,1,,the share of the levy revenue that goes back to the population: the refund of 61.80 CHF per person in 2025 times the population divided by the revenue of about 1.2 billion CHF (BAFU 2026); the rest goes back to the companies or into the buildings programme and the technology fund
+0q9-0q4-0q1-pk-3p+,1,,"all greenhouse gas emissions of Germany in 2024, the scope that the author's forum comments propose: every emission is captured at its earliest source"
+0qA-3l+3p+5Q+94+,1,,"the revenue of the EU ETS 1 and the nEHS in Germany in 2024, which goes to the Climate and Transformation Fund and is not returned per person"
 0Qc-0QZ-1X+4K+,1,,no source states the share of the world GDP whose prices carry the global markup of the listed firms; tuned so that the default inputs reproduce the 1.6 trillion EUR per year of the market power row of the start page
+0qd-0q1-3l+q4+,1,,"the direct CO2 cost of electricity, heating and transport per household and year in the lowest decile at the nEHS price of 55 EUR per tonne in 2025"
+0qd-0q1-3l+q5+,1,,"the direct CO2 cost of electricity, heating and transport per household and year in the fifth decile at the nEHS price of 55 EUR per tonne in 2025"
+0qd-0q1-3l+q6+,1,,"the direct CO2 cost of electricity, heating and transport per household and year in the highest decile at the nEHS price of 55 EUR per tonne in 2025"
+0qI-0q1-4K+q5+,1,,"the study states 1.7 persons in the lowest, about 2.2 in the sixth and about 2.1 in the highest decile, but no number for the fifth decile (FÖS 2024)"
+0qK-0q1-1X+4K+q4+,1,,"the claim of the author's forum comments that the lowest income tenth gains about 20 percent purchasing power from a per-capita return of the emissions trading revenue; the comments cite Gründinger et al. (2021), which shows a net gain for the lower income groups but no 20 percent"
+0qW-1X+3p+4K+,1,,the base year of the emission cut: all emissions of 2024 are left
+0qW-1X+4K+9e+,1,,"the emissions left after 5 years of a cut of 20 percent per year, 0.8 to the power of 5, precomputed because the formulas know no power; the yearly cut of 20 percent is the rate that the author's forum comments propose"
+0qW-1X+4K+YC+,1,,"the emissions left after 10 years of a cut of 20 percent per year, 0.8 to the power of 10, precomputed because the formulas know no power; the yearly cut of 20 percent is the rate that the author's forum comments propose"
+0qX-0q1-3l+4K+Il+,1,,"the upper end of the claim of the author's forum comments, which expect that the CO2 price can overshoot to more than 1000 EUR per tonne and the dividend to more than 1000 EUR per person and month"
+0qX-0q1-3l+4K+Io+,1,,"the lower end of the claim of the author's forum comments that a consistent CO2 price with a complete return per person can give a dividend of several hundred to more than 1000 EUR per person and month, like a basic income"
+0qX-0q2-4K+6g+Il+,1,,"the upper target of the author's claim for Germany, applied in CHF to compare the CO2 price that Switzerland would need"
+0qX-0q2-4K+6g+Io+,1,,"the lower target of the author's claim for Germany, applied in CHF to compare the CO2 price that Switzerland would need"
+0qY-0q4-0q2-pk-3p+4K+,1,,the CO2 emissions that pay the levy: the revenue of about 1.2 billion CHF per year divided by the rate of 120 CHF per tonne (BAFU 2026); a gap until a source states the emissions under the levy
 0QZ-0B1-3h+3l+3p+,1,,the IMF world GDP 2024 as used by the start page; the IMF states it in US dollars and the EUR label is still open as in solution_prio.json
+0qZ-2U+3p+6g+,1,,"the refund per insured person in 2024, paid by the health insurers with the premium invoice"
+0qZ-2U+6g+9g+,1,,"the refund per person in 2027, 527 million CHF in total, credited against the health insurance premium"
+0qZ-2U+6g+9i+,1,,"the refund per insured person in 2025, 5.15 CHF per month, paid by the health insurers with the premium invoice"
 /0r-2P+Jq+bX+,1,,filed on 6 October 2026; 50000 were needed
 0Rj-0Re-1X+4K+,1,,"the share of the deadweight loss of the markups in the market segments above the market share threshold of 30 percent; an own assumption, because the rise of the markups is driven by the upper tail of the firms (De Loecker, Eeckhout & Unger 2020), but no study states the share above a market share threshold"
 0Rj-0Rf-1X+4K+,1,,"the share of the loss in the covered segments that the tax removes; an own assumption, half, because the aggregate markup causes about two thirds of the cost of the markups, but a size-dependent policy also raises the misallocation (Edmond, Midrigan & Xu)"
 0Rj-0Rg-1X+4K+,1,,"the share of the world GDP in the countries that levy the tax; an own assumption, below the more than 90 percent of the world GDP of the countries that agreed to the global minimum tax in 2021 (OECD), because a market share tax also hits the national champions"
 0Rj-1m-3h+3l+4K+,1,,"the potential loss of market power per year of the start page table, the world GDP of 110.047109 trillion times the assumed deadweight loss of the markups of 1.4539 percent of the GDP (problem_market_power.json); the loss calculator of market power explains it"
+0rm-1X+3p+5Q+,1,,88.3 percent of the greenhouse gas emission of 2024 is CO2
 /0r-z6-4K+CJ+,1,,below this difference of the average cost the cost argument is called undecided; about 13.5 CHF per year for an H4 household
+0s5-0s2-2Z+3p+,1,,38.6 ± 3.1 GtCO2
+0sA-0s4-0rz-0rx-0rg-2Z+Tv+,1,,"Table SPM.2: from the beginning of 2020 until global net zero CO2, 1.5 °C with 50 % likelihood"
+0sA-0s4-0s0-0s.-0rx-0rg-5Q+,1,,Table 1: maximal CO2 budget of Germany from 2022 for 1.5 °C with 50 % likelihood; the SRU wrote in 2024 that this budget is used up
+0sA-0s4-0s/-0rx-0rg-2Z+Tv+,1,,the updated remaining carbon budget from the start of 2026 for 1.5 °C with 50 % likelihood
+0sA-0s8-0rz-0rx-07+2Z+4c+Tv+gJ+,1,,"1 - e^(-k) with the decay rate k = 0.0864 of the calc validation; precomputed, because the formulas have no exponential function"
+0sA-0s8-0rz-0rx-2Z+3p+4c+Tv+gJ+,1,,"1 - e^(-k) with the decay rate k = 0.132029 of the calc validation; precomputed, because the formulas have no exponential function"
+0sA-0s8-0rz-0rx-2Z+4c+6R+Tv+gJ+,1,,"1 - e^(-k) with the decay rate k = 0.104449 of the calc validation; precomputed, because the formulas have no exponential function"
+0sA-0s8-0rz-0rx-2Z+4c+9d+Tv+gJ+,1,,"1 - e^(-k) with the decay rate k = 0.635294 of the calc validation; precomputed, because the formulas have no exponential function"
+0sA-0s8-0rz-0rx-2Z+4c+9e+Tv+gJ+,1,,"1 - e^(-k) with the decay rate k = 0.388489 of the calc validation; precomputed, because the formulas have no exponential function"
+0sA-0s8-0rz-0rx-2Z+4c+9f+Tv+gJ+,1,,"1 - e^(-k) with the decay rate k = 0.279793 of the calc validation; precomputed, because the formulas have no exponential function"
+0sA-0s8-0rz-0rx-2Z+4c+9g+Tv+gJ+,1,,"1 - e^(-k) with the decay rate k = 0.218623 of the calc validation; precomputed, because the formulas have no exponential function"
+0sA-0s8-0rz-0rx-2Z+4c+9h+Tv+gJ+,1,,"1 - e^(-k) with the decay rate k = 0.179402 of the calc validation; precomputed, because the formulas have no exponential function"
+0sA-0s8-0rz-0rx-2Z+4c+9i+Tv+gJ+,1,,"1 - e^(-k) with the decay rate k = 0.152113 of the calc validation; precomputed, because the formulas have no exponential function"
+0sA-0s8-0rz-0rx-2Z+4c+9j+Tv+gJ+,1,,"1 - e^(-k) with the decay rate k = 0.116631 of the calc validation; precomputed, because the formulas have no exponential function"
+0sA-0s8-0rz-0rx-2Z+4c+9k+Tv+gJ+,1,,"1 - e^(-k) with the decay rate k = 0.094571 of the calc validation; precomputed, because the formulas have no exponential function"
+0sA-0s8-0s0-0s.-0rx-4c+5Q+9g+gJ+,1,,"1 - e^(-k) with the decay rate k = 2.492725 of the calc validation; precomputed, because the formulas have no exponential function"
+0sA-0s8-0s/-0rx-2Z+4c+9h+Tv+gJ+,1,,"1 - e^(-k) with the decay rate k = 0.332308 of the calc validation; precomputed, because the formulas have no exponential function"
+0sB-0s4-0s0-0s.-0ry-0rg-5Q+,1,,"Table 1: maximal CO2 budget of Germany from 2022 for 1.75 °C with 67 % likelihood, the share of the population of 2016 in the AR6 global budget"
+0sB-0s8-0s0-0s.-0ry-4c+5Q+9g+gJ+,1,,"1 - e^(-k) with the decay rate k = 0.17768 of the calc validation; precomputed, because the formulas have no exponential function"
+0sC-0rz-0rh-4K+5Q+,1,,"from the author's forum comments: according to the IPCC report about 50 t CO2-eq per person remain in total; the AR6 budget of 400 GtCO2 from 2020 for 1.5 °C with 67 % likelihood divided by about 8 billion people gives this number, so the value is tagged with the start of 2020"
+0sC-0rz-1X+4K+4O+5Q+,1,,"low, because the budget counts CO2 only and because the annual update leaves about 16 t CO2 per person from 2026"
+0sC-0s.-0rh-4K+5Q+,1,,"from the author's forum comments: a budget of 2.97 Gt for Germany from 2022, as named in a newspaper article, is about 35 t per person"
+0sE-0s3-4K+5Q+,1,,"from the author's forum comments: a person in Germany causes a bit less than 10 t CO2-eq per year; the measured emission of 2024 per person is lower, see the result of the annual emission per person formula"
+0sF-4K+gE+gJ+,1,,from the author's forum comments: a variant of the template that cuts the certificates by 19 % per year
+0sF-4K+gF+gJ+,1,,from the author's forum comments: a variant of the template that cuts the certificates by 22 % per year
+0sF-4K+gG+gJ+,1,,from the author's forum comments: a variant of the template that cuts the certificates by 25 % per year
+0sF-4K+gH+gJ+,1,,from the author's forum comments: a variant of the template that cuts the certificates by 28 % per year
+0sF-4K+gJ+qM+,1,,from the author's forum comments: a variant of the template that cuts the certificates by 14 % per year
+0sF-4K+gJ+qN+,1,,from the author's forum comments: a variant of the template that cuts the certificates by 20 % per year
+0sF-4K+gJ+qO+,1,,from the author's forum comments: a variant of the template that cuts the certificates by 23 % per year
+0sF-4K+gJ+qP+,1,,from the author's forum comments: a variant of the template that cuts the certificates by 27 % per year
+0sF-4K+gJ+qQ+,1,,from the author's forum comments: a variant of the template that cuts the certificates by 29 % per year
+0sF-4K+gJ+qR+,1,,from the author's forum comments: a variant of the template that cuts the certificates by 31 % per year
+0sF-4K+Il+gJ+,1,,"from the author's forum comments: the upper end of the most frequent variant, cut the certificates by 20 to 30 % per year"
+0sF-4K+Io+gJ+,1,,"from the author's forum comments: the lower end of the most frequent variant, cut the certificates by 20 to 30 % per year"
+0sH-0s2-2Z+3p+,1,,4.6 ± 3.2 GtCO2
+0sJ-0s8-4c+gJ+,1,,"1 - e^(-k) with the decay rate k = 0.218623 of the calc validation; precomputed, because the formulas have no exponential function"
 0Sx-0B1-3h+3l+3p+,1,,the IMF world GDP 2024 as used by the start page; the IMF states it in US dollars and the EUR label is still open as in solution_prio.json
+0td-0tU-2U+6g+9i+,1,,"at estimated market values, about as much as the 891.8 billion CHF of all taxpayers above 10 million CHF at tax values; the Pareto tail of the tax statistics gives only 424 billion CHF above 100 million CHF, so the tax values and the lump-sum taxed residents understate the top wealth"
+0tf-0tJ-1X+4K+,1,,"own assumption: the studies of Switzerland (Brülhart et al. 2022) and Denmark (Jakobsen et al. 2020) find that the wealth reported to the tax falls clearly with a higher wealth tax rate, by moves, savings and lower valuations; a cap that takes all wealth above it is far beyond the rates of these studies, so the share lost is uncertain"
+0tg-0tJ-Jh-4K+,1,,the forum comments propose to reach the cap over 30 to 50 years
+0ti-0th-Jh-4K+,1,,a fixed scenario of the page and no estimate
+0tj-0th-Jh-4K+,1,,a fixed scenario of the page and no estimate
+0tk-0th-Jh-4K+,1,,a fixed scenario of the page and no estimate
+0ts-0tp-0tJ-2j+4K+,1,,"the lower end of the basic income or negative income tax of 500 to 1,000 EUR per month that the forum comments propose"
+0ts-0tp-0tJ-2k+4K+,1,,"the upper end of the basic income of the forum comments, named by some comments as the lower bound"
 0Ty-0Tw-1X+4K+,1,,"the yearly payout of the basic income at its full size as share of the GDP, financed by a flat tax of the same rate; no source states the full size, because the basic income is raised as long as its net effect stays positive, so the size is the round policy anchor of 10 % of the GDP"
 0Ty-0Tw-1X+4K+4O+,1,,"the confidence of 20 percent of an estimate, which the start page uses for the probability range of the basic income gain"
 0U0-0Tw-3h+3l+4K+,1,,"the potential loss of wealth concentration per year of the start page: 1.1 percent of the world GDP of 110.05 trillion EUR (IMF 2024), as calculated by the loss calculator of wealth concentration"
 0U.-0Tw-Jh-4K+,1,,the years from the start of the basic income at a level that almost nobody feels to the payout at its full size
 0U/-0Tw-Jh-4K+,1,,"the years from 2026 to 2100 over which the gain per year is averaged, the end of the century as in the climate change cost calculator"
+0u1-0tK-3l+4K+,1,,the lower end of the cap of 10 to 30 million that the author of the forum comments proposes as what society spends to save one life
+0u2-0tK-3l+4K+,1,,"the upper end of the cap of 10 to 30 million of the forum comments, about the cost per life saved by a cancer screening"
+0uE-0tU-2U+6g+9j+,1,,at tax values
+0uE-0tU-3l+4b+5Q+9i+,1,,"Pareto tail through the USD millionaires of UBS and the USD billionaires of Forbes in Germany, converted at the ECB rate of 2025; alpha 1.397 below 1 billion, 1.275 above from the mean wealth of the billionaires"
+0uE-0tV-2U+9j+,1,,taxpayers with an unlimited tax liability
+0uE-0tV-4b+5Q+9i+,1,,"Pareto tail through the USD millionaires of UBS and the USD billionaires of Forbes in Germany, converted at the ECB rate of 2025; alpha 1.397 below 1 billion, 1.275 above from the mean wealth of the billionaires"
+0uF-0tU-2U+6g+9j+,1,,at tax values
+0uF-0tU-3l+4b+5Q+9i+,1,,"Pareto tail through the USD millionaires of UBS and the USD billionaires of Forbes in Germany, converted at the ECB rate of 2025; alpha 1.397 below 1 billion, 1.275 above from the mean wealth of the billionaires"
+0uF-0tV-2U+9j+,1,,taxpayers with an unlimited tax liability
+0uF-0tV-4b+5Q+9i+,1,,"Pareto tail through the USD millionaires of UBS and the USD billionaires of Forbes in Germany, converted at the ECB rate of 2025; alpha 1.397 below 1 billion, 1.275 above from the mean wealth of the billionaires"
+0uG-0tU-2U+4b+6g+9j+,1,,Pareto tail with alpha 1.323 fitted to the mean net wealth of the ESTV taxpayers above 10 million CHF
+0uG-0tU-3l+4b+5Q+9i+,1,,"Pareto tail through the USD millionaires of UBS and the USD billionaires of Forbes in Germany, converted at the ECB rate of 2025; alpha 1.397 below 1 billion, 1.275 above from the mean wealth of the billionaires"
+0uG-0tV-2U+4b+9j+,1,,Pareto tail with alpha 1.323 fitted to the mean net wealth of the ESTV taxpayers above 10 million CHF
+0uG-0tV-4b+5Q+9i+,1,,"Pareto tail through the USD millionaires of UBS and the USD billionaires of Forbes in Germany, converted at the ECB rate of 2025; alpha 1.397 below 1 billion, 1.275 above from the mean wealth of the billionaires"
+0uH-0tU-2U+4b+6g+9j+,1,,Pareto tail with alpha 1.323 fitted to the mean net wealth of the ESTV taxpayers above 10 million CHF
+0uH-0tU-3l+4b+5Q+9i+,1,,"Pareto tail through the USD millionaires of UBS and the USD billionaires of Forbes in Germany, converted at the ECB rate of 2025; alpha 1.397 below 1 billion, 1.275 above from the mean wealth of the billionaires"
+0uH-0tV-2U+4b+9j+,1,,Pareto tail with alpha 1.323 fitted to the mean net wealth of the ESTV taxpayers above 10 million CHF
+0uH-0tV-4b+5Q+9i+,1,,"Pareto tail through the USD millionaires of UBS and the USD billionaires of Forbes in Germany, converted at the ECB rate of 2025; alpha 1.397 below 1 billion, 1.275 above from the mean wealth of the billionaires"
+0uI-0tU-2U+4b+6g+9j+,1,,Pareto tail with alpha 1.323 fitted to the mean net wealth of the ESTV taxpayers above 10 million CHF
+0uI-0tU-3l+4b+5Q+9i+,1,,"Pareto tail through the USD millionaires of UBS and the USD billionaires of Forbes in Germany, converted at the ECB rate of 2025; alpha 1.397 below 1 billion, 1.275 above from the mean wealth of the billionaires"
+0uI-0tV-2U+4b+9j+,1,,Pareto tail with alpha 1.323 fitted to the mean net wealth of the ESTV taxpayers above 10 million CHF
+0uI-0tV-4b+5Q+9i+,1,,"Pareto tail through the USD millionaires of UBS and the USD billionaires of Forbes in Germany, converted at the ECB rate of 2025; alpha 1.397 below 1 billion, 1.275 above from the mean wealth of the billionaires"
+0uS-0uI-1X+2U+4c+,1,,"precomputed, because the S-curve is not linear: the maximum rate / (1 + exp(-(W - 40 million) / 6528665)) at the mean net wealth W = 4116122449 CHF of the band; the scale puts the rate at 1 percent of the maximum at the start of 10 million"
+0uS-0uI-1X+4c+5Q+,1,,"precomputed, because the S-curve is not linear: the maximum rate / (1 + exp(-(W - 40 million) / 6528665)) at the mean net wealth W = 4647821918 EUR of the band; the scale puts the rate at 1 percent of the maximum at the start of 10 million"
+0uS-0uJ-1X+2U+4c+,1,,"precomputed, because the S-curve is not linear: the maximum rate / (1 + exp(-(W - 40 million) / 6528665)) at the mean net wealth W = 17596209 CHF of the band; the scale puts the rate at 1 percent of the maximum at the start of 10 million"
+0uS-0uJ-1X+4c+5Q+,1,,"precomputed, because the S-curve is not linear: the maximum rate / (1 + exp(-(W - 40 million) / 6528665)) at the mean net wealth W = 17404170 EUR of the band; the scale puts the rate at 1 percent of the maximum at the start of 10 million"
+0uS-0uK-1X+2U+4c+,1,,"precomputed, because the S-curve is not linear: the maximum rate / (1 + exp(-(W - 40 million) / 6528665)) at the mean net wealth W = 59749079 CHF of the band; the scale puts the rate at 1 percent of the maximum at the start of 10 million"
+0uS-0uK-1X+4c+5Q+,1,,"precomputed, because the S-curve is not linear: the maximum rate / (1 + exp(-(W - 40 million) / 6528665)) at the mean net wealth W = 59448542 EUR of the band; the scale puts the rate at 1 percent of the maximum at the start of 10 million"
+0uS-0uL-1X+2U+4c+,1,,"precomputed, because the S-curve is not linear: the maximum rate / (1 + exp(-(W - 40 million) / 6528665)) at the mean net wealth W = 225582150 CHF of the band; the scale puts the rate at 1 percent of the maximum at the start of 10 million"
+0uS-0uL-1X+4c+5Q+,1,,"precomputed, because the S-curve is not linear: the maximum rate / (1 + exp(-(W - 40 million) / 6528665)) at the mean net wealth W = 170210618 EUR of the band; the scale puts the rate at 1 percent of the maximum at the start of 10 million"
+0uT-0tJ-3l+4K+,1,,the start of the sigmoid wealth tax of the forum comments
+0uT-0tJ-4K+6g+,1,,"the same number in CHF, because the Swiss wealth bins are in CHF"
+0uU-0tJ-3l+4K+,1,,the half-point of the sigmoid wealth tax of the forum comments
+0uV-0tJ-Jh-4K+,1,,the forum comments: the largest wealth halves in 10 years; other comments name 30 years
+0uw-0tJ-1X+4K+,1,,the forum comments claim that a wealth tax should never reach 100 percent per year; stored as the upper bound 1
+0v6-0tJ-1X+4c+,1,,"precomputed, because the power is not linear: 1 - 0.5 ^ (1 / 10); the rate that halves the wealth above the start in the halving time"
 0VX-0B1-3h+3l+3p+,1,,"the IMF world GDP 2024 of solution_prio.json in trillion EUR, as the start page uses it for every problem; the IMF states it in US dollars, the EUR label is still open (see docs/llm/pending_prio_2.md)"
 0VX-0VV-3h+6R+6T+,1,,"the potential lifetime earnings in present value that the current generation of students is at risk of losing, 17 percent of the global GDP of 2022, the update of the 17 trillion USD of 2021"
 0VY-0VX-/e+4K+,1,,"the working life over which the lost lifetime earnings are spread, the working life of about 40 years with which problem_education.json annualises the lost earnings; with the lower bound of the crime share it reproduces the potential loss of 0.55 trillion EUR per year of the start page table"
@@ -329,6 +439,7 @@ group_id,user_id,group_name,description
 2p-1m-3h+3l+4K+5K+OX+,1,,"the potential loss of the black-box AI is the cost of the wrong decisions taken on an AI output that cannot be checked (problem_black_box_ai.json), so this reason causes the whole loss: 0.406224 percent of the world GDP of 110.047 trillion EUR"
 2p-1X+3m+3n+4K+,1,,"the share of the world GDP that the wrong decisions taken on unverifiable AI output cost per year, as calculated by the loss calculator of black-box AI: the labour income of the employees with mistakes due to AI (ILO 2024, Gillespie et al. 2025) times the 19 percent of the work value that the mistakes destroy outside the AI frontier (Dell'Acqua et al. 2023) times the assumed 10 percent of the work outside it"
 2p-29-1X+4K+4O+,1,,"uniform placeholder: the effort estimates are not differentiated by confidence, because no source distinguishes them"
+2P+3f+3p+5Q+,1,,population on 31 December 2024
 2q-1m-1V-3h+3l+4K+5K+,1,,"the climate gas emissions cause the whole potential loss of global warming, so the loss of this reason is the calculated loss of the problem: the annual damage share of the reasons in problem_global_warming.json times the world GDP of 110.047 trillion EUR; assumed, because the coverage of that share is assumed"
 2Q-1X+4K+4O+,1,,the default confidence of a result that a different team has reproduced
 2R-1X+4K+4O+,1,,the default confidence of the combined estimate of many studies; lower it if the studies are small or of a low quality
@@ -1601,6 +1712,7 @@ M9-G8-4K+Kw+,1,,"capture for products; mostly re-released, so a small net effect
 M9-G8-G2-2k+4K+,1,,"upper scenario: a usable public calculation tool brings an additional 10 percent global greenhouse gas reduction, as assumed in fermi_cbam_public_tool.json"
 M9-G8-G2-G+4K+,1,,the public open-source and open-data computation of product-level embedded emissions that a climate tariff needs to be accurate and checkable; attributed one half of the tariff potential
 M9-Ga-G8-4K+,1,,nitrous oxide and methane reduction on the farm; overlaps with methane reduction
+M9-GB-3p+5Q+,1,,about 650 million tonnes CO2-eq in 2024
 M9-Gc-G8-4K+,1,,reduction of food loss and waste; IPCC about 1.3 gigatonnes for 2030
 M9-GE-G8-4K+,1,,"industrial process efficiency, efficient appliances and lighting, vehicle efficiency; IPCC lists about 3 gigatonnes across the sectors for 2030"
 M9-Gf-G8-4K+,1,,finance that unlocks deployment in developing countries; the effort is the fund design
@@ -1903,6 +2015,8 @@ P7-P.-Jh-2N+G.+,1,,richest 1 percent compared to the poorest 1 percent of the in
 P7-P.-Jh-2X+G.+,1,,richest 1 percent compared to the poorest 1 percent of the income distribution
 P8-06+1V+28+2P+2Z+Mi+,1,,children under 5
 PJ-1W+2P+2Z+Mf+,1,,people cooking on open fires or inefficient stoves
+pk-3p+5Q+G5+q0+,1,,the emissions of the stationary installations of the EU ETS 1 in Germany in 2024
+pk-3p+5Q+G5+q1+,1,,"the emissions of the fuels of the German national emissions trading in 2024 by the nEHS register, CO2 only"
 P/-Ov-1C-1W+3l+3m+G.+,1,,1100 billion USD at the ECB 2023 average of 1.0813 USD per EUR
 P/-Ov-1D-1W+3l+3m+G.+,1,,800 billion USD at the ECB 2023 average of 1.0813 USD per EUR
 P/-Ov-1W+3l+5T+G.+,1,,1029.8 billion USD at the ECB 2023 average of 1.0813 USD per EUR

@@ -69,6 +69,8 @@ include_once paths::MODEL_USER . 'user_message.php';
 // cannot be included here, because type_list.php includes this file before it defines type_list,
 // and triple_list.php pulls in change_table_list.php, which extends type_list (see load_triples_related)
 //include_once paths::MODEL_WORD . 'triple_list.php';
+// only triple::class is used, so the class need not be loaded
+//include_once paths::MODEL_WORD . 'triple.php';
 include_once paths::SHARED_ENUM . 'change_actions.php';
 include_once paths::SHARED_ENUM . 'change_tables.php';
 include_once paths::SHARED_HELPER . 'CombineObject.php';
@@ -104,6 +106,7 @@ use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_named;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple_list;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\shared\enum\change_actions;
@@ -470,7 +473,7 @@ class verb extends type_object
 
     /**
      * the name of this verb in the language of the translator
-     * from the translation file, because a verb has no user rows (docs/llm/log/2026-12-08_language_L3b.md)
+     * from the translation file, because a verb has no user rows (docs/llm/dev-log/2026-12-08_language_L3b.md)
      *
      * @param Translator $mtr_lan the texts of one language e.g. new Translator('de')
      * @param bool $reverse true for the reverse name e.g. "enthält" instead of "ist Teil von"
@@ -965,40 +968,47 @@ class verb extends type_object
      */
 
     /**
-     * @param user_message $msg to enrich with problems and suggested solutions
-     * @returns bool true if no one has used this verb
+     * @param user_message $msg to report that the verb is still used or that the read has failed
+     * @returns bool true if no triple of any user uses this verb
      */
     private function not_used(user_message $msg): bool
     {
         log_debug('verb->not_used (' . $this->id() . ')');
 
         global $db_con;
-        $result = true;
+        $result = false;
 
-        // to review: additional check the database foreign keys
-        $qp = $this->not_used_sql($db_con);
+        $qp = $this->not_used_sql($db_con->sql_creator());
         $db_row = $db_con->get1($qp, $msg);
-        $usage = $db_row[fields::FLD_USAGE];
-        if ($usage > 0) {
-            $result = false;
+        // no row is an empty array; a failed read (false) is reported on $msg and refuses the delete as well
+        if ($db_row === null or $db_row === []) {
+            $result = true;
+        } elseif ($db_row !== false) {
+            $msg->add(msg_id::DELETE_IN_USE, [
+                msg_id::VAR_CLASS_NAME => library::class_to_name_translated($this::class),
+                msg_id::VAR_NAME => $this->name()
+            ]);
         }
 
         return $result;
     }
 
-    // TODO Prio 2 to review: additional check the database foreign keys
-    function not_used_sql(sql_db $db_con): sql_par
+    /**
+     * the triples of every user count, also the excluded ones, because their rows keep the foreign key to the verb
+     * @param sql_creator $sc with the target db_type set
+     * @return sql_par the SQL statement to select a triple that uses this verb
+     */
+    function not_used_sql(sql_creator $sc): sql_par
     {
         $qp = new sql_par(verb::class);
 
         $qp->name .= 'usage';
-        $db_con->set_class(word::class);
-        $db_con->set_name($qp->name);
-        $db_con->set_usr($this->get_user()->id);
-        $db_con->set_fields(verb_db::FLD_NAMES);
-        $db_con->set_where_std($this->id());
-        $qp->sql = $db_con->select_by_set_id();
-        $qp->par = $db_con->get_par();
+        $sc->set_class(triple::class);
+        $sc->set_name($qp->name);
+        $sc->set_fields([]);
+        $sc->add_where(verb_db::FLD_ID, $this->id());
+        $qp->sql = $sc->sql();
+        $qp->par = $sc->get_par();
 
         return $qp;
     }
@@ -1187,26 +1197,36 @@ class verb extends type_object
             }
         }
 
-        // check the preserved names
-        $this->check_preserved($msg);
+        // the triples of every user use the verb, so the right comes before e.g. the reserved name check;
+        // a verb that exists already unchanged e.g. in the verb list of an import of a normal user is taken as it is
+        $unchanged = false;
+        $rights_msg = $msg->clone_reset();
+        if ($this->can_be_changed_by($rights_msg)) {
+            $this->check_preserved($msg);
+        } else {
+            $unchanged = $this->is_existing_unchanged();
+            if (!$unchanged) {
+                $msg->merge($rights_msg);
+            }
+        }
 
         // read the database row
         $db_rec = $this->clone_reset(true);
-        if ($msg->is_ok()) {
+        if ($msg->is_ok() and !$unchanged) {
             if ($this->has_id()) {
                 $db_rec = $this->load_db($msg);
             }
         }
 
         // the privilege comes first, because a user who cannot rename the verb cannot solve a duplicate name either
-        if ($msg->is_ok() and $this->has_id()) {
+        if ($msg->is_ok() and !$unchanged and $this->has_id()) {
             $this->can_be_renamed_by($db_rec, $msg);
         }
 
         // check possible duplicates
         $sim = null;
         $sim_msg = new user_message(); // the duplicate messages only steer the branch below
-        if ($msg->is_ok()) {
+        if ($msg->is_ok() and !$unchanged) {
             if (!$this->has_id() or $this->is_key_updated($db_rec)) {
                 // get similar database row but ignore the duplicate messages for the moment
                 $sim = $this->get_similar($sim_msg);
@@ -1218,7 +1238,7 @@ class verb extends type_object
             }
         }
 
-        if ($msg->is_ok()) {
+        if ($msg->is_ok() and !$unchanged) {
 
             // check if a new verb is supposed to be added
             if ($this->id() <= 0 and $sim == null) {
@@ -1286,6 +1306,69 @@ class verb extends type_object
         return $result;
     }
 
+    /**
+     * e.g. a triple import of a normal user may list a verb that exists already in its verb list
+     * the code id is not compared, because the import sets it only for an admin or the system
+     * and a value that is not set e.g. a missing plural of the import json changes nothing
+     *
+     * @return bool true if a verb with this name exists already and this verb changes none of its values,
+     *              in which case the id of the existing verb is set
+     */
+    private function is_existing_unchanged(): bool
+    {
+        global $sys;
+
+        $result = false;
+        $vrb = $sys->typ_lst->vrb->get_by_name($this->name() ?? '');
+        if ($vrb != null and $vrb->id() > 0) {
+            $result = (($this->id() <= 0 or $this->id() == $vrb->id())
+                and $this->is_unset_or_same($this->description, $vrb->description)
+                and $this->is_unset_or_same($this->plural, $vrb->plural)
+                and $this->is_unset_or_same($this->reverse, $vrb->reverse)
+                and $this->is_unset_or_same($this->rev_plural, $vrb->rev_plural)
+                and $this->is_unset_or_same($this->frm_name, $vrb->frm_name));
+        }
+        if ($result) {
+            $this->id = $vrb->id();
+        }
+        return $result;
+    }
+
+    /**
+     * @param string|null $new the value of the save e.g. the plural of the import json
+     * @param string|null $old the value of the existing verb
+     * @return bool true if the new value is not set or the same, where empty and null are the same
+     */
+    private function is_unset_or_same(?string $new, ?string $old): bool
+    {
+        return ($new === null or $new == ($old ?? ''));
+    }
+
+    /**
+     * public, because it decides who may change the verbs that the triples of every user use, so it is unit tested
+     * @param user_message $msg with the requesting user and to report why the verb change is refused
+     * @return bool true if the requesting user may add, change or delete a verb, which only an admin or the system may
+     */
+    function can_be_changed_by(user_message $msg): bool
+    {
+        $can_change = false;
+        if ($msg->usr === null) {
+            log_err_reported('user not set in user_message', 'can_be_changed_by');
+            $msg->add(msg_id::USER_MISSING, [msg_id::VAR_NAME => $this->dsp_id()]);
+        } elseif ($msg->usr->is_admin() or $msg->usr->is_system()) {
+            $can_change = true;
+        } else {
+            $lib = new library();
+            $msg->add(msg_id::NOT_ALLOWED_TO, [
+                msg_id::VAR_USER_NAME => $msg->usr->name(),
+                msg_id::VAR_USER_PROFILE => $msg->usr->profile_code_id(),
+                msg_id::VAR_NAME => $this->dsp_id(),
+                msg_id::VAR_CLASS_NAME => $lib->class_to_name($this::class)
+            ]);
+        }
+        return $can_change;
+    }
+
 
     /*
      * similar
@@ -1327,10 +1410,15 @@ class verb extends type_object
     {
         log_debug('verb->del');
 
+        // before the load and before the last used verb of every user is cleared
+        $can_del = $this->can_be_changed_by($msg);
+
         global $db_con;
 
-        // reload only if needed
-        if ($this->name == '') {
+        // reload only if needed and permitted
+        if (!$can_del) {
+            log_debug('verb->del refused for ' . $this->dsp_id());
+        } elseif ($this->name == '') {
             if ($this->id() > 0) {
                 $this->load_by_id($this->id(), $msg);
             } else {
@@ -1342,9 +1430,10 @@ class verb extends type_object
             }
         }
 
-        if ($this->id() > 0) {
+        if ($can_del and $this->id() > 0) {
             log_debug('verb->del ' . $this->dsp_id());
-            if ($this->can_change()) {
+            // a used verb is refused before the last used verb of every user is cleared
+            if ($this->not_used($msg)) {
                 // the default of a user would else block the delete by the foreign key of the users table
                 $usr = new user();
                 if ($usr->clear_last_used(user_db::FLD_VERB, $this->id(), $msg)) {
@@ -1359,9 +1448,6 @@ class verb extends type_object
                         $sys->typ_lst->vrb->unset_by_id($this->id());
                     }
                 }
-            } else {
-                // TODO Prio 2 create a new verb and request to delete the old
-                log_err_msg('Creating a new verb is not yet possible', $msg);
             }
         }
 

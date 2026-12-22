@@ -1314,7 +1314,7 @@
       "name": "resizable",
       "translations": {
         "de": {
-          "name": "grössenveränderbar"
+          "name": "größenveränderbar"
         },
         "it": {
           "name": "ridimensionabile"
@@ -2526,7 +2526,7 @@
       "code_id": "system_row_page_size",
       "translations": {
         "de": {
-          "name": "Seitengrösse der Zeilen (System)",
+          "name": "Seitengröße der Zeilen (System)",
           "description": "Zeilen pro Seite, wenn die Seitenaufteilung aktiv ist."
         },
         "it": {
@@ -3717,7 +3717,7 @@
       "translations": {
         "de": {
           "name": "nicht zugeordnete Werte (System)",
-          "description": "Kennzeichen: die Werte zeigen, die zu keiner Spalte oder keiner Zeile passen und standardmässig ausgeblendet sind."
+          "description": "Kennzeichen: die Werte zeigen, die zu keiner Spalte oder keiner Zeile passen und standardmäßig ausgeblendet sind."
         },
         "it": {
           "name": "valori non abbinati (sistema)",
@@ -3921,7 +3921,7 @@
       "translations": {
         "de": {
           "name": "Geltungsbereich der Aggregation (System)",
-          "description": "Ob die Summen nur die sichtbaren Zeilen oder alle Zeilen einschliesslich der auf anderen Seiten umfassen."
+          "description": "Ob die Summen nur die sichtbaren Zeilen oder alle Zeilen einschließlich der auf anderen Seiten umfassen."
         },
         "it": {
           "name": "ambito dell'aggregazione (sistema)",
@@ -4193,7 +4193,7 @@
       "translations": {
         "de": {
           "name": "Titel des Layouts (System)",
-          "description": "Tabellentitel (standardmässig die Zeilenphrase und die Wertphrase)."
+          "description": "Tabellentitel (standardmäßig die Zeilenphrase und die Wertphrase)."
         },
         "it": {
           "name": "titolo del layout (sistema)",
@@ -4465,7 +4465,7 @@
       "translations": {
         "de": {
           "name": "Hintergrund des Layouts (System)",
-          "description": "Kennzeichen: den grauen Hintergrund des Designs zeigen, der standardmässig ausgeblendet ist."
+          "description": "Kennzeichen: den grauen Hintergrund des Designs zeigen, der standardmäßig ausgeblendet ist."
         },
         "it": {
           "name": "sfondo del layout (sistema)",
@@ -4770,7 +4770,7 @@
       "code_id": "system_resizable",
       "translations": {
         "de": {
-          "name": "grössenveränderbare Interaktion (System)",
+          "name": "größenveränderbare Interaktion (System)",
           "description": "Der Benutzer darf Spaltenbreiten ändern."
         },
         "it": {
@@ -5111,7 +5111,7 @@
       "translations": {
         "de": {
           "name": "Geltungsbereich des Exports (System)",
-          "description": "Nur sichtbare Zellen, alle Zeilen/Spalten oder einschliesslich ausgeblendeter Quellen."
+          "description": "Nur sichtbare Zellen, alle Zeilen/Spalten oder einschließlich ausgeblendeter Quellen."
         },
         "it": {
           "name": "ambito dell'esportazione (sistema)",

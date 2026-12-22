@@ -312,9 +312,10 @@ class sandbox extends db_object
      *
      * @param view_list $menu_lst the suggested views of this object (see menu_views_ui)
      * @param int $used_id the id of the view that shows the page, 0 if not known
+     * @param bool $can_edit false if the requesting user cannot open the edit view e.g. of a verb, so no switch icon is shown
      * @return string the html list items of the suggested views
      */
-    function menu_view_items_ui(view_list $menu_lst, int $used_id = 0): string
+    function menu_view_items_ui(view_list $menu_lst, int $used_id = 0, bool $can_edit = true): string
     {
         $html = new html_base();
         $result = '';
@@ -326,7 +327,7 @@ class sandbox extends db_object
             } else {
                 $links = $msk->open_link($this->id(), $obj_name);
             }
-            if ($msk->id() != $this->view_id and static::HAS_EDIT_VIEW) {
+            if ($msk->id() != $this->view_id and static::HAS_EDIT_VIEW and $can_edit) {
                 $links .= $msk->switch_link($this->id(), static::VIEW_EDIT, $obj_name);
             }
             // in one row, because the menu shows each link of a list item as a block

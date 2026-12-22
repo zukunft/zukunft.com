@@ -149,6 +149,17 @@ show_maintenance_page
 
 echo "Now on branch: $(git -C "$ROOT" branch --show-current)"
 
+# a pod of an earlier install keeps its sudo rule, so renew it with the commands of this version for the same web
+# user and path; only as root e.g. by the server admin page and only on a pod with the rule, so not on a dev checkout
+if [[ $EUID -eq 0 ]]; then
+    source "$ROOT/script/admin_sudoers.sh"
+    read -r ADMIN_WEB_USER ADMIN_SCRIPT <<< "$(adminSudoersEntry)"
+    if [[ -n "$ADMIN_WEB_USER" ]]; then
+        writeAdminSudoers "$ADMIN_WEB_USER" "$ADMIN_SCRIPT" || die "invalid sudo rule not written: $ADMIN_SUDOERS_FILE"
+        echo "sudo rule of the server admin page renewed for $ADMIN_WEB_USER"
+    fi
+fi
+
 if [[ "$ENV" == "docker" ]]; then
     echo "Updating docker env ..."
 

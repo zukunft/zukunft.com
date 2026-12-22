@@ -116,6 +116,7 @@ include_once paths::MODEL_WORD . 'word_db.php';
 //include_once paths::MODEL_WORD . 'word_list.php';
 include_once paths::SHARED_ENUM . 'change_actions.php';
 include_once paths::SHARED_ENUM . 'change_tables.php';
+include_once paths::SHARED_ENUM . 'foaf_direction.php';
 include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_HELPER . 'CombineObject.php';
@@ -180,6 +181,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\const\views as views_shared;
 use Zukunft\ZukunftCom\main\php\shared\enum\change_actions;
 use Zukunft\ZukunftCom\main\php\shared\enum\change_tables;
+use Zukunft\ZukunftCom\main\php\shared\enum\foaf_direction;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\helper\CombineObject;
@@ -2243,7 +2245,7 @@ class triple extends sandbox_link_named
     {
         // the name in the language of the request like a word (sandbox::load_by_name_in_language)
         $result = $this->load_by_name_in_language($name, $msg->lan_id, $msg);
-        // the generated name in a language is not in the database (docs/llm/log/2026-12-09_language_L4d.md)
+        // the generated name in a language is not in the database (docs/llm/dev-log/2026-12-09_language_L4d.md)
         if ($result == 0 and $msg->lan_id != languages::DEFAULT_ID) {
             $result = $this->load_by_name_generated_in_language($name, $msg);
         }
@@ -2363,7 +2365,7 @@ class triple extends sandbox_link_named
     /**
      * set the generated name in the language of the request, if the row of a statement in a language has no
      * given name, neither in the language nor in the default language, because a given name without translation
-     * is shown as it is and reported by row_mapper_sandbox (docs/llm/log/2026-12-08_language_L3b.md)
+     * is shown as it is and reported by row_mapper_sandbox (docs/llm/dev-log/2026-12-08_language_L3b.md)
      * a translated name always sets the given name of the row of the language (triple::set_translation), so a
      * row of the language that translates only the description still gets the generated name in the language
      * the from and to are in the language, because reload_generated_name has loaded them with the message of
@@ -3251,6 +3253,7 @@ class triple extends sandbox_link_named
 
     /**
      * the values and results first, because they are lost by a delete
+     * the data that the deleting user has excluded counts too, because other users may still use it
      *
      * @param user_message $msg to enrich with problems and suggested solutions
      * @return bool true if a value, a result, a formula or another triple uses this triple, false for a triple without id
@@ -3263,7 +3266,7 @@ class triple extends sandbox_link_named
         }
         $phr = $this->phrase();
         $val_lst = new value_list($this->get_user());
-        $val_lst->load_by_phr($phr, $msg, 1);
+        $val_lst->load_by_phr($phr, $msg, 1, 0, true);
         $used = !$val_lst->is_empty();
         if (!$used) {
             $res_lst = new result_list($this->get_user());
@@ -3273,15 +3276,15 @@ class triple extends sandbox_link_named
         if (!$used) {
             // a formula linked to the triple or a formula expression that names it
             $frm_lst = new formula_list($this->get_user());
-            $frm_lst->load_by_phr($phr, $msg);
+            $frm_lst->load_by_phr($phr, $msg, true);
             $frm_ref_lst = new formula_list($this->get_user());
-            $frm_ref_lst->load_by_triple_ref($this, $msg);
+            $frm_ref_lst->load_by_triple_ref($this, $msg, true);
             $used = (!$frm_lst->is_empty() or !$frm_ref_lst->is_empty());
         }
         if (!$used) {
             // a triple with this triple as from or to
             $trp_lst = new triple_list($this->get_user());
-            $trp_lst->load_by_phr($phr, $msg);
+            $trp_lst->load_by_phr($phr, $msg, null, foaf_direction::BOTH, true);
             $used = !$trp_lst->is_empty();
         }
         return $used;
@@ -3478,8 +3481,9 @@ class triple extends sandbox_link_named
     {
         $sim = parent::get_similar($msg);
 
-        // check if the opposite triple already exists and if yes, ask for confirmation
-        if ($this->id() == 0 and $this->needs_reverse_check()) {
+        // check if the opposite triple already exists and if yes, ask for confirmation;
+        // a triple without verb has no opposite to check
+        if ($this->id() == 0 and $this->has_verb() and $this->needs_reverse_check()) {
             log_debug('check if a new triple for "' . $this->get_from()->name() . '" and "' . $this->get_to()->name() . '" needs to be created');
             // check if the reverse triple is already in the database
             $db_chk_rev = $this->clone_reset();

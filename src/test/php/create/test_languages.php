@@ -140,6 +140,21 @@ class test_languages
         return $lan;
     }
 
+    /**
+     * @return language the regional variant Swiss German, which only the view of all languages lists
+     */
+    function swiss_german(): language
+    {
+        $lan = new language(
+            languages::SWISS_GERMAN,
+            languages::SWISS_GERMAN_NAME,
+            null,
+            languages::SWISS_GERMAN_ID
+        );
+        $lan->local_name = languages::SWISS_GERMAN_LOCAL_NAME;
+        return $lan;
+    }
+
     function language_list(): language_list
     {
         $lst = new language_list();
@@ -179,8 +194,8 @@ class test_languages
     }
 
     /**
-     * @return language_list English and German of the language menu and Hindi, which only the view of all languages
-     *                       lists
+     * @return language_list English and German of the language menu and Hindi and Swiss German, which only the view of
+     *                       all languages lists
      */
     function list_with_extra(): language_list
     {
@@ -188,6 +203,7 @@ class test_languages
         $lst->add($this->language());
         $lst->add($this->language_translate());
         $lst->add($this->extra());
+        $lst->add($this->swiss_german());
         return $lst;
     }
 

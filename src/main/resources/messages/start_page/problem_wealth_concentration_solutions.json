@@ -245,7 +245,7 @@
       "name": "closing",
       "translations": {
         "de": {
-          "name": "Schliessung"
+          "name": "Schließung"
         },
         "it": {
           "name": "chiusura"
@@ -503,7 +503,7 @@
       "translations": {
         "de": {
           "name": "Mitbestimmung",
-          "description": "die Arbeitnehmer haben Sitze im Aufsichtsrat grosser Unternehmen"
+          "description": "die Arbeitnehmer haben Sitze im Aufsichtsrat großer Unternehmen"
         },
         "it": {
           "name": "codeterminazione",
@@ -771,7 +771,7 @@
       "translations": {
         "de": {
           "name": "Lösung gegen Vermögenskonzentration",
-          "description": "eine Massnahme, die den Verlust der Vermögenskonzentration verringert, hier nach ihrem Anteil am vermiedenen Verlust geordnet"
+          "description": "eine Maßnahme, die den Verlust der Vermögenskonzentration verringert, hier nach ihrem Anteil am vermiedenen Verlust geordnet"
         },
         "it": {
           "name": "soluzione alla concentrazione della ricchezza",
@@ -1254,8 +1254,8 @@
       "description": "removing the exemptions and structures that let large wealth pay a lower rate than income from work",
       "translations": {
         "de": {
-          "name": "Schliessung von Steuerschlupflöchern",
-          "description": "Beseitigung der Ausnahmen und Konstrukte, durch die grosse Vermögen einen niedrigeren Satz zahlen als Einkommen aus Arbeit"
+          "name": "Schließung von Steuerschlupflöchern",
+          "description": "Beseitigung der Ausnahmen und Konstrukte, durch die große Vermögen einen niedrigeren Satz zahlen als Einkommen aus Arbeit"
         },
         "it": {
           "name": "chiusura delle scappatoie fiscali",
@@ -1287,8 +1287,8 @@
       "description": "'closing tax loopholes' is one of the compared wealth concentration solutions.",
       "translations": {
         "de": {
-          "name": "Schliessung von Steuerschlupflöchern (Lösung gegen Vermögenskonzentration)",
-          "description": "„Schliessung von Steuerschlupflöchern“ ist eine der verglichenen Lösungen gegen Vermögenskonzentration."
+          "name": "Schließung von Steuerschlupflöchern (Lösung gegen Vermögenskonzentration)",
+          "description": "„Schließung von Steuerschlupflöchern“ ist eine der verglichenen Lösungen gegen Vermögenskonzentration."
         },
         "it": {
           "name": "chiusura delle scappatoie fiscali (soluzione alla concentrazione della ricchezza)",
@@ -1321,7 +1321,7 @@
       "translations": {
         "de": {
           "name": "Erbschaftsteuer",
-          "description": "eine Steuer auf das, was beim Tod weitergegeben wird, den Punkt, an dem die Konzentration an die nächste Generation übergeben wird; schliesst die Nachlasssteuer ein"
+          "description": "eine Steuer auf das, was beim Tod weitergegeben wird, den Punkt, an dem die Konzentration an die nächste Generation übergeben wird; schließt die Nachlasssteuer ein"
         },
         "it": {
           "name": "imposta di successione",
@@ -1628,7 +1628,7 @@
       "translations": {
         "de": {
           "name": "Mindeststeuer für Milliardäre",
-          "description": "eine Mindeststeuer auf das Einkommen einschliesslich der nicht realisierten Gewinne der allergrössten Vermögen"
+          "description": "eine Mindeststeuer auf das Einkommen einschließlich der nicht realisierten Gewinne der allergrößten Vermögen"
         },
         "it": {
           "name": "imposta minima sui miliardari",
@@ -2278,7 +2278,7 @@
       "translations": {
         "de": {
           "name": "universelles Basiskapital",
-          "description": "eine Kapitalzuwendung an jeden Bürger bei der Geburt oder bei Erreichen der Volljährigkeit, damit jeder mit etwas Vermögen startet; schliesst Baby Bonds ein"
+          "description": "eine Kapitalzuwendung an jeden Bürger bei der Geburt oder bei Erreichen der Volljährigkeit, damit jeder mit etwas Vermögen startet; schließt Baby Bonds ein"
         },
         "it": {
           "name": "capitale di base universale",
@@ -2764,7 +2764,7 @@
       "translations": {
         "de": {
           "name": "Vermögensobergrenze beim Wert eines statistischen Lebens",
-          "description": "der Vermögenszuschlag des Konzeptpapiers: ein progressiver Zuschlag auf die Vermögenssteuer für den Teil des Nettovermögens, der den Wert eines statistischen Lebens übersteigt, begrenzt auf den Satz, der das grösste Vermögen über 30 Jahre halbiert"
+          "description": "der Vermögenszuschlag des Konzeptpapiers: ein progressiver Zuschlag auf die Vermögenssteuer für den Teil des Nettovermögens, der den Wert eines statistischen Lebens übersteigt, begrenzt auf den Satz, der das größte Vermögen über 30 Jahre halbiert"
         },
         "it": {
           "name": "tetto alla ricchezza al valore di una vita statistica",
@@ -3195,8 +3195,8 @@
       "description": "'anti-corruption measures' is one of the compared wealth concentration solutions.",
       "translations": {
         "de": {
-          "name": "Massnahmen zur Korruptionsbekämpfung (Lösung gegen Vermögenskonzentration)",
-          "description": "„Massnahmen zur Korruptionsbekämpfung“ ist eine der verglichenen Lösungen gegen Vermögenskonzentration."
+          "name": "Maßnahmen zur Korruptionsbekämpfung (Lösung gegen Vermögenskonzentration)",
+          "description": "„Maßnahmen zur Korruptionsbekämpfung“ ist eine der verglichenen Lösungen gegen Vermögenskonzentration."
         },
         "it": {
           "name": "misure anticorruzione (soluzione alla concentrazione della ricchezza)",
@@ -3449,7 +3449,7 @@
       "translations": {
         "de": {
           "name": "Sortierung der Lösungen gegen Vermögenskonzentration",
-          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen Vermögenskonzentration, der grösste potenzielle Gewinn oben"
+          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen Vermögenskonzentration, der größte potenzielle Gewinn oben"
         },
         "it": {
           "name": "ordinamento delle soluzioni alla concentrazione della ricchezza",

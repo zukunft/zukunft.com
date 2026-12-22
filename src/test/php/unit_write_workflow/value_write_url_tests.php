@@ -41,15 +41,23 @@ use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
 include_once paths::MODEL_GROUP . 'group.php';
 include_once paths::MODEL_PHRASE . 'phrase_list.php';
+include_once paths::MODEL_SYSTEM . 'job.php';
+include_once paths::MODEL_SYSTEM . 'job_list.php';
+include_once paths::MODEL_USER . 'user.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::MODEL_VALUE . 'value.php';
 include_once paths::SHARED_CONST . 'sources.php';
 include_once paths::SHARED_CONST . 'values.php';
 include_once paths::SHARED_CONST . 'views.php';
+include_once paths::SHARED_CONST . 'words.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_TYPES . 'api_types.php';
+include_once paths::SHARED_TYPES . 'job_types.php';
 include_once paths::SHARED . 'url_var.php';
+include_once html_paths::EXECUTE . 'ui_list.php';
+include_once html_paths::HELPER . 'data_object.php';
 include_once html_paths::HTML . 'html_base.php';
+include_once html_paths::USER . 'user.php';
 include_once html_paths::USER . 'user_message.php';
 include_once html_paths::VALUE . 'value.php';
 include_once test_paths::CONST . 'triple_names.php';
@@ -62,16 +70,24 @@ include_once test_paths::UNIT_WORKFLOW . 'value_url_tests.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\group\group;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
+use Zukunft\ZukunftCom\main\php\cfg\system\job;
+use Zukunft\ZukunftCom\main\php\cfg\system\job_list;
+use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\value\value;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\shared\const\sources;
 use Zukunft\ZukunftCom\main\php\shared\const\values;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
+use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
+use Zukunft\ZukunftCom\main\php\shared\types\job_types;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
+use Zukunft\ZukunftCom\main\php\web\component\execute\ui_list;
+use Zukunft\ZukunftCom\main\php\web\helper\data_object;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
+use Zukunft\ZukunftCom\main\php\web\user\user as user_ui;
 use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
 use Zukunft\ZukunftCom\main\php\web\value\value as value_ui;
 use Zukunft\ZukunftCom\test\php\const\triple_names;
@@ -92,6 +108,19 @@ class value_write_url_tests extends value_url_tests
         [word_names::CITY, word_names::TEST_ADD, word_names::TEST_ADD_TO],
         [word_names::CITY, word_names::TEST_ADD_TO, word_names::CANTON],
     ];
+
+    // the share of the world GDP that poverty costs per year, the input of the potential loss of poverty, which the
+    // start page shows (start_page/problem_poverty.json)
+    const array POVERTY_GDP_SHARE = [
+        word_names::POVERTY,
+        words::PERCENT,
+        word_names::GDP,
+        word_names::ANNUAL,
+        word_names::ASSUMED
+    ];
+    // the share that usr1 enters via the calculator: 0.4 times the world GDP of 110 trillion EUR gives a loss of 44
+    // trillion EUR, which is bigger than every loss of the ranking, so that poverty moves to the first row of usr1
+    const float POVERTY_GDP_SHARE_CHANGED = 0.4;
 
     function run(test_cleanup $t): void
     {
@@ -121,6 +150,8 @@ class value_write_url_tests extends value_url_tests
         $this->value_source_write($t);
         // the names of the phrases that the url of the add value view gives only by their id
         $this->value_phrase_names_write($t);
+        // a changed input of the potential loss saved by usr1 resorts the global problems of usr1 only
+        $this->calculator_resort_write($t);
 
         // the values and test words of this run are removed by this run, so that the later
         // cleanups find no value that keeps the test words in use (see word::used_by_data)
@@ -304,6 +335,130 @@ class value_write_url_tests extends value_url_tests
         $test_name = '... and confirms no saved number';
         $t->assert($test_name, $msg_ui->get_last_done_html(), '');
         $msg_ui->reset();
+    }
+
+    /**
+     * the start page sorts the global problems by their potential loss, so an input of the loss that usr1 changes via
+     * the calculator moves its problem in the table of usr1 after the job of the save, but not in the table of usr2
+     *
+     * @param test_cleanup $t the test environment
+     */
+    private function calculator_resort_write(test_cleanup $t): void
+    {
+        $html = new html_base();
+        $msg_ui = new user_message_ui();
+        $msg_ui->usr = $this->usr;
+        $msg = new user_message($t->usr1);
+        $poverty = '>' . word_names::POVERTY . '</a>';
+        $populism = '>' . word_names::POPULISM . '</a>';
+        $t->subheader($this->ts . 'calculator resort');
+        // an own share of an interrupted run would show the new order already before the save
+        $this->restore_poverty_gdp_share($t);
+
+        $test_name = 'the share of the GDP that poverty costs is read';
+        $val = new value($t->usr1);
+        $val->load_by_names(self::POVERTY_GDP_SHARE, $msg);
+        $t->assert_msg($test_name, $msg);
+        $field = (string)word_names::POVERTY_ID;
+        $form = [
+            url_var::MASK => views::CALCULATOR_ID,
+            url_var::ID => word_names::POVERTY_ID,
+            url_var::ACTION => url_var::ACTION_SAVE,
+            url_var::NUMERIC_VALUE . $field => (string)self::POVERTY_GDP_SHARE_CHANGED,
+            url_var::GROUP . $field => (string)$val->id(),
+            url_var::PRE . url_var::NUMERIC_VALUE . $field => $html->number_value((float)$val->number()),
+            url_var::NAME . $field => word_names::POVERTY,
+        ];
+
+        $test_name = 'usr1 saves a new share of the GDP that poverty costs via the calculator';
+        $this->ui->url_to_action($form, $msg_ui, $this->req->dto, true);
+        $t->assert_msg($test_name, $msg_ui);
+        $msg_ui->reset();
+        $test_name = '... and the job of the save calculates the potential loss of usr1 again';
+        $t->assert($test_name, $this->run_recalc_job($t, $val), '', $t::TIMEOUT_LIMIT_IMPORT);
+        $test_name = '... which moves poverty to the first row of the global problems of usr1';
+        $t->assert_text_order($test_name, $this->global_problems_html($t->usr1), $poverty, $populism);
+        // negative: usr2 still gets the standard loss, so poverty stays behind populism
+        $test_name = '... but not of usr2';
+        $t->assert_text_order($test_name, $this->global_problems_html($t->usr2), $populism, $poverty);
+
+        $this->restore_poverty_gdp_share($t);
+        // negative: without the own share usr1 gets the standard loss again
+        $test_name = 'the restored share gives usr1 the order of before';
+        $t->assert_text_order($test_name, $this->global_problems_html($t->usr1), $populism, $poverty);
+    }
+
+    /**
+     * execute the newest value update job of usr1 for the value as the job runner does and remove it
+     *
+     * @param test_cleanup $t the test environment
+     * @param value $val the value that usr1 has changed
+     * @return string the messages of the job, empty if it has run without a problem
+     */
+    private function run_recalc_job(test_cleanup $t, value $val): string
+    {
+        $msg = new user_message($t->usr1);
+        $job_lst = new job_list($t->usr1);
+        // the newest job first (job_list::load_sql_by_user)
+        $job_lst->load_by_user($msg);
+        $jobs = array_values(array_filter($job_lst->lst(), fn(job $job) => $this->is_recalc_job_of($job, $val)));
+        $result = 'no value update job of ' . $val->dsp_id() . ' found ' . $msg->all_message_text();
+        if ($jobs != []) {
+            $result = $jobs[0]->exe()->all_message_text();
+            // a job row carries no user history (job::del)
+            $jobs[0]->del($msg);
+            $result .= $msg->all_message_text();
+        }
+        return $result;
+    }
+
+    /**
+     * @param job $job a job of usr1
+     * @param value $val the value that usr1 has changed
+     * @return bool true if the job calculates again the results that use the value
+     */
+    private function is_recalc_job_of(job $job, value $val): bool
+    {
+        $is_update = ($job->type_code_id() == job_types::VALUE_UPDATE);
+        return ($is_update and (string)$job->row_id == (string)$val->id());
+    }
+
+    /**
+     * @param user $usr the user whose numbers the api sends
+     * @return string the table of the global problems of the start page as the user sees it
+     */
+    private function global_problems_html(user $usr): string
+    {
+        $msg_ui = new user_message_ui(); // not reported: the caller checks only the order of the rows
+        $msg_ui->usr = new user_ui($usr->api_json());
+        // a cache of its own, because the cache of the workflows holds the numbers of usr1
+        $dto = new data_object();
+        $dto->typ_lst_cache = $this->ui->dto->typ_lst_cache;
+        return new ui_list()->start_list($dto, $msg_ui);
+    }
+
+    /**
+     * remove the own share of the GDP that poverty costs of usr1 with the logged delete of the user row, calculate the
+     * results of usr1 again and remove the change log of usr1, because the share is base data
+     *
+     * @param test_cleanup $t the test environment
+     */
+    private function restore_poverty_gdp_share(test_cleanup $t): void
+    {
+        $msg = new user_message($t->usr1);
+        $val = new value($t->usr1);
+        $val->load_by_names(self::POVERTY_GDP_SHARE, $msg);
+        if ($val->has_usr_cfg()) {
+            $val->del_usr_cfg($msg);
+            // a delete requests no job, so the job is requested here
+            $val->save_field_trigger_update($msg);
+            $job_txt = $this->run_recalc_job($t, $val);
+            if ($job_txt != '') {
+                $msg->add_message_text($job_txt);
+            }
+            $t->cleanup_change_log_of_user(value::class, $val->id(), $t->usr1);
+        }
+        $t->assert_msg('the own share of the GDP that poverty costs of usr1 is removed', $msg, $t::TIMEOUT_LIMIT_IMPORT);
     }
 
     /**

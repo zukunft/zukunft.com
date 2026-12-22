@@ -828,8 +828,10 @@ class user_list
                 // for each item of a list an empty user_message statement should be used
                 // so that an issue in one item does not prevent other item from being saved
                 $msg_one = $msg->clone_reset();
-                // actual save the user to the database
-                if ($usr->excluded === true) {
+                // e.g. the import of a normal user without the api, which checks the same (import::put_permitted)
+                if (!$usr->import_permitted($usr_req ?? $msg->usr, $msg_one)) {
+                    log_debug('save of ' . $usr->dsp_id() . ' refused');
+                } elseif ($usr->excluded === true) {
                     if ($usr->id == 0 and $usr->name() != '') {
                         $usr->load_by_name($usr->name(), $msg_one);
                     }

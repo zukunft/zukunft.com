@@ -209,7 +209,8 @@ class phrase_list_read_tests
         $t_vrb = new test_verbs($t);
         $trp_lst = new triple_list($t->usr1);
         $trp_lst->load_by_verb($t_vrb->verb_is(), $msg, false, sql_db::ROW_MAX);
-        $t->assert_contains($test_name, $trp_lst->names(), triple_names::GLOBAL_WARMING_PROBLEM);
+        // reads all triples of the verb, which are more than thousand
+        $t->assert_contains($test_name, $trp_lst->names(), triple_names::GLOBAL_WARMING_PROBLEM, $t::TIMEOUT_LIMIT_LONG);
         $names_by_id = [];
         foreach ($trp_lst->lst() as $trp) {
             // a triple of a test word is created and deleted by every run, so its id changes

@@ -868,7 +868,8 @@ class sql_par_field_list
                     or $par_typ == sql_field_type::TEXT
                     or $par_typ == sql_par_type::KEY_512
                     or $par_typ == sql_field_type::NAME) {
-                    $sql .= "'" . $fld->value . "'";
+                    // a quote in the sample call e.g. of the name O'Brien is doubled to keep the sql valid
+                    $sql .= "'" . str_replace("'", "''", (string)$fld->value) . "'";
                 } elseif ($fld->value instanceof DateTime) {
                     $sql .= "'" . $fld->value->format(DateTimeInterface::ATOM) . "'";
                 } else {

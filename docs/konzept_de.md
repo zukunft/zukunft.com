@@ -8,7 +8,7 @@ welche Bedeutung gemeint ist, legen Tripel aus Subjekt, Prädikat und Objekt fes
 ## Warum nicht einfach RDF?
 
 Das [W3C RDF](https://www.w3.org/RDF/) scheint den Nachteil zu haben, dass eine Zahl über eine Eigenschaft zugeordnet wird.
-Dadurch kann die Zahl der Eigenschaften sehr gross werden, was viel Speicher brauchen kann (z.B. https://www.wikidata.org/wiki/Wikidata:Property_proposal/number_of_comments_per_day)
+Dadurch kann die Zahl der Eigenschaften sehr groß werden, was viel Speicher brauchen kann (z.B. https://www.wikidata.org/wiki/Wikidata:Property_proposal/number_of_comments_per_day)
 
 ## Die Dokumente des Projekts
 

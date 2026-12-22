@@ -51,5 +51,7 @@ class result_fields
     const string FLD_TS_ID_COM = 'the id of the time series as a 64 bit integer value because the number of time series is not expected to be too high';
     const string FLD_TS_ID_COM_USER = 'the 64 bit integer which is unique for the standard and the user series';
     const string FLD_RESULT_TS_ID = 'result_time_series_id';
+    const string FLD_OUTDATED_COM = 'true if the number is from before an input has been deleted, so it cannot be calculated again';
+    const string FLD_OUTDATED = 'outdated';
 
 }

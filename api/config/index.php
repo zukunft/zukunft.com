@@ -90,7 +90,7 @@ if ($db_con->is_open()) {
     $msg->usr = $usr;
     // the frontend calls this api server-to-server, so the logged-in user whose overwrites are
     // shown is the data user in url_var::USER and not the session user of the call (see api/value)
-    $load_usr = $usr->data_user($_GET[url_var::USER] ?? 0, $msg, server_guard::from_own_pod());
+    $load_usr = $usr->data_user($_GET[url_var::USER] ?? 0, $msg, server_guard::from_own_frontend());
 
     // every page asks for the frontend config, so its answer is cached like the answer of a data api
     $cac_page = new db_cache_page();

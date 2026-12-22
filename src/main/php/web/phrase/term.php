@@ -590,22 +590,29 @@ class term extends combine_named
     }
 
     /**
+     * @param user_message $msg with the requesting user, because e.g. only an admin may change a verb
      * @param array $url_array the url params of the calling page; the page-identifying params are
      *                         added with the url_var::BACK ('9') prefix so the edit mask can return
      *                         to the calling page
      * @return string the html code of a "fas fa-edit" icon that links to the edit page of the
      *                wrapped object e.g. /http/view.php?m=10&id=206&9m=67 for triple 206
+     *                or an empty string if the requesting user cannot open the edit page
      */
-    function edit_link(array $url_array = []): string
+    function edit_link(user_message $msg, array $url_array = []): string
     {
         global $mtr;
 
-        $html = new html_base();
-        $url = $html->url_with_back(
-            $html->url_back($this->edit_view_code_id(), $this->obj_id()),
-            $url_array
-        );
-        return $html->change_icon($url, icons::EDIT, $mtr->txt($this->obj()::MSG_EDIT), '');
+        $result = '';
+        $msk_code_id = $this->edit_view_code_id();
+        if ($msg->can_open_mask($msk_code_id)) {
+            $html = new html_base();
+            $url = $html->url_with_back(
+                $html->url_back($msk_code_id, $this->obj_id()),
+                $url_array
+            );
+            $result = $html->change_icon($url, icons::EDIT, $mtr->txt($this->obj()::MSG_EDIT), '');
+        }
+        return $result;
     }
 
     /**

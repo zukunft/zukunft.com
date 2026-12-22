@@ -185,7 +185,7 @@ class system_view_ui_tests
     const string ADMIN_CRITICAL_FILE = test_paths::HTML . test_paths::VIEWS_ADMIN . 'admin_main_critical';
 
     // added to the ids of the system views for a pod whose data has changed before an upgrade, so that each pinned id is the id of a view of a user
-    // TODO Prio 1 why 1000 ?
+    // 1000, because it is above every pinned view id (the highest is views::TEST_ADD_ID 994), so no shifted id is pinned
     const int VIEW_ID_SHIFT = 1000;
 
     // the snapshot folder and name of the start page
@@ -935,6 +935,45 @@ class system_view_ui_tests
         $test_name = 'url_to_action sends a non-admin admin mask request to the start view';
         $t->assert($test_name, $act_url[url_var::MASK] ?? 0, views::START_ID);
 
+        // a confirm view takes its object from the origin or the back mask (see frontend::dbo_for_url)
+        $test_name = 'a normal user cannot confirm the delete of a user by the origin mask';
+        $nrm_msg = new user_message();
+        $nrm_msg->usr = $tl->cast_user($t->usr_normal);
+        $usr_del_url = [
+            url_var::MASK => views::CONFIRM_DEL_ID,
+            url_var::ORIGIN_MASK => views::USER_ADMIN_DEL_ID,
+            url_var::STEP => url_var::STEP_CONFIRMED
+        ];
+        $nrm_url = $ui->url_to_action($usr_del_url, $nrm_msg, $ui->dto, false);
+        $t->assert($test_name, $nrm_url[url_var::MASK] ?? 0, views::START_ID);
+        $test_name = '... and is told that the delete of a user needs an administrator';
+        $t->assert_true($test_name, $nrm_msg->has_msg_id(msg_id::ADMIN_MASK_DENIED));
+        $nrm_msg->reset();
+        $test_name = '... also not by the code id of the origin mask';
+        $origin_url = [url_var::ORIGIN_MASK => views::USER_ADMIN_DEL];
+        $t->assert_true($test_name, $ui->admin_url_denied(views::CONFIRM_DEL, $origin_url, $nrm_msg));
+        $nrm_msg->reset();
+        $test_name = '... and not by the back mask';
+        $back_id_url = [url_var::BACK . url_var::MASK => views::USER_ADMIN_DEL_ID];
+        $t->assert_true($test_name, $ui->admin_url_denied(views::CONFIRM_DEL_ID, $back_id_url, $nrm_msg));
+        $nrm_msg->reset();
+        $test_name = '... also not by the code id of the back mask';
+        $back_code_url = [url_var::BACK . url_var::MASK => views::USER_ADMIN_DEL];
+        $t->assert_true($test_name, $ui->admin_url_denied(views::CONFIRM_DEL, $back_code_url, $nrm_msg));
+        $nrm_msg->reset();
+        $test_name = 'the back mask of another view is only the target e.g. after the login';
+        $t->assert_false($test_name, $ui->admin_url_denied(views::LOGIN, $back_id_url, $nrm_msg));
+        $nrm_msg->reset();
+        $test_name = 'a normal user may confirm the delete of a word';
+        $wrd_del_url = [url_var::ORIGIN_MASK => views::WORD_DEL_ID, url_var::BACK . url_var::MASK => views::WORD_ID];
+        $t->assert_false($test_name, $ui->admin_url_denied(views::CONFIRM_DEL_ID, $wrd_del_url, $nrm_msg));
+        $nrm_msg->reset();
+        $test_name = 'an admin may confirm the delete of a user';
+        $adm_del_msg = new user_message();
+        $adm_del_msg->usr = $tl->cast_user($t->usr_admin);
+        $adm_del_url = [url_var::ORIGIN_MASK => views::USER_ADMIN_DEL_ID, url_var::BACK . url_var::MASK => views::USER_ADMIN_DEL];
+        $t->assert_false($test_name, $ui->admin_url_denied(views::CONFIRM_DEL_ID, $adm_del_url, $adm_del_msg));
+
         // the admin dashboard with the critical entries shown directly and the others behind a plus sign
         $this->assert_admin_dashboard($t, $ui, $usr_sys_ui);
 
@@ -967,6 +1006,13 @@ class system_view_ui_tests
         $t->assert_text_contains($test_name, $page, $search_title);
         $test_name = '... with the hint to select a phrase';
         $t->assert_text_contains($test_name, $page, $hint);
+        $test_name = '... in green, because it is a hint';
+        $t->assert_text_contains($test_name, $page, html_base::CLASS_NOTIFICATION_SUCCESS);
+        // negative: the same text as a warning asks the user to act, so it stays orange
+        $test_name = '... but a warning is not green';
+        $warn_msg = new user_message();
+        $warn_msg->add_with_severity(msg_id::SEARCH_PHRASE_FIRST, [], msg_id::WARNING);
+        $t->assert_text_not_contains($test_name, $ui->user_msg_html($warn_msg), html_base::CLASS_NOTIFICATION_SUCCESS);
         $test_name = '... also in the language of the user';
         $msg_de = new user_message();
         $msg_de->lan = languages::TRANSLATE;
@@ -1041,7 +1087,7 @@ class system_view_ui_tests
         $test_name = '... also in a link';
         $t->assert_text_contains($test_name, $html->url_back(views::WORD_EDIT, 1), url_var::MASK . url_var::EQ . $word_edit_id);
         $test_name = '... and in the hidden field of a form';
-        $t->assert_text_contains($test_name, $html->form_view(views::WORD_EDIT), '"' . $word_edit_id . '"');
+        $t->assert_text_contains($test_name, $html->form_view_hidden(views::WORD_EDIT), '"' . $word_edit_id . '"');
         $test_name = 'the id of a view of a user stays as it is';
         $t->assert($test_name, html_base::view_for_url(views::WORD_EDIT_ID), views::WORD_EDIT_ID);
         // negative: the url mapper accepts the code id of a view that this pod does not know and reports it

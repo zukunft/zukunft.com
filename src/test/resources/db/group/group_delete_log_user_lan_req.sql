@@ -21,6 +21,11 @@ BEGIN
 END
 $$ LANGUAGE plpgsql;
 
+PREPARE group_delete_log_user_lan_req_call
+        (bigint, bigint, smallint, smallint, text, smallint, text) AS
+SELECT group_delete_log_user_lan_req
+        ($1,$2,$3,$4,$5,$6,$7);
+
 SELECT group_delete_log_user_lan_req
        (2::bigint,
         3::bigint,

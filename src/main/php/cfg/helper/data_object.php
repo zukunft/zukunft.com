@@ -1601,13 +1601,15 @@ class data_object
         [$sel_names, $sel_ctx] = $pri->select($phr_names, $ctx_names);
         if ($is_list) {
             $nums = $this->list_numbers($numbers, [...$sel_names, ...$sel_ctx], $frm);
-            $result = $nums == [] ? null : implode(chars::FUNC_ARG_SEPARATOR, $nums);
+            // with all digits that a float keeps, because the text of a float has only 14 (calc_internal::number_text)
+            $nums_txt = array_map(fn($num) => calc_internal::number_text($num ?? ''), $nums);
+            $result = $nums == [] ? null : implode(chars::FUNC_ARG_SEPARATOR, $nums_txt);
         } elseif ($pri->is_first($phr_names, $ctx_names)) {
             // the first row has no previous row and the number 0
             $result = '0';
         } else {
             $val = $this->number_by_names($numbers, $sel_names, array_flip($sel_ctx), $res_set);
-            $result = $val === null ? null : (string)$val->number();
+            $result = $val === null ? null : calc_internal::number_text($val->number() ?? '');
         }
         return $result;
     }

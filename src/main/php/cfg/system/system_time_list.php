@@ -604,7 +604,7 @@ class system_time_list
 
     /**
      * the creation of a sql takes microseconds, so its start and its end name no step, which a status line
-     * would else show for as long as the read after it runs (docs/llm/log/2026-12-18_npp_page_loading.md)
+     * would else show for as long as the read after it runs (docs/llm/dev-log/2026-12-18_npp_page_loading.md)
      *
      * @param string $ended the category that the switch has ended e.g. sql_create at the end of sql_creator::sql
      * @return bool true if the switch starts or ends the creation of a sql

@@ -5,7 +5,6 @@ CREATE PROCEDURE verb_delete_log
      _field_id_verb_name smallint,
      _verb_name          text,
      _verb_id            bigint)
-
 BEGIN
 
     INSERT INTO changes ( user_id, change_action_id, change_field_id,    old_value, row_id)
@@ -16,6 +15,9 @@ BEGIN
      WHERE verb_id = _verb_id;
 
 END;
+
+PREPARE verb_delete_log_call FROM
+    'SELECT verb_delete_log (?,?,?,?,?)';
 
 SELECT verb_delete_log
        (1,

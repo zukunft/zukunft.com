@@ -34,6 +34,11 @@ BEGIN
 END
 $$ LANGUAGE plpgsql;
 
+PREPARE ref_delete_log_call
+        (bigint, smallint, smallint, text, text, text, bigint, smallint, bigint, smallint) AS
+SELECT ref_delete_log
+        ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10);
+
 SELECT ref_delete_log
        (3::bigint,
         3::smallint,

@@ -13,7 +13,7 @@
     - the password itself for ADMIN_PW or USER_PW, which the user setup hashes
     the passwords use letters and digits without the lookalikes 0, O, 1, l and I,
     so they contain no # (the .env readers cut a line there), no = and no quote
-    (log docs/llm/log/2026-12-14_password_script.md)
+    (log docs/llm/dev-log/2026-12-14_password_script.md)
 
 
     This file is part of zukunft.com - calc with words

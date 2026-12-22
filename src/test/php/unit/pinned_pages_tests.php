@@ -161,12 +161,16 @@ class pinned_pages_tests
             $t->assert($test_name, $files, [$template_name, self::URL_NAME, self::URL_NAME_OUTDATED]);
             $msg->reset();
         }
-        $test_name = '... but with a valid url name the page is written and the outdated page is removed';
+        $test_name = '... but with a valid url name the pages are updated';
         $pin_lst = [self::URL_NAME => $pin_active, self::URL_NAME_OUTDATED => $pin_inactive];
         new pinned_pages([triples::PINNED_VIEWS => $pin_lst])->update($folder, [], $msg);
+        $t->assert_msg($test_name, $msg);
+        $test_name = '... the page is written';
         $written = (string)file_get_contents($page_path);
-        $is_updated = ($msg->is_ok() and $written != self::PAGE and !file_exists($kept_path));
-        $t->assert_true($test_name, $is_updated);
+        $t->assert_not($test_name, $written, self::PAGE);
+        $test_name = '... and the outdated page is removed';
+        $is_kept = file_exists($kept_path);
+        $t->assert_false($test_name, $is_kept);
         $msg->reset();
         unlink($template_path);
         unlink($page_path);

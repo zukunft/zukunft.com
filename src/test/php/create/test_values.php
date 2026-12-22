@@ -111,6 +111,10 @@ use DateTime;
 class test_values extends test_objects
 {
 
+    // a potential loss of poverty in trillion EUR that usr1 enters via the calculator, bigger than every loss of the
+    // ranking, so that poverty moves to the first row of the table of usr1
+    const float POVERTY_LOSS_CHANGED = 40;
+
     /*
      * cleanup
      */
@@ -1100,6 +1104,25 @@ class test_values extends test_objects
     {
         $tl = new test_lib();
         return $tl->list_to_ui($this->value_list_solution_prio(), [api_types::INCL_PHRASES]);
+    }
+
+    /**
+     * the ranking values as the api sends them to usr1 after usr1 has changed the potential loss of poverty via the
+     * calculator; every other user still gets value_list_solution_prio_ui
+     *
+     * @return value_list_ui the frontend ranking values with the loss of poverty of usr1
+     */
+    function value_list_solution_prio_changed_loss_ui(): value_list_ui
+    {
+        $poverty_id = new test_words($this->env)->word_poverty()->phrase()->id();
+        $rows = [];
+        foreach ($this->solution_prio_rows() as [$problem, $loss_nbr, $solution, $gain_nbr, $is_assumed]) {
+            if ($problem->id() == $poverty_id) {
+                $loss_nbr = self::POVERTY_LOSS_CHANGED;
+            }
+            $rows[] = [$problem, $loss_nbr, $solution, $gain_nbr, $is_assumed];
+        }
+        return new test_lib()->list_to_ui($this->value_list_of_rows($rows), [api_types::INCL_PHRASES]);
     }
 
     /**

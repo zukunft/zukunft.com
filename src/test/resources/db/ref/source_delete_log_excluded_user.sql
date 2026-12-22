@@ -20,6 +20,11 @@ BEGIN
 END
 $$ LANGUAGE plpgsql;
 
+PREPARE source_delete_log_excluded_user_call
+        (bigint, smallint, smallint, text, bigint) AS
+SELECT source_delete_log_excluded_user
+        ($1,$2,$3,$4,$5);
+
 SELECT source_delete_log_excluded_user
        (3::bigint,
         3::smallint,

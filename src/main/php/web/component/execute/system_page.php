@@ -693,7 +693,7 @@ class system_page extends component
         $usr_name = $url_array[url_var::USERNAME] ?? '';
         $email = $url_array[url_var::EMAIL] ?? '';
 
-        $extra_hidden = $html->form_view(views::SIGNUP);
+        $extra_hidden = $html->form_view_hidden(views::SIGNUP);
         foreach (url_var::back_par($url_array) as $key => $val) {
             $extra_hidden .= $html->form_hidden($key, $val);
         }
@@ -717,7 +717,7 @@ class system_page extends component
 
         // embed the login mask and any BACK-prefixed params as hidden fields so they survive the POST
         // view.php dispatches on url_var::MASK in url_to_action; without the login view the POST has no routing key and action_login is never called
-        $extra_hidden = $html->form_view(views::LOGIN);
+        $extra_hidden = $html->form_view_hidden(views::LOGIN);
         $back_par = url_var::back_par($url_array);
         foreach ($back_par as $key => $val) {
             $extra_hidden .= $html->form_hidden($key, $val);
@@ -747,7 +747,7 @@ class system_page extends component
         $usr_id = (int)($url_array[url_var::ID] ?? 0);
         $key = $url_array[url_var::POST_KEY] ?? '';
 
-        $extra_hidden = $html->form_view(views::LOGIN_ACTIVATE);
+        $extra_hidden = $html->form_view_hidden(views::LOGIN_ACTIVATE);
         foreach (url_var::back_par($url_array) as $key_par => $val) {
             $extra_hidden .= $html->form_hidden($key_par, $val);
         }
@@ -773,7 +773,7 @@ class system_page extends component
 
         $html = new html_base();
 
-        $extra_hidden = $html->form_view(views::LOGIN_RESET);
+        $extra_hidden = $html->form_view_hidden(views::LOGIN_RESET);
         foreach (url_var::back_par($url_array) as $key => $val) {
             $extra_hidden .= $html->form_hidden($key, $val);
         }
@@ -839,7 +839,7 @@ class system_page extends component
             $trm_lst->get_by_pattern($msg, $pattern);
         }
         if ($trm_lst !== null and !$trm_lst->is_empty()) {
-            $result .= $trm_lst->links_with_context($url_array);
+            $result .= $trm_lst->links_with_context($msg, $url_array);
         } elseif ($pattern != '') {
             // nothing has been found, so say so and offer to create what the user has looked for
             $result .= $this->no_search_result($pattern);
@@ -1235,7 +1235,8 @@ class system_page extends component
      * @param array $url_arr the url vars of the page with the phrase or the wikidata id and the back target
      * @param bool $test_mode true to show the given preview without a backend call, so without reading wikidata
      * @param wikidata_import $imp the preview to show in the test mode
-     * @return string the html code of the preview with the confirm
+     * @return string the html code of the preview with the confirm, or the form of the wikidata id if the url names
+     *                neither a phrase nor a wikidata id
      */
     function import_preview(
         user_message    $msg,
@@ -1244,10 +1245,16 @@ class system_page extends component
         wikidata_import $imp = new wikidata_import()
     ): string
     {
-        if (!$test_mode) {
-            $imp->load($url_arr, $msg);
+        // e.g. a typed url asks for the wikidata id like the admin view "Import from Wikidata"
+        if (!$imp->has_item($url_arr)) {
+            $result = $imp->key_form();
+        } else {
+            if (!$test_mode) {
+                $imp->load($url_arr, $msg);
+            }
+            $result = $imp->html($url_arr, $msg);
         }
-        return $imp->html($url_arr, $msg);
+        return $result;
     }
 
     /**
@@ -1670,7 +1677,8 @@ class system_page extends component
         if ($msk != null and $msk->id() == $msk_id) {
             $html = new html_base();
             // the same heading as the phrase title, so the page title is bigger than its sections
-            $result = $html->text_h2($msk->name()) . $html->p($msk->get_description());
+            // the name and the description are user texts, so a tag in them is shown as text (stored xss)
+            $result = $html->text_h2($html->esc($msk->name())) . $html->p($html->esc($msk->get_description()));
         }
         return $result;
     }

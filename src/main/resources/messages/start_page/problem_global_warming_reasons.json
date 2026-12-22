@@ -34,7 +34,7 @@
       "translations": {
         "de": {
           "name": "Temperatur",
-          "description": "Die Temperatur ist eine physikalische Grösse, die die Wahrnehmung von Wärme und Kälte quantitativ ausdrückt."
+          "description": "Die Temperatur ist eine physikalische Größe, die die Wahrnehmung von Wärme und Kälte quantitativ ausdrückt."
         },
         "it": {
           "name": "temperatura",
@@ -88,7 +88,7 @@
       "translations": {
         "de": {
           "name": "Meer",
-          "description": "die zusammenhängende Salzwassermasse, die den grössten Teil der Erde bedeckt"
+          "description": "die zusammenhängende Salzwassermasse, die den größten Teil der Erde bedeckt"
         },
         "it": {
           "name": "mare",
@@ -1936,7 +1936,7 @@
       ],
       "translations": {
         "de": {
-          "description": "der Barwert aller künftigen Schäden, die durch den Ausstoss einer zusätzlichen Tonne CO2 verursacht werden, die Zusammenfassung aller Kostenursachen der globalen Erwärmung"
+          "description": "der Barwert aller künftigen Schäden, die durch den Ausstoß einer zusätzlichen Tonne CO2 verursacht werden, die Zusammenfassung aller Kostenursachen der globalen Erwärmung"
         },
         "it": {
           "description": "il valore attuale di tutti i danni futuri causati dall'emissione di una tonnellata aggiuntiva di CO2, la sintesi di tutti i motivi di costo del riscaldamento globale"
@@ -3350,7 +3350,7 @@
       "translations": {
         "de": {
           "name": "Sortierung der Ursachen der globalen Erwärmung",
-          "description": "die eigene Standardsortierung der Tabelle der Ursachen der globalen Erwärmung, der grösste potenzielle Verlust oben"
+          "description": "die eigene Standardsortierung der Tabelle der Ursachen der globalen Erwärmung, der größte potenzielle Verlust oben"
         },
         "it": {
           "name": "ordinamento dei motivi del riscaldamento globale",
@@ -3692,7 +3692,7 @@
       "translations": {
         "de": {
           "name": "Hinkel et al. (2014)",
-          "description": "Hinkel, J. et al. (2014): Coastal flood damage and adaptation costs under 21st century sea-level rise. PNAS 111(9), 3292-3297. Erwartete jährliche Überschwemmungsschäden im Jahr 2100 unter RCP8.5 ohne Anpassung als Anteil am globalen BIP, Spanne über die sozioökonomischen Szenarien und die Landeisszenarien; Deicherhöhungen senken die Schäden um zwei bis drei Grössenordnungen."
+          "description": "Hinkel, J. et al. (2014): Coastal flood damage and adaptation costs under 21st century sea-level rise. PNAS 111(9), 3292-3297. Erwartete jährliche Überschwemmungsschäden im Jahr 2100 unter RCP8.5 ohne Anpassung als Anteil am globalen BIP, Spanne über die sozioökonomischen Szenarien und die Landeisszenarien; Deicherhöhungen senken die Schäden um zwei bis drei Größenordnungen."
         },
         "it": {
           "name": "Hinkel et al. (2014)",

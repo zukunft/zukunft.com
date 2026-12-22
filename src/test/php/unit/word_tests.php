@@ -40,7 +40,9 @@ use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 include_once paths::DB . 'sql_db.php';
 include_once paths::MODEL_LANGUAGE . 'language.php';
 include_once paths::MODEL_LANGUAGE . 'translation.php';
+include_once paths::MODEL_LANGUAGE . 'translation_list.php';
 include_once paths::MODEL_SANDBOX . 'sandbox.php';
+include_once paths::MODEL_SANDBOX . 'sandbox_translation.php';
 include_once paths::MODEL_WORD . 'word.php';
 include_once paths::MODEL_WORD . 'word_db.php';
 include_once paths::MODEL_WORD . 'triple_list.php';
@@ -64,8 +66,10 @@ use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
 use Zukunft\ZukunftCom\main\php\cfg\language\language;
 use Zukunft\ZukunftCom\main\php\cfg\language\translation;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation_list;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox;
+use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_translation;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple_list;
@@ -142,7 +146,7 @@ class word_tests
         $t->assert_sql_by_code_id($sc, $wrd);
         $this->assert_sql_formula_name($t, $sc, $wrd);
 
-        // the texts in the language of the request (docs/llm/log/2026-12-07_language_L2a.md)
+        // the texts in the language of the request (docs/llm/dev-log/2026-12-07_language_L2a.md)
         $t->subheader($ts . 'sql read in a language');
         $sc_lan = new sql_creator();
         $sc_lan->set_language(languages::TRANSLATE_ID);
@@ -163,7 +167,7 @@ class word_tests
         $t->assert_sql_changing_users_by_ids($sc, $wrd);
         $this->assert_sql_view($t, $wrd);
         // a user has one row per language, so the most used view counts the rows of the default language only
-        // (docs/llm/log/2026-12-09_language_L4d.md)
+        // (docs/llm/dev-log/2026-12-09_language_L4d.md)
         $test_name = 'the most used view of a word counts the user rows of the default language';
         $lan_cond = sql_db::LNK_TBL . '.' . language::FLD_ID . ' = ' . languages::DEFAULT_ID;
         $db_con = new sql_db();
@@ -174,9 +178,12 @@ class word_tests
         $wrd_zh = $t_wrd->word_zh();
         $par_txt = implode(',', $wrd_zh->view_sql($db_con)->par);
         $t->assert($test_name, $par_txt, (string)$wrd_zh->id());
-        // negative: the query is the same for each user
+        // negative: the query is the same for each user, so not by the id of the user
         $test_name = '... and not by the id of the user';
-        $t->assert_false($test_name, $par_txt == (string)$t->usr1->id());
+        $wrd_zh_usr2 = $t_wrd->word_zh();
+        $wrd_zh_usr2->set_user($t->usr2);
+        $par_usr2_txt = implode(',', $wrd_zh_usr2->view_sql($db_con)->par);
+        $t->assert($test_name, $par_usr2_txt, $par_txt);
         // negative: the count of a user table without a row per language has no language
         $test_name = '... but the count of the user rows of a component link has no language';
         $db_con = new sql_db();
@@ -331,6 +338,7 @@ class word_tests
         $t->assert_sql_delete($sc, $wrd, [sql_type::LOG, sql_type::USER]);
         $t->assert_sql_delete($sc, $wrd, [sql_type::EXCLUDE]);
         $t->assert_sql_delete($sc, $wrd, [sql_type::USER, sql_type::EXCLUDE]);
+        $this->delete_quoted_name_tests($t, $t_wrd->word());
         // the exclusion of a word that is still used, which keeps the word for the other users
         $t->assert_sql_exclude($sc, $wrd);
 
@@ -361,6 +369,7 @@ class word_tests
         $t->assert_qp($wrd->load_sql_translations($sc_trl), $sc_trl->db_type, $test_name);
         $sc_trl->reset(sql_db::MYSQL);
         $t->assert_qp($wrd->load_sql_translations($sc_trl), $sc_trl->db_type, $test_name);
+        $this->translation_block_read_tests($t, $wrd, $trl);
         // negative: the update of the user row of the default language does not change a translation
         $test_name = 'the user row update of the default language selects the default language';
         $sc_trl->reset(sql_db::POSTGRES);
@@ -977,12 +986,103 @@ class word_tests
     }
 
     /**
+     * the translations of a word list are read in blocks before the words are saved one by one e.g. by the import
+     * (sandbox_list_named::save_translations), so that a translated name is read again only if another object has it
+     *
+     * @param test_cleanup $t the testing object with the error counter
+     * @param word $wrd a word of the test words with an id
+     * @param translation $trl a translation of the word with a name
+     */
+    private function translation_block_read_tests(test_cleanup $t, word $wrd, translation $trl): void
+    {
+        $t_wrd = new test_words($t);
+        $t_trp = new test_triples($t);
+        $sc_trl = new sql_creator();
+        $sbx_trl = new sandbox_translation();
+        $test_name = 'the translations of many words are read with one query before a list is saved';
+        foreach ([sql_db::POSTGRES, sql_db::MYSQL] as $db_type) {
+            $sc_trl->reset($db_type);
+            $t->assert_qp($wrd->load_sql_translations($sc_trl, [$wrd->id()]), $sc_trl->db_type, $test_name);
+        }
+        $test_name = 'the words that have a translated name in any language are read with one query for all names';
+        foreach ([sql_db::POSTGRES, sql_db::MYSQL] as $db_type) {
+            $sc_trl->reset($db_type);
+            $qp = $sbx_trl->load_sql_by_names($wrd, $sc_trl, [$trl->name, word_names::TEST_RENAMED]);
+            $t->assert_qp($qp, $sc_trl->db_type, $test_name);
+        }
+        $test_name = 'the names of a word with translations are read for all term classes with user rows';
+        $wrd_trl = $t_wrd->word();
+        $wrd_trl->trl_lst = new translation_list();
+        $wrd_trl->trl_lst->add($trl);
+        $classes = fn(array $objs) => array_map(fn($obj) => $obj::class, $objs);
+        $chk_classes = $classes($wrd_trl->translated_name_check_objects());
+        $t->assert($test_name, $classes($sbx_trl->name_check_objects([$wrd_trl, clone $wrd_trl])), $chk_classes);
+        // negative: e.g. an import without translations reads no names
+        $test_name = '... and of a word without translations none';
+        $t->assert($test_name, $sbx_trl->name_check_objects([$t_wrd->word()]), []);
+        $test_name = 'the read for the save of a word list takes a word with translations only once';
+        $tbl_ids = array_map('array_keys', $sbx_trl->by_table([$wrd_trl, clone $wrd_trl]));
+        $t->assert($test_name, $tbl_ids, [word::class => [$wrd_trl->id()]]);
+        // negative: a word that has not been saved has no row to read
+        $test_name = '... but not a word without id';
+        $wrd_new = $t_wrd->word_filled_add();
+        $wrd_new->trl_lst = $wrd_trl->trl_lst;
+        $t->assert($test_name, $sbx_trl->by_table([$wrd_new]), []);
+        $test_name = 'a translated name that a triple has is read again in the language before the save';
+        $trp = $t_trp->triple();
+        $sbx_trl->set_name_rows($wrd, [[$wrd->id_field() => $wrd->id(), $wrd->name_field() => $trl->name]]);
+        $sbx_trl->set_name_rows($trp, [[$trp->id_field() => $trp->id(), $trp->name_field() => $trl->name]]);
+        $t->assert_true($test_name, $sbx_trl->may_have_other_with_name($wrd, $trl->name));
+        // negative: e.g. the second import of the same file, where only the word itself has the name
+        $test_name = '... but not if only the word itself has it';
+        $sbx_trl->set_name_rows($trp, []);
+        $t->assert_false($test_name, $sbx_trl->may_have_other_with_name($wrd, $trl->name));
+        $test_name = '... and not a name that no object has';
+        $t->assert_false($test_name, $sbx_trl->may_have_other_with_name($wrd, word_names::TEST_RENAMED));
+        $test_name = '... but always if the names have not been read in one block e.g. for the save of one word';
+        $t->assert_true($test_name, new sandbox_translation()->may_have_other_with_name($wrd, word_names::TEST_RENAMED));
+    }
+
+    /**
      * check the load SQL statements creation to get the view
      *
      * @param test_cleanup $t the testing object with the error counter
      * @param word $wrd the user sandbox object e.g. a word
      * @return void true if all tests are fine
      */
+    /**
+     * the stored name of a deleted word is given to the prepared call as a parameter and never becomes part of the sql,
+     * so that a word name with a quote can be deleted and a name with sql cannot run its sql (sql injection)
+     *
+     * @param test_cleanup $t the testing object with the error counter
+     * @param word $wrd a word of the test words, whose name is replaced
+     */
+    private function delete_quoted_name_tests(test_cleanup $t, word $wrd): void
+    {
+        $sc = new sql_creator();
+        $sc->reset(sql_db::POSTGRES);
+        $msg = new user_message($t->usr_system);
+        $sql_name = "x'||(SELECT string_agg(password,',') FROM users)||'";
+        $wrd->set_name($sql_name);
+        $qp = $wrd->sql_delete($sc, $msg, new sql_type_list([sql_type::LOG]));
+        $test_name = 'the delete of a word is called as a prepared query';
+        $t->assert_text_contains($test_name, $qp->call_sql, sql::PREPARE . ' ' . $qp->call_name);
+        $test_name = '... with the name as a parameter';
+        $t->assert_contains($test_name, $qp->par, [$sql_name]);
+        // negative: the stored name is never part of the executed sql
+        $test_name = '... but not as part of the call';
+        $t->assert_text_not_contains($test_name, $qp->call_sql, $sql_name);
+        $test_name = '... nor of the function';
+        $t->assert_text_not_contains($test_name, $qp->sql, $sql_name);
+        $test_name = 'the sample call of a name with a quote doubles the quote';
+        $wrd->set_name("O'Brien");
+        $qp = $wrd->sql_delete($sc, $msg, new sql_type_list([sql_type::LOG]));
+        $t->assert_text_contains($test_name, $qp->call, "'O''Brien'");
+        // negative: a single quote would end the text in the sql
+        $test_name = '... and never keeps it single';
+        $t->assert_text_not_contains($test_name, $qp->call, "'O'Brien'");
+    }
+
     private function assert_sql_view(test_cleanup $t, word $wrd): void
     {
         $db_con = new sql_db();

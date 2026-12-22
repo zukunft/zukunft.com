@@ -595,7 +595,7 @@ class api_tests
      * the own frontend calls the api from the ip of the pod without the session of the visitor: such a call reads the
      * configuration and the types as the anonymous user of the ip, also if the pod does not allow the changes of an ip
      * user, and only with the pod secret of the .env it acts for the visitor that it names
-     * (docs/llm/log/2026-12-10_pod_secret.md)
+     * (docs/llm/dev-log/2026-12-10_pod_secret.md)
      *
      * @param test_cleanup $t the test environment
      * @param string $ts the name of the test section

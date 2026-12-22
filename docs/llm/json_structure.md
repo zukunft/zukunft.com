@@ -688,8 +688,11 @@ is not unique:
   translated); the change log names the language (`changes.language_id`). The
   translated `name` of a value, which names its group, is unique among the group
   names that the importing user sees in this language
-- German texts use the Swiss "ss", "ß" only in names (e.g. Gauß) and in High
-  German quotes and law titles
+- German texts are standard German with "ß" (e.g. "groß", "Maßnahme", but "dass",
+  "muss"); Swiss German (`de_ch`) is derived: its own entry if it has one (e.g.
+  `de_ch.yaml`), else the German text with "ss" for "ß"; exception:
+  `use_cases/npp_ch_vote.json` has Swiss German as prime language, so its `de`
+  texts are written with "ss"
 - a name without translation is shown in English and written once to the
   system log as a warning, so that the missing translations can be listed
 - the export (`api/json`, `sandbox_named::export_json`) writes the same format,

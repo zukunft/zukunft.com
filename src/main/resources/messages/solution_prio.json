@@ -58,7 +58,7 @@
       "translations": {
         "de": {
           "name": "Lösung",
-          "description": "eine Massnahme, die ein Problem löst oder verringert"
+          "description": "eine Maßnahme, die ein Problem löst oder verringert"
         },
         "it": {
           "name": "soluzione",
@@ -163,7 +163,7 @@
       "translations": {
         "de": {
           "name": "Wahrscheinlichkeit",
-          "description": "Die Wahrscheinlichkeit ist ein allgemeines Mass dafür, wie sehr ein unsicheres Ereignis zu erwarten ist; die Mathematik behandelt sie in der Wahrscheinlichkeitstheorie."
+          "description": "Die Wahrscheinlichkeit ist ein allgemeines Maß dafür, wie sehr ein unsicheres Ereignis zu erwarten ist; die Mathematik behandelt sie in der Wahrscheinlichkeitstheorie."
         },
         "it": {
           "name": "probabilità",
@@ -325,7 +325,7 @@
       "translations": {
         "de": {
           "name": "Abweichung",
-          "description": "In Mathematik und Statistik ist die Abweichung ein Mass für den Unterschied zwischen dem beobachteten Wert einer Variablen und einem anderen Wert, oft dem Mittelwert dieser Variablen."
+          "description": "In Mathematik und Statistik ist die Abweichung ein Maß für den Unterschied zwischen dem beobachteten Wert einer Variablen und einem anderen Wert, oft dem Mittelwert dieser Variablen."
         },
         "it": {
           "name": "deviazione",
@@ -365,7 +365,7 @@
       "translations": {
         "de": {
           "name": "Potenzial",
-          "description": "die Grösse, die eine Wirkung erreichen kann, wenn ihr nichts entgegenwirkt"
+          "description": "die Größe, die eine Wirkung erreichen kann, wenn ihr nichts entgegenwirkt"
         },
         "it": {
           "name": "potenziale",
@@ -490,7 +490,7 @@
       "translations": {
         "de": {
           "name": "Prozent",
-          "description": "Ein Prozentsatz ist eine Zahl oder ein Verhältnis, ausgedrückt als Bruchteil von 100; das Mass Prozent skaliert automatisch, sodass eine Formel, die ein Verhältnis ergibt, dem Benutzer ohne Multiplikation mit 100 als Prozentwert angezeigt wird."
+          "description": "Ein Prozentsatz ist eine Zahl oder ein Verhältnis, ausgedrückt als Bruchteil von 100; das Maß Prozent skaliert automatisch, sodass eine Formel, die ein Verhältnis ergibt, dem Benutzer ohne Multiplikation mit 100 als Prozentwert angezeigt wird."
         },
         "it": {
           "name": "percento",
@@ -530,7 +530,7 @@
       "translations": {
         "de": {
           "name": "Klima",
-          "description": "Das Klima ist der mit meteorologischen Methoden ermittelte Durchschnitt der Vorgänge in der Erdatmosphäre, der das Wetter eines Ortes oder eines grösseren Gebiets samt seinen Schwankungen im Jahresverlauf zusammenfasst."
+          "description": "Das Klima ist der mit meteorologischen Methoden ermittelte Durchschnitt der Vorgänge in der Erdatmosphäre, der das Wetter eines Ortes oder eines größeren Gebiets samt seinen Schwankungen im Jahresverlauf zusammenfasst."
         },
         "it": {
           "name": "clima",
@@ -660,7 +660,7 @@
       "translations": {
         "de": {
           "name": "reduzieren",
-          "description": "etwas in Grösse oder Menge kleiner machen"
+          "description": "etwas in Größe oder Menge kleiner machen"
         },
         "it": {
           "name": "ridurre",
@@ -700,7 +700,7 @@
       "translations": {
         "de": {
           "name": "Gas",
-          "description": "Neben fest und flüssig ist gasförmig einer der drei klassischen Aggregatzustände, in dem sich die Teilchen in grossem Abstand frei bewegen und den verfügbaren Raum ausfüllen."
+          "description": "Neben fest und flüssig ist gasförmig einer der drei klassischen Aggregatzustände, in dem sich die Teilchen in großem Abstand frei bewegen und den verfügbaren Raum ausfüllen."
         },
         "it": {
           "name": "gas",
@@ -1831,7 +1831,7 @@
       "translations": {
         "de": {
           "name": "Rente",
-          "description": "ein regelmässig ausgezahltes Einkommen zur Altersversorgung einer Person nach dem Eintritt in den Ruhestand"
+          "description": "ein regelmäßig ausgezahltes Einkommen zur Altersversorgung einer Person nach dem Eintritt in den Ruhestand"
         },
         "it": {
           "name": "pensione",
@@ -2497,7 +2497,7 @@
       "translations": {
         "de": {
           "name": "BIP",
-          "description": "ein monetäres Mass für den Marktwert aller Endprodukte und Dienstleistungen, die ein Land in einem bestimmten Zeitraum herstellt und erbringt."
+          "description": "ein monetäres Maß für den Marktwert aller Endprodukte und Dienstleistungen, die ein Land in einem bestimmten Zeitraum herstellt und erbringt."
         },
         "it": {
           "name": "PIL",
@@ -2527,7 +2527,7 @@
       "translations": {
         "de": {
           "name": "Rückgang",
-          "description": "Abnahme einer Grösse über einen Zeitraum"
+          "description": "Abnahme einer Größe über einen Zeitraum"
         },
         "it": {
           "name": "calo",
@@ -2851,7 +2851,7 @@
       "translations": {
         "de": {
           "name": "Kasten",
-          "description": "ein geschlossener Behälter, dessen Inhalt von aussen nicht zu sehen ist"
+          "description": "ein geschlossener Behälter, dessen Inhalt von außen nicht zu sehen ist"
         },
         "it": {
           "name": "scatola",
@@ -3077,7 +3077,7 @@
       "translations": {
         "de": {
           "name": "Reduktion",
-          "description": "der Vorgang oder das Ausmass, etwas kleiner zu machen, z. B. einen Verlust oder Emissionen"
+          "description": "der Vorgang oder das Ausmaß, etwas kleiner zu machen, z. B. einen Verlust oder Emissionen"
         },
         "it": {
           "name": "riduzione",
@@ -3454,7 +3454,7 @@
       "description": "changing continuously instead of only at fixed points in time",
       "translations": {
         "de": {
-          "name": "fliessend",
+          "name": "fließend",
           "description": "sich laufend verändernd statt nur zu festen Zeitpunkten"
         },
         "it": {
@@ -3769,7 +3769,7 @@
       "translations": {
         "de": {
           "name": "anfänglich",
-          "description": "das erste einer Reihe: bei einer Arbeit der erste Schritt vor jeder Wiederholung oder Einführung, bei einer Messgrösse der Wert vor jeder Korrektur oder jedem Ausschluss"
+          "description": "das erste einer Reihe: bei einer Arbeit der erste Schritt vor jeder Wiederholung oder Einführung, bei einer Messgröße der Wert vor jeder Korrektur oder jedem Ausschluss"
         },
         "it": {
           "name": "iniziale",
@@ -4154,7 +4154,7 @@
       "translations": {
         "de": {
           "name": "Experte",
-          "description": "eine Person mit umfassendem und massgeblichem Wissen in einem bestimmten Gebiet"
+          "description": "eine Person mit umfassendem und maßgeblichem Wissen in einem bestimmten Gebiet"
         },
         "it": {
           "name": "esperto",
@@ -4427,7 +4427,7 @@
       "translations": {
         "de": {
           "name": "Messung",
-          "description": "das Bestimmen der Grösse einer Menge durch den Vergleich mit einer Einheit"
+          "description": "das Bestimmen der Größe einer Menge durch den Vergleich mit einer Einheit"
         },
         "it": {
           "name": "misurazione",
@@ -4818,7 +4818,7 @@
       "translations": {
         "de": {
           "name": "Qualität",
-          "description": "das Mass, in dem etwas gut ist"
+          "description": "das Maß, in dem etwas gut ist"
         },
         "it": {
           "name": "qualità",
@@ -5027,7 +5027,7 @@
       "translations": {
         "de": {
           "name": "doppelt",
-          "description": "das Zweifache einer gegebenen Grösse, z. B. ein doppelter Winkel"
+          "description": "das Zweifache einer gegebenen Größe, z. B. ein doppelter Winkel"
         },
         "it": {
           "name": "doppio",
@@ -5766,7 +5766,7 @@
       "translations": {
         "de": {
           "name": "Bereichsbalken",
-          "description": "Diagramm mit einer Zeile pro Tabellenzeile, mit einem Punkt für die Zahl und einem Balken für ihren Bereich, die grösste Zahl oben"
+          "description": "Diagramm mit einer Zeile pro Tabellenzeile, mit einem Punkt für die Zahl und einem Balken für ihren Bereich, die größte Zahl oben"
         },
         "it": {
           "name": "barre di intervallo",
@@ -5833,7 +5833,7 @@
       "translations": {
         "de": {
           "name": "Sortierreihenfolge",
-          "description": "wie die Zeilen einer Tabelle sortiert werden, z. B. nach der grössten Zahl einer Spalte zuerst"
+          "description": "wie die Zeilen einer Tabelle sortiert werden, z. B. nach der größten Zahl einer Spalte zuerst"
         },
         "it": {
           "name": "criterio di ordinamento",
@@ -5867,7 +5867,7 @@
       "translations": {
         "de": {
           "name": "numerisch absteigend",
-          "description": "Sortierbedingung: nach der Zahl der Spalte, die grösste Zahl oben"
+          "description": "Sortierbedingung: nach der Zahl der Spalte, die größte Zahl oben"
         },
         "it": {
           "name": "numerico decrescente",
@@ -6071,7 +6071,7 @@
       "translations": {
         "de": {
           "name": "Treibhauspotenzial",
-          "description": "Das Treibhauspotenzial einer chemischen Verbindung ist eine Masszahl für ihren relativen Beitrag zum Treibhauseffekt, also ihre mittlere Erwärmungswirkung der Erdatmosphäre über einen bestimmten Zeitraum, in der Regel 100 Jahre; es gibt an, wie viel eine bestimmte Masse eines Treibhausgases im Vergleich zur gleichen Masse CO2 zur globalen Erwärmung beiträgt."
+          "description": "Das Treibhauspotenzial einer chemischen Verbindung ist eine Maßzahl für ihren relativen Beitrag zum Treibhauseffekt, also ihre mittlere Erwärmungswirkung der Erdatmosphäre über einen bestimmten Zeitraum, in der Regel 100 Jahre; es gibt an, wie viel eine bestimmte Masse eines Treibhausgases im Vergleich zur gleichen Masse CO2 zur globalen Erwärmung beiträgt."
         },
         "it": {
           "name": "potenziale di riscaldamento globale",
@@ -7142,7 +7142,7 @@
       "translations": {
         "de": {
           "name": "Standardabweichung",
-          "description": "ein Mass für das Ausmass der Variation oder Streuung einer Menge von Werten."
+          "description": "ein Maß für das Ausmaß der Variation oder Streuung einer Menge von Werten."
         },
         "it": {
           "name": "deviazione standard",
@@ -7571,7 +7571,7 @@
       "translations": {
         "de": {
           "name": "Blackbox",
-          "description": "von aussen nutzbar, während die innere Funktionsweise verborgen bleibt"
+          "description": "von außen nutzbar, während die innere Funktionsweise verborgen bleibt"
         },
         "it": {
           "name": "scatola nera",
@@ -7793,7 +7793,7 @@
       "translations": {
         "de": {
           "name": "Klimagasemissionen reduzieren",
-          "description": "ein transparenter, öffentlich berechneter Klimazoll, der die Emissionen von Importen und Exporten bepreist und so die Verlagerung von CO2-Emissionen (Carbon Leakage) stoppt (Konzeptpapier Abschnitt 3); allgemein ist Klimaschutz der Sammelbegriff für Massnahmen, die der durch den Menschen verursachten globalen Erwärmung entgegenwirken und ihre möglichen Folgen abmildern oder verhindern sollen"
+          "description": "ein transparenter, öffentlich berechneter Klimazoll, der die Emissionen von Importen und Exporten bepreist und so die Verlagerung von CO2-Emissionen (Carbon Leakage) stoppt (Konzeptpapier Abschnitt 3); allgemein ist Klimaschutz der Sammelbegriff für Maßnahmen, die der durch den Menschen verursachten globalen Erwärmung entgegenwirken und ihre möglichen Folgen abmildern oder verhindern sollen"
         },
         "it": {
           "name": "ridurre le emissioni di gas climalteranti",
@@ -7902,7 +7902,7 @@
       "translations": {
         "de": {
           "name": "Armutsforschung",
-          "description": "die Erforschung, welche Massnahmen Menschen tatsächlich über die Grenze der extremen Armut heben; die Lösung, die auf der Startseite für die Armut gezeigt wird"
+          "description": "die Erforschung, welche Maßnahmen Menschen tatsächlich über die Grenze der extremen Armut heben; die Lösung, die auf der Startseite für die Armut gezeigt wird"
         },
         "it": {
           "name": "ricerca sulla povertà",
@@ -8166,7 +8166,7 @@
       "translations": {
         "de": {
           "name": "Marktanteil",
-          "description": "Als Marktanteil bezeichnet man den in Prozent ausgedrückten mengenmässigen oder wertmässigen Anteil eines Unternehmens oder Produkts am gesamten Marktvolumen zu einem bestimmten Zeitpunkt."
+          "description": "Als Marktanteil bezeichnet man den in Prozent ausgedrückten mengenmäßigen oder wertmäßigen Anteil eines Unternehmens oder Produkts am gesamten Marktvolumen zu einem bestimmten Zeitpunkt."
         },
         "it": {
           "name": "quota di mercato",
@@ -8274,8 +8274,8 @@
       "to": "fluid",
       "translations": {
         "de": {
-          "name": "fliessende Demokratie",
-          "description": "ein strukturierter, argumentbasierter und iterativer Prozess, in dem jeder Bürger verbindliche Regeln vorschlagen, diskutieren und beschliessen kann (Konzeptpapier Abschnitt 10)"
+          "name": "fließende Demokratie",
+          "description": "ein strukturierter, argumentbasierter und iterativer Prozess, in dem jeder Bürger verbindliche Regeln vorschlagen, diskutieren und beschließen kann (Konzeptpapier Abschnitt 10)"
         },
         "it": {
           "name": "democrazia fluida",
@@ -8341,7 +8341,7 @@
       "translations": {
         "de": {
           "name": "Bruttoinlandsnutzung",
-          "description": "ein Mass der tatsächlichen Nutzung statt des Marktumsatzes, sodass kostenlose Güter und vermiedene Schäden Teil des Ergebnisses sind (Konzeptpapier Abschnitt 11)"
+          "description": "ein Maß der tatsächlichen Nutzung statt des Marktumsatzes, sodass kostenlose Güter und vermiedene Schäden Teil des Ergebnisses sind (Konzeptpapier Abschnitt 11)"
         },
         "it": {
           "name": "utilizzo interno lordo",
@@ -8533,7 +8533,7 @@
       "translations": {
         "de": {
           "name": "Ertragsverhältnis",
-          "description": "der vermiedene potenzielle Verlust pro Einheit des Anfangsaufwands, verwendet, um die Lösungen nach Effizienz statt nach Problemgrösse zu sortieren"
+          "description": "der vermiedene potenzielle Verlust pro Einheit des Anfangsaufwands, verwendet, um die Lösungen nach Effizienz statt nach Problemgröße zu sortieren"
         },
         "it": {
           "name": "rapporto di ricompensa",
@@ -9877,7 +9877,7 @@
       "to": "potential loss",
       "translations": {
         "de": {
-          "description": "die Zeilen nach dem potenziellen Verlust, der grösste Verlust oben"
+          "description": "die Zeilen nach dem potenziellen Verlust, der größte Verlust oben"
         },
         "it": {
           "description": "le righe secondo la perdita potenziale, la perdita maggiore in alto"
@@ -9905,7 +9905,7 @@
       "translations": {
         "de": {
           "name": "Sortierung numerisch absteigend nach potenziellem Verlust",
-          "description": "der grösste potenzielle Verlust oben ist die Standardreihenfolge der Tabelle der globalen Probleme"
+          "description": "der größte potenzielle Verlust oben ist die Standardreihenfolge der Tabelle der globalen Probleme"
         },
         "it": {
           "name": "ordinamento numerico decrescente per perdita potenziale",

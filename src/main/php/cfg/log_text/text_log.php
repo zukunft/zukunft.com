@@ -193,12 +193,22 @@ class text_log
      */
     function progress(string $text, float $after_sec, ?text_log $other = null): bool
     {
-        $due = ($after_sec > 0 and $this->since_last_sec() >= $after_sec
-            and ($other?->since_last_sec() ?? INF) >= $after_sec);
+        $due = $this->progress_due($after_sec, $other);
         if ($due) {
             $this->echo_text_log($text);
         }
         return $due;
+    }
+
+    /**
+     * @param float $after_sec the seconds without a line after which the progress is written; 0 or less for never
+     * @param text_log|null $other a second log that writes to the same output e.g. the system log of an import
+     * @return bool true if a progress line is due, so that a costly text of the line is built only then
+     */
+    function progress_due(float $after_sec, ?text_log $other = null): bool
+    {
+        return ($after_sec > 0 and $this->since_last_sec() >= $after_sec
+            and ($other?->since_last_sec() ?? INF) >= $after_sec);
     }
 
     /**

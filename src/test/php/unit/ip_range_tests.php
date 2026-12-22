@@ -35,6 +35,7 @@ namespace Zukunft\ZukunftCom\test\php\unit;
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
 use Zukunft\ZukunftCom\main\php\cfg\helper\data_object;
 use Zukunft\ZukunftCom\main\php\cfg\system\ip_range_list;
 use Zukunft\ZukunftCom\main\php\shared\const\ip_ranges;
@@ -95,6 +96,30 @@ class ip_range_tests
         $ip_range_db = $ip_range->clone_reset();
         $t->assert_sql_update($sc, $ip_range, $ip_range_db, [sql_type::LOG]);
         $t->assert_sql_delete($sc, $ip_range, [sql_type::LOG]);
+
+        // e.g. the range 0.0.0.0-255.255.255.255 blocks every request including the admins
+        $t->subheader($ts . 'save permission');
+        $ip_range = $t_ip_range->ip_range();
+        $test_name = 'an admin may save an ip range';
+        $t->assert_true($test_name, $ip_range->can_save(new user_message($t->usr_admin)));
+        $test_name = '... and the system e.g. for the import of the pod config';
+        $t->assert_true($test_name, $ip_range->can_save(new user_message($t->usr_system)));
+        // negative: e.g. the api import of a normal user
+        $test_name = '... but not a normal user';
+        $save_msg = new user_message($t->usr_normal);
+        $t->assert_false($test_name, $ip_range->can_save($save_msg));
+        $test_name = '... who is told';
+        $t->assert_false($test_name, $save_msg->is_ok());
+        $test_name = 'an admin may delete an ip range';
+        $log_par = new sql_type_list([sql_type::LOG]);
+        $qp = $ip_range->sql_delete($sc, new user_message($t->usr_admin), $log_par);
+        $t->assert_not_null($test_name, $qp, $ip_range->dsp_id());
+        // negative: e.g. a normal user who removes the block of an ip
+        $test_name = '... but not a normal user';
+        $del_msg = new user_message($t->usr_normal);
+        $t->assert_null($test_name, $ip_range->sql_delete($sc, $del_msg, $log_par));
+        $test_name = '... who is told';
+        $t->assert_false($test_name, $del_msg->is_ok());
 
         $t->subheader($ts . 'api');
 

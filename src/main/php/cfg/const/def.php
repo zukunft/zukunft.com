@@ -288,6 +288,9 @@ class def
     const float FALLBACK_TEST_TOLERANCE = 1.0; // the share of objects that an api answer may have more than its expected sample
     const int FALLBACK_RECURSIVE_MAX = 99; // the maximal number of recursive calls of a function
     const int FALLBACK_DB_PAGE_ROWS = 20; // the number of database rows that should be loaded at once
+    const int FALLBACK_DB_BLOCK_INSERT = 200; // the number of rows that are inserted in one transaction
+    const int FALLBACK_DB_BLOCK_UPDATE = 100; // the number of objects whose database rows are read or updated together
+    const int FALLBACK_DB_BLOCK_DELETE = 500; // the number of rows that are deleted in one transaction
     const float FALLBACK_RESPONSE_TIME = 1.0; // the response time to update the frontend in seconds
     const float FALLBACK_RESPONSE_TIME_API = 0.5; // seconds above which an api answer names the time of each step in its json
     const int FALLBACK_SLOW_REQUEST_DAYS = 10; // the number of last days of which the admin dashboard shows the slow requests

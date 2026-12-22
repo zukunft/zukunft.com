@@ -639,7 +639,7 @@ class formula_write_tests
     /**
      * the translation of a formula and the formula text in a language: the translation holds the name and the
      * description, the expression is shown with the names of the terms in the language and a formula typed in
-     * the language gives the same reference text (docs/llm/log/2026-12-09_language_L4e.md)
+     * the language gives the same reference text (docs/llm/dev-log/2026-12-09_language_L4e.md)
      *
      * @param test_cleanup $t the test environment
      */

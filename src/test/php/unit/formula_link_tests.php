@@ -214,7 +214,7 @@ class formula_link_tests
         $fld_link_new_from = change_link::FLD_OLD_LINK_TEXT . library::SEPARATOR . change_link::FLD_NEW_FROM_TEXT;
         $t->assert_text_not_contains($test_name, $excl_sql, $fld_link_new_from);
 
-        // the description of a formula link in the language of the request (docs/llm/log/2026-12-09_language_L4a.md)
+        // the description of a formula link in the language of the request (docs/llm/dev-log/2026-12-09_language_L4a.md)
         $t->subheader($ts . 'sql read in a language');
         $sc_lan = new sql_creator();
         $sc_lan->set_language(languages::TRANSLATE_ID);
@@ -504,7 +504,7 @@ class formula_link_tests
         $t->assert_key_not_exists($test_name, json_fields::DESCRIPTION, $exp);
         $msg->reset();
 
-        // the translations of the description like the ones of a word (docs/llm/log/2026-12-09_language_L4a.md)
+        // the translations of the description like the ones of a word (docs/llm/dev-log/2026-12-09_language_L4a.md)
         $test_name = 'the import reads the translation of a formula link';
         $imp_msg = new user_message($t->usr1);
         $dto = new data_object($t->usr1);

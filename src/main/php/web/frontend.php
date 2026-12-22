@@ -523,7 +523,7 @@ class frontend
      * request, so that e.g. the back page of a blocked change, whose url names no language (see http/view.php), is
      * cached in that language and not as the page in the default language
      *
-     * @param array $url_array the url of the page e.g. [url_var::MASK => 158] for views::LANGUAGE_SELECT
+     * @param array $url_array the url of the page e.g. [url_var::MASK => views::LANGUAGE_SELECT]
      * @param user_message_ui $msg_ui with the known language of the page or null for a page without language
      * @return array the url with url_var::LANGUAGE set to the language of the page or without it if the page has none
      */
@@ -541,14 +541,16 @@ class frontend
      *
      * @param string|null $url_lan the code id of the language of the page url; null if the url names none
      * @param string $cfg_lan the code id of the configured ui language
-     * @return string the language of the url if it is a language of the start pages with a translation file e.g. "zh",
-     *                else the configured one; only a language of the list, because the url is never part of a file path
+     * @return string the language of the url if it is a language of the start pages with a translation file e.g. "zh"
+     *                or a regional variant of such a language e.g. "de_ch", else the configured one; only a language
+     *                of the list, because the url is never part of a file path
      */
     static function ui_language(?string $url_lan, string $cfg_lan): string
     {
         $result = $cfg_lan;
-        $is_page_lan = in_array($url_lan, [languages::DEFAULT, ...languages::DATA_LANGUAGES], true);
-        if ($is_page_lan and Translator::has_language_file($url_lan)) {
+        $page_lan_lst = [languages::DEFAULT, ...languages::DATA_LANGUAGES, ...array_keys(languages::VARIANT_BASE)];
+        $is_page_lan = in_array($url_lan, $page_lan_lst, true);
+        if ($is_page_lan and Translator::has_texts($url_lan)) {
             $result = $url_lan;
         }
         return $result;
@@ -567,7 +569,7 @@ class frontend
     static function request_triggers_action(array $url_arr): bool
     {
         $is_post_action = isset($url_arr[url_var::POST_SUBMIT]);
-        $result = $is_post_action || self::is_get_action($url_arr);
+        $result = ($is_post_action or self::is_get_action($url_arr));
         return $result;
     }
 
@@ -734,13 +736,33 @@ class frontend
         // an id whose view is not known can be an admin view
         if (url_var::is_view_unknown($view_id)
             or in_array(url_var::view_code_id($view_id), views::ADMIN_MASK_CODE_IDS, true)) {
-            if ($usr == null
-                or (!$usr->is_admin() and !$usr->is_system() and !$usr->is_system_test())) {
+            if ($usr == null or !$usr->can_use_admin_masks()) {
                 $msg_ui->add(msg_id::ADMIN_MASK_DENIED, []);
                 $denied = true;
             }
         }
         return $denied;
+    }
+
+    /**
+     * the admin mask check of every mask that can decide the object of a request; public, because it decides who may
+     * act on an admin mask, so it is unit tested
+     *
+     * @param int|string $view the id or the code id of the requested view
+     * @param array $url_array the url of the request with the origin and the '9'-prefixed back mask as id or code id
+     * @param user_message_ui $msg_ui with the requesting user and to tell why the admin mask is not shown
+     * @return bool true if the requested view, the origin mask or for a confirm view the back mask is an admin mask that the user may not access
+     */
+    function admin_url_denied(int|string $view, array $url_array, user_message_ui $msg_ui): bool
+    {
+        $origin_view = $url_array[url_var::ORIGIN_MASK] ?? 0;
+        $back_view = $url_array[url_var::BACK . url_var::MASK] ?? 0;
+        // a confirm view takes its object from the origin or the back mask (see dbo_for_url); the back mask of
+        // another view is only the target after e.g. a login, where the user is not known yet
+        $is_confirm = in_array(url_var::view_code_id($view), views::CONFIRM_MASKS_CODE_IDS, true);
+        return ($this->admin_mask_denied($view, $msg_ui)
+            or $this->admin_mask_denied($origin_view, $msg_ui)
+            or ($is_confirm and $this->admin_mask_denied($back_view, $msg_ui)));
     }
 
     /**
@@ -768,7 +790,8 @@ class frontend
         $db_con->open();
         if (!$db_con->is_open()) {
             log_debug($code_name . ': start db setup');
-            if ($db_con->setup()) {
+            // a web request never creates the database, because its open may fail only for a moment
+            if ($db_con->setup_on_failed_open(PHP_SAPI) and $db_con->setup()) {
                 $db_con->open();
                 if (!$db_con->is_open()) {
                     log_fatal('Cannot connect to database', 'prg_restart');
@@ -1116,7 +1139,7 @@ class frontend
 
         // central admin mask authorization: refuse to act on an admin only view for a non-admin user
         // and send them to the start view, so an admin action cannot be triggered without the rights
-        if ($this->admin_mask_denied($view, $msg_ui)) {
+        if ($this->admin_url_denied($view, $url_array, $msg_ui)) {
             return self::start_view_url();
         }
 
@@ -1334,8 +1357,6 @@ class frontend
         bool            $test_mode
     ): string
     {
-        global $mtr;
-
         // the requesting user of this request; null renders the page for an anonymous user
         // (docs/llm/state-and-messages.md)
         $usr = $msg_ui->usr;
@@ -1405,7 +1426,7 @@ class frontend
                 'frontend->url_to_html');
         }
 
-        [$view_id, $view_code_id] = $this->permitted_view($view, $msg_ui);
+        [$view_id, $view_code_id] = $this->permitted_view($view, $url_array, $msg_ui);
 
         $url_array = $this->url_with_selected_phrase($url_array, $view_code_id, $dto, $msg_ui);
         $id = $url_array[url_var::ID] ?? 0;
@@ -1413,7 +1434,7 @@ class frontend
         // a view of a phrase without a phrase has nothing to show, and e.g. the table would stop after the loading
         // start, so the user selects the phrase with the search first; an id that is not found is reported by the load
         if ($this->is_phrase_missing($view_id, $id)) {
-            $msg_ui->add_info($mtr->txt(msg_id::SEARCH_PHRASE_FIRST, $lan));
+            $msg_ui->add_with_severity(msg_id::SEARCH_PHRASE_FIRST, [], msg_id::INFO);
             $view_code_id = views::WORD_FIND;
             $view_id = url_var::view_id($view_code_id);
         }
@@ -1435,9 +1456,11 @@ class frontend
         // so the user can check the change before it is written to the database; without the submit
         // marker the url just renders the requested form, e.g. the add view with the given values
         if ($action != null and $step <= 0 and array_key_exists(url_var::POST_SUBMIT, $url_array)) {
-            $confirm_view_id = $this->confirm_view_id($view_id, url_var::STEP_CONFIRM);
+            // the id on this pod, which is 0 if the view cache does not know the confirm view
+            $confirm_code_id = url_var::view_code_id($this->confirm_view_id($view_id, url_var::STEP_CONFIRM));
+            $confirm_view_id = url_var::view_id($confirm_code_id);
             if ($confirm_view_id != 0) {
-                $view_id = (int)$confirm_view_id;
+                $view_id = $confirm_view_id;
             }
         }
 
@@ -1588,11 +1611,12 @@ class frontend
 
     /**
      * @param int|string $view the id or the code id of the requested view
+     * @param array $url_array the url of the request with the origin and the back mask that a confirm view shows
      * @param user_message_ui $msg_ui with the requesting user and to tell why an admin view is not shown
      * @return array the id and the code id of the view to show, which is the start view if the view is not known or if
      *               the user may not see it
      */
-    private function permitted_view(int|string $view, user_message_ui $msg_ui): array
+    private function permitted_view(int|string $view, array $url_array, user_message_ui $msg_ui): array
     {
         if (is_numeric($view)) {
             $view_id = $view;
@@ -1621,7 +1645,7 @@ class frontend
         // central admin mask authorization: an admin only view is shown to no one but an admin (or
         // system) user, so a non-admin request is sent to the start view with a message instead of
         // rendering the admin page (which would otherwise leak the admin content to anyone)
-        if ($this->admin_mask_denied($view_id, $msg_ui)) {
+        if ($this->admin_url_denied($view_id, $url_array, $msg_ui)) {
             $view_id = url_var::view_id(views::START_CODE);
             $view_code_id = views::START_CODE;
         }
@@ -1713,6 +1737,8 @@ class frontend
                     $result = [$usr_ui->name(), $usr_ui->navbar_role(), $usr_ui->is_admin()];
                 }
             }
+            // e.g. a failed load of the session user is shown to the user like the other load problems
+            $msg_ui->merge($msg);
         }
         return $result;
     }
@@ -2341,8 +2367,8 @@ class frontend
             if ($msg_txt === '') {
                 $msg_txt = $msg_ui->get_last_message();
             }
-            // an info of a request without an issue confirms a done action e.g. a saved setting
-            $is_success = false;
+            // an info of a request without an issue confirms a done action e.g. a saved setting, and a hint is green too
+            $is_success = ($msg_ui->is_ok() and $msg_ui->is_hint());
             $info_html = '';
             if ($msg_txt === '') {
                 $info_html = $msg_ui->get_last_info_html();
@@ -3579,20 +3605,24 @@ class frontend
      * the phrase id of the repeated phrase behind the phrase id of the instance (see calculator_json.js numberField)
      *
      * @param array $url_array the submitted calculator form
-     * @param user_message_ui $msg_ui to report a phrase id that is not a number
+     * @param user_message_ui $msg_ui to report a phrase id that is not a number or a verb missing in the cache
      * @return triple_ui[] per field key, which is the phrase id of the instance, the triple "instance is a repeated phrase"
      */
     function calculator_new_links(array $url_array, user_message_ui $msg_ui): array
     {
         global $ui_sys;
         $result = [];
+        $is_id = $ui_sys?->typ_lst_cache?->vrb?->id(verbs::IS) ?? 0;
         foreach ($this->calculator_field_vars($url_array, url_var::PHRASE_TO) as $field => $to_id) {
             if (filter_var($to_id, FILTER_VALIDATE_INT) === false) {
                 $msg_ui->add(msg_id::URL_VALUE_NOT_NUMERIC, [msg_id::VAR_VALUE => $to_id]);
+            } elseif ($is_id <= 0) {
+                log_err_msg_ui('the verb ' . verbs::IS . ' is missing in the cache, so the instance ' . $field
+                    . ' is not linked to its repeated phrase', $msg_ui);
             } else {
                 $trp = new triple_ui();
                 $trp->set_from_by_id((int)$field, $msg_ui);
-                $trp->set_verb_by_id($ui_sys?->typ_lst_cache?->vrb?->id(verbs::IS) ?? 0);
+                $trp->set_verb_by_id($is_id);
                 $trp->set_to_by_id((int)$to_id, $msg_ui);
                 $result[$field] = $trp;
             }
@@ -3943,9 +3973,9 @@ class frontend
      */
     private function back_is_add_of_same_object(array $url_array, int $view, array $back_url): bool
     {
-        $back_view = (int)($back_url[url_var::MASK] ?? 0);
+        $back_view = $back_url[url_var::MASK] ?? 0;
         $is_add = in_array(url_var::view_code_id($back_view), views::ADD_MASKS_CODE_IDS, true);
-        $add_view = (int)($url_array[url_var::ORIGIN_MASK] ?? $view);
+        $add_view = $url_array[url_var::ORIGIN_MASK] ?? $view;
         $result = false;
         // the object of a view is only asked for an add mask, because the back target can be any user view
         if ($is_add and $this->own_view($url_array, $view) != 0) {
@@ -4053,7 +4083,7 @@ class frontend
         $result = $url_array;
         if (($url_array[url_var::REFRESH] ?? '') == url_var::REFRESH_WIKIPEDIA and !$test_mode) {
             unset($result[url_var::REFRESH]);
-            $view = (int)($url_array[url_var::MASK] ?? 0);
+            $view = $url_array[url_var::MASK] ?? 0;
             $dbo = $this->dbo_for_url($view, $url_array);
             if (html_base::change_blocked()) {
                 $msg_ui->add_id(msg_id::CHANGE_LOGIN_REQUIRED);
@@ -4104,7 +4134,7 @@ class frontend
         $result = $url_array;
         if (($url_array[url_var::REFRESH] ?? '') == url_var::REFRESH_WIKIDATA and !$test_mode) {
             unset($result[url_var::REFRESH]);
-            $view = (int)($url_array[url_var::MASK] ?? 0);
+            $view = $url_array[url_var::MASK] ?? 0;
             $dbo = $this->dbo_for_url($view, $url_array);
             if (html_base::change_blocked()) {
                 $msg_ui->add_id(msg_id::CHANGE_LOGIN_REQUIRED);
@@ -4131,11 +4161,12 @@ class frontend
      * '9'-prefixed back target view (the object's own default view), so the confirm view and its write
      * are object-type-aware (a word change writes a word, a triple change a triple)
      *
-     * @param int $view_id the requested view id
+     * @param int|string $view_id the id or the code id of the requested view
      * @param array $url_array the url that may carry the '9'-prefixed back target
+     * @param bool $for_action true if the confirm view triggers a write, which needs the mask of the change
      * @return sandbox_ui|sandbox_named_ui|db_object_ui|combine_named_ui|type_object|sandbox_list_ui the matching frontend object
      */
-    private function dbo_for_url(int $view_id, array $url_array, bool $for_action = false): sandbox_ui|sandbox_named_ui|db_object_ui|combine_named_ui|type_object|sandbox_list_ui
+    private function dbo_for_url(int|string $view_id, array $url_array, bool $for_action = false): sandbox_ui|sandbox_named_ui|db_object_ui|combine_named_ui|type_object|sandbox_list_ui
     {
         $dbo = $this->view_id_to_dbo_ui($view_id);
         // a confirm view does not encode its own object type, so it takes the type from the origin mask
@@ -4148,9 +4179,9 @@ class frontend
         $msk_code_id = url_var::view_code_id($view_id);
         if (in_array($msk_code_id, views::CONFIRM_MASKS_CODE_IDS, true)) {
             if (array_key_exists(url_var::ORIGIN_MASK, $url_array)) {
-                $dbo = $this->view_id_to_dbo_ui((int)$url_array[url_var::ORIGIN_MASK]);
+                $dbo = $this->view_id_to_dbo_ui($url_array[url_var::ORIGIN_MASK]);
             } elseif (array_key_exists(url_var::BACK . url_var::MASK, $url_array)) {
-                $dbo = $this->view_id_to_dbo_ui((int)$url_array[url_var::BACK . url_var::MASK]);
+                $dbo = $this->view_id_to_dbo_ui($url_array[url_var::BACK . url_var::MASK]);
             } elseif ($for_action) {
                 log_err('confirm view ' . $view_id . ' reached without a back mask, '
                     . 'so its object type is unknown and defaults to a word');
@@ -4290,10 +4321,10 @@ class frontend
 
     /**
      * create the frontend object that is the base for the given view id
-     * @param int $view_id the id of the predefined view
+     * @param int|string $view_id the id or the code id of the predefined view
      * @return sandbox_ui|sandbox_named_ui|db_object_ui|combine_named_ui|type_object|sandbox_list_ui the matching main frontend object
      */
-    private function view_id_to_dbo_ui(int $view_id): sandbox_ui|sandbox_named_ui|db_object_ui|combine_named_ui|type_object|sandbox_list_ui
+    private function view_id_to_dbo_ui(int|string $view_id): sandbox_ui|sandbox_named_ui|db_object_ui|combine_named_ui|type_object|sandbox_list_ui
     {
         // a view of a user has no code id, so it matches none of the lists and its type decides
         $msk_code_id = url_var::view_code_id($view_id);
@@ -4407,7 +4438,8 @@ class frontend
             }
             if ($dbo instanceof sandbox_ui) {
                 $menu_lst = $dbo->menu_views_ui($typ_lst, $msg_ui);
-                $mnu->view_items = $dbo->menu_view_items_ui($menu_lst, $msk_ui->id());
+                $can_edit = $msg_ui->can_open_mask($dbo::VIEW_EDIT);
+                $mnu->view_items = $dbo->menu_view_items_ui($menu_lst, $msk_ui->id(), $can_edit);
                 $mnu->more_names = $dbo->menu_more_names_ui($typ_lst, $menu_lst);
                 // e.g. a new word has no name yet
                 $mnu->obj_name = $dbo->name() ?? '';

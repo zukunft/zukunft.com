@@ -77,7 +77,7 @@ if ($db_con->is_open()) {
         // session it has validated itself; the data user is included in the request in
         // url_var::USER and honored for a server-to-server call of this pod, so that e.g.
         // the 'my' tab of the triple page can show the overwrites of the browsing user
-        $load_usr = $usr->data_user($usr_id, $msg, server_guard::from_own_pod());
+        $load_usr = $usr->data_user($usr_id, $msg, server_guard::from_own_frontend());
 
 
         $trp = new triple($load_usr);

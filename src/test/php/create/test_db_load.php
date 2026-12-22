@@ -56,6 +56,7 @@ include_once paths::MODEL_COMPONENT . 'component_list.php';
 include_once paths::MODEL_FORMULA . 'formula.php';
 include_once paths::MODEL_FORMULA . 'formula_link.php';
 include_once paths::MODEL_GROUP . 'group.php';
+include_once paths::MODEL_HELPER . 'db_cache.php';
 include_once paths::MODEL_HELPER . 'type_lists.php';
 include_once paths::MODEL_LOG . 'change_log_list.php';
 include_once paths::MODEL_PHRASE . 'phrase.php';
@@ -118,6 +119,7 @@ use Zukunft\ZukunftCom\main\php\cfg\component\component_list;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_link;
 use Zukunft\ZukunftCom\main\php\cfg\group\group;
+use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache;
 use Zukunft\ZukunftCom\main\php\cfg\helper\type_lists;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_log_list;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
@@ -1529,17 +1531,14 @@ class test_db_load
 
         // easy one click update of the expected result if the test_files::AUTO_UPDATE_TEST_FILES flag is true
         if (!$result and test_files::AUTO_UPDATE_TEST_FILES) {
-            $lib = new library();
             $created = $t->assert_result_api_get($ui_cfg, $msg, [api_types::HEADER, api_types::INCL_COMPONENTS]);
-            if ($t->api_json_usable($created)) {
-                // remove the volatile fields e.g. the message timestamp before saving, so that the
-                // stored file does not change with every database reset; the compare ignores
-                // the volatile fields anyway (see test_api::json_remove_volatile)
-                $created = $t->json_remove_volatile($created);
-                $filepath = test_paths::RESOURCE . $t->assert_parameter_api_list_filepath($ui_cfg::class);
-                $t->update_path_file($filepath, $lib->json_for_dev($created));
-            }
+            $filepath = test_paths::RESOURCE . $t->assert_parameter_api_list_filepath($ui_cfg::class);
+            $this->type_file_update($t, $created, $filepath);
         }
+
+        // the api answers from the types cache row, which the write tests may have filled while their test words
+        // existed and which a delete of a word does not outdate, so it is removed to read the current database
+        new db_cache(user::system())->del_types($msg);
 
         // check if the list of types matches the expected json file
         // called upfront also from the reset db run because this is used for the unit tests
@@ -1547,19 +1546,49 @@ class test_db_load
 
         // easy one click update of the expected result if the test_files::AUTO_UPDATE_TEST_FILES flag is true
         if (!$result and test_files::AUTO_UPDATE_TEST_FILES) {
-            $lib = new library();
             $created = $t->assert_result_api_get_list(type_lists::class);
-            if ($t->api_json_usable($created)) {
+            $filepath = test_paths::RESOURCE . $t->assert_parameter_api_list_filepath(type_lists::class);
+            $this->type_file_update($t, $created, $filepath);
+        }
+
+        return $result;
+    }
+
+    /**
+     * write the expected type list of the api, but never with a test word, because the preload of the system
+     * phrases (data_object::load_system_phrases) takes e.g. each measure word of the database, also a test word that
+     * the run has not yet removed
+     *
+     * @param test_cleanup $t to report a test word in the system phrases
+     * @param array|null $created the api message of the type lists as created by the backend
+     * @param string $filepath the expected json file e.g. type_lists.json
+     * @return void
+     */
+    private function type_file_update(test_cleanup $t, ?array $created, string $filepath): void
+    {
+        $lib = new library();
+        if ($t->api_json_usable($created)) {
+            $test_names = $this->system_phrase_test_names($created);
+            $test_name = 'the system phrases of ' . basename($filepath) . ' have no test word';
+            if ($t->assert($test_name, $test_names, [])) {
                 // remove the volatile fields e.g. the message timestamp before saving, so that the
                 // stored file does not change with every database reset; the compare ignores
                 // the volatile fields anyway (see test_api::json_remove_volatile)
                 $created = $t->json_remove_volatile($created);
-                $filepath = test_paths::RESOURCE . $t->assert_parameter_api_list_filepath(type_lists::class);
                 $t->update_path_file($filepath, $lib->json_for_dev($created));
             }
         }
+    }
 
-        return $result;
+    /**
+     * @param array $api_json the api message of the type lists with the system phrases in its body
+     * @return array the names of the system phrases that are test rows e.g. "System Test Measure Word e.g. CHF"
+     */
+    function system_phrase_test_names(array $api_json): array
+    {
+        $phrases = $api_json[json_fields::BODY][json_fields::LIST_SYSTEM_PHRASES] ?? [];
+        $names = array_map('strval', array_column($phrases, json_fields::NAME));
+        return array_values(array_filter($names, fn(string $name) => $this->has_test_word_name([$name])));
     }
 
     /**

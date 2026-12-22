@@ -305,7 +305,7 @@
       "translations": {
         "de": {
           "name": "Stadt Zürich",
-          "description": "die Gemeinde Zürich, die grösste Stadt der Schweiz"
+          "description": "die Gemeinde Zürich, die größte Stadt der Schweiz"
         },
         "it": {
           "name": "città di Zurigo",
@@ -361,7 +361,7 @@
       "translations": {
         "de": {
           "name": "Arbeitsstätten der Stadt Zürich",
-          "description": "die Stadt Zürich als Arbeitgeberstandort betrachtet, mit den Arbeitsplätzen innerhalb der Gemeinde einschliesslich der Pendler"
+          "description": "die Stadt Zürich als Arbeitgeberstandort betrachtet, mit den Arbeitsplätzen innerhalb der Gemeinde einschließlich der Pendler"
         },
         "it": {
           "name": "luoghi di lavoro della città di Zurigo",
@@ -389,7 +389,7 @@
       "translations": {
         "de": {
           "name": "erwerbstätige Person",
-          "description": "eine Person mit einer Arbeitsstelle am Ort, Einwohner und Pendler gleichermassen"
+          "description": "eine Person mit einer Arbeitsstelle am Ort, Einwohner und Pendler gleichermaßen"
         },
         "it": {
           "name": "persona occupata",

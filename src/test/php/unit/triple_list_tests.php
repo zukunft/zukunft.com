@@ -44,13 +44,18 @@ use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\verb\verb;
+use Zukunft\ZukunftCom\main\php\cfg\verb\verb_db;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple_list;
 use Zukunft\ZukunftCom\main\php\web\word\triple_list as triple_list_ui;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\triple_fields;
+use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\enum\foaf_direction;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
+use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\test\php\const\triple_names;
 use Zukunft\ZukunftCom\test\php\create\test_triples;
 use Zukunft\ZukunftCom\test\php\create\test_verbs;
@@ -87,7 +92,7 @@ class triple_list_tests
         $trp_lst = new triple_list($t->usr1);
         $t->assert_sql_by_ids($test_name, $sc, $trp_lst, array(3, 2, 4));
 
-        // the triples of a page in the language of the request (docs/llm/log/2026-12-08_language_L3b.md)
+        // the triples of a page in the language of the request (docs/llm/dev-log/2026-12-08_language_L3b.md)
         $test_name = 'load triples by ids in a language';
         $sc_lan = new sql_creator();
         $sc_lan->set_language(languages::TRANSLATE_ID);
@@ -118,6 +123,16 @@ class triple_list_tests
         $vrb = new verb(1);
         $this->assert_sql_by_phr($t, $db_con, $trp_lst, $phr, $vrb, foaf_direction::UP);
         $this->assert_sql_by_phr($t, $db_con, $trp_lst, $phr, $vrb, foaf_direction::DOWN);
+        // the usage check of a delete (word::used_by_data) also counts the triples that the deleting user has
+        // excluded, because another user may still use them, so the sql selects the excluded flag of the user
+        $test_name = 'the triples of a phrase are selected with the excluded flag of the user';
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $trp_lst->load_sql_by_phr($sc, $phr);
+        $t->assert_text_contains($test_name, $qp->sql, ' AS ' . fields::FLD_EXCLUDED . ',');
+        // negative: the sql never filters by it
+        $test_name = '... but does not filter by it';
+        $where = substr($qp->sql, strpos($qp->sql, ' WHERE '));
+        $t->assert_text_not_contains($test_name, $where, fields::FLD_EXCLUDED);
 
         // load by phrase list
         $trp_lst = new triple_list($t->usr1);
@@ -137,6 +152,39 @@ class triple_list_tests
         // $this->assert_sql_by_phr_lst($t, $db_con, $trp_lst, $phr_lst, $vrb);
         $vrb = $t_vrb->verb();
         $this->assert_sql_by_vrb_lst($t, $db_con, $trp_lst, $vrb);
+
+
+        $t->subheader($ts . 'usage check of a delete');
+
+        // the row of a triple of another user that the deleting user has excluded for themself
+        $db_row = [
+            triple_fields::FLD_ID => triple_names::MATH_CONST_ID,
+            triple_fields::FLD_FROM => words::MATH_ID,
+            verb_db::FLD_ID => verbs::IS_ID,
+            triple_fields::FLD_TO => words::SECOND_ID,
+            triple_fields::FLD_NAME => triple_names::MATH_CONST,
+            fields::FLD_EXCLUDED => 1,
+            phrase::FLD_NAME . '1' => words::MATH,
+            phrase::FLD_NAME . '2' => words::SECOND
+        ];
+        // the word must not be deleted, because the triple of the other user would lose its word
+        $test_name = 'the usage check of a delete counts a triple that the user has excluded';
+        $trp_lst = new triple_list($t->usr1);
+        $trp_lst->add_db_rows([$db_row], $msg, true);
+        $t->assert($test_name, $trp_lst->count(), 1);
+        $msg->reset();
+        // negative: the list of the user does not show the triple that the user has excluded
+        $test_name = '... but the list of the user does not show it';
+        $trp_lst = new triple_list($t->usr1);
+        $trp_lst->add_db_rows([$db_row], $msg);
+        $t->assert($test_name, $trp_lst->count(), 0);
+        $msg->reset();
+        $test_name = '... and shows a triple that the user has not excluded';
+        $db_row[fields::FLD_EXCLUDED] = null;
+        $trp_lst = new triple_list($t->usr1);
+        $trp_lst->add_db_rows([$db_row], $msg);
+        $t->assert($test_name, $trp_lst->count(), 1);
+        $msg->reset();
 
 
         $t->subheader($ts . 'im- and export');

@@ -10,7 +10,6 @@ CREATE PROCEDURE component_link_delete_log
      _old_link_id       smallint,
      _old_to_id         bigint,
      _component_link_id bigint)
-
 BEGIN
 
     INSERT INTO change_links ( user_id, change_action_id, change_table_id, old_text_from, old_text_link, old_text_to, old_from_id, old_link_id, old_to_id, row_id)
@@ -26,6 +25,9 @@ BEGIN
      WHERE component_link_id = _component_link_id;
 
 END;
+
+PREPARE component_link_delete_log_call FROM
+    'SELECT component_link_delete_log (?,?,?,?,?,?,?,?,?,?)';
 
 SELECT component_link_delete_log
        (3,

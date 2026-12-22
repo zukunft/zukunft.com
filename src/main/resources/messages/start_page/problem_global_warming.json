@@ -267,7 +267,7 @@
       "translations": {
         "de": {
           "name": "Aufforstung",
-          "description": "Aufforstung und Wiederaufforstung als Kohlenstoffsenken. Grosse Bandbreite beim IPCC; Dauerhaftigkeit, Flächenkonkurrenz und Brandrisiko schränken die Verlässlichkeit ein. Übersetzung des deutschen Stichworts „Aufforstung“."
+          "description": "Aufforstung und Wiederaufforstung als Kohlenstoffsenken. Große Bandbreite beim IPCC; Dauerhaftigkeit, Flächenkonkurrenz und Brandrisiko schränken die Verlässlichkeit ein. Übersetzung des deutschen Stichworts „Aufforstung“."
         },
         "it": {
           "name": "imboschimento",
@@ -1678,7 +1678,7 @@
       "translations": {
         "de": {
           "name": "Wind (Luftbewegung)",
-          "description": "grossräumige Strömung von Gasen oder Luft"
+          "description": "großräumige Strömung von Gasen oder Luft"
         },
         "it": {
           "name": "vento",
@@ -1999,7 +1999,7 @@
       "translations": {
         "de": {
           "name": "öffentliche CBAM-Berechnung",
-          "description": "die Berechnung des CO2-Grenzausgleichs mit einem öffentlichen, an den Quellen überprüfbaren Werkzeug, damit jeder Importeur und Exporteur den Preis der enthaltenen Emissionen prüfen kann; die wichtigste Massnahme der Lösung Klimagasemissionen reduzieren und der Teil des CO2-Grenzausgleichs, der sein Haupthindernis beseitigt, die Komplexität der Berechnung (Konzeptpapier Abschnitt 3)"
+          "description": "die Berechnung des CO2-Grenzausgleichs mit einem öffentlichen, an den Quellen überprüfbaren Werkzeug, damit jeder Importeur und Exporteur den Preis der enthaltenen Emissionen prüfen kann; die wichtigste Maßnahme der Lösung Klimagasemissionen reduzieren und der Teil des CO2-Grenzausgleichs, der sein Haupthindernis beseitigt, die Komplexität der Berechnung (Konzeptpapier Abschnitt 3)"
         },
         "it": {
           "name": "calcolo pubblico del CBAM",
@@ -2030,7 +2030,7 @@
       "description": "the public CBAM calculation is the global warming solution with the biggest gain, so the start page ranking names it as the solution of global warming",
       "translations": {
         "de": {
-          "description": "die öffentliche CBAM-Berechnung ist die Lösung gegen die globale Erwärmung mit dem grössten Gewinn, deshalb nennt die Rangfolge der Startseite sie als die Lösung gegen die globale Erwärmung"
+          "description": "die öffentliche CBAM-Berechnung ist die Lösung gegen die globale Erwärmung mit dem größten Gewinn, deshalb nennt die Rangfolge der Startseite sie als die Lösung gegen die globale Erwärmung"
         },
         "it": {
           "description": "il calcolo pubblico del CBAM è la soluzione al riscaldamento globale con il guadagno maggiore, perciò la classifica della pagina iniziale lo indica come la soluzione al riscaldamento globale"
@@ -2579,7 +2579,7 @@
       "translations": {
         "de": {
           "name": "Kohleausstieg",
-          "description": "Ersatz von Strom und Wärme aus Kohle durch kohlenstoffarme Erzeugung. Grösste einzelne fossile Emissionsquelle. Überschneidet sich stark mit Solarenergie und Windenergie; die Potenziale dürfen nicht addiert werden. Übersetzung des deutschen Stichworts „Kohleausstieg“."
+          "description": "Ersatz von Strom und Wärme aus Kohle durch kohlenstoffarme Erzeugung. Größte einzelne fossile Emissionsquelle. Überschneidet sich stark mit Solarenergie und Windenergie; die Potenziale dürfen nicht addiert werden. Übersetzung des deutschen Stichworts „Kohleausstieg“."
         },
         "it": {
           "name": "eliminazione graduale del carbone",
@@ -2612,7 +2612,7 @@
       "translations": {
         "de": {
           "name": "Methanreduktion",
-          "description": "Senkung von CH4 aus Öl, Gas, Kohle, Abfall und Landwirtschaft. UNEP/CCAC: bis zu 45 Prozent (180 Mt CH4/yr, etwa 5 Gt CO2-eq bei GWP100) bis 2030, wodurch bis in die 2040er-Jahre etwa 0,3 Grad Celsius vermieden werden; die Mehrheit der Massnahmen zu niedrigen oder negativen Kosten. Übersetzung des deutschen Stichworts „Methanreduktion“."
+          "description": "Senkung von CH4 aus Öl, Gas, Kohle, Abfall und Landwirtschaft. UNEP/CCAC: bis zu 45 Prozent (180 Mt CH4/yr, etwa 5 Gt CO2-eq bei GWP100) bis 2030, wodurch bis in die 2040er-Jahre etwa 0,3 Grad Celsius vermieden werden; die Mehrheit der Maßnahmen zu niedrigen oder negativen Kosten. Übersetzung des deutschen Stichworts „Methanreduktion“."
         },
         "it": {
           "name": "riduzione del metano",
@@ -2645,7 +2645,7 @@
       "translations": {
         "de": {
           "name": "Energieeffizienz",
-          "description": "Sektorübergreifende Effizienz in Industrie, Gebäuden, Geräten und Prozessen. Die IEA nennt sie den ersten Brennstoff; die meisten Massnahmen haben negative Lebenszykluskosten. Übersetzung des deutschen Stichworts „Energieeffizienz“."
+          "description": "Sektorübergreifende Effizienz in Industrie, Gebäuden, Geräten und Prozessen. Die IEA nennt sie den ersten Brennstoff; die meisten Maßnahmen haben negative Lebenszykluskosten. Übersetzung des deutschen Stichworts „Energieeffizienz“."
         },
         "it": {
           "name": "efficienza energetica",
@@ -2744,7 +2744,7 @@
       "translations": {
         "de": {
           "name": "Fernwärme",
-          "description": "Dekarbonisierte Wärmenetze mit Abwärme, grossen Wärmepumpen, Geothermie und thermischen Speichern in dicht besiedelten Gebieten. Übersetzung des deutschen Stichworts „Fernwärme“."
+          "description": "Dekarbonisierte Wärmenetze mit Abwärme, großen Wärmepumpen, Geothermie und thermischen Speichern in dicht besiedelten Gebieten. Übersetzung des deutschen Stichworts „Fernwärme“."
         },
         "it": {
           "name": "teleriscaldamento",
@@ -2777,7 +2777,7 @@
       "translations": {
         "de": {
           "name": "Solarenergie",
-          "description": "Photovoltaik im Kraftwerksmassstab und auf Dächern. Grösstes und günstigstes Potenzial für 2030 in IPCC AR6 Abbildung SPM.7; der Ausbau ist bereits auf einem steilen Wachstumspfad. Übersetzung des deutschen Stichworts „Solarenergie“."
+          "description": "Photovoltaik im Kraftwerksmaßstab und auf Dächern. Größtes und günstigstes Potenzial für 2030 in IPCC AR6 Abbildung SPM.7; der Ausbau ist bereits auf einem steilen Wachstumspfad. Übersetzung des deutschen Stichworts „Solarenergie“."
         },
         "it": {
           "name": "energia solare",
@@ -2810,7 +2810,7 @@
       "translations": {
         "de": {
           "name": "Windenergie",
-          "description": "Windkraft an Land und auf See. Zweitgrösstes kostengünstiges Potenzial für 2030 in IPCC AR6 Abbildung SPM.7. Übersetzung des deutschen Stichworts „Windenergie“."
+          "description": "Windkraft an Land und auf See. Zweitgrößtes kostengünstiges Potenzial für 2030 in IPCC AR6 Abbildung SPM.7. Übersetzung des deutschen Stichworts „Windenergie“."
         },
         "it": {
           "name": "energia eolica",
@@ -2876,7 +2876,7 @@
       "translations": {
         "de": {
           "name": "Geothermie",
-          "description": "Geothermischer Strom und direkte Wärmenutzung, einschliesslich neu entstehender tiefer und stimulierter Systeme. Übersetzung des deutschen Stichworts „Geothermie“."
+          "description": "Geothermischer Strom und direkte Wärmenutzung, einschließlich neu entstehender tiefer und stimulierter Systeme. Übersetzung des deutschen Stichworts „Geothermie“."
         },
         "it": {
           "name": "energia geotermica",
@@ -2909,7 +2909,7 @@
       "translations": {
         "de": {
           "name": "Energiespeicher",
-          "description": "Batterien, Pumpspeicher und Langzeitspeicher. Ermöglicher, der variable erneuerbare Energien erschliesst, statt die Emissionen direkt zu senken; das Potenzial wird als ermöglichte Reduktion gezählt. Übersetzung des deutschen Stichworts „Energiespeicher“."
+          "description": "Batterien, Pumpspeicher und Langzeitspeicher. Ermöglicher, der variable erneuerbare Energien erschließt, statt die Emissionen direkt zu senken; das Potenzial wird als ermöglichte Reduktion gezählt. Übersetzung des deutschen Stichworts „Energiespeicher“."
         },
         "it": {
           "name": "accumulo di energia",
@@ -3278,7 +3278,7 @@
       "translations": {
         "de": {
           "name": "Moorwiedervernässung",
-          "description": "Wiedervernässung entwässerter Moore, die derzeit weltweit in der Grössenordnung von 1 bis 2 Gt CO2-eq/yr emittieren. Übersetzung des deutschen Stichworts „Wiedervernässung“."
+          "description": "Wiedervernässung entwässerter Moore, die derzeit weltweit in der Größenordnung von 1 bis 2 Gt CO2-eq/yr emittieren. Übersetzung des deutschen Stichworts „Wiedervernässung“."
         },
         "it": {
           "name": "riumidificazione delle torbiere",
@@ -3575,7 +3575,7 @@
       "translations": {
         "de": {
           "name": "reduzierter Fleischkonsum",
-          "description": "Wandel hin zu pflanzenreicher Ernährung. Das IPCC-Potenzial nachhaltiger gesunder Ernährung schliesst frei werdende Agrarflächen ein; finanziell sehr günstig, im Verhalten langsam. Übersetzung des deutschen Stichworts „Weniger Fleisch“."
+          "description": "Wandel hin zu pflanzenreicher Ernährung. Das IPCC-Potenzial nachhaltiger gesunder Ernährung schließt frei werdende Agrarflächen ein; finanziell sehr günstig, im Verhalten langsam. Übersetzung des deutschen Stichworts „Weniger Fleisch“."
         },
         "it": {
           "name": "consumo di carne ridotto",
@@ -3773,7 +3773,7 @@
       "translations": {
         "de": {
           "name": "Klimafinanzierung",
-          "description": "Vergünstigte Finanzierung und Risikominderung für Klimaschutz in Entwicklungsländern; Ermöglicher, dessen Potenzial die Reduktion ist, die er erschliesst. Übersetzung des deutschen Stichworts „Klimafinanzierung“."
+          "description": "Vergünstigte Finanzierung und Risikominderung für Klimaschutz in Entwicklungsländern; Ermöglicher, dessen Potenzial die Reduktion ist, die er erschließt. Übersetzung des deutschen Stichworts „Klimafinanzierung“."
         },
         "it": {
           "name": "finanza climatica",
@@ -5939,7 +5939,7 @@
       "translations": {
         "de": {
           "name": "langfristiges Wachstum",
-          "description": "wie viel Mal grösser der langfristige Verlust ist als der Verlust pro Jahr"
+          "description": "wie viel Mal größer der langfristige Verlust ist als der Verlust pro Jahr"
         },
         "it": {
           "name": "crescita di lungo periodo",
@@ -5972,7 +5972,7 @@
       "translations": {
         "de": {
           "name": "Wohlfahrtsgewicht",
-          "description": "wie viel Mal grösser der Verlust in zeitgewichteten Glückspunkten ist als der Verlust im BIP"
+          "description": "wie viel Mal größer der Verlust in zeitgewichteten Glückspunkten ist als der Verlust im BIP"
         },
         "it": {
           "name": "ponderazione del benessere",
@@ -6265,7 +6265,7 @@
       "translations": {
         "de": {
           "name": "vermiedener Verlust in Billionen EUR",
-          "description": "der potenzielle Gewinn einer Lösung in Billionen EUR, der potenzielle Verlust des Problems multipliziert mit dem Anteil des Verlusts, den die Lösung vermeidet, sodass der Gewinn in der Einheit des Verlusts angegeben wird und nie grösser als der Verlust ist"
+          "description": "der potenzielle Gewinn einer Lösung in Billionen EUR, der potenzielle Verlust des Problems multipliziert mit dem Anteil des Verlusts, den die Lösung vermeidet, sodass der Gewinn in der Einheit des Verlusts angegeben wird und nie größer als der Verlust ist"
         },
         "it": {
           "name": "perdita evitata in migliaia di miliardi di EUR",
@@ -6404,7 +6404,7 @@
       "translations": {
         "de": {
           "name": "Verlustreduktion durch eine Klimalösung",
-          "description": "Der Anteil des potenziellen Verlusts der globalen Erwärmung, den eine Klimalösung vermeidet: ihre zentrale erwartete Rendite geteilt durch die globalen Treibhausgasemissionen; dasselbe Mass wie die Verlustreduktion der Lösung in problem_global_warming.json."
+          "description": "Der Anteil des potenziellen Verlusts der globalen Erwärmung, den eine Klimalösung vermeidet: ihre zentrale erwartete Rendite geteilt durch die globalen Treibhausgasemissionen; dasselbe Maß wie die Verlustreduktion der Lösung in problem_global_warming.json."
         },
         "it": {
           "name": "riduzione della perdita da parte di una soluzione climatica",
@@ -6699,7 +6699,7 @@
       "translations": {
         "de": {
           "name": "UNEP CCAC Global Methane Assessment 2021",
-          "description": "UNEP und Climate and Clean Air Coalition, 2021: Global Methane Assessment. Verfügbare Massnahmen können das anthropogene Methan bis 2030 um etwa 45 Prozent (etwa 180 Mt CH4/yr) senken, wodurch bis in die 2040er-Jahre fast 0,3 Grad Celsius vermieden werden."
+          "description": "UNEP und Climate and Clean Air Coalition, 2021: Global Methane Assessment. Verfügbare Maßnahmen können das anthropogene Methan bis 2030 um etwa 45 Prozent (etwa 180 Mt CH4/yr) senken, wodurch bis in die 2040er-Jahre fast 0,3 Grad Celsius vermieden werden."
         },
         "it": {
           "name": "UNEP CCAC Global Methane Assessment 2021",

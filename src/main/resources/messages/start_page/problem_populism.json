@@ -332,7 +332,7 @@
       "description": "one-click hide is the populism solution with the biggest gain, so the start page ranking names it as the solution of populism; it is the leading measure of the solution avoid wrong decisions",
       "translations": {
         "de": {
-          "description": "Ausblenden mit einem Klick ist die Lösung des Populismus mit dem grössten Gewinn, deshalb nennt die Rangfolge der Startseite es als die Lösung des Populismus; es ist die wichtigste Massnahme der Lösung falsche Entscheidungen vermeiden"
+          "description": "Ausblenden mit einem Klick ist die Lösung des Populismus mit dem größten Gewinn, deshalb nennt die Rangfolge der Startseite es als die Lösung des Populismus; es ist die wichtigste Maßnahme der Lösung falsche Entscheidungen vermeiden"
         },
         "it": {
           "description": "l'occultamento con un clic è la soluzione del populismo con il guadagno maggiore, perciò la classifica della pagina iniziale la indica come la soluzione del populismo; è la misura principale della soluzione evitare decisioni sbagliate"
@@ -465,7 +465,7 @@
       "translations": {
         "de": {
           "name": "Verlustreduktion durch Ausblenden mit einem Klick",
-          "description": "der Anteil des potenziellen Verlusts, den das Ausblenden mit einem Klick als wichtigste Massnahme der Lösung falsche Entscheidungen vermeiden verhindert, der BIP-Gewinn der Lösung geteilt durch den gemessenen BIP-Rückgang des Problems; der Rückgang ist negativ, weil er ein Verlust ist, während der vermiedene Anteil des Verlusts positiv angegeben wird"
+          "description": "der Anteil des potenziellen Verlusts, den das Ausblenden mit einem Klick als wichtigste Maßnahme der Lösung falsche Entscheidungen vermeiden verhindert, der BIP-Gewinn der Lösung geteilt durch den gemessenen BIP-Rückgang des Problems; der Rückgang ist negativ, weil er ein Verlust ist, während der vermiedene Anteil des Verlusts positiv angegeben wird"
         },
         "it": {
           "name": "riduzione della perdita tramite occultamento con un clic",

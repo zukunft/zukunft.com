@@ -99,7 +99,7 @@ class view_list_tests
         $sc->reset(sql_db::POSTGRES);
         $t->assert($test_name, $msk_lst->load_sql_by_ids($sc, [])->name, '');
 
-        // the views of a page in the language of the request (docs/llm/log/2026-12-08_language_L3b.md)
+        // the views of a page in the language of the request (docs/llm/dev-log/2026-12-08_language_L3b.md)
         $sc_lan = new sql_creator();
         $sc_lan->set_language(languages::TRANSLATE_ID);
         $lan_ext = sql_creator::SEP . sql_creator::LAN;

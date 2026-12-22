@@ -54,6 +54,7 @@ include_once html_paths::SHARED_CONST . 'views.php';
 include_once html_paths::SHARED_ENUM . 'languages.php';
 include_once html_paths::SHARED_ENUM . 'messages.php';
 include_once html_paths::SHARED_HELPER . 'Message.php';
+include_once html_paths::SHARED_HELPER . 'Translator.php';
 include_once html_paths::SHARED_TYPES . 'api_type_list.php';
 include_once html_paths::SHARED . 'api.php';
 include_once html_paths::SHARED . 'url_var.php';
@@ -70,6 +71,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\helper\Message;
+use Zukunft\ZukunftCom\main\php\shared\helper\Translator;
 use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
@@ -92,6 +94,11 @@ class sandbox_named extends sandbox
     // the number of objects where word is used
     public int $usage = 0;
 
+    // the name and the description as stored, if the shown text is written as a regional variant e.g. "Maße" of the
+    // Swiss German "Masse", so that an edit form and a save keep the stored text; null if the shown text is the stored
+    private ?string $name_stored = null;
+    private ?string $description_stored = null;
+
 
     /*
      * set and get
@@ -100,6 +107,7 @@ class sandbox_named extends sandbox
     function set_name(string $name): void
     {
         $this->name = $name;
+        $this->name_stored = null;
     }
 
     function name(): string|null
@@ -107,9 +115,26 @@ class sandbox_named extends sandbox
         return $this->name;
     }
 
+    /**
+     * @return string|null the name for an edit form and the save e.g. "Maße" also on a Swiss German page
+     */
+    function name_to_edit(): string|null
+    {
+        return $this->name_stored ?? $this->name();
+    }
+
     function set_description(?string $description): void
     {
         $this->description = $description;
+        $this->description_stored = null;
+    }
+
+    /**
+     * @return string|null the description for an edit form and the save, also on the page of a regional variant
+     */
+    function description_to_edit(): ?string
+    {
+        return $this->description_stored ?? $this->description;
     }
 
     /**
@@ -143,17 +168,28 @@ class sandbox_named extends sandbox
     function api_mapper(array $json_array, user_message $msg): bool
     {
         parent::api_mapper($json_array, $msg);
+        // the api sends the texts of the base language of a regional variant e.g. "groß" for Swiss German "gross",
+        // which are only shown as the variant and stored unchanged (name_to_edit)
+        $lan = $msg->lan ?? '';
         // a name sent as null is as missing as a name that is not sent
         if (($json_array[json_fields::NAME] ?? null) !== null) {
-            $this->set_name($json_array[json_fields::NAME]);
+            $name = $json_array[json_fields::NAME];
+            $this->set_name(Translator::variant_text($name, $lan));
+            if ($this->name != $name) {
+                $this->name_stored = $name;
+            }
         } else {
             $this->set_name('');
             if ($this::class != group::class) {
                 $msg->add(msg_id::MANDATORY_FIELD_NAME_MISSING, [msg_id::VAR_JSON_TEXT => json_encode($json_array)]);
             }
         }
-        if (array_key_exists(json_fields::DESCRIPTION, $json_array)) {
-            $this->set_description($json_array[json_fields::DESCRIPTION]);
+        if (is_string($json_array[json_fields::DESCRIPTION] ?? null)) {
+            $description = $json_array[json_fields::DESCRIPTION];
+            $this->set_description(Translator::variant_text($description, $lan));
+            if ($this->description != $description) {
+                $this->description_stored = $description;
+            }
         } else {
             $this->set_description(null);
         }
@@ -177,10 +213,11 @@ class sandbox_named extends sandbox
     {
         $vars = parent::api_array($typ_lst, $msg);
 
-        $vars[json_fields::NAME] = $this->name();
+        // the stored and not the shown text of a regional variant, so that a save keeps e.g. the ß of "Maße"
+        $vars[json_fields::NAME] = $this->name_to_edit();
         // the raw description, not get_description(), which shows null as an empty string:
         // an empty description clears the description of the user, null means not known
-        $vars[json_fields::DESCRIPTION] = $this->description;
+        $vars[json_fields::DESCRIPTION] = $this->description_to_edit();
         // the usage is not included here because it should always be updated in the backend
         return $vars;
     }

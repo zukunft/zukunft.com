@@ -78,7 +78,7 @@ Das ist die Brücke zur Entscheidungsidee des Projekts (siehe die Wiki-Seite "En
 
 ## Der Unterschied zu "die KI sagt es"
 
-Ein heutiger Chatbot gibt eine Antwort, aber man kann nicht wirklich nachsehen, wie sie zustande kam. Und vor allem, was der Chatbot warum weggelassen hat oder was er gar nicht weiss. Hier ist es umgekehrt: Das System gibt nichts aus, was es nicht offenlegen könnte. Jeder Wert ist auf seine Worte, seine Quellen und seine Formel zurückführbar. Die Maschine soll dem Menschen das Nachdenken erleichtern, nicht es ersetzen.
+Ein heutiger Chatbot gibt eine Antwort, aber man kann nicht wirklich nachsehen, wie sie zustande kam. Und vor allem, was der Chatbot warum weggelassen hat oder was er gar nicht weiß. Hier ist es umgekehrt: Das System gibt nichts aus, was es nicht offenlegen könnte. Jeder Wert ist auf seine Worte, seine Quellen und seine Formel zurückführbar. Die Maschine soll dem Menschen das Nachdenken erleichtern, nicht es ersetzen.
 
 Warum ein Chatbot vom Konzept her bei einer komplexen Frage nicht dasselbe Ergebnis garantieren kann, und weitere häufige Fragen, beantworten die [häufigen Fragen](faq_de.md).
 

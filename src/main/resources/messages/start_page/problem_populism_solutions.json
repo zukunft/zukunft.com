@@ -452,7 +452,7 @@
       "name": "measures",
       "translations": {
         "de": {
-          "name": "Massnahmen"
+          "name": "Maßnahmen"
         },
         "it": {
           "name": "misure"
@@ -2023,7 +2023,7 @@
       "translations": {
         "de": {
           "name": "Lösung gegen Populismus",
-          "description": "eine Massnahme, die den BIP-Rückgang durch Populismus verringert, hier nach ihrem Anteil am vermiedenen Verlust geordnet"
+          "description": "eine Maßnahme, die den BIP-Rückgang durch Populismus verringert, hier nach ihrem Anteil am vermiedenen Verlust geordnet"
         },
         "it": {
           "name": "soluzione al populismo",
@@ -2929,7 +2929,7 @@
       "description": "independent prosecution, asset disclosure and audits that limit the private use of public office",
       "translations": {
         "de": {
-          "name": "Massnahmen zur Korruptionsbekämpfung",
+          "name": "Maßnahmen zur Korruptionsbekämpfung",
           "description": "unabhängige Strafverfolgung, Offenlegung von Vermögen und Prüfungen, die die private Nutzung öffentlicher Ämter begrenzen"
         },
         "it": {
@@ -2962,8 +2962,8 @@
       "description": "'anti-corruption measures' is one of the compared populism solutions.",
       "translations": {
         "de": {
-          "name": "Massnahmen zur Korruptionsbekämpfung (Lösung gegen Populismus)",
-          "description": "„Massnahmen zur Korruptionsbekämpfung“ ist eine der verglichenen Lösungen gegen Populismus."
+          "name": "Maßnahmen zur Korruptionsbekämpfung (Lösung gegen Populismus)",
+          "description": "„Maßnahmen zur Korruptionsbekämpfung“ ist eine der verglichenen Lösungen gegen Populismus."
         },
         "it": {
           "name": "misure anticorruzione (soluzione al populismo)",
@@ -3602,7 +3602,7 @@
       "translations": {
         "de": {
           "name": "Reform des Wahlsystems",
-          "description": "die Änderung, wie Stimmen in Sitze umgewandelt werden, z. B. Präferenzwahl oder grössere Wahlkreise, damit ein extremer Kandidat eine Mehrheit braucht"
+          "description": "die Änderung, wie Stimmen in Sitze umgewandelt werden, z. B. Präferenzwahl oder größere Wahlkreise, damit ein extremer Kandidat eine Mehrheit braucht"
         },
         "it": {
           "name": "riforma del sistema elettorale",
@@ -4293,7 +4293,7 @@
       "translations": {
         "de": {
           "name": "Verringerung der Polarisierung",
-          "description": "Massnahmen gegen die Aufspaltung der Gesellschaft in zwei feindliche Lager, von Medienregeln bis zu lagerübergreifenden Institutionen"
+          "description": "Maßnahmen gegen die Aufspaltung der Gesellschaft in zwei feindliche Lager, von Medienregeln bis zu lagerübergreifenden Institutionen"
         },
         "it": {
           "name": "riduzione della polarizzazione",
@@ -4451,7 +4451,7 @@
       "translations": {
         "de": {
           "name": "Gemeinschaftsbildung",
-          "description": "lokale Vereinigungen, Vereine und Treffpunkte, die ausserhalb der Politik Zugehörigkeit geben"
+          "description": "lokale Vereinigungen, Vereine und Treffpunkte, die außerhalb der Politik Zugehörigkeit geben"
         },
         "it": {
           "name": "costruzione della comunità",
@@ -5208,7 +5208,7 @@
       "translations": {
         "de": {
           "name": "inklusive nationale Identität",
-          "description": "eine Erzählung der Nation, die Neuankömmlinge und Minderheiten einschliesst, damit der populistische Anspruch, das Volk zu besitzen, einen Rivalen hat"
+          "description": "eine Erzählung der Nation, die Neuankömmlinge und Minderheiten einschließt, damit der populistische Anspruch, das Volk zu besitzen, einen Rivalen hat"
         },
         "it": {
           "name": "identità nazionale inclusiva",
@@ -5678,7 +5678,7 @@
       "translations": {
         "de": {
           "name": "Sortierung der Lösungen gegen Populismus",
-          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen Populismus, der grösste potenzielle Gewinn oben"
+          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen Populismus, der größte potenzielle Gewinn oben"
         },
         "it": {
           "name": "ordinamento delle soluzioni al populismo",
@@ -5819,7 +5819,7 @@
       "translations": {
         "de": {
           "name": "Verlustreduktion eines Lösungsteils",
-          "description": "der Anteil des potenziellen Verlusts eines Problems, den ein Teil seiner Lösung vermeidet, der Anteil des Verlusts, den er vermeidet, wenn er vollständig umgesetzt ist, multipliziert mit der Wahrscheinlichkeit, dass er vollständig umgesetzt ist; dasselbe Mass wie die Verlustreduktion der gesamten Lösung in der Rangfolge der Startseite"
+          "description": "der Anteil des potenziellen Verlusts eines Problems, den ein Teil seiner Lösung vermeidet, der Anteil des Verlusts, den er vermeidet, wenn er vollständig umgesetzt ist, multipliziert mit der Wahrscheinlichkeit, dass er vollständig umgesetzt ist; dasselbe Maß wie die Verlustreduktion der gesamten Lösung in der Rangfolge der Startseite"
         },
         "it": {
           "name": "riduzione della perdita di una parte della soluzione",
@@ -6300,7 +6300,7 @@
       "translations": {
         "de": {
           "name": "OECD (2024) Drivers of Trust in Public Institutions",
-          "description": "OECD (2024): OECD Survey on Drivers of Trust in Public Institutions - 2024 Results. Umfrage in 30 OECD-Ländern im Oktober und November 2023, repräsentativ für die erwachsene Bevölkerung; „hohes oder mässig hohes“ Vertrauen sind die Antworten 6 bis 10 auf einer Skala von 0 bis 10. Länderbericht Italien: 36 Prozent der Italiener geben hohes oder mässig hohes Vertrauen in die nationale Regierung an, der OECD-Durchschnitt liegt bei 39 Prozent; 22 Prozent der Italiener glauben, dass das politische System Menschen wie ihnen ein Mitspracherecht bei dem gibt, was die Regierung tut, 8 Prozentpunkte unter dem OECD-Durchschnitt von 30 Prozent; die Italiener, die das Gefühl haben, dass das politische System Menschen wie ihnen kein Mitspracherecht gibt, vertrauen der nationalen Regierung 45 Prozentpunkte weniger als diejenigen, die das Gefühl haben, eine politische Stimme zu haben, der durchschnittliche Abstand in den OECD-Ländern beträgt 47 Prozentpunkte."
+          "description": "OECD (2024): OECD Survey on Drivers of Trust in Public Institutions - 2024 Results. Umfrage in 30 OECD-Ländern im Oktober und November 2023, repräsentativ für die erwachsene Bevölkerung; „hohes oder mäßig hohes“ Vertrauen sind die Antworten 6 bis 10 auf einer Skala von 0 bis 10. Länderbericht Italien: 36 Prozent der Italiener geben hohes oder mäßig hohes Vertrauen in die nationale Regierung an, der OECD-Durchschnitt liegt bei 39 Prozent; 22 Prozent der Italiener glauben, dass das politische System Menschen wie ihnen ein Mitspracherecht bei dem gibt, was die Regierung tut, 8 Prozentpunkte unter dem OECD-Durchschnitt von 30 Prozent; die Italiener, die das Gefühl haben, dass das politische System Menschen wie ihnen kein Mitspracherecht gibt, vertrauen der nationalen Regierung 45 Prozentpunkte weniger als diejenigen, die das Gefühl haben, eine politische Stimme zu haben, der durchschnittliche Abstand in den OECD-Ländern beträgt 47 Prozentpunkte."
         },
         "it": {
           "name": "OECD (2024) Drivers of Trust in Public Institutions",

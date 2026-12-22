@@ -2063,9 +2063,7 @@ class sandbox_multi extends db_object_multi_user
     function sql_update_owner(sql_creator $sc, sandbox_multi $db_std, user_message $msg): sql_par|null
     {
         $result = null;
-        if ($msg->usr?->id() == 0) {
-            $msg->add(msg_id::USER_MISSING, [msg_id::VAR_NAME => $this->dsp_id()]);
-        } else {
+        if ($msg->has_user_for($this->dsp_id())) {
             $sc_par_lst = new sql_type_list([sql_type::LOG, sql_type::UPDATE, sql_type::REQUESTING_USER]);
             // the owner is written to the standard row, so a user row of e.g. the changer must not drop the owner field
             $std = clone $this;
@@ -3028,7 +3026,7 @@ class sandbox_multi extends db_object_multi_user
         $func_body_change = '';
 
         // the user who has requested the delete of the row of another user e.g. the admin who sets a new owner
-        $log_usr = $sc_par_lst->has_requesting_user() ? $msg->usr : $this->get_user();
+        $log_usr = $msg->log_user($sc_par_lst, $this->get_user());
         if ($sc_par_lst->has_requesting_user()) {
             $fvt_lst_out->add_field(sql::FLD_LOG_REQ_USER, $log_usr->id(), sql_par_type::INT);
         }
@@ -3135,15 +3133,12 @@ class sandbox_multi extends db_object_multi_user
         // merge all together and create the function
         $qp->sql = $qp_func->sql . ' ' . $sql . ';';
 
-        // create the function call with the name of the function, which can have the field of the log as suffix
+        $qp->par = $fvt_lst_out->values();
+
+        // create the prepared function call with the name of the function, which can have the field of the log as suffix
         // e.g. for the removal of a translation without name (sql_delete)
-        $qp->call_sql = ' ' . sql::SELECT . ' ' . $qp->name . ' (';
-
-        $call_val_str = $fvt_lst_out->par_sql($sc);
-
-        $qp->call_sql .= $call_val_str . ');';
-
-        return $qp;
+        // the values e.g. the stored name are given by pg_execute and never become part of the sql (sql injection)
+        return $sc->sql_call($qp, $qp->name, $fvt_lst_out);
     }
 
     /**
@@ -4032,7 +4027,7 @@ class sandbox_multi extends db_object_multi_user
             }
         } elseif (!$this->no_diff($std_rec, $msg)) {
             // compared with the database row as the user sees it like the branch before the split, which has
-            // no user row here; if the standard row is the right one is open (docs/llm/log/2026-11-09_save_fields_multi.md)
+            // no user row here; if the standard row is the right one is open (docs/llm/dev-log/2026-11-09_save_fields_multi.md)
             $qp = $this->sql_insert_user($sc, $db_rec, $msg, $log_lst);
             // no statement if only the key fields differ e.g. the placeholder source of the user row
             if ($qp != null) {
@@ -4287,7 +4282,7 @@ class sandbox_multi extends db_object_multi_user
         $fvt_lst_log->add_field(user_db::FLD_ID, $this->get_user_id(), sql_par_type::INT);
 
         // create the log entry for the value
-        $log_usr = $sc_par_lst_log->has_requesting_user() ? $msg->usr : $this->get_user();
+        $log_usr = $msg->log_user($sc_par_lst_log, $this->get_user());
         if ($fvt_lst_log->has_name($this::FLD_VALUE)) {
             $qp_log = $sc->sql_func_log_value($this, $log_usr, $fvt_lst_log, $sc_par_lst_log, $msg);
             $sql .= ' ' . $qp_log->sql;

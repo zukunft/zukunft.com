@@ -35,6 +35,7 @@ namespace Zukunft\ZukunftCom\main\php\cfg\sandbox;
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::MODEL_SANDBOX . 'sandbox_list.php';
+include_once paths::MODEL_SANDBOX . 'sandbox_translation.php';
 include_once paths::MODEL_CONST . 'def.php';
 include_once paths::DB . 'sql_creator.php';
 include_once paths::DB . 'sql_db.php';
@@ -233,7 +234,7 @@ class sandbox_list_named extends sandbox_list
      * keep the objects of this list by their names, which are the names of the default language, before the names
      * are set in the language of the request e.g. by term_list::translate, so that get_by_name finds an object
      * also by its default name, but only if no object has the name in the language
-     * (docs/llm/log/2026-12-09_language_L4e.md, follow-up 2)
+     * (docs/llm/dev-log/2026-12-09_language_L4e.md, follow-up 2)
      * only the first call keeps the names, because a later call would keep names of the language
      */
     protected function keep_default_names(): void
@@ -1121,7 +1122,7 @@ class sandbox_list_named extends sandbox_list
 
             // the sql calls above write no translation, so the translations are saved here once for every list that
             // is saved block-wise e.g. the words, sources and views of an import, after the objects themselves,
-            // because a translation needs the id of its object (docs/llm/log/2026-12-09_language_L4d.md)
+            // because a translation needs the id of its object (docs/llm/dev-log/2026-12-09_language_L4d.md)
             $this->save_translations($msg);
         }
 
@@ -1138,11 +1139,23 @@ class sandbox_list_named extends sandbox_list
      */
     function save_translations(user_message $msg): bool
     {
-        foreach ($this->lst() as $sbx) {
-            // the translations of each object are independent of the other objects, see docs/llm/dependent-errors.md
-            $sbx_msg = $msg->clone_reset(); // merged below
-            $sbx->save_translations($sbx_msg);
-            $msg->merge($sbx_msg);
+        global $cfg;
+        global $db_con;
+
+        // the translations and the translated names of a block are read with a few queries instead of some per object
+        // and written in one transaction instead of one per row
+        $block_size = $cfg->get_by([words::DATABASE, triples::BLOCK_SIZE, words::UPDATE], def::FALLBACK_DB_BLOCK_UPDATE);
+        foreach (array_chunk($this->lst(), max(1, (int)$block_size)) as $block) {
+            // a new reader per block, because the database has the names of the blocks before
+            new sandbox_translation()->load_for_save($block, $msg);
+            $db_con->exe_block(function () use ($block, $msg) {
+                foreach ($block as $sbx) {
+                    // the translations of each object are independent of the other objects, see docs/llm/dependent-errors.md
+                    $sbx_msg = $msg->clone_reset(); // merged below
+                    $sbx->save_translations($sbx_msg);
+                    $msg->merge($sbx_msg);
+                }
+            }, $msg);
         }
         return $msg->is_ok();
     }

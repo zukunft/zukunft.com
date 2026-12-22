@@ -723,7 +723,7 @@
       "translations": {
         "de": {
           "name": "Kalibrierung",
-          "description": "der Grad, in dem prognostizierte Grössen mit den beobachteten Ergebnissen übereinstimmen."
+          "description": "der Grad, in dem prognostizierte Größen mit den beobachteten Ergebnissen übereinstimmen."
         },
         "it": {
           "name": "calibrazione",
@@ -1441,7 +1441,7 @@
       "translations": {
         "de": {
           "name": "Lösung gegen einseitige Information",
-          "description": "eine Massnahme, die den Verlust durch Entscheidungen auf der Grundlage einseitiger Information verringert, hier nach ihrem Anteil am vermiedenen Verlust eingestuft"
+          "description": "eine Maßnahme, die den Verlust durch Entscheidungen auf der Grundlage einseitiger Information verringert, hier nach ihrem Anteil am vermiedenen Verlust eingestuft"
         },
         "it": {
           "name": "soluzione all'informazione distorta",
@@ -1538,7 +1538,7 @@
       "translations": {
         "de": {
           "name": "unabhängige Urteilsaggregation",
-          "description": "das unabhängige Erheben der Schätzungen vieler Menschen und deren Kombination, damit sich individuelle Verzerrungen aufheben; schliesst die Weisheit der Vielen ein"
+          "description": "das unabhängige Erheben der Schätzungen vieler Menschen und deren Kombination, damit sich individuelle Verzerrungen aufheben; schließt die Weisheit der Vielen ein"
         },
         "it": {
           "name": "aggregazione indipendente dei giudizi",
@@ -4102,7 +4102,7 @@
       "translations": {
         "de": {
           "name": "Sortierung der Lösungen gegen einseitige Information",
-          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen einseitige Information, der grösste potenzielle Gewinn oben"
+          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen einseitige Information, der größte potenzielle Gewinn oben"
         },
         "it": {
           "name": "ordinamento delle soluzioni all'informazione distorta",
@@ -5054,7 +5054,7 @@
       "translations": {
         "de": {
           "name": "Vosoughi, Roy & Aral (2018)",
-          "description": "Vosoughi, S., Roy, D., Aral, S. (2018): The spread of true and false news online. Science 359(6380), 1146-1151. Alle rund 126.000 faktengeprüften Nachrichtenkaskaden auf Twitter von 2006 bis 2017, von rund 3 Millionen Menschen mehr als 4,5 Millionen Mal getwittert: Die Unwahrheit verbreitete sich in allen Kategorien signifikant weiter, schneller, tiefer und breiter als die Wahrheit; falsche Nachrichten wurden mit 70 Prozent höherer Wahrscheinlichkeit retweetet als die Wahrheit, und die Wahrheit brauchte etwa sechsmal so lange wie die Unwahrheit, um 1.500 Menschen zu erreichen (Zahlen gemäss der MIT-Forschungszusammenfassung der Autoren)."
+          "description": "Vosoughi, S., Roy, D., Aral, S. (2018): The spread of true and false news online. Science 359(6380), 1146-1151. Alle rund 126.000 faktengeprüften Nachrichtenkaskaden auf Twitter von 2006 bis 2017, von rund 3 Millionen Menschen mehr als 4,5 Millionen Mal getwittert: Die Unwahrheit verbreitete sich in allen Kategorien signifikant weiter, schneller, tiefer und breiter als die Wahrheit; falsche Nachrichten wurden mit 70 Prozent höherer Wahrscheinlichkeit retweetet als die Wahrheit, und die Wahrheit brauchte etwa sechsmal so lange wie die Unwahrheit, um 1.500 Menschen zu erreichen (Zahlen gemäß der MIT-Forschungszusammenfassung der Autoren)."
         },
         "it": {
           "name": "Vosoughi, Roy & Aral (2018)",

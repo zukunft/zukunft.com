@@ -363,7 +363,7 @@ class triple_write_tests
     }
 
     /**
-     * the translation of a triple (docs/llm/log/2026-12-08_language_L3b.md): without an own translation the name
+     * the translation of a triple (docs/llm/dev-log/2026-12-08_language_L3b.md): without an own translation the name
      * in a language is generated from the translated from and to and the verb of the translation file; an explicit
      * name in a language is the row of the owner (the standard) or the own row of another user; the name is unique
      * within the words and triples of the language and a new owner takes over the standard
@@ -407,7 +407,7 @@ class triple_write_tests
         $t->assert($test_name, $trp_en->name(), $name_en);
 
         // the generated name in a language is not stored, so the search splits it into the from, the verb and the to
-        // (docs/llm/log/2026-12-09_language_L4d.md)
+        // (docs/llm/dev-log/2026-12-09_language_L4d.md)
         $test_name = 'a triple without own translation is found by its generated German name';
         $trp_by_name = new triple($t->usr1);
         $t->assert($test_name, $trp_by_name->load_by_name($name_gen_de, $msg_de), $trp_id);
@@ -437,7 +437,7 @@ class triple_write_tests
         $name_lst_en = $trp_nested_en?->name() ?? '';
         $t->assert($test_name, $name_lst_en, $name_en . ' (' . word_names::TEST_PARENT . ')');
         // the phrase view holds the default language only, so the phrase list translates its triples like its words
-        // (docs/llm/log/2026-12-09_language_L4d.md, follow-up)
+        // (docs/llm/dev-log/2026-12-09_language_L4d.md, follow-up)
         $test_name = 'a phrase list has the German name of a triple';
         $phr_lst = new phrase_list($t->usr1);
         $phr_lst->load_by_ids(new phr_ids(null, [$trp_nested_id]), $msg_de);
@@ -459,7 +459,7 @@ class triple_write_tests
         $trp_by_name = new triple($t->usr1);
         $t->assert($test_name, $trp_by_name->load_by_name($name_de, $msg_de), $trp_id);
         // the name in the default language, because no triple has a translation with this name
-        // (docs/llm/log/2026-12-09_language_L4d.md, follow-up)
+        // (docs/llm/dev-log/2026-12-09_language_L4d.md, follow-up)
         $test_name = '... and on a German load also by its name in the default language';
         $trp_by_name = new triple($t->usr1);
         $t->assert($test_name, $trp_by_name->load_by_name($name_en, $msg_de), $trp_id);
@@ -553,7 +553,8 @@ class triple_write_tests
         $test_name = '... but not in the default language';
         $trp_chk = new triple($t->usr1);
         $trp_chk->load_by_id($trp_id, $msg);
-        $t->assert($test_name, $trp_chk->plural ?? '', '');
+        $plural_std = $trp_chk->plural ?? '';
+        $t->assert($test_name, $plural_std, '');
         $test_name = '... and the owner removes the translation of the plural';
         $this->save_translation($trp_en, null, $msg);
         $t->assert($test_name, $this->translation_users($trp_en, $msg), []);

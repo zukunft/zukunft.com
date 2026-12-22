@@ -1260,7 +1260,9 @@ class formula extends formula_map
                 if ($has_usr_num) {
                     $res->is_std = false;
                 }
-                $res->num_text = str_replace($elm_grp->symbol, implode(chars::FUNC_ARG_SEPARATOR, $nums), $res->num_text);
+                // with all digits that a float keeps, because the text of a float has only 14 (calc_internal::number_text)
+                $nums_txt = array_map(fn($num) => calc_internal::number_text($num ?? ''), $nums);
+                $res->num_text = str_replace($elm_grp->symbol, implode(chars::FUNC_ARG_SEPARATOR, $nums_txt), $res->num_text);
                 foreach ($updates as $update) {
                     if ($res->last_val_update < $update) {
                         $res->last_val_update = $update;
@@ -1442,7 +1444,8 @@ class formula extends formula_map
                     if (!$fig->is_std()) {
                         $res->is_std = false;
                     }
-                    $res->num_text = str_replace($fig->get_symbol(), $fig->number(), $res->num_text);
+                    $num_txt = calc_internal::number_text($fig->number() ?? '');
+                    $res->num_text = str_replace($fig->get_symbol(), $num_txt, $res->num_text);
                     if ($res->last_val_update < $fig->last_update()) {
                         $res->last_val_update = $fig->last_update();
                     }
@@ -1498,7 +1501,8 @@ class formula extends formula_map
         if (!$fig->is_std()) {
             $res->is_std = false;
         }
-        $res->num_text = str_replace($fig->get_symbol(), $fig->number(), $res->num_text);
+        $num_txt = calc_internal::number_text($fig->number() ?? '');
+        $res->num_text = str_replace($fig->get_symbol(), $num_txt, $res->num_text);
         if ($res->last_val_update < $fig->last_update()) {
             $res->last_val_update = $fig->last_update();
         }
@@ -1520,7 +1524,8 @@ class formula extends formula_map
         if (!$fig->is_std()) {
             $res_new->is_std = false;
         }
-        $res_new->num_text = str_replace($fig->get_symbol(), $fig->number(), $res_new->num_text);
+        $num_txt = calc_internal::number_text($fig->number() ?? '');
+        $res_new->num_text = str_replace($fig->get_symbol(), $num_txt, $res_new->num_text);
         if ($res->last_val_update < $fig->last_update()) {
             $res->last_val_update = $fig->last_update();
         }
@@ -2130,7 +2135,7 @@ class formula extends formula_map
     /**
      * set the user text from the reference text with the names of the default language, because the database keeps
      * the user text and the latex in the default language; a user text typed in another language would else be
-     * stored with the names of that language (docs/llm/log/2026-12-09_language_L4e.md)
+     * stored with the names of that language (docs/llm/dev-log/2026-12-09_language_L4e.md)
      *
      * @param user_message $msg to report a term of the reference text that cannot be read
      * @return bool true if the user text is in the default language

@@ -605,10 +605,11 @@ class formula_map extends sandbox_code_id
 
     /**
      * @param term_list|null $trm_lst a list of preloaded terms that should be used for the transformation
-     * @return string the user text as the database keeps it, which is in the default language;
-     *                the text to show in the language of the request is usr_text_in_language
+     * @return string|null the user text as the database keeps it, which is in the default language;
+     *                     the text to show in the language of the request is usr_text_in_language;
+     *                     null if the formula has no expression e.g. after a reset or a load that has found no row
      */
-    function get_usr_text(?term_list $trm_lst = null): string
+    function get_usr_text(?term_list $trm_lst = null): ?string
     {
         if ($this->usr_text_dirty) {
             $this->generate_usr_text($trm_lst);
@@ -619,7 +620,7 @@ class formula_map extends sandbox_code_id
     /**
      * the user text with the names of the terms in the language of the request, built from the reference text,
      * because the database keeps the user text in the default language only: a stored copy per language would be
-     * outdated as soon as a term gets or changes its name in the language (docs/llm/log/2026-12-09_language_L4e.md)
+     * outdated as soon as a term gets or changes its name in the language (docs/llm/dev-log/2026-12-09_language_L4e.md)
      * the user text itself is not changed, so that a save never writes the names of another language
      *
      * @param user_message $msg with the language of the request

@@ -1347,6 +1347,7 @@ messages:
   quality_mark_no_source: "the source of this number is missing"
   quality_mark_peer_reviewed: "taken from a peer reviewed study"
   quality_mark_converted: "stated in another unit, currency or price base than the other numbers of the page"
+  result_outdated: "outdated: an input of this result has been deleted, so it cannot be calculated again"
   signup: "signup"
   navbar_login: "Log in"
   navbar_signup: "Signup"

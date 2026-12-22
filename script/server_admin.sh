@@ -22,8 +22,10 @@
 # The server admin page (http/server_admin.php) calls this via sudo, e.g.
 #   sudo -n /var/www/html/script/server_admin.sh update-program
 # so the web user needs a matching sudoers entry running the script as root;
-# install.sh pins that entry to the update-program, upgrade-database and
+# install.sh and update.sh (by admin_sudoers.sh) pin that entry to the update-program, upgrade-database and
 # update-pinned-pages sub-commands, so the other sub-commands only run for a shell user.
+# The php scripts run as the web user, because they write e.g. its cache, in which root would follow a link of the
+# web user e.g. to /etc/sudoers.d; root writes only the pages.
 #
 # This file is part of zukunft.com - calc with words, GNU AGPL v3.
 
@@ -36,12 +38,33 @@ OPTIONAL_DIR="$ROOT/optional"
 ADMIN_DIR="$ROOT/server_admin"
 INDEX="$ROOT/index.html"
 BACKUP="$ADMIN_DIR/index.html.bak"
+# the name of a page in optional/, so never a path that would let root copy any file over the public index.html
+MAINTENANCE_PAGE_FORMAT='^[a-z_]+\.html$'
+# the name of a pinned page e.g. "pv" (pinned_pages::URL_NAME_FORMAT) or of a start page e.g. "index_de.html"
+PINNED_PAGE_FORMAT='^([a-z][a-z0-9_-]*|index(_[a-z]+)?\.html)$'
+# the names of the outdated pages in the stage folder of bin/pinned_pages.php (pinned_pages::OUTDATED_LIST)
+OUTDATED_LIST=".outdated_pages"
 
 log() { echo "[server_admin] $*"; }
-die() { echo "[server_admin] ERROR: $*" >&2; exit 1; }
+error() { echo "[server_admin] ERROR: $*" >&2; }
+die() { error "$*"; exit 1; }
+
+# the web user of the sudo rule, which only root can change, or www-data e.g. in docker without a sudo rule
+web_user() {
+    source "$SCRIPT_DIR/admin_sudoers.sh"
+    local user
+    read -r user _ <<< "$(adminSudoersEntry)"
+    WEB_USER="${user:-www-data}"
+    [[ "$(id -u "$WEB_USER" 2>/dev/null)" != 0 ]] || die "the php scripts never run as root, but the web user is $WEB_USER"
+}
+
+run_php() {
+    runuser -u "$WEB_USER" -- php "$@"
+}
 
 maintenance_on() {
     local page="$1"
+    [[ "$page" =~ $MAINTENANCE_PAGE_FORMAT ]] || die "invalid fallback page name: $page"
     local src="$OPTIONAL_DIR/$page"
     [[ -f "$src" ]] || die "fallback page not found: $src"
     # only back up the real index.html once, so repeated calls stay safe
@@ -100,7 +123,8 @@ update_program() {
     fi
     if command -v composer >/dev/null 2>&1; then
         log "installing composer dependencies ..."
-        composer install --no-dev --no-interaction --prefer-dist
+        # as root, so that the web user cannot change the code of vendor, but without the plugins and scripts of the packages
+        composer install --no-dev --no-interaction --prefer-dist --no-plugins --no-scripts
     fi
     log "program update done"
     # the restore of the site writes the index.html of the repository, so the pinned
@@ -116,15 +140,59 @@ update_pinned_pages() {
     # index.html is also the template of these pages e.g. of index_de.html
     [[ ! -f "$BACKUP" ]] || die "a maintenance page is live, so the pages of the pinned views are not written"
     log "updating the pages of the pinned views ..."
-    php "$ROOT/bin/pinned_pages.php"
+    web_user
+    local stage is_ok=0
+    # the web user writes the pages into its own folder, because the docroot belongs to root
+    stage="$(runuser -u "$WEB_USER" -- mktemp -d)" || die "the web user cannot create a folder for the pinned pages"
+    run_php "$ROOT/bin/pinned_pages.php" "$stage/" && copy_pinned_pages "$stage" || is_ok=1
+    runuser -u "$WEB_USER" -- rm -rf -- "$stage"
+    return "$is_ok"
+}
+
+# root reads each page with the rights of the web user and writes it only under the name of a page, so that neither a
+# link nor a path of the web user lets root read or write another file
+copy_pinned_pages() {
+    local stage="$1" src name tmp
+    for src in "$stage"/*; do
+        # a stage without page leaves the pattern itself e.g. if no view is pinned
+        [[ -e "$src" || -L "$src" ]] || continue
+        name="${src##*/}"
+        if [[ ! "$name" =~ $PINNED_PAGE_FORMAT || -L "$src" || ! -f "$src" ]]; then
+            error "not a pinned page: $src"
+            return 1
+        fi
+        tmp="$(mktemp "$ROOT/.pinned_page.XXXXXX")" || return 1
+        if ! runuser -u "$WEB_USER" -- cat -- "$src" > "$tmp"; then
+            rm -f "$tmp"
+            return 1
+        fi
+        chmod 0644 "$tmp" && mv -fT "$tmp" "$ROOT/$name" || return 1
+    done
+    remove_outdated_pages "$stage"
+}
+
+# the pages e.g. of an inactive pinned view that bin/pinned_pages.php names, with the same checks
+remove_outdated_pages() {
+    local list name
+    list="$(runuser -u "$WEB_USER" -- cat -- "$1/$OUTDATED_LIST")" || return 1
+    while IFS= read -r name; do
+        if [[ -n "$name" && ! "$name" =~ $PINNED_PAGE_FORMAT ]]; then
+            error "not a pinned page: $name"
+            return 1
+        fi
+        if [[ -f "$ROOT/$name" && ! -L "$ROOT/$name" ]]; then
+            rm -f "$ROOT/$name" || return 1
+        fi
+    done <<< "$list"
 }
 
 upgrade_database() {
+    web_user
     maintenance_on "database_upgrade.html"
     trap 'maintenance_off' EXIT
     cd "$ROOT"
     log "upgrading database ..."
-    php "$ADMIN_DIR/db_upgrade.php"
+    run_php "$ADMIN_DIR/db_upgrade.php"
     log "database upgrade done"
     # like after the program update, because the restored index.html has the ids of the repository
     maintenance_off

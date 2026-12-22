@@ -42,6 +42,7 @@ use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
 use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 
 include_once paths::MODEL_HELPER . 'db_object.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once html_paths::SANDBOX . 'db_object.php';
 include_once paths::MODEL_IMPORT . 'update_put.php';
@@ -69,6 +70,7 @@ use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_link;
 use Zukunft\ZukunftCom\main\php\cfg\result\result;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
@@ -225,14 +227,15 @@ class MapObject
      * convert a frontend object to a backend object via api json
      * @param db_object_ui $ui_obj the filled frontend object
      * @param user_message $msg the backend message that carries the requesting user who owns the created backend object
-     * @param user_message|null $lan_msg only for the change of an existing object on a page in another language than
-     *                                   the default: the message with the language of the page
+     * @param user_message $lan_msg the message with the language of the page, which is $msg itself for a page in the
+     *                             default language; in another language the texts of a changed object become the
+     *                             translation of the user
      * @return db_object_seq_id|db_object_multi_user|user the backend object filled with the value from the frontend object
      */
     function convertToDb(
-        db_object_ui  $ui_obj,
-        user_message  $msg,
-        ?user_message $lan_msg = null
+        db_object_ui $ui_obj,
+        user_message $msg,
+        user_message $lan_msg
     ): db_object_seq_id|db_object_multi_user|user
     {
         // the requesting user of the message becomes the owner of the backend object; without
@@ -246,7 +249,7 @@ class MapObject
         $db_obj = $this->dbObject($ui_obj, $usr);
         $msg_ui = new user_message_ui();
         $api_json = $ui_obj->api_array([], $msg_ui);
-        if ($lan_msg === null) {
+        if ($lan_msg->lan_id == languages::DEFAULT_ID) {
             $db_obj->api_mapper($api_json, $msg);
         } else {
             $this->map_in_language($db_obj, $ui_obj, $api_json, $msg, $lan_msg);
@@ -322,6 +325,16 @@ class MapObject
         $db_msg = new user_message(); // the converted message IS the return value of this function
         $db_msg->api_mapper($ui_msg->api_array([], $ui_msg));
         return $db_msg;
+    }
+
+    /**
+     * @param user_message $lan_msg the backend message with the user and the language of the page
+     * @return user_message an empty message of the same user in the default language for the save of the standard row,
+     *                      so that the frontend does not use the backend class update_put itself
+     */
+    function msgInDefaultLanguage(user_message $lan_msg): user_message
+    {
+        return new update_put()->in_default_language($lan_msg);
     }
 
     /**

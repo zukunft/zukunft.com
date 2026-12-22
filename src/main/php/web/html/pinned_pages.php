@@ -85,6 +85,8 @@ class pinned_pages
     const string STARTUP_MSG_ID_SEP = '_';
     // a url name is also a file name in the docroot, so it has no path, no file extension and no capital letter
     const string URL_NAME_FORMAT = '/^[a-z][a-z0-9_-]*$/D';
+    // the file of a stage folder with the names of the outdated pages, which root removes (script/server_admin.sh)
+    const string OUTDATED_LIST = '.outdated_pages';
 
     // the part "startup" of the configuration in the form of config.yaml, null to read it from config.yaml
     public ?array $startup;
@@ -115,9 +117,11 @@ class pinned_pages
      * @param string $docroot the folder of the static pages with the separator at the end e.g. ROOT_PATH
      * @param array $lan_lst the local names of the major languages by their code id e.g. ["ar" => "العربية"]
      * @param user_message $msg to report a view, a phrase or a file that is missing or cannot be written
+     * @param string $stage '' to write into the docroot, else the folder of the web user with the separator at the end,
+     *                      into which the pages and the list of the outdated pages are written for root to copy
      * @return void
      */
-    function update(string $docroot, array $lan_lst, user_message $msg): void
+    function update(string $docroot, array $lan_lst, user_message $msg, string $stage = ''): void
     {
         // e.g. a configuration that cannot be loaded would else replace every start page by one without pinned views
         if ($this->has_pinned_views($msg)) {
@@ -126,9 +130,34 @@ class pinned_pages
             $pages = $this->pages($docroot, $pin_urls, $lan_lst, $msg);
             if ($msg->is_ok()) {
                 $old_paths = $this->outdated_pages($docroot, $lan_lst);
-                $this->write($pages, $old_paths, $msg);
+                if ($stage == '') {
+                    $this->write($pages, $old_paths, $msg);
+                } else {
+                    $this->write_stage($pages, $old_paths, $stage, $msg);
+                }
             }
         }
+    }
+
+    /**
+     * write the pages by their file name and the file names of the outdated pages into the stage folder, because the
+     * docroot belongs to root, who copies them with checks (script/server_admin.sh)
+     *
+     * @param array $pages the html code of each page by its path in the docroot e.g. of pages()
+     * @param array $old_paths the paths of the pages to remove from the docroot e.g. of outdated_pages()
+     * @param string $stage the folder of the web user with the separator at the end
+     * @param user_message $msg to report a file that cannot be written
+     * @return void
+     */
+    private function write_stage(array $pages, array $old_paths, string $stage, user_message $msg): void
+    {
+        $staged = [];
+        foreach ($pages as $path => $page) {
+            $staged[$stage . basename($path)] = $page;
+        }
+        $old_names = array_map('basename', $old_paths);
+        $staged[$stage . self::OUTDATED_LIST] = implode("\n", $old_names);
+        $this->write($staged, [], $msg);
     }
 
     /**

@@ -8,11 +8,11 @@ browser: librewolf, timer resolution: 0.02 ms
 
 | | sample | generated page |
 |---|---:|---:|
-| html size (kB) | 109 | 218 |
-| load until the test script (ms) | 158.60 | 166.10 |
-| test call of the page load (ms) | 314.87 | 308.06 |
-| test call of the edits (ms) | 785.65 | 857.87 |
-| test call of the parts of an edit (ms) | 306.26 | 228.30 |
+| html size (kB) | 109 | 240 |
+| load until the test script (ms) | 49.34 | 77.86 |
+| test call of the page load (ms) | 77.88 | 116.50 |
+| test call of the edits (ms) | 520.93 | 498.45 |
+| test call of the parts of an edit (ms) | 223.76 | 92.62 |
 | fields measured | 10 | 10 |
 | fields not measured | 24 | 24 |
 
@@ -20,50 +20,50 @@ browser: librewolf, timer resolution: 0.02 ms
 
 | field | sample (ms) | generated page (ms) | generated / sample |
 |---|---:|---:|---:|
-| Row verb | 15.75 | 79.98 | 5.1 |
-| Order rule | 24.66 | 34.90 | 1.4 |
-| Row label | 13.99 | 25.68 | 1.8 |
-| Empty rows | 23.04 | 25.18 | 1.1 |
-| Page size | 14.46 | 24.62 | 1.7 |
-| Header label | 16.43 | 20.43 | 1.2 |
-| Level shown | 49.08 | 19.17 | 0.4 |
-| Row limit | 16.18 | 17.21 | 1.1 |
-| Frozen columns | 20.78 | 12.99 | 0.6 |
-| Direction | 16.61 | 8.69 | 0.5 |
-| mean | 21.10 | 26.88 | 1.3 |
+| Level shown | 8.76 | 10.90 | 1.2 |
+| Order rule | 7.03 | 9.37 | 1.3 |
+| Frozen columns | 6.24 | 6.90 | 1.1 |
+| Direction | 5.73 | 6.35 | 1.1 |
+| Header label | 6.10 | 6.10 | 1.0 |
+| Row limit | 5.45 | 6.00 | 1.1 |
+| Page size | 5.81 | 5.92 | 1.0 |
+| Empty rows | 10.42 | 5.81 | 0.6 |
+| Row verb | 5.71 | 5.78 | 1.0 |
+| Row label | 11.01 | 5.57 | 0.5 |
+| mean | 7.23 | 6.87 | 1.0 |
 
-## Most time consuming parts of the generated page by an edit of Row verb
+## Most time consuming parts of the generated page by an edit of Level shown
 
-The functions and the html by their own time without the functions that they call (10 of 85):
-
-| part | kind | calls per edit | ms per edit |
-|---|---|---:|---:|
-| fmtNumber | function | 116.00 | 3.42 |
-| groupOf | function | 288.00 | 2.90 |
-| set innerHTML | html | 10.00 | 0.89 |
-| isChanged | function | 536.00 | 0.36 |
-| cellHtml | function | 56.00 | 0.27 |
-| fieldsWith | function | 8.00 | 0.25 |
-| txt | function | 170.00 | 0.23 |
-| putBody | function | 2.00 | 0.17 |
-| escapeHtml | function | 323.00 | 0.17 |
-| bodyRow | function | 28.00 | 0.15 |
-
-## Most time consuming parts of the sample by an edit of Level shown
-
-The functions and the html by their own time without the functions that they call (10 of 101):
+The functions and the html by their own time without the functions that they call (10 of 100):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| labelHtml | function | 24.00 | 9.44 |
-| cellValue | function | 136.00 | 8.18 |
-| isChanged | function | 536.00 | 6.18 |
-| fmtNumber | function | 188.00 | 5.68 |
-| txt | function | 180.00 | 5.32 |
-| sortRows | function | 8.00 | 3.88 |
-| set innerHTML | html | 10.00 | 1.10 |
-| groupOf | function | 290.00 | 0.60 |
-| cellHtml | function | 96.00 | 0.40 |
-| cellText | function | 96.00 | 0.40 |
+| fmtNumber | function | 145.00 | 3.09 |
+| set innerHTML | html | 10.00 | 0.81 |
+| groupOf | function | 288.00 | 0.54 |
+| cellHtml | function | 70.00 | 0.26 |
+| escapeHtml | function | 327.00 | 0.23 |
+| isChanged | function | 536.00 | 0.22 |
+| fieldsWith | function | 8.00 | 0.19 |
+| yearValue | function | 114.00 | 0.12 |
+| labelHtml | function | 28.00 | 0.12 |
+| bodyRow | function | 28.00 | 0.11 |
+
+## Most time consuming parts of the sample by an edit of Row label
+
+The functions and the html by their own time without the functions that they call (10 of 100):
+
+| part | kind | calls per edit | ms per edit |
+|---|---|---:|---:|
+| fmtNumber | function | 92.00 | 2.68 |
+| set innerHTML | html | 10.00 | 0.97 |
+| groupOf | function | 288.00 | 0.47 |
+| isChanged | function | 536.00 | 0.38 |
+| escapeHtml | function | 330.00 | 0.36 |
+| bodyRow | function | 24.00 | 0.31 |
+| cellHtml | function | 48.00 | 0.22 |
+| fieldsWith | function | 8.00 | 0.22 |
+| paintTable | function | 2.00 | 0.19 |
+| putBody | function | 2.00 | 0.16 |
 
 ## Measured fields of only one page (0)

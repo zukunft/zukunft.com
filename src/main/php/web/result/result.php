@@ -48,6 +48,7 @@ include_once html_paths::RESULT . 'result_list.php';
 include_once html_paths::VALUE . 'value_list.php';
 include_once html_paths::USER . 'user_message.php';
 include_once html_paths::HTML . 'html_base.php';
+include_once html_paths::HTML . 'styles.php';
 include_once html_paths::SHARED_CONST . 'views.php';
 include_once html_paths::SHARED_ENUM . 'messages.php';
 include_once html_paths::SHARED_TYPES . 'api_type_list.php';
@@ -59,6 +60,7 @@ use Zukunft\ZukunftCom\main\php\web\formula\formula;
 use Zukunft\ZukunftCom\main\php\web\formula\formula_list;
 use Zukunft\ZukunftCom\main\php\web\group\group;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
+use Zukunft\ZukunftCom\main\php\web\html\styles;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\web\sandbox\sandbox_value;
 use Zukunft\ZukunftCom\main\php\web\value\value_list;
@@ -81,6 +83,8 @@ class result extends sandbox_value
 
     // put before the group id in the html id of a result (see sandbox_value::html_id)
     const string HTML_ID_PREFIX = 'res-';
+    // the grey superscript behind the number of a result whose input has been deleted (outdated_mark)
+    const string OUTDATED_MARK = '!';
 
     // curl views
     const string VIEW_EDIT = views::RESULT_EDIT;
@@ -110,6 +114,8 @@ class result extends sandbox_value
     public ?array $expression_parts = null;
     // the formula expression with the numbers used and with the term names, set by the table that has repeated the calculation (see ui_list::check_results)
     public string $expression_numbers = '';
+    // true if the number is from before an input has been deleted, so it cannot be calculated again
+    public bool $outdated = false;
 
 
     /*
@@ -126,6 +132,8 @@ class result extends sandbox_value
     function api_mapper(array $json_array, user_message $msg): bool
     {
         parent::api_mapper($json_array, $msg);
+        // the backend sends the flag only for an outdated result
+        $this->outdated = (bool)($json_array[json_fields::OUTDATED] ?? false);
 
         if (array_key_exists(json_fields::FORMULA, $json_array)) {
             // the nested formula with the name is sent for a page request,
@@ -302,6 +310,30 @@ class result extends sandbox_value
         $result = '';
         if ($this->expression_numbers != '') {
             $result = $this->expression_numbers . "\n" . msg_id::RESULT_TOOLTIP_DETAILS->text();
+        }
+        return $result;
+    }
+
+    /**
+     * the quality marks of the number and behind them the outdated mark, so that a table cell shows that the number
+     * cannot be calculated again
+     *
+     * @return string the html code of the marks, empty if the result has none
+     */
+    function quality_mark(): string
+    {
+        return parent::quality_mark() . $this->outdated_mark();
+    }
+
+    /**
+     * @return string the html code of the grey "!" with the explanation as the tooltip, empty for a current result
+     */
+    function outdated_mark(): string
+    {
+        $result = '';
+        if ($this->outdated) {
+            $html = new html_base();
+            $result = $html->sup($html->span(self::OUTDATED_MARK, styles::STYLE_GREY, msg_id::RESULT_OUTDATED->text()));
         }
         return $result;
     }

@@ -58,6 +58,20 @@ class test_processes_tests
     const string OUTPUT = "000.5000 db read\n012.3456 timeout: took 3.1 sec\n";
     const string OUTPUT_SHIFTED = "100.7500 db read\n112.5956 timeout: took 3.1 sec\n";
     const float OUTPUT_START = 100.25;
+    // a progress line of the test log while a page of a group is created
+    const string PROGRESS_SECTION = 'db read system views ';
+    const string PROGRESS_TEST = 'the start view is shown';
+    const string PROGRESS_STEP = 'db_read of sql word_by_id with 12';
+    const string PROGRESS_LINE = 'db read system views after "the start view is shown", 2.1 sec, running db_read of sql word_by_id with 12';
+    const string PROGRESS_LINE_FIRST = 'db read system views, 2.1 sec, running db_read of sql word_by_id with 12';
+    // a frontend step with the data that it works on, which the closure of the step returns
+    const string PROGRESS_FRONTEND_STEP = 'calculator copies';
+    const string PROGRESS_DETAIL = 'round 2: "split count" (14 open)';
+    const string PROGRESS_STEP_DETAIL = 'calculator copies round 2: "split count" (14 open)';
+    // the time limit of a test alone and with three groups that run at the same time
+    const float LIMIT_ALONE = 0.5;
+    const int GROUPS = 3;
+    const float LIMIT_GROUPS = 1.5;
     // the functions of system_views_read_tests that call the tests of one group and not one test
     const string GROUP_PATTERN = '/^run_(\w+_group|group|alone)$/';
 
@@ -106,6 +120,51 @@ class test_processes_tests
         $t->subheader($ts . 'output of a group');
         $test_name = 'the lines of a group get the time of the main log';
         $t->assert($test_name, $prc->shift_time(self::OUTPUT, self::OUTPUT_START), self::OUTPUT_SHIFTED);
+
+        $t->subheader($ts . 'progress line');
+        // the line names the test step first and the sql that runs only as its last part
+        $test_name = 'the progress line names the test step and then the sql';
+        $line = test_base::progress_text(self::PROGRESS_SECTION, self::PROGRESS_TEST, 2.14, self::PROGRESS_STEP);
+        $t->assert($test_name, $line, self::PROGRESS_LINE);
+        // negative: before the first test of a group the line has no empty test name
+        $test_name = '... but no empty test name before the first test';
+        $line = test_base::progress_text(self::PROGRESS_SECTION, '', 2.14, self::PROGRESS_STEP);
+        $t->assert($test_name, $line, self::PROGRESS_LINE_FIRST);
+        // a long frontend step names the data that it works on e.g. the result that is calculated
+        $test_name = 'a frontend step names the data that it works on';
+        $step = test_base::step_with_detail(self::PROGRESS_FRONTEND_STEP, fn() => self::PROGRESS_DETAIL);
+        $t->assert($test_name, $step, self::PROGRESS_STEP_DETAIL);
+        // negative: a step without detail is the step alone
+        $test_name = '... but a step without detail only its name';
+        $t->assert($test_name, test_base::step_with_detail(self::PROGRESS_FRONTEND_STEP, null), self::PROGRESS_FRONTEND_STEP);
+        // negative: the detail is costly e.g. a result name, so it is not built if no line is written
+        $test_name = '... and the detail is not built if no line is written e.g. within a collected output';
+        $built = false;
+        ob_start();
+        $t->progress(function () use (&$built): string {
+            $built = true;
+            return self::PROGRESS_DETAIL;
+        });
+        ob_end_clean();
+        $t->assert_false($test_name, $built);
+
+        $t->subheader($ts . 'time limit of the parallel groups');
+        // the groups share the cpu and the database, so a test may take its limit times the groups that run
+        $groups = test_processes::groups_at_once(test_processes::NPP);
+        $test_name = 'a parallel group runs with the other groups and the main run';
+        $t->assert($test_name, $groups, count(test_processes::PARALLEL) + 1);
+        $test_name = '... but the system group runs alone';
+        $t->assert($test_name, test_processes::groups_at_once(test_processes::SYSTEM), 1);
+        // a test that is slower than its limit only because of the parallel groups writes no timeout line
+        $test_name = 'a test within its limit times the parallel groups is no timeout';
+        $t->assert_false($test_name, test_base::exceeds_limit(test_base::TIMEOUT_LIMIT * 2, test_base::TIMEOUT_LIMIT, $groups));
+        // negative: a test slower than the multiplied limit is still a timeout
+        $test_name = '... but a test above the limit times the groups is';
+        $t->assert_true($test_name, test_base::exceeds_limit(test_base::TIMEOUT_LIMIT * ($groups + 1), test_base::TIMEOUT_LIMIT, $groups));
+        $test_name = '... and a test alone keeps its limit';
+        $t->assert_true($test_name, test_base::exceeds_limit(test_base::TIMEOUT_LIMIT * 2, test_base::TIMEOUT_LIMIT, 1));
+        $test_name = 'the timeout line names the limit times the groups';
+        $t->assert($test_name, test_base::timeout_limit(self::LIMIT_ALONE, self::GROUPS), self::LIMIT_GROUPS);
 
         $t->subheader($ts . 'view tests of the groups');
         $code = file_get_contents(test_paths::UNIT_READ . 'system_views_read_tests.php');

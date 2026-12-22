@@ -102,7 +102,7 @@ class source_write_tests
         $t->assert($test_name, $src_db->name(), sources::SYSTEM_TEST_RENAMED);
         $msg->reset();
 
-        // the description in another language (docs/llm/log/2026-12-09_language_L4a.md)
+        // the description in another language (docs/llm/dev-log/2026-12-09_language_L4a.md)
         $t->subheader($ts . 'translation');
         $src_db = new source($t->usr1);
         $src_db->load_by_name(sources::SYSTEM_TEST_ADD, $msg);

@@ -1322,7 +1322,7 @@
       "translations": {
         "de": {
           "name": "Kronzeugenprogramme",
-          "description": "der Erlass der Geldbusse für das erste Kartellmitglied, das das Kartell der Behörde meldet"
+          "description": "der Erlass der Geldbuße für das erste Kartellmitglied, das das Kartell der Behörde meldet"
         },
         "it": {
           "name": "programmi di clemenza",
@@ -1737,7 +1737,7 @@
       "translations": {
         "de": {
           "name": "Torwächter-Regulierung",
-          "description": "Ex-ante-Regeln für die grössten digitalen Plattformen, die die Selbstbevorzugung und die Kopplung von Diensten verbieten"
+          "description": "Ex-ante-Regeln für die größten digitalen Plattformen, die die Selbstbevorzugung und die Kopplung von Diensten verbieten"
         },
         "it": {
           "name": "regolamentazione dei gatekeeper",
@@ -3253,7 +3253,7 @@
       "translations": {
         "de": {
           "name": "Algorithmen-Audits",
-          "description": "die Prüfung der Preisalgorithmen grosser Unternehmen, um stillschweigende Kollusion und Selbstbevorzugung aufzudecken"
+          "description": "die Prüfung der Preisalgorithmen großer Unternehmen, um stillschweigende Kollusion und Selbstbevorzugung aufzudecken"
         },
         "it": {
           "name": "audit degli algoritmi",
@@ -3702,7 +3702,7 @@
       "translations": {
         "de": {
           "name": "Sortierung der Lösungen gegen Marktmacht",
-          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen Marktmacht, der grösste potenzielle Gewinn oben"
+          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen Marktmacht, der größte potenzielle Gewinn oben"
         },
         "it": {
           "name": "ordinamento delle soluzioni al potere di mercato",

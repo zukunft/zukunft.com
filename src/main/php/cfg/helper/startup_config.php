@@ -110,7 +110,7 @@ class startup_config
     {
         $usr = user::system();
         $val_lst = new value_list($usr);
-        // by the phrase of the complete config, because load_by_phr reads the texts only if the phrase has also numbers
+        // by the phrase of the complete config, which selects the numbers and the texts of the config
         $phr = new phrase($usr);
         $phr->load_by_name(triples::SYSTEM_CONFIG, $msg);
         if ($phr->id() != 0) {

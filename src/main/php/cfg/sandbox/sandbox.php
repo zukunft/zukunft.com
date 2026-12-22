@@ -291,6 +291,11 @@ class sandbox extends db_object_seq_id_user
     // the texts in other languages e.g. from the import; null if not given, so that the save keeps the translations
     // only used by an object with texts to translate (see translation_fields)
     public ?translation_list $trl_lst = null;
+    // the translations in the database by the user id and the language id if read in one block for the save of a list
+    // (sandbox_translation::load_for_save), null if the save has to read them
+    public ?array $db_trl_lst = null;
+    // ... with the translated names of all objects of this list, null if the save has to read who has the names
+    public ?sandbox_translation $sbx_trl = null;
 
     /*
      * dummy var because many child objects use a type_id and to enable to add the common code here
@@ -345,6 +350,8 @@ class sandbox extends db_object_seq_id_user
         $this->excluded = null;
         $this->lan_id = languages::DEFAULT_ID;
         $this->trl_lst = null;
+        $this->db_trl_lst = null;
+        $this->sbx_trl = null;
         // TODO Prio 2 move to the objects that actually use the type
         $this->type_id = null;
         if ($keep_user) {
@@ -540,7 +547,7 @@ class sandbox extends db_object_seq_id_user
     /**
      * @return bool true if this object has texts to translate and its user table has a row per language
      *              e.g. false for a component link, whose user table has no language in its key
-     *              (docs/llm/log/2026-12-09_language_L4a.md)
+     *              (docs/llm/dev-log/2026-12-09_language_L4a.md)
      */
     function is_translatable(): bool
     {
@@ -1664,7 +1671,7 @@ class sandbox extends db_object_seq_id_user
      * get the user who uses the value that most other users use to reduce the number of user overwrites
      * with the sql creator like load_sql_of_users_that_changed, because the user table of an object with texts
      * has one row per language since wave 1 and a translation alone does not use the object,
-     * so the next owner is chosen by the rows of the default language (docs/llm/log/2026-12-08_language_L3b.md)
+     * so the next owner is chosen by the rows of the default language (docs/llm/dev-log/2026-12-08_language_L3b.md)
      * TODO Prio 2 exclude the owner as the name says, which the former sql_db statement did not do either
      *
      * @param sql_creator $sc with the target db_type set
@@ -3557,11 +3564,20 @@ class sandbox extends db_object_seq_id_user
      * which are the rows of the user table in another language than the default
      *
      * @param sql_creator $sc with the target db_type set
+     * @param array $ids the ids of many objects of the same class to load them with one query, empty for this object only
      * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
      */
-    function load_sql_translations(sql_creator $sc): sql_par
+    function load_sql_translations(sql_creator $sc, array $ids = []): sql_par
     {
-        return new sandbox_translation()->load_sql($this, $sc, new sql_type_list());
+        return new sandbox_translation()->load_sql($this, $sc, new sql_type_list(), $ids);
+    }
+
+    /**
+     * @return bool true if this object has texts in another language to save e.g. of an import
+     */
+    function has_translations(): bool
+    {
+        return ($this->trl_lst != null and !$this->trl_lst->is_empty());
     }
 
     /**
@@ -3576,7 +3592,12 @@ class sandbox extends db_object_seq_id_user
      */
     function save_translations(user_message $msg): bool
     {
-        return new sandbox_translation()->save($this, $msg);
+        // used only once, because the save changes the rows
+        $db_trl_lst = $this->db_trl_lst;
+        $sbx_trl = $this->sbx_trl ?? new sandbox_translation();
+        $this->db_trl_lst = null;
+        $this->sbx_trl = null;
+        return $sbx_trl->save($this, $msg, $db_trl_lst);
     }
 
     /**
@@ -4004,7 +4025,6 @@ class sandbox extends db_object_seq_id_user
                     $this->del_exe($msg);
                 } else {
                     // the name as the user knows it, because the hand over may change it
-                    // TODO Prio 1 check if $this->used_by_someone_else($msg) is still checked correctly and all possible test cases are checked by the automatic tests
                     $name = $this->name();
                     // the object of an owner goes to the user who has changed it
                     $is_free = true;
@@ -4274,7 +4294,7 @@ class sandbox extends db_object_seq_id_user
         $sc_par_lst_used = clone $sc_par_lst;
         // the standard row of an object with translations is deleted only with log, because only the logged delete
         // removes the translation rows of every user, each with its change log entry, which the foreign key
-        // to the standard row requires (docs/llm/log/2026-12-09_language_L4a.md)
+        // to the standard row requires (docs/llm/dev-log/2026-12-09_language_L4a.md)
         if (!$sc_par_lst_used->is_usr_tbl() and !$sc_par_lst_used->exclude_sql() and $this->is_translatable()) {
             $sc_par_lst_used->add(sql_type::LOG);
         }
@@ -4461,7 +4481,7 @@ class sandbox extends db_object_seq_id_user
         $func_body_change = '';
 
         // the user who has requested the delete of the row of another user e.g. the admin who sets a new owner
-        $log_usr = $sc_par_lst->has_requesting_user() ? $msg->usr : $this->get_user();
+        $log_usr = $msg->log_user($sc_par_lst, $this->get_user());
         if ($sc_par_lst->has_requesting_user()) {
             $fvt_lst_out->add_field(sql::FLD_LOG_REQ_USER, $log_usr->id(), sql_par_type::INT);
         }
@@ -4550,7 +4570,7 @@ class sandbox extends db_object_seq_id_user
             // add the deleting of the user overwrites to the function body
             $sql .= ' ' . $qp_del_usr->sql . ' ';
             // the translations of every user keep the foreign key to the standard row, so they go with it, each logged
-            // with the name or for a link without name with the description (docs/llm/log/2026-12-08_language_L3b.md);
+            // with the name or for a link without name with the description (docs/llm/dev-log/2026-12-08_language_L3b.md);
             // only for an object with texts to translate, because e.g. a component link has no language in its key
             if ($this->is_translatable()) {
                 $fld_id_fld = sql::FLD_LOG_FIELD_PREFIX . $name_fld . sql::NAME_EXT_USER;
@@ -4593,15 +4613,10 @@ class sandbox extends db_object_seq_id_user
         $qp->sql = $qp_func->sql . ' ' . $sql . ';';
         $qp->par = $fvt_lst_out->values();
 
-        // create the function call with the name of the function, which can have the field of the log as suffix
+        // create the prepared function call with the name of the function, which can have the field of the log as suffix
         // e.g. for the removal of a translation without name (sql_delete)
-        $qp->call_sql = ' ' . sql::SELECT . ' ' . $qp->name . ' (';
-
-        $call_val_str = $fvt_lst_out->par_sql($sc);
-
-        $qp->call_sql .= $call_val_str . ');';
-
-        return $qp;
+        // the values e.g. the stored name are given by pg_execute and never become part of the sql (sql injection)
+        return $sc->sql_call($qp, $qp->name, $fvt_lst_out);
     }
 
     /**
@@ -4937,7 +4952,7 @@ class sandbox extends db_object_seq_id_user
 
         // create the query parameters for the log entries for the single fields
         if ($msg->is_ok()) {
-            $log_usr = $sc_par_lst_log->has_requesting_user() ? $msg->usr : $this->get_user();
+            $log_usr = $msg->log_user($sc_par_lst_log, $this->get_user());
             $qp_log = $sc->sql_func_log($this::class, $log_usr, $fld_lst_log, $fvt_lst, $msg, $sc_par_lst_log);
             $sql .= ' ' . $qp_log->sql;
             $par_lst_out->add_list($qp_log->par_fld_lst);
@@ -5070,11 +5085,9 @@ class sandbox extends db_object_seq_id_user
      */
     private function add_requesting_user(sql_type_list $sc_par_lst, user_message $msg): bool
     {
-        $result = ($msg->usr?->id() != 0);
+        $result = $msg->has_user_for($this->dsp_id());
         if ($result) {
             $sc_par_lst->add(sql_type::REQUESTING_USER);
-        } else {
-            $msg->add(msg_id::USER_MISSING, [msg_id::VAR_NAME => $this->dsp_id()]);
         }
         return $result;
     }
@@ -5223,7 +5236,7 @@ class sandbox extends db_object_seq_id_user
             db_object_seq_id::FLD_ID_SQL_TYP);
 
         // create the query parameters for the log entries for the single fields
-        $log_usr = $sc_par_lst_log->has_requesting_user() ? $msg->usr : $this->get_user();
+        $log_usr = $msg->log_user($sc_par_lst_log, $this->get_user());
         $qp_log = $sc->sql_func_log_update($this::class, $log_usr, $fld_lst_log, $fvt_lst, $sc_par_lst_log, $this->id(), $msg);
         $sql .= ' ' . $qp_log->sql;
         $par_lst_out->add_list($qp_log->par_fld_lst);

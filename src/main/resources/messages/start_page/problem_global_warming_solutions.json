@@ -1868,7 +1868,7 @@
       "type": "measure_unit",
       "translations": {
         "de": {
-          "description": "zusätzliche Todesfälle bis 2100, verursacht durch eine im Jahr 2020 ausgestossene Tonne CO2"
+          "description": "zusätzliche Todesfälle bis 2100, verursacht durch eine im Jahr 2020 ausgestoßene Tonne CO2"
         },
         "it": {
           "description": "decessi in eccesso fino al 2100 causati da una tonnellata di CO2 emessa nel 2020"
@@ -5023,7 +5023,7 @@
       "translations": {
         "de": {
           "name": "Sortierung der Lösungen gegen die globale Erwärmung",
-          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen die globale Erwärmung, der grösste Gewinn pro Aufwand oben"
+          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen die globale Erwärmung, der größte Gewinn pro Aufwand oben"
         },
         "it": {
           "name": "ordinamento delle soluzioni al riscaldamento globale",

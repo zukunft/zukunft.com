@@ -117,7 +117,7 @@ class word_list_tests
         $t->assert_sql_by_ids($test_name, $sc_lan, $wrd_lst, array(3, 2, 4));
         $wrd_lst = new word_list($t->usr1);
         $t->assert_sql_by_names($sc_lan, $wrd_lst, $wrd_names);
-        // the names in the language first like a word by name (docs/llm/log/2026-12-09_language_L4d.md)
+        // the names in the language first like a word by name (docs/llm/dev-log/2026-12-09_language_L4d.md)
         $test_name = 'the names of a list in a language are searched in the language';
         $lan_match = sql_creator::LAN_USR_TBL . '.' . word_fields::FLD_NAME . ' ' . sql::ANY;
         $sc_lan->reset(sql_db::POSTGRES);
@@ -127,7 +127,7 @@ class word_list_tests
         $own_match = sql_creator::LAN_OWN_TBL . '.' . word_fields::FLD_NAME . ' ' . sql::ANY;
         $t->assert_text_contains($test_name, $qp->sql, $own_match);
         // each name selects the word with a translation of this name and only if there is none the word with this
-        // name in the default language (docs/llm/log/2026-12-09_language_L4d.md, follow-up)
+        // name in the default language (docs/llm/dev-log/2026-12-09_language_L4d.md, follow-up)
         $test_name = '... and per name in the default language if no word has a translation with this name';
         $default_name = sql::COALESCE . '(' . sql_db::USR_TBL . '.' . word_fields::FLD_NAME . ', '
             . sql_db::STD_TBL . '.' . word_fields::FLD_NAME . ')';

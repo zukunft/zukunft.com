@@ -1353,7 +1353,7 @@ class phrase_data
      *
      * without the translations, because the phrase data has one name per object, the name in the language
      * of the request that the page shows (in_language), and the translations of all languages would make the
-     * answer larger and need a query per object (docs/llm/log/2026-12-09_language_L4b.md)
+     * answer larger and need a query per object (docs/llm/dev-log/2026-12-09_language_L4b.md)
      *
      * @param array $lst the words, triples, formulas, sources, values or results of the data
      * @param user_message $msg to collect the export problems

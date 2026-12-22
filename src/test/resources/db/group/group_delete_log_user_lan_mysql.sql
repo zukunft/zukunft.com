@@ -6,7 +6,6 @@ CREATE PROCEDURE group_delete_log_user_lan
      _group_name          text,
      _language_id         smallint,
      _group_id            text)
-
 BEGIN
 
     INSERT INTO changes_norm ( user_id, change_action_id, change_field_id,     old_value,  row_id,   language_id)
@@ -19,6 +18,9 @@ BEGIN
        AND language_id = _language_id;
 
 END;
+
+PREPARE group_delete_log_user_lan_call FROM
+    'SELECT group_delete_log_user_lan (?,?,?,?,?,?)';
 
 SELECT group_delete_log_user_lan
        (3,

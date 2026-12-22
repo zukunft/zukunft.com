@@ -825,7 +825,7 @@ class term_view extends sandbox_link
 
         $sc->set_class($class);
         $sc->set_name($qp->name);
-        // the description in the language of the request (docs/llm/log/2026-12-09_language_L4a.md)
+        // the description in the language of the request (docs/llm/dev-log/2026-12-09_language_L4a.md)
         $qp->name .= $sc->add_language();
         $sc->set_usr($this->get_user()->id);
         $sc->set_fields(self::FLD_NAMES);

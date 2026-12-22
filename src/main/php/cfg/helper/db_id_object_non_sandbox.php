@@ -417,14 +417,9 @@ class db_id_object_non_sandbox extends db_object_seq_id
             $ext = sql::NAME_SEP . $this->log_name_field();
         }
 
-        // create the function call
-        $qp->call_sql = ' ' . sql::SELECT . ' ' . $qp_func->name . $ext . ' (';
-
-        $call_val_str = $fvt_lst_out->par_sql($sc);
-
-        $qp->call_sql .= $call_val_str . ');';
-
-        return $qp;
+        // create the prepared function call
+        // the values e.g. the stored name are given by pg_execute and never become part of the sql (sql injection)
+        return $sc->sql_call($qp, $qp_func->name . $ext, $fvt_lst_out);
     }
 
     /**

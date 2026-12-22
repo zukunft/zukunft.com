@@ -74,7 +74,7 @@ if ($db_con->is_open()) {
     // check if the user is permitted (e.g. to exclude crawlers from doing stupid stuff)
     if ($usr->id > 0) {
         // the preview is for the browsing user, because a conflict depends on the own values of the user
-        $load_usr = $usr->data_user($_GET[url_var::USER] ?? 0, $msg, server_guard::from_own_pod());
+        $load_usr = $usr->data_user($_GET[url_var::USER] ?? 0, $msg, server_guard::from_own_frontend());
         $preview = new import_wikidata_preview($load_usr);
         $phr_id = (int)($_GET[url_var::PHRASE] ?? 0);
         $key = (string)($_GET[url_var::EXTERNAL_KEY] ?? '');

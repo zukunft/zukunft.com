@@ -205,7 +205,7 @@ class sql_creator
     const string UPDATE = 'update';
     const string DELETE = 'delete';
     const string ID = 'id';
-    // the statement that reads the texts in a language e.g. word_by_id_lan (docs/llm/log/2026-12-07_language_L2a.md)
+    // the statement that reads the texts in a language e.g. word_by_id_lan (docs/llm/dev-log/2026-12-07_language_L2a.md)
     const string LAN = 'lan';
     // the write of a translation that is logged with the user who has requested it and not with the user of the row
     const string LAN_REQ = 'lan_req';
@@ -1336,13 +1336,12 @@ class sql_creator
                 $this->add_par($spt, '', $name);
             } elseif ($spt == sql_par_type::NOT_NULL) {
                 $this->add_par($spt, '', $name);
-            } elseif ($spt == sql_par_type::LIKE_R) {
-                $this->add_par($spt, $fld_val . '%', $name);
-            } elseif ($spt == sql_par_type::LIKE_L) {
-                $this->add_par($spt, '%' . $fld_val, $name);
-            } elseif ($spt == sql_par_type::LIKE
+            } elseif ($spt == sql_par_type::LIKE_R
+                or $spt == sql_par_type::LIKE_L
+                or $spt == sql_par_type::LIKE
                 or $spt == sql_par_type::LIKE_OR) {
-                $this->add_par($spt, '%' . $fld_val . '%', $name);
+                // the user text is matched as it is, so e.g. "a_b" does not find "axb"
+                $this->add_par($spt, $this->like_pattern($spt, $this->like_esc($fld_val)), $name);
             } elseif ($spt == sql_par_type::LIKE_KEY
                 or $spt == sql_par_type::LIKE_KEY_OR) {
                 $this->add_par($spt, group_id_url::phrase_pattern($fld_val), $name);
@@ -1899,7 +1898,7 @@ class sql_creator
             }
         }
         // like create_sql_update: the update of a user row e.g. of a group changes only the row of its language,
-        // the other rows are its translations (docs/llm/log/2026-12-08_language_L3b.md);
+        // the other rows are its translations (docs/llm/dev-log/2026-12-08_language_L3b.md);
         // the user id is one of the id fields given by the caller e.g. value::id_fvt_lst
         if ($this->is_usr_table_with_language() and !$sc_par_lst->incl_log()) {
             $sql_where .= $this->and_language($use_named_par);
@@ -3381,20 +3380,54 @@ class sql_creator
      */
     private function str_array_to_sql_string(array $str_array): string
     {
-        // TODO Prio 3 check if escape function of the database can be used
-        $str_array = $this->str_array_esc_comma($str_array);
+        $str_array = $this->str_array_quote($str_array);
         return "{" . implode(",", $str_array) . "}";
     }
 
-    private function str_array_esc_comma(array $str_array): array
+    /**
+     * quote each text as an element of a postgres array literal, because a name may contain
+     * a comma, a quote, a backslash, a brace or be the word NULL (see sql_db::mysql_list_entries)
+     * @param array $str_array the texts of the list e.g. the names
+     * @return array the texts in double quotes with the backslash and the double quote escaped
+     */
+    private function str_array_quote(array $str_array): array
     {
         $result = [];
         foreach ($str_array as $key => $txt) {
-            if (str_contains($txt, ',')) {
-                $result[$key] = '"' . $txt . '"';
-            } else {
-                $result[$key] = $txt;
-            }
+            $result[$key] = '"' . addcslashes((string)$txt, '"\\') . '"';
+        }
+        return $result;
+    }
+
+    /**
+     * escape the like wildcards of a user text, so that the text is matched as it is;
+     * the backslash is the default escape character of the like of postgres and mysql
+     * only the single wildcard is kept, which the frontend sends to select all (ListBase::PATTERN_ALL)
+     * @param string $txt the user text e.g. a search pattern
+     * @return string the text with the backslash, the percent sign and the underscore escaped
+     */
+    function like_esc(string $txt): string
+    {
+        $result = $txt;
+        if ($txt != sql::WILDCARD) {
+            $result = addcslashes($txt, '\\%_');
+        }
+        return $result;
+    }
+
+    /**
+     * add the wildcards to an already escaped text for the like match of the parameter type
+     * @param sql_par_type $spt LIKE_R for "starts with", LIKE_L for "ends with" or LIKE and LIKE_OR for "contains"
+     * @param string $txt the escaped text or an internal pattern
+     * @return string the pattern for the like match
+     */
+    private function like_pattern(sql_par_type $spt, string $txt): string
+    {
+        $result = sql::WILDCARD . $txt . sql::WILDCARD;
+        if ($spt == sql_par_type::LIKE_R) {
+            $result = $txt . sql::WILDCARD;
+        } elseif ($spt == sql_par_type::LIKE_L) {
+            $result = sql::WILDCARD . $txt;
         }
         return $result;
     }
@@ -4345,7 +4378,7 @@ class sql_creator
      * the standard translation, and the text of the default language of the user or of the standard row only if no
      * object has a translation with that text, so that the translation wins deterministically and each text of a list
      * selects either the objects with a translation of it or the object with it in the default language
-     * e.g. a German user who types an English name (docs/llm/log/2026-12-09_language_L4d.md, follow-up)
+     * e.g. a German user who types an English name (docs/llm/dev-log/2026-12-09_language_L4d.md, follow-up)
      *
      * @param string $sql_where the selection by the user text of the default language in brackets e.g. "(u.word_name = $3 OR ...)"
      * @param string $fld the name of the text field e.g. word_name
@@ -6173,7 +6206,8 @@ class sql_creator
      *
      * @param string $class the class name e.g. db_cache_page not db_cache_page_list
      * @param string $fld the name of the text field that is checked
-     * @param string $txt the text that the field of the rows to delete matches
+     * @param string $txt the internal pattern that the field of the rows to delete matches, not escaped,
+     *                    because it may contain the wildcard (see db_cache_page::html_key_pattern)
      * @param sql_par_type $spt how the text is matched: the field ends with the text
      *                          (sql_par_type::LIKE_L), starts with it (LIKE_R) or contains it (LIKE)
      * @return sql_par the sql statement to delete the rows selected by the text
@@ -6187,7 +6221,7 @@ class sql_creator
     {
         $qp = new sql_par($class, new sql_type_list([sql_type::DELETE]));
         $this->set_class($class, new sql_type_list());
-        $this->add_where($fld, $txt, $spt);
+        $this->add_par($spt, $this->like_pattern($spt, $txt), $this->par_name(1));
         $sql = sql::DELETE . ' ' . $this->name_sql_esc($this->table) . ' ';
         $sql .= sql::WHERE . ' ' . $fld . ' ' . $this->like_keyword() . ' ' . $this->par_name(1);
         $qp->name .= '_by_text';

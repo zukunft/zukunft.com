@@ -68,6 +68,7 @@ include_once html_paths::SANDBOX . 'sandbox.php';
 include_once html_paths::SANDBOX . 'sandbox_code_id.php';
 include_once html_paths::SANDBOX . 'sandbox_link.php';
 include_once html_paths::SANDBOX . 'sandbox_list.php';
+include_once html_paths::SANDBOX . 'sandbox_named.php';
 include_once html_paths::SYSTEM . 'language.php';
 include_once html_paths::TYPES . 'type_list.php';
 include_once html_paths::TYPES . 'type_lists.php';
@@ -116,6 +117,7 @@ use Zukunft\ZukunftCom\main\php\web\sandbox\sandbox;
 use Zukunft\ZukunftCom\main\php\web\sandbox\sandbox_code_id;
 use Zukunft\ZukunftCom\main\php\web\sandbox\sandbox_link;
 use Zukunft\ZukunftCom\main\php\web\sandbox\sandbox_list;
+use Zukunft\ZukunftCom\main\php\web\sandbox\sandbox_named;
 use Zukunft\ZukunftCom\main\php\web\system\language;
 use Zukunft\ZukunftCom\main\php\web\types\type_list;
 use Zukunft\ZukunftCom\main\php\web\types\type_lists;
@@ -398,7 +400,7 @@ class system_form extends component
     {
         $html = new html_base();
 
-        $lnk = $this->edit_link($dbo, $url_array);
+        $lnk = $this->edit_link($dbo, $msg, $url_array);
 
         // category subtitle is created based on verbs listed in verbs::CATEGORY_VERBS
         $cat = $this->category_subtitle($dbo, $msg, $max);
@@ -545,13 +547,18 @@ class system_form extends component
      * or if the pod blocks the change of an ip user (see /http/view.php)
      *
      * @param db_object $dbo any database object that can be changed by the user or an admin
+     * @param user_message $msg with the requesting user, because e.g. only an admin may change a verb
      * @param array $url_array the url params of the calling page used to create the back params
-     * @return string for a link icon to change the object
+     * @return string for a link icon to change the object or an empty string if the user cannot open the edit page
      */
-    private function edit_link(db_object $dbo, array $url_array = []): string
+    private function edit_link(db_object $dbo, user_message $msg, array $url_array = []): string
     {
-        // the icon is built by the object, because the reference name link shows the same icon
-        return $dbo->edit_icon_link($url_array);
+        $lnk = '';
+        if ($msg->can_open_mask($dbo::VIEW_EDIT)) {
+            // the icon is built by the object, because the reference name link shows the same icon
+            $lnk = $dbo->edit_icon_link($url_array);
+        }
+        return $lnk;
     }
 
     /**
@@ -1511,7 +1518,9 @@ class system_form extends component
 
     function form_name(db_object|type_object $dbo, string $style_text): string
     {
-        return $this->form_field_tracked(url_var::NAME, msg_id::FORM_FIELD_NAME, $dbo->name(), $style_text, $dbo);
+        // the stored name, so that a save of the form keeps e.g. the ß of "Maße" also on a Swiss German page
+        $name = ($dbo instanceof sandbox_named) ? $dbo->name_to_edit() : $dbo->name();
+        return $this->form_field_tracked(url_var::NAME, msg_id::FORM_FIELD_NAME, $name, $style_text, $dbo);
     }
 
     /**
@@ -1527,9 +1536,9 @@ class system_form extends component
         $html = new html_base();
         global $mtr;
         $result = $html->form_field(url_var::NAME, msg_id::FORM_FIELD_NAME, '', html_base::INPUT_TEXT, '', $style_text);
-        $result .= $html->form_view(views::WORD_ADD_DETAIL);
+        $result .= $html->form_view_hidden(views::WORD_ADD_DETAIL);
         $result .= $html->form_hidden(url_var::STEP, url_var::STEP_CONFIRMED);
-        $result .= $html->form_view(views::WORD, prefix: url_var::BACK);
+        $result .= $html->form_view_hidden(views::WORD, prefix: url_var::BACK);
         $result .= $html->button_bs($mtr->txt(msg_id::SYSTEM_BUTTON_ADD), '', '', url_var::POST_SUBMIT);
         return $result;
     }
@@ -1547,9 +1556,9 @@ class system_form extends component
         $html = new html_base();
         global $mtr;
         $result = $html->form_field(url_var::NAME, msg_id::FORM_FIELD_NAME, '', html_base::INPUT_TEXT, '', $style_text);
-        $result .= $html->form_view(views::TRIPLE_ADD_DETAIL);
+        $result .= $html->form_view_hidden(views::TRIPLE_ADD_DETAIL);
         $result .= $html->form_hidden(url_var::STEP, url_var::STEP_CONFIRMED);
-        $result .= $html->form_view(views::TRIPLE, prefix: url_var::BACK);
+        $result .= $html->form_view_hidden(views::TRIPLE, prefix: url_var::BACK);
         $result .= $html->button_bs($mtr->txt(msg_id::SYSTEM_BUTTON_ADD), '', '', url_var::POST_SUBMIT);
         return $result;
     }
@@ -1560,8 +1569,10 @@ class system_form extends component
      */
     function form_description(db_object|type_object $dbo): string
     {
+        // the stored description, so that a save of the form keeps the text also on the page of a regional variant
+        $description = ($dbo instanceof sandbox_named) ? ($dbo->description_to_edit() ?? '') : $dbo->get_description();
         return $this->form_field_tracked(
-            url_var::DESCRIPTION, msg_id::FORM_FIELD_DESCRIPTION, $dbo->get_description(), view_styles::COL_SM_12, $dbo);
+            url_var::DESCRIPTION, msg_id::FORM_FIELD_DESCRIPTION, $description, view_styles::COL_SM_12, $dbo);
     }
 
     /**
@@ -1824,10 +1835,10 @@ class system_form extends component
         }
         $id = (string)$dbo->id();
         $result = $this->form_field_value_by_type($dbo, $style_text);
-        $result .= $html->form_view($edit_mask);
+        $result .= $html->form_view_hidden($edit_mask);
         $result .= $html->form_hidden(url_var::ID, $id);
         $result .= $html->form_hidden(url_var::STEP, url_var::STEP_CONFIRMED);
-        $result .= $html->form_view($back_mask, prefix: url_var::BACK);
+        $result .= $html->form_view_hidden($back_mask, prefix: url_var::BACK);
         $result .= $html->form_hidden(url_var::BACK . url_var::ID, $id);
         $result .= $this->button_save();
         return $result;
@@ -3363,7 +3374,7 @@ class system_form extends component
         // a generic confirm view has no base mapping of its own, so return to the '9'-prefixed back
         // target (the object's own default view + id set when the confirm view was opened)
         if ($base_code_id == '') {
-            $base_id = (int)($url_array[url_var::BACK . url_var::MASK] ?? 0);
+            $base_id = $url_array[url_var::BACK . url_var::MASK] ?? 0;
             $id = (int)($url_array[url_var::BACK . url_var::ID] ?? $id);
         }
         $result = '';

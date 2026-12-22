@@ -1,52 +1,9 @@
 # pending - list of planned llm prompts with prio 1
 
-## review of the commit "hand a deleted object over to the user who has changed it ..." (2026-12-20)
+## Questions to the developer
 
-**Bugs**
+the open decisions of the sections below; the answer e.g. "-> A" is applied by the next prompt
 
-- `value_write_tests.php:789`: the negative test deletes by `$t->del_value()`, which first removes the exclusion row
-  of user 1; use the plain `del()` of user 2 like `triple_write_tests::run_del_owner_change`
-- a view code id cast to int is 0 if the view cache does not know the view: `frontend.php:1439` (confirm view),
-  `frontend.php:3945`, `4055`, `4106`, `system_form.php:3366` (back mask) and `http/view.php:176` (back target of an
-  ip user); compare by `url_var::view_code_id()`
-- `frontend.php:3594`: a verb `is` missing in the cache gives the verb id 0 without a message
-
-**Rule breaks**
-
-- `frontend.php:1415`: `add_info($mtr->txt(msg_id::SEARCH_PHRASE_FIRST, ...))` stores a translated text instead of
-  the message id
-- `MapObject.php:232`: `convertToDb(..., ?user_message $lan_msg = null)`; make the message required
-- `web/sandbox/db_object.php:77`, `:1052`: the frontend uses the backend class `cfg\import\update_put` and its
-  include at `:42` is commented out
-- `http/docs.php:54`, `:59`: `$_GET` read twice
-- `frontend.php:569` and `json_validation.php:794`: `||` and `&&` instead of `or` and `and`
-- `has_requesting_user() ? $msg->usr : $this->get_user()` five times (`sandbox.php:4464`, `4940`, `5226`,
-  `sandbox_multi.php:3031`, `4290`) and the `USER_MISSING` check three times (`sandbox.php:5073`,
-  `sandbox_multi.php:2066`, `sandbox_translation.php:645`): one function each
-- `hand_over()` of `sandbox.php:3909` and `sandbox_multi.php:3752` nearly the same: one shared function
-- `update_put_write_tests.php:1269`: `del_own_versions()` removes the leftovers of an earlier run without a report
-- "a user who is no admin cannot take it over" (`value_tests.php:979`, `group_tests.php:639`, `result_tests.php:227`)
-  uses the message of the admin; use `new user_message($t->usr1)`
-
-**Smaller points**
-
-- negative tests that cannot fail after the positive test: `source_list_tests.php:69`, `term_list_tests.php:128`,
-  `word_tests.php:179`, `word_write_tests.php:912`
-- assert lines with expressions instead of plain values: `test_base.php:6736`, `6739`, `6742`,
-  `update_put_write_tests.php:2319`, `2399`, `triple_write_tests.php:556`
-- the specific assert instead of `assert_true`/`assert_false`: `server_admin_tests.php:156`,
-  `pinned_pages_tests.php:168`, `phrase_list_tests.php:706`, `709`
-- `test_base::write_multi_owner` reuses one `$msg` for several `set_owner` calls without a reset
-- `group_write_tests.php` run_translations: `assert_true` with a literal name instead of `$test_name`
-- `server_admin_tests.php:323`: fixed paths `/usr/bin/cp`, `/bin/bash`; `:363` a ternary as a statement
-- `frontend.php:1703`: the user message of `page_user()` is not merged into `$msg_ui`
-- `frontend.php:525`: the docblock example names the fixed view id 158
-- `html_base::form_view()` (`html_base.php:1954`) and `system_form::form_view()` (`system_form.php:2954`) have the
-  same name for different things
-- `translation.php:209`: `is_covered_by()` returns six conditions in one line
-- open TODOs: `sandbox.php:4007` (`used_by_someone_else`) and `system_view_ui_tests.php:188` (`VIEW_ID_SHIFT`)
-- `messages.php` `PINNED_VIEWS_NOT_FOUND` no longer names the file: confirm that the config key is enough
-- `value_write_tests.php:752-770`: remove the owner, changer and owner log diagnostics of `run_del_owner_change`
 
 ## the installation on zukunft.com
 
@@ -69,32 +26,25 @@ About, the docs and the language switch with `q`
 - `reset_db.php` drops also the sql functions of the program, so every `test.php` starts with a new database, the
   case that the development pod never had; a new pod by `test.yml` with
   `zukunft_initial_install=true` on a local Debian 13 vm would also test the packages, apache, the `.env` and the
-  ansible steps (question of task 3)
+  ansible steps
 - `test/test_installation.php` runs on the pod itself without a database change: the pinned ids and the rows with a
   code id compared with the database (e.g. "login is 12 Login not 11 Login"), the unit tests and the db read tests
   that need no test row, and at the end each fixed row that a test has changed (log `2026-12-12_installation_test.md`);
   it is the last step of `script/install.sh` and of every run of the ansible role, also on prod, and its errors count
   in the result of the install
-- `bin/pod_check.php <url>` (task 3) calls the pages of a pod read-only and names each wrong page: the developer runs
-  it on localhost and on the local test pod, the llm on zukunft.com after each installation, and the install runs it
-  as its last step, so that its errors count in the result of the install
-- what the check finds on zukunft.com is added to the findings above and fixed in the order of the tasks below;
-  task 3 is still needed for the next installation, which starts with an empty database (`zukunft_reset_existing_db=true`), because the ids of a pod are given by its first import
-
-### 3. the check of a pod (`bin/pod_check.php`)
-
-log `docs/llm/log/2026-12-14_pod_check.md`. Open for the developer:
-
-- run `bin/pod_check.php` on a pod: no result of such a run is noted yet
-- test `test.yml` on a local Debian 13 vm before the next installation, if possible, for what a reset does not test: the
-  packages, apache, the `.env` and the ansible steps
+- `bin/pod_check.php <url>` (log `docs/llm/dev-log/2026-12-14_pod_check.md`) calls the pages of a pod read-only and names
+  each wrong page: the developer runs it on localhost and on the local test pod, the llm on zukunft.com after each
+  installation, and the install runs it as its last step, so that its errors count in the result of the install
+- what the check finds on zukunft.com is added to the findings above and fixed in the order of the tasks below; the
+  check is also needed for the next installation, which starts with an empty database
+  (`zukunft_reset_existing_db=true`), because the ids of a pod are given by its first import
 
 ### 6. the NPP page within the 30 s of php (finding 6)
 
 decided by the developer (2026-12-18): the target is a stable solution, not a higher `max_execution_time`, because
 zukunft.com has the same limit
 
-measured 2026-12-19 in the pod test (`docs/llm/log/2026-12-19_test_log.txt` line 4888 and following): the German page is
+measured 2026-12-19 in the pod test (`docs/llm/exe-log/2026-12-19_test_log.txt` line 4888 and following): the German page is
 complete after about 22 s, about 16 s of them loading the data from the api and 5 s creating the html, and
 `test/test.php` is error free. This is one run on the local pod, and the cpu time of the page script is not measured
 
@@ -105,62 +55,489 @@ for the developer:
 - done when the page script needs less than 10 s cpu on the local pod and `test/test.php` is error free; then the
   exception `language_ui_tests::NPP_POD_TIMEOUT` of 120 s is removed
 
+**Suggested code changes** (after the measurement, in this order):
+
+1. `ui_list::calculator_result` (per cell) and `calculator_best_values` (per field) go through all numbers of the page:
+   an index of the numbers by phrase id, built once per page in the cache of `ui_list`, so that a cell takes only the
+   numbers of its phrases; test: the same number as without the index, and none for phrases that select no number
+2. `http/view.php` loads the frontend config with an api call on each request (TODO Prio 1 "load the config from cache
+   if nothing has been changed"): the frontend keeps the config of the user and loads it again only after a change;
+   only if the measurement shows that `load_config` still takes seconds; test: a request without change reads the kept
+   config, a request after a change the new one
+3. when the page script needs less than 10 s cpu: `language_ui_tests::NPP_POD_TIMEOUT` is removed
+
 #### can be deleted after the next error free `test/test.php`
 
 - the index of the request cache by phrase id and by from id (`phrase_list::children` and `cached_phrase`, log part 5)
 
 ## update pinned pages
 
-The open steps (log `docs/llm/log/2026-12-11_pinned_pages.md`):
+The open steps (log `docs/llm/dev-log/2026-12-11_pinned_pages.md`):
 
-- an existing pod needs the third command of `script/install.sh` in `/etc/sudoers.d/zukunft-server-admin`
+- an existing pod gets the third command in `/etc/sudoers.d/zukunft-server-admin` by its next update of the program
+  from the admin page; this first update still runs the old `script/update.sh`
+
+#### can be deleted after the next error free `test/test.php`
+
+- `script/admin_sudoers.sh` writes the sudo rule for `script/install.sh` and `script/update.sh`, checked with
+  `visudo -cf` before it replaces the old rule; `update.sh` keeps the web user and the path of the existing rule
 
 ## language
 
 the translation plan is done: waves 1 to 4 (commits 39766b8d8 to 65117609d, logs
-`docs/llm/log/2026-12-07_language_L1a.md` to `2026-12-09_language_L4e.md`), the import format is in
+`docs/llm/dev-log/2026-12-07_language_L1a.md` to `2026-12-09_language_L4e.md`), the import format is in
 `docs/llm/json_structure.md`; its open points follow and stay here or move to `docs/llm/pending_prio_2.md`
 
-### open points of the translations
+#### can be deleted after the next error free `test/test.php`
 
-- the test word "System Test Measure Word e.g. CHF" (id 3575) was left over by one test run of wave 4, which rewrote
-  `type_lists.json` (`system_phrases`) and the phrase selectors of 15 html snapshots; these were not committed and the
-  cause is not found, so a file rewritten with this word is not committed
+- the test word "System Test Measure Word e.g. CHF" in `type_lists.json` came from the types cache row, which the
+  write tests have filled while the test word existed and which `api/typeLists` answers for a day; `type_list_check`
+  drops the types cache first (`db_cache::del_types`)
+- `test_db_load::type_list_check` reports an error and does not write `type_lists.json` and `ui_config.json` if their
+  `system_phrases` have a test word (`test_db_load::system_phrase_test_names`)
 
 ## translate about and other fixed pages
 
 - before the commit the developer reviews at least `docs/privacy_policy_de.md`
-- soon: `docs/concept_paper_long_en.md` in it, fr, es, zh and ar as `docs/concept_paper_long_{it,fr,es,zh,ar}.md`, each
-  with its row in `src/main/resources/translations/docs.csv`; until then the English text is shown
 - no native speaker has read the it, fr, es, zh and ar texts
+
+#### can be deleted after the next error free `test/test.php`
+
+- the words in the formulas of `docs/concept_paper_long_{it,zh,ar}.md` are translated like in fr and es; zh writes the
+  amounts in 亿 like its text, also "9.1 亿 USD" of the table
+- `docs/concept_paper_long_{it,fr,es,zh,ar}.md`, each with its row in `src/main/resources/translations/docs.csv`
+
+
+
+## upgrade from 0.0.2 sample
+
+the bin/convert_v0.0.2.php should additional create some sample files for the import test that contain 'public' users like timon@zukunft.com, heang@zukunft.com, linus@zukunft.com and julian@zukunft.com.
+
+- the developer creates the sample files with the MariaDB copy of 0.0.2:
+  `php bin/convert_v0.0.2.php --db=zukunft_v002 --user=root --sample`
+
+#### can be deleted after the next error free `test/test.php`
+
+- `--sample[=user ids]` of `bin/convert_v0.0.2.php` (without ids the users of the four public emails) writes
+  `src/test/resources/import/v002/zukunft_v0.0.2_sample.json` and `zukunft_v0.0.2_sample_users.json` without the
+  `owner` of an entry (decided by the developer); `import_tests` checks the users and that no entry has an `owner`
+  (`v002_sample_owner_tests`)
+
+## highlight buttons in server_admin.php
+
+#### can be deleted after the next error free `test/test.php`
+
+- the main actions of `http/server_admin.php` have `btn btn-outline-primary`, the switches and the log out
+  `btn btn-outline-secondary` (`BTN_MAIN`, `BTN_SWITCH`); test in `server_admin_tests`
+
+## add parameter Ansible to install.sh
+
+add a parameter Ansible to install.sh that does on a pur debian server all needed steps to setup an installation using Ansible and using set_env.sh
+
+- not tested with a real ansible: `!unsafe` in `-e @file` and the role of the Debian 13 ansible on localhost
+- an existing docker pod with postgres 14 needs the migration of its volume to postgres 17 (`docs/install.md`)
+
+- decided: the vault file `deploy/ansible/install_vault.yml` (0600) stays plain, because the same secrets are in the
+  `.env`
+
+#### can be deleted after the next error free `test/test.php`
+
+- an empty answer of `set_env.sh` leaves the login of the optional server admins admin2 and admin3 empty
+  (`EMPTY_KEYS`), so the server admin page has no login for them; test `install_steps_tests::run_set_env`
+- `script/set_env.sh`: asks each placeholder key, keeps the passwords of an existing `.env`, generates the missing
+  ones, writes the `.env` (0600) and the vault file
+- `install.sh ansible [--host=…]`: installs ansible, calls `set_env.sh` without `.env`, writes the inventory, the vars
+  and the vault and runs the playbook; stops without `THIS_URL`
+- docker: data load, pinned pages, the service `jobs` (`bin/job_runner.php` each minute), postgres 17; the missing
+  server admin page actions are named in `docs/install.md`
+- tests in `install_steps_tests` (`run_set_env`, `run_ansible`, `run_docker`)
+
+### test by developer
+
+- test `test.yml` on a local Debian 13 vm before the next installation, if possible, for what a reset does not test: the
+  packages, apache, the `.env` and the ansible steps; also `install.sh ansible` there
+
+##  security review
+
+reviewed on 2026-12-21 by four agents (entry points and session, rights and sql, html and import, install and
+config), each finding checked by a second agent; refuted: the vault password file is ignored by
+`deploy/ansible/.gitignore`; each fix gets the positive and the negative test named
+
+### critical
+
+#### can be deleted after the next error free `test/test.php`
+
+1. a failed db open wipes the pod: only a cli script calls `sql_db::setup()` after a failed open
+   (`setup_on_failed_open`), `setup_db` refuses a database with a config table (`DB_SETUP_REFUSED`) and the connection
+   details go only to the file log (`MSG_NO_CONNECTION`); test `sql_tests` "setup after a failed open"
+2. sql injection by the name of a deleted object: the five `sql_delete_and_log` use the prepared call
+   `sql_creator::sql_call` and `sql_db::delete` runs it with `pg_execute`; `par_sql` doubles a quote of the sample
+   call; test `word_tests::delete_quoted_name_tests`; the next run updates the about 120 delete sql baselines (prepared
+   call added); db write test `word_write_tests::assert_delete_quoted_name`
+3. any user imports the ip blacklist and users: the `api/json` PUT requires `import::put_permitted` (`can_import`),
+   `ip_range::save` refuses a user who is neither admin nor system (`can_save`) and the activation key and timeout of
+   an imported user need `critical_import_permitted`; tests `import_tests` "api permission", `ip_range_tests` "save
+   permission" and `user_tests` activation key; `ip_range::del` with the change log (`ip_range_delete_log`) and the
+   change log query of an ip range; db write test `import_write_tests::run_import_rights`; a direct import of a user
+   without the api is refused for a normal user and saves nothing (`user::import_permitted` in `import_obj` and
+   `user_list::save`, `USER_NO_IMPORT_PRIVILEGES`, decided by the developer); tests `user_tests::critical_field_tests`
+   and `import_write_tests::run_import_rights`
+
+### high
+
+- decided: `server_admin.sh` without a sudo rule (e.g. docker) runs the php as `www-data`; `composer install` runs as
+  root with `--no-plugins --no-scripts`, so the web user cannot change the program code; the cache folder of docker
+  is made by `install.sh` and `docs/install.md`, not by a compose command; the archive folder
+  `/var/log/zukunft/user_log` of docker stays in the container layer; the host `.env` of docker gets the fixed gid 33;
+  a refused direct user import is reported by `user::import_obj` and by `user_list::save`
+
+#### can be deleted after the next error free `test/test.php`
+
+4. stored xss by names: `$html->esc()` at `job::display`, `system_page::view_title`, `component::name_sub_title`,
+   `description_text`, `details_start`, the two field labels of `ui_list` and a source without url; tests
+   `use_case_ui_tests::escaped_name_tests` and `escaped_field_label_tests` and `job_ui_tests` "the job row shows a tag
+   of the user name as text"
+5. javascript urls: `url_scheme_allowed` removes `[\x00-\x20\x7f]` before the scheme check and `calculator_json.js`
+   links a source only by `safeUrl()`; `blocked_link_text` writes the url json encoded into the sys log; tests
+   `base_ui_tests` (blocked and allowed urls, the encoded warning) and `use_case_ui_tests` (script text)
+6. global verbs: add, change and delete of a verb only by an admin or system user (`verb::can_be_changed_by`), the
+   delete refuses before the load and `clear_last_used`; `verb_add`, `verb_edit` and `verb_del` in
+   `views::ADMIN_MASK_CODE_IDS`; `pod_check::view_title` accepts the ip block before the admin check; test
+   `verb_tests` "rights"; a normal user may import a verb that exists already unchanged, e.g. in the verb list of a
+   triple import, which `verb::save` takes without a database change (`is_existing_unchanged`, the code id is not
+   compared); the verb view snapshots of `system_view_ui_tests` change; the delete refuses a verb that a triple of any
+   user uses before `clear_last_used` (`not_used_sql` by the triples, `DELETE_IN_USE`); the verb edit icon only for an
+   admin or system user (`term::edit_link`, `system_form::edit_link`, `menu_view_items_ui`,
+   `user::can_use_admin_masks`); tests `verb_tests`, `verb_write_tests` and `term_list_tests`
+7. admin masks: `frontend::admin_url_denied` checks the view, the origin mask and for a confirm view the back mask,
+   also in `permitted_view`; `user::del` deletes nothing unless `can_be_deleted_by` (`user::can_change`: the user
+   itself, the system and an admin, but an admin not a system user); tests `system_view_ui_tests` and `user_tests`
+   "change permission"
+8. root writes through links: `server_admin.sh` runs the php as the web user of the sudo rule (`run_php`,
+   `runuser`), `pinned_pages.php` writes into a stage folder of the web user and root copies only page names that are
+   regular files; `is_safe_cache_file` guards the throttle, the phrase cache and the config file cache; tests
+   `server_admin_tests` and `sys_log_tests`; install.sh (`runPhp`), docker (`exec -u www-data`) and the role
+   (`runuser`) run the php as the web user, composer runs with `--no-plugins --no-scripts`, `DB_SETUP` is switched off
+   after the reset; test `install_steps_tests::run_web_user`
+9. hand made sudo rule: the README names the pinned rule of `admin_sudoers.sh`; `maintenance_on` takes only
+   `^[a-z_]+\.html$`; tests `server_admin_tests` and `install_steps_tests`
+
+### medium
+
+#### can be deleted after the next error free `test/test.php`
+
+10. apache of install.sh: `installAndConfigureApache` renders `apache_zukunft.conf.j2` into
+    `conf-available/zukunft.conf`, `a2enconf zukunft`, `a2enmod headers` and restarts apache (no `rewrite`, because no
+    `.htaccess` uses it); test `install_steps_tests` "run_apache"
+11. `.env` of install.sh: `install -m 0640 -o root -g "$WEB_USER"`, the repo `.env` with 0600, the login passwords
+    blanked after the setup, the db admin passwords kept for a later setup of the database (decided by the
+    developer) and the db password to psql by stdin; test `install_steps_tests` "run_env_secrets"; docker mounts the
+    host `.env` read-only, which is 0640 `root:33` (`docs/install.md`)
+
+12. the data user of a loopback call: the 23 api entry scripts, `api/user` and `application::end` use
+    `server_guard::from_own_frontend()` (pod secret) instead of `from_own_pod()`; test `user_tests::data_user_flag_tests`
+13. a user json with "excluded": `user::del` refuses unless `can_be_changed_by` (7) and the api import needs
+    `can_import` (3); no change
+
+### low
+
+- decided: only a system or test user changes the code id of a user; the word delete counts also the values and
+  formulas that the owner has excluded; the session cookie of `server_admin.php` stays `SameSite=Strict`; a lone `%`
+  of a search means all, so a literal `%` cannot be searched
+
+#### can be deleted after the next error free `test/test.php`
+
+14. `server_admin.php`: https redirect on prod and test after the ip gate, `X-Frame-Options: DENY`, `frame-ancestors
+    'none'`, nosniff, no referrer, HSTS on https, a strict session with an httponly, secure and strict cookie; test
+    `server_admin_tests::run_tls`
+15. user edit: a missing profile or code id keeps the stored value, a profile change needs an admin, a code id change
+    a system or test user, also on the generic save (`db_add`, `db_update_row`); a missing type, status or email keeps
+    the stored value and a new user of `save_user` and of `db_add` gets guest and active (`set_new_user_defaults`);
+    test `user_tests::critical_field_tests`; the snapshots of the signup and user add workflow may change
+    (`workflow/signup_confirm_wf36/`)
+16. word delete: `used_by_data` of word and triple counts also the triples, values and formulas that the deleting user
+    has excluded (`load_all`), and a word used only by a text value (`value_list::load_by_phr` loads the texts also
+    without a number); tests `triple_list_tests` "usage check of a delete" and `word_write_tests::assert_delete_usage`
+17. `api/json` PUT reads at most the import limit plus one byte and refuses a bigger body (`IMPORT_BODY_TOO_BIG`);
+    test `import_tests`; the cached answers are dropped on every import (decided by the developer)
+18. `chmod u+x` instead of `chmod 777`; test `install_steps_tests::run_file_rights`
+19. `markdown::esc` with `ENT_QUOTES`, also for a code span in an alt text; test `base_ui_tests`; the html of the
+    docs changes (quotes as entities)
+20. verified as wrong results, no injection (prepared parameters): the name list literal quotes each name
+    (`str_array_quote`, `mysql_list_entries`), a LIKE pattern escapes `\`, `%` and `_` (`like_esc`); test `sql_tests`
+21. install.sh creates `cache/` for the web user with 0750, also the role and the docker install of install.sh;
+    tests `install_steps_tests::run_file_rights` and `run_web_user`
+22. found while fixing 8, 11 and 21: the role no longer touches a `sys_log_throttle.json` in the web root (it is in
+    `cache/`); the docker install stops without `.env` and copies it as 0640 `root:33` before `docker compose up`;
+    docker creates `error.log` for www-data; install.sh, the role and the Dockerfile create
+    `/var/log/zukunft/user_log` for the web user (0750); test `install_steps_tests::run_log_files`
 
 ## recalc test case
 
-add a recalc workflow test that checks that if the potential loss of a global problem is updated via calculator that the table is resorted based on the updated potential loss value but only for the user that has changed the value 
+add a recalc workflow test that checks that if the potential loss of a global problem is updated via calculator that the table is resorted based on the updated potential loss value but only for the user that has changed the value
+
+- not verified without a test run: the start page api of the served copy reads the own results of usr1, the chain is
+  calculated within `TIMEOUT_LIMIT_IMPORT` and the job of the restore removes the results of usr1; an api save of the
+  served copy requests the job only after `/var/www/html` is synced; `job::save` and the job runner with a job user
+  that has only an id; the phrases of the group of a deleted value without a group row
+- decided: the test changes an input of the loss of usr1 for some seconds, so a parallel group that shows the start
+  page of usr1 at that time may show the new order
+- decided: the direct import (`import::put` → `value_base::import_obj`, `import_phrase_value`,
+  `value_list::add_value`) requests a job per value
+- decided: the json import of a test user requests no job like the system; `job::del` deletes without the change log,
+  because a job is a derived row; an outdated result shows a grey superscript "!" with the tooltip `RESULT_OUTDATED`;
+  `result::load_by_id` reads the mark of the user row with one more query, also in `save()`
+
+#### can be deleted after the next error free `test/test.php`
+
+- a value save of a user (add or a changed number) requests a `job_types::VALUE_UPDATE` job for this user
+  (`value_base::is_recalc_needed`, `save_field_trigger_update`); the import of `value_list::save` requests none
+  (`recalc_on_save`); test `value_tests` "recalc job"
+- the default of an admin requests a job of the owner of the standard row, so that the standard results change
+  (`save_as_default`, `standard_job_user`); a delete or exclude that has been done requests a job of the user, but
+  not a refused one nor the delete with a phrase (`is_recalc_needed_after_del`); tests `value_tests` "recalc job"
+- the job of a value that is excluded or deleted after the request ends without `JOB_VALUE_MISSING`: an excluded
+  value calculates the results of the user with the standard row, a deleted one the standard results with the group
+  id (`job::value_removed`); no unit test, because it loads from the database
+- the json import of a normal user requests one job for all its values (`value_list::save_recalc_job`, new field
+  `jobs.row_ids` in the setup sql); the system, test and log profiles request none, so the setup creates no jobs;
+  the default of an admin also requests a job for the own results of the admin (`del_own_overwrite`); a result whose
+  inputs are all missing ends the job without a number and without `RESULT_RECALC_NOT_ONE_NUMBER`
+  (`result::lost_input`); a job of a row id without a standard row and without a delete in the change log is reported
+  with `JOB_VALUE_MISSING` (`job::has_delete`); tests `result_tests` "lost input", `job_tests` "deleted value" and
+  "row ids of an import", `value_list_tests` "import recalc job"; the job sql baselines change by `row_ids`
+- the cleanup of a write test deletes the jobs of its test value with `job::del` before it removes the change log
+  (`test_base::delete_value_jobs`, by `job_db::FLD_ROW`); not verified: the query `job_list_by_row`
+- a result that loses its input keeps the old number with `outdated` = 1 in the user row of the job owner
+  (`result::save_outdated`), a new number clears it; the field `outdated` is in the 19 user result tables of the setup
+  sql, the result lists read it and the api json has `outdated: true` only when set; the frontend shows a grey "!"
+  with the tooltip `RESULT_OUTDATED`; tests `result_tests` "outdated" and `result_ui_tests` "outdated"; the result sql
+  baselines change (`result_create*` and the union selects of the result lists)
+- a standard result that loses its input is marked outdated in the standard row and in the user rows of all users
+  (`result::save_mark_of_all`, `sql_mark_of_all`, field `outdated` also in the 19 main result tables of the setup
+  sql); a user row has 1 outdated, 0 current or null for the mark of the standard row (`outdated_of_rows`); each save
+  of a standard number clears the mark of all (`result::mark_of_all`, decided by the developer); a single result load
+  reads the mark of the standard row and of the user row (`load_sql_multi`, `load_user_row`); tests `result_tests`
+  "outdated"; the result sql baselines `result_*by_id*`, `result_*by_grp*`, `*_by_usr_cfg*` and the user inserts
+  `result_*insert_*_user*` change; not verified: the sql of `sql_mark_of_all` for the prime tables and the time of the
+  two updates more per save of a standard result
+- `value_write_url_tests::calculator_resort_write`: usr1 changes the GDP share of the poverty loss by the calculator,
+  runs the job and sees poverty before populism, usr2 not; the restore by `del_usr_cfg` and a second job
+- the unit ui test in `start_ui_tests` with `test_values::value_list_solution_prio_changed_loss_ui()`: the new order for
+  usr1, the old one for usr2
 
 ## swiss german
 
 add the swiss germen (de_ch ? ) language and if there is no explizit entry for either swiss german or high german use an automatic (fixed) translator that replaces ß with ss
 
-## install_ansible.sh
+- real `de_ch` names of the data (e.g. "Velo", "Spital" in `base_data/zh_city.json`) need a fallback to the base
+  language in `sql_creator::language_joins` / `set_field_usr_text_lan`, because a `de_ch` row would hide the German
+  text; until then the data names of `de_ch` are only derived in the frontend
+- a name edited on a `de_ch` page is saved in `de`; the about docs have no `de_ch` translation
+- left with ss: Body-Mass-Index, Nassackerstrasse, Strauss, Masse (mass, crowd), Aussenden, Guss
+- left with ss: `use_cases/npp_ch_vote.json`, because its prime language is Swiss German
 
-create a install_ansible.sh that does on a pur debian server all needed steps to setup an installation using Ansible and using set_env.sh
+- decided: the frontend derivation of the data names is enough, the sql fallback is no task for now
 
-### set_env.sh
+#### can be deleted after the next error free `test/test.php`
 
-create a set_env.sh script that ask the relevant parameters for an deployment and create an .env file
+- `de` with ß: `de.yaml` (24), `config.yaml` (2), the data json of `src/main/resources/messages` (244 in 26 files),
+  the German docs (46 in 5 files); the rule in `docs/llm/json_structure.md`
+- the navbar language menus list Swiss German no longer, only the view of all languages
+  (`languages::MENU_LANGUAGES`); tests `language_tests` "the language menu does not show a regional variant"; the
+  html snapshots with the language menu lose the `q=de_ch` entry (about 200 files)
+- `languages::SWISS_GERMAN` (`de_ch`, row 149 of `languages.csv`) in the menu, `translations/de_ch.yaml` with one own
+  entry, `Translator` with the variant text; the api of a `de_ch` page is called with `q=de`
+- tests in `language_tests::run_regional_variant`; the html and api snapshots with German texts and the language list
+  are regenerated
 
-### review docker
+## reduce test time again
 
-check if the install_docker.sh is still working fine or if some parameters are missing
+check based on docs/llm/exe-log/2026-12-19_test_log.txt and docs/llm/exe-log/2026-12-20_test_log.txt where the testing time has increased and where the process might be improvable. Make sure that there is at least every 2 sec a log entry, but not much more often than 1 sec (a config.yaml value). Note the 1 sec test log update and no timeout messages is as a target also for future changes in /docs/llm/* . Make a plan here first where the test log update is too slow or too fast with suggestions how to fix it.
 
-##  security review
+found in the logs (2026-12-21):
 
-do another complete security review to check again if there are some potential security issues
+| | 2026-12-19 | 2026-12-20 |
+|---|---|---|
+| run time | 3630 s | 3369 s |
+| lines | 6163 | 6155 |
+| gaps above 2 s / 5 s | 1173 / 71 | 987 / 61 |
+| timeout lines | 1071 | 1034 |
 
-## highlight buttons in server_admin.php
+- too slow: the longest gaps are 111 s at the start (`phrase_list_by_parents_verb_select` to `user_list_by_ids`),
+  86 s after "result check expression", 95 s after the import timeout before "db read" and 44 s in the views of the
+  sources and results; a progress line is written only when the step or the sql switches, so a long php step
+  without a switch e.g. the result check or the calculator copies writes none, and the line names the last sql e.g.
+  `config_by_get` and not the step that runs
+- too often: 1101 import lines (an import line about every 0.5 s), 622 `DROP TABLE` lines of the reset, one per table,
+  and 1034 timeout lines, 847 of them of the default limit `test_base::TIMEOUT_LIMIT` of 0.03 s, mostly `unit ui html`
+  (303), while the test groups run in parallel
 
-change the formatting of the main links in server_admin.php so that the buttons have a border and are better visible
+still open:
+
+- the next `test/test.php` log names which step of the 44 s of `triples_by_verb` and of the 86 s of the pdf report
+  "report of three children" (`phrase_data_ui_tests`) takes the time; the font subset of `pdf_font::objects` has no
+  own progress; the 95 s "before db read" is no gap (the group outputs are merged at `finish()`)
+
+- decided: the main run counts as one of the parallel groups (factor 6 with the 5 groups)
+
+#### can be deleted after the next error free `test/test.php`
+
+- `import::progress_due`: an import line at most once per response time target
+- `sql_db::drop_table_list`: the dropped tables of the reset in one line per target
+- `test_base::progress_text`: the progress line names the section, the last test and the step; `ui_list::step_progress`
+  in `calculated_open` and `calculation_detail_tables`; `test_lib::ui_test_cache` attaches the progress
+- `test_base::timeout_limit`: the limit times the parallel groups (`test_processes::groups_at_once`)
+- a waiting api call names its wait by a curl progress callback only for the test log (`rest_call::attach_wait_progress`,
+  only with `on_step`); the loops of `triple_list::get_by_verb` and `names_linked`, the steps and loops of
+  `calculator_report::pdf` and the cells of `ui_list::calculation_table_values` name their progress;
+  `reset_db_forced.php` names the drop of the config table in one line; tests `base_ui_tests::wait_progress_tests` and
+  `triple_list_ui_tests` "progress"
+- the loops of `pdf_writer::output` (`STEP_OUTPUT`), `ui_list::ranked_rows` and `rank_number` name their progress;
+  test `base_ui_tests::loop_progress_tests`
+- the target of the test log in `docs/llm/coding.md`
+
+## fill up data
+
+Read ~/zukunft-tasks/comment_topics_prompts.md, apply "Common rules", then run the prompts e.g. A1 using agents
+
+- the new files are English only, so the translation findings list them; study words with spaces (B1) are listed by
+  `json_validation`
+- decided: A2 keeps the two second values of the leakage threshold (0 ex-post, 0.14 ex-ante); D1 keeps `max(…;…)`,
+  the columns of Germany and Switzerland and the behavioural haircut of 0.3
+
+#### can be deleted after the next error free `test/test.php`
+
+- "European Union" is {union (political) of Europe} also in `carbon_leakage_effect.json`, "greenhouse gas" is
+  {gas of greenhouse} also in `pro_contra_npp_ch.json`, and `emission_cap_reduction_rate_calculator.json` has no
+  `calculator slider` (decided by the developer)
+- A1: `use_cases/emission_cap_reduction_rate_calculator.json` (75 values, 63 calc-validations) and
+  `import/remaining_carbon_budget_global_de_ch.json` (51 values); contradicted: the ETS covers about 40 %, not half
+- A2: `import/carbon_leakage_evidence.json` (39 values) and `use_cases/cbam_product_leakage_tomato_ch_de.json`;
+  contradicted: the cost share of the Swiss CBAM is about 1 % (Ecoplan), not 10-20 %
+- B1: `import/overstimulation_to_populism_evidence_chain.json` (52 values); contradicted: the Flynn reversal starts 1998
+  in Denmark, the democracy decline 2000 at the latest
+- A3: `use_cases/climate_dividend_calculator.json` (Germany and Switzerland, 36 calc-validations); contradicted: the
+  Swiss refund is 5.15 CHF per month (BAFU), not about 8
+- D1: `use_cases/wealth_cap_value_of_statistical_life_calculator.json` (53 calc-validations); contradicted: with the
+  US DOT cap the revenue pays 9.4 % of a basic income of 500 EUR in Germany, not the whole
+- the new use cases are appended to `files::USE_CASE_FILES_AFTER_XBRL`, so they are imported in every setup without
+  an id shift; the import files are in `TEST_DATA_FILES_NOT_REVIEWED`; tests in `import_tests`
+
+
+
+# after release
+
+## Calculator editor
+
+### separate load of language data and the user overwrites
+
+load the user specific data and the translations separate from the main calculation data, so that the frontend has two additional json. This way the standard data for the calculation can be cached in the backend. 
+
+### portfolio split page compared with its sample
+
+**Prompt:** portfolio split page compared with its sample (size L; re-pin, if a formula or a seed object of
+`portfolio_split_calculator.json` is added). The remaining steps fix
+src/test/resources/web/html/use_cases/portfolio_split_calculator_js.html and the related reports.
+
+The open tasks in the suggested order, each with its own log section and a run before the next one:
+
+#### 3. the rows of the import of a bank report (step 7 (13))
+
+"Import" reads a bank report as csv of the bank or as zukunft.com json into the number fields of the holdings and
+names the positions that are only in the file or only on the page (section 67 of
+`docs/llm/dev-log/2026-11-25_csv_child_shares.md`). Decisions of the developer (2026-12-02): nothing is written until
+"Save"; a position of the file that the page does not have gets a row and a holding that the file does not have is
+removed; a bank csv is converted by the server: the page sends the csv to a read-only api that returns the import
+json of `convert_csv` with the kinds of the asset classes and the assumed lot sizes of `bank_position_csv.json`, and the
+script imports that json, so the csv format stays in one place; a csv of "Download" (its first line is the label of a
+table) is not imported, but named in a message, and "Download" stays as it is.
+
+The open steps, each with its own log section and a run before the next one:
+- the read-only api that converts a bank csv to the import json (`convert_csv`) and its use by the import of the page
+  instead of reading the csv in the script; a "Download" csv refused with a message
+- a row on the page for a new position: its word, its is a and is part of triples, its place in the walk
+  (`is follower of`, ranked by the lot value) and the results of its row, calculated by the script, with the hint
+  that it is added on the page only until the save; the kind and the round lot come from the json
+- the remove of a holding that the file has not, with the hint that it is removed on the page only until the save,
+  like the remove of a child (`removedHint`)
+- the save of an added row with its new word and triples, which needs the new kind of save var of task 5, and of a
+  removed row by the exclude of `gx`
+
+#### 4. the source option of a repeated input in the calculator editor
+
+A number of an added instance gets the source of the first instance only if the input item has the keyword
+`calculator source` (section 30 of `docs/llm/dev-log/2026-11-25_csv_child_shares.md`); the calculator editor has no
+options of a repeated input yet, so the keyword is set in the json only. Also a test page with the keyword, because no
+use case has it yet.
+
+#### 5. save FX rates to the database without a full reload and import FX rates
+
+Decisions of the developer (2026-11-29 and 2026-11-30):
+- "Save FX rates" saves the rates to the database and updates the page without a complete reload, if possible (the
+  save with a reload and "Download FX" are done)
+- "Import FX" reads a csv file in the format of "Download FX",
+  `src/test/resources/export/use_cases/portfolio_split_fx_rates_pip.csv`
+  (`from_ccy,to_ccy,pip,number,timestamp,source`, the number as the rate per pip units of the foreign currency), on
+  the page and sets the rate fields: a new currency gets a field, a missing one is removed and a changed rate is
+  changed; nothing is written until "Save FX rates"
+- `src/main/resources/messages/use_cases/fx_rate_convention.json` is the base of the conversion between the file
+  (`pip`, the rate per 1 or 100 units) and the value of the database
+- the save also creates the word and the unit triple (e.g. `NOK` and `CHF per NOK`) of a currency of the file that
+  the database does not know: the save form gets a new kind of var for a new word and triple
+
+Open before the code:
+- the save without a complete reload needs an answer that the script can read, because today the save answers with
+  the whole page and its messages (`frontend::action_calculator_save`), e.g. the answer of the save as json with the
+  messages and the ids of the new values, so that a second save updates the same values
+- the remove of a rate by the import uses the exclude of `gx` of the save form
+- a write workflow test with an adjusted file `src/test/resources/import/use_cases/portfolio_split_fx_rates.csv` that
+  adds one currency, removes another and changes the rate of a third compared to the export file
+
+### Swiss NPP
+
+**Prompt:** id check, use cases of the calculator editor and the sample compare (size L; re-pin, because the ahv vat
+use case gets new data). One phase, three agents in parallel:
+- agent id check: "ID check", the api fixtures like `phrase_data_pv_install.json` in the re-pin check
+- agent ahv vat: "ahv vat", the other targets, their weights and the combined index rating in the use case json
+- agent samples: "config yaml", "more sample" and "compare" of the calculator section below: the pinned views, one
+  check script that every `*_sample.html` has a generated page and is part of the compare and the generation build
+
+#### include the relevant translations in the PDF 
+
+define de, fr and it as relevant translations for the new_ch_npp and include these in the report PDF 
+
+#### add costs of CO2-eq reduction to the npp
+
+#### add additional price study
+
+add the results of this study (https://energiestiftung.ch/media/pages/publikationen/akw-bleiben-kostenfalle-sicherheit-laesst-sich-nicht-wegsparen/371bc6ea6e-1797268620/studie_der_preis_fuer_sicherheit.pdf) to the new ch npp calculator 
+
+### add calculators
+
+#### Nvidia
+
+similar to ABB add a calculator for Nvidia
+
+#### interest rates
+
+#### AI max usage
+
+#### china contraction sector
+
+### add to the calculator a 'Share assumptions and vote' button
+
+and to the "Calculator Editor" a share Calculator vie Mastodon, email, Nostr, ...button
+
+if done remove this prompt from pending.md
+
+**next prompt**
+
+**full test run with re-pin: first /test/reset_db.php, then at least twice /test/test.php**
+
+## table <-> calculator compare
+
+create a script that checks if the value in a table matches the result of the linked calculator. E.g. in the 'global problems' the potential loss of populism is 4 trillion EUR, which should match with the result of the linked calculator.
 
 ## add a new entry to table
 
@@ -216,107 +593,10 @@ if done remove this prompt from pending.md
 
 add a view link type to pin suggested views e.g. if the 'Potential loss of market power' calculator is linked to the 'market power solution' table the other should be shown to the user as a suggested alternative view. This way if the default view is the calculator for the potential gain of the top 'market power reduction' the user can switch easy to the other potential 'market power reduction' solutions.
 
-## table <-> calculator compare
-
-create a script that checks if the value in a table matches the result of the linked calculator. E.g. in the 'global problems' the potential loss of populism is 4 trillion EUR, which should match with the result of the linked calculator.
-
-## Calculator editor
-
-### portfolio split page compared with its sample
-
-**Prompt:** portfolio split page compared with its sample (size L; re-pin, if a formula or a seed object of
-`portfolio_split_calculator.json` is added). The remaining steps fix
-src/test/resources/web/html/use_cases/portfolio_split_calculator_js.html and the related reports.
-
-The open tasks in the suggested order, each with its own log section and a run before the next one:
-
-#### 3. the rows of the import of a bank report (step 7 (13))
-
-"Import" reads a bank report as csv of the bank or as zukunft.com json into the number fields of the holdings and
-names the positions that are only in the file or only on the page (section 67 of
-`docs/llm/log/2026-11-25_csv_child_shares.md`). Decisions of the developer (2026-12-02): nothing is written until
-"Save"; a position of the file that the page does not have gets a row and a holding that the file does not have is
-removed; a bank csv is converted by the server: the page sends the csv to a read-only api that returns the import
-json of `convert_csv` with the kinds of the asset classes and the assumed lot sizes of `bank_position_csv.json`, and the
-script imports that json, so the csv format stays in one place; a csv of "Download" (its first line is the label of a
-table) is not imported, but named in a message, and "Download" stays as it is.
-
-The open steps, each with its own log section and a run before the next one:
-- the read-only api that converts a bank csv to the import json (`convert_csv`) and its use by the import of the page
-  instead of reading the csv in the script; a "Download" csv refused with a message
-- a row on the page for a new position: its word, its is a and is part of triples, its place in the walk
-  (`is follower of`, ranked by the lot value) and the results of its row, calculated by the script, with the hint
-  that it is added on the page only until the save; the kind and the round lot come from the json
-- the remove of a holding that the file has not, with the hint that it is removed on the page only until the save,
-  like the remove of a child (`removedHint`)
-- the save of an added row with its new word and triples, which needs the new kind of save var of task 5, and of a
-  removed row by the exclude of `gx`
-
-#### 4. the source option of a repeated input in the calculator editor
-
-A number of an added instance gets the source of the first instance only if the input item has the keyword
-`calculator source` (section 30 of `docs/llm/log/2026-11-25_csv_child_shares.md`); the calculator editor has no
-options of a repeated input yet, so the keyword is set in the json only. Also a test page with the keyword, because no
-use case has it yet.
-
-#### 5. save FX rates to the database without a full reload and import FX rates
-
-Decisions of the developer (2026-11-29 and 2026-11-30):
-- "Save FX rates" saves the rates to the database and updates the page without a complete reload, if possible (the
-  save with a reload and "Download FX" are done)
-- "Import FX" reads a csv file in the format of "Download FX",
-  `src/test/resources/export/use_cases/portfolio_split_fx_rates_pip.csv`
-  (`from_ccy,to_ccy,pip,number,timestamp,source`, the number as the rate per pip units of the foreign currency), on
-  the page and sets the rate fields: a new currency gets a field, a missing one is removed and a changed rate is
-  changed; nothing is written until "Save FX rates"
-- `src/main/resources/messages/use_cases/fx_rate_convention.json` is the base of the conversion between the file
-  (`pip`, the rate per 1 or 100 units) and the value of the database
-- the save also creates the word and the unit triple (e.g. `NOK` and `CHF per NOK`) of a currency of the file that
-  the database does not know: the save form gets a new kind of var for a new word and triple
-
-Open before the code:
-- the save without a complete reload needs an answer that the script can read, because today the save answers with
-  the whole page and its messages (`frontend::action_calculator_save`), e.g. the answer of the save as json with the
-  messages and the ids of the new values, so that a second save updates the same values
-- the remove of a rate by the import uses the exclude of `gx` of the save form
-- a write workflow test with an adjusted file `src/test/resources/import/use_cases/portfolio_split_fx_rates.csv` that
-  adds one currency, removes another and changes the rate of a third compared to the export file
-
-### Swiss NPP
-
-**Prompt:** id check, use cases of the calculator editor and the sample compare (size L; re-pin, because the ahv vat
-use case gets new data). One phase, three agents in parallel:
-- agent id check: "ID check", the api fixtures like `phrase_data_pv_install.json` in the re-pin check
-- agent ahv vat: "ahv vat", the other targets, their weights and the combined index rating in the use case json
-- agent samples: "config yaml", "more sample" and "compare" of the calculator section below: the pinned views, one
-  check script that every `*_sample.html` has a generated page and is part of the compare and the generation build
-
-#### add costs of CO2-eq reduction to the npp
-
-### add calculators
-
-#### Nvidia
-
-#### interest rates
-
-#### ai max usage
-
-#### china contraction sector
-
-### add to the calculator a 'Share assumptions and vote' button
-
-and to the "Calculator Editor" a share Calculator vie Mastodon, email, Nostr, ...button
-
-if done remove this prompt from pending.md
-
-**next prompt**
-
-**full test run with re-pin: first /test/reset_db.php, then at least twice /test/test.php**
-
 ## csv import defined by phrases
 
 A csv format e.g. of another bank is a definition json of words, triples and values, which `convert_csv` reads
-(`docs/llm/log/2026-11-26_csv_format_phrases.md`). Still open:
+(`docs/llm/dev-log/2026-11-26_csv_format_phrases.md`). Still open:
 - the message `import_csv_unknown_kind` names the asset class of the bank csv, which a second format needs in
   general words
 - a page or an api that converts an uploaded csv (the "Import" button of step 7)
@@ -568,7 +848,7 @@ add other usual math operators that are missing (e.g. tan, mod, ceil, factorial)
 
 ## calculator page without javascript
 
-From the ABB share page (`docs/llm/log/2026-11-28_share_buy_sell_abb_structure.md` section 5):
+From the ABB share page (`docs/llm/dev-log/2026-11-28_share_buy_sell_abb_structure.md` section 5):
 1. the preset links of the page of the server (`ui_list::calculator_presets`) put the numbers of the preset into the
    url, which fill the number fields, but the results are still calculated from the stored values only
    (`system_page::calculation_result` gets no url and `ui_list::calculator_numbers` ignores it), so a preset changes
@@ -684,7 +964,7 @@ adding or changing a verb is at the moment a code change which requires a full t
 
 a session can only be created either via a proper session start via gui or using a predefined api session login that
 uses e.g. a public / private key pair and other extra security (the refused api change outside of a session is done,
-`docs/llm/log/2026-11-28_api_session_relogin.md`)
+`docs/llm/dev-log/2026-11-28_api_session_relogin.md`)
 
 if done remove this prompt from pending.md
 
@@ -2107,7 +2387,7 @@ These reuse the token helpers of `coding_rule_tests` (`brace_end`, `next_code_id
 | 12 | every parameter has a `@param` line | parameter of the signature without a `@param` with the same name in the docblock | — |
 | 13 | no superglobals in methods | `$_GET`, `$_POST`, `$_SESSION`, `$_REQUEST` only in the entry points and the listed bootstrap classes (`server_guard`, `application`, `frontend`) | 32 |
 | 14 | no `break` / `continue` in loops | `break` or `continue` whose next enclosing block is a `for`, `foreach` or `while`, not a `switch` | — |
-| 15 | an error reported on the message is not sent again with the api answer | a bare `log_err(` followed by an add to a message in the same function must be `log_err_reported` (a review of each hit is needed, because the later add can belong to another error; the reported hits are listed in the `log_err_reported` row of the unexpected changes of `docs/llm/log/2026-11-09_save_fields_multi.md`) | 13 to review |
+| 15 | an error reported on the message is not sent again with the api answer | a bare `log_err(` followed by an add to a message in the same function must be `log_err_reported` (a review of each hit is needed, because the later add can belong to another error; the reported hits are listed in the `log_err_reported` row of the unexpected changes of `docs/llm/dev-log/2026-11-09_save_fields_multi.md`) | 13 to review |
 | 16 | a function with a message reports to the user | a bare `log_err(` in a function with a `user_message $msg` parameter, listed in a generated `docs/code_log_err_exceptions.md` that must shrink | — |
 | 17 | every class declares its suggested var name | the opening docblock of a class file names `$abbr` | — |
 | 18 | one `return` per function | a `return` that is neither the last statement nor in a guard clause at the top of the function | — |

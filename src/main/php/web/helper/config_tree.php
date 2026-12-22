@@ -331,7 +331,7 @@ class config_tree
     {
         global $mtr;
         $html = new html_base();
-        $txt = $html->form_view(views::SYSTEM_CONFIG);
+        $txt = $html->form_view_hidden(views::SYSTEM_CONFIG);
         if ($scope != '') {
             $txt .= $html->form_hidden(url_var::CONFIG_PART, $scope);
         }
@@ -357,7 +357,7 @@ class config_tree
         $result = '';
         if ($this->is_admin) {
             $txt = $html->form_session_token();
-            $txt .= $html->form_view(views::SYSTEM_CONFIG);
+            $txt .= $html->form_view_hidden(views::SYSTEM_CONFIG);
             $txt .= $html->form_hidden(url_var::ACTION, url_var::ACTION_CLEAR_CACHE);
             $txt .= $html->form_hidden(url_var::STEP, url_var::STEP_CONFIRMED);
             $tip = $mtr->txt(msg_id::CONFIG_CACHE_CLEAR_TIP);
@@ -519,14 +519,14 @@ class config_tree
             $txt .= $html->form_hidden(url_var::SET_DEFAULT, url_var::TRUE);
         }
         if ($cfn->is_new()) {
-            $txt .= $html->form_view(views::VALUE_ADD);
+            $txt .= $html->form_view_hidden(views::VALUE_ADD);
             $txt .= $html->form_hidden(url_var::PHRASE_LIST, implode(',', $cfn->phr_ids));
         } else {
-            $txt .= $html->form_view(views::VALUE_EDIT);
+            $txt .= $html->form_view_hidden(views::VALUE_EDIT);
             $txt .= $html->form_hidden(url_var::ID, group_id_url::to_url($cfn->id));
         }
         $txt .= $html->form_hidden(url_var::STEP, url_var::STEP_CONFIRMED);
-        $txt .= $html->form_view(views::SYSTEM_CONFIG, prefix: url_var::BACK);
+        $txt .= $html->form_view_hidden(views::SYSTEM_CONFIG, prefix: url_var::BACK);
         $save_txt = $mtr->txt(msg_id::FORM_BUTTON_SAVE);
         $txt .= $html->button_bs($html->icon(icons::SAVE), styles::CONFIG_SAVE, '', url_var::POST_SUBMIT, $save_txt);
         return $html->form_simple(api::MAIN_SCRIPT, html_base::METHOD_POST, $txt);

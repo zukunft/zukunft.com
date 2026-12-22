@@ -59,8 +59,11 @@
       when: zukunft_manage_jobs
       tags: [zukunft, zukunft_jobs]
 
+    # the php scripts of the program by runuser as the web user, because they write e.g. its cache, in which root would
+    # follow a link of the web user; not by become_user, because async writes its status into the home of the user
+    # e.g. /var/www, which belongs to root
     - name: Run all tests, which recreates the database and takes about an hour
-      ansible.builtin.command: php {{ zukunft_www_root }}/test/test.php
+      ansible.builtin.command: runuser -u {{ zukunft_web_user }} -- php {{ zukunft_www_root }}/test/test.php
       async: 7200
       poll: 60
       register: zukunft_test_run
@@ -70,7 +73,7 @@
     # the full load runs the tests without the database read and write tests again and imports the sample data
     # e.g. the base data of the start page, so only once on a new pod that is tested and never on prod
     - name: Load the full initial setup data, which takes about an hour
-      ansible.builtin.command: php {{ zukunft_www_root }}/test/test_full_load.php
+      ansible.builtin.command: runuser -u {{ zukunft_web_user }} -- php {{ zukunft_www_root }}/test/test_full_load.php
       async: 7200
       poll: 60
       register: zukunft_full_load_run
@@ -89,7 +92,7 @@
     # it changes no row of the database: the pinned ids, the rows with a code id, the unit tests and the db read tests
     # without test rows; its errors are counted in the result of the install
     - name: Check the installed pod without a change of its database
-      ansible.builtin.command: php {{ zukunft_www_root }}/test/test_installation.php
+      ansible.builtin.command: runuser -u {{ zukunft_web_user }} -- php {{ zukunft_www_root }}/test/test_installation.php
       register: zukunft_installation_run
       changed_when: false
       tags: [zukunft, zukunft_check]
@@ -98,7 +101,7 @@
     # by http GET without a form: the views, the start pages and the short urls of the pinned views; after the check
     # of the database, because a page call may write e.g. the page cache; its errors are counted in the result
     - name: Check the pages of the pod by http without a form
-      ansible.builtin.command: php {{ zukunft_www_root }}/bin/pod_check.php {{ zukunft_this_url }}
+      ansible.builtin.command: runuser -u {{ zukunft_web_user }} -- php {{ zukunft_www_root }}/bin/pod_check.php {{ zukunft_this_url }}
       register: zukunft_pod_check_run
       changed_when: false
       tags: [zukunft, zukunft_check]

@@ -135,6 +135,8 @@ class users
     const string TEST_SIGNUP_EMAIL = 'system.test.signup@zukunft.com';
     // the fixed id that replaces the volatile database id of the signed up user in the snapshots
     const int TEST_SIGNUP_ID = 99;
+    // the user of the import permission test (security finding 3); the name starts with the test row name part
+    const string TEST_IMPORT_NAME = 'System Test Import User';
 
     // list of predefined usernames used for the system and for testing that are expected to be never used or changed
     const array RESERVED_NAMES = array(
@@ -158,6 +160,7 @@ class users
         self::TEST_USER_NAME,
         self::TEST_USER_NAME_UPDATED,
         self::TEST_SIGNUP_NAME,
+        self::TEST_IMPORT_NAME,
     );
 
     // the names of the anonymous users that the test calls to localhost create, because an

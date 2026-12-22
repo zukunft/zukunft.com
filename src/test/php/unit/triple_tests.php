@@ -108,7 +108,7 @@ class triple_tests
         $t->assert_sql_by_link($sc, $trp);
         $this->assert_sql_by_name_generated($sc, $trp, $t);
 
-        // the texts in the language of the request (docs/llm/log/2026-12-08_language_L3b.md)
+        // the texts in the language of the request (docs/llm/dev-log/2026-12-08_language_L3b.md)
         $t->subheader($ts . 'sql read in a language');
         $sc_lan = new sql_creator();
         $sc_lan->set_language(languages::TRANSLATE_ID);
@@ -123,7 +123,7 @@ class triple_tests
         $t->assert_text_contains($test_name, $qp->name, $lan_ext);
         $test_name = '... that says if the name has been found in the language';
         $t->assert_text_contains($test_name, $qp->sql, triple_fields::FLD_NAME . sql_creator::FLD_EXT_TRANSLATED);
-        // negative: one flag per row, because only the flag of the name is read (docs/llm/log/2026-12-09_language_L4d.md)
+        // negative: one flag per row, because only the flag of the name is read (docs/llm/dev-log/2026-12-09_language_L4d.md)
         $test_name = '... but not for the given name';
         $t->assert_text_not_contains($test_name, $qp->sql, triple_fields::FLD_NAME_GIVEN . sql_creator::FLD_EXT_TRANSLATED);
         // negative: the default language builds the statement of today
@@ -137,7 +137,7 @@ class triple_tests
         $test_name = '... with the name of today';
         $t->assert($test_name, $qp_def->name, $qp->name);
         // the default name is NULL and not FALSE for a row without user row, which would run the sub-select of the
-        // translations for every row of the table (docs/llm/log/2026-12-09_language_L4d.md, follow-up 3)
+        // translations for every row of the table (docs/llm/dev-log/2026-12-09_language_L4d.md, follow-up 3)
         $test_name = 'a name in a language reads the translations of a default name only for a row with that name';
         $sc_lan->reset(sql_db::POSTGRES);
         $qp = $trp->load_sql_by_name($sc_lan, triple_names::PI);
@@ -1198,7 +1198,7 @@ class triple_tests
         $msg_de->reset();
 
         // the generated name in a language is not stored, so the search by name splits it into the from, the verb and
-        // the to (docs/llm/log/2026-12-09_language_L4d.md); a part is "<from>|<verb id>|<to>" for the compare
+        // the to (docs/llm/dev-log/2026-12-09_language_L4d.md); a part is "<from>|<verb id>|<to>" for the compare
         $t->subheader($ts . 'parts of a generated name in a language');
         $test_name = 'a generated German name is split at the German name of the verb';
         $part = $from_de . '|' . verbs::PART_ID . '|' . $to_de;

@@ -38,6 +38,7 @@ use Zukunft\ZukunftCom\main\php\cfg\const\def;
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::DB . 'sql_db.php';
+include_once paths::MODEL_FORMULA . 'formula.php';
 include_once paths::SHARED_CONST . 'words.php';
 include_once paths::SHARED_CONST . 'triples.php';
 include_once paths::SHARED_ENUM . 'change_tables.php';
@@ -46,6 +47,7 @@ include_once paths::SHARED_TYPES . 'phrase_types.php';
 include_once paths::SHARED_TYPES . 'verbs.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
+use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
 use Zukunft\ZukunftCom\main\php\cfg\helper\data_object;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
@@ -84,6 +86,8 @@ class horizontal_write_tests
             // TODO Prio 1 add link and value classes
             if (in_array($class, def::NAME_CLASSES)) {
 
+                // each class reports its own problems, because save() writes nothing after an earlier problem
+                $msg->reset();
                 $test_name = 'insert ' . $lib->class_to_name($class) . ' via SQL function';
                 $obj = $t_map->class_to_add_object($class, $msg, $cac);
                 $t->assert_save($test_name, $obj, $msg);
@@ -126,6 +130,8 @@ class horizontal_write_tests
 
             // TODO Prio 1 add link and value classes
             if (in_array($class, def::NAME_CLASSES)) {
+                // each class reports its own problems, because save() writes nothing after an earlier problem
+                $msg->reset();
                 // reload the object
                 $obj = $t_map->class_to_object($class, $t->usr1);
                 $obj->load_by_id($ids[$class], $msg);
@@ -177,6 +183,8 @@ class horizontal_write_tests
             // TODO Prio 1 add link and value classes
             if (in_array($class, def::NAME_CLASSES)) {
 
+                // each class reports its own problems, because a delete does nothing after an earlier problem
+                $msg->reset();
                 // reload the object
                 $obj = $t_map->class_to_object($class, $t->usr1);
                 $obj->load_by_id($ids[$class], $msg);
@@ -204,7 +212,16 @@ class horizontal_write_tests
                 }
 
                 $test_name = 'reload ' . $lib->class_to_name($class) . ' and check that it has been remove';
+                // before the reload, which resets the object of a deleted row
+                $del_name = $obj->name();
                 $t->assert_false($test_name, $obj->load_by_id($ids[$class], $msg));
+
+                // the word of the formula name goes with the formula (formula::del_links)
+                if ($class == formula::class) {
+                    $test_name = '... and the word of the formula name "' . $del_name . '" has been removed';
+                    $frm_wrd = new word($t->usr1);
+                    $t->assert($test_name, $frm_wrd->load_by_name($del_name, $msg), 0);
+                }
 
                 // delete the second word used for a proper triple creation
                 if ($class == word::class) {

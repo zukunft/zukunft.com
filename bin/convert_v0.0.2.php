@@ -11,13 +11,21 @@
     assignment, source or ref is taken if a real user owns it, has added or changed it according to the change log
     or has an own version of it, and with it every word, triple, formula and source that it needs, whoever owns
     them; the report names each real user with its objects and each skipped object with the reason (the decisions
-    are in docs/llm/log/2026-12-18_v002_convert.md)
+    are in docs/llm/dev-log/2026-12-18_v002_convert.md)
 
     1. create an empty MariaDB or MySQL database e.g. "CREATE DATABASE zukunft_v002;" and load the dump into it
        without the rows of the log tables, which are 98% of the dump:
        php bin/convert_v0.0.2.php --db=zukunft_v002 --user=root --load=/path/zukunft.gz
     2. write the json, the users json and the report:
        php bin/convert_v0.0.2.php --db=zukunft_v002 --user=root --out=/path/zukunft_v0.0.2.json
+    3. or instead of 2. write the sample of the public users for the import test to src/test/resources/import/v002/:
+       php bin/convert_v0.0.2.php --db=zukunft_v002 --user=root --sample
+       --sample=4,997 takes the users with these ids, --sample without ids the users of the public emails e.g.
+       timon@zukunft.com (convert_v002_sample::PUBLIC_EMAILS); the sample has only the objects that these users own,
+       have changed or have an own version of and what their objects need, without the name of an owner; the users
+       json has only the name and the zukunft.com email of these users, so a user without a zukunft.com email stops
+       the sample; no csv is written and the report only by --report=/path/report.md outside the repository,
+       because they name other users
 
     the users json e.g. zukunft_v0.0.2_users.json has the name, the email and the created time of the real users,
     which is the earliest of the old dt, the last logoff and the first change log row, without the password,
@@ -62,12 +70,15 @@
 use Zukunft\ZukunftCom\main\php\cfg\const\def;
 use Zukunft\ZukunftCom\main\php\cfg\const\files;
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
+use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql;
 use Zukunft\ZukunftCom\main\php\cfg\system\job_runner;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\types\formula_types;
 use Zukunft\ZukunftCom\main\php\shared\types\phrase_types;
 use Zukunft\ZukunftCom\main\php\shared\types\ref_types;
+use Zukunft\ZukunftCom\test\php\const\files as test_files;
+use Zukunft\ZukunftCom\test\php\utils\convert_v002_sample;
 
 // refuse to run via a web request, because the conversion may only be started from the command line
 if (PHP_SAPI !== 'cli') {
@@ -84,6 +95,14 @@ const ROOT_PATH = __DIR__ . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR;
 const PHP_PATH = ROOT_PATH . 'src' . DIRECTORY_SEPARATOR . 'main' . DIRECTORY_SEPARATOR . 'php' . DIRECTORY_SEPARATOR;
 include_once PHP_PATH . 'init.php';
 include_once paths::MODEL_SYSTEM . 'job_runner.php';
+
+// set the path const for the test code to write the sample of the public users (mirrors bin/pod_check.php)
+const TEST_PATH = paths::SRC . 'test' . DIRECTORY_SEPARATOR;
+const TEST_PHP_PATH = TEST_PATH . 'php' . DIRECTORY_SEPARATOR;
+const TEST_CONST_PATH = TEST_PHP_PATH . 'const' . DIRECTORY_SEPARATOR;
+include_once TEST_CONST_PATH . 'paths.php';
+include_once test_paths::CONST . 'files.php';
+include_once test_paths::UTILS . 'convert_v002_sample.php';
 
 /**
  * the conversion of the 0.0.2 database to a 0.0.3 import json limited to the data of the real users
@@ -105,13 +124,16 @@ class convert_v002
     const string OPT_INCLUDE = 'include-user';
     const string OPT_EXCLUDE = 'exclude-user';
     const string OPT_TIMEZONE = 'timezone';
+    const string OPT_SAMPLE = 'sample';
     const array OPTIONS = [
         self::OPT_DB, self::OPT_USER, self::OPT_HOST, self::OPT_PORT, self::OPT_SOCKET, self::OPT_LOAD,
         self::OPT_OUT, self::OPT_REPORT, self::OPT_INCLUDE, self::OPT_EXCLUDE, self::OPT_TIMEZONE
     ];
+    // the options whose value may be left out e.g. --sample for the users of the public emails
+    const array OPTIONS_OPTIONAL = [self::OPT_SAMPLE];
     const string USAGE = 'usage: php bin/convert_v0.0.2.php --db=<database> [--user= --host= --port= --socket=]'
     . ' [--load=<dump file>] [--out=<json file> --report=<md file> --include-user=<ids> --exclude-user=<ids>'
-    . ' --timezone=<e.g. Europe/Zurich>]';
+    . ' --timezone=<e.g. Europe/Zurich>] [--sample[=<user ids>] instead of --out]';
     const string PASSWORD_ENV = 'MYSQL_PWD';
     const string OS_USER_ENV = 'USER';
     const string HOST_DEFAULT = 'localhost';
@@ -315,6 +337,7 @@ class convert_v002
     private array $lst = [];     // the old type and link rows: table => id => row
     private array $usr_row = []; // the own versions of the real users: kind => id => user id => row
     private array $sel = [];     // the taken objects: kind => id => why
+    private bool $is_sample = false; // true to write only the sample of the users of --sample
     private array $skp = [];     // the skipped objects: kind => id => why
     private array $nam = [];     // the names in the json: kind => id => name
     private array $key = [];     // the id of a triple or a formula assignment by its linked ids: kind => key => id
@@ -340,7 +363,8 @@ class convert_v002
         if ($result and array_key_exists(self::OPT_LOAD, $opt)) {
             $result = $this->load_dump($opt[self::OPT_DB], $opt[self::OPT_LOAD]);
         }
-        if ($result and array_key_exists(self::OPT_OUT, $opt)) {
+        $this->is_sample = array_key_exists(self::OPT_SAMPLE, $opt);
+        if ($result and (array_key_exists(self::OPT_OUT, $opt) or $this->is_sample)) {
             $result = $this->convert($opt);
         }
         $exit_code = job_runner::EXIT_ERROR;
@@ -357,7 +381,8 @@ class convert_v002
     private function has_task(array $opt): bool
     {
         $has_db = (($opt[self::OPT_DB] ?? '') != '');
-        $has_step = (array_key_exists(self::OPT_LOAD, $opt) or array_key_exists(self::OPT_OUT, $opt));
+        $has_step = (array_key_exists(self::OPT_LOAD, $opt) or array_key_exists(self::OPT_OUT, $opt)
+            or array_key_exists(self::OPT_SAMPLE, $opt));
         $result = ($has_db and $has_step);
         if (!$result) {
             $result = $this->fail(self::USAGE);
@@ -549,6 +574,10 @@ class convert_v002
             $this->select_by_user_rows();
             $this->take_needed();
             $this->set_names();
+        }
+        if ($result and $this->is_sample) {
+            $result = $this->write_sample($opt, $this->json());
+        } elseif ($result) {
             $result = $this->write($opt, $this->json());
         }
         return $result;
@@ -579,9 +608,42 @@ class convert_v002
         }
         ksort($this->usr);
         ksort($this->bot);
-        $result = ($rows !== false and $this->usr != []);
-        if ($rows !== false and $this->usr == []) {
+        $result = ($rows !== false);
+        if ($result and $this->is_sample) {
+            $result = $this->set_sample_users(array_column($rows, null, 'user_id'), (string)$opt[self::OPT_SAMPLE]);
+        } elseif ($result and $this->usr == []) {
             $result = $this->fail('the database has no real user');
+        }
+        return $result;
+    }
+
+    /**
+     * replace the real users with the users of the sample, because only their objects are written
+     * @param array $usr_rows the old rows of all users by user id
+     * @param string $ids_txt the user ids of --sample or an empty string for the users of the public emails
+     * @return bool true if each given user exists and each user of the sample has a zukunft.com email
+     */
+    private function set_sample_users(array $usr_rows, string $ids_txt): bool
+    {
+        $smp = new convert_v002_sample();
+        $ids = $this->id_list($ids_txt);
+        $this->usr = $smp->users($usr_rows, $ids);
+        ksort($this->usr);
+        $mis = $smp->missing($this->usr, $ids);
+        $result = true;
+        if ($ids != [] and $mis != []) {
+            $result = $this->fail('the users ' . implode(', ', $mis) . ' of --' . self::OPT_SAMPLE . ' do not exist');
+        } elseif ($this->usr == []) {
+            $result = $this->fail('the sample has no user, because no user has one of the emails '
+                . implode(', ', convert_v002_sample::PUBLIC_EMAILS));
+        } elseif ($mis != []) {
+            echo 'the sample is without ' . implode(', ', $mis) . ', because no user has this email' . PHP_EOL;
+        }
+        foreach ($this->usr as $usr_id => $row) {
+            if (!$smp->has_public_email($row)) {
+                $result = $this->fail('the user ' . $usr_id . ' is not written to the sample, because the email '
+                    . trim((string)$row['email']) . ' is not a zukunft.com email, which the sample may publish');
+            }
         }
         return $result;
     }
@@ -980,7 +1042,7 @@ class convert_v002
     private function select_by_user_rows(): void
     {
         foreach ($this->usr_row as $knd => $rows) {
-            foreach (array_keys($rows) as $id) {
+            foreach ($rows as $id => $own) {
                 $row = $this->row[$knd][$id] ?? [];
                 if ($row != [] and !$this->is_excluded($row)) {
                     $this->sel[$knd][$id] = $this->sel[$knd][$id] ?? self::BY_USER_ROW;
@@ -1844,6 +1906,9 @@ class convert_v002
                 json_fields::LAST_NAME => $this->text($row['last_name']),
                 json_fields::CREATED => $this->created($usr_id),
             ]);
+            if ($this->is_sample) {
+                $ent = array_intersect_key($ent, array_flip(convert_v002_sample::USER_FIELDS));
+            }
             $nam_key = mb_strtolower($ent[json_fields::NAME] ?? '');
             $eml_key = mb_strtolower($ent[json_fields::EMAIL] ?? '');
             $why = $this->user_problem($row, $nam_key, $nam_used, $eml_key, $eml_used);
@@ -1930,6 +1995,32 @@ class convert_v002
         }
         if ($result) {
             echo 'written ' . $out . ', ' . $usr_out . ', ' . $flt_out . ' and ' . $rpt . PHP_EOL;
+        }
+        return $result;
+    }
+
+    /**
+     * write the json and the users json of the sample for the import test, but no csv, because it names other users
+     * @param array $opt the command line options with the report file outside the repository or without it
+     * @param array $json the import json of the sample users
+     * @return bool true if both json files and the report, if asked for, have been written
+     */
+    private function write_sample(array $opt, array $json): bool
+    {
+        $out = test_files::IMPORT_V002_SAMPLE;
+        $usr_out = test_files::IMPORT_V002_SAMPLE_USERS;
+        $rpt = $opt[self::OPT_REPORT] ?? '';
+        $result = (is_dir(test_paths::IMPORT_V002) or mkdir(test_paths::IMPORT_V002));
+        if (!$result) {
+            $this->fail('the folder ' . test_paths::IMPORT_V002 . ' cannot be created');
+        }
+        $result = ($result and $this->write_json($out, $json) and $this->write_json($usr_out, $this->users_json()));
+        // the users json adds its problems to the report, so the report is written after it
+        if ($result and $rpt != '' and file_put_contents($rpt, $this->report($opt, $json)) === false) {
+            $result = $this->fail('the report cannot be written to ' . $rpt);
+        }
+        if ($result) {
+            echo 'written ' . $out . ' and ' . $usr_out . PHP_EOL;
         }
         return $result;
     }
@@ -2404,5 +2495,7 @@ class convert_v002
 
 }
 
-$opt = getopt('', array_map(fn(string $opt_name) => $opt_name . ':', convert_v002::OPTIONS));
+$opt_names = array_map(fn(string $opt_name) => $opt_name . ':', convert_v002::OPTIONS);
+$opt_optional = array_map(fn(string $opt_name) => $opt_name . '::', convert_v002::OPTIONS_OPTIONAL);
+$opt = getopt('', array_merge($opt_names, $opt_optional));
 exit(new convert_v002()->run($opt ?: []));

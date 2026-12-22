@@ -172,7 +172,7 @@ class formula_tests
 
         // the texts of a formula in the language of the request with the fallback to the default language;
         // a translation row holds only the name and the description, so the formula text, the user text and the
-        // latex are read from the row of the default language (docs/llm/log/2026-12-09_language_L4e.md)
+        // latex are read from the row of the default language (docs/llm/dev-log/2026-12-09_language_L4e.md)
         $t->subheader($ts . 'sql read in a language');
         $sc_lan = new sql_creator();
         $sc_lan->set_language(languages::TRANSLATE_ID);
@@ -261,6 +261,14 @@ class formula_tests
         $t->assert_db_ready($frm);
         $frm = $t_frm->formula_filled_not_db_ready();
         $t->assert_not_db_ready($frm);
+        // the diff of a reloaded formula reads the user text also if the reload has found no row
+        $test_name = 'a formula gives its user text';
+        $frm = $t_frm->formula();
+        $t->assert($test_name, $frm->get_usr_text(), formula_names::SCALE_TO_SEC_EXP);
+        // negative: e.g. a formula that the reload has not found
+        $test_name = '... but a reset formula none and no type error';
+        $frm->reset();
+        $t->assert_null($test_name, $frm->get_usr_text());
 
         $t->subheader($ts . 'row mapper');
         $t->assert_row_mapper_guard($t_frm->formula(), $t_frm->formula_row());
@@ -749,7 +757,7 @@ class formula_tests
         $msg->reset();
 
         // the translations of a formula with the generic code of the named objects; a formula needs no has_cfg,
-        // because it is always exported with its expression (docs/llm/log/2026-12-09_language_L4e.md)
+        // because it is always exported with its expression (docs/llm/dev-log/2026-12-09_language_L4e.md)
         $t->subheader($ts . 'im- and export of a translation');
         $imp_msg = new user_message($t->usr1);
         $name_de = formula_names::SCALE_TO_SEC . ' ' . languages::TRANSLATE;
@@ -778,7 +786,7 @@ class formula_tests
         $t->assert_msg($ts . 'the im- and export of a translation has no message', $imp_msg);
 
         // the user text shown in a language is built from the reference text with the names of the terms in the
-        // language; the stored user text stays in the default language (docs/llm/log/2026-12-09_language_L4e.md)
+        // language; the stored user text stays in the default language (docs/llm/dev-log/2026-12-09_language_L4e.md)
         $t->subheader($ts . 'user text in a language');
         $msg_de = new user_message($t->usr1);
         $msg_de->lan_id = languages::TRANSLATE_ID;

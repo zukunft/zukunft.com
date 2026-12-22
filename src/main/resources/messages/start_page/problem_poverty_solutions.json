@@ -660,7 +660,7 @@
       "name": "roads",
       "translations": {
         "de": {
-          "name": "Strassen"
+          "name": "Straßen"
         },
         "it": {
           "name": "strade"
@@ -1131,7 +1131,7 @@
       "translations": {
         "de": {
           "name": "Lösung gegen Armut",
-          "description": "eine Massnahme, die den Verlust der Armut verringert, hier nach ihrem Anteil am vermiedenen Verlust eingestuft"
+          "description": "eine Maßnahme, die den Verlust der Armut verringert, hier nach ihrem Anteil am vermiedenen Verlust eingestuft"
         },
         "it": {
           "name": "soluzione alla povertà",
@@ -1201,7 +1201,7 @@
       "translations": {
         "de": {
           "name": "Wirtschaftswachstum",
-          "description": "Mass für die Zunahme des Marktwerts von Gütern. siehe Wikipedia: Economic growth (Q189833)"
+          "description": "Maß für die Zunahme des Marktwerts von Gütern. siehe Wikipedia: Economic growth (Q189833)"
         },
         "it": {
           "name": "crescita economica",
@@ -1403,8 +1403,8 @@
       "description": "'anti-corruption measures' is one of the compared poverty solutions.",
       "translations": {
         "de": {
-          "name": "Massnahmen zur Korruptionsbekämpfung (Lösung gegen Armut)",
-          "description": "„Massnahmen zur Korruptionsbekämpfung“ ist eine der verglichenen Lösungen gegen Armut."
+          "name": "Maßnahmen zur Korruptionsbekämpfung (Lösung gegen Armut)",
+          "description": "„Maßnahmen zur Korruptionsbekämpfung“ ist eine der verglichenen Lösungen gegen Armut."
         },
         "it": {
           "name": "misure anticorruzione (soluzione alla povertà)",
@@ -1463,7 +1463,7 @@
       "translations": {
         "de": {
           "name": "allgemeine Grundschulbildung",
-          "description": "jedes Kind schliesst die Grundschule ab"
+          "description": "jedes Kind schließt die Grundschule ab"
         },
         "it": {
           "name": "istruzione primaria universale",
@@ -2304,7 +2304,7 @@
       "translations": {
         "de": {
           "name": "bedingungsloses Grundeinkommen",
-          "description": "eine regelmässige Zahlung an jeden Bürger ohne Bedingungen, das Grundeinkommen von problem_wealth_concentration.json angewandt auf die Armut; umfasst die negative Einkommensteuer"
+          "description": "eine regelmäßige Zahlung an jeden Bürger ohne Bedingungen, das Grundeinkommen von problem_wealth_concentration.json angewandt auf die Armut; umfasst die negative Einkommensteuer"
         },
         "it": {
           "name": "reddito di base universale",
@@ -2605,8 +2605,8 @@
       "description": "all-season roads that connect the villages to the markets",
       "translations": {
         "de": {
-          "name": "ländliche Strassen",
-          "description": "ganzjährig befahrbare Strassen, die die Dörfer mit den Märkten verbinden"
+          "name": "ländliche Straßen",
+          "description": "ganzjährig befahrbare Straßen, die die Dörfer mit den Märkten verbinden"
         },
         "it": {
           "name": "strade rurali",
@@ -2638,8 +2638,8 @@
       "description": "'rural roads' is one of the compared poverty solutions.",
       "translations": {
         "de": {
-          "name": "ländliche Strassen (Lösung gegen Armut)",
-          "description": "„ländliche Strassen“ ist eine der verglichenen Lösungen gegen Armut."
+          "name": "ländliche Straßen (Lösung gegen Armut)",
+          "description": "„ländliche Straßen“ ist eine der verglichenen Lösungen gegen Armut."
         },
         "it": {
           "name": "strade rurali (soluzione alla povertà)",
@@ -3617,7 +3617,7 @@
       "translations": {
         "de": {
           "name": "Sortierung der Lösungen gegen Armut",
-          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen Armut, der grösste potenzielle Gewinn oben"
+          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen Armut, der größte potenzielle Gewinn oben"
         },
         "it": {
           "name": "ordinamento delle soluzioni alla povertà",

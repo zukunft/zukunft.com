@@ -5,7 +5,6 @@ CREATE PROCEDURE source_delete_log_excluded_user
      _field_id_source_name smallint,
      _source_name          text,
      _source_id            bigint)
-
 BEGIN
 
     INSERT INTO changes ( user_id, change_action_id, change_field_id,      old_value,   row_id)
@@ -19,6 +18,9 @@ BEGIN
        AND excluded = 1;
 
 END;
+
+PREPARE source_delete_log_excluded_user_call FROM
+    'SELECT source_delete_log_excluded_user (?,?,?,?,?)';
 
 SELECT source_delete_log_excluded_user
        (3,

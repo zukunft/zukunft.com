@@ -7,7 +7,8 @@ A proper issue ticket should be created for these TODOs notes:
     TODO Release 0.0.3
     TODO target approche to finish frontend: small commits and final solution
 
-    TODO create a converter for the 0.0.2 production database to a json for import
+    TODO test the converter for the 0.0.2 production database to a json for import and add sample
+    TODO test the install script with and without Ansible
 
     ->  launch
 

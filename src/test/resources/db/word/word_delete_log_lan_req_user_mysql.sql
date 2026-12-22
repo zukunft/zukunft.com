@@ -7,7 +7,6 @@ CREATE PROCEDURE word_delete_log_lan_req_user
      _word_name          text,
      _language_id        smallint,
      _word_id            bigint)
-
 BEGIN
 
     INSERT INTO changes ( user_id,     change_action_id, change_field_id,    old_value, row_id,  language_id)
@@ -20,6 +19,9 @@ BEGIN
        AND language_id = _language_id;
 
 END;
+
+PREPARE word_delete_log_lan_req_user_call FROM
+    'SELECT word_delete_log_lan_req_user (?,?,?,?,?,?,?)';
 
 SELECT word_delete_log_lan_req_user
        (2,

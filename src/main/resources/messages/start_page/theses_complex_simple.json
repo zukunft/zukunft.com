@@ -776,7 +776,7 @@
       "translations": {
         "de": {
           "name": "Ausgangswert des globalen Wohlergehens",
-          "description": "Referenzgrösse des Wohlergehens pro Jahr"
+          "description": "Referenzgröße des Wohlergehens pro Jahr"
         },
         "it": {
           "name": "valore di riferimento del benessere globale",

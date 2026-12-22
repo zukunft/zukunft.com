@@ -288,6 +288,10 @@ enum messages: string
     case IMPORT_UPLOAD_EMPTY = 'import_upload_empty';
     case IMPORT_UPLOAD_TOO_BIG = 'import_upload_too_big';
     case IMPORT_UPLOAD_DONE = 'import_upload_done';
+    // the json of api/json PUT is read only up to the import limit (import::body_refused)
+    case IMPORT_BODY_TOO_BIG = 'The json to import is bigger than the import limit of '
+        . self::VAR_START . self::VAR_VALUE_CHK . self::VAR_END
+        . ' MB, so nothing has been imported; please split the file into smaller parts.';
     // a key used twice in one object of an import json (import_file::has_unique_keys)
     case IMPORT_JSON_KEY_DOUBLE = 'import_json_key_double';
     case EXPORT_PHRASE_MISSING = 'export_phrase_missing';
@@ -569,6 +573,9 @@ enum messages: string
     // the setup switches the flag off again, so that it allows one setup only (db_check::switch_setup_off)
     case DB_SETUP_NOT_SWITCHED_OFF = 'The zukunft.com database has been set up, but DB_SETUP could not be switched off '
         . 'in the .env file. Please set DB_SETUP=false by hand, so that an empty database is not set up again.';
+    // the setup drops all tables, so it never runs on a database that has a config table (sql_db::setup_db)
+    case DB_SETUP_REFUSED = 'The setup of the zukunft.com database has been refused, because the database is not empty. '
+        . 'Please reset the database by hand if it should really be created again.';
 
     case LOAD_FORMULA_ID = 'unexpected formula id '
         . self::VAR_START . self::VAR_FORMULA . self::VAR_END
@@ -2110,6 +2117,8 @@ enum messages: string
     case QUALITY_MARK_CONVERTED = 'quality_mark_converted';
     // the last line of the tooltip of a result, because the link leads to the page of the result
     case RESULT_TOOLTIP_DETAILS = 'result_tooltip_details';
+    // the tooltip of the grey "!" behind a result whose input has been deleted (result::outdated_mark)
+    case RESULT_OUTDATED = 'result_outdated';
     // the tag behind the label of an assumption field: a number with a source or an estimate
     case FIELD_TAG_MEASURED = 'field_tag_measured';
     case FIELD_TAG_ASSUMED = 'field_tag_assumed';

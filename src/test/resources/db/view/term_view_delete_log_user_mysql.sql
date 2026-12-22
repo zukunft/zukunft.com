@@ -10,7 +10,6 @@ CREATE PROCEDURE term_view_delete_log_user
      _old_link_id      smallint,
      _old_to_id        bigint,
      _term_view_id     bigint)
-
 BEGIN
 
     INSERT INTO change_links ( user_id, change_action_id, change_table_id, old_text_from, old_text_link, old_text_to, old_from_id, old_link_id, old_to_id, row_id)
@@ -23,6 +22,9 @@ BEGIN
        AND language_id = 1;
 
 END;
+
+PREPARE term_view_delete_log_user_call FROM
+    'SELECT term_view_delete_log_user (?,?,?,?,?,?,?,?,?,?)';
 
 SELECT term_view_delete_log_user
        (3,

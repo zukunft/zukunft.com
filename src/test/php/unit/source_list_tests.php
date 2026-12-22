@@ -64,9 +64,11 @@ class source_list_tests
         $qp = $src_lst->load_sql_by_ids($sc, $trm_ids);
         $usr_id = intval(reset($qp->par));
         $t->assert($test_name, $usr_id, $t->usr2->id());
-        // negative: not with the changes of another user, e.g. the default user of the sql creator
+        // negative: not with the changes of a fixed user, e.g. the default user of the sql creator
         $test_name = '... and not with the changes of another user';
-        $t->assert_false($test_name, $usr_id == $t->usr1->id());
+        $other_qp = new source_list($t->usr1)->load_sql_by_ids($sc, $trm_ids);
+        $other_usr_id = intval(reset($other_qp->par));
+        $t->assert_not($test_name, $other_usr_id, $t->usr2->id());
 
     }
 

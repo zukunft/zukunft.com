@@ -63,6 +63,7 @@ include_once test_paths::CONST . 'files.php';
 include_once test_paths::CONST . 'triple_names.php';
 include_once test_paths::CONST . 'word_names.php';
 include_once test_paths::CREATE . 'test_values.php';
+include_once test_paths::UTILS . 'convert_v002_sample.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\const\def;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
@@ -102,6 +103,7 @@ use Zukunft\ZukunftCom\test\php\create\test_terms;
 use Zukunft\ZukunftCom\test\php\create\test_triples;
 use Zukunft\ZukunftCom\test\php\create\test_values;
 use Zukunft\ZukunftCom\test\php\create\test_words;
+use Zukunft\ZukunftCom\test\php\utils\convert_v002_sample;
 use Zukunft\ZukunftCom\test\php\utils\test_base;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 use Zukunft\ZukunftCom\main\php\cfg\const\files as cfg_files;
@@ -110,6 +112,25 @@ use Zukunft\ZukunftCom\test\php\const\files as test_files;
 
 class import_tests
 {
+
+    // the old user rows of the 0.0.2 sample tests: two public users, a misspelled public email and a private email
+    const int V002_TIMON_ID = 4;
+    const int V002_HEANG_ID = 5;
+    const int V002_TYPO_ID = 7;
+    const int V002_OTHER_ID = 63442;
+    const int V002_MISSING_ID = 99;
+    const array V002_USERS = [
+        self::V002_TIMON_ID => ['user_id' => '4', 'user_name' => 'timon', 'email' => 'timon@zukunft.com'],
+        self::V002_HEANG_ID => ['user_id' => '5', 'user_name' => 'heang', 'email' => ' Heang@Zukunft.com '],
+        self::V002_TYPO_ID => ['user_id' => '7', 'user_name' => 'timon2', 'email' => 'timon@zukkunft.com'],
+        self::V002_OTHER_ID => ['user_id' => '63442', 'user_name' => 'other', 'email' => 'other@gmail.com'],
+    ];
+    const array V002_MISSING_EMAILS = ['linus@zukunft.com', 'julian@zukunft.com'];
+    // the sections of the converted 0.0.2 data whose entries are objects of a user
+    const array V002_OBJECT_SECTIONS = [
+        json_fields::WORDS, json_fields::TRIPLES, json_fields::SOURCES, json_fields::FORMULAS, json_fields::VALUES
+    ];
+    const string V002_SAMPLE_CMD = 'php bin/convert_v0.0.2.php --db=zukunft_v002 --user=root --sample';
 
     // the group id of a value as the calculator editor sends it and as the database uses it, e.g. of word 289
     // and the triples 1997 and 1999; a prime id is at most group_id::JS_INT_MAX, so javascript reads it exactly
@@ -297,6 +318,28 @@ class import_tests
         // start the test section (ts)
         $ts = 'unit import ';
         $t->header($ts);
+
+        // the api import (api/json PUT) needs the same right as the upload of a file
+        $t->subheader($ts . 'api permission');
+        $test_name = 'an admin may import a json by the api';
+        $t->assert_true($test_name, $imp->put_permitted(new user_message($t->usr_admin)));
+        // negative: e.g. a normal user who imports an ip range that blocks every request
+        $test_name = '... but not a normal user';
+        $t->assert_false($test_name, $imp->put_permitted(new user_message($t->usr_normal)));
+        $test_name = '... nor a request without user';
+        $t->assert_false($test_name, $imp->put_permitted(new user_message()));
+        // the api reads one byte more than the limit, so a body with this byte is refused before the import
+        $limit_mb = 0.001;
+        $body_msg = new user_message($t->usr_admin);
+        $test_name = 'the api imports a json up to the import limit';
+        $body_ok = str_repeat(' ', $imp->limit_bytes($limit_mb));
+        $t->assert_false($test_name, $imp->body_refused($body_ok, $limit_mb, $body_msg));
+        $test_name = '... without a message';
+        $t->assert_msg($test_name, $body_msg);
+        $test_name = '... but refuses a json over the limit';
+        $t->assert_true($test_name, $imp->body_refused($body_ok . ' ', $limit_mb, $body_msg));
+        $test_name = '... and tells the user the limit';
+        $t->assert_msg_false($test_name, $body_msg, 'import limit of ' . $limit_mb . ' MB');
 
         // the names of an import file are in the default language, whatever the language of the request
         $t->subheader($ts . 'language');
@@ -1136,6 +1179,45 @@ class import_tests
             $imp->get_data_object($json_array, $msg);
             $t->assert_text_contains($test_name, $msg->all_message_text(), 'does not match');
         }
+
+        // the carbon leakage calculator of one product shows the footprint before and after only by its calc validation
+        $test_name = 'the import of the tomato carbon leakage use case reports no problem';
+        $msg = new user_message($t->usr1);
+        $json_array = json_decode(file_get_contents(cfg_files::CBAM_PRODUCT_LEAKAGE_TOMATO_FILE), true);
+        $dto = $imp->get_data_object($json_array, $msg);
+        $t->assert($test_name, $msg->all_message_text(), '');
+        $test_name = '... and its calc validation reproduces every result of the page';
+        $t->assert($test_name, $dto->result_check_list()->count(), count($json_array[json_fields::CALC_VALIDATION]));
+        // negative: a footprint change that the shares and the intensities do not give is reported
+        $test_name = '... and a changed footprint change is reported';
+        $msg = new user_message($t->usr1);
+        foreach ($json_array[json_fields::CALC_VALIDATION] as $i => $chk) {
+            if ($chk[json_fields::FORMULA] == 'consumption-based footprint change formula') {
+                $json_array[json_fields::CALC_VALIDATION][$i][json_fields::NUMBER] = '-0.13';
+            }
+        }
+        $imp->get_data_object($json_array, $msg);
+        $t->assert_text_contains($test_name, $msg->all_message_text(), 'does not match');
+
+        // the emission cap calculator turns a remaining carbon budget into the annual cut k = E0 / B of the cap
+        $test_name = 'the import of the emission cap reduction rate use case reports no problem';
+        $msg = new user_message($t->usr1);
+        $json_array = json_decode(file_get_contents(cfg_files::EMISSION_CAP_REDUCTION_RATE_CALCULATOR_FILE), true);
+        $dto = $imp->get_data_object($json_array, $msg);
+        $t->assert($test_name, $msg->all_message_text(), '');
+        $test_name = '... and its calc validation reproduces every rate and budget of the page';
+        $t->assert($test_name, $dto->result_check_list()->count(), count($json_array[json_fields::CALC_VALIDATION]));
+        // negative: another budget of the page phrase does not give the stored budget at the cap start
+        $test_name = '... and a changed budget of the page is reported';
+        $msg = new user_message($t->usr1);
+        foreach ($json_array[json_fields::VALUES] as $i => $val) {
+            if (in_array('emission cap reduction rate example', $val[json_fields::WORDS])
+                and in_array('remaining carbon budget', $val[json_fields::WORDS])) {
+                $json_array[json_fields::VALUES][$i][json_fields::NUMBER] = 400;
+            }
+        }
+        $imp->get_data_object($json_array, $msg);
+        $t->assert_text_contains($test_name, $msg->all_message_text(), 'does not match');
 
         // the calc validation of the portfolio split use case must reproduce the holding values, the
         // target, the count and the deviation of every row of the split walk, the remainder of the
@@ -2071,6 +2153,15 @@ class import_tests
         $note = $this->step_note_text($imp, $note_step, triple::class, 8000);
         $t->assert($test_name, $note, '');
 
+        // the import writes at most one line per response time target of config.yaml
+        $test_name = 'an import line is due after the response time target without a line';
+        $t->assert_true($test_name, import::progress_due(1.1, 1.0, false));
+        // negative: a line half a target after the last one is skipped, so that a test run writes no line every 0.5 s
+        $test_name = '... but not half a response time target after the last line';
+        $t->assert_false($test_name, import::progress_due(0.5, 1.0, false));
+        $test_name = '... unless the line is forced e.g. the real speed of a section of a long import';
+        $t->assert_true($test_name, import::progress_due(0.5, 1.0, true));
+
         // a long import checks the throttle for each object, so it reads the response time only once
         global $cfg;
         $cfg_keep = $cfg;
@@ -2290,6 +2381,122 @@ class import_tests
         $grp_id = $upd->db_id(self::TV_GROUP_ID_KEY);
         $t->assert_same($test_name, $grp_id, self::TV_GROUP_ID_KEY);
 
+        $t->subheader($ts . 'v0.0.2 sample');
+        $this->v002_sample_user_tests($t);
+        $this->v002_sample_owner_tests($t);
+        $this->v002_sample_file_tests($t, $ts);
+
+    }
+
+    /**
+     * the users of the sample of bin/convert_v0.0.2.php --sample
+     * @param test_cleanup $t the test environment
+     */
+    private function v002_sample_user_tests(test_cleanup $t): void
+    {
+        $smp = new convert_v002_sample();
+
+        $test_name = 'without ids the users of the public emails';
+        $smp_rows = $smp->users(self::V002_USERS, []);
+        $smp_ids = array_keys($smp_rows);
+        $t->assert($test_name, $smp_ids, [self::V002_TIMON_ID, self::V002_HEANG_ID]);
+        $test_name = '... but no user of a misspelled or a private email';
+        $t->assert_contains_not($test_name, $smp_ids, [self::V002_TYPO_ID, self::V002_OTHER_ID]);
+        $test_name = '... and the public emails without user are named';
+        $missing = $smp->missing($smp_rows, []);
+        $t->assert($test_name, $missing, self::V002_MISSING_EMAILS);
+
+        $test_name = 'with ids the given users';
+        $ids = [self::V002_HEANG_ID, self::V002_OTHER_ID];
+        $given_ids = array_keys($smp->users(self::V002_USERS, $ids));
+        $t->assert($test_name, $given_ids, $ids);
+        $test_name = '... and no other user';
+        $t->assert_contains_not($test_name, $given_ids, [self::V002_TIMON_ID]);
+        $test_name = '... and a given id without user is named';
+        $ids = [self::V002_HEANG_ID, self::V002_MISSING_ID];
+        $missing = $smp->missing($smp->users(self::V002_USERS, $ids), $ids);
+        $t->assert($test_name, $missing, [self::V002_MISSING_ID]);
+
+        $test_name = 'a zukunft.com email may be published';
+        $is_public = $smp->has_public_email(self::V002_USERS[self::V002_HEANG_ID]);
+        $t->assert_true($test_name, $is_public);
+        $test_name = '... but not a misspelled one';
+        $is_public = $smp->has_public_email(self::V002_USERS[self::V002_TYPO_ID]);
+        $t->assert_false($test_name, $is_public);
+        $test_name = '... and not a private one';
+        $is_public = $smp->has_public_email(self::V002_USERS[self::V002_OTHER_ID]);
+        $t->assert_false($test_name, $is_public);
+    }
+
+    /**
+     * the owner check of the converted 0.0.2 data, because the 0.0.3 import ignores an owner field
+     * @param test_cleanup $t the test environment
+     */
+    private function v002_sample_owner_tests(test_cleanup $t): void
+    {
+        $test_name = 'converted entries without owner pass the owner check';
+        $json = [json_fields::WORDS => [[json_fields::NAME => 'Zurich']]];
+        $t->assert($test_name, $this->v002_owner_entries($this->v002_entries($json)), []);
+        $test_name = '... but an entry with an owner is found';
+        $json[json_fields::VALUES] = [[json_fields::NUMBER => '1', json_fields::OWNER => 'timon']];
+        $t->assert($test_name, count($this->v002_owner_entries($this->v002_entries($json))), 1);
+    }
+
+    /**
+     * the files of bin/convert_v0.0.2.php --sample: objects without owner and users with only a public name and email
+     * @param test_cleanup $t the test environment
+     * @param string $ts the name of the test section
+     */
+    private function v002_sample_file_tests(test_cleanup $t, string $ts): void
+    {
+        $files = [test_files::IMPORT_V002_SAMPLE, test_files::IMPORT_V002_SAMPLE_USERS];
+        $missing = array_values(array_filter($files, fn(string $file) => !file_exists($file)));
+        if ($missing != []) {
+            $t->subheader($ts . 'v0.0.2 sample not checked, because ' . implode(' and ', $missing)
+                . ' does not exist yet; create it by ' . self::V002_SAMPLE_CMD);
+        } else {
+            $smp = new convert_v002_sample();
+            $usr_json = json_decode(file_get_contents(test_files::IMPORT_V002_SAMPLE_USERS), true);
+            $users = $usr_json[json_fields::USERS] ?? [];
+            $entries = $this->v002_entries(json_decode(file_get_contents(test_files::IMPORT_V002_SAMPLE), true));
+
+            $test_name = 'the sample has objects';
+            $t->assert_greater_zero($test_name, count($entries));
+            $test_name = '... and no object with an owner, which the import ignores';
+            $t->assert($test_name, $this->v002_owner_entries($entries), []);
+            $test_name = 'the sample has users';
+            $t->assert_greater_zero($test_name, count($users));
+            $test_name = 'the sample users have only a name and an email';
+            $usr_fields = array_unique(array_merge([], ...array_map(array_keys(...), $users)));
+            $other_fields = array_values(array_diff($usr_fields, convert_v002_sample::USER_FIELDS));
+            $t->assert($test_name, $other_fields, []);
+            $test_name = '... which is a zukunft.com email';
+            $private = array_filter($users, fn(array $usr) => !$smp->has_public_email($usr));
+            $private_emails = array_column($private, json_fields::EMAIL);
+            $t->assert($test_name, $private_emails, []);
+        }
+    }
+
+    /**
+     * @param array|null $json the converted 0.0.2 data or null if the file cannot be decoded
+     * @return array the entries of the objects of the data
+     */
+    private function v002_entries(?array $json): array
+    {
+        $result = [];
+        foreach (self::V002_OBJECT_SECTIONS as $sec) {
+            $result = array_merge($result, array_values($json[$sec] ?? []));
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $entries the entries of the objects of the converted 0.0.2 data
+     * @return array the entries with an owner field
+     */
+    private function v002_owner_entries(array $entries): array
+    {
+        return array_values(array_filter($entries, fn(array $ent) => array_key_exists(json_fields::OWNER, $ent)));
     }
 
     /**
@@ -2313,7 +2520,7 @@ class import_tests
      */
     private function response_time_config(test_cleanup $t, float $sec): config_numbers
     {
-        $names = [triples::RESPONSE_TIME, words::MIN, words::FRONTEND, words::BEHAVIOUR];
+        $names = [triples::RESPONSE_TIME, words::TARGET, words::FRONTEND, words::BEHAVIOUR];
         $phr_rows = array_map(fn($name) => [json_fields::NAME => $name], $names);
         $result = new test_values($t)->config_empty();
         $result->set_cache_json([[json_fields::PHRASES => $phr_rows, json_fields::NUMBER => $sec]]);

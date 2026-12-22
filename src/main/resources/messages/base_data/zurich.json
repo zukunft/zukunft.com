@@ -651,7 +651,7 @@
       "translations": {
         "de": {
           "name": "BIP pro Kopf",
-          "description": "das Bruttoinlandsprodukt eines Landes geteilt durch seine Bevölkerung, verwendet als Mass für die durchschnittliche Wirtschaftsleistung pro Person."
+          "description": "das Bruttoinlandsprodukt eines Landes geteilt durch seine Bevölkerung, verwendet als Maß für die durchschnittliche Wirtschaftsleistung pro Person."
         },
         "it": {
           "name": "PIL pro capite",
@@ -1351,7 +1351,7 @@
       "translations": {
         "de": {
           "name": "BIP pro Kopf (Formel)",
-          "description": "die Wirtschaftsleistung pro Einwohner, die das BIP von Ländern mit unterschiedlicher Bevölkerungsgrösse vergleichbar macht und ein grober Indikator für den durchschnittlichen materiellen Lebensstandard ist"
+          "description": "die Wirtschaftsleistung pro Einwohner, die das BIP von Ländern mit unterschiedlicher Bevölkerungsgröße vergleichbar macht und ein grober Indikator für den durchschnittlichen materiellen Lebensstandard ist"
         },
         "it": {
           "name": "PIL pro capite (formula)",

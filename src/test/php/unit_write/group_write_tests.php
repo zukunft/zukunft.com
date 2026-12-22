@@ -108,7 +108,7 @@ class group_write_tests
         $this->group_save_similar($wrd_add_lst[0], $t_phr->phrase_list_small(), $t_phr->phrase_list_small(), $t);
 
         // a group with up to four phrases logs its translations to changes_norm and a group with more than 16
-        // phrases to changes_big (docs/llm/log/2026-12-14_group_translation.md)
+        // phrases to changes_big (docs/llm/dev-log/2026-12-14_group_translation.md)
         $this->run_translations($t, groups::TN_ADD_PRIME_FUNC);
         $this->run_translations($t, groups::TN_ADD_BIG_FUNC);
         $this->run_translated_name_used($t, groups::TN_ADD_PRIME_FUNC, groups::TN_ADD_BIG_FUNC);
@@ -278,11 +278,13 @@ class group_write_tests
 
         // negative: only an admin can take the ownership
         $test_name = 'a user who is no admin cannot take over ' . $grp_name;
-        $t->assert_false($test_name, $grp2->take_ownership($msg2));
-        $test_name = 'an admin takes over the standard translation of ' . $grp_name;
+        $no_admin_ok = $grp2->take_ownership($msg2);
+        $t->assert_false($test_name, $no_admin_ok);
+        $test_name = 'an admin takes over the standard translation of ' . $grp_name . ' with the ownership';
         $grp_adm = new group($t->usr_admin);
         $grp_adm->load_by_id($grp_id, $msg_adm);
-        $t->assert_true('... with the ownership', $grp_adm->take_ownership($msg_adm));
+        $admin_ok = $grp_adm->take_ownership($msg_adm);
+        $t->assert_true($test_name, $admin_ok);
         $t->assert_multi_owner($grp_adm, $t->usr_admin, 'the admin is the owner of ' . $grp_name);
         $test_name = 'the standard translation of ' . $grp_name . ' is moved to the admin';
         $trl_usr = $this->translation_users($grp, $msg);

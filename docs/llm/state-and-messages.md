@@ -704,7 +704,7 @@ the pod, which over the web is never the local admin of the same ip
 (`user::reset_to_anonymous`). The secret is sent only to the server of `THIS_URL`,
 the same scheme, host and port (`rest_call::frontend_headers`), which must
 therefore be the pod itself and never a proxy of another host
-(docs/llm/log/2026-12-10_pod_secret.md).
+(docs/llm/dev-log/2026-12-10_pod_secret.md).
 
 The back part (`9`-prefixed params) only names the page to return to, so it is
 no part of the page cache key (`url_var::without_back`): a page called e.g. from

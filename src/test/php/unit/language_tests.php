@@ -64,6 +64,8 @@ use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\enum\language_codes;
 use Zukunft\ZukunftCom\main\php\shared\enum\language_forms;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\helper\Translator;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\web\frontend;
@@ -72,6 +74,7 @@ use Zukunft\ZukunftCom\main\php\web\html\rest_call;
 use Zukunft\ZukunftCom\main\php\web\types\language_list;
 use Zukunft\ZukunftCom\main\php\web\system\language as ui_language;
 use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
+use Zukunft\ZukunftCom\main\php\web\word\word as word_ui;
 use Zukunft\ZukunftCom\test\php\create\test_languages;
 use Zukunft\ZukunftCom\test\php\create\test_types;
 use Zukunft\ZukunftCom\test\php\create\test_words;
@@ -93,6 +96,14 @@ class language_tests
     const string LANGUAGE_CODE_UNKNOWN = 'xx';
     // a language code of a url that points from the folder of the translation files to config.yaml
     const string LANGUAGE_CODE_PATH = '..' . DIRECTORY_SEPARATOR . 'config';
+    // the texts of de.yaml and de_ch.yaml of the regional variant test
+    const string TEXT_CLOSE_GROUPS_DE = 'Alle Gruppen schließen';
+    const string TEXT_CLOSE_GROUPS_CH = 'Alle Gruppen schliessen';
+    const string TEXT_DELAYED_FIX_DE = 'Ausstehende Fehlerbehebungen';
+    const string TEXT_DELAYED_FIX_CH = 'Pendente Fehlerbehebungen';
+    // a German name with ß and the same name in Swiss German
+    const string NAME_DE = 'Straße';
+    const string NAME_CH = 'Strasse';
 
     function run(test_cleanup $t): void
     {
@@ -385,6 +396,16 @@ class language_tests
         $hi_tag = '<a href="' . $hi_url . '" title="' . languages::EXTRA_NAME . '">';
         $hi_link = $hi_tag . languages::EXTRA_LOCAL_NAME . $a_end;
         $t->assert_text_contains($test_name, $links_extra, $hi_link);
+        // e.g. the regional variant Swiss German, which the German speakers find under German
+        $test_name = 'the language menu does not show a regional variant e.g. Swiss German';
+        $ch_entry = url_var::LANGUAGE . url_var::EQ . languages::SWISS_GERMAN . '"';
+        $t->assert_text_not_contains($test_name, $menu_extra, $ch_entry);
+        // positive: the list of all languages has the regional variant
+        $test_name = '... but the list of all languages shows it by its local name';
+        $ch_url = html_base::start_page_url(languages::SWISS_GERMAN);
+        $ch_tag = '<a href="' . $ch_url . '" title="' . languages::SWISS_GERMAN_NAME . '">';
+        $ch_link = $ch_tag . languages::SWISS_GERMAN_LOCAL_NAME . $a_end;
+        $t->assert_text_contains($test_name, $links_extra, $ch_link);
         // e.g. to leave out the texts of the languages of a config value (ui_list::start_intro_text)
         $test_name = 'the frontend language list has the code ids of its languages';
         $api_json = $t_lan->language_list()->api_json_array([], $msg);
@@ -491,11 +512,79 @@ class language_tests
 
         $test_name = 'the api call without url vars names the language as the first var';
         $t->assert($test_name, $rest->url_with_language(rest_ctrl::PATH, $msg_ui), rest_ctrl::PATH . url_var::PAR . $lan_par);
+
+        // the database has no texts of a regional variant, so the page shows the texts of the base language
+        $test_name = 'the api call of a regional variant asks for its base language e.g. Swiss German for German';
+        $msg_ui->lan = languages::SWISS_GERMAN;
+        $t->assert($test_name, $rest->url_with_language($api_url, $msg_ui), $api_url . url_var::ADD . $lan_par);
         $msg_ui->reset();
 
+        $this->run_regional_variant($t);
         $this->run_translation($t);
         $this->run_translation_export($t);
         $this->run_translation_other_objects($t);
+    }
+
+    /**
+     * the texts of a regional variant: Swiss German writes "ss" for the "ß" of German, except its own texts
+     * @param test_cleanup $t the test environment
+     */
+    private function run_regional_variant(test_cleanup $t): void
+    {
+        $ts = 'unit regional variant ';
+        $t->header($ts);
+        $t->subheader($ts . 'ui texts');
+        $mtr_ch = new Translator(languages::SWISS_GERMAN);
+        $mtr_de = new Translator(languages::TRANSLATE);
+
+        $test_name = 'a German ui text with ß is shown with ss in Swiss German';
+        $t->assert($test_name, $mtr_ch->txt(msg_id::TABLE_EDITOR_CLOSE_GROUPS), self::TEXT_CLOSE_GROUPS_CH);
+        // negative: the German text keeps its ß
+        $test_name = '... but keeps its ß in German';
+        $t->assert($test_name, $mtr_de->txt(msg_id::TABLE_EDITOR_CLOSE_GROUPS), self::TEXT_CLOSE_GROUPS_DE);
+        $test_name = 'an own Swiss German text is shown unchanged';
+        $t->assert($test_name, $mtr_ch->txt(msg_id::ADMIN_TITLE_ERRORS_DELAYED_FIX), self::TEXT_DELAYED_FIX_CH);
+        // negative: German has its own text
+        $test_name = '... and not in German';
+        $t->assert($test_name, $mtr_de->txt(msg_id::ADMIN_TITLE_ERRORS_DELAYED_FIX), self::TEXT_DELAYED_FIX_DE);
+
+        $test_name = 'a regional variant has a text for every message by its base language';
+        $t->assert_true($test_name, Translator::has_texts(languages::SWISS_GERMAN));
+        // negative: its file has only its own texts, so no static start page
+        $test_name = '... but no translation file with every text';
+        $t->assert_false($test_name, Translator::has_language_file(languages::SWISS_GERMAN));
+        $test_name = 'the ui texts of a regional variant follow the page url';
+        $ui_lan = frontend::ui_language(languages::SWISS_GERMAN, language_codes::SYS);
+        $t->assert($test_name, $ui_lan, languages::SWISS_GERMAN);
+        // negative: e.g. US English, which is no variant with own texts, keeps the configured language
+        $test_name = '... but not a regional variant without texts e.g. US English';
+        $ui_lan = frontend::ui_language(languages::US_ENGLISH, language_codes::SYS);
+        $t->assert($test_name, $ui_lan, language_codes::SYS);
+
+        $t->subheader($ts . 'data names');
+        $msg_ui = new user_message_ui();
+
+        $test_name = 'a German name with ß is shown with ss on a Swiss German page';
+        $msg_ui->lan = languages::SWISS_GERMAN;
+        $wrd = new word_ui();
+        $wrd->api_mapper([json_fields::ID => word_names::MATH_ID, json_fields::NAME => self::NAME_DE], $msg_ui);
+        $t->assert($test_name, $wrd->name(), self::NAME_CH);
+        // the conversion is only shown, so that the edit form and a save keep the stored name
+        $test_name = '... but the edit form and the save keep the stored name with ß';
+        $wrd_api = $wrd->api_array([], $msg_ui);
+        $t->assert($test_name, [$wrd->name_to_edit(), $wrd_api[json_fields::NAME]], [self::NAME_DE, self::NAME_DE]);
+        // negative: a name changed by the user is saved as the user has written it
+        $test_name = '... and a name changed by the user is saved as written';
+        $wrd->set_name(self::NAME_CH);
+        $t->assert($test_name, $wrd->name_to_edit(), self::NAME_CH);
+        $msg_ui->reset();
+        // negative: the German page keeps the ß
+        $test_name = '... but with ß on a German page';
+        $msg_ui->lan = languages::TRANSLATE;
+        $wrd = new word_ui();
+        $wrd->api_mapper([json_fields::ID => word_names::MATH_ID, json_fields::NAME => self::NAME_DE], $msg_ui);
+        $t->assert($test_name, $wrd->name(), self::NAME_DE);
+        $msg_ui->reset();
     }
 
     /**
@@ -732,7 +821,7 @@ class language_tests
     /**
      * the translations of a triple and of a link without name, which the export writes with the same code as for
      * a word, and the uniqueness check of a translated name also within the formulas and the verbs of the language
-     * (docs/llm/log/2026-12-09_language_L4a.md)
+     * (docs/llm/dev-log/2026-12-09_language_L4a.md)
      * @param test_cleanup $t the test environment
      */
     private function run_translation_other_objects(test_cleanup $t): void

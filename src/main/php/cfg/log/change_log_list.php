@@ -55,6 +55,7 @@ include_once paths::DB . 'sql_type.php';
 //include_once paths::MODEL_REF . 'ref.php';
 //include_once paths::MODEL_REF . 'source.php';
 //include_once paths::MODEL_RESULT . 'result.php';
+//include_once paths::MODEL_SYSTEM . 'ip_range.php';
 //include_once paths::MODEL_USER . 'user.php';
 //include_once paths::MODEL_USER . 'user_db.php';
 //include_once paths::MODEL_USER . 'user_message.php';
@@ -130,6 +131,7 @@ use Zukunft\ZukunftCom\main\php\cfg\ref\ref_list;
 use Zukunft\ZukunftCom\main\php\cfg\ref\source;
 use Zukunft\ZukunftCom\main\php\cfg\ref\source_list;
 use Zukunft\ZukunftCom\main\php\cfg\result\result;
+use Zukunft\ZukunftCom\main\php\cfg\system\ip_range;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_list;
@@ -942,6 +944,13 @@ class change_log_list extends list_db_read
                 $result = $field_name . '_of_usr';
             } else {
                 $result = 'usr';
+            }
+        } elseif ($class == ip_range::class) {
+            // e.g. the changes of an imported test ip range that the test cleanup removes (import_write_tests)
+            if ($field_name != '') {
+                $result = $field_name . '_of_ipr';
+            } else {
+                $result = 'ipr';
             }
         } elseif (is_subclass_of($class, type_object::class)) {
             // a type row e.g. a sys log function logs to the changes table like the named objects
