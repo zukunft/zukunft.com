@@ -1132,6 +1132,41 @@ class value_tests
         $val_ui->url_mapper([url_var::ID => $val_def->id(), url_var::SET_DEFAULT => url_var::TRUE], $msg_ui);
         $t->assert_true($test_name, $val_ui->api_array([], $msg_ui)[json_fields::SET_DEFAULT] ?? false);
 
+        $t->subheader($ts . 'recalc job');
+        $test_name = 'a changed number requests the recalc job of the depending results';
+        $val_rec = $t_val->value($msg);
+        $db_rec = $val_rec->clone_all();
+        $val_rec->set_number(values::SAMPLE_INT);
+        $t->assert_true($test_name, $val_rec->is_recalc_needed($db_rec));
+        $test_name = '... and a new value too';
+        $t->assert_true($test_name, $val_rec->is_recalc_needed(null));
+        // negative: the results of an unchanged number are still right
+        $test_name = 'an unchanged number requests no recalc job';
+        $t->assert_false($test_name, $val_rec->is_recalc_needed($val_rec->clone_all()));
+        // negative: the import brings its results with the file
+        $test_name = '... and an import neither';
+        $val_rec->recalc_on_save = false;
+        $t->assert_false($test_name, $val_rec->is_recalc_needed($db_rec));
+        $test_name = 'the default of an admin is calculated by the job of the owner of the standard row';
+        $val_rec->set_user($t->usr_admin);
+        $db_rec->set_owner_id($t->usr_system->id());
+        $job_usr = $val_rec->standard_job_user($db_rec);
+        $t->assert($test_name, (string)$job_usr->id(), (string)$t->usr_system->id());
+        // negative: a standard row without owner can be changed by the admin, so the job of the admin is enough
+        $test_name = '... but by the job of the admin for a standard row without owner';
+        $db_rec->set_owner_id(null);
+        $job_usr = $val_rec->standard_job_user($db_rec);
+        $t->assert($test_name, (string)$job_usr->id(), (string)$t->usr_admin->id());
+        $test_name = 'a done delete requests the recalc job of the results that have used the value';
+        $t->assert_true($test_name, $val_rec->is_recalc_needed_after_del(true, new sql_type_list()));
+        // negative: a refused delete has changed no result
+        $test_name = '... but a refused delete not';
+        $t->assert_false($test_name, $val_rec->is_recalc_needed_after_del(false, new sql_type_list()));
+        // negative: the results are removed together with the phrase of the group
+        $test_name = '... and neither the delete together with a phrase';
+        $no_sbx = new sql_type_list([sql_type::NO_USER_SANDBOX]);
+        $t->assert_false($test_name, $val_rec->is_recalc_needed_after_del(true, $no_sbx));
+
         $t->subheader($ts . 'pod settings');
         // the settings below "system configuration > system" are the decision of an admin, the user and select settings not
         $pod_names = config_numbers::CACHE_ALLOWED_NAMES[db_cache_types::TYPES];

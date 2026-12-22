@@ -108,6 +108,7 @@ class sys_log_tests
     CONST string T2_LOG_TRACE = 'the technical trace 2 back description for debugging';
     CONST string T2_FUNC_NAME = 'name 2 of the function that has caused the exception';
     CONST string THROTTLE_FILE_PREFIX = 'zukunft_test_sys_log_throttle_';
+    CONST string THROTTLE_LINK_SUFFIX = '_link';
     // the repeats of the log text for a same start of two texts that is longer than a text cut for a display
     CONST int LONG_TEXT_REPEAT = 4;
     CONST string T2_SOLVE_ID = 'code id 2 of the suggested solver of the problem';
@@ -254,6 +255,13 @@ class sys_log_tests
         $t->assert_true($test_name, $written);
         $test_name = 'the test log waits twice the response time target for a progress line';
         $t->assert($test_name, test_base::PROGRESS_FACTOR, 2);
+        // the reset writes the tables dropped within one response time target in one line
+        $test_name = 'the dropped tables are named in one line';
+        $dropped = array_slice(def::DB_TABLE_LIST, 0, 2);
+        $t->assert($test_name, sql_db::drop_line($dropped), 'DROP TABLE config, sys_log_functions');
+        // negative: without a dropped table no line is written
+        $test_name = '... but no line without a dropped table';
+        $t->assert($test_name, sql_db::drop_line([]), '');
 
         $t->subheader($ts . 'level written to the sys_log');
 
@@ -400,6 +408,25 @@ class sys_log_tests
         \sys_log_insert_allowed($now + text_log::INSERT_WINDOW_SEC, $blocked_file, $note_file);
         $notes = substr_count(file_get_contents($note_file), $blocked_file);
         $t->assert($test_name, $notes, 3);
+        // root runs e.g. the php scripts of the install, so a link of the web user in the cache must not lead root to
+        // write another file e.g. of /etc
+        $link_target = tempnam(sys_get_temp_dir(), self::THROTTLE_FILE_PREFIX);
+        $link_file = $link_target . self::THROTTLE_LINK_SUFFIX;
+        symlink($link_target, $link_file);
+        $test_name = 'a regular state file is safe to write';
+        $t->assert_true($test_name, \is_safe_cache_file($state_file));
+        $test_name = '... but a link is not';
+        $t->assert_false($test_name, \is_safe_cache_file($link_file));
+        $test_name = 'a state file that is a link allows the insert to not lose a log entry';
+        $t->assert_true($test_name, \sys_log_insert_allowed($now, $link_file, $note_file));
+        $test_name = '... but leaves the file of the link unchanged';
+        $t->assert($test_name, file_get_contents($link_target), '');
+        $test_name = '... and is noted in the text error log';
+        $t->assert_text_contains($test_name, file_get_contents($note_file), $link_file . ' is no regular file');
+        $test_name = 'the reset of the throttle refuses a link';
+        $t->assert_false($test_name, \sys_log_throttle_reset($link_file));
+        unlink($link_file);
+        unlink($link_target);
 
         $t->subheader($ts . 'note in the text error log');
 

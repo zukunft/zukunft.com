@@ -801,7 +801,7 @@ class config_numbers extends value_list
         $file_name = $this->cache_file($usr, $phr);
         $array = $this->cache_array($msg);
         $json = json_encode($array);
-        if (file_put_contents($file_name, $json) === false) {
+        if (!is_safe_cache_file($file_name) or file_put_contents($file_name, $json) === false) {
             // only a warning like in write_db_cache, because the user already has the config values, but each request
             // loads them again from the database until the web user may write the file
             log_warning_msg('caching the config for ' . $usr->dsp_id()

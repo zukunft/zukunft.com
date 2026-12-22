@@ -5,7 +5,6 @@ CREATE PROCEDURE value_text_delete_log
      _field_id_text_value smallint,
      _text_value          text,
      _group_id            text)
-
 BEGIN
 
     INSERT INTO change_values_text_norm ( user_id, change_action_id, change_field_id,     old_value,  group_id)
@@ -16,6 +15,9 @@ BEGIN
      WHERE group_id = _group_id;
 
 END;
+
+PREPARE value_text_delete_log_call FROM
+    'SELECT value_text_delete_log (?,?,?,?,?)';
 
 SELECT value_text_delete_log
        (3,

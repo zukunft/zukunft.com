@@ -1579,7 +1579,9 @@ class html_base
      */
     function blocked_link_text(string $url): string
     {
-        $result = 'link to "' . $url . '" is blocked due to the unexpected url scheme';
+        // json encoded, so that e.g. a tab or a line break of the url shows up as \t or \n in the system log
+        $url_txt = json_encode($url, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
+        $result = 'link to ' . $url_txt . ' is blocked due to the unexpected url scheme';
         return $result;
     }
 
@@ -1590,7 +1592,9 @@ class html_base
     private function url_scheme_allowed(string $url): bool
     {
         $result = true;
-        if (preg_match('/^\s*([a-z][a-z0-9+.\-]*):/i', $url, $matches)) {
+        // a browser ignores the control chars and spaces e.g. of 'java\tscript:', so the check does too
+        $url_chk = preg_replace('/[\x00-\x20\x7f]/', '', $url);
+        if (preg_match('/^([a-z][a-z0-9+.\-]*):/i', $url_chk, $matches)) {
             $result = in_array(strtolower($matches[1]), self::LINK_SCHEMES);
         }
         return $result;

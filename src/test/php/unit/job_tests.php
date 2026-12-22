@@ -37,14 +37,17 @@ use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
 include_once paths::MODEL_SYSTEM . 'job_list.php';
 include_once paths::MODEL_SYSTEM . 'job_runner.php';
+include_once paths::SHARED_ENUM . 'change_actions.php';
 include_once paths::SHARED_TYPES . 'job_statuum.php';
 include_once paths::SHARED_TYPES . 'job_types.php';
+include_once test_paths::CREATE . 'test_log.php';
 include_once test_paths::UNIT . 'sys_log_tests.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
+use Zukunft\ZukunftCom\main\php\shared\enum\change_actions;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\cfg\system\job_time;
@@ -54,6 +57,7 @@ use Zukunft\ZukunftCom\main\php\cfg\system\job_runner;
 use Zukunft\ZukunftCom\main\php\shared\types\job_statuum;
 use Zukunft\ZukunftCom\main\php\shared\types\job_types;
 use Zukunft\ZukunftCom\test\php\create\test_jobs;
+use Zukunft\ZukunftCom\test\php\create\test_log;
 use Zukunft\ZukunftCom\test\php\create\test_users;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 use DateTime;
@@ -61,6 +65,10 @@ use DateTimeInterface;
 
 class job_tests
 {
+    // a prime group id and a text group id of the values of an import job
+    const int ROW_ID_PRIME = 12;
+    const string ROW_ID_TEXT = '...1+...2-';
+
     function run(test_cleanup $t): void
     {
         global $sys;
@@ -298,6 +306,30 @@ class job_tests
         $job_lst = new job_list($sys_usr);
         $add_msg = $job_lst->add($t_job->job_value_update());
         $t->assert_msg_false($test_name, $add_msg, job_types::VALUE_UPDATE);
+
+        // the job of a value that the user cannot load is closed only if the change log has the delete of the value
+        $t->subheader($ts . 'deleted value');
+        $t_log = new test_log($t);
+        $test_name = 'a value with a delete in its change log has been deleted';
+        // the action of the factory entry is the add of the value, so the delete is set here
+        $log_del = $t_log->log_value_delete();
+        $log_del->set_action(change_actions::DELETE, $msg);
+        $t->assert_true($test_name, job::has_delete([$t_log->log_value(), $log_del]));
+        // negative: without the delete the row id has never been a value, which is reported
+        $test_name = '... but not a value with only an add';
+        $t->assert_false($test_name, job::has_delete([$t_log->log_value()]));
+        $msg->reset();
+
+        // one job for the values of an import keeps their group ids in one text field
+        $t->subheader($ts . 'row ids of an import');
+        $test_name = 'the int and text group ids of an import are kept';
+        $row_ids = [job_tests::ROW_ID_PRIME, job_tests::ROW_ID_TEXT];
+        $t->assert($test_name, job::row_ids_of_text(job::row_ids_text($row_ids)), $row_ids);
+        // negative: a job of one row writes no list
+        $test_name = '... but a job of one row has none';
+        $t->assert_null($test_name, job::row_ids_text([]));
+        $test_name = '... and reads none';
+        $t->assert($test_name, job::row_ids_of_text(null), []);
 
 
         $t->subheader($ts . 'due job selection');

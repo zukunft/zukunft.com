@@ -154,6 +154,7 @@ include_once paths::MODEL_VIEW . 'view_relation.php';
 include_once paths::MODEL_VIEW . 'view_relation_type.php';
 include_once paths::MODEL_WORD . 'word.php';
 include_once paths::SERVICE . 'config.php';
+include_once paths::SHARED_CONST . 'def.php';
 include_once paths::SHARED_CONST . 'files.php';
 include_once paths::SHARED_CONST . 'triples.php';
 include_once paths::SHARED_CONST . 'users.php';
@@ -289,6 +290,7 @@ use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\service\config;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\files as files_shared;
+use Zukunft\ZukunftCom\main\php\shared\const\def as def_shared;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
@@ -323,6 +325,10 @@ class sql_db
     // these databases can be used at the moment (must be the same as in zu_lib)
     const string POSTGRES = "postgres";
     const string MYSQL = "MySQL";
+    // the server api of php for a script e.g. an install or a test (PHP_SAPI), the only one that may set up the database
+    const string SAPI_CLI = "cli";
+    // the text that the user sees if the database cannot be connected, without the connection details
+    const string MSG_NO_CONNECTION = "Cannot connect to the database";
     const array DB_LIST = [POSTGRES, MYSQL];
 
     const string POSTGRES_PATH = "postgres";
@@ -650,6 +656,13 @@ class sql_db
 
     const string VAL_BOOL_TRUE = '1';
 
+    // the statements of a write block (exe_block): one transaction per block and in postgres one savepoint per statement
+    const string BLOCK_BEGIN = 'BEGIN';
+    const string BLOCK_COMMIT = 'COMMIT';
+    const string BLOCK_SAVEPOINT = 'SAVEPOINT zu_block_row';
+    const string BLOCK_ROLLBACK_ROW = 'ROLLBACK TO SAVEPOINT zu_block_row';
+    const string BLOCK_RELEASE_ROW = 'RELEASE SAVEPOINT zu_block_row';
+
     /*
      * object variables
      */
@@ -659,6 +672,9 @@ class sql_db
     public mysqli|bool $mysql;                      // the MySQL object to the database
 
     private int $reconnect_delay = 0;               // number of seconds of the last reconnect retry delay
+    private int $block_depth = 0;                   // the number of open write blocks, so that an inner block uses the transaction of the outer one
+    private bool $in_block = false;                 // true while the transaction of a write block is open (exe_block)
+    private array $block_created = [];              // the prepared names whose function the running statement of a write block has created, which a rollback of the statement removes again
 
     public ?int $usr_id = null;                     // the user id of the person who request the database changes
     public ?user $usr_req = null;                   // the user requesting the current changes on this connection, set once by the entry point; read by set_class as the default query user (moved off the retired $sys->usr_req)
@@ -882,21 +898,27 @@ class sql_db
                 if ($this->postgres_link !== false) {
                     $result = true;
                 } else {
-                    log_fatal('Cannot connect ' . $this->pg_conn_desc(), 'sql_db->open');
+                    // the connection details e.g. the db user go only to the file log, never to the visitor
+                    log_fatal(self::MSG_NO_CONNECTION, 'sql_db->open', $this->pg_conn_desc($db_name));
                 }
             } catch (Exception $e) {
-                log_fatal('Cannot connect ' . $this->pg_conn_desc() .
-                    ' due to ' . $e->getMessage(), 'sql_db->open');
+                log_fatal(self::MSG_NO_CONNECTION, 'sql_db->open',
+                    $this->pg_conn_desc($db_name) . ' due to ' . $e->getMessage());
             }
         } elseif ($this->db_type == sql_db::MYSQL) {
-            $this->mysql = mysqli_connect(SQL_DB_HOST_MYSQL,
-                SQL_DB_USER_MYSQL, SQL_DB_PASSWD_MYSQL, SQL_DB_NAME_MYSQL, SQL_DB_PORT_MYSQL)
-            or die('Could not connect ' . $this->mysql_conn_desc() .
-                ' ' . mysqli_error($this->mysql));
-            if ($this->mysql !== false) {
-                $result = true;
-            } else {
-                log_fatal('Cannot connect ' . $this->mysql_conn_desc(), 'sql_db->open');
+            // since php 8.1 a failed connect throws a mysqli_sql_exception instead of returning false
+            try {
+                $this->mysql = mysqli_connect(SQL_DB_HOST_MYSQL,
+                    SQL_DB_USER_MYSQL, SQL_DB_PASSWD_MYSQL, SQL_DB_NAME_MYSQL, SQL_DB_PORT_MYSQL);
+                if ($this->mysql !== false) {
+                    $result = true;
+                } else {
+                    log_fatal(self::MSG_NO_CONNECTION, 'sql_db->open',
+                        $this->mysql_conn_desc() . ' ' . mysqli_connect_error());
+                }
+            } catch (Exception $e) {
+                log_fatal(self::MSG_NO_CONNECTION, 'sql_db->open',
+                    $this->mysql_conn_desc() . ' due to ' . $e->getMessage());
             }
         } else {
             log_fatal('Database type ' . $this->db_type . ' not yet implemented', 'sql_db open');
@@ -920,21 +942,26 @@ class sql_db
                 if ($this->postgres_link !== false) {
                     $result = true;
                 } else {
-                    log_fatal('Cannot connect ' . $this->pg_conn_desc_admin(), 'sql_db->open');
+                    log_fatal(self::MSG_NO_CONNECTION, 'sql_db->open', $this->pg_conn_desc_admin());
                 }
             } catch (Exception $e) {
-                log_fatal('Cannot connect ' . $this->pg_conn_desc_admin() .
-                    ' due to ' . $e->getMessage(), 'sql_db open');
+                log_fatal(self::MSG_NO_CONNECTION, 'sql_db open',
+                    $this->pg_conn_desc_admin() . ' due to ' . $e->getMessage());
             }
         } elseif ($this->db_type == sql_db::MYSQL) {
-            $this->mysql = mysqli_connect(SQL_DB_HOST_MYSQL,
-                SQL_DB_ADMIN_USER_MYSQL, SQL_DB_ADMIN_PASSWD_MYSQL, SQL_DB_ADMIN_DB_MYSQL, SQL_DB_PORT_MYSQL)
-            or die('Could not connect ' . $this->mysql_conn_desc_admin() .
-                ' ' . mysqli_error($this->mysql));
-            if ($this->mysql !== false) {
-                $result = true;
-            } else {
-                log_fatal('Cannot connect ' . $this->mysql_conn_desc_admin(), 'sql_db->open');
+            // since php 8.1 a failed connect throws a mysqli_sql_exception instead of returning false
+            try {
+                $this->mysql = mysqli_connect(SQL_DB_HOST_MYSQL,
+                    SQL_DB_ADMIN_USER_MYSQL, SQL_DB_ADMIN_PASSWD_MYSQL, SQL_DB_ADMIN_DB_MYSQL, SQL_DB_PORT_MYSQL);
+                if ($this->mysql !== false) {
+                    $result = true;
+                } else {
+                    log_fatal(self::MSG_NO_CONNECTION, 'sql_db->open',
+                        $this->mysql_conn_desc_admin() . ' ' . mysqli_connect_error());
+                }
+            } catch (Exception $e) {
+                log_fatal(self::MSG_NO_CONNECTION, 'sql_db->open',
+                    $this->mysql_conn_desc_admin() . ' due to ' . $e->getMessage());
             }
         } else {
             log_fatal('Database type ' . $this->db_type . ' not yet implemented', 'sql_db open');
@@ -1094,6 +1121,17 @@ class sql_db
     }
 
     /**
+     * public, because it decides if a failed open may create the database, so it is unit tested
+     * @param string $sapi the server api of php e.g. PHP_SAPI, which is "cli" for an install or a test script
+     * @return bool true if the database user and the database may be created after a failed open: only by a script,
+     *              never by a web request, because the open of a web request may fail only for a moment
+     */
+    function setup_on_failed_open(string $sapi): bool
+    {
+        return $sapi == self::SAPI_CLI;
+    }
+
+    /**
      * create the technical database user
      * and the database structure for the zukunft.com pod
      *
@@ -1183,8 +1221,7 @@ class sql_db
     }
 
     /**
-     * create the database tables and fill it with the essential data
-     * TODO Prio 1 remove or secure before moving to PROD
+     * create the database tables and fill it with the essential data, but only in a database without config table
      *
      * @param user_message $msg to collect the messages that should be shown to the user
      *                          with the user who has requested the setup,
@@ -1192,6 +1229,27 @@ class sql_db
      * @return bool true if the database tables have been created successfully
      */
     function setup_db(user_message $msg): bool
+    {
+        // the setup starts with a reset that drops all tables, so a database with a config table, which may hold user
+        // data, is never set up again e.g. after a connection that has failed only for a moment
+        $result = false;
+        $lib = new library();
+        if ($this->has_table($lib->class_to_name(config::class), $msg, 'check the config table before the setup')) {
+            // the caller logs the message e.g. setup() with log_err
+            $msg->add(msg_id::DB_SETUP_REFUSED, []);
+        } else {
+            $result = $this->setup_db_empty($msg);
+        }
+        return $result;
+    }
+
+    /**
+     * create the database tables of a database without config table and fill it with the essential data
+     *
+     * @param user_message $msg to collect the messages that should be shown to the user
+     * @return bool true if the database tables have been created successfully
+     */
+    private function setup_db_empty(user_message $msg): bool
     {
         global $sys;
         global $db_con;
@@ -1399,11 +1457,9 @@ class sql_db
             . " WHERE table_schema = 'public' AND table_type = 'BASE TABLE';";
         $tbl_lst = $this->fetch_all($sql, $msg);
         if ($tbl_lst !== false) {
-            foreach ($tbl_lst as $tbl) {
-                $tbl_name = $tbl[0];
-                $this->drop_table($tbl_name, $msg);
-                $dropped_objects++;
-            }
+            $tbl_names = array_map(fn(array $tbl) => $tbl[0], $tbl_lst);
+            $this->drop_table_list($tbl_names, $msg);
+            $dropped_objects += count($tbl_names);
         }
 
         // the functions last, after the tables that might use them, so that the setup creates them again like
@@ -3123,7 +3179,15 @@ class sql_db
         // sql db selector
         if ($this->db_type == sql_db::POSTGRES) {
             // Postgres part
-            $result = $this->exe_postgres($sql, $sql_name, $sql_array, $sql_call, $sql_call_name, $log_level);            // check database connection
+            $this->block_savepoint();
+            try {
+                $result = $this->exe_postgres($sql, $sql_name, $sql_array, $sql_call, $sql_call_name, $log_level);
+                $this->block_end_row();
+            } catch (Exception $e) {
+                // before the caller logs the error, because postgres takes no statement in a failed transaction
+                $this->block_rollback_row();
+                throw $e;
+            }
         } elseif ($this->db_type == sql_db::MYSQL) {
             // MySQL part
             $result = $this->exe_mysql($sql, $sql_name, $sql_array, $sql_call, $log_level);            // check database connection
@@ -3132,6 +3196,113 @@ class sql_db
         }
 
         return $result;
+    }
+
+    /**
+     * run the writes of a block e.g. the inserts of 200 words in one transaction, so that the database commits once
+     * per block instead of once per row; in postgres each statement gets a savepoint, so that a failed statement
+     * removes only its own changes and the next statements of the block are still written
+     * the block is committed also after an exception, so that the rows written until then are kept as without block,
+     * and a block inside a block is written in the transaction of the outer block
+     *
+     * @param callable $writes the function that writes the rows of the block e.g. with insert()
+     * @param user_message $msg to report a transaction that could not be started or committed
+     */
+    function exe_block(callable $writes, user_message $msg): void
+    {
+        $is_outer = ($this->block_depth == 0);
+        if ($is_outer) {
+            $this->block_start();
+        }
+        $this->block_depth++;
+        try {
+            $writes();
+        } finally {
+            $this->block_depth--;
+            if ($is_outer) {
+                $this->block_commit($msg);
+            }
+        }
+    }
+
+    /**
+     * start the transaction of a write block; after a failed start each row is written in its own transaction as
+     * without block, so the block has no savepoints and the start is only a warning
+     */
+    private function block_start(): void
+    {
+        if ($this->db_type == sql_db::POSTGRES and $this->postgres_link) {
+            $this->in_block = (pg_query($this->postgres_link, self::BLOCK_BEGIN) !== false);
+        } elseif ($this->db_type == sql_db::MYSQL and $this->mysql) {
+            $this->in_block = mysqli_begin_transaction($this->mysql);
+        }
+        if (!$this->in_block) {
+            log_warning('the transaction of a write block could not be started, so each row is committed on its own');
+        }
+    }
+
+    /**
+     * commit the transaction of a write block
+     * @param user_message $msg to report a commit that has failed, which postgres answers with a rollback
+     */
+    private function block_commit(user_message $msg): void
+    {
+        $committed = true;
+        if ($this->in_block and $this->db_type == sql_db::POSTGRES) {
+            // the commit of a failed transaction e.g. after a raw pg_query is a rollback without returning false
+            $failed = (pg_transaction_status($this->postgres_link) == PGSQL_TRANSACTION_INERROR);
+            $committed = (pg_query($this->postgres_link, self::BLOCK_COMMIT) !== false and !$failed);
+        } elseif ($this->in_block and $this->db_type == sql_db::MYSQL) {
+            $committed = mysqli_commit($this->mysql);
+        }
+        $this->in_block = false;
+        if (!$committed) {
+            log_err_msg('the transaction of a write block could not be committed', $msg);
+        }
+    }
+
+    /**
+     * mark the state before the next statement of a postgres write block (block_rollback_row)
+     * nothing without write block or in mysql, where a failed statement does not stop the transaction
+     */
+    private function block_savepoint(): void
+    {
+        if ($this->in_block and $this->db_type == sql_db::POSTGRES) {
+            $this->block_created = [];
+            pg_query($this->postgres_link, self::BLOCK_SAVEPOINT);
+        }
+    }
+
+    /**
+     * close the savepoint of a statement of a postgres write block, because each open savepoint is a subtransaction
+     * until the commit and hundreds of them slow down postgres; a failed statement that has not thrown an exception
+     * has stopped the transaction, so its changes are removed instead
+     */
+    private function block_end_row(): void
+    {
+        if ($this->in_block and $this->db_type == sql_db::POSTGRES) {
+            if (pg_transaction_status($this->postgres_link) == PGSQL_TRANSACTION_INERROR) {
+                $this->block_rollback_row();
+            } else {
+                pg_query($this->postgres_link, self::BLOCK_RELEASE_ROW);
+            }
+        }
+    }
+
+    /**
+     * remove the changes of the failed statement of a postgres write block, so that the transaction takes the next
+     * statement e.g. the log entry of the error and the next row of the block; the rollback removes also a function
+     * that the statement has created, so its name is removed from the prepared names, which creates it again for the
+     * next row; the prepared statements are kept by postgres and therefore also in the list
+     */
+    private function block_rollback_row(): void
+    {
+        if ($this->in_block and $this->db_type == sql_db::POSTGRES) {
+            pg_query($this->postgres_link, self::BLOCK_ROLLBACK_ROW);
+            pg_query($this->postgres_link, self::BLOCK_RELEASE_ROW);
+            $this->prepared_sql_names = array_values(array_diff($this->prepared_sql_names, $this->block_created));
+            $this->block_created = [];
+        }
     }
 
     /**
@@ -3248,6 +3419,10 @@ class sql_db
                         throw new Exception('Database error ' . pg_last_error($this->postgres_link) . ' when preparing ' . $sql);
                     } else {
                         $this->prepared_sql_names[] = $sql_name;
+                        // a created function is part of the transaction, unlike a prepared statement (block_rollback_row)
+                        if ($this->in_block and str_starts_with($sql, sql::CREATE)) {
+                            $this->block_created[] = $sql_name;
+                        }
                     }
                 }
                 // prepare the call query if needed
@@ -3571,14 +3746,23 @@ class sql_db
     }
 
     /**
-     * @param string|int $list a list parameter of the sql creator e.g. {1,2} or {a,"b, c"}, or a single value
+     * @param string|int $list a list parameter of the sql creator e.g. {1,2} or {"a","b, c","d\"e"}, or a single value
      * @return array the entries as text, or only null for an empty list, because IN (null) selects nothing
      */
     private function mysql_list_entries(string|int $list): array
     {
         $result = [$list];
         if (str_starts_with($list, '{') and str_ends_with($list, '}')) {
-            $result = str_getcsv(substr($list, 1, -1), ',', '"', '');
+            $result = [null];
+            // a quoted entry like the postgres array literal of sql_creator::str_array_quote or a number
+            $found = preg_match_all('/"((?:[^"\\\\]|\\\\.)*)"|([^,]+)/s', substr($list, 1, -1),
+                $matches, PREG_SET_ORDER | PREG_UNMATCHED_AS_NULL);
+            if ($found > 0) {
+                $result = [];
+                foreach ($matches as $match) {
+                    $result[] = $match[1] === null ? $match[2] : preg_replace('/\\\\(.)/s', '$1', $match[1]);
+                }
+            }
         }
         return $result;
     }
@@ -5112,7 +5296,8 @@ class sql_db
         // exe traces the write at url_var::DEBUG_LEVEL_DB_WRITE (from '&debug=6' upward) using this description
         $err_msg = 'Delete of ' . $description . ' failed';
         try {
-            $sql_result = $this->exe($qp->sql, $qp->name, $qp->par, $qp->call_sql, '',
+            // with the call name the values are given by pg_execute and never become part of the sql
+            $sql_result = $this->exe($qp->sql, $qp->name, $qp->par, $qp->call_sql, $qp->call_name,
                 sys_log_levels::ERROR_ID, $description);
             if ($this->db_type == sql_db::POSTGRES) {
                 $sql_error = pg_result_error($sql_result);
@@ -6032,13 +6217,62 @@ class sql_db
         }
     }
 
-    function drop_table(string $table_name, user_message $msg): void
+    /**
+     * drop the given tables and write them in one line per response time target of config.yaml, so that the log of a
+     * reset has no line per table
+     *
+     * @param array $table_names the names of the tables to drop, the least dependent first
+     * @param user_message $msg to collect the messages that should be shown to the user immediately
+     * @return void
+     */
+    function drop_table_list(array $table_names, user_message $msg): void
+    {
+        global $sys;
+        global $cfg;
+
+        $after_sec = (float)($cfg?->get_by([triples::RESPONSE_TIME, words::TARGET, words::FRONTEND, words::BEHAVIOUR],
+            def_shared::FALLBACK_RESPONSE_TIME_TARGET) ?? def_shared::FALLBACK_RESPONSE_TIME_TARGET);
+        $not_logged = [];
+        foreach ($table_names as $table_name) {
+            $this->drop_table($table_name, $msg, false);
+            $not_logged[] = $table_name;
+            if ($sys->log_txt->progress(self::drop_line($not_logged), $after_sec)) {
+                $not_logged = [];
+            }
+        }
+        if ($not_logged != []) {
+            $sys->log_txt->echo_log(self::drop_line($not_logged));
+        }
+    }
+
+    /**
+     * @param array $table_names the dropped tables that the log does not name yet
+     * @return string the log line of the dropped tables e.g. "DROP TABLE config, sys_log", empty without a table
+     */
+    static function drop_line(array $table_names): string
+    {
+        $result = '';
+        if ($table_names != []) {
+            $result = 'DROP TABLE ' . implode(', ', $table_names);
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $table_name the name of the table to drop
+     * @param user_message $msg to collect the messages that should be shown to the user immediately
+     * @param bool $log false if the caller writes the dropped tables in one line (drop_table_list)
+     * @return void
+     */
+    function drop_table(string $table_name, user_message $msg, bool $log = true): void
     {
         global $sys;
 
         $sys->times->switch(system_time_type::DB_WRITE);
 
-        $sys->log_txt->echo_log('DROP TABLE ' . $table_name);
+        if ($log) {
+            $sys->log_txt->echo_log(self::drop_line([$table_name]));
+        }
         if ($this->has_table($table_name, $msg)) {
             $sql = 'drop table ' . $table_name . ' cascade;';
             try {

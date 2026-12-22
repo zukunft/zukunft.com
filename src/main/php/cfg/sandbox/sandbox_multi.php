@@ -3133,15 +3133,12 @@ class sandbox_multi extends db_object_multi_user
         // merge all together and create the function
         $qp->sql = $qp_func->sql . ' ' . $sql . ';';
 
-        // create the function call with the name of the function, which can have the field of the log as suffix
+        $qp->par = $fvt_lst_out->values();
+
+        // create the prepared function call with the name of the function, which can have the field of the log as suffix
         // e.g. for the removal of a translation without name (sql_delete)
-        $qp->call_sql = ' ' . sql::SELECT . ' ' . $qp->name . ' (';
-
-        $call_val_str = $fvt_lst_out->par_sql($sc);
-
-        $qp->call_sql .= $call_val_str . ');';
-
-        return $qp;
+        // the values e.g. the stored name are given by pg_execute and never become part of the sql (sql injection)
+        return $sc->sql_call($qp, $qp->name, $fvt_lst_out);
     }
 
     /**

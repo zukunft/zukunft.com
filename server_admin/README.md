@@ -85,7 +85,7 @@ The **Update program** and **Upgrade database** buttons run
 must be in place for that:
 
 1. a **passwordless sudo** rule for the web server user (`www-data` on Debian),
-   scoped to exactly that one script,
+   pinned to the three sub-commands of that one script,
 2. the **execute bit** on `script/server_admin.sh` and `script/update.sh`,
 3. a git **`safe.directory`** exception for the web root — the update runs as
    root while the web root belongs to another user, and git rejects a repo owned
@@ -106,7 +106,7 @@ easy to review and remove:
 # /etc/sudoers.d/zukunft-server-admin  (chmod 0440, edit via visudo)
 # e.g. sudo visudo -f /etc/sudoers.d/zukunft-server-admin 
 #      and add this line:
-www-data ALL=(root) NOPASSWD: /var/www/html/script/server_admin.sh
+www-data ALL=(root) NOPASSWD: /var/www/html/script/server_admin.sh update-program, /var/www/html/script/server_admin.sh upgrade-database, /var/www/html/script/server_admin.sh update-pinned-pages
 # ... and 
 sudo chmod +x /var/www/html/script/update.sh 
 sudo chmod +x /var/www/html/script/server_admin.sh 
@@ -117,8 +117,9 @@ sudo git config --system --add safe.directory /var/www/html
 Adjust the user and the absolute path to your install (`WEB_USER` and
 `WWW_ROOT` in `.env`). Use `--system` (writes `/etc/gitconfig`), **not**
 `--global`: sudo may keep the caller's `HOME`, so root's global config is not
-reliably `/root/.gitconfig`. Keep the sudo rule pinned to the single script —
-never grant the web user broader sudo. `update-program` pulls from the
+reliably `/root/.gitconfig`. Keep the sudo rule pinned to the three sub-commands
+(the same rule as `script/admin_sudoers.sh` writes) — never grant the web user
+broader sudo. `update-program` pulls from the
 repository configured as `SOURCE_REPO_URL` in `.env`, so an update can only ever
 come from that source.
 

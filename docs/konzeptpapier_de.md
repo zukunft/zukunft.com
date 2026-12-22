@@ -15,7 +15,7 @@ Dieses Papier schlägt vor, drei bisher getrennt behandelte Konzepte zu einer op
 
 ## 1. Ausgangslage: Drei Probleme der Entscheidungsfindung
 
-Gesellschaftliche Entscheidungen — ob über Steuerpolitik, Klimamassnahmen oder Infrastruktur — leiden unter drei systematischen Defiziten:
+Gesellschaftliche Entscheidungen — ob über Steuerpolitik, Klimamaßnahmen oder Infrastruktur — leiden unter drei systematischen Defiziten:
 
 **Verzerrung durch Eigeninteresse.** Entscheidungsträger wissen, welche Position sie in der Gesellschaft einnehmen, und entscheiden entsprechend. Rawls hat dieses Problem 1971 in *A Theory of Justice* identifiziert und den Schleier des Nichtwissens als Gedankenexperiment vorgeschlagen, das aber theoretisch geblieben ist.
 
@@ -87,7 +87,7 @@ Quellcode: [github.com/zukunft](https://github.com/zukunft)
 
 Die vorgeschlagene Methode ist kein Ersatz für demokratische Abstimmungen, sondern ein vorgelagertes Instrument zur Verbesserung der Entscheidungsgrundlagen. Offene Fragen betreffen unter anderem:
 
-- Die praktische Skalierbarkeit auf grosse Teilnehmerzahlen
+- Die praktische Skalierbarkeit auf große Teilnehmerzahlen
 - Die Qualitätssicherung der Daten im Giant Global Graph
 - Die Frage, wie vollständig der Schleier des Nichtwissens in einem digitalen System tatsächlich hergestellt werden kann
 - Die Akzeptanz eines solchen Verfahrens bei Stimmberechtigten und Institutionen

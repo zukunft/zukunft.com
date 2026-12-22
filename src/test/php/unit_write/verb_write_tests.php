@@ -38,6 +38,8 @@ include_once paths::SHARED_CONST . 'users.php';
 include_once paths::SHARED_TYPES . 'verbs.php';
 
 use DateTime;
+use Zukunft\ZukunftCom\main\php\cfg\user\user;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\web\log\change_log_named;
@@ -146,11 +148,29 @@ class verb_write_tests
         $test_name = '... and shows its name';
         $trp_vrb_name = $trp->get_verb_name();
         $t->assert($test_name, $trp_vrb_name, verbs::TEST_ADD_NAME);
+        // the usage check comes before the last used verb of every user is cleared
+        $test_name = '... and an admin cannot delete the verb while the triple uses it';
+        $msg_adm = new user_message($t->usr_admin);
+        $t->usr2->update_last_used(user_db::FLD_VERB, $vrb_id, $msg);
+        $vrb->set_user($t->usr_admin);
+        $t->assert_false($test_name, $vrb->del($msg_adm));
+        $test_name = '... and is told';
+        $t->assert_text_contains($test_name, $msg_adm->text(), verbs::TEST_ADD_NAME);
+        $test_name = '... and the last used verb of a user is kept';
+        $usr = new user();
+        $usr->load_by_id($t->usr2->id(), $msg);
+        $usr_vrb_id = $usr->vrb?->id();
+        $t->assert($test_name, $usr_vrb_id, $vrb_id);
         // the triple first, because a used verb is not deleted
         $test_name = '... and the verb can be deleted after the triple';
         $trp->del($msg);
         $vrb->set_user($t->usr1);
         $t->assert_true($test_name, $vrb->del($msg));
+        $test_name = '... which clears the last used verb of the user';
+        $usr = new user();
+        $usr->load_by_id($t->usr2->id(), $msg);
+        $usr_vrb_id = $usr->vrb?->id();
+        $t->assert_null($test_name, $usr_vrb_id);
         $msg->reset();
 
         // TODO Prio 2 add more tests e.g. that a verb name cannot be used for a word any more

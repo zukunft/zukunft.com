@@ -648,7 +648,7 @@
       "name": "regular",
       "translations": {
         "de": {
-          "name": "regelmässig",
+          "name": "regelmäßig",
           "description": "beschreibt ein Polygon, dessen Seiten und Winkel alle gleich sind"
         },
         "it": {
@@ -1311,7 +1311,7 @@
       "translations": {
         "de": {
           "name": "Zeitverwendungserhebung",
-          "description": "eine regelmässige Erhebung, in der Menschen festhalten, wie sie jede Stunde eines Tages verbringen, die Grundlage für die Bewertung der unbezahlten Arbeit"
+          "description": "eine regelmäßige Erhebung, in der Menschen festhalten, wie sie jede Stunde eines Tages verbringen, die Grundlage für die Bewertung der unbezahlten Arbeit"
         },
         "it": {
           "name": "indagine sull'uso del tempo",
@@ -1416,7 +1416,7 @@
       "translations": {
         "de": {
           "name": "Bewertung kostenloser Güter",
-          "description": "die regelmässige amtliche Schätzung dessen, was die Nutzer verlangen würden, um auf einen kostenlosen digitalen Dienst zu verzichten, veröffentlicht als Ergänzungstabelle"
+          "description": "die regelmäßige amtliche Schätzung dessen, was die Nutzer verlangen würden, um auf einen kostenlosen digitalen Dienst zu verzichten, veröffentlicht als Ergänzungstabelle"
         },
         "it": {
           "name": "valutazione dei beni gratuiti",
@@ -1573,7 +1573,7 @@
       "description": "the update of the base year and of the data sources of the national accounts at least every five years",
       "translations": {
         "de": {
-          "name": "regelmässige BIP-Umbasierung",
+          "name": "regelmäßige BIP-Umbasierung",
           "description": "die Aktualisierung des Basisjahres und der Datenquellen der volkswirtschaftlichen Gesamtrechnungen mindestens alle fünf Jahre"
         },
         "it": {
@@ -1606,8 +1606,8 @@
       "description": "'regular GDP rebasing' is one of the compared GDP mismeasurement solutions.",
       "translations": {
         "de": {
-          "name": "regelmässige BIP-Umbasierung (Lösung gegen die BIP-Fehlmessung)",
-          "description": "„regelmässige BIP-Umbasierung“ ist eine der verglichenen Lösungen gegen die BIP-Fehlmessung."
+          "name": "regelmäßige BIP-Umbasierung (Lösung gegen die BIP-Fehlmessung)",
+          "description": "„regelmäßige BIP-Umbasierung“ ist eine der verglichenen Lösungen gegen die BIP-Fehlmessung."
         },
         "it": {
           "name": "ribasamento regolare del PIL (soluzione alla misurazione errata del PIL)",
@@ -2344,7 +2344,7 @@
       "translations": {
         "de": {
           "name": "Nettoinlandsprodukt",
-          "description": "die Verwendung des BIP abzüglich der Abschreibungen auf das produzierte Kapital als Hauptmass der Wirtschaftsleistung"
+          "description": "die Verwendung des BIP abzüglich der Abschreibungen auf das produzierte Kapital als Hauptmaß der Wirtschaftsleistung"
         },
         "it": {
           "name": "prodotto interno netto",
@@ -2572,7 +2572,7 @@
       "translations": {
         "de": {
           "name": "Nachhaltigkeitsberichterstattung von Unternehmen",
-          "description": "der verpflichtende Bericht der grossen Unternehmen über ihre Emissionen, ihren Ressourcenverbrauch und ihre sozialen Auswirkungen nach geprüften Standards"
+          "description": "der verpflichtende Bericht der großen Unternehmen über ihre Emissionen, ihren Ressourcenverbrauch und ihre sozialen Auswirkungen nach geprüften Standards"
         },
         "it": {
           "name": "rendicontazione societaria di sostenibilità",
@@ -2828,7 +2828,7 @@
       "translations": {
         "de": {
           "name": "Erhebung zum subjektiven Wohlbefinden",
-          "description": "eine regelmässige amtliche Erhebung der Lebenszufriedenheit und der Stimmung einer repräsentativen Stichprobe der Bevölkerung"
+          "description": "eine regelmäßige amtliche Erhebung der Lebenszufriedenheit und der Stimmung einer repräsentativen Stichprobe der Bevölkerung"
         },
         "it": {
           "name": "indagine sul benessere soggettivo",
@@ -3697,7 +3697,7 @@
       "translations": {
         "de": {
           "name": "Sortierung der Lösungen gegen die BIP-Fehlmessung",
-          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen die BIP-Fehlmessung, der grösste potenzielle Gewinn oben"
+          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen die BIP-Fehlmessung, der größte potenzielle Gewinn oben"
         },
         "it": {
           "name": "ordinamento delle soluzioni alla misurazione errata del PIL",

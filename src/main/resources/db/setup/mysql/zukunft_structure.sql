@@ -381,6 +381,7 @@ CREATE TABLE IF NOT EXISTS jobs
     parameter       bigint    DEFAULT NULL COMMENT 'id of the phrase with the snapped parameter set for this job start',
     change_field_id smallint  DEFAULT NULL COMMENT 'e.g. for undo jobs the id of the field that should be changed',
     row_id          text      DEFAULT NULL COMMENT 'e.g. for undo jobs the id of the row that should be changed',
+    row_ids         text      DEFAULT NULL COMMENT 'the ids of the rows of a job for several rows as a json list e.g. the values of an import',
     source_id       bigint    DEFAULT NULL COMMENT 'used for import to link the source',
     ref_id          bigint    DEFAULT NULL COMMENT 'used for import to link the reference',
     priority        smallint  DEFAULT NULL COMMENT 'the base priority of the job',
@@ -2841,6 +2842,7 @@ CREATE TABLE IF NOT EXISTS results
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
     protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
     PRIMARY KEY (group_id)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to cache the formula numeric results related to up to 16 phrases';
 
@@ -2859,6 +2861,7 @@ CREATE TABLE IF NOT EXISTS user_results
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
     protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
     PRIMARY KEY (group_id, user_id)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to cache the user-specific changes of numeric results related to up to 16 phrases';
 
@@ -2882,6 +2885,7 @@ CREATE TABLE IF NOT EXISTS results_prime
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
     protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
     PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to cache the formula most often requested numeric results related up to four prime phrase';
 
@@ -2903,6 +2907,7 @@ CREATE TABLE IF NOT EXISTS user_results_prime
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
     protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
     PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, user_id)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to store the user-specific changes for the most often requested numeric results related up to four prime phrase';
 
@@ -2930,6 +2935,7 @@ CREATE TABLE IF NOT EXISTS results_main
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
     protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
     PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, phrase_id_5, phrase_id_6, phrase_id_7, phrase_id_8)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to cache the formula second most often requested numeric results related up to eight prime phrase';
 
@@ -2955,6 +2961,7 @@ CREATE TABLE IF NOT EXISTS user_results_main
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
     protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
     PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, phrase_id_5, phrase_id_6, phrase_id_7, phrase_id_8, user_id)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to store the user-specific changes to cache the formula second most often requested numeric results related up to eight prime phrase';
 
@@ -2975,6 +2982,7 @@ CREATE TABLE IF NOT EXISTS results_big
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
     protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
     PRIMARY KEY (group_id)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to cache the formula numeric results related to more than 16 phrases';
 
@@ -2993,6 +3001,7 @@ CREATE TABLE IF NOT EXISTS user_results_big
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
     protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
     PRIMARY KEY (group_id, user_id)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to store the user-specific changes of numeric results related to more than 16 phrases';
 
@@ -3058,6 +3067,7 @@ CREATE TABLE IF NOT EXISTS results_text
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
     protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
     PRIMARY KEY (group_id)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to cache the formula text results related to up to 16 phrases';
 
@@ -3076,6 +3086,7 @@ CREATE TABLE IF NOT EXISTS user_results_text
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
     protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
     PRIMARY KEY (group_id, user_id)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to cache the user-specific changes of text results related to up to 16 phrases';
 
@@ -3099,6 +3110,7 @@ CREATE TABLE IF NOT EXISTS results_text_prime
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
     protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
     PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to cache the formula most often requested text results related up to four prime phrase';
 
@@ -3120,6 +3132,7 @@ CREATE TABLE IF NOT EXISTS user_results_text_prime
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
     protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
     PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, user_id)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to store the user-specific changes for the most often requested text results related up to four prime phrase';
 
@@ -3147,6 +3160,7 @@ CREATE TABLE IF NOT EXISTS results_text_main
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
     protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
     PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, phrase_id_5, phrase_id_6, phrase_id_7, phrase_id_8)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to cache the formula second most often requested text results related up to eight prime phrase';
 
@@ -3172,6 +3186,7 @@ CREATE TABLE IF NOT EXISTS user_results_text_main
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
     protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
     PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, phrase_id_5, phrase_id_6, phrase_id_7, phrase_id_8, user_id)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to store the user-specific changes to cache the formula second most often requested text results related up to eight prime phrase';
 
@@ -3192,6 +3207,7 @@ CREATE TABLE IF NOT EXISTS results_text_big
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
     protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
     PRIMARY KEY (group_id)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to cache the formula text results related to more than 16 phrases';
 
@@ -3210,6 +3226,7 @@ CREATE TABLE IF NOT EXISTS user_results_text_big
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
     protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
     PRIMARY KEY (group_id, user_id)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to store the user-specific changes of text results related to more than 16 phrases';
 
@@ -3275,6 +3292,7 @@ CREATE TABLE IF NOT EXISTS results_time
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
     protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
     PRIMARY KEY (group_id)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to cache the formula time results related to up to 16 phrases';
 
@@ -3293,6 +3311,7 @@ CREATE TABLE IF NOT EXISTS user_results_time
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
     protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
     PRIMARY KEY (group_id, user_id)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to cache the user-specific changes of time results related to up to 16 phrases';
 
@@ -3316,6 +3335,7 @@ CREATE TABLE IF NOT EXISTS results_time_prime
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
     protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
     PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to cache the formula most often requested time results related up to four prime phrase';
 
@@ -3337,6 +3357,7 @@ CREATE TABLE IF NOT EXISTS user_results_time_prime
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
     protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
     PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, user_id)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to store the user-specific changes for the most often requested time results related up to four prime phrase';
 
@@ -3364,6 +3385,7 @@ CREATE TABLE IF NOT EXISTS results_time_main
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
     protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
     PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, phrase_id_5, phrase_id_6, phrase_id_7, phrase_id_8)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to cache the formula second most often requested time results related up to eight prime phrase';
 
@@ -3389,6 +3411,7 @@ CREATE TABLE IF NOT EXISTS user_results_time_main
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
     protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
     PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, phrase_id_5, phrase_id_6, phrase_id_7, phrase_id_8, user_id)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to store the user-specific changes to cache the formula second most often requested time results related up to eight prime phrase';
 
@@ -3409,6 +3432,7 @@ CREATE TABLE IF NOT EXISTS results_time_big
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
     protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
     PRIMARY KEY (group_id)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to cache the formula time results related to more than 16 phrases';
 
@@ -3427,6 +3451,7 @@ CREATE TABLE IF NOT EXISTS user_results_time_big
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
     protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
     PRIMARY KEY (group_id, user_id)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to store the user-specific changes of time results related to more than 16 phrases';
 
@@ -3492,6 +3517,7 @@ CREATE TABLE IF NOT EXISTS results_geo
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
     protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
     PRIMARY KEY (group_id)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to cache the formula geo results related to up to 16 phrases';
 
@@ -3510,6 +3536,7 @@ CREATE TABLE IF NOT EXISTS user_results_geo
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
     protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
     PRIMARY KEY (group_id, user_id)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to cache the user-specific changes of geo results related to up to 16 phrases';
 
@@ -3533,6 +3560,7 @@ CREATE TABLE IF NOT EXISTS results_geo_prime
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
     protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
     PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to cache the formula most often requested geo results related up to four prime phrase';
 
@@ -3554,6 +3582,7 @@ CREATE TABLE IF NOT EXISTS user_results_geo_prime
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
     protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
     PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, user_id)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to store the user-specific changes for the most often requested geo results related up to four prime phrase';
 
@@ -3581,6 +3610,7 @@ CREATE TABLE IF NOT EXISTS results_geo_main
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
     protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
     PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, phrase_id_5, phrase_id_6, phrase_id_7, phrase_id_8)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to cache the formula second most often requested geo results related up to eight prime phrase';
 
@@ -3606,6 +3636,7 @@ CREATE TABLE IF NOT EXISTS user_results_geo_main
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
     protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
     PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, phrase_id_5, phrase_id_6, phrase_id_7, phrase_id_8, user_id)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to store the user-specific changes to cache the formula second most often requested geo results related up to eight prime phrase';
 
@@ -3626,6 +3657,7 @@ CREATE TABLE IF NOT EXISTS results_geo_big
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
     protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
     PRIMARY KEY (group_id)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to cache the formula geo results related to more than 16 phrases';
 
@@ -3644,6 +3676,7 @@ CREATE TABLE IF NOT EXISTS user_results_geo_big
     excluded        smallint  DEFAULT NULL COMMENT 'true if a user, but not all, have removed it',
     share_type_id   smallint  DEFAULT NULL COMMENT 'to restrict the access',
     protect_id      smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated        smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
     PRIMARY KEY (group_id, user_id)
 ) ENGINE = InnoDB   DEFAULT CHARSET = utf8 COMMENT 'to store the user-specific changes of geo results related to more than 16 phrases';
 
@@ -3664,6 +3697,7 @@ CREATE TABLE IF NOT EXISTS results_time_series
     excluded              smallint  DEFAULT NULL COMMENT 'true if a user,but not all,have removed it',
     share_type_id         smallint  DEFAULT NULL COMMENT 'to restrict the access',
     protect_id            smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated              smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
     PRIMARY KEY (group_id)
 )
     ENGINE = InnoDB
@@ -3685,6 +3719,7 @@ CREATE TABLE IF NOT EXISTS user_results_time_series
     excluded              smallint  DEFAULT NULL COMMENT 'true if a user,but not all,have removed it',
     share_type_id         smallint  DEFAULT NULL COMMENT 'to restrict the access',
     protect_id            smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated              smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
     PRIMARY KEY (group_id, user_id)
 )
     ENGINE = InnoDB
@@ -3711,6 +3746,7 @@ CREATE TABLE IF NOT EXISTS results_time_series_prime
     excluded              smallint  DEFAULT NULL COMMENT 'true if a user,but not all,have removed it',
     share_type_id         smallint  DEFAULT NULL COMMENT 'to restrict the access',
     protect_id            smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated              smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
     PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4)
 )
     ENGINE = InnoDB
@@ -3735,6 +3771,7 @@ CREATE TABLE IF NOT EXISTS user_results_time_series_prime
     excluded              smallint  DEFAULT NULL COMMENT 'true if a user,but not all,have removed it',
     share_type_id         smallint  DEFAULT NULL COMMENT 'to restrict the access',
     protect_id            smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated              smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
     PRIMARY KEY (phrase_id_1, phrase_id_2, phrase_id_3, phrase_id_4, user_id)
 )
     ENGINE = InnoDB
@@ -3758,6 +3795,7 @@ CREATE TABLE IF NOT EXISTS results_time_series_big
     excluded              smallint  DEFAULT NULL COMMENT 'true if a user,but not all,have removed it',
     share_type_id         smallint  DEFAULT NULL COMMENT 'to restrict the access',
     protect_id            smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated              smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
     PRIMARY KEY (group_id)
 )
     ENGINE = InnoDB
@@ -3779,6 +3817,7 @@ CREATE TABLE IF NOT EXISTS user_results_time_series_big
     excluded              smallint  DEFAULT NULL COMMENT 'true if a user,but not all,have removed it',
     share_type_id         smallint  DEFAULT NULL COMMENT 'to restrict the access',
     protect_id            smallint  DEFAULT NULL COMMENT 'to protect against unwanted changes',
+    outdated              smallint  DEFAULT NULL COMMENT 'true if the number is from before an input has been deleted, so it cannot be calculated again',
     PRIMARY KEY (group_id, user_id)
 )
     ENGINE = InnoDB

@@ -34,6 +34,10 @@ main() {
     # from the confirm of the intro on, because the CTRL+C of the intro keeps the database and is no error
     countErrors
     parseArguments "$@"
+    # before the .env, because set_env.sh needs php for the hash of the server admin password
+    if [[ "$ANSIBLE" == true ]]; then
+        installAnsible
+    fi
     initEnvironment
     readVar
 
@@ -41,7 +45,9 @@ main() {
     checkOs
     checkDb
 
-    if [[ "$OS" == "debian" ]]; then
+    if [[ "$ANSIBLE" == true ]]; then
+        runAnsible
+    elif [[ "$OS" == "debian" ]]; then
         updateDebian
         installAndConfigurePostgresql
         installAndConfigureApache
@@ -119,8 +125,9 @@ showError() {
     ERRORS=$((ERRORS + 1))
 }
 
-# run a php script of the program e.g. test.php and add the errors that its summary names e.g. "3 test errors",
-# because the scripts end with the exit code 0 also after an error; the output is still shown while the script runs
+# run a php script of the program e.g. test.php or the ansible playbook and add the errors that its summary names e.g.
+# "3 test errors", because the scripts end with the exit code 0 also after an error; the output is still shown while the
+# script runs
 runAndCountErrors() {
     local php_log
     php_log=$(mktemp)
@@ -131,10 +138,18 @@ runAndCountErrors() {
         ERRORS=$((ERRORS + 1))
     fi
     local reported
-    # [[:space:]] also for the \r of the terminal of docker compose exec
-    reported=$(awk '/^[0-9]+ (test|internal) errors[[:space:]]*$/ {sum += $1} END {print sum + 0}' "$php_log")
+    # [[:space:]] also for the \r of the terminal of docker compose exec; the result of the ansible role e.g.
+    # "zukunft.com installation finished with 3 error(s)" has the errors of the php scripts that the role has run
+    reported=$(awk '/^[0-9]+ (test|internal) errors[[:space:]]*$/ {sum += $1}
+        /installation finished with [0-9]+ error/ {sum += $(NF - 1)} END {print sum + 0}' "$php_log")
     ERRORS=$((ERRORS + reported))
     rm -f "$php_log"
+}
+
+# a php script of the program as the web user, because it writes e.g. the cache of the web user, in which root would
+# follow a link of the web user (like run_php of server_admin.sh)
+runPhp() {
+    runuser -u "$WEB_USER" -- php "$@"
 }
 
 # the last message of the install, also after a stop, so that the admin knows whether to look for an error above
@@ -156,6 +171,9 @@ parseArguments() {
         case $1 in
             --os=*) OS="${1#*=}" ;;
             --os) OS="$2"; shift ;;
+            # the install by the ansible role (deploy/ansible) on this server or e.g. with --host=pod.example.org by ssh
+            ansible) ANSIBLE=true ;;
+            --host=*) TARGET_HOST="${1#*=}" ;;
             *) echo "Updating with default environment";;
         esac
         shift
@@ -166,8 +184,12 @@ initEnvironment() {
     # TODO Prio 2 modify to environment base on the given parameters e.g. -docker
     echo -e "\n${GREEN}Create environment...${NC}"
     if [ ! -f .env ]; then
-        if [ -f .env.example ]; then
-            cp .env.example .env
+        if [[ "$ANSIBLE" == true ]]; then
+            # asks for the placeholders e.g. the url of the pod and creates the passwords
+            bash script/set_env.sh
+        elif [ -f .env.example ]; then
+            # only for root, like set_env.sh, because the admin adds the passwords
+            install -m 0600 .env.example .env
             echo -e "\n${GREEN}Environment created ...${NC}"
         else
             showError "\nSample environment .env.example file does not exist."
@@ -183,6 +205,8 @@ readVar() {
     # fallback for an older .env that predates the separate git dir: keep the git
     # repository next to, but outside, the web root so /.git/* stays unreachable
     ZUKUNFT_GIT_DIR="${ZUKUNFT_GIT_DIR:-${WWW_ROOT%/}.git}"
+    # the group of the deployed .env, which the web user must read
+    WEB_USER="${WEB_USER:-www-data}"
 }
 
 checkEnv() {
@@ -267,10 +291,12 @@ installAndConfigurePostgresql() {
     local user_query="SELECT 1 FROM pg_roles WHERE rolname = '$PGSQL_USERNAME'"
     local user_found
     user_found=$(sudo -u postgres psql -d postgres -U postgres -tAc "$user_query")
+    # the password by stdin, because the parameters of a command are visible for every user in ps; ON_ERROR_STOP for
+    # the exit code 1 on an error like -c
     if [[ "$user_found" != "1" ]]; then
-        sudo -u postgres psql -d postgres -U postgres -c "CREATE USER $PGSQL_USERNAME WITH PASSWORD '$PGSQL_PASSWORD';"
+        sudo -u postgres psql -d postgres -U postgres -v ON_ERROR_STOP=1 <<< "CREATE USER $PGSQL_USERNAME WITH PASSWORD '$PGSQL_PASSWORD';"
     else
-        sudo -u postgres psql -d postgres -U postgres -c "ALTER USER $PGSQL_USERNAME WITH PASSWORD '$PGSQL_PASSWORD';"
+        sudo -u postgres psql -d postgres -U postgres -v ON_ERROR_STOP=1 <<< "ALTER USER $PGSQL_USERNAME WITH PASSWORD '$PGSQL_PASSWORD';"
     fi
     # drop any old database with the same name; if exists, because a new server has none, which is no error
     sudo -u postgres psql -d postgres -U postgres -c "DROP DATABASE IF EXISTS $PGSQL_DATABASE"
@@ -290,8 +316,17 @@ installAndConfigureApache() {
     # Install Apache
     apt-get install -y apache2
 
+    # the rules of the ansible role, because with the AllowOverride None of Debian apache ignores the .htaccess files
+    # e.g. the 404 of /cache/ and /server_admin/; the template is in the checkout from which install.sh runs
+    sed "s#{{ zukunft_www_root }}#${WWW_ROOT%/}#g" deploy/ansible/roles/zukunft/templates/apache_zukunft.conf.j2 \
+        > /etc/apache2/conf-available/zukunft.conf
+    a2enconf zukunft
+    # for the CORS header of the web fonts (external_lib/.htaccess)
+    a2enmod headers
+
     systemctl enable apache2
-    systemctl start apache2
+    # restart and not start, because a running apache reads the new rules only by a restart
+    systemctl restart apache2
 }
 
 installAndConfigurePhp() {
@@ -327,7 +362,15 @@ downloadZukunft() {
     # copy the .env with the secrets to one level above the web root, not into it, so it can never
     # be served even if the web server ever ignores the .htaccess rules; env.php reads it from there
     # (see env.php). being outside the git working tree it also survives the git-based program update
-    cp "$CURRENT_DIR/zukunft.com/.env" "${WWW_ROOT%/}/../.env"
+    # readable for the web user, but not for the other users of the server
+    install -m 0640 -o root -g "$WEB_USER" "$CURRENT_DIR/zukunft.com/.env" "${WWW_ROOT%/}/../.env"
+    # like the ansible role, because the clone of root leaves the cache folder (paths::CACHE) to root, so the web user
+    # could not write e.g. the config and the known phrases; install -d also sets the owner of the existing folder
+    install -d -o "$WEB_USER" -g "$WEB_USER" -m 0750 "${WWW_ROOT%/}/cache"
+    # like the ansible role, because the web user cannot create a file in the docroot of root (files::ERROR_LOG)
+    install -m 0640 -o "$WEB_USER" -g "$WEB_USER" /dev/null "${WWW_ROOT%/}/error.log"
+    # outside the docroot (paths::USER_LOG_ARCHIVE), because the job of the web user writes the archived sessions there
+    install -d -o "$WEB_USER" -g "$WEB_USER" -m 0750 /var/log/zukunft/user_log
     # the pod secret with which the own frontend names the visitor of its api calls (see
     # server_guard::from_own_frontend); created per pod unless the .env sets one, so it is never part of
     # the repository; hex, because the .env reads everything from a # as a comment
@@ -346,13 +389,16 @@ installZukunft() {
 
     # create the zukunft.com database tables
     # TODO Prio 1 remove or deactivate the reset_db.php script in prod after successful install
-    runAndCountErrors php "$WWW_ROOT/test/reset_db.php"
+    runAndCountErrors runPhp "$WWW_ROOT/test/reset_db.php"
 
     # the initial users now exist in the database with a bcrypt-hashed password, so the cleartext
     # login passwords in the deployed .env are no longer needed; blank them so that reading the .env
-    # cannot recover a working login. the db connection passwords are kept - the app needs them.
+    # cannot recover a working login. the db connection passwords are kept - the app needs them - and the
+    # passwords of the database admin, which a later setup of the database e.g. with DB_SETUP=true needs.
     # ZUKUNFT_ALLOW_SETUP is blanked too so that http/setup.php refuses after the initial setup
     sed -i -E 's/^(ADMIN_PW|CO_ADMIN_PW|USER_PW|CO_USER_PW|ZUKUNFT_ALLOW_SETUP)=.*/\1=/' "${WWW_ROOT%/}/../.env"
+    # the setup of the web user cannot switch its flag off, because only root writes the folder of the .env
+    sed -i 's/^DB_SETUP=.*/DB_SETUP=false/' "${WWW_ROOT%/}/../.env"
 
     # TODO Prio 1 fix the errors on the first run that are caused e.g. by the missing db rows
 
@@ -373,7 +419,6 @@ configureServerAdmin() {
     WEB_USER="${WEB_USER:-www-data}"
     ADMIN_SCRIPT="$WWW_ROOT/script/server_admin.sh"
     UPDATE_SCRIPT="$WWW_ROOT/script/update.sh"
-    SUDOERS_FILE="/etc/sudoers.d/zukunft-server-admin"
 
     # the admin page starts these scripts, so both need the execute bit
     chmod +x "$ADMIN_SCRIPT" "$UPDATE_SCRIPT"
@@ -383,23 +428,12 @@ configureServerAdmin() {
     # --system (/etc/gitconfig) not --global, because sudo may keep the caller HOME
     git config --system --add safe.directory "$WWW_ROOT"
 
-    # allow the web server user to run exactly the three admin page actions as root without a
-    # password; the sub-commands are pinned so that code-exec as the web user cannot pass other
-    # arguments (e.g. maintenance-on with a crafted page) to escalate further (defense in depth)
-    cat > "$SUDOERS_FILE" <<EOF
-# created by zukunft.com install.sh
-# lets the server admin page update the program, upgrade the database and write the pinned pages;
-# the maintenance page switching happens inside the first two pinned commands
-$WEB_USER ALL=(root) NOPASSWD: $ADMIN_SCRIPT update-program, $ADMIN_SCRIPT upgrade-database, $ADMIN_SCRIPT update-pinned-pages
-EOF
-    chmod 0440 "$SUDOERS_FILE"
-
-    # a broken drop-in would block sudo for everyone, so never keep one
-    if visudo -cf "$SUDOERS_FILE"; then
+    # the same rule as update.sh renews on each update of the program
+    source "$WWW_ROOT/script/admin_sudoers.sh"
+    if writeAdminSudoers "$WEB_USER" "$ADMIN_SCRIPT"; then
         echo -e "${GREEN}$WEB_USER may now run $ADMIN_SCRIPT as root${NC}"
     else
-        rm -f "$SUDOERS_FILE"
-        showError "\ninvalid sudo rule removed again: $SUDOERS_FILE"
+        showError "\ninvalid sudo rule not written: $ADMIN_SUDOERS_FILE"
     fi
 
     # the "activate whitelist" buttons on http/server_admin.php write only server_admin/state.json;
@@ -438,10 +472,10 @@ testZukunft() {
 
     # test the zukunft.com; the errors of its summary are not counted, because the first run on a new pod has errors,
     # but an exit code other than 0 is, by the ERR trap
-    php "$WWW_ROOT/test/test.php"
+    runPhp "$WWW_ROOT/test/test.php"
 
     # TODO Prio 2 remove the test again the zukunft.com by fixing the errors in the first run
-    runAndCountErrors php "$WWW_ROOT/test/test.php"
+    runAndCountErrors runPhp "$WWW_ROOT/test/test.php"
 
     # TODO Prio 1 if ENV is prod, remove the test script to avoid database reset by mistake
     # TODO Prio 2 if ENV is release add und use a script to clone the database from prod
@@ -456,7 +490,7 @@ loadZukunft() {
     # the full load runs the tests without the database read and write tests again and imports
     # the sample data e.g. the base data of the start page, so like the ansible role never on prod
     if [[ "$ENV" != "prod" ]]; then
-        runAndCountErrors php "$WWW_ROOT/test/test_full_load.php"
+        runAndCountErrors runPhp "$WWW_ROOT/test/test_full_load.php"
     fi
 
     # the last step that changes the pod, because the start pages and the short urls e.g. /pv of the repository link
@@ -507,14 +541,14 @@ testInstallation() {
 
     # in docker like the reset of the database; installZukunftInDocker has changed to the web root for docker compose
     if [[ "$OS" == "docker" ]]; then
-        runAndCountErrors docker compose exec app php test/test_installation.php
+        runAndCountErrors docker compose exec -u www-data app php test/test_installation.php
         # inside the container the pod answers on localhost and not on the port of the host of THIS_URL
         local docker_url="http://localhost/"
-        runAndCountErrors docker compose exec app php bin/pod_check.php "$docker_url"
+        runAndCountErrors docker compose exec -u www-data app php bin/pod_check.php "$docker_url"
     else
-        runAndCountErrors php "$WWW_ROOT/test/test_installation.php"
+        runAndCountErrors runPhp "$WWW_ROOT/test/test_installation.php"
         # the url of the pod of the .env (readVar), so that also e.g. the https and the dns of the pod are checked
-        runAndCountErrors php "$WWW_ROOT/bin/pod_check.php" "$THIS_URL"
+        runAndCountErrors runPhp "$WWW_ROOT/bin/pod_check.php" "$THIS_URL"
     fi
 }
 
@@ -527,14 +561,64 @@ installZukunftInDocker() {
 
     cd "$WWW_ROOT" || exit
 
+    # before the start, because docker would else create a folder for the mount of the missing .env
+    local env_file="$CURRENT_DIR/zukunft.com/.env"
+    if [ ! -f "$env_file" ]; then
+        echo -e "${RED}$env_file is missing, so the container cannot read its settings${NC}"
+        exit 1
+    fi
+    # read-only mounted for the php of the container, which runs as its www-data with the group id 33
+    install -m 0640 -o root -g 33 "$env_file" .env
+
     echo -e "\n${GREEN}Building docker images ...${NC}"
 
-    docker compose up -d --build
+    # without the job runner, which starts after the setup of the database like the timer of installBackendJobScheduler
+    docker compose up -d --build --scale jobs=0
+
+    # like downloadZukunft, in the container, because the php of the container runs as its www-data
+    docker compose exec app install -d -o www-data -g www-data -m 0750 cache
+    docker compose exec app install -m 0640 -o www-data -g www-data /dev/null error.log
 
     echo -e "\n${GREEN}Resetting database ...${NC}"
 
-    runAndCountErrors docker compose exec app php test/reset_db.php
+    runAndCountErrors docker compose exec -u www-data app php test/reset_db.php
 
+    # like loadZukunft: the full load runs the tests again, so never on prod, and the pinned pages as the last change
+    if [[ "$ENV" != "prod" ]]; then
+        runAndCountErrors docker compose exec -u www-data app php test/test_full_load.php
+    fi
+    docker compose exec app bash script/server_admin.sh update-pinned-pages
+
+    # the backend jobs, because the container has no systemd for the timer of installBackendJobScheduler
+    docker compose up -d jobs
+}
+
+# the ansible of Debian with the collections in the versions that the role needs (deploy/ansible/requirements.yml)
+# and php for the hash of the server admin password of set_env.sh
+installAnsible() {
+    echo -e "\n${GREEN}Installing ansible ...${NC}"
+
+    apt-get update
+    apt-get install -y ansible php-cli
+    ansible-galaxy collection install -r deploy/ansible/requirements.yml
+}
+
+# the ansible role installs the pod with the values of the .env: on this server without a host parameter, else from
+# this server by ssh on the given host; the passwords go only to the vault, never to the inventory
+runAnsible() {
+    echo -e "\n${GREEN}Installing zukunft.com with ansible ...${NC}"
+
+    source script/set_env.sh
+    if ! checkAnsibleEnv .env; then
+        exit 1
+    fi
+    local playbook
+    playbook=$(ansiblePlaybook .env)
+    writeAnsibleInventory "$ANSIBLE_INVENTORY" "$playbook" "$TARGET_HOST"
+    writeAnsibleVars .env "$ANSIBLE_VARS"
+    writeVault .env "$ANSIBLE_VAULT"
+    runAndCountErrors ansible-playbook -i "$ANSIBLE_INVENTORY" -e "@$ANSIBLE_VARS" -e "@$ANSIBLE_VAULT" \
+        "$ANSIBLE_DIR/$playbook.yml"
 }
 
 # ------------------------------------------

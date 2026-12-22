@@ -184,6 +184,17 @@ class db_cache_page_write_tests
         $test_name = '... but keeps the answer of another api';
         $t->assert($test_name, $cac_check->json_by_key($other_key, $msg), self::TV_API_JSON);
 
+        // the value update job of a user value changes only the results of this user (job::drop_cached_data)
+        $test_name = 'the job of a user value removes the cached data answer of the user';
+        $usr_key_other = db_cache_page::api_key(phrase_data::class, [url_var::ID => word_names::TEST_ADD_ID], $t->usr2->id(), languages::DEFAULT_ID);
+        $cac_page->save_json($data_key, self::TV_API_JSON, new DateTime(), $msg);
+        $cac_page->save_json($usr_key_other, self::TV_API_JSON, new DateTime(), $msg);
+        $cac_page->del_data_answers($msg, users::SYSTEM_TEST_ID);
+        $t->assert_true($test_name, $cac_check->json_by_key($data_key, $msg) === null);
+        // negative: the answer of another user stays
+        $test_name = '... but keeps the answer of another user';
+        $t->assert($test_name, $cac_check->json_by_key($usr_key_other, $msg), self::TV_API_JSON);
+
         // a change of the standard data can be shown by every page, so the complete cache is dropped
         $test_name = 'a change of the standard data removes every cached page';
         $cac_page->del_all($msg);

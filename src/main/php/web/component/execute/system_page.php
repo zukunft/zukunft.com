@@ -839,7 +839,7 @@ class system_page extends component
             $trm_lst->get_by_pattern($msg, $pattern);
         }
         if ($trm_lst !== null and !$trm_lst->is_empty()) {
-            $result .= $trm_lst->links_with_context($url_array);
+            $result .= $trm_lst->links_with_context($msg, $url_array);
         } elseif ($pattern != '') {
             // nothing has been found, so say so and offer to create what the user has looked for
             $result .= $this->no_search_result($pattern);
@@ -1677,7 +1677,8 @@ class system_page extends component
         if ($msk != null and $msk->id() == $msk_id) {
             $html = new html_base();
             // the same heading as the phrase title, so the page title is bigger than its sections
-            $result = $html->text_h2($msk->name()) . $html->p($msk->get_description());
+            // the name and the description are user texts, so a tag in them is shown as text (stored xss)
+            $result = $html->text_h2($html->esc($msk->name())) . $html->p($html->esc($msk->get_description()));
         }
         return $result;
     }

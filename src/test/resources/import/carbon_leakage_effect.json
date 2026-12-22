@@ -61,6 +61,7 @@
     {"name": "net"},
     {"name": "oil"},
     {"name": "point"},
+    {"name": "political"},
     {"name": "pump"},
     {"name": "rate"},
     {"name": "relative", "description": "of a change, divided by the value before the change"},
@@ -151,8 +152,15 @@
       "description": "primary steel production via the coal-based blast furnace and basic oxygen furnace route"
     },
     {
-      "name": "European Union",
+      "name": "union (political)",
+      "description": "a political union of states that share institutions and laws",
       "from": "union",
+      "verb": "must be one of",
+      "to": "political"
+    },
+    {
+      "name": "European Union",
+      "from": "union (political)",
       "verb": "of",
       "to": "Europe",
       "description": "the domestic producer of the steel example, at the average intensity of its blast furnace route"

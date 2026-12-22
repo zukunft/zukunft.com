@@ -1137,14 +1137,9 @@ class db_object_seq_id extends db_object
         $qp->sql = $qp_func->sql . ' ' . $sql . ';';
         $qp->par = $fvt_lst_out->values();
 
-        // create the function call
-        $qp->call_sql = ' ' . sql::SELECT . ' ' . $qp_func->name . ' (';
-
-        $call_val_str = $fvt_lst_out->par_sql($sc);
-
-        $qp->call_sql .= $call_val_str . ');';
-
-        return $qp;
+        // create the prepared function call
+        // the values e.g. the stored name are given by pg_execute and never become part of the sql (sql injection)
+        return $sc->sql_call($qp, $qp_func->name, $fvt_lst_out);
     }
 
     /**

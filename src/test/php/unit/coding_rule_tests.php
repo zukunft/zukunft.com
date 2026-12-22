@@ -408,7 +408,8 @@ class coding_rule_tests
 
         // each math operation has one symbol, so a formula of the data uses no second spelling
         $test_name = 'no formula of the data uses a second symbol of a math operation';
-        $t->assert($test_name, $mth->symbols_to_replace($mth->data_expressions()), []);
+        // reads all json files of the data
+        $t->assert($test_name, $mth->symbols_to_replace($mth->data_expressions()), [], $t::TIMEOUT_LIMIT_LONG);
         $test_name = 'a second symbol of a math operation is reported with the symbol to use';
         $t->assert($test_name, $mth->symbols_to_replace(['"a" = 2 × 3']), ['× instead of *: "a" = 2 × 3']);
         // negative: the symbol to use and a phrase name in quotes are not reported
@@ -675,7 +676,8 @@ class coding_rule_tests
 
     /**
      * check that a value found by test_db_load::add_value is registered for the cleanup only if
-     * it has a test word, so that a value left by a stopped run is removed, but never a seed value
+     * it has a test word, so that a value left by a stopped run is removed, but never a seed value,
+     * and that the expected type lists are never written with a test word
      *
      * @param test_cleanup $t the test harness used for the assertion
      */
@@ -695,6 +697,16 @@ class coding_rule_tests
         $t->assert_false($test_name, $t_db->has_test_word_name($names));
         $test_name = '... and nor is a value without words';
         $t->assert_false($test_name, $t_db->has_test_word_name([]));
+
+        // the expected type lists are never written with a test word in the system phrases
+        $phrases = [[json_fields::NAME => words::PCT], [json_fields::NAME => word_names::TEST_CHF]];
+        $api_json = [json_fields::BODY => [json_fields::LIST_SYSTEM_PHRASES => $phrases]];
+        $test_name = 'a test word in the system phrases is found';
+        $t->assert($test_name, $t_db->system_phrase_test_names($api_json), [word_names::TEST_CHF]);
+        $phrases = [[json_fields::NAME => words::PCT], [json_fields::NAME => word_names::MIO]];
+        $api_json = [json_fields::BODY => [json_fields::LIST_SYSTEM_PHRASES => $phrases]];
+        $test_name = '... but no seed system phrase';
+        $t->assert($test_name, $t_db->system_phrase_test_names($api_json), []);
     }
 
     /**
@@ -1237,6 +1249,9 @@ class coding_rule_tests
         // negative: a language without a translation file has no texts to check
         $test_name = '... but not a language without one e.g. US English';
         $t->assert_contains_not($test_name, $lan_lst, languages::US_ENGLISH);
+        // negative: the translation file of a regional variant has only its own texts
+        $test_name = '... and not a regional variant e.g. Swiss German';
+        $t->assert_contains_not($test_name, $lan_lst, languages::SWISS_GERMAN);
         $test_name = '... and each main language, whose translation file must exist';
         $t->assert_contains($test_name, $lan_lst, languages::MAIN_LANGUAGES);
         foreach ($lan_lst as $lan) {
@@ -1257,13 +1272,17 @@ class coding_rule_tests
 
     /**
      * @return array the code ids of the main languages, whose translation file must exist, and of every other language
-     *               with a translation file e.g. "it", whose file must have a text for every message as well
+     *               with a translation file e.g. "it", whose file must have a text for every message as well, but not
+     *               of a regional variant e.g. "de_ch", whose file has only its own texts (Translator::has_language_file)
      */
     private function translation_languages(): array
     {
         $file_lans = [];
         foreach (glob(files::TRANSLATION_PATH . '*' . files::YAML) as $file) {
-            $file_lans[] = basename($file, files::YAML);
+            $lan = basename($file, files::YAML);
+            if (Translator::has_language_file($lan)) {
+                $file_lans[] = $lan;
+            }
         }
         return array_values(array_unique([...languages::MAIN_LANGUAGES, ...$file_lans]));
     }
@@ -1504,7 +1523,8 @@ class coding_rule_tests
                 $json_by_file[basename($path)] = $json_array;
             }
         }
-        $t->assert($test_name, implode(', ', $chk->source_link_conflicts($json_by_file)), '');
+        // reads all json files of the main data
+        $t->assert($test_name, implode(', ', $chk->source_link_conflicts($json_by_file)), '', $t::TIMEOUT_LIMIT_LONG);
     }
 
     /**
@@ -1782,7 +1802,8 @@ class coding_rule_tests
                 $names[] = basename($file_path) . ' - ' . $name;
             }
         }
-        $t->assert($test_name, implode(', ', $names), '');
+        // reads all json files of the main data
+        $t->assert($test_name, implode(', ', $names), '', $t::TIMEOUT_LIMIT_LONG);
 
         $test_name = 'a word with a space is listed';
         $space_name = words::PERCENT . ' ' . words::YEAR;
@@ -1880,7 +1901,8 @@ class coding_rule_tests
                 $joined[] = basename($file_path) . ' - ' . $name;
             }
         }
-        $t->assert($test_name, implode(', ', $names), '');
+        // reads all json files of the main data
+        $t->assert($test_name, implode(', ', $names), '', $t::TIMEOUT_LIMIT_LONG);
         $test_name = 'no word of the main data is joined by a hyphen or a number followed by letters';
         $t->assert($test_name, implode(', ', $joined), '');
 
@@ -1978,7 +2000,8 @@ class coding_rule_tests
                 $bare[] = basename($file_path) . ': ' . $hit . ' (' . $name . ')';
             }
         }
-        $t->assert($test_name, $bare, []);
+        // reads all json files of the main data
+        $t->assert($test_name, $bare, [], $t::TIMEOUT_LIMIT_LONG);
 
         // negative: a triple that links the word itself is listed
         $test_name = '... and the check lists a triple that links the word itself';
@@ -2014,7 +2037,8 @@ class coding_rule_tests
         foreach ($chk->json_file_list(files::MESSAGE_PATH) as $file_path) {
             $json_lst[] = json_decode(file_get_contents($file_path), true) ?? [];
         }
-        $t->assert($test_name, $chk->mandatory_value_hits($json_lst), []);
+        // reads all json files of the main data
+        $t->assert($test_name, $chk->mandatory_value_hits($json_lst), [], $t::TIMEOUT_LIMIT_LONG);
 
         // negative: the child without the value is listed, but not the child with the value
         $test_name = '... and the check lists a child without the value';

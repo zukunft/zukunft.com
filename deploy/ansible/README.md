@@ -90,6 +90,15 @@ systemd `certbot.timer` of the Debian package.
 
 `inventory.ini` and the `vault.yml` files are ignored by git.
 
+## install by script/install.sh
+
+`script/install.sh ansible`, started as root in the parent folder of the clone, installs ansible and the collections,
+asks with `script/set_env.sh` for the placeholders of a new `.env` e.g. `THIS_URL`, writes `install_inventory.ini`,
+`install_vars.yml` and `install_vault.yml` (ignored by git) from the `.env` and runs `test.yml` (`prod.yml` for
+`ENV=prod`) as a first install, which recreates an existing database, with the tests and the full load except on prod.
+Without a host it installs the pod on this server; with e.g. `--host=pod.example.org` on that server by ssh as root.
+The passwords are only in `install_vault.yml` (mode 0600), never in the inventory.
+
 ## first install
 
 ```bash

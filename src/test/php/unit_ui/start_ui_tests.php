@@ -222,6 +222,22 @@ class start_ui_tests
         $full_html = $list->start_list($dto_ui, $msg, $url_array);
         $t->assert_text_not_contains($test_name, $full_html, '<' . html_base::DETAILS);
 
+        // the live page sorts the rows by the potential loss, so a loss that usr1 has changed via the calculator moves
+        // its problem in the table of usr1, while the api still sends the standard loss to usr2
+        $test_name = 'a loss changed by usr1 moves its problem to the first row of usr1';
+        $dto_sort = new data_object();
+        $dto_sort->online = false;
+        $dto_sort->add_phrases($t_phr->list_global_problems_ui(), $msg);
+        $dto_sort->add_phrases($t_phr->list_sort_definitions_ui(), $msg);
+        $dto_sort->val_lst = $t_val->value_list_solution_prio_changed_loss_ui();
+        $t->assert_text_order($test_name, $list->start_list($dto_sort, $msg),
+            '>' . word_names::POVERTY . '</a>', '>' . triple_names::GLOBAL_WARMING . '</a>');
+        // negative: the table of usr2 keeps the standard loss and with it the old order
+        $test_name = '... but not for usr2';
+        $dto_sort->val_lst = $t_val->value_list_solution_prio_ui();
+        $t->assert_text_order($test_name, $list->start_list($dto_sort, $msg),
+            '>' . triple_names::GLOBAL_WARMING . '</a>', '>' . word_names::POVERTY . '</a>');
+
         // negative: without the values of the global issues the start page shows no table at all
         // instead of an empty header row
         $test_name = 'without values the start page shows no table';

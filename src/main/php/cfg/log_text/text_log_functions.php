@@ -752,7 +752,8 @@ function sys_log_insert_allowed(
     // read the state of the current time window and fail open on a missing or broken file
     $start = $now;
     $count = 0;
-    if (is_file($state_file)) {
+    $is_safe = is_safe_cache_file($state_file);
+    if ($is_safe and is_file($state_file)) {
         $json = file_get_contents($state_file);
         $state = json_decode($json === false ? '' : $json, true);
         if (is_int($state[text_log::THROTTLE_START] ?? null)
@@ -773,7 +774,10 @@ function sys_log_insert_allowed(
     $count++;
     $state_json = json_encode([text_log::THROTTLE_START => $start, text_log::THROTTLE_COUNT => $count]);
     // without the right to write the file the throttle counts nothing, so the admin is told which file to hand over
-    if (file_put_contents($state_file, $state_json, LOCK_EX) === false) {
+    if (!$is_safe) {
+        log_text_note_per_window('the sys_log throttle does not count the inserts, because ' . $state_file
+            . ' is no regular file e.g. a link; replace it by a file of the web user', $now, $note_file);
+    } elseif (file_put_contents($state_file, $state_json, LOCK_EX) === false) {
         log_text_note_per_window('the sys_log throttle cannot count the inserts, because ' . $state_file
             . ' cannot be written; give the file to the web user', $now, $note_file);
     }
@@ -796,13 +800,29 @@ function sys_log_insert_allowed(
  * the file is emptied and not removed, so that it keeps the web user as owner also after a reset by root
  *
  * @param string $state_file the json file with the window start time and the insert count
- * @return bool true if the state file has been emptied or has not existed
+ * @return bool true if the state file has been emptied or has not existed, false e.g. for a link
  */
 function sys_log_throttle_reset(string $state_file = files::SYS_LOG_THROTTLE): bool
 {
-    $result = true;
-    if (is_file($state_file)) {
+    $result = is_safe_cache_file($state_file);
+    if ($result and is_file($state_file)) {
         $result = (file_put_contents($state_file, '', LOCK_EX) !== false);
+    }
+    return $result;
+}
+
+/**
+ * the cache belongs to the web user, but a php script of the install may write it as root, who would follow a link
+ * of the web user e.g. to /etc/sudoers.d
+ *
+ * @param string $path the path of a cache file e.g. files::SYS_LOG_THROTTLE
+ * @return bool true if the file is missing or a regular file, false e.g. for a link or a folder
+ */
+function is_safe_cache_file(string $path): bool
+{
+    $result = !is_link($path);
+    if ($result and file_exists($path)) {
+        $result = is_file($path);
     }
     return $result;
 }

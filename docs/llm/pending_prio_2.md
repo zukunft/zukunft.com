@@ -1,5 +1,13 @@
 # pending prio 2
 
+## the types cache after a change of a unit outside an import
+
+to review: a word with a unit or scaling type or a symbol triple that is saved or deleted outside an import (e.g. by
+the ui) keeps the types cache row (`db_cache_types::TYPES_ID`), so `api/typeLists` of the pod shows the change up to
+`CACHE_MAX_AGE` (1 day) late; kept for the moment (decided by the developer); options: the save and the delete of word
+and triple drop the types cache for a preload type (`has_preload_type`, `db_cache::del_types`), or
+`ui_config::read_db_cache` checks a trigger (its TODO Prio 1)
+
 ## the start page lost ", ..." after a test run
 
 Moved here by the developer until it happens again. After each `test/test_part.php` run of 2026-12-08 (12:04 and 12:17)
@@ -60,6 +68,10 @@ Found by the translation plan (logs `docs/llm/dev-log/2026-12-07_language_L1a.md
   `language_write_tests::close_log` uses the same save (review fixes)
 - the five copies of `filter_readable_by` (`sandbox_list_named`, `sandbox_link_list`, `ref_list`, `figure_list`,
   `sandbox_value_list`) could be one function of `sandbox_list` with a `static` return type
+- the regional variant of a phrase: `use_cases/npp_ch_vote.json` is the one exception with Swiss German texts ("ss")
+  under the key `de` (`docs/llm/json_structure.md`); the target is a general approach where the default variant of a
+  language is definable per phrase, e.g. `de_ch` for `de` on the phrase of the vote, so that every text related to the
+  NPP vote is shown in `de_ch` even if `de` is the language of the frontend; then its translations use the key `de_ch`
 
 ## mysql does not work yet
 
@@ -708,7 +720,7 @@ Candidates from a full `test/test.php` run of 1347 s with `xdebug.mode=debug`; t
 
 1. Run without Xdebug if no breakpoint is needed: `php test/test.php`. This is the easiest step and speeds up all PHP of the test process. Measure the saving, because the factor depends on the mode.
 2. Start page after a write, about 60 to 80 s: an `_edit_back` step of the url workflows and write workflows returns to the start page, which takes 1 to 3 s with a filled cache and up to 11 s after a write. The `api list response` of 138 s is the biggest part of `api_wait`. Check which of these steps need the start page and let the others go back to a small view. The snapshots of these steps change.
-3. Phrase data calls in the tests, about 16 s: `phrase_data_read_tests` loads `example portfolio split` once without and once with results. Check if the assertions of the call without results can use the call with results.
+3. Phrase data calls in the tests, about 16 s: `phrase_data_read_tests` loads `example portfolio split` once without and once with results. Check if the assertions of the call without results can use the call with results. The call without results takes 23 to 43 s, more than its limit `TIMEOUT_LIMIT_IMPORT` of 12 s, and about half of it is `db_read`.
 4. Config rebuild after a write, about 25 s: `write_config_cache` appears about 15 times, each with about 1.7 s of `db_map` and `db_read`, although `frontend.php` keeps the cached config on a write that cannot change it. Find out which of the writes still drop it, for example because the cache is per user.
 5. Use case imports in `import_tests`, about 9 s: portfolio split, AHV, ABB and CBAM are each imported a second time for the negative test. Check if the negative tests can change the values of the first data object and run only the calc validation.
 6. Cleanup of the test objects, about 10 s: `test_objects::cleanup_objects` loads and deletes each test name on its own. Load the existing names with one query first and loop only over these.

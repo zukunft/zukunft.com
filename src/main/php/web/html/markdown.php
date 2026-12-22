@@ -521,7 +521,9 @@ class markdown
      */
     private function esc(string $text): string
     {
-        return htmlspecialchars($text, ENT_NOQUOTES);
+        // also the quotes, because the escaped text is also an attribute value e.g. the alt text of an image,
+        // into which a code span of the alt text is put back after the image
+        return htmlspecialchars($text, ENT_QUOTES);
     }
 
 }

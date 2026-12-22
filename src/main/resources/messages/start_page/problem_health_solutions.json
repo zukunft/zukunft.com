@@ -1261,7 +1261,7 @@
       "translations": {
         "de": {
           "name": "Zuckersteuer",
-          "description": "eine nach dem Zuckergehalt gestaffelte Steuer auf zuckergesüsste Getränke"
+          "description": "eine nach dem Zuckergehalt gestaffelte Steuer auf zuckergesüßte Getränke"
         },
         "it": {
           "name": "imposta sullo zucchero",
@@ -1511,7 +1511,7 @@
       "translations": {
         "de": {
           "name": "Förderung körperlicher Aktivität",
-          "description": "Radwege, fussgängerfreundliche Städte, Schulsport und Kampagnen, die die Menschen dazu bringen, sich jeden Tag zu bewegen"
+          "description": "Radwege, fußgängerfreundliche Städte, Schulsport und Kampagnen, die die Menschen dazu bringen, sich jeden Tag zu bewegen"
         },
         "it": {
           "name": "promozione dell'attività fisica",
@@ -1577,7 +1577,7 @@
       "translations": {
         "de": {
           "name": "Kinderimpfung",
-          "description": "der vollständige Impfplan der Routineimpfstoffe für jedes Kind, einschliesslich der bisher nicht erreichten Kinder"
+          "description": "der vollständige Impfplan der Routineimpfstoffe für jedes Kind, einschließlich der bisher nicht erreichten Kinder"
         },
         "it": {
           "name": "vaccinazione infantile",
@@ -3166,7 +3166,7 @@
       "translations": {
         "de": {
           "name": "Verkehrssicherheit",
-          "description": "Tempolimits, Gesetze zur Helm- und Gurtpflicht, sichere Strassengestaltung und Durchsetzung"
+          "description": "Tempolimits, Gesetze zur Helm- und Gurtpflicht, sichere Straßengestaltung und Durchsetzung"
         },
         "it": {
           "name": "sicurezza stradale",
@@ -3549,7 +3549,7 @@
       "translations": {
         "de": {
           "name": "Sortierung der Lösungen für die Gesundheit",
-          "description": "die eigene Standardsortierung der Tabelle der Lösungen für die Gesundheit, der grösste potenzielle Gewinn oben"
+          "description": "die eigene Standardsortierung der Tabelle der Lösungen für die Gesundheit, der größte potenzielle Gewinn oben"
         },
         "it": {
           "name": "ordinamento delle soluzioni per la salute",
@@ -3943,7 +3943,7 @@
       "translations": {
         "de": {
           "name": "Teng et al. 2019",
-          "description": "Teng et al. (2019) Auswirkung von Steuern auf zuckergesüsste Getränke auf Käufe und Nahrungsaufnahme: systematische Übersicht und Metaanalyse"
+          "description": "Teng et al. (2019) Auswirkung von Steuern auf zuckergesüßte Getränke auf Käufe und Nahrungsaufnahme: systematische Übersicht und Metaanalyse"
         },
         "it": {
           "name": "Teng et al. 2019",
@@ -4067,7 +4067,7 @@
       "translations": {
         "de": {
           "name": "WHO 2023 road safety",
-          "description": "WHO (2023) Weltstatusbericht zur Strassenverkehrssicherheit 2023: Die Zahl der jährlichen Verkehrstoten ist leicht auf 1,19 Millionen gesunken"
+          "description": "WHO (2023) Weltstatusbericht zur Straßenverkehrssicherheit 2023: Die Zahl der jährlichen Verkehrstoten ist leicht auf 1,19 Millionen gesunken"
         },
         "it": {
           "name": "WHO 2023 road safety",

@@ -2587,6 +2587,12 @@
                                         "type": "time"
                                     },
                                     {
+                                        "id": 375,
+                                        "name": "wealth",
+                                        "description": "the total value of the assets owned by a person, community or country, minus liabilities.",
+                                        "type_code_id": "default"
+                                    },
+                                    {
                                         "id": 377,
                                         "name": "market",
                                         "description": "mechanisms whereby supply and demand confront each other and deals are made, involving places, processes and institutions in which exchanges occur (for physical venues, use Q132510 or Q330284)",
@@ -2608,6 +2614,12 @@
                                         "id": 398,
                                         "name": "share",
                                         "description": "attributable proportion of a whole, 0..1",
+                                        "type_code_id": "default"
+                                    },
+                                    {
+                                        "id": 399,
+                                        "name": "tax",
+                                        "description": "compulsory financial charge to public authority",
                                         "type_code_id": "default"
                                     },
                                     {
@@ -2656,6 +2668,11 @@
                                     {
                                         "id": 487,
                                         "name": "ZU",
+                                        "type_code_id": "default"
+                                    },
+                                    {
+                                        "id": 504,
+                                        "name": "exchange",
                                         "type_code_id": "default"
                                     },
                                     {
@@ -2718,6 +2735,11 @@
                                         "id": 585,
                                         "name": "Rp",
                                         "description": "Symbol or abbreviation for the Indonesian rupiah.",
+                                        "type_code_id": "default"
+                                    },
+                                    {
+                                        "id": 616,
+                                        "name": "US",
                                         "type_code_id": "default"
                                     },
                                     {
@@ -2789,6 +2811,10 @@
                                         "description": "removes or reverses what follows"
                                     },
                                     {
+                                        "id": 894,
+                                        "name": "level"
+                                    },
+                                    {
                                         "id": 904,
                                         "name": "limits"
                                     },
@@ -2839,6 +2865,12 @@
                                         "id": 1024,
                                         "name": "household",
                                         "description": "people living together in one dwelling",
+                                        "type_code_id": "default"
+                                    },
+                                    {
+                                        "id": 1064,
+                                        "name": "index",
+                                        "description": "number representing change relative to a base",
                                         "type_code_id": "default"
                                     },
                                     {
@@ -2961,6 +2993,11 @@
                                         "type_code_id": "default"
                                     },
                                     {
+                                        "id": 1381,
+                                        "name": "surcharge",
+                                        "type_code_id": "default"
+                                    },
+                                    {
                                         "id": 1382,
                                         "name": "demand",
                                         "type_code_id": "default"
@@ -2999,6 +3036,12 @@
                                         "type_code_id": "default"
                                     },
                                     {
+                                        "id": 1643,
+                                        "name": "2006",
+                                        "type_code_id": "time",
+                                        "type": "time"
+                                    },
+                                    {
                                         "id": 1732,
                                         "name": "model",
                                         "type_code_id": "default"
@@ -3022,6 +3065,16 @@
                                     {
                                         "id": 1900,
                                         "name": "added",
+                                        "type_code_id": "default"
+                                    },
+                                    {
+                                        "id": 1903,
+                                        "name": "consumer",
+                                        "type_code_id": "default"
+                                    },
+                                    {
+                                        "id": 1934,
+                                        "name": "statistical",
                                         "type_code_id": "default"
                                     },
                                     {
@@ -3445,6 +3498,11 @@
                                         "id": 2549,
                                         "name": "pumped",
                                         "type_code_id": "default"
+                                    },
+                                    {
+                                        "id": 3495,
+                                        "name": "2005",
+                                        "type_code_id": "default"
                                     }
                                 ],
                                 "triples": [
@@ -3645,6 +3703,14 @@
                                         "to": "Zurich"
                                     },
                                     {
+                                        "id": 430,
+                                        "name": "exchange rate",
+                                        "description": "An exchange rate is the rate at which one currency will be exchanged for another. It is also regarded as the value of one country's currency in relation to another currency.",
+                                        "from": "rate",
+                                        "verb": "of",
+                                        "to": "exchange"
+                                    },
+                                    {
                                         "id": 478,
                                         "name": "Swiss franc",
                                         "description": "The Swiss franc (symbol: Fr. or CHF; currency code: CHF) is the official currency and legal tender of Switzerland and Liechtenstein, and is also used in the Italian exclave of Campione d'Italia. Issued by the Swiss National Bank, it is widely regarded as a safe-haven currency due to Switzerland's political stability and low inflation.",
@@ -3658,6 +3724,15 @@
                                         "from": "EUR",
                                         "verb": "is symbol for",
                                         "to": "Euro"
+                                    },
+                                    {
+                                        "id": 535,
+                                        "name": "CHF per EUR",
+                                        "description": "the unit of the EUR/CHF exchange rate: how many Swiss francs one euro buys",
+                                        "type": "measure unit",
+                                        "from": "CHF",
+                                        "verb": "per",
+                                        "to": "EUR"
                                     },
                                     {
                                         "id": 579,
@@ -3693,6 +3768,21 @@
                                         "from": "capacity",
                                         "verb": "can be",
                                         "to": "economic"
+                                    },
+                                    {
+                                        "id": 1290,
+                                        "name": "wealth tax",
+                                        "from": "tax",
+                                        "verb": "of",
+                                        "to": "wealth"
+                                    },
+                                    {
+                                        "id": 1293,
+                                        "name": "wealth surcharge",
+                                        "description": "a progressive surcharge on the wealth tax for the part of the net wealth that exceeds the value of a statistical life (concept paper section 5)",
+                                        "from": "surcharge",
+                                        "verb": "of",
+                                        "to": "wealth tax"
                                     },
                                     {
                                         "id": 1391,
@@ -3732,6 +3822,28 @@
                                         "from": "value",
                                         "verb": "kind of",
                                         "to": "added"
+                                    },
+                                    {
+                                        "id": 2946,
+                                        "name": "statistical life",
+                                        "from": "life",
+                                        "verb": "kind of",
+                                        "to": "statistical"
+                                    },
+                                    {
+                                        "id": 2977,
+                                        "name": "value of a statistical life",
+                                        "from": "value",
+                                        "verb": "of",
+                                        "to": "statistical life"
+                                    },
+                                    {
+                                        "id": 2999,
+                                        "name": "wealth cap at the value of a statistical life",
+                                        "description": "the wealth surcharge of the concept paper: a progressive surcharge on the wealth tax for the part of the net wealth that exceeds the value of a statistical life, capped at the rate that halves the largest wealth over 30 years",
+                                        "from": "wealth surcharge",
+                                        "verb": "on",
+                                        "to": "value of a statistical life"
                                     },
                                     {
                                         "id": 3013,
@@ -8540,6 +8652,84 @@
                                         "from": "new NPP row levelised cost cell with",
                                         "verb": "with",
                                         "to": "with new NPP"
+                                    },
+                                    {
+                                        "id": 11860,
+                                        "name": "consumer price",
+                                        "from": "price",
+                                        "verb": "of",
+                                        "to": "consumer"
+                                    },
+                                    {
+                                        "id": 11862,
+                                        "name": "wealth cap level",
+                                        "description": "the net wealth that one person keeps in the long run; the part above it is taxed away over the convergence period",
+                                        "from": "level",
+                                        "verb": "of",
+                                        "to": "wealth cap at the value of a statistical life"
+                                    },
+                                    {
+                                        "id": 11866,
+                                        "name": "Swiss VOSL",
+                                        "description": "the value of a statistical life that the Swiss Federal Office for Spatial Development (ARE) recommends for the cost benefit analyses of transport, the OECD base value transferred to Switzerland",
+                                        "from": "value of a statistical life",
+                                        "verb": "of",
+                                        "to": "Switzerland"
+                                    },
+                                    {
+                                        "id": 11882,
+                                        "name": "price ratio",
+                                        "from": "ratio",
+                                        "verb": "of",
+                                        "to": "price"
+                                    },
+                                    {
+                                        "id": 11897,
+                                        "name": "wealth cap label",
+                                        "description": "Wealth cap at the value of a statistical life",
+                                        "from": "wealth cap at the value of a statistical life",
+                                        "verb": "has a",
+                                        "to": "calculator label"
+                                    },
+                                    {
+                                        "id": 11898,
+                                        "name": "wealth cap hint",
+                                        "description": "How much would a cap on private wealth at the value of a statistical life raise in Germany and Switzerland, and could it pay a basic income? The wealth above the cap is taxed away over the convergence period; the sigmoid wealth tax of the forum comments is shown as a second schedule.",
+                                        "from": "wealth cap at the value of a statistical life",
+                                        "verb": "has a",
+                                        "to": "calculator hint"
+                                    },
+                                    {
+                                        "id": 11905,
+                                        "name": "consumer price index",
+                                        "description": "indicates tracking prices of consumer goods as an economic measure. see Wikipedia: Consumer price index (Q180687)",
+                                        "from": "index",
+                                        "verb": "of",
+                                        "to": "consumer price"
+                                    },
+                                    {
+                                        "id": 11916,
+                                        "name": "Swiss VOSL label",
+                                        "description": "Swiss VOSL (ARE 2024)",
+                                        "from": "Swiss VOSL",
+                                        "verb": "has a",
+                                        "to": "calculator label"
+                                    },
+                                    {
+                                        "id": 11928,
+                                        "name": "US price ratio",
+                                        "description": "the US consumer price index of 2024 divided by the index of an earlier year, to state an earlier USD amount in USD of 2024",
+                                        "from": "price ratio",
+                                        "verb": "of",
+                                        "to": "US"
+                                    },
+                                    {
+                                        "id": 11973,
+                                        "name": "US consumer price index",
+                                        "description": "the consumer price index for all urban consumers of the United States (CPI-U), 1982-84 = 100",
+                                        "from": "consumer price index",
+                                        "verb": "of",
+                                        "to": "US"
                                     }
                                 ],
                                 "formulas": [
@@ -8945,6 +9135,49 @@
                                             "other system cost",
                                             "power-to-x system cost",
                                             "pumped storage system cost"
+                                        ],
+                                        "impact": null
+                                    },
+                                    {
+                                        "id": 464,
+                                        "name": "US price ratio 2005 formula",
+                                        "description": "the factor that states a USD amount of 2005 in USD of 2024",
+                                        "type_code_id": "default",
+                                        "expression": "\"US price ratio\",\"2005\" = \"US consumer price index\",\"2024\" / \"US consumer price index\",\"2005\"",
+                                        "latex": "\\text{US price ratio},\\text{2005} = \\text{US consumer price index},\\text{2024} / \\text{US consumer price index},\\text{2005}",
+                                        "assigned": [
+                                            "2005",
+                                            "2024",
+                                            "US consumer price index"
+                                        ],
+                                        "impact": null
+                                    },
+                                    {
+                                        "id": 465,
+                                        "name": "US price ratio 2006 formula",
+                                        "description": "the factor that states a USD amount of 2006 in USD of 2024",
+                                        "type_code_id": "default",
+                                        "expression": "\"US price ratio\",\"2006\" = \"US consumer price index\",\"2024\" / \"US consumer price index\",\"2006\"",
+                                        "latex": "\\text{US price ratio},\\text{2006} = \\text{US consumer price index},\\text{2024} / \\text{US consumer price index},\\text{2006}",
+                                        "assigned": [
+                                            "2006",
+                                            "2024",
+                                            "US consumer price index"
+                                        ],
+                                        "impact": null
+                                    },
+                                    {
+                                        "id": 469,
+                                        "name": "Swiss cap formula",
+                                        "description": "the Swiss value of a statistical life in EUR at the ECB rate of 2024",
+                                        "type_code_id": "default",
+                                        "expression": "\"Swiss VOSL\",\"wealth cap level\",\"EUR\" = \"Swiss VOSL\",\"CHF\" / \"exchange rate\",\"CHF per EUR\"",
+                                        "latex": "\\text{Swiss VOSL},\\text{wealth cap level},\\text{EUR} = \\text{Swiss VOSL},\\text{CHF} / \\text{exchange rate},\\text{CHF per EUR}",
+                                        "assigned": [
+                                            "CHF",
+                                            "CHF per EUR",
+                                            "exchange rate",
+                                            "Swiss VOSL"
                                         ],
                                         "impact": null
                                     }

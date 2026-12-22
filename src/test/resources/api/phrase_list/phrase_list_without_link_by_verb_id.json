@@ -87,6 +87,12 @@
         "class": "word"
     },
     {
+        "id": 1179,
+        "name": "climate dividend",
+        "description": "Per-capita refund of carbon price revenue. Direct effect small; main value is raising public acceptance and thus the fulfillment probability of carbon pricing. Translation of the German keyword 'Klimageld'.",
+        "class": "triple"
+    },
+    {
         "id": 1161,
         "name": "climate solution",
         "description": "A mitigation option that reduces global greenhouse gas emissions, ranked here by effort return score.",
@@ -264,6 +270,11 @@
         "class": "word"
     },
     {
+        "id": 11664,
+        "name": "income decile",
+        "class": "triple"
+    },
+    {
         "id": 2107,
         "name": "ISBN",
         "description": "International Standard Book Number: identifies one edition of a book; since 2007 it has 13 digits and equals the EAN of the book with the prefix 978 or 979",
@@ -433,6 +444,12 @@
         "class": "word"
     },
     {
+        "id": 11885,
+        "name": "scenario period",
+        "description": "the convergence period of a fixed scenario of the page",
+        "class": "triple"
+    },
+    {
         "id": 8,
         "protection": 3,
         "name": "science",
@@ -493,6 +510,12 @@
         "description": "having or giving off heat",
         "type_id": 1,
         "class": "word"
+    },
+    {
+        "id": 11862,
+        "name": "wealth cap level",
+        "description": "the net wealth that one person keeps in the long run; the part above it is taxed away over the convergence period",
+        "class": "triple"
     },
     {
         "id": 2899,

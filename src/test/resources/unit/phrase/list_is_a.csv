@@ -1,4 +1,18 @@
 phrase_id,phrase_name
+-12015,motor liability minimum cover (wealth cap level)
+-11967,forum wealth cap high (wealth cap level)
+-11966,forum wealth cap low (wealth cap level)
+-11932,slow convergence (scenario period)
+-11931,medium convergence (scenario period)
+-11930,fast convergence (scenario period)
+-11912,US DOT VSL (wealth cap level)
+-11911,US EPA VSL (wealth cap level)
+-11910,Swiss VOSL (wealth cap level)
+-11909,OECD VSL (wealth cap level)
+-11704,CO2 levy refund (climate dividend)
+-11688,D10 (income decile)
+-11687,D5 (income decile)
+-11686,D1 (income decile)
 -9022,base currency priority (convention)
 -9019,Swiss franc as major currency
 -9018,Canadian dollar as major currency

@@ -235,13 +235,19 @@ class triple_list extends sandbox_list_named
      * @param phrase $phr the phrase which should be used for selecting the words or triples
      * @param verb|null $vrb if set to filter the selection
      * @param foaf_direction $direction to select either the parents, children or all related words ana triples
+     * @param bool $load_all to include also the triples that the user has excluded e.g. for the usage check of a delete
      * @return bool true if at least one triple found
      */
     function load_by_phr(
-        phrase $phr, user_message $msg, ?verb $vrb = null, foaf_direction $direction = foaf_direction::BOTH): bool
+        phrase         $phr,
+        user_message   $msg,
+        ?verb          $vrb = null,
+        foaf_direction $direction = foaf_direction::BOTH,
+        bool           $load_all = false
+    ): bool
     {
         $qp = $this->load_sql_by_phr($this->sql_creator_in_language($msg), $phr, $vrb, $direction);
-        return $this->load($qp, $msg);
+        return $this->load($qp, $msg, $load_all);
     }
 
     /**
@@ -304,51 +310,67 @@ class triple_list extends sandbox_list_named
         } else {
             $this->reset();
             $db_rows = $db_con->get($qp, $msg, 'triple list');
-            // the triples of a statement in a language without a given name, whose name is generated in the language
-            // (also if the row of the language translates only the description, see triple::set_name_in_language)
-            $gen_lst = [];
-            $lan_fld = triple_fields::FLD_NAME . sql_creator::FLD_EXT_TRANSLATED;
-            if ($db_rows != null) {
-                foreach ($db_rows as $db_row) {
-                    $db_trp = new triple($this->get_user());
-                    $row_msg = new user_message($msg->usr); // a buffer per row, merged below, see docs/llm/dependent-errors.md
-                    // the language of the request for the report of a missing translation of a given name
-                    $row_msg->lan_id = $msg->lan_id;
-                    $mapped = $db_trp->row_mapper_sandbox($db_row, $row_msg);
-                    // the simple object row mapper allows mapping excluded objects to remove the exclusion
-                    // but an object list should not have excluded objects
-                    $keep = (!$db_trp->is_excluded() or $load_all);
-                    if ($mapped and $keep) {
-                        $this->add_obj($db_trp);
-                        $result = true;
-                        if (array_key_exists($lan_fld, $db_row) and $db_trp->name_given() == null) {
-                            $gen_lst[] = $db_trp->id();
-                        }
-                        // fill verb
-                        $db_trp->set_verb_id($db_row[verb_db::FLD_ID]);
-                        // fill from, which is null for a valid triple e.g. if a symbol is assigned to a triple
-                        $db_trp->set_fob(new phrase($this->get_user()));
-                        if ($db_row[triple_fields::FLD_FROM] != 0) {
-                            $db_trp->fob()->row_mapper_sandbox($db_row, $row_msg, triple_fields::FLD_FROM, '1');
-                        }
-                        // fill to
-                        $db_trp->set_tob(new phrase($this->get_user()));
-                        $db_trp->tob()->row_mapper_sandbox($db_row, $row_msg, triple_fields::FLD_TO, '2');
-                        $trp = $this->get($db_trp->id());
-                        if ($trp == null) {
-                            $this->add_obj($db_trp);
-                        } else {
-                            $trp->fill($db_trp, $this->get_user());
-                        }
-                    } elseif ($mapped) {
-                        log_info($db_trp->dsp_id() . ' is excluded');
-                    }
-                    $msg->merge($row_msg);
-                }
-            }
-            $this->set_names_in_language($gen_lst, $msg);
+            $result = $this->add_db_rows($db_rows, $msg, $load_all);
         }
 
+        return $result;
+    }
+
+    /**
+     * add the triples of the rows of a triple list query to this list
+     * separate from load(), so that the unit tests can check which rows are kept without database
+     *
+     * @param array|false $db_rows the rows of a triple list query or false if the query has failed
+     * @param user_message $msg with the language of the request
+     * @param bool $load_all to include also the excluded triples e.g. for admins or for the usage check of a delete
+     * @return bool true if at least one triple has been added
+     */
+    function add_db_rows(array|false $db_rows, user_message $msg, bool $load_all = false): bool
+    {
+        $result = false;
+        // the triples of a statement in a language without a given name, whose name is generated in the language
+        // (also if the row of the language translates only the description, see triple::set_name_in_language)
+        $gen_lst = [];
+        $lan_fld = triple_fields::FLD_NAME . sql_creator::FLD_EXT_TRANSLATED;
+        if ($db_rows != null) {
+            foreach ($db_rows as $db_row) {
+                $db_trp = new triple($this->get_user());
+                $row_msg = new user_message($msg->usr); // a buffer per row, merged below, see docs/llm/dependent-errors.md
+                // the language of the request for the report of a missing translation of a given name
+                $row_msg->lan_id = $msg->lan_id;
+                $mapped = $db_trp->row_mapper_sandbox($db_row, $row_msg);
+                // the simple object row mapper allows mapping excluded objects to remove the exclusion
+                // but an object list should not have excluded objects
+                $keep = (!$db_trp->is_excluded() or $load_all);
+                if ($mapped and $keep) {
+                    $this->add_obj($db_trp);
+                    $result = true;
+                    if (array_key_exists($lan_fld, $db_row) and $db_trp->name_given() == null) {
+                        $gen_lst[] = $db_trp->id();
+                    }
+                    // fill verb
+                    $db_trp->set_verb_id($db_row[verb_db::FLD_ID]);
+                    // fill from, which is null for a valid triple e.g. if a symbol is assigned to a triple
+                    $db_trp->set_fob(new phrase($this->get_user()));
+                    if ($db_row[triple_fields::FLD_FROM] != 0) {
+                        $db_trp->fob()->row_mapper_sandbox($db_row, $row_msg, triple_fields::FLD_FROM, '1');
+                    }
+                    // fill to
+                    $db_trp->set_tob(new phrase($this->get_user()));
+                    $db_trp->tob()->row_mapper_sandbox($db_row, $row_msg, triple_fields::FLD_TO, '2');
+                    $trp = $this->get($db_trp->id());
+                    if ($trp == null) {
+                        $this->add_obj($db_trp);
+                    } else {
+                        $trp->fill($db_trp, $this->get_user());
+                    }
+                } elseif ($mapped) {
+                    log_info($db_trp->dsp_id() . ' is excluded');
+                }
+                $msg->merge($row_msg);
+            }
+        }
+        $this->set_names_in_language($gen_lst, $msg);
         return $result;
     }
 

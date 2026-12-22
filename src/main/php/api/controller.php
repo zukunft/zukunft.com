@@ -80,11 +80,12 @@ class controller
     /**
      * read the body of the current write request as it has been sent e.g. a json file to import
      *
+     * @param int|null $max_bytes the most bytes to read e.g. one more than the import limit, null for the whole body
      * @return string the body or an empty string if the request has none
      */
-    function request_text(): string
+    function request_text(?int $max_bytes = null): string
     {
-        $result = file_get_contents(rest_ctrl::REQUEST_BODY_FILENAME);
+        $result = file_get_contents(rest_ctrl::REQUEST_BODY_FILENAME, false, null, 0, $max_bytes);
         return $result === false ? '' : $result;
     }
 

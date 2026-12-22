@@ -11,7 +11,6 @@ CREATE PROCEDURE view_relation_delete_log
      _old_to_id                 bigint,
      _view_relation_id          bigint,
      _field_id_description_user smallint)
-
 BEGIN
 
     INSERT INTO change_links ( user_id, change_action_id, change_table_id, old_text_from, old_text_link, old_text_to, old_from_id, old_link_id, old_to_id, row_id)
@@ -34,6 +33,9 @@ BEGIN
      WHERE view_relation_id = _view_relation_id;
 
 END;
+
+PREPARE view_relation_delete_log_call FROM
+    'SELECT view_relation_delete_log (?,?,?,?,?,?,?,?,?,?,?)';
 
 SELECT view_relation_delete_log
        (3,

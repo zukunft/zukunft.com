@@ -30,3 +30,8 @@ doc_name, language, translation
 'concept_paper_en', 'zh', 'concept_paper_zh'
 'concept_paper_en', 'ar', 'concept_paper_ar'
 'concept_paper_long_en', 'de', 'konzeptpapier_lang_de'
+'concept_paper_long_en', 'it', 'concept_paper_long_it'
+'concept_paper_long_en', 'fr', 'concept_paper_long_fr'
+'concept_paper_long_en', 'es', 'concept_paper_long_es'
+'concept_paper_long_en', 'zh', 'concept_paper_long_zh'
+'concept_paper_long_en', 'ar', 'concept_paper_long_ar'

@@ -39,6 +39,8 @@ use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 include_once paths::API_OBJECT . 'ui_config.php';
 include_once paths::MODEL_IMPORT . 'import.php';
 include_once paths::MODEL_IMPORT . 'convert_wikipedia_table.php';
+include_once paths::MODEL_SYSTEM . 'ip_range.php';
+include_once paths::SHARED_CONST . 'ip_ranges.php';
 include_once paths::MODEL_CONST . 'files.php';
 include_once paths::MODEL_HELPER . 'config_numbers.php';
 include_once paths::MODEL_HELPER . 'db_cache.php';
@@ -66,17 +68,20 @@ use Zukunft\ZukunftCom\main\php\cfg\helper\config_numbers;
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache;
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache_page;
 use Zukunft\ZukunftCom\main\php\cfg\helper\type_object;
+use Zukunft\ZukunftCom\main\php\cfg\import\import;
 use Zukunft\ZukunftCom\main\php\cfg\import\import_file;
 use Zukunft\ZukunftCom\main\php\cfg\ref\source;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_link_named;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_named;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_value;
+use Zukunft\ZukunftCom\main\php\cfg\system\ip_range;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\verb\verb;
 use Zukunft\ZukunftCom\main\php\cfg\view\view;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\shared\const\components;
+use Zukunft\ZukunftCom\main\php\shared\const\ip_ranges;
 use Zukunft\ZukunftCom\main\php\shared\const\sources;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
@@ -413,8 +418,104 @@ class import_write_tests
         $this->assert_config_cache_drop($t, $ts, $imf);
 
         $this->run_api_json($t);
+        $this->run_import_rights($t);
 
         $db_con->check_sequences();
+    }
+
+    /**
+     * an import can add an ip range that blocks every request and a user, so the api and the upload refuse a normal
+     * user upfront (put_permitted) and the save refuses the ip range of a normal user again (security finding 3);
+     * what the admin has imported is removed by the logged delete
+     *
+     * @param test_cleanup $t the test environment with the normal and the admin user
+     * @return void
+     */
+    function run_import_rights(test_cleanup $t): void
+    {
+        $t->subheader('db write import rights of the ip blacklist and the users');
+        $ip_json = [
+            json_fields::IP_FROM => ip_ranges::TEST_IMPORT,
+            json_fields::IP_TO => ip_ranges::TEST_IMPORT,
+            json_fields::REASON => ip_ranges::TEST_REASON
+        ];
+        $usr_json = [json_fields::NAME => users::TEST_IMPORT_NAME];
+        $ip_only = json_encode([json_fields::IP_BLACKLIST => [$ip_json]]);
+        $json_str = json_encode([json_fields::IP_BLACKLIST => [$ip_json], json_fields::USERS => [$usr_json]]);
+
+        // negative: the api and the upload refuse a normal user before the json is read
+        $msg_normal = new user_message($t->usr_normal);
+        $test_name = 'a normal user may not import an ip range and a user by the api';
+        $t->assert_false($test_name, new import()->put_permitted($msg_normal));
+        $test_name = '... and the save refuses the ip range of a normal user also without the check of the api';
+        $t->assert_false($test_name, $this->import_as($ip_only, $msg_normal));
+        $test_name = '... and names the ip range';
+        $t->assert_text_contains($test_name, $msg_normal->all_message_text(), ip_ranges::TEST_IMPORT);
+        $test_name = '... and nothing is saved';
+        $t->assert($test_name, $this->imported_ids($t), [0, 0]);
+        // the direct import checks the same right as the api (user::import_permitted)
+        $test_name = '... and the save refuses the user of a normal user also without the check of the api';
+        $usr_only = json_encode([json_fields::USERS => [$usr_json]]);
+        $t->assert_false($test_name, $this->import_as($usr_only, $msg_normal));
+        $test_name = '... and names the user';
+        $t->assert_text_contains($test_name, $msg_normal->all_message_text(), users::TEST_IMPORT_NAME);
+        $test_name = '... and saves no user';
+        $t->assert($test_name, $this->imported_ids($t), [0, 0]);
+
+        $msg_admin = new user_message($t->usr_admin);
+        $test_name = 'an admin may import an ip range and a user by the api';
+        $t->assert_true($test_name, new import()->put_permitted($msg_admin));
+        $this->import_as($json_str, $msg_admin);
+        [$ip_id, $usr_id] = $this->imported_ids($t);
+        $imp_txt = $msg_admin->all_message_text();
+        $test_name = '... and the ip range is saved';
+        $t->assert($test_name, $ip_id > 0, true, $t::TIMEOUT_LIMIT_IMPORT, $imp_txt);
+        $test_name = '... and the user is saved';
+        $t->assert($test_name, $usr_id > 0, true, $t::TIMEOUT_LIMIT_DB, $imp_txt);
+
+        $ipr = new ip_range();
+        $ipr->load_by_id($ip_id, $msg_admin);
+        // negative: a normal user may not remove the block of an ip
+        $test_name = 'a normal user may not delete the imported ip range';
+        $del_msg_normal = new user_message($t->usr_normal);
+        $t->assert_false($test_name, $ipr->del($del_msg_normal));
+        $test_name = '... and is told';
+        $t->assert_text_contains($test_name, $del_msg_normal->all_message_text(), ip_ranges::TEST_IMPORT);
+        $test_name = '... but the admin';
+        $del_msg = new user_message($t->usr_admin);
+        $is_deleted = $ipr->del($del_msg);
+        $t->assert($test_name, $is_deleted, true, $t::TIMEOUT_LIMIT_DB, $del_msg->text());
+        $t->cleanup_change_log_of_deleted([$ipr]);
+        $t->cleanup_test_user(users::TEST_IMPORT_NAME);
+        $test_name = '... and nothing imported is left';
+        $t->assert($test_name, $this->imported_ids($t), [0, 0]);
+    }
+
+    /**
+     * @param string $json_str the import json
+     * @param user_message $msg with the user who imports and to collect the problems
+     * @return bool true if the json has been imported without a problem
+     */
+    private function import_as(string $json_str, user_message $msg): bool
+    {
+        $imp = new import();
+        $imp->usr = $msg->usr;
+        return $imp->put_json($json_str, $msg);
+    }
+
+    /**
+     * @param test_cleanup $t the test environment with the system user
+     * @return array the database id of the ip range and of the user of the import rights test, 0 if not saved
+     */
+    private function imported_ids(test_cleanup $t): array
+    {
+        $msg = new user_message($t->usr_system);
+        $ipr = new ip_range();
+        $usr = new user();
+        return [
+            $ipr->load_by_ip_addresses(ip_ranges::TEST_IMPORT, ip_ranges::TEST_IMPORT, $msg),
+            $usr->load_by_name(users::TEST_IMPORT_NAME, $msg)
+        ];
     }
 
     /**

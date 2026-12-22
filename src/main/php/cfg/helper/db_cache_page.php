@@ -518,17 +518,19 @@ class db_cache_page extends db_object_seq_id
 
     /**
      * remove the cached html pages and the cached answers of the data apis of all users,
-     * because e.g. an import or an update put changes the standard data that every user sees;
+     * because e.g. an import or an update put changes the standard data that every user sees,
+     * or of one user, because e.g. the value update job of a user value changes only the results of this user;
      * the other cached answers are kept
      *
      * @param user_message $msg to report a problem of the delete
+     * @param int $usr_id the user whose pages and answers are removed or zero for those of all users
      * @return void
      */
-    function del_data_answers(user_message $msg): void
+    function del_data_answers(user_message $msg, int $usr_id = 0): void
     {
-        $this->del_html($msg);
+        $this->del_html($msg, $usr_id);
         foreach (self::CACHED_APIS as $class) {
-            $this->del_api($class, $msg);
+            $this->del_api($class, $msg, $usr_id);
         }
     }
 

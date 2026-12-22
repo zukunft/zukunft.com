@@ -167,15 +167,17 @@ class calculator_report
         $calc = $dbo == null ? null : new calculator($dbo->phrase(), $dto->phr_lst, $dto->val_lst);
         if ($calc?->is_calculator()) {
             $list = new ui_list();
-            $step?->__invoke(msg_id::CALCULATOR_REPORT_STEP_NUMBERS);
+            $this->report_step($step, msg_id::CALCULATOR_REPORT_STEP_NUMBERS);
             $lst = $list->calculator_numbers($dbo, $dto, $msg);
             $pdf = new pdf_writer($msg, true);
+            // only the listener of the test log, so that nothing is written into the file or the frame of the request
+            $pdf->on_step = $this->step_progress(...);
             $this->add_footer($pdf, $calc->title(), $time->format(self::TIME_FORMAT));
             $this->add_logo($pdf);
             $pdf->title($calc->title());
-            $step?->__invoke(msg_id::CALCULATOR_REPORT_STEP_POSITIONS);
+            $this->report_step($step, msg_id::CALCULATOR_REPORT_STEP_POSITIONS);
             $this->add_positions($pdf, $calc, $lst, $dto, $msg);
-            $step?->__invoke(msg_id::CALCULATOR_REPORT_STEP_TABLES);
+            $this->report_step($step, msg_id::CALCULATOR_REPORT_STEP_TABLES);
             $this->add_html($pdf, $list->calculator_warnings($calc, $dbo, $dto, $msg)
                 . $list->calculation_table($calc, $dbo, $lst, $dto, $msg)
                 . $list->calculator_check($calc, $lst, $dto, $msg)
@@ -184,12 +186,40 @@ class calculator_report
                 . $list->calculation_detail_tables($calc, $dbo, $lst, $msg)
                 . $list->formula_notes($dbo, $msg, $dto)
                 . $list->calculator_sources($calc, $dbo, $msg, $dto), true, true);
-            $step?->__invoke(msg_id::CALCULATOR_REPORT_STEP_FORMULAS);
+            $this->report_step($step, msg_id::CALCULATOR_REPORT_STEP_FORMULAS);
             $this->add_formulas($pdf, $lst, $dto);
-            $step?->__invoke(msg_id::CALCULATOR_REPORT_STEP_FILE);
+            $this->report_step($step, msg_id::CALCULATOR_REPORT_STEP_FILE);
             $result = $pdf->output();
         }
         return $result;
+    }
+
+    /**
+     * start a step of the report: show it to the user by the given callback and name it in the test log
+     *
+     * @param Closure|null $step called with the msg_id of the step e.g. to show it below the loading text
+     * @param msg_id $id the step that starts e.g. msg_id::CALCULATOR_REPORT_STEP_TABLES
+     * @return void
+     */
+    function report_step(?Closure $step, msg_id $id): void
+    {
+        $step?->__invoke($id);
+        $this->step_progress($id->value);
+    }
+
+    /**
+     * name the step that runs, so that the test log gets a line while a long step or loop of the report runs
+     * (data_object::progress); a normal request has no listener of the test log
+     *
+     * @param string $name the name of the step e.g. ui_list::STEP_PDF_HTML
+     * @return void
+     */
+    private function step_progress(string $name): void
+    {
+        global $ui_sys;
+        if ($ui_sys instanceof data_object) {
+            $ui_sys->progress($name);
+        }
     }
 
     /**
@@ -279,6 +309,7 @@ class calculator_report
                 if ($tbl_phr != null and $flt?->name() == self::SPLIT_COUNT) {
                     $rows = [];
                     foreach ($list->ranked_rows($calc, $tbl, $tbl_phr, $lst, $msg) as $row) {
+                        $this->step_progress(msg_id::CALCULATOR_REPORT_STEP_POSITIONS->value);
                         $rows[] = $this->position_row($calc, $row, [$col_phr, $flt], $unit_cols, $lst, $dto, $msg);
                     }
                     $head = array_map(fn(msg_id $id) => $mtr->txt($id), self::POSITION_COLUMNS);
@@ -412,6 +443,7 @@ class calculator_report
         global $mtr;
         $rows = [];
         foreach ($lst->lst() as $res) {
+            $this->step_progress(msg_id::CALCULATOR_REPORT_STEP_FORMULAS->value);
             $id = $res instanceof result ? ($res->frm?->id() ?? 0) : 0;
             if ($id != 0 and $dto->frm_lst->has_id($id)) {
                 $frm = $dto->frm_lst->get($id);
@@ -548,6 +580,7 @@ class calculator_report
         $is_numbered = ($parent instanceof DOMElement and $parent->tagName == html_base::OL);
         $number = 0;
         foreach ($parent->childNodes as $node) {
+            $this->step_progress(ui_list::STEP_PDF_HTML);
             if ($node instanceof DOMElement and !in_array($node->tagName, self::SKIPPED_TAGS)
                 and !$this->has_class($node, self::SKIPPED_CLASSES)) {
                 if ($node->tagName == self::SUMMARY_TAG and trim($node->textContent) == $mtr->txt(msg_id::AND_MORE)) {

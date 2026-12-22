@@ -492,13 +492,15 @@ class formula_list extends sandbox_list_named
     /**
      * load a list of formulas with are linked to one of the gives phrases
      * @param phrase $phr a phrase used to select the formulas
+     * @param user_message $msg to report a problem of the load
+     * @param bool $load_all to include also the formulas that the user has excluded e.g. for the usage check of a delete
      * @return bool true if at least one formula found
      */
-    function load_by_phr(phrase $phr, user_message $msg): bool
+    function load_by_phr(phrase $phr, user_message $msg, bool $load_all = false): bool
     {
         global $db_con;
         $qp = $this->load_sql_by_phr($db_con->sql_creator(), $phr);
-        return $this->load($qp, $msg);
+        return $this->load($qp, $msg, $load_all);
     }
 
     /**
@@ -516,25 +518,29 @@ class formula_list extends sandbox_list_named
     /**
      * load all formulas that use the given word
      * @param word $wrd the word that
+     * @param user_message $msg to report a problem of the load
+     * @param bool $load_all to include also the formulas that the user has excluded e.g. for the usage check of a delete
      * @return bool true if at least one formula has been loaded
      */
-    function load_by_word_ref(word $wrd, user_message $msg): bool
+    function load_by_word_ref(word $wrd, user_message $msg, bool $load_all = false): bool
     {
         global $db_con;
         $qp = $this->load_sql_by_word_ref($db_con->sql_creator(), $wrd);
-        return $this->load($qp, $msg);
+        return $this->load($qp, $msg, $load_all);
     }
 
     /**
      * load all formulas that use the given triple
      * @param triple $trp the triple that
+     * @param user_message $msg to report a problem of the load
+     * @param bool $load_all to include also the formulas that the user has excluded e.g. for the usage check of a delete
      * @return bool true if at least one formula has been loaded
      */
-    function load_by_triple_ref(triple $trp, user_message $msg): bool
+    function load_by_triple_ref(triple $trp, user_message $msg, bool $load_all = false): bool
     {
         global $db_con;
         $qp = $this->load_sql_by_triple_ref($db_con->sql_creator(), $trp);
-        return $this->load($qp, $msg);
+        return $this->load($qp, $msg, $load_all);
     }
 
     /**

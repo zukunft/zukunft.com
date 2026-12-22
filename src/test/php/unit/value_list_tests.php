@@ -64,6 +64,7 @@ use Zukunft\ZukunftCom\test\php\const\word_names;
 use Zukunft\ZukunftCom\test\php\create\test_groups;
 use Zukunft\ZukunftCom\test\php\create\test_phrases;
 use Zukunft\ZukunftCom\test\php\create\test_sources;
+use Zukunft\ZukunftCom\test\php\create\test_users;
 use Zukunft\ZukunftCom\test\php\create\test_values;
 use Zukunft\ZukunftCom\test\php\create\test_words;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
@@ -148,6 +149,29 @@ class value_list_tests
         $val_lst = new value_list($t->usr1);
         $added = $val_lst->add(null);
         $t->assert_false($test_name, $added);
+
+        // one recalc job for all values of an import of a user (value_list::save)
+        $t->subheader($ts . 'import recalc job');
+        $t_usr = new test_users($t);
+        $test_name = 'the import of a normal user needs a recalc job';
+        $imp_lst = new value_list($t_usr->user_sys_normal());
+        $val_pi = $t_val->value_pi();
+        $imp_lst->add($val_pi);
+        $t->assert_true($test_name, $imp_lst->is_import_recalc_needed());
+        $test_name = '... for the group id of each saved value';
+        $t->assert($test_name, $imp_lst->recalc_ids(), [$val_pi->id()]);
+        // negative: the setup of the system user brings the results with its files
+        $test_name = '... but not the import of the system user';
+        $sys_lst = new value_list($t_usr->system_user());
+        $sys_lst->add($t_val->value_pi());
+        $t->assert_false($test_name, $sys_lst->is_import_recalc_needed());
+        // negative: a value without a number is not saved, so it needs no recalc
+        $test_name = '... and not an import of only a value without a number';
+        $null_lst = new value_list($t_usr->user_sys_normal());
+        $val_null = $t_val->value_pi();
+        $val_null->set_value(null);
+        $null_lst->add($val_null);
+        $t->assert_false($test_name, $null_lst->is_import_recalc_needed());
 
         $t->subheader($ts . 'sort value list');
         // the factory adds the low impact value first and the high impact value second

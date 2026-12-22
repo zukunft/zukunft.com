@@ -50,7 +50,8 @@
   when: zukunft_initial_install and zukunft_reset_existing_db and zukunft_db == 'mariadb'
 
 - name: Create the database tables and the initial users, which the db check fills with the system data
-  ansible.builtin.command: php {{ zukunft_www_root }}/test/reset_db.php
+  # as the web user like the php scripts of main.yml
+  ansible.builtin.command: runuser -u {{ zukunft_web_user }} -- php {{ zukunft_www_root }}/test/reset_db.php
   # the errors of its summary are counted at the end of the install (main.yml)
   register: zukunft_reset_db_run
   when: zukunft_initial_install
@@ -62,6 +63,13 @@
     regexp: '^(ADMIN_PW|CO_ADMIN_PW|USER_PW|CO_USER_PW|ZUKUNFT_ALLOW_SETUP)=.*'
     replace: '\1='
   no_log: true
+
+# the setup of the web user cannot switch its flag off, because only root writes the folder of the .env
+- name: Switch the database setup off in the .env
+  ansible.builtin.replace:
+    path: "{{ zukunft_www_root | dirname }}/.env"
+    regexp: '^DB_SETUP=.*'
+    replace: 'DB_SETUP=false'
 
 # the web user must be able to read the .env, otherwise the program silently uses its defaults
 # (127.0.0.1 and the password change_me) and cannot connect to the database

@@ -260,9 +260,7 @@ class all_unit_write_tests extends all_unit_read_tests
         // drop all old database tables (the least dependent tables first), also of the sys_log, whose entries go to
         // the text error log until setup_db has filled it again
         $sys->sys_log_ready = false;
-        foreach (def::DB_TABLE_LIST as $table_name) {
-            $db_con->drop_table($table_name, $msg);
-        }
+        $db_con->drop_table_list(def::DB_TABLE_LIST, $msg);
         // recreate the database as the virtual system user,
         // because this is a system call
         $setup_msg = new user_message(user::system());

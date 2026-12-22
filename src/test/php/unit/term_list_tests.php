@@ -48,13 +48,16 @@ use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
+use Zukunft\ZukunftCom\main\php\web\const\icons;
 use Zukunft\ZukunftCom\main\php\web\phrase\term_list as term_list_ui;
 use Zukunft\ZukunftCom\main\php\web\word\word as word_ui;
+use Zukunft\ZukunftCom\main\php\web\user\user as user_ui;
 use Zukunft\ZukunftCom\main\php\web\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\test\php\const\word_names;
 use Zukunft\ZukunftCom\test\php\create\test_terms;
 use Zukunft\ZukunftCom\test\php\create\test_triples;
+use Zukunft\ZukunftCom\test\php\create\test_verbs;
 use Zukunft\ZukunftCom\test\php\create\test_words;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
@@ -194,7 +197,7 @@ class term_list_tests
             $wrd->impact = 6.0 - $i;
             $col_lst->add($wrd->term(), $msg);
         }
-        $cols_html = $col_lst->links_with_context();
+        $cols_html = $col_lst->links_with_context($msg);
 
         // positive: the result is spread over exactly three balanced columns (col-md-4)
         $test_name = 'term_list->links_with_context shows three columns';
@@ -216,7 +219,7 @@ class term_list_tests
         // with the url_var::BACK ('9') prefix so the edit mask can return to the calling page
         // e.g. if the pod blocks the change of an ip user (see /http/view.php)
         $test_name = 'term_list->links_with_context edit link carries the back params of the calling page';
-        $back_html = $col_lst->links_with_context([url_var::MASK => views::WORD_FIND_ID, url_var::PATTERN => 'term']);
+        $back_html = $col_lst->links_with_context($msg, [url_var::MASK => views::WORD_FIND_ID, url_var::PATTERN => 'term']);
         $t->assert_text_contains($test_name, $back_html,
             url_var::BACK . url_var::MASK . '=' . views::WORD_FIND_ID);
         $test_name = 'term_list->links_with_context edit link keeps the search pattern for the back';
@@ -230,7 +233,7 @@ class term_list_tests
             url_var::BACK . url_var::MASK => views::WORD_ID,
             url_var::PRE . url_var::NAME => 'old name'
         ];
-        $back_html = $col_lst->links_with_context($dirty_url);
+        $back_html = $col_lst->links_with_context($msg, $dirty_url);
         $t->assert_text_not_contains($test_name, $back_html,
             url_var::BACK . url_var::BACK . url_var::MASK . '=');
         $test_name = 'term_list->links_with_context back part skips a form state param';
@@ -239,7 +242,20 @@ class term_list_tests
 
         // negative: an empty term list renders no columns
         $test_name = 'term_list->links_with_context of an empty list is empty';
-        $t->assert($test_name, (new term_list_ui())->links_with_context(), '');
+        $t->assert($test_name, (new term_list_ui())->links_with_context($msg), '');
+
+        // the verbs are changed only by an admin (views::ADMIN_MASK_CODE_IDS), so only an admin gets the edit link
+        $test_name = 'term_list->links_with_context offers an admin the edit link of a verb';
+        $vrb_lst = new term_list_ui();
+        $vrb_lst->add(test_verbs::verb_ui()->term(), $msg);
+        $msg_admin = new user_message(new user_ui($t->usr_admin->api_json()));
+        $vrb_html = $vrb_lst->links_with_context($msg_admin);
+        $t->assert_text_contains($test_name, $vrb_html, icons::EDIT);
+        // negative: e.g. the search page of a normal user
+        $test_name = '... but not a normal user';
+        $msg_normal = new user_message(new user_ui($t->usr_normal->api_json()));
+        $vrb_html = $vrb_lst->links_with_context($msg_normal);
+        $t->assert_text_not_contains($test_name, $vrb_html, icons::EDIT);
 
     }
 

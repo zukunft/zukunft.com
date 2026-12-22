@@ -337,7 +337,7 @@ zukunft.com:
               de:
                 name: "Globale Probleme"
                 tooltip: "die globalen Probleme, die voraussichtlich die Schäden verursachen, mit der vorgeschlagenen Lösung des Problems"
-                description: "Dies ist eine Prioritätenliste der grössten globalen Probleme, die gelöst werden sollten. Wenn Sie denken, dass diese Liste nicht stimmt, können Sie die zugrunde liegenden Annahmen anpassen, indem Sie sich die Berechnungen genauer ansehen und die Zahlen ändern. Im Moment müssen Sie sich zuerst anmelden, damit Ihre Annahme gespeichert werden kann, ohne die Liste für andere Benutzer direkt zu beeinflussen. Wenn Sie die Liste für richtig halten, ist der Vorschlag, bei der Lösung der Probleme mit den vorgeschlagenen Lösungen zu helfen."
+                description: "Dies ist eine Prioritätenliste der größten globalen Probleme, die gelöst werden sollten. Wenn Sie denken, dass diese Liste nicht stimmt, können Sie die zugrunde liegenden Annahmen anpassen, indem Sie sich die Berechnungen genauer ansehen und die Zahlen ändern. Im Moment müssen Sie sich zuerst anmelden, damit Ihre Annahme gespeichert werden kann, ohne die Liste für andere Benutzer direkt zu beeinflussen. Wenn Sie die Liste für richtig halten, ist der Vorschlag, bei der Lösung der Probleme mit den vorgeschlagenen Lösungen zu helfen."
               it:
                 name: "Problemi globali"
                 tooltip: "i problemi globali che si prevede causino i danni, con la soluzione proposta per risolvere il problema"
@@ -513,7 +513,7 @@ zukunft.com:
               tooltip: "step by step process to calculate the installation of photovoltaic panels including the prices and payoff"
               de:
                 name: "PV-Amortisation"
-                tooltip: "Schritt-für-Schritt-Berechnung der Installation von Photovoltaikmodulen einschliesslich der Preise und der Amortisation"
+                tooltip: "Schritt-für-Schritt-Berechnung der Installation von Photovoltaikmodulen einschließlich der Preise und der Amortisation"
               it:
                 name: "Ammortamento FV"
                 tooltip: "calcolo passo per passo dell'installazione di pannelli fotovoltaici, inclusi i prezzi e l'ammortamento"

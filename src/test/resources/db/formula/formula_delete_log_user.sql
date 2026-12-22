@@ -19,6 +19,11 @@ BEGIN
 END
 $$ LANGUAGE plpgsql;
 
+PREPARE formula_delete_log_user_call
+        (bigint, smallint, smallint, text, bigint) AS
+SELECT formula_delete_log_user
+        ($1,$2,$3,$4,$5);
+
 SELECT formula_delete_log_user
        (3::bigint,
         3::smallint,

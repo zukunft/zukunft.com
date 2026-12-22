@@ -227,7 +227,8 @@ class pod_check_tests
         // e.g. the table of a phrase without a phrase opens the search with the hint to select a phrase first
         $test_name = 'a view for a phrase is checked with the name of the search, which a visitor gets without phrase';
         $table = $html->page_url([url_var::MASK => views::TABLE]);
-        $t->assert($test_name, $pages[$table], $view_names[views::WORD_FIND]);
+        // includes the read of the view type csv and the build of all pages
+        $t->assert($test_name, $pages[$table], $view_names[views::WORD_FIND], $t::TIMEOUT_LIMIT_FILE);
         // negative: a view of the system is no view for a phrase
         $test_name = '... but the start view is no view for a phrase';
         $is_phrase_view = in_array(views::START_CODE, $phrase_views, true);
@@ -243,9 +244,10 @@ class pod_check_tests
         $test_name = 'an admin view is checked with the name of the start view, which a visitor gets';
         $admin = $html->page_url([url_var::MASK => views::ADMIN_MAIN]);
         $t->assert($test_name, $pages[$admin], views::START_NAME);
-        $test_name = '... also if it changes data';
+        // negative: the ip block of http/view.php comes first, and config.yaml decides which page it shows
+        $test_name = '... but an admin view that changes data is checked with any title';
         $user_edit = $html->page_url([url_var::MASK => views::USER_ADMIN_EDIT_ID]);
-        $t->assert($test_name, $pages[$user_edit], views::START_NAME);
+        $t->assert($test_name, $pages[$user_edit], '');
         // negative: config.yaml decides whether a visitor gets e.g. the edit view or the view of the word
         $test_name = 'a view that may be blocked for a visitor is checked with any title';
         $word_edit = $html->page_url([url_var::MASK => views::WORD_EDIT]);

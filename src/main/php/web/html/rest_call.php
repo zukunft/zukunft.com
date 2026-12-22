@@ -32,11 +32,13 @@
 
 namespace Zukunft\ZukunftCom\main\php\web\html;
 
+use CurlHandle;
 use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 use Zukunft\ZukunftCom\main\php\api\controller;
 use Zukunft\ZukunftCom\main\php\shared\api;
 use Zukunft\ZukunftCom\main\php\shared\const\rest_ctrl;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\helper\Translator;
 use Zukunft\ZukunftCom\main\php\shared\group_id_url;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
@@ -44,6 +46,7 @@ use Zukunft\ZukunftCom\main\php\shared\types\system_time_type;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\web\formula\formula_list;
 use Zukunft\ZukunftCom\main\php\web\helper\config;
+use Zukunft\ZukunftCom\main\php\web\helper\data_object;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase_data;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\web\result\result_list;
@@ -56,6 +59,7 @@ use Zukunft\ZukunftCom\main\php\web\view\view;
 include_once html_paths::SHARED_CONST . 'rest_ctrl.php';
 include_once html_paths::SHARED . 'api.php';
 include_once html_paths::SHARED_ENUM . 'messages.php';
+include_once html_paths::SHARED_HELPER . 'Translator.php';
 include_once html_paths::SHARED . 'group_id_url.php';
 include_once html_paths::SHARED . 'json_fields.php';
 include_once html_paths::SHARED . 'url_var.php';
@@ -66,6 +70,7 @@ include_once html_paths::USER . 'user_message.php';
 // they include rest_call themselves and config, which extends value_list, would be loaded before value_list
 //include_once html_paths::FORMULA . 'formula_list.php';
 //include_once html_paths::HELPER . 'config.php';
+//include_once html_paths::HELPER . 'data_object.php';
 //include_once html_paths::PHRASE . 'phrase_data.php';
 //include_once html_paths::PHRASE . 'phrase_list.php';
 //include_once html_paths::RESULT . 'result_list.php';
@@ -232,6 +237,8 @@ class rest_call
     /**
      * add the language of the page url to the url of an api call of any method, so that the backend answers in
      * this language (see user_message::set_language_by_code_id); in the url, because a put sends its data as json body
+     * a regional variant e.g. Swiss German asks for the texts of its base language, which the api mapper writes as
+     * the variant (Translator::variant_text), because the database has no texts of the variant yet
      * @param string $url the url of the api call with the url vars of a get or delete call
      * @param user_message $msg with the language of the page url
      * @return string the url with the language; unchanged if the page url names no language
@@ -244,7 +251,8 @@ class rest_call
             if (str_contains($url, url_var::PAR)) {
                 $sep = url_var::ADD;
             }
-            $result .= $sep . http_build_query([rest_ctrl::LANGUAGE => $msg->lan]);
+            $api_lan = Translator::base_language($msg->lan);
+            $result .= $sep . http_build_query([rest_ctrl::LANGUAGE => $api_lan]);
         }
         return $result;
     }
@@ -749,9 +757,10 @@ class rest_call
         // the api acts for the visitor of the page and not for the ip of this pod (see server_guard::from_own_frontend)
         $usr_id = $msg->usr?->id() ?? 0;
         $headers = array_merge($headers, self::frontend_headers($url, POD_SECRET, $usr_id));
-        // only a page that shows its loading text asks for the status lines of a slow call, so every other
-        // call e.g. of a test gets the answer alone
-        $with_status = ($ui_sys?->loading_since ?? 0) > 0;
+        // only a page that shows its loading text and a test that writes the progress of a slow call ask for the
+        // status lines of a slow call, so every other call gets the answer alone
+        $with_status = (($ui_sys?->loading_since ?? 0) > 0
+            or ($ui_sys instanceof data_object and $ui_sys->on_step !== null));
         if ($with_status) {
             $headers[] = api::STATUS_HEADER . ': ' . api::STATUS_REQUESTED;
         }
@@ -785,15 +794,23 @@ class rest_call
 
         // each status line of a slow call is shown when it arrives, and the answer is the part after them
         $body = '';
+        // the step of the last status line e.g. the sql that the backend reads, which the progress of a test names
+        $last_api_step = '';
         if ($with_status) {
-            curl_setopt($curl, CURLOPT_WRITEFUNCTION, function ($curl, string $chunk) use (&$body, $url, $step_name): int {
-                [$api_steps, $body] = self::status_split($body . $chunk);
-                foreach ($api_steps as $api_step) {
-                    self::send_loading_step($url, $step_name, $api_step);
-                }
-                return strlen($chunk);
-            });
+            curl_setopt($curl, CURLOPT_WRITEFUNCTION,
+                function ($curl, string $chunk) use (&$body, &$last_api_step, $url, $step_name): int {
+                    [$api_steps, $body] = self::status_split($body . $chunk);
+                    foreach ($api_steps as $api_step) {
+                        $last_api_step = $api_step;
+                        self::send_loading_step($url, $step_name, $api_step);
+                    }
+                    return strlen($chunk);
+                });
         }
+
+        // a test writes a progress line while a slow call waits; a normal page request has no listener for it
+        self::attach_wait_progress($curl, $ui_sys instanceof data_object ? $ui_sys : null, $url,
+            $step_name, $last_api_step);
 
         // the wait is counted on the frontend cache, because web/ must not use the backend $sys
         $wait_start = microtime(true);
@@ -847,6 +864,79 @@ class rest_call
         } else {
             return $result;
         }
+    }
+
+    /**
+     * let a test write a progress line while an api call waits (data_object::progress), so that the test log shows a
+     * slow api call; a normal page request has no listener of the test log and so gets no progress callback
+     *
+     * @param CurlHandle $curl the curl handle of the api call before its execution
+     * @param data_object|null $ui_sys the frontend cache of the request with the listener of the test log
+     * @param string $url the url of the api call e.g. ".../api/valueList/"
+     * @param string $step_name the name of the data that the call loads e.g. the phrase of a calculator page; empty for none
+     * @param string $api_step the step of the last status line of the backend, which the call updates while it waits
+     * @return bool true if the call writes its progress while it waits
+     */
+    static function attach_wait_progress(
+        CurlHandle   $curl,
+        ?data_object $ui_sys,
+        string       $url,
+        string       $step_name = '',
+        string       &$api_step = ''
+    ): bool
+    {
+        $result = ($ui_sys?->on_step !== null);
+        if ($result) {
+            $start = microtime(true);
+            curl_setopt($curl, CURLOPT_NOPROGRESS, false);
+            // called by curl about once per second while it waits, the test log decides if a line is due;
+            // by reference, so that the line names the status line that has arrived last
+            curl_setopt($curl, CURLOPT_XFERINFOFUNCTION,
+                function () use ($ui_sys, $url, $step_name, $start, &$api_step): int {
+                    return self::wait_progress($ui_sys, $url, microtime(true) - $start, $step_name, $api_step);
+                });
+        }
+        return $result;
+    }
+
+    /**
+     * @param data_object $ui_sys the frontend cache of the request with the listener of the test log
+     * @param string $url the url of the api call e.g. ".../api/valueList/"
+     * @param float $sec the seconds since the start of the api call
+     * @param string $step_name the name of the data that the call loads e.g. the phrase of a calculator page; empty for none
+     * @param string $api_step the step of the last status line of the backend; empty before the first
+     * @return int always 0, so that curl continues the call
+     */
+    static function wait_progress(
+        data_object $ui_sys,
+        string      $url,
+        float       $sec,
+        string      $step_name = '',
+        string      $api_step = ''
+    ): int
+    {
+        $ui_sys->progress(self::wait_step_text($url, $sec, $step_name, $api_step));
+        return 0;
+    }
+
+    /**
+     * @param string $url the url of the api call e.g. ".../api/valueList/?words=1"
+     * @param float $sec the seconds since the start of the api call
+     * @param string $step_name the name of the data that the call loads e.g. the phrase of a calculator page; empty for none
+     * @param string $api_step the step of the last status line of the backend e.g. the sql that it reads; empty for none
+     * @return string the step of the test log e.g. 'api phraseData of "example portfolio split" waiting 12.3 sec,
+     *                backend db_read of sql phrase_list_by_ids_fast with 3'
+     */
+    static function wait_step_text(string $url, float $sec, string $step_name = '', string $api_step = ''): string
+    {
+        $route = basename((string)parse_url($url, PHP_URL_PATH));
+        $data = ($step_name != '') ? 'of "' . $step_name . '"' : '';
+        $parts = ['api', $route, $data, 'waiting', round($sec, 1), 'sec'];
+        $result = implode(' ', array_filter($parts, fn($part) => $part !== ''));
+        if ($api_step != '') {
+            $result .= ', backend ' . $api_step;
+        }
+        return $result;
     }
 
 

@@ -444,7 +444,7 @@
       "translations": {
         "de": {
           "name": "Quantität",
-          "description": "Eigenschaft, die in einem Bereich von Grössen oder Mengen existiert; Eigenschaft, die als Grösse oder Menge existieren kann"
+          "description": "Eigenschaft, die in einem Bereich von Größen oder Mengen existiert; Eigenschaft, die als Größe oder Menge existieren kann"
         },
         "it": {
           "name": "quantità",
@@ -1882,7 +1882,7 @@
       "translations": {
         "de": {
           "name": "Wahlpflicht",
-          "description": "jeder wahlberechtigte Bürger muss wählen oder eine kleine Geldbusse zahlen"
+          "description": "jeder wahlberechtigte Bürger muss wählen oder eine kleine Geldbuße zahlen"
         },
         "it": {
           "name": "voto obbligatorio",
@@ -2715,8 +2715,8 @@
       "description": "'anti-corruption measures' is one of the compared citizen participation solutions.",
       "translations": {
         "de": {
-          "name": "Massnahmen zur Korruptionsbekämpfung (Lösung für die Bürgerbeteiligung)",
-          "description": "„Massnahmen zur Korruptionsbekämpfung“ ist eine der verglichenen Lösungen für die Bürgerbeteiligung."
+          "name": "Maßnahmen zur Korruptionsbekämpfung (Lösung für die Bürgerbeteiligung)",
+          "description": "„Maßnahmen zur Korruptionsbekämpfung“ ist eine der verglichenen Lösungen für die Bürgerbeteiligung."
         },
         "it": {
           "name": "misure anticorruzione (soluzione per la partecipazione dei cittadini)",
@@ -3000,7 +3000,7 @@
       "translations": {
         "de": {
           "name": "Sortierung der Lösungen für die Bürgerbeteiligung",
-          "description": "die eigene Standardsortierung der Tabelle der Lösungen für die Bürgerbeteiligung, der grösste potenzielle Gewinn oben"
+          "description": "die eigene Standardsortierung der Tabelle der Lösungen für die Bürgerbeteiligung, der größte potenzielle Gewinn oben"
         },
         "it": {
           "name": "ordinamento delle soluzioni per la partecipazione dei cittadini",

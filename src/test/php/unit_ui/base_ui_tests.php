@@ -64,8 +64,10 @@ include_once html_paths::SYSTEM . 'sys_log.php';
 include_once html_paths::SYSTEM . 'sys_log_list.php';
 include_once html_paths::COMPONENT . 'component_exe.php';
 include_once html_paths::EXECUTE . 'ui_list.php';
+include_once html_paths::EXECUTE . 'calculator_report.php';
 include_once html_paths::HTML . 'html_selector.php';
 include_once html_paths::HTML . 'button.php';
+include_once html_paths::HTML . 'pdf_writer.php';
 include_once html_paths::HTML . 'pinned_pages.php';
 include_once html_paths::PHRASE . 'phrase.php';
 include_once html_paths::PHRASE . 'phrase_data.php';
@@ -98,6 +100,7 @@ use Zukunft\ZukunftCom\main\php\web\ref\source;
 use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
 use Zukunft\ZukunftCom\main\php\web\verb\verb_list as verb_list_ui;
 use Zukunft\ZukunftCom\main\php\web\component\component_exe as component_ui;
+use Zukunft\ZukunftCom\main\php\web\component\execute\calculator_report;
 use Zukunft\ZukunftCom\main\php\web\component\execute\system_form;
 use Zukunft\ZukunftCom\main\php\web\component\execute\system_page;
 use Zukunft\ZukunftCom\main\php\web\component\execute\ui_base;
@@ -106,6 +109,7 @@ use Zukunft\ZukunftCom\main\php\web\const\icons;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
 use Zukunft\ZukunftCom\main\php\web\html\markdown;
 use Zukunft\ZukunftCom\main\php\web\html\pinned_pages;
+use Zukunft\ZukunftCom\main\php\web\html\pdf_writer;
 use Zukunft\ZukunftCom\main\php\web\html\rest_call;
 use Zukunft\ZukunftCom\main\php\web\formula\formula_list as formula_list_ui;
 use Zukunft\ZukunftCom\main\php\web\types\type_lists;
@@ -163,6 +167,8 @@ class base_ui_tests
     const string START_PAGE_FILE_DE = 'index_de.html';
     // the start of the name of each step const of the page creation in ui_list e.g. STEP_CALC_PAGE_CHECK
     const string STEP_CONST_PREFIX = 'STEP_';
+    // the text of the pdf whose output names its progress to the test log
+    const string PROGRESS_PDF_TEXT = 'progress of the pdf output';
     // a pinned view of the English and the German start page with its German name, its tooltip and its description of
     // one language only and its name in Italian, which it does not list
     const string PIN_LANGUAGES = languages::DEFAULT . ', ' . languages::TRANSLATE;
@@ -185,6 +191,17 @@ class base_ui_tests
     // the home page that the logo links to as config.yaml sets it and a url with a script that must not be linked
     const string LOGO_URL_START_PAGE = '/index.html';
     const string LOGO_URL_SCRIPT = 'javascript:alert(1)';
+    // a script url with a tab or a control char that a browser ignores and the urls that stay links
+    const array LINK_URLS_SCRIPT = ["java\tscript:alert(1)", "\x01javascript:alert(1)", self::LOGO_URL_SCRIPT];
+    // the warning of the system log for the first and the last url of LINK_URLS_SCRIPT
+    const string BLOCKED_LINK_TAB_TEXT = 'link to "java\tscript:alert(1)" is blocked due to the unexpected url scheme';
+    const string BLOCKED_LINK_TEXT = 'link to "javascript:alert(1)" is blocked due to the unexpected url scheme';
+    const array LINK_URLS_ALLOWED = ['https://www.zukunft.com/', '/x?a=b:c', 'mailto:user@example.com'];
+    const string LINK_NAME = 'link name';
+    // a markdown image whose alt text tries to end the alt attribute, direct or by a code span
+    const string IMG_ALT_QUOTE = '![x" onerror="alert(1)](server_structure.svg)';
+    const string IMG_ALT_QUOTE_HTML = 'alt="x&quot; onerror=&quot;alert(1)"';
+    const string IMG_ALT_CODE_QUOTE = '![`x" onerror="alert(1)`](server_structure.svg)';
     // the German translation of the document overview and a document without a translation, for the docs.csv tests
     const string DOC_CONCEPT_DE = 'konzept_de';
     const string DOC_WITHOUT_TRANSLATION = 'install';
@@ -1309,6 +1326,16 @@ class base_ui_tests
         $t->assert_text_not_contains($test_name, $md->to_html('<script>x</script>'), '<script>');
         $test_name = '... and a javascript link is no link';
         $t->assert_text_not_contains($test_name, $md->to_html('[x](javascript:alert(1))'), 'href');
+        $test_name = 'the alt text of an image stays the alt text';
+        $t->assert_text_contains($test_name, $md->to_html('![server structure](server_structure.svg)'),
+            'alt="server structure"');
+        $test_name = '... also with a quote';
+        $t->assert_text_contains($test_name, $md->to_html(self::IMG_ALT_QUOTE), self::IMG_ALT_QUOTE_HTML);
+        // negative: a quote of the alt text, also of a code span in it, must not end the attribute
+        $test_name = '... which never ends the attribute';
+        $t->assert_text_not_contains($test_name, $md->to_html(self::IMG_ALT_QUOTE), '" onerror=');
+        $test_name = '... also in a code span';
+        $t->assert_text_not_contains($test_name, $md->to_html(self::IMG_ALT_CODE_QUOTE), '" onerror=');
         $test_name = 'the docs page has the title of the document';
         $docs_html = $html->docs_page(markdown::DOC_FAQ, $msg_ui);
         $t->assert_text_contains($test_name, $docs_html, '<h1 id="frequently-asked-questions">');
@@ -1415,6 +1442,25 @@ class base_ui_tests
         $t->close_log($blk_txt, $msg_adm);
         $open_cnt = count($t->open_log_ids($blk_txt, $msg_adm));
         $t->assert($test_name, $open_cnt, 0, $t::TIMEOUT_LIMIT_DB, $msg_adm->text());
+        // a browser ignores a tab or a leading control char of a url, so they do not hide a script from the check
+        foreach (self::LINK_URLS_SCRIPT as $url) {
+            $test_name = 'a link to ' . json_encode($url) . ' is shown as text';
+            $t->assert($test_name, $html->ref($url, self::LINK_NAME, with_user: false), self::LINK_NAME);
+            $t->close_log($html->blocked_link_text($url), $msg_adm);
+        }
+        // e.g. a line break of a url would else start a fake line in the system log
+        $test_name = 'the warning of a blocked link shows a control char of the url encoded';
+        $blk_txt = $html->blocked_link_text(self::LINK_URLS_SCRIPT[0]);
+        $t->assert($test_name, $blk_txt, self::BLOCKED_LINK_TAB_TEXT);
+        $test_name = '... and an url without one as it is';
+        $blk_txt = $html->blocked_link_text(self::LOGO_URL_SCRIPT);
+        $t->assert($test_name, $blk_txt, self::BLOCKED_LINK_TEXT);
+        // negative: a web, a relative and a mail url stay a link
+        foreach (self::LINK_URLS_ALLOWED as $url) {
+            $test_name = '... but a link to ' . $url . ' stays a link';
+            $link_html = $html->ref($url, self::LINK_NAME, with_user: false);
+            $t->assert_text_contains($test_name, $link_html, 'href="' . htmlspecialchars($url, ENT_QUOTES) . '"');
+        }
         // negative: without a configured home page the logo links to the static start page
         $test_name = 'without a configured home page the logo links to the static start page';
         $ui_sys->cfg = new config_ui();
@@ -2671,6 +2717,31 @@ class base_ui_tests
         $dto_ui->start_html_step(microtime(true));
         $t->assert($test_name, $ended, []);
         $dto_ui->take_html_steps();
+        // a long php loop within one step names the step again, so that the test log gets a line while it runs
+        $test_name = 'a loop within a step names the step to the listener of the test log';
+        $ended = [];
+        $dto_ui->progress(ui_list::STEP_CALC_COPIES);
+        $t->assert($test_name, $ended, [ui_list::STEP_CALC_COPIES]);
+        // negative: without a listener e.g. outside the tests the loop names nothing and does not fail
+        $test_name = '... but a frontend cache without a listener names nothing';
+        $ended = [];
+        $dto_no_log = new data_object();
+        $dto_no_log->progress(ui_list::STEP_CALC_COPIES);
+        $t->assert($test_name, $ended, []);
+        // a new frontend cache e.g. of a test group gets the listener before its first assert
+        global $ui_sys;
+        $ui_sys_keep = $ui_sys;
+        $ui_sys = new data_object();
+        $test_name = 'a new frontend cache has no listener of the test log';
+        $has_listener = $ui_sys->on_step !== null;
+        $t->assert_false($test_name, $has_listener);
+        $test_name = '... until the test run attaches it';
+        $t->attach_progress();
+        $has_listener = $ui_sys->on_step !== null;
+        $t->assert_true($test_name, $has_listener);
+        $ui_sys = $ui_sys_keep;
+        $t->attach_progress();
+        $this->wait_progress_tests($t);
         // negative: the database key of an old link and an integer id are still accepted
         $test_name = 'the database key of an old link is still accepted';
         $url = 'http://localhost' . api::MAIN_SCRIPT . '?' . url_var::MASK . '=' . views::VALUE_DEFAULT_ID
@@ -3004,6 +3075,121 @@ class base_ui_tests
         $url_map->standard_url_to_pod($no_map_url, $pod_msg);
         $t->assert_true($test_name, $pod_msg->has_msg_id(msg_id::URL_MAP_MISSING));
 
+    }
+
+    /**
+     * the progress lines of the test log while an api call waits or a step of the pdf report starts,
+     * which only a test writes, because only a test attaches a listener to the frontend cache
+     *
+     * @param test_cleanup $t the test run with the listener of the test log
+     */
+    private function wait_progress_tests(test_cleanup $t): void
+    {
+        global $ui_sys;
+        $named = [];
+        $dto_log = new data_object();
+        $dto_log->on_step = function (string $step) use (&$named): void {
+            $named[] = $step;
+        };
+        $dto_no_log = new data_object();
+        $url = 'http://localhost/api/valueList/?words=1';
+
+        $test_name = 'a slow api call of a test writes its progress while it waits';
+        $t->assert_true($test_name, rest_call::attach_wait_progress(curl_init(), $dto_log, $url));
+        // negative: a normal page request has no listener of the test log, so curl gets no progress callback
+        $test_name = '... but a request without a listener of the test log gets no progress callback';
+        $t->assert_false($test_name, rest_call::attach_wait_progress(curl_init(), $dto_no_log, $url));
+        $test_name = '... and a request without a frontend cache neither';
+        $t->assert_false($test_name, rest_call::attach_wait_progress(curl_init(), null, $url));
+        $test_name = 'the wait of an api call names the api and its seconds to the test log';
+        rest_call::wait_progress($dto_log, $url, 12.34);
+        $t->assert($test_name, $named, ['api valueList waiting 12.3 sec']);
+        // negative: without a listener the wait names nothing, but curl still continues the call
+        $test_name = '... but a frontend cache without a listener names nothing';
+        $named = [];
+        $continue = rest_call::wait_progress($dto_no_log, $url, 1.0);
+        $t->assert($test_name, $named, []);
+        $test_name = '... and curl continues the call';
+        $t->assert($test_name, $continue, 0);
+        $test_name = 'a url without a path names only the wait';
+        $t->assert($test_name, rest_call::wait_step_text('http://localhost', 2.0), 'api waiting 2 sec');
+        // the requested data and the step of the backend e.g. its sql show which part of a slow call takes the time
+        $test_name = 'the wait names the requested data and the last status line of the backend';
+        $step_txt = rest_call::wait_step_text($url, 12.34, 'example portfolio split', 'db_read of sql word_by_id');
+        $t->assert($test_name, $step_txt,
+            'api valueList of "example portfolio split" waiting 12.3 sec, backend db_read of sql word_by_id');
+        // negative: before the first status line of the backend only the requested data is named
+        $test_name = '... but before the first status line only the requested data';
+        $step_txt = rest_call::wait_step_text($url, 1.0, 'example portfolio split');
+        $t->assert($test_name, $step_txt, 'api valueList of "example portfolio split" waiting 1 sec');
+
+        // a step of the pdf report is shown to the user and named to the test log
+        $ui_sys_keep = $ui_sys;
+        $ui_sys = $dto_log;
+        $shown = [];
+        $show = function (msg_id $id) use (&$shown): void {
+            $shown[] = $id->value;
+        };
+        $test_name = 'a step of the pdf report is shown to the user';
+        new calculator_report()->report_step($show, msg_id::CALCULATOR_REPORT_STEP_TABLES);
+        $t->assert($test_name, $shown, [msg_id::CALCULATOR_REPORT_STEP_TABLES->value]);
+        $test_name = '... and named to the test log';
+        $t->assert($test_name, $named, [msg_id::CALCULATOR_REPORT_STEP_TABLES->value]);
+        // negative: outside the tests the frontend cache has no listener, so only the user sees the step
+        $test_name = '... but a frontend cache without a listener names nothing';
+        $ui_sys = $dto_no_log;
+        $named = [];
+        new calculator_report()->report_step(null, msg_id::CALCULATOR_REPORT_STEP_FILE);
+        $t->assert($test_name, $named, []);
+        $ui_sys = $ui_sys_keep;
+        $t->attach_progress();
+        $this->loop_progress_tests($t);
+    }
+
+    /**
+     * the progress lines of the test log within the loops of the pdf report e.g. per row of a ranked table
+     * and per page of the file, which name nothing outside the tests
+     *
+     * @param test_cleanup $t the test run with the listener of the test log
+     */
+    private function loop_progress_tests(test_cleanup $t): void
+    {
+        global $ui_sys;
+        $msg = new user_message_ui();
+        $named = [];
+        $dto_log = new data_object();
+        $listener = function (string $step) use (&$named): void {
+            $named[] = $step;
+        };
+        $dto_log->on_step = $listener;
+        $ui_sys_keep = $ui_sys;
+
+        $ui_sys = $dto_log;
+        $test_name = 'the rank of a row names the detail tables once to the test log';
+        $rank = new ui_list()->rank_number(new phrase_ui(), new phrase_ui(), new value_list_ui(), $msg);
+        $t->assert($test_name, $named, [ui_list::STEP_CALC_DETAILS]);
+        $test_name = '... and a row without a number is the last row';
+        $t->assert($test_name, $rank, -INF);
+        // negative: outside the tests the frontend cache has no listener
+        $test_name = '... but a frontend cache without a listener names nothing';
+        $ui_sys = new data_object();
+        $named = [];
+        new ui_list()->rank_number(new phrase_ui(), new phrase_ui(), new value_list_ui(), $msg);
+        $t->assert($test_name, $named, []);
+        $ui_sys = $ui_sys_keep;
+        $t->attach_progress();
+
+        $test_name = 'the output of a pdf names only its own step to the test log';
+        $pdf_log = new pdf_writer($msg);
+        $pdf_log->on_step = $listener;
+        $pdf_log->text(self::PROGRESS_PDF_TEXT);
+        $file_log = $pdf_log->output();
+        $t->assert($test_name, array_values(array_unique($named)), [pdf_writer::STEP_OUTPUT]);
+        // negative: the listener changes nothing in the file, which a writer without a listener writes the same
+        $test_name = '... but the file is the same as without a listener';
+        $pdf = new pdf_writer($msg);
+        $pdf->text(self::PROGRESS_PDF_TEXT);
+        $t->assert($test_name, $pdf->output(), $file_log);
     }
 
     /**

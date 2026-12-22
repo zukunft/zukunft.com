@@ -83,7 +83,6 @@ use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\test\php\const\files as test_files;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
-use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\const\components;
 use Zukunft\ZukunftCom\main\php\shared\const\sources;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
@@ -117,6 +116,9 @@ class test_cleanup extends test_api
     // the column name parts that mark the name of a test row in a cleanup check query e.g. word_name or name_generated
     const string NAME_FIELD_END = '_name';
     const string NAME_FIELD_START = 'name_';
+    // the file name parts of a cleanup check query around the table e.g. test_verbs.sql for the verbs
+    const string CLEAN_CHECK_START = 'test_';
+    const string CLEAN_CHECK_END = 's.sql';
 
     // the number of entries of the system log loaded at once to find the warnings to close
     const int LOG_PAGE_SIZE = 100;
@@ -566,6 +568,10 @@ class test_cleanup extends test_api
 
         $this->cleanup_unnamed_test_triples($msg);
 
+        // the test verbs e.g. of an interrupted verb test, with the triples that use them first,
+        // because a used verb is not deleted (test_verbs::cleanup)
+        new test_verbs($this)->cleanup($ts);
+
         // request to delete the added test word
         $test_name = 'request to delete the added test word "' . word_names::TEST_ADD . '"';
         $stp_msg = $msg->clone_reset(); // a buffer of this cleanup step, merged below
@@ -934,15 +940,16 @@ class test_cleanup extends test_api
         // check that no test row is left in any table incl. the change log
         $this->cleanup_change_log_deleted();
         $chk_msg = $msg->clone_reset(); // the leftover report, merged after the cleanup, because no load starts on an earlier error
-        if (!$this->cleanup_check_queries($chk_msg, $class)) {
-            $msg_start = 'there are ';
+        if (!$this->cleanup_check_queries($chk_msg)) {
+            // the tests that have run before the check e.g. user, so that the message names where to look first
+            $msg_start = 'after the ' . $class . ' tests there are ';
             $msg_text = 'unexpected system test rows in the database that could ';
             if ($this->cleanup($msg, true)) {
-                if ($this->cleanup_check_queries($msg, $class)) {
-                    $msg_start = 'there have been ';
-                    $msg_text .= 'habe been removed: ';
+                if ($this->cleanup_check_queries($msg)) {
+                    $msg_start = 'after the ' . $class . ' tests there have been ';
+                    $msg_text .= 'have been removed: ';
                 } else {
-                    $msg_start = 'there are still ';
+                    $msg_start = 'after the ' . $class . ' tests there are still ';
                     $msg_text .= 'NOT be removed: ';
                 }
             } else {
@@ -971,11 +978,11 @@ class test_cleanup extends test_api
      * always run all queries to get an overview about all remaining rows
      * @return bool true if no system test rows remain in the database
      */
-    private function cleanup_check_queries(user_message $msg, string $class): bool
+    private function cleanup_check_queries(user_message $msg): bool
     {
 
         foreach (test_files::CLEAN_CHECKS as $sql_file_name) {
-            if (!$this->cleanup_check_query($msg, $class, $sql_file_name)) {
+            if (!$this->cleanup_check_query($msg, $sql_file_name)) {
                 log_warning('cleanup check failed for ' . $sql_file_name);
             };
         }
@@ -984,35 +991,56 @@ class test_cleanup extends test_api
     }
 
     /**
+     * @param user_message $msg to report each test row that the query finds
+     * @param string $sql_file_name the cleanup check query e.g. test_files::CLEAN_CHECK_VERBS
      * @return bool true if the given query finds no system test row
      */
-    private function cleanup_check_query(user_message $msg, string $class, string $sql_file_name): bool
+    private function cleanup_check_query(user_message $msg, string $sql_file_name): bool
     {
         $created_keys = $this->created_row_keys[$sql_file_name] ?? [];
         foreach ($this->cleanup_check_rows($msg, $sql_file_name) as $row) {
             // a row of create_test_db_entries is no leftover until the full cleanup has run
             $is_created = (is_array($row) and in_array($this->created_row_key($row), $created_keys));
             if (!$is_created) {
-                $name = 'name missing';
-                if (is_array($row)) {
-                    if (count($row) > 2) {
-                        $name = $row[2] . ' (' . $row[0] . ')';
-                    } else {
-                        $name = library::dsp_array($row);
-                    }
-                } elseif (is_string($row)) {
-                    $name = $row;
-                }
-
                 $msg->add(msg_id::DB_CLEANUP_ERROR, [
-                    msg_id::VAR_CLASS_NAME => $class,
-                    msg_id::VAR_NAME => $name,
+                    msg_id::VAR_CLASS_NAME => $this->cleanup_check_type($sql_file_name),
+                    msg_id::VAR_NAME => $this->cleanup_row_name($row),
                     msg_id::VAR_FILE_NAME => $sql_file_name
                 ]);
             }
         }
 
         return $msg->is_ok();
+    }
+
+    /**
+     * @param string $sql_file_name the cleanup check query e.g. test_files::CLEAN_CHECK_VERBS
+     * @return string the type of the rows that the query finds e.g. verb for test_verbs.sql
+     */
+    private function cleanup_check_type(string $sql_file_name): string
+    {
+        $file = basename($sql_file_name);
+        $type = $file;
+        if (str_starts_with($file, self::CLEAN_CHECK_START) and str_ends_with($file, self::CLEAN_CHECK_END)) {
+            $type = substr($file, strlen(self::CLEAN_CHECK_START), -strlen(self::CLEAN_CHECK_END));
+        }
+        return $type;
+    }
+
+    /**
+     * @param array|string $row a row of a cleanup check query with the column names, the id first
+     * @return string the name and the id of the row e.g. "System Test Verb (64)", or only the id of a row without a name
+     *                e.g. of a change log row, because the column of the name differs by table
+     */
+    private function cleanup_row_name(array|string $row): string
+    {
+        $result = $row;
+        if (is_array($row)) {
+            $id = (string)($row[0] ?? '');
+            $key = $this->created_row_key($row);
+            $result = ($key != $id) ? $key . ' (' . $id . ')' : $id;
+        }
+        return $result;
     }
 
     /**

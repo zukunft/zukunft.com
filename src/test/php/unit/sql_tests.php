@@ -40,11 +40,13 @@ include_once paths::DB . 'sql_par_field_list.php';
 include_once paths::DB . 'sql_par_list.php';
 include_once paths::DB . 'sql_type_list.php';
 include_once paths::DB . 'sql_where_list.php';
+include_once paths::MODEL_CONST . 'def.php';
 include_once paths::MODEL_CONST . 'files.php';
 include_once paths::MODEL_HELPER . 'db_cache_page.php';
 include_once paths::SHARED . 'library.php';
 include_once paths::SHARED . 'url_var.php';
 include_once paths::SHARED_CONST . 'users.php';
+include_once paths::SHARED_CONST . 'words.php';
 include_once paths::MODEL_COMPONENT . 'component_link_list.php';
 include_once paths::MODEL_LANGUAGE . 'language.php';
 include_once paths::MODEL_REF . 'source.php';
@@ -65,8 +67,10 @@ include_once test_paths::CREATE . 'test_views.php';
 include_once test_paths::CREATE . 'test_words.php';
 include_once paths::MODEL_USER . 'user_db.php';
 
+use RuntimeException;
 use Zukunft\ZukunftCom\main\php\cfg\component\component_link_list;
 use Zukunft\ZukunftCom\main\php\cfg\component\component_link;
+use Zukunft\ZukunftCom\main\php\cfg\const\def;
 use Zukunft\ZukunftCom\main\php\cfg\const\files;
 use Zukunft\ZukunftCom\main\php\cfg\language\language;
 use Zukunft\ZukunftCom\main\php\cfg\ref\source_list;
@@ -110,6 +114,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\triple_fields;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\word_fields;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
+use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
@@ -121,6 +126,10 @@ use Zukunft\ZukunftCom\test\php\const\files as test_files;
 
 class sql_tests
 {
+    // the server api of php for a web request of apache and for an api request of php-fpm (PHP_SAPI)
+    const string SAPI_APACHE = 'apache2handler';
+    const string SAPI_FPM = 'fpm-fcgi';
+
     function run(test_cleanup $t): void
     {
 
@@ -284,6 +293,30 @@ class sql_tests
         $t->assert_text_contains($test_name, $mysql_like, phrase::FLD_NAME . ' ' . sql::LIKE_LOWER_CASE . ' ?');
         $test_name = ' ... without the postgres ILIKE';
         $t->assert_text_not_contains($test_name, $mysql_like, sql::LIKE_NO_UP_CASE);
+
+        // the wildcards of a user text are escaped, so that a search for "50%" does not find "500"
+        $t->subheader($ts . 'pattern escape');
+        $test_name = ' the percent sign of a search text is matched as it is';
+        $sc->reset(sql_db::POSTGRES);
+        $sc->set_class(phrase::class);
+        $sc->add_where(phrase::FLD_NAME, '50%', sql_par_type::LIKE_R);
+        $t->assert($test_name, implode(',', $sc->get_par()), '50\%%');
+        $test_name = ' the underscore and the backslash of a search text are matched as they are';
+        $t->assert($test_name, $sc->like_esc('a_b\c'), 'a\_b\\\\c');
+        // negative: a plain text and the single wildcard of the frontend to select all are unchanged
+        $test_name = ' a plain search text is unchanged';
+        $sc->reset(sql_db::POSTGRES);
+        $sc->set_class(phrase::class);
+        $sc->add_where(phrase::FLD_NAME, word_names::MATH, sql_par_type::LIKE);
+        $t->assert($test_name, implode(',', $sc->get_par()), '%' . word_names::MATH . '%');
+        $test_name = ' the single wildcard still selects all';
+        $t->assert($test_name, $sc->like_esc(sql::WILDCARD), sql::WILDCARD);
+        $test_name = ' the internal pattern of a delete keeps its wildcard';
+        $html_pattern = db_cache_page::html_key_pattern($t->usr1->id());
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $sc->del_sql_list_by_text(
+            db_cache_page::class, db_cache_page::FLD_URL, $html_pattern, sql_par_type::LIKE_R);
+        $t->assert($test_name, implode(',', $qp->par), $html_pattern . sql::WILDCARD);
 
         // a user table with the language in its key can hold one row per language, so the existing reads
         // and the delete of a user row use only the row of the default language (pending.md "language 1")
@@ -495,6 +528,24 @@ class sql_tests
         $qp = new word_list($t->usr1)->load_sql_by_names($sc_my_def, ['a, b', 'c']);
         $qp_my = $db_con->mysql_prepared_par($qp->sql, $qp->name, $qp->par);
         $t->assert($test_name, array_slice($qp_my->par, -2), ['a, b', 'c']);
+        // a quote, a backslash or a comma in a name must neither split the postgres array nor break it
+        $test_name = 'the names of a list are quoted and escaped for the postgres array';
+        $names = ['a"b', 'c\d', 'e, f'];
+        $sc->reset(sql_db::POSTGRES);
+        $sc->set_class(word::class);
+        $sc->add_where(word_fields::FLD_NAME, $names, sql_par_type::TEXT_LIST);
+        $t->assert($test_name, implode(',', $sc->get_par()), '{"a\"b","c\\\\d","e, f"}');
+        $test_name = '... and mysql gets the same names back';
+        $sc_my_def->reset(sql_db::MYSQL);
+        $qp = new word_list($t->usr1)->load_sql_by_names($sc_my_def, $names);
+        $qp_my = $db_con->mysql_prepared_par($qp->sql, $qp->name, $qp->par);
+        $t->assert($test_name, array_slice($qp_my->par, -3), $names);
+        // negative: a plain name is only quoted
+        $test_name = 'a plain name of a list is unchanged in the quotes';
+        $sc->reset(sql_db::POSTGRES);
+        $sc->set_class(word::class);
+        $sc->add_where(word_fields::FLD_NAME, [word_names::MATH], sql_par_type::TEXT_LIST);
+        $t->assert($test_name, implode(',', $sc->get_par()), '{"' . word_names::MATH . '"}');
         // negative: only a list is split
         $test_name = 'a name that looks like a list is one value';
         $sc_my_def->reset(sql_db::MYSQL);
@@ -670,6 +721,9 @@ class sql_tests
         $result = $db_chk->env_lines_setup_off([$commented, $env_line]);
         $t->assert($test_name, $result, [$commented, $env_line]);
 
+        $t->subheader($ts . 'setup after a failed open');
+        $this->setup_after_failed_open_tests($t);
+
         // the lists that collect the parts of a sql statement before it is created
         $t->subheader($ts . 'add');
         $t_sql = new test_sql();
@@ -766,6 +820,97 @@ class sql_tests
         $dsp = $par_lst->dsp_id();
         $t->assert_text_not_contains($test_name, $dsp, word_names::MATH);
 
+        // the writes of a list are committed once per block (sql_db::exe_block); the config has the fallback size
+        $test_name = 'one more insert than the block size is written in a second transaction';
+        $par_lst = new sql_par_list();
+        $par_lst->lst = array_fill(0, def::FALLBACK_DB_BLOCK_INSERT + 1, $t_sql->par_list_math()->lst[0]);
+        $sizes = array_map('count', $par_lst->blocks(words::INSERT, def::FALLBACK_DB_BLOCK_INSERT));
+        $t->assert($test_name, $sizes, [def::FALLBACK_DB_BLOCK_INSERT, 1]);
+        // negative: e.g. an import without new words starts no transaction
+        $test_name = '... and an empty list none';
+        $t->assert($test_name, new sql_par_list()->blocks(words::INSERT, def::FALLBACK_DB_BLOCK_INSERT), []);
+
+    }
+
+    /**
+     * a failed open of a web request never creates the database, and the setup, which starts with dropping all tables,
+     * is refused for a database with a config table, so that e.g. a postgres restart never deletes the user data
+     *
+     * @param test_cleanup $t the test harness used for the assertion
+     */
+    private function setup_after_failed_open_tests(test_cleanup $t): void
+    {
+        $db_con = new sql_db();
+        $test_name = 'a script may create the database after a failed open';
+        $t->assert_true($test_name, $db_con->setup_on_failed_open(sql_db::SAPI_CLI));
+        // negative: e.g. a web request during a postgres restart never reaches the setup
+        $test_name = '... but not a web request';
+        $t->assert_false($test_name, $db_con->setup_on_failed_open(self::SAPI_APACHE));
+        $test_name = '... nor an api request of php-fpm';
+        $t->assert_false($test_name, $db_con->setup_on_failed_open(self::SAPI_FPM));
+
+        // negative: a database with a config table may hold user data
+        $test_name = 'the setup of a database with a config table is refused';
+        $con_cfg = $this->setup_stub(true);
+        $setup_msg = new user_message($t->usr1);
+        $result = $this->setup_db_stubbed($con_cfg, $setup_msg);
+        $t->assert_false($test_name, $result === true);
+        $test_name = '... without dropping a table';
+        $t->assert($test_name, $con_cfg->resets, 0);
+        $test_name = '... and the user is told';
+        $t->assert_false($test_name, $setup_msg->is_ok());
+        $test_name = 'the setup of a database without config table starts with the reset';
+        $con_empty = $this->setup_stub(false);
+        $this->setup_db_stubbed($con_empty, new user_message($t->usr1));
+        $t->assert($test_name, $con_empty->resets, 1);
+    }
+
+    /**
+     * @param bool $has_config true if the database of the stub has a config table
+     * @return sql_db a database connection without database, whose reset counts its calls and stops the setup
+     */
+    private function setup_stub(bool $has_config): sql_db
+    {
+        return new class($has_config) extends sql_db {
+            public int $resets = 0;
+
+            function __construct(private readonly bool $has_config)
+            {
+                parent::__construct();
+            }
+
+            function has_table(string $table_name, user_message $msg, string $debug_txt = ''): bool
+            {
+                return $this->has_config;
+            }
+
+            function reset_db_core(user_message $msg): int
+            {
+                $this->resets++;
+                // the sql script after the reset would need a database
+                throw new RuntimeException('setup stopped after the reset of the stub');
+            }
+        };
+    }
+
+    /**
+     * @param sql_db $con the database stub of setup_stub
+     * @param user_message $msg to collect the message of a refused setup
+     * @return bool|null the result of the setup or null if the reset of the stub has stopped it
+     */
+    private function setup_db_stubbed(sql_db $con, user_message $msg): ?bool
+    {
+        global $sys;
+        $result = null;
+        // the setup switches the sys log off until it is filled again, which the stopped setup never does
+        $log_ready = $sys->sys_log_ready;
+        try {
+            $result = $con->setup_db($msg);
+        } catch (RuntimeException) {
+            $result = null;
+        }
+        $sys->sys_log_ready = $log_ready;
+        return $result;
     }
 
 }

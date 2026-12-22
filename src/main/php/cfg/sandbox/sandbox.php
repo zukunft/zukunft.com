@@ -291,6 +291,11 @@ class sandbox extends db_object_seq_id_user
     // the texts in other languages e.g. from the import; null if not given, so that the save keeps the translations
     // only used by an object with texts to translate (see translation_fields)
     public ?translation_list $trl_lst = null;
+    // the translations in the database by the user id and the language id if read in one block for the save of a list
+    // (sandbox_translation::load_for_save), null if the save has to read them
+    public ?array $db_trl_lst = null;
+    // ... with the translated names of all objects of this list, null if the save has to read who has the names
+    public ?sandbox_translation $sbx_trl = null;
 
     /*
      * dummy var because many child objects use a type_id and to enable to add the common code here
@@ -345,6 +350,8 @@ class sandbox extends db_object_seq_id_user
         $this->excluded = null;
         $this->lan_id = languages::DEFAULT_ID;
         $this->trl_lst = null;
+        $this->db_trl_lst = null;
+        $this->sbx_trl = null;
         // TODO Prio 2 move to the objects that actually use the type
         $this->type_id = null;
         if ($keep_user) {
@@ -3557,11 +3564,20 @@ class sandbox extends db_object_seq_id_user
      * which are the rows of the user table in another language than the default
      *
      * @param sql_creator $sc with the target db_type set
+     * @param array $ids the ids of many objects of the same class to load them with one query, empty for this object only
      * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
      */
-    function load_sql_translations(sql_creator $sc): sql_par
+    function load_sql_translations(sql_creator $sc, array $ids = []): sql_par
     {
-        return new sandbox_translation()->load_sql($this, $sc, new sql_type_list());
+        return new sandbox_translation()->load_sql($this, $sc, new sql_type_list(), $ids);
+    }
+
+    /**
+     * @return bool true if this object has texts in another language to save e.g. of an import
+     */
+    function has_translations(): bool
+    {
+        return ($this->trl_lst != null and !$this->trl_lst->is_empty());
     }
 
     /**
@@ -3576,7 +3592,12 @@ class sandbox extends db_object_seq_id_user
      */
     function save_translations(user_message $msg): bool
     {
-        return new sandbox_translation()->save($this, $msg);
+        // used only once, because the save changes the rows
+        $db_trl_lst = $this->db_trl_lst;
+        $sbx_trl = $this->sbx_trl ?? new sandbox_translation();
+        $this->db_trl_lst = null;
+        $this->sbx_trl = null;
+        return $sbx_trl->save($this, $msg, $db_trl_lst);
     }
 
     /**
@@ -4592,15 +4613,10 @@ class sandbox extends db_object_seq_id_user
         $qp->sql = $qp_func->sql . ' ' . $sql . ';';
         $qp->par = $fvt_lst_out->values();
 
-        // create the function call with the name of the function, which can have the field of the log as suffix
+        // create the prepared function call with the name of the function, which can have the field of the log as suffix
         // e.g. for the removal of a translation without name (sql_delete)
-        $qp->call_sql = ' ' . sql::SELECT . ' ' . $qp->name . ' (';
-
-        $call_val_str = $fvt_lst_out->par_sql($sc);
-
-        $qp->call_sql .= $call_val_str . ');';
-
-        return $qp;
+        // the values e.g. the stored name are given by pg_execute and never become part of the sql (sql injection)
+        return $sc->sql_call($qp, $qp->name, $fvt_lst_out);
     }
 
     /**

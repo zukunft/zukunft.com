@@ -1,0 +1,1 @@
+PREPARE user_update_2000000042000002000000 FROM ' UPDATE users SET user_name = ?, user_profile_id = ?, code_id = ?, description = ? WHERE user_id = ?; '; 

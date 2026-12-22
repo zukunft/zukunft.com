@@ -617,6 +617,14 @@ class user extends db_object
     }
 
     /**
+     * @return bool true if the user may open the admin masks (views::ADMIN_MASK_CODE_IDS), e.g. to change a verb
+     */
+    function can_use_admin_masks(): bool
+    {
+        return ($this->is_admin() or $this->is_system() or $this->is_system_test());
+    }
+
+    /**
      * @returns bool true if the user is allowed to see the admin-only fields (the cached usage and
      *               impact numbers, see fields::LOG_ADMIN_ONLY) in the change log and the confirm
      *               change preview, because the cached numbers are system internals that would

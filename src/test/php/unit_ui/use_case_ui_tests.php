@@ -267,6 +267,8 @@ class use_case_ui_tests
         $t->assert_text_contains($test_name, $sources_html, sources::SIB);
         $t->assert_text_contains($test_name, $sources_html, sources::SIB_URL);
 
+        $this->escaped_name_tests($t, $ts, $wrd, $dto, $msg);
+
         $t->subheader($ts . 'page calculation');
         // the page repeats the calculation of a result with its own values and shows that number,
         // so a stale stored result is reported and never shown silently (docs/llm/frontend.md
@@ -1151,6 +1153,16 @@ class use_case_ui_tests
         $t->assert_text_not_contains($test_name, $editor_js, 'resp.blob()');
         $test_name = '... and nothing for a component without a phrase';
         $t->assert($test_name, $this->render($t_cmp->component_formula_selector(), new word_ui(), $msk, $dto, $msg), '');
+        // the calculator page script links a source url only with a scheme that html_base::ref allows
+        $json_js = file_get_contents(paths::SCRIPT_RES . basename(files::CALCULATOR_JSON_SCRIPT));
+        $test_name = 'the calculator page script allows the link schemes of html_base';
+        $schemes_js = "const LINK_SCHEMES = ['" . implode("', '", html_base::LINK_SCHEMES) . "'];";
+        $t->assert_text_contains($test_name, $json_js, $schemes_js);
+        $test_name = '... and checks the source url by them';
+        $t->assert_text_contains($test_name, $json_js, 'safeUrl(src.url');
+        // negative: a source url written into the link without the check could run a javascript: url
+        $test_name = '... and never links the source url unchecked';
+        $t->assert_text_not_contains($test_name, $json_js, 'esc(src.url)');
         $test_name = 'the formula result compare of a phrase is the host that the formula editor script fills';
         $frm_compare_html = $this->render($t_cmp->component_formula_result_compare(), $wrd, $msk, $dto, $msg);
         $t->assert($test_name, $frm_compare_html, $html->div('', styles::FORMULA_EDITOR, system_page::FORMULA_COMPARE_HOST_ID));
@@ -3508,6 +3520,162 @@ class use_case_ui_tests
         $json = $lib->str_left_of($lib->str_right_of($script, ui_list::CALC_DATA_ID . '">'), '</script>');
         $result = json_decode($json, true) ?? [];
         return $result;
+    }
+
+    /**
+     * a name or a description is a user text, so a tag in it is shown as text and an ampersand is escaped only once
+     * (stored xss)
+     *
+     * @param test_cleanup $t the test harness used for the assertion
+     * @param string $ts the name of the test section
+     * @param word_ui $wrd the phrase of the page
+     * @param data_object $dto the request cache of the page with a value that has a source
+     * @param user_message $msg to collect the messages of the render
+     */
+    private function escaped_name_tests(
+        test_cleanup $t,
+        string       $ts,
+        word_ui      $wrd,
+        data_object  $dto,
+        user_message $msg
+    ): void
+    {
+        $t->subheader($ts . 'escaped names');
+        $t_cmp = new test_components($t);
+        $t_msk = new test_views($t);
+        $t_src = new test_sources($t);
+        $tag = '<b>x</b>';
+        $tag_esc = '&lt;b&gt;x&lt;/b&gt;';
+        $amp = 'A & B';
+        $amp_esc = 'A &amp; B';
+
+        $msk = $t_msk->view();
+        $msk->set_name($tag);
+        $msk->set_description($amp);
+        $msk_ui = new view_ui($msk->api_json());
+        $dto_esc = clone $dto;
+        $dto_esc->msk = $msk_ui;
+        $title_html = $this->render($t_cmp->component_view_title(), $wrd, $msk_ui, $dto_esc, $msg);
+        $test_name = 'the view title shows a tag of the view name as text';
+        $t->assert_text_contains($test_name, $title_html, $tag_esc);
+        // negative: the tag never reaches the browser as html
+        $test_name = '... and never as a tag';
+        $t->assert_text_not_contains($test_name, $title_html, $tag);
+        $test_name = '... and escapes an ampersand of the description once';
+        $t->assert_text_contains($test_name, $title_html, $amp_esc);
+        $test_name = '... but not twice';
+        $t->assert_text_not_contains($test_name, $title_html, '&amp;amp;');
+
+        $cmp = $t_cmp->component_name_sub_title();
+        $cmp->set_name($tag);
+        $test_name = 'the section title shows a tag of the component name as text';
+        $t->assert_text_contains($test_name, $this->render($cmp, $wrd, $msk_ui, $dto_esc, $msg), $tag_esc);
+        $cmp = $t_cmp->component_description_text();
+        $cmp->set_description($tag);
+        $test_name = 'the note shows a tag of the description as text';
+        $t->assert_text_contains($test_name, $this->render($cmp, $wrd, $msk_ui, $dto_esc, $msg), $tag_esc);
+        $cmp = $t_cmp->component_details_start();
+        $cmp->set_name($tag);
+        $test_name = 'the summary line shows a tag of the component name as text';
+        $t->assert_text_contains($test_name, $this->render($cmp, $wrd, $msk_ui, $dto_esc, $msg), $tag_esc);
+
+        // a source without url is shown as its name without a link
+        $src = $t_src->source_reserved();
+        $src->set_name($tag);
+        $src->url = null;
+        // the clone shares the value list, so the source of the value is set back for the next tests
+        $src_before = $dto_esc->val_lst->lst()[0]->src;
+        $dto_esc->val_lst->lst()[0]->src = new source_ui($src->api_json());
+        $sources_html = $this->render($t_cmp->component_sources_used(), $wrd, $msk_ui, $dto_esc, $msg);
+        $dto_esc->val_lst->lst()[0]->src = $src_before;
+        $test_name = 'a source without url shows a tag of its name as text';
+        $t->assert_text_contains($test_name, $sources_html, $tag_esc);
+        $test_name = '... and never as a tag';
+        $t->assert_text_not_contains($test_name, $sources_html, $tag);
+
+        $this->escaped_field_label_tests($t, $wrd, $msg);
+    }
+
+    /**
+     * the label of a number field and of a phrase selector is the name of the field phrase, so a tag in the name is
+     * shown as text (security finding 4)
+     *
+     * @param test_cleanup $t the test environment
+     * @param word_ui $wrd the phrase of the page
+     * @param user_message $msg to collect the messages of the render
+     * @return void
+     */
+    private function escaped_field_label_tests(test_cleanup $t, word_ui $wrd, user_message $msg): void
+    {
+        $num_tag = '<b>x</b>';
+        $sel_tag = '<i>y</i>';
+        $form = 'refresh';
+        $page = new system_page();
+
+        // negative first: a plain name is the label unchanged
+        $dto = $this->input_fields_cache($t);
+        $fields = $page->process_catch_fields(components::TEST_INPUT_FIELDS_NAME, null, [], $wrd, $dto, $form, $msg);
+        $test_name = 'the label of a number field is the plain name of the field phrase';
+        $t->assert_text_contains($test_name, $fields, '>' . word_names::INHABITANTS . '</label>');
+        $test_name = 'the label of a phrase selector is the plain name of the field phrase';
+        $t->assert_text_contains($test_name, $fields, '>' . word_names::CITY . '</label>');
+
+        // a new cache, so that nothing of the render above is reused
+        $dto = $this->input_fields_cache($t);
+        $this->rename_phrase_ui($dto->phr_lst, $dto->val_lst, word_names::INHABITANT_ID, $num_tag);
+        $this->rename_phrase_ui($dto->phr_lst, $dto->val_lst, word_names::CITY_ID, $sel_tag);
+        $fields = $page->process_catch_fields(components::TEST_INPUT_FIELDS_NAME, null, [], $wrd, $dto, $form, $msg);
+        $test_name = 'the label of a number field shows a tag of the phrase name as text';
+        $t->assert_text_contains($test_name, $fields, '>&lt;b&gt;x&lt;/b&gt;</label>');
+        $test_name = '... and never as a tag';
+        $t->assert_text_not_contains($test_name, $fields, $num_tag);
+        $test_name = 'the label of a phrase selector shows a tag of the phrase name as text';
+        $t->assert_text_contains($test_name, $fields, '>&lt;i&gt;y&lt;/i&gt;</label>');
+        $test_name = '... and never as a tag';
+        $t->assert_text_not_contains($test_name, $fields, $sel_tag);
+    }
+
+    /**
+     * @param test_cleanup $t the test environment
+     * @return data_object the offline request cache of the input field test with the inhabitants as a number field
+     *                     and the city as a phrase selector
+     */
+    private function input_fields_cache(test_cleanup $t): data_object
+    {
+        global $ui_sys;
+        $dto = new data_object();
+        $dto->online = false;
+        $dto->typ_lst_cache = $ui_sys->typ_lst_cache;
+        $dto->phr_lst = new test_phrases($t)->list_input_fields_ui();
+        $dto->val_lst = new test_values($t)->value_list_input_fields_ui();
+        return $dto;
+    }
+
+    /**
+     * give a phrase another name in the request cache, also where a triple or a value names it, because the fields
+     * find their values by the phrase names
+     *
+     * @param phrase_list_ui $phr_lst the phrases of the request cache
+     * @param value_list_ui $val_lst the values of the request cache
+     * @param int $id the id of the phrase that gets the name
+     * @param string $name the new name of the phrase
+     * @return void
+     */
+    private function rename_phrase_ui(phrase_list_ui $phr_lst, value_list_ui $val_lst, int $id, string $name): void
+    {
+        $lists = [$phr_lst];
+        foreach ($val_lst->lst() as $val) {
+            $lists[] = $val->phr_lst();
+        }
+        foreach ($lists as $lst) {
+            foreach ($lst->lst() as $phr) {
+                foreach ([$phr, $phr->get_from(), $phr->get_to()] as $side) {
+                    if ($side?->id() == $id) {
+                        $side->set_name($name);
+                    }
+                }
+            }
+        }
     }
 
     /**

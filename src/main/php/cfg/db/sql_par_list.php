@@ -38,9 +38,13 @@ use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::MODEL_CONST . 'def.php';
 include_once paths::MODEL_USER . 'user_message.php';
+include_once paths::SHARED_CONST . 'triples.php';
+include_once paths::SHARED_CONST . 'words.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\const\def;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\shared\const\triples;
+use Zukunft\ZukunftCom\main\php\shared\const\words;
 
 class sql_par_list
 {
@@ -125,11 +129,29 @@ class sql_par_list
 
         $sql_msg = new sql_message();
 
-        foreach ($this->lst as $qp) {
-            $db_con->insert($qp, 'add ' . $class . ' from list', $msg, $sql_msg);
-            $sql_msg->add_list_name_id($sql_msg, $qp->obj_name);
+        foreach ($this->blocks(words::INSERT, def::FALLBACK_DB_BLOCK_INSERT) as $block) {
+            $db_con->exe_block(function () use ($db_con, $block, $msg, $sql_msg, $class) {
+                foreach ($block as $qp) {
+                    $db_con->insert($qp, 'add ' . $class . ' from list', $msg, $sql_msg);
+                    $sql_msg->add_list_name_id($sql_msg, $qp->obj_name);
+                }
+            }, $msg);
         }
         return $sql_msg;
+    }
+
+    /**
+     * public only so that a unit test can check it without database
+     * @param string $action the write action of the block size in the config e.g. words::INSERT
+     * @param int $fallback the block size if the config has none e.g. def::FALLBACK_DB_BLOCK_INSERT
+     * @return array the statements of this list in blocks, each written in one transaction (sql_db::exe_block)
+     */
+    function blocks(string $action, int $fallback): array
+    {
+        global $cfg;
+
+        $block_size = $cfg?->get_by([words::DATABASE, triples::BLOCK_SIZE, $action], $fallback) ?? $fallback;
+        return array_chunk($this->lst, max(1, (int)$block_size));
     }
 
     /**
@@ -158,8 +180,12 @@ class sql_par_list
     {
         global $db_con;
 
-        foreach ($this->lst as $qp) {
-            $db_con->update($qp, 'update ' . $class . ' from list', $msg);
+        foreach ($this->blocks(words::UPDATE, def::FALLBACK_DB_BLOCK_UPDATE) as $block) {
+            $db_con->exe_block(function () use ($db_con, $block, $msg, $class) {
+                foreach ($block as $qp) {
+                    $db_con->update($qp, 'update ' . $class . ' from list', $msg);
+                }
+            }, $msg);
         }
         return $msg->is_ok();
     }
@@ -173,8 +199,12 @@ class sql_par_list
     {
         global $db_con;
 
-        foreach ($this->lst as $qp) {
-            $db_con->delete($qp, 'delete ' . $class . ' from list', $msg);
+        foreach ($this->blocks(words::DELETE, def::FALLBACK_DB_BLOCK_DELETE) as $block) {
+            $db_con->exe_block(function () use ($db_con, $block, $msg, $class) {
+                foreach ($block as $qp) {
+                    $db_con->delete($qp, 'delete ' . $class . ' from list', $msg);
+                }
+            }, $msg);
         }
         return $msg->is_ok();
     }

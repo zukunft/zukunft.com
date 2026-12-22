@@ -41,6 +41,7 @@ namespace Zukunft\ZukunftCom\main\php\cfg\formula;
 
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
+include_once paths::DB . 'sql_db.php';
 include_once paths::MODEL_FORMULA . 'expression.php';
 include_once paths::MODEL_FORMULA . 'formula.php';
 include_once paths::MODEL_FORMULA . 'formula_list.php';
@@ -55,6 +56,8 @@ include_once paths::MODEL_USER . 'user_message.php';
 //include_once paths::MODEL_VALUE . 'value.php';
 //include_once paths::MODEL_VALUE . 'value_list.php';
 
+use Closure;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\helper\data_object;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
@@ -195,15 +198,37 @@ class formula_cache
         sort($ids);
         $key = implode(',', $ids);
         if (!array_key_exists($key, $this->opr_numbers)) {
-            $val_lst = new value_list($this->usr);
-            $val_lst->load_by_phr_lst($opr_lst, $msg);
-            $val_lst->load_phrases($msg);
-            $res_lst = new result_list($this->usr);
-            $res_lst->load_by_phrase_list($opr_lst, $msg);
-            $res_lst->load_phrases($msg);
-            $this->opr_numbers[$key] = [...$val_lst->lst(), ...$res_lst->lst()];
+            $values = $this->all_pages(fn() => new value_list($this->usr), value::class, $opr_lst, $msg);
+            $results = $this->all_pages(fn() => new result_list($this->usr), result::class, $opr_lst, $msg);
+            $this->opr_numbers[$key] = [...$values, ...$results];
         }
         return $this->opr_numbers[$key];
+    }
+
+    /**
+     * all pages of the candidates of an operand, because a list cut at the row limit could miss the best number,
+     * e.g. of the operand "assumed" of a variance bound, which thousands of values and results have
+     *
+     * @param Closure $new_lst creates the empty value or result list of one page
+     * @param string $class the value or result class name
+     * @param phrase_list $opr_lst the phrases of the operand e.g. assumed
+     * @param user_message $msg to report a problem of the load
+     * @return array the values or results that have all phrases of the operand, with their phrases
+     */
+    private function all_pages(Closure $new_lst, string $class, phrase_list $opr_lst, user_message $msg): array
+    {
+        $result = [];
+        $page = 0;
+        $has_next = true;
+        while ($has_next) {
+            $lst = $new_lst();
+            $lst->load_by_phr_lst_multi($opr_lst, $msg, $class, false, sql_db::ROW_MAX, $page, true);
+            $lst->load_phrases($msg);
+            $result = [...$result, ...$lst->lst()];
+            $has_next = $lst->has_next_page;
+            $page++;
+        }
+        return $result;
     }
 
     /**

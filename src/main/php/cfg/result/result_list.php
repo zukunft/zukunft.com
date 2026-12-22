@@ -244,7 +244,9 @@ class result_list extends sandbox_value_list
      *
      * @param array $uses per result key the keys of the results of the chain that it uses as the keys of a set
      * @return array the keys in an order in which every result comes after the results that it uses; the keys of
-     *               results that use each other are missing, because they have no such order
+     *               results that use each other are missing, because they have no such order; a result that uses
+     *               only itself is no loop, because one update gives its number e.g. a variance bound, whose formula
+     *               reads "assumed", which is one of its own phrases
      */
     static function dependency_order(array $uses): array
     {
@@ -254,7 +256,7 @@ class result_list extends sandbox_value_list
         while ($progress and $open != []) {
             $progress = false;
             foreach ($open as $key => $used) {
-                $is_ready = (array_diff_key($used, $done) == []);
+                $is_ready = (array_diff_key($used, $done, [$key => $key]) == []);
                 if ($is_ready) {
                     $done[$key] = $key;
                     unset($open[$key]);
@@ -354,6 +356,7 @@ class result_list extends sandbox_value_list
         $result = false;
         if ($qp->name != '') {
             $db_rows = $db_con->get($qp, $msg, 'result list');
+            $this->rows_read = is_array($db_rows) ? count($db_rows) : 0;
             // get() returns false only when the query itself failed, an empty result is []
             if ($db_rows === false) {
                 log_err('loading a ' . self::class . ' failed for the query ' . $qp->name, self::class . '->load');

@@ -122,6 +122,8 @@ class json_validation
         test_files::IMPORT_CURRENCY_WIKI,
         test_files::IMPORT_CURRENCY_CONTEXT,
         test_paths::RESOURCE . test_paths::IMPORT_FORMAT_TEST,
+        // the converted 0.0.2 data with the old names, which import_tests checks
+        test_paths::IMPORT_V002,
     ];
 
     // the classes that name a json file with a const, checked to tell a file that no const names

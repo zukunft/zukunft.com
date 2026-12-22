@@ -102,6 +102,8 @@ class paths
     const string IMPORT_EDGE_CASES = self::IMPORT . 'import_test_edge_cases' . DIRECTORY_SEPARATOR;
     const string IMPORT_PROTECTED_TOLERANCE = self::IMPORT . 'protected_tolerance' . DIRECTORY_SEPARATOR;
     const string IMPORT_V_DEM = self::IMPORT . 'v_dem' . DIRECTORY_SEPARATOR;
+    // the public users of the 0.0.2 database and their data, written by bin/convert_v0.0.2.php --sample
+    const string IMPORT_V002 = self::IMPORT . 'v002' . DIRECTORY_SEPARATOR;
     const string IMPORT_WIKIPEDIA = self::IMPORT . 'wikipedia' . DIRECTORY_SEPARATOR;
     // hand made json as received from the summary api of wikipedia, so no import json
     const string IMPORT_WIKIPEDIA_CACHE = self::IMPORT_WIKIPEDIA . 'cache' . DIRECTORY_SEPARATOR;

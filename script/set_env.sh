@@ -1,0 +1,271 @@
+#!/bin/bash
+
+# set_env.sh - the .env of a pod and the files of the ansible install that are made from it
+# --------------------------------------------------------------------------
+#
+# Starts from the .env of the repository, else from .env.example, and asks for each key that still has a placeholder
+# value e.g. THIS_URL=http://your-server-name/, PGSQL_PASSWORD=change_me or an empty POD_SECRET; a key with a real
+# value e.g. a password of the existing .env is kept and not asked. An empty answer creates a new password or pod
+# secret and keeps any other placeholder. Writes the .env with the mode 0600 and the vault of the ansible install with
+# the same passwords.
+# install.sh sources it for "install.sh ansible", which writes the inventory, the vars and the vault from the .env.
+#
+# This file is part of zukunft.com - calc with words, GNU AGPL v3.
+
+# the files of the ansible install, relative to the repository and ignored by git (deploy/ansible/.gitignore), so
+# that an inventory.ini or a vault.yml of the admin is never overwritten
+ANSIBLE_DIR="deploy/ansible"
+ANSIBLE_INVENTORY="$ANSIBLE_DIR/install_inventory.ini"
+ANSIBLE_VARS="$ANSIBLE_DIR/install_vars.yml"
+ANSIBLE_VAULT="$ANSIBLE_DIR/install_vault.yml"
+
+# the secrets that an empty answer creates; not the password of the signup mail, which the mail provider gives
+GENERATED_KEYS=" PGSQL_PASSWORD MYSQL_PASSWORD POD_SECRET ADMIN_PW CO_ADMIN_PW USER_PW CO_USER_PW "
+GENERATED_KEYS+="SERVER_ADMIN_PW "
+# the logins of the optional server admins, whose empty answer leaves the login empty, so that the admin is off
+EMPTY_KEYS=" SERVER_ADMIN_2_PW SERVER_ADMIN_3_PW "
+# the server admin page checks its login with password_verify, so these keys hold the bcrypt hash of the password
+HASHED_KEYS=" SERVER_ADMIN_PW SERVER_ADMIN_2_PW SERVER_ADMIN_3_PW "
+# the keys whose empty value is a placeholder, because the install needs them
+REQUIRED_KEYS=" THIS_URL POD_SECRET ADMIN_PW CO_ADMIN_PW "
+# the chars of a new password as in test/create_passwords.php: no lookalikes, no # and no quote
+PW_CHARS="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789"
+PW_LEN=20
+
+# the vars of the role (deploy/ansible/roles/zukunft/templates/env.j2) and the key of the .env of each, without the
+# database and the secrets
+ROLE_VAR_KEYS=(zukunft_env=ENV zukunft_branch=BRANCH zukunft_www_root=WWW_ROOT zukunft_git_dir=ZUKUNFT_GIT_DIR
+    zukunft_pod_name=POD_NAME zukunft_this_url=THIS_URL zukunft_sys_log_url=SYS_LOG_URL zukunft_repo=SOURCE_REPO_URL
+    zukunft_cache=CACHE zukunft_cache_time=CACHE_TIME zukunft_web_user=WEB_USER
+    zukunft_server_admin_ip=SERVER_ADMIN_IP zukunft_server_admin_user=SERVER_ADMIN_USER
+    zukunft_server_admin_2_user=SERVER_ADMIN_2_USER zukunft_server_admin_2_ip_from=SERVER_ADMIN_2_IP_FROM
+    zukunft_server_admin_2_ip_to=SERVER_ADMIN_2_IP_TO zukunft_server_admin_3_user=SERVER_ADMIN_3_USER
+    zukunft_server_admin_3_ip_from=SERVER_ADMIN_3_IP_FROM zukunft_server_admin_3_ip_to=SERVER_ADMIN_3_IP_TO
+    zukunft_server_admin_mail=SERVER_ADMIN_MAIL zukunft_admin_user=ADMIN_USER zukunft_admin_mail=ADMIN_MAIL
+    zukunft_co_admin_user=CO_ADMIN_USER zukunft_co_admin_mail=CO_ADMIN_MAIL zukunft_user_name=USER_NAME
+    zukunft_user_mail=USER_MAIL zukunft_co_user_name=CO_USER_NAME zukunft_co_user_mail=CO_USER_MAIL
+    zukunft_signup_mail=SIGNUP_MAIL zukunft_signup_mail_host=SIGNUP_MAIL_HOST zukunft_signup_mail_port=SIGNUP_MAIL_PORT
+    zukunft_signup_mail_user=SIGNUP_MAIL_USER)
+# the database vars of the role and the key of the .env of each without its prefix PGSQL_ or MYSQL_
+ROLE_DB_KEYS=(zukunft_db_name=DATABASE zukunft_db_user=USERNAME zukunft_db_host=HOST zukunft_db_port=PORT)
+# the secrets of the vault (deploy/ansible/group_vars/vault.yml.example) and the key of the .env of each, without the
+# database password
+VAULT_KEYS=(vault_server_admin_pw=SERVER_ADMIN_PW vault_server_admin_2_pw=SERVER_ADMIN_2_PW
+    vault_server_admin_3_pw=SERVER_ADMIN_3_PW vault_admin_pw=ADMIN_PW vault_co_admin_pw=CO_ADMIN_PW
+    vault_user_pw=USER_PW vault_co_user_pw=CO_USER_PW vault_signup_mail_pw=SIGNUP_MAIL_PW vault_pod_secret=POD_SECRET)
+
+# the login passwords that this run has created, shown once at the end
+CREATED_LOGINS=""
+
+# $1 the .env, $2 a key e.g. THIS_URL
+# the value up to a # like the program reads it (src/main/php/shared/const/env.php), the last if the key is repeated
+envValue() {
+    sed -n "s/^$2=\([^#]*\).*/\1/p" "$1" | tail -n 1
+}
+
+# $1 the .env, $2 a key
+envHasKey() {
+    grep -q "^$2=" "$1"
+}
+
+# $1 the .env, $2 a key, $3 the new value, which replaces the whole line of the key e.g. also a comment after the value
+setEnvValue() {
+    local env_file="$1" tmp_file
+    # mktemp creates the file with the mode 0600
+    tmp_file=$(mktemp "$env_file.XXXXXX") || return 1
+    # by the environment, because awk would read a \ of a value given by -v as an escape
+    KEY="$2" VALUE="$3" awk 'index($0, ENVIRON["KEY"] "=") == 1 {print ENVIRON["KEY"] "=" ENVIRON["VALUE"]; next}
+        {print}' "$env_file" > "$tmp_file"
+    mv -f "$tmp_file" "$env_file"
+}
+
+# $1 a list of keys with a space before and after each key, $2 a key
+isListed() {
+    [[ "$1" == *" $2 "* ]]
+}
+
+# $1 a key, $2 its value; the placeholders of .env.example e.g. the RFC 5737 documentation ips of SERVER_ADMIN_IP
+isPlaceholder() {
+    case "$2" in
+        change_me|hash_of_change_me|your_secure_password|*your-server-name*|192.0.2.*|198.51.100.*|203.0.113.*)
+            return 0 ;;
+    esac
+    [[ -z "$2" ]] && isListed "$REQUIRED_KEYS" "$1"
+}
+
+# $1 a key; the value of a password or secret is read without showing it
+isSecret() {
+    [[ "$1" == *_PW || "$1" == *_PASSWORD || "$1" == *_SECRET ]]
+}
+
+# $1 the key of the secret; the pod secret in hex like install.sh creates it, any other a password
+newSecret() {
+    local secret=""
+    if [[ "$1" == "POD_SECRET" ]]; then
+        secret=$(od -An -tx1 -N32 /dev/urandom | tr -d ' \n')
+    else
+        # the chars of the random bytes that are allowed, which keeps each allowed char equally likely
+        while [[ ${#secret} -lt $PW_LEN ]]; do
+            secret+=$(head -c 64 /dev/urandom | LC_ALL=C tr -dc "$PW_CHARS")
+        done
+        secret="${secret:0:$PW_LEN}"
+    fi
+    echo "$secret"
+}
+
+# $1 the password; by php, because Debian has no other tool for a bcrypt hash that password_verify accepts
+hashPassword() {
+    if ! command -v php > /dev/null; then
+        echo "php is needed for the bcrypt hash of the server admin password: apt-get install php-cli" >&2
+        return 1
+    fi
+    printf '%s' "$1" | php -r 'echo password_hash(stream_get_contents(STDIN), PASSWORD_BCRYPT);'
+}
+
+# $1 the .env, $2 the key, $3 its placeholder value
+askValue() {
+    local env_file="$1" key="$2" answer="#" empty_does="keeps it"
+    if isListed "$GENERATED_KEYS" "$key"; then
+        empty_does="creates a new one"
+    elif isListed "$EMPTY_KEYS" "$key"; then
+        empty_does="leaves it empty"
+    fi
+    echo "$key has the placeholder \"$3\", an empty answer $empty_does"
+    # the .env reads everything from a # as a comment
+    while [[ "$answer" == *"#"* ]]; do
+        printf '%s=' "$key"
+        if isSecret "$key"; then
+            read -rs answer || answer=""
+            echo
+        else
+            read -r answer || answer=""
+        fi
+    done
+    if [[ -z "$answer" ]] && isListed "$GENERATED_KEYS" "$key"; then
+        answer=$(newSecret "$key")
+        # only the logins, because the program reads the other secrets from the .env
+        if [[ "$key" == *_PW ]]; then
+            CREATED_LOGINS+="$key=$answer"$'\n'
+        fi
+    fi
+    if [[ -n "$answer" ]] && isListed "$HASHED_KEYS" "$key"; then
+        answer=$(hashPassword "$answer") || return 1
+    fi
+    if [[ -n "$answer" ]] || isListed "$EMPTY_KEYS" "$key"; then
+        setEnvValue "$env_file" "$key" "$answer"
+    fi
+}
+
+# $1 the .env; asks for each key with a placeholder in the order of the .env
+askPlaceholders() {
+    local env_file="$1" key value
+    for key in $(sed -n 's/^\([A-Z0-9_][A-Z0-9_]*\)=.*/\1/p' "$env_file"); do
+        value=$(envValue "$env_file" "$key")
+        if isPlaceholder "$key" "$value"; then
+            askValue "$env_file" "$key" "$value" || return 1
+        fi
+    done
+}
+
+# $1 the .env; the prefix of the database keys of the selected database
+dbPrefix() {
+    if [[ "$(envValue "$1" DB)" == "MySQL" ]]; then
+        echo "MYSQL_"
+    else
+        echo "PGSQL_"
+    fi
+}
+
+# $1 the .env, $2 the yaml file, $3 the yaml tag of each value e.g. "!unsafe " or "", $4 the prefix of each key of the
+# .env e.g. PGSQL_, then the pairs of a var and its key e.g. zukunft_env=ENV; a key that the .env does not have is left
+# out, so that the role uses its default
+appendYamlVars() {
+    local env_file="$1" yaml_file="$2" tag="$3" prefix="$4" pair key value quote="'"
+    shift 4
+    for pair in "$@"; do
+        key="$prefix${pair#*=}"
+        if envHasKey "$env_file" "$key"; then
+            value=$(envValue "$env_file" "$key")
+            # in single quotes, in which yaml reads a doubled quote as one
+            value="${value//$quote/$quote$quote}"
+            printf '%s: %s%s%s%s\n' "${pair%%=*}" "$tag" "$quote" "$value" "$quote" >> "$yaml_file"
+        fi
+    done
+}
+
+# $1 the .env, $2 the vault file; with !unsafe, so that ansible never reads a {{ of a password as a template
+writeVault() {
+    local env_file="$1" vault_file="$2" prefix
+    prefix=$(dbPrefix "$env_file")
+    # created anew with the mode 0600, because it has the secrets of the .env
+    install -m 0600 /dev/null "$vault_file"
+    echo "# created by script/set_env.sh from the .env, which has the same passwords" >> "$vault_file"
+    appendYamlVars "$env_file" "$vault_file" "!unsafe " "$prefix" vault_db_password=PASSWORD
+    appendYamlVars "$env_file" "$vault_file" "!unsafe " "" "${VAULT_KEYS[@]}"
+}
+
+# $1 the .env, $2 the vars file; the install of a new pod, which recreates an existing database as the intro of
+# install.sh says, with the tests and the full load except on prod like install.sh
+writeAnsibleVars() {
+    local env_file="$1" vars_file="$2" prefix db="postgres" run_tests=true
+    prefix=$(dbPrefix "$env_file")
+    if [[ "$prefix" == "MYSQL_" ]]; then
+        db="mariadb"
+    fi
+    if [[ "$(envValue "$env_file" ENV)" == "prod" ]]; then
+        run_tests=false
+    fi
+    {
+        echo "# created by script/set_env.sh from the .env"
+        echo "zukunft_db: $db"
+        echo "zukunft_initial_install: true"
+        echo "zukunft_reset_existing_db: true"
+        echo "zukunft_run_tests: $run_tests"
+    } > "$vars_file"
+    appendYamlVars "$env_file" "$vars_file" "" "" "${ROLE_VAR_KEYS[@]}"
+    appendYamlVars "$env_file" "$vars_file" "" "$prefix" "${ROLE_DB_KEYS[@]}"
+}
+
+# $1 the .env; the playbook, whose hosts are the group of the inventory; test.yml also for dev, because the vars of
+# the install overrule the environment and the branch of the playbook
+ansiblePlaybook() {
+    if [[ "$(envValue "$1" ENV)" == "prod" ]]; then
+        echo "prod"
+    else
+        echo "test"
+    fi
+}
+
+# $1 the inventory file, $2 the playbook e.g. test, $3 the host, empty for this server, which ansible reaches
+# without ssh
+writeAnsibleInventory() {
+    local host="${3:-localhost ansible_connection=local}"
+    printf '[zukunft_%s]\n%s\n' "$2" "$host" > "$1"
+}
+
+# $1 the .env; the role would else write links to a wrong url
+checkAnsibleEnv() {
+    if isPlaceholder THIS_URL "$(envValue "$1" THIS_URL)"; then
+        echo "THIS_URL of $1 is missing or a placeholder, set it e.g. with script/set_env.sh"
+        return 1
+    fi
+}
+
+main() {
+    cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 1
+    if [[ ! -f .env ]]; then
+        install -m 0600 .env.example .env || exit 1
+    fi
+    chmod 0600 .env
+    askPlaceholders .env || exit 1
+    writeVault .env "$ANSIBLE_VAULT"
+    if [[ -n "$CREATED_LOGINS" ]]; then
+        echo "the created login passwords, shown only now:"
+        printf '%s' "$CREATED_LOGINS"
+    fi
+}
+
+# only if started, not if sourced by install.sh
+if [[ "${BASH_SOURCE[0]}" == "$0" ]]; then
+    main "$@"
+fi

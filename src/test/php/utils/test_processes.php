@@ -82,6 +82,22 @@ class test_processes
         foreach (self::PARALLEL as $group) {
             $this->start_group($t, $group);
         }
+        // the main run with the unit tests is one of the groups that run at the same time
+        $t->set_parallel_groups(self::groups_at_once(self::PARALLEL[0]));
+    }
+
+    /**
+     * @param string $group the name of a group e.g. npp
+     * @return int the test groups that run at the same time as the given one incl. the main run, 1 for the system
+     *             group, which runs alone, so that a test gets the time limit of all groups (test_base::timeout_limit)
+     */
+    static function groups_at_once(string $group): int
+    {
+        $result = 1;
+        if (in_array($group, self::PARALLEL)) {
+            $result = count(self::PARALLEL) + 1;
+        }
+        return $result;
     }
 
     /**
@@ -119,6 +135,8 @@ class test_processes
             unlink($result_file);
         }
         $this->started = [];
+        // the tests after the groups run alone
+        $t->set_parallel_groups(1);
     }
 
     /**

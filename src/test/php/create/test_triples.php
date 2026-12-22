@@ -59,6 +59,7 @@ include_once html_paths::USER . 'user_message.php';
 include_once html_paths::WORD . 'triple.php';
 include_once html_paths::WORD . 'triple_list.php';
 include_once test_paths::CREATE . 'test_const.php';
+include_once test_paths::CREATE . 'test_verbs.php';
 include_once test_paths::CONST . 'triple_names.php';
 include_once test_paths::CONST . 'word_names.php';
 include_once test_paths::UTILS . 'test_cleanup.php';
@@ -107,17 +108,7 @@ class test_triples extends test_objects
         parent::cleanup_objects($ts, triple_names::TEST_TRIPLES, new triple($this->env->usr1));
 
         // cleanup all triples that use a test verb
-        $vrb = new verb();
-        $trp_lst = new triple_list($this->env->usr1);
-        $msg = new user_message();
-        foreach (verbs::TEST_VERBS as $name) {
-            $vrb->reset();
-            $vrb->load_by_name($name, $msg);
-            if ($vrb->has_id()) {
-                $trp_lst->load_by_verb( $vrb, $msg, true );
-                $trp_lst->del($msg);
-            }
-        }
+        new test_verbs($this->env)->cleanup_triples();
 
         // also clean up the words and verbs used for the triples
         $t_wrd = new test_words($this->env);

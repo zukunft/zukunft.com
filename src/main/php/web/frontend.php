@@ -541,14 +541,16 @@ class frontend
      *
      * @param string|null $url_lan the code id of the language of the page url; null if the url names none
      * @param string $cfg_lan the code id of the configured ui language
-     * @return string the language of the url if it is a language of the start pages with a translation file e.g. "zh",
-     *                else the configured one; only a language of the list, because the url is never part of a file path
+     * @return string the language of the url if it is a language of the start pages with a translation file e.g. "zh"
+     *                or a regional variant of such a language e.g. "de_ch", else the configured one; only a language
+     *                of the list, because the url is never part of a file path
      */
     static function ui_language(?string $url_lan, string $cfg_lan): string
     {
         $result = $cfg_lan;
-        $is_page_lan = in_array($url_lan, [languages::DEFAULT, ...languages::DATA_LANGUAGES], true);
-        if ($is_page_lan and Translator::has_language_file($url_lan)) {
+        $page_lan_lst = [languages::DEFAULT, ...languages::DATA_LANGUAGES, ...array_keys(languages::VARIANT_BASE)];
+        $is_page_lan = in_array($url_lan, $page_lan_lst, true);
+        if ($is_page_lan and Translator::has_texts($url_lan)) {
             $result = $url_lan;
         }
         return $result;
@@ -734,13 +736,33 @@ class frontend
         // an id whose view is not known can be an admin view
         if (url_var::is_view_unknown($view_id)
             or in_array(url_var::view_code_id($view_id), views::ADMIN_MASK_CODE_IDS, true)) {
-            if ($usr == null
-                or (!$usr->is_admin() and !$usr->is_system() and !$usr->is_system_test())) {
+            if ($usr == null or !$usr->can_use_admin_masks()) {
                 $msg_ui->add(msg_id::ADMIN_MASK_DENIED, []);
                 $denied = true;
             }
         }
         return $denied;
+    }
+
+    /**
+     * the admin mask check of every mask that can decide the object of a request; public, because it decides who may
+     * act on an admin mask, so it is unit tested
+     *
+     * @param int|string $view the id or the code id of the requested view
+     * @param array $url_array the url of the request with the origin and the '9'-prefixed back mask as id or code id
+     * @param user_message_ui $msg_ui with the requesting user and to tell why the admin mask is not shown
+     * @return bool true if the requested view, the origin mask or for a confirm view the back mask is an admin mask that the user may not access
+     */
+    function admin_url_denied(int|string $view, array $url_array, user_message_ui $msg_ui): bool
+    {
+        $origin_view = $url_array[url_var::ORIGIN_MASK] ?? 0;
+        $back_view = $url_array[url_var::BACK . url_var::MASK] ?? 0;
+        // a confirm view takes its object from the origin or the back mask (see dbo_for_url); the back mask of
+        // another view is only the target after e.g. a login, where the user is not known yet
+        $is_confirm = in_array(url_var::view_code_id($view), views::CONFIRM_MASKS_CODE_IDS, true);
+        return ($this->admin_mask_denied($view, $msg_ui)
+            or $this->admin_mask_denied($origin_view, $msg_ui)
+            or ($is_confirm and $this->admin_mask_denied($back_view, $msg_ui)));
     }
 
     /**
@@ -768,7 +790,8 @@ class frontend
         $db_con->open();
         if (!$db_con->is_open()) {
             log_debug($code_name . ': start db setup');
-            if ($db_con->setup()) {
+            // a web request never creates the database, because its open may fail only for a moment
+            if ($db_con->setup_on_failed_open(PHP_SAPI) and $db_con->setup()) {
                 $db_con->open();
                 if (!$db_con->is_open()) {
                     log_fatal('Cannot connect to database', 'prg_restart');
@@ -1116,7 +1139,7 @@ class frontend
 
         // central admin mask authorization: refuse to act on an admin only view for a non-admin user
         // and send them to the start view, so an admin action cannot be triggered without the rights
-        if ($this->admin_mask_denied($view, $msg_ui)) {
+        if ($this->admin_url_denied($view, $url_array, $msg_ui)) {
             return self::start_view_url();
         }
 
@@ -1403,7 +1426,7 @@ class frontend
                 'frontend->url_to_html');
         }
 
-        [$view_id, $view_code_id] = $this->permitted_view($view, $msg_ui);
+        [$view_id, $view_code_id] = $this->permitted_view($view, $url_array, $msg_ui);
 
         $url_array = $this->url_with_selected_phrase($url_array, $view_code_id, $dto, $msg_ui);
         $id = $url_array[url_var::ID] ?? 0;
@@ -1588,11 +1611,12 @@ class frontend
 
     /**
      * @param int|string $view the id or the code id of the requested view
+     * @param array $url_array the url of the request with the origin and the back mask that a confirm view shows
      * @param user_message_ui $msg_ui with the requesting user and to tell why an admin view is not shown
      * @return array the id and the code id of the view to show, which is the start view if the view is not known or if
      *               the user may not see it
      */
-    private function permitted_view(int|string $view, user_message_ui $msg_ui): array
+    private function permitted_view(int|string $view, array $url_array, user_message_ui $msg_ui): array
     {
         if (is_numeric($view)) {
             $view_id = $view;
@@ -1621,7 +1645,7 @@ class frontend
         // central admin mask authorization: an admin only view is shown to no one but an admin (or
         // system) user, so a non-admin request is sent to the start view with a message instead of
         // rendering the admin page (which would otherwise leak the admin content to anyone)
-        if ($this->admin_mask_denied($view_id, $msg_ui)) {
+        if ($this->admin_url_denied($view_id, $url_array, $msg_ui)) {
             $view_id = url_var::view_id(views::START_CODE);
             $view_code_id = views::START_CODE;
         }
@@ -4414,7 +4438,8 @@ class frontend
             }
             if ($dbo instanceof sandbox_ui) {
                 $menu_lst = $dbo->menu_views_ui($typ_lst, $msg_ui);
-                $mnu->view_items = $dbo->menu_view_items_ui($menu_lst, $msk_ui->id());
+                $can_edit = $msg_ui->can_open_mask($dbo::VIEW_EDIT);
+                $mnu->view_items = $dbo->menu_view_items_ui($menu_lst, $msk_ui->id(), $can_edit);
                 $mnu->more_names = $dbo->menu_more_names_ui($typ_lst, $menu_lst);
                 // e.g. a new word has no name yet
                 $mnu->obj_name = $dbo->name() ?? '';

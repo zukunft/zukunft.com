@@ -36,8 +36,10 @@ use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
+include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::MODEL_VERB . 'verb.php';
 include_once paths::MODEL_VERB . 'verb_list.php';
+include_once paths::MODEL_WORD . 'triple_list.php';
 include_once paths::SHARED_TYPES . 'verbs.php';
 include_once paths::SHARED . 'url_var.php';
 include_once html_paths::TYPES . 'verbs.php';
@@ -46,8 +48,10 @@ include_once html_paths::VERB . 'verb.php';
 include_once test_paths::CREATE . 'test_const.php';
 include_once test_paths::UTILS . 'test_cleanup.php';
 
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\verb\verb;
 use Zukunft\ZukunftCom\main\php\cfg\verb\verb_list;
+use Zukunft\ZukunftCom\main\php\cfg\word\triple_list;
 use Zukunft\ZukunftCom\main\php\web\types\verbs as verbs_ui;
 use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
 use Zukunft\ZukunftCom\main\php\web\verb\verb as verb_ui;
@@ -67,7 +71,32 @@ class test_verbs extends test_objects
      */
     function cleanup(string $ts): void
     {
+        // a used verb is not deleted, so first the triples of an interrupted run that use a test verb
+        $this->cleanup_triples();
         parent::cleanup_objects($ts, verbs::TEST_VERBS, new verb());
+    }
+
+    /**
+     * delete the triples that use a test verb e.g. "Mathematics System Test Verb pi" of the import test, which has
+     * no reserved test name; by the owner, because the delete of another user is only an exclusion, whose row would
+     * still block the delete of the verb
+     *
+     * @return void
+     */
+    function cleanup_triples(): void
+    {
+        $msg = new user_message($this->env->usr1); // not reported: a row that resists shows as remaining verb
+        foreach (verbs::TEST_VERBS as $name) {
+            $vrb = new verb();
+            $vrb->load_by_name($name, $msg);
+            if ($vrb->has_id()) {
+                $trp_lst = new triple_list($this->env->usr1);
+                $trp_lst->load_by_verb($vrb, $msg, true);
+                foreach ($trp_lst->lst() as $trp) {
+                    $this->env->del_by_owner($trp, $msg);
+                }
+            }
+        }
     }
 
 
@@ -120,6 +149,18 @@ class test_verbs extends test_objects
         $vrb->set_description(verbs::NOT_SET_COM);
         $vrb->set_user($this->env->usr1);
         $vrb->frm_name = verbs::NOT_SET_NAME;
+        return $vrb;
+    }
+
+    /**
+     * @return verb with all vars set and the reserved test name, but without id, so that a write test that fills
+     *              a verb with it never changes a seed verb e.g. the verb "not set" of verb_filled
+     */
+    function verb_filled_add(): verb
+    {
+        $vrb = $this->verb_name_only();
+        $vrb->set_description(verbs::TEST_ADD_COM);
+        $vrb->frm_name = verbs::TEST_ADD_FORMULA_NAME;
         return $vrb;
     }
 

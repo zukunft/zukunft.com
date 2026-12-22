@@ -9,7 +9,6 @@ CREATE PROCEDURE value_prime_p1_delete_log
      _phrase_id_2            smallint,
      _phrase_id_3            smallint,
      _phrase_id_4            smallint)
-
 BEGIN
 
     INSERT INTO change_values_prime ( user_id, change_action_id, change_field_id,        old_value,     group_id)
@@ -23,6 +22,9 @@ BEGIN
        AND phrase_id_4 = _phrase_id_4;
 
 END;
+
+PREPARE value_prime_p1_delete_log_call FROM
+    'SELECT value_prime_p1_delete_log (?,?,?,?,?,?,?,?,?)';
 
 SELECT value_prime_p1_delete_log
        (3,

@@ -547,7 +547,11 @@ class ListBase extends ListOfIdObjects
     function lst_key_sort_by_name(array $highlighted = []): array
     {
         $result = $this->lst_key();
-        natsort($result);
+        $names = $result;
+        // two entries with the same name e.g. the word and the triple "operating income" by their id, so that the
+        // order does not depend on the order of the load
+        // an entry without name is sorted as an empty name, because strnatcmp takes no null
+        uksort($result, fn($a, $b) => strnatcmp($names[$a] ?? '', $names[$b] ?? '') ?: ($a <=> $b));
 
         if (!empty($highlighted)) {
             $highlightSet = array_flip($highlighted);

@@ -261,6 +261,14 @@ class formula_tests
         $t->assert_db_ready($frm);
         $frm = $t_frm->formula_filled_not_db_ready();
         $t->assert_not_db_ready($frm);
+        // the diff of a reloaded formula reads the user text also if the reload has found no row
+        $test_name = 'a formula gives its user text';
+        $frm = $t_frm->formula();
+        $t->assert($test_name, $frm->get_usr_text(), formula_names::SCALE_TO_SEC_EXP);
+        // negative: e.g. a formula that the reload has not found
+        $test_name = '... but a reset formula none and no type error';
+        $frm->reset();
+        $t->assert_null($test_name, $frm->get_usr_text());
 
         $t->subheader($ts . 'row mapper');
         $t->assert_row_mapper_guard($t_frm->formula(), $t_frm->formula_row());

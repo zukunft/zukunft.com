@@ -72,7 +72,8 @@ even if the web server ever ignores `.htaccess`; being outside the git working t
 survives the git-based program update. `install.sh` additionally blanks the one-time login
 passwords (`ADMIN_PW`, `CO_ADMIN_PW`, `USER_PW`, `CO_USER_PW`) in that `.env` right after the
 initial users have been created (they are stored bcrypt-hashed in the database); the database
-connection passwords are kept because the app needs them.
+connection passwords are kept because the app needs them, and the database admin passwords for a later setup
+of the database e.g. with `DB_SETUP=true`.
 
 For **dev / docker** no parent `.env` is created, so the fallback applies and `.env` stays in the
 repo / docroot. Example resolution:
@@ -125,27 +126,49 @@ Steps:
    # without it ssl is off for a database on the same host and "prefer" for any other host
    # PGSQL_SSLMODE=require
    ```
+   The container mounts this `.env` read-only and its php reads it as `www-data`, so the `.env` on the host is
+   `0640` with the owner `root` and the group id `33` (`www-data` of the container), e.g.
+   `chown root:33 .env && chmod 0640 .env`, and `docker compose` runs as root, which reads its variables.
 
-3. Start the application:
+3. Start the application without the job runner:
    ```bash
-   docker compose up -d
+   docker compose up -d --scale jobs=0
    ```
 
-4. Initialize the database (first time only):
+4. Initialize the database, load the initial data (not on prod) and write the pages of the pinned views (first time only):
    ```bash
-   docker compose exec app php /var/www/html/test/reset_db.php
+   docker compose exec app install -d -o www-data -g www-data -m 0750 /var/www/html/cache
+   docker compose exec app install -m 0640 -o www-data -g www-data /dev/null /var/www/html/error.log
+   docker compose exec -u www-data app php /var/www/html/test/reset_db.php
+   docker compose exec -u www-data app php /var/www/html/test/test_full_load.php
+   docker compose exec app bash /var/www/html/script/server_admin.sh update-pinned-pages
    ```
 
-5. Access the application:
+5. Start the job runner:
+   ```bash
+   docker compose up -d jobs
+   ```
+
+6. Access the application:
     - Main application: http://localhost
     - Test page: http://localhost/test/test.php
 
+`script/install.sh` with `OS=docker` in the `.env` runs the steps 3 to 5.
+
 The Docker setup includes:
-- PHP 8.2 with Apache
-- PostgreSQL 14
+- PHP 8.4 with Apache
+- PostgreSQL 17, as Debian 13
 - All required PHP extensions (pgsql, yaml, curl)
 - Automatic database configuration
 - Volume persistence for database data
+- the service `jobs`, which runs `bin/job_runner.php` at the start of each minute like the systemd timer of the Debian install
+
+Differences to the Debian install:
+- the server admin page cannot update the program, upgrade the database or write the pinned pages, because the
+  container has no sudo and the git repository is outside of it; instead run `script/update.sh` on the host and
+  `docker compose exec app bash /var/www/html/script/server_admin.sh upgrade-database` or `update-pinned-pages`
+- a database volume of PostgreSQL 14 does not start with PostgreSQL 17: save it with `pg_dumpall` before the update
+  and restore it into the new volume
 
 To stop the application:
 ```bash

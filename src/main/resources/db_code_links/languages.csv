@@ -147,3 +147,4 @@ language_id, language_name, code_id, wikimedia_code, description, local_name, us
 146, 'Cornish', 'kw', 'kw', '', 'Kernowek', 563
 147, 'Livonian', 'liv', '', '', 'Līvõ kēļ', 210
 148, 'Latin', 'la', 'la', '', 'Latina', 100
+149, 'Swiss Standard German', 'de_ch', 'de', 'the standard German of Switzerland, which writes ss for ß and shows the German text if it has none of its own', 'Deutsch (Schweiz)', 5000000

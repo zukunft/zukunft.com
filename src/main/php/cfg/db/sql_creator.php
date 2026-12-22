@@ -1336,13 +1336,12 @@ class sql_creator
                 $this->add_par($spt, '', $name);
             } elseif ($spt == sql_par_type::NOT_NULL) {
                 $this->add_par($spt, '', $name);
-            } elseif ($spt == sql_par_type::LIKE_R) {
-                $this->add_par($spt, $fld_val . '%', $name);
-            } elseif ($spt == sql_par_type::LIKE_L) {
-                $this->add_par($spt, '%' . $fld_val, $name);
-            } elseif ($spt == sql_par_type::LIKE
+            } elseif ($spt == sql_par_type::LIKE_R
+                or $spt == sql_par_type::LIKE_L
+                or $spt == sql_par_type::LIKE
                 or $spt == sql_par_type::LIKE_OR) {
-                $this->add_par($spt, '%' . $fld_val . '%', $name);
+                // the user text is matched as it is, so e.g. "a_b" does not find "axb"
+                $this->add_par($spt, $this->like_pattern($spt, $this->like_esc($fld_val)), $name);
             } elseif ($spt == sql_par_type::LIKE_KEY
                 or $spt == sql_par_type::LIKE_KEY_OR) {
                 $this->add_par($spt, group_id_url::phrase_pattern($fld_val), $name);
@@ -3381,20 +3380,54 @@ class sql_creator
      */
     private function str_array_to_sql_string(array $str_array): string
     {
-        // TODO Prio 3 check if escape function of the database can be used
-        $str_array = $this->str_array_esc_comma($str_array);
+        $str_array = $this->str_array_quote($str_array);
         return "{" . implode(",", $str_array) . "}";
     }
 
-    private function str_array_esc_comma(array $str_array): array
+    /**
+     * quote each text as an element of a postgres array literal, because a name may contain
+     * a comma, a quote, a backslash, a brace or be the word NULL (see sql_db::mysql_list_entries)
+     * @param array $str_array the texts of the list e.g. the names
+     * @return array the texts in double quotes with the backslash and the double quote escaped
+     */
+    private function str_array_quote(array $str_array): array
     {
         $result = [];
         foreach ($str_array as $key => $txt) {
-            if (str_contains($txt, ',')) {
-                $result[$key] = '"' . $txt . '"';
-            } else {
-                $result[$key] = $txt;
-            }
+            $result[$key] = '"' . addcslashes((string)$txt, '"\\') . '"';
+        }
+        return $result;
+    }
+
+    /**
+     * escape the like wildcards of a user text, so that the text is matched as it is;
+     * the backslash is the default escape character of the like of postgres and mysql
+     * only the single wildcard is kept, which the frontend sends to select all (ListBase::PATTERN_ALL)
+     * @param string $txt the user text e.g. a search pattern
+     * @return string the text with the backslash, the percent sign and the underscore escaped
+     */
+    function like_esc(string $txt): string
+    {
+        $result = $txt;
+        if ($txt != sql::WILDCARD) {
+            $result = addcslashes($txt, '\\%_');
+        }
+        return $result;
+    }
+
+    /**
+     * add the wildcards to an already escaped text for the like match of the parameter type
+     * @param sql_par_type $spt LIKE_R for "starts with", LIKE_L for "ends with" or LIKE and LIKE_OR for "contains"
+     * @param string $txt the escaped text or an internal pattern
+     * @return string the pattern for the like match
+     */
+    private function like_pattern(sql_par_type $spt, string $txt): string
+    {
+        $result = sql::WILDCARD . $txt . sql::WILDCARD;
+        if ($spt == sql_par_type::LIKE_R) {
+            $result = $txt . sql::WILDCARD;
+        } elseif ($spt == sql_par_type::LIKE_L) {
+            $result = sql::WILDCARD . $txt;
         }
         return $result;
     }
@@ -6173,7 +6206,8 @@ class sql_creator
      *
      * @param string $class the class name e.g. db_cache_page not db_cache_page_list
      * @param string $fld the name of the text field that is checked
-     * @param string $txt the text that the field of the rows to delete matches
+     * @param string $txt the internal pattern that the field of the rows to delete matches, not escaped,
+     *                    because it may contain the wildcard (see db_cache_page::html_key_pattern)
      * @param sql_par_type $spt how the text is matched: the field ends with the text
      *                          (sql_par_type::LIKE_L), starts with it (LIKE_R) or contains it (LIKE)
      * @return sql_par the sql statement to delete the rows selected by the text
@@ -6187,7 +6221,7 @@ class sql_creator
     {
         $qp = new sql_par($class, new sql_type_list([sql_type::DELETE]));
         $this->set_class($class, new sql_type_list());
-        $this->add_where($fld, $txt, $spt);
+        $this->add_par($spt, $this->like_pattern($spt, $txt), $this->par_name(1));
         $sql = sql::DELETE . ' ' . $this->name_sql_esc($this->table) . ' ';
         $sql .= sql::WHERE . ' ' . $fld . ' ' . $this->like_keyword() . ' ' . $this->par_name(1);
         $qp->name .= '_by_text';

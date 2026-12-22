@@ -68,7 +68,7 @@ if ($db_con->is_open()) {
     // the session user may differ from the data user e.g. the own frontend asks for the browsing
     // user of the page; the data user is included in the request in url_var::USER and the walk
     // reads it from the message
-    $usr = $usr->data_user($_GET[url_var::USER] ?? 0, $msg, server_guard::from_own_pod());
+    $usr = $usr->data_user($_GET[url_var::USER] ?? 0, $msg, server_guard::from_own_frontend());
     $msg->usr = $usr;
 
     $result = ''; // reset the json message string

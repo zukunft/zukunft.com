@@ -315,7 +315,7 @@ class job extends db_object
         } else {
             $result .= $html->td('');
         }
-        $result .= $html->td($this->user_name());
+        $result .= $html->td($html->esc($this->user_name()));
         $result .= $html->td($html->esc($this->type_text()));
         $result .= $html->td($html->esc($this->status_text()));
         $result .= $html->td($this->priority());

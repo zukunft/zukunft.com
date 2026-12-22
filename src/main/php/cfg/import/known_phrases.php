@@ -458,7 +458,8 @@ class known_phrases
             self::CACHE_LINKS => $this->links,
         ];
         $text = json_encode($cache);
-        $is_written = ($text !== false and file_put_contents($cache_path, $text) !== false);
+        $is_written = ($text !== false and is_safe_cache_file($cache_path)
+            and file_put_contents($cache_path, $text) !== false);
         if ($is_written) {
             $is_written = touch($cache_path, $snap);
         }

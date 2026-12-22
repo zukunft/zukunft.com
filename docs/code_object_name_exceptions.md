@@ -22,7 +22,7 @@ $ui_sys: the frontend cache of this request incl. the preloaded types and the us
 ## Classes with a suggested var name created with a different name
 
 MapObject: $map_ui
-Translator: $mtr_de
+Translator: $mtr_ch, $mtr_de
 api_status: $fast_sts, $off_sts
 button: $b
 change: $chg, $log_new, $log_other
@@ -39,7 +39,7 @@ import: $csv_imp, $imp_cnt
 job: $calc_request, $dbo, $dbo_ui, $job_closed, $job_db, $job_done, $job_ended_first, $job_ended_last, $job_future, $job_high, $job_low, $job_new, $job_newer, $job_older, $job_oldest, $job_started_first, $job_started_later, $job_upd, $job_waiting
 known_phrases: $knw_cac, $knw_files, $knw_txt, $main
 language: $dbo, $dbo_ui, $lan_by_id, $lan_de, $lan_no_name, $obj, $src
-phrase: $billion, $country, $dbo, $dbo_ui, $debug_phr, $e_sym, $from, $iso_code, $max_phr, $million, $new_phrase, $phr2, $phr_abb, $phr_add, $phr_by_id, $phr_canton_ui, $phr_ch_ui, $phr_city_ui, $phr_dsp, $phr_fmt, $phr_lan, $phr_loaded, $phr_map, $phr_min, $phr_msk, $phr_no_name, $phr_other, $phr_split, $phr_sym, $phr_sys_cfg, $phr_tbl, $phr_to, $phr_to_add, $phr_ui, $phr_unsaved, $phr_zh, $pi, $qu_phr, $result, $switzerland, $tier, $to, $to_add, $trp, $val_phr, $val_time_phr, $wrd, $zurich
+phrase: $billion, $country, $dbo, $dbo_ui, $debug_phr, $e_sym, $from, $iso_code, $max_phr, $million, $new_phrase, $phr2, $phr_abb, $phr_add, $phr_by_id, $phr_canton_ui, $phr_ch_ui, $phr_city_ui, $phr_dsp, $phr_fmt, $phr_lan, $phr_loaded, $phr_map, $phr_min, $phr_msk, $phr_no_name, $phr_other, $phr_split, $phr_sym, $phr_sys_cfg, $phr_tbl, $phr_to, $phr_to_add, $phr_ui, $phr_unsaved, $phr_zh, $pi, $qu_phr, $result, $same_trp, $switzerland, $tier, $to, $to_add, $trp, $val_phr, $val_time_phr, $wrd, $zurich
 protection_type_list: $lst
 ref: $added_ref, $dbo, $dbo_ui, $obj, $ref2, $ref_dsp, $ref_empty, $ref_filled, $ref_in, $ref_map, $ref_new, $ref_no_key, $ref_obj, $ref_plain, $ref_ui, $std_ref, $type, $usr_ref, $wd_ref, $wp_ref
 result: $back_res, $ch_increase, $dbo, $dbo_ui, $grp_res, $k_val, $obj, $res_added, $res_canton, $res_check, $res_city, $res_db, $res_map, $res_no_id, $res_no_time, $res_old, $res_plain, $res_ratio, $res_tab, $res_ui, $res_unit, $res_upd, $res_year, $res_zero, $result, $rst
@@ -53,10 +53,10 @@ term: $db_trm, $frm, $msk, $result, $term, $trm_by_obj_id, $trm_case, $trm_dsp, 
 translation: $own, $result, $std, $trl_com, $trl_desc, $trl_mrl
 translation_list: $seen_lst
 triple: $bare_trp_ui, $base, $be, $cfg_trp, $colour, $db_trp, $dbo, $dbo_ui, $effort, $hint, $iso_code, $kw, $kw_hint, $kwd, $lbl, $lnk, $lnk2, $lnk_canton, $lnk_company, $lnk_test, $obj, $old, $operand, $ord, $page, $pair, $par_trp, $part_trp, $phr_canton_ui, $phr_city_ui, $result, $row, $similar_trp, $sol, $std, $sys_trp, $tbl_phr, $trp2, $trp_2, $trp_adm, $trp_back, $trp_before, $trp_by_id, $trp_by_name, $trp_chk, $trp_code, $trp_de, $trp_del, $trp_en, $trp_err, $trp_franc, $trp_gone, $trp_in, $trp_ins, $trp_kw, $trp_left, $trp_load, $trp_map, $trp_math, $trp_missing, $trp_mnd, $trp_named_ui, $trp_no_from, $trp_no_verb, $trp_none, $trp_ok, $trp_old, $trp_owner, $trp_owner_load, $trp_plu, $trp_pr, $trp_problem, $trp_ren, $trp_req, $trp_rev, $trp_sec, $trp_std, $trp_sug, $trp_tab, $trp_ui, $trp_undo_chk, $trp_unit, $trp_upd, $trp_usr2, $trp_zh, $wrd, $wrd_lnk, $wrd_or_trp
-user: $adm, $adm_usr_ui, $cfm_usr, $changer, $changer_ui, $check_usr, $chg_usr, $chk_usr, $db_usr, $dbo, $dbo_ui, $dev_ui, $edit_usr, $existing, $fail_usr, $imp_usr, $init_usr, $ip_ui, $json_usr, $local_usr, $new_owner, $new_usr, $new_usr_ui, $obj, $old_usr, $other, $owner, $owner_ui, $req_usr, $result, $row_usr, $session, $sgn_usr, $sim, $solver, $sys_test_ui, $sys_ui, $sys_usr, $sys_usr_prof_ui, $sys_usr_ui, $test_usr, $test_usr2, $test_usr_normal, $unknown, $unprivileged, $upd_usr, $usr1_ui, $usr_admin, $usr_attacker, $usr_by_id, $usr_by_ip, $usr_by_name, $usr_check, $usr_chk, $usr_cli, $usr_db, $usr_key, $usr_load, $usr_next, $usr_no_row, $usr_reload, $usr_sgn_key, $usr_sys, $usr_sys_ui, $usr_test, $usr_ui, $usr_web, $web_usr
+user: $adm, $adm_usr, $adm_usr_ui, $cfm_usr, $changer, $changer_ui, $check_usr, $chg_usr, $chk_usr, $db_usr, $dbo, $dbo_ui, $dev_ui, $edit_usr, $existing, $fail_usr, $imp_usr, $init_usr, $ip_ui, $json_usr, $key_usr, $local_usr, $new_owner, $new_usr, $new_usr_ui, $obj, $old_usr, $other, $owner, $owner_ui, $req_usr, $result, $row_usr, $session, $sgn_usr, $sim, $solver, $sys_test_ui, $sys_ui, $sys_usr, $sys_usr_prof_ui, $sys_usr_ui, $test_usr, $test_usr2, $test_usr_normal, $unknown, $unprivileged, $upd_usr, $usr1_ui, $usr_admin, $usr_attacker, $usr_by_id, $usr_by_ip, $usr_by_name, $usr_check, $usr_chk, $usr_cli, $usr_db, $usr_key, $usr_load, $usr_next, $usr_no_row, $usr_reload, $usr_sgn_key, $usr_sys, $usr_sys_ui, $usr_test, $usr_ui, $usr_web, $web_usr
 user_log_sum: $new, $sum, $sum_ui
 user_log_sum_list: $lst, $result, $sum_lst
-user_message: $act_msg, $activate_msg, $add_act_msg, $add_msg, $adm_msg, $all_msg, $anon_msg, $answer_msg, $api_msg, $bad_del_msg, $base_msg, $be_msg, $cac_msg, $cache_msg, $cfg_msg, $cfm_msg, $change_msg, $chg_msg, $chk_de, $chk_de2, $chk_msg, $claim_msg, $clash_msg, $cln_msg, $colour_msg, $conv_msg, $cpn_msg, $csv_msg, $db_msg, $de_msg, $del_msg, $done_msg, $dto_msg, $elm_msg, $empty_msg, $err_msg, $exp_msg, $fac_msg, $fail_msg, $fb_msg, $fix_msg, $fld_msg, $fmt_msg, $font_msg, $form_msg, $found_msg, $frm_msg, $frm_usr_msg, $from_msg, $full_msg, $func_msg, $get_msg, $good_msg, $grp_msg, $imp_msg, $in_line_msg, $info_msg, $ins_msg, $ins_usr_msg, $ip_msg, $job_msg, $key_msg, $lim_msg, $link_msg, $lnk_msg, $load_msg, $login_msg, $logoff_msg, $logout_msg, $lst_ins, $lst_msg, $mail_msg, $map_err_msg, $map_msg, $miss_msg, $msg1, $msg2, $msg_2, $msg_activate_ui, $msg_adm, $msg_admin, $msg_api, $msg_be, $msg_buf, $msg_chk, $msg_code, $msg_db, $msg_de, $msg_de2, $msg_dev, $msg_err, $msg_exp, $msg_fail, $msg_from, $msg_grp, $msg_imp, $msg_ins, $msg_ip, $msg_lan, $msg_last, $msg_lnk, $msg_load, $msg_login, $msg_login_ui, $msg_logoff_ui, $msg_missing, $msg_no_row, $msg_no_usr, $msg_nok, $msg_normal, $msg_ok, $msg_reload, $msg_same, $msg_signup_ui, $msg_stale, $msg_sys, $msg_trl, $msg_ttl, $msg_typ, $msg_ui, $msg_ui_de, $msg_upd, $msg_usr, $msg_usr2, $msg_wrn, $msg_zero, $new_msg, $no_id_msg, $no_prp_msg, $no_usr_msg, $no_vrb_msg, $none_msg, $nxt_msg, $ok_msg, $other_msg, $ovr_msg, $own_msg, $owner_msg, $p, $page_msg, $pair_msg, $part_msg, $phd_msg, $phr_msg, $pod_msg, $pw_msg, $quoted_msg, $rdy_msg, $read_msg, $ref_usr_msg, $refuse_msg, $refused_msg, $req_msg, $req_ui, $request_msg, $reset_msg, $result, $row_msg, $save_msg, $saved_msg, $sbx_msg, $setup_msg, $sgn_load_msg, $signup_msg, $sim_msg, $sim_name_msg, $sql_msg, $std_msg, $sug_msg, $sys_msg, $tbl_msg, $three_msg, $trm_usr_msg, $two_msg, $txt_msg, $typ_msg, $ui_msg, $undo_msg, $unit_msg, $upd_msg, $upd_usr_msg, $url_msg, $usr2_msg, $usr_msg, $usr_msg_calc, $usr_msg_del, $usr_msg_map, $usr_msg_ui, $usr_no, $usr_no_2, $usr_ok, $val_msg, $warn_msg, $warning, $wiki_msg, $wrong_msg
+user_message: $act_msg, $activate_msg, $add_act_msg, $add_msg, $adm_del_msg, $adm_msg, $all_msg, $anon_msg, $answer_msg, $api_msg, $bad_del_msg, $base_msg, $be_msg, $body_msg, $cac_msg, $cache_msg, $cfg_msg, $cfm_msg, $change_msg, $chg_msg, $chk_de, $chk_de2, $chk_msg, $claim_msg, $clash_msg, $cln_msg, $colour_msg, $conv_msg, $cpn_msg, $csv_msg, $db_msg, $de_msg, $del_msg, $del_msg_normal, $done_msg, $dto_msg, $elm_msg, $empty_msg, $err_msg, $exp_msg, $fac_msg, $fail_msg, $fb_msg, $fix_msg, $fld_msg, $fmt_msg, $font_msg, $form_msg, $found_msg, $frm_msg, $frm_usr_msg, $from_msg, $full_msg, $func_msg, $get_msg, $good_msg, $grp_msg, $imp_msg, $in_line_msg, $info_msg, $ins_msg, $ins_usr_msg, $ip_msg, $job_msg, $key_msg, $lim_msg, $link_msg, $lnk_msg, $load_msg, $login_msg, $logoff_msg, $logout_msg, $lst_ins, $lst_msg, $mail_msg, $map_err_msg, $map_msg, $miss_msg, $msg1, $msg2, $msg_2, $msg_activate_ui, $msg_adm, $msg_admin, $msg_api, $msg_be, $msg_buf, $msg_chk, $msg_code, $msg_db, $msg_de, $msg_de2, $msg_dev, $msg_err, $msg_exp, $msg_fail, $msg_from, $msg_grp, $msg_imp, $msg_ins, $msg_ip, $msg_lan, $msg_last, $msg_lnk, $msg_load, $msg_login, $msg_login_ui, $msg_logoff_ui, $msg_missing, $msg_no_row, $msg_no_usr, $msg_nok, $msg_normal, $msg_nrm, $msg_ok, $msg_reload, $msg_same, $msg_signup_ui, $msg_stale, $msg_sys, $msg_trl, $msg_ttl, $msg_typ, $msg_ui, $msg_ui_de, $msg_upd, $msg_usr, $msg_usr2, $msg_wrn, $msg_zero, $new_msg, $no_id_msg, $no_prp_msg, $no_usr_msg, $no_vrb_msg, $none_msg, $nrm_msg, $nxt_msg, $ok_msg, $other_msg, $ovr_msg, $own_msg, $owner_msg, $p, $page_msg, $pair_msg, $part_msg, $phd_msg, $phr_msg, $pod_msg, $pw_msg, $quoted_msg, $rdy_msg, $read_msg, $ref_usr_msg, $refuse_msg, $refused_msg, $req_msg, $req_ui, $request_msg, $reset_msg, $result, $row_msg, $save_msg, $saved_msg, $sbx_msg, $setup_msg, $sgn_load_msg, $signup_msg, $sim_msg, $sim_name_msg, $sql_msg, $std_msg, $sug_msg, $sys_msg, $tbl_msg, $three_msg, $trm_usr_msg, $two_msg, $txt_msg, $typ_msg, $ui_msg, $undo_msg, $unit_msg, $upd_msg, $upd_usr_msg, $url_msg, $usr2_msg, $usr_msg, $usr_msg_calc, $usr_msg_del, $usr_msg_map, $usr_msg_ui, $usr_no, $usr_no_2, $usr_ok, $val_msg, $warn_msg, $warning, $wiki_msg, $wrong_msg
 user_profile_list: $lst
 user_status_list: $lst
 user_type_list: $lst
@@ -77,7 +77,7 @@ ListOfIdNamedCodeObjects: $del_lst, $gap_lst, $lst, $other_lst
 ListOfIdNamedObjects: $del_lst, $lst, $other_lst
 ListOfIdObjects: $del_lst, $empty_lst, $lst
 RecursiveDirectoryIterator: $dir, $dir_iterator
-RecursiveIteratorIterator: $iter
+RecursiveIteratorIterator: $entries, $iter
 ReflectionClass: $ref
 ReflectionClassConstant: $edit_const
 ReflectionMethod: $dummy, $method
@@ -131,8 +131,9 @@ component_type: $cmp_typ
 component_type_list: $cmp_lst
 config: $cfg, $cfg_all, $cfg_db, $cfg_digits, $cfg_high, $cfg_none, $cfg_sys, $start_cfg, $sys_cfg
 controller: $ctrl
+convert_v002_sample: $smp
 csv_table_diff: $ctd
-data_object: $cac, $cac_sys, $cache_dto, $cfg, $chart_dto, $ctg_dto, $dto, $dto_as, $dto_base_ui, $dto_calc, $dto_col, $dto_conf, $dto_ctx, $dto_empty, $dto_frm, $dto_in, $dto_knd, $dto_lst, $dto_no, $dto_no_frm, $dto_no_links, $dto_no_reasons, $dto_off, $dto_prio, $dto_reasons, $dto_res, $dto_row, $dto_rsn_sol, $dto_sim, $dto_sol, $dto_start, $dto_style, $dto_ui, $dto_vp, $dto_width, $pre_dto, $pre_dto_empty, $res_cfg, $steps_dto, $vrb_dto
+data_object: $cac, $cac_sys, $cache_dto, $cfg, $chart_dto, $ctg_dto, $dto, $dto_as, $dto_base_ui, $dto_calc, $dto_col, $dto_conf, $dto_ctx, $dto_empty, $dto_frm, $dto_in, $dto_knd, $dto_log, $dto_lst, $dto_no, $dto_no_frm, $dto_no_links, $dto_no_log, $dto_no_reasons, $dto_off, $dto_prio, $dto_reasons, $dto_res, $dto_row, $dto_rsn_sol, $dto_sim, $dto_sol, $dto_sort, $dto_start, $dto_style, $dto_ui, $dto_vp, $dto_width, $pre_dto, $pre_dto_empty, $res_cfg, $steps_dto, $ui_sys, $vrb_dto
 db_cache: $cac, $cac_cfg, $db_cache
 db_cache_page: $cac_check, $cac_page, $db_cache_page
 db_cache_status: $dbc_sta
@@ -166,7 +167,7 @@ html_page_diff: $hpd
 import_file: $imf, $import
 import_wikidata: $fix_imp, $imp, $imp_no_file, $page_imp, $pod_imp, $saved_imp, $wd_imp
 import_wikidata_preview: $preview
-ip_range: $ip, $ip_off, $ip_on, $ip_range
+ip_range: $ip, $ip_off, $ip_on, $ip_range, $ipr
 ip_range_list: $db_lst, $ip_lst, $ip_range_lst
 job_list: $dash_lst, $empty_lst, $job_lst, $jobs, $no_job_lst, $result
 job_status: $job_sta
@@ -183,11 +184,11 @@ markdown: $md
 math_function_report: $mth
 message: $ui_msg
 number_format: $cell_fmt, $fmt, $fmt_two, $no_cnv, $noise_fmt, $scl_fmt
-pdf_writer: $pdf
+pdf_writer: $pdf, $pdf_log
 phr_ids: $ids, $ids_to_load, $phr_ids, $phr_ids_obj
 phrase_dsp: $phr_ui
 phrase_kinds: $knd, $knd_loop, $no_kinds
-phrase_list: $add_lst, $added, $added_phr_lst, $additional_added, $additional_added_phrases, $additional_added_triples, $all_lst, $all_phr, $asm_lst, $before_lst, $below, $both_lst, $calc_lnk_lst, $chart_lst, $child_lst, $col_lst, $common_phr_lst, $context_phr_lst, $ctx_lst, $db_phr_lst, $dbo, $dbo_ui, $def_lst, $dest_phr_lst, $effort_lst, $empty_lst, $exclude, $found, $found_lst, $full_lst, $gw_parts, $id_lst, $ind_lst, $itm_lst, $kept, $leaf_lst, $lnk_lst, $load_lst, $lst, $lst_imp, $lst_sym, $lvl_lst, $matches, $mwh_lst, $next, $no_suggestions, $no_time_lst, $none_lst, $one_lst, $open, $opr_lst, $own_tbl_lst, $page_lst, $phr, $phr_ch_19, $phr_ch_20, $phr_lst, $phr_lst1, $phr_lst_added, $phr_lst_context, $phr_lst_context_ui, $phr_lst_de, $phr_lst_ex, $phr_lst_map, $phr_lst_ui, $phr_lst_used, $qu_phr_lst, $related, $remain_lst, $res_phr_lst, $result, $rm_lst, $row_lst, $row_parts, $seen, $self, $sort_lst, $src_lst, $src_phr_lst, $target, $tbl_lst, $time_lst, $todo_lst, $typ_lst, $unit_lst, $wrd_only_lst, $zh_lst, $zh_part, $zh_reversed
+phrase_list: $add_lst, $added, $added_phr_lst, $additional_added, $additional_added_phrases, $additional_added_triples, $all_lst, $all_phr, $asm_lst, $before_lst, $below, $both_lst, $calc_lnk_lst, $chart_lst, $child_lst, $col_lst, $common_phr_lst, $context_phr_lst, $ctx_lst, $db_phr_lst, $dbo, $dbo_ui, $def_lst, $dest_phr_lst, $effort_lst, $empty_lst, $exclude, $found, $found_lst, $full_lst, $gw_parts, $id_lst, $ind_lst, $itm_lst, $kept, $leaf_lst, $lnk_lst, $load_lst, $lst, $lst_imp, $lst_sym, $lvl_lst, $matches, $mwh_lst, $next, $no_suggestions, $no_time_lst, $none_lst, $one_lst, $open, $opr_lst, $own_tbl_lst, $page_lst, $phr, $phr_ch_19, $phr_ch_20, $phr_lst, $phr_lst1, $phr_lst_added, $phr_lst_context, $phr_lst_context_ui, $phr_lst_de, $phr_lst_ex, $phr_lst_map, $phr_lst_ui, $phr_lst_used, $qu_phr_lst, $related, $remain_lst, $res_phr_lst, $result, $rev_lst, $rm_lst, $row_lst, $row_parts, $seen, $self, $sort_lst, $src_lst, $src_phr_lst, $target, $tbl_lst, $tie_lst, $time_lst, $todo_lst, $typ_lst, $unit_lst, $wrd_only_lst, $zh_lst, $zh_part, $zh_reversed
 phrase_table: $phr_tbl
 phrase_table_status: $phr_tbl_sta
 phrase_type: $phr_typ, $phr_typ_map
@@ -223,7 +224,7 @@ sql_par: $qp, $qp_all, $qp_branch, $qp_log, $qp_tbl, $qp_union, $result
 sql_par_field_list: $fld_lst, $fvt_insert_list, $fvt_lst, $fvt_lst_log, $fvt_lst_out, $fvt_lst_write, $fvt_split_list, $lst, $par_fld_lst, $par_lst_out, $result, $update_fvt_lst
 sql_par_list: $par_lst, $result, $sql_list
 sql_sync_sequences: $sql_seq
-sql_type_list: $log_lst, $par_lst, $req_lst, $sc_par_lst, $sc_par_lst_sub, $sc_par_lst_upd, $sc_par_typ
+sql_type_list: $log_lst, $log_par, $no_sbx, $par_lst, $req_lst, $sc_par_lst, $sc_par_lst_sub, $sc_par_lst_upd, $sc_par_typ, $usr_ins, $usr_tbl
 sql_where: $pwh, $whr
 sql_where_list: $whr_lst
 sys_log_function: $fnc, $fnc_new, $log_fnc, $log_fuc, $sys_log, $typ
@@ -237,7 +238,7 @@ system_time_type: $sys_exe_typ, $sys_script
 system_views_read_tests: $msk_tests
 table_chart: $chart
 table_model: $model
-term_list: $cache, $col_lst, $del_lst, $empty_lst, $found_lst, $lst, $phr_lst, $remain_lst, $search_lst, $trm_lst, $trm_lst_add, $trm_lst_de, $trm_lst_map, $trm_lst_start, $trm_lst_ui
+term_list: $cache, $col_lst, $del_lst, $empty_lst, $found_lst, $lst, $phr_lst, $remain_lst, $search_lst, $trm_lst, $trm_lst_add, $trm_lst_de, $trm_lst_map, $trm_lst_start, $trm_lst_ui, $vrb_lst
 term_list_dsp: $trm_lst_ui
 term_view: $dbo, $dbo_ui, $lnk, $lnk_in, $math_lnk, $msk_lnk, $new_lnk, $obj, $trm_lnk_ui, $trm_msk, $trm_msk_db, $trm_msk_sel_ui, $trm_msk_url, $usr2_lnk
 term_view_list: $lnk_lst, $lst
@@ -305,9 +306,9 @@ user_request: $del_req, $req
 user_status: $usr_sta
 user_type: $usr_typ
 value_geo: $obj_to_add, $result, $val
-value_list: $add_lst, $all_lst, $db_lst, $desc_lst, $empty_keep_lst, $empty_lst, $fld_val_lst, $gen_lst, $gen_res_lst, $imp_lst, $lim_lst, $lst, $num_lst, $nxt_lst, $old_lst, $once_lst, $one_lst, $ops, $plain_lst, $qu_val_lst, $result, $tie_lst, $trl_lst, $val, $val_lst, $val_lst_read, $val_lst_ui, $zh_val_lst
+value_list: $add_lst, $all_lst, $db_lst, $desc_lst, $empty_keep_lst, $empty_lst, $fld_val_lst, $gen_lst, $gen_res_lst, $imp_lst, $lim_lst, $lst, $null_lst, $num_lst, $nxt_lst, $old_lst, $once_lst, $one_lst, $ops, $plain_lst, $qu_val_lst, $result, $sys_lst, $tie_lst, $trl_lst, $val, $val_lst, $val_lst_read, $val_lst_ui, $zh_val_lst
 value_list_dsp: $val_lst
-value_text: $obj_to_add, $result, $val
+value_text: $obj_to_add, $result, $val, $val_txt
 value_time: $obj_to_add, $result, $val
 value_time_series: $db_chk, $db_rec, $db_vts, $std_rec, $vts, $vts_db, $vts_excl
 value_ts_data: $ts

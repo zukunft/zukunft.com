@@ -119,6 +119,9 @@ class sandbox_value_list extends sandbox_list
     private bool $name_hash_dirty = true;
     // true if a paged load has filled its page, so that the caller asks for the next page (see load_by_phr_lst_multi)
     public bool $has_next_page = false;
+    // the number of rows of the last load, also of the excluded rows and the rows that could not be mapped, which the
+    // list does not keep, so that a page with such a row still counts as full
+    protected int $rows_read = 0;
 
 
     /*
@@ -249,10 +252,13 @@ class sandbox_value_list extends sandbox_list
         $qp = $this->load_sql_by_phr_lst_multi($sc, $phr_lst, $class, false, $or, $limit, $page);
         // the status line of a slow read names its phrases e.g. '"PV capacity" ... and 306 more'
         $sys->times->start_read($phr_lst->names());
+        // a load that stops before the read counts no row
+        $this->rows_read = 0;
         $result = $this->load($qp, $msg);
         $sys->times->end_read();
-        // counted before any filter of the caller, because a filtered page can be short although a next page exists
-        $is_full = ($limit > 0 and $this->count() >= $limit);
+        // the rows of the database and not the kept objects, because e.g. an excluded row makes the page short
+        // although a next page exists
+        $is_full = ($limit > 0 and $this->rows_read >= $limit);
         $this->has_next_page = ($paged and $is_full);
         // the rows after the limit are only missing if nobody loads the next page
         if ($is_full and !$paged) {

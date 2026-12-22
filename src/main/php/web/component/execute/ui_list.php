@@ -1724,6 +1724,22 @@ class ui_list extends ui_base
     }
 
     /**
+     * name the step that runs again within a long loop of one step, so that the test log shows it (data_object::progress)
+     *
+     * @param string $name the name of the step that runs e.g. self::STEP_CALC_COPIES
+     * @param Closure|null $detail returns the data that the step works on e.g. the result that is calculated, called
+     *                             only for a line of the test log; null for none
+     * @return void
+     */
+    private function step_progress(string $name, ?Closure $detail = null): void
+    {
+        global $ui_sys;
+        if ($ui_sys instanceof data_object) {
+            $ui_sys->progress($name, $detail);
+        }
+    }
+
+    /**
      * @param string $name the name of a step of the creation of a table e.g. self::STEP_CALC_PAGE_CHECK
      * @param object $mtr the translator of the frontend
      * @return string the step in the language of the user e.g. "Prüfung der Rechnerseite"
@@ -2687,7 +2703,7 @@ class ui_list extends ui_base
         if ($unit != '') {
             $input .= $html->span($unit, styles::INPUT_UNIT);
         }
-        return $html->div($html->label($phr->name(), $name) . $input, styles::INPUT_FIELD);
+        return $html->div($html->label($html->esc($phr->name()), $name) . $input, styles::INPUT_FIELD);
     }
 
     /**
@@ -2768,7 +2784,7 @@ class ui_list extends ui_base
             $sel->with_label = false;
             // the label points to the id that the selector builds from its name and its label message
             $dom_id = $sel->name . '_' . strtolower($sel->label_id->name);
-            $result = $html->div($html->label($phr->name(), $dom_id) . $sel->display(), styles::INPUT_FIELD);
+            $result = $html->div($html->label($html->esc($phr->name()), $dom_id) . $sel->display(), styles::INPUT_FIELD);
         }
         return $result;
     }
@@ -5189,6 +5205,8 @@ class ui_list extends ui_base
             foreach ($calc->sub_items($grp, verbs::HAS) as $r => $row) {
                 $ctx = $this->calculation_row_context($calc, $dbo, $row);
                 foreach ($cols as $c => [, $col_phr]) {
+                    $this->step_progress(self::STEP_CALC_TABLE,
+                        fn() => 'of "' . $dbo->name() . '": row "' . $row->name() . '" column ' . ($c + 1));
                     $cell_phr = $calc->cell_phrase($row, $col_phr);
                     if ($cell_phr != null) {
                         $val = $this->calculator_result([$dbo->phrase(), $cell_phr], $lst, $msg);
@@ -5329,6 +5347,8 @@ class ui_list extends ui_base
         $result = '';
         foreach ($calc->items(triples::CALCULATOR_DETAIL_TABLE) as $tbl) {
             $tbl_phr = $calc->item_phrase($tbl);
+            $this->step_progress(self::STEP_CALC_DETAILS,
+                fn() => 'of "' . $dbo->name() . '": table "' . ($tbl_phr?->name() ?? '') . '"');
             if ($tbl_phr != null and $calc->has_flag($tbl, triples::CALCULATOR_SECTION) == $sections) {
                 // the csv and the json only for a table that the user can copy, because they read every cell again
                 $csv = '';
@@ -6129,7 +6149,12 @@ class ui_list extends ui_base
     function ranked_rows(calculator $calc, phrase $tbl, phrase $tbl_phr, value_list $lst, user_message $msg): array
     {
         $leaves = $calc->row_phrases($tbl_phr);
-        $result = array_values(array_filter($leaves, fn(phrase $row) => $this->has_numbers($row, $lst, $msg)));
+        // each leaf searches all numbers of the page, so a long list of leaves names itself in the test log
+        $result = array_values(array_filter($leaves, function (phrase $row) use ($lst, $msg, $tbl_phr): bool {
+            $this->step_progress(self::STEP_CALC_DETAILS,
+                fn() => 'table "' . $tbl_phr->name() . '": row "' . $row->name() . '"');
+            return $this->has_numbers($row, $lst, $msg);
+        }));
         $rank = $calc->sub_items($tbl, verbs::RANK)[0] ?? null;
         $rank_phr = $calc->item_phrase($rank);
         if ($rank_phr != null) {
@@ -6152,6 +6177,9 @@ class ui_list extends ui_base
      */
     function rank_number(phrase $row, phrase $rank_phr, value_list $lst, user_message $msg): float
     {
+        // called per row and searches all numbers of the page twice, so it names itself in the test log
+        $this->step_progress(self::STEP_CALC_DETAILS,
+            fn() => 'rank of row "' . $row->name() . '" by "' . $rank_phr->name() . '"');
         $val = $this->calculator_general_value([$row, $rank_phr], $lst, $msg);
         $results = array_filter($lst->lst(), fn($res) => $res instanceof result and $this->has_all_phrases($res, [$row, $rank_phr], $msg));
         $result = $val?->number();
@@ -6367,7 +6395,7 @@ class ui_list extends ui_base
         while ($open != [] and count($open) != $count) {
             $count = count($open);
             $rounds++;
-            $open = $this->calculated_in_rows($open, $ops, $calc, $frm_lst, $prior);
+            $open = $this->calculated_in_rows($open, $ops, $calc, $frm_lst, $prior, $rounds);
             $open = $this->with_stored_numbers($open, $stored);
         }
         // the counts that explain the time of the step "calculator copies", e.g. many rounds or many open results
@@ -6421,20 +6449,28 @@ class ui_list extends ui_base
      * @param formula_calc $calc the calculation of the page
      * @param formula_list $frm_lst the formulas of the page with their user text
      * @param array $prior per phrase name the name of the phrase before it (prior_names)
+     * @param int $round the number of the calculation over all copies, for the progress line of the test log
      * @return result[] the results that are still open, because one of their operands has no number yet
      */
-    private function calculated_in_rows(array $open, value_list $ops, formula_calc $calc, formula_list $frm_lst, array $prior): array
+    private function calculated_in_rows(
+        array        $open,
+        value_list   $ops,
+        formula_calc $calc,
+        formula_list $frm_lst,
+        array        $prior,
+        int          $round
+    ): array
     {
         $by_row = [];
         foreach ($open as $res) {
             $by_row[$this->chain_depth($res, $prior)][] = $res;
         }
         // the results without a row first, so that a row never waits for one that does not use the rows
-        $result = $this->calculated_open($by_row[PHP_INT_MAX] ?? [], $ops, $calc, $frm_lst);
+        $result = $this->calculated_open($by_row[PHP_INT_MAX] ?? [], $ops, $calc, $frm_lst, $round);
         unset($by_row[PHP_INT_MAX]);
         ksort($by_row);
         foreach ($by_row as $row_results) {
-            $result = $this->calculated_open([...$result, ...$row_results], $ops, $calc, $frm_lst);
+            $result = $this->calculated_open([...$result, ...$row_results], $ops, $calc, $frm_lst, $round);
         }
         return $result;
     }
@@ -6467,14 +6503,22 @@ class ui_list extends ui_base
      * @param value_list $lst the values and the results of the page with the copies
      * @param formula_calc $calc the calculation of the page, for which a copy without a number is a missing operand
      * @param formula_list $frm_lst the formulas of the page with their user text
+     * @param int $round the number of the calculation over all copies, for the progress line of the test log
      * @return result[] the copies that are still open, because one of their operands has no number yet
      */
-    private function calculated_open(array $open, value_list $lst, formula_calc $calc, formula_list $frm_lst): array
+    private function calculated_open(
+        array        $open,
+        value_list   $lst,
+        formula_calc $calc,
+        formula_list $frm_lst,
+        int          $round
+    ): array
     {
         $added = true;
         while ($open != [] and $added) {
             $added = false;
             foreach ($open as $key => $res) {
+                $this->step_progress(self::STEP_CALC_COPIES, fn() => self::copies_progress($round, $res, count($open)));
                 $num = $calc->result($res, $lst, $frm_lst);
                 if ($num !== null) {
                     $res->number = $num;
@@ -6484,6 +6528,17 @@ class ui_list extends ui_base
             }
         }
         return array_values($open);
+    }
+
+    /**
+     * @param int $round the number of the calculation over all copies
+     * @param result $res the copy that is calculated
+     * @param int $open the number of copies that are still open in this pass
+     * @return string the detail of the progress line of the step "calculator copies" e.g. 'round 2: "x" (14 open)'
+     */
+    static function copies_progress(int $round, result $res, int $open): string
+    {
+        return 'round ' . $round . ': "' . $res->name() . '" (' . $open . ' open)';
     }
 
     /**
@@ -7541,7 +7596,8 @@ class ui_list extends ui_base
         ksort($src_lst);
         $items = '';
         foreach ($src_lst as $src) {
-            $link = $src->url() == null ? $src->name() : $html->ref($src->url(), $src->name());
+            // ref escapes the name itself, so only the name without url is escaped here
+            $link = $src->url() == null ? $html->esc($src->name()) : $html->ref($src->url(), $src->name());
             $items .= $html->list_item($link);
         }
         $result = '';

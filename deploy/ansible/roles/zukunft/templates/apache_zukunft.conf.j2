@@ -1,4 +1,5 @@
-# created by the zukunft.com ansible role (deploy/ansible), the same rules as docker/apache-config.conf;
+# created by the zukunft.com ansible role (deploy/ansible) and by script/install.sh, which replaces only
+# zukunft_www_root; the same rules as docker/apache-config.conf;
 # valid for every vhost that serves {{ zukunft_www_root }}, also one with https of the provider
 <Directory {{ zukunft_www_root }}>
     # no directory listing: the docroot contains the whole repo, so a listing

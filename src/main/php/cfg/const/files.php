@@ -228,6 +228,15 @@ class files
     const string CITIZEN_PARTICIPATION_GAIN_FILE = self::USE_CASE_PATH . 'citizen_participation_gain' . self::JSON;
     const string PROPRIETARY_SOFTWARE_LOSS_FILE = self::USE_CASE_PATH . 'proprietary_software_loss' . self::JSON;
     const string PROPRIETARY_SOFTWARE_GAIN_FILE = self::USE_CASE_PATH . 'proprietary_software_gain' . self::JSON;
+    // the change of the consumption-based footprint of tomatoes eaten in Switzerland if a carbon price difference moves
+    // the production to Germany or Spain, the carbon leakage of one product
+    const string CBAM_PRODUCT_LEAKAGE_TOMATO_FILE = self::USE_CASE_PATH . 'cbam_product_leakage_tomato_ch_de' . self::JSON;
+    // the revenue of a CO2 price returned per person in Germany and Switzerland and the CO2 price that a target dividend needs
+    const string CLIMATE_DIVIDEND_CALCULATOR_FILE = self::USE_CASE_PATH . 'climate_dividend_calculator' . self::JSON;
+    // the annual cut of an emission cap that keeps the emissions within a remaining carbon budget and its growth by waiting
+    const string EMISSION_CAP_REDUCTION_RATE_CALCULATOR_FILE = self::USE_CASE_PATH . 'emission_cap_reduction_rate_calculator' . self::JSON;
+    // the tax revenue of a wealth cap at the value of a statistical life and the share of a basic income that it pays
+    const string WEALTH_CAP_VSL_CALCULATOR_FILE = self::USE_CASE_PATH . 'wealth_cap_value_of_statistical_life_calculator' . self::JSON;
 
     // one file per problem of the start page ranking with the most relevant number of the problem
     // and the potential solutions, each value with the source it is taken from;
@@ -512,6 +521,10 @@ class files
         self::CITIZEN_PARTICIPATION_GAIN_FILE,
         self::PROPRIETARY_SOFTWARE_LOSS_FILE,
         self::PROPRIETARY_SOFTWARE_GAIN_FILE,
+        self::CBAM_PRODUCT_LEAKAGE_TOMATO_FILE,
+        self::CLIMATE_DIVIDEND_CALCULATOR_FILE,
+        self::EMISSION_CAP_REDUCTION_RATE_CALCULATOR_FILE,
+        self::WEALTH_CAP_VSL_CALCULATOR_FILE,
     ];
 
     // sample data for the view unit tests, imported in the db setup right after the system config

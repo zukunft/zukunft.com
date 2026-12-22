@@ -42,9 +42,10 @@
     version: "{{ zukunft_branch }}"
     update: false
 
+# as root, so that the web user cannot change the code of vendor, but without the plugins and scripts of the packages
 - name: Install the php libraries, because vendor is not part of the repository
   ansible.builtin.command:
-    cmd: composer install --no-dev --no-interaction
+    cmd: composer install --no-dev --no-interaction --no-plugins --no-scripts
     chdir: "{{ zukunft_www_root }}"
   environment:
     COMPOSER_ALLOW_SUPERUSER: "1"
@@ -69,6 +70,7 @@
     state: directory
     owner: "{{ zukunft_web_user }}"
     group: "{{ zukunft_web_user }}"
+    mode: "0750"
 
 # the docroot belongs to root, so the web user cannot create the file itself (files::ERROR_LOG); without it the
 # fatal errors only go to the apache error log; touch keeps the content and the times of an existing file
@@ -82,17 +84,23 @@
     modification_time: preserve
     access_time: preserve
 
-# for the same reason (files::SYS_LOG_THROTTLE); without it the throttle counts nothing and allows every sys_log insert;
-# the reset of the database by root empties the file and keeps its owner
-- name: Let the web user count the sys_log inserts of all requests
+# for root first, because the file module would give each folder that it creates to the owner of the archive
+- name: Create the log folder of the program for root
   ansible.builtin.file:
-    path: "{{ zukunft_www_root }}/sys_log_throttle.json"
-    state: touch
+    path: /var/log/zukunft
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+# outside the docroot (paths::USER_LOG_ARCHIVE), because the job of the web user writes the archived sessions there
+- name: Let the web user write the archive of the user sessions
+  ansible.builtin.file:
+    path: /var/log/zukunft/user_log
+    state: directory
     owner: "{{ zukunft_web_user }}"
     group: "{{ zukunft_web_user }}"
-    mode: "0640"
-    modification_time: preserve
-    access_time: preserve
+    mode: "0750"
 
 - name: Create the server admin state files from their samples, so that the web user can toggle the whitelist
   ansible.builtin.copy:

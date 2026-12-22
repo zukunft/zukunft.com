@@ -56,6 +56,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\api;
 use Zukunft\ZukunftCom\main\php\shared\enum\user_profiles;
 use Zukunft\ZukunftCom\main\php\shared\enum\user_statuum;
+use Zukunft\ZukunftCom\main\php\shared\enum\user_types;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
@@ -367,6 +368,34 @@ class user_tests
         $test_name = '... without a database read';
         $t->assert($test_name, $imp_msg->log_test_txt, '');
 
+        // the activation key confirms the email, so only an admin or the system may import it
+        $key_json = [
+            json_fields::NAME => users::SYSTEM_TEST_NORMAL_NAME,
+            json_fields::ACTIVATION_KEY => users::TEST_USER_ACTIVATION_KEY
+        ];
+        $test_name = 'an admin imports the activation key of a user';
+        $key_usr = new user();
+        $key_usr->import_mapper($key_json, new user_message($t->usr_admin));
+        $t->assert($test_name, $key_usr->activation_key, users::TEST_USER_ACTIVATION_KEY);
+        // negative: e.g. a user who confirms an email that is not the own
+        $test_name = '... but a normal user does not';
+        $key_usr = new user();
+        $key_msg = new user_message($t->usr_normal);
+        $key_usr->import_mapper($key_json, $key_msg);
+        $t->assert_null($test_name, $key_usr->activation_key);
+        $test_name = '... and is told';
+        $t->assert_false($test_name, $key_msg->is_ok());
+        $test_name = '... and an api request never sets the activation key, not even of an admin';
+        $key_usr = new user();
+        $key_usr->api_mapper($key_json, new user_message($t->usr_admin));
+        $t->assert_null($test_name, $key_usr->activation_key);
+        // negative: the key that the backend has set is kept by the mapping of an api request
+        $test_name = '... but keeps the key that the backend has set';
+        $key_usr = new user();
+        $key_usr->activation_key = users::TEST_USER_ACTIVATION_KEY;
+        $key_usr->api_mapper([json_fields::NAME => users::SYSTEM_TEST_NORMAL_NAME], new user_message($t->usr_admin));
+        $t->assert($test_name, $key_usr->activation_key, users::TEST_USER_ACTIVATION_KEY);
+
         // the activation key is the account activation secret, so it must never be serialized:
         // a user with the key set keeps it on the backend object but neither the export json nor
         // the api json may contain it, otherwise an export, backup or api read leaks a working key
@@ -492,6 +521,21 @@ class user_tests
         $t->assert_false($test_name, $usr_ip_loaded->is_unique());
         $sys->typ_lst->usr_pro = $usr_pro_loaded;
 
+        // the delete of a user removes its cache and log rows first, so the rights are checked before
+        $test_name = 'a normal user cannot delete another user';
+        $del_usr = $t_usr->user_sys_admin();
+        $del_msg = new user_message($t->usr_normal);
+        $t->assert_false($test_name, $del_usr->del($del_msg));
+        $test_name = '... and is told before anything is deleted';
+        $t->assert_false($test_name, $del_msg->is_ok());
+        $test_name = 'an admin may delete another user';
+        $t->assert_true($test_name, $t_usr->user_sys_normal()->can_be_deleted_by(new user_message($t->usr_admin)));
+        // negative: the system user e.g. of the setup would else be lost by a click of an admin
+        $test_name = '... but not a system user';
+        $t->assert_false($test_name, $t->usr_system->can_be_deleted_by(new user_message($t->usr_admin)));
+        $test_name = 'the system may delete a user';
+        $t->assert_true($test_name, $t_usr->user_sys_normal()->can_be_deleted_by(new user_message($t->usr_system)));
+
 
         $t->subheader($ts . 'data user permission');
 
@@ -505,8 +549,9 @@ class user_tests
         $t->assert($test_name, $usr_attacker->data_user(users::SYSTEM_ID, $msg)->id(), users::TEST_USER_ID);
         $test_name = 'the data user parameter is ignored for the session user own id';
         $t->assert($test_name, $usr_attacker->data_user(users::TEST_USER_ID, $msg)->id(), users::TEST_USER_ID);
-        // the own pod flag is set by the api entry scripts via server_guard::from_own_pod, never
+        // the own pod flag is set by the api entry scripts via server_guard::from_own_frontend, never
         // from a request value, so an external caller can never combine it with the user parameter
+        $this->data_user_flag_tests($t);
         $test_name = 'without the own pod flag the data user request of a normal user stays blocked';
         $t->assert($test_name, $usr_attacker->data_user(users::SYSTEM_ID, $msg, false)->id(), users::TEST_USER_ID);
         $test_name = 'the own pod flag without a requested user keeps the session user';
@@ -645,13 +690,13 @@ class user_tests
         $t->assert($test_name, $json_usr->name(), users::SYSTEM_TEST_NORMAL_NAME);
         $msg->reset();
 
-        // negative: the profile is a critical field, so a json without it never keeps a higher profile
-        $test_name = 'the user mapper sets the normal profile if the json has none';
+        // a json without the profile e.g. of the user edit leaves it not specified, so the save keeps the stored one
+        $test_name = 'the user mapper leaves the profile empty if the json has none';
         $api_json = json_decode($t_usr->user_sys_admin()->api_json(), true);
         unset($api_json[json_fields::PROFILE_ID]);
         $json_usr = new user();
         $json_usr->api_mapper($api_json, $msg);
-        $t->assert($test_name, $json_usr->profile_id, user_profiles::NORMAL_ID);
+        $t->assert_null($test_name, $json_usr->profile_id);
         $msg->reset();
 
         $test_name = 'the message mapper sets the user';
@@ -834,6 +879,13 @@ class user_tests
         $test_name = '... and nothing to another server';
         $headers = rest_call::frontend_headers(self::URL_OTHER_SERVER, self::POD_SECRET, users::TEST_USER_ID);
         $t->assert($test_name, $headers, []);
+        // without a pod secret the api answers each page of the tests as the anonymous user of the ip of the pod
+        // e.g. the phrase data of the js pages; the secret itself is never part of the test message
+        $test_name = 'the .env of the tests has a pod secret, so that the pages are built for the test user';
+        $t->assert_true($test_name, server_guard::is_frontend_call(POD_SECRET, POD_SECRET, true));
+        // negative: the secret of the .env is checked and not only set
+        $test_name = '... which a call without the secret does not match';
+        $t->assert_false($test_name, server_guard::is_frontend_call('', POD_SECRET, true));
 
 
         $t->subheader($ts . 'profile privilege escalation');
@@ -862,6 +914,7 @@ class user_tests
         $allowed = $usr->enforce_profile_privilege(
             $admin_profile_id, user_profiles::NORMAL_ID, $t->usr_admin, $msg);
         $t->assert($test_name, $allowed, $admin_profile_id);
+        $this->critical_field_tests($t);
 
         // fill takes the flag from the given object, because false also means not yet set
         $test_name = 'fill sets the sandbox usage from the given user';
@@ -932,6 +985,16 @@ class user_tests
         $cod_json = [json_fields::NAME => users::SYSTEM_TEST_NORMAL_NAME, json_fields::CODE_ID => users::SYSTEM_TEST_NORMAL_CODE_ID];
         $usr->import_mapper($cod_json, $msg);
         $t->assert_msg_false($test_name, $msg, fields::FLD_CODE_ID);
+        // like on the save (enforce_code_id_privilege), because the code id selects e.g. the local admin user
+        $test_name = '... and neither can an admin';
+        $msg->reset();
+        $msg->usr = $t->usr_admin;
+        $adm_usr = new user();
+        $adm_usr->import_mapper($cod_json, $msg);
+        $t->assert_null($test_name, $adm_usr->code_id);
+        $test_name = '... and is told';
+        $t->assert_msg_false($test_name, $msg, fields::FLD_CODE_ID);
+        // negative: the system and the system test user still import the code id
         $test_name = 'a system test user imports the code id of a user';
         $msg->usr = $t_usr->user_sys_test();
         $usr->import_mapper($cod_json, $msg);
@@ -1030,6 +1093,21 @@ class user_tests
         $test_name = '... and keeps the reserved name';
         $t->assert($test_name, $usr_new->profile_id, $sys->typ_lst->usr_pro->id(user_profiles::NAME_ONLY));
         $msg->reset();
+        // the activation saves the account as the account itself, so the save checks the profile with the signup user
+        $test_name = 'the save of the activation by the account itself keeps the confirmed email';
+        $usr_db = $t_usr->user_signed_up(user_profiles::NAME_ONLY);
+        $usr_act = $t_usr->user_signed_up(user_profiles::NAME_ONLY);
+        $usr_act->raise_signup_profile(user_profiles::EMAIL, $usr_sgn, $msg);
+        $usr_act->enforce_critical_fields($usr_db, $usr_act, $msg);
+        $t->assert($test_name, $usr_act->profile_id, $sys->typ_lst->usr_pro->id(user_profiles::EMAIL));
+        $msg->reset();
+        // negative: without the raise by the signup user e.g. an api request of the account itself
+        $test_name = '... but the account itself cannot confirm its own email';
+        $usr_self = $t_usr->user_signed_up(user_profiles::NAME_ONLY);
+        $usr_self->profile_id = $sys->typ_lst->usr_pro->id(user_profiles::EMAIL);
+        $usr_self->enforce_critical_fields($usr_db, $usr_self, $msg);
+        $t->assert($test_name, $usr_self->profile_id, $sys->typ_lst->usr_pro->id(user_profiles::NAME_ONLY));
+        $msg->reset();
 
 
         $t->subheader($ts . 'diff message');
@@ -1072,6 +1150,155 @@ class user_tests
 
     }
 
+    /**
+     * a save without the profile or the code id keeps them, and only a privileged user may change them
+     *
+     * @param test_cleanup $t the test harness used for the assertion
+     */
+    private function critical_field_tests(test_cleanup $t): void
+    {
+        global $sys;
+
+        $t_usr = new test_users($t);
+        $normal_id = $sys->typ_lst->usr_pro->id(user_profiles::NORMAL);
+        $admin_id = $sys->typ_lst->usr_pro->id(user_profiles::ADMIN);
+        $db_usr = $t_usr->user_sys_admin();
+        $db_usr->code_id = users::SYSTEM_ADMIN_CODE_ID;
+        $edit_json = [json_fields::ID => users::SYSTEM_ADMIN_ID, json_fields::NAME => users::SYSTEM_ADMIN_NAME];
+        $chg_json = $edit_json + [json_fields::PROFILE_ID => $normal_id];
+        $msg = new user_message($t->usr_admin);
+
+        // e.g. the user edit page sends neither the profile nor the code id
+        $test_name = 'an edit without the profile keeps the profile';
+        $upd_usr = new user();
+        $upd_usr->api_mapper($edit_json, $msg);
+        $upd_usr->enforce_critical_fields($db_usr, $t->usr_admin, $msg);
+        $chg_lst = $upd_usr->db_fields_changed($db_usr, $msg);
+        $t->assert_false($test_name, $chg_lst->has_name(user_db::FLD_PROFILE));
+        $test_name = '... and the code id';
+        $t->assert_false($test_name, $chg_lst->has_name(fields::FLD_CODE_ID));
+        $test_name = '... without a message';
+        $t->assert_true($test_name, $msg->is_ok());
+
+        $test_name = 'an admin changes the profile';
+        $upd_usr = new user();
+        $upd_usr->api_mapper($chg_json, $msg);
+        $upd_usr->enforce_critical_fields($db_usr, $t->usr_admin, $msg);
+        $chg_lst = $upd_usr->db_fields_changed($db_usr, $msg);
+        $t->assert_true($test_name, $chg_lst->has_name(user_db::FLD_PROFILE));
+        // negative: a normal user cannot set the profile of another user
+        $test_name = 'a normal user cannot change the profile';
+        $usr_msg = new user_message($t->usr_normal);
+        $upd_usr = new user();
+        $upd_usr->api_mapper($chg_json, $usr_msg);
+        $upd_usr->enforce_critical_fields($db_usr, $t->usr_normal, $usr_msg);
+        $t->assert($test_name, $upd_usr->profile_id, $admin_id);
+        $test_name = '... and is told';
+        $t->assert_false($test_name, $usr_msg->is_ok());
+
+        $test_name = 'a new user without profile gets the normal profile';
+        $new_id = $upd_usr->enforce_profile_privilege(null, null, $t->usr_admin, $msg);
+        $t->assert($test_name, $new_id, $normal_id);
+
+        // the code id selects e.g. the local admin, so only a system user may change it
+        // the system test user with its test profile, because the profile of usr1 depends on the test run
+        $test_name = 'a system user changes the code id';
+        $sys_test_usr = $t_usr->user_sys_test();
+        $sys_msg = new user_message($sys_test_usr);
+        $code_id = $db_usr->enforce_code_id_privilege(users::DEV_CODE_ID, users::SYSTEM_ADMIN_CODE_ID, $sys_test_usr, $sys_msg);
+        $t->assert($test_name, $code_id, users::DEV_CODE_ID);
+        $test_name = 'an admin cannot change the code id';
+        $code_id = $db_usr->enforce_code_id_privilege(users::DEV_CODE_ID, users::SYSTEM_ADMIN_CODE_ID, $t->usr_admin, $msg);
+        $t->assert($test_name, $code_id, users::SYSTEM_ADMIN_CODE_ID);
+        $test_name = '... and is told';
+        $t->assert_false($test_name, $msg->is_ok());
+        $msg->reset();
+        $test_name = 'a normal user cannot change the code id';
+        $usr_msg = new user_message($t->usr_normal);
+        $code_id = $db_usr->enforce_code_id_privilege(users::DEV_CODE_ID, users::SYSTEM_ADMIN_CODE_ID, $t->usr_normal, $usr_msg);
+        $t->assert($test_name, $code_id, users::SYSTEM_ADMIN_CODE_ID);
+        $usr_msg->reset();
+
+        // the api mapper maps the code id faithfully for the check before the save ...
+        $test_name = 'the api mapper maps the code id';
+        $upd_usr = new user();
+        $upd_usr->api_mapper([json_fields::CODE_ID => users::DEV_CODE_ID], $msg);
+        $t->assert($test_name, $upd_usr->code_id, users::DEV_CODE_ID);
+        // ... whereas the import mapper refuses it right away
+        $imp_json = [json_fields::NAME => users::SYSTEM_TEST_NORMAL_NAME, json_fields::CODE_ID => users::DEV_CODE_ID];
+        $test_name = 'a system user imports the code id';
+        $imp_usr = new user();
+        $imp_usr->import_mapper($imp_json, $sys_msg);
+        $t->assert($test_name, $imp_usr->code_id, users::DEV_CODE_ID);
+        // negative: the common json mapper does not set the code id before the check of the import mapper
+        $test_name = 'a normal user does not import the code id';
+        $imp_usr = new user();
+        $imp_usr->import_mapper($imp_json, $usr_msg);
+        $t->assert_null($test_name, $imp_usr->code_id);
+
+        // e.g. the user edit page or a user import without the email, the type or the status
+        $active_id = $sys->typ_lst->usr_sta->id(user_statuum::ACTIVE);
+        $guest_id = $sys->typ_lst->usr_typ->id(user_types::GUEST);
+        $db_usr->type_id = $guest_id;
+        $db_usr->status_id = user_statuum::READ_ONLY_ID;
+        $adm_msg = new user_message($t->usr_admin);
+        $test_name = 'an edit without the email keeps the email';
+        $upd_usr = new user();
+        $upd_usr->api_mapper($edit_json, $adm_msg);
+        $chg_lst = $upd_usr->db_fields_changed($db_usr, $adm_msg);
+        $t->assert_false($test_name, $chg_lst->has_name(user_db::FLD_EMAIL));
+        // the api edit without type and status is tested in "type and status preserved on save"
+        $test_name = 'an import without the type and the status keeps the type';
+        $imp_usr = new user();
+        $imp_usr->import_mapper([json_fields::NAME => users::SYSTEM_ADMIN_NAME], $adm_msg);
+        $chg_lst = $imp_usr->db_fields_changed($db_usr, $adm_msg);
+        $t->assert_false($test_name, $chg_lst->has_name(user_db::FLD_TYPE_ID));
+        $test_name = '... and the status e.g. read only that an admin has set';
+        $t->assert_false($test_name, $chg_lst->has_name(user_db::FLD_STATUS));
+        // negative: a given email or status is changed
+        $test_name = 'an edit with another email changes the email';
+        $upd_usr = new user();
+        $upd_usr->api_mapper($edit_json + [json_fields::EMAIL => users::DEV_EMAIL], $adm_msg);
+        $chg_lst = $upd_usr->db_fields_changed($db_usr, $adm_msg);
+        $t->assert_true($test_name, $chg_lst->has_name(user_db::FLD_EMAIL));
+        $test_name = 'an admin imports another status';
+        $imp_usr = new user();
+        $imp_usr->import_mapper([json_fields::NAME => users::SYSTEM_ADMIN_NAME, json_fields::STATUS => user_statuum::ACTIVE], $adm_msg);
+        $chg_lst = $imp_usr->db_fields_changed($db_usr, $adm_msg);
+        $t->assert_true($test_name, $chg_lst->has_name(user_db::FLD_STATUS));
+        $adm_msg->reset();
+
+        // a new user e.g. of an import without type and status gets the defaults
+        $test_name = 'a new user without type gets the default type';
+        $new_usr = new user();
+        $new_usr->set_new_user_defaults();
+        $t->assert($test_name, $new_usr->type_id, $guest_id);
+        $test_name = '... and the default status';
+        $t->assert($test_name, $new_usr->status_id, $active_id);
+        // negative: a given status is kept
+        $test_name = 'a new user with a status keeps the status';
+        $new_usr = new user();
+        $new_usr->status_id = user_statuum::READ_ONLY_ID;
+        $new_usr->set_new_user_defaults();
+        $t->assert($test_name, $new_usr->status_id, user_statuum::READ_ONLY_ID);
+
+        // the direct import without the api (import_obj, user_list::save) checks the same right as the api
+        $test_name = 'an admin may import a user';
+        $imp_usr = $t_usr->user_sys_admin();
+        $t->assert_true($test_name, $imp_usr->import_permitted($t->usr_admin, $adm_msg));
+        $test_name = '... and the test user that imports the test data';
+        $t->assert_true($test_name, $imp_usr->import_permitted($t_usr->user_sys_test(), $adm_msg));
+        // negative: a normal user may not import another user
+        $test_name = 'a normal user may not import a user';
+        $nrm_msg = new user_message($t->usr_normal);
+        $t->assert_false($test_name, $imp_usr->import_permitted($t->usr_normal, $nrm_msg));
+        $test_name = '... and is told';
+        $t->assert_text_contains($test_name, $nrm_msg->text(), users::SYSTEM_ADMIN_NAME);
+        $test_name = 'an import without requesting user is refused';
+        $t->assert_false($test_name, $imp_usr->import_permitted(null, $nrm_msg));
+        $nrm_msg->reset();
+    }
+
     /*
      * assert testing function only used for the user object
      */
@@ -1084,6 +1311,34 @@ class user_tests
      * @param sql_db $db_con does not need to be connected to a real database
      * @param object $usr_obj the user sandbox object e.g. a verb
      */
+    /**
+     * the api entry scripts switch to the requested data user only for a call of the own frontend with the pod secret,
+     * because a loopback call without the secret may come e.g. from a proxy on the same host
+     *
+     * @param test_cleanup $t the test harness used for the assertion
+     */
+    private function data_user_flag_tests(test_cleanup $t): void
+    {
+        $loopback = 'server_guard::from_own_pod()';
+        $frontend = 'server_guard::from_own_frontend()';
+        $no_secret = [];
+        $with_secret = [];
+        foreach (glob(paths::API . '*' . DIRECTORY_SEPARATOR . 'index.php') as $file) {
+            $code = file_get_contents($file);
+            if (str_contains($code, $loopback)) {
+                $no_secret[] = basename(dirname($file));
+            }
+            if (str_contains($code, $frontend)) {
+                $with_secret[] = basename(dirname($file));
+            }
+        }
+        $test_name = 'the api of e.g. the words switches the data user only for the own frontend';
+        $t->assert_contains($test_name, $with_secret, ['word', 'json', 'user']);
+        // negative: no api trusts a loopback call without the pod secret
+        $test_name = '... and no api for a loopback call without the pod secret';
+        $t->assert($test_name, $no_secret, []);
+    }
+
     private function assert_sql_by_email(test_cleanup $t, sql_db $db_con, object $usr_obj): void
     {
         // check the Postgres query syntax

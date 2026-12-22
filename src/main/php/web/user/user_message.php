@@ -36,6 +36,7 @@ namespace Zukunft\ZukunftCom\main\php\web\user;
 
 use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 
+include_once html_paths::SHARED_CONST . 'views.php';
 include_once html_paths::SHARED_ENUM . 'messages.php';
 include_once html_paths::SHARED_HELPER . 'Message.php';
 include_once html_paths::SHARED_HELPER . 'Translator.php';
@@ -43,6 +44,7 @@ include_once html_paths::SHARED_TYPES . 'api_type_list.php';
 include_once html_paths::SHARED . 'json_fields.php';
 include_once html_paths::SHARED . 'library.php';
 
+use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\helper\Message;
 use Zukunft\ZukunftCom\main\php\shared\helper\Translator;
@@ -120,6 +122,20 @@ class user_message extends Message
         $msg = new user_message($this->usr);
         $msg->lan = $this->lan;
         return $msg;
+    }
+
+    /**
+     * so that a page offers no link to an admin mask that the requesting user cannot open (see frontend::admin_mask_denied)
+     * @param string $msk_code_id the code id of the view that a link opens
+     * @return bool true if the view is no admin mask or the requesting user may open the admin masks
+     */
+    function can_open_mask(string $msk_code_id): bool
+    {
+        $can_open = true;
+        if (in_array($msk_code_id, views::ADMIN_MASK_CODE_IDS, true)) {
+            $can_open = ($this->usr !== null and $this->usr->can_use_admin_masks());
+        }
+        return $can_open;
     }
 
 

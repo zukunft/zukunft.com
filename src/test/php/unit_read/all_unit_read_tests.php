@@ -150,6 +150,7 @@ class all_unit_read_tests extends all_unit_tests
     function run_test_group(all_tests $t, string $group): void
     {
         $msg = new user_message();
+        $t->set_parallel_groups(test_processes::groups_at_once($group));
         // the global frontend cache $ui_sys, which the unit tests have created before in a run in one process
         new test_lib()->ui_test_cache($t->usr_dev, $t, new user_message_ui());
         if ($group == test_processes::SYSTEM) {

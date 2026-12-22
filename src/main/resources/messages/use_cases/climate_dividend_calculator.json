@@ -1,0 +1,2581 @@
+{
+  "version": "0.0.3",
+  "data_version": "0.0.1",
+  "time": "2026-12-21 12:00:00",
+  "user": "timon",
+  "selection": [
+    "climate dividend in Germany",
+    "climate dividend in Switzerland"
+  ],
+  "description": "Use case: the calculator of a climate dividend, the revenue of a CO2 price returned per person, for Germany and Switzerland. The revenue is the CO2 price times the covered emissions; the dividend per person and year is the revenue times the returned share divided by the population, and the dividend per month is a twelfth of it. The inverse block gives the CO2 price that a dividend of 500 and of 1000 per person and month needs, at the emissions of 2024 and after 5 and 10 years of a cut of 20 percent per year, whose remaining emission share (0.8 to the power of the years) is precomputed. The German page applies the proposal of the author's forum comments to today: all greenhouse gas emissions at the national fixed price of 2025, completely returned per person; the Swiss page is the CO2 levy on heating fuels, whose population share is paid back by the health insurers with the premium invoice (BAFU). The decile table of the German page subtracts the direct CO2 cost per household of a study from the dividend of the household. The targets of 500 and 1000 per month test the author's claim that a consistent CO2 price can give a dividend like a basic income; the inputs and claims that are not measured carry the word assumed and a confidence.",
+  "words": [
+    {
+      "name": "zukunft.com"
+    },
+    {
+      "name": "system"
+    },
+    {
+      "name": "process"
+    },
+    {
+      "name": "catch"
+    },
+    {
+      "name": "input"
+    },
+    {
+      "name": "type"
+    },
+    {
+      "name": "maximum"
+    },
+    {
+      "name": "minimum"
+    },
+    {
+      "name": "step"
+    },
+    {
+      "name": "number"
+    },
+    {
+      "name": "calculator"
+    },
+    {
+      "name": "label"
+    },
+    {
+      "name": "hint"
+    },
+    {
+      "name": "assumption"
+    },
+    {
+      "name": "column"
+    },
+    {
+      "name": "group"
+    },
+    {
+      "name": "table"
+    },
+    {
+      "name": "highlight"
+    },
+    {
+      "name": "dividend"
+    },
+    {
+      "name": "climate"
+    },
+    {
+      "name": "Germany"
+    },
+    {
+      "name": "Switzerland"
+    },
+    {
+      "name": "price"
+    },
+    {
+      "name": "carbon"
+    },
+    {
+      "name": "emission"
+    },
+    {
+      "name": "covered",
+      "description": "included in the scope of a rule, e.g. an emission that pays the CO2 price"
+    },
+    {
+      "name": "population"
+    },
+    {
+      "name": "share"
+    },
+    {
+      "name": "returned",
+      "description": "paid back to the people who have paid it, e.g. the revenue of a CO2 price"
+    },
+    {
+      "name": "remaining",
+      "description": "still left after a reduction"
+    },
+    {
+      "name": "revenue"
+    },
+    {
+      "name": "person",
+      "type": "measure_unit"
+    },
+    {
+      "name": "annual"
+    },
+    {
+      "name": "monthly"
+    },
+    {
+      "name": "required"
+    },
+    {
+      "name": "target"
+    },
+    {
+      "name": "equivalent"
+    },
+    {
+      "name": "CO2",
+      "type": "chemical_formula"
+    },
+    {
+      "name": "tonne",
+      "type": "measure_unit"
+    },
+    {
+      "name": "EUR",
+      "type": "measure_unit"
+    },
+    {
+      "name": "CHF",
+      "type": "measure_unit"
+    },
+    {
+      "name": "percent"
+    },
+    {
+      "name": "assumed"
+    },
+    {
+      "name": "confidence"
+    },
+    {
+      "name": "2024",
+      "type": "time"
+    },
+    {
+      "name": "2025",
+      "type": "time"
+    },
+    {
+      "name": "2027",
+      "type": "time"
+    },
+    {
+      "name": "2029",
+      "type": "time"
+    },
+    {
+      "name": "2034",
+      "type": "time"
+    },
+    {
+      "name": "scope"
+    },
+    {
+      "name": "greenhouse"
+    },
+    {
+      "name": "gas"
+    },
+    {
+      "name": "trading"
+    },
+    {
+      "name": "ETS1",
+      "description": "the EU emissions trading system 1 for the electricity and heat generation, the energy intensive industry and the aviation; in Germany the stationary installations are counted here"
+    },
+    {
+      "name": "nEHS",
+      "description": "the German national emissions trading system for the fuels of heating and transport (Brennstoffemissionshandelsgesetz, BEHG), with a fixed price per tonne CO2 until 2025"
+    },
+    {
+      "name": "levy",
+      "description": "a charge that the state raises on a product to steer its use, here on the CO2 of a fuel"
+    },
+    {
+      "name": "refund",
+      "description": "the amount that is paid back"
+    },
+    {
+      "name": "health"
+    },
+    {
+      "name": "insurance"
+    },
+    {
+      "name": "premium",
+      "description": "the amount that an insured person pays for an insurance"
+    },
+    {
+      "name": "income"
+    },
+    {
+      "name": "decile",
+      "description": "one of the ten groups of the same size that a population sorted by a number is divided into"
+    },
+    {
+      "name": "D1",
+      "description": "the tenth of the households with the lowest needs weighted net income"
+    },
+    {
+      "name": "D5",
+      "description": "the fifth tenth of the households sorted by the needs weighted net income, just below the median"
+    },
+    {
+      "name": "D10",
+      "description": "the tenth of the households with the highest needs weighted net income"
+    },
+    {
+      "name": "household"
+    },
+    {
+      "name": "size"
+    },
+    {
+      "name": "cost"
+    },
+    {
+      "name": "net"
+    },
+    {
+      "name": "effect"
+    },
+    {
+      "name": "purchasing"
+    },
+    {
+      "name": "power"
+    },
+    {
+      "name": "gain"
+    }
+  ],
+  "triples": [
+    {
+      "name": "zukunft.com system",
+      "from": "zukunft.com",
+      "verb": "is a",
+      "to": "system"
+    },
+    {
+      "name": "process catch",
+      "from": "catch",
+      "verb": "kind of",
+      "to": "process"
+    },
+    {
+      "name": "process catch field",
+      "from": "input",
+      "verb": "of",
+      "to": "process catch"
+    },
+    {
+      "name": "process catch field (system)",
+      "from": "process catch field",
+      "verb": "can be",
+      "to": "zukunft.com system"
+    },
+    {
+      "name": "field type",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "type"
+    },
+    {
+      "name": "field limit up",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "maximum"
+    },
+    {
+      "name": "field limit down",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "minimum"
+    },
+    {
+      "name": "field step",
+      "from": "process catch field (system)",
+      "verb": "has a",
+      "to": "step"
+    },
+    {
+      "name": "number with limits",
+      "from": "field type",
+      "verb": "can be",
+      "to": "number"
+    },
+    {
+      "name": "calculator (system)",
+      "from": "calculator",
+      "verb": "can be",
+      "to": "zukunft.com system"
+    },
+    {
+      "name": "calculator label",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "label"
+    },
+    {
+      "name": "calculator hint",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "hint"
+    },
+    {
+      "name": "calculator input",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "input"
+    },
+    {
+      "name": "calculator assumption",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "assumption"
+    },
+    {
+      "name": "calculator result column",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "column"
+    },
+    {
+      "name": "calculator row group",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "group"
+    },
+    {
+      "name": "calculator detail table",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "table"
+    },
+    {
+      "name": "calculator highlight",
+      "from": "calculator (system)",
+      "verb": "has a",
+      "to": "highlight"
+    },
+    {
+      "name": "climate dividend",
+      "from": "dividend",
+      "verb": "of",
+      "to": "climate"
+    },
+    {
+      "from": "climate dividend",
+      "verb": "in",
+      "to": "Germany",
+      "description": "the page phrase of the German climate dividend: all greenhouse gas emissions at the national fixed CO2 price of 2025, completely returned per person as the author's forum comments propose",
+      "view": "Calculator"
+    },
+    {
+      "from": "climate dividend",
+      "verb": "in",
+      "to": "Switzerland",
+      "description": "the page phrase of the Swiss climate dividend: the CO2 levy on heating fuels, whose population share is returned per insured person by the health insurers",
+      "view": "Calculator"
+    },
+    {
+      "name": "carbon price",
+      "from": "price",
+      "verb": "of",
+      "to": "carbon"
+    },
+    {
+      "name": "required carbon price",
+      "description": "the CO2 price that is needed to reach a target, e.g. a dividend per person and month",
+      "from": "carbon price",
+      "verb": "kind of",
+      "to": "required"
+    },
+    {
+      "name": "covered emission",
+      "description": "the greenhouse gas emission per year that pays a CO2 price",
+      "from": "emission",
+      "verb": "kind of",
+      "to": "covered"
+    },
+    {
+      "name": "returned share",
+      "description": "the share of the revenue of a CO2 price that is paid back to the population in equal amounts per person",
+      "from": "share",
+      "verb": "kind of",
+      "to": "returned"
+    },
+    {
+      "name": "emission share",
+      "from": "share",
+      "verb": "of",
+      "to": "emission"
+    },
+    {
+      "name": "remaining emission share",
+      "description": "the share of the emissions of 2024 that is left after a cut of 20 percent per year: 0.8 to the power of the years",
+      "from": "emission share",
+      "verb": "kind of",
+      "to": "remaining"
+    },
+    {
+      "from": "dividend",
+      "verb": "per",
+      "to": "person"
+    },
+    {
+      "name": "monthly dividend",
+      "from": "dividend",
+      "verb": "kind of",
+      "to": "monthly"
+    },
+    {
+      "name": "target monthly dividend",
+      "description": "the dividend per person and month that the required CO2 price is calculated for",
+      "from": "monthly dividend",
+      "verb": "kind of",
+      "to": "target"
+    },
+    {
+      "name": "CO2-eq",
+      "from": "equivalent",
+      "verb": "of",
+      "to": "CO2"
+    },
+    {
+      "name": "tonne CO2-eq",
+      "from": "tonne",
+      "verb": "of",
+      "to": "CO2-eq",
+      "type": "measure_unit"
+    },
+    {
+      "from": "EUR",
+      "verb": "per",
+      "to": "tonne CO2-eq",
+      "type": "measure_unit"
+    },
+    {
+      "from": "CHF",
+      "verb": "per",
+      "to": "tonne CO2-eq",
+      "type": "measure_unit",
+      "description": "the unit of the Swiss CO2 levy and of a CO2 price in Swiss francs"
+    },
+    {
+      "name": "greenhouse gas",
+      "from": "gas",
+      "verb": "of",
+      "to": "greenhouse"
+    },
+    {
+      "name": "greenhouse gas scope",
+      "description": "all greenhouse gas emissions of a country, as the national inventory counts them",
+      "from": "scope",
+      "verb": "of",
+      "to": "greenhouse gas"
+    },
+    {
+      "name": "emissions trading",
+      "from": "trading",
+      "verb": "of",
+      "to": "emission"
+    },
+    {
+      "name": "emissions trading scope",
+      "description": "the emissions of a country that an emissions trading system covers; in Germany the ETS1 and the nEHS together",
+      "from": "scope",
+      "verb": "of",
+      "to": "emissions trading"
+    },
+    {
+      "name": "CO2 levy",
+      "description": "a charge per tonne CO2 on fossil fuels; in Switzerland on heating oil, natural gas and the other fossil heating fuels since 2008",
+      "from": "levy",
+      "verb": "of",
+      "to": "CO2"
+    },
+    {
+      "name": "CO2 levy scope",
+      "description": "the CO2 emissions of the fossil heating fuels that pay the Swiss CO2 levy",
+      "from": "scope",
+      "verb": "of",
+      "to": "CO2 levy"
+    },
+    {
+      "name": "CO2 levy refund",
+      "description": "the yearly amount of the environmental levies that every person living in Switzerland with a basic health insurance receives, the same for everybody",
+      "from": "refund",
+      "verb": "of",
+      "to": "CO2 levy"
+    },
+    {
+      "from": "CO2 levy refund",
+      "verb": "is a",
+      "to": "climate dividend"
+    },
+    {
+      "name": "health insurance",
+      "from": "insurance",
+      "verb": "of",
+      "to": "health"
+    },
+    {
+      "name": "health insurance premium",
+      "from": "premium",
+      "verb": "of",
+      "to": "health insurance"
+    },
+    {
+      "from": "CO2 levy refund",
+      "verb": "uses",
+      "to": "health insurance",
+      "description": "the health insurers pay the refund to every insured person, so no new register of the recipients is needed"
+    },
+    {
+      "from": "CO2 levy refund",
+      "verb": "reduces",
+      "to": "health insurance premium",
+      "description": "the refund is offset against the premium and shown as its own line on the premium invoice"
+    },
+    {
+      "name": "nEHS price",
+      "description": "the fixed price per tonne CO2 of the German national emissions trading",
+      "from": "price",
+      "verb": "of",
+      "to": "nEHS"
+    },
+    {
+      "name": "income decile",
+      "from": "decile",
+      "verb": "of",
+      "to": "income"
+    },
+    {
+      "from": "D1",
+      "verb": "is a",
+      "to": "income decile"
+    },
+    {
+      "from": "D5",
+      "verb": "is a",
+      "to": "income decile"
+    },
+    {
+      "from": "D10",
+      "verb": "is a",
+      "to": "income decile"
+    },
+    {
+      "from": "D5",
+      "verb": "is follower of",
+      "to": "D1"
+    },
+    {
+      "from": "D10",
+      "verb": "is follower of",
+      "to": "D5"
+    },
+    {
+      "name": "CO2 cost",
+      "from": "cost",
+      "verb": "of",
+      "to": "CO2"
+    },
+    {
+      "description": "the CO2 price that a household pays per year directly for its electricity, heating and transport",
+      "from": "CO2 cost",
+      "verb": "per",
+      "to": "household"
+    },
+    {
+      "name": "household size",
+      "description": "the average number of persons of a household",
+      "from": "size",
+      "verb": "of",
+      "to": "household"
+    },
+    {
+      "name": "net effect",
+      "from": "effect",
+      "verb": "kind of",
+      "to": "net"
+    },
+    {
+      "description": "the climate dividend of a household minus its CO2 cost; positive is a gain of the household",
+      "from": "net effect",
+      "verb": "per",
+      "to": "household"
+    },
+    {
+      "name": "purchasing power",
+      "from": "power",
+      "verb": "kind of",
+      "to": "purchasing"
+    },
+    {
+      "name": "purchasing power gain",
+      "from": "gain",
+      "verb": "of",
+      "to": "purchasing power"
+    },
+    {
+      "name": "field carbon price",
+      "from": "carbon price",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "field covered emission",
+      "from": "covered emission",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "field population",
+      "from": "population",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "field returned share",
+      "from": "returned share",
+      "verb": "can be",
+      "to": "number with limits"
+    },
+    {
+      "name": "climate dividend label",
+      "description": "Climate dividend: the CO₂ price revenue returned per person",
+      "from": "climate dividend",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate dividend hint",
+      "description": "How much does each person get back if the revenue of a CO₂ price is returned per head? Edit the CO₂ price, the covered emissions, the population and the returned share; the table shows the revenue, the dividend per year and per month and the CO₂ price needed for a dividend of 500 or 1,000 per person and month, today and after 5 and 10 years of a 20 % cut of the emissions per year.",
+      "from": "climate dividend",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "climate dividend inputs",
+      "from": "climate dividend",
+      "verb": "has a",
+      "to": "calculator input"
+    },
+    {
+      "name": "climate dividend input carbon price",
+      "from": "climate dividend inputs",
+      "verb": "has a",
+      "to": "carbon price"
+    },
+    {
+      "name": "climate dividend input carbon price label",
+      "description": "CO₂ price",
+      "from": "climate dividend input carbon price",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate dividend input covered emission",
+      "from": "climate dividend inputs",
+      "verb": "has a",
+      "to": "covered emission"
+    },
+    {
+      "name": "climate dividend input covered emission label",
+      "description": "Covered emissions per year",
+      "from": "climate dividend input covered emission",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate dividend input covered emission order",
+      "from": "climate dividend input covered emission",
+      "verb": "is follower of",
+      "to": "climate dividend input carbon price"
+    },
+    {
+      "name": "climate dividend input population",
+      "from": "climate dividend inputs",
+      "verb": "has a",
+      "to": "population"
+    },
+    {
+      "name": "climate dividend input population order",
+      "from": "climate dividend input population",
+      "verb": "is follower of",
+      "to": "climate dividend input covered emission"
+    },
+    {
+      "name": "climate dividend input returned share",
+      "from": "climate dividend inputs",
+      "verb": "has a",
+      "to": "returned share"
+    },
+    {
+      "name": "climate dividend input returned share label",
+      "description": "Share returned per person",
+      "from": "climate dividend input returned share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate dividend input returned share hint",
+      "description": "1 returns the whole revenue in equal amounts per person",
+      "from": "climate dividend input returned share",
+      "verb": "has a",
+      "to": "calculator hint"
+    },
+    {
+      "name": "climate dividend input returned share order",
+      "from": "climate dividend input returned share",
+      "verb": "is follower of",
+      "to": "climate dividend input population"
+    },
+    {
+      "name": "climate dividend assumptions",
+      "from": "climate dividend",
+      "verb": "has a",
+      "to": "calculator assumption"
+    },
+    {
+      "name": "climate dividend assumption target monthly dividend",
+      "from": "climate dividend assumptions",
+      "verb": "has a",
+      "to": "target monthly dividend"
+    },
+    {
+      "name": "climate dividend assumption target monthly dividend label",
+      "description": "Target dividend per person and month",
+      "from": "climate dividend assumption target monthly dividend",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate dividend assumption remaining emission share",
+      "from": "climate dividend assumptions",
+      "verb": "has a",
+      "to": "remaining emission share"
+    },
+    {
+      "name": "climate dividend assumption remaining emission share label",
+      "description": "Emissions left after a cut of 20 % per year",
+      "from": "climate dividend assumption remaining emission share",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate dividend assumption remaining emission share order",
+      "from": "climate dividend assumption remaining emission share",
+      "verb": "is follower of",
+      "to": "climate dividend assumption target monthly dividend"
+    },
+    {
+      "name": "climate dividend columns",
+      "from": "climate dividend",
+      "verb": "has a",
+      "to": "calculator result column"
+    },
+    {
+      "name": "climate dividend columns label",
+      "description": "Results by the emissions of the year",
+      "from": "climate dividend columns",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate dividend column 2024",
+      "from": "climate dividend columns",
+      "verb": "has a",
+      "to": "2024"
+    },
+    {
+      "name": "climate dividend column 2024 label",
+      "description": "Today (2024)",
+      "from": "climate dividend column 2024",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate dividend column 2029",
+      "from": "climate dividend columns",
+      "verb": "has a",
+      "to": "2029"
+    },
+    {
+      "name": "climate dividend column 2029 label",
+      "description": "After 5 years",
+      "from": "climate dividend column 2029",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate dividend column 2029 order",
+      "from": "climate dividend column 2029",
+      "verb": "is follower of",
+      "to": "climate dividend column 2024"
+    },
+    {
+      "name": "climate dividend column 2034",
+      "from": "climate dividend columns",
+      "verb": "has a",
+      "to": "2034"
+    },
+    {
+      "name": "climate dividend column 2034 label",
+      "description": "After 10 years",
+      "from": "climate dividend column 2034",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate dividend column 2034 order",
+      "from": "climate dividend column 2034",
+      "verb": "is follower of",
+      "to": "climate dividend column 2029"
+    },
+    {
+      "name": "climate dividend row groups",
+      "from": "climate dividend",
+      "verb": "has a",
+      "to": "calculator row group"
+    },
+    {
+      "name": "climate dividend rows dividend",
+      "from": "climate dividend row groups",
+      "verb": "has a",
+      "to": "dividend per person"
+    },
+    {
+      "name": "climate dividend rows dividend label",
+      "description": "Revenue and dividend",
+      "from": "climate dividend rows dividend",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate dividend row revenue",
+      "from": "climate dividend rows dividend",
+      "verb": "has a",
+      "to": "revenue"
+    },
+    {
+      "name": "climate dividend row revenue label",
+      "description": "Revenue per year",
+      "from": "climate dividend row revenue",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate dividend row annual",
+      "from": "climate dividend rows dividend",
+      "verb": "has a",
+      "to": "annual"
+    },
+    {
+      "name": "climate dividend row annual filter",
+      "from": "climate dividend row annual",
+      "verb": "with",
+      "to": "dividend per person"
+    },
+    {
+      "name": "climate dividend row annual label",
+      "description": "Dividend per person and year",
+      "from": "climate dividend row annual",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate dividend row annual order",
+      "from": "climate dividend row annual",
+      "verb": "is follower of",
+      "to": "climate dividend row revenue"
+    },
+    {
+      "name": "climate dividend row monthly",
+      "from": "climate dividend rows dividend",
+      "verb": "has a",
+      "to": "monthly"
+    },
+    {
+      "name": "climate dividend row monthly filter",
+      "from": "climate dividend row monthly",
+      "verb": "with",
+      "to": "dividend per person"
+    },
+    {
+      "name": "climate dividend row monthly label",
+      "description": "Dividend per person and month",
+      "from": "climate dividend row monthly",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate dividend row monthly highlight",
+      "from": "climate dividend row monthly",
+      "verb": "has a",
+      "to": "calculator highlight"
+    },
+    {
+      "name": "climate dividend row monthly order",
+      "from": "climate dividend row monthly",
+      "verb": "is follower of",
+      "to": "climate dividend row annual"
+    },
+    {
+      "name": "climate dividend rows required price",
+      "from": "climate dividend row groups",
+      "verb": "has a",
+      "to": "required carbon price"
+    },
+    {
+      "name": "climate dividend rows required price label",
+      "description": "CO₂ price needed for a dividend per person and month of",
+      "from": "climate dividend rows required price",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate dividend rows required price order",
+      "from": "climate dividend rows required price",
+      "verb": "is follower of",
+      "to": "climate dividend rows dividend"
+    },
+    {
+      "name": "climate dividend row minimum",
+      "from": "climate dividend rows required price",
+      "verb": "has a",
+      "to": "minimum"
+    },
+    {
+      "name": "climate dividend row minimum filter",
+      "from": "climate dividend row minimum",
+      "verb": "with",
+      "to": "required carbon price"
+    },
+    {
+      "name": "climate dividend row minimum label",
+      "description": "500",
+      "from": "climate dividend row minimum",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate dividend row maximum",
+      "from": "climate dividend rows required price",
+      "verb": "has a",
+      "to": "maximum"
+    },
+    {
+      "name": "climate dividend row maximum filter",
+      "from": "climate dividend row maximum",
+      "verb": "with",
+      "to": "required carbon price"
+    },
+    {
+      "name": "climate dividend row maximum label",
+      "description": "1,000",
+      "from": "climate dividend row maximum",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate dividend row maximum order",
+      "from": "climate dividend row maximum",
+      "verb": "is follower of",
+      "to": "climate dividend row minimum"
+    },
+    {
+      "name": "climate dividend in Germany detail tables",
+      "from": "climate dividend in Germany",
+      "verb": "has a",
+      "to": "calculator detail table"
+    },
+    {
+      "name": "climate dividend in Germany detail tables label",
+      "description": "Net effect by income decile",
+      "from": "climate dividend in Germany detail tables",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate dividend in Germany detail deciles",
+      "from": "climate dividend in Germany detail tables",
+      "verb": "has a",
+      "to": "income decile"
+    },
+    {
+      "name": "climate dividend in Germany detail deciles label",
+      "description": "Per household and year, direct CO₂ cost of electricity, heating and transport only",
+      "from": "climate dividend in Germany detail deciles",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate dividend in Germany detail column CO2 cost",
+      "from": "climate dividend in Germany detail deciles",
+      "verb": "has a",
+      "to": "CO2 cost per household"
+    },
+    {
+      "name": "climate dividend in Germany detail column CO2 cost label",
+      "description": "CO₂ cost at 55",
+      "from": "climate dividend in Germany detail column CO2 cost",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate dividend in Germany detail column household size",
+      "from": "climate dividend in Germany detail deciles",
+      "verb": "has a",
+      "to": "household size"
+    },
+    {
+      "name": "climate dividend in Germany detail column household size label",
+      "description": "Persons",
+      "from": "climate dividend in Germany detail column household size",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate dividend in Germany detail column household size order",
+      "from": "climate dividend in Germany detail column household size",
+      "verb": "is follower of",
+      "to": "climate dividend in Germany detail column CO2 cost"
+    },
+    {
+      "name": "climate dividend in Germany detail column net effect",
+      "from": "climate dividend in Germany detail deciles",
+      "verb": "has a",
+      "to": "net effect per household"
+    },
+    {
+      "name": "climate dividend in Germany detail column net effect label",
+      "description": "Net effect",
+      "from": "climate dividend in Germany detail column net effect",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "climate dividend in Germany detail column net effect order",
+      "from": "climate dividend in Germany detail column net effect",
+      "verb": "is follower of",
+      "to": "climate dividend in Germany detail column household size"
+    },
+    {
+      "name": "D1 label",
+      "description": "Lowest 10 %",
+      "from": "D1",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "D5 label",
+      "description": "5th tenth",
+      "from": "D5",
+      "verb": "has a",
+      "to": "calculator label"
+    },
+    {
+      "name": "D10 label",
+      "description": "Highest 10 %",
+      "from": "D10",
+      "verb": "has a",
+      "to": "calculator label"
+    }
+  ],
+  "formulas": [
+    {
+      "name": "climate dividend revenue formula",
+      "description": "the revenue of a CO2 price per year: the price times the covered emissions of 2024 times the share of them that is left in the year of the result",
+      "expression": "\"revenue\" = \"carbon price\" * \"covered emission\" * \"remaining emission share\"",
+      "assigned": [
+        "carbon price",
+        "covered emission"
+      ]
+    },
+    {
+      "name": "annual climate dividend formula",
+      "description": "the dividend per person and year: the returned share of the revenue divided by the population",
+      "expression": "\"dividend per person\",\"annual\" = \"revenue\" * \"returned share\" / \"population\"",
+      "assigned": [
+        "returned share"
+      ]
+    },
+    {
+      "name": "monthly climate dividend formula",
+      "description": "the dividend per person and month: a twelfth of the dividend per person and year",
+      "expression": "\"dividend per person\",\"monthly\" = \"dividend per person\",\"annual\" / 12",
+      "assigned": [
+        "dividend per person"
+      ]
+    },
+    {
+      "name": "required carbon price formula",
+      "description": "the CO2 price that a target dividend per person and month needs: the target of the whole population per year divided by the returned covered emissions that are left in the year of the result",
+      "expression": "\"required carbon price\" = \"target monthly dividend\" * 12 * \"population\" / ( \"covered emission\" * \"remaining emission share\" * \"returned share\" )",
+      "assigned": [
+        "target monthly dividend"
+      ]
+    },
+    {
+      "name": "emissions trading scope formula",
+      "description": "the emissions that the two German emissions trading systems cover: the stationary installations of the ETS1 plus the fuels of the nEHS",
+      "expression": "\"covered emission\" = \"ETS1\" + \"nEHS\"",
+      "assigned": [
+        "ETS1",
+        "nEHS"
+      ]
+    },
+    {
+      "name": "household net effect formula",
+      "description": "the net effect of the climate dividend per household and year: the dividend per person and year times the persons of the household minus the direct CO2 cost of the household, which the study states at the nEHS price of 2025 and which is scaled linearly to the CO2 price of the page without any change of the consumption; the indirect CO2 cost in the prices of food and the other goods is not included, which the study estimates roughly at 220 to 310 EUR per year in the lowest and 860 to 1200 EUR in the highest decile, so the net effect is an upper bound",
+      "expression": "\"net effect per household\" = \"dividend per person\",\"annual\" * \"household size\" - \"CO2 cost per household\" * \"carbon price\" / \"nEHS price\"",
+      "assigned": [
+        "household size"
+      ]
+    }
+  ],
+  "sources": [
+    {
+      "name": "UBA (2025) greenhouse gas emissions 2024",
+      "description": "Umweltbundesamt, press release 11/2025 of 14 March 2025: the greenhouse gas emissions of Germany decreased by 3.4 percent to 649 million tonnes CO2-eq in 2024.",
+      "url": "https://www.umweltbundesamt.de/presse/pressemitteilungen/klimaziele-bis-2030-erreichbar"
+    },
+    {
+      "name": "UBA (2025) EU ETS 1 emissions 2024",
+      "description": "Umweltbundesamt, press release 29/2025 of 16 July 2025: the 1716 stationary installations of the EU ETS 1 in Germany emitted about 273 million tonnes CO2-eq in 2024, 5.5 percent less than in 2023.",
+      "url": "https://www.umweltbundesamt.de/presse/pressemitteilungen/20-jahre-europaeischer-emissionshandel-deutsche"
+    },
+    {
+      "name": "UBA (2026) national emissions trading",
+      "description": "Umweltbundesamt, page on the national emissions trading (nEHS), last updated 21 May 2026: the nEHS emissions were about 294.8 million tonnes CO2 in 2024; the fixed price rose to 55 EUR per tonne in 2025, and a price corridor of 55 to 65 EUR applies in 2026.",
+      "url": "https://www.umweltbundesamt.de/der-nationale-emissionshandel"
+    },
+    {
+      "name": "UBA (2025) emissions trading revenue 2024",
+      "description": "Umweltbundesamt, press release 01/2025 of 7 January 2025: the revenue of the European and the national emissions trading in Germany was about 18.5 billion EUR in 2024, about 5.5 billion EUR of the EU ETS 1 and about 13 billion EUR of the nEHS; all of it goes to the Climate and Transformation Fund.",
+      "url": "https://www.umweltbundesamt.de/presse/pressemitteilungen/einnahmen-aus-dem-emissionshandel-erneut-auf"
+    },
+    {
+      "name": "Destatis population 2024",
+      "description": "Statistisches Bundesamt, population of Germany based on the census 2022: 83577140 persons on 31 December 2024.",
+      "url": "https://www.destatis.de/EN/Themes/Society-Environment/Population/Current-Population/Tables/census-sex-and-citizenship-2024-basis-2022.html"
+    },
+    {
+      "name": "BFS (2025) population 2024",
+      "description": "Bundesamt für Statistik, press release of 3 April 2025 (provisional figures): the permanent resident population of Switzerland was 9048900 at 31 December 2024.",
+      "url": "https://www.admin.ch/de/nsb?id=104703"
+    },
+    {
+      "name": "BAFU (2026) CO2 levy for private persons",
+      "description": "Bundesamt für Umwelt, page on the CO2 levy for private persons, published 10 June 2026: the levy is 120 CHF per tonne CO2 since 2022 and raises about 1.2 billion CHF per year; the health insurers return the population share in equal amounts to every person insured under the KVG, offset against the premium; the refund was 61.20 CHF in 2023, 64.20 CHF in 2024 and 61.80 CHF in 2025 per person, including the VOC levy.",
+      "url": "https://www.bafu.admin.ch/de/co2-abgabe-private"
+    },
+    {
+      "name": "BAFU (2026) CO2 levy refund 2027",
+      "description": "Bundesamt für Umwelt, page of 19 October 2026: 527 million CHF are returned to the population in 2027, 57 CHF per person, credited against the health insurance premium.",
+      "url": "https://www.bafu.admin.ch/de/co2abgabe2027"
+    },
+    {
+      "name": "FÖS (2024) Klimageld schafft Ausgleich",
+      "description": "Forum Ökologisch-Soziale Marktwirtschaft for Greenpeace (2024): Klimageld schafft Ausgleich, Effekte von CO2-Preisen und Entlastungswirkung, Kurz-Expertise, SOEP v37, prices of 2020. At the nEHS price of 55 EUR per tonne in 2025 the direct CO2 cost of electricity, heating and transport is 109 EUR per household and year in the first, 312 EUR in the fifth and 572 EUR in the tenth decile of the needs weighted net income; a household of the first decile has 1.7 persons on average, rising to about 2.2 in the sixth and falling to about 2.1 in the tenth decile; a complete return of the 26.1 billion EUR revenue of 2025 gives 317 EUR per person before tax.",
+      "url": "https://www.greenpeace.de/publikationen/Studie_Klimageld_schafft_Ausgleich_2024.pdf"
+    },
+    {
+      "name": "Gründinger et al. (2021) CO2-Bepreisung und soziale Ungleichheit",
+      "description": "Gründinger W, Bendling L, Creutzig F, Hagedorn G, Kemfert C, Neumärker B, Praetorius B, Tvrtković M (2021): CO2-Bepreisung und soziale Ungleichheit in Deutschland. Momentum Quarterly 10(3), 176-187. A per-capita return of the CO2 price revenue leaves the lower income groups better off; the figure of the German Council of Economic Experts (2019) that it shows gives a net relief of up to about 100 EUR per person and year in the lowest income tenth at a CO2 price of 35 EUR per tonne.",
+      "url": "https://www.momentum-quarterly.org/momentum/article/view/3888",
+      "doi": "10.15203/momentumquarterly.vol10.no3.p176-187"
+    }
+  ],
+  "values": [
+    {
+      "words": [
+        "carbon price",
+        "field limit down"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "carbon price",
+        "field limit up"
+      ],
+      "number": 10000
+    },
+    {
+      "words": [
+        "carbon price",
+        "field step"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "covered emission",
+        "field limit down"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "covered emission",
+        "field limit up"
+      ],
+      "number": 2000000000
+    },
+    {
+      "words": [
+        "covered emission",
+        "field step"
+      ],
+      "number": 100000
+    },
+    {
+      "words": [
+        "population",
+        "field limit down"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "population",
+        "field limit up"
+      ],
+      "number": 200000000
+    },
+    {
+      "words": [
+        "population",
+        "field step"
+      ],
+      "number": 1000
+    },
+    {
+      "words": [
+        "returned share",
+        "field limit down"
+      ],
+      "number": 0
+    },
+    {
+      "words": [
+        "returned share",
+        "field limit up"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "returned share",
+        "field step"
+      ],
+      "number": 0.01
+    },
+    {
+      "words": [
+        "climate dividend in Germany",
+        "carbon price",
+        "EUR per tonne CO2-eq"
+      ],
+      "source": "UBA (2026) national emissions trading",
+      "description": "the fixed price of the German national emissions trading in 2025",
+      "number": 55
+    },
+    {
+      "words": [
+        "climate dividend in Germany",
+        "covered emission",
+        "tonne CO2-eq",
+        "2024",
+        "greenhouse gas scope"
+      ],
+      "source": "UBA (2025) greenhouse gas emissions 2024",
+      "description": "all greenhouse gas emissions of Germany in 2024, the scope that the author's forum comments propose: every emission is captured at its earliest source",
+      "number": 649000000
+    },
+    {
+      "words": [
+        "climate dividend in Germany",
+        "population"
+      ],
+      "source": "Destatis population 2024",
+      "description": "the population of Germany on 31 December 2024",
+      "number": 83577140
+    },
+    {
+      "words": [
+        "climate dividend in Germany",
+        "returned share",
+        "percent",
+        "assumed"
+      ],
+      "description": "the whole revenue is returned in equal amounts per person, as the author's forum comments propose; the revenue of the German emissions trading goes to the Climate and Transformation Fund today",
+      "number": 1
+    },
+    {
+      "words": [
+        "climate dividend in Germany",
+        "returned share",
+        "percent",
+        "assumed",
+        "confidence"
+      ],
+      "number": 0.3
+    },
+    {
+      "words": [
+        "climate dividend in Germany",
+        "target monthly dividend",
+        "EUR",
+        "minimum",
+        "assumed"
+      ],
+      "description": "the lower end of the claim of the author's forum comments that a consistent CO2 price with a complete return per person can give a dividend of several hundred to more than 1000 EUR per person and month, like a basic income",
+      "number": 500
+    },
+    {
+      "words": [
+        "climate dividend in Germany",
+        "target monthly dividend",
+        "EUR",
+        "minimum",
+        "assumed",
+        "confidence"
+      ],
+      "number": 0.2
+    },
+    {
+      "words": [
+        "climate dividend in Germany",
+        "target monthly dividend",
+        "EUR",
+        "maximum",
+        "assumed"
+      ],
+      "description": "the upper end of the claim of the author's forum comments, which expect that the CO2 price can overshoot to more than 1000 EUR per tonne and the dividend to more than 1000 EUR per person and month",
+      "number": 1000
+    },
+    {
+      "words": [
+        "climate dividend in Germany",
+        "target monthly dividend",
+        "EUR",
+        "maximum",
+        "assumed",
+        "confidence"
+      ],
+      "number": 0.2
+    },
+    {
+      "words": [
+        "climate dividend in Germany",
+        "D1",
+        "purchasing power gain",
+        "percent",
+        "assumed"
+      ],
+      "description": "the claim of the author's forum comments that the lowest income tenth gains about 20 percent purchasing power from a per-capita return of the emissions trading revenue; the comments cite Gründinger et al. (2021), which shows a net gain for the lower income groups but no 20 percent",
+      "number": 0.2
+    },
+    {
+      "words": [
+        "climate dividend in Germany",
+        "D1",
+        "purchasing power gain",
+        "percent",
+        "assumed",
+        "confidence"
+      ],
+      "number": 0.1
+    },
+    {
+      "words": [
+        "nEHS price",
+        "EUR per tonne CO2-eq",
+        "2025"
+      ],
+      "source": "UBA (2026) national emissions trading",
+      "description": "the fixed nEHS price of 2025, the price at which the study of the decile table states the CO2 cost per household",
+      "number": 55
+    },
+    {
+      "words": [
+        "climate dividend in Germany",
+        "D1",
+        "CO2 cost per household",
+        "EUR"
+      ],
+      "source": "FÖS (2024) Klimageld schafft Ausgleich",
+      "description": "the direct CO2 cost of electricity, heating and transport per household and year in the lowest decile at the nEHS price of 55 EUR per tonne in 2025",
+      "number": 109
+    },
+    {
+      "words": [
+        "climate dividend in Germany",
+        "D5",
+        "CO2 cost per household",
+        "EUR"
+      ],
+      "source": "FÖS (2024) Klimageld schafft Ausgleich",
+      "description": "the direct CO2 cost of electricity, heating and transport per household and year in the fifth decile at the nEHS price of 55 EUR per tonne in 2025",
+      "number": 312
+    },
+    {
+      "words": [
+        "climate dividend in Germany",
+        "D10",
+        "CO2 cost per household",
+        "EUR"
+      ],
+      "source": "FÖS (2024) Klimageld schafft Ausgleich",
+      "description": "the direct CO2 cost of electricity, heating and transport per household and year in the highest decile at the nEHS price of 55 EUR per tonne in 2025",
+      "number": 572
+    },
+    {
+      "words": [
+        "climate dividend in Germany",
+        "D1",
+        "household size"
+      ],
+      "source": "FÖS (2024) Klimageld schafft Ausgleich",
+      "description": "the average number of persons of a household of the lowest decile in the SOEP",
+      "number": 1.7
+    },
+    {
+      "words": [
+        "climate dividend in Germany",
+        "D5",
+        "household size",
+        "assumed"
+      ],
+      "description": "the study states 1.7 persons in the lowest, about 2.2 in the sixth and about 2.1 in the highest decile, but no number for the fifth decile (FÖS 2024)",
+      "number": 2.1
+    },
+    {
+      "words": [
+        "climate dividend in Germany",
+        "D5",
+        "household size",
+        "assumed",
+        "confidence"
+      ],
+      "number": 0.5
+    },
+    {
+      "words": [
+        "climate dividend in Germany",
+        "D10",
+        "household size"
+      ],
+      "source": "FÖS (2024) Klimageld schafft Ausgleich",
+      "description": "about 2.1 persons per household in the highest decile in the SOEP",
+      "number": 2.1
+    },
+    {
+      "words": [
+        "Germany",
+        "ETS1",
+        "emission",
+        "tonne CO2-eq",
+        "2024"
+      ],
+      "source": "UBA (2025) EU ETS 1 emissions 2024",
+      "description": "the emissions of the stationary installations of the EU ETS 1 in Germany in 2024",
+      "number": 273000000
+    },
+    {
+      "words": [
+        "Germany",
+        "nEHS",
+        "emission",
+        "tonne CO2-eq",
+        "2024"
+      ],
+      "source": "UBA (2026) national emissions trading",
+      "description": "the emissions of the fuels of the German national emissions trading in 2024 by the nEHS register, CO2 only",
+      "number": 294800000
+    },
+    {
+      "words": [
+        "Germany",
+        "emissions trading scope",
+        "revenue",
+        "EUR",
+        "2024"
+      ],
+      "source": "UBA (2025) emissions trading revenue 2024",
+      "description": "the revenue of the EU ETS 1 and the nEHS in Germany in 2024, which goes to the Climate and Transformation Fund and is not returned per person",
+      "number": 18500000000
+    },
+    {
+      "words": [
+        "climate dividend in Switzerland",
+        "carbon price",
+        "CHF per tonne CO2-eq"
+      ],
+      "source": "BAFU (2026) CO2 levy for private persons",
+      "description": "the rate of the Swiss CO2 levy on fossil heating fuels since 2022",
+      "number": 120
+    },
+    {
+      "words": [
+        "climate dividend in Switzerland",
+        "covered emission",
+        "tonne CO2-eq",
+        "2024",
+        "CO2 levy scope",
+        "assumed"
+      ],
+      "description": "the CO2 emissions that pay the levy: the revenue of about 1.2 billion CHF per year divided by the rate of 120 CHF per tonne (BAFU 2026); a gap until a source states the emissions under the levy",
+      "number": 10000000
+    },
+    {
+      "words": [
+        "climate dividend in Switzerland",
+        "covered emission",
+        "tonne CO2-eq",
+        "2024",
+        "CO2 levy scope",
+        "assumed",
+        "confidence"
+      ],
+      "number": 0.6
+    },
+    {
+      "words": [
+        "climate dividend in Switzerland",
+        "population"
+      ],
+      "source": "BFS (2025) population 2024",
+      "description": "the permanent resident population of Switzerland on 31 December 2024, provisional",
+      "number": 9048900
+    },
+    {
+      "words": [
+        "climate dividend in Switzerland",
+        "returned share",
+        "percent",
+        "assumed"
+      ],
+      "description": "the share of the levy revenue that goes back to the population: the refund of 61.80 CHF per person in 2025 times the population divided by the revenue of about 1.2 billion CHF (BAFU 2026); the rest goes back to the companies or into the buildings programme and the technology fund",
+      "number": 0.466
+    },
+    {
+      "words": [
+        "climate dividend in Switzerland",
+        "returned share",
+        "percent",
+        "assumed",
+        "confidence"
+      ],
+      "number": 0.6
+    },
+    {
+      "words": [
+        "climate dividend in Switzerland",
+        "target monthly dividend",
+        "CHF",
+        "minimum",
+        "assumed"
+      ],
+      "description": "the lower target of the author's claim for Germany, applied in CHF to compare the CO2 price that Switzerland would need",
+      "number": 500
+    },
+    {
+      "words": [
+        "climate dividend in Switzerland",
+        "target monthly dividend",
+        "CHF",
+        "minimum",
+        "assumed",
+        "confidence"
+      ],
+      "number": 0.2
+    },
+    {
+      "words": [
+        "climate dividend in Switzerland",
+        "target monthly dividend",
+        "CHF",
+        "maximum",
+        "assumed"
+      ],
+      "description": "the upper target of the author's claim for Germany, applied in CHF to compare the CO2 price that Switzerland would need",
+      "number": 1000
+    },
+    {
+      "words": [
+        "climate dividend in Switzerland",
+        "target monthly dividend",
+        "CHF",
+        "maximum",
+        "assumed",
+        "confidence"
+      ],
+      "number": 0.2
+    },
+    {
+      "words": [
+        "Switzerland",
+        "CO2 levy refund",
+        "CHF",
+        "2024"
+      ],
+      "source": "BAFU (2026) CO2 levy for private persons",
+      "description": "the refund per insured person in 2024, paid by the health insurers with the premium invoice",
+      "number": 64.2
+    },
+    {
+      "words": [
+        "Switzerland",
+        "CO2 levy refund",
+        "CHF",
+        "2025"
+      ],
+      "source": "BAFU (2026) CO2 levy for private persons",
+      "description": "the refund per insured person in 2025, 5.15 CHF per month, paid by the health insurers with the premium invoice",
+      "number": 61.8
+    },
+    {
+      "words": [
+        "Switzerland",
+        "CO2 levy refund",
+        "CHF",
+        "2027"
+      ],
+      "source": "BAFU (2026) CO2 levy refund 2027",
+      "description": "the refund per person in 2027, 527 million CHF in total, credited against the health insurance premium",
+      "number": 57
+    },
+    {
+      "words": [
+        "remaining emission share",
+        "percent",
+        "2024",
+        "assumed"
+      ],
+      "description": "the base year of the emission cut: all emissions of 2024 are left",
+      "number": 1
+    },
+    {
+      "words": [
+        "remaining emission share",
+        "percent",
+        "2024",
+        "assumed",
+        "confidence"
+      ],
+      "number": 1
+    },
+    {
+      "words": [
+        "remaining emission share",
+        "percent",
+        "2029",
+        "assumed"
+      ],
+      "description": "the emissions left after 5 years of a cut of 20 percent per year, 0.8 to the power of 5, precomputed because the formulas know no power; the yearly cut of 20 percent is the rate that the author's forum comments propose",
+      "number": 0.32768
+    },
+    {
+      "words": [
+        "remaining emission share",
+        "percent",
+        "2029",
+        "assumed",
+        "confidence"
+      ],
+      "number": 0.3
+    },
+    {
+      "words": [
+        "remaining emission share",
+        "percent",
+        "2034",
+        "assumed"
+      ],
+      "description": "the emissions left after 10 years of a cut of 20 percent per year, 0.8 to the power of 10, precomputed because the formulas know no power; the yearly cut of 20 percent is the rate that the author's forum comments propose",
+      "number": 0.1073741824
+    },
+    {
+      "words": [
+        "remaining emission share",
+        "percent",
+        "2034",
+        "assumed",
+        "confidence"
+      ],
+      "number": 0.3
+    }
+  ],
+  "calc-validation": [
+    {
+      "context": [
+        "climate dividend in Germany",
+        "carbon price",
+        "EUR per tonne CO2-eq",
+        "covered emission",
+        "tonne CO2-eq",
+        "2024",
+        "greenhouse gas scope",
+        "remaining emission share",
+        "percent",
+        "assumed"
+      ],
+      "formula": "climate dividend revenue formula",
+      "words": [
+        "climate dividend in Germany",
+        "revenue",
+        "EUR",
+        "2024"
+      ],
+      "number": "35695000000",
+      "note": "55 * 649000000 * 1"
+    },
+    {
+      "context": [
+        "climate dividend in Germany",
+        "carbon price",
+        "EUR per tonne CO2-eq",
+        "covered emission",
+        "tonne CO2-eq",
+        "2024",
+        "2029",
+        "greenhouse gas scope",
+        "remaining emission share",
+        "percent",
+        "assumed"
+      ],
+      "formula": "climate dividend revenue formula",
+      "words": [
+        "climate dividend in Germany",
+        "revenue",
+        "EUR",
+        "2029"
+      ],
+      "number": "11696537600",
+      "note": "55 * 649000000 * 0.32768"
+    },
+    {
+      "context": [
+        "climate dividend in Germany",
+        "carbon price",
+        "EUR per tonne CO2-eq",
+        "covered emission",
+        "tonne CO2-eq",
+        "2024",
+        "2034",
+        "greenhouse gas scope",
+        "remaining emission share",
+        "percent",
+        "assumed"
+      ],
+      "formula": "climate dividend revenue formula",
+      "words": [
+        "climate dividend in Germany",
+        "revenue",
+        "EUR",
+        "2034"
+      ],
+      "number": "3832721440.768",
+      "note": "55 * 649000000 * 0.1073741824"
+    },
+    {
+      "context": [
+        "climate dividend in Germany",
+        "revenue",
+        "EUR",
+        "2024",
+        "returned share",
+        "percent",
+        "assumed",
+        "population"
+      ],
+      "formula": "annual climate dividend formula",
+      "words": [
+        "climate dividend in Germany",
+        "dividend per person",
+        "annual",
+        "EUR",
+        "2024"
+      ],
+      "number": "427.090470",
+      "note": "35695000000 * 1 / 83577140"
+    },
+    {
+      "context": [
+        "climate dividend in Germany",
+        "revenue",
+        "EUR",
+        "2029",
+        "returned share",
+        "percent",
+        "assumed",
+        "population"
+      ],
+      "formula": "annual climate dividend formula",
+      "words": [
+        "climate dividend in Germany",
+        "dividend per person",
+        "annual",
+        "EUR",
+        "2029"
+      ],
+      "number": "139.949005",
+      "note": "11696537600 * 1 / 83577140"
+    },
+    {
+      "context": [
+        "climate dividend in Germany",
+        "revenue",
+        "EUR",
+        "2034",
+        "returned share",
+        "percent",
+        "assumed",
+        "population"
+      ],
+      "formula": "annual climate dividend formula",
+      "words": [
+        "climate dividend in Germany",
+        "dividend per person",
+        "annual",
+        "EUR",
+        "2034"
+      ],
+      "number": "45.858490",
+      "note": "3832721440.768 * 1 / 83577140"
+    },
+    {
+      "context": [
+        "climate dividend in Germany",
+        "dividend per person",
+        "annual",
+        "EUR",
+        "2024"
+      ],
+      "formula": "monthly climate dividend formula",
+      "words": [
+        "climate dividend in Germany",
+        "dividend per person",
+        "monthly",
+        "EUR",
+        "2024"
+      ],
+      "number": "35.590872",
+      "note": "427.090470 / 12"
+    },
+    {
+      "context": [
+        "climate dividend in Germany",
+        "dividend per person",
+        "annual",
+        "EUR",
+        "2029"
+      ],
+      "formula": "monthly climate dividend formula",
+      "words": [
+        "climate dividend in Germany",
+        "dividend per person",
+        "monthly",
+        "EUR",
+        "2029"
+      ],
+      "number": "11.662417",
+      "note": "139.949005 / 12"
+    },
+    {
+      "context": [
+        "climate dividend in Germany",
+        "dividend per person",
+        "annual",
+        "EUR",
+        "2034"
+      ],
+      "formula": "monthly climate dividend formula",
+      "words": [
+        "climate dividend in Germany",
+        "dividend per person",
+        "monthly",
+        "EUR",
+        "2034"
+      ],
+      "number": "3.821541",
+      "note": "45.858490 / 12"
+    },
+    {
+      "context": [
+        "climate dividend in Germany",
+        "target monthly dividend",
+        "EUR",
+        "minimum",
+        "assumed",
+        "population",
+        "covered emission",
+        "tonne CO2-eq",
+        "2024",
+        "greenhouse gas scope",
+        "remaining emission share",
+        "percent",
+        "returned share"
+      ],
+      "formula": "required carbon price formula",
+      "words": [
+        "climate dividend in Germany",
+        "required carbon price",
+        "EUR per tonne CO2-eq",
+        "minimum",
+        "2024"
+      ],
+      "number": "772.670015",
+      "note": "500 * 12 * 83577140 / ( 649000000 * 1 * 1 )"
+    },
+    {
+      "context": [
+        "climate dividend in Germany",
+        "target monthly dividend",
+        "EUR",
+        "minimum",
+        "assumed",
+        "population",
+        "covered emission",
+        "tonne CO2-eq",
+        "2024",
+        "2029",
+        "greenhouse gas scope",
+        "remaining emission share",
+        "percent",
+        "returned share"
+      ],
+      "formula": "required carbon price formula",
+      "words": [
+        "climate dividend in Germany",
+        "required carbon price",
+        "EUR per tonne CO2-eq",
+        "minimum",
+        "2029"
+      ],
+      "number": "2358.001756",
+      "note": "500 * 12 * 83577140 / ( 649000000 * 0.32768 * 1 )"
+    },
+    {
+      "context": [
+        "climate dividend in Germany",
+        "target monthly dividend",
+        "EUR",
+        "minimum",
+        "assumed",
+        "population",
+        "covered emission",
+        "tonne CO2-eq",
+        "2024",
+        "2034",
+        "greenhouse gas scope",
+        "remaining emission share",
+        "percent",
+        "returned share"
+      ],
+      "formula": "required carbon price formula",
+      "words": [
+        "climate dividend in Germany",
+        "required carbon price",
+        "EUR per tonne CO2-eq",
+        "minimum",
+        "2034"
+      ],
+      "number": "7196.050281",
+      "note": "500 * 12 * 83577140 / ( 649000000 * 0.1073741824 * 1 )"
+    },
+    {
+      "context": [
+        "climate dividend in Germany",
+        "target monthly dividend",
+        "EUR",
+        "maximum",
+        "assumed",
+        "population",
+        "covered emission",
+        "tonne CO2-eq",
+        "2024",
+        "greenhouse gas scope",
+        "remaining emission share",
+        "percent",
+        "returned share"
+      ],
+      "formula": "required carbon price formula",
+      "words": [
+        "climate dividend in Germany",
+        "required carbon price",
+        "EUR per tonne CO2-eq",
+        "maximum",
+        "2024"
+      ],
+      "number": "1545.340031",
+      "note": "1000 * 12 * 83577140 / ( 649000000 * 1 * 1 )"
+    },
+    {
+      "context": [
+        "climate dividend in Germany",
+        "target monthly dividend",
+        "EUR",
+        "maximum",
+        "assumed",
+        "population",
+        "covered emission",
+        "tonne CO2-eq",
+        "2024",
+        "2029",
+        "greenhouse gas scope",
+        "remaining emission share",
+        "percent",
+        "returned share"
+      ],
+      "formula": "required carbon price formula",
+      "words": [
+        "climate dividend in Germany",
+        "required carbon price",
+        "EUR per tonne CO2-eq",
+        "maximum",
+        "2029"
+      ],
+      "number": "4716.003512",
+      "note": "1000 * 12 * 83577140 / ( 649000000 * 0.32768 * 1 )"
+    },
+    {
+      "context": [
+        "climate dividend in Germany",
+        "target monthly dividend",
+        "EUR",
+        "maximum",
+        "assumed",
+        "population",
+        "covered emission",
+        "tonne CO2-eq",
+        "2024",
+        "2034",
+        "greenhouse gas scope",
+        "remaining emission share",
+        "percent",
+        "returned share"
+      ],
+      "formula": "required carbon price formula",
+      "words": [
+        "climate dividend in Germany",
+        "required carbon price",
+        "EUR per tonne CO2-eq",
+        "maximum",
+        "2034"
+      ],
+      "number": "14392.100562",
+      "note": "1000 * 12 * 83577140 / ( 649000000 * 0.1073741824 * 1 )"
+    },
+    {
+      "context": [
+        "climate dividend in Switzerland",
+        "carbon price",
+        "CHF per tonne CO2-eq",
+        "covered emission",
+        "tonne CO2-eq",
+        "2024",
+        "CO2 levy scope",
+        "remaining emission share",
+        "percent",
+        "assumed"
+      ],
+      "formula": "climate dividend revenue formula",
+      "words": [
+        "climate dividend in Switzerland",
+        "revenue",
+        "CHF",
+        "2024"
+      ],
+      "number": "1200000000",
+      "note": "120 * 10000000 * 1"
+    },
+    {
+      "context": [
+        "climate dividend in Switzerland",
+        "carbon price",
+        "CHF per tonne CO2-eq",
+        "covered emission",
+        "tonne CO2-eq",
+        "2024",
+        "2029",
+        "CO2 levy scope",
+        "remaining emission share",
+        "percent",
+        "assumed"
+      ],
+      "formula": "climate dividend revenue formula",
+      "words": [
+        "climate dividend in Switzerland",
+        "revenue",
+        "CHF",
+        "2029"
+      ],
+      "number": "393216000",
+      "note": "120 * 10000000 * 0.32768"
+    },
+    {
+      "context": [
+        "climate dividend in Switzerland",
+        "carbon price",
+        "CHF per tonne CO2-eq",
+        "covered emission",
+        "tonne CO2-eq",
+        "2024",
+        "2034",
+        "CO2 levy scope",
+        "remaining emission share",
+        "percent",
+        "assumed"
+      ],
+      "formula": "climate dividend revenue formula",
+      "words": [
+        "climate dividend in Switzerland",
+        "revenue",
+        "CHF",
+        "2034"
+      ],
+      "number": "128849018.88",
+      "note": "120 * 10000000 * 0.1073741824"
+    },
+    {
+      "context": [
+        "climate dividend in Switzerland",
+        "revenue",
+        "CHF",
+        "2024",
+        "returned share",
+        "percent",
+        "assumed",
+        "population"
+      ],
+      "formula": "annual climate dividend formula",
+      "words": [
+        "climate dividend in Switzerland",
+        "dividend per person",
+        "annual",
+        "CHF",
+        "2024"
+      ],
+      "number": "61.797567",
+      "note": "1200000000 * 0.466 / 9048900; the refund of 61.80 CHF per person in 2025 (BAFU)"
+    },
+    {
+      "context": [
+        "climate dividend in Switzerland",
+        "revenue",
+        "CHF",
+        "2029",
+        "returned share",
+        "percent",
+        "assumed",
+        "population"
+      ],
+      "formula": "annual climate dividend formula",
+      "words": [
+        "climate dividend in Switzerland",
+        "dividend per person",
+        "annual",
+        "CHF",
+        "2029"
+      ],
+      "number": "20.249827",
+      "note": "393216000 * 0.466 / 9048900"
+    },
+    {
+      "context": [
+        "climate dividend in Switzerland",
+        "revenue",
+        "CHF",
+        "2034",
+        "returned share",
+        "percent",
+        "assumed",
+        "population"
+      ],
+      "formula": "annual climate dividend formula",
+      "words": [
+        "climate dividend in Switzerland",
+        "dividend per person",
+        "annual",
+        "CHF",
+        "2034"
+      ],
+      "number": "6.635463",
+      "note": "128849018.88 * 0.466 / 9048900"
+    },
+    {
+      "context": [
+        "climate dividend in Switzerland",
+        "dividend per person",
+        "annual",
+        "CHF",
+        "2024"
+      ],
+      "formula": "monthly climate dividend formula",
+      "words": [
+        "climate dividend in Switzerland",
+        "dividend per person",
+        "monthly",
+        "CHF",
+        "2024"
+      ],
+      "number": "5.149797",
+      "note": "61.797567 / 12"
+    },
+    {
+      "context": [
+        "climate dividend in Switzerland",
+        "dividend per person",
+        "annual",
+        "CHF",
+        "2029"
+      ],
+      "formula": "monthly climate dividend formula",
+      "words": [
+        "climate dividend in Switzerland",
+        "dividend per person",
+        "monthly",
+        "CHF",
+        "2029"
+      ],
+      "number": "1.687486",
+      "note": "20.249827 / 12"
+    },
+    {
+      "context": [
+        "climate dividend in Switzerland",
+        "dividend per person",
+        "annual",
+        "CHF",
+        "2034"
+      ],
+      "formula": "monthly climate dividend formula",
+      "words": [
+        "climate dividend in Switzerland",
+        "dividend per person",
+        "monthly",
+        "CHF",
+        "2034"
+      ],
+      "number": "0.552955",
+      "note": "6.635463 / 12"
+    },
+    {
+      "context": [
+        "climate dividend in Switzerland",
+        "target monthly dividend",
+        "CHF",
+        "minimum",
+        "assumed",
+        "population",
+        "covered emission",
+        "tonne CO2-eq",
+        "2024",
+        "CO2 levy scope",
+        "remaining emission share",
+        "percent",
+        "returned share"
+      ],
+      "formula": "required carbon price formula",
+      "words": [
+        "climate dividend in Switzerland",
+        "required carbon price",
+        "CHF per tonne CO2-eq",
+        "minimum",
+        "2024"
+      ],
+      "number": "11650.944206",
+      "note": "500 * 12 * 9048900 / ( 10000000 * 1 * 0.466 )"
+    },
+    {
+      "context": [
+        "climate dividend in Switzerland",
+        "target monthly dividend",
+        "CHF",
+        "minimum",
+        "assumed",
+        "population",
+        "covered emission",
+        "tonne CO2-eq",
+        "2024",
+        "2029",
+        "CO2 levy scope",
+        "remaining emission share",
+        "percent",
+        "returned share"
+      ],
+      "formula": "required carbon price formula",
+      "words": [
+        "climate dividend in Switzerland",
+        "required carbon price",
+        "CHF per tonne CO2-eq",
+        "minimum",
+        "2029"
+      ],
+      "number": "35555.860004",
+      "note": "500 * 12 * 9048900 / ( 10000000 * 0.32768 * 0.466 )"
+    },
+    {
+      "context": [
+        "climate dividend in Switzerland",
+        "target monthly dividend",
+        "CHF",
+        "minimum",
+        "assumed",
+        "population",
+        "covered emission",
+        "tonne CO2-eq",
+        "2024",
+        "2034",
+        "CO2 levy scope",
+        "remaining emission share",
+        "percent",
+        "returned share"
+      ],
+      "formula": "required carbon price formula",
+      "words": [
+        "climate dividend in Switzerland",
+        "required carbon price",
+        "CHF per tonne CO2-eq",
+        "minimum",
+        "2034"
+      ],
+      "number": "108507.873546",
+      "note": "500 * 12 * 9048900 / ( 10000000 * 0.1073741824 * 0.466 )"
+    },
+    {
+      "context": [
+        "climate dividend in Switzerland",
+        "target monthly dividend",
+        "CHF",
+        "maximum",
+        "assumed",
+        "population",
+        "covered emission",
+        "tonne CO2-eq",
+        "2024",
+        "CO2 levy scope",
+        "remaining emission share",
+        "percent",
+        "returned share"
+      ],
+      "formula": "required carbon price formula",
+      "words": [
+        "climate dividend in Switzerland",
+        "required carbon price",
+        "CHF per tonne CO2-eq",
+        "maximum",
+        "2024"
+      ],
+      "number": "23301.888412",
+      "note": "1000 * 12 * 9048900 / ( 10000000 * 1 * 0.466 )"
+    },
+    {
+      "context": [
+        "climate dividend in Switzerland",
+        "target monthly dividend",
+        "CHF",
+        "maximum",
+        "assumed",
+        "population",
+        "covered emission",
+        "tonne CO2-eq",
+        "2024",
+        "2029",
+        "CO2 levy scope",
+        "remaining emission share",
+        "percent",
+        "returned share"
+      ],
+      "formula": "required carbon price formula",
+      "words": [
+        "climate dividend in Switzerland",
+        "required carbon price",
+        "CHF per tonne CO2-eq",
+        "maximum",
+        "2029"
+      ],
+      "number": "71111.720007",
+      "note": "1000 * 12 * 9048900 / ( 10000000 * 0.32768 * 0.466 )"
+    },
+    {
+      "context": [
+        "climate dividend in Switzerland",
+        "target monthly dividend",
+        "CHF",
+        "maximum",
+        "assumed",
+        "population",
+        "covered emission",
+        "tonne CO2-eq",
+        "2024",
+        "2034",
+        "CO2 levy scope",
+        "remaining emission share",
+        "percent",
+        "returned share"
+      ],
+      "formula": "required carbon price formula",
+      "words": [
+        "climate dividend in Switzerland",
+        "required carbon price",
+        "CHF per tonne CO2-eq",
+        "maximum",
+        "2034"
+      ],
+      "number": "217015.747093",
+      "note": "1000 * 12 * 9048900 / ( 10000000 * 0.1073741824 * 0.466 )"
+    },
+    {
+      "context": [
+        "Germany",
+        "ETS1",
+        "nEHS",
+        "emission",
+        "tonne CO2-eq",
+        "2024"
+      ],
+      "formula": "emissions trading scope formula",
+      "words": [
+        "Germany",
+        "emissions trading scope",
+        "covered emission",
+        "tonne CO2-eq",
+        "2024"
+      ],
+      "number": "567800000",
+      "note": "273000000 + 294800000; 87 percent of the 649000000 of the greenhouse gas scope"
+    },
+    {
+      "context": [
+        "Germany",
+        "emissions trading scope",
+        "revenue",
+        "EUR",
+        "2024",
+        "climate dividend in Germany",
+        "returned share",
+        "percent",
+        "assumed",
+        "population"
+      ],
+      "formula": "annual climate dividend formula",
+      "words": [
+        "Germany",
+        "emissions trading scope",
+        "dividend per person",
+        "annual",
+        "EUR",
+        "2024"
+      ],
+      "number": "221.352394",
+      "note": "18500000000 * 1 / 83577140: the actual revenue of 2024 if it were returned completely per person"
+    },
+    {
+      "context": [
+        "Germany",
+        "emissions trading scope",
+        "dividend per person",
+        "annual",
+        "EUR",
+        "2024"
+      ],
+      "formula": "monthly climate dividend formula",
+      "words": [
+        "Germany",
+        "emissions trading scope",
+        "dividend per person",
+        "monthly",
+        "EUR",
+        "2024"
+      ],
+      "number": "18.446033",
+      "note": "221.352394 / 12"
+    },
+    {
+      "context": [
+        "climate dividend in Germany",
+        "D1",
+        "household size",
+        "CO2 cost per household",
+        "EUR",
+        "carbon price",
+        "EUR per tonne CO2-eq",
+        "nEHS price",
+        "2025",
+        "dividend per person",
+        "annual",
+        "2024"
+      ],
+      "formula": "household net effect formula",
+      "words": [
+        "climate dividend in Germany",
+        "D1",
+        "net effect per household",
+        "EUR"
+      ],
+      "number": "617.053799",
+      "note": "427.090470 * 1.7 - 109 * 55 / 55"
+    },
+    {
+      "context": [
+        "climate dividend in Germany",
+        "D5",
+        "household size",
+        "assumed",
+        "CO2 cost per household",
+        "EUR",
+        "carbon price",
+        "EUR per tonne CO2-eq",
+        "nEHS price",
+        "2025",
+        "dividend per person",
+        "annual",
+        "2024"
+      ],
+      "formula": "household net effect formula",
+      "words": [
+        "climate dividend in Germany",
+        "D5",
+        "net effect per household",
+        "EUR"
+      ],
+      "number": "584.889987",
+      "note": "427.090470 * 2.1 - 312 * 55 / 55"
+    },
+    {
+      "context": [
+        "climate dividend in Germany",
+        "D10",
+        "household size",
+        "CO2 cost per household",
+        "EUR",
+        "carbon price",
+        "EUR per tonne CO2-eq",
+        "nEHS price",
+        "2025",
+        "dividend per person",
+        "annual",
+        "2024"
+      ],
+      "formula": "household net effect formula",
+      "words": [
+        "climate dividend in Germany",
+        "D10",
+        "net effect per household",
+        "EUR"
+      ],
+      "number": "324.889987",
+      "note": "427.090470 * 2.1 - 572 * 55 / 55"
+    }
+  ]
+}

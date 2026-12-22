@@ -750,6 +750,10 @@ class views
         self::ALL_QUARANTINE,
         self::ALL_JOBS,
         self::FIND_DUPLICATES,
+        // the triples of every user use the verbs (verb::can_be_changed_by)
+        self::VERB_ADD,
+        self::VERB_EDIT,
+        self::VERB_DEL,
     ];
 
     // system masks that have a word as the main object

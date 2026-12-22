@@ -38,12 +38,14 @@ use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED_CONST . 'files.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_HELPER . 'Message.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\const\files;
 use Zukunft\ZukunftCom\main\php\shared\const\files AS files_shared;
 use Zukunft\ZukunftCom\main\php\shared\enum\language_codes;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 
@@ -173,7 +175,38 @@ class Translator
      */
     static function has_language_file(string $lan): bool
     {
-        return file_exists(files_shared::TRANSLATION_PATH . $lan . files::YAML);
+        // the file of a regional variant has only its own texts
+        $is_variant = array_key_exists($lan, languages::VARIANT_BASE);
+        return (!$is_variant and file_exists(files_shared::TRANSLATION_PATH . $lan . files::YAML));
+    }
+
+    /**
+     * @param string $lan the code id of a language e.g. "de_ch"
+     * @return bool true if the language has a text for every message: by its translation file e.g. de.yaml or,
+     *              for a regional variant e.g. Swiss German, by the translation file of its base language
+     */
+    static function has_texts(string $lan): bool
+    {
+        return (self::has_language_file($lan) or self::has_language_file(self::base_language($lan)));
+    }
+
+    /**
+     * @param string $lan the code id of a language e.g. "de_ch"
+     * @return string the language whose texts a regional variant shows e.g. "de" for "de_ch", else the language itself
+     */
+    static function base_language(string $lan): string
+    {
+        return languages::VARIANT_BASE[$lan] ?? $lan;
+    }
+
+    /**
+     * @param string $text a text in the base language of the regional variant e.g. "Straße"
+     * @param string $lan the code id of the language of the page e.g. "de_ch"
+     * @return string the text as the variant writes it e.g. "Strasse" in Swiss German, else the text unchanged
+     */
+    static function variant_text(string $text, string $lan): string
+    {
+        return strtr($text, languages::VARIANT_LETTERS[$lan] ?? []);
     }
 
     function get(?string $msg_id_txt): msg_id
@@ -205,7 +238,57 @@ class Translator
         }
     }
 
+    /**
+     * @param string $lan the code id of the language e.g. "de" or the regional variant "de_ch"
+     * @return array the texts of the language by their message id
+     */
     private function read(string $lan = ''): array
+    {
+        if (array_key_exists($lan, languages::VARIANT_BASE)) {
+            $result = $this->read_variant($lan);
+        } else {
+            $result = $this->read_file($lan);
+        }
+        return $result;
+    }
+
+    /**
+     * the texts of a regional variant e.g. Swiss German: the own text of its translation file if it has one,
+     * else the text of its base language with the letters of the variant e.g. "ss" for "ß"
+     *
+     * @param string $lan the code id of the regional variant e.g. "de_ch"
+     * @return array the texts of the variant by their message id
+     */
+    private function read_variant(string $lan): array
+    {
+        $own = [];
+        if (file_exists(files_shared::TRANSLATION_PATH . $lan . files::YAML)) {
+            $own = $this->read_file($lan);
+        }
+        $result = [];
+        foreach ($this->read_file(languages::VARIANT_BASE[$lan]) as $id => $entry) {
+            $result[$id] = $own[$id] ?? $this->variant_entry($entry, $lan);
+        }
+        return $result;
+    }
+
+    /**
+     * @param mixed $entry the text of a message in the base language or its parts e.g. ["text" => …, "tooltip" => …]
+     * @param string $lan the code id of the regional variant e.g. "de_ch"
+     * @return mixed the entry with each text as the variant writes it
+     */
+    private function variant_entry(mixed $entry, string $lan): mixed
+    {
+        $result = $entry;
+        if (is_array($entry)) {
+            $result = array_map(fn(mixed $part): mixed => $this->variant_entry($part, $lan), $entry);
+        } elseif (is_string($entry)) {
+            $result = self::variant_text($entry, $lan);
+        }
+        return $result;
+    }
+
+    private function read_file(string $lan = ''): array
     {
         $file_path = files_shared::TRANSLATION_PATH . $lan . files::YAML;;
         $result = yaml_parse_file($file_path);

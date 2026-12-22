@@ -90,7 +90,7 @@ class start_page_ui_tests
     // an explanation of the start view like the description of the pinned view of config.yaml
     const string INTRO_TEXT = 'This is a priority list of the biggest global issues to solve.';
     // the explanation in German like the description below the code id of German of the pinned view of config.yaml
-    const string INTRO_TEXT_DE = 'Dies ist eine Prioritätenliste der grössten globalen Probleme, die gelöst werden sollten.';
+    const string INTRO_TEXT_DE = 'Dies ist eine Prioritätenliste der größten globalen Probleme, die gelöst werden sollten.';
     // the code ids of the languages of the frontend type list, whose descriptions are never the one of the view itself
     const array INTRO_LANGUAGES = [languages::DEFAULT, languages::TRANSLATE];
 

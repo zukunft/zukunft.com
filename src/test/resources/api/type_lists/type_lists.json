@@ -9269,6 +9269,16 @@
                 "local_name": "Latina",
                 "usage": 100,
                 "wikimedia_code": "la"
+            },
+            {
+                "id": 149,
+                "name": "Swiss Standard German",
+                "code_id": "de_ch",
+                "description": "the standard German of Switzerland, which writes ss for \u00df and shows the German text if it has none of its own",
+                "wiki_code": "de",
+                "local_name": "Deutsch (Schweiz)",
+                "usage": 5000000,
+                "wikimedia_code": "de"
             }
         ],
         "language_forms": [
@@ -41217,6 +41227,60 @@
                 "user_text": "\"one\" = \"trillion\" * 1000000000000",
                 "ref_text": "{w4}={w365}*1000000000000",
                 "latex": "\\text{one} = \\text{tn} \\cdot 1000000000000"
+            },
+            {
+                "id": 466,
+                "name": "US DOT cap formula",
+                "description": "the US DOT value of a statistical life of 2024 in EUR at the ECB rate of 2024",
+                "type_id": 1,
+                "user_text": "\"US DOT VSL\",\"wealth cap level\",\"EUR\" = \"US DOT VSL\",\"USD\" \/ \"exchange rate\",\"USD per EUR\"",
+                "ref_text": "{t11863},{t11862},{w369}={t11863},{w543}\/{t430},{t527}",
+                "latex": "\\text{US DOT VSL},\\text{wealth cap level},\\text{EUR} = \\text{US DOT VSL},\\text{USD} \/ \\text{exchange rate},\\text{USD per EUR}"
+            },
+            {
+                "id": 467,
+                "name": "US EPA cap formula",
+                "description": "the US EPA value of a statistical life in USD of 2006, inflated to 2024 by the US consumer prices and converted to EUR",
+                "type_id": 1,
+                "user_text": "\"US EPA VSL\",\"wealth cap level\",\"EUR\" = \"US EPA VSL\",\"USD\" * \"US price ratio\" \/ \"exchange rate\",\"USD per EUR\"",
+                "ref_text": "{t11864},{t11862},{w369}={t11864},{w543}*{t11928}\/{t430},{t527}",
+                "latex": "\\text{US EPA VSL},\\text{wealth cap level},\\text{EUR} = \\text{US EPA VSL},\\text{USD} \\cdot \\text{US price ratio} \/ \\text{exchange rate},\\text{USD per EUR}"
+            },
+            {
+                "id": 468,
+                "name": "OECD cap formula",
+                "description": "the OECD base value of a statistical life in USD of 2005, inflated to 2024 by the US consumer prices and converted to EUR",
+                "type_id": 1,
+                "user_text": "\"OECD VSL\",\"wealth cap level\",\"EUR\" = \"OECD VSL\",\"USD\" * \"US price ratio\" \/ \"exchange rate\",\"USD per EUR\"",
+                "ref_text": "{t11865},{t11862},{w369}={t11865},{w543}*{t11928}\/{t430},{t527}",
+                "latex": "\\text{OECD VSL},\\text{wealth cap level},\\text{EUR} = \\text{OECD VSL},\\text{USD} \\cdot \\text{US price ratio} \/ \\text{exchange rate},\\text{USD per EUR}"
+            },
+            {
+                "id": 469,
+                "name": "Swiss cap formula",
+                "description": "the Swiss value of a statistical life in EUR at the ECB rate of 2024",
+                "type_id": 1,
+                "user_text": "\"Swiss VOSL\",\"wealth cap level\",\"EUR\" = \"Swiss VOSL\",\"CHF\" \/ \"exchange rate\",\"CHF per EUR\"",
+                "ref_text": "{t11866},{t11862},{w369}={t11866},{w556}\/{t430},{t535}",
+                "latex": "\\text{Swiss VOSL},\\text{wealth cap level},\\text{EUR} = \\text{Swiss VOSL},\\text{CHF} \/ \\text{exchange rate},\\text{CHF per EUR}"
+            },
+            {
+                "id": 470,
+                "name": "motor cover cap formula",
+                "description": "the minimum cover of the German motor liability insurance for personal injury taken as the cap",
+                "type_id": 1,
+                "user_text": "\"motor liability minimum cover\",\"wealth cap level\",\"EUR\" = \"motor liability minimum cover\",\"personal injury\",\"EUR\"",
+                "ref_text": "{t11965},{t11862},{w369}={t11965},{t11867},{w369}",
+                "latex": "\\text{motor liability minimum cover},\\text{wealth cap level},\\text{EUR} = \\text{motor liability minimum cover},\\text{personal injury},\\text{EUR}"
+            },
+            {
+                "id": 471,
+                "name": "cap in CHF formula",
+                "description": "the cap in CHF at the ECB rate of 2024 for the Swiss wealth bins",
+                "type_id": 1,
+                "user_text": "\"wealth cap level\",\"CHF\" = \"wealth cap level\",\"EUR\" * \"exchange rate\",\"CHF per EUR\"",
+                "ref_text": "{t11862},{w556}={t11862},{w369}*{t430},{t535}",
+                "latex": "\\text{wealth cap level},\\text{CHF} = \\text{wealth cap level},\\text{EUR} \\cdot \\text{exchange rate},\\text{CHF per EUR}"
             }
         ]
     }

@@ -115,6 +115,17 @@ class result_ui_tests
         $t->assert_text_not_contains($test_name, new system_form()->title_value(new result(), $msg),
             $res_page->val_formatted($msg));
 
+        // a result whose input has been deleted shows its old number with the grey outdated mark
+        $t->subheader($ts . 'outdated');
+        $test_name = 'the number of an outdated result has the outdated mark with its tooltip';
+        $res_old_cfg = $t_res->result_simple();
+        $res_old_cfg->outdated = true;
+        $res_old = new result($res_old_cfg->api_json([api_types::TEST_MODE, api_types::INCL_PHRASES]));
+        $t->assert_text_contains($test_name, $res_old->value_edit($msg), msg_id::RESULT_OUTDATED->text());
+        // negative: a current result has no mark
+        $test_name = '... but not the number of a current result';
+        $t->assert_text_not_contains($test_name, $res->value_edit($msg), msg_id::RESULT_OUTDATED->text());
+
         // below the title the page shows the formula with the numbers used and then in latex
         $t->subheader($ts . 'formula with numbers');
         $form = new system_form();

@@ -307,8 +307,8 @@ class data_object
     // per component that is being rendered its start, the api wait at the start and the time of
     // the components within it, the outermost first
     private array $html_step_starts = [];
-    // called with the name of each step at its end, so that the test log can show what a long page creation does;
-    // null outside the tests
+    // called with the name of each step at its end, so that the test log can show what a long page creation does,
+    // and with a closure for the detail of a long step; null outside the tests
     public ?Closure $on_step = null;
 
 
@@ -981,6 +981,22 @@ class data_object
         }
         if ($this->on_step !== null) {
             ($this->on_step)($cmp_typ);
+        }
+    }
+
+    /**
+     * name the step that runs again while it runs, so that the test log shows a long php loop within one step e.g.
+     * the calculation of the calculator copies, which reads no sql and ends no step for many seconds
+     *
+     * @param string $step the name of the step that runs e.g. ui_list::STEP_CALC_COPIES
+     * @param Closure|null $detail returns the data that the step works on e.g. the result that is calculated;
+     *                             called only if the test log writes a line, because e.g. a result name is costly
+     * @return void
+     */
+    function progress(string $step, ?Closure $detail = null): void
+    {
+        if ($this->on_step !== null) {
+            ($this->on_step)($step, $detail);
         }
     }
 

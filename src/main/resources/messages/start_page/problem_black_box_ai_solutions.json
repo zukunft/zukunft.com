@@ -1221,7 +1221,7 @@
       "translations": {
         "de": {
           "name": "Lösung gegen Blackbox-KI",
-          "description": "eine Massnahme, die den Verlust durch Entscheidungen auf der Grundlage von Blackbox-KI verringert, hier nach ihrem Anteil am vermiedenen Verlust eingestuft"
+          "description": "eine Maßnahme, die den Verlust durch Entscheidungen auf der Grundlage von Blackbox-KI verringert, hier nach ihrem Anteil am vermiedenen Verlust eingestuft"
         },
         "it": {
           "name": "soluzione all'IA a scatola nera",
@@ -1555,7 +1555,7 @@
       "translations": {
         "de": {
           "name": "Governance der Rechenleistung",
-          "description": "Regeln dazu, wer die grössten Modelle mit wie viel Rechenleistung trainieren darf"
+          "description": "Regeln dazu, wer die größten Modelle mit wie viel Rechenleistung trainieren darf"
         },
         "it": {
           "name": "governance della potenza di calcolo",
@@ -3610,7 +3610,7 @@
       "translations": {
         "de": {
           "name": "internationale KI-Verträge",
-          "description": "Abkommen zwischen Staaten über die Regeln für die grössten Modelle"
+          "description": "Abkommen zwischen Staaten über die Regeln für die größten Modelle"
         },
         "it": {
           "name": "trattati internazionali sull'IA",
@@ -4028,7 +4028,7 @@
       "translations": {
         "de": {
           "name": "Sortierung der Lösungen gegen Blackbox-KI",
-          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen Blackbox-KI, der grösste potenzielle Gewinn oben"
+          "description": "die eigene Standardsortierung der Tabelle der Lösungen gegen Blackbox-KI, der größte potenzielle Gewinn oben"
         },
         "it": {
           "name": "ordinamento delle soluzioni all'IA a scatola nera",

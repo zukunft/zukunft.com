@@ -265,11 +265,12 @@ class group extends sandbox_named
         $vars = parent::api_array($typ_lst, $msg);
         $vars[json_fields::ID] = $this->id();
         $vars[json_fields::PHRASES] = $this->phr_lst()->api_array($typ_lst, $msg);
+        // the stored and not the shown text of a regional variant (sandbox_named::name_to_edit)
         if ($this->description != null) {
-            $vars[json_fields::NAME] = $this->name;
+            $vars[json_fields::NAME] = $this->name_to_edit();
         }
         if ($this->description != null) {
-            $vars[json_fields::DESCRIPTION] = $this->description;
+            $vars[json_fields::DESCRIPTION] = $this->description_to_edit();
         }
         return array_filter($vars, fn($value) => !is_null($value) && $value !== '');
     }

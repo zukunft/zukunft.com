@@ -86,6 +86,8 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     const MEASURE = {recalculate: 'calc recalculate', panel: 'calc result panel', readOnly: 'calc read only fields', warnings: 'calc warnings'};
     // the icon in front of the text of a button by its kind, the same as icons CALC_ADD, CALC_IMPORT, CALC_DOWNLOAD and CALC_REPORT
     const ICON = {add: 'fas fa-plus', fileImport: 'fas fa-file-import', download: 'fas fa-download', report: 'fas fa-file-pdf'};
+    // the url schemes that a link of the data may use, the same as html_base LINK_SCHEMES
+    const LINK_SCHEMES = ['http', 'https', 'mailto'];
     // the operand name that reads the number of the previous row, the same as phrase_types PRIOR_NAME
     const PRIOR_NAME = 'prior';
     // the word of a value of the check table, the same as words EXPECTED
@@ -352,6 +354,14 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
 
     function esc(text) {
         const result = String(text).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+        return result;
+    }
+
+    /* the url of a link of the data or '' if its scheme is not allowed e.g. javascript:, the same check as html_base::url_scheme_allowed */
+    function safeUrl(url) {
+        // a browser ignores the control chars and spaces e.g. of 'java\tscript:', so the check does too
+        const scheme = /^([a-z][a-z0-9+.\-]*):/i.exec(String(url).replace(/[\x00-\x20\x7f]/g, ''));
+        const result = scheme === null || LINK_SCHEMES.includes(scheme[1].toLowerCase()) ? String(url) : '';
         return result;
     }
 
@@ -4142,7 +4152,8 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
     function sourceList() {
         const html = pageSources.map(function (name) {
             const src = sources.get(name);
-            const text = src.url ? '<a href="' + esc(src.url) + '">' + esc(name) + '</a>' : esc(name);
+            const url = safeUrl(src.url || '');
+            const text = url !== '' ? '<a href="' + esc(url) + '">' + esc(name) + '</a>' : esc(name);
             return block('li', text, '', name);
         }).join('');
         const result = html === '' ? '' : block('div', block('h2', esc(TEXTS[TXT.sources])) + block('ol', html), STYLE.sources);

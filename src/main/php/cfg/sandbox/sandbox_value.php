@@ -893,12 +893,15 @@ class sandbox_value extends sandbox_multi
             $this::FLD_ALL_OWNER,
             sandbox::FLD_LST_ALL);
         if ($this::class == result::class) {
+            // not in the pure key value tables, whose results are never saved by a job (result::save_outdated)
+            $std_fields = array_merge($std_fields, result_db::FLD_ALL_OUTDATED);
             $std_usr_fields = array_merge(
                 $this::FLD_ALL_CHANGER,
                 $fld_par_usr,
                 $this::FLD_ALL_SOURCE,
                 $this::FLD_ALL_CHANGED,
-                sandbox::FLD_LST_ALL);
+                sandbox::FLD_LST_ALL,
+                result_db::FLD_ALL_OUTDATED);
         } else {
             $std_usr_fields = array_merge(
                 $this::FLD_ALL_CHANGER,
@@ -1897,8 +1900,8 @@ class sandbox_value extends sandbox_multi
         $id_fields = $this->sql_id_fields();
         // get the db key values related to the db prime key
         $id_lst = $this->sql_id_val($id_fields);
-        // add the user id if a user-specific value should be saved
-        if ($sc_par_lst->is_usr_tbl()) {
+        // add the user id if a user-specific value should be saved, but not for the rows of all users (USER_TBL)
+        if ($sc_par_lst->is_usr_tbl_and_select()) {
             if (!is_array($id_fields)) {
                 $id_fields = [$id_fields];
             }
@@ -2061,14 +2064,11 @@ class sandbox_value extends sandbox_multi
         // merge all together and create the function
         $qp->sql = $qp_func->sql . ' ' . $sql . ';';
 
-        // create the function call
-        $qp->call_sql = ' ' . sql::SELECT . ' ' . $qp->name . ' (';
+        $qp->par = $par_lst_out->values();
 
-        $call_val_str = $par_lst_out->par_sql($sc);
-
-        $qp->call_sql .= $call_val_str . ');';
-
-        return $qp;
+        // create the prepared function call
+        // the values are given by pg_execute and never become part of the sql (sql injection)
+        return $sc->sql_call($qp, $qp->name, $par_lst_out);
     }
 
     /**

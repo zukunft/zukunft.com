@@ -7,9 +7,10 @@
     --------------------
 
     the start page of each major language with a translation file e.g. index.html and index_de.html and the short url
-    page of each pinned view e.g. /pv; started as root by script/server_admin.sh update-pinned-pages, also from the
-    button of the server admin page, and at the end of its program update and database upgrade, because the docroot
-    belongs to root and the url of a pinned view needs the ids of the database of this pod
+    page of each pinned view e.g. /pv; started as the web user by script/server_admin.sh update-pinned-pages, also from
+    the button of the server admin page, and at the end of its program update and database upgrade, because the url of
+    a pinned view needs the ids of the database of this pod; with a stage folder as parameter the pages are written
+    there, because the docroot belongs to root, who copies them
 
     this entry point only bootstraps the backend, reads the languages and the configuration of the start page from the
     database (startup_config) and hands over to the pinned_pages class of the frontend, which the test run uses to
@@ -60,6 +61,9 @@ if (PHP_SAPI !== 'cli') {
 const PINNED_PAGES_EXIT_OK = 0;
 const PINNED_PAGES_EXIT_ERROR = 1;
 
+// the folder of the web user for the pages e.g. "/tmp/tmp.x1/", '' to write them into the docroot
+$stage = $argv[1] ?? '';
+
 // no interactive debugging on the command line
 global $debug;
 $debug = 0;
@@ -96,7 +100,7 @@ $error_text = $cfg_msg->text();
 if ($is_updated) {
     $msg = new user_message();
     $lan_lst = $sys->typ_lst->lan->major_languages();
-    new pinned_pages($startup)->update(ROOT_PATH, $lan_lst, $msg);
+    new pinned_pages($startup)->update(ROOT_PATH, $lan_lst, $msg, $stage);
     $is_updated = $msg->is_ok();
     $error_text = $msg->text();
 }

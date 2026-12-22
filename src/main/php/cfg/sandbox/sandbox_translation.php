@@ -92,6 +92,9 @@ class sandbox_translation
     // the ids of the sandbox_multi objects e.g. of the groups by each name that they have for any user and in any
     // language, read with one query for all names that are saved (load_names), null if not yet read
     private ?array $name_ids = null;
+    // the ids of the sandbox objects e.g. of the words by each name and class that they have for any user and in any
+    // language, read with one query per class for all names that are saved (load_names), null if not yet read
+    private ?array $class_name_ids = null;
 
 
     /*
@@ -237,10 +240,10 @@ class sandbox_translation
 
     /**
      * read the translations that are in the database for many objects with one query per table before the objects
-     * are saved one by one e.g. the groups of the values of an import, so that the save needs no read per object
-     * after a failed read each object reads its own translations
+     * are saved one by one e.g. the groups of the values or the words of an import, so that the save needs no read
+     * per object; after a failed read each object reads its own translations
      *
-     * @param sandbox_multi[] $sbx_lst the objects to save, of which only the ones with translations are read
+     * @param sandbox[]|sandbox_multi[] $sbx_lst the objects to save, of which only the ones with translations are read
      * @param user_message $msg to report a failed read
      */
     function load_for_save(array $sbx_lst, user_message $msg): void
@@ -260,26 +263,31 @@ class sandbox_translation
             // each object knows the names of the list, so that the save of the next one needs no read
             $sbx->sbx_trl = $this;
             // also the default name of an object that this list adds is used, which is checked when it is saved
-            $this->add_name($sbx->name_given(), $sbx->id());
+            $name = ($sbx instanceof sandbox_multi) ? $sbx->name_given() : $sbx->name();
+            $this->add_object_name($sbx, $name ?? '');
         }
     }
 
     /**
      * create the sql statement to load the objects that have one of the names for any user and in any language
      * from the standard and the user tables of all table types e.g. of the prime, the main and the big groups
+     * or of the one table of a word
      *
-     * @param sandbox_multi $sbx an object of the class whose names are selected
+     * @param sandbox|sandbox_multi $sbx an object of the class whose names are selected
      * @param sql_creator $sc with the target db_type set
      * @param array $names the names to select, given as one list parameter
      * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
      */
-    function load_sql_by_names(sandbox_multi $sbx, sql_creator $sc, array $names): sql_par
+    function load_sql_by_names(sandbox|sandbox_multi $sbx, sql_creator $sc, array $names): sql_par
     {
         $qp = new sql_par($sbx::class);
         $qp->name .= sandbox::QUERY_TRANSLATED_NAMES;
         $is_mysql = $sc->db_type() == sql_db::MYSQL;
-        foreach ([sql_type::MOST, sql_type::PRIME, sql_type::BIG] as $tbl_typ) {
-            foreach ([[$tbl_typ], [$tbl_typ, sql_type::USER]] as $tbl_typ_lst) {
+        // a sandbox_multi object has a table per table type e.g. a group, a sandbox object one table e.g. a word
+        $tbl_types = ($sbx instanceof sandbox_multi) ? [sql_type::MOST, sql_type::PRIME, sql_type::BIG] : [null];
+        foreach ($tbl_types as $tbl_typ) {
+            $std_typ_lst = ($tbl_typ === null) ? [] : [$tbl_typ];
+            foreach ([$std_typ_lst, array_merge($std_typ_lst, [sql_type::USER])] as $tbl_typ_lst) {
                 $qp_tbl = new sql_par($sbx::class);
                 $sc->set_class($sbx::class, new sql_type_list($tbl_typ_lst));
                 $sc->set_name($qp->name);
@@ -301,8 +309,9 @@ class sandbox_translation
 
     /**
      * read which objects have one of the translated names of the given objects, with no query if none has a name
+     * and one query per class whose names are checked e.g. for a word also the triples and formulas
      *
-     * @param sandbox_multi[] $sbx_lst the objects whose translated names are checked
+     * @param sandbox[]|sandbox_multi[] $sbx_lst the objects whose translated names are checked
      * @param user_message $msg to report a failed read
      */
     private function load_names(array $sbx_lst, user_message $msg): void
@@ -318,28 +327,113 @@ class sandbox_translation
             }
         }
         $this->name_ids = [];
+        $this->class_name_ids = [];
+        $read_ok = true;
         if ($names != []) {
-            $first = reset($sbx_lst);
-            $qp = $this->load_sql_by_names($first, $db_con->sql_creator(), array_values(array_unique($names)));
-            $db_rows = $db_con->get($qp, $msg, 'objects with one of ' . count($names) . ' translated names');
-            // a failed read is reported on $msg by the db layer
-            if (is_array($db_rows)) {
-                $this->set_name_rows($first, $db_rows);
+            $names = array_values(array_unique($names));
+            foreach ($this->name_check_objects($sbx_lst) as $chk) {
+                $qp = $this->load_sql_by_names($chk, $db_con->sql_creator(), $names);
+                $db_rows = $db_con->get($qp, $msg, $chk::class . ' with one of ' . count($names) . ' translated names');
+                // a failed read is reported on $msg by the db layer
+                if (is_array($db_rows)) {
+                    $this->set_name_rows($chk, $db_rows);
+                } else {
+                    $read_ok = false;
+                }
             }
+        }
+        // after a failed read each translated name of a sandbox object is read from the database again
+        if (!$read_ok) {
+            $this->class_name_ids = null;
+        }
+    }
+
+    /**
+     * public only so that a unit test can check the classes without database
+     * @param sandbox[]|sandbox_multi[] $sbx_lst the objects whose translated names are checked
+     * @return array one empty object of each class whose names are read e.g. a word, a triple and a formula for words
+     *               or the first group for groups, because a group checks only the groups
+     */
+    function name_check_objects(array $sbx_lst): array
+    {
+        $result = [];
+        foreach ($sbx_lst as $sbx) {
+            if ($sbx instanceof sandbox_multi) {
+                $result[$sbx::class] ??= $sbx;
+            } elseif ($sbx->has_translations()) {
+                foreach ($sbx->translated_name_check_objects() as $chk) {
+                    $result[$chk::class] ??= $chk;
+                }
+            }
+        }
+        return array_values($result);
+    }
+
+    /**
+     * public only so that a unit test can check the names without database
+     * @param sandbox|sandbox_multi $sbx an object of the class of the rows
+     * @param array $db_rows the rows of load_sql_by_names
+     */
+    function set_name_rows(sandbox|sandbox_multi $sbx, array $db_rows): void
+    {
+        if ($sbx instanceof sandbox_multi) {
+            $this->name_ids = [];
+        } else {
+            $this->class_name_ids ??= [];
+            $this->class_name_ids[$sbx::class] = [];
+        }
+        foreach ($db_rows as $db_row) {
+            $this->add_class_name($sbx, $db_row[$sbx->name_field()] ?? '', $db_row[$sbx->id_field()]);
+        }
+    }
+
+    /**
+     * remember a name that the object has e.g. a translated name that is saved, so that the next object of the list
+     * does not get it; nothing for a sandbox object if the names have not been read in one block, because then each
+     * name is read from the database
+     *
+     * @param sandbox|sandbox_multi $sbx the object that has the name
+     * @param string $name a name of the object for any user and in any language
+     */
+    private function add_object_name(sandbox|sandbox_multi $sbx, string $name): void
+    {
+        if ($sbx instanceof sandbox_multi or $this->class_name_ids !== null) {
+            $this->add_class_name($sbx, $name, $sbx->id());
+        }
+    }
+
+    /**
+     * @param sandbox|sandbox_multi $sbx an object of the class that has the name
+     * @param string $name a name of the object for any user and in any language
+     * @param int|string $id the id of the object, which postgres and mysql may return as a text
+     */
+    private function add_class_name(sandbox|sandbox_multi $sbx, string $name, int|string $id): void
+    {
+        if ($sbx instanceof sandbox_multi) {
+            $this->add_name($name, $id);
+        } elseif ($name != '') {
+            $this->class_name_ids[$sbx::class][$name][] = (string)$id;
         }
     }
 
     /**
      * public only so that a unit test can check the names without database
-     * @param sandbox_multi $sbx an object of the class of the rows
-     * @param array $db_rows the rows of load_sql_by_names
+     * @param sandbox $sbx the object whose translated name is checked
+     * @param string $name the translated name
+     * @return bool true if the name has to be checked in the database, because another object of a checked class
+     *              has it for any user and in any language or because the names have not been read in one block
      */
-    function set_name_rows(sandbox_multi $sbx, array $db_rows): void
+    function may_have_other_with_name(sandbox $sbx, string $name): bool
     {
-        $this->name_ids = [];
-        foreach ($db_rows as $db_row) {
-            $this->add_name($db_row[$sbx->name_field()], $db_row[$sbx->id_field()]);
+        $result = ($this->class_name_ids === null);
+        foreach ($this->class_name_ids ?? [] as $class => $names) {
+            $ids = $names[$name] ?? [];
+            if ($class == $sbx::class) {
+                $ids = array_diff($ids, [(string)$sbx->id()]);
+            }
+            $result = ($result or $ids != []);
         }
+        return $result;
     }
 
     /**
@@ -366,23 +460,27 @@ class sandbox_translation
     }
 
     /**
-     * @param sandbox_multi[] $sbx_lst the objects to save
-     * @return array per table type and id the first object with translations; an object that is given twice reads its
+     * @param sandbox[]|sandbox_multi[] $sbx_lst the objects to save
+     * @return array per table type or class and id the first object with translations; an object that is given twice reads its
      *               rows again for the second save, because the first save has changed them
      */
     function by_table(array $sbx_lst): array
     {
         $result = [];
         foreach ($sbx_lst as $sbx) {
-            if ($sbx->has_translations() and $sbx->is_id_set()) {
-                $result[$sbx->table_type()->value][$sbx->id()] ??= $sbx;
+            // a sandbox object e.g. a word has one table, which needs no table type
+            $is_multi = ($sbx instanceof sandbox_multi);
+            $id_set = $is_multi ? $sbx->is_id_set() : $sbx->id() != 0;
+            if ($sbx->has_translations() and $id_set) {
+                $tbl = $is_multi ? $sbx->table_type()->value : $sbx::class;
+                $result[$tbl][$sbx->id()] ??= $sbx;
             }
         }
         return $result;
     }
 
     /**
-     * @param sandbox_multi[] $tbl_lst the objects of one table by their id
+     * @param sandbox[]|sandbox_multi[] $tbl_lst the objects of one table by their id
      * @param array $db_rows the rows of load_sql for these ids; an object without row has no translation yet
      * @param user_message $msg to report a row of an object that has not been requested
      */
@@ -505,9 +603,7 @@ class sandbox_translation
                 }
             }
             // the next object of a list must not get the name that is written here
-            if ($sbx instanceof sandbox_multi) {
-                $this->add_name($trl->name ?? '', $sbx->id());
-            }
+            $this->add_object_name($sbx, $trl->name ?? '');
         }
     }
 
@@ -558,8 +654,9 @@ class sandbox_translation
             $result = $this->multi_name_is_free($sbx, $trl, $msg);
         } elseif (($trl->name ?? '') != '') {
             foreach ($sbx->translated_name_check_objects() as $chk) {
-                // the first object that has the name is reported
-                if ($result) {
+                // the first object that has the name is reported, and only a name that the block read of the list
+                // has found for another object is read again in the language
+                if ($result and $this->may_have_other_with_name($sbx, $trl->name)) {
                     $chk->load_by_name_in_language($trl->name, $trl->lan_id, $msg);
                     if ($sbx->is_other_object_with_name($chk)) {
                         $this->add_name_used($trl, $chk->dsp_id(), $msg);

@@ -1094,7 +1094,7 @@
       "translations": {
         "de": {
           "name": "strukturierte Pädagogik",
-          "description": "Lehrkräfte erhalten tägliche Unterrichtspläne, passende Schülerbücher und regelmässige Unterstützung, um Lesen und Mathematik Schritt für Schritt zu unterrichten"
+          "description": "Lehrkräfte erhalten tägliche Unterrichtspläne, passende Schülerbücher und regelmäßige Unterstützung, um Lesen und Mathematik Schritt für Schritt zu unterrichten"
         },
         "it": {
           "name": "pedagogia strutturata",
@@ -1325,7 +1325,7 @@
       "translations": {
         "de": {
           "name": "Coaching von Lehrkräften",
-          "description": "ein erfahrener Coach beobachtet regelmässig den Unterricht und gibt jeder Lehrkraft Rückmeldung"
+          "description": "ein erfahrener Coach beobachtet regelmäßig den Unterricht und gibt jeder Lehrkraft Rückmeldung"
         },
         "it": {
           "name": "coaching degli insegnanti",
@@ -2306,7 +2306,7 @@
       "translations": {
         "de": {
           "name": "Förderunterricht",
-          "description": "Unterricht in kleinen Gruppen für die Kinder, die weit zurückgefallen sind, z. B. nach den Schulschliessungen"
+          "description": "Unterricht in kleinen Gruppen für die Kinder, die weit zurückgefallen sind, z. B. nach den Schulschließungen"
         },
         "it": {
           "name": "tutoraggio di recupero",
@@ -2438,7 +2438,7 @@
       "translations": {
         "de": {
           "name": "Lernstandserhebungen",
-          "description": "regelmässige nationale Tests in Lesen und Mathematik, deren Ergebnisse den Schulen und Eltern mitgeteilt werden"
+          "description": "regelmäßige nationale Tests in Lesen und Mathematik, deren Ergebnisse den Schulen und Eltern mitgeteilt werden"
         },
         "it": {
           "name": "valutazioni dell'apprendimento",
@@ -3434,7 +3434,7 @@
       "translations": {
         "de": {
           "name": "Sortierung der Lösungen für die Bildung",
-          "description": "die eigene Standardsortierung der Tabelle der Lösungen für die Bildung, der grösste potenzielle Gewinn oben"
+          "description": "die eigene Standardsortierung der Tabelle der Lösungen für die Bildung, der größte potenzielle Gewinn oben"
         },
         "it": {
           "name": "ordinamento delle soluzioni per l'istruzione",

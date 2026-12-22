@@ -650,8 +650,10 @@ class pod_check
     private function view_title(array $view_names, string $code_id, array $phrase_views): string
     {
         $result = '';
-        // a visitor gets the start view instead of an admin view (frontend::admin_mask_denied)
-        if (in_array($code_id, views::ADMIN_MASK_CODE_IDS, true)) {
+        // a visitor gets the start view instead of an admin view (frontend::admin_mask_denied), unless the ip block
+        // of http/view.php comes first e.g. for the verb edit
+        $is_blocked_first = in_array($code_id, views::IP_BLOCKED_MASKS_CODE_IDS, true);
+        if (in_array($code_id, views::ADMIN_MASK_CODE_IDS, true) and !$is_blocked_first) {
             $code_id = views::START_CODE;
         }
         // a view for a phrase without a phrase shows the search with the hint to select a phrase first

@@ -915,7 +915,8 @@ class component extends sandbox_code_id
     function name_sub_title(): string
     {
         // one size below the page title (see system_page::view_title)
-        return new html_base()->text_h3($this->name());
+        $html = new html_base();
+        return $html->text_h3($html->esc($this->name()));
     }
 
     /**
@@ -923,7 +924,8 @@ class component extends sandbox_code_id
      */
     function description_text(): string
     {
-        return new html_base()->p($this->get_description());
+        $html = new html_base();
+        return $html->p($html->esc($this->get_description()));
     }
 
     /**
@@ -931,7 +933,8 @@ class component extends sandbox_code_id
      */
     function details_start(): string
     {
-        return new html_base()->details_start($this->name());
+        $html = new html_base();
+        return $html->details_start($html->esc($this->name()));
     }
 
     /**
