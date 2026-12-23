@@ -341,7 +341,7 @@ class job extends db_object_seq_id_user
             $result = true;
         } else {
             // the type of a job can be set once if not defined already
-            if ($type_id === null) {
+            if ($this->type_id === null) {
                 $this->type_id = $type_id;
                 $result = true;
             } else {
@@ -372,8 +372,8 @@ class job extends db_object_seq_id_user
             $this->status_id = $sta_id;
             $result = true;
         } else {
-            // the type of a job can be set once if not defined already
-            if ($sta_id === null) {
+            // the status of a job can be set once if not defined already
+            if ($this->status_id === null) {
                 $this->status_id = $sta_id;
                 $result = true;
             } else {

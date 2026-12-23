@@ -79,8 +79,17 @@ class install_steps_tests
     const string ANSIBLE_CMD = 'cmd';
     // the key of the condition of a task and the conditions of an initial install with and without the tests
     const string ANSIBLE_WHEN = 'when';
-    const string WHEN_INITIAL = 'zukunft_initial_install';
-    const string WHEN_INITIAL_TESTS = self::WHEN_INITIAL . ' and zukunft_run_tests';
+    const string WHEN_INITIAL = 'zukunft_initial_install | bool';
+    const string WHEN_INITIAL_TESTS = self::WHEN_INITIAL . ' and zukunft_run_tests | bool';
+    // a switch of the role used without "| bool", which fails with a value of the command line, because it is a text
+    const string SWITCH_NO_BOOL_PATTERN = '/(?:when:|that:|and|or|if) (?:zukunft_(?:initial_install|reset_existing_db'
+        . '|run_tests|manage_\w+|certbot_staging|certbot_redirect))\b(?! \| bool)/';
+    const string SAMPLE_SWITCH_NO_BOOL = 'when: zukunft_initial_install and zukunft_db == \'postgres\'';
+    // a php package in the list of the role and its install by install.sh
+    const string ROLE_PHP_PACKAGE_PATTERN = '/^  - (php-\w+)$/m';
+    const string INSTALL_PACKAGE = 'apt-get install -y ';
+    const string SAMPLE_INSTALL_PHP = self::INSTALL_PACKAGE . "php-cli\n";
+    const array SAMPLE_ROLE_PHP = [self::INSTALL_PACKAGE . 'php-zip'];
     // a script of the program in a command of the role e.g. "php {{ zukunft_www_root }}/test/test.php" with its
     // sub-command e.g. "update-pinned-pages" of server_admin.sh
     const string ROLE_SCRIPT_PATTERN = '/\{\{ zukunft_www_root \}\}\/(\S+)( [a-z-]+)?/';
@@ -574,6 +583,24 @@ class install_steps_tests
     private function run_ansible(test_cleanup $t, string $ts): void
     {
         $t->subheader($ts . 'install.sh ansible');
+        // e.g. -e zukunft_initial_install=true of the README would else stop the install with ansible 2.19 of Debian 13
+        $test_name = 'the role reads each switch as true or false, also if it is given on the command line';
+        $env_template = (string)file_get_contents(test_files::ANSIBLE_ENV_TEMPLATE);
+        $role_text = $this->role_tasks_text() . $env_template;
+        $t->assert($test_name, preg_match_all(self::SWITCH_NO_BOOL_PATTERN, $role_text), 0);
+        // negative: a switch without the conversion is found
+        $test_name = '... but not a switch without the conversion';
+        $t->assert($test_name, preg_match_all(self::SWITCH_NO_BOOL_PATTERN, self::SAMPLE_SWITCH_NO_BOOL), 1);
+        // e.g. a pod of install.sh without php-mbstring would else stop with a fatal error at the first mb_ function
+        $test_name = 'install.sh installs each php package of the role';
+        $defaults = (string)file_get_contents(test_files::ANSIBLE_DEFAULTS);
+        preg_match_all(self::ROLE_PHP_PACKAGE_PATTERN, $defaults, $matches);
+        $packages = array_map(fn(string $package) => self::INSTALL_PACKAGE . $package, $matches[1]);
+        $install_text = (string)file_get_contents(test_files::INSTALL_SCRIPT);
+        $t->assert($test_name, $this->missing_texts($install_text, $packages), []);
+        $test_name = '... but not an install without the zip';
+        $missing = $this->missing_texts(self::SAMPLE_INSTALL_PHP, self::SAMPLE_ROLE_PHP);
+        $t->assert($test_name, $missing, self::SAMPLE_ROLE_PHP);
         $folder = $this->set_env_copy();
         $env_example = (string)file_get_contents(test_files::ENV_EXAMPLE);
         // e.g. a key added to the template of the role would else be empty on a pod installed by install.sh ansible

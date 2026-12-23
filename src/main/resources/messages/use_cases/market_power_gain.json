@@ -2962,6 +2962,14 @@
         "EUR"
       ],
       "description": "the potential loss of market power per year of the start page table, the world GDP of 110.047109 trillion times the assumed deadweight loss of the markups of 1.4539 percent of the GDP (problem_market_power.json); the loss calculator of market power explains it",
+      "translations": {
+        "de": {"description": "der potenzielle Verlust durch Marktmacht pro Jahr der Tabelle der Startseite, das Welt-BIP von 110,047109 Billionen mal den angenommenen Wohlfahrtsverlust der Preisaufschläge von 1,4539 Prozent des BIP (problem_market_power.json); der Rechner für den Verlust durch Marktmacht erklärt ihn"},
+        "it": {"description": "la perdita potenziale da potere di mercato all'anno della tabella della pagina iniziale, il PIL mondiale di 110,047109 migliaia di miliardi moltiplicato per la perdita secca ipotizzata dei ricarichi dell'1,4539 per cento del PIL (problem_market_power.json); il calcolatore della perdita da potere di mercato la spiega"},
+        "fr": {"description": "la perte potentielle due au pouvoir de marché par an du tableau de la page d'accueil, le PIB mondial de 110,047109 billions multiplié par la perte sèche supposée des marges de 1,4539 pour cent du PIB (problem_market_power.json) ; le calculateur de la perte due au pouvoir de marché l'explique"},
+        "es": {"description": "la pérdida potencial por poder de mercado al año de la tabla de la página de inicio, el PIB mundial de 110,047109 billones multiplicado por la pérdida de peso muerto supuesta de los márgenes del 1,4539 por ciento del PIB (problem_market_power.json); la calculadora de la pérdida por poder de mercado la explica"},
+        "zh": {"description": "首页表格中市场支配力每年的潜在损失，即 110.047109 万亿的世界 GDP 乘以假设的占 GDP 1.4539% 的加价无谓损失（problem_market_power.json）；市场支配力损失计算器对此作出解释"},
+        "ar": {"description": "الخسارة المحتملة السنوية بسبب القوة السوقية في جدول الصفحة الرئيسية، أي الناتج المحلي الإجمالي العالمي البالغ 110.047109 تريليون مضروبًا في خسارة الوزن الميت المفترضة الناتجة عن هوامش الربح والبالغة 1.4539 في المئة من الناتج المحلي الإجمالي (problem_market_power.json)؛ وتشرحها حاسبة الخسارة بسبب القوة السوقية"}
+      },
       "number": 1.6
     },
     {
@@ -2972,6 +2980,14 @@
         "percent"
       ],
       "description": "the share of the deadweight loss of the markups in the market segments above the market share threshold of 30 percent; an own assumption, because the rise of the markups is driven by the upper tail of the firms (De Loecker, Eeckhout & Unger 2020), but no study states the share above a market share threshold",
+      "translations": {
+        "de": {"description": "der Anteil des Wohlfahrtsverlusts der Preisaufschläge in den Marktsegmenten oberhalb der Marktanteilsschwelle von 30 Prozent; eine eigene Annahme, weil der Anstieg der Preisaufschläge vom oberen Rand der Unternehmen getrieben wird (De Loecker, Eeckhout & Unger 2020), aber keine Studie den Anteil oberhalb einer Marktanteilsschwelle nennt"},
+        "it": {"description": "la quota della perdita secca dei ricarichi nei segmenti di mercato al di sopra della soglia della quota di mercato del 30 per cento; un'ipotesi propria, perché l'aumento dei ricarichi è trainato dalla coda superiore delle imprese (De Loecker, Eeckhout & Unger 2020), ma nessuno studio indica la quota al di sopra di una soglia della quota di mercato"},
+        "fr": {"description": "la part de la perte sèche des marges dans les segments de marché au-dessus du seuil de part de marché de 30 pour cent ; une hypothèse propre, car la hausse des marges est portée par la queue supérieure de la distribution des entreprises (De Loecker, Eeckhout & Unger 2020), mais aucune étude n'indique la part au-dessus d'un seuil de part de marché"},
+        "es": {"description": "la parte de la pérdida de peso muerto de los márgenes en los segmentos de mercado por encima del umbral de cuota de mercado del 30 por ciento; un supuesto propio, porque el aumento de los márgenes lo impulsa la cola superior de las empresas (De Loecker, Eeckhout & Unger 2020), pero ningún estudio indica la parte por encima de un umbral de cuota de mercado"},
+        "zh": {"description": "加价造成的无谓损失中，处于高于 30% 市场份额门槛的细分市场的份额；这是自行假设，因为加价的上升由企业分布的上尾推动（De Loecker, Eeckhout & Unger 2020），但没有研究给出高于市场份额门槛的份额"},
+        "ar": {"description": "حصة خسارة الوزن الميت الناتجة عن هوامش الربح في شرائح السوق التي تتجاوز عتبة الحصة السوقية البالغة 30 في المئة؛ وهي افتراض خاص، لأن ارتفاع هوامش الربح تقوده الشريحة العليا من الشركات (De Loecker, Eeckhout & Unger 2020)، لكن لا تذكر أي دراسة الحصة التي تتجاوز عتبة للحصة السوقية"}
+      },
       "number": 0.75
     },
     {
@@ -2982,6 +2998,14 @@
         "percent"
       ],
       "description": "the share of the loss in the covered segments that the tax removes; an own assumption, half, because the aggregate markup causes about two thirds of the cost of the markups, but a size-dependent policy also raises the misallocation (Edmond, Midrigan & Xu)",
+      "translations": {
+        "de": {"description": "der Anteil des Verlusts in den abgedeckten Segmenten, den die Steuer beseitigt; eine eigene Annahme, die Hälfte, weil der aggregierte Preisaufschlag etwa zwei Drittel der Kosten der Preisaufschläge verursacht, eine größenabhängige Politik aber auch die Fehlallokation erhöht (Edmond, Midrigan & Xu)"},
+        "it": {"description": "la quota della perdita nei segmenti coperti che l'imposta elimina; un'ipotesi propria, la metà, perché il ricarico aggregato causa circa due terzi del costo dei ricarichi, ma una politica dipendente dalla dimensione aumenta anche l'allocazione inefficiente (Edmond, Midrigan & Xu)"},
+        "fr": {"description": "la part de la perte dans les segments couverts que l'impôt supprime ; une hypothèse propre, la moitié, car la marge agrégée cause environ deux tiers du coût des marges, mais une politique dépendant de la taille augmente aussi la mauvaise allocation (Edmond, Midrigan & Xu)"},
+        "es": {"description": "la parte de la pérdida en los segmentos cubiertos que el impuesto elimina; un supuesto propio, la mitad, porque el margen agregado causa alrededor de dos tercios del coste de los márgenes, pero una política dependiente del tamaño también aumenta la mala asignación (Edmond, Midrigan & Xu)"},
+        "zh": {"description": "该税在所覆盖的细分市场中消除的损失份额；这是自行假设，取一半，因为总体加价造成加价成本的约三分之二，但与企业规模挂钩的政策也会加剧错配（Edmond, Midrigan & Xu）"},
+        "ar": {"description": "حصة الخسارة في الشرائح المشمولة التي تزيلها الضريبة؛ وهي افتراض خاص بمقدار النصف، لأن هامش الربح الإجمالي يسبب نحو ثلثي تكلفة هوامش الربح، لكن السياسة المرتبطة بحجم الشركة تزيد أيضًا سوء التخصيص (Edmond, Midrigan & Xu)"}
+      },
       "number": 0.5
     },
     {
@@ -2992,6 +3016,14 @@
         "percent"
       ],
       "description": "the share of the world GDP in the countries that levy the tax; an own assumption, below the more than 90 percent of the world GDP of the countries that agreed to the global minimum tax in 2021 (OECD), because a market share tax also hits the national champions",
+      "translations": {
+        "de": {"description": "der Anteil des Welt-BIP in den Ländern, die die Steuer erheben; eine eigene Annahme, unter den mehr als 90 Prozent des Welt-BIP der Länder, die 2021 der globalen Mindeststeuer zugestimmt haben (OECD), weil eine Marktanteilssteuer auch die nationalen Champions trifft"},
+        "it": {"description": "la quota del PIL mondiale nei paesi che applicano l'imposta; un'ipotesi propria, inferiore alla quota di oltre il 90 per cento del PIL mondiale dei paesi che nel 2021 hanno concordato l'imposta minima globale (OECD), perché un'imposta sulla quota di mercato colpisce anche i campioni nazionali"},
+        "fr": {"description": "la part du PIB mondial dans les pays qui prélèvent l'impôt ; une hypothèse propre, inférieure aux plus de 90 pour cent du PIB mondial des pays qui ont convenu de l'impôt minimum mondial en 2021 (OECD), car un impôt sur la part de marché touche aussi les champions nationaux"},
+        "es": {"description": "la parte del PIB mundial en los países que aplican el impuesto; un supuesto propio, inferior a la parte de más del 90 por ciento del PIB mundial de los países que acordaron el impuesto mínimo global en 2021 (OECD), porque un impuesto sobre la cuota de mercado también afecta a los campeones nacionales"},
+        "zh": {"description": "征收该税的国家占世界 GDP 的份额；这是自行假设，低于 2021 年商定全球最低税的国家所占的 90% 以上的世界 GDP（OECD），因为市场份额税也会冲击本国龙头企业"},
+        "ar": {"description": "حصة الناتج المحلي الإجمالي العالمي في البلدان التي تفرض الضريبة؛ وهي افتراض خاص يقل عن حصة البلدان التي اتفقت على الضريبة الدنيا العالمية في 2021، والتي تتجاوز 90 في المئة من الناتج المحلي الإجمالي العالمي (OECD)، لأن ضريبة الحصة السوقية تصيب أيضًا الشركات الوطنية الرائدة"}
+      },
       "number": 0.8
     }
   ],

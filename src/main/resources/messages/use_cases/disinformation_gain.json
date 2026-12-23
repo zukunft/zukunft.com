@@ -3108,6 +3108,14 @@
       ],
       "source": "Reuters Institute Digital News Report 2024",
       "description": "one half of the loss of disinformation spreads over the platforms that the rules cover; no study states this share: search and aggregators are the main gateway to online news for 33 % and social media for 29 % of the online news users in 47 markets, while television, private messages and talk carry a part of the disinformation outside of the covered platforms",
+      "translations": {
+        "de": {"description": "die Hälfte des Verlusts durch Desinformation verbreitet sich über die Plattformen, die die Regeln erfassen; keine Studie nennt diesen Anteil: Suche und Aggregatoren sind für 33 % und soziale Medien für 29 % der Nutzer von Online-Nachrichten in 47 Märkten der wichtigste Zugang zu Online-Nachrichten, während Fernsehen, private Nachrichten und Gespräche einen Teil der Desinformation außerhalb der erfassten Plattformen verbreiten"},
+        "it": {"description": "la metà della perdita da disinformazione si diffonde attraverso le piattaforme coperte dalle regole; nessuno studio indica questa quota: la ricerca e gli aggregatori sono la principale porta d'accesso alle notizie online per il 33 % e i social media per il 29 % degli utenti di notizie online in 47 mercati, mentre la televisione, i messaggi privati e le conversazioni veicolano una parte della disinformazione al di fuori delle piattaforme coperte"},
+        "fr": {"description": "la moitié de la perte due à la désinformation se propage par les plateformes que les règles couvrent ; aucune étude n'indique cette part : la recherche et les agrégateurs sont la principale porte d'accès aux actualités en ligne pour 33 % et les réseaux sociaux pour 29 % des utilisateurs d'actualités en ligne dans 47 marchés, tandis que la télévision, les messages privés et les conversations véhiculent une partie de la désinformation en dehors des plateformes couvertes"},
+        "es": {"description": "la mitad de la pérdida por desinformación se propaga a través de las plataformas que cubren las normas; ningún estudio indica esta proporción: la búsqueda y los agregadores son la principal vía de acceso a las noticias en línea para el 33 % y las redes sociales para el 29 % de los usuarios de noticias en línea en 47 mercados, mientras que la televisión, los mensajes privados y las conversaciones transmiten una parte de la desinformación fuera de las plataformas cubiertas"},
+        "zh": {"description": "虚假信息损失的一半通过规则所覆盖的平台传播；没有研究给出这一份额：在 47 个市场的在线新闻用户中，33% 以搜索和聚合平台、29% 以社交媒体作为获取在线新闻的主要入口，而电视、私人消息和交谈则在所覆盖平台之外传播一部分虚假信息"},
+        "ar": {"description": "ينتشر نصف الخسارة بسبب التضليل الإعلامي عبر المنصات التي تشملها القواعد؛ ولا تذكر أي دراسة هذه الحصة: فالبحث ومواقع التجميع هي البوابة الرئيسية للأخبار على الإنترنت لدى 33 % ووسائل التواصل الاجتماعي لدى 29 % من مستخدمي الأخبار على الإنترنت في 47 سوقًا، بينما ينقل التلفزيون والرسائل الخاصة والأحاديث جزءًا من التضليل الإعلامي خارج المنصات المشمولة"}
+      },
       "number": 0.5
     },
     {
@@ -3118,6 +3126,14 @@
         "platform regulation gain for disinformation effect"
       ],
       "description": "the enforced rules remove or keep from spreading 40 % of the disinformation on the covered platforms; no study measures the effect of a whole rule set: each single measure of the disinformation solutions comparison (problem_disinformation_solutions.json) avoids 2 to 10 % of the loss once it is fully in place, and the rules bundle several of them",
+      "translations": {
+        "de": {"description": "die durchgesetzten Regeln entfernen 40 % der Desinformation auf den erfassten Plattformen oder hindern sie an der Verbreitung; keine Studie misst die Wirkung eines ganzen Regelwerks: jede einzelne Maßnahme des Vergleichs der Lösungen gegen Desinformation (problem_disinformation_solutions.json) vermeidet 2 bis 10 % des Verlusts, sobald sie vollständig eingeführt ist, und die Regeln bündeln mehrere davon"},
+        "it": {"description": "le regole applicate rimuovono il 40 % della disinformazione sulle piattaforme coperte o ne impediscono la diffusione; nessuno studio misura l'effetto di un intero insieme di regole: ogni singola misura del confronto delle soluzioni contro la disinformazione (problem_disinformation_solutions.json) evita dal 2 al 10 % della perdita una volta pienamente in vigore, e le regole ne riuniscono diverse"},
+        "fr": {"description": "les règles appliquées suppriment 40 % de la désinformation sur les plateformes couvertes ou l'empêchent de se propager ; aucune étude ne mesure l'effet d'un ensemble complet de règles : chaque mesure individuelle de la comparaison des solutions contre la désinformation (problem_disinformation_solutions.json) évite de 2 à 10 % de la perte une fois pleinement en place, et les règles en regroupent plusieurs"},
+        "es": {"description": "las normas aplicadas eliminan el 40 % de la desinformación en las plataformas cubiertas o impiden que se propague; ningún estudio mide el efecto de un conjunto completo de normas: cada medida individual de la comparación de soluciones contra la desinformación (problem_disinformation_solutions.json) evita del 2 al 10 % de la pérdida una vez plenamente implantada, y las normas agrupan varias de ellas"},
+        "zh": {"description": "强制执行的规则清除所覆盖平台上 40% 的虚假信息或阻止其传播；没有研究衡量整套规则的效果：虚假信息解决方案比较（problem_disinformation_solutions.json）中的每一项单独措施在全面实施后可避免 2% 至 10% 的损失，而这些规则将其中多项措施捆绑在一起"},
+        "ar": {"description": "تزيل القواعد المطبَّقة 40 % من التضليل الإعلامي على المنصات المشمولة أو تمنع انتشاره؛ ولا تقيس أي دراسة أثر مجموعة قواعد كاملة: فكل إجراء منفرد في مقارنة حلول التضليل الإعلامي (problem_disinformation_solutions.json) يجنّب من 2 إلى 10 % من الخسارة بعد تطبيقه بالكامل، والقواعد تجمع عددًا منها"}
+      },
       "number": 0.4
     },
     {
@@ -3129,6 +3145,14 @@
       ],
       "source": "Digital Services Act (EU) 2022/2065",
       "description": "even odds that democratically legitimised platform rules are in place and enforced for the internet users of the whole world; today the Digital Services Act covers the European Union with about 450 million people, at most 8 % of the 5.5 billion people online (ITU Facts and Figures 2024)",
+      "translations": {
+        "de": {"description": "gleiche Chancen dafür und dagegen, dass demokratisch legitimierte Plattformregeln für die Internetnutzer der ganzen Welt gelten und durchgesetzt werden; heute gilt das Gesetz über digitale Dienste für die Europäische Union mit etwa 450 Millionen Menschen, höchstens 8 % der 5,5 Milliarden Menschen online (ITU Facts and Figures 2024)"},
+        "it": {"description": "pari probabilità che regole democraticamente legittimate per le piattaforme siano in vigore e applicate per gli utenti di internet di tutto il mondo; oggi la legge sui servizi digitali copre l'Unione europea con circa 450 milioni di persone, al massimo l'8 % dei 5,5 miliardi di persone online (ITU Facts and Figures 2024)"},
+        "fr": {"description": "une chance sur deux que des règles démocratiquement légitimées pour les plateformes soient en place et appliquées pour les internautes du monde entier ; aujourd'hui, le règlement sur les services numériques couvre l'Union européenne avec environ 450 millions de personnes, au plus 8 % des 5,5 milliards de personnes en ligne (ITU Facts and Figures 2024)"},
+        "es": {"description": "probabilidades parejas de que normas democráticamente legitimadas para las plataformas estén implantadas y se apliquen para los usuarios de internet de todo el mundo; hoy la Ley de Servicios Digitales cubre la Unión Europea con unos 450 millones de personas, como máximo el 8 % de los 5,5 mil millones de personas conectadas (ITU Facts and Figures 2024)"},
+        "zh": {"description": "民主合法的平台规则在全世界范围内为互联网用户实施并得到执行的概率为五五开；如今《数字服务法》覆盖人口约 4.5 亿的欧盟，至多占 55 亿在线人口的 8%（ITU Facts and Figures 2024）"},
+        "ar": {"description": "احتمالات متساوية لأن تكون قواعد المنصات ذات الشرعية الديمقراطية مطبَّقة ومنفَّذة لمستخدمي الإنترنت في العالم كله؛ واليوم يشمل قانون الخدمات الرقمية الاتحاد الأوروبي الذي يضم نحو 450 مليون شخص، أي 8 % على الأكثر من 5.5 مليار شخص متصلين بالإنترنت (ITU Facts and Figures 2024)"}
+      },
       "number": 0.5
     },
     {
@@ -3140,6 +3164,14 @@
         "platform regulation gain for disinformation potential loss"
       ],
       "description": "the potential loss of disinformation per year of the start page table: the world GDP of 110.047109 trillion EUR times the 1.6206 percent that disinformation costs per year by the loss calculator of disinformation (problem_disinformation.json), 1.78342, rounded as the table shows it, so that it fits the steps of the slider",
+      "translations": {
+        "de": {"description": "der potenzielle Verlust durch Desinformation pro Jahr der Tabelle der Startseite: das Welt-BIP von 110,047109 Billionen EUR mal die 1,6206 Prozent, die Desinformation laut dem Rechner für den Verlust durch Desinformation (problem_disinformation.json) pro Jahr kostet, 1,78342, gerundet, wie die Tabelle ihn zeigt, damit er zu den Schritten des Schiebereglers passt"},
+        "it": {"description": "la perdita potenziale da disinformazione all'anno della tabella della pagina iniziale: il PIL mondiale di 110,047109 migliaia di miliardi di EUR moltiplicato per l'1,6206 per cento che la disinformazione costa all'anno secondo il calcolatore della perdita da disinformazione (problem_disinformation.json), 1,78342, arrotondata come la mostra la tabella, in modo che si adatti ai passi del cursore"},
+        "fr": {"description": "la perte potentielle due à la désinformation par an du tableau de la page d'accueil : le PIB mondial de 110,047109 billions d'EUR multiplié par les 1,6206 pour cent que la désinformation coûte par an selon le calculateur de la perte due à la désinformation (problem_disinformation.json), 1,78342, arrondie comme le tableau l'affiche, afin qu'elle corresponde aux pas du curseur"},
+        "es": {"description": "la pérdida potencial por desinformación al año de la tabla de la página de inicio: el PIB mundial de 110,047109 billones de EUR multiplicado por el 1,6206 por ciento que la desinformación cuesta al año según la calculadora de la pérdida por desinformación (problem_disinformation.json), 1,78342, redondeada como la muestra la tabla, para que se ajuste a los pasos del control deslizante"},
+        "zh": {"description": "首页表格中虚假信息每年的潜在损失：110.047109 万亿 EUR 的世界 GDP 乘以虚假信息损失计算器（problem_disinformation.json）得出的虚假信息每年造成的 1.6206% 的成本，即 1.78342，并按表格显示的方式四舍五入，以便与滑块的步长相符"},
+        "ar": {"description": "الخسارة المحتملة السنوية بسبب التضليل الإعلامي في جدول الصفحة الرئيسية: الناتج المحلي الإجمالي العالمي البالغ 110.047109 تريليون EUR مضروبًا في نسبة 1.6206 في المئة التي يكلفها التضليل الإعلامي سنويًا وفق حاسبة الخسارة بسبب التضليل الإعلامي (problem_disinformation.json)، أي 1.78342، مقرَّبة كما يعرضها الجدول، حتى تلائم خطوات شريط التمرير"}
+      },
       "number": 1.78
     }
   ],

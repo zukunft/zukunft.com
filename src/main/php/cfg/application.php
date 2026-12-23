@@ -420,7 +420,7 @@ class application
             $db_chk = new db_check();
             $msg = new user_message(user::system()); // the db check is a system call, see above
             if (!$db_chk->db_check($db_con, $msg)) {
-                echo '\n';
+                echo "\n";
                 echo $msg->all_message_text();
                 $db_con->close();
                 $db_con = null;

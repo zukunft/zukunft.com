@@ -624,10 +624,11 @@ class db_check
      */
     private function switch_setup_off(user_message $msg): void
     {
-        $written = false;
         $env_dir = dirname(ENV_FILE_PATH);
-        if (is_writable($env_dir)) {
-            $env_lines = file(ENV_FILE_PATH);
+        $env_lines = file(ENV_FILE_PATH);
+        // nothing to switch off if only the process has allowed the setup e.g. test/reset_db.php
+        $written = ($env_lines !== false and $env_lines === $this->env_lines_setup_off($env_lines));
+        if (!$written and is_writable($env_dir)) {
             $env_perms = fileperms(ENV_FILE_PATH);
             $tmp_path = tempnam($env_dir, self::ENV_TMP_PREFIX);
             if ($env_lines !== false and $env_perms !== false and $tmp_path !== false) {

@@ -1738,7 +1738,15 @@
         "assumed"
       ],
       "number": "0.0158114",
-      "description": "the geometric centre of the low 0.005 and the high 0.05, like the centre of the other chain links."
+      "description": "the geometric centre of the low 0.005 and the high 0.05, like the centre of the other chain links.",
+      "translations": {
+        "de": {"description": "die geometrische Mitte zwischen dem unteren Wert 0,005 und dem oberen 0,05, wie die Mitte der anderen Kettenglieder."},
+        "it": {"description": "il centro geometrico tra il valore basso 0,005 e quello alto 0,05, come il centro degli altri anelli della catena."},
+        "fr": {"description": "le centre géométrique entre la valeur basse 0,005 et la valeur haute 0,05, comme le centre des autres maillons de la chaîne."},
+        "es": {"description": "el centro geométrico entre el valor bajo 0,005 y el alto 0,05, como el centro de los demás eslabones de la cadena."},
+        "zh": {"description": "低值 0.005 与高值 0.05 的几何中心，与其他链条环节的中心相同。"},
+        "ar": {"description": "المركز الهندسي بين القيمة الدنيا 0.005 والقيمة العليا 0.05، مثل مركز حلقات السلسلة الأخرى."}
+      }
     },
     {
       "words": [
@@ -1783,7 +1791,15 @@
         "assumed"
       ],
       "number": "0.3",
-      "description": "contra-thesis variant: complexity treated as the primary driver of the trust decline, twice the high end of the range."
+      "description": "contra-thesis variant: complexity treated as the primary driver of the trust decline, twice the high end of the range.",
+      "translations": {
+        "de": {"description": "Variante der Gegenthese: Komplexität als Haupttreiber des Vertrauensverlusts, das Doppelte des oberen Endes der Spanne."},
+        "it": {"description": "variante dell'antitesi: la complessità come causa principale del calo di fiducia, il doppio dell'estremo superiore dell'intervallo."},
+        "fr": {"description": "variante de l'antithèse : la complexité comme moteur principal de la baisse de confiance, le double de l'extrémité haute de la fourchette."},
+        "es": {"description": "variante de la antítesis: la complejidad como causa principal de la pérdida de confianza, el doble del extremo superior del intervalo."},
+        "zh": {"description": "反论点变体：将复杂性视为信任下降的主要驱动因素，为区间上限的两倍。"},
+        "ar": {"description": "صيغة الأطروحة المضادة: التعقيد بوصفه المحرك الرئيسي لتراجع الثقة، ضعف الحد الأعلى للنطاق."}
+      }
     },
     {
       "words": [

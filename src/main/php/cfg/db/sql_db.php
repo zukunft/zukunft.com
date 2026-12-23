@@ -329,6 +329,11 @@ class sql_db
     const string SAPI_CLI = "cli";
     // the text that the user sees if the database cannot be connected, without the connection details
     const string MSG_NO_CONNECTION = "Cannot connect to the database";
+    // the lock of the database that allows only one setup at a time: the id for postgres, the name for mysql and the
+    // name of the result field (see setup_lock)
+    const int SETUP_LOCK_ID = 26121201;
+    const string SETUP_LOCK_NAME = "zukunft_setup";
+    const string SETUP_LOCK_FLD = "setup_locked";
     const array DB_LIST = [POSTGRES, MYSQL];
 
     const string POSTGRES_PATH = "postgres";
@@ -1234,13 +1239,57 @@ class sql_db
         // data, is never set up again e.g. after a connection that has failed only for a moment
         $result = false;
         $lib = new library();
-        if ($this->has_table($lib->class_to_name(config::class), $msg, 'check the config table before the setup')) {
-            // the caller logs the message e.g. setup() with log_err
-            $msg->add(msg_id::DB_SETUP_REFUSED, []);
+        // first the lock, because e.g. a page call or the job timer during an install also finds the empty database and
+        // its setup would drop the tables that the install has just created
+        if (!$this->setup_lock($msg)) {
+            $msg->add(msg_id::DB_SETUP_RUNNING, []);
         } else {
-            $result = $this->setup_db_empty($msg);
+            if ($this->has_table($lib->class_to_name(config::class), $msg, 'check the config table before the setup')) {
+                // the caller logs the message e.g. setup() with log_err
+                $msg->add(msg_id::DB_SETUP_REFUSED, []);
+            } else {
+                $result = $this->setup_db_empty($msg);
+            }
+            $this->setup_unlock($msg);
         }
         return $result;
+    }
+
+    /**
+     * reserve the setup of the database for this connection without waiting; the database removes the lock also
+     * if the connection ends e.g. by a fatal error during the setup
+     *
+     * @param user_message $msg to report a failed read
+     * @return bool true if this connection may set up the database, false e.g. if another process sets it up
+     */
+    function setup_lock(user_message $msg): bool
+    {
+        if ($this->db_type == sql_db::MYSQL) {
+            $fnc = "GET_LOCK('" . self::SETUP_LOCK_NAME . "', 0)";
+        } else {
+            $fnc = 'pg_try_advisory_lock(' . self::SETUP_LOCK_ID . ')';
+        }
+        $row = $this->get1_internal(
+            sql::SELECT . ' ' . $fnc . ' ' . sql::AS . ' ' . self::SETUP_LOCK_FLD . ';', $msg, 'lock the database setup');
+        // postgres returns "t" and mysql 1
+        return in_array((string)($row[self::SETUP_LOCK_FLD] ?? ''), ['t', '1'], true);
+    }
+
+    /**
+     * allow another connection to set up the database, which then finds the config table and refuses the setup
+     *
+     * @param user_message $msg to report a failed read
+     * @return void
+     */
+    function setup_unlock(user_message $msg): void
+    {
+        if ($this->db_type == sql_db::MYSQL) {
+            $fnc = "RELEASE_LOCK('" . self::SETUP_LOCK_NAME . "')";
+        } else {
+            $fnc = 'pg_advisory_unlock(' . self::SETUP_LOCK_ID . ')';
+        }
+        $this->get1_internal(
+            sql::SELECT . ' ' . $fnc . ' ' . sql::AS . ' ' . self::SETUP_LOCK_FLD . ';', $msg, 'unlock the database setup');
     }
 
     /**

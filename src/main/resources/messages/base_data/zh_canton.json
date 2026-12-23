@@ -2728,7 +2728,15 @@
       ],
       "number": "19",
       "source": "by definition",
-      "description": "the age of a teenager is below 20"
+      "description": "the age of a teenager is below 20",
+      "translations": {
+        "de": {"description": "das Alter eines Teenagers liegt unter 20"},
+        "it": {"description": "l'età di un adolescente è inferiore a 20"},
+        "fr": {"description": "l'âge d'un adolescent est inférieur à 20"},
+        "es": {"description": "la edad de un adolescente es inferior a 20"},
+        "zh": {"description": "青少年的年龄低于 20 岁"},
+        "ar": {"description": "عمر المراهق أقل من 20"}
+      }
     },
     {
       "words": [
@@ -2739,7 +2747,15 @@
       ],
       "number": "65",
       "source": "by definition",
-      "description": "a pensioner is older than 64, the reference age of the Swiss old-age insurance (AHV, federal act art. 21), which the AHV 21 reform raises to 65 for women too by 2028"
+      "description": "a pensioner is older than 64, the reference age of the Swiss old-age insurance (AHV, federal act art. 21), which the AHV 21 reform raises to 65 for women too by 2028",
+      "translations": {
+        "de": {"description": "ein Rentner ist älter als 64, das Referenzalter der Schweizer Alters- und Hinterlassenenversicherung (AHV, Bundesgesetz Art. 21), das die Reform AHV 21 bis 2028 auch für Frauen auf 65 anhebt"},
+        "it": {"description": "un pensionato ha più di 64 anni, l'età di riferimento dell'assicurazione svizzera per la vecchiaia (AVS, legge federale art. 21), che la riforma AVS 21 porta a 65 anche per le donne entro il 2028"},
+        "fr": {"description": "un retraité a plus de 64 ans, l'âge de référence de l'assurance-vieillesse suisse (AVS, loi fédérale art. 21), que la réforme AVS 21 porte à 65 ans aussi pour les femmes d'ici 2028"},
+        "es": {"description": "un jubilado tiene más de 64 años, la edad de referencia del seguro de vejez suizo (AHV, ley federal art. 21), que la reforma AHV 21 eleva a 65 también para las mujeres hasta 2028"},
+        "zh": {"description": "退休者的年龄超过 64 岁，即瑞士养老保险（AHV，联邦法第 21 条）的参考年龄；AHV 21 改革到 2028 年将女性的参考年龄也提高到 65 岁"},
+        "ar": {"description": "المتقاعد أكبر من 64 عامًا، وهي السن المرجعية لتأمين الشيخوخة السويسري (AHV، القانون الاتحادي المادة 21)، التي يرفعها إصلاح AHV 21 إلى 65 للنساء أيضًا بحلول عام 2028"}
+      }
     },
     {
       "words": [

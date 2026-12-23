@@ -328,6 +328,12 @@
         "class": "triple"
     },
     {
+        "id": 12598,
+        "name": "micro market",
+        "description": "the smallest market segment in which a consumer chooses between offers, e.g. online book retail and not online retail, or Internet search and not Internet services",
+        "class": "triple"
+    },
+    {
         "id": 105,
         "protection": 3,
         "name": "month",
@@ -351,6 +357,11 @@
         "id": 4043,
         "name": "new NPP",
         "description": "a nuclear power plant built after the vote of 2027, in operation from about 2050",
+        "class": "triple"
+    },
+    {
+        "id": 12384,
+        "name": "online encyclopedia",
         "class": "triple"
     },
     {
@@ -391,6 +402,11 @@
         "class": "word"
     },
     {
+        "id": 12383,
+        "name": "printed encyclopedia",
+        "class": "triple"
+    },
+    {
         "id": 2788,
         "name": "proprietary software reason",
         "description": "a reason of the potential loss of proprietary software; the page of this phrase shows the table of the reasons with the loss that each causes",
@@ -406,6 +422,13 @@
         "id": 470,
         "name": "reason",
         "description": "the cause of a problem, e.g. the climate gas emissions of global warming, linked with '<reason> is a reason'; the loss that a reason causes carries the problem, the word reason and the reason",
+        "type_id": 1,
+        "class": "word"
+    },
+    {
+        "id": 3546,
+        "name": "refrigerant",
+        "description": "the working fluid of a heat pump or a refrigerator, which takes up heat when it evaporates and gives it off when it condenses",
         "type_id": 1,
         "class": "word"
     },
@@ -447,6 +470,12 @@
         "id": 11885,
         "name": "scenario period",
         "description": "the convergence period of a fixed scenario of the page",
+        "class": "triple"
+    },
+    {
+        "id": 12927,
+        "name": "scenario price",
+        "description": "a CO2 price to compare the climate cost of a trip",
         "class": "triple"
     },
     {

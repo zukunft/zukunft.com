@@ -3092,6 +3092,14 @@
       ],
       "source": "Bosio & Djankov (2020) How large is public procurement",
       "description": "USD 11 trillion of public procurement out of a global GDP of nearly USD 90 trillion in 2018",
+      "translations": {
+        "de": {"description": "11 Billionen USD öffentliche Beschaffung bei einem weltweiten BIP von fast 90 Billionen USD im Jahr 2018"},
+        "it": {"description": "11 mila miliardi di USD di appalti pubblici su un PIL mondiale di quasi 90 mila miliardi di USD nel 2018"},
+        "fr": {"description": "11 billions d'USD de marchés publics sur un PIB mondial de près de 90 billions d'USD en 2018"},
+        "es": {"description": "11 billones de USD de contratación pública de un PIB mundial de casi 90 billones de USD en 2018"},
+        "zh": {"description": "2018 年全球 GDP 近 90 万亿 USD，其中公共采购为 11 万亿 USD"},
+        "ar": {"description": "11 تريليون USD من المشتريات العامة من أصل ناتج محلي إجمالي عالمي يقارب 90 تريليون USD في عام 2018"}
+      },
       "number": 0.12
     },
     {
@@ -3102,6 +3110,14 @@
         "biased information loss decision share"
       ],
       "description": "the assumed 30 percent of the decisions taken on incomplete information of problem_biased_information.json, applied to the public procurement spending",
+      "translations": {
+        "de": {"description": "die in problem_biased_information.json angenommenen 30 Prozent der Entscheidungen, die auf Grundlage unvollständiger Information getroffen werden, angewendet auf die Ausgaben der öffentlichen Beschaffung"},
+        "it": {"description": "il 30 per cento ipotizzato in problem_biased_information.json delle decisioni prese sulla base di informazioni incomplete, applicato alla spesa per gli appalti pubblici"},
+        "fr": {"description": "les 30 pour cent supposés dans problem_biased_information.json des décisions prises sur la base d'informations incomplètes, appliqués aux dépenses des marchés publics"},
+        "es": {"description": "el 30 por ciento supuesto en problem_biased_information.json de las decisiones tomadas con información incompleta, aplicado al gasto en contratación pública"},
+        "zh": {"description": "problem_biased_information.json 中假设的基于不完整信息作出的 30% 的决策，应用于公共采购支出"},
+        "ar": {"description": "نسبة 30 في المئة المفترضة في problem_biased_information.json للقرارات المتخذة بناءً على معلومات غير كاملة، مطبقة على الإنفاق على المشتريات العامة"}
+      },
       "number": 0.3
     },
     {
@@ -3113,6 +3129,14 @@
       ],
       "source": "Flyvbjerg, Holm & Buhl (2002)",
       "description": "the 21.9 percent of the actual cost that the average cost overrun of 28 percent of the estimate of Flyvbjerg, Holm and Buhl is, as the share of the spending decided on biased information that buys no value",
+      "translations": {
+        "de": {"description": "die 21,9 Prozent der tatsächlichen Kosten, denen die durchschnittliche Kostenüberschreitung von 28 Prozent der Schätzung nach Flyvbjerg, Holm und Buhl entspricht, als Anteil der auf einseitiger Information beschlossenen Ausgaben, der keinen Gegenwert schafft"},
+        "it": {"description": "il 21,9 per cento del costo effettivo a cui corrisponde lo sforamento medio dei costi del 28 per cento della stima secondo Flyvbjerg, Holm e Buhl, come quota della spesa decisa sulla base di informazione distorta che non produce valore"},
+        "fr": {"description": "les 21,9 pour cent du coût réel auxquels correspond le dépassement moyen des coûts de 28 pour cent de l'estimation selon Flyvbjerg, Holm et Buhl, comme part des dépenses décidées sur la base d'une information biaisée qui n'apporte aucune valeur"},
+        "es": {"description": "el 21,9 por ciento del coste real al que equivale el sobrecoste medio del 28 por ciento de la estimación según Flyvbjerg, Holm y Buhl, como parte del gasto decidido con información sesgada que no aporta ningún valor"},
+        "zh": {"description": "Flyvbjerg、Holm 和 Buhl 得出的平均成本超支为估算的 28%，相当于实际成本的 21.9%，作为基于有偏信息决定的支出中没有换来任何价值的份额"},
+        "ar": {"description": "نسبة 21.9 في المئة من التكلفة الفعلية التي يعادلها متوسط تجاوز التكلفة البالغ 28 في المئة من التقدير بحسب Flyvbjerg وHolm وBuhl، بوصفها حصة الإنفاق المقرر بناءً على معلومات متحيزة التي لا تحقق أي قيمة"}
+      },
       "number": 0.219
     },
     {
@@ -3125,6 +3149,14 @@
       ],
       "source": "IMF World Economic Outlook 2024",
       "description": "the IMF world GDP 2024 of solution_prio.json in trillion EUR, as the start page uses it for every problem; the IMF states it in US dollars, the EUR label is still open (see docs/llm/pending_prio_2.md)",
+      "translations": {
+        "de": {"description": "das Welt-BIP 2024 des IWF aus solution_prio.json in Billionen EUR, wie es die Startseite für jedes Problem verwendet; der IWF gibt es in US-Dollar an, die Angabe EUR ist noch offen (siehe docs/llm/pending_prio_2.md)"},
+        "it": {"description": "il PIL mondiale 2024 del FMI di solution_prio.json in migliaia di miliardi di EUR, come lo usa la pagina iniziale per ogni problema; il FMI lo indica in dollari USA, l'indicazione EUR è ancora aperta (vedi docs/llm/pending_prio_2.md)"},
+        "fr": {"description": "le PIB mondial 2024 du FMI de solution_prio.json en billions d'EUR, tel que la page d'accueil l'utilise pour chaque problème ; le FMI l'indique en dollars US, l'indication EUR est encore ouverte (voir docs/llm/pending_prio_2.md)"},
+        "es": {"description": "el PIB mundial 2024 del FMI de solution_prio.json en billones de EUR, tal como lo usa la página de inicio para cada problema; el FMI lo indica en dólares estadounidenses, la indicación EUR sigue abierta (véase docs/llm/pending_prio_2.md)"},
+        "zh": {"description": "solution_prio.json 中 IMF 的 2024 年世界 GDP，单位为万亿 EUR，首页对每个问题都使用它；IMF 以美元给出，EUR 标注尚未解决（见 docs/llm/pending_prio_2.md）"},
+        "ar": {"description": "الناتج المحلي الإجمالي العالمي لعام 2024 لصندوق النقد الدولي من solution_prio.json بتريليونات EUR، كما تستخدمه الصفحة الرئيسية لكل مشكلة؛ ويذكره الصندوق بالدولار الأمريكي، ولا تزال تسمية EUR مفتوحة (انظر docs/llm/pending_prio_2.md)"}
+      },
       "number": 110.047109
     }
   ],

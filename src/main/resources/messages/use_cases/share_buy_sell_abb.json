@@ -17731,7 +17731,15 @@
       ],
       "number": "72.88",
       "source": "finanzen.ch, ABB Aktie: close 72.88 CHF on 28 October 2026, 52-week range, P/E 2025 to 2027, EPS estimates 3.35 and 3.75 USD",
-      "description": "the closing price on SIX of 28 October 2026, the first input of the page"
+      "description": "the closing price on SIX of 28 October 2026, the first input of the page",
+      "translations": {
+        "de": {"description": "der Schlusskurs an der SIX vom 28. Oktober 2026, die erste Eingabe der Seite"},
+        "it": {"description": "il prezzo di chiusura alla SIX del 28 ottobre 2026, il primo input della pagina"},
+        "fr": {"description": "le cours de clôture à la SIX du 28 octobre 2026, la première saisie de la page"},
+        "es": {"description": "el precio de cierre en la SIX del 28 de octubre de 2026, la primera entrada de la página"},
+        "zh": {"description": "2026 年 10 月 28 日在 SIX 的收盘价，页面的第一项输入"},
+        "ar": {"description": "سعر الإغلاق في بورصة SIX في 28 أكتوبر 2026، وهو المدخل الأول للصفحة"}
+      }
     },
     {
       "words": [
@@ -17741,7 +17749,15 @@
       ],
       "number": "3.75",
       "source": "finanzen.ch, ABB Aktie: close 72.88 CHF on 28 October 2026, 52-week range, P/E 2025 to 2027, EPS estimates 3.35 and 3.75 USD",
-      "description": "the analysts' consensus earnings per share for 2027, the second input of the page"
+      "description": "the analysts' consensus earnings per share for 2027, the second input of the page",
+      "translations": {
+        "de": {"description": "der Gewinn je Aktie für 2027 gemäß Analystenkonsens, die zweite Eingabe der Seite"},
+        "it": {"description": "l'utile per azione per il 2027 secondo il consenso degli analisti, il secondo input della pagina"},
+        "fr": {"description": "le bénéfice par action pour 2027 selon le consensus des analystes, la deuxième saisie de la page"},
+        "es": {"description": "el beneficio por acción para 2027 según el consenso de analistas, la segunda entrada de la página"},
+        "zh": {"description": "分析师对 2027 年每股收益的一致预期，页面的第二项输入"},
+        "ar": {"description": "ربحية السهم لعام 2027 وفق إجماع المحللين، وهي المدخل الثاني للصفحة"}
+      }
     },
     {
       "words": [
@@ -17751,7 +17767,15 @@
         "assumed"
       ],
       "number": "22",
-      "description": "the price-earnings ratio the reader considers fair on the 2027 earnings, the third input of the page"
+      "description": "the price-earnings ratio the reader considers fair on the 2027 earnings, the third input of the page",
+      "translations": {
+        "de": {"description": "das Kurs-Gewinn-Verhältnis, das der Leser auf den Gewinn 2027 als fair ansieht, die dritte Eingabe der Seite"},
+        "it": {"description": "il rapporto prezzo/utili che il lettore considera equo sugli utili 2027, il terzo input della pagina"},
+        "fr": {"description": "le ratio cours/bénéfice que le lecteur juge juste sur les bénéfices 2027, la troisième saisie de la page"},
+        "es": {"description": "la relación precio-beneficio que el lector considera justa sobre las ganancias de 2027, la tercera entrada de la página"},
+        "zh": {"description": "读者认为基于 2027 年盈利合理的市盈率，页面的第三项输入"},
+        "ar": {"description": "نسبة السعر إلى الأرباح التي يراها القارئ عادلة على أرباح 2027، وهي المدخل الثالث للصفحة"}
+      }
     },
     {
       "words": [
@@ -17762,7 +17786,15 @@
         "percent"
       ],
       "number": "0.5",
-      "description": "a quality industrial with 10 % growth trades between 18 and 26 times; the middle is a judgement"
+      "description": "a quality industrial with 10 % growth trades between 18 and 26 times; the middle is a judgement",
+      "translations": {
+        "de": {"description": "ein Qualitätsindustriewert mit 10 % Wachstum wird zum 18- bis 26-Fachen gehandelt; die Mitte ist eine Einschätzung"},
+        "it": {"description": "un titolo industriale di qualità con una crescita del 10 % è scambiato tra 18 e 26 volte gli utili; il punto medio è una valutazione soggettiva"},
+        "fr": {"description": "une valeur industrielle de qualité avec 10 % de croissance se négocie entre 18 et 26 fois les bénéfices ; le milieu est une appréciation"},
+        "es": {"description": "un valor industrial de calidad con un crecimiento del 10 % cotiza entre 18 y 26 veces las ganancias; el punto medio es una apreciación"},
+        "zh": {"description": "增长率为 10 % 的优质工业股的交易倍数在 18 至 26 倍之间；取中间值是一种判断"},
+        "ar": {"description": "يُتداول سهم صناعي عالي الجودة بنمو 10 % بين 18 و26 ضعفًا للأرباح؛ واختيار المنتصف مسألة تقدير"}
+      }
     },
     {
       "words": [
@@ -17775,7 +17807,15 @@
       ],
       "number": "5.0",
       "source": "Investing.com, Q3 2026 earnings call transcript: EPS 0.69 vs 0.79 USD expected, free cash flow near 5 billion USD, net debt 0.2 x EBITA, Rotork closing H1 2027",
-      "description": "the free cash flow the CFO expects for 2026, 'near 5 billion', the fourth input of the page"
+      "description": "the free cash flow the CFO expects for 2026, 'near 5 billion', the fourth input of the page",
+      "translations": {
+        "de": {"description": "der freie Cashflow, den der CFO für 2026 erwartet, „nahe 5 Milliarden“, die vierte Eingabe der Seite"},
+        "it": {"description": "il flusso di cassa libero che il CFO prevede per il 2026, «vicino a 5 miliardi», il quarto input della pagina"},
+        "fr": {"description": "le flux de trésorerie disponible que le CFO attend pour 2026, « près de 5 milliards », la quatrième saisie de la page"},
+        "es": {"description": "el flujo de efectivo libre que el CFO espera para 2026, «cerca de 5 mil millones», la cuarta entrada de la página"},
+        "zh": {"description": "CFO 预期的 2026 年自由现金流，“接近 50 亿”，页面的第四项输入"},
+        "ar": {"description": "التدفق النقدي الحر الذي يتوقعه المدير المالي لعام 2026، «قرابة 5 مليارات»، وهو المدخل الرابع للصفحة"}
+      }
     },
     {
       "words": [
@@ -17786,7 +17826,15 @@
         "assumed"
       ],
       "number": "0.08",
-      "description": "the annual growth of the free cash flow per share over the explicit stage, the fifth input of the page"
+      "description": "the annual growth of the free cash flow per share over the explicit stage, the fifth input of the page",
+      "translations": {
+        "de": {"description": "das jährliche Wachstum des freien Cashflows je Aktie über die Detailplanungsphase, die fünfte Eingabe der Seite"},
+        "it": {"description": "la crescita annua del flusso di cassa libero per azione nella fase esplicita, il quinto input della pagina"},
+        "fr": {"description": "la croissance annuelle du flux de trésorerie disponible par action sur la phase explicite, la cinquième saisie de la page"},
+        "es": {"description": "el crecimiento anual del flujo de efectivo libre por acción durante la fase explícita, la quinta entrada de la página"},
+        "zh": {"description": "明确预测期内每股自由现金流的年增长率，页面的第五项输入"},
+        "ar": {"description": "النمو السنوي للتدفق النقدي الحر للسهم خلال المرحلة الصريحة، وهو المدخل الخامس للصفحة"}
+      }
     },
     {
       "words": [
@@ -17798,7 +17846,15 @@
         "percent"
       ],
       "number": "0.4",
-      "description": "the backlog and the guidance support a high growth in the near years, the ten-year average is a guess"
+      "description": "the backlog and the guidance support a high growth in the near years, the ten-year average is a guess",
+      "translations": {
+        "de": {"description": "der Auftragsbestand und der Ausblick stützen ein hohes Wachstum in den nächsten Jahren, der Zehnjahresdurchschnitt ist eine Vermutung"},
+        "it": {"description": "il portafoglio ordini e la guidance sostengono una crescita elevata nei prossimi anni, la media decennale è una congettura"},
+        "fr": {"description": "le carnet de commandes et les prévisions de la direction étayent une forte croissance dans les prochaines années, la moyenne sur dix ans est une supposition"},
+        "es": {"description": "la cartera de pedidos y las previsiones de la empresa respaldan un crecimiento alto en los próximos años, el promedio de diez años es una conjetura"},
+        "zh": {"description": "积压订单和业绩指引支持近几年的高增长，十年平均值则是猜测"},
+        "ar": {"description": "تدعم الطلبيات المتراكمة والتوجيهات المستقبلية نموًا مرتفعًا في السنوات القريبة، أما متوسط السنوات العشر فهو تخمين"}
+      }
     },
     {
       "words": [
@@ -17808,7 +17864,15 @@
         "assumed"
       ],
       "number": "0.08",
-      "description": "the cost of equity, the sixth input of the page"
+      "description": "the cost of equity, the sixth input of the page",
+      "translations": {
+        "de": {"description": "die Eigenkapitalkosten, die sechste Eingabe der Seite"},
+        "it": {"description": "il costo del capitale proprio, il sesto input della pagina"},
+        "fr": {"description": "le coût des capitaux propres, la sixième saisie de la page"},
+        "es": {"description": "el coste del capital propio, la sexta entrada de la página"},
+        "zh": {"description": "股权成本，页面的第六项输入"},
+        "ar": {"description": "تكلفة حقوق الملكية، وهي المدخل السادس للصفحة"}
+      }
     },
     {
       "words": [
@@ -17819,7 +17883,15 @@
         "percent"
       ],
       "number": "0.5",
-      "description": "the risk-free rate of the Swiss franc is low, the equity premium of 5 to 6 % is a convention"
+      "description": "the risk-free rate of the Swiss franc is low, the equity premium of 5 to 6 % is a convention",
+      "translations": {
+        "de": {"description": "der risikofreie Zinssatz des Schweizer Frankens ist niedrig, die Aktienrisikoprämie von 5 bis 6 % ist eine Konvention"},
+        "it": {"description": "il tasso privo di rischio del franco svizzero è basso, il premio per il rischio azionario dal 5 al 6 % è una convenzione"},
+        "fr": {"description": "le taux sans risque du franc suisse est bas, la prime de risque des actions de 5 à 6 % est une convention"},
+        "es": {"description": "la tasa libre de riesgo del franco suizo es baja, la prima de riesgo de las acciones del 5 al 6 % es una convención"},
+        "zh": {"description": "瑞士法郎的无风险利率较低，5 至 6 % 的股权溢价是一种惯例"},
+        "ar": {"description": "المعدل الخالي من المخاطر للفرنك السويسري منخفض، وعلاوة مخاطر الأسهم البالغة 5 إلى 6 % عُرف متّبع"}
+      }
     },
     {
       "words": [
@@ -17829,7 +17901,15 @@
         "assumed"
       ],
       "number": "18",
-      "description": "the multiple the reader considers fair for the whole business, the seventh input of the page"
+      "description": "the multiple the reader considers fair for the whole business, the seventh input of the page",
+      "translations": {
+        "de": {"description": "der Multiplikator, den der Leser für das ganze Unternehmen als fair ansieht, die siebte Eingabe der Seite"},
+        "it": {"description": "il multiplo che il lettore considera equo per l'intera attività, il settimo input della pagina"},
+        "fr": {"description": "le multiple que le lecteur juge juste pour l'ensemble de l'activité, la septième saisie de la page"},
+        "es": {"description": "el múltiplo que el lector considera justo para todo el negocio, la séptima entrada de la página"},
+        "zh": {"description": "读者认为对整个企业合理的倍数，页面的第七项输入"},
+        "ar": {"description": "المضاعف الذي يراه القارئ عادلًا للنشاط بأكمله، وهو المدخل السابع للصفحة"}
+      }
     },
     {
       "words": [
@@ -17840,7 +17920,15 @@
         "percent"
       ],
       "number": "0.4",
-      "description": "between the 11 times ABB paid for the Mitsubishi business and the 19 times the market pays for ABB"
+      "description": "between the 11 times ABB paid for the Mitsubishi business and the 19 times the market pays for ABB",
+      "translations": {
+        "de": {"description": "zwischen dem 11-Fachen, das ABB für das Mitsubishi-Geschäft bezahlt hat, und dem 19-Fachen, das der Markt für ABB bezahlt"},
+        "it": {"description": "tra le 11 volte pagate da ABB per l'attività di Mitsubishi e le 19 volte che il mercato paga per ABB"},
+        "fr": {"description": "entre les 11 fois qu'ABB a payées pour l'activité de Mitsubishi et les 19 fois que le marché paie pour ABB"},
+        "es": {"description": "entre las 11 veces que ABB pagó por el negocio de Mitsubishi y las 19 veces que el mercado paga por ABB"},
+        "zh": {"description": "介于 ABB 为三菱业务支付的 11 倍与市场为 ABB 支付的 19 倍之间"},
+        "ar": {"description": "بين 11 ضعفًا دفعتها ABB مقابل نشاط ميتسوبيشي و19 ضعفًا يدفعها السوق مقابل ABB"}
+      }
     },
     {
       "words": [
@@ -17853,7 +17941,15 @@
       ],
       "number": "77",
       "source": "finanzen.ch, ABB Kursziele: nine analyst targets of May to October 2026",
-      "description": "the average of the nine analyst targets, the eighth input of the page; the median is 80 CHF"
+      "description": "the average of the nine analyst targets, the eighth input of the page; the median is 80 CHF",
+      "translations": {
+        "de": {"description": "der Durchschnitt der neun Analystenkursziele, die achte Eingabe der Seite; der Median ist 80 CHF"},
+        "it": {"description": "la media dei nove obiettivi degli analisti, l'ottavo input della pagina; la mediana è 80 CHF"},
+        "fr": {"description": "la moyenne des neuf objectifs des analystes, la huitième saisie de la page ; la médiane est de 80 CHF"},
+        "es": {"description": "el promedio de los nueve objetivos de los analistas, la octava entrada de la página; la mediana es de 80 CHF"},
+        "zh": {"description": "九个分析师目标价的平均值，页面的第八项输入；中位数为 80 CHF"},
+        "ar": {"description": "متوسط أهداف المحللين التسعة، وهو المدخل الثامن للصفحة؛ والوسيط هو 80 CHF"}
+      }
     },
     {
       "words": [
@@ -17863,7 +17959,15 @@
         "assumed"
       ],
       "number": "0.1",
-      "description": "the ninth input of the page: buy only above, sell only below this difference between target and price"
+      "description": "the ninth input of the page: buy only above, sell only below this difference between target and price",
+      "translations": {
+        "de": {"description": "die neunte Eingabe der Seite: nur oberhalb dieser Differenz zwischen Kursziel und Kurs kaufen, nur unterhalb davon verkaufen"},
+        "it": {"description": "il nono input della pagina: acquistare solo sopra, vendere solo sotto questa differenza tra obiettivo e prezzo"},
+        "fr": {"description": "la neuvième saisie de la page : n'acheter qu'au-dessus, ne vendre qu'en dessous de cette différence entre l'objectif et le cours"},
+        "es": {"description": "la novena entrada de la página: comprar solo por encima, vender solo por debajo de esta diferencia entre el objetivo y el precio"},
+        "zh": {"description": "页面的第九项输入：仅当目标价与价格之差高于此值时买入，仅当低于此值时卖出"},
+        "ar": {"description": "المدخل التاسع للصفحة: الشراء فقط فوق هذا الفرق بين الهدف والسعر، والبيع فقط دونه"}
+      }
     },
     {
       "words": [
@@ -17873,7 +17977,15 @@
       ],
       "number": "3.35",
       "source": "finanzen.ch, ABB Aktie: close 72.88 CHF on 28 October 2026, 52-week range, P/E 2025 to 2027, EPS estimates 3.35 and 3.75 USD",
-      "description": "the analysts' consensus earnings per share for 2026; only used for the earnings growth of the PEG ratio"
+      "description": "the analysts' consensus earnings per share for 2026; only used for the earnings growth of the PEG ratio",
+      "translations": {
+        "de": {"description": "der Gewinn je Aktie für 2026 gemäß Analystenkonsens; nur für das Gewinnwachstum des PEG-Verhältnisses verwendet"},
+        "it": {"description": "l'utile per azione per il 2026 secondo il consenso degli analisti; usato solo per la crescita degli utili del rapporto PEG"},
+        "fr": {"description": "le bénéfice par action pour 2026 selon le consensus des analystes ; ne sert qu'à la croissance des bénéfices du ratio PEG"},
+        "es": {"description": "el beneficio por acción para 2026 según el consenso de analistas; solo se usa para el crecimiento de las ganancias del ratio PEG"},
+        "zh": {"description": "分析师对 2026 年每股收益的一致预期；仅用于 PEG 比率的盈利增长"},
+        "ar": {"description": "ربحية السهم لعام 2026 وفق إجماع المحللين؛ لا تُستخدم إلا لنمو الأرباح في نسبة PEG"}
+      }
     },
     {
       "words": [
@@ -17885,7 +17997,15 @@
       ],
       "number": "2.59",
       "source": "ABB Ltd, Q4 and full-year 2025 results, 29 January 2026 (EPS 2.59 USD, free cash flow 4.6 billion USD, dividend 0.94 CHF, buyback 2 billion USD)",
-      "description": "basic earnings per share of the full year 2025"
+      "description": "basic earnings per share of the full year 2025",
+      "translations": {
+        "de": {"description": "unverwässerter Gewinn je Aktie des Gesamtjahres 2025"},
+        "it": {"description": "utile base per azione dell'intero anno 2025"},
+        "fr": {"description": "bénéfice de base par action de l'exercice complet 2025"},
+        "es": {"description": "beneficio básico por acción del año completo 2025"},
+        "zh": {"description": "2025 年全年基本每股收益"},
+        "ar": {"description": "ربحية السهم الأساسية للسنة الكاملة 2025"}
+      }
     },
     {
       "words": [
@@ -17897,7 +18017,15 @@
       ],
       "number": "1.89",
       "source": "ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)",
-      "description": "basic earnings per share of the first nine months of 2025"
+      "description": "basic earnings per share of the first nine months of 2025",
+      "translations": {
+        "de": {"description": "unverwässerter Gewinn je Aktie der ersten neun Monate 2025"},
+        "it": {"description": "utile base per azione dei primi nove mesi del 2025"},
+        "fr": {"description": "bénéfice de base par action des neuf premiers mois de 2025"},
+        "es": {"description": "beneficio básico por acción de los primeros nueve meses de 2025"},
+        "zh": {"description": "2025 年前九个月的基本每股收益"},
+        "ar": {"description": "ربحية السهم الأساسية للأشهر التسعة الأولى من 2025"}
+      }
     },
     {
       "words": [
@@ -17909,7 +18037,15 @@
       ],
       "number": "2.06",
       "source": "ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)",
-      "description": "basic earnings per share of the first nine months of 2026"
+      "description": "basic earnings per share of the first nine months of 2026",
+      "translations": {
+        "de": {"description": "unverwässerter Gewinn je Aktie der ersten neun Monate 2026"},
+        "it": {"description": "utile base per azione dei primi nove mesi del 2026"},
+        "fr": {"description": "bénéfice de base par action des neuf premiers mois de 2026"},
+        "es": {"description": "beneficio básico por acción de los primeros nueve meses de 2026"},
+        "zh": {"description": "2026 年前九个月的基本每股收益"},
+        "ar": {"description": "ربحية السهم الأساسية للأشهر التسعة الأولى من 2026"}
+      }
     },
     {
       "words": [
@@ -17920,7 +18056,15 @@
       ],
       "number": "0.94",
       "source": "ABB Ltd, Q4 and full-year 2025 results, 29 January 2026 (EPS 2.59 USD, free cash flow 4.6 billion USD, dividend 0.94 CHF, buyback 2 billion USD)",
-      "description": "the dividend per share paid for 2025"
+      "description": "the dividend per share paid for 2025",
+      "translations": {
+        "de": {"description": "die für 2025 gezahlte Dividende je Aktie"},
+        "it": {"description": "il dividendo per azione pagato per il 2025"},
+        "fr": {"description": "le dividende par action versé pour 2025"},
+        "es": {"description": "el dividendo por acción pagado por 2025"},
+        "zh": {"description": "就 2025 年支付的每股股息"},
+        "ar": {"description": "توزيعات الأرباح للسهم المدفوعة عن عام 2025"}
+      }
     },
     {
       "words": [
@@ -17931,7 +18075,15 @@
       ],
       "number": "0.9",
       "source": "ABB Ltd, Q4 and full-year 2025 results, 29 January 2026 (EPS 2.59 USD, free cash flow 4.6 billion USD, dividend 0.94 CHF, buyback 2 billion USD)",
-      "description": "the dividend per share paid for 2024"
+      "description": "the dividend per share paid for 2024",
+      "translations": {
+        "de": {"description": "die für 2024 gezahlte Dividende je Aktie"},
+        "it": {"description": "il dividendo per azione pagato per il 2024"},
+        "fr": {"description": "le dividende par action versé pour 2024"},
+        "es": {"description": "el dividendo por acción pagado por 2024"},
+        "zh": {"description": "就 2024 年支付的每股股息"},
+        "ar": {"description": "توزيعات الأرباح للسهم المدفوعة عن عام 2024"}
+      }
     },
     {
       "words": [
@@ -17941,7 +18093,15 @@
         "assumed"
       ],
       "number": "0.05",
-      "description": "the perpetual growth of the dividend in the Gordon model; 0.82 to 0.94 CHF from 2021 to 2025 is about 3.5 % a year"
+      "description": "the perpetual growth of the dividend in the Gordon model; 0.82 to 0.94 CHF from 2021 to 2025 is about 3.5 % a year",
+      "translations": {
+        "de": {"description": "das ewige Wachstum der Dividende im Gordon-Modell; 0,82 auf 0,94 CHF von 2021 bis 2025 sind etwa 3,5 % pro Jahr"},
+        "it": {"description": "la crescita perpetua del dividendo nel modello di Gordon; da 0,82 a 0,94 CHF dal 2021 al 2025 è circa il 3,5 % all'anno"},
+        "fr": {"description": "la croissance perpétuelle du dividende dans le modèle de Gordon ; de 0,82 à 0,94 CHF entre 2021 et 2025, soit environ 3,5 % par an"},
+        "es": {"description": "el crecimiento perpetuo del dividendo en el modelo de Gordon; de 0,82 a 0,94 CHF entre 2021 y 2025 es alrededor del 3,5 % anual"},
+        "zh": {"description": "戈登模型中股息的永续增长；2021 年至 2025 年从 0.82 CHF 增至 0.94 CHF，约为每年 3.5 %"},
+        "ar": {"description": "النمو الدائم لتوزيعات الأرباح في نموذج غوردون؛ من 0.82 إلى 0.94 CHF بين 2021 و2025 أي نحو 3.5 % سنويًا"}
+      }
     },
     {
       "words": [
@@ -17961,7 +18121,15 @@
         "assumed"
       ],
       "number": "10",
-      "description": "the years of explicit cash flow growth before the terminal value"
+      "description": "the years of explicit cash flow growth before the terminal value",
+      "translations": {
+        "de": {"description": "die Jahre des expliziten Cashflow-Wachstums vor dem Endwert"},
+        "it": {"description": "gli anni di crescita esplicita del flusso di cassa prima del valore terminale"},
+        "fr": {"description": "les années de croissance explicite du flux de trésorerie avant la valeur terminale"},
+        "es": {"description": "los años de crecimiento explícito del flujo de efectivo antes del valor terminal"},
+        "zh": {"description": "终值之前现金流明确增长的年数"},
+        "ar": {"description": "سنوات النمو الصريح للتدفق النقدي قبل القيمة النهائية"}
+      }
     },
     {
       "words": [
@@ -17981,7 +18149,15 @@
         "assumed"
       ],
       "number": "0.025",
-      "description": "the perpetual growth after the explicit stage, the long-run nominal growth of the world economy"
+      "description": "the perpetual growth after the explicit stage, the long-run nominal growth of the world economy",
+      "translations": {
+        "de": {"description": "das ewige Wachstum nach der Detailplanungsphase, das langfristige nominale Wachstum der Weltwirtschaft"},
+        "it": {"description": "la crescita perpetua dopo la fase esplicita, la crescita nominale di lungo periodo dell'economia mondiale"},
+        "fr": {"description": "la croissance perpétuelle après la phase explicite, la croissance nominale à long terme de l'économie mondiale"},
+        "es": {"description": "el crecimiento perpetuo tras la fase explícita, el crecimiento nominal a largo plazo de la economía mundial"},
+        "zh": {"description": "明确预测期之后的永续增长，即世界经济的长期名义增长"},
+        "ar": {"description": "النمو الدائم بعد المرحلة الصريحة، وهو النمو الاسمي طويل المدى للاقتصاد العالمي"}
+      }
     },
     {
       "words": [
@@ -18004,7 +18180,15 @@
       ],
       "number": "8.3",
       "source": "ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)",
-      "description": "6.0 billion USD over nine months plus a Q4 slightly below Q3's 2.0 billion plus the 240 million CHF property gain; 6.3 billion in 2025"
+      "description": "6.0 billion USD over nine months plus a Q4 slightly below Q3's 2.0 billion plus the 240 million CHF property gain; 6.3 billion in 2025",
+      "translations": {
+        "de": {"description": "6,0 Milliarden USD über neun Monate plus ein Q4 leicht unter den 2,0 Milliarden des Q3 plus der Immobiliengewinn von 240 Millionen CHF; 6,3 Milliarden im Jahr 2025"},
+        "it": {"description": "6,0 miliardi di USD in nove mesi più un 4° trimestre leggermente inferiore ai 2,0 miliardi del 3° trimestre più la plusvalenza immobiliare di 240 milioni di CHF; 6,3 miliardi nel 2025"},
+        "fr": {"description": "6,0 milliards d'USD sur neuf mois plus un T4 légèrement inférieur aux 2,0 milliards du T3 plus la plus-value immobilière de 240 millions de CHF ; 6,3 milliards en 2025"},
+        "es": {"description": "6,0 mil millones de USD en nueve meses más un T4 ligeramente inferior a los 2,0 mil millones del T3 más la ganancia inmobiliaria de 240 millones de CHF; 6,3 mil millones en 2025"},
+        "zh": {"description": "九个月 60 亿 USD，加上略低于第三季度 20 亿的第四季度，再加上 2.4 亿 CHF 的房地产收益；2025 年为 63 亿"},
+        "ar": {"description": "6.0 مليار USD خلال تسعة أشهر، زائد ربع رابع أقل قليلًا من 2.0 مليار في الربع الثالث، زائد مكسب عقاري قدره 240 مليون CHF؛ و6.3 مليار في 2025"}
+      }
     },
     {
       "words": [
@@ -18016,7 +18200,15 @@
         "percent"
       ],
       "number": "0.6",
-      "description": "three quarters are reported, only the fourth is an estimate"
+      "description": "three quarters are reported, only the fourth is an estimate",
+      "translations": {
+        "de": {"description": "drei Quartale sind berichtet, nur das vierte ist eine Schätzung"},
+        "it": {"description": "tre trimestri sono già pubblicati, solo il quarto è una stima"},
+        "fr": {"description": "trois trimestres sont publiés, seul le quatrième est une estimation"},
+        "es": {"description": "tres trimestres están publicados, solo el cuarto es una estimación"},
+        "zh": {"description": "三个季度已公布，只有第四季度是估计"},
+        "ar": {"description": "ثلاثة أرباع من السنة معلنة، والربع الرابع وحده تقدير"}
+      }
     },
     {
       "words": [
@@ -18029,7 +18221,15 @@
       ],
       "number": "1.33",
       "source": "ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)",
-      "description": "the net debt at 30 September 2026, excluding net pension assets of 619 million USD"
+      "description": "the net debt at 30 September 2026, excluding net pension assets of 619 million USD",
+      "translations": {
+        "de": {"description": "die Nettoverschuldung zum 30. September 2026, ohne das Nettopensionsvermögen von 619 Millionen USD"},
+        "it": {"description": "l'indebitamento netto al 30 settembre 2026, escluse le attività pensionistiche nette di 619 milioni di USD"},
+        "fr": {"description": "la dette nette au 30 septembre 2026, hors actifs nets de retraite de 619 millions d'USD"},
+        "es": {"description": "la deuda neta al 30 de septiembre de 2026, sin incluir los activos netos por pensiones de 619 millones de USD"},
+        "zh": {"description": "2026 年 9 月 30 日的净债务，不包括 6.19 亿 USD 的净养老金资产"},
+        "ar": {"description": "صافي الدين في 30 سبتمبر 2026، باستثناء صافي أصول المعاشات التقاعدية البالغ 619 مليون USD"}
+      }
     },
     {
       "words": [
@@ -18041,7 +18241,15 @@
       ],
       "number": "1.808",
       "source": "ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)",
-      "description": "1'808 million shares outstanding at 30 September 2026, 1'823'154'373 issued including treasury shares"
+      "description": "1'808 million shares outstanding at 30 September 2026, 1'823'154'373 issued including treasury shares",
+      "translations": {
+        "de": {"description": "1'808 Millionen ausstehende Aktien zum 30. September 2026, 1'823'154'373 ausgegebene einschließlich eigener Aktien"},
+        "it": {"description": "1'808 milioni di azioni in circolazione al 30 settembre 2026, 1'823'154'373 emesse comprese le azioni proprie"},
+        "fr": {"description": "1'808 millions d'actions en circulation au 30 septembre 2026, 1'823'154'373 émises y compris les actions propres"},
+        "es": {"description": "1'808 millones de acciones en circulación al 30 de septiembre de 2026, 1'823'154'373 emitidas incluidas las acciones propias"},
+        "zh": {"description": "2026 年 9 月 30 日流通在外股数为 18.08 亿股，已发行 1'823'154'373 股（含库存股）"},
+        "ar": {"description": "1'808 مليون سهم قائم في 30 سبتمبر 2026، و1'823'154'373 سهمًا مُصدرًا بما في ذلك أسهم الخزينة"}
+      }
     },
     {
       "words": [
@@ -18054,7 +18262,15 @@
       ],
       "number": "0.83",
       "source": "Trading Economics: USD/CHF 0.827 on 15 October 2026",
-      "description": "0.827 on 15 October 2026, rounded; converts the USD figures of the company into the CHF of the share"
+      "description": "0.827 on 15 October 2026, rounded; converts the USD figures of the company into the CHF of the share",
+      "translations": {
+        "de": {"description": "0,827 am 15. Oktober 2026, gerundet; rechnet die USD-Zahlen des Unternehmens in die CHF der Aktie um"},
+        "it": {"description": "0,827 il 15 ottobre 2026, arrotondato; converte i dati in USD dell'azienda nei CHF dell'azione"},
+        "fr": {"description": "0,827 le 15 octobre 2026, arrondi ; convertit les chiffres en USD de l'entreprise dans les CHF de l'action"},
+        "es": {"description": "0,827 el 15 de octubre de 2026, redondeado; convierte las cifras en USD de la empresa a los CHF de la acción"},
+        "zh": {"description": "2026 年 10 月 15 日为 0.827，已四舍五入；用于将公司的 USD 数字换算为股票的 CHF"},
+        "ar": {"description": "0.827 في 15 أكتوبر 2026، بعد التقريب؛ يحوّل أرقام الشركة بعملة USD إلى عملة السهم CHF"}
+      }
     },
     {
       "words": [
@@ -18064,7 +18280,15 @@
         "assumed"
       ],
       "number": "3",
-      "description": "the years over which the price is expected to reach the target; only used for the expected annual return"
+      "description": "the years over which the price is expected to reach the target; only used for the expected annual return",
+      "translations": {
+        "de": {"description": "die Jahre, in denen der Kurs das Kursziel erreichen soll; nur für die erwartete jährliche Rendite verwendet"},
+        "it": {"description": "gli anni nei quali ci si attende che il prezzo raggiunga l'obiettivo; usati solo per il rendimento annuo atteso"},
+        "fr": {"description": "les années au cours desquelles le cours devrait atteindre l'objectif ; ne servent qu'au rendement annuel attendu"},
+        "es": {"description": "los años en los que se espera que el precio alcance el objetivo; solo se usan para el rendimiento anual esperado"},
+        "zh": {"description": "预期价格达到目标价所需的年数；仅用于预期年回报"},
+        "ar": {"description": "السنوات التي يُتوقع خلالها أن يبلغ السعر الهدف؛ لا تُستخدم إلا للعائد السنوي المتوقع"}
+      }
     },
     {
       "words": [
@@ -18075,7 +18299,15 @@
         "assumed"
       ],
       "number": "0.3",
-      "description": "the weight of the earnings multiple in the weighted target price"
+      "description": "the weight of the earnings multiple in the weighted target price",
+      "translations": {
+        "de": {"description": "die Gewichtung des Gewinnmultiplikators im gewichteten Kursziel"},
+        "it": {"description": "la ponderazione del multiplo degli utili nel prezzo obiettivo ponderato"},
+        "fr": {"description": "la pondération du multiple des bénéfices dans le cours cible pondéré"},
+        "es": {"description": "la ponderación del múltiplo de ganancias en el precio objetivo ponderado"},
+        "zh": {"description": "盈利倍数在加权目标价中的权重"},
+        "ar": {"description": "وزن مضاعف الأرباح في السعر المستهدف المرجّح"}
+      }
     },
     {
       "words": [
@@ -18097,7 +18329,15 @@
         "assumed"
       ],
       "number": "0.3",
-      "description": "the weight of the discounted cash flow in the weighted target price"
+      "description": "the weight of the discounted cash flow in the weighted target price",
+      "translations": {
+        "de": {"description": "die Gewichtung des diskontierten Cashflows im gewichteten Kursziel"},
+        "it": {"description": "la ponderazione del flusso di cassa scontato nel prezzo obiettivo ponderato"},
+        "fr": {"description": "la pondération des flux de trésorerie actualisés dans le cours cible pondéré"},
+        "es": {"description": "la ponderación del flujo de efectivo descontado en el precio objetivo ponderado"},
+        "zh": {"description": "现金流折现在加权目标价中的权重"},
+        "ar": {"description": "وزن التدفق النقدي المخصوم في السعر المستهدف المرجّح"}
+      }
     },
     {
       "words": [
@@ -18119,7 +18359,15 @@
         "assumed"
       ],
       "number": "0.2",
-      "description": "the weight of the enterprise value multiple in the weighted target price"
+      "description": "the weight of the enterprise value multiple in the weighted target price",
+      "translations": {
+        "de": {"description": "die Gewichtung des Unternehmenswert-Multiplikators im gewichteten Kursziel"},
+        "it": {"description": "la ponderazione del multiplo del valore d'impresa nel prezzo obiettivo ponderato"},
+        "fr": {"description": "la pondération du multiple de la valeur d'entreprise dans le cours cible pondéré"},
+        "es": {"description": "la ponderación del múltiplo del valor de empresa en el precio objetivo ponderado"},
+        "zh": {"description": "企业价值倍数在加权目标价中的权重"},
+        "ar": {"description": "وزن مضاعف قيمة المنشأة في السعر المستهدف المرجّح"}
+      }
     },
     {
       "words": [
@@ -18141,7 +18389,15 @@
         "assumed"
       ],
       "number": "0.05",
-      "description": "the weight of the dividend discount in the weighted target price"
+      "description": "the weight of the dividend discount in the weighted target price",
+      "translations": {
+        "de": {"description": "die Gewichtung der Dividendendiskontierung im gewichteten Kursziel"},
+        "it": {"description": "la ponderazione dello sconto dei dividendi nel prezzo obiettivo ponderato"},
+        "fr": {"description": "la pondération de l'actualisation des dividendes dans le cours cible pondéré"},
+        "es": {"description": "la ponderación del descuento de dividendos en el precio objetivo ponderado"},
+        "zh": {"description": "股息折现在加权目标价中的权重"},
+        "ar": {"description": "وزن خصم توزيعات الأرباح في السعر المستهدف المرجّح"}
+      }
     },
     {
       "words": [
@@ -18162,7 +18418,15 @@
         "assumed"
       ],
       "number": "0.15",
-      "description": "the weight of the analyst consensus in the weighted target price"
+      "description": "the weight of the analyst consensus in the weighted target price",
+      "translations": {
+        "de": {"description": "die Gewichtung des Analystenkonsenses im gewichteten Kursziel"},
+        "it": {"description": "la ponderazione del consenso degli analisti nel prezzo obiettivo ponderato"},
+        "fr": {"description": "la pondération du consensus des analystes dans le cours cible pondéré"},
+        "es": {"description": "la ponderación del consenso de analistas en el precio objetivo ponderado"},
+        "zh": {"description": "分析师一致预期在加权目标价中的权重"},
+        "ar": {"description": "وزن إجماع المحللين في السعر المستهدف المرجّح"}
+      }
     },
     {
       "words": [
@@ -18185,7 +18449,15 @@
       ],
       "number": "12.055",
       "source": "ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)",
-      "description": "record orders of Q3 2026, up 40 %"
+      "description": "record orders of Q3 2026, up 40 %",
+      "translations": {
+        "de": {"description": "Rekordauftragseingang im Q3 2026, plus 40 %"},
+        "it": {"description": "ordini record nel 3° trimestre 2026, in aumento del 40 %"},
+        "fr": {"description": "commandes record au T3 2026, en hausse de 40 %"},
+        "es": {"description": "pedidos récord en el T3 2026, un 40 % más"},
+        "zh": {"description": "2026 年第三季度创纪录的订单，增长 40 %"},
+        "ar": {"description": "طلبيات قياسية في الربع الثالث من 2026، بارتفاع 40 %"}
+      }
     },
     {
       "words": [
@@ -18210,7 +18482,15 @@
       ],
       "number": "9.701",
       "source": "ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)",
-      "description": "revenues of Q3 2026, up 14 %"
+      "description": "revenues of Q3 2026, up 14 %",
+      "translations": {
+        "de": {"description": "Umsatz im Q3 2026, plus 14 %"},
+        "it": {"description": "ricavi del 3° trimestre 2026, in aumento del 14 %"},
+        "fr": {"description": "chiffre d'affaires du T3 2026, en hausse de 14 %"},
+        "es": {"description": "ingresos del T3 2026, un 14 % más"},
+        "zh": {"description": "2026 年第三季度的收入，增长 14 %"},
+        "ar": {"description": "إيرادات الربع الثالث من 2026، بارتفاع 14 %"}
+      }
     },
     {
       "words": [
@@ -18234,7 +18514,15 @@
       ],
       "number": "1.24",
       "source": "ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)",
-      "description": "orders divided by revenues in Q3 2026"
+      "description": "orders divided by revenues in Q3 2026",
+      "translations": {
+        "de": {"description": "Auftragseingang geteilt durch Umsatz im Q3 2026"},
+        "it": {"description": "ordini divisi per i ricavi nel 3° trimestre 2026"},
+        "fr": {"description": "commandes divisées par le chiffre d'affaires au T3 2026"},
+        "es": {"description": "pedidos divididos entre los ingresos en el T3 2026"},
+        "zh": {"description": "2026 年第三季度订单除以收入"},
+        "ar": {"description": "الطلبيات مقسومة على الإيرادات في الربع الثالث من 2026"}
+      }
     },
     {
       "words": [
@@ -18247,7 +18535,15 @@
       ],
       "number": "32.256",
       "source": "ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)",
-      "description": "up 35 %, 37 % comparable"
+      "description": "up 35 %, 37 % comparable",
+      "translations": {
+        "de": {"description": "plus 35 %, auf vergleichbarer Basis 37 %"},
+        "it": {"description": "in aumento del 35 %, del 37 % su base comparabile"},
+        "fr": {"description": "en hausse de 35 %, de 37 % en base comparable"},
+        "es": {"description": "un 35 % más, un 37 % en términos comparables"},
+        "zh": {"description": "增长 35 %，可比口径增长 37 %"},
+        "ar": {"description": "بارتفاع 35 %، و37 % على أساس قابل للمقارنة"}
+      }
     },
     {
       "words": [
@@ -18271,7 +18567,15 @@
       ],
       "number": "0.208",
       "source": "ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)",
-      "description": "a record Q3 margin, up 1.6 points"
+      "description": "a record Q3 margin, up 1.6 points",
+      "translations": {
+        "de": {"description": "eine Rekordmarge für ein Q3, plus 1,6 Punkte"},
+        "it": {"description": "un margine record per un 3° trimestre, in aumento di 1,6 punti"},
+        "fr": {"description": "une marge record pour un T3, en hausse de 1,6 point"},
+        "es": {"description": "un margen récord para un T3, 1,6 puntos más"},
+        "zh": {"description": "创纪录的第三季度利润率，上升 1.6 个百分点"},
+        "ar": {"description": "هامش قياسي لربع ثالث، بارتفاع 1.6 نقطة"}
+      }
     },
     {
       "words": [
@@ -18329,7 +18633,15 @@
       ],
       "number": "0.406",
       "source": "ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)",
-      "description": "down 0.6 points from 41.2 %"
+      "description": "down 0.6 points from 41.2 %",
+      "translations": {
+        "de": {"description": "um 0,6 Punkte gesunken von 41,2 %"},
+        "it": {"description": "in calo di 0,6 punti dal 41,2 %"},
+        "fr": {"description": "en baisse de 0,6 point par rapport à 41,2 %"},
+        "es": {"description": "0,6 puntos menos, desde el 41,2 %"},
+        "zh": {"description": "从 41.2 % 下降 0.6 个百分点"},
+        "ar": {"description": "بانخفاض 0.6 نقطة من 41.2 %"}
+      }
     },
     {
       "words": [
@@ -18342,7 +18654,15 @@
       ],
       "number": "0.191",
       "source": "Simply Wall St via Yahoo Finance, October 2026: Q3 earnings, share down more than 10 % over the month, discounted cash flow 14 % undervalued, Gamesa Electric and Motion margin",
-      "description": "the margin of the Motion business area, diluted by about 40 basis points by Gamesa Electric"
+      "description": "the margin of the Motion business area, diluted by about 40 basis points by Gamesa Electric",
+      "translations": {
+        "de": {"description": "die Marge des Geschäftsbereichs Motion, durch Gamesa Electric um etwa 40 Basispunkte verwässert"},
+        "it": {"description": "il margine dell'area di business Motion, diluito di circa 40 punti base da Gamesa Electric"},
+        "fr": {"description": "la marge du domaine d'activité Motion, diluée d'environ 40 points de base par Gamesa Electric"},
+        "es": {"description": "el margen del área de negocio Motion, diluido en unos 40 puntos básicos por Gamesa Electric"},
+        "zh": {"description": "Motion 业务领域的利润率，被 Gamesa Electric 摊薄约 40 个基点"},
+        "ar": {"description": "هامش مجال أعمال Motion، وقد خفّضته Gamesa Electric بنحو 40 نقطة أساس"}
+      }
     },
     {
       "words": [
@@ -18388,7 +18708,15 @@
       ],
       "number": "0.65",
       "source": "ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)",
-      "description": "basic EPS of Q3 2026, down 2 %"
+      "description": "basic EPS of Q3 2026, down 2 %",
+      "translations": {
+        "de": {"description": "unverwässertes EPS des Q3 2026, minus 2 %"},
+        "it": {"description": "EPS base del 3° trimestre 2026, in calo del 2 %"},
+        "fr": {"description": "BPA de base du T3 2026, en baisse de 2 %"},
+        "es": {"description": "BPA básico del T3 2026, un 2 % menos"},
+        "zh": {"description": "2026 年第三季度基本 EPS，下降 2 %"},
+        "ar": {"description": "EPS الأساسي للربع الثالث من 2026، بانخفاض 2 %"}
+      }
     },
     {
       "words": [
@@ -18411,7 +18739,15 @@
       ],
       "number": "0.6924",
       "source": "Investing.com, Q3 2026 earnings call transcript: EPS 0.69 vs 0.79 USD expected, free cash flow near 5 billion USD, net debt 0.2 x EBITA, Rotork closing H1 2027",
-      "description": "the adjusted EPS reported against the consensus"
+      "description": "the adjusted EPS reported against the consensus",
+      "translations": {
+        "de": {"description": "das berichtete bereinigte EPS im Vergleich zum Konsens"},
+        "it": {"description": "l'EPS rettificato pubblicato, a confronto con il consenso"},
+        "fr": {"description": "le BPA ajusté publié, comparé au consensus"},
+        "es": {"description": "el BPA ajustado publicado, en comparación con el consenso"},
+        "zh": {"description": "公布的调整后 EPS，与一致预期相对照"},
+        "ar": {"description": "EPS المعدّل المعلن مقارنةً بالإجماع"}
+      }
     },
     {
       "words": [
@@ -18424,7 +18760,15 @@
       ],
       "number": "0.792",
       "source": "Investing.com, Q3 2026 earnings call transcript: EPS 0.69 vs 0.79 USD expected, free cash flow near 5 billion USD, net debt 0.2 x EBITA, Rotork closing H1 2027",
-      "description": "the consensus the adjusted EPS missed by 12.6 %"
+      "description": "the consensus the adjusted EPS missed by 12.6 %",
+      "translations": {
+        "de": {"description": "der Konsens, den das bereinigte EPS um 12,6 % verfehlt hat"},
+        "it": {"description": "il consenso che l'EPS rettificato ha mancato del 12,6 %"},
+        "fr": {"description": "le consensus que le BPA ajusté a manqué de 12,6 %"},
+        "es": {"description": "el consenso que el BPA ajustado incumplió en un 12,6 %"},
+        "zh": {"description": "一致预期，调整后 EPS 比它低 12.6 %"},
+        "ar": {"description": "الإجماع الذي جاء EPS المعدّل دونه بنسبة 12.6 %"}
+      }
     },
     {
       "words": [
@@ -18437,7 +18781,15 @@
       ],
       "number": "3.707",
       "source": "ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)",
-      "description": "up 22 %"
+      "description": "up 22 %",
+      "translations": {
+        "de": {"description": "plus 22 %"},
+        "it": {"description": "in aumento del 22 %"},
+        "fr": {"description": "en hausse de 22 %"},
+        "es": {"description": "un 22 % más"},
+        "zh": {"description": "增长 22 %"},
+        "ar": {"description": "بارتفاع 22 %"}
+      }
     },
     {
       "words": [
@@ -18461,7 +18813,15 @@
       ],
       "number": "0.2",
       "source": "Investing.com, Q3 2026 earnings call transcript: EPS 0.69 vs 0.79 USD expected, free cash flow near 5 billion USD, net debt 0.2 x EBITA, Rotork closing H1 2027",
-      "description": "the leverage the CFO named at the end of Q3"
+      "description": "the leverage the CFO named at the end of Q3",
+      "translations": {
+        "de": {"description": "der Verschuldungsgrad, den der CFO für das Ende des Q3 genannt hat"},
+        "it": {"description": "la leva finanziaria indicata dal CFO alla fine del 3° trimestre"},
+        "fr": {"description": "le levier financier indiqué par le CFO à la fin du T3"},
+        "es": {"description": "el apalancamiento que el CFO indicó al final del T3"},
+        "zh": {"description": "CFO 所述第三季度末的杠杆率"},
+        "ar": {"description": "الرافعة المالية التي ذكرها المدير المالي في نهاية الربع الثالث"}
+      }
     },
     {
       "words": [
@@ -18474,7 +18834,15 @@
       ],
       "number": "0.127",
       "source": "ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)",
-      "description": "including about 115 million USD of a non-cash revaluation of the deal-contingent FX hedge linked to Rotork"
+      "description": "including about 115 million USD of a non-cash revaluation of the deal-contingent FX hedge linked to Rotork",
+      "translations": {
+        "de": {"description": "einschließlich etwa 115 Millionen USD aus einer nicht zahlungswirksamen Neubewertung der an den Vollzug der Transaktion geknüpften Währungsabsicherung im Zusammenhang mit Rotork"},
+        "it": {"description": "inclusi circa 115 milioni di USD di una rivalutazione senza effetti di cassa della copertura valutaria subordinata al perfezionamento dell'operazione legata a Rotork"},
+        "fr": {"description": "y compris environ 115 millions d'USD d'une réévaluation sans effet de trésorerie de la couverture de change conditionnée à la réalisation de la transaction Rotork"},
+        "es": {"description": "incluidos unos 115 millones de USD de una revaluación sin efecto en efectivo de la cobertura de divisas condicionada al cierre de la operación vinculada a Rotork"},
+        "zh": {"description": "包括与 Rotork 相关的、以交易完成为条件的外汇对冲约 1.15 亿 USD 的非现金重估"},
+        "ar": {"description": "بما في ذلك نحو 115 مليون USD من إعادة تقييم غير نقدية للتحوط من مخاطر العملات المشروط بإتمام الصفقة والمرتبط بـ Rotork"}
+      }
     },
     {
       "words": [
@@ -18488,7 +18856,15 @@
       ],
       "number": "0.115",
       "source": "Investing.com, Q3 2026 earnings call transcript: EPS 0.69 vs 0.79 USD expected, free cash flow near 5 billion USD, net debt 0.2 x EBITA, Rotork closing H1 2027",
-      "description": "the non-cash unrealised loss of the deal-contingent FX hedge for the Rotork acquisition"
+      "description": "the non-cash unrealised loss of the deal-contingent FX hedge for the Rotork acquisition",
+      "translations": {
+        "de": {"description": "der nicht zahlungswirksame, nicht realisierte Verlust der an den Vollzug der Transaktion geknüpften Währungsabsicherung für die Übernahme von Rotork"},
+        "it": {"description": "la perdita non realizzata e senza effetti di cassa della copertura valutaria subordinata al perfezionamento dell'operazione per l'acquisizione di Rotork"},
+        "fr": {"description": "la perte latente sans effet de trésorerie de la couverture de change conditionnée à la réalisation de la transaction pour l'acquisition de Rotork"},
+        "es": {"description": "la pérdida no realizada y sin efecto en efectivo de la cobertura de divisas condicionada al cierre de la operación para la adquisición de Rotork"},
+        "zh": {"description": "为收购 Rotork 所做的、以交易完成为条件的外汇对冲的非现金未实现损失"},
+        "ar": {"description": "الخسارة غير النقدية وغير المحققة للتحوط من مخاطر العملات المشروط بإتمام الصفقة للاستحواذ على Rotork"}
+      }
     },
     {
       "words": [
@@ -18500,7 +18876,15 @@
       ],
       "number": "2.0",
       "source": "ABB Ltd, Q4 and full-year 2025 results, 29 January 2026 (EPS 2.59 USD, free cash flow 4.6 billion USD, dividend 0.94 CHF, buyback 2 billion USD)",
-      "description": "the programme launched on 9 February 2026 running until 27 January 2027"
+      "description": "the programme launched on 9 February 2026 running until 27 January 2027",
+      "translations": {
+        "de": {"description": "das am 9. Februar 2026 gestartete Programm, das bis zum 27. Januar 2027 läuft"},
+        "it": {"description": "il programma avviato il 9 febbraio 2026 e in corso fino al 27 gennaio 2027"},
+        "fr": {"description": "le programme lancé le 9 février 2026 et courant jusqu'au 27 janvier 2027"},
+        "es": {"description": "el programa iniciado el 9 de febrero de 2026 y vigente hasta el 27 de enero de 2027"},
+        "zh": {"description": "2026 年 2 月 9 日启动、持续至 2027 年 1 月 27 日的计划"},
+        "ar": {"description": "البرنامج الذي أُطلق في 9 فبراير 2026 ويستمر حتى 27 يناير 2027"}
+      }
     },
     {
       "words": [
@@ -18513,7 +18897,15 @@
       ],
       "number": "0.565",
       "source": "ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)",
-      "description": "5'726'505 shares repurchased in Q3 2026"
+      "description": "5'726'505 shares repurchased in Q3 2026",
+      "translations": {
+        "de": {"description": "5'726'505 im Q3 2026 zurückgekaufte Aktien"},
+        "it": {"description": "5'726'505 azioni riacquistate nel 3° trimestre 2026"},
+        "fr": {"description": "5'726'505 actions rachetées au T3 2026"},
+        "es": {"description": "5'726'505 acciones recompradas en el T3 2026"},
+        "zh": {"description": "2026 年第三季度回购 5'726'505 股"},
+        "ar": {"description": "5'726'505 أسهم أُعيد شراؤها في الربع الثالث من 2026"}
+      }
     },
     {
       "words": [
@@ -18525,7 +18917,15 @@
       ],
       "number": "13.5",
       "source": "Investing.com, Q3 2026 earnings call transcript: EPS 0.69 vs 0.79 USD expected, free cash flow near 5 billion USD, net debt 0.2 x EBITA, Rotork closing H1 2027",
-      "description": "the 13 to 14 billion USD of debt the CFO sees if the leverage rises toward 2 times EBITA; the middle of the range"
+      "description": "the 13 to 14 billion USD of debt the CFO sees if the leverage rises toward 2 times EBITA; the middle of the range",
+      "translations": {
+        "de": {"description": "die 13 bis 14 Milliarden USD Schulden, die der CFO sieht, wenn der Verschuldungsgrad in Richtung des 2-Fachen des EBITA steigt; die Mitte der Spanne"},
+        "it": {"description": "i 13-14 miliardi di USD di debito che il CFO prevede se la leva finanziaria sale verso 2 volte l'EBITA; il punto medio dell'intervallo"},
+        "fr": {"description": "les 13 à 14 milliards d'USD de dette que le CFO envisage si le levier financier monte vers 2 fois l'EBITA ; le milieu de la fourchette"},
+        "es": {"description": "los 13 a 14 mil millones de USD de deuda que ve el CFO si el apalancamiento sube hacia 2 veces el EBITA; el punto medio del rango"},
+        "zh": {"description": "CFO 认为若杠杆率升向 EBITA 的 2 倍，可有 130 亿至 140 亿 USD 的债务；取区间的中间值"},
+        "ar": {"description": "ديون بين 13 و14 مليار USD يراها المدير المالي ممكنة إذا ارتفعت الرافعة المالية نحو مثلَي EBITA؛ منتصف النطاق"}
+      }
     },
     {
       "words": [
@@ -18537,7 +18937,15 @@
       ],
       "number": "5.375",
       "source": "ABB Ltd, 8 October 2025: sale of Robotics to SoftBank Group for 5.375 billion USD",
-      "description": "the price of the Robotics division"
+      "description": "the price of the Robotics division",
+      "translations": {
+        "de": {"description": "der Preis der Division Robotics"},
+        "it": {"description": "il prezzo della divisione Robotics"},
+        "fr": {"description": "le prix de la division Robotics"},
+        "es": {"description": "el precio de la división Robotics"},
+        "zh": {"description": "Robotics 部门的价格"},
+        "ar": {"description": "سعر قسم Robotics"}
+      }
     },
     {
       "words": [
@@ -18549,7 +18957,15 @@
       ],
       "number": "2.4",
       "source": "ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)",
-      "description": "expected in Q4 2026, excluded from the guidance"
+      "description": "expected in Q4 2026, excluded from the guidance",
+      "translations": {
+        "de": {"description": "im Q4 2026 erwartet, nicht im Ausblick enthalten"},
+        "it": {"description": "prevista nel 4° trimestre 2026, esclusa dalla guidance"},
+        "fr": {"description": "attendu au T4 2026, exclu des prévisions de la direction"},
+        "es": {"description": "prevista en el T4 2026, excluida de las previsiones de la empresa"},
+        "zh": {"description": "预计在 2026 年第四季度实现，不包含在业绩指引中"},
+        "ar": {"description": "متوقع في الربع الرابع من 2026، ومستثنى من التوجيهات المستقبلية"}
+      }
     },
     {
       "words": [
@@ -18571,7 +18987,15 @@
       ],
       "number": "2.3",
       "source": "ABB Ltd, 8 October 2025: sale of Robotics to SoftBank Group for 5.375 billion USD",
-      "description": "about 7 % of the group revenue"
+      "description": "about 7 % of the group revenue",
+      "translations": {
+        "de": {"description": "etwa 7 % des Konzernumsatzes"},
+        "it": {"description": "circa il 7 % dei ricavi del gruppo"},
+        "fr": {"description": "environ 7 % du chiffre d'affaires du groupe"},
+        "es": {"description": "alrededor del 7 % de los ingresos del grupo"},
+        "zh": {"description": "约占集团收入的 7 %"},
+        "ar": {"description": "نحو 7 % من إيرادات المجموعة"}
+      }
     },
     {
       "words": [
@@ -18581,7 +19005,15 @@
       ],
       "number": "5.5",
       "source": "Börse Express, July 2026: Rotork takeover for 5.5 billion USD, 503 pence per share",
-      "description": "the total consideration of the cash offer of July 2026"
+      "description": "the total consideration of the cash offer of July 2026",
+      "translations": {
+        "de": {"description": "die Gesamtgegenleistung des Barangebots vom Juli 2026"},
+        "it": {"description": "il corrispettivo totale dell'offerta in contanti del luglio 2026"},
+        "fr": {"description": "la contrepartie totale de l'offre en numéraire de juillet 2026"},
+        "es": {"description": "la contraprestación total de la oferta en efectivo de julio de 2026"},
+        "zh": {"description": "2026 年 7 月现金要约的总对价"},
+        "ar": {"description": "إجمالي المقابل للعرض النقدي في يوليو 2026"}
+      }
     },
     {
       "words": [
@@ -18590,7 +19022,15 @@
       ],
       "number": "503",
       "source": "ABB Ltd, Q3 2026 results press release, Zurich, 20 October 2026 (orders, revenues, margins, EPS, cash flow, net debt, backlog, shares, guidance)",
-      "description": "the cash offer per Rotork share, plus an interim dividend of up to 3 pence"
+      "description": "the cash offer per Rotork share, plus an interim dividend of up to 3 pence",
+      "translations": {
+        "de": {"description": "das Barangebot je Rotork-Aktie, zuzüglich einer Zwischendividende von bis zu 3 Pence"},
+        "it": {"description": "l'offerta in contanti per azione Rotork, più un acconto sul dividendo fino a 3 pence"},
+        "fr": {"description": "l'offre en numéraire par action Rotork, plus un acompte sur dividende pouvant atteindre 3 pence"},
+        "es": {"description": "la oferta en efectivo por acción de Rotork, más un dividendo a cuenta de hasta 3 peniques"},
+        "zh": {"description": "每股 Rotork 股票的现金要约价，另加最高 3 便士的中期股息"},
+        "ar": {"description": "العرض النقدي لكل سهم من Rotork، زائد توزيعات أرباح مرحلية تصل إلى 3 بنسات"}
+      }
     },
     {
       "words": [
@@ -18600,7 +19040,15 @@
       ],
       "number": "0.51",
       "source": "ABB Ltd, Q3 2026 results page: Mitsubishi Electric low-voltage joint venture at 11.1 x EBITDA, data-centre orders, Q4 and full-year outlook",
-      "description": "the controlling stake ABB acquires in the joint venture"
+      "description": "the controlling stake ABB acquires in the joint venture",
+      "translations": {
+        "de": {"description": "die Mehrheitsbeteiligung, die ABB an dem Gemeinschaftsunternehmen erwirbt"},
+        "it": {"description": "la quota di controllo che ABB acquisisce nella joint venture"},
+        "fr": {"description": "la participation de contrôle qu'ABB acquiert dans la coentreprise"},
+        "es": {"description": "la participación de control que ABB adquiere en la empresa conjunta"},
+        "zh": {"description": "ABB 在合资企业中取得的控股权"},
+        "ar": {"description": "الحصة المسيطرة التي تستحوذ عليها ABB في المشروع المشترك"}
+      }
     },
     {
       "words": [
@@ -18610,7 +19058,15 @@
       ],
       "number": "11.1",
       "source": "ABB Ltd, Q3 2026 results page: Mitsubishi Electric low-voltage joint venture at 11.1 x EBITDA, data-centre orders, Q4 and full-year outlook",
-      "description": "the implied multiple on the reported fiscal 2025 EBITDA"
+      "description": "the implied multiple on the reported fiscal 2025 EBITDA",
+      "translations": {
+        "de": {"description": "der implizite Multiplikator auf das berichtete EBITDA des Geschäftsjahres 2025"},
+        "it": {"description": "il multiplo implicito sull'EBITDA pubblicato dell'esercizio 2025"},
+        "fr": {"description": "le multiple implicite sur l'EBITDA publié de l'exercice 2025"},
+        "es": {"description": "el múltiplo implícito sobre el EBITDA publicado del ejercicio 2025"},
+        "zh": {"description": "按已公布的 2025 财年 EBITDA 计算的隐含倍数"},
+        "ar": {"description": "المضاعف الضمني على EBITDA المعلن للسنة المالية 2025"}
+      }
     },
     {
       "words": [
@@ -18632,7 +19088,15 @@
       ],
       "number": "0.64",
       "source": "ABB Ltd, Q3 2026 results page: Mitsubishi Electric low-voltage joint venture at 11.1 x EBITDA, data-centre orders, Q4 and full-year outlook",
-      "description": "about 102 billion JPY in fiscal 2025"
+      "description": "about 102 billion JPY in fiscal 2025",
+      "translations": {
+        "de": {"description": "etwa 102 Milliarden JPY im Geschäftsjahr 2025"},
+        "it": {"description": "circa 102 miliardi di JPY nell'esercizio 2025"},
+        "fr": {"description": "environ 102 milliards de JPY au cours de l'exercice 2025"},
+        "es": {"description": "unos 102 mil millones de JPY en el ejercicio 2025"},
+        "zh": {"description": "2025 财年约 1020 亿 JPY"},
+        "ar": {"description": "نحو 102 مليار JPY في السنة المالية 2025"}
+      }
     },
     {
       "words": [
@@ -18663,7 +19127,15 @@
       ],
       "number": "0.14",
       "source": "Simply Wall St via Yahoo Finance, October 2026: Q3 earnings, share down more than 10 % over the month, discounted cash flow 14 % undervalued, Gamesa Electric and Motion margin",
-      "description": "the discount of the price to the fair value of the discounted cash flow model of Simply Wall St"
+      "description": "the discount of the price to the fair value of the discounted cash flow model of Simply Wall St",
+      "translations": {
+        "de": {"description": "der Abschlag des Kurses gegenüber dem fairen Wert des diskontierten Cashflow-Modells von Simply Wall St"},
+        "it": {"description": "lo sconto del prezzo rispetto al valore equo del modello del flusso di cassa scontato di Simply Wall St"},
+        "fr": {"description": "la décote du cours par rapport à la juste valeur du modèle de flux de trésorerie actualisés de Simply Wall St"},
+        "es": {"description": "el descuento del precio respecto al valor razonable del modelo de flujo de efectivo descontado de Simply Wall St"},
+        "zh": {"description": "价格相对于 Simply Wall St 现金流折现模型公允价值的折价"},
+        "ar": {"description": "خصم السعر عن القيمة العادلة وفق نموذج التدفق النقدي المخصوم لدى Simply Wall St"}
+      }
     },
     {
       "words": [
@@ -18675,7 +19147,15 @@
       ],
       "number": "83.52",
       "source": "Yahoo Finance, ABBN.SW: market capitalisation, beta 0.98, one-year target estimate 83.5 CHF",
-      "description": "the one-year target estimate shown by Yahoo Finance"
+      "description": "the one-year target estimate shown by Yahoo Finance",
+      "translations": {
+        "de": {"description": "die von Yahoo Finance angezeigte Einjahres-Kurszielschätzung"},
+        "it": {"description": "la stima dell'obiettivo a un anno mostrata da Yahoo Finance"},
+        "fr": {"description": "l'estimation de l'objectif à un an affichée par Yahoo Finance"},
+        "es": {"description": "la estimación del objetivo a un año mostrada por Yahoo Finance"},
+        "zh": {"description": "Yahoo Finance 显示的一年期目标价估计"},
+        "ar": {"description": "تقدير الهدف لعام واحد كما يعرضه Yahoo Finance"}
+      }
     },
     {
       "words": [
@@ -18684,7 +19164,15 @@
       ],
       "number": "0.98",
       "source": "Yahoo Finance, ABBN.SW: market capitalisation, beta 0.98, one-year target estimate 83.5 CHF",
-      "description": "five-year monthly beta"
+      "description": "five-year monthly beta",
+      "translations": {
+        "de": {"description": "Beta aus monatlichen Daten über fünf Jahre"},
+        "it": {"description": "beta mensile a cinque anni"},
+        "fr": {"description": "bêta mensuel sur cinq ans"},
+        "es": {"description": "beta mensual a cinco años"},
+        "zh": {"description": "五年月度贝塔系数"},
+        "ar": {"description": "بيتا الشهرية لخمس سنوات"}
+      }
     },
     {
       "words": [
@@ -18697,7 +19185,15 @@
       ],
       "number": "129.44",
       "source": "finanzen.ch, ABB Aktie: close 72.88 CHF on 28 October 2026, 52-week range, P/E 2025 to 2027, EPS estimates 3.35 and 3.75 USD",
-      "description": "the market capitalisation shown by finanzen.ch on 28 October 2026; 72.88 CHF times 1.808 billion shares gives 131.8"
+      "description": "the market capitalisation shown by finanzen.ch on 28 October 2026; 72.88 CHF times 1.808 billion shares gives 131.8",
+      "translations": {
+        "de": {"description": "die von finanzen.ch am 28. Oktober 2026 angezeigte Marktkapitalisierung; 72,88 CHF mal 1,808 Milliarden Aktien ergibt 131,8"},
+        "it": {"description": "la capitalizzazione di mercato mostrata da finanzen.ch il 28 ottobre 2026; 72,88 CHF moltiplicati per 1,808 miliardi di azioni danno 131,8"},
+        "fr": {"description": "la capitalisation boursière affichée par finanzen.ch le 28 octobre 2026 ; 72,88 CHF multipliés par 1,808 milliard d'actions donnent 131,8"},
+        "es": {"description": "la capitalización de mercado mostrada por finanzen.ch el 28 de octubre de 2026; 72,88 CHF multiplicados por 1,808 mil millones de acciones dan 131,8"},
+        "zh": {"description": "finanzen.ch 于 2026 年 10 月 28 日显示的市值；72.88 CHF 乘以 18.08 亿股得 1318 亿"},
+        "ar": {"description": "القيمة السوقية كما يعرضها finanzen.ch في 28 أكتوبر 2026؛ 72.88 CHF مضروبة في 1.808 مليار سهم تعطي 131.8"}
+      }
     },
     {
       "words": [
@@ -18708,7 +19204,15 @@
       ],
       "number": "27.58",
       "source": "finanzen.ch, ABB Aktie: close 72.88 CHF on 28 October 2026, 52-week range, P/E 2025 to 2027, EPS estimates 3.35 and 3.75 USD",
-      "description": "the price-earnings ratio on the 2025 earnings as shown by finanzen.ch"
+      "description": "the price-earnings ratio on the 2025 earnings as shown by finanzen.ch",
+      "translations": {
+        "de": {"description": "das Kurs-Gewinn-Verhältnis auf den Gewinn 2025, wie von finanzen.ch angezeigt"},
+        "it": {"description": "il rapporto prezzo/utili sugli utili 2025 come mostrato da finanzen.ch"},
+        "fr": {"description": "le ratio cours/bénéfice sur les bénéfices 2025 tel qu'affiché par finanzen.ch"},
+        "es": {"description": "la relación precio-beneficio sobre las ganancias de 2025 tal como la muestra finanzen.ch"},
+        "zh": {"description": "finanzen.ch 显示的基于 2025 年盈利的市盈率"},
+        "ar": {"description": "نسبة السعر إلى الأرباح على أرباح 2025 كما يعرضها finanzen.ch"}
+      }
     },
     {
       "words": [
@@ -18750,7 +19254,15 @@
       ],
       "number": "80",
       "source": "finanzen.ch, ABB Kursziele: nine analyst targets of May to October 2026",
-      "description": "Hold, 22 October 2026"
+      "description": "Hold, 22 October 2026",
+      "translations": {
+        "de": {"description": "Einstufung Hold, 22. Oktober 2026"},
+        "it": {"description": "giudizio Hold, 22 ottobre 2026"},
+        "fr": {"description": "recommandation Hold, 22 octobre 2026"},
+        "es": {"description": "recomendación Hold, 22 de octubre de 2026"},
+        "zh": {"description": "评级 Hold，2026 年 10 月 22 日"},
+        "ar": {"description": "التوصية Hold، 22 أكتوبر 2026"}
+      }
     },
     {
       "words": [
@@ -18762,7 +19274,15 @@
       ],
       "number": "80",
       "source": "finanzen.ch, ABB Kursziele: nine analyst targets of May to October 2026",
-      "description": "Market-Perform, 21 October 2026"
+      "description": "Market-Perform, 21 October 2026",
+      "translations": {
+        "de": {"description": "Einstufung Market-Perform, 21. Oktober 2026"},
+        "it": {"description": "giudizio Market-Perform, 21 ottobre 2026"},
+        "fr": {"description": "recommandation Market-Perform, 21 octobre 2026"},
+        "es": {"description": "recomendación Market-Perform, 21 de octubre de 2026"},
+        "zh": {"description": "评级 Market-Perform，2026 年 10 月 21 日"},
+        "ar": {"description": "التوصية Market-Perform، 21 أكتوبر 2026"}
+      }
     },
     {
       "words": [
@@ -18774,7 +19294,15 @@
       ],
       "number": "76",
       "source": "finanzen.ch, ABB Kursziele: nine analyst targets of May to October 2026",
-      "description": "Hold, 21 October 2026"
+      "description": "Hold, 21 October 2026",
+      "translations": {
+        "de": {"description": "Einstufung Hold, 21. Oktober 2026"},
+        "it": {"description": "giudizio Hold, 21 ottobre 2026"},
+        "fr": {"description": "recommandation Hold, 21 octobre 2026"},
+        "es": {"description": "recomendación Hold, 21 de octubre de 2026"},
+        "zh": {"description": "评级 Hold，2026 年 10 月 21 日"},
+        "ar": {"description": "التوصية Hold، 21 أكتوبر 2026"}
+      }
     },
     {
       "words": [
@@ -18786,7 +19314,15 @@
       ],
       "number": "88",
       "source": "finanzen.ch, ABB Kursziele: nine analyst targets of May to October 2026",
-      "description": "Neutral, 13 October 2026"
+      "description": "Neutral, 13 October 2026",
+      "translations": {
+        "de": {"description": "Einstufung Neutral, 13. Oktober 2026"},
+        "it": {"description": "giudizio Neutral, 13 ottobre 2026"},
+        "fr": {"description": "recommandation Neutral, 13 octobre 2026"},
+        "es": {"description": "recomendación Neutral, 13 de octubre de 2026"},
+        "zh": {"description": "评级 Neutral，2026 年 10 月 13 日"},
+        "ar": {"description": "التوصية Neutral، 13 أكتوبر 2026"}
+      }
     },
     {
       "words": [
@@ -18798,7 +19334,15 @@
       ],
       "number": "82",
       "source": "finanzen.ch, ABB Kursziele: nine analyst targets of May to October 2026",
-      "description": "Sector Perform, 9 October 2026"
+      "description": "Sector Perform, 9 October 2026",
+      "translations": {
+        "de": {"description": "Einstufung Sector Perform, 9. Oktober 2026"},
+        "it": {"description": "giudizio Sector Perform, 9 ottobre 2026"},
+        "fr": {"description": "recommandation Sector Perform, 9 octobre 2026"},
+        "es": {"description": "recomendación Sector Perform, 9 de octubre de 2026"},
+        "zh": {"description": "评级 Sector Perform，2026 年 10 月 9 日"},
+        "ar": {"description": "التوصية Sector Perform، 9 أكتوبر 2026"}
+      }
     },
     {
       "words": [
@@ -18810,7 +19354,15 @@
       ],
       "number": "80",
       "source": "finanzen.ch, ABB Kursziele: nine analyst targets of May to October 2026",
-      "description": "Neutral, 9 July 2026"
+      "description": "Neutral, 9 July 2026",
+      "translations": {
+        "de": {"description": "Einstufung Neutral, 9. Juli 2026"},
+        "it": {"description": "giudizio Neutral, 9 luglio 2026"},
+        "fr": {"description": "recommandation Neutral, 9 juillet 2026"},
+        "es": {"description": "recomendación Neutral, 9 de julio de 2026"},
+        "zh": {"description": "评级 Neutral，2026 年 7 月 9 日"},
+        "ar": {"description": "التوصية Neutral، 9 يوليو 2026"}
+      }
     },
     {
       "words": [
@@ -18822,7 +19374,15 @@
       ],
       "number": "74",
       "source": "finanzen.ch, ABB Kursziele: nine analyst targets of May to October 2026",
-      "description": "Neutral, 8 July 2026"
+      "description": "Neutral, 8 July 2026",
+      "translations": {
+        "de": {"description": "Einstufung Neutral, 8. Juli 2026"},
+        "it": {"description": "giudizio Neutral, 8 luglio 2026"},
+        "fr": {"description": "recommandation Neutral, 8 juillet 2026"},
+        "es": {"description": "recomendación Neutral, 8 de julio de 2026"},
+        "zh": {"description": "评级 Neutral，2026 年 7 月 8 日"},
+        "ar": {"description": "التوصية Neutral، 8 يوليو 2026"}
+      }
     },
     {
       "words": [
@@ -18834,7 +19394,15 @@
       ],
       "number": "76",
       "source": "finanzen.ch, ABB Kursziele: nine analyst targets of May to October 2026",
-      "description": "Equal Weight, 29 June 2026"
+      "description": "Equal Weight, 29 June 2026",
+      "translations": {
+        "de": {"description": "Einstufung Equal Weight, 29. Juni 2026"},
+        "it": {"description": "giudizio Equal Weight, 29 giugno 2026"},
+        "fr": {"description": "recommandation Equal Weight, 29 juin 2026"},
+        "es": {"description": "recomendación Equal Weight, 29 de junio de 2026"},
+        "zh": {"description": "评级 Equal Weight，2026 年 6 月 29 日"},
+        "ar": {"description": "التوصية Equal Weight، 29 يونيو 2026"}
+      }
     },
     {
       "words": [
@@ -18846,7 +19414,15 @@
       ],
       "number": "57",
       "source": "finanzen.ch, ABB Kursziele: nine analyst targets of May to October 2026",
-      "description": "Hold, 7 May 2026"
+      "description": "Hold, 7 May 2026",
+      "translations": {
+        "de": {"description": "Einstufung Hold, 7. Mai 2026"},
+        "it": {"description": "giudizio Hold, 7 maggio 2026"},
+        "fr": {"description": "recommandation Hold, 7 mai 2026"},
+        "es": {"description": "recomendación Hold, 7 de mayo de 2026"},
+        "zh": {"description": "评级 Hold，2026 年 5 月 7 日"},
+        "ar": {"description": "التوصية Hold، 7 مايو 2026"}
+      }
     },
     {
       "words": [
@@ -18895,7 +19471,15 @@
       ],
       "number": "77",
       "source": "finanzen.ch, ABB Kursziele: nine analyst targets of May to October 2026",
-      "description": "the mean of the nine targets, 693 / 9 = 77"
+      "description": "the mean of the nine targets, 693 / 9 = 77",
+      "translations": {
+        "de": {"description": "der Mittelwert der neun Kursziele, 693 / 9 = 77"},
+        "it": {"description": "la media dei nove obiettivi, 693 / 9 = 77"},
+        "fr": {"description": "la moyenne des neuf objectifs, 693 / 9 = 77"},
+        "es": {"description": "la media de los nueve objetivos, 693 / 9 = 77"},
+        "zh": {"description": "九个目标价的平均值，693 / 9 = 77"},
+        "ar": {"description": "متوسط الأهداف التسعة، 693 / 9 = 77"}
+      }
     },
     {
       "words": [
@@ -18992,7 +19576,15 @@
       ],
       "number": "88",
       "source": "finanzen.ch, ABB Kursziele: nine analyst targets of May to October 2026",
-      "description": "the UBS target"
+      "description": "the UBS target",
+      "translations": {
+        "de": {"description": "das Kursziel der UBS"},
+        "it": {"description": "l'obiettivo di UBS"},
+        "fr": {"description": "l'objectif d'UBS"},
+        "es": {"description": "el objetivo de UBS"},
+        "zh": {"description": "UBS 的目标价"},
+        "ar": {"description": "هدف UBS"}
+      }
     },
     {
       "words": [
@@ -19040,7 +19632,15 @@
       ],
       "number": "57",
       "source": "finanzen.ch, ABB Kursziele: nine analyst targets of May to October 2026",
-      "description": "the Jefferies target"
+      "description": "the Jefferies target",
+      "translations": {
+        "de": {"description": "das Kursziel von Jefferies"},
+        "it": {"description": "l'obiettivo di Jefferies"},
+        "fr": {"description": "l'objectif de Jefferies"},
+        "es": {"description": "el objetivo de Jefferies"},
+        "zh": {"description": "Jefferies 的目标价"},
+        "ar": {"description": "هدف Jefferies"}
+      }
     },
     {
       "words": [
@@ -19475,7 +20075,15 @@
         "field limit down"
       ],
       "number": "0.6",
-      "description": "the range of the USD/CHF rate of this page, by its input item, because the phrase exchange rate is shared with other pages and currencies"
+      "description": "the range of the USD/CHF rate of this page, by its input item, because the phrase exchange rate is shared with other pages and currencies",
+      "translations": {
+        "de": {"description": "der Bereich des USD/CHF-Kurses dieser Seite, über ihr Eingabeelement festgelegt, weil die Phrase Wechselkurs mit anderen Seiten und Währungen geteilt wird"},
+        "it": {"description": "l'intervallo del cambio USD/CHF di questa pagina, definito tramite il suo elemento di input, perché la frase tasso di cambio è condivisa con altre pagine e valute"},
+        "fr": {"description": "la plage du taux USD/CHF de cette page, définie par son élément de saisie, car le terme taux de change est partagé avec d'autres pages et monnaies"},
+        "es": {"description": "el rango del tipo USD/CHF de esta página, definido por su elemento de entrada, porque la frase tipo de cambio se comparte con otras páginas y monedas"},
+        "zh": {"description": "本页面 USD/CHF 汇率的取值范围，通过其输入项设定，因为短语“汇率”与其他页面和货币共用"},
+        "ar": {"description": "نطاق سعر USD/CHF في هذه الصفحة، محددًا بعنصر الإدخال الخاص بها، لأن عبارة سعر الصرف مشتركة مع صفحات وعملات أخرى"}
+      }
     },
     {
       "words": [
@@ -19625,7 +20233,15 @@
         "assumed"
       ],
       "number": "16",
-      "description": "the fair P/E of this row of the grid"
+      "description": "the fair P/E of this row of the grid",
+      "translations": {
+        "de": {"description": "das faire KGV dieser Zeile des Rasters"},
+        "it": {"description": "il P/E equo di questa riga della griglia"},
+        "fr": {"description": "le PER juste de cette ligne de la grille"},
+        "es": {"description": "el PER justo de esta fila de la cuadrícula"},
+        "zh": {"description": "网格中此行的合理市盈率"},
+        "ar": {"description": "مكرر الربحية العادل لهذا الصف من الشبكة"}
+      }
     },
     {
       "words": [
@@ -19635,7 +20251,15 @@
         "assumed"
       ],
       "number": "19",
-      "description": "the fair P/E of this row of the grid"
+      "description": "the fair P/E of this row of the grid",
+      "translations": {
+        "de": {"description": "das faire KGV dieser Zeile des Rasters"},
+        "it": {"description": "il P/E equo di questa riga della griglia"},
+        "fr": {"description": "le PER juste de cette ligne de la grille"},
+        "es": {"description": "el PER justo de esta fila de la cuadrícula"},
+        "zh": {"description": "网格中此行的合理市盈率"},
+        "ar": {"description": "مكرر الربحية العادل لهذا الصف من الشبكة"}
+      }
     },
     {
       "words": [
@@ -19645,7 +20269,15 @@
         "assumed"
       ],
       "number": "22",
-      "description": "the fair P/E of this row of the grid"
+      "description": "the fair P/E of this row of the grid",
+      "translations": {
+        "de": {"description": "das faire KGV dieser Zeile des Rasters"},
+        "it": {"description": "il P/E equo di questa riga della griglia"},
+        "fr": {"description": "le PER juste de cette ligne de la grille"},
+        "es": {"description": "el PER justo de esta fila de la cuadrícula"},
+        "zh": {"description": "网格中此行的合理市盈率"},
+        "ar": {"description": "مكرر الربحية العادل لهذا الصف من الشبكة"}
+      }
     },
     {
       "words": [
@@ -19655,7 +20287,15 @@
         "assumed"
       ],
       "number": "25",
-      "description": "the fair P/E of this row of the grid"
+      "description": "the fair P/E of this row of the grid",
+      "translations": {
+        "de": {"description": "das faire KGV dieser Zeile des Rasters"},
+        "it": {"description": "il P/E equo di questa riga della griglia"},
+        "fr": {"description": "le PER juste de cette ligne de la grille"},
+        "es": {"description": "el PER justo de esta fila de la cuadrícula"},
+        "zh": {"description": "网格中此行的合理市盈率"},
+        "ar": {"description": "مكرر الربحية العادل لهذا الصف من الشبكة"}
+      }
     },
     {
       "words": [
@@ -19665,7 +20305,15 @@
         "assumed"
       ],
       "number": "28",
-      "description": "the fair P/E of this row of the grid"
+      "description": "the fair P/E of this row of the grid",
+      "translations": {
+        "de": {"description": "das faire KGV dieser Zeile des Rasters"},
+        "it": {"description": "il P/E equo di questa riga della griglia"},
+        "fr": {"description": "le PER juste de cette ligne de la grille"},
+        "es": {"description": "el PER justo de esta fila de la cuadrícula"},
+        "zh": {"description": "网格中此行的合理市盈率"},
+        "ar": {"description": "مكرر الربحية العادل لهذا الصف من الشبكة"}
+      }
     },
     {
       "words": [
@@ -19675,7 +20323,15 @@
         "assumed"
       ],
       "number": "3.3",
-      "description": "the EPS 2027 of this column of the grid"
+      "description": "the EPS 2027 of this column of the grid",
+      "translations": {
+        "de": {"description": "das EPS 2027 dieser Spalte des Rasters"},
+        "it": {"description": "l'EPS 2027 di questa colonna della griglia"},
+        "fr": {"description": "le BPA 2027 de cette colonne de la grille"},
+        "es": {"description": "el BPA 2027 de esta columna de la cuadrícula"},
+        "zh": {"description": "网格中此列的 2027 年 EPS"},
+        "ar": {"description": "EPS لعام 2027 لهذا العمود من الشبكة"}
+      }
     },
     {
       "words": [
@@ -19685,7 +20341,15 @@
         "assumed"
       ],
       "number": "3.75",
-      "description": "the EPS 2027 of this column of the grid"
+      "description": "the EPS 2027 of this column of the grid",
+      "translations": {
+        "de": {"description": "das EPS 2027 dieser Spalte des Rasters"},
+        "it": {"description": "l'EPS 2027 di questa colonna della griglia"},
+        "fr": {"description": "le BPA 2027 de cette colonne de la grille"},
+        "es": {"description": "el BPA 2027 de esta columna de la cuadrícula"},
+        "zh": {"description": "网格中此列的 2027 年 EPS"},
+        "ar": {"description": "EPS لعام 2027 لهذا العمود من الشبكة"}
+      }
     },
     {
       "words": [
@@ -19695,7 +20359,15 @@
         "assumed"
       ],
       "number": "4.2",
-      "description": "the EPS 2027 of this column of the grid"
+      "description": "the EPS 2027 of this column of the grid",
+      "translations": {
+        "de": {"description": "das EPS 2027 dieser Spalte des Rasters"},
+        "it": {"description": "l'EPS 2027 di questa colonna della griglia"},
+        "fr": {"description": "le BPA 2027 de cette colonne de la grille"},
+        "es": {"description": "el BPA 2027 de esta columna de la cuadrícula"},
+        "zh": {"description": "网格中此列的 2027 年 EPS"},
+        "ar": {"description": "EPS لعام 2027 لهذا العمود من الشبكة"}
+      }
     },
     {
       "words": [
@@ -19703,7 +20375,15 @@
         "field limit down"
       ],
       "number": "-0.3",
-      "description": "the left end of the meter of the verdict: an upside of -30 %"
+      "description": "the left end of the meter of the verdict: an upside of -30 %",
+      "translations": {
+        "de": {"description": "das linke Ende der Anzeigeskala des Fazits: ein Aufwärtspotenzial von -30 %"},
+        "it": {"description": "l'estremità sinistra dell'indicatore del verdetto: un potenziale di rialzo del -30 %"},
+        "fr": {"description": "l'extrémité gauche de la jauge du verdict : un potentiel de hausse de -30 %"},
+        "es": {"description": "el extremo izquierdo del indicador del veredicto: un potencial alcista del -30 %"},
+        "zh": {"description": "结论量表的左端：上涨空间为 -30 %"},
+        "ar": {"description": "الطرف الأيسر لمقياس الخلاصة: إمكانية صعود قدرها -30 %"}
+      }
     },
     {
       "words": [
@@ -19711,7 +20391,15 @@
         "field limit up"
       ],
       "number": "0.3",
-      "description": "the right end of the meter of the verdict: an upside of +30 %"
+      "description": "the right end of the meter of the verdict: an upside of +30 %",
+      "translations": {
+        "de": {"description": "das rechte Ende der Anzeigeskala des Fazits: ein Aufwärtspotenzial von +30 %"},
+        "it": {"description": "l'estremità destra dell'indicatore del verdetto: un potenziale di rialzo del +30 %"},
+        "fr": {"description": "l'extrémité droite de la jauge du verdict : un potentiel de hausse de +30 %"},
+        "es": {"description": "el extremo derecho del indicador del veredicto: un potencial alcista del +30 %"},
+        "zh": {"description": "结论量表的右端：上涨空间为 +30 %"},
+        "ar": {"description": "الطرف الأيمن لمقياس الخلاصة: إمكانية صعود قدرها +30 %"}
+      }
     },
     {
       "words": [
@@ -19722,7 +20410,15 @@
         "assumed"
       ],
       "number": "1",
-      "description": "the weights are normalised, so the weighted target price has the weight of all methods together"
+      "description": "the weights are normalised, so the weighted target price has the weight of all methods together",
+      "translations": {
+        "de": {"description": "die Gewichtungen sind normiert, daher hat das gewichtete Kursziel die Gewichtung aller Methoden zusammen"},
+        "it": {"description": "le ponderazioni sono normalizzate, quindi il prezzo obiettivo ponderato ha la ponderazione di tutti i metodi insieme"},
+        "fr": {"description": "les pondérations sont normalisées, le cours cible pondéré a donc la pondération de toutes les méthodes réunies"},
+        "es": {"description": "las ponderaciones están normalizadas, por lo que el precio objetivo ponderado tiene la ponderación de todos los métodos juntos"},
+        "zh": {"description": "各权重已归一化，因此加权目标价具有所有方法合计的权重"},
+        "ar": {"description": "الأوزان معيّرة، ولذلك يكون للسعر المستهدف المرجّح وزن جميع الطرق مجتمعة"}
+      }
     },
     {
       "words": [

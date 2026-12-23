@@ -444,14 +444,14 @@ class a_selected_test extends all_unit_tests
         // the language in changes_norm and changes_big (group translation wave 1)
         // and a change of another author without a warning that the user ids do not match
         //new change_log_tests()->run($this);
-        // the row_id of a job as text
-        //new job_tests()->run($this);
+        // the row_id of a job as text and the recalc job of a user without confirmed email
+        new job_tests()->run($this);
         //new pod_tests()->run($this);
         // the delete of a user by can_change, the activation key of an import and the critical fields of an edit
         // and the data user of the api only by the pod secret (security findings 3, 7, 12 and 15)
         //new user_tests()->run($this);
         //new user_list_tests()->run($this);
-        //new base_object_tests()->run($this);
+        new base_object_tests()->run($this);
         // the translation code of sandbox moved to sandbox_translation (group translation wave 1)
         // and a sandbox row of another owner without a warning that the user ids do not match
         //new sandbox_tests()->run($this);
@@ -510,8 +510,8 @@ class a_selected_test extends all_unit_tests
         //new element_tests()->run($this);
         //new element_list_tests()->run($this);
         //new expression_tests()->run($this);
-        // the row of a user result with its number
-        //new result_tests()->run($this);
+        // the row of a user result with its number and the outdated mark of all users
+        new result_tests()->run($this);
         // the order of the chain of a value update job, also with a variance bound that seems to use itself
         //new result_list_tests()->run($this);
         // a figure of a user value is not standard
@@ -530,7 +530,8 @@ class a_selected_test extends all_unit_tests
         // and the import files with the translations of wave T2
         // and two triples of one file with the same link but different names
         // and the response time of the progress messages read once per import
-        //new import_tests()->run($this);
+        // and the calc validation of the calculators of the comment topics
+        new import_tests()->run($this);
         // every converted wikidata value names the source wikidata
         //new wikidata_tests()->run($this);
         // the language in changes_norm and changes_big of both zukunft_structure.sql (group translation wave 1)
@@ -824,7 +825,7 @@ class a_selected_test extends all_unit_tests
             //new element_list_read_tests()->run($this);
             // the previous row and the operands of the split walk read from the stored rows and the results that a
             // value update job calculates again
-            //new element_group_read_tests()->run($this);
+            new element_group_read_tests()->run($this);
             //new result_list_read_tests()->run($this);
             //new view_read_tests()->run($this);
             //new view_list_read_tests()->run($this);
@@ -1063,7 +1064,7 @@ class a_selected_test extends all_unit_tests
             //new job_write_tests()->run($this);
             //new job_write_tests()->run_list($this);
             // the value update job of a user value as the job runner executes it, with the user results
-            //new job_write_tests()->run_value_chain($this);
+            new job_write_tests()->run_value_chain($this);
             //new view_write_tests()->run($this);
             //new view_relation_write_tests()->run($this);
             //new view_link_write_tests()->run($this);

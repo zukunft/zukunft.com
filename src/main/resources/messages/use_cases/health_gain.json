@@ -3123,6 +3123,14 @@
       ],
       "source": "McKinsey Global Institute (2020) Prioritizing health",
       "description": "the global disease burden could be reduced by about 40 percent over 20 years by applying the known interventions to more people and with a closer adherence; a reduction of the disease burden, used here as the share of the loss in GDP",
+      "translations": {
+        "de": {"description": "die weltweite Krankheitslast könnte über 20 Jahre um etwa 40 Prozent gesenkt werden, wenn die bekannten Maßnahmen bei mehr Menschen und mit besserer Therapietreue angewendet würden; eine Reduktion der Krankheitslast, hier als Anteil des Verlusts an BIP verwendet"},
+        "it": {"description": "il carico di malattia mondiale potrebbe essere ridotto di circa il 40 per cento in 20 anni applicando gli interventi noti a più persone e con una maggiore aderenza; una riduzione del carico di malattia, usata qui come quota della perdita di PIL"},
+        "fr": {"description": "la charge mondiale de morbidité pourrait être réduite d'environ 40 pour cent en 20 ans en appliquant les interventions connues à davantage de personnes et avec une meilleure observance ; une réduction de la charge de morbidité, utilisée ici comme part de la perte de PIB"},
+        "es": {"description": "la carga mundial de enfermedad podría reducirse alrededor de un 40 por ciento en 20 años aplicando las intervenciones conocidas a más personas y con un mejor cumplimiento; una reducción de la carga de enfermedad, usada aquí como parte de la pérdida de PIB"},
+        "zh": {"description": "如果将已知的干预措施应用于更多人并提高依从性，全球疾病负担可在 20 年内减少约 40%；这是疾病负担的减少，在此用作 GDP 损失的份额"},
+        "ar": {"description": "يمكن خفض عبء المرض العالمي بنحو 40 في المئة خلال 20 سنة بتطبيق التدخلات المعروفة على عدد أكبر من الناس وبالتزام أدق؛ وهو خفض لعبء المرض يُستخدم هنا كحصة من الخسارة في الناتج المحلي الإجمالي"}
+      },
       "number": 0.4
     },
     {
@@ -3133,6 +3141,14 @@
         "taxes gain for health cost barrier share"
       ],
       "description": "one half of the avoidable loss stays because the care is not paid; no study states this share, the WHO and World Bank count of about 2 billion people with financial hardship from out-of-pocket health spending in 2019 shows that the cost barrier is large",
+      "translations": {
+        "de": {"description": "die Hälfte des vermeidbaren Verlusts bleibt, weil die Versorgung nicht bezahlt wird; keine Studie nennt diesen Anteil, die Zählung der WHO und der Weltbank von etwa 2 Milliarden Menschen in finanzieller Notlage durch Gesundheitsausgaben aus eigener Tasche im Jahr 2019 zeigt, dass die Kostenbarriere groß ist"},
+        "it": {"description": "metà della perdita evitabile rimane perché le cure non sono pagate; nessuno studio indica questa quota, il conteggio dell'OMS e della Banca mondiale di circa 2 miliardi di persone in difficoltà finanziaria per la spesa sanitaria a carico diretto nel 2019 mostra che la barriera dei costi è grande"},
+        "fr": {"description": "la moitié de la perte évitable subsiste parce que les soins ne sont pas payés ; aucune étude n'indique cette part, le décompte de l'OMS et de la Banque mondiale d'environ 2 milliards de personnes en difficulté financière à cause des dépenses de santé directes en 2019 montre que la barrière des coûts est grande"},
+        "es": {"description": "la mitad de la pérdida evitable permanece porque la atención no se paga; ningún estudio indica esta parte, el recuento de la OMS y el Banco Mundial de unos 2 mil millones de personas con dificultades financieras por el gasto sanitario de bolsillo en 2019 muestra que la barrera de costes es grande"},
+        "zh": {"description": "可避免损失的一半因医疗费用无人支付而依然存在；没有研究给出这一份额，但世卫组织和世界银行统计 2019 年约有 20 亿人因自付卫生支出而陷入财务困难，这表明成本壁垒很高"},
+        "ar": {"description": "يبقى نصف الخسارة القابلة للتجنب لأن تكاليف الرعاية لا تُدفع؛ لا تذكر أي دراسة هذه الحصة، لكن إحصاء منظمة الصحة العالمية والبنك الدولي لنحو 2 مليار شخص يعانون ضائقة مالية بسبب الإنفاق الصحي من الجيب الخاص في 2019 يبين أن حاجز التكلفة كبير"}
+      },
       "number": 0.5
     },
     {
@@ -3153,6 +3169,14 @@
         "taxes gain for health fulfillment probability"
       ],
       "description": "even odds that every country links the health insurance contributions to the economic capacity, because the link needs a tax or insurance base that the poorer countries are still building",
+      "translations": {
+        "de": {"description": "eine Fifty-fifty-Chance, dass jedes Land die Krankenversicherungsbeiträge an die wirtschaftliche Leistungsfähigkeit koppelt, weil die Kopplung eine Steuer- oder Versicherungsbasis benötigt, die die ärmeren Länder noch aufbauen"},
+        "it": {"description": "pari probabilità che ogni paese leghi o non leghi i contributi dell'assicurazione sanitaria alla capacità economica, perché il legame richiede una base fiscale o assicurativa che i paesi più poveri stanno ancora costruendo"},
+        "fr": {"description": "une chance sur deux que chaque pays lie les cotisations d'assurance maladie à la capacité économique, car ce lien nécessite une base fiscale ou assurantielle que les pays plus pauvres sont encore en train de construire"},
+        "es": {"description": "las mismas probabilidades a favor que en contra de que cada país vincule las cotizaciones del seguro de salud a la capacidad económica, porque el vínculo necesita una base fiscal o de seguros que los países más pobres aún están construyendo"},
+        "zh": {"description": "每个国家都将医疗保险缴费与经济能力挂钩的可能性为一半对一半，因为这种挂钩需要税收或保险基础，而较贫穷的国家仍在建设这一基础"},
+        "ar": {"description": "احتمال متساوٍ لأن يربط كل بلد اشتراكات التأمين الصحي بالقدرة الاقتصادية أو لا يربطها، لأن الربط يحتاج إلى قاعدة ضريبية أو تأمينية لا تزال البلدان الأفقر في طور بنائها"}
+      },
       "number": 0.5
     },
     {
@@ -3174,6 +3198,14 @@
         "taxes gain for health potential loss"
       ],
       "description": "the potential loss of health per year of the start page table: the world GDP of 110.047109 trillion times the assumed 4.998 percent that poor health costs per year (problem_health.json), rounded as the table shows it",
+      "translations": {
+        "de": {"description": "der potenzielle Verlust der Gesundheit pro Jahr aus der Tabelle der Startseite: das Welt-BIP von 110,047109 Billionen mal die angenommenen 4,998 Prozent, die schlechte Gesundheit pro Jahr kostet (problem_health.json), gerundet, wie die Tabelle ihn zeigt"},
+        "it": {"description": "la perdita potenziale annua della salute dalla tabella della pagina iniziale: il PIL mondiale di 110,047109 migliaia di miliardi moltiplicato per l'ipotizzato 4,998 per cento che la cattiva salute costa all'anno (problem_health.json), arrotondata come la mostra la tabella"},
+        "fr": {"description": "la perte potentielle de la santé par an du tableau de la page d'accueil : le PIB mondial de 110,047109 billions multiplié par les 4,998 pour cent supposés que la mauvaise santé coûte par an (problem_health.json), arrondie telle que le tableau la montre"},
+        "es": {"description": "la pérdida potencial anual de la salud de la tabla de la página de inicio: el PIB mundial de 110,047109 billones multiplicado por el 4,998 por ciento supuesto que la mala salud cuesta al año (problem_health.json), redondeada tal como la muestra la tabla"},
+        "zh": {"description": "首页表格中健康每年的潜在损失：世界 GDP 110.047109 万亿乘以健康不佳每年造成损失的假设比例 4.998%（problem_health.json），按表格显示的方式取整"},
+        "ar": {"description": "الخسارة المحتملة السنوية للصحة في جدول الصفحة الرئيسية: الناتج المحلي الإجمالي العالمي البالغ 110.047109 تريليون مضروبًا في النسبة المفترضة البالغة 4.998 في المئة التي يكلّفها اعتلال الصحة سنويًا (problem_health.json)، مقرَّبةً كما يعرضها الجدول"}
+      },
       "number": 5.5
     },
     {
@@ -3185,6 +3217,14 @@
         "taxes gain for health potential loss"
       ],
       "description": "the confidence of 20 percent that the start page uses for the 80 percent probability range of the potential loss of health",
+      "translations": {
+        "de": {"description": "die Konfidenz von 20 Prozent, die die Startseite für den 80-Prozent-Wahrscheinlichkeitsbereich des potenziellen Verlusts der Gesundheit verwendet"},
+        "it": {"description": "la confidenza del 20 per cento che la pagina iniziale usa per l'intervallo di probabilità dell'80 per cento della perdita potenziale della salute"},
+        "fr": {"description": "la confiance de 20 pour cent que la page d'accueil utilise pour l'intervalle de probabilité de 80 pour cent de la perte potentielle de la santé"},
+        "es": {"description": "la confianza del 20 por ciento que la página de inicio usa para el intervalo de probabilidad del 80 por ciento de la pérdida potencial de la salud"},
+        "zh": {"description": "首页用于健康潜在损失 80% 概率区间的 20% 置信度"},
+        "ar": {"description": "درجة الثقة البالغة 20 في المئة التي تستخدمها الصفحة الرئيسية لنطاق الاحتمال البالغ 80 في المئة للخسارة المحتملة للصحة"}
+      },
       "number": 0.2
     }
   ],

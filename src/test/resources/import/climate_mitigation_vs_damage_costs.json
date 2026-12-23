@@ -1,6 +1,6 @@
 {
   "version": "0.0.3",
-  "data_version": "0.0.1",
+  "data_version": "0.0.2",
   "time": "2026-08-21 21:55:13",
   "user": "timon",
   "selection": [
@@ -205,6 +205,100 @@
     },
     {
       "name": "population"
+    },
+    {
+      "name": "Germany"
+    },
+    {
+      "name": "Europe"
+    },
+    {
+      "name": "EU"
+    },
+    {
+      "name": "2.6"
+    },
+    {
+      "name": "severity"
+    },
+    {
+      "name": "single"
+    },
+    {
+      "name": "tenfold"
+    },
+    {
+      "name": "natural"
+    },
+    {
+      "name": "catastrophe"
+    },
+    {
+      "name": "loss"
+    },
+    {
+      "name": "insured"
+    },
+    {
+      "name": "uninsured"
+    },
+    {
+      "name": "meteorological",
+      "description": "Caused by the weather, e.g. storm and hail."
+    },
+    {
+      "name": "hydrological",
+      "description": "Caused by water, e.g. floods."
+    },
+    {
+      "name": "climatological",
+      "description": "Caused by lasting weather, e.g. heatwaves, droughts and wildfires."
+    },
+    {
+      "name": "2025"
+    },
+    {
+      "name": "billion"
+    },
+    {
+      "name": "million"
+    },
+    {
+      "name": "CHF"
+    },
+    {
+      "name": "Brienz",
+      "description": "The mountain village Brienz/Brinzauls in the canton of Grisons, which slides downhill and is threatened by a rockslide."
+    },
+    {
+      "name": "potential"
+    },
+    {
+      "name": "building"
+    },
+    {
+      "name": "road"
+    },
+    {
+      "name": "land"
+    },
+    {
+      "name": "usable"
+    },
+    {
+      "name": "water"
+    },
+    {
+      "name": "pipe"
+    },
+    {
+      "name": "total"
+    },
+    {
+      "name": "other"
+    },
+    {
+      "name": "protection"
     }
   ],
   "triples": [
@@ -437,6 +531,127 @@
       "verb": "is a",
       "to": "climate damage",
       "description": "Avoided damage is the part of climate damage that mitigation prevents."
+    },
+    {
+      "name": "2 degree scenario",
+      "from": "scenario",
+      "verb": "of",
+      "to": "2 degree",
+      "description": "A scenario with about 2.0 degrees Celsius of global warming by mid century."
+    },
+    {
+      "name": "2.6 degree",
+      "from": "2.6",
+      "verb": "times",
+      "to": "degree"
+    },
+    {
+      "name": "2.6 degree scenario",
+      "from": "scenario",
+      "verb": "of",
+      "to": "2.6 degree",
+      "description": "A scenario with about 2.6 degrees Celsius of global warming by mid century."
+    },
+    {
+      "name": "single severity",
+      "from": "severity",
+      "verb": "kind of",
+      "to": "single",
+      "description": "The model result of the known impact channels without a factor for unknown risks."
+    },
+    {
+      "name": "tenfold severity",
+      "from": "severity",
+      "verb": "kind of",
+      "to": "tenfold",
+      "description": "The model result with the omitted channels and a factor of ten for unknown risks, the column of the headline numbers of Swiss Re."
+    },
+    {
+      "name": "avoided output reduction",
+      "from": "output reduction",
+      "verb": "kind of",
+      "to": "avoided",
+      "description": "The output reduction at 3.2 degrees minus the one that remains if the 2 degree target is met."
+    },
+    {
+      "name": "natural catastrophe",
+      "from": "catastrophe",
+      "verb": "kind of",
+      "to": "natural"
+    },
+    {
+      "name": "insured loss",
+      "from": "loss",
+      "verb": "kind of",
+      "to": "insured",
+      "description": "The part of the economic loss that an insurance pays."
+    },
+    {
+      "name": "uninsured loss",
+      "from": "loss",
+      "verb": "kind of",
+      "to": "uninsured",
+      "description": "The part of the economic loss that no insurance pays."
+    },
+    {
+      "name": "total loss",
+      "from": "loss",
+      "verb": "kind of",
+      "to": "total",
+      "description": "The insured and the uninsured economic loss."
+    },
+    {
+      "name": "insured share",
+      "from": "share",
+      "verb": "of",
+      "to": "insured loss",
+      "description": "The insured loss divided by the total loss."
+    },
+    {
+      "name": "billion USD",
+      "from": "billion",
+      "verb": "of",
+      "to": "USD"
+    },
+    {
+      "name": "million CHF",
+      "from": "million",
+      "verb": "of",
+      "to": "CHF"
+    },
+    {
+      "name": "damage potential",
+      "from": "potential",
+      "verb": "of",
+      "to": "damage",
+      "description": "The value of everything that an event can destroy."
+    },
+    {
+      "name": "usable land",
+      "from": "land",
+      "verb": "kind of",
+      "to": "usable"
+    },
+    {
+      "name": "water pipe",
+      "from": "pipe",
+      "verb": "of",
+      "to": "water",
+      "description": "The pipes for water and sewage."
+    },
+    {
+      "name": "protection cost",
+      "from": "cost",
+      "verb": "of",
+      "to": "protection",
+      "description": "The cost of the measures that should prevent the damage."
+    },
+    {
+      "name": "damage to protection cost ratio",
+      "from": "damage potential",
+      "verb": "per",
+      "to": "protection cost",
+      "description": "The damage potential divided by the protection cost, without the probability of the event and the effect of the measures."
     }
   ],
   "formulas": [
@@ -447,6 +662,49 @@
       "assigned": [
         "avoided damage",
         "mitigation cost"
+      ]
+    },
+    {
+      "name": "avoided output reduction formula",
+      "expression": "\"avoided output reduction\",\"percent\" = \"output reduction\",\"3.2 degree scenario\" - \"output reduction\",\"2 degree target\"",
+      "description": "The share of the GDP that is saved by mid century if the 2 degree target is met instead of 3.2 degrees.",
+      "assigned": [
+        "output reduction"
+      ]
+    },
+    {
+      "name": "insured share formula",
+      "expression": "\"insured share\",\"percent\" = \"insured loss\" / \"total loss\"",
+      "description": "The part of the economic loss that is insured.",
+      "assigned": [
+        "insured loss",
+        "total loss"
+      ]
+    },
+    {
+      "name": "uninsured loss formula",
+      "expression": "\"uninsured loss\",\"billion USD\" = \"total loss\" - \"insured loss\"",
+      "description": "The economic loss that the owners and the states have to bear.",
+      "assigned": [
+        "insured loss",
+        "total loss"
+      ]
+    },
+    {
+      "name": "other damage potential formula",
+      "expression": "\"damage potential\",\"other\",\"million CHF\" = \"damage potential\",\"total\" - \"damage potential\",\"building\" - \"damage potential\",\"road\" - \"damage potential\",\"usable land\" - \"damage potential\",\"water pipe\"",
+      "description": "The part of the damage potential that is not named in the source.",
+      "assigned": [
+        "damage potential"
+      ]
+    },
+    {
+      "name": "damage to protection cost ratio formula",
+      "expression": "\"damage to protection cost ratio\" = \"damage potential\",\"total\" / \"protection cost\"",
+      "description": "Above one the protection costs less than the full damage; the probability of the damage is not included.",
+      "assigned": [
+        "damage potential",
+        "protection cost"
       ]
     }
   ],
@@ -500,6 +758,27 @@
       "name": "Umwelt Zentralschweiz climate cost page",
       "url": "https://www.umwelt-zentralschweiz.ch/was-wir-machen/themen/klima/was-kostet-uns-der-klimawandel/",
       "description": "Secondary Swiss source reporting the Swiss Re GDP loss figures."
+    },
+    {
+      "name": "Swiss Re Institute (2021) The economics of climate change",
+      "description": "Guo, J., Kubli, D., Saner, P. (2021): The economics of climate change: no action not an option. Swiss Re Institute. Table 2: GDP impact by mid-century relative to a world without climate change, with the omitted channels and the severity factor of the headline column; based on a model with multipliers for unknown risks, not peer reviewed.",
+      "url": "https://www.swissre.com/dam/jcr:e73ee7c3-7f83-4c17-a2b8-8ef23a8d3312/swiss-re-institute-expertise-publication-economics-of-climate-change.pdf",
+      "type": "PDF"
+    },
+    {
+      "name": "Swiss Re Institute (2026) sigma 1",
+      "description": "Swiss Re Institute, sigma 1/2026 on natural catastrophes: economic losses of 220 billion USD in 2025, of which 107 billion USD or about 49 percent were insured, the highest share on record. Retrieved 2026-12-22.",
+      "url": "https://www.swissre.com/dam/jcr%3A4b5669a3-b7e2-4682-bf96-a597085958a6/sigma-1-2026-natural-catastrophes-report.pdf"
+    },
+    {
+      "name": "EEA economic losses from climate-related extremes",
+      "description": "European Environment Agency, indicator on the economic losses from weather- and climate-related extremes in Europe, 1980 to 2025: less than 20 percent of the total losses in the EU were insured, from less than 2 percent in some countries to over 60 percent in others. Retrieved 2026-12-22.",
+      "url": "https://www.eea.europa.eu/en/analysis/indicators/economic-losses-from-climate-related/"
+    },
+    {
+      "name": "SRF (2023) rescue of Brienz",
+      "description": "SRF Wissen, 16 January 2023: Wie teuer darf die Rettung von Brienz werden? The direct damage potential of the slide by asset from a risk analysis and the money planned for the measures. Retrieved 2026-12-22.",
+      "url": "https://www.srf.ch/wissen/mensch/buendner-bergdorf-rutscht-wie-teuer-darf-die-rettung-von-brienz-werden"
     }
   ],
   "values": [
@@ -564,7 +843,7 @@
         "Burke 2018",
         "percent"
       ],
-      "number": "3",
+      "number": "0.03",
       "source": "Burke 2018 Nature"
     },
     {
@@ -574,7 +853,7 @@
         "avoided damage",
         "percent"
       ],
-      "number": "71",
+      "number": "0.71",
       "source": "Burke 2018 Nature"
     },
     {
@@ -584,7 +863,7 @@
         "avoided damage",
         "percent"
       ],
-      "number": "90",
+      "number": "0.9",
       "source": "Burke 2018 Nature"
     },
     {
@@ -596,7 +875,7 @@
         "2100",
         "minimum"
       ],
-      "number": "15",
+      "number": "0.15",
       "source": "Burke 2018 Nature"
     },
     {
@@ -608,7 +887,7 @@
         "2100",
         "maximum"
       ],
-      "number": "25",
+      "number": "0.25",
       "source": "Burke 2018 Nature"
     },
     {
@@ -620,7 +899,7 @@
         "percent",
         "Stern Review"
       ],
-      "number": "5",
+      "number": "0.05",
       "source": "Ecologic summary of the Stern Review"
     },
     {
@@ -631,7 +910,7 @@
         "percent",
         "Stern Review"
       ],
-      "number": "1",
+      "number": "0.01",
       "source": "Ecologic summary of the Stern Review"
     },
     {
@@ -644,7 +923,7 @@
         "original",
         "retracted"
       ],
-      "number": "19",
+      "number": "0.19",
       "source": "Kotz 2024 retraction note"
     },
     {
@@ -658,7 +937,7 @@
         "minimum",
         "retracted"
       ],
-      "number": "6",
+      "number": "0.06",
       "source": "Kotz 2024 retraction note"
     },
     {
@@ -672,7 +951,7 @@
         "maximum",
         "retracted"
       ],
-      "number": "31",
+      "number": "0.31",
       "source": "Kotz 2024 retraction note"
     },
     {
@@ -710,7 +989,7 @@
         "Swiss Re 2021",
         "assumed"
       ],
-      "number": "18"
+      "number": "0.18"
     },
     {
       "words": [
@@ -733,7 +1012,7 @@
         "Swiss Re 2021",
         "assumed"
       ],
-      "number": "4"
+      "number": "0.04"
     },
     {
       "words": [
@@ -744,6 +1023,305 @@
         "assumed"
       ],
       "number": "0.6"
+    },
+    {
+      "words": [
+        "output reduction",
+        "world",
+        "GDP share",
+        "percent",
+        "2 degree target",
+        "2050",
+        "Swiss Re 2021",
+        "tenfold severity"
+      ],
+      "number": "0.042",
+      "source": "Swiss Re Institute (2021) The economics of climate change",
+      "description": "Well below 2 degrees; confirms the assumed 4 percent from the secondary source."
+    },
+    {
+      "words": [
+        "output reduction",
+        "world",
+        "GDP share",
+        "percent",
+        "2 degree scenario",
+        "2050",
+        "Swiss Re 2021",
+        "tenfold severity"
+      ],
+      "number": "0.11",
+      "source": "Swiss Re Institute (2021) The economics of climate change"
+    },
+    {
+      "words": [
+        "output reduction",
+        "world",
+        "GDP share",
+        "percent",
+        "2.6 degree scenario",
+        "2050",
+        "Swiss Re 2021",
+        "tenfold severity"
+      ],
+      "number": "0.139",
+      "source": "Swiss Re Institute (2021) The economics of climate change"
+    },
+    {
+      "words": [
+        "output reduction",
+        "world",
+        "GDP share",
+        "percent",
+        "3.2 degree scenario",
+        "2050",
+        "Swiss Re 2021",
+        "tenfold severity"
+      ],
+      "number": "0.181",
+      "source": "Swiss Re Institute (2021) The economics of climate change",
+      "description": "Confirms the assumed 18 percent from the secondary source; it includes a factor of ten for unknown risks."
+    },
+    {
+      "words": [
+        "output reduction",
+        "world",
+        "GDP share",
+        "percent",
+        "3.2 degree scenario",
+        "2050",
+        "Swiss Re 2021",
+        "single severity"
+      ],
+      "number": "0.022",
+      "source": "Swiss Re Institute (2021) The economics of climate change",
+      "description": "Without the factor for unknown risks; contradicts the assumed 18 percent if only the modelled channels are counted."
+    },
+    {
+      "words": [
+        "output reduction",
+        "Germany",
+        "GDP share",
+        "percent",
+        "2 degree target",
+        "2050",
+        "Swiss Re 2021",
+        "tenfold severity"
+      ],
+      "number": "0.033",
+      "source": "Swiss Re Institute (2021) The economics of climate change"
+    },
+    {
+      "words": [
+        "output reduction",
+        "Germany",
+        "GDP share",
+        "percent",
+        "2 degree scenario",
+        "2050",
+        "Swiss Re 2021",
+        "tenfold severity"
+      ],
+      "number": "0.081",
+      "source": "Swiss Re Institute (2021) The economics of climate change"
+    },
+    {
+      "words": [
+        "output reduction",
+        "Germany",
+        "GDP share",
+        "percent",
+        "2.6 degree scenario",
+        "2050",
+        "Swiss Re 2021",
+        "tenfold severity"
+      ],
+      "number": "0.083",
+      "source": "Swiss Re Institute (2021) The economics of climate change"
+    },
+    {
+      "words": [
+        "output reduction",
+        "Germany",
+        "GDP share",
+        "percent",
+        "3.2 degree scenario",
+        "2050",
+        "Swiss Re 2021",
+        "tenfold severity"
+      ],
+      "number": "0.111",
+      "source": "Swiss Re Institute (2021) The economics of climate change"
+    },
+    {
+      "words": [
+        "output reduction",
+        "Germany",
+        "GDP share",
+        "percent",
+        "3.2 degree scenario",
+        "2050",
+        "Swiss Re 2021",
+        "single severity"
+      ],
+      "number": "0.009",
+      "source": "Swiss Re Institute (2021) The economics of climate change"
+    },
+    {
+      "words": [
+        "natural catastrophe",
+        "total loss",
+        "world",
+        "billion USD",
+        "2025"
+      ],
+      "number": "220",
+      "source": "Swiss Re Institute (2026) sigma 1"
+    },
+    {
+      "words": [
+        "natural catastrophe",
+        "insured loss",
+        "world",
+        "billion USD",
+        "2025"
+      ],
+      "number": "107",
+      "source": "Swiss Re Institute (2026) sigma 1"
+    },
+    {
+      "words": [
+        "climate damage",
+        "insured share",
+        "Europe",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.25",
+      "description": "The claim of the author's forum comments that about a quarter of the climate damage in Europe is insured."
+    },
+    {
+      "words": [
+        "confidence",
+        "climate damage",
+        "insured share",
+        "Europe",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.4",
+      "description": "Own judgement: the order of magnitude is right, but the EEA states less than a fifth for the EU."
+    },
+    {
+      "words": [
+        "climate damage",
+        "insured share",
+        "Europe",
+        "percent",
+        "EU",
+        "maximum"
+      ],
+      "number": "0.2",
+      "source": "EEA economic losses from climate-related extremes",
+      "description": "Less than 20 percent of the losses of 1980 to 2025 in the EU; contradicts the assumed quarter."
+    },
+    {
+      "words": [
+        "climate damage",
+        "insured share",
+        "EU",
+        "percent",
+        "meteorological",
+        "minimum"
+      ],
+      "number": "0.35",
+      "source": "EEA economic losses from climate-related extremes",
+      "description": "Over 35 percent of the losses of storm and hail."
+    },
+    {
+      "words": [
+        "climate damage",
+        "insured share",
+        "EU",
+        "percent",
+        "hydrological"
+      ],
+      "number": "0.15",
+      "source": "EEA economic losses from climate-related extremes"
+    },
+    {
+      "words": [
+        "climate damage",
+        "insured share",
+        "EU",
+        "percent",
+        "climatological",
+        "maximum"
+      ],
+      "number": "0.1",
+      "source": "EEA economic losses from climate-related extremes",
+      "description": "Under 10 percent of the losses of heatwaves, wildfires, droughts and cold spells."
+    },
+    {
+      "words": [
+        "Brienz",
+        "damage potential",
+        "total",
+        "million CHF"
+      ],
+      "number": "177",
+      "source": "SRF (2023) rescue of Brienz",
+      "description": "The direct damage if the slide destroys the village; the source does not state which part is caused by climate change."
+    },
+    {
+      "words": [
+        "Brienz",
+        "damage potential",
+        "building",
+        "million CHF"
+      ],
+      "number": "76.8",
+      "source": "SRF (2023) rescue of Brienz"
+    },
+    {
+      "words": [
+        "Brienz",
+        "damage potential",
+        "road",
+        "million CHF"
+      ],
+      "number": "22.2",
+      "source": "SRF (2023) rescue of Brienz"
+    },
+    {
+      "words": [
+        "Brienz",
+        "damage potential",
+        "usable land",
+        "million CHF"
+      ],
+      "number": "19",
+      "source": "SRF (2023) rescue of Brienz"
+    },
+    {
+      "words": [
+        "Brienz",
+        "damage potential",
+        "water pipe",
+        "million CHF"
+      ],
+      "number": "8.7",
+      "source": "SRF (2023) rescue of Brienz"
+    },
+    {
+      "words": [
+        "Brienz",
+        "protection cost",
+        "million CHF"
+      ],
+      "number": "68",
+      "source": "SRF (2023) rescue of Brienz",
+      "description": "The money planned for the measures until January 2023."
     }
   ],
   "calc-validation": [
@@ -765,6 +1343,127 @@
       ],
       "number": "5",
       "note": "Damage of 5 percent of GDP against mitigation cost of 1 percent of GDP as reported for the Stern Review."
+    },
+    {
+      "formula": "avoided output reduction formula",
+      "context": [
+        "output reduction",
+        "world",
+        "GDP share",
+        "percent",
+        "2 degree target",
+        "3.2 degree scenario",
+        "2050",
+        "Swiss Re 2021",
+        "tenfold severity"
+      ],
+      "words": [
+        "avoided output reduction",
+        "world",
+        "percent",
+        "2050"
+      ],
+      "number": "0.139",
+      "note": "0.181 - 0.042"
+    },
+    {
+      "formula": "avoided output reduction formula",
+      "context": [
+        "output reduction",
+        "Germany",
+        "GDP share",
+        "percent",
+        "2 degree target",
+        "3.2 degree scenario",
+        "2050",
+        "Swiss Re 2021",
+        "tenfold severity"
+      ],
+      "words": [
+        "avoided output reduction",
+        "Germany",
+        "percent",
+        "2050"
+      ],
+      "number": "0.078",
+      "note": "0.111 - 0.033"
+    },
+    {
+      "formula": "insured share formula",
+      "context": [
+        "natural catastrophe",
+        "insured loss",
+        "total loss",
+        "world",
+        "billion USD",
+        "2025"
+      ],
+      "words": [
+        "natural catastrophe",
+        "insured share",
+        "world",
+        "percent",
+        "2025"
+      ],
+      "number": "0.486364",
+      "note": "107 / 220"
+    },
+    {
+      "formula": "uninsured loss formula",
+      "context": [
+        "natural catastrophe",
+        "insured loss",
+        "total loss",
+        "world",
+        "billion USD",
+        "2025"
+      ],
+      "words": [
+        "natural catastrophe",
+        "uninsured loss",
+        "world",
+        "billion USD",
+        "2025"
+      ],
+      "number": "113",
+      "note": "220 - 107"
+    },
+    {
+      "formula": "other damage potential formula",
+      "context": [
+        "Brienz",
+        "damage potential",
+        "total",
+        "building",
+        "road",
+        "usable land",
+        "water pipe",
+        "million CHF"
+      ],
+      "words": [
+        "Brienz",
+        "damage potential",
+        "other",
+        "million CHF"
+      ],
+      "number": "50.3",
+      "note": "177 - 76.8 - 22.2 - 19 - 8.7"
+    },
+    {
+      "formula": "damage to protection cost ratio formula",
+      "context": [
+        "Brienz",
+        "damage potential",
+        "total",
+        "protection cost",
+        "million CHF"
+      ],
+      "words": [
+        "Brienz",
+        "damage to protection cost ratio"
+      ],
+      "number": "2.602941",
+      "note": "177 / 68"
     }
   ]
 }

@@ -3124,6 +3124,14 @@
         "public CBAM calculation gain for global warming 2026"
       ],
       "description": "the potential: every emission without a carbon price comes under a price once its embedded emissions can be calculated publicly; with the full effect of the price this reproduces the loss reduction of 72.73 percent and the gain of 1.6 trillion EUR of the start page",
+      "translations": {
+        "de": {"description": "das Potenzial: jede Emission ohne CO2-Preis fällt unter einen Preis, sobald ihre grauen Emissionen öffentlich berechnet werden können; mit dem vollen Effekt des Preises ergibt dies die Verlustreduktion von 72,73 Prozent und den Gewinn von 1,6 Billionen EUR der Startseite"},
+        "it": {"description": "il potenziale: ogni emissione senza prezzo del carbonio ricade sotto un prezzo non appena le sue emissioni incorporate possono essere calcolate pubblicamente; con l'effetto pieno del prezzo questo riproduce la riduzione della perdita del 72,73 per cento e il guadagno di 1,6 mila miliardi di EUR della pagina iniziale"},
+        "fr": {"description": "le potentiel : chaque émission sans prix du carbone passe sous un prix dès que ses émissions intrinsèques peuvent être calculées publiquement ; avec le plein effet du prix, cela reproduit la réduction de la perte de 72,73 pour cent et le gain de 1,6 billion d'EUR de la page d'accueil"},
+        "es": {"description": "el potencial: cada emisión sin precio del carbono pasa a tener un precio en cuanto sus emisiones implícitas pueden calcularse públicamente; con el efecto completo del precio, esto reproduce la reducción de la pérdida del 72,73 por ciento y la ganancia de 1,6 billones de EUR de la página de inicio"},
+        "zh": {"description": "潜力：一旦隐含排放能够公开计算，每一项尚无碳价格的排放都会被纳入价格；在价格充分发挥效应时，这将得出首页的 72.73% 的损失削减和 1.6 万亿 EUR 的增益"},
+        "ar": {"description": "الإمكانية: يصبح كل انبعاث غير خاضع لسعر الكربون خاضعًا لسعر بمجرد أن يمكن حساب انبعاثاته المضمنة علنًا؛ ومع الأثر الكامل للسعر ينتج عن ذلك تخفيض الخسارة البالغ 72.73 في المئة والكسب البالغ 1.6 تريليون EUR الواردان في الصفحة الرئيسية"}
+      },
       "number": 1
     },
     {
@@ -3144,6 +3152,14 @@
         "public CBAM calculation gain for global warming 2026"
       ],
       "description": "the potential: the new price reaches the social cost of carbon, so that the whole damage of a newly priced emission leaves the potential loss; at the average carbon price of 2026 the effect would be about a tenth",
+      "translations": {
+        "de": {"description": "das Potenzial: der neue Preis erreicht die sozialen Kosten des Kohlenstoffs, sodass der gesamte Schaden einer neu bepreisten Emission aus dem potenziellen Verlust entfällt; beim durchschnittlichen CO2-Preis von 2026 wäre der Effekt etwa ein Zehntel"},
+        "it": {"description": "il potenziale: il nuovo prezzo raggiunge il costo sociale del carbonio, così che l'intero danno di un'emissione appena sottoposta a prezzo esce dalla perdita potenziale; al prezzo medio del carbonio del 2026 l'effetto sarebbe circa un decimo"},
+        "fr": {"description": "le potentiel : le nouveau prix atteint le coût social du carbone, de sorte que la totalité du dommage d'une émission nouvellement soumise à un prix sort de la perte potentielle ; au prix moyen du carbone de 2026, l'effet serait d'environ un dixième"},
+        "es": {"description": "el potencial: el nuevo precio alcanza el coste social del carbono, de modo que todo el daño de una emisión recién sujeta a un precio sale de la pérdida potencial; con el precio medio del carbono de 2026 el efecto sería de aproximadamente una décima parte"},
+        "zh": {"description": "潜力：新价格达到碳的社会成本，使新纳入定价的排放的全部损害从潜在损失中消除；按 2026 年的平均碳价格，效应约为十分之一"},
+        "ar": {"description": "الإمكانية: يبلغ السعر الجديد التكلفة الاجتماعية للكربون، بحيث يخرج كامل ضرر الانبعاث المسعَّر حديثًا من الخسارة المحتملة؛ وعند متوسط سعر الكربون لعام 2026 سيكون الأثر نحو العُشر"}
+      },
       "number": 1
     },
     {
@@ -3164,6 +3180,14 @@
       ],
       "source": "World Bank (2026) State and Trends of Carbon Pricing",
       "description": "just over 29 percent of the global greenhouse gas emissions covered by direct carbon pricing in 2026",
+      "translations": {
+        "de": {"description": "etwas mehr als 29 Prozent der globalen Treibhausgasemissionen sind 2026 durch eine direkte CO2-Bepreisung abgedeckt"},
+        "it": {"description": "poco più del 29 per cento delle emissioni globali di gas serra è coperto da una tariffazione diretta del carbonio nel 2026"},
+        "fr": {"description": "un peu plus de 29 pour cent des émissions mondiales de gaz à effet de serre sont couvertes par une tarification directe du carbone en 2026"},
+        "es": {"description": "algo más del 29 por ciento de las emisiones mundiales de gases de efecto invernadero están cubiertas por una tarificación directa del carbono en 2026"},
+        "zh": {"description": "2026 年全球温室气体排放中略高于 29% 的部分受到直接碳定价覆盖"},
+        "ar": {"description": "ما يزيد قليلًا على 29 في المئة من انبعاثات غازات الدفيئة العالمية يغطيها التسعير المباشر للكربون في عام 2026"}
+      },
       "number": 0.29
     },
     {
@@ -3174,6 +3198,14 @@
       ],
       "source": "Branger & Quirion (2014b)",
       "description": "meta-regression: all other parameters constant, border carbon adjustments reduce the leakage ratio by 6 percentage points; the mean leakage of the studies is 14 percent without and 6 percent with them",
+      "translations": {
+        "de": {"description": "Metaregression: bei sonst konstanten Parametern senken CO2-Grenzausgleiche die CO2-Verlagerungsrate um 6 Prozentpunkte; die mittlere CO2-Verlagerung der Studien beträgt 14 Prozent ohne und 6 Prozent mit ihnen"},
+        "it": {"description": "metaregressione: a parità di tutti gli altri parametri, gli adeguamenti del carbonio alle frontiere riducono il tasso di rilocalizzazione di 6 punti percentuali; la rilocalizzazione media degli studi è del 14 per cento senza e del 6 per cento con essi"},
+        "fr": {"description": "méta-régression : tous les autres paramètres étant constants, les ajustements carbone aux frontières réduisent le taux de fuite de 6 points de pourcentage ; la fuite moyenne des études est de 14 pour cent sans et de 6 pour cent avec eux"},
+        "es": {"description": "metarregresión: con todos los demás parámetros constantes, los ajustes en frontera por carbono reducen la tasa de fuga en 6 puntos porcentuales; la fuga media de los estudios es del 14 por ciento sin ellos y del 6 por ciento con ellos"},
+        "zh": {"description": "元回归：在所有其他参数不变的情况下，碳边境调节使泄漏率降低 6 个百分点；各项研究的平均泄漏率在没有碳边境调节时为 14%，有碳边境调节时为 6%"},
+        "ar": {"description": "انحدار تلوي: مع ثبات جميع المعلمات الأخرى، تخفض تعديلات الكربون على الحدود معدل التسرب بمقدار 6 نقاط مئوية؛ ويبلغ متوسط التسرب في الدراسات 14 في المئة من دونها و6 في المئة معها"}
+      },
       "number": 0.06
     },
     {
@@ -3185,6 +3217,14 @@
         "public CBAM calculation gain for global warming 2026"
       ],
       "description": "the potential loss of the global warming row of the start page: the annual damage of 2 percent of the world GDP of 110.047 trillion EUR (problem_global_warming.json); assumed, because the coverage of the damage share is assumed",
+      "translations": {
+        "de": {"description": "der potenzielle Verlust der Zeile globale Erwärmung der Startseite: der jährliche Schaden von 2 Prozent des Welt-BIP von 110,047 Billionen EUR (problem_global_warming.json); angenommen, weil die Abdeckung des Schadensanteils angenommen ist"},
+        "it": {"description": "la perdita potenziale della riga riscaldamento globale della pagina iniziale: il danno annuo del 2 per cento del PIL mondiale di 110,047 mila miliardi di EUR (problem_global_warming.json); ipotizzata, perché la copertura della quota di danno è ipotizzata"},
+        "fr": {"description": "la perte potentielle de la ligne réchauffement climatique de la page d'accueil : le dommage annuel de 2 pour cent du PIB mondial de 110,047 billions d'EUR (problem_global_warming.json) ; supposée, car la couverture de la part de dommage est supposée"},
+        "es": {"description": "la pérdida potencial de la fila calentamiento global de la página de inicio: el daño anual del 2 por ciento del PIB mundial de 110,047 billones de EUR (problem_global_warming.json); supuesta, porque la cobertura de la proporción de daño es supuesta"},
+        "zh": {"description": "首页全球变暖行的潜在损失：占 110.047 万亿 EUR 世界 GDP 2% 的年度损害（problem_global_warming.json）；为假设值，因为损害份额的覆盖率是假设的"},
+        "ar": {"description": "الخسارة المحتملة لصف الاحترار العالمي في الصفحة الرئيسية: الضرر السنوي البالغ 2 في المئة من الناتج المحلي الإجمالي العالمي البالغ 110.047 تريليون EUR (problem_global_warming.json)؛ وهي مفترضة لأن تغطية حصة الضرر مفترضة"}
+      },
       "number": 2.2
     }
   ],

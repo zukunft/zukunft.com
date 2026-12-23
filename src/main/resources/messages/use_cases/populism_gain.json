@@ -2910,6 +2910,14 @@
         "one-click hide gain for populism 2026"
       ],
       "description": "the assumption of the start page table that the whole loss of populism comes with the spread of content over the internet",
+      "translations": {
+        "de": {"description": "die Annahme der Tabelle der Startseite, dass der gesamte Verlust durch Populismus mit der Verbreitung von Inhalten über das Internet entsteht"},
+        "it": {"description": "l'ipotesi della tabella della pagina iniziale secondo cui l'intera perdita dovuta al populismo deriva dalla diffusione di contenuti su internet"},
+        "fr": {"description": "l'hypothèse du tableau de la page d'accueil selon laquelle toute la perte due au populisme vient de la diffusion de contenus sur internet"},
+        "es": {"description": "el supuesto de la tabla de la página de inicio de que toda la pérdida por el populismo proviene de la difusión de contenidos por internet"},
+        "zh": {"description": "首页表格的假设：民粹主义的全部损失都来自内容在互联网上的传播"},
+        "ar": {"description": "افتراض جدول الصفحة الرئيسية أن كامل الخسارة بسبب الشعبوية تأتي مع انتشار المحتوى عبر الإنترنت"}
+      },
       "number": 1
     },
     {
@@ -2920,6 +2928,14 @@
         "one-click hide gain for populism 2026"
       ],
       "description": "the assumption of the start page table that hiding the emotional posts removes the whole reached loss",
+      "translations": {
+        "de": {"description": "die Annahme der Tabelle der Startseite, dass das Ausblenden der emotionalen Beiträge den gesamten erreichten Verlust beseitigt"},
+        "it": {"description": "l'ipotesi della tabella della pagina iniziale secondo cui nascondere i post emotivi elimina l'intera perdita raggiunta"},
+        "fr": {"description": "l'hypothèse du tableau de la page d'accueil selon laquelle masquer les publications émotionnelles supprime toute la perte atteinte"},
+        "es": {"description": "el supuesto de la tabla de la página de inicio de que ocultar las publicaciones emocionales elimina toda la pérdida alcanzada"},
+        "zh": {"description": "首页表格的假设：隐藏情绪化帖子可消除所覆盖的全部损失"},
+        "ar": {"description": "افتراض جدول الصفحة الرئيسية أن إخفاء المنشورات العاطفية يزيل كامل الخسارة التي يصل إليها"}
+      },
       "number": 1
     },
     {
@@ -2930,6 +2946,14 @@
         "one-click hide gain for populism 2026"
       ],
       "description": "the assumption of the start page table that the button is used on every platform",
+      "translations": {
+        "de": {"description": "die Annahme der Tabelle der Startseite, dass die Schaltfläche auf jeder Plattform verwendet wird"},
+        "it": {"description": "l'ipotesi della tabella della pagina iniziale secondo cui il pulsante è usato su ogni piattaforma"},
+        "fr": {"description": "l'hypothèse du tableau de la page d'accueil selon laquelle le bouton est utilisé sur chaque plateforme"},
+        "es": {"description": "el supuesto de la tabla de la página de inicio de que el botón se usa en todas las plataformas"},
+        "zh": {"description": "首页表格的假设：该按钮在每个平台上都被使用"},
+        "ar": {"description": "افتراض جدول الصفحة الرئيسية أن الزر مستخدم على كل منصة"}
+      },
       "number": 1
     },
     {
@@ -2941,6 +2965,14 @@
         "one-click hide gain for populism 2026"
       ],
       "description": "the potential loss of the populism row of the start page table: the world GDP of 110.047109 trillion EUR times the annual loss share of 5.321 percent of the loss calculator of populism (problem_populism.json)",
+      "translations": {
+        "de": {"description": "der potenzielle Verlust der Zeile Populismus der Tabelle der Startseite: das Welt-BIP von 110,047109 Billionen EUR mal der jährliche Verlustanteil von 5,321 Prozent aus dem Verlustrechner für Populismus (problem_populism.json)"},
+        "it": {"description": "la perdita potenziale della riga populismo della tabella della pagina iniziale: il PIL mondiale di 110,047109 mila miliardi di EUR moltiplicato per la quota di perdita annua del 5,321 per cento del calcolatore della perdita da populismo (problem_populism.json)"},
+        "fr": {"description": "la perte potentielle de la ligne populisme du tableau de la page d'accueil : le PIB mondial de 110,047109 billions d'EUR multiplié par la part de perte annuelle de 5,321 pour cent du calculateur de la perte due au populisme (problem_populism.json)"},
+        "es": {"description": "la pérdida potencial de la fila populismo de la tabla de la página de inicio: el PIB mundial de 110,047109 billones de EUR multiplicado por la proporción de pérdida anual del 5,321 por ciento de la calculadora de la pérdida por populismo (problem_populism.json)"},
+        "zh": {"description": "首页表格中民粹主义一行的潜在损失：110.047109 万亿 EUR 的世界 GDP 乘以民粹主义损失计算器得出的 5.321% 年度损失份额（problem_populism.json）"},
+        "ar": {"description": "الخسارة المحتملة في صف الشعبوية في جدول الصفحة الرئيسية: الناتج المحلي الإجمالي العالمي البالغ 110.047109 تريليون EUR مضروبًا في حصة الخسارة السنوية البالغة 5.321 في المئة من حاسبة الخسارة بسبب الشعبوية (problem_populism.json)"}
+      },
       "number": 5.855607
     },
     {
@@ -2979,6 +3011,14 @@
       ],
       "source": "Guriev, Melnikov & Zhuravskaya 3G internet",
       "description": "full 3G coverage adds 6.9 + 5.9 = 12.8 percentage points to a mean populist vote of 14.8 + 6.0 = 20.8 percent in Europe, so up to 0.62 of the populist vote comes with the mobile internet; an upper bound, because it compares full with no coverage, and the mobile internet is more than social media",
+      "translations": {
+        "de": {"description": "eine vollständige 3G-Abdeckung fügt einem mittleren populistischen Stimmenanteil von 14,8 + 6,0 = 20,8 Prozent in Europa 6,9 + 5,9 = 12,8 Prozentpunkte hinzu, sodass bis zu 0,62 der populistischen Stimmen mit dem mobilen Internet kommen; eine Obergrenze, weil vollständige mit fehlender Abdeckung verglichen wird und das mobile Internet mehr ist als soziale Medien"},
+        "it": {"description": "la copertura 3G completa aggiunge 6,9 + 5,9 = 12,8 punti percentuali a un voto populista medio di 14,8 + 6,0 = 20,8 per cento in Europa, quindi fino a 0,62 del voto populista arriva con internet mobile; un limite superiore, perché confronta la copertura completa con l'assenza di copertura e internet mobile è più dei social media"},
+        "fr": {"description": "une couverture 3G complète ajoute 6,9 + 5,9 = 12,8 points de pourcentage à un vote populiste moyen de 14,8 + 6,0 = 20,8 pour cent en Europe, donc jusqu'à 0,62 du vote populiste vient avec l'internet mobile ; une borne supérieure, car elle compare une couverture complète à une absence de couverture et l'internet mobile est plus que les réseaux sociaux"},
+        "es": {"description": "la cobertura 3G completa añade 6,9 + 5,9 = 12,8 puntos porcentuales a un voto populista medio de 14,8 + 6,0 = 20,8 por ciento en Europa, por lo que hasta 0,62 del voto populista llega con el internet móvil; un límite superior, porque compara la cobertura completa con la ausencia de cobertura y el internet móvil es más que las redes sociales"},
+        "zh": {"description": "在欧洲，3G 全覆盖使平均 14.8 + 6.0 = 20.8% 的民粹主义得票率增加 6.9 + 5.9 = 12.8 个百分点，因此民粹主义选票中最多有 0.62 来自移动互联网；这是一个上限，因为它比较的是全覆盖与无覆盖，而且移动互联网不仅仅是社交媒体"},
+        "ar": {"description": "تضيف التغطية الكاملة بشبكة 3G مقدار 6.9 + 5.9 = 12.8 نقطة مئوية إلى متوسط تصويت شعبوي يبلغ 14.8 + 6.0 = 20.8 في المئة في أوروبا، وبذلك يأتي ما يصل إلى 0.62 من التصويت الشعبوي مع الإنترنت عبر الهاتف المحمول؛ وهو حد أعلى، لأنه يقارن التغطية الكاملة بانعدام التغطية، ولأن الإنترنت عبر الهاتف المحمول أكثر من مجرد وسائل التواصل الاجتماعي"}
+      },
       "number": 0.62
     },
     {
@@ -2990,6 +3030,14 @@
       ],
       "source": "Allcott, Braghieri, Eichmeyer & Gentzkow 2020",
       "description": "the polarization index fell by 0.16 standard deviations after four weeks without Facebook, taken as 16 percent like the reduction potential of the populism solutions comparison; a stronger change than hiding single posts, while a third less like-minded content had no measurable effect (Nyhan et al. 2023)",
+      "translations": {
+        "de": {"description": "der Polarisierungsindex sank nach vier Wochen ohne Facebook um 0,16 Standardabweichungen, als 16 Prozent übernommen wie das Minderungspotenzial im Vergleich der Populismus-Lösungen; eine stärkere Änderung als das Ausblenden einzelner Beiträge, während ein Drittel weniger gleichgesinnte Inhalte keine messbare Wirkung hatte (Nyhan et al. 2023)"},
+        "it": {"description": "l'indice di polarizzazione è sceso di 0,16 deviazioni standard dopo quattro settimane senza Facebook, assunto come 16 per cento come il potenziale di riduzione del confronto delle soluzioni al populismo; un cambiamento più forte che nascondere singoli post, mentre un terzo in meno di contenuti affini alle proprie idee non ha avuto alcun effetto misurabile (Nyhan et al. 2023)"},
+        "fr": {"description": "l'indice de polarisation a baissé de 0,16 écart-type après quatre semaines sans Facebook, pris comme 16 pour cent à l'instar du potentiel de réduction de la comparaison des solutions au populisme ; un changement plus fort que le masquage de publications isolées, tandis qu'un tiers de contenus de même sensibilité en moins n'a eu aucun effet mesurable (Nyhan et al. 2023)"},
+        "es": {"description": "el índice de polarización bajó 0,16 desviaciones estándar tras cuatro semanas sin Facebook, tomado como 16 por ciento al igual que el potencial de reducción de la comparación de soluciones al populismo; un cambio más fuerte que ocultar publicaciones individuales, mientras que un tercio menos de contenidos afines no tuvo ningún efecto medible (Nyhan et al. 2023)"},
+        "zh": {"description": "在四周不使用 Facebook 后，极化指数下降了 0.16 个标准差，与民粹主义解决方案比较中的减少潜力一样取为 16%；这一变化比隐藏单个帖子更强，而减少三分之一的志同道合内容则没有可测量的效果（Nyhan et al. 2023）"},
+        "ar": {"description": "انخفض مؤشر الاستقطاب بمقدار 0.16 انحراف معياري بعد أربعة أسابيع من دون Facebook، وأُخذ على أنه 16 في المئة مثل إمكانات الخفض في مقارنة حلول الشعبوية؛ وهو تغيير أقوى من إخفاء منشورات منفردة، بينما لم يكن لتقليل المحتوى المتوافق في الرأي بمقدار الثلث أي أثر قابل للقياس (Nyhan et al. 2023)"}
+      },
       "number": 0.16
     },
     {
@@ -3000,6 +3048,14 @@
         "one-click hide gain for populism low scenario"
       ],
       "description": "the fulfillment probability of one-click hide in the populism solutions comparison: likely to be done, because the platforms can add it themselves",
+      "translations": {
+        "de": {"description": "die Erfüllungswahrscheinlichkeit des Ausblendens mit einem Klick im Vergleich der Populismus-Lösungen: wahrscheinlich umsetzbar, weil die Plattformen es selbst hinzufügen können"},
+        "it": {"description": "la probabilità di realizzazione dell'occultamento con un clic nel confronto delle soluzioni al populismo: è probabile che venga fatto, perché le piattaforme possono aggiungerlo da sole"},
+        "fr": {"description": "la probabilité de réalisation du masquage en un clic dans la comparaison des solutions au populisme : sera probablement réalisé, car les plateformes peuvent l'ajouter elles-mêmes"},
+        "es": {"description": "la probabilidad de realización de la ocultación con un clic en la comparación de soluciones al populismo: es probable que se haga, porque las plataformas pueden añadirla por sí mismas"},
+        "zh": {"description": "民粹主义解决方案比较中一键隐藏的实现概率：很可能实现，因为各平台可以自行添加该功能"},
+        "ar": {"description": "احتمال تحقيق الإخفاء بنقرة واحدة في مقارنة حلول الشعبوية: من المرجح تنفيذه، لأن المنصات تستطيع إضافته بنفسها"}
+      },
       "number": 0.6
     }
   ],

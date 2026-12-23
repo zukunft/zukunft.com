@@ -12751,6 +12751,14 @@
         "period start"
       ],
       "description": "the base year, so that the period covers the future cost",
+      "translations": {
+        "de": {"description": "das Basisjahr, damit der Zeitraum die zukünftigen Kosten abdeckt"},
+        "it": {"description": "l'anno base, in modo che il periodo copra il costo futuro"},
+        "fr": {"description": "l'année de base, afin que la période couvre le coût futur"},
+        "es": {"description": "el año base, para que el período cubra el coste futuro"},
+        "zh": {"description": "基准年，使该时期涵盖未来的成本"},
+        "ar": {"description": "سنة الأساس، حتى تغطي الفترة التكلفة المستقبلية"}
+      },
       "number": 2025
     },
     {
@@ -12760,6 +12768,14 @@
         "period end"
       ],
       "description": "the target year of the warming scenarios",
+      "translations": {
+        "de": {"description": "das Zieljahr der Erwärmungsszenarien"},
+        "it": {"description": "l'anno obiettivo degli scenari di riscaldamento"},
+        "fr": {"description": "l'année cible des scénarios de réchauffement"},
+        "es": {"description": "el año objetivo de los escenarios de calentamiento"},
+        "zh": {"description": "变暖情景的目标年"},
+        "ar": {"description": "السنة المستهدفة لسيناريوهات الاحترار"}
+      },
       "number": 2100
     },
     {
@@ -12769,6 +12785,14 @@
       ],
       "source": "Indicators of Global Climate Change 2025",
       "description": "the last year with a published human-induced warming",
+      "translations": {
+        "de": {"description": "das letzte Jahr mit einer veröffentlichten menschengemachten Erwärmung"},
+        "it": {"description": "l'ultimo anno con un riscaldamento causato dall'uomo pubblicato"},
+        "fr": {"description": "la dernière année pour laquelle un réchauffement d'origine humaine a été publié"},
+        "es": {"description": "el último año con un calentamiento inducido por el ser humano publicado"},
+        "zh": {"description": "已公布人为变暖数值的最近一年"},
+        "ar": {"description": "آخر سنة نُشرت لها قيمة للاحترار الناجم عن النشاط البشري"}
+      },
       "number": 2025
     },
     {
@@ -12796,6 +12820,14 @@
       ],
       "source": "UNEP Emissions Gap Report 2026",
       "description": "current policies; increasing after 2100",
+      "translations": {
+        "de": {"description": "derzeitige Politik; nach 2100 weiter steigend"},
+        "it": {"description": "politiche attuali; in aumento dopo il 2100"},
+        "fr": {"description": "politiques actuelles ; en hausse après 2100"},
+        "es": {"description": "políticas actuales; en aumento después de 2100"},
+        "zh": {"description": "现行政策；2100 年之后继续上升"},
+        "ar": {"description": "السياسات الحالية؛ مع استمرار الارتفاع بعد عام 2100"}
+      },
       "number": 2.8
     },
     {
@@ -12806,6 +12838,14 @@
       ],
       "source": "Howard Sterner meta-analysis 2025",
       "description": "the warming at which the meta-analyses and DICE-2023 state their damage",
+      "translations": {
+        "de": {"description": "die Erwärmung, für die die Metaanalysen und DICE-2023 ihren Schaden angeben"},
+        "it": {"description": "il riscaldamento al quale le meta-analisi e DICE-2023 indicano il loro danno"},
+        "fr": {"description": "le réchauffement pour lequel les méta-analyses et DICE-2023 indiquent leur dommage"},
+        "es": {"description": "el calentamiento para el que los metaanálisis y DICE-2023 indican su daño"},
+        "zh": {"description": "荟萃分析和 DICE-2023 给出其损害数值时所对应的变暖幅度"},
+        "ar": {"description": "الاحترار الذي تذكر عنده التحليلات التلوية وDICE-2023 مقدار الضرر"}
+      },
       "number": 3
     },
     {
@@ -12816,6 +12856,14 @@
       ],
       "source": "Howard Sterner meta-analysis 2025",
       "description": "lower end of the best estimate of 7.1 to 12.6 percent, catastrophic damage defined narrowly",
+      "translations": {
+        "de": {"description": "unteres Ende der besten Schätzung von 7,1 bis 12,6 Prozent, katastrophale Schäden eng definiert"},
+        "it": {"description": "estremo inferiore della migliore stima dal 7,1 al 12,6 per cento, danno catastrofico definito in senso stretto"},
+        "fr": {"description": "borne inférieure de la meilleure estimation de 7,1 à 12,6 pour cent, dommages catastrophiques définis au sens strict"},
+        "es": {"description": "extremo inferior de la mejor estimación del 7,1 al 12,6 por ciento, daño catastrófico definido en sentido estricto"},
+        "zh": {"description": "最佳估计 7.1% 至 12.6% 的下端，灾难性损害按狭义定义"},
+        "ar": {"description": "الطرف الأدنى لأفضل تقدير من 7.1 إلى 12.6 في المئة، مع تعريف الضرر الكارثي بالمعنى الضيق"}
+      },
       "number": 0.071
     },
     {
@@ -12827,6 +12875,14 @@
       ],
       "source": "Economy Insights world GDP 2025",
       "description": "at current prices and market exchange rates",
+      "translations": {
+        "de": {"description": "zu jeweiligen Preisen und Marktwechselkursen"},
+        "it": {"description": "a prezzi correnti e tassi di cambio di mercato"},
+        "fr": {"description": "aux prix courants et aux taux de change du marché"},
+        "es": {"description": "a precios corrientes y tipos de cambio de mercado"},
+        "zh": {"description": "按现价和市场汇率计算"},
+        "ar": {"description": "بالأسعار الجارية وأسعار الصرف في السوق"}
+      },
       "number": 118.49
     },
     {
@@ -12837,6 +12893,14 @@
         "global climate change cost 2026"
       ],
       "description": "one real rate for 2025 to 2150; below the 3.1 percent the IMF expects for 2026, because growth is expected to slow over the century",
+      "translations": {
+        "de": {"description": "eine reale Rate für 2025 bis 2150; unter den 3,1 Prozent, die der IWF für 2026 erwartet, weil sich das Wachstum im Laufe des Jahrhunderts voraussichtlich verlangsamt"},
+        "it": {"description": "un unico tasso reale dal 2025 al 2150; inferiore al 3,1 per cento che il FMI prevede per il 2026, perché si prevede che la crescita rallenti nel corso del secolo"},
+        "fr": {"description": "un seul taux réel de 2025 à 2150 ; inférieur aux 3,1 pour cent que le FMI prévoit pour 2026, car la croissance devrait ralentir au cours du siècle"},
+        "es": {"description": "una sola tasa real para 2025 a 2150; inferior al 3,1 por ciento que el FMI prevé para 2026, porque se espera que el crecimiento se desacelere a lo largo del siglo"},
+        "zh": {"description": "2025 年至 2150 年采用单一实际增长率；低于 IMF 对 2026 年预期的 3.1%，因为预计增长将在本世纪内放缓"},
+        "ar": {"description": "معدل حقيقي واحد للفترة من 2025 إلى 2150؛ وهو أقل من نسبة 3.1 في المئة التي يتوقعها صندوق النقد الدولي لعام 2026، لأن من المتوقع أن يتباطأ النمو على مدى القرن"}
+      },
       "number": 0.02
     },
     {
@@ -12857,6 +12921,14 @@
       ],
       "source": "Rennert 2022 Nature",
       "description": "near-term risk-free rate of the social cost of CO2",
+      "translations": {
+        "de": {"description": "kurzfristiger risikofreier Zinssatz der sozialen Kosten von CO2"},
+        "it": {"description": "tasso privo di rischio a breve termine del costo sociale della CO2"},
+        "fr": {"description": "taux sans risque à court terme du coût social du CO2"},
+        "es": {"description": "tasa libre de riesgo a corto plazo del coste social del CO2"},
+        "zh": {"description": "CO2 社会成本的近期无风险利率"},
+        "ar": {"description": "المعدل الخالي من المخاطر على المدى القريب للتكلفة الاجتماعية لـ CO2"}
+      },
       "number": 0.02
     },
     {
@@ -12867,6 +12939,14 @@
         "global climate change cost 2026"
       ],
       "description": "no extra linear damage, so that the damage of the chosen estimate is used unchanged",
+      "translations": {
+        "de": {"description": "kein zusätzlicher linearer Schaden, damit der Schaden der gewählten Schätzung unverändert verwendet wird"},
+        "it": {"description": "nessun danno lineare aggiuntivo, in modo che il danno della stima scelta sia usato senza modifiche"},
+        "fr": {"description": "aucun dommage linéaire supplémentaire, afin que le dommage de l'estimation choisie soit utilisé sans modification"},
+        "es": {"description": "ningún daño lineal adicional, para que el daño de la estimación elegida se use sin cambios"},
+        "zh": {"description": "没有额外的线性损害，以便原样使用所选估计的损害"},
+        "ar": {"description": "دون ضرر خطي إضافي، حتى يُستخدم ضرر التقدير المختار دون تغيير"}
+      },
       "number": 0
     },
     {
@@ -12876,6 +12956,14 @@
       ],
       "source": "WHO climate change and health fact sheet 2023",
       "description": "additional deaths per year expected between 2030 and 2050 from undernutrition, malaria, diarrhoea and heat stress alone",
+      "translations": {
+        "de": {"description": "zusätzliche Todesfälle pro Jahr, die zwischen 2030 und 2050 allein durch Unterernährung, Malaria, Durchfall und Hitzestress erwartet werden"},
+        "it": {"description": "decessi aggiuntivi all'anno previsti tra il 2030 e il 2050 solo per denutrizione, malaria, diarrea e stress da calore"},
+        "fr": {"description": "décès supplémentaires par an attendus entre 2030 et 2050 dus à la seule dénutrition, au paludisme, à la diarrhée et au stress thermique"},
+        "es": {"description": "muertes adicionales al año previstas entre 2030 y 2050 solo por desnutrición, malaria, diarrea y estrés térmico"},
+        "zh": {"description": "预计 2030 年至 2050 年间每年仅因营养不足、疟疾、腹泻和热应激而增加的死亡人数"},
+        "ar": {"description": "الوفيات الإضافية السنوية المتوقعة بين عامي 2030 و2050 بسبب نقص التغذية والملاريا والإسهال والإجهاد الحراري وحدها"}
+      },
       "number": 250000
     },
     {
@@ -12888,6 +12976,14 @@
       ],
       "source": "OECD value of statistical life meta-analysis 2025",
       "description": "global population-weighted mean in USD of 2022 at purchasing power parities, while the other numbers of the page are in USD of 2025 at market exchange rates",
+      "translations": {
+        "de": {"description": "globaler bevölkerungsgewichteter Mittelwert in USD von 2022 zu Kaufkraftparitäten, während die anderen Zahlen der Seite in USD von 2025 zu Marktwechselkursen angegeben sind"},
+        "it": {"description": "media globale ponderata per la popolazione in USD del 2022 a parità di potere d'acquisto, mentre gli altri numeri della pagina sono in USD del 2025 ai tassi di cambio di mercato"},
+        "fr": {"description": "moyenne mondiale pondérée par la population en USD de 2022 à parité de pouvoir d'achat, tandis que les autres chiffres de la page sont en USD de 2025 aux taux de change du marché"},
+        "es": {"description": "media mundial ponderada por la población en USD de 2022 a paridad del poder adquisitivo, mientras que las demás cifras de la página están en USD de 2025 a tipos de cambio de mercado"},
+        "zh": {"description": "按人口加权的全球均值，以按购买力平价计算的 2022 年 USD 表示，而本页的其他数字则以按市场汇率计算的 2025 年 USD 表示"},
+        "ar": {"description": "المتوسط العالمي المرجح بعدد السكان بـ USD لعام 2022 وفق تعادل القوة الشرائية، بينما الأرقام الأخرى في الصفحة بـ USD لعام 2025 بأسعار الصرف في السوق"}
+      },
       "number": 2.7
     },
     {
@@ -12899,6 +12995,14 @@
       ],
       "source": "Allianz Trade heat wave press release 2026",
       "description": "the loss of economic output of Germany by the heat waves of the summer of 2026",
+      "translations": {
+        "de": {"description": "der Verlust an Wirtschaftsleistung Deutschlands durch die Hitzewellen des Sommers 2026"},
+        "it": {"description": "la perdita di produzione economica della Germania dovuta alle ondate di calore dell'estate 2026"},
+        "fr": {"description": "la perte de production économique de l'Allemagne due aux vagues de chaleur de l'été 2026"},
+        "es": {"description": "la pérdida de producción económica de Alemania por las olas de calor del verano de 2026"},
+        "zh": {"description": "2026 年夏季热浪给德国造成的经济产出损失"},
+        "ar": {"description": "خسارة الناتج الاقتصادي لألمانيا بسبب موجات الحر في صيف 2026"}
+      },
       "number": 25
     },
     {
@@ -12910,6 +13014,14 @@
       ],
       "source": "Destatis GDP 2025",
       "description": "GDP of 2025 at current prices, status 25 November 2026",
+      "translations": {
+        "de": {"description": "BIP 2025 in jeweiligen Preisen, Stand 25. November 2026"},
+        "it": {"description": "PIL del 2025 a prezzi correnti, situazione al 25 novembre 2026"},
+        "fr": {"description": "PIB de 2025 aux prix courants, état au 25 novembre 2026"},
+        "es": {"description": "PIB de 2025 a precios corrientes, situación a 25 de noviembre de 2026"},
+        "zh": {"description": "按现价计算的 2025 年 GDP，截至 2026 年 11 月 25 日"},
+        "ar": {"description": "الناتج المحلي الإجمالي لعام 2025 بالأسعار الجارية، حتى 25 نوفمبر 2026"}
+      },
       "number": 4529.7
     },
     {
@@ -12938,6 +13050,14 @@
       ],
       "source": "UNEP Emissions Gap Report 2026",
       "description": "the value in 2100 after a peak of 1.7 to 1.8 °C around mid-century",
+      "translations": {
+        "de": {"description": "der Wert im Jahr 2100 nach einem Höchststand von 1,7 bis 1,8 °C um die Mitte des Jahrhunderts"},
+        "it": {"description": "il valore nel 2100 dopo un picco da 1,7 a 1,8 °C intorno alla metà del secolo"},
+        "fr": {"description": "la valeur en 2100 après un pic de 1,7 à 1,8 °C vers le milieu du siècle"},
+        "es": {"description": "el valor en 2100 tras un máximo de 1,7 a 1,8 °C hacia mediados de siglo"},
+        "zh": {"description": "在本世纪中叶前后达到 1.7 至 1.8 °C 的峰值之后，2100 年的数值"},
+        "ar": {"description": "القيمة في عام 2100 بعد ذروة من 1.7 إلى 1.8 °C قرابة منتصف القرن"}
+      },
       "number": 1.5
     },
     {
@@ -12975,6 +13095,14 @@
       ],
       "source": "OECD South Africa investment report 2026",
       "description": "the OECD coefficient of 0.048 per square degree times 3 °C squared",
+      "translations": {
+        "de": {"description": "der OECD-Koeffizient von 0,048 pro Quadratgrad mal 3 °C zum Quadrat"},
+        "it": {"description": "il coefficiente OCSE di 0,048 per grado al quadrato moltiplicato per 3 °C al quadrato"},
+        "fr": {"description": "le coefficient de l'OCDE de 0,048 par degré au carré multiplié par 3 °C au carré"},
+        "es": {"description": "el coeficiente de la OCDE de 0,048 por grado al cuadrado multiplicado por 3 °C al cuadrado"},
+        "zh": {"description": "经合组织每平方度 0.048 的系数乘以 3 °C 的平方"},
+        "ar": {"description": "معامل منظمة التعاون الاقتصادي والتنمية البالغ 0.048 لكل درجة مربعة مضروبًا في مربع 3 °C"}
+      },
       "number": 0.432
     },
     {

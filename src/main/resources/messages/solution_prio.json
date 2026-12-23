@@ -1660,22 +1660,28 @@
       "name": "major",
       "translations": {
         "de": {
-          "name": "wichtig"
+          "name": "wichtig",
+          "description": "größer an Bedeutung, Umfang oder Rang als andere derselben Art; am Devisenmarkt sind die wichtigen Währungen die meistgehandelten"
         },
         "it": {
-          "name": "importante"
+          "name": "importante",
+          "description": "maggiore per importanza, dimensione o rango rispetto ad altri dello stesso tipo; nel mercato dei cambi le valute importanti sono le più scambiate"
         },
         "fr": {
-          "name": "important"
+          "name": "important",
+          "description": "plus grand en importance, en taille ou en rang que d'autres du même genre ; sur le marché des changes, les devises importantes sont les plus échangées"
         },
         "es": {
-          "name": "importante"
+          "name": "importante",
+          "description": "mayor en importancia, tamaño o rango que otros del mismo tipo; en el mercado de divisas, las monedas importantes son las más negociadas"
         },
         "zh": {
-          "name": "重要"
+          "name": "重要",
+          "description": "在重要性、规模或等级上高于同类的其他事物；在外汇市场上，主要货币是交易量最大的货币"
         },
         "ar": {
-          "name": "مهم"
+          "name": "مهم",
+          "description": "أكبر أهمية أو حجمًا أو مرتبة من غيره من النوع نفسه؛ وفي سوق الصرف الأجنبي تكون العملات المهمة هي الأكثر تداولًا"
         }
       }
     },

@@ -805,7 +805,7 @@ class frontend
             $db_chk = new db_check();
             $sys_msg = new backend_user_message(user_backend::system());
             if (!$db_chk->db_check($db_con, $sys_msg)) {
-                echo '\n';
+                echo "\n";
                 echo $sys_msg->all_message_text();
                 $db_con->close();
                 $db_con = null;

@@ -160,22 +160,28 @@
       "name": "assessment",
       "translations": {
         "de": {
-          "name": "Beurteilung"
+          "name": "Beurteilung",
+          "description": "eine Zahl aus einer Beurteilung der veröffentlichten Literatur durch Fachleute, z. B. des IPCC oder seiner jährlichen Aktualisierung, im Gegensatz zur Zahl eines einzelnen Modelllaufs"
         },
         "it": {
-          "name": "valutazione (esame)"
+          "name": "valutazione (esame)",
+          "description": "un numero tratto da una valutazione della letteratura pubblicata da parte di esperti, ad es. dell'IPCC o del suo aggiornamento annuale, a differenza del numero di una singola esecuzione di un modello"
         },
         "fr": {
-          "name": "évaluation (examen)"
+          "name": "évaluation (examen)",
+          "description": "un nombre issu d'une évaluation par des experts de la littérature publiée, p. ex. du GIEC ou de sa mise à jour annuelle, par opposition au nombre d'une seule simulation d'un modèle"
         },
         "es": {
-          "name": "evaluación (examen)"
+          "name": "evaluación (examen)",
+          "description": "un número de una evaluación de la literatura publicada por expertos, p. ej. del IPCC o de su actualización anual, a diferencia del número de una sola ejecución de un modelo"
         },
         "zh": {
-          "name": "评定"
+          "name": "评定",
+          "description": "专家对已发表文献进行评定得出的数字，例如 IPCC 或其年度更新的数字，区别于单次模型运行的数字"
         },
         "ar": {
-          "name": "عملية تقييم"
+          "name": "عملية تقييم",
+          "description": "رقم مأخوذ من تقييم الخبراء للأدبيات المنشورة، مثل تقييم IPCC أو تحديثه السنوي، بخلاف رقم تشغيل واحد لنموذج"
         }
       }
     },

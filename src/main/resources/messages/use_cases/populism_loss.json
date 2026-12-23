@@ -5038,6 +5038,14 @@
       ],
       "source": "Populist Leaders and the Economy (American Economic Review 2023)",
       "description": "simple OLS of the annual real GDP per capita growth in the 15 years after a populist comes to power against the normal years, 60 countries since 1945 (Table 2); stated positive as the growth that is lost",
+      "translations": {
+        "de": {"description": "einfache OLS-Regression des jährlichen realen Wachstums des BIP pro Kopf in den 15 Jahren nach dem Machtantritt eines Populisten gegenüber den normalen Jahren, 60 Länder seit 1945 (Table 2); positiv angegeben als das verlorene Wachstum"},
+        "it": {"description": "regressione OLS semplice della crescita annua del PIL reale pro capite nei 15 anni successivi all'arrivo al potere di un populista rispetto agli anni normali, 60 Paesi dal 1945 (Table 2); indicata come valore positivo in quanto crescita perduta"},
+        "fr": {"description": "régression MCO simple de la croissance annuelle du PIB réel par habitant dans les 15 ans suivant l'arrivée au pouvoir d'un populiste par rapport aux années normales, 60 pays depuis 1945 (Table 2) ; indiquée en valeur positive comme la croissance perdue"},
+        "es": {"description": "regresión MCO simple del crecimiento anual del PIB real per cápita en los 15 años posteriores a la llegada al poder de un populista frente a los años normales, 60 países desde 1945 (Table 2); indicado en positivo como el crecimiento que se pierde"},
+        "zh": {"description": "对民粹主义者上台后 15 年内的年度实际人均 GDP 增长与正常年份进行比较的简单 OLS 回归，1945 年以来的 60 个国家（Table 2）；以正数表示损失的增长"},
+        "ar": {"description": "انحدار OLS بسيط للنمو السنوي لنصيب الفرد من الناتج المحلي الإجمالي الحقيقي في السنوات الـ 15 التي تلي وصول شعبوي إلى السلطة مقارنة بالسنوات العادية، 60 بلدًا منذ عام 1945 (Table 2)؛ ومذكور بقيمة موجبة بوصفه النمو المفقود"}
+      },
       "number": 0.0104
     },
     {
@@ -5048,6 +5056,14 @@
       ],
       "source": "Populist Leaders and the Economy (American Economic Review 2023)",
       "description": "the 15-year aftermath of the study, assumed as the years over which the growth gap adds up to the gap of the GDP level",
+      "translations": {
+        "de": {"description": "die 15-jährige Folgezeit der Studie, angenommen als die Jahre, über die sich die Wachstumslücke zur Lücke im BIP-Niveau summiert"},
+        "it": {"description": "il periodo successivo di 15 anni dello studio, ipotizzato come gli anni nei quali il divario di crescita si accumula fino al divario del livello del PIL"},
+        "fr": {"description": "la période consécutive de 15 ans de l'étude, supposée être les années sur lesquelles l'écart de croissance s'accumule jusqu'à l'écart du niveau du PIB"},
+        "es": {"description": "el período posterior de 15 años del estudio, supuesto como los años durante los cuales la brecha de crecimiento se acumula hasta la brecha del nivel del PIB"},
+        "zh": {"description": "该研究的 15 年后续期，假设为增长差距累积成 GDP 水平差距的年数"},
+        "ar": {"description": "الفترة اللاحقة البالغة 15 سنة في الدراسة، مفترضة بوصفها السنوات التي تتراكم خلالها فجوة النمو لتصبح فجوة في مستوى الناتج المحلي الإجمالي"}
+      },
       "number": 15
     },
     {
@@ -5059,6 +5075,14 @@
       ],
       "source": "Kleinfeld (2023) How Does Business Fare Under Populism",
       "description": "the 32 percent of the world GDP that leaders with a populist governing strategy controlled in 2018-2019, assumed to hold today; the authors of the growth gap state more than 30 percent of the global GDP for the 16 of 60 countries governed by populists in 2018",
+      "translations": {
+        "de": {"description": "die 32 Prozent des Welt-BIP, die Führungspersonen mit einer populistischen Regierungsstrategie 2018-2019 kontrollierten, als heute noch gültig angenommen; die Autoren der Wachstumslücke nennen mehr als 30 Prozent des globalen BIP für die 16 von 60 Ländern, die 2018 von Populisten regiert wurden"},
+        "it": {"description": "il 32 per cento del PIL mondiale controllato nel 2018-2019 da leader con una strategia di governo populista, ipotizzato valido anche oggi; gli autori del divario di crescita indicano più del 30 per cento del PIL globale per i 16 Paesi su 60 governati da populisti nel 2018"},
+        "fr": {"description": "les 32 pour cent du PIB mondial que des dirigeants ayant une stratégie de gouvernement populiste contrôlaient en 2018-2019, supposés toujours valables aujourd'hui ; les auteurs de l'écart de croissance indiquent plus de 30 pour cent du PIB mondial pour les 16 pays sur 60 gouvernés par des populistes en 2018"},
+        "es": {"description": "el 32 por ciento del PIB mundial que controlaban en 2018-2019 líderes con una estrategia de gobierno populista, supuesto como válido también hoy; los autores de la brecha de crecimiento indican más del 30 por ciento del PIB global para los 16 de 60 países gobernados por populistas en 2018"},
+        "zh": {"description": "2018-2019 年采用民粹主义执政策略的领导人所控制的 32% 的世界 GDP，假设如今仍然成立；增长差距研究的作者指出，2018 年 60 个国家中由民粹主义者执政的 16 个国家占全球 GDP 的 30% 以上"},
+        "ar": {"description": "نسبة 32 في المئة من الناتج المحلي الإجمالي العالمي التي كان يسيطر عليها في 2018-2019 زعماء ذوو استراتيجية حكم شعبوية، مع افتراض أنها لا تزال صالحة اليوم؛ ويذكر مؤلفو فجوة النمو أكثر من 30 في المئة من الناتج المحلي الإجمالي العالمي للبلدان الـ 16 من أصل 60 التي حكمها شعبويون في 2018"}
+      },
       "number": 0.32
     },
     {
@@ -5069,6 +5093,14 @@
         "populism loss climate damage share"
       ],
       "description": "the share of the world GDP that global warming costs per year, the assumed 2 percent of the global warming row of the start page (problem_global_warming.json)",
+      "translations": {
+        "de": {"description": "der Anteil des Welt-BIP, den die Erderwärmung pro Jahr kostet, die angenommenen 2 Prozent der Zeile Erderwärmung der Startseite (problem_global_warming.json)"},
+        "it": {"description": "la quota del PIL mondiale che il riscaldamento globale costa ogni anno, il 2 per cento ipotizzato della riga riscaldamento globale della pagina iniziale (problem_global_warming.json)"},
+        "fr": {"description": "la part du PIB mondial que le réchauffement climatique coûte par an, les 2 pour cent supposés de la ligne réchauffement climatique de la page d'accueil (problem_global_warming.json)"},
+        "es": {"description": "la proporción del PIB mundial que cuesta el calentamiento global al año, el 2 por ciento supuesto de la fila calentamiento global de la página de inicio (problem_global_warming.json)"},
+        "zh": {"description": "全球变暖每年造成的成本占世界 GDP 的份额，即首页全球变暖一行假设的 2%（problem_global_warming.json）"},
+        "ar": {"description": "حصة الناتج المحلي الإجمالي العالمي التي يكلفها الاحترار العالمي سنويًا، وهي نسبة 2 في المئة المفترضة في صف الاحترار العالمي في الصفحة الرئيسية (problem_global_warming.json)"}
+      },
       "number": 0.02
     },
     {
@@ -5079,6 +5111,14 @@
         "populism loss climate reduction"
       ],
       "description": "the share of the loss of global warming that the climate solutions of the start page avoid together, 72.7 percent (problem_global_warming.json)",
+      "translations": {
+        "de": {"description": "der Anteil des Verlusts durch die Erderwärmung, den die Klimalösungen der Startseite zusammen vermeiden, 72,7 Prozent (problem_global_warming.json)"},
+        "it": {"description": "la quota della perdita dovuta al riscaldamento globale che le soluzioni climatiche della pagina iniziale evitano insieme, 72,7 per cento (problem_global_warming.json)"},
+        "fr": {"description": "la part de la perte due au réchauffement climatique que les solutions climatiques de la page d'accueil évitent ensemble, 72,7 pour cent (problem_global_warming.json)"},
+        "es": {"description": "la proporción de la pérdida por el calentamiento global que las soluciones climáticas de la página de inicio evitan en conjunto, 72,7 por ciento (problem_global_warming.json)"},
+        "zh": {"description": "首页的气候解决方案共同避免的全球变暖损失份额，72.7%（problem_global_warming.json）"},
+        "ar": {"description": "حصة الخسارة بسبب الاحترار العالمي التي تتجنبها الحلول المناخية في الصفحة الرئيسية مجتمعة، 72.7 في المئة (problem_global_warming.json)"}
+      },
       "number": 0.727
     },
     {
@@ -5089,6 +5129,14 @@
         "populism loss health damage share"
       ],
       "description": "the share of the world GDP that ill health costs per year, as calculated by the loss calculator of health for the health row of the start page",
+      "translations": {
+        "de": {"description": "der Anteil des Welt-BIP, den Krankheit pro Jahr kostet, wie ihn der Verlustrechner für Gesundheit für die Zeile Gesundheit der Startseite berechnet"},
+        "it": {"description": "la quota del PIL mondiale che la cattiva salute costa ogni anno, come calcolata dal calcolatore della perdita per la salute per la riga salute della pagina iniziale"},
+        "fr": {"description": "la part du PIB mondial que la mauvaise santé coûte par an, telle que calculée par le calculateur de la perte pour la santé pour la ligne santé de la page d'accueil"},
+        "es": {"description": "la proporción del PIB mundial que cuesta la mala salud al año, según la calculadora de la pérdida de salud para la fila salud de la página de inicio"},
+        "zh": {"description": "健康不良每年造成的成本占世界 GDP 的份额，由健康损失计算器为首页的健康一行算出"},
+        "ar": {"description": "حصة الناتج المحلي الإجمالي العالمي التي يكلفها اعتلال الصحة سنويًا، كما تحسبها حاسبة الخسارة الصحية لصف الصحة في الصفحة الرئيسية"}
+      },
       "number": 0.049993
     },
     {
@@ -5098,6 +5146,14 @@
       ],
       "source": "Cavalcanti et al. (2025) USAID defunding",
       "description": "14.05 million additional deaths up to 2030 projected for the cut of 83 percent of the USAID programmes in 2025, 4.5 million of them children younger than five; 95 percent range 8.5 to 19.6 million",
+      "translations": {
+        "de": {"description": "14,05 Millionen zusätzliche Todesfälle bis 2030, prognostiziert für die Kürzung von 83 Prozent der USAID-Programme im Jahr 2025, davon 4,5 Millionen Kinder unter fünf Jahren; 95-Prozent-Bereich 8,5 bis 19,6 Millionen"},
+        "it": {"description": "14,05 milioni di decessi aggiuntivi fino al 2030 previsti per il taglio dell'83 per cento dei programmi USAID nel 2025, di cui 4,5 milioni di bambini sotto i cinque anni; intervallo del 95 per cento da 8,5 a 19,6 milioni"},
+        "fr": {"description": "14,05 millions de décès supplémentaires jusqu'en 2030 projetés pour la coupe de 83 pour cent des programmes de l'USAID en 2025, dont 4,5 millions d'enfants de moins de cinq ans ; intervalle de 95 pour cent de 8,5 à 19,6 millions"},
+        "es": {"description": "14,05 millones de muertes adicionales hasta 2030 proyectadas por el recorte del 83 por ciento de los programas de USAID en 2025, de ellas 4,5 millones de niños menores de cinco años; intervalo del 95 por ciento de 8,5 a 19,6 millones"},
+        "zh": {"description": "预测 2025 年削减 83% 的 USAID 项目到 2030 年将造成 1405 万例额外死亡，其中 450 万为五岁以下儿童；95% 区间为 850 万至 1960 万"},
+        "ar": {"description": "14.05 مليون وفاة إضافية حتى عام 2030 متوقعة بسبب خفض 83 في المئة من برامج USAID في عام 2025، منها 4.5 مليون طفل دون سن الخامسة؛ ونطاق 95 في المئة من 8.5 إلى 19.6 مليون"}
+      },
       "number": 14.05
     },
     {
@@ -5108,6 +5164,14 @@
       ],
       "source": "Cavalcanti et al. (2025) USAID defunding",
       "description": "the six years 2025 to 2030 of the projection, over which the additional deaths are spread evenly",
+      "translations": {
+        "de": {"description": "die sechs Jahre 2025 bis 2030 der Projektion, über die die zusätzlichen Todesfälle gleichmäßig verteilt werden"},
+        "it": {"description": "i sei anni dal 2025 al 2030 della proiezione, sui quali i decessi aggiuntivi sono distribuiti uniformemente"},
+        "fr": {"description": "les six années 2025 à 2030 de la projection, sur lesquelles les décès supplémentaires sont répartis uniformément"},
+        "es": {"description": "los seis años de 2025 a 2030 de la proyección, en los que las muertes adicionales se reparten uniformemente"},
+        "zh": {"description": "预测所涵盖的 2025 年至 2030 年六年，额外死亡平均分布在这些年份"},
+        "ar": {"description": "السنوات الست من 2025 إلى 2030 في الإسقاط، التي تُوزَّع عليها الوفيات الإضافية بالتساوي"}
+      },
       "number": 6
     },
     {
@@ -5117,6 +5181,14 @@
       ],
       "source": "WHO (2020) The top 10 causes of death",
       "description": "55.4 million deaths in the world in 2019",
+      "translations": {
+        "de": {"description": "55,4 Millionen Todesfälle weltweit im Jahr 2019"},
+        "it": {"description": "55,4 milioni di decessi nel mondo nel 2019"},
+        "fr": {"description": "55,4 millions de décès dans le monde en 2019"},
+        "es": {"description": "55,4 millones de muertes en el mundo en 2019"},
+        "zh": {"description": "2019 年全世界有 5540 万例死亡"},
+        "ar": {"description": "55.4 مليون وفاة في العالم في عام 2019"}
+      },
       "number": 55.4
     },
     {
@@ -5129,6 +5201,14 @@
       ],
       "source": "IMF World Economic Outlook 2024",
       "description": "the IMF world GDP 2024 of solution_prio.json in trillion EUR, as the start page uses it for every problem; the IMF states it in US dollars, the EUR label is still open (see docs/llm/pending_prio_2.md)",
+      "translations": {
+        "de": {"description": "das Welt-BIP 2024 des IWF aus solution_prio.json in Billionen EUR, wie es die Startseite für jedes Problem verwendet; der IWF gibt es in US-Dollar an, die Angabe EUR ist noch offen (siehe docs/llm/pending_prio_2.md)"},
+        "it": {"description": "il PIL mondiale 2024 del FMI di solution_prio.json in migliaia di miliardi di EUR, come lo usa la pagina iniziale per ogni problema; il FMI lo indica in dollari USA, l'indicazione EUR è ancora aperta (vedi docs/llm/pending_prio_2.md)"},
+        "fr": {"description": "le PIB mondial 2024 du FMI de solution_prio.json en billions d'EUR, tel que la page d'accueil l'utilise pour chaque problème ; le FMI l'indique en dollars US, l'indication EUR est encore ouverte (voir docs/llm/pending_prio_2.md)"},
+        "es": {"description": "el PIB mundial 2024 del FMI de solution_prio.json en billones de EUR, tal como lo usa la página de inicio para cada problema; el FMI lo indica en dólares estadounidenses, la indicación EUR sigue abierta (véase docs/llm/pending_prio_2.md)"},
+        "zh": {"description": "solution_prio.json 中 IMF 的 2024 年世界 GDP，单位为万亿 EUR，首页对每个问题都使用它；IMF 以美元给出，EUR 标注尚未解决（见 docs/llm/pending_prio_2.md）"},
+        "ar": {"description": "الناتج المحلي الإجمالي العالمي لعام 2024 لصندوق النقد الدولي من solution_prio.json بتريليونات EUR، كما تستخدمه الصفحة الرئيسية لكل مشكلة؛ ويذكره الصندوق بالدولار الأمريكي، ولا تزال تسمية EUR مفتوحة (انظر docs/llm/pending_prio_2.md)"}
+      },
       "number": 110.047109
     }
   ],

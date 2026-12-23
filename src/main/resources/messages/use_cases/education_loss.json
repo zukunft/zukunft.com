@@ -3227,6 +3227,14 @@
       ],
       "source": "World Bank (2022) press release 70 percent of 10-year-olds in learning poverty",
       "description": "the potential lifetime earnings in present value that the current generation of students is at risk of losing, 17 percent of the global GDP of 2022, the update of the 17 trillion USD of 2021",
+      "translations": {
+        "de": {"description": "der Barwert des potenziellen Lebenseinkommens, das die heutige Schülergeneration zu verlieren droht, 17 Prozent des Welt-BIP von 2022, die Aktualisierung der 17 Billionen USD von 2021"},
+        "it": {"description": "il valore attuale dei redditi potenziali nell'arco della vita che l'attuale generazione di studenti rischia di perdere, il 17 per cento del PIL mondiale del 2022, l'aggiornamento dei 17 mila miliardi di USD del 2021"},
+        "fr": {"description": "la valeur actuelle des revenus à vie potentiels que la génération actuelle d'élèves risque de perdre, 17 pour cent du PIB mondial de 2022, la mise à jour des 17 billions d'USD de 2021"},
+        "es": {"description": "el valor actual de los ingresos potenciales a lo largo de la vida que la generación actual de estudiantes corre el riesgo de perder, el 17 por ciento del PIB mundial de 2022, la actualización de los 17 billones de USD de 2021"},
+        "zh": {"description": "当前这一代学生可能损失的潜在终身收入的现值，占 2022 年世界 GDP 的 17%，是对 2021 年 17 万亿 USD 的更新"},
+        "ar": {"description": "القيمة الحالية للدخل المحتمل مدى الحياة الذي يواجه الجيل الحالي من الطلاب خطر خسارته، أي 17 في المئة من الناتج المحلي الإجمالي العالمي لعام 2022، وهو تحديث لمبلغ 17 تريليون USD لعام 2021"}
+      },
       "number": 21
     },
     {
@@ -3237,6 +3245,14 @@
         "education loss working life"
       ],
       "description": "the working life over which the lost lifetime earnings are spread, the working life of about 40 years with which problem_education.json annualises the lost earnings; with the lower bound of the crime share it reproduces the potential loss of 0.55 trillion EUR per year of the start page table",
+      "translations": {
+        "de": {"description": "das Erwerbsleben, auf das das verlorene Lebenseinkommen verteilt wird, das Erwerbsleben von etwa 40 Jahren, mit dem problem_education.json das verlorene Einkommen annualisiert; mit der unteren Grenze des Kriminalitätsanteils ergibt es den potenziellen Verlust von 0,55 Billionen EUR pro Jahr aus der Tabelle der Startseite"},
+        "it": {"description": "la vita lavorativa su cui si ripartiscono i redditi persi nell'arco della vita, la vita lavorativa di circa 40 anni con cui problem_education.json annualizza i redditi persi; con il limite inferiore della quota della criminalità riproduce la perdita potenziale di 0,55 mila miliardi di EUR all'anno della tabella della pagina iniziale"},
+        "fr": {"description": "la vie active sur laquelle les revenus à vie perdus sont répartis, la vie active d'environ 40 ans avec laquelle problem_education.json annualise les revenus perdus ; avec la borne inférieure de la part de la criminalité, elle reproduit la perte potentielle de 0,55 billion d'EUR par an du tableau de la page d'accueil"},
+        "es": {"description": "la vida laboral entre la que se reparten los ingresos perdidos a lo largo de la vida, la vida laboral de unos 40 años con la que problem_education.json anualiza los ingresos perdidos; con el límite inferior de la cuota de la delincuencia reproduce la pérdida potencial de 0,55 billones de EUR al año de la tabla de la página de inicio"},
+        "zh": {"description": "分摊所损失终身收入的工作年限，即 problem_education.json 将损失收入折算为年度值时采用的约 40 年工作年限；结合犯罪份额的下限，它重现首页表格中每年 0.55 万亿 EUR 的潜在损失"},
+        "ar": {"description": "الحياة العملية التي يُوزَّع عليها الدخل المفقود مدى الحياة، وهي الحياة العملية البالغة نحو 40 سنة التي يحوّل بها problem_education.json الدخل المفقود إلى قيمة سنوية؛ ومع الحد الأدنى لحصة الجريمة تعيد إنتاج الخسارة المحتملة البالغة 0.55 تريليون EUR سنويًا في جدول الصفحة الرئيسية"}
+      },
       "number": 40
     },
     {
@@ -3247,6 +3263,14 @@
       ],
       "source": "Lochner & Moretti (2004)",
       "description": "the lower bound of the social savings from the crime reduction of a high school graduation of a man in the United States as share of his private return, 14 to 26 percent; applied to the lost earnings of the world",
+      "translations": {
+        "de": {"description": "die untere Grenze der gesellschaftlichen Einsparungen durch den Rückgang der Kriminalität dank des Highschool-Abschlusses eines Mannes in den Vereinigten Staaten als Anteil an seiner privaten Rendite, 14 bis 26 Prozent; angewendet auf das verlorene Einkommen der Welt"},
+        "it": {"description": "il limite inferiore dei risparmi sociali derivanti dalla riduzione della criminalità grazie al diploma di scuola superiore di un uomo negli Stati Uniti come quota del suo rendimento privato, dal 14 al 26 per cento; applicato ai redditi persi del mondo"},
+        "fr": {"description": "la borne inférieure des économies sociales issues de la baisse de la criminalité grâce au diplôme de fin d'études secondaires d'un homme aux États-Unis en part de son rendement privé, 14 à 26 pour cent ; appliquée aux revenus perdus du monde"},
+        "es": {"description": "el límite inferior del ahorro social por la reducción de la delincuencia gracias al título de secundaria de un hombre en Estados Unidos como proporción de su rendimiento privado, del 14 al 26 por ciento; aplicado a los ingresos perdidos del mundo"},
+        "zh": {"description": "美国一名男性高中毕业所减少的犯罪带来的社会节约占其私人回报份额的下限，该份额为 14% 至 26%；应用于全世界的损失收入"},
+        "ar": {"description": "الحد الأدنى للوفورات الاجتماعية الناتجة عن انخفاض الجريمة بفضل تخرج رجل من المدرسة الثانوية في الولايات المتحدة كحصة من عائده الخاص، من 14 إلى 26 في المئة؛ مطبَّقًا على الدخل المفقود في العالم"}
+      },
       "number": 0.14
     },
     {
@@ -3256,6 +3280,14 @@
       ],
       "source": "ECB euro foreign exchange reference rates",
       "description": "annual average of the daily reference rates of 2023, the rate with which the start page files convert US dollars to euro",
+      "translations": {
+        "de": {"description": "Jahresdurchschnitt der täglichen Referenzkurse von 2023, der Kurs, mit dem die Dateien der Startseite US-Dollar in Euro umrechnen"},
+        "it": {"description": "media annua dei tassi di riferimento giornalieri del 2023, il tasso con cui i file della pagina iniziale convertono i dollari USA in euro"},
+        "fr": {"description": "moyenne annuelle des taux de référence quotidiens de 2023, le taux avec lequel les fichiers de la page d'accueil convertissent les dollars américains en euros"},
+        "es": {"description": "media anual de los tipos de referencia diarios de 2023, el tipo con el que los archivos de la página de inicio convierten los dólares estadounidenses en euros"},
+        "zh": {"description": "2023 年每日参考汇率的年平均值，即首页文件将美元换算为欧元所用的汇率"},
+        "ar": {"description": "المتوسط السنوي لأسعار الصرف المرجعية اليومية لعام 2023، وهو السعر الذي تحوّل به ملفات الصفحة الرئيسية الدولار الأمريكي إلى اليورو"}
+      },
       "number": 1.0813
     },
     {
@@ -3268,6 +3300,14 @@
       ],
       "source": "IMF World Economic Outlook 2024",
       "description": "the IMF world GDP 2024 of solution_prio.json in trillion EUR, as the start page uses it for every problem; the IMF states it in US dollars, the EUR label is still open (see docs/llm/pending_prio_2.md)",
+      "translations": {
+        "de": {"description": "das Welt-BIP 2024 des IWF aus solution_prio.json in Billionen EUR, wie es die Startseite für jedes Problem verwendet; der IWF gibt es in US-Dollar an, die Angabe EUR ist noch offen (siehe docs/llm/pending_prio_2.md)"},
+        "it": {"description": "il PIL mondiale 2024 del FMI di solution_prio.json in migliaia di miliardi di EUR, come lo usa la pagina iniziale per ogni problema; il FMI lo indica in dollari USA, l'indicazione EUR è ancora aperta (vedi docs/llm/pending_prio_2.md)"},
+        "fr": {"description": "le PIB mondial 2024 du FMI de solution_prio.json en billions d'EUR, tel que la page d'accueil l'utilise pour chaque problème ; le FMI l'indique en dollars US, l'indication EUR est encore ouverte (voir docs/llm/pending_prio_2.md)"},
+        "es": {"description": "el PIB mundial 2024 del FMI de solution_prio.json en billones de EUR, tal como lo usa la página de inicio para cada problema; el FMI lo indica en dólares estadounidenses, la indicación EUR sigue abierta (véase docs/llm/pending_prio_2.md)"},
+        "zh": {"description": "solution_prio.json 中 IMF 的 2024 年世界 GDP，单位为万亿 EUR，首页对每个问题都使用它；IMF 以美元给出，EUR 标注尚未解决（见 docs/llm/pending_prio_2.md）"},
+        "ar": {"description": "الناتج المحلي الإجمالي العالمي لعام 2024 لصندوق النقد الدولي من solution_prio.json بتريليونات EUR، كما تستخدمه الصفحة الرئيسية لكل مشكلة؛ ويذكره الصندوق بالدولار الأمريكي، ولا تزال تسمية EUR مفتوحة (انظر docs/llm/pending_prio_2.md)"}
+      },
       "number": 110.047109
     }
   ],

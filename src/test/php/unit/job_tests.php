@@ -35,9 +35,13 @@ namespace Zukunft\ZukunftCom\test\php\unit;
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
+include_once paths::DB . 'sql_type.php';
+include_once paths::DB . 'sql_type_list.php';
 include_once paths::MODEL_SYSTEM . 'job_list.php';
 include_once paths::MODEL_SYSTEM . 'job_runner.php';
+include_once paths::MODEL_USER . 'user.php';
 include_once paths::SHARED_ENUM . 'change_actions.php';
+include_once paths::SHARED_ENUM . 'user_profiles.php';
 include_once paths::SHARED_TYPES . 'job_statuum.php';
 include_once paths::SHARED_TYPES . 'job_types.php';
 include_once test_paths::CREATE . 'test_log.php';
@@ -45,9 +49,13 @@ include_once test_paths::UNIT . 'sys_log_tests.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
+use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\shared\enum\change_actions;
+use Zukunft\ZukunftCom\main\php\shared\enum\user_profiles;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\cfg\system\job_time;
@@ -331,6 +339,26 @@ class job_tests
         $test_name = '... and reads none';
         $t->assert($test_name, job::row_ids_of_text(null), []);
 
+        $t->subheader($ts . 'user and type of a recalc job');
+        $test_name = 'a user without confirmed email can request the recalc job of a changed value';
+        $usr_name_only = $t_usr->user_signed_up(user_profiles::NAME_ONLY);
+        $job = new job($usr_name_only);
+        $job->set_type(job_types::VALUE_UPDATE, $usr_name_only);
+        $t->assert($test_name, $job->type_code_id(), job_types::VALUE_UPDATE);
+        // negative: only the first type is accepted
+        $test_name = '... but not change the type of the job';
+        $job->set_type(job_types::DB_CLEANUP, $usr_name_only);
+        $t->assert($test_name, $job->type_code_id(), job_types::VALUE_UPDATE);
+        $test_name = 'the job of a user with only an id is saved like the job of the loaded user';
+        $usr_id_only = new user();
+        $usr_id_only->id = $usr_normal->id();
+        $sql_par = $this->insert_par($usr_id_only, $usr_normal, $msg);
+        $t->assert($test_name, $sql_par, $this->insert_par($usr_normal, $usr_normal, $msg));
+        // negative: the job of another user is another row
+        $test_name = '... but not like the job of another user';
+        $t->assert_false($test_name, $sql_par == $this->insert_par($usr_admin, $usr_normal, $msg));
+        $msg->reset();
+
 
         $t->subheader($ts . 'due job selection');
 
@@ -381,6 +409,21 @@ class job_tests
         $dsp = $job->dsp_id();
         $t->assert_text_not_contains($test_name, $dsp, job_types::BASE_IMPORT);
 
+    }
+
+    /**
+     * @param user $job_usr the user whose results the job calculates
+     * @param user $usr_req the user who sets the type of the job
+     * @param user_message $msg to report a problem of the sql creation
+     * @return array the parameters of the sql that adds the recalc job of the user
+     */
+    private function insert_par(user $job_usr, user $usr_req, user_message $msg): array
+    {
+        $job = new job($job_usr, new DateTime(sys_log_tests::TV_TIME));
+        $job->set_type(job_types::VALUE_UPDATE, $usr_req);
+        $job->row_id = self::ROW_ID_PRIME;
+        $qp = $job->sql_insert(new sql_creator(), $msg, new sql_type_list([sql_type::NO_LOG]));
+        return $qp->par;
     }
 
 }

@@ -2521,6 +2521,14 @@
       ],
       "source": "Lakner, Cuesta, Negre & Silwal (2016) World Bank blog",
       "description": "the unweighted average income Gini index of all countries in 2013",
+      "translations": {
+        "de": {"description": "der ungewichtete durchschnittliche Gini-Index des Einkommens aller Länder im Jahr 2013"},
+        "it": {"description": "l'indice di Gini medio non ponderato del reddito di tutti i paesi nel 2013"},
+        "fr": {"description": "l'indice de Gini moyen non pondéré du revenu de tous les pays en 2013"},
+        "es": {"description": "el índice de Gini medio no ponderado de los ingresos de todos los países en 2013"},
+        "zh": {"description": "2013 年所有国家收入基尼指数的未加权平均值"},
+        "ar": {"description": "المتوسط غير المرجح لمؤشر جيني للدخل في جميع البلدان في 2013"}
+      },
       "number": 38
     },
     {
@@ -2530,6 +2538,14 @@
       ],
       "source": "Grigoli & Robles (2017)",
       "description": "the net Gini of about 27 above which more inequality lowers the real GDP per capita; the paper states the threshold of a level relationship, which the page uses as the Gini index without growth loss",
+      "translations": {
+        "de": {"description": "der Netto-Gini von etwa 27, oberhalb dessen mehr Ungleichheit das reale BIP pro Kopf senkt; das Papier nennt die Schwelle einer Niveaubeziehung, die die Seite als Gini-Index ohne Wachstumsverlust verwendet"},
+        "it": {"description": "il Gini netto di circa 27 oltre il quale una maggiore disuguaglianza riduce il PIL reale pro capite; lo studio indica la soglia di una relazione tra livelli, che la pagina usa come indice di Gini senza perdita di crescita"},
+        "fr": {"description": "le Gini net d'environ 27 au-dessus duquel davantage d'inégalité réduit le PIB réel par habitant ; l'étude indique le seuil d'une relation en niveau, que la page utilise comme indice de Gini sans perte de croissance"},
+        "es": {"description": "el Gini neto de aproximadamente 27 por encima del cual más desigualdad reduce el PIB real per cápita; el estudio indica el umbral de una relación en niveles, que la página usa como índice de Gini sin pérdida de crecimiento"},
+        "zh": {"description": "净基尼系数约为 27，超过该值后不平等加剧会降低实际人均 GDP；论文给出的是水平关系的阈值，本页将其用作没有增长损失的基尼指数"},
+        "ar": {"description": "معامل جيني الصافي البالغ نحو 27 الذي يؤدي فوقه مزيد من عدم المساواة إلى خفض نصيب الفرد من الناتج المحلي الإجمالي الحقيقي؛ تذكر الورقة عتبة علاقة بين المستويات، وتستخدمها الصفحة كمؤشر جيني دون خسارة في النمو"}
+      },
       "number": 27
     },
     {
@@ -2540,6 +2556,14 @@
       ],
       "source": "Ostry, Berg & Tsangarides (2014)",
       "description": "0.5 percentage points less growth per year for 5 Gini points more, from 37 to 42, so 0.1 percentage points per Gini point",
+      "translations": {
+        "de": {"description": "0,5 Prozentpunkte weniger Wachstum pro Jahr bei 5 Gini-Punkten mehr, von 37 auf 42, also 0,1 Prozentpunkte je Gini-Punkt"},
+        "it": {"description": "0,5 punti percentuali di crescita in meno all'anno per 5 punti Gini in più, da 37 a 42, quindi 0,1 punti percentuali per punto Gini"},
+        "fr": {"description": "0,5 point de pourcentage de croissance en moins par an pour 5 points de Gini de plus, de 37 à 42, soit 0,1 point de pourcentage par point de Gini"},
+        "es": {"description": "0,5 puntos porcentuales menos de crecimiento al año por 5 puntos de Gini más, de 37 a 42, es decir, 0,1 puntos porcentuales por punto de Gini"},
+        "zh": {"description": "基尼系数上升 5 个点（从 37 到 42）使增长每年减少 0.5 个百分点，即每个基尼点 0.1 个百分点"},
+        "ar": {"description": "نمو أقل بمقدار 0.5 نقطة مئوية سنويًا مقابل 5 نقاط جيني إضافية، من 37 إلى 42، أي 0.1 نقطة مئوية لكل نقطة جيني"}
+      },
       "number": 0.001
     },
     {
@@ -2552,6 +2576,14 @@
       ],
       "source": "IMF World Economic Outlook 2024",
       "description": "the IMF world GDP 2024 as used by the start page; the IMF states it in US dollars and the EUR label is still open as in solution_prio.json",
+      "translations": {
+        "de": {"description": "das Welt-BIP 2024 des IWF, wie es die Startseite verwendet; der IWF gibt es in US-Dollar an, und die Angabe EUR ist wie in solution_prio.json noch offen"},
+        "it": {"description": "il PIL mondiale 2024 del FMI come usato dalla pagina iniziale; il FMI lo indica in dollari USA e l'indicazione EUR è ancora aperta come in solution_prio.json"},
+        "fr": {"description": "le PIB mondial 2024 du FMI tel que la page d'accueil l'utilise ; le FMI l'indique en dollars US et l'indication EUR est encore ouverte comme dans solution_prio.json"},
+        "es": {"description": "el PIB mundial 2024 del FMI tal como lo usa la página de inicio; el FMI lo indica en dólares estadounidenses y la indicación EUR sigue abierta como en solution_prio.json"},
+        "zh": {"description": "首页所使用的 IMF 2024 年世界 GDP；IMF 以美元给出，EUR 标注与 solution_prio.json 中一样尚未解决"},
+        "ar": {"description": "الناتج المحلي الإجمالي العالمي لعام 2024 لصندوق النقد الدولي كما تستخدمه الصفحة الرئيسية؛ يذكره الصندوق بالدولار الأمريكي، ولا تزال تسمية EUR مفتوحة كما في solution_prio.json"}
+      },
       "number": 110.047109
     }
   ],

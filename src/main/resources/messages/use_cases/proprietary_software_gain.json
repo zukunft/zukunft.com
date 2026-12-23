@@ -3136,6 +3136,14 @@
       ],
       "source": "Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich",
       "description": "80 percent of the workplaces of the public and the private sector switch to free software once the principle is in place; the share that the state of Schleswig-Holstein has reached outside its tax administration, assumed for the world",
+      "translations": {
+        "de": {"description": "80 Prozent der Arbeitsplätze des öffentlichen und des privaten Sektors wechseln zu freier Software, sobald der Grundsatz gilt; der Anteil, den das Land Schleswig-Holstein außerhalb seiner Steuerverwaltung erreicht hat, für die Welt angenommen"},
+        "it": {"description": "l'80 per cento delle postazioni di lavoro del settore pubblico e privato passa al software libero una volta che il principio è in vigore; la quota che lo Stato dello Schleswig-Holstein ha raggiunto al di fuori della sua amministrazione fiscale, ipotizzata per il mondo"},
+        "fr": {"description": "80 pour cent des postes de travail des secteurs public et privé passent au logiciel libre une fois le principe en place ; la part que le Land de Schleswig-Holstein a atteinte en dehors de son administration fiscale, supposée pour le monde"},
+        "es": {"description": "el 80 por ciento de los puestos de trabajo de los sectores público y privado cambia a software libre una vez establecido el principio; la proporción que el estado de Schleswig-Holstein ha alcanzado fuera de su administración tributaria, supuesta para el mundo"},
+        "zh": {"description": "一旦该原则确立，公共和私营部门 80% 的工作站将改用自由软件；这是 Schleswig-Holstein 州在其税务管理部门之外已达到的份额，假设适用于全世界"},
+        "ar": {"description": "تتحول 80 في المئة من محطات العمل في القطاعين العام والخاص إلى البرمجيات الحرة بمجرد إقرار المبدأ؛ وهي الحصة التي بلغتها ولاية Schleswig-Holstein خارج إدارتها الضريبية، مفترضةً للعالم"}
+      },
       "number": 0.8
     },
     {
@@ -3156,6 +3164,14 @@
         "free software gain for proprietary software effect"
       ],
       "description": "a switched workplace saves 90 percent of the cost of the proprietary software after paying the support, the development and the migration of the free software; no study states this share, the more than 15 million EUR of yearly licence savings against nine million EUR of one-time investments of Schleswig-Holstein show that the one-time cost is soon paid back",
+      "translations": {
+        "de": {"description": "ein umgestellter Arbeitsplatz spart 90 Prozent der Kosten der proprietären Software, nachdem Support, Entwicklung und Migration der freien Software bezahlt sind; keine Studie nennt diesen Anteil, die mehr als 15 Millionen EUR jährlicher Lizenzeinsparungen gegenüber neun Millionen EUR einmaliger Investitionen von Schleswig-Holstein zeigen, dass sich die einmaligen Kosten bald amortisieren"},
+        "it": {"description": "una postazione di lavoro convertita risparmia il 90 per cento del costo del software proprietario dopo aver pagato l'assistenza, lo sviluppo e la migrazione del software libero; nessuno studio indica questa quota, gli oltre 15 milioni di EUR di risparmi annui sulle licenze a fronte di nove milioni di EUR di investimenti una tantum dello Schleswig-Holstein mostrano che il costo una tantum si ripaga presto"},
+        "fr": {"description": "un poste de travail converti économise 90 pour cent du coût du logiciel propriétaire après paiement du support, du développement et de la migration du logiciel libre ; aucune étude n'indique cette part, les plus de 15 millions d'EUR d'économies annuelles de licences face aux neuf millions d'EUR d'investissements uniques du Schleswig-Holstein montrent que le coût unique est vite amorti"},
+        "es": {"description": "un puesto de trabajo convertido ahorra el 90 por ciento del coste del software propietario después de pagar el soporte, el desarrollo y la migración del software libre; ningún estudio indica esta proporción, los más de 15 millones de EUR de ahorro anual en licencias frente a nueve millones de EUR de inversiones únicas de Schleswig-Holstein muestran que el coste único se amortiza pronto"},
+        "zh": {"description": "改用自由软件的工作站在支付自由软件的支持、开发和迁移费用后，可节省 90% 的专有软件成本；没有研究给出这一份额，Schleswig-Holstein 每年节省超过 1500 万 EUR 的许可证费用，而一次性投资为九百万 EUR，这表明一次性成本很快就能收回"},
+        "ar": {"description": "توفّر محطة العمل المحوَّلة 90 في المئة من تكلفة البرمجيات المملوكة بعد دفع تكاليف الدعم والتطوير والانتقال إلى البرمجيات الحرة؛ ولا تذكر أي دراسة هذه الحصة، غير أن وفورات التراخيص السنوية في Schleswig-Holstein التي تزيد على 15 مليون EUR مقابل تسعة ملايين EUR من الاستثمارات لمرة واحدة تبيّن أن التكلفة لمرة واحدة تُسترد سريعًا"}
+      },
       "number": 0.9
     },
     {
@@ -3176,6 +3192,14 @@
         "free software gain for proprietary software fulfillment probability"
       ],
       "description": "a probability of 70 percent that the public sector follows the principle public money, public code, because the switch needs political will against the vendors and own development teams",
+      "translations": {
+        "de": {"description": "eine Wahrscheinlichkeit von 70 Prozent, dass der öffentliche Sektor den Grundsatz „öffentliches Geld, öffentlicher Code“ befolgt, weil der Umstieg politischen Willen gegen die Anbieter und eigene Entwicklungsteams braucht"},
+        "it": {"description": "una probabilità del 70 per cento che il settore pubblico segua il principio «denaro pubblico, codice pubblico», perché il passaggio richiede volontà politica contro i fornitori e propri team di sviluppo"},
+        "fr": {"description": "une probabilité de 70 pour cent que le secteur public suive le principe « argent public, code public », car le changement exige une volonté politique face aux fournisseurs et des équipes de développement propres"},
+        "es": {"description": "una probabilidad del 70 por ciento de que el sector público siga el principio «dinero público, código público», porque el cambio requiere voluntad política frente a los proveedores y equipos de desarrollo propios"},
+        "zh": {"description": "公共部门遵循“公共资金，公共代码”原则的概率为 70%，因为这一转变需要敢于面对供应商的政治意愿和自己的开发团队"},
+        "ar": {"description": "احتمال بنسبة 70 في المئة أن يتبع القطاع العام مبدأ «المال العام، الشيفرة العامة»، لأن التحول يتطلب إرادة سياسية في مواجهة المورّدين وفرق تطوير خاصة به"}
+      },
       "number": 0.7
     },
     {
@@ -3197,6 +3221,14 @@
         "free software gain for proprietary software potential loss"
       ],
       "description": "the potential loss of proprietary software per year of the start page table: the world GDP of 110.047109 trillion times the assumed 0.09087 percent that proprietary software costs per year (problem_proprietary_software.json), rounded as the table shows it",
+      "translations": {
+        "de": {"description": "der potenzielle Verlust durch proprietäre Software pro Jahr aus der Tabelle der Startseite: das Welt-BIP von 110,047109 Billionen mal die angenommenen 0,09087 Prozent, die proprietäre Software pro Jahr kostet (problem_proprietary_software.json), gerundet wie in der Tabelle angezeigt"},
+        "it": {"description": "la perdita potenziale annua dovuta al software proprietario della tabella della pagina iniziale: il PIL mondiale di 110,047109 mila miliardi moltiplicato per lo 0,09087 per cento ipotizzato che il software proprietario costa ogni anno (problem_proprietary_software.json), arrotondata come mostrato nella tabella"},
+        "fr": {"description": "la perte potentielle par an due au logiciel propriétaire du tableau de la page d'accueil : le PIB mondial de 110,047109 billions multiplié par les 0,09087 pour cent supposés que le logiciel propriétaire coûte par an (problem_proprietary_software.json), arrondie comme l'affiche le tableau"},
+        "es": {"description": "la pérdida potencial anual por el software propietario de la tabla de la página de inicio: el PIB mundial de 110,047109 billones multiplicado por el 0,09087 por ciento supuesto que cuesta el software propietario al año (problem_proprietary_software.json), redondeada como la muestra la tabla"},
+        "zh": {"description": "首页表格中专有软件每年的潜在损失：110.047109 万亿的世界 GDP 乘以假设的专有软件每年成本份额 0.09087%（problem_proprietary_software.json），按表格显示进行四舍五入"},
+        "ar": {"description": "الخسارة المحتملة السنوية بسبب البرمجيات المملوكة في جدول الصفحة الرئيسية: الناتج المحلي الإجمالي العالمي البالغ 110.047109 تريليون مضروبًا في نسبة 0.09087 في المئة المفترضة التي تكلفها البرمجيات المملوكة سنويًا (problem_proprietary_software.json)، مقربة كما يعرضها الجدول"}
+      },
       "number": 0.1
     },
     {
@@ -3208,6 +3240,14 @@
         "free software gain for proprietary software potential loss"
       ],
       "description": "the confidence of 20 percent that the start page uses for the 80 percent probability range of the potential loss of proprietary software",
+      "translations": {
+        "de": {"description": "die Konfidenz von 20 Prozent, die die Startseite für den 80-Prozent-Wahrscheinlichkeitsbereich des potenziellen Verlusts durch proprietäre Software verwendet"},
+        "it": {"description": "la confidenza del 20 per cento che la pagina iniziale usa per l'intervallo di probabilità dell'80 per cento della perdita potenziale dovuta al software proprietario"},
+        "fr": {"description": "la confiance de 20 pour cent que la page d'accueil utilise pour l'intervalle de probabilité de 80 pour cent de la perte potentielle due au logiciel propriétaire"},
+        "es": {"description": "la confianza del 20 por ciento que la página de inicio usa para el intervalo de probabilidad del 80 por ciento de la pérdida potencial por el software propietario"},
+        "zh": {"description": "首页对专有软件潜在损失的 80% 概率区间所使用的 20% 置信度"},
+        "ar": {"description": "درجة الثقة البالغة 20 في المئة التي تستخدمها الصفحة الرئيسية لنطاق الاحتمال البالغ 80 في المئة للخسارة المحتملة بسبب البرمجيات المملوكة"}
+      },
       "number": 0.2
     }
   ],

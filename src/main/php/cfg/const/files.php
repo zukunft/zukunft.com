@@ -237,6 +237,26 @@ class files
     const string EMISSION_CAP_REDUCTION_RATE_CALCULATOR_FILE = self::USE_CASE_PATH . 'emission_cap_reduction_rate_calculator' . self::JSON;
     // the tax revenue of a wealth cap at the value of a statistical life and the share of a basic income that it pays
     const string WEALTH_CAP_VSL_CALCULATOR_FILE = self::USE_CASE_PATH . 'wealth_cap_value_of_statistical_life_calculator' . self::JSON;
+    // the expected yearly gain if a real-time Delphi improves a share of the decisions
+    const string FEWER_WRONG_DECISIONS_CALCULATOR_FILE = self::USE_CASE_PATH . 'fermi_value_of_fewer_wrong_decisions' . self::JSON;
+    // the deposit for the climate effect of the refrigerant of a heat pump
+    const string REFRIGERANT_DEPOSIT_CALCULATOR_FILE = self::USE_CASE_PATH . 'heat_pump_refrigerant_deposit_calculator' . self::JSON;
+    // the emission of a personal diet by the footprint of each food
+    const string FOOD_FOOTPRINT_CALCULATOR_FILE = self::USE_CASE_PATH . 'food_footprint_by_product_and_metric' . self::JSON;
+    // the usage of Wikipedia at the cost per usage of the printed Brockhaus, which the GDP does not count
+    const string ENCYCLOPEDIA_USAGE_CALCULATOR_FILE = self::USE_CASE_PATH . 'gdp_vs_utility_wikipedia_brockhaus' . self::JSON;
+    // the cost per really avoided tonne of CO2 of three offset types and the footprint of forum comments
+    const string OFFSET_PRICE_CALCULATOR_FILE = self::USE_CASE_PATH . 'offset_price_and_comment_footprint_calculator' . self::JSON;
+    // the tax of a company if its tax rate is at least its share of a micro market
+    const string MARKET_SHARE_TAX_CALCULATOR_FILE = self::USE_CASE_PATH . 'micro_market_share_tax_calculator' . self::JSON;
+    // the cases that a contact tracing app averts by the adoption of both contacts
+    const string CONTACT_TRACING_CALCULATOR_FILE = self::USE_CASE_PATH . 'contact_tracing_app_effectiveness' . self::JSON;
+    // the surcharge on goods by the freedom score and the CO2 price gap of the country of origin
+    const string COUNTRY_SURCHARGE_CALCULATOR_FILE = self::USE_CASE_PATH . 'country_virtual_surcharge_calculator' . self::JSON;
+    // the price of a flight or a yacht trip with its full climate cost
+    const string FLIGHT_CLIMATE_COST_CALCULATOR_FILE = self::USE_CASE_PATH . 'flight_price_with_full_climate_cost_calculator' . self::JSON;
+    // the expected emission that a climate petition to the German Bundestag avoids
+    const string PETITION_IMPACT_CALCULATOR_FILE = self::USE_CASE_PATH . 'fermi_petition_impact' . self::JSON;
 
     // one file per problem of the start page ranking with the most relevant number of the problem
     // and the potential solutions, each value with the source it is taken from;
@@ -525,6 +545,16 @@ class files
         self::CLIMATE_DIVIDEND_CALCULATOR_FILE,
         self::EMISSION_CAP_REDUCTION_RATE_CALCULATOR_FILE,
         self::WEALTH_CAP_VSL_CALCULATOR_FILE,
+        self::FEWER_WRONG_DECISIONS_CALCULATOR_FILE,
+        self::REFRIGERANT_DEPOSIT_CALCULATOR_FILE,
+        self::FOOD_FOOTPRINT_CALCULATOR_FILE,
+        self::ENCYCLOPEDIA_USAGE_CALCULATOR_FILE,
+        self::OFFSET_PRICE_CALCULATOR_FILE,
+        self::MARKET_SHARE_TAX_CALCULATOR_FILE,
+        self::CONTACT_TRACING_CALCULATOR_FILE,
+        self::COUNTRY_SURCHARGE_CALCULATOR_FILE,
+        self::FLIGHT_CLIMATE_COST_CALCULATOR_FILE,
+        self::PETITION_IMPACT_CALCULATOR_FILE,
     ];
 
     // sample data for the view unit tests, imported in the db setup right after the system config

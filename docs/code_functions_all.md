@@ -1532,6 +1532,8 @@
     \-- setup_db_zukunft_user_via_db_admin - section for function setup_db_zukunft_user_via_db_admin is expected to be s
             et and get in /db/sql_db.php
     \-- setup_db - section for function setup_db is expected to be set and get in /db/sql_db.php
+    \-- setup_lock - section for function setup_lock is expected to be set and get in /db/sql_db.php
+    \-- setup_unlock - section for function setup_unlock is expected to be set and get in /db/sql_db.php
     \-- reset_db_core - section for function reset_db_core not yet defined that it should be open/close the connection t
             o MySQL in /db/sql_db.php
     \-- run_db_truncate - section for function run_db_truncate not yet defined that it should be open/close the connecti
@@ -2114,6 +2116,11 @@
     \-- formula - section for function formula missing in /formula/formula_cache.php
     \-- calc_data - section for function calc_data missing in /formula/formula_cache.php
     \-- result_phrases - section for function result_phrases missing in /formula/formula_cache.php
+    \-- added_phrases - section for function added_phrases missing in /formula/formula_cache.php
+    \-- followers - section for function followers missing in /formula/formula_cache.php
+    \-- phrase_by_name - section for function phrase_by_name missing in /formula/formula_cache.php
+    \-- value_of_group - section for function value_of_group missing in /formula/formula_cache.php
+    \-- result_of_group - section for function result_of_group missing in /formula/formula_cache.php
     \-- operand_numbers - section for function operand_numbers missing in /formula/formula_cache.php
     \-- set_calculated - section for function set_calculated is expected to be set and get in /formula/formula_cache.php
     \-- is_calculated - section for function is_calculated is expected to be info in /formula/formula_cache.php
@@ -5032,6 +5039,20 @@
     \-- result_phrases
         \-- formula_cache - @param formula $frm the formula of a result that is calculated again (formula::build_result_
                 list)
+    \-- added_phrases
+        \-- formula_cache - @param formula $frm the formula of a result that is calculated again (result::calc_row)
+    \-- followers
+        \-- formula_cache - @param phrase_list $phr_lst the phrases of a row e.g. LISP, cumulative deviation,
+                 first child portfolio and CHF
+    \-- phrase_by_name
+        \-- formula_cache - @param string $name the name of a phrase of an operand that reads the row before (element_gr
+                oup::prior_phrases)
+    \-- value_of_group
+        \-- formula_cache - @param group $grp the phrases of the exact selection of an operand (element_group::add_figur
+                e)
+    \-- result_of_group
+        \-- formula_cache - the result of exactly the group, always read again,
+                 because the job changes the numbers of the results; only a
     \-- operand_numbers
         \-- formula_cache - the candidates of an operand without a number of the exact phrases (element_group::best_figu
                 re)

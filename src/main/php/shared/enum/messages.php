@@ -576,6 +576,8 @@ enum messages: string
     // the setup drops all tables, so it never runs on a database that has a config table (sql_db::setup_db)
     case DB_SETUP_REFUSED = 'The setup of the zukunft.com database has been refused, because the database is not empty. '
         . 'Please reset the database by hand if it should really be created again.';
+    // only one process sets up the database, e.g. the install and not a page call during the install (sql_db::setup_lock)
+    case DB_SETUP_RUNNING = 'The zukunft.com database is just being set up. Please try again in some minutes.';
 
     case LOAD_FORMULA_ID = 'unexpected formula id '
         . self::VAR_START . self::VAR_FORMULA . self::VAR_END

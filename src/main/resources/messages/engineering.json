@@ -4817,7 +4817,15 @@
       "number": "101325",
       "share": "public",
       "source": "by definition",
-      "description": "the standard atmosphere in pascal, fixed by the 10th General Conference on Weights and Measures (CGPM) in 1954"
+      "description": "the standard atmosphere in pascal, fixed by the 10th General Conference on Weights and Measures (CGPM) in 1954",
+      "translations": {
+        "de": {"description": "die physikalische Atmosphäre in Pascal, festgelegt von der 10. Generalkonferenz für Maß und Gewicht (CGPM) im Jahr 1954"},
+        "it": {"description": "l'atmosfera standard in pascal, fissata dalla 10a Conferenza generale dei pesi e delle misure (CGPM) nel 1954"},
+        "fr": {"description": "l'atmosphère normale en pascals, fixée par la 10e Conférence générale des poids et mesures (CGPM) en 1954"},
+        "es": {"description": "la atmósfera estándar en pascales, fijada por la 10.ª Conferencia General de Pesas y Medidas (CGPM) en 1954"},
+        "zh": {"description": "以帕斯卡为单位的标准大气压，由第 10 届国际计量大会（CGPM）于 1954 年确定"},
+        "ar": {"description": "الضغط الجوي القياسي بالباسكال، حدده المؤتمر العام العاشر للأوزان والمقاييس (CGPM) عام 1954"}
+      }
     }
   ]
 }

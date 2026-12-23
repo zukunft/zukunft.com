@@ -57,6 +57,7 @@ include_once paths::MODEL_WORD . 'triple_list.php';
 include_once paths::MODEL_WORD . 'word.php';
 include_once paths::MODEL_WORD . 'word_list.php';
 include_once paths::SHARED_ENUM . 'languages.php';
+include_once paths::SHARED_ENUM . 'messages.php';
 include_once test_paths::CONST . 'files.php';
 include_once test_paths::CREATE . 'test_components.php';
 include_once test_paths::CREATE . 'test_groups.php';
@@ -79,6 +80,7 @@ use Zukunft\ZukunftCom\main\php\cfg\view\view_relation_list;
 use Zukunft\ZukunftCom\main\php\cfg\view\view_relation;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\test\php\create\test_components;
 use Zukunft\ZukunftCom\test\php\create\test_groups;
@@ -863,20 +865,38 @@ class sql_tests
         $con_empty = $this->setup_stub(false);
         $this->setup_db_stubbed($con_empty, new user_message($t->usr1));
         $t->assert($test_name, $con_empty->resets, 1);
+        // negative: e.g. a page call during an install would else drop the tables that the install has just created
+        $test_name = '... but not while another process sets up the database';
+        $con_running = $this->setup_stub(false, true);
+        $setup_msg = new user_message($t->usr1);
+        $this->setup_db_stubbed($con_running, $setup_msg);
+        $t->assert($test_name, $con_running->resets, 0);
+        $test_name = '... which the user is told';
+        $t->assert_text_contains($test_name, $setup_msg->all_message_text(), msg_id::DB_SETUP_RUNNING->value);
     }
 
     /**
      * @param bool $has_config true if the database of the stub has a config table
+     * @param bool $is_locked true if another process sets up the database of the stub
      * @return sql_db a database connection without database, whose reset counts its calls and stops the setup
      */
-    private function setup_stub(bool $has_config): sql_db
+    private function setup_stub(bool $has_config, bool $is_locked = false): sql_db
     {
-        return new class($has_config) extends sql_db {
+        return new class($has_config, $is_locked) extends sql_db {
             public int $resets = 0;
 
-            function __construct(private readonly bool $has_config)
+            function __construct(private readonly bool $has_config, private readonly bool $is_locked)
             {
                 parent::__construct();
+            }
+
+            function setup_lock(user_message $msg): bool
+            {
+                return !$this->is_locked;
+            }
+
+            function setup_unlock(user_message $msg): void
+            {
             }
 
             function has_table(string $table_name, user_message $msg, string $debug_txt = ''): bool

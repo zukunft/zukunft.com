@@ -45,7 +45,7 @@ class files
      * CAUTION! auto fix setting -> set always to false after mass update!
      */
 
-    CONST bool AUTO_UPDATE_TEST_FILES = true;
+    CONST bool AUTO_UPDATE_TEST_FILES = false;
     CONST bool AUTO_RE_PIN_OBJECT_ID = false;
     CONST string API_ACTUAL_SUFFIX = '_actual';
 
@@ -413,6 +413,9 @@ class files
     CONST string ENV_EXAMPLE = test_paths::DOCROOT . DIRECTORY_SEPARATOR . '.env.example';
     CONST string ANSIBLE_ENV_TEMPLATE = test_paths::ANSIBLE_TASKS . '..' . DIRECTORY_SEPARATOR . 'templates'
         . DIRECTORY_SEPARATOR . 'env.j2';
+    // the default settings of the role with the list of the packages
+    CONST string ANSIBLE_DEFAULTS = test_paths::ANSIBLE_TASKS . '..' . DIRECTORY_SEPARATOR . 'defaults'
+        . DIRECTORY_SEPARATOR . 'main.yml';
     // the apache rules of the role, which install.sh writes too
     CONST string ANSIBLE_APACHE_TEMPLATE = test_paths::ANSIBLE_TASKS . '..' . DIRECTORY_SEPARATOR . 'templates'
         . DIRECTORY_SEPARATOR . 'apache_zukunft.conf.j2';
@@ -656,6 +659,15 @@ class files
     CONST string IMPORT_TAX_EFFECTS = test_paths::IMPORT . 'tax_effects' . self::JSON;
     CONST string IMPORT_TRUE_COSTS_CLIMATE_CHANGE = test_paths::IMPORT . 'true_costs_climate_change' . self::JSON;
     CONST string IMPORT_WHY_ASK_WHY = test_paths::IMPORT . 'why_ask_why' . self::JSON;
+    // the topics of the forum comments of the author with the studies that support or contradict them
+    CONST string IMPORT_AI_CODING_ASSISTANT_PRODUCTIVITY = test_paths::IMPORT . 'ai_coding_assistant_productivity_evidence' . self::JSON;
+    CONST string IMPORT_CLIMATE_DAMAGE_ATTRIBUTION_BY_WEALTH = test_paths::IMPORT . 'climate_damage_attribution_by_wealth' . self::JSON;
+    CONST string IMPORT_COGNITIVE_BIAS_REPLICATION = test_paths::IMPORT . 'cognitive_bias_effect_sizes_and_replication' . self::JSON;
+    CONST string IMPORT_DELPHI_AND_CROWD_FORECASTING = test_paths::IMPORT . 'delphi_and_crowd_forecasting_accuracy' . self::JSON;
+    CONST string IMPORT_MISINFORMATION_INTERVENTIONS = test_paths::IMPORT . 'misinformation_interventions_effect_sizes' . self::JSON;
+    CONST string IMPORT_OWN_FORUM_COMMENTS_MODERATION = test_paths::IMPORT . 'own_forum_comments_moderation_stats' . self::JSON;
+    CONST string IMPORT_PRESS_CODE_ONLINE_COVERAGE = test_paths::IMPORT . 'press_code_online_coverage' . self::JSON;
+    CONST string IMPORT_SOLAR_VS_HUMAN_ENERGY_USE = test_paths::IMPORT . 'solar_energy_vs_human_energy_use' . self::JSON;
     CONST string IMPORT_EDGE_FIXED_GENERATED_NAME = test_paths::IMPORT_EDGE_CASES . 'fixed_generated_name' . self::JSON;
     CONST string IMPORT_EDGE_FIXED_NAME = test_paths::IMPORT_EDGE_CASES . 'fixed_name' . self::JSON;
     CONST string IMPORT_EDGE_GENERATED_NAME = test_paths::IMPORT_EDGE_CASES . 'generated_name' . self::JSON;
@@ -895,6 +907,14 @@ class files
         self::IMPORT_OVERSTIMULATION_TO_POPULISM_EVIDENCE_CHAIN,
         self::IMPORT_CARBON_LEAKAGE_EVIDENCE,
         self::IMPORT_REMAINING_CARBON_BUDGET_GLOBAL_DE_CH,
+        self::IMPORT_AI_CODING_ASSISTANT_PRODUCTIVITY,
+        self::IMPORT_CLIMATE_DAMAGE_ATTRIBUTION_BY_WEALTH,
+        self::IMPORT_COGNITIVE_BIAS_REPLICATION,
+        self::IMPORT_DELPHI_AND_CROWD_FORECASTING,
+        self::IMPORT_MISINFORMATION_INTERVENTIONS,
+        self::IMPORT_OWN_FORUM_COMMENTS_MODERATION,
+        self::IMPORT_PRESS_CODE_ONLINE_COVERAGE,
+        self::IMPORT_SOLAR_VS_HUMAN_ENERGY_USE,
     ];
 
 

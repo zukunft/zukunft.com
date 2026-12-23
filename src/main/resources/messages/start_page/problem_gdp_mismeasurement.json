@@ -554,7 +554,15 @@
       ],
       "number": "0.0011",
       "source": "Brynjolfsson et al. (2019) GDP-B",
-      "description": "the upper end of the 0.05 to 0.11 percentage points of growth per year that the GDP misses for one single free service"
+      "description": "the upper end of the 0.05 to 0.11 percentage points of growth per year that the GDP misses for one single free service",
+      "translations": {
+        "de": {"description": "das obere Ende der 0,05 bis 0,11 Prozentpunkte Wachstum pro Jahr, die das BIP für einen einzigen kostenlosen Dienst nicht erfasst"},
+        "it": {"description": "l'estremo superiore degli 0,05-0,11 punti percentuali di crescita all'anno che il PIL non rileva per un solo servizio gratuito"},
+        "fr": {"description": "l'extrémité supérieure des 0,05 à 0,11 point de pourcentage de croissance par an que le PIB ne saisit pas pour un seul service gratuit"},
+        "es": {"description": "el extremo superior de los 0,05 a 0,11 puntos porcentuales de crecimiento anual que el PIB no recoge para un solo servicio gratuito"},
+        "zh": {"description": "GDP 对单独一项免费服务每年漏计的 0.05 至 0.11 个百分点增长的上端"},
+        "ar": {"description": "الطرف الأعلى لنطاق النمو البالغ 0.05 إلى 0.11 نقطة مئوية سنويًا الذي يغفله الناتج المحلي الإجمالي لخدمة مجانية واحدة"}
+      }
     },
     {
       "words": [
@@ -586,7 +594,15 @@
       ],
       "number": "110.047109",
       "source": "IMF World Economic Outlook 2024",
-      "description": "the world GDP of solution_prio.json in trillion instead of million EUR, so that the annual damage of a problem can be calculated within this file"
+      "description": "the world GDP of solution_prio.json in trillion instead of million EUR, so that the annual damage of a problem can be calculated within this file",
+      "translations": {
+        "de": {"description": "das Welt-BIP aus solution_prio.json in Billionen statt Millionen EUR, damit der jährliche Schaden eines Problems innerhalb dieser Datei berechnet werden kann"},
+        "it": {"description": "il PIL mondiale di solution_prio.json in migliaia di miliardi anziché in milioni di EUR, in modo che il danno annuo di un problema possa essere calcolato all'interno di questo file"},
+        "fr": {"description": "le PIB mondial de solution_prio.json en billions au lieu de millions d'EUR, afin que le dommage annuel d'un problème puisse être calculé dans ce fichier"},
+        "es": {"description": "el PIB mundial de solution_prio.json en billones en lugar de millones de EUR, para que el daño anual de un problema pueda calcularse dentro de este archivo"},
+        "zh": {"description": "solution_prio.json 中的世界 GDP，以万亿而不是百万 EUR 为单位，以便在本文件内计算一个问题的年度损害"},
+        "ar": {"description": "الناتج المحلي الإجمالي العالمي من solution_prio.json بتريليونات EUR بدلًا من الملايين، حتى يمكن حساب الضرر السنوي لمشكلة ما داخل هذا الملف"}
+      }
     },
     {
       "words": [
@@ -597,7 +613,15 @@
         "assumed"
       ],
       "number": "0.00258176",
-      "description": "the share of the world GDP lost per year by the steering error that the GDP causes, not the unmeasured value itself; calculated by the GDP mismeasurement loss calculator from three parts of the economy that the GDP does not see: the unpaid care work of 9 percent of the GDP (ILO 2018), the natural capital depletion of 1.52 percent (World Bank WDI) and the free digital goods of 1.43 percent, the 0.11 percentage points of growth per year that the GDP misses for one single free service (Brynjolfsson et al. 2019 GDP-B) over the 13 years 2004 to 2017 of the study, derived and assumed; together 11.95 percent of the GDP times the assumed misallocation share of about 2.16 percent of the unseen value"
+      "description": "the share of the world GDP lost per year by the steering error that the GDP causes, not the unmeasured value itself; calculated by the GDP mismeasurement loss calculator from three parts of the economy that the GDP does not see: the unpaid care work of 9 percent of the GDP (ILO 2018), the natural capital depletion of 1.52 percent (World Bank WDI) and the free digital goods of 1.43 percent, the 0.11 percentage points of growth per year that the GDP misses for one single free service (Brynjolfsson et al. 2019 GDP-B) over the 13 years 2004 to 2017 of the study, derived and assumed; together 11.95 percent of the GDP times the assumed misallocation share of about 2.16 percent of the unseen value",
+      "translations": {
+        "de": {"description": "der Anteil des Welt-BIP, der pro Jahr durch den Steuerungsfehler verloren geht, den das BIP verursacht, nicht der nicht gemessene Wert selbst; berechnet vom Verlustrechner der BIP-Fehlmessung aus drei Teilen der Wirtschaft, die das BIP nicht sieht: der unbezahlten Sorgearbeit von 9 Prozent des BIP (ILO 2018), der Erschöpfung des Naturkapitals von 1,52 Prozent (World Bank WDI) und den kostenlosen digitalen Gütern von 1,43 Prozent, das heißt den 0,11 Prozentpunkten Wachstum pro Jahr, die das BIP für einen einzigen kostenlosen Dienst nicht erfasst (Brynjolfsson et al. 2019 GDP-B), über die 13 Jahre 2004 bis 2017 der Studie, abgeleitet und angenommen; zusammen 11,95 Prozent des BIP mal den angenommenen Fehlallokationsanteil von etwa 2,16 Prozent des nicht gesehenen Werts"},
+        "it": {"description": "la quota del PIL mondiale persa ogni anno per l'errore di indirizzo causato dal PIL, non il valore non misurato in sé; calcolata dal calcolatore della perdita da misurazione errata del PIL a partire da tre parti dell'economia che il PIL non vede: il lavoro di cura non retribuito pari al 9 per cento del PIL (ILO 2018), l'esaurimento del capitale naturale pari all'1,52 per cento (World Bank WDI) e i beni digitali gratuiti pari all'1,43 per cento, cioè gli 0,11 punti percentuali di crescita all'anno che il PIL non rileva per un solo servizio gratuito (Brynjolfsson et al. 2019 GDP-B) nei 13 anni dal 2004 al 2017 dello studio, derivati e ipotizzati; insieme l'11,95 per cento del PIL moltiplicato per la quota di allocazione errata ipotizzata di circa il 2,16 per cento del valore non visto"},
+        "fr": {"description": "la part du PIB mondial perdue par an à cause de l'erreur de pilotage que le PIB provoque, et non la valeur non mesurée elle-même ; calculée par le calculateur de la perte due à la mauvaise mesure du PIB à partir de trois parties de l'économie que le PIB ne voit pas : le travail de soin non rémunéré de 9 pour cent du PIB (ILO 2018), l'épuisement du capital naturel de 1,52 pour cent (World Bank WDI) et les biens numériques gratuits de 1,43 pour cent, soit le 0,11 point de pourcentage de croissance par an que le PIB ne saisit pas pour un seul service gratuit (Brynjolfsson et al. 2019 GDP-B) sur les 13 années 2004 à 2017 de l'étude, dérivés et supposés ; ensemble 11,95 pour cent du PIB multipliés par la part de mauvaise allocation supposée d'environ 2,16 pour cent de la valeur non vue"},
+        "es": {"description": "la parte del PIB mundial que se pierde al año por el error de orientación que causa el PIB, no el valor no medido en sí; calculada por la calculadora de la pérdida por medición errónea del PIB a partir de tres partes de la economía que el PIB no ve: el trabajo de cuidados no remunerado del 9 por ciento del PIB (ILO 2018), el agotamiento del capital natural del 1,52 por ciento (World Bank WDI) y los bienes digitales gratuitos del 1,43 por ciento, es decir, los 0,11 puntos porcentuales de crecimiento anual que el PIB no recoge para un solo servicio gratuito (Brynjolfsson et al. 2019 GDP-B) durante los 13 años de 2004 a 2017 del estudio, derivados y supuestos; en conjunto, el 11,95 por ciento del PIB multiplicado por la cuota de mala asignación supuesta de alrededor del 2,16 por ciento del valor no visto"},
+        "zh": {"description": "因 GDP 造成的调控错误而每年损失的世界 GDP 份额，而不是未被测量的价值本身；由 GDP 误测损失计算器根据 GDP 看不到的三部分经济计算得出：占 GDP 9% 的无偿照料工作（ILO 2018）、1.52% 的自然资本耗减（World Bank WDI）以及 1.43% 的免费数字物品，即 GDP 对单独一项免费服务每年漏计的 0.11 个百分点增长（Brynjolfsson et al. 2019 GDP-B）乘以该研究 2004 至 2017 年的 13 年，为推导并假设的数值；合计为 GDP 的 11.95%，再乘以假设的错配份额，即未被看到的价值的约 2.16%"},
+        "ar": {"description": "حصة الناتج المحلي الإجمالي العالمي المفقودة سنويًا بسبب خطأ التوجيه الذي يسببه الناتج المحلي الإجمالي، وليست القيمة غير المقيسة نفسها؛ تحسبها حاسبة خسارة القياس الخاطئ للناتج المحلي الإجمالي من ثلاثة أجزاء من الاقتصاد لا يراها الناتج المحلي الإجمالي: عمل الرعاية غير المدفوع الأجر البالغ 9 في المئة من الناتج المحلي الإجمالي (ILO 2018)، واستنزاف رأس المال الطبيعي البالغ 1.52 في المئة (World Bank WDI)، والسلع الرقمية المجانية البالغة 1.43 في المئة، أي 0.11 نقطة مئوية من النمو سنويًا يغفلها الناتج المحلي الإجمالي لخدمة مجانية واحدة (Brynjolfsson et al. 2019 GDP-B) على مدى أعوام الدراسة الـ 13 من 2004 إلى 2017، وهي قيمة مشتقة ومفترضة؛ ومجموعها 11.95 في المئة من الناتج المحلي الإجمالي مضروبة في حصة سوء التخصيص المفترضة البالغة نحو 2.16 في المئة من القيمة غير المرئية"}
+      }
     },
     {
       "words": [
@@ -608,7 +632,15 @@
         "assumed"
       ],
       "number": "16",
-      "description": "how many times bigger the long run loss is than the loss per year; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world HTP that is based on global warming"
+      "description": "how many times bigger the long run loss is than the loss per year; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world HTP that is based on global warming",
+      "translations": {
+        "de": {"description": "um wie viel größer der langfristige Verlust ist als der Verlust pro Jahr; der Faktor der Erderwärmung, den jedes Problem verwendet, damit die Gewinne in Happy Time Points mit den Welt-HTP vergleichbar sind, die auf der Erderwärmung beruhen"},
+        "it": {"description": "quante volte la perdita a lungo termine è maggiore della perdita annua; il fattore del riscaldamento globale, usato da ogni problema, affinché i guadagni in happy time points siano confrontabili con gli HTP mondiali basati sul riscaldamento globale"},
+        "fr": {"description": "combien de fois la perte à long terme est plus grande que la perte par an ; le facteur du réchauffement climatique, que chaque problème utilise, afin que les gains en happy time points soient comparables aux HTP mondiaux fondés sur le réchauffement climatique"},
+        "es": {"description": "cuántas veces mayor es la pérdida a largo plazo que la pérdida anual; el factor del calentamiento global, que usa cada problema, para que las ganancias en happy time points sean comparables con los HTP mundiales basados en el calentamiento global"},
+        "zh": {"description": "长期损失是年度损失的多少倍；采用每个问题都使用的全球变暖因子，使以 happy time points 计的收益可与基于全球变暖的世界 HTP 相比较"},
+        "ar": {"description": "كم مرة تفوق الخسارة طويلة الأجل الخسارة السنوية؛ وهو معامل الاحترار العالمي الذي تستخدمه كل مشكلة، حتى تكون المكاسب بنقاط happy time points قابلة للمقارنة مع HTP العالمي المبني على الاحترار العالمي"}
+      }
     },
     {
       "words": [
@@ -618,7 +650,15 @@
         "assumed"
       ],
       "number": "1.15625",
-      "description": "how much bigger the loss in happy time points is than the loss in GDP; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world HTP that is based on global warming"
+      "description": "how much bigger the loss in happy time points is than the loss in GDP; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world HTP that is based on global warming",
+      "translations": {
+        "de": {"description": "um wie viel größer der Verlust in Happy Time Points ist als der Verlust an BIP; der Faktor der Erderwärmung, den jedes Problem verwendet, damit die Gewinne in Happy Time Points mit den Welt-HTP vergleichbar sind, die auf der Erderwärmung beruhen"},
+        "it": {"description": "quanto la perdita in happy time points è maggiore della perdita di PIL; il fattore del riscaldamento globale, usato da ogni problema, affinché i guadagni in happy time points siano confrontabili con gli HTP mondiali basati sul riscaldamento globale"},
+        "fr": {"description": "de combien la perte en happy time points est plus grande que la perte de PIB ; le facteur du réchauffement climatique, que chaque problème utilise, afin que les gains en happy time points soient comparables aux HTP mondiaux fondés sur le réchauffement climatique"},
+        "es": {"description": "cuánto mayor es la pérdida en happy time points que la pérdida de PIB; el factor del calentamiento global, que usa cada problema, para que las ganancias en happy time points sean comparables con los HTP mundiales basados en el calentamiento global"},
+        "zh": {"description": "以 happy time points 计的损失比 GDP 损失大多少；采用每个问题都使用的全球变暖因子，使以 happy time points 计的收益可与基于全球变暖的世界 HTP 相比较"},
+        "ar": {"description": "بكم تفوق الخسارة بنقاط happy time points الخسارة في الناتج المحلي الإجمالي؛ وهو معامل الاحترار العالمي الذي تستخدمه كل مشكلة، حتى تكون المكاسب بنقاط happy time points قابلة للمقارنة مع HTP العالمي المبني على الاحترار العالمي"}
+      }
     },
     {
       "words": [
@@ -627,7 +667,15 @@
         "assumed"
       ],
       "number": "2071344.349999",
-      "description": "the person years per trillion EUR of annual damage that the solution parts of problem_gdp_mismeasurement_solutions.json need: their 588500 person years, each of the 30 parts weighted with its fulfillment probability, divided by the potential loss of 0.284115 trillion EUR"
+      "description": "the person years per trillion EUR of annual damage that the solution parts of problem_gdp_mismeasurement_solutions.json need: their 588500 person years, each of the 30 parts weighted with its fulfillment probability, divided by the potential loss of 0.284115 trillion EUR",
+      "translations": {
+        "de": {"description": "die Personenjahre pro Billion EUR jährlichen Schadens, die die Lösungsteile von problem_gdp_mismeasurement_solutions.json benötigen: ihre 588500 Personenjahre, jeder der 30 Teile gewichtet mit seiner Erfüllungswahrscheinlichkeit, geteilt durch den potenziellen Verlust von 0,284115 Billionen EUR"},
+        "it": {"description": "gli anni-persona per mille miliardi di EUR di danno annuo di cui hanno bisogno le parti della soluzione di problem_gdp_mismeasurement_solutions.json: i loro 588500 anni-persona, ciascuna delle 30 parti ponderata con la sua probabilità di realizzazione, divisi per la perdita potenziale di 0,284115 migliaia di miliardi di EUR"},
+        "fr": {"description": "les années-personnes par billion d'EUR de dommage annuel dont ont besoin les parties de la solution de problem_gdp_mismeasurement_solutions.json : leurs 588500 années-personnes, chacune des 30 parties étant pondérée par sa probabilité de réalisation, divisées par la perte potentielle de 0,284115 billion d'EUR"},
+        "es": {"description": "los años-persona por billón de EUR de daño anual que necesitan las partes de la solución de problem_gdp_mismeasurement_solutions.json: sus 588500 años-persona, cada una de las 30 partes ponderada con su probabilidad de realización, divididos por la pérdida potencial de 0,284115 billones de EUR"},
+        "zh": {"description": "problem_gdp_mismeasurement_solutions.json 的各解决方案部分每万亿 EUR 年度损害所需的人年：其 588500 人年（30 个部分各按其实现概率加权）除以 0.284115 万亿 EUR 的潜在损失"},
+        "ar": {"description": "عدد الأشخاص-السنوات لكل تريليون EUR من الضرر السنوي الذي تحتاج إليه أجزاء الحل في problem_gdp_mismeasurement_solutions.json: أي 588500 شخص-سنة، مع ترجيح كل جزء من الأجزاء الـ 30 باحتمال تحقيقه، مقسومة على الخسارة المحتملة البالغة 0.284115 تريليون EUR"}
+      }
     },
     {
       "words": [
@@ -637,7 +685,15 @@
         "assumed"
       ],
       "number": "1189.19",
-      "description": "the happy time points of the whole world over the horizon of the ranking, the same placeholder as in problem_global_warming.json, where it sets the scale of the HTP gains of every problem"
+      "description": "the happy time points of the whole world over the horizon of the ranking, the same placeholder as in problem_global_warming.json, where it sets the scale of the HTP gains of every problem",
+      "translations": {
+        "de": {"description": "die Happy Time Points der ganzen Welt über den Horizont der Rangfolge, derselbe Platzhalter wie in problem_global_warming.json, wo er die Skala der HTP-Gewinne jedes Problems festlegt"},
+        "it": {"description": "gli happy time points del mondo intero sull'orizzonte della classifica, lo stesso segnaposto di problem_global_warming.json, dove fissa la scala dei guadagni in HTP di ogni problema"},
+        "fr": {"description": "les happy time points du monde entier sur l'horizon du classement, la même valeur provisoire que dans problem_global_warming.json, où elle fixe l'échelle des gains en HTP de chaque problème"},
+        "es": {"description": "los happy time points de todo el mundo en el horizonte de la clasificación, el mismo valor provisional que en problem_global_warming.json, donde fija la escala de las ganancias en HTP de cada problema"},
+        "zh": {"description": "整个世界在排名期限内的 happy time points，与 problem_global_warming.json 中相同的占位值，它在那里确定每个问题的 HTP 收益的尺度"},
+        "ar": {"description": "نقاط happy time points للعالم بأسره على مدى أفق الترتيب، وهي القيمة المؤقتة نفسها كما في problem_global_warming.json، حيث تحدد مقياس مكاسب HTP لكل مشكلة"}
+      }
     },
     {
       "words": [
@@ -648,7 +704,15 @@
         "assumed"
       ],
       "number": "1",
-      "description": "1 for every problem: the gain is the share of the world HTP that the loss reduction avoids, without a factor of its own"
+      "description": "1 for every problem: the gain is the share of the world HTP that the loss reduction avoids, without a factor of its own",
+      "translations": {
+        "de": {"description": "1 für jedes Problem: der Gewinn ist der Anteil der Welt-HTP, den die Verlustminderung vermeidet, ohne eigenen Faktor"},
+        "it": {"description": "1 per ogni problema: il guadagno è la quota degli HTP mondiali che la riduzione della perdita evita, senza un fattore proprio"},
+        "fr": {"description": "1 pour chaque problème : le gain est la part des HTP mondiaux que la réduction de la perte évite, sans facteur propre"},
+        "es": {"description": "1 para cada problema: la ganancia es la parte de los HTP mundiales que evita la reducción de la pérdida, sin un factor propio"},
+        "zh": {"description": "每个问题均为 1：收益是减少损失所避免的世界 HTP 份额，没有自己的因子"},
+        "ar": {"description": "1 لكل مشكلة: المكسب هو حصة HTP العالمي التي يتجنبها خفض الخسارة، دون معامل خاص بها"}
+      }
     },
     {
       "words": [
@@ -659,7 +723,15 @@
         "variance low (system)"
       ],
       "number": "0.4",
-      "description": "the centre divided by 2.5 for the 80 percent probability range of an estimate with a confidence of 15 percent (see the view-validation of solution_prio.json)"
+      "description": "the centre divided by 2.5 for the 80 percent probability range of an estimate with a confidence of 15 percent (see the view-validation of solution_prio.json)",
+      "translations": {
+        "de": {"description": "der Mittelwert geteilt durch 2,5 für den 80-Prozent-Wahrscheinlichkeitsbereich einer Schätzung mit einer Konfidenz von 15 Prozent (siehe die view-validation von solution_prio.json)"},
+        "it": {"description": "il valore centrale diviso per 2,5 per l'intervallo di probabilità dell'80 per cento di una stima con una confidenza del 15 per cento (vedi la view-validation di solution_prio.json)"},
+        "fr": {"description": "la valeur centrale divisée par 2,5 pour l'intervalle de probabilité de 80 pour cent d'une estimation avec une confiance de 15 pour cent (voir la view-validation de solution_prio.json)"},
+        "es": {"description": "el valor central dividido por 2,5 para el intervalo de probabilidad del 80 por ciento de una estimación con una confianza del 15 por ciento (véase la view-validation de solution_prio.json)"},
+        "zh": {"description": "中心值除以 2.5，对应置信度为 15% 的估计的 80% 概率区间（见 solution_prio.json 的 view-validation）"},
+        "ar": {"description": "القيمة المركزية مقسومة على 2.5 لنطاق الاحتمال البالغ 80 في المئة لتقدير بدرجة ثقة 15 في المئة (انظر view-validation في solution_prio.json)"}
+      }
     },
     {
       "words": [
@@ -670,7 +742,15 @@
         "variance high (system)"
       ],
       "number": "2.5",
-      "description": "the centre times 2.5 for the 80 percent probability range of an estimate with a confidence of 15 percent"
+      "description": "the centre times 2.5 for the 80 percent probability range of an estimate with a confidence of 15 percent",
+      "translations": {
+        "de": {"description": "der Mittelwert mal 2,5 für den 80-Prozent-Wahrscheinlichkeitsbereich einer Schätzung mit einer Konfidenz von 15 Prozent"},
+        "it": {"description": "il valore centrale moltiplicato per 2,5 per l'intervallo di probabilità dell'80 per cento di una stima con una confidenza del 15 per cento"},
+        "fr": {"description": "la valeur centrale multipliée par 2,5 pour l'intervalle de probabilité de 80 pour cent d'une estimation avec une confiance de 15 pour cent"},
+        "es": {"description": "el valor central multiplicado por 2,5 para el intervalo de probabilidad del 80 por ciento de una estimación con una confianza del 15 por ciento"},
+        "zh": {"description": "中心值乘以 2.5，对应置信度为 15% 的估计的 80% 概率区间"},
+        "ar": {"description": "القيمة المركزية مضروبة في 2.5 لنطاق الاحتمال البالغ 80 في المئة لتقدير بدرجة ثقة 15 في المئة"}
+      }
     },
     {
       "words": [
@@ -680,7 +760,15 @@
         "variance low (system)"
       ],
       "number": "2.5",
-      "description": "the loss is stated as a negative share, so the bigger share is the numerically lower bound"
+      "description": "the loss is stated as a negative share, so the bigger share is the numerically lower bound",
+      "translations": {
+        "de": {"description": "der Verlust ist als negativer Anteil angegeben, daher ist der größere Anteil die zahlenmäßig untere Grenze"},
+        "it": {"description": "la perdita è indicata come quota negativa, quindi la quota maggiore è il limite numericamente inferiore"},
+        "fr": {"description": "la perte est indiquée comme une part négative, la plus grande part est donc la borne numériquement inférieure"},
+        "es": {"description": "la pérdida se indica como una proporción negativa, por lo que la proporción mayor es el límite numéricamente inferior"},
+        "zh": {"description": "损失以负份额表示，因此较大的份额是数值上的下限"},
+        "ar": {"description": "الخسارة مذكورة كحصة سالبة، ولذلك تكون الحصة الأكبر هي الحد الأدنى عدديًا"}
+      }
     },
     {
       "words": [
@@ -690,7 +778,15 @@
         "variance high (system)"
       ],
       "number": "0.4",
-      "description": "the loss is stated as a negative share, so the smaller share is the numerically higher bound"
+      "description": "the loss is stated as a negative share, so the smaller share is the numerically higher bound",
+      "translations": {
+        "de": {"description": "der Verlust ist als negativer Anteil angegeben, daher ist der kleinere Anteil die zahlenmäßig obere Grenze"},
+        "it": {"description": "la perdita è indicata come quota negativa, quindi la quota minore è il limite numericamente superiore"},
+        "fr": {"description": "la perte est indiquée comme une part négative, la plus petite part est donc la borne numériquement supérieure"},
+        "es": {"description": "la pérdida se indica como una proporción negativa, por lo que la proporción menor es el límite numéricamente superior"},
+        "zh": {"description": "损失以负份额表示，因此较小的份额是数值上的上限"},
+        "ar": {"description": "الخسارة مذكورة كحصة سالبة، ولذلك تكون الحصة الأصغر هي الحد الأعلى عدديًا"}
+      }
     },
     {
       "words": [
@@ -700,7 +796,15 @@
         "variance low (system)"
       ],
       "number": "2.5",
-      "description": "the loss is stated as a negative share, so the bigger share is the numerically lower bound"
+      "description": "the loss is stated as a negative share, so the bigger share is the numerically lower bound",
+      "translations": {
+        "de": {"description": "der Verlust ist als negativer Anteil angegeben, daher ist der größere Anteil die zahlenmäßig untere Grenze"},
+        "it": {"description": "la perdita è indicata come quota negativa, quindi la quota maggiore è il limite numericamente inferiore"},
+        "fr": {"description": "la perte est indiquée comme une part négative, la plus grande part est donc la borne numériquement inférieure"},
+        "es": {"description": "la pérdida se indica como una proporción negativa, por lo que la proporción mayor es el límite numéricamente inferior"},
+        "zh": {"description": "损失以负份额表示，因此较大的份额是数值上的下限"},
+        "ar": {"description": "الخسارة مذكورة كحصة سالبة، ولذلك تكون الحصة الأكبر هي الحد الأدنى عدديًا"}
+      }
     },
     {
       "words": [
@@ -710,7 +814,15 @@
         "variance high (system)"
       ],
       "number": "0.4",
-      "description": "the loss is stated as a negative share, so the smaller share is the numerically higher bound"
+      "description": "the loss is stated as a negative share, so the smaller share is the numerically higher bound",
+      "translations": {
+        "de": {"description": "der Verlust ist als negativer Anteil angegeben, daher ist der kleinere Anteil die zahlenmäßig obere Grenze"},
+        "it": {"description": "la perdita è indicata come quota negativa, quindi la quota minore è il limite numericamente superiore"},
+        "fr": {"description": "la perte est indiquée comme une part négative, la plus petite part est donc la borne numériquement supérieure"},
+        "es": {"description": "la pérdida se indica como una proporción negativa, por lo que la proporción menor es el límite numéricamente superior"},
+        "zh": {"description": "损失以负份额表示，因此较小的份额是数值上的上限"},
+        "ar": {"description": "الخسارة مذكورة كحصة سالبة، ولذلك تكون الحصة الأصغر هي الحد الأعلى عدديًا"}
+      }
     },
     {
       "words": [
@@ -722,7 +834,15 @@
         "variance low (system)"
       ],
       "number": "0.4",
-      "description": "the centre divided by 2.5, the range factor of an estimate, because the gain rests on the assumed loss"
+      "description": "the centre divided by 2.5, the range factor of an estimate, because the gain rests on the assumed loss",
+      "translations": {
+        "de": {"description": "der Mittelwert geteilt durch 2,5, der Bereichsfaktor einer Schätzung, weil der Gewinn auf dem angenommenen Verlust beruht"},
+        "it": {"description": "il valore centrale diviso per 2,5, il fattore di intervallo di una stima, perché il guadagno si basa sulla perdita ipotizzata"},
+        "fr": {"description": "la valeur centrale divisée par 2,5, le facteur d'intervalle d'une estimation, car le gain repose sur la perte supposée"},
+        "es": {"description": "el valor central dividido por 2,5, el factor de intervalo de una estimación, porque la ganancia se basa en la pérdida supuesta"},
+        "zh": {"description": "中心值除以 2.5，即估计的区间因子，因为收益基于假设的损失"},
+        "ar": {"description": "القيمة المركزية مقسومة على 2.5، وهو معامل نطاق التقدير، لأن المكسب يستند إلى الخسارة المفترضة"}
+      }
     },
     {
       "words": [
@@ -734,7 +854,15 @@
         "variance high (system)"
       ],
       "number": "2.5",
-      "description": "the centre times 2.5, the range factor of an estimate"
+      "description": "the centre times 2.5, the range factor of an estimate",
+      "translations": {
+        "de": {"description": "der Mittelwert mal 2,5, der Bereichsfaktor einer Schätzung"},
+        "it": {"description": "il valore centrale moltiplicato per 2,5, il fattore di intervallo di una stima"},
+        "fr": {"description": "la valeur centrale multipliée par 2,5, le facteur d'intervalle d'une estimation"},
+        "es": {"description": "el valor central multiplicado por 2,5, el factor de intervalo de una estimación"},
+        "zh": {"description": "中心值乘以 2.5，即估计的区间因子"},
+        "ar": {"description": "القيمة المركزية مضروبة في 2.5، وهو معامل نطاق التقدير"}
+      }
     },
     {
       "words": [
@@ -745,7 +873,15 @@
         "variance low (system)"
       ],
       "number": "0.4",
-      "description": "the centre divided by 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent"
+      "description": "the centre divided by 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent",
+      "translations": {
+        "de": {"description": "der Mittelwert geteilt durch 2,5 für den 80-Prozent-Wahrscheinlichkeitsbereich einer Schätzung mit einer Konfidenz von 20 Prozent"},
+        "it": {"description": "il valore centrale diviso per 2,5 per l'intervallo di probabilità dell'80 per cento di una stima con una confidenza del 20 per cento"},
+        "fr": {"description": "la valeur centrale divisée par 2,5 pour l'intervalle de probabilité de 80 pour cent d'une estimation avec une confiance de 20 pour cent"},
+        "es": {"description": "el valor central dividido por 2,5 para el intervalo de probabilidad del 80 por ciento de una estimación con una confianza del 20 por ciento"},
+        "zh": {"description": "中心值除以 2.5，对应置信度为 20% 的估计的 80% 概率区间"},
+        "ar": {"description": "القيمة المركزية مقسومة على 2.5 لنطاق الاحتمال البالغ 80 في المئة لتقدير بدرجة ثقة 20 في المئة"}
+      }
     },
     {
       "words": [
@@ -756,7 +892,15 @@
         "variance high (system)"
       ],
       "number": "2.5",
-      "description": "the centre times 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent"
+      "description": "the centre times 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent",
+      "translations": {
+        "de": {"description": "der Mittelwert mal 2,5 für den 80-Prozent-Wahrscheinlichkeitsbereich einer Schätzung mit einer Konfidenz von 20 Prozent"},
+        "it": {"description": "il valore centrale moltiplicato per 2,5 per l'intervallo di probabilità dell'80 per cento di una stima con una confidenza del 20 per cento"},
+        "fr": {"description": "la valeur centrale multipliée par 2,5 pour l'intervalle de probabilité de 80 pour cent d'une estimation avec une confiance de 20 pour cent"},
+        "es": {"description": "el valor central multiplicado por 2,5 para el intervalo de probabilidad del 80 por ciento de una estimación con una confianza del 20 por ciento"},
+        "zh": {"description": "中心值乘以 2.5，对应置信度为 20% 的估计的 80% 概率区间"},
+        "ar": {"description": "القيمة المركزية مضروبة في 2.5 لنطاق الاحتمال البالغ 80 في المئة لتقدير بدرجة ثقة 20 في المئة"}
+      }
     },
     {
       "words": [
@@ -767,7 +911,15 @@
         "variance low (system)"
       ],
       "number": "0.4",
-      "description": "the centre divided by 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent"
+      "description": "the centre divided by 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent",
+      "translations": {
+        "de": {"description": "der Mittelwert geteilt durch 2,5 für den 80-Prozent-Wahrscheinlichkeitsbereich einer Schätzung mit einer Konfidenz von 20 Prozent"},
+        "it": {"description": "il valore centrale diviso per 2,5 per l'intervallo di probabilità dell'80 per cento di una stima con una confidenza del 20 per cento"},
+        "fr": {"description": "la valeur centrale divisée par 2,5 pour l'intervalle de probabilité de 80 pour cent d'une estimation avec une confiance de 20 pour cent"},
+        "es": {"description": "el valor central dividido por 2,5 para el intervalo de probabilidad del 80 por ciento de una estimación con una confianza del 20 por ciento"},
+        "zh": {"description": "中心值除以 2.5，对应置信度为 20% 的估计的 80% 概率区间"},
+        "ar": {"description": "القيمة المركزية مقسومة على 2.5 لنطاق الاحتمال البالغ 80 في المئة لتقدير بدرجة ثقة 20 في المئة"}
+      }
     },
     {
       "words": [
@@ -778,7 +930,15 @@
         "variance high (system)"
       ],
       "number": "1.0",
-      "description": "the centre times 2.5 would exceed the share limit, so the upper bound is clamped at the centre of 100 percent"
+      "description": "the centre times 2.5 would exceed the share limit, so the upper bound is clamped at the centre of 100 percent",
+      "translations": {
+        "de": {"description": "der Mittelwert mal 2,5 würde die Anteilsgrenze überschreiten, daher ist die Obergrenze auf den Mittelwert von 100 Prozent begrenzt"},
+        "it": {"description": "il valore centrale moltiplicato per 2,5 supererebbe il limite della quota, quindi il limite superiore è fissato al valore centrale del 100 per cento"},
+        "fr": {"description": "la valeur centrale multipliée par 2,5 dépasserait la limite de la part, la borne supérieure est donc plafonnée à la valeur centrale de 100 pour cent"},
+        "es": {"description": "el valor central multiplicado por 2,5 superaría el límite de la proporción, por lo que el límite superior se fija en el valor central del 100 por ciento"},
+        "zh": {"description": "中心值乘以 2.5 会超过份额上限，因此上界限定为 100% 的中心值"},
+        "ar": {"description": "القيمة المركزية مضروبة في 2.5 ستتجاوز حد الحصة، ولذلك يُثبَّت الحد الأعلى عند القيمة المركزية البالغة 100 في المئة"}
+      }
     }
   ],
   "calc-validation": [

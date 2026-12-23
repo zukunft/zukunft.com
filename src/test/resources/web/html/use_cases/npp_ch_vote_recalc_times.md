@@ -9,11 +9,11 @@ browser: librewolf, timer resolution: 0.02 ms
 | | sample | generated page |
 |---|---:|---:|
 | html size (kB) | 115 | 677 |
-| load until the test script (ms) | 48.76 | 101.42 |
-| - calc page build (ms) |  | 55.66 |
-| test call of the page load (ms) | 78.77 | 135.38 |
-| test call of the edits (ms) | 403.79 | 428.71 |
-| test call of the parts of an edit (ms) | 86.07 | 196.53 |
+| load until the test script (ms) | 134.06 | 238.70 |
+| - calc page build (ms) |  | 103.00 |
+| test call of the page load (ms) | 232.10 | 328.69 |
+| test call of the edits (ms) | 604.65 | 853.18 |
+| test call of the parts of an edit (ms) | 150.63 | 317.88 |
 | fields measured | 10 | 10 |
 | fields not measured | 27 | 27 |
 
@@ -21,17 +21,17 @@ browser: librewolf, timer resolution: 0.02 ms
 
 | field | sample (ms) | generated page (ms) | generated / sample |
 |---|---:|---:|---:|
-| Construction cost (overnight) | 1.97 | 14.51 | 7.3 |
-| Electricity demand 2050 | 1.17 | 13.97 | 12.0 |
-| Cost of capital (WACC, real) | 1.76 | 13.15 | 7.5 |
-| Construction time | 1.49 | 12.90 | 8.6 |
-| Winter share of nuclear output | 1.16 | 12.84 | 11.0 |
-| Interest-during-construction factor | 1.17 | 12.74 | 10.9 |
-| Winter share of the renewable alternative | 1.19 | 11.48 | 9.7 |
-| Economic lifetime | 1.14 | 11.44 | 10.1 |
-| Operating cost incl. fuel, decommissioning, waste | 1.16 | 11.36 | 9.8 |
-| Capacity factor | 1.08 | 10.88 | 10.0 |
-| mean | 1.33 | 12.53 | 9.4 |
+| Construction cost (overnight) | 2.60 | 65.32 | 25.1 |
+| Capacity factor | 3.06 | 39.36 | 12.9 |
+| Economic lifetime | 2.16 | 27.18 | 12.6 |
+| Winter share of nuclear output | 1.95 | 23.44 | 12.0 |
+| Cost of capital (WACC, real) | 3.58 | 23.34 | 6.5 |
+| Construction time | 4.42 | 21.54 | 4.9 |
+| Operating cost incl. fuel, decommissioning, waste | 3.50 | 21.12 | 6.0 |
+| Winter share of the renewable alternative | 2.28 | 20.72 | 9.1 |
+| Interest-during-construction factor | 2.88 | 18.33 | 6.4 |
+| Electricity demand 2050 | 1.96 | 18.32 | 9.3 |
+| mean | 2.84 | 27.87 | 9.8 |
 
 ## Most time consuming parts of the generated page by an edit of Construction cost (overnight)
 
@@ -39,32 +39,32 @@ The steps that the page measures, each with the parts that it calls (4):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| calc result panel | step | 2.00 | 19.20 |
-| calc recalculate | step | 2.00 | 2.30 |
-| calc read only fields | step | 2.00 | 1.14 |
-| calc warnings | step | 2.00 | 0.14 |
+| calc result panel | step | 2.00 | 24.64 |
+| calc recalculate | step | 2.00 | 3.20 |
+| calc read only fields | step | 2.00 | 1.52 |
+| calc warnings | step | 2.00 | 0.12 |
 
 The functions and the html by their own time without the functions that they call (10 of 126):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| lowerChemicalDigits | function | 2.00 | 1.88 |
-| sorted | function | 952.00 | 1.64 |
-| allKinds | function | 48.00 | 1.40 |
-| property | function | 3318.00 | 1.18 |
-| set outerHTML | html | 4.00 | 1.12 |
-| subItems | function | 904.00 | 0.80 |
-| unitOf | function | 370.00 | 0.80 |
-| hasFlag | function | 614.00 | 0.72 |
-| symbolOf | function | 1006.00 | 0.70 |
-| decimalsOf | function | 24.00 | 0.68 |
+| lowerChemicalDigits | function | 2.00 | 2.34 |
+| sorted | function | 952.00 | 2.06 |
+| property | function | 3318.00 | 1.62 |
+| allKinds | function | 48.00 | 1.60 |
+| set outerHTML | html | 4.00 | 1.38 |
+| subItems | function | 904.00 | 1.20 |
+| unitOf | function | 370.00 | 1.04 |
+| isPercent | function | 2026.00 | 0.98 |
+| symbolOf | function | 1006.00 | 0.94 |
+| triplesFrom | function | 4672.00 | 0.88 |
 
-## Most time consuming parts of the sample by an edit of Construction cost (overnight)
+## Most time consuming parts of the sample by an edit of Construction time
 
 The functions and the html by their own time without the functions that they call (1 of 1):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| set innerHTML | html | 30.00 | 0.21 |
+| set innerHTML | html | 30.00 | 0.29 |
 
 ## Measured fields of only one page (0)

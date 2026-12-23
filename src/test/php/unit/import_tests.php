@@ -162,6 +162,19 @@ class import_tests
         cfg_files::WEALTH_CONCENTRATION_LOSS_FILE,
         cfg_files::WEALTH_CONCENTRATION_GAIN_FILE,
     ];
+    // the calculators of the topics of the forum comments, checked like the loss and gain calculators
+    const array COMMENT_TOPIC_CALCULATOR_FILES = [
+        cfg_files::FEWER_WRONG_DECISIONS_CALCULATOR_FILE,
+        cfg_files::REFRIGERANT_DEPOSIT_CALCULATOR_FILE,
+        cfg_files::FOOD_FOOTPRINT_CALCULATOR_FILE,
+        cfg_files::ENCYCLOPEDIA_USAGE_CALCULATOR_FILE,
+        cfg_files::OFFSET_PRICE_CALCULATOR_FILE,
+        cfg_files::MARKET_SHARE_TAX_CALCULATOR_FILE,
+        cfg_files::CONTACT_TRACING_CALCULATOR_FILE,
+        cfg_files::COUNTRY_SURCHARGE_CALCULATOR_FILE,
+        cfg_files::FLIGHT_CLIMATE_COST_CALCULATOR_FILE,
+        cfg_files::PETITION_IMPACT_CALCULATOR_FILE,
+    ];
     const string TV_GROUP_ID_TEXT = '1243523942351';
     const int TV_GROUP_ID = 1243523942351;
     // a text id like the one of a value with more than four phrases, which must not become a number
@@ -1162,7 +1175,7 @@ class import_tests
         $t->assert_text_contains($test_name, $msg->all_message_text(), 'does not match');
 
         // each loss and gain calculator shows its results only if its calc validation stores them
-        foreach (self::LOSS_GAIN_CALCULATOR_FILES as $file) {
+        foreach (array_merge(self::LOSS_GAIN_CALCULATOR_FILES, self::COMMENT_TOPIC_CALCULATOR_FILES) as $file) {
             $test_name = 'the import of ' . basename($file) . ' reports no problem';
             $msg = new user_message($t->usr1);
             $json_array = json_decode(file_get_contents($file), true);

@@ -339,6 +339,11 @@ installAndConfigurePhp() {
     apt-get install -y php-curl
     apt-get install -y php-xml
     apt-get install -y php-json
+    # the others of the ansible role (zukunft_packages), e.g. the mb_ functions and the zip of the XBRL import
+    apt-get install -y php-cli
+    apt-get install -y php-mysql
+    apt-get install -y php-mbstring
+    apt-get install -y php-zip
 
     PHP_VERSION=$(php -r 'echo PHP_VERSION;' | cut -d. -f1,2)
     if [[ "$PHP_VERSION" != "8.4" ]]; then

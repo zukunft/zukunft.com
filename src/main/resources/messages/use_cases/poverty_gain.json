@@ -3297,6 +3297,14 @@
       ],
       "source": "World Bank 2018 State of Social Safety Nets",
       "description": "in low-income countries only 1 in 5 of the poorest are covered by safety net programmes; used as the share of the poor whom a programme reaches that the research can improve",
+      "translations": {
+        "de": {"description": "in Ländern mit niedrigem Einkommen ist nur 1 von 5 der Ärmsten durch Programme sozialer Sicherungsnetze abgedeckt; verwendet als Anteil der Armen, die ein Programm erreicht, das die Forschung verbessern kann"},
+        "it": {"description": "nei paesi a basso reddito solo 1 su 5 dei più poveri è coperto da programmi di reti di protezione sociale; usato come quota dei poveri raggiunti da un programma che la ricerca può migliorare"},
+        "fr": {"description": "dans les pays à faible revenu, seul 1 sur 5 des plus pauvres est couvert par des programmes de filets de sécurité sociale ; utilisé comme part des pauvres atteints par un programme que la recherche peut améliorer"},
+        "es": {"description": "en los países de bajos ingresos solo 1 de cada 5 de los más pobres está cubierto por programas de redes de protección social; usado como proporción de los pobres alcanzados por un programa que la investigación puede mejorar"},
+        "zh": {"description": "在低收入国家，每 5 名最贫困者中只有 1 人被社会安全网项目覆盖；用作研究可改进的项目所覆盖的贫困人口份额"},
+        "ar": {"description": "في البلدان منخفضة الدخل لا تغطي برامج شبكات الأمان الاجتماعي إلا 1 من كل 5 من أفقر الناس؛ وتُستخدم هذه النسبة كحصة الفقراء الذين يصل إليهم برنامج يستطيع البحث تحسينه"}
+      },
       "number": 0.2
     },
     {
@@ -3307,6 +3315,14 @@
         "assumed"
       ],
       "description": "the share of the loss of the reached poor that a programme avoids in addition if its design follows the evidence; tuned so that the default inputs give the loss reduction of 1 % that the start page has used until now",
+      "translations": {
+        "de": {"description": "der Anteil des Verlusts der erreichten Armen, den ein Programm zusätzlich vermeidet, wenn sein Design der Evidenz folgt; so abgestimmt, dass die Standardeingaben die Verlustreduktion von 1 % ergeben, die die Startseite bisher verwendet hat"},
+        "it": {"description": "la quota della perdita dei poveri raggiunti che un programma evita in più se la sua progettazione segue l'evidenza; calibrata in modo che gli input predefiniti diano la riduzione della perdita dell'1 % che la pagina iniziale ha usato finora"},
+        "fr": {"description": "la part de la perte des pauvres atteints qu'un programme évite en plus si sa conception suit les preuves scientifiques ; ajustée pour que les saisies par défaut donnent la réduction de la perte de 1 % que la page d'accueil a utilisée jusqu'à présent"},
+        "es": {"description": "la proporción de la pérdida de los pobres alcanzados que un programa evita además si su diseño sigue la evidencia; ajustada para que las entradas predeterminadas den la reducción de la pérdida del 1 % que la página de inicio ha usado hasta ahora"},
+        "zh": {"description": "如果项目设计遵循证据，项目额外避免的已覆盖贫困人口损失的份额；经过调整，使默认输入得出首页迄今采用的 1% 损失削减"},
+        "ar": {"description": "حصة الخسارة لدى الفقراء الذين يصل إليهم برنامج ما، التي يتجنبها البرنامج إضافيًا إذا اتبع تصميمه الأدلة؛ وقد جرت معايرتها بحيث تعطي المدخلات الافتراضية تخفيض الخسارة البالغ 1 % الذي استخدمته الصفحة الرئيسية حتى الآن"}
+      },
       "number": 0.24
     },
     {
@@ -3318,6 +3334,14 @@
         "confidence"
       ],
       "description": "the confidence of 20 percent that the start page uses for the loss reduction of the poverty research",
+      "translations": {
+        "de": {"description": "die Konfidenz von 20 Prozent, die die Startseite für die Verlustreduktion der Armutsforschung verwendet"},
+        "it": {"description": "la confidenza del 20 per cento che la pagina iniziale usa per la riduzione della perdita della ricerca sulla povertà"},
+        "fr": {"description": "la confiance de 20 pour cent que la page d'accueil utilise pour la réduction de la perte de la recherche sur la pauvreté"},
+        "es": {"description": "la confianza del 20 por ciento que la página de inicio usa para la reducción de la pérdida de la investigación sobre la pobreza"},
+        "zh": {"description": "首页对贫困研究的损失削减所采用的 20% 置信度"},
+        "ar": {"description": "درجة الثقة البالغة 20 في المئة التي تستخدمها الصفحة الرئيسية لتخفيض الخسارة الناتج عن أبحاث الفقر"}
+      },
       "number": 0.2
     },
     {
@@ -3328,6 +3352,14 @@
       ],
       "source": "DellaVigna Kim Linos JPE 2024",
       "description": "the share of the randomized trials of US city departments after which the city adopted the tested nudge",
+      "translations": {
+        "de": {"description": "der Anteil der randomisierten Studien von Ämtern in US-Städten, nach denen die Stadt den getesteten Nudge übernommen hat"},
+        "it": {"description": "la quota degli studi randomizzati di dipartimenti comunali statunitensi dopo i quali la città ha adottato il nudge testato"},
+        "fr": {"description": "la part des essais randomisés de services municipaux américains après lesquels la ville a adopté le nudge testé"},
+        "es": {"description": "la proporción de los ensayos aleatorizados de departamentos municipales de EE. UU. tras los cuales la ciudad adoptó el nudge probado"},
+        "zh": {"description": "美国城市部门的随机试验中，试验后该城市采用了所检验助推措施的份额"},
+        "ar": {"description": "حصة التجارب العشوائية لإدارات المدن الأمريكية التي تبنّت المدينة بعدها الدفعة السلوكية المختبَرة"}
+      },
       "number": 0.27
     },
     {
@@ -3338,6 +3370,14 @@
       ],
       "source": "Morris Wooding Grant JRSM 2011",
       "description": "the average time lag from health research to practice on which three estimates converge",
+      "translations": {
+        "de": {"description": "die durchschnittliche Verzögerung von der Gesundheitsforschung bis zur Praxis, bei der drei Schätzungen übereinstimmen"},
+        "it": {"description": "il ritardo medio tra la ricerca sanitaria e la pratica su cui convergono tre stime"},
+        "fr": {"description": "le délai moyen entre la recherche en santé et la pratique sur lequel trois estimations convergent"},
+        "es": {"description": "el desfase medio entre la investigación en salud y la práctica en el que convergen tres estimaciones"},
+        "zh": {"description": "三项估计趋于一致的从卫生研究到实践的平均时滞"},
+        "ar": {"description": "متوسط الفجوة الزمنية من البحوث الصحية إلى الممارسة الذي تتقارب عنده ثلاثة تقديرات"}
+      },
       "number": 17
     },
     {
@@ -3349,6 +3389,14 @@
         "assumed"
       ],
       "description": "the potential loss of poverty per year of the start page: 1.8174 percent of the world GDP of 110.047109 trillion EUR (IMF 2024), which is 1.999996 trillion EUR",
+      "translations": {
+        "de": {"description": "der potenzielle Verlust durch Armut pro Jahr auf der Startseite: 1,8174 Prozent des Welt-BIP von 110,047109 Billionen EUR (IWF 2024), also 1,999996 Billionen EUR"},
+        "it": {"description": "la perdita potenziale della povertà all'anno della pagina iniziale: l'1,8174 per cento del PIL mondiale di 110,047109 migliaia di miliardi di EUR (FMI 2024), cioè 1,999996 migliaia di miliardi di EUR"},
+        "fr": {"description": "la perte potentielle de la pauvreté par an de la page d'accueil : 1,8174 pour cent du PIB mondial de 110,047109 billions d'EUR (FMI 2024), soit 1,999996 billion d'EUR"},
+        "es": {"description": "la pérdida potencial de la pobreza al año de la página de inicio: el 1,8174 por ciento del PIB mundial de 110,047109 billones de EUR (FMI 2024), es decir, 1,999996 billones de EUR"},
+        "zh": {"description": "首页中贫困每年的潜在损失：110.047109 万亿 EUR 的世界 GDP（IMF 2024）的 1.8174%，即 1.999996 万亿 EUR"},
+        "ar": {"description": "الخسارة المحتملة للفقر سنويًا في الصفحة الرئيسية: 1.8174 في المئة من الناتج المحلي الإجمالي العالمي البالغ 110.047109 تريليون EUR (صندوق النقد الدولي 2024)، أي 1.999996 تريليون EUR"}
+      },
       "number": 2
     },
     {
@@ -3359,6 +3407,14 @@
         "assumed"
       ],
       "description": "the years from 2026 to 2100 over which the gain per year is averaged, the end of the century as in the climate change cost calculator",
+      "translations": {
+        "de": {"description": "die Jahre von 2026 bis 2100, über die der Gewinn pro Jahr gemittelt wird, das Ende des Jahrhunderts wie im Rechner für die Kosten des Klimawandels"},
+        "it": {"description": "gli anni dal 2026 al 2100 su cui si calcola la media del guadagno all'anno, la fine del secolo come nel calcolatore del costo del cambiamento climatico"},
+        "fr": {"description": "les années de 2026 à 2100 sur lesquelles le gain par an est moyenné, la fin du siècle comme dans le calculateur du coût du changement climatique"},
+        "es": {"description": "los años de 2026 a 2100 sobre los que se promedia la ganancia por año, el final del siglo como en la calculadora del coste del cambio climático"},
+        "zh": {"description": "对每年增益取平均所依据的 2026 年至 2100 年，与气候变化成本计算器一样以本世纪末为终点"},
+        "ar": {"description": "السنوات من 2026 إلى 2100 التي يُحسب عليها متوسط الكسب في السنة، أي حتى نهاية القرن كما في حاسبة تكلفة تغير المناخ"}
+      },
       "number": 74
     }
   ],

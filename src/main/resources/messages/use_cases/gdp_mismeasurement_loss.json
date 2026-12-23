@@ -3418,6 +3418,14 @@
       ],
       "source": "ILO (2018) Care work and care jobs",
       "description": "the unpaid care work of 64 countries with two thirds of the working age population valued at an hourly minimum wage, 9 percent of the global GDP or 11 trillion USD at the purchasing power parity of 2011",
+      "translations": {
+        "de": {"description": "die unbezahlte Sorgearbeit von 64 Ländern mit zwei Dritteln der Bevölkerung im erwerbsfähigen Alter, bewertet mit einem Mindeststundenlohn, 9 Prozent des weltweiten BIP oder 11 Billionen USD zur Kaufkraftparität von 2011"},
+        "it": {"description": "il lavoro di cura non retribuito di 64 paesi con due terzi della popolazione in età lavorativa, valutato a un salario minimo orario, il 9 per cento del PIL mondiale o 11 mila miliardi di USD alla parità del potere d'acquisto del 2011"},
+        "fr": {"description": "le travail de soin non rémunéré de 64 pays représentant deux tiers de la population en âge de travailler, évalué à un salaire horaire minimum, 9 pour cent du PIB mondial ou 11 billions d'USD à la parité de pouvoir d'achat de 2011"},
+        "es": {"description": "el trabajo de cuidados no remunerado de 64 países con dos tercios de la población en edad de trabajar, valorado a un salario mínimo por hora, el 9 por ciento del PIB mundial u 11 billones de USD a la paridad del poder adquisitivo de 2011"},
+        "zh": {"description": "占劳动年龄人口三分之二的 64 个国家的无偿照料工作，按最低小时工资计价，为全球 GDP 的 9%，按 2011 年购买力平价计为 11 万亿 USD"},
+        "ar": {"description": "عمل الرعاية غير المدفوع الأجر في 64 بلدًا تضم ثلثي السكان في سن العمل، مقوَّمًا بالحد الأدنى للأجر في الساعة، أي 9 في المئة من الناتج المحلي الإجمالي العالمي أو 11 تريليون USD بتعادل القوة الشرائية لعام 2011"}
+      },
       "number": 0.09
     },
     {
@@ -3428,6 +3436,14 @@
       ],
       "source": "World Bank WDI Adjusted savings natural resources depletion",
       "description": "the natural resources depletion of the world in 2021 in percent of the GNI, the sum of the net forest, the energy and the mineral depletion; used as share of the world GDP",
+      "translations": {
+        "de": {"description": "die Erschöpfung der natürlichen Ressourcen der Welt im Jahr 2021 in Prozent des BNE, die Summe der Nettoerschöpfung der Wälder sowie der Erschöpfung der Energieträger und der Mineralien; verwendet als Anteil am Welt-BIP"},
+        "it": {"description": "l'esaurimento delle risorse naturali del mondo nel 2021 in per cento del RNL, la somma dell'esaurimento netto delle foreste, dell'energia e dei minerali; usato come quota del PIL mondiale"},
+        "fr": {"description": "l'épuisement des ressources naturelles du monde en 2021 en pour cent du RNB, la somme de l'épuisement net des forêts, de l'énergie et des minéraux ; utilisé comme part du PIB mondial"},
+        "es": {"description": "el agotamiento de los recursos naturales del mundo en 2021 en por ciento del INB, la suma del agotamiento neto de los bosques, de la energía y de los minerales; usado como parte del PIB mundial"},
+        "zh": {"description": "2021 年世界自然资源耗减占国民总收入的百分比，即森林净耗减、能源耗减与矿产耗减之和；用作世界 GDP 的份额"},
+        "ar": {"description": "استنزاف الموارد الطبيعية في العالم في عام 2021 كنسبة مئوية من الدخل القومي الإجمالي، وهو مجموع الاستنزاف الصافي للغابات واستنزاف الطاقة واستنزاف المعادن؛ ويُستخدم كحصة من الناتج المحلي الإجمالي العالمي"}
+      },
       "number": 0.0152257977127271
     },
     {
@@ -3438,6 +3454,14 @@
       ],
       "source": "Brynjolfsson et al. (2019) GDP-B",
       "description": "the value of the free digital goods as share of the GDP: the upper end of the 0.05 to 0.11 percentage points of growth per year that one single free service, Facebook, would have added to the US GDP-B, over the 13 years 2004 to 2017 of the study, 13 times 0.11 percentage points; one service stands for all free goods and the US value for the world, so it is assumed",
+      "translations": {
+        "de": {"description": "der Wert der kostenlosen digitalen Güter als Anteil am BIP: das obere Ende der 0,05 bis 0,11 Prozentpunkte Wachstum pro Jahr, die ein einziger kostenloser Dienst, Facebook, zum GDP-B der USA beigetragen hätte, über die 13 Jahre 2004 bis 2017 der Studie, 13 mal 0,11 Prozentpunkte; ein Dienst steht für alle kostenlosen Güter und der Wert der USA für die Welt, daher ist er angenommen"},
+        "it": {"description": "il valore dei beni digitali gratuiti come quota del PIL: l'estremo superiore degli 0,05-0,11 punti percentuali di crescita all'anno che un solo servizio gratuito, Facebook, avrebbe aggiunto al GDP-B degli Stati Uniti, nei 13 anni dal 2004 al 2017 dello studio, 13 volte 0,11 punti percentuali; un servizio rappresenta tutti i beni gratuiti e il valore degli Stati Uniti rappresenta il mondo, quindi è ipotizzato"},
+        "fr": {"description": "la valeur des biens numériques gratuits comme part du PIB : l'extrémité supérieure des 0,05 à 0,11 point de pourcentage de croissance par an qu'un seul service gratuit, Facebook, aurait ajouté au GDP-B des États-Unis, sur les 13 années 2004 à 2017 de l'étude, 13 fois 0,11 point de pourcentage ; un service représente tous les biens gratuits et la valeur des États-Unis représente le monde, elle est donc supposée"},
+        "es": {"description": "el valor de los bienes digitales gratuitos como parte del PIB: el extremo superior de los 0,05 a 0,11 puntos porcentuales de crecimiento anual que un solo servicio gratuito, Facebook, habría añadido al GDP-B de Estados Unidos, durante los 13 años de 2004 a 2017 del estudio, 13 veces 0,11 puntos porcentuales; un servicio representa todos los bienes gratuitos y el valor de Estados Unidos representa el mundo, por lo que es un valor supuesto"},
+        "zh": {"description": "免费数字物品的价值占 GDP 的份额：单独一项免费服务 Facebook 本可为美国 GDP-B 每年增加的 0.05 至 0.11 个百分点增长的上端，按该研究 2004 至 2017 年的 13 年计算，即 13 乘以 0.11 个百分点；以一项服务代表所有免费物品，以美国的数值代表世界，因此是假设值"},
+        "ar": {"description": "قيمة السلع الرقمية المجانية كحصة من الناتج المحلي الإجمالي: الطرف الأعلى لنطاق النمو البالغ 0.05 إلى 0.11 نقطة مئوية سنويًا الذي كانت خدمة مجانية واحدة، هي Facebook، ستضيفه إلى GDP-B للولايات المتحدة، على مدى أعوام الدراسة الـ 13 من 2004 إلى 2017، أي 13 مضروبة في 0.11 نقطة مئوية؛ وتمثل خدمة واحدة جميع السلع المجانية وتمثل قيمة الولايات المتحدة العالم، ولذلك فهي مفترضة"}
+      },
       "number": 0.0143
     },
     {
@@ -3448,6 +3472,14 @@
         "GDP mismeasurement loss misallocation share"
       ],
       "description": "the part of the value that the GDP does not count correctly that a policy steering by the GDP wastes each year; no study measures it, so it is assumed",
+      "translations": {
+        "de": {"description": "der Teil des vom BIP nicht richtig gezählten Werts, den eine am BIP ausgerichtete Politik jedes Jahr verschwendet; keine Studie misst ihn, daher ist er angenommen"},
+        "it": {"description": "la parte del valore non contato correttamente dal PIL che una politica orientata al PIL spreca ogni anno; nessuno studio la misura, quindi è ipotizzata"},
+        "fr": {"description": "la partie de la valeur mal comptée par le PIB qu'une politique pilotée selon le PIB gaspille chaque année ; aucune étude ne la mesure, elle est donc supposée"},
+        "es": {"description": "la parte del valor que el PIB no contabiliza correctamente y que una política guiada por el PIB desperdicia cada año; ningún estudio la mide, por lo que es un valor supuesto"},
+        "zh": {"description": "在 GDP 未正确计入的价值中，以 GDP 为导向的政策每年浪费的部分；没有研究测量过它，因此是假设值"},
+        "ar": {"description": "الجزء من القيمة التي لا يحتسبها الناتج المحلي الإجمالي احتسابًا صحيحًا والذي تهدره كل عام سياسة تسترشد بالناتج المحلي الإجمالي؛ ولا توجد دراسة تقيسه، ولذلك فهو مفترض"}
+      },
       "number": 0.0216
     },
     {
@@ -3460,6 +3492,14 @@
       ],
       "source": "IMF World Economic Outlook 2024",
       "description": "the IMF world GDP 2024 of solution_prio.json in trillion EUR, as the start page uses it for every problem; the IMF states it in US dollars, the EUR label is still open (see docs/llm/pending_prio_2.md)",
+      "translations": {
+        "de": {"description": "das Welt-BIP 2024 des IWF aus solution_prio.json in Billionen EUR, wie es die Startseite für jedes Problem verwendet; der IWF gibt es in US-Dollar an, die Angabe EUR ist noch offen (siehe docs/llm/pending_prio_2.md)"},
+        "it": {"description": "il PIL mondiale 2024 del FMI di solution_prio.json in migliaia di miliardi di EUR, come lo usa la pagina iniziale per ogni problema; il FMI lo indica in dollari USA, l'indicazione EUR è ancora aperta (vedi docs/llm/pending_prio_2.md)"},
+        "fr": {"description": "le PIB mondial 2024 du FMI de solution_prio.json en billions d'EUR, tel que la page d'accueil l'utilise pour chaque problème ; le FMI l'indique en dollars US, l'indication EUR est encore ouverte (voir docs/llm/pending_prio_2.md)"},
+        "es": {"description": "el PIB mundial 2024 del FMI de solution_prio.json en billones de EUR, tal como lo usa la página de inicio para cada problema; el FMI lo indica en dólares estadounidenses, la indicación EUR sigue abierta (véase docs/llm/pending_prio_2.md)"},
+        "zh": {"description": "solution_prio.json 中 IMF 的 2024 年世界 GDP，单位为万亿 EUR，首页对每个问题都使用它；IMF 以美元给出，EUR 标注尚未解决（见 docs/llm/pending_prio_2.md）"},
+        "ar": {"description": "الناتج المحلي الإجمالي العالمي لعام 2024 لصندوق النقد الدولي من solution_prio.json بتريليونات EUR، كما تستخدمه الصفحة الرئيسية لكل مشكلة؛ ويذكره الصندوق بالدولار الأمريكي، ولا تزال تسمية EUR مفتوحة (انظر docs/llm/pending_prio_2.md)"}
+      },
       "number": 110.047109
     }
   ],

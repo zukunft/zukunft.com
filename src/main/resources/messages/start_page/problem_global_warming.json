@@ -6859,7 +6859,15 @@
         "assumed"
       ],
       "number": "10000",
-      "description": "the person years needed to set up a climate solution per billion USD of its cost, the same factor as in the problem_*_solutions.json files: 1 billion USD divided by an assumed full cost of 100000 USD per person year, the OECD average annual wage of about 61000 USD at purchasing power parity plus the employer social charges, the workplace and the project management; the material share of the cost is counted as the work that produces it"
+      "description": "the person years needed to set up a climate solution per billion USD of its cost, the same factor as in the problem_*_solutions.json files: 1 billion USD divided by an assumed full cost of 100000 USD per person year, the OECD average annual wage of about 61000 USD at purchasing power parity plus the employer social charges, the workplace and the project management; the material share of the cost is counted as the work that produces it",
+      "translations": {
+        "de": {"description": "die Personenjahre, die für den Aufbau einer Klimalösung pro Milliarde USD ihrer Kosten nötig sind, derselbe Faktor wie in den Dateien problem_*_solutions.json: 1 Milliarde USD geteilt durch angenommene Vollkosten von 100000 USD pro Personenjahr, dem durchschnittlichen OECD-Jahreslohn von rund 61000 USD zu Kaufkraftparität zuzüglich der Sozialabgaben des Arbeitgebers, des Arbeitsplatzes und des Projektmanagements; der Materialanteil der Kosten wird als die Arbeit gezählt, die das Material herstellt"},
+        "it": {"description": "gli anni-persona necessari per realizzare una soluzione climatica per miliardo di USD del suo costo, lo stesso fattore dei file problem_*_solutions.json: 1 miliardo di USD diviso per un costo pieno ipotizzato di 100000 USD per anno-persona, cioè il salario medio annuo OCSE di circa 61000 USD a parità del potere d'acquisto più i contributi sociali del datore di lavoro, il posto di lavoro e la gestione del progetto; la quota di materiale del costo è conteggiata come il lavoro che lo produce"},
+        "fr": {"description": "les années-personnes nécessaires pour mettre en place une solution climatique par milliard d'USD de son coût, le même facteur que dans les fichiers problem_*_solutions.json : 1 milliard d'USD divisé par un coût complet supposé de 100000 USD par année-personne, soit le salaire annuel moyen de l'OCDE d'environ 61000 USD à parité de pouvoir d'achat plus les charges sociales de l'employeur, le poste de travail et la gestion de projet ; la part matérielle du coût est comptée comme le travail qui la produit"},
+        "es": {"description": "los años-persona necesarios para implantar una solución climática por cada mil millones de USD de su coste, el mismo factor que en los archivos problem_*_solutions.json: mil millones de USD divididos por un coste total supuesto de 100000 USD por año-persona, es decir, el salario medio anual de la OCDE de unos 61000 USD a paridad del poder adquisitivo más las cargas sociales del empleador, el puesto de trabajo y la gestión del proyecto; la parte material del coste se cuenta como el trabajo que la produce"},
+        "zh": {"description": "建立一个气候解决方案每十亿 USD 成本所需的人年，与 problem_*_solutions.json 文件中的因子相同：10 亿 USD 除以假设的每人年 100000 USD 的全部成本，即按购买力平价计算约 61000 USD 的 OECD 平均年工资，加上雇主的社会保险费、工作场所和项目管理费用；成本中的材料部分按生产该材料的劳动计算"},
+        "ar": {"description": "عدد وحدات شخص-سنة اللازمة لإقامة حل مناخي لكل مليار USD من تكلفته، وهو المعامل نفسه المستخدم في ملفات problem_*_solutions.json: 1 مليار USD مقسومًا على تكلفة كاملة مفترضة قدرها 100000 USD لكل شخص-سنة، أي متوسط الأجر السنوي في منظمة التعاون الاقتصادي والتنمية البالغ نحو 61000 USD بتعادل القوة الشرائية مضافًا إليه الاشتراكات الاجتماعية لصاحب العمل ومكان العمل وإدارة المشروع؛ وتُحتسب حصة المواد من التكلفة على أنها العمل الذي ينتجها"}
+      }
     },
     {
       "words": [
@@ -6904,7 +6912,15 @@
         "assumed"
       ],
       "number": "0.7273",
-      "description": "the share of the potential loss of 2.2 trillion EUR that the public CBAM calculation avoids, so that its gain is 1.6 trillion EUR; an assumed upper scenario, not derived from the carbon border tariff of this file: it assumes that a public calculation of the embedded emissions lets a carbon price reach most of the 72 percent of the global emissions that no direct carbon price covers yet (carbon price coverage of 28 percent) and that the priced emissions are avoided, while a price only makes the emissions cost something; the carbon border tariff, the whole that the public CBAM calculation is part of, gives with its reduction potential of 5 to 9 Gt CO2-eq per year and its fulfillment probability of 0.4 to 0.7 an expected 3.85 Gt, which is 6.5 percent of the 59 Gt of 2019, and 72.73 percent would need about 43 Gt per year; the 8 percent leakage that the carbon tariff alone avoids (Branger & Quirion (2014b): 14 percent leakage without and 6 percent with a carbon tariff) is the lower end"
+      "description": "the share of the potential loss of 2.2 trillion EUR that the public CBAM calculation avoids, so that its gain is 1.6 trillion EUR; an assumed upper scenario, not derived from the carbon border tariff of this file: it assumes that a public calculation of the embedded emissions lets a carbon price reach most of the 72 percent of the global emissions that no direct carbon price covers yet (carbon price coverage of 28 percent) and that the priced emissions are avoided, while a price only makes the emissions cost something; the carbon border tariff, the whole that the public CBAM calculation is part of, gives with its reduction potential of 5 to 9 Gt CO2-eq per year and its fulfillment probability of 0.4 to 0.7 an expected 3.85 Gt, which is 6.5 percent of the 59 Gt of 2019, and 72.73 percent would need about 43 Gt per year; the 8 percent leakage that the carbon tariff alone avoids (Branger & Quirion (2014b): 14 percent leakage without and 6 percent with a carbon tariff) is the lower end",
+      "translations": {
+        "de": {"description": "der Anteil des potenziellen Verlusts von 2,2 Billionen EUR, den die öffentliche CBAM-Berechnung vermeidet, sodass ihr Gewinn 1,6 Billionen EUR beträgt; ein angenommenes oberes Szenario, nicht aus dem CO2-Grenzausgleich dieser Datei abgeleitet: es nimmt an, dass durch eine öffentliche Berechnung der grauen Emissionen ein CO2-Preis den größten Teil der 72 Prozent der globalen Emissionen erreicht, die noch kein direkter CO2-Preis abdeckt (CO2-Preis-Abdeckung von 28 Prozent), und dass die bepreisten Emissionen vermieden werden, während ein Preis nur bewirkt, dass die Emissionen etwas kosten; der CO2-Grenzausgleich, das Ganze, zu dem die öffentliche CBAM-Berechnung gehört, ergibt mit seinem Reduktionspotenzial von 5 bis 9 Gt CO2-eq pro Jahr und seiner Erfüllungswahrscheinlichkeit von 0,4 bis 0,7 erwartete 3,85 Gt, das sind 6,5 Prozent der 59 Gt von 2019, und 72,73 Prozent würden etwa 43 Gt pro Jahr erfordern; die 8 Prozent CO2-Verlagerung, die der CO2-Zoll allein vermeidet (Branger & Quirion (2014b): 14 Prozent Verlagerung ohne und 6 Prozent mit CO2-Zoll), sind das untere Ende"},
+        "it": {"description": "la quota della perdita potenziale di 2,2 mila miliardi di EUR che il calcolo pubblico del CBAM evita, così che il suo guadagno è di 1,6 mila miliardi di EUR; uno scenario superiore ipotizzato, non derivato dall'adeguamento del carbonio alle frontiere di questo file: ipotizza che un calcolo pubblico delle emissioni incorporate permetta a un prezzo del carbonio di raggiungere la maggior parte del 72 per cento delle emissioni globali che nessun prezzo diretto del carbonio copre ancora (copertura del prezzo del carbonio del 28 per cento) e che le emissioni soggette al prezzo siano evitate, mentre un prezzo fa soltanto sì che le emissioni costino qualcosa; l'adeguamento del carbonio alle frontiere, l'insieme di cui il calcolo pubblico del CBAM fa parte, dà con il suo potenziale di riduzione da 5 a 9 Gt CO2-eq all'anno e la sua probabilità di realizzazione da 0,4 a 0,7 un valore atteso di 3,85 Gt, cioè il 6,5 per cento delle 59 Gt del 2019, e il 72,73 per cento richiederebbe circa 43 Gt all'anno; l'8 per cento di rilocalizzazione che il solo dazio sul carbonio evita (Branger & Quirion (2014b): 14 per cento di rilocalizzazione senza e 6 per cento con un dazio sul carbonio) è l'estremo inferiore"},
+        "fr": {"description": "la part de la perte potentielle de 2,2 billions d'EUR que le calcul public du MACF évite, de sorte que son gain est de 1,6 billion d'EUR ; un scénario supérieur supposé, non dérivé de l'ajustement carbone aux frontières de ce fichier : il suppose qu'un calcul public des émissions intrinsèques permet à un prix du carbone d'atteindre la plus grande partie des 72 pour cent des émissions mondiales qu'aucun prix direct du carbone ne couvre encore (couverture du prix du carbone de 28 pour cent) et que les émissions soumises au prix sont évitées, alors qu'un prix fait seulement que les émissions coûtent quelque chose ; l'ajustement carbone aux frontières, l'ensemble dont le calcul public du MACF fait partie, donne avec son potentiel de réduction de 5 à 9 Gt CO2-eq par an et sa probabilité de réalisation de 0,4 à 0,7 une valeur attendue de 3,85 Gt, soit 6,5 pour cent des 59 Gt de 2019, et 72,73 pour cent exigeraient environ 43 Gt par an ; les 8 pour cent de fuite que la taxe carbone aux frontières évite à elle seule (Branger & Quirion (2014b) : 14 pour cent de fuite sans et 6 pour cent avec une taxe carbone aux frontières) sont l'extrémité inférieure"},
+        "es": {"description": "la parte de la pérdida potencial de 2,2 billones de EUR que evita el cálculo público del MAFC, de modo que su ganancia es de 1,6 billones de EUR; un escenario superior supuesto, no derivado del ajuste en frontera por carbono de este archivo: supone que un cálculo público de las emisiones implícitas permite que un precio del carbono alcance la mayor parte del 72 por ciento de las emisiones mundiales que ningún precio directo del carbono cubre todavía (cobertura del precio del carbono del 28 por ciento) y que las emisiones sujetas al precio se evitan, mientras que un precio solo hace que las emisiones cuesten algo; el ajuste en frontera por carbono, el conjunto del que forma parte el cálculo público del MAFC, da con su potencial de reducción de 5 a 9 Gt CO2-eq al año y su probabilidad de realización de 0,4 a 0,7 un valor esperado de 3,85 Gt, es decir, el 6,5 por ciento de las 59 Gt de 2019, y el 72,73 por ciento requeriría unas 43 Gt al año; el 8 por ciento de fuga que el arancel al carbono evita por sí solo (Branger & Quirion (2014b): 14 por ciento de fuga sin y 6 por ciento con un arancel al carbono) es el extremo inferior"},
+        "zh": {"description": "公共CBAM计算在 2.2 万亿 EUR 的潜在损失中所避免的份额，因此其增益为 1.6 万亿 EUR；这是一个假设的上限情景，并非由本文件的碳边境调节推导而来：它假设对隐含排放的公共计算使碳价格能够覆盖尚无直接碳价格的 72% 全球排放中的大部分（碳价格覆盖率为 28%），并且被定价的排放得以避免，而价格本身只是使排放产生费用；碳边境调节是公共CBAM计算所属的整体，按其每年 5 至 9 Gt CO2-eq 的削减潜力和 0.4 至 0.7 的实现概率，预期值为 3.85 Gt，即 2019 年 59 Gt 的 6.5%，而 72.73% 则需要每年约 43 Gt；仅碳关税所避免的 8% 泄漏（Branger & Quirion (2014b)：没有碳关税时泄漏为 14%，有碳关税时为 6%）是下限"},
+        "ar": {"description": "حصة الخسارة المحتملة البالغة 2.2 تريليون EUR التي يتجنبها حساب CBAM العام، بحيث يبلغ كسبه 1.6 تريليون EUR؛ وهو سيناريو أعلى مفترض غير مشتق من تعديل الكربون على الحدود الوارد في هذا الملف: إذ يفترض أن الحساب العام للانبعاثات المضمنة يتيح لسعر الكربون أن يصل إلى معظم الانبعاثات العالمية البالغة نسبتها 72 في المئة التي لا يغطيها بعد أي سعر مباشر للكربون (تغطية سعر الكربون 28 في المئة)، وأن الانبعاثات المسعّرة يتم تجنبها، في حين أن السعر لا يؤدي إلا إلى جعل الانبعاثات مكلفة؛ أما تعديل الكربون على الحدود، وهو الكل الذي يشكل حساب CBAM العام جزءًا منه، فيعطي بإمكانية تخفيض من 5 إلى 9 Gt CO2-eq سنويًا واحتمال تحقيق من 0.4 إلى 0.7 قيمة متوقعة قدرها 3.85 Gt، أي 6.5 في المئة من 59 Gt لعام 2019، بينما تتطلب نسبة 72.73 في المئة نحو 43 Gt سنويًا؛ ونسبة التسرب البالغة 8 في المئة التي تتجنبها تعريفة الكربون وحدها (Branger & Quirion (2014b): تسرب بنسبة 14 في المئة من دون تعريفة الكربون و6 في المئة معها) هي الطرف الأدنى"}
+      }
     },
     {
       "words": [
@@ -6916,7 +6932,15 @@
       ],
       "number": "110.047109",
       "source": "IMF World Economic Outlook 2024",
-      "description": "the world GDP of solution_prio.json in trillion instead of million EUR, so that the annual damage of a problem can be calculated within this file"
+      "description": "the world GDP of solution_prio.json in trillion instead of million EUR, so that the annual damage of a problem can be calculated within this file",
+      "translations": {
+        "de": {"description": "das Welt-BIP aus solution_prio.json in Billionen statt Millionen EUR, damit der jährliche Schaden eines Problems innerhalb dieser Datei berechnet werden kann"},
+        "it": {"description": "il PIL mondiale di solution_prio.json in migliaia di miliardi anziché in milioni di EUR, in modo che il danno annuo di un problema possa essere calcolato all'interno di questo file"},
+        "fr": {"description": "le PIB mondial de solution_prio.json en billions au lieu de millions d'EUR, afin que le dommage annuel d'un problème puisse être calculé dans ce fichier"},
+        "es": {"description": "el PIB mundial de solution_prio.json en billones en lugar de millones de EUR, para que el daño anual de un problema pueda calcularse dentro de este archivo"},
+        "zh": {"description": "solution_prio.json 中的世界 GDP，以万亿而不是百万 EUR 为单位，以便在本文件内计算一个问题的年度损害"},
+        "ar": {"description": "الناتج المحلي الإجمالي العالمي من solution_prio.json بتريليونات EUR بدلًا من الملايين، حتى يمكن حساب الضرر السنوي لمشكلة ما داخل هذا الملف"}
+      }
     },
     {
       "words": [
@@ -6928,7 +6952,15 @@
       ],
       "number": "110047.109",
       "source": "IMF World Economic Outlook 2024",
-      "description": "the world GDP of solution_prio.json in billion EUR (see the value in trillion EUR above), the divisor of the annual damage share from the reasons of global warming, which are stated in billion EUR too"
+      "description": "the world GDP of solution_prio.json in billion EUR (see the value in trillion EUR above), the divisor of the annual damage share from the reasons of global warming, which are stated in billion EUR too",
+      "translations": {
+        "de": {"description": "das Welt-BIP aus solution_prio.json in Milliarden EUR (siehe den Wert in Billionen EUR oben), der Divisor für den jährlichen Schadensanteil aus den Ursachen der globalen Erwärmung, die ebenfalls in Milliarden EUR angegeben sind"},
+        "it": {"description": "il PIL mondiale di solution_prio.json in miliardi di EUR (vedi sopra il valore in migliaia di miliardi di EUR), il divisore della quota di danno annuo derivante dai motivi del riscaldamento globale, anch'essi indicati in miliardi di EUR"},
+        "fr": {"description": "le PIB mondial de solution_prio.json en milliards d'EUR (voir ci-dessus la valeur en billions d'EUR), le diviseur de la part annuelle de dommage issue des raisons du réchauffement climatique, qui sont elles aussi indiquées en milliards d'EUR"},
+        "es": {"description": "el PIB mundial de solution_prio.json en miles de millones de EUR (véase arriba el valor en billones de EUR), el divisor de la proporción de daño anual derivada de los motivos del calentamiento global, que también se indican en miles de millones de EUR"},
+        "zh": {"description": "solution_prio.json 中的世界 GDP，以十亿 EUR 为单位（见上方以万亿 EUR 为单位的数值），是由全球变暖成因得出的年度损害份额的除数，这些成因同样以十亿 EUR 为单位"},
+        "ar": {"description": "الناتج المحلي الإجمالي العالمي من solution_prio.json بمليارات EUR (انظر القيمة بتريليونات EUR أعلاه)، وهو المقسوم عليه لحصة الضرر السنوي الناتجة عن مسببات الاحترار العالمي، المذكورة هي أيضًا بمليارات EUR"}
+      }
     },
     {
       "words": [
@@ -6941,7 +6973,15 @@
       ],
       "number": "222",
       "source": "Lancet Countdown (2024) report",
-      "description": "the monetised value of the heat-related deaths of people over 65 in 2023; 240 billion USD at the ECB 2023 average of 1.0813 USD per EUR"
+      "description": "the monetised value of the heat-related deaths of people over 65 in 2023; 240 billion USD at the ECB 2023 average of 1.0813 USD per EUR",
+      "translations": {
+        "de": {"description": "der in Geld bewertete Wert der hitzebedingten Todesfälle von Menschen über 65 im Jahr 2023; 240 Milliarden USD zum EZB-Durchschnittskurs 2023 von 1,0813 USD pro EUR"},
+        "it": {"description": "il valore monetizzato dei decessi legati al caldo di persone oltre i 65 anni nel 2023; 240 miliardi di USD al cambio medio BCE 2023 di 1,0813 USD per EUR"},
+        "fr": {"description": "la valeur monétisée des décès liés à la chaleur de personnes de plus de 65 ans en 2023 ; 240 milliards d'USD au taux moyen 2023 de la BCE de 1,0813 USD par EUR"},
+        "es": {"description": "el valor monetizado de las muertes relacionadas con el calor de personas mayores de 65 años en 2023; 240 mil millones de USD al tipo de cambio medio de 2023 del BCE de 1,0813 USD por EUR"},
+        "zh": {"description": "2023 年 65 岁以上人群高温相关死亡的货币化价值；2400 亿 USD，按欧洲央行 2023 年平均汇率每 EUR 1.0813 USD 计算"},
+        "ar": {"description": "القيمة النقدية للوفيات المرتبطة بالحرارة لدى الأشخاص فوق سن 65 في عام 2023؛ 240 مليار USD بمتوسط سعر صرف البنك المركزي الأوروبي لعام 2023 البالغ 1.0813 USD لكل EUR"}
+      }
     },
     {
       "words": [
@@ -6954,7 +6994,15 @@
       ],
       "number": "772.2",
       "source": "Lancet Countdown (2024) report",
-      "description": "0.82 percent of the gross world product; 835 billion USD at the ECB 2023 average of 1.0813 USD per EUR"
+      "description": "0.82 percent of the gross world product; 835 billion USD at the ECB 2023 average of 1.0813 USD per EUR",
+      "translations": {
+        "de": {"description": "0,82 Prozent des Bruttoweltprodukts; 835 Milliarden USD zum EZB-Durchschnittskurs 2023 von 1,0813 USD pro EUR"},
+        "it": {"description": "0,82 per cento del prodotto mondiale lordo; 835 miliardi di USD al cambio medio BCE 2023 di 1,0813 USD per EUR"},
+        "fr": {"description": "0,82 pour cent du produit mondial brut ; 835 milliards d'USD au taux moyen 2023 de la BCE de 1,0813 USD par EUR"},
+        "es": {"description": "0,82 por ciento del producto mundial bruto; 835 mil millones de USD al tipo de cambio medio de 2023 del BCE de 1,0813 USD por EUR"},
+        "zh": {"description": "世界生产总值的 0.82%；8350 亿 USD，按欧洲央行 2023 年平均汇率每 EUR 1.0813 USD 计算"},
+        "ar": {"description": "0.82 في المئة من الناتج العالمي الإجمالي؛ 835 مليار USD بمتوسط سعر صرف البنك المركزي الأوروبي لعام 2023 البالغ 1.0813 USD لكل EUR"}
+      }
     },
     {
       "words": [
@@ -6968,7 +7016,15 @@
       ],
       "number": "132.2",
       "source": "Newman & Noy (2023)",
-      "description": "143 billion USD at the ECB 2023 average of 1.0813 USD per EUR"
+      "description": "143 billion USD at the ECB 2023 average of 1.0813 USD per EUR",
+      "translations": {
+        "de": {"description": "143 Milliarden USD zum EZB-Durchschnittskurs 2023 von 1,0813 USD pro EUR"},
+        "it": {"description": "143 miliardi di USD al cambio medio BCE 2023 di 1,0813 USD per EUR"},
+        "fr": {"description": "143 milliards d'USD au taux moyen 2023 de la BCE de 1,0813 USD par EUR"},
+        "es": {"description": "143 mil millones de USD al tipo de cambio medio de 2023 del BCE de 1,0813 USD por EUR"},
+        "zh": {"description": "1430 亿 USD，按欧洲央行 2023 年平均汇率每 EUR 1.0813 USD 计算"},
+        "ar": {"description": "143 مليار USD بمتوسط سعر صرف البنك المركزي الأوروبي لعام 2023 البالغ 1.0813 USD لكل EUR"}
+      }
     },
     {
       "words": [
@@ -6983,7 +7039,15 @@
       ],
       "number": "53.6",
       "source": "Newman & Noy (2023)",
-      "description": "58 billion USD at the ECB 2023 average of 1.0813 USD per EUR"
+      "description": "58 billion USD at the ECB 2023 average of 1.0813 USD per EUR",
+      "translations": {
+        "de": {"description": "58 Milliarden USD zum EZB-Durchschnittskurs 2023 von 1,0813 USD pro EUR"},
+        "it": {"description": "58 miliardi di USD al cambio medio BCE 2023 di 1,0813 USD per EUR"},
+        "fr": {"description": "58 milliards d'USD au taux moyen 2023 de la BCE de 1,0813 USD par EUR"},
+        "es": {"description": "58 mil millones de USD al tipo de cambio medio de 2023 del BCE de 1,0813 USD por EUR"},
+        "zh": {"description": "580 亿 USD，按欧洲央行 2023 年平均汇率每 EUR 1.0813 USD 计算"},
+        "ar": {"description": "58 مليار USD بمتوسط سعر صرف البنك المركزي الأوروبي لعام 2023 البالغ 1.0813 USD لكل EUR"}
+      }
     },
     {
       "words": [
@@ -6998,7 +7062,15 @@
       ],
       "number": "210.9",
       "source": "Newman & Noy (2023)",
-      "description": "228 billion USD at the ECB 2023 average of 1.0813 USD per EUR"
+      "description": "228 billion USD at the ECB 2023 average of 1.0813 USD per EUR",
+      "translations": {
+        "de": {"description": "228 Milliarden USD zum EZB-Durchschnittskurs 2023 von 1,0813 USD pro EUR"},
+        "it": {"description": "228 miliardi di USD al cambio medio BCE 2023 di 1,0813 USD per EUR"},
+        "fr": {"description": "228 milliards d'USD au taux moyen 2023 de la BCE de 1,0813 USD par EUR"},
+        "es": {"description": "228 mil millones de USD al tipo de cambio medio de 2023 del BCE de 1,0813 USD por EUR"},
+        "zh": {"description": "2280 亿 USD，按欧洲央行 2023 年平均汇率每 EUR 1.0813 USD 计算"},
+        "ar": {"description": "228 مليار USD بمتوسط سعر صرف البنك المركزي الأوروبي لعام 2023 البالغ 1.0813 USD لكل EUR"}
+      }
     },
     {
       "words": [
@@ -7011,7 +7083,15 @@
         "assumed"
       ],
       "number": "0.51178",
-      "description": "the share of the annual damage of global warming that the observed annual costs of these three reasons (lost labour income, heat deaths and extreme weather) cover; the other half are the reasons that are projections and no annual cost of today yet (sea level rise, crop yields, ecosystems, migration, tipping points), see problem_global_warming_reasons.json; assumed at about half, set to 51.178 percent so that the observed costs of 1.126 trillion EUR imply exactly the annual damage of 2 percent of the world GDP that the start page ranking uses (with a round 50 percent it would be 2.047 percent)"
+      "description": "the share of the annual damage of global warming that the observed annual costs of these three reasons (lost labour income, heat deaths and extreme weather) cover; the other half are the reasons that are projections and no annual cost of today yet (sea level rise, crop yields, ecosystems, migration, tipping points), see problem_global_warming_reasons.json; assumed at about half, set to 51.178 percent so that the observed costs of 1.126 trillion EUR imply exactly the annual damage of 2 percent of the world GDP that the start page ranking uses (with a round 50 percent it would be 2.047 percent)",
+      "translations": {
+        "de": {"description": "der Anteil des jährlichen Schadens der globalen Erwärmung, den die beobachteten jährlichen Kosten dieser drei Ursachen (entgangenes Arbeitseinkommen, Hitzetote und Extremwetter) abdecken; die andere Hälfte sind die Ursachen, die Projektionen und heute noch keine jährlichen Kosten sind (Meeresspiegelanstieg, Ernteerträge, Ökosysteme, Migration, Kipppunkte), siehe problem_global_warming_reasons.json; mit etwa der Hälfte angenommen und auf 51,178 Prozent gesetzt, damit die beobachteten Kosten von 1,126 Billionen EUR genau den jährlichen Schaden von 2 Prozent des Welt-BIP ergeben, den die Rangfolge der Startseite verwendet (mit runden 50 Prozent wären es 2,047 Prozent)"},
+        "it": {"description": "la quota del danno annuo del riscaldamento globale coperta dai costi annui osservati di questi tre motivi (reddito da lavoro perso, decessi da caldo ed eventi meteorologici estremi); l'altra metà sono i motivi che sono proiezioni e oggi non ancora un costo annuo (innalzamento del livello del mare, rese delle colture, ecosistemi, migrazione, punti di non ritorno), vedi problem_global_warming_reasons.json; ipotizzata a circa la metà e fissata al 51,178 per cento, affinché i costi osservati di 1,126 mila miliardi di EUR implichino esattamente il danno annuo del 2 per cento del PIL mondiale usato dalla classifica della pagina iniziale (con un 50 per cento tondo sarebbe il 2,047 per cento)"},
+        "fr": {"description": "la part du dommage annuel du réchauffement climatique que couvrent les coûts annuels observés de ces trois raisons (revenus du travail perdus, décès dus à la chaleur et phénomènes météorologiques extrêmes) ; l'autre moitié correspond aux raisons qui sont des projections et pas encore un coût annuel aujourd'hui (élévation du niveau de la mer, rendements des cultures, écosystèmes, migration, points de basculement), voir problem_global_warming_reasons.json ; supposée à environ la moitié et fixée à 51,178 pour cent, afin que les coûts observés de 1,126 billion d'EUR impliquent exactement le dommage annuel de 2 pour cent du PIB mondial que le classement de la page d'accueil utilise (avec 50 pour cent tout rond, ce serait 2,047 pour cent)"},
+        "es": {"description": "la parte del daño anual del calentamiento global que cubren los costes anuales observados de estos tres motivos (ingresos laborales perdidos, muertes por calor y fenómenos meteorológicos extremos); la otra mitad son los motivos que son proyecciones y todavía no un coste anual de hoy (subida del nivel del mar, rendimientos de los cultivos, ecosistemas, migración, puntos de inflexión), véase problem_global_warming_reasons.json; supuesta en aproximadamente la mitad y fijada en el 51,178 por ciento, para que los costes observados de 1,126 billones de EUR impliquen exactamente el daño anual del 2 por ciento del PIB mundial que usa la clasificación de la página de inicio (con un 50 por ciento redondo sería el 2,047 por ciento)"},
+        "zh": {"description": "这三个成因（劳动收入损失、高温死亡和极端天气）的已观测年度成本在全球变暖年度损害中所占的份额；另一半是属于预测、目前尚未构成年度成本的成因（海平面上升、作物产量、生态系统、移民、临界点），见 problem_global_warming_reasons.json；假设约为一半，并设定为 51.178%，使 1.126 万亿 EUR 的已观测成本恰好对应首页排名所使用的占世界 GDP 2% 的年度损害（若取整数 50%，则为 2.047%）"},
+        "ar": {"description": "حصة الضرر السنوي للاحترار العالمي التي تغطيها التكاليف السنوية المرصودة لهذه المسببات الثلاثة (دخل العمل المفقود والوفيات بسبب الحر والطقس المتطرف)؛ أما النصف الآخر فهو المسببات التي هي توقعات ولا تشكل بعد تكلفة سنوية اليوم (ارتفاع مستوى سطح البحر وغلة المحاصيل والنظم البيئية والهجرة ونقاط التحول الحرجة)، انظر problem_global_warming_reasons.json؛ وقد افتُرضت بنحو النصف وحُددت عند 51.178 في المئة حتى تقابل التكاليف المرصودة البالغة 1.126 تريليون EUR بالضبط الضرر السنوي البالغ 2 في المئة من الناتج المحلي الإجمالي العالمي الذي يستخدمه تصنيف الصفحة الرئيسية (ومع نسبة 50 في المئة المقربة ستكون 2.047 في المئة)"}
+      }
     },
     {
       "words": [
@@ -7022,7 +7102,15 @@
         "variance low (system)"
       ],
       "number": "0.4",
-      "description": "the centre divided by 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent (see the view-validation of solution_prio.json); a range factor names no column of the ranking, so it is an input of the table and no cell of it"
+      "description": "the centre divided by 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent (see the view-validation of solution_prio.json); a range factor names no column of the ranking, so it is an input of the table and no cell of it",
+      "translations": {
+        "de": {"description": "der Mittelwert geteilt durch 2,5 für den 80-Prozent-Wahrscheinlichkeitsbereich einer Schätzung mit einer Konfidenz von 20 Prozent (siehe die view-validation von solution_prio.json); ein Bereichsfaktor benennt keine Spalte der Rangfolge, er ist daher eine Eingabe der Tabelle und keine Zelle davon"},
+        "it": {"description": "il valore centrale diviso per 2,5 per l'intervallo di probabilità dell'80 per cento di una stima con una confidenza del 20 per cento (vedi la view-validation di solution_prio.json); un fattore di intervallo non denomina alcuna colonna della classifica, quindi è un input della tabella e non una sua cella"},
+        "fr": {"description": "la valeur centrale divisée par 2,5 pour l'intervalle de probabilité de 80 pour cent d'une estimation avec une confiance de 20 pour cent (voir la view-validation de solution_prio.json) ; un facteur d'intervalle ne désigne aucune colonne du classement, c'est donc une entrée du tableau et non l'une de ses cellules"},
+        "es": {"description": "el valor central dividido por 2,5 para el intervalo de probabilidad del 80 por ciento de una estimación con una confianza del 20 por ciento (véase la view-validation de solution_prio.json); un factor de intervalo no nombra ninguna columna de la clasificación, por lo que es una entrada de la tabla y no una celda de ella"},
+        "zh": {"description": "中心值除以 2.5，对应置信度为 20% 的估计的 80% 概率区间（见 solution_prio.json 的 view-validation）；区间因子不对应排名中的任何一列，因此它是表格的输入，而不是表格的单元格"},
+        "ar": {"description": "القيمة المركزية مقسومة على 2.5 لنطاق الاحتمال البالغ 80 في المئة لتقدير بدرجة ثقة 20 في المئة (انظر view-validation في solution_prio.json)؛ ومعامل النطاق لا يسمي أي عمود من أعمدة التصنيف، ولذلك فهو مُدخل للجدول وليس خلية فيه"}
+      }
     },
     {
       "words": [
@@ -7033,7 +7121,15 @@
         "variance high (system)"
       ],
       "number": "2.5",
-      "description": "the centre times 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent"
+      "description": "the centre times 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent",
+      "translations": {
+        "de": {"description": "der Mittelwert mal 2,5 für den 80-Prozent-Wahrscheinlichkeitsbereich einer Schätzung mit einer Konfidenz von 20 Prozent"},
+        "it": {"description": "il valore centrale moltiplicato per 2,5 per l'intervallo di probabilità dell'80 per cento di una stima con una confidenza del 20 per cento"},
+        "fr": {"description": "la valeur centrale multipliée par 2,5 pour l'intervalle de probabilité de 80 pour cent d'une estimation avec une confiance de 20 pour cent"},
+        "es": {"description": "el valor central multiplicado por 2,5 para el intervalo de probabilidad del 80 por ciento de una estimación con una confianza del 20 por ciento"},
+        "zh": {"description": "中心值乘以 2.5，对应置信度为 20% 的估计的 80% 概率区间"},
+        "ar": {"description": "القيمة المركزية مضروبة في 2.5 لنطاق الاحتمال البالغ 80 في المئة لتقدير بدرجة ثقة 20 في المئة"}
+      }
     },
     {
       "words": [
@@ -7043,7 +7139,15 @@
         "variance low (system)"
       ],
       "number": "2.5",
-      "description": "the loss is stated as a negative share, so the bigger share is the numerically lower bound"
+      "description": "the loss is stated as a negative share, so the bigger share is the numerically lower bound",
+      "translations": {
+        "de": {"description": "der Verlust ist als negativer Anteil angegeben, daher ist der größere Anteil die zahlenmäßig untere Grenze"},
+        "it": {"description": "la perdita è indicata come quota negativa, quindi la quota maggiore è il limite numericamente inferiore"},
+        "fr": {"description": "la perte est indiquée comme une part négative, la plus grande part est donc la borne numériquement inférieure"},
+        "es": {"description": "la pérdida se indica como una proporción negativa, por lo que la proporción mayor es el límite numéricamente inferior"},
+        "zh": {"description": "损失以负份额表示，因此较大的份额是数值上的下限"},
+        "ar": {"description": "الخسارة مذكورة كحصة سالبة، ولذلك تكون الحصة الأكبر هي الحد الأدنى عدديًا"}
+      }
     },
     {
       "words": [
@@ -7053,7 +7157,15 @@
         "variance high (system)"
       ],
       "number": "0.4",
-      "description": "the loss is stated as a negative share, so the smaller share is the numerically higher bound"
+      "description": "the loss is stated as a negative share, so the smaller share is the numerically higher bound",
+      "translations": {
+        "de": {"description": "der Verlust ist als negativer Anteil angegeben, daher ist der kleinere Anteil die zahlenmäßig obere Grenze"},
+        "it": {"description": "la perdita è indicata come quota negativa, quindi la quota minore è il limite numericamente superiore"},
+        "fr": {"description": "la perte est indiquée comme une part négative, la plus petite part est donc la borne numériquement supérieure"},
+        "es": {"description": "la pérdida se indica como una proporción negativa, por lo que la proporción menor es el límite numéricamente superior"},
+        "zh": {"description": "损失以负份额表示，因此较小的份额是数值上的上限"},
+        "ar": {"description": "الخسارة مذكورة كحصة سالبة، ولذلك تكون الحصة الأصغر هي الحد الأعلى عدديًا"}
+      }
     },
     {
       "words": [
@@ -7063,7 +7175,15 @@
         "variance low (system)"
       ],
       "number": "2.5",
-      "description": "the loss is stated as a negative share, so the bigger share is the numerically lower bound"
+      "description": "the loss is stated as a negative share, so the bigger share is the numerically lower bound",
+      "translations": {
+        "de": {"description": "der Verlust ist als negativer Anteil angegeben, daher ist der größere Anteil die zahlenmäßig untere Grenze"},
+        "it": {"description": "la perdita è indicata come quota negativa, quindi la quota maggiore è il limite numericamente inferiore"},
+        "fr": {"description": "la perte est indiquée comme une part négative, la plus grande part est donc la borne numériquement inférieure"},
+        "es": {"description": "la pérdida se indica como una proporción negativa, por lo que la proporción mayor es el límite numéricamente inferior"},
+        "zh": {"description": "损失以负份额表示，因此较大的份额是数值上的下限"},
+        "ar": {"description": "الخسارة مذكورة كحصة سالبة، ولذلك تكون الحصة الأكبر هي الحد الأدنى عدديًا"}
+      }
     },
     {
       "words": [
@@ -7073,7 +7193,15 @@
         "variance high (system)"
       ],
       "number": "0.4",
-      "description": "the loss is stated as a negative share, so the smaller share is the numerically higher bound"
+      "description": "the loss is stated as a negative share, so the smaller share is the numerically higher bound",
+      "translations": {
+        "de": {"description": "der Verlust ist als negativer Anteil angegeben, daher ist der kleinere Anteil die zahlenmäßig obere Grenze"},
+        "it": {"description": "la perdita è indicata come quota negativa, quindi la quota minore è il limite numericamente superiore"},
+        "fr": {"description": "la perte est indiquée comme une part négative, la plus petite part est donc la borne numériquement supérieure"},
+        "es": {"description": "la pérdida se indica como una proporción negativa, por lo que la proporción menor es el límite numéricamente superior"},
+        "zh": {"description": "损失以负份额表示，因此较小的份额是数值上的上限"},
+        "ar": {"description": "الخسارة مذكورة كحصة سالبة، ولذلك تكون الحصة الأصغر هي الحد الأعلى عدديًا"}
+      }
     },
     {
       "words": [
@@ -7085,7 +7213,15 @@
         "variance low (system)"
       ],
       "number": "0.6667",
-      "description": "the centre divided by 1.5, the range factor of a structural number, which is narrower than the factor of an estimate"
+      "description": "the centre divided by 1.5, the range factor of a structural number, which is narrower than the factor of an estimate",
+      "translations": {
+        "de": {"description": "der Mittelwert geteilt durch 1,5, der Bereichsfaktor einer strukturellen Zahl, der enger ist als der Faktor einer Schätzung"},
+        "it": {"description": "il valore centrale diviso per 1,5, il fattore di intervallo di un numero strutturale, che è più stretto del fattore di una stima"},
+        "fr": {"description": "la valeur centrale divisée par 1,5, le facteur d'intervalle d'un nombre structurel, qui est plus étroit que le facteur d'une estimation"},
+        "es": {"description": "el valor central dividido por 1,5, el factor de intervalo de un número estructural, que es más estrecho que el factor de una estimación"},
+        "zh": {"description": "中心值除以 1.5，即结构性数字的区间因子，它比估计的因子更窄"},
+        "ar": {"description": "القيمة المركزية مقسومة على 1.5، وهو معامل نطاق رقم هيكلي، وهو أضيق من معامل التقدير"}
+      }
     },
     {
       "words": [
@@ -7097,7 +7233,15 @@
         "variance high (system)"
       ],
       "number": "1.5",
-      "description": "the centre times 1.5, the range factor of a structural number"
+      "description": "the centre times 1.5, the range factor of a structural number",
+      "translations": {
+        "de": {"description": "der Mittelwert mal 1,5, der Bereichsfaktor einer strukturellen Zahl"},
+        "it": {"description": "il valore centrale moltiplicato per 1,5, il fattore di intervallo di un numero strutturale"},
+        "fr": {"description": "la valeur centrale multipliée par 1,5, le facteur d'intervalle d'un nombre structurel"},
+        "es": {"description": "el valor central multiplicado por 1,5, el factor de intervalo de un número estructural"},
+        "zh": {"description": "中心值乘以 1.5，即结构性数字的区间因子"},
+        "ar": {"description": "القيمة المركزية مضروبة في 1.5، وهو معامل نطاق رقم هيكلي"}
+      }
     },
     {
       "words": [
@@ -7108,7 +7252,15 @@
         "variance low (system)"
       ],
       "number": "0.4",
-      "description": "the centre divided by 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent"
+      "description": "the centre divided by 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent",
+      "translations": {
+        "de": {"description": "der Mittelwert geteilt durch 2,5 für den 80-Prozent-Wahrscheinlichkeitsbereich einer Schätzung mit einer Konfidenz von 20 Prozent"},
+        "it": {"description": "il valore centrale diviso per 2,5 per l'intervallo di probabilità dell'80 per cento di una stima con una confidenza del 20 per cento"},
+        "fr": {"description": "la valeur centrale divisée par 2,5 pour l'intervalle de probabilité de 80 pour cent d'une estimation avec une confiance de 20 pour cent"},
+        "es": {"description": "el valor central dividido por 2,5 para el intervalo de probabilidad del 80 por ciento de una estimación con una confianza del 20 por ciento"},
+        "zh": {"description": "中心值除以 2.5，对应置信度为 20% 的估计的 80% 概率区间"},
+        "ar": {"description": "القيمة المركزية مقسومة على 2.5 لنطاق الاحتمال البالغ 80 في المئة لتقدير بدرجة ثقة 20 في المئة"}
+      }
     },
     {
       "words": [
@@ -7119,7 +7271,15 @@
         "variance high (system)"
       ],
       "number": "2.5",
-      "description": "the centre times 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent"
+      "description": "the centre times 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent",
+      "translations": {
+        "de": {"description": "der Mittelwert mal 2,5 für den 80-Prozent-Wahrscheinlichkeitsbereich einer Schätzung mit einer Konfidenz von 20 Prozent"},
+        "it": {"description": "il valore centrale moltiplicato per 2,5 per l'intervallo di probabilità dell'80 per cento di una stima con una confidenza del 20 per cento"},
+        "fr": {"description": "la valeur centrale multipliée par 2,5 pour l'intervalle de probabilité de 80 pour cent d'une estimation avec une confiance de 20 pour cent"},
+        "es": {"description": "el valor central multiplicado por 2,5 para el intervalo de probabilidad del 80 por ciento de una estimación con una confianza del 20 por ciento"},
+        "zh": {"description": "中心值乘以 2.5，对应置信度为 20% 的估计的 80% 概率区间"},
+        "ar": {"description": "القيمة المركزية مضروبة في 2.5 لنطاق الاحتمال البالغ 80 في المئة لتقدير بدرجة ثقة 20 في المئة"}
+      }
     },
     {
       "words": [
@@ -7130,7 +7290,15 @@
         "variance low (system)"
       ],
       "number": "0.4",
-      "description": "the centre divided by 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent"
+      "description": "the centre divided by 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent",
+      "translations": {
+        "de": {"description": "der Mittelwert geteilt durch 2,5 für den 80-Prozent-Wahrscheinlichkeitsbereich einer Schätzung mit einer Konfidenz von 20 Prozent"},
+        "it": {"description": "il valore centrale diviso per 2,5 per l'intervallo di probabilità dell'80 per cento di una stima con una confidenza del 20 per cento"},
+        "fr": {"description": "la valeur centrale divisée par 2,5 pour l'intervalle de probabilité de 80 pour cent d'une estimation avec une confiance de 20 pour cent"},
+        "es": {"description": "el valor central dividido por 2,5 para el intervalo de probabilidad del 80 por ciento de una estimación con una confianza del 20 por ciento"},
+        "zh": {"description": "中心值除以 2.5，对应置信度为 20% 的估计的 80% 概率区间"},
+        "ar": {"description": "القيمة المركزية مقسومة على 2.5 لنطاق الاحتمال البالغ 80 في المئة لتقدير بدرجة ثقة 20 في المئة"}
+      }
     },
     {
       "words": [
@@ -7141,7 +7309,15 @@
         "variance high (system)"
       ],
       "number": "1.375",
-      "description": "the centre times 2.5 would exceed the share limit, so the upper bound is clamped at 100 percent, which is the centre of 72.73 percent times 1.375"
+      "description": "the centre times 2.5 would exceed the share limit, so the upper bound is clamped at 100 percent, which is the centre of 72.73 percent times 1.375",
+      "translations": {
+        "de": {"description": "der Mittelwert mal 2,5 würde die Anteilsgrenze überschreiten, daher ist die Obergrenze auf 100 Prozent begrenzt, was dem Mittelwert von 72,73 Prozent mal 1,375 entspricht"},
+        "it": {"description": "il valore centrale moltiplicato per 2,5 supererebbe il limite della quota, quindi il limite superiore è fissato al 100 per cento, cioè il valore centrale del 72,73 per cento moltiplicato per 1,375"},
+        "fr": {"description": "la valeur centrale multipliée par 2,5 dépasserait la limite de la part, la borne supérieure est donc plafonnée à 100 pour cent, soit la valeur centrale de 72,73 pour cent multipliée par 1,375"},
+        "es": {"description": "el valor central multiplicado por 2,5 superaría el límite de la proporción, por lo que el límite superior se fija en el 100 por ciento, que es el valor central del 72,73 por ciento multiplicado por 1,375"},
+        "zh": {"description": "中心值乘以 2.5 会超过份额上限，因此上界限定为 100%，即中心值 72.73% 乘以 1.375"},
+        "ar": {"description": "القيمة المركزية مضروبة في 2.5 ستتجاوز حد الحصة، ولذلك يُثبَّت الحد الأعلى عند 100 في المئة، أي القيمة المركزية البالغة 72.73 في المئة مضروبة في 1.375"}
+      }
     },
     {
       "words": [
@@ -7152,7 +7328,15 @@
         "assumed"
       ],
       "number": "16",
-      "description": "how many times bigger the loss at the end of the warming is than the loss already realised per year; the factor that every problem uses, to be replaced by a damage function of the expected warming"
+      "description": "how many times bigger the loss at the end of the warming is than the loss already realised per year; the factor that every problem uses, to be replaced by a damage function of the expected warming",
+      "translations": {
+        "de": {"description": "um wie viel größer der Verlust am Ende der Erwärmung ist als der bereits eingetretene Verlust pro Jahr; der Faktor, den jedes Problem verwendet, zu ersetzen durch eine Schadensfunktion der erwarteten Erwärmung"},
+        "it": {"description": "quante volte la perdita alla fine del riscaldamento è maggiore della perdita annua già realizzata; il fattore usato da ogni problema, da sostituire con una funzione di danno del riscaldamento atteso"},
+        "fr": {"description": "combien de fois la perte à la fin du réchauffement est plus grande que la perte annuelle déjà réalisée ; le facteur que chaque problème utilise, à remplacer par une fonction de dommage du réchauffement attendu"},
+        "es": {"description": "cuántas veces mayor es la pérdida al final del calentamiento que la pérdida anual ya producida; el factor que usa cada problema, que debe sustituirse por una función de daño del calentamiento esperado"},
+        "zh": {"description": "变暖结束时的损失是每年已发生损失的多少倍；每个问题都使用的因子，将由预期变暖的损害函数取代"},
+        "ar": {"description": "كم مرة تفوق الخسارة في نهاية الاحترار الخسارة السنوية المتحققة بالفعل؛ وهو المعامل الذي تستخدمه كل مشكلة، على أن تحل محله دالة ضرر للاحترار المتوقع"}
+      }
     },
     {
       "words": [
@@ -7162,7 +7346,15 @@
         "assumed"
       ],
       "number": "1.15625",
-      "description": "how much bigger the loss in happy time points is than the loss in GDP, because HTP counts the healthy life years that a warming costs and the GDP does not (concept paper: HTP extends the lower two levels of Maslow by the DALY index); the factor that every problem uses"
+      "description": "how much bigger the loss in happy time points is than the loss in GDP, because HTP counts the healthy life years that a warming costs and the GDP does not (concept paper: HTP extends the lower two levels of Maslow by the DALY index); the factor that every problem uses",
+      "translations": {
+        "de": {"description": "um wie viel größer der Verlust in Happy Time Points ist als der Verlust an BIP, weil die HTP die gesunden Lebensjahre zählen, die eine Erwärmung kostet, das BIP aber nicht (Konzeptpapier: HTP erweitert die unteren zwei Ebenen von Maslow um den DALY-Index); der Faktor, den jedes Problem verwendet"},
+        "it": {"description": "quanto la perdita in happy time points è maggiore della perdita di PIL, perché gli HTP contano gli anni di vita in buona salute che un riscaldamento costa e il PIL no (documento concettuale: HTP estende i due livelli inferiori di Maslow con l'indice DALY); il fattore usato da ogni problema"},
+        "fr": {"description": "de combien la perte en happy time points est plus grande que la perte de PIB, parce que les HTP comptent les années de vie en bonne santé qu'un réchauffement coûte et que le PIB ne les compte pas (document conceptuel : HTP étend les deux niveaux inférieurs de Maslow par l'indice DALY) ; le facteur que chaque problème utilise"},
+        "es": {"description": "cuánto mayor es la pérdida en happy time points que la pérdida de PIB, porque los HTP cuentan los años de vida saludable que cuesta un calentamiento y el PIB no (documento conceptual: HTP amplía los dos niveles inferiores de Maslow con el índice DALY); el factor que usa cada problema"},
+        "zh": {"description": "以 happy time points 计的损失比 GDP 损失大多少，因为 HTP 计入变暖所损失的健康生命年，而 GDP 不计入（概念文件：HTP 以 DALY 指数扩展马斯洛的最低两个层次）；每个问题都使用的因子"},
+        "ar": {"description": "بكم تفوق الخسارة بنقاط happy time points الخسارة في الناتج المحلي الإجمالي، لأن HTP تحتسب سنوات الحياة الصحية التي يكلفها الاحترار بينما لا يحتسبها الناتج المحلي الإجمالي (ورقة المفهوم: توسّع HTP المستويين الأدنيين من هرم ماسلو بمؤشر DALY)؛ وهو المعامل الذي تستخدمه كل مشكلة"}
+      }
     },
     {
       "words": [
@@ -7172,7 +7364,15 @@
         "assumed"
       ],
       "number": "1189.19",
-      "description": "the happy time points of the whole world over the horizon of the ranking, the healthy life years that all humans can live (concept paper: HTP is the DALY index of the World Health Organization extended by the basic needs); a placeholder that sets the scale of the HTP gains of every problem, to be replaced by the population times the horizon of the ranking"
+      "description": "the happy time points of the whole world over the horizon of the ranking, the healthy life years that all humans can live (concept paper: HTP is the DALY index of the World Health Organization extended by the basic needs); a placeholder that sets the scale of the HTP gains of every problem, to be replaced by the population times the horizon of the ranking",
+      "translations": {
+        "de": {"description": "die Happy Time Points der ganzen Welt über den Horizont der Rangfolge, die gesunden Lebensjahre, die alle Menschen leben können (Konzeptpapier: HTP ist der um die Grundbedürfnisse erweiterte DALY-Index der Weltgesundheitsorganisation); ein Platzhalter, der die Skala der HTP-Gewinne jedes Problems festlegt, zu ersetzen durch die Bevölkerung mal den Horizont der Rangfolge"},
+        "it": {"description": "gli happy time points del mondo intero sull'orizzonte della classifica, gli anni di vita in buona salute che tutti gli esseri umani possono vivere (documento concettuale: HTP è l'indice DALY dell'Organizzazione mondiale della sanità esteso ai bisogni fondamentali); un segnaposto che fissa la scala dei guadagni in HTP di ogni problema, da sostituire con la popolazione moltiplicata per l'orizzonte della classifica"},
+        "fr": {"description": "les happy time points du monde entier sur l'horizon du classement, les années de vie en bonne santé que tous les humains peuvent vivre (document conceptuel : HTP est l'indice DALY de l'Organisation mondiale de la santé étendu aux besoins fondamentaux) ; une valeur provisoire qui fixe l'échelle des gains en HTP de chaque problème, à remplacer par la population multipliée par l'horizon du classement"},
+        "es": {"description": "los happy time points de todo el mundo en el horizonte de la clasificación, los años de vida saludable que pueden vivir todos los seres humanos (documento conceptual: HTP es el índice DALY de la Organización Mundial de la Salud ampliado con las necesidades básicas); un valor provisional que fija la escala de las ganancias en HTP de cada problema, que debe sustituirse por la población multiplicada por el horizonte de la clasificación"},
+        "zh": {"description": "整个世界在排名期限内的 happy time points，即全人类能够度过的健康生命年（概念文件：HTP 是世界卫生组织的 DALY 指数加上基本需求的扩展）；一个确定每个问题的 HTP 增益尺度的占位值，将由人口乘以排名期限取代"},
+        "ar": {"description": "نقاط happy time points للعالم بأسره على مدى أفق التصنيف، أي سنوات الحياة الصحية التي يمكن أن يعيشها جميع البشر (ورقة المفهوم: HTP هو مؤشر DALY لمنظمة الصحة العالمية موسعًا بالاحتياجات الأساسية)؛ وهي قيمة مؤقتة تحدد مقياس مكاسب HTP لكل مشكلة، على أن يحل محلها عدد السكان مضروبًا في أفق التصنيف"}
+      }
     },
     {
       "words": [
@@ -7181,7 +7381,15 @@
         "assumed"
       ],
       "number": "101236079.545455",
-      "description": "the person years per trillion EUR of annual damage that the 46 climate solutions of this file need: their 222719375 person years, each the mean of its minimum and maximum cost times 10000 person years per billion USD and weighted with the mean of its fulfillment probability, divided by the potential loss of 2.2 trillion EUR"
+      "description": "the person years per trillion EUR of annual damage that the 46 climate solutions of this file need: their 222719375 person years, each the mean of its minimum and maximum cost times 10000 person years per billion USD and weighted with the mean of its fulfillment probability, divided by the potential loss of 2.2 trillion EUR",
+      "translations": {
+        "de": {"description": "die Personenjahre pro Billion EUR jährlichen Schadens, die die 46 Klimalösungen dieser Datei benötigen: ihre 222719375 Personenjahre, jeweils der Mittelwert ihrer minimalen und maximalen Kosten mal 10000 Personenjahre pro Milliarde USD und gewichtet mit dem Mittelwert ihrer Erfüllungswahrscheinlichkeit, geteilt durch den potenziellen Verlust von 2,2 Billionen EUR"},
+        "it": {"description": "gli anni-persona per mille miliardi di EUR di danno annuo di cui hanno bisogno le 46 soluzioni climatiche di questo file: i loro 222719375 anni-persona, per ciascuna la media del suo costo minimo e massimo moltiplicata per 10000 anni-persona per miliardo di USD e ponderata con la media della sua probabilità di realizzazione, divisi per la perdita potenziale di 2,2 mila miliardi di EUR"},
+        "fr": {"description": "les années-personnes par billion d'EUR de dommage annuel dont ont besoin les 46 solutions climatiques de ce fichier : leurs 222719375 années-personnes, pour chacune la moyenne de son coût minimal et maximal multipliée par 10000 années-personnes par milliard d'USD et pondérée par la moyenne de sa probabilité de réalisation, divisées par la perte potentielle de 2,2 billions d'EUR"},
+        "es": {"description": "los años-persona por billón de EUR de daño anual que necesitan las 46 soluciones climáticas de este archivo: sus 222719375 años-persona, para cada una la media de su coste mínimo y máximo multiplicada por 10000 años-persona por cada mil millones de USD y ponderada con la media de su probabilidad de realización, divididos por la pérdida potencial de 2,2 billones de EUR"},
+        "zh": {"description": "本文件的 46 个气候解决方案每万亿 EUR 年度损害所需的人年：其 222719375 人年，每个方案取其最低与最高成本的平均值乘以每十亿 USD 10000 人年，并以其实现概率的平均值加权，再除以 2.2 万亿 EUR 的潜在损失"},
+        "ar": {"description": "عدد وحدات شخص-سنة لكل تريليون EUR من الضرر السنوي التي تحتاجها الحلول المناخية الـ 46 في هذا الملف: مجموعها البالغ 222719375 شخص-سنة، ولكل حل متوسط تكلفته الدنيا والقصوى مضروبًا في 10000 شخص-سنة لكل مليار USD ومرجحًا بمتوسط احتمال تحقيقه، مقسومًا على الخسارة المحتملة البالغة 2.2 تريليون EUR"}
+      }
     },
     {
       "words": [
@@ -9497,7 +9705,15 @@
         "assumed"
       ],
       "number": 5.0,
-      "description": "the largest reduction of all climate solutions, because a publicly calculated tariff extends the carbon price to the emissions of all imports and exports and thereby also to the countries without a carbon price of their own"
+      "description": "the largest reduction of all climate solutions, because a publicly calculated tariff extends the carbon price to the emissions of all imports and exports and thereby also to the countries without a carbon price of their own",
+      "translations": {
+        "de": {"description": "die größte Reduktion aller Klimalösungen, weil ein öffentlich berechneter Zoll den CO2-Preis auf die Emissionen aller Importe und Exporte ausdehnt und damit auch auf die Länder ohne eigenen CO2-Preis"},
+        "it": {"description": "la riduzione maggiore di tutte le soluzioni climatiche, perché un dazio calcolato pubblicamente estende il prezzo del carbonio alle emissioni di tutte le importazioni ed esportazioni e quindi anche ai paesi senza un proprio prezzo del carbonio"},
+        "fr": {"description": "la plus grande réduction de toutes les solutions climatiques, car un droit de douane calculé publiquement étend le prix du carbone aux émissions de toutes les importations et exportations et donc aussi aux pays sans prix du carbone propre"},
+        "es": {"description": "la mayor reducción de todas las soluciones climáticas, porque un arancel calculado públicamente extiende el precio del carbono a las emisiones de todas las importaciones y exportaciones y, por tanto, también a los países sin un precio del carbono propio"},
+        "zh": {"description": "所有气候解决方案中最大的削减量，因为公开计算的关税将碳价格扩展到所有进出口的排放，从而也扩展到没有自己碳价格的国家"},
+        "ar": {"description": "أكبر تخفيض بين جميع الحلول المناخية، لأن التعريفة المحسوبة علنًا توسّع سعر الكربون ليشمل انبعاثات جميع الواردات والصادرات، وبذلك يشمل أيضًا البلدان التي ليس لديها سعر كربون خاص بها"}
+      }
     },
     {
       "words": [
@@ -13941,7 +14157,15 @@
         "variance low (system)"
       ],
       "number": 0.4196,
-      "description": "the ratio of the lower to the central loss reduction of coal phase-out (0.02542 / 0.06059), the relative range of its loss reduction and of its gain"
+      "description": "the ratio of the lower to the central loss reduction of coal phase-out (0.02542 / 0.06059), the relative range of its loss reduction and of its gain",
+      "translations": {
+        "de": {"description": "das Verhältnis des unteren Werts zum Mittelwert der Verlustreduktion durch den Kohleausstieg (0,02542 / 0,06059), der relative Bereich der Verlustreduktion und des Gewinns"},
+        "it": {"description": "il rapporto tra il valore inferiore e il valore centrale della riduzione della perdita ottenuta con l'eliminazione graduale del carbone (0,02542 / 0,06059), l'intervallo relativo della riduzione della perdita e del guadagno"},
+        "fr": {"description": "le rapport entre la valeur inférieure et la valeur centrale de la réduction de la perte obtenue par la sortie progressive du charbon (0,02542 / 0,06059), l'intervalle relatif de la réduction de la perte et du gain"},
+        "es": {"description": "la relación entre el valor inferior y el valor central de la reducción de la pérdida lograda con la eliminación gradual del carbón (0,02542 / 0,06059), el intervalo relativo de la reducción de la pérdida y de la ganancia"},
+        "zh": {"description": "煤炭逐步淘汰的损失削减下限值与中心值之比（0.02542 / 0.06059），即其损失削减和增益的相对区间"},
+        "ar": {"description": "نسبة القيمة الدنيا إلى القيمة المركزية لتخفيض الخسارة بفضل التخلص التدريجي من الفحم (0.02542 / 0.06059)، وهي النطاق النسبي لتخفيض الخسارة وللكسب"}
+      }
     },
     {
       "words": [
@@ -13950,7 +14174,15 @@
         "variance high (system)"
       ],
       "number": 1.7903,
-      "description": "the ratio of the upper to the central loss reduction of coal phase-out (0.1085 / 0.06059)"
+      "description": "the ratio of the upper to the central loss reduction of coal phase-out (0.1085 / 0.06059)",
+      "translations": {
+        "de": {"description": "das Verhältnis des oberen Werts zum Mittelwert der Verlustreduktion durch den Kohleausstieg (0,1085 / 0,06059)"},
+        "it": {"description": "il rapporto tra il valore superiore e il valore centrale della riduzione della perdita ottenuta con l'eliminazione graduale del carbone (0,1085 / 0,06059)"},
+        "fr": {"description": "le rapport entre la valeur supérieure et la valeur centrale de la réduction de la perte obtenue par la sortie progressive du charbon (0,1085 / 0,06059)"},
+        "es": {"description": "la relación entre el valor superior y el valor central de la reducción de la pérdida lograda con la eliminación gradual del carbón (0,1085 / 0,06059)"},
+        "zh": {"description": "煤炭逐步淘汰的损失削减上限值与中心值之比（0.1085 / 0.06059）"},
+        "ar": {"description": "نسبة القيمة العليا إلى القيمة المركزية لتخفيض الخسارة بفضل التخلص التدريجي من الفحم (0.1085 / 0.06059)"}
+      }
     },
     {
       "words": [
@@ -13959,7 +14191,15 @@
         "variance low (system)"
       ],
       "number": 0.5454,
-      "description": "the ratio of the lower to the central loss reduction of methane reduction (0.02034 / 0.03729), the relative range of its loss reduction and of its gain"
+      "description": "the ratio of the lower to the central loss reduction of methane reduction (0.02034 / 0.03729), the relative range of its loss reduction and of its gain",
+      "translations": {
+        "de": {"description": "das Verhältnis des unteren Werts zum Mittelwert der Verlustreduktion durch die Methanreduktion (0,02034 / 0,03729), der relative Bereich der Verlustreduktion und des Gewinns"},
+        "it": {"description": "il rapporto tra il valore inferiore e il valore centrale della riduzione della perdita ottenuta con la riduzione del metano (0,02034 / 0,03729), l'intervallo relativo della riduzione della perdita e del guadagno"},
+        "fr": {"description": "le rapport entre la valeur inférieure et la valeur centrale de la réduction de la perte obtenue par la réduction du méthane (0,02034 / 0,03729), l'intervalle relatif de la réduction de la perte et du gain"},
+        "es": {"description": "la relación entre el valor inferior y el valor central de la reducción de la pérdida lograda con la reducción del metano (0,02034 / 0,03729), el intervalo relativo de la reducción de la pérdida y de la ganancia"},
+        "zh": {"description": "甲烷削减的损失削减下限值与中心值之比（0.02034 / 0.03729），即其损失削减和增益的相对区间"},
+        "ar": {"description": "نسبة القيمة الدنيا إلى القيمة المركزية لتخفيض الخسارة بفضل تخفيض الميثان (0.02034 / 0.03729)، وهي النطاق النسبي لتخفيض الخسارة وللكسب"}
+      }
     },
     {
       "words": [
@@ -13968,7 +14208,15 @@
         "variance high (system)"
       ],
       "number": 1.5908,
-      "description": "the ratio of the upper to the central loss reduction of methane reduction (0.05932 / 0.03729)"
+      "description": "the ratio of the upper to the central loss reduction of methane reduction (0.05932 / 0.03729)",
+      "translations": {
+        "de": {"description": "das Verhältnis des oberen Werts zum Mittelwert der Verlustreduktion durch die Methanreduktion (0,05932 / 0,03729)"},
+        "it": {"description": "il rapporto tra il valore superiore e il valore centrale della riduzione della perdita ottenuta con la riduzione del metano (0,05932 / 0,03729)"},
+        "fr": {"description": "le rapport entre la valeur supérieure et la valeur centrale de la réduction de la perte obtenue par la réduction du méthane (0,05932 / 0,03729)"},
+        "es": {"description": "la relación entre el valor superior y el valor central de la reducción de la pérdida lograda con la reducción del metano (0,05932 / 0,03729)"},
+        "zh": {"description": "甲烷削减的损失削减上限值与中心值之比（0.05932 / 0.03729）"},
+        "ar": {"description": "نسبة القيمة العليا إلى القيمة المركزية لتخفيض الخسارة بفضل تخفيض الميثان (0.05932 / 0.03729)"}
+      }
     },
     {
       "words": [
@@ -13977,7 +14225,15 @@
         "variance low (system)"
       ],
       "number": 0.4396,
-      "description": "the ratio of the lower to the central loss reduction of energy efficiency (0.01695 / 0.03856), the relative range of its loss reduction and of its gain"
+      "description": "the ratio of the lower to the central loss reduction of energy efficiency (0.01695 / 0.03856), the relative range of its loss reduction and of its gain",
+      "translations": {
+        "de": {"description": "das Verhältnis des unteren Werts zum Mittelwert der Verlustreduktion durch die Energieeffizienz (0,01695 / 0,03856), der relative Bereich der Verlustreduktion und des Gewinns"},
+        "it": {"description": "il rapporto tra il valore inferiore e il valore centrale della riduzione della perdita ottenuta con l'efficienza energetica (0,01695 / 0,03856), l'intervallo relativo della riduzione della perdita e del guadagno"},
+        "fr": {"description": "le rapport entre la valeur inférieure et la valeur centrale de la réduction de la perte obtenue par l'efficacité énergétique (0,01695 / 0,03856), l'intervalle relatif de la réduction de la perte et du gain"},
+        "es": {"description": "la relación entre el valor inferior y el valor central de la reducción de la pérdida lograda con la eficiencia energética (0,01695 / 0,03856), el intervalo relativo de la reducción de la pérdida y de la ganancia"},
+        "zh": {"description": "能源效率的损失削减下限值与中心值之比（0.01695 / 0.03856），即其损失削减和增益的相对区间"},
+        "ar": {"description": "نسبة القيمة الدنيا إلى القيمة المركزية لتخفيض الخسارة بفضل كفاءة الطاقة (0.01695 / 0.03856)، وهي النطاق النسبي لتخفيض الخسارة وللكسب"}
+      }
     },
     {
       "words": [
@@ -13986,7 +14242,15 @@
         "variance high (system)"
       ],
       "number": 1.7582,
-      "description": "the ratio of the upper to the central loss reduction of energy efficiency (0.0678 / 0.03856)"
+      "description": "the ratio of the upper to the central loss reduction of energy efficiency (0.0678 / 0.03856)",
+      "translations": {
+        "de": {"description": "das Verhältnis des oberen Werts zum Mittelwert der Verlustreduktion durch die Energieeffizienz (0,0678 / 0,03856)"},
+        "it": {"description": "il rapporto tra il valore superiore e il valore centrale della riduzione della perdita ottenuta con l'efficienza energetica (0,0678 / 0,03856)"},
+        "fr": {"description": "le rapport entre la valeur supérieure et la valeur centrale de la réduction de la perte obtenue par l'efficacité énergétique (0,0678 / 0,03856)"},
+        "es": {"description": "la relación entre el valor superior y el valor central de la reducción de la pérdida lograda con la eficiencia energética (0,0678 / 0,03856)"},
+        "zh": {"description": "能源效率的损失削减上限值与中心值之比（0.0678 / 0.03856）"},
+        "ar": {"description": "نسبة القيمة العليا إلى القيمة المركزية لتخفيض الخسارة بفضل كفاءة الطاقة (0.0678 / 0.03856)"}
+      }
     },
     {
       "words": [
@@ -13995,7 +14259,15 @@
         "variance low (system)"
       ],
       "number": 0.2667,
-      "description": "the ratio of the lower to the central loss reduction of building renovation (0.002543 / 0.009534), the relative range of its loss reduction and of its gain"
+      "description": "the ratio of the lower to the central loss reduction of building renovation (0.002543 / 0.009534), the relative range of its loss reduction and of its gain",
+      "translations": {
+        "de": {"description": "das Verhältnis des unteren Werts zum Mittelwert der Verlustreduktion durch die Gebäudesanierung (0,002543 / 0,009534), der relative Bereich der Verlustreduktion und des Gewinns"},
+        "it": {"description": "il rapporto tra il valore inferiore e il valore centrale della riduzione della perdita ottenuta con la ristrutturazione edilizia (0,002543 / 0,009534), l'intervallo relativo della riduzione della perdita e del guadagno"},
+        "fr": {"description": "le rapport entre la valeur inférieure et la valeur centrale de la réduction de la perte obtenue par la rénovation des bâtiments (0,002543 / 0,009534), l'intervalle relatif de la réduction de la perte et du gain"},
+        "es": {"description": "la relación entre el valor inferior y el valor central de la reducción de la pérdida lograda con la renovación de edificios (0,002543 / 0,009534), el intervalo relativo de la reducción de la pérdida y de la ganancia"},
+        "zh": {"description": "建筑翻新的损失削减下限值与中心值之比（0.002543 / 0.009534），即其损失削减和增益的相对区间"},
+        "ar": {"description": "نسبة القيمة الدنيا إلى القيمة المركزية لتخفيض الخسارة بفضل تجديد المباني (0.002543 / 0.009534)، وهي النطاق النسبي لتخفيض الخسارة وللكسب"}
+      }
     },
     {
       "words": [
@@ -14004,7 +14276,15 @@
         "variance high (system)"
       ],
       "number": 2.1333,
-      "description": "the ratio of the upper to the central loss reduction of building renovation (0.02034 / 0.009534)"
+      "description": "the ratio of the upper to the central loss reduction of building renovation (0.02034 / 0.009534)",
+      "translations": {
+        "de": {"description": "das Verhältnis des oberen Werts zum Mittelwert der Verlustreduktion durch die Gebäudesanierung (0,02034 / 0,009534)"},
+        "it": {"description": "il rapporto tra il valore superiore e il valore centrale della riduzione della perdita ottenuta con la ristrutturazione edilizia (0,02034 / 0,009534)"},
+        "fr": {"description": "le rapport entre la valeur supérieure et la valeur centrale de la réduction de la perte obtenue par la rénovation des bâtiments (0,02034 / 0,009534)"},
+        "es": {"description": "la relación entre el valor superior y el valor central de la reducción de la pérdida lograda con la renovación de edificios (0,02034 / 0,009534)"},
+        "zh": {"description": "建筑翻新的损失削减上限值与中心值之比（0.02034 / 0.009534）"},
+        "ar": {"description": "نسبة القيمة العليا إلى القيمة المركزية لتخفيض الخسارة بفضل تجديد المباني (0.02034 / 0.009534)"}
+      }
     },
     {
       "words": [
@@ -14013,7 +14293,15 @@
         "variance low (system)"
       ],
       "number": 0.3845,
-      "description": "the ratio of the lower to the central loss reduction of heat pumps (0.004237 / 0.01102), the relative range of its loss reduction and of its gain"
+      "description": "the ratio of the lower to the central loss reduction of heat pumps (0.004237 / 0.01102), the relative range of its loss reduction and of its gain",
+      "translations": {
+        "de": {"description": "das Verhältnis des unteren Werts zum Mittelwert der Verlustreduktion durch Wärmepumpen (0,004237 / 0,01102), der relative Bereich der Verlustreduktion und des Gewinns"},
+        "it": {"description": "il rapporto tra il valore inferiore e il valore centrale della riduzione della perdita ottenuta con le pompe di calore (0,004237 / 0,01102), l'intervallo relativo della riduzione della perdita e del guadagno"},
+        "fr": {"description": "le rapport entre la valeur inférieure et la valeur centrale de la réduction de la perte obtenue par les pompes à chaleur (0,004237 / 0,01102), l'intervalle relatif de la réduction de la perte et du gain"},
+        "es": {"description": "la relación entre el valor inferior y el valor central de la reducción de la pérdida lograda con las bombas de calor (0,004237 / 0,01102), el intervalo relativo de la reducción de la pérdida y de la ganancia"},
+        "zh": {"description": "热泵的损失削减下限值与中心值之比（0.004237 / 0.01102），即其损失削减和增益的相对区间"},
+        "ar": {"description": "نسبة القيمة الدنيا إلى القيمة المركزية لتخفيض الخسارة بفضل المضخات الحرارية (0.004237 / 0.01102)، وهي النطاق النسبي لتخفيض الخسارة وللكسب"}
+      }
     },
     {
       "words": [
@@ -14022,7 +14310,15 @@
         "variance high (system)"
       ],
       "number": 1.8456,
-      "description": "the ratio of the upper to the central loss reduction of heat pumps (0.02034 / 0.01102)"
+      "description": "the ratio of the upper to the central loss reduction of heat pumps (0.02034 / 0.01102)",
+      "translations": {
+        "de": {"description": "das Verhältnis des oberen Werts zum Mittelwert der Verlustreduktion durch Wärmepumpen (0,02034 / 0,01102)"},
+        "it": {"description": "il rapporto tra il valore superiore e il valore centrale della riduzione della perdita ottenuta con le pompe di calore (0,02034 / 0,01102)"},
+        "fr": {"description": "le rapport entre la valeur supérieure et la valeur centrale de la réduction de la perte obtenue par les pompes à chaleur (0,02034 / 0,01102)"},
+        "es": {"description": "la relación entre el valor superior y el valor central de la reducción de la pérdida lograda con las bombas de calor (0,02034 / 0,01102)"},
+        "zh": {"description": "热泵的损失削减上限值与中心值之比（0.02034 / 0.01102）"},
+        "ar": {"description": "نسبة القيمة العليا إلى القيمة المركزية لتخفيض الخسارة بفضل المضخات الحرارية (0.02034 / 0.01102)"}
+      }
     },
     {
       "words": [
@@ -14031,7 +14327,15 @@
         "variance low (system)"
       ],
       "number": 0.2909,
-      "description": "the ratio of the lower to the central loss reduction of district heating (0.001356 / 0.004661), the relative range of its loss reduction and of its gain"
+      "description": "the ratio of the lower to the central loss reduction of district heating (0.001356 / 0.004661), the relative range of its loss reduction and of its gain",
+      "translations": {
+        "de": {"description": "das Verhältnis des unteren Werts zum Mittelwert der Verlustreduktion durch die Fernwärme (0,001356 / 0,004661), der relative Bereich der Verlustreduktion und des Gewinns"},
+        "it": {"description": "il rapporto tra il valore inferiore e il valore centrale della riduzione della perdita ottenuta con il teleriscaldamento (0,001356 / 0,004661), l'intervallo relativo della riduzione della perdita e del guadagno"},
+        "fr": {"description": "le rapport entre la valeur inférieure et la valeur centrale de la réduction de la perte obtenue par le chauffage urbain (0,001356 / 0,004661), l'intervalle relatif de la réduction de la perte et du gain"},
+        "es": {"description": "la relación entre el valor inferior y el valor central de la reducción de la pérdida lograda con la calefacción urbana (0,001356 / 0,004661), el intervalo relativo de la reducción de la pérdida y de la ganancia"},
+        "zh": {"description": "区域供暖的损失削减下限值与中心值之比（0.001356 / 0.004661），即其损失削减和增益的相对区间"},
+        "ar": {"description": "نسبة القيمة الدنيا إلى القيمة المركزية لتخفيض الخسارة بفضل تدفئة المناطق (0.001356 / 0.004661)، وهي النطاق النسبي لتخفيض الخسارة وللكسب"}
+      }
     },
     {
       "words": [
@@ -14040,7 +14344,15 @@
         "variance high (system)"
       ],
       "number": 2.0364,
-      "description": "the ratio of the upper to the central loss reduction of district heating (0.009492 / 0.004661)"
+      "description": "the ratio of the upper to the central loss reduction of district heating (0.009492 / 0.004661)",
+      "translations": {
+        "de": {"description": "das Verhältnis des oberen Werts zum Mittelwert der Verlustreduktion durch die Fernwärme (0,009492 / 0,004661)"},
+        "it": {"description": "il rapporto tra il valore superiore e il valore centrale della riduzione della perdita ottenuta con il teleriscaldamento (0,009492 / 0,004661)"},
+        "fr": {"description": "le rapport entre la valeur supérieure et la valeur centrale de la réduction de la perte obtenue par le chauffage urbain (0,009492 / 0,004661)"},
+        "es": {"description": "la relación entre el valor superior y el valor central de la reducción de la pérdida lograda con la calefacción urbana (0,009492 / 0,004661)"},
+        "zh": {"description": "区域供暖的损失削减上限值与中心值之比（0.009492 / 0.004661）"},
+        "ar": {"description": "نسبة القيمة العليا إلى القيمة المركزية لتخفيض الخسارة بفضل تدفئة المناطق (0.009492 / 0.004661)"}
+      }
     },
     {
       "words": [
@@ -14049,7 +14361,15 @@
         "variance low (system)"
       ],
       "number": 0.4063,
-      "description": "the ratio of the lower to the central loss reduction of solar energy (0.02712 / 0.06674), the relative range of its loss reduction and of its gain"
+      "description": "the ratio of the lower to the central loss reduction of solar energy (0.02712 / 0.06674), the relative range of its loss reduction and of its gain",
+      "translations": {
+        "de": {"description": "das Verhältnis des unteren Werts zum Mittelwert der Verlustreduktion durch die Solarenergie (0,02712 / 0,06674), der relative Bereich der Verlustreduktion und des Gewinns"},
+        "it": {"description": "il rapporto tra il valore inferiore e il valore centrale della riduzione della perdita ottenuta con l'energia solare (0,02712 / 0,06674), l'intervallo relativo della riduzione della perdita e del guadagno"},
+        "fr": {"description": "le rapport entre la valeur inférieure et la valeur centrale de la réduction de la perte obtenue par l'énergie solaire (0,02712 / 0,06674), l'intervalle relatif de la réduction de la perte et du gain"},
+        "es": {"description": "la relación entre el valor inferior y el valor central de la reducción de la pérdida lograda con la energía solar (0,02712 / 0,06674), el intervalo relativo de la reducción de la pérdida y de la ganancia"},
+        "zh": {"description": "太阳能的损失削减下限值与中心值之比（0.02712 / 0.06674），即其损失削减和增益的相对区间"},
+        "ar": {"description": "نسبة القيمة الدنيا إلى القيمة المركزية لتخفيض الخسارة بفضل الطاقة الشمسية (0.02712 / 0.06674)، وهي النطاق النسبي لتخفيض الخسارة وللكسب"}
+      }
     },
     {
       "words": [
@@ -14058,7 +14378,15 @@
         "variance high (system)"
       ],
       "number": 1.6888,
-      "description": "the ratio of the upper to the central loss reduction of solar energy (0.1127 / 0.06674)"
+      "description": "the ratio of the upper to the central loss reduction of solar energy (0.1127 / 0.06674)",
+      "translations": {
+        "de": {"description": "das Verhältnis des oberen Werts zum Mittelwert der Verlustreduktion durch die Solarenergie (0,1127 / 0,06674)"},
+        "it": {"description": "il rapporto tra il valore superiore e il valore centrale della riduzione della perdita ottenuta con l'energia solare (0,1127 / 0,06674)"},
+        "fr": {"description": "le rapport entre la valeur supérieure et la valeur centrale de la réduction de la perte obtenue par l'énergie solaire (0,1127 / 0,06674)"},
+        "es": {"description": "la relación entre el valor superior y el valor central de la reducción de la pérdida lograda con la energía solar (0,1127 / 0,06674)"},
+        "zh": {"description": "太阳能的损失削减上限值与中心值之比（0.1127 / 0.06674）"},
+        "ar": {"description": "نسبة القيمة العليا إلى القيمة المركزية لتخفيض الخسارة بفضل الطاقة الشمسية (0.1127 / 0.06674)"}
+      }
     },
     {
       "words": [
@@ -14067,7 +14395,15 @@
         "variance low (system)"
       ],
       "number": 0.4773,
-      "description": "the ratio of the lower to the central loss reduction of wind energy (0.02492 / 0.0522), the relative range of its loss reduction and of its gain"
+      "description": "the ratio of the lower to the central loss reduction of wind energy (0.02492 / 0.0522), the relative range of its loss reduction and of its gain",
+      "translations": {
+        "de": {"description": "das Verhältnis des unteren Werts zum Mittelwert der Verlustreduktion durch die Windenergie (0,02492 / 0,0522), der relative Bereich der Verlustreduktion und des Gewinns"},
+        "it": {"description": "il rapporto tra il valore inferiore e il valore centrale della riduzione della perdita ottenuta con l'energia eolica (0,02492 / 0,0522), l'intervallo relativo della riduzione della perdita e del guadagno"},
+        "fr": {"description": "le rapport entre la valeur inférieure et la valeur centrale de la réduction de la perte obtenue par l'énergie éolienne (0,02492 / 0,0522), l'intervalle relatif de la réduction de la perte et du gain"},
+        "es": {"description": "la relación entre el valor inferior y el valor central de la reducción de la pérdida lograda con la energía eólica (0,02492 / 0,0522), el intervalo relativo de la reducción de la pérdida y de la ganancia"},
+        "zh": {"description": "风能的损失削减下限值与中心值之比（0.02492 / 0.0522），即其损失削减和增益的相对区间"},
+        "ar": {"description": "نسبة القيمة الدنيا إلى القيمة المركزية لتخفيض الخسارة بفضل طاقة الرياح (0.02492 / 0.0522)، وهي النطاق النسبي لتخفيض الخسارة وللكسب"}
+      }
     },
     {
       "words": [
@@ -14076,7 +14412,15 @@
         "variance high (system)"
       ],
       "number": 1.6365,
-      "description": "the ratio of the upper to the central loss reduction of wind energy (0.08543 / 0.0522)"
+      "description": "the ratio of the upper to the central loss reduction of wind energy (0.08543 / 0.0522)",
+      "translations": {
+        "de": {"description": "das Verhältnis des oberen Werts zum Mittelwert der Verlustreduktion durch die Windenergie (0,08543 / 0,0522)"},
+        "it": {"description": "il rapporto tra il valore superiore e il valore centrale della riduzione della perdita ottenuta con l'energia eolica (0,08543 / 0,0522)"},
+        "fr": {"description": "le rapport entre la valeur supérieure et la valeur centrale de la réduction de la perte obtenue par l'énergie éolienne (0,08543 / 0,0522)"},
+        "es": {"description": "la relación entre el valor superior y el valor central de la reducción de la pérdida lograda con la energía eólica (0,08543 / 0,0522)"},
+        "zh": {"description": "风能的损失削减上限值与中心值之比（0.08543 / 0.0522）"},
+        "ar": {"description": "نسبة القيمة العليا إلى القيمة المركزية لتخفيض الخسارة بفضل طاقة الرياح (0.08543 / 0.0522)"}
+      }
     },
     {
       "words": [
@@ -14085,7 +14429,15 @@
         "variance low (system)"
       ],
       "number": 0.2564,
-      "description": "the ratio of the lower to the central loss reduction of hydropower (0.001695 / 0.00661), the relative range of its loss reduction and of its gain"
+      "description": "the ratio of the lower to the central loss reduction of hydropower (0.001695 / 0.00661), the relative range of its loss reduction and of its gain",
+      "translations": {
+        "de": {"description": "das Verhältnis des unteren Werts zum Mittelwert der Verlustreduktion durch die Wasserkraft (0,001695 / 0,00661), der relative Bereich der Verlustreduktion und des Gewinns"},
+        "it": {"description": "il rapporto tra il valore inferiore e il valore centrale della riduzione della perdita ottenuta con l'energia idroelettrica (0,001695 / 0,00661), l'intervallo relativo della riduzione della perdita e del guadagno"},
+        "fr": {"description": "le rapport entre la valeur inférieure et la valeur centrale de la réduction de la perte obtenue par l'hydroélectricité (0,001695 / 0,00661), l'intervalle relatif de la réduction de la perte et du gain"},
+        "es": {"description": "la relación entre el valor inferior y el valor central de la reducción de la pérdida lograda con la energía hidroeléctrica (0,001695 / 0,00661), el intervalo relativo de la reducción de la pérdida y de la ganancia"},
+        "zh": {"description": "水电的损失削减下限值与中心值之比（0.001695 / 0.00661），即其损失削减和增益的相对区间"},
+        "ar": {"description": "نسبة القيمة الدنيا إلى القيمة المركزية لتخفيض الخسارة بفضل الطاقة الكهرومائية (0.001695 / 0.00661)، وهي النطاق النسبي لتخفيض الخسارة وللكسب"}
+      }
     },
     {
       "words": [
@@ -14094,7 +14446,15 @@
         "variance high (system)"
       ],
       "number": 2.0513,
-      "description": "the ratio of the upper to the central loss reduction of hydropower (0.01356 / 0.00661)"
+      "description": "the ratio of the upper to the central loss reduction of hydropower (0.01356 / 0.00661)",
+      "translations": {
+        "de": {"description": "das Verhältnis des oberen Werts zum Mittelwert der Verlustreduktion durch die Wasserkraft (0,01356 / 0,00661)"},
+        "it": {"description": "il rapporto tra il valore superiore e il valore centrale della riduzione della perdita ottenuta con l'energia idroelettrica (0,01356 / 0,00661)"},
+        "fr": {"description": "le rapport entre la valeur supérieure et la valeur centrale de la réduction de la perte obtenue par l'hydroélectricité (0,01356 / 0,00661)"},
+        "es": {"description": "la relación entre el valor superior y el valor central de la reducción de la pérdida lograda con la energía hidroeléctrica (0,01356 / 0,00661)"},
+        "zh": {"description": "水电的损失削减上限值与中心值之比（0.01356 / 0.00661）"},
+        "ar": {"description": "نسبة القيمة العليا إلى القيمة المركزية لتخفيض الخسارة بفضل الطاقة الكهرومائية (0.01356 / 0.00661)"}
+      }
     },
     {
       "words": [
@@ -14103,7 +14463,15 @@
         "variance low (system)"
       ],
       "number": 0.1333,
-      "description": "the ratio of the lower to the central loss reduction of nuclear energy (0.0005084 / 0.003814), the relative range of its loss reduction and of its gain"
+      "description": "the ratio of the lower to the central loss reduction of nuclear energy (0.0005084 / 0.003814), the relative range of its loss reduction and of its gain",
+      "translations": {
+        "de": {"description": "das Verhältnis des unteren Werts zum Mittelwert der Verlustreduktion durch die Kernenergie (0,0005084 / 0,003814), der relative Bereich der Verlustreduktion und des Gewinns"},
+        "it": {"description": "il rapporto tra il valore inferiore e il valore centrale della riduzione della perdita ottenuta con l'energia nucleare (0,0005084 / 0,003814), l'intervallo relativo della riduzione della perdita e del guadagno"},
+        "fr": {"description": "le rapport entre la valeur inférieure et la valeur centrale de la réduction de la perte obtenue par l'énergie nucléaire (0,0005084 / 0,003814), l'intervalle relatif de la réduction de la perte et du gain"},
+        "es": {"description": "la relación entre el valor inferior y el valor central de la reducción de la pérdida lograda con la energía nuclear (0,0005084 / 0,003814), el intervalo relativo de la reducción de la pérdida y de la ganancia"},
+        "zh": {"description": "核能的损失削减下限值与中心值之比（0.0005084 / 0.003814），即其损失削减和增益的相对区间"},
+        "ar": {"description": "نسبة القيمة الدنيا إلى القيمة المركزية لتخفيض الخسارة بفضل الطاقة النووية (0.0005084 / 0.003814)، وهي النطاق النسبي لتخفيض الخسارة وللكسب"}
+      }
     },
     {
       "words": [
@@ -14112,7 +14480,15 @@
         "variance high (system)"
       ],
       "number": 2.3997,
-      "description": "the ratio of the upper to the central loss reduction of nuclear energy (0.009152 / 0.003814)"
+      "description": "the ratio of the upper to the central loss reduction of nuclear energy (0.009152 / 0.003814)",
+      "translations": {
+        "de": {"description": "das Verhältnis des oberen Werts zum Mittelwert der Verlustreduktion durch die Kernenergie (0,009152 / 0,003814)"},
+        "it": {"description": "il rapporto tra il valore superiore e il valore centrale della riduzione della perdita ottenuta con l'energia nucleare (0,009152 / 0,003814)"},
+        "fr": {"description": "le rapport entre la valeur supérieure et la valeur centrale de la réduction de la perte obtenue par l'énergie nucléaire (0,009152 / 0,003814)"},
+        "es": {"description": "la relación entre el valor superior y el valor central de la reducción de la pérdida lograda con la energía nuclear (0,009152 / 0,003814)"},
+        "zh": {"description": "核能的损失削减上限值与中心值之比（0.009152 / 0.003814）"},
+        "ar": {"description": "نسبة القيمة العليا إلى القيمة المركزية لتخفيض الخسارة بفضل الطاقة النووية (0.009152 / 0.003814)"}
+      }
     },
     {
       "words": [
@@ -14121,7 +14497,15 @@
         "variance low (system)"
       ],
       "number": 0.1818,
-      "description": "the ratio of the lower to the central loss reduction of geothermal energy (0.0006779 / 0.003729), the relative range of its loss reduction and of its gain"
+      "description": "the ratio of the lower to the central loss reduction of geothermal energy (0.0006779 / 0.003729), the relative range of its loss reduction and of its gain",
+      "translations": {
+        "de": {"description": "das Verhältnis des unteren Werts zum Mittelwert der Verlustreduktion durch die Geothermie (0,0006779 / 0,003729), der relative Bereich der Verlustreduktion und des Gewinns"},
+        "it": {"description": "il rapporto tra il valore inferiore e il valore centrale della riduzione della perdita ottenuta con l'energia geotermica (0,0006779 / 0,003729), l'intervallo relativo della riduzione della perdita e del guadagno"},
+        "fr": {"description": "le rapport entre la valeur inférieure et la valeur centrale de la réduction de la perte obtenue par l'énergie géothermique (0,0006779 / 0,003729), l'intervalle relatif de la réduction de la perte et du gain"},
+        "es": {"description": "la relación entre el valor inferior y el valor central de la reducción de la pérdida lograda con la energía geotérmica (0,0006779 / 0,003729), el intervalo relativo de la reducción de la pérdida y de la ganancia"},
+        "zh": {"description": "地热能的损失削减下限值与中心值之比（0.0006779 / 0.003729），即其损失削减和增益的相对区间"},
+        "ar": {"description": "نسبة القيمة الدنيا إلى القيمة المركزية لتخفيض الخسارة بفضل الطاقة الحرارية الأرضية (0.0006779 / 0.003729)، وهي النطاق النسبي لتخفيض الخسارة وللكسب"}
+      }
     },
     {
       "words": [
@@ -14130,7 +14514,15 @@
         "variance high (system)"
       ],
       "number": 2.2272,
-      "description": "the ratio of the upper to the central loss reduction of geothermal energy (0.008305 / 0.003729)"
+      "description": "the ratio of the upper to the central loss reduction of geothermal energy (0.008305 / 0.003729)",
+      "translations": {
+        "de": {"description": "das Verhältnis des oberen Werts zum Mittelwert der Verlustreduktion durch die Geothermie (0,008305 / 0,003729)"},
+        "it": {"description": "il rapporto tra il valore superiore e il valore centrale della riduzione della perdita ottenuta con l'energia geotermica (0,008305 / 0,003729)"},
+        "fr": {"description": "le rapport entre la valeur supérieure et la valeur centrale de la réduction de la perte obtenue par l'énergie géothermique (0,008305 / 0,003729)"},
+        "es": {"description": "la relación entre el valor superior y el valor central de la reducción de la pérdida lograda con la energía geotérmica (0,008305 / 0,003729)"},
+        "zh": {"description": "地热能的损失削减上限值与中心值之比（0.008305 / 0.003729）"},
+        "ar": {"description": "نسبة القيمة العليا إلى القيمة المركزية لتخفيض الخسارة بفضل الطاقة الحرارية الأرضية (0.008305 / 0.003729)"}
+      }
     },
     {
       "words": [
@@ -14139,7 +14531,15 @@
         "variance low (system)"
       ],
       "number": 0.2917,
-      "description": "the ratio of the lower to the central loss reduction of energy storage (0.003559 / 0.0122), the relative range of its loss reduction and of its gain"
+      "description": "the ratio of the lower to the central loss reduction of energy storage (0.003559 / 0.0122), the relative range of its loss reduction and of its gain",
+      "translations": {
+        "de": {"description": "das Verhältnis des unteren Werts zum Mittelwert der Verlustreduktion durch Energiespeicher (0,003559 / 0,0122), der relative Bereich der Verlustreduktion und des Gewinns"},
+        "it": {"description": "il rapporto tra il valore inferiore e il valore centrale della riduzione della perdita ottenuta con l'accumulo di energia (0,003559 / 0,0122), l'intervallo relativo della riduzione della perdita e del guadagno"},
+        "fr": {"description": "le rapport entre la valeur inférieure et la valeur centrale de la réduction de la perte obtenue par le stockage d'énergie (0,003559 / 0,0122), l'intervalle relatif de la réduction de la perte et du gain"},
+        "es": {"description": "la relación entre el valor inferior y el valor central de la reducción de la pérdida lograda con el almacenamiento de energía (0,003559 / 0,0122), el intervalo relativo de la reducción de la pérdida y de la ganancia"},
+        "zh": {"description": "储能的损失削减下限值与中心值之比（0.003559 / 0.0122），即其损失削减和增益的相对区间"},
+        "ar": {"description": "نسبة القيمة الدنيا إلى القيمة المركزية لتخفيض الخسارة بفضل تخزين الطاقة (0.003559 / 0.0122)، وهي النطاق النسبي لتخفيض الخسارة وللكسب"}
+      }
     },
     {
       "words": [
@@ -14148,7 +14548,15 @@
         "variance high (system)"
       ],
       "number": 1.8755,
-      "description": "the ratio of the upper to the central loss reduction of energy storage (0.02288 / 0.0122)"
+      "description": "the ratio of the upper to the central loss reduction of energy storage (0.02288 / 0.0122)",
+      "translations": {
+        "de": {"description": "das Verhältnis des oberen Werts zum Mittelwert der Verlustreduktion durch Energiespeicher (0,02288 / 0,0122)"},
+        "it": {"description": "il rapporto tra il valore superiore e il valore centrale della riduzione della perdita ottenuta con l'accumulo di energia (0,02288 / 0,0122)"},
+        "fr": {"description": "le rapport entre la valeur supérieure et la valeur centrale de la réduction de la perte obtenue par le stockage d'énergie (0,02288 / 0,0122)"},
+        "es": {"description": "la relación entre el valor superior y el valor central de la reducción de la pérdida lograda con el almacenamiento de energía (0,02288 / 0,0122)"},
+        "zh": {"description": "储能的损失削减上限值与中心值之比（0.02288 / 0.0122）"},
+        "ar": {"description": "نسبة القيمة العليا إلى القيمة المركزية لتخفيض الخسارة بفضل تخزين الطاقة (0.02288 / 0.0122)"}
+      }
     },
     {
       "words": [
@@ -14157,7 +14565,15 @@
         "variance low (system)"
       ],
       "number": 0.3077,
-      "description": "the ratio of the lower to the central loss reduction of grid expansion (0.004237 / 0.01377), the relative range of its loss reduction and of its gain"
+      "description": "the ratio of the lower to the central loss reduction of grid expansion (0.004237 / 0.01377), the relative range of its loss reduction and of its gain",
+      "translations": {
+        "de": {"description": "das Verhältnis des unteren Werts zum Mittelwert der Verlustreduktion durch den Netzausbau (0,004237 / 0,01377), der relative Bereich der Verlustreduktion und des Gewinns"},
+        "it": {"description": "il rapporto tra il valore inferiore e il valore centrale della riduzione della perdita ottenuta con l'espansione della rete (0,004237 / 0,01377), l'intervallo relativo della riduzione della perdita e del guadagno"},
+        "fr": {"description": "le rapport entre la valeur inférieure et la valeur centrale de la réduction de la perte obtenue par l'extension du réseau (0,004237 / 0,01377), l'intervalle relatif de la réduction de la perte et du gain"},
+        "es": {"description": "la relación entre el valor inferior y el valor central de la reducción de la pérdida lograda con la expansión de la red eléctrica (0,004237 / 0,01377), el intervalo relativo de la reducción de la pérdida y de la ganancia"},
+        "zh": {"description": "电网扩建的损失削减下限值与中心值之比（0.004237 / 0.01377），即其损失削减和增益的相对区间"},
+        "ar": {"description": "نسبة القيمة الدنيا إلى القيمة المركزية لتخفيض الخسارة بفضل توسيع الشبكة (0.004237 / 0.01377)، وهي النطاق النسبي لتخفيض الخسارة وللكسب"}
+      }
     },
     {
       "words": [
@@ -14166,7 +14582,15 @@
         "variance high (system)"
       ],
       "number": 1.9694,
-      "description": "the ratio of the upper to the central loss reduction of grid expansion (0.02712 / 0.01377)"
+      "description": "the ratio of the upper to the central loss reduction of grid expansion (0.02712 / 0.01377)",
+      "translations": {
+        "de": {"description": "das Verhältnis des oberen Werts zum Mittelwert der Verlustreduktion durch den Netzausbau (0,02712 / 0,01377)"},
+        "it": {"description": "il rapporto tra il valore superiore e il valore centrale della riduzione della perdita ottenuta con l'espansione della rete (0,02712 / 0,01377)"},
+        "fr": {"description": "le rapport entre la valeur supérieure et la valeur centrale de la réduction de la perte obtenue par l'extension du réseau (0,02712 / 0,01377)"},
+        "es": {"description": "la relación entre el valor superior y el valor central de la reducción de la pérdida lograda con la expansión de la red eléctrica (0,02712 / 0,01377)"},
+        "zh": {"description": "电网扩建的损失削减上限值与中心值之比（0.02712 / 0.01377）"},
+        "ar": {"description": "نسبة القيمة العليا إلى القيمة المركزية لتخفيض الخسارة بفضل توسيع الشبكة (0.02712 / 0.01377)"}
+      }
     },
     {
       "words": [
@@ -14175,7 +14599,15 @@
         "variance low (system)"
       ],
       "number": 0.3847,
-      "description": "the ratio of the lower to the central loss reduction of electrification (0.008475 / 0.02203), the relative range of its loss reduction and of its gain"
+      "description": "the ratio of the lower to the central loss reduction of electrification (0.008475 / 0.02203), the relative range of its loss reduction and of its gain",
+      "translations": {
+        "de": {"description": "das Verhältnis des unteren Werts zum Mittelwert der Verlustreduktion durch die Elektrifizierung (0,008475 / 0,02203), der relative Bereich der Verlustreduktion und des Gewinns"},
+        "it": {"description": "il rapporto tra il valore inferiore e il valore centrale della riduzione della perdita ottenuta con l'elettrificazione (0,008475 / 0,02203), l'intervallo relativo della riduzione della perdita e del guadagno"},
+        "fr": {"description": "le rapport entre la valeur inférieure et la valeur centrale de la réduction de la perte obtenue par l'électrification (0,008475 / 0,02203), l'intervalle relatif de la réduction de la perte et du gain"},
+        "es": {"description": "la relación entre el valor inferior y el valor central de la reducción de la pérdida lograda con la electrificación (0,008475 / 0,02203), el intervalo relativo de la reducción de la pérdida y de la ganancia"},
+        "zh": {"description": "电气化的损失削减下限值与中心值之比（0.008475 / 0.02203），即其损失削减和增益的相对区间"},
+        "ar": {"description": "نسبة القيمة الدنيا إلى القيمة المركزية لتخفيض الخسارة بفضل الكهربة (0.008475 / 0.02203)، وهي النطاق النسبي لتخفيض الخسارة وللكسب"}
+      }
     },
     {
       "words": [
@@ -14184,7 +14616,15 @@
         "variance high (system)"
       ],
       "number": 1.8465,
-      "description": "the ratio of the upper to the central loss reduction of electrification (0.04068 / 0.02203)"
+      "description": "the ratio of the upper to the central loss reduction of electrification (0.04068 / 0.02203)",
+      "translations": {
+        "de": {"description": "das Verhältnis des oberen Werts zum Mittelwert der Verlustreduktion durch die Elektrifizierung (0,04068 / 0,02203)"},
+        "it": {"description": "il rapporto tra il valore superiore e il valore centrale della riduzione della perdita ottenuta con l'elettrificazione (0,04068 / 0,02203)"},
+        "fr": {"description": "le rapport entre la valeur supérieure et la valeur centrale de la réduction de la perte obtenue par l'électrification (0,04068 / 0,02203)"},
+        "es": {"description": "la relación entre el valor superior y el valor central de la reducción de la pérdida lograda con la electrificación (0,04068 / 0,02203)"},
+        "zh": {"description": "电气化的损失削减上限值与中心值之比（0.04068 / 0.02203）"},
+        "ar": {"description": "نسبة القيمة العليا إلى القيمة المركزية لتخفيض الخسارة بفضل الكهربة (0.04068 / 0.02203)"}
+      }
     },
     {
       "words": [
@@ -14193,7 +14633,15 @@
         "variance low (system)"
       ],
       "number": 0.2424,
-      "description": "the ratio of the lower to the central loss reduction of public transport (0.000678 / 0.002797), the relative range of its loss reduction and of its gain"
+      "description": "the ratio of the lower to the central loss reduction of public transport (0.000678 / 0.002797), the relative range of its loss reduction and of its gain",
+      "translations": {
+        "de": {"description": "das Verhältnis des unteren Werts zum Mittelwert der Verlustreduktion durch den öffentlichen Verkehr (0,000678 / 0,002797), der relative Bereich der Verlustreduktion und des Gewinns"},
+        "it": {"description": "il rapporto tra il valore inferiore e il valore centrale della riduzione della perdita ottenuta con il trasporto pubblico (0,000678 / 0,002797), l'intervallo relativo della riduzione della perdita e del guadagno"},
+        "fr": {"description": "le rapport entre la valeur inférieure et la valeur centrale de la réduction de la perte obtenue par les transports publics (0,000678 / 0,002797), l'intervalle relatif de la réduction de la perte et du gain"},
+        "es": {"description": "la relación entre el valor inferior y el valor central de la reducción de la pérdida lograda con el transporte público (0,000678 / 0,002797), el intervalo relativo de la reducción de la pérdida y de la ganancia"},
+        "zh": {"description": "公共交通的损失削减下限值与中心值之比（0.000678 / 0.002797），即其损失削减和增益的相对区间"},
+        "ar": {"description": "نسبة القيمة الدنيا إلى القيمة المركزية لتخفيض الخسارة بفضل النقل العام (0.000678 / 0.002797)، وهي النطاق النسبي لتخفيض الخسارة وللكسب"}
+      }
     },
     {
       "words": [
@@ -14202,7 +14650,15 @@
         "variance high (system)"
       ],
       "number": 2.1209,
-      "description": "the ratio of the upper to the central loss reduction of public transport (0.005932 / 0.002797)"
+      "description": "the ratio of the upper to the central loss reduction of public transport (0.005932 / 0.002797)",
+      "translations": {
+        "de": {"description": "das Verhältnis des oberen Werts zum Mittelwert der Verlustreduktion durch den öffentlichen Verkehr (0,005932 / 0,002797)"},
+        "it": {"description": "il rapporto tra il valore superiore e il valore centrale della riduzione della perdita ottenuta con il trasporto pubblico (0,005932 / 0,002797)"},
+        "fr": {"description": "le rapport entre la valeur supérieure et la valeur centrale de la réduction de la perte obtenue par les transports publics (0,005932 / 0,002797)"},
+        "es": {"description": "la relación entre el valor superior y el valor central de la reducción de la pérdida lograda con el transporte público (0,005932 / 0,002797)"},
+        "zh": {"description": "公共交通的损失削减上限值与中心值之比（0.005932 / 0.002797）"},
+        "ar": {"description": "نسبة القيمة العليا إلى القيمة المركزية لتخفيض الخسارة بفضل النقل العام (0.005932 / 0.002797)"}
+      }
     },
     {
       "words": [
@@ -14211,7 +14667,15 @@
         "variance low (system)"
       ],
       "number": 0.3847,
-      "description": "the ratio of the lower to the central loss reduction of cycling (0.0008475 / 0.002203), the relative range of its loss reduction and of its gain"
+      "description": "the ratio of the lower to the central loss reduction of cycling (0.0008475 / 0.002203), the relative range of its loss reduction and of its gain",
+      "translations": {
+        "de": {"description": "das Verhältnis des unteren Werts zum Mittelwert der Verlustreduktion durch den Radverkehr (0,0008475 / 0,002203), der relative Bereich der Verlustreduktion und des Gewinns"},
+        "it": {"description": "il rapporto tra il valore inferiore e il valore centrale della riduzione della perdita ottenuta con la mobilità ciclabile (0,0008475 / 0,002203), l'intervallo relativo della riduzione della perdita e del guadagno"},
+        "fr": {"description": "le rapport entre la valeur inférieure et la valeur centrale de la réduction de la perte obtenue par la mobilité à vélo (0,0008475 / 0,002203), l'intervalle relatif de la réduction de la perte et du gain"},
+        "es": {"description": "la relación entre el valor inferior y el valor central de la reducción de la pérdida lograda con la movilidad ciclista (0,0008475 / 0,002203), el intervalo relativo de la reducción de la pérdida y de la ganancia"},
+        "zh": {"description": "自行车出行的损失削减下限值与中心值之比（0.0008475 / 0.002203），即其损失削减和增益的相对区间"},
+        "ar": {"description": "نسبة القيمة الدنيا إلى القيمة المركزية لتخفيض الخسارة بفضل ركوب الدراجات (0.0008475 / 0.002203)، وهي النطاق النسبي لتخفيض الخسارة وللكسب"}
+      }
     },
     {
       "words": [
@@ -14220,7 +14684,15 @@
         "variance high (system)"
       ],
       "number": 1.8465,
-      "description": "the ratio of the upper to the central loss reduction of cycling (0.004068 / 0.002203)"
+      "description": "the ratio of the upper to the central loss reduction of cycling (0.004068 / 0.002203)",
+      "translations": {
+        "de": {"description": "das Verhältnis des oberen Werts zum Mittelwert der Verlustreduktion durch den Radverkehr (0,004068 / 0,002203)"},
+        "it": {"description": "il rapporto tra il valore superiore e il valore centrale della riduzione della perdita ottenuta con la mobilità ciclabile (0,004068 / 0,002203)"},
+        "fr": {"description": "le rapport entre la valeur supérieure et la valeur centrale de la réduction de la perte obtenue par la mobilité à vélo (0,004068 / 0,002203)"},
+        "es": {"description": "la relación entre el valor superior y el valor central de la reducción de la pérdida lograda con la movilidad ciclista (0,004068 / 0,002203)"},
+        "zh": {"description": "自行车出行的损失削减上限值与中心值之比（0.004068 / 0.002203）"},
+        "ar": {"description": "نسبة القيمة العليا إلى القيمة المركزية لتخفيض الخسارة بفضل ركوب الدراجات (0.004068 / 0.002203)"}
+      }
     },
     {
       "words": [
@@ -14229,7 +14701,15 @@
         "variance low (system)"
       ],
       "number": 0.1905,
-      "description": "the ratio of the lower to the central loss reduction of speed limit (0.0000678 / 0.0003559), the relative range of its loss reduction and of its gain"
+      "description": "the ratio of the lower to the central loss reduction of speed limit (0.0000678 / 0.0003559), the relative range of its loss reduction and of its gain",
+      "translations": {
+        "de": {"description": "das Verhältnis des unteren Werts zum Mittelwert der Verlustreduktion durch das Tempolimit (0,0000678 / 0,0003559), der relative Bereich der Verlustreduktion und des Gewinns"},
+        "it": {"description": "il rapporto tra il valore inferiore e il valore centrale della riduzione della perdita ottenuta con il limite di velocità (0,0000678 / 0,0003559), l'intervallo relativo della riduzione della perdita e del guadagno"},
+        "fr": {"description": "le rapport entre la valeur inférieure et la valeur centrale de la réduction de la perte obtenue par la limitation de vitesse (0,0000678 / 0,0003559), l'intervalle relatif de la réduction de la perte et du gain"},
+        "es": {"description": "la relación entre el valor inferior y el valor central de la reducción de la pérdida lograda con el límite de velocidad (0,0000678 / 0,0003559), el intervalo relativo de la reducción de la pérdida y de la ganancia"},
+        "zh": {"description": "限速的损失削减下限值与中心值之比（0.0000678 / 0.0003559），即其损失削减和增益的相对区间"},
+        "ar": {"description": "نسبة القيمة الدنيا إلى القيمة المركزية لتخفيض الخسارة بفضل حد السرعة (0.0000678 / 0.0003559)، وهي النطاق النسبي لتخفيض الخسارة وللكسب"}
+      }
     },
     {
       "words": [
@@ -14238,7 +14718,15 @@
         "variance high (system)"
       ],
       "number": 2.3812,
-      "description": "the ratio of the upper to the central loss reduction of speed limit (0.0008475 / 0.0003559)"
+      "description": "the ratio of the upper to the central loss reduction of speed limit (0.0008475 / 0.0003559)",
+      "translations": {
+        "de": {"description": "das Verhältnis des oberen Werts zum Mittelwert der Verlustreduktion durch das Tempolimit (0,0008475 / 0,0003559)"},
+        "it": {"description": "il rapporto tra il valore superiore e il valore centrale della riduzione della perdita ottenuta con il limite di velocità (0,0008475 / 0,0003559)"},
+        "fr": {"description": "le rapport entre la valeur supérieure et la valeur centrale de la réduction de la perte obtenue par la limitation de vitesse (0,0008475 / 0,0003559)"},
+        "es": {"description": "la relación entre el valor superior y el valor central de la reducción de la pérdida lograda con el límite de velocidad (0,0008475 / 0,0003559)"},
+        "zh": {"description": "限速的损失削减上限值与中心值之比（0.0008475 / 0.0003559）"},
+        "ar": {"description": "نسبة القيمة العليا إلى القيمة المركزية لتخفيض الخسارة بفضل حد السرعة (0.0008475 / 0.0003559)"}
+      }
     },
     {
       "words": [
@@ -14247,7 +14735,15 @@
         "variance low (system)"
       ],
       "number": 0.3333,
-      "description": "the ratio of the lower to the central loss reduction of carbon price (0.01017 / 0.03051), the relative range of its loss reduction and of its gain"
+      "description": "the ratio of the lower to the central loss reduction of carbon price (0.01017 / 0.03051), the relative range of its loss reduction and of its gain",
+      "translations": {
+        "de": {"description": "das Verhältnis des unteren Werts zum Mittelwert der Verlustreduktion durch den CO2-Preis (0,01017 / 0,03051), der relative Bereich der Verlustreduktion und des Gewinns"},
+        "it": {"description": "il rapporto tra il valore inferiore e il valore centrale della riduzione della perdita ottenuta con il prezzo del carbonio (0,01017 / 0,03051), l'intervallo relativo della riduzione della perdita e del guadagno"},
+        "fr": {"description": "le rapport entre la valeur inférieure et la valeur centrale de la réduction de la perte obtenue par le prix du carbone (0,01017 / 0,03051), l'intervalle relatif de la réduction de la perte et du gain"},
+        "es": {"description": "la relación entre el valor inferior y el valor central de la reducción de la pérdida lograda con el precio del carbono (0,01017 / 0,03051), el intervalo relativo de la reducción de la pérdida y de la ganancia"},
+        "zh": {"description": "碳价格的损失削减下限值与中心值之比（0.01017 / 0.03051），即其损失削减和增益的相对区间"},
+        "ar": {"description": "نسبة القيمة الدنيا إلى القيمة المركزية لتخفيض الخسارة بفضل سعر الكربون (0.01017 / 0.03051)، وهي النطاق النسبي لتخفيض الخسارة وللكسب"}
+      }
     },
     {
       "words": [
@@ -14256,7 +14752,15 @@
         "variance high (system)"
       ],
       "number": 1.9999,
-      "description": "the ratio of the upper to the central loss reduction of carbon price (0.06102 / 0.03051)"
+      "description": "the ratio of the upper to the central loss reduction of carbon price (0.06102 / 0.03051)",
+      "translations": {
+        "de": {"description": "das Verhältnis des oberen Werts zum Mittelwert der Verlustreduktion durch den CO2-Preis (0,06102 / 0,03051)"},
+        "it": {"description": "il rapporto tra il valore superiore e il valore centrale della riduzione della perdita ottenuta con il prezzo del carbonio (0,06102 / 0,03051)"},
+        "fr": {"description": "le rapport entre la valeur supérieure et la valeur centrale de la réduction de la perte obtenue par le prix du carbone (0,06102 / 0,03051)"},
+        "es": {"description": "la relación entre el valor superior y el valor central de la reducción de la pérdida lograda con el precio del carbono (0,06102 / 0,03051)"},
+        "zh": {"description": "碳价格的损失削减上限值与中心值之比（0.06102 / 0.03051）"},
+        "ar": {"description": "نسبة القيمة العليا إلى القيمة المركزية لتخفيض الخسارة بفضل سعر الكربون (0.06102 / 0.03051)"}
+      }
     },
     {
       "words": [
@@ -14265,7 +14769,15 @@
         "variance low (system)"
       ],
       "number": 0.2424,
-      "description": "the ratio of the lower to the central loss reduction of climate dividend (0.001356 / 0.005593), the relative range of its loss reduction and of its gain"
+      "description": "the ratio of the lower to the central loss reduction of climate dividend (0.001356 / 0.005593), the relative range of its loss reduction and of its gain",
+      "translations": {
+        "de": {"description": "das Verhältnis des unteren Werts zum Mittelwert der Verlustreduktion durch das Klimageld (0,001356 / 0,005593), der relative Bereich der Verlustreduktion und des Gewinns"},
+        "it": {"description": "il rapporto tra il valore inferiore e il valore centrale della riduzione della perdita ottenuta con il dividendo climatico (0,001356 / 0,005593), l'intervallo relativo della riduzione della perdita e del guadagno"},
+        "fr": {"description": "le rapport entre la valeur inférieure et la valeur centrale de la réduction de la perte obtenue par le dividende climatique (0,001356 / 0,005593), l'intervalle relatif de la réduction de la perte et du gain"},
+        "es": {"description": "la relación entre el valor inferior y el valor central de la reducción de la pérdida lograda con el dividendo climático (0,001356 / 0,005593), el intervalo relativo de la reducción de la pérdida y de la ganancia"},
+        "zh": {"description": "气候红利的损失削减下限值与中心值之比（0.001356 / 0.005593），即其损失削减和增益的相对区间"},
+        "ar": {"description": "نسبة القيمة الدنيا إلى القيمة المركزية لتخفيض الخسارة بفضل العائد المناخي (0.001356 / 0.005593)، وهي النطاق النسبي لتخفيض الخسارة وللكسب"}
+      }
     },
     {
       "words": [
@@ -14274,7 +14786,15 @@
         "variance high (system)"
       ],
       "number": 2.1213,
-      "description": "the ratio of the upper to the central loss reduction of climate dividend (0.01186 / 0.005593)"
+      "description": "the ratio of the upper to the central loss reduction of climate dividend (0.01186 / 0.005593)",
+      "translations": {
+        "de": {"description": "das Verhältnis des oberen Werts zum Mittelwert der Verlustreduktion durch das Klimageld (0,01186 / 0,005593)"},
+        "it": {"description": "il rapporto tra il valore superiore e il valore centrale della riduzione della perdita ottenuta con il dividendo climatico (0,01186 / 0,005593)"},
+        "fr": {"description": "le rapport entre la valeur supérieure et la valeur centrale de la réduction de la perte obtenue par le dividende climatique (0,01186 / 0,005593)"},
+        "es": {"description": "la relación entre el valor superior y el valor central de la reducción de la pérdida lograda con el dividendo climático (0,01186 / 0,005593)"},
+        "zh": {"description": "气候红利的损失削减上限值与中心值之比（0.01186 / 0.005593）"},
+        "ar": {"description": "نسبة القيمة العليا إلى القيمة المركزية لتخفيض الخسارة بفضل العائد المناخي (0.01186 / 0.005593)"}
+      }
     },
     {
       "words": [
@@ -14283,7 +14803,15 @@
         "variance low (system)"
       ],
       "number": 0.3077,
-      "description": "the ratio of the lower to the central loss reduction of emissions trading (0.008474 / 0.02754), the relative range of its loss reduction and of its gain"
+      "description": "the ratio of the lower to the central loss reduction of emissions trading (0.008474 / 0.02754), the relative range of its loss reduction and of its gain",
+      "translations": {
+        "de": {"description": "das Verhältnis des unteren Werts zum Mittelwert der Verlustreduktion durch den Emissionshandel (0,008474 / 0,02754), der relative Bereich der Verlustreduktion und des Gewinns"},
+        "it": {"description": "il rapporto tra il valore inferiore e il valore centrale della riduzione della perdita ottenuta con lo scambio di quote di emissione (0,008474 / 0,02754), l'intervallo relativo della riduzione della perdita e del guadagno"},
+        "fr": {"description": "le rapport entre la valeur inférieure et la valeur centrale de la réduction de la perte obtenue par l'échange de quotas d'émission (0,008474 / 0,02754), l'intervalle relatif de la réduction de la perte et du gain"},
+        "es": {"description": "la relación entre el valor inferior y el valor central de la reducción de la pérdida lograda con el comercio de derechos de emisión (0,008474 / 0,02754), el intervalo relativo de la reducción de la pérdida y de la ganancia"},
+        "zh": {"description": "排放交易的损失削减下限值与中心值之比（0.008474 / 0.02754），即其损失削减和增益的相对区间"},
+        "ar": {"description": "نسبة القيمة الدنيا إلى القيمة المركزية لتخفيض الخسارة بفضل تداول الانبعاثات (0.008474 / 0.02754)، وهي النطاق النسبي لتخفيض الخسارة وللكسب"}
+      }
     },
     {
       "words": [
@@ -14292,7 +14820,15 @@
         "variance high (system)"
       ],
       "number": 1.9694,
-      "description": "the ratio of the upper to the central loss reduction of emissions trading (0.05424 / 0.02754)"
+      "description": "the ratio of the upper to the central loss reduction of emissions trading (0.05424 / 0.02754)",
+      "translations": {
+        "de": {"description": "das Verhältnis des oberen Werts zum Mittelwert der Verlustreduktion durch den Emissionshandel (0,05424 / 0,02754)"},
+        "it": {"description": "il rapporto tra il valore superiore e il valore centrale della riduzione della perdita ottenuta con lo scambio di quote di emissione (0,05424 / 0,02754)"},
+        "fr": {"description": "le rapport entre la valeur supérieure et la valeur centrale de la réduction de la perte obtenue par l'échange de quotas d'émission (0,05424 / 0,02754)"},
+        "es": {"description": "la relación entre el valor superior y el valor central de la reducción de la pérdida lograda con el comercio de derechos de emisión (0,05424 / 0,02754)"},
+        "zh": {"description": "排放交易的损失削减上限值与中心值之比（0.05424 / 0.02754）"},
+        "ar": {"description": "نسبة القيمة العليا إلى القيمة المركزية لتخفيض الخسارة بفضل تداول الانبعاثات (0.05424 / 0.02754)"}
+      }
     },
     {
       "words": [
@@ -14301,7 +14837,15 @@
         "variance low (system)"
       ],
       "number": 0.4375,
-      "description": "the ratio of the lower to the central loss reduction of electric mobility (0.01186 / 0.02712), the relative range of its loss reduction and of its gain"
+      "description": "the ratio of the lower to the central loss reduction of electric mobility (0.01186 / 0.02712), the relative range of its loss reduction and of its gain",
+      "translations": {
+        "de": {"description": "das Verhältnis des unteren Werts zum Mittelwert der Verlustreduktion durch die Elektromobilität (0,01186 / 0,02712), der relative Bereich der Verlustreduktion und des Gewinns"},
+        "it": {"description": "il rapporto tra il valore inferiore e il valore centrale della riduzione della perdita ottenuta con la mobilità elettrica (0,01186 / 0,02712), l'intervallo relativo della riduzione della perdita e del guadagno"},
+        "fr": {"description": "le rapport entre la valeur inférieure et la valeur centrale de la réduction de la perte obtenue par la mobilité électrique (0,01186 / 0,02712), l'intervalle relatif de la réduction de la perte et du gain"},
+        "es": {"description": "la relación entre el valor inferior y el valor central de la reducción de la pérdida lograda con la movilidad eléctrica (0,01186 / 0,02712), el intervalo relativo de la reducción de la pérdida y de la ganancia"},
+        "zh": {"description": "电动出行的损失削减下限值与中心值之比（0.01186 / 0.02712），即其损失削减和增益的相对区间"},
+        "ar": {"description": "نسبة القيمة الدنيا إلى القيمة المركزية لتخفيض الخسارة بفضل التنقل الكهربائي (0.01186 / 0.02712)، وهي النطاق النسبي لتخفيض الخسارة وللكسب"}
+      }
     },
     {
       "words": [
@@ -14310,7 +14854,15 @@
         "variance high (system)"
       ],
       "number": 1.6874,
-      "description": "the ratio of the upper to the central loss reduction of electric mobility (0.04576 / 0.02712)"
+      "description": "the ratio of the upper to the central loss reduction of electric mobility (0.04576 / 0.02712)",
+      "translations": {
+        "de": {"description": "das Verhältnis des oberen Werts zum Mittelwert der Verlustreduktion durch die Elektromobilität (0,04576 / 0,02712)"},
+        "it": {"description": "il rapporto tra il valore superiore e il valore centrale della riduzione della perdita ottenuta con la mobilità elettrica (0,04576 / 0,02712)"},
+        "fr": {"description": "le rapport entre la valeur supérieure et la valeur centrale de la réduction de la perte obtenue par la mobilité électrique (0,04576 / 0,02712)"},
+        "es": {"description": "la relación entre el valor superior y el valor central de la reducción de la pérdida lograda con la movilidad eléctrica (0,04576 / 0,02712)"},
+        "zh": {"description": "电动出行的损失削减上限值与中心值之比（0.04576 / 0.02712）"},
+        "ar": {"description": "نسبة القيمة العليا إلى القيمة المركزية لتخفيض الخسارة بفضل التنقل الكهربائي (0.04576 / 0.02712)"}
+      }
     },
     {
       "words": [
@@ -14319,7 +14871,15 @@
         "variance low (system)"
       ],
       "number": 0.2909,
-      "description": "the ratio of the lower to the central loss reduction of freight transport (0.002034 / 0.006992), the relative range of its loss reduction and of its gain"
+      "description": "the ratio of the lower to the central loss reduction of freight transport (0.002034 / 0.006992), the relative range of its loss reduction and of its gain",
+      "translations": {
+        "de": {"description": "das Verhältnis des unteren Werts zum Mittelwert der Verlustreduktion durch den Güterverkehr (0,002034 / 0,006992), der relative Bereich der Verlustreduktion und des Gewinns"},
+        "it": {"description": "il rapporto tra il valore inferiore e il valore centrale della riduzione della perdita ottenuta con il trasporto merci (0,002034 / 0,006992), l'intervallo relativo della riduzione della perdita e del guadagno"},
+        "fr": {"description": "le rapport entre la valeur inférieure et la valeur centrale de la réduction de la perte obtenue par le transport de marchandises (0,002034 / 0,006992), l'intervalle relatif de la réduction de la perte et du gain"},
+        "es": {"description": "la relación entre el valor inferior y el valor central de la reducción de la pérdida lograda con el transporte de mercancías (0,002034 / 0,006992), el intervalo relativo de la reducción de la pérdida y de la ganancia"},
+        "zh": {"description": "货物运输的损失削减下限值与中心值之比（0.002034 / 0.006992），即其损失削减和增益的相对区间"},
+        "ar": {"description": "نسبة القيمة الدنيا إلى القيمة المركزية لتخفيض الخسارة بفضل نقل البضائع (0.002034 / 0.006992)، وهي النطاق النسبي لتخفيض الخسارة وللكسب"}
+      }
     },
     {
       "words": [
@@ -14328,7 +14888,15 @@
         "variance high (system)"
       ],
       "number": 2.0362,
-      "description": "the ratio of the upper to the central loss reduction of freight transport (0.01424 / 0.006992)"
+      "description": "the ratio of the upper to the central loss reduction of freight transport (0.01424 / 0.006992)",
+      "translations": {
+        "de": {"description": "das Verhältnis des oberen Werts zum Mittelwert der Verlustreduktion durch den Güterverkehr (0,01424 / 0,006992)"},
+        "it": {"description": "il rapporto tra il valore superiore e il valore centrale della riduzione della perdita ottenuta con il trasporto merci (0,01424 / 0,006992)"},
+        "fr": {"description": "le rapport entre la valeur supérieure et la valeur centrale de la réduction de la perte obtenue par le transport de marchandises (0,01424 / 0,006992)"},
+        "es": {"description": "la relación entre el valor superior y el valor central de la reducción de la pérdida lograda con el transporte de mercancías (0,01424 / 0,006992)"},
+        "zh": {"description": "货物运输的损失削减上限值与中心值之比（0.01424 / 0.006992）"},
+        "ar": {"description": "نسبة القيمة العليا إلى القيمة المركزية لتخفيض الخسارة بفضل نقل البضائع (0.01424 / 0.006992)"}
+      }
     },
     {
       "words": [
@@ -14337,7 +14905,15 @@
         "variance low (system)"
       ],
       "number": 0.2425,
-      "description": "the ratio of the lower to the central loss reduction of circular economy (0.00339 / 0.01398), the relative range of its loss reduction and of its gain"
+      "description": "the ratio of the lower to the central loss reduction of circular economy (0.00339 / 0.01398), the relative range of its loss reduction and of its gain",
+      "translations": {
+        "de": {"description": "das Verhältnis des unteren Werts zum Mittelwert der Verlustreduktion durch die Kreislaufwirtschaft (0,00339 / 0,01398), der relative Bereich der Verlustreduktion und des Gewinns"},
+        "it": {"description": "il rapporto tra il valore inferiore e il valore centrale della riduzione della perdita ottenuta con l'economia circolare (0,00339 / 0,01398), l'intervallo relativo della riduzione della perdita e del guadagno"},
+        "fr": {"description": "le rapport entre la valeur inférieure et la valeur centrale de la réduction de la perte obtenue par l'économie circulaire (0,00339 / 0,01398), l'intervalle relatif de la réduction de la perte et du gain"},
+        "es": {"description": "la relación entre el valor inferior y el valor central de la reducción de la pérdida lograda con la economía circular (0,00339 / 0,01398), el intervalo relativo de la reducción de la pérdida y de la ganancia"},
+        "zh": {"description": "循环经济的损失削减下限值与中心值之比（0.00339 / 0.01398），即其损失削减和增益的相对区间"},
+        "ar": {"description": "نسبة القيمة الدنيا إلى القيمة المركزية لتخفيض الخسارة بفضل الاقتصاد الدائري (0.00339 / 0.01398)، وهي النطاق النسبي لتخفيض الخسارة وللكسب"}
+      }
     },
     {
       "words": [
@@ -14346,7 +14922,15 @@
         "variance high (system)"
       ],
       "number": 2.1217,
-      "description": "the ratio of the upper to the central loss reduction of circular economy (0.02966 / 0.01398)"
+      "description": "the ratio of the upper to the central loss reduction of circular economy (0.02966 / 0.01398)",
+      "translations": {
+        "de": {"description": "das Verhältnis des oberen Werts zum Mittelwert der Verlustreduktion durch die Kreislaufwirtschaft (0,02966 / 0,01398)"},
+        "it": {"description": "il rapporto tra il valore superiore e il valore centrale della riduzione della perdita ottenuta con l'economia circolare (0,02966 / 0,01398)"},
+        "fr": {"description": "le rapport entre la valeur supérieure et la valeur centrale de la réduction de la perte obtenue par l'économie circulaire (0,02966 / 0,01398)"},
+        "es": {"description": "la relación entre el valor superior y el valor central de la reducción de la pérdida lograda con la economía circular (0,02966 / 0,01398)"},
+        "zh": {"description": "循环经济的损失削减上限值与中心值之比（0.02966 / 0.01398）"},
+        "ar": {"description": "نسبة القيمة العليا إلى القيمة المركزية لتخفيض الخسارة بفضل الاقتصاد الدائري (0.02966 / 0.01398)"}
+      }
     },
     {
       "words": [
@@ -14355,7 +14939,15 @@
         "variance low (system)"
       ],
       "number": 0.2564,
-      "description": "the ratio of the lower to the central loss reduction of recycling (0.0008474 / 0.003305), the relative range of its loss reduction and of its gain"
+      "description": "the ratio of the lower to the central loss reduction of recycling (0.0008474 / 0.003305), the relative range of its loss reduction and of its gain",
+      "translations": {
+        "de": {"description": "das Verhältnis des unteren Werts zum Mittelwert der Verlustreduktion durch Recycling (0,0008474 / 0,003305), der relative Bereich der Verlustreduktion und des Gewinns"},
+        "it": {"description": "il rapporto tra il valore inferiore e il valore centrale della riduzione della perdita ottenuta con il riciclaggio (0,0008474 / 0,003305), l'intervallo relativo della riduzione della perdita e del guadagno"},
+        "fr": {"description": "le rapport entre la valeur inférieure et la valeur centrale de la réduction de la perte obtenue par le recyclage (0,0008474 / 0,003305), l'intervalle relatif de la réduction de la perte et du gain"},
+        "es": {"description": "la relación entre el valor inferior y el valor central de la reducción de la pérdida lograda con el reciclaje (0,0008474 / 0,003305), el intervalo relativo de la reducción de la pérdida y de la ganancia"},
+        "zh": {"description": "回收利用的损失削减下限值与中心值之比（0.0008474 / 0.003305），即其损失削减和增益的相对区间"},
+        "ar": {"description": "نسبة القيمة الدنيا إلى القيمة المركزية لتخفيض الخسارة بفضل إعادة التدوير (0.0008474 / 0.003305)، وهي النطاق النسبي لتخفيض الخسارة وللكسب"}
+      }
     },
     {
       "words": [
@@ -14364,7 +14956,15 @@
         "variance high (system)"
       ],
       "number": 2.0513,
-      "description": "the ratio of the upper to the central loss reduction of recycling (0.00678 / 0.003305)"
+      "description": "the ratio of the upper to the central loss reduction of recycling (0.00678 / 0.003305)",
+      "translations": {
+        "de": {"description": "das Verhältnis des oberen Werts zum Mittelwert der Verlustreduktion durch Recycling (0,00678 / 0,003305)"},
+        "it": {"description": "il rapporto tra il valore superiore e il valore centrale della riduzione della perdita ottenuta con il riciclaggio (0,00678 / 0,003305)"},
+        "fr": {"description": "le rapport entre la valeur supérieure et la valeur centrale de la réduction de la perte obtenue par le recyclage (0,00678 / 0,003305)"},
+        "es": {"description": "la relación entre el valor superior y el valor central de la reducción de la pérdida lograda con el reciclaje (0,00678 / 0,003305)"},
+        "zh": {"description": "回收利用的损失削减上限值与中心值之比（0.00678 / 0.003305）"},
+        "ar": {"description": "نسبة القيمة العليا إلى القيمة المركزية لتخفيض الخسارة بفضل إعادة التدوير (0.00678 / 0.003305)"}
+      }
     },
     {
       "words": [
@@ -14373,7 +14973,15 @@
         "variance low (system)"
       ],
       "number": 0.2645,
-      "description": "the ratio of the lower to the central loss reduction of material efficiency (0.001356 / 0.005127), the relative range of its loss reduction and of its gain"
+      "description": "the ratio of the lower to the central loss reduction of material efficiency (0.001356 / 0.005127), the relative range of its loss reduction and of its gain",
+      "translations": {
+        "de": {"description": "das Verhältnis des unteren Werts zum Mittelwert der Verlustreduktion durch die Materialeffizienz (0,001356 / 0,005127), der relative Bereich der Verlustreduktion und des Gewinns"},
+        "it": {"description": "il rapporto tra il valore inferiore e il valore centrale della riduzione della perdita ottenuta con l'efficienza dei materiali (0,001356 / 0,005127), l'intervallo relativo della riduzione della perdita e del guadagno"},
+        "fr": {"description": "le rapport entre la valeur inférieure et la valeur centrale de la réduction de la perte obtenue par l'efficacité matérielle (0,001356 / 0,005127), l'intervalle relatif de la réduction de la perte et du gain"},
+        "es": {"description": "la relación entre el valor inferior y el valor central de la reducción de la pérdida lograda con la eficiencia de materiales (0,001356 / 0,005127), el intervalo relativo de la reducción de la pérdida y de la ganancia"},
+        "zh": {"description": "材料效率的损失削减下限值与中心值之比（0.001356 / 0.005127），即其损失削减和增益的相对区间"},
+        "ar": {"description": "نسبة القيمة الدنيا إلى القيمة المركزية لتخفيض الخسارة بفضل كفاءة المواد (0.001356 / 0.005127)، وهي النطاق النسبي لتخفيض الخسارة وللكسب"}
+      }
     },
     {
       "words": [
@@ -14382,7 +14990,15 @@
         "variance high (system)"
       ],
       "number": 2.0827,
-      "description": "the ratio of the upper to the central loss reduction of material efficiency (0.01068 / 0.005127)"
+      "description": "the ratio of the upper to the central loss reduction of material efficiency (0.01068 / 0.005127)",
+      "translations": {
+        "de": {"description": "das Verhältnis des oberen Werts zum Mittelwert der Verlustreduktion durch die Materialeffizienz (0,01068 / 0,005127)"},
+        "it": {"description": "il rapporto tra il valore superiore e il valore centrale della riduzione della perdita ottenuta con l'efficienza dei materiali (0,01068 / 0,005127)"},
+        "fr": {"description": "le rapport entre la valeur supérieure et la valeur centrale de la réduction de la perte obtenue par l'efficacité matérielle (0,01068 / 0,005127)"},
+        "es": {"description": "la relación entre el valor superior y el valor central de la reducción de la pérdida lograda con la eficiencia de materiales (0,01068 / 0,005127)"},
+        "zh": {"description": "材料效率的损失削减上限值与中心值之比（0.01068 / 0.005127）"},
+        "ar": {"description": "نسبة القيمة العليا إلى القيمة المركزية لتخفيض الخسارة بفضل كفاءة المواد (0.01068 / 0.005127)"}
+      }
     },
     {
       "words": [
@@ -14391,7 +15007,15 @@
         "variance low (system)"
       ],
       "number": 0.2286,
-      "description": "the ratio of the lower to the central loss reduction of sufficiency (0.001695 / 0.007415), the relative range of its loss reduction and of its gain"
+      "description": "the ratio of the lower to the central loss reduction of sufficiency (0.001695 / 0.007415), the relative range of its loss reduction and of its gain",
+      "translations": {
+        "de": {"description": "das Verhältnis des unteren Werts zum Mittelwert der Verlustreduktion durch Suffizienz (0,001695 / 0,007415), der relative Bereich der Verlustreduktion und des Gewinns"},
+        "it": {"description": "il rapporto tra il valore inferiore e il valore centrale della riduzione della perdita ottenuta con la sufficienza (0,001695 / 0,007415), l'intervallo relativo della riduzione della perdita e del guadagno"},
+        "fr": {"description": "le rapport entre la valeur inférieure et la valeur centrale de la réduction de la perte obtenue par la sobriété (0,001695 / 0,007415), l'intervalle relatif de la réduction de la perte et du gain"},
+        "es": {"description": "la relación entre el valor inferior y el valor central de la reducción de la pérdida lograda con la suficiencia (0,001695 / 0,007415), el intervalo relativo de la reducción de la pérdida y de la ganancia"},
+        "zh": {"description": "充足性的损失削减下限值与中心值之比（0.001695 / 0.007415），即其损失削减和增益的相对区间"},
+        "ar": {"description": "نسبة القيمة الدنيا إلى القيمة المركزية لتخفيض الخسارة بفضل الكفاية (0.001695 / 0.007415)، وهي النطاق النسبي لتخفيض الخسارة وللكسب"}
+      }
     },
     {
       "words": [
@@ -14400,7 +15024,15 @@
         "variance high (system)"
       ],
       "number": 2.2858,
-      "description": "the ratio of the upper to the central loss reduction of sufficiency (0.01695 / 0.007415)"
+      "description": "the ratio of the upper to the central loss reduction of sufficiency (0.01695 / 0.007415)",
+      "translations": {
+        "de": {"description": "das Verhältnis des oberen Werts zum Mittelwert der Verlustreduktion durch Suffizienz (0,01695 / 0,007415)"},
+        "it": {"description": "il rapporto tra il valore superiore e il valore centrale della riduzione della perdita ottenuta con la sufficienza (0,01695 / 0,007415)"},
+        "fr": {"description": "le rapport entre la valeur supérieure et la valeur centrale de la réduction de la perte obtenue par la sobriété (0,01695 / 0,007415)"},
+        "es": {"description": "la relación entre el valor superior y el valor central de la reducción de la pérdida lograda con la suficiencia (0,01695 / 0,007415)"},
+        "zh": {"description": "充足性的损失削减上限值与中心值之比（0.01695 / 0.007415）"},
+        "ar": {"description": "نسبة القيمة العليا إلى القيمة المركزية لتخفيض الخسارة بفضل الكفاية (0.01695 / 0.007415)"}
+      }
     },
     {
       "words": [
@@ -14409,7 +15041,15 @@
         "variance low (system)"
       ],
       "number": 0.2908,
-      "description": "the ratio of the lower to the central loss reduction of afforestation (0.006779 / 0.02331), the relative range of its loss reduction and of its gain"
+      "description": "the ratio of the lower to the central loss reduction of afforestation (0.006779 / 0.02331), the relative range of its loss reduction and of its gain",
+      "translations": {
+        "de": {"description": "das Verhältnis des unteren Werts zum Mittelwert der Verlustreduktion durch die Aufforstung (0,006779 / 0,02331), der relative Bereich der Verlustreduktion und des Gewinns"},
+        "it": {"description": "il rapporto tra il valore inferiore e il valore centrale della riduzione della perdita ottenuta con l'imboschimento (0,006779 / 0,02331), l'intervallo relativo della riduzione della perdita e del guadagno"},
+        "fr": {"description": "le rapport entre la valeur inférieure et la valeur centrale de la réduction de la perte obtenue par le boisement (0,006779 / 0,02331), l'intervalle relatif de la réduction de la perte et du gain"},
+        "es": {"description": "la relación entre el valor inferior y el valor central de la reducción de la pérdida lograda con la forestación (0,006779 / 0,02331), el intervalo relativo de la reducción de la pérdida y de la ganancia"},
+        "zh": {"description": "植树造林的损失削减下限值与中心值之比（0.006779 / 0.02331），即其损失削减和增益的相对区间"},
+        "ar": {"description": "نسبة القيمة الدنيا إلى القيمة المركزية لتخفيض الخسارة بفضل التشجير (0.006779 / 0.02331)، وهي النطاق النسبي لتخفيض الخسارة وللكسب"}
+      }
     },
     {
       "words": [
@@ -14418,7 +15058,15 @@
         "variance high (system)"
       ],
       "number": 2.0359,
-      "description": "the ratio of the upper to the central loss reduction of afforestation (0.04746 / 0.02331)"
+      "description": "the ratio of the upper to the central loss reduction of afforestation (0.04746 / 0.02331)",
+      "translations": {
+        "de": {"description": "das Verhältnis des oberen Werts zum Mittelwert der Verlustreduktion durch die Aufforstung (0,04746 / 0,02331)"},
+        "it": {"description": "il rapporto tra il valore superiore e il valore centrale della riduzione della perdita ottenuta con l'imboschimento (0,04746 / 0,02331)"},
+        "fr": {"description": "le rapport entre la valeur supérieure et la valeur centrale de la réduction de la perte obtenue par le boisement (0,04746 / 0,02331)"},
+        "es": {"description": "la relación entre el valor superior y el valor central de la reducción de la pérdida lograda con la forestación (0,04746 / 0,02331)"},
+        "zh": {"description": "植树造林的损失削减上限值与中心值之比（0.04746 / 0.02331）"},
+        "ar": {"description": "نسبة القيمة العليا إلى القيمة المركزية لتخفيض الخسارة بفضل التشجير (0.04746 / 0.02331)"}
+      }
     },
     {
       "words": [
@@ -14427,7 +15075,15 @@
         "variance low (system)"
       ],
       "number": 0.3334,
-      "description": "the ratio of the lower to the central loss reduction of peatland rewetting (0.001526 / 0.004576), the relative range of its loss reduction and of its gain"
+      "description": "the ratio of the lower to the central loss reduction of peatland rewetting (0.001526 / 0.004576), the relative range of its loss reduction and of its gain",
+      "translations": {
+        "de": {"description": "das Verhältnis des unteren Werts zum Mittelwert der Verlustreduktion durch die Moorwiedervernässung (0,001526 / 0,004576), der relative Bereich der Verlustreduktion und des Gewinns"},
+        "it": {"description": "il rapporto tra il valore inferiore e il valore centrale della riduzione della perdita ottenuta con la riumidificazione delle torbiere (0,001526 / 0,004576), l'intervallo relativo della riduzione della perdita e del guadagno"},
+        "fr": {"description": "le rapport entre la valeur inférieure et la valeur centrale de la réduction de la perte obtenue par la réhumidification des tourbières (0,001526 / 0,004576), l'intervalle relatif de la réduction de la perte et du gain"},
+        "es": {"description": "la relación entre el valor inferior y el valor central de la reducción de la pérdida lograda con la rehumectación de turberas (0,001526 / 0,004576), el intervalo relativo de la reducción de la pérdida y de la ganancia"},
+        "zh": {"description": "泥炭地再湿润的损失削减下限值与中心值之比（0.001526 / 0.004576），即其损失削减和增益的相对区间"},
+        "ar": {"description": "نسبة القيمة الدنيا إلى القيمة المركزية لتخفيض الخسارة بفضل إعادة ترطيب أراضي الخث (0.001526 / 0.004576)، وهي النطاق النسبي لتخفيض الخسارة وللكسب"}
+      }
     },
     {
       "words": [
@@ -14436,7 +15092,15 @@
         "variance high (system)"
       ],
       "number": 2.0001,
-      "description": "the ratio of the upper to the central loss reduction of peatland rewetting (0.009152 / 0.004576)"
+      "description": "the ratio of the upper to the central loss reduction of peatland rewetting (0.009152 / 0.004576)",
+      "translations": {
+        "de": {"description": "das Verhältnis des oberen Werts zum Mittelwert der Verlustreduktion durch die Moorwiedervernässung (0,009152 / 0,004576)"},
+        "it": {"description": "il rapporto tra il valore superiore e il valore centrale della riduzione della perdita ottenuta con la riumidificazione delle torbiere (0,009152 / 0,004576)"},
+        "fr": {"description": "le rapport entre la valeur supérieure et la valeur centrale de la réduction de la perte obtenue par la réhumidification des tourbières (0,009152 / 0,004576)"},
+        "es": {"description": "la relación entre el valor superior y el valor central de la reducción de la pérdida lograda con la rehumectación de turberas (0,009152 / 0,004576)"},
+        "zh": {"description": "泥炭地再湿润的损失削减上限值与中心值之比（0.009152 / 0.004576）"},
+        "ar": {"description": "نسبة القيمة العليا إلى القيمة المركزية لتخفيض الخسارة بفضل إعادة ترطيب أراضي الخث (0.009152 / 0.004576)"}
+      }
     },
     {
       "words": [
@@ -14445,7 +15109,15 @@
         "variance low (system)"
       ],
       "number": 0.2222,
-      "description": "the ratio of the lower to the central loss reduction of soil carbon buildup (0.002542 / 0.01144), the relative range of its loss reduction and of its gain"
+      "description": "the ratio of the lower to the central loss reduction of soil carbon buildup (0.002542 / 0.01144), the relative range of its loss reduction and of its gain",
+      "translations": {
+        "de": {"description": "das Verhältnis des unteren Werts zum Mittelwert der Verlustreduktion durch den Humusaufbau (0,002542 / 0,01144), der relative Bereich der Verlustreduktion und des Gewinns"},
+        "it": {"description": "il rapporto tra il valore inferiore e il valore centrale della riduzione della perdita ottenuta con l'accumulo di carbonio nel suolo (0,002542 / 0,01144), l'intervallo relativo della riduzione della perdita e del guadagno"},
+        "fr": {"description": "le rapport entre la valeur inférieure et la valeur centrale de la réduction de la perte obtenue par l'accumulation de carbone dans le sol (0,002542 / 0,01144), l'intervalle relatif de la réduction de la perte et du gain"},
+        "es": {"description": "la relación entre el valor inferior y el valor central de la reducción de la pérdida lograda con la acumulación de carbono en el suelo (0,002542 / 0,01144), el intervalo relativo de la reducción de la pérdida y de la ganancia"},
+        "zh": {"description": "土壤碳积累的损失削减下限值与中心值之比（0.002542 / 0.01144），即其损失削减和增益的相对区间"},
+        "ar": {"description": "نسبة القيمة الدنيا إلى القيمة المركزية لتخفيض الخسارة بفضل تراكم كربون التربة (0.002542 / 0.01144)، وهي النطاق النسبي لتخفيض الخسارة وللكسب"}
+      }
     },
     {
       "words": [
@@ -14454,7 +15126,15 @@
         "variance high (system)"
       ],
       "number": 2.2224,
-      "description": "the ratio of the upper to the central loss reduction of soil carbon buildup (0.02542 / 0.01144)"
+      "description": "the ratio of the upper to the central loss reduction of soil carbon buildup (0.02542 / 0.01144)",
+      "translations": {
+        "de": {"description": "das Verhältnis des oberen Werts zum Mittelwert der Verlustreduktion durch den Humusaufbau (0,02542 / 0,01144)"},
+        "it": {"description": "il rapporto tra il valore superiore e il valore centrale della riduzione della perdita ottenuta con l'accumulo di carbonio nel suolo (0,02542 / 0,01144)"},
+        "fr": {"description": "le rapport entre la valeur supérieure et la valeur centrale de la réduction de la perte obtenue par l'accumulation de carbone dans le sol (0,02542 / 0,01144)"},
+        "es": {"description": "la relación entre el valor superior y el valor central de la reducción de la pérdida lograda con la acumulación de carbono en el suelo (0,02542 / 0,01144)"},
+        "zh": {"description": "土壤碳积累的损失削减上限值与中心值之比（0.02542 / 0.01144）"},
+        "ar": {"description": "نسبة القيمة العليا إلى القيمة المركزية لتخفيض الخسارة بفضل تراكم كربون التربة (0.02542 / 0.01144)"}
+      }
     },
     {
       "words": [
@@ -14463,7 +15143,15 @@
         "variance low (system)"
       ],
       "number": 0.1905,
-      "description": "the ratio of the lower to the central loss reduction of carbon capture and storage (0.001017 / 0.005339), the relative range of its loss reduction and of its gain"
+      "description": "the ratio of the lower to the central loss reduction of carbon capture and storage (0.001017 / 0.005339), the relative range of its loss reduction and of its gain",
+      "translations": {
+        "de": {"description": "das Verhältnis des unteren Werts zum Mittelwert der Verlustreduktion durch die CO2-Abscheidung und -Speicherung (0,001017 / 0,005339), der relative Bereich der Verlustreduktion und des Gewinns"},
+        "it": {"description": "il rapporto tra il valore inferiore e il valore centrale della riduzione della perdita ottenuta con la cattura e lo stoccaggio del carbonio (0,001017 / 0,005339), l'intervallo relativo della riduzione della perdita e del guadagno"},
+        "fr": {"description": "le rapport entre la valeur inférieure et la valeur centrale de la réduction de la perte obtenue par le captage et stockage du carbone (0,001017 / 0,005339), l'intervalle relatif de la réduction de la perte et du gain"},
+        "es": {"description": "la relación entre el valor inferior y el valor central de la reducción de la pérdida lograda con la captura y el almacenamiento de carbono (0,001017 / 0,005339), el intervalo relativo de la reducción de la pérdida y de la ganancia"},
+        "zh": {"description": "碳捕集与封存的损失削减下限值与中心值之比（0.001017 / 0.005339），即其损失削减和增益的相对区间"},
+        "ar": {"description": "نسبة القيمة الدنيا إلى القيمة المركزية لتخفيض الخسارة بفضل احتجاز الكربون وتخزينه (0.001017 / 0.005339)، وهي النطاق النسبي لتخفيض الخسارة وللكسب"}
+      }
     },
     {
       "words": [
@@ -14472,7 +15160,15 @@
         "variance high (system)"
       ],
       "number": 2.3809,
-      "description": "the ratio of the upper to the central loss reduction of carbon capture and storage (0.01271 / 0.005339)"
+      "description": "the ratio of the upper to the central loss reduction of carbon capture and storage (0.01271 / 0.005339)",
+      "translations": {
+        "de": {"description": "das Verhältnis des oberen Werts zum Mittelwert der Verlustreduktion durch die CO2-Abscheidung und -Speicherung (0,01271 / 0,005339)"},
+        "it": {"description": "il rapporto tra il valore superiore e il valore centrale della riduzione della perdita ottenuta con la cattura e lo stoccaggio del carbonio (0,01271 / 0,005339)"},
+        "fr": {"description": "le rapport entre la valeur supérieure et la valeur centrale de la réduction de la perte obtenue par le captage et stockage du carbone (0,01271 / 0,005339)"},
+        "es": {"description": "la relación entre el valor superior y el valor central de la reducción de la pérdida lograda con la captura y el almacenamiento de carbono (0,01271 / 0,005339)"},
+        "zh": {"description": "碳捕集与封存的损失削减上限值与中心值之比（0.01271 / 0.005339）"},
+        "ar": {"description": "نسبة القيمة العليا إلى القيمة المركزية لتخفيض الخسارة بفضل احتجاز الكربون وتخزينه (0.01271 / 0.005339)"}
+      }
     },
     {
       "words": [
@@ -14481,7 +15177,15 @@
         "variance low (system)"
       ],
       "number": 0.1633,
-      "description": "the ratio of the lower to the central loss reduction of carbon capture and utilization (0.0001695 / 0.001038), the relative range of its loss reduction and of its gain"
+      "description": "the ratio of the lower to the central loss reduction of carbon capture and utilization (0.0001695 / 0.001038), the relative range of its loss reduction and of its gain",
+      "translations": {
+        "de": {"description": "das Verhältnis des unteren Werts zum Mittelwert der Verlustreduktion durch die CO2-Abscheidung und -Nutzung (0,0001695 / 0,001038), der relative Bereich der Verlustreduktion und des Gewinns"},
+        "it": {"description": "il rapporto tra il valore inferiore e il valore centrale della riduzione della perdita ottenuta con la cattura e l'utilizzo del carbonio (0,0001695 / 0,001038), l'intervallo relativo della riduzione della perdita e del guadagno"},
+        "fr": {"description": "le rapport entre la valeur inférieure et la valeur centrale de la réduction de la perte obtenue par le captage et la valorisation du carbone (0,0001695 / 0,001038), l'intervalle relatif de la réduction de la perte et du gain"},
+        "es": {"description": "la relación entre el valor inferior y el valor central de la reducción de la pérdida lograda con la captura y la utilización de carbono (0,0001695 / 0,001038), el intervalo relativo de la reducción de la pérdida y de la ganancia"},
+        "zh": {"description": "碳捕集与利用的损失削减下限值与中心值之比（0.0001695 / 0.001038），即其损失削减和增益的相对区间"},
+        "ar": {"description": "نسبة القيمة الدنيا إلى القيمة المركزية لتخفيض الخسارة بفضل احتجاز الكربون واستخدامه (0.0001695 / 0.001038)، وهي النطاق النسبي لتخفيض الخسارة وللكسب"}
+      }
     },
     {
       "words": [
@@ -14490,7 +15194,15 @@
         "variance high (system)"
       ],
       "number": 2.4493,
-      "description": "the ratio of the upper to the central loss reduction of carbon capture and utilization (0.002542 / 0.001038)"
+      "description": "the ratio of the upper to the central loss reduction of carbon capture and utilization (0.002542 / 0.001038)",
+      "translations": {
+        "de": {"description": "das Verhältnis des oberen Werts zum Mittelwert der Verlustreduktion durch die CO2-Abscheidung und -Nutzung (0,002542 / 0,001038)"},
+        "it": {"description": "il rapporto tra il valore superiore e il valore centrale della riduzione della perdita ottenuta con la cattura e l'utilizzo del carbonio (0,002542 / 0,001038)"},
+        "fr": {"description": "le rapport entre la valeur supérieure et la valeur centrale de la réduction de la perte obtenue par le captage et la valorisation du carbone (0,002542 / 0,001038)"},
+        "es": {"description": "la relación entre el valor superior y el valor central de la reducción de la pérdida lograda con la captura y la utilización de carbono (0,002542 / 0,001038)"},
+        "zh": {"description": "碳捕集与利用的损失削减上限值与中心值之比（0.002542 / 0.001038）"},
+        "ar": {"description": "نسبة القيمة العليا إلى القيمة المركزية لتخفيض الخسارة بفضل احتجاز الكربون واستخدامه (0.002542 / 0.001038)"}
+      }
     },
     {
       "words": [
@@ -14499,7 +15211,15 @@
         "variance low (system)"
       ],
       "number": 0.2222,
-      "description": "the ratio of the lower to the central loss reduction of green hydrogen (0.001525 / 0.006864), the relative range of its loss reduction and of its gain"
+      "description": "the ratio of the lower to the central loss reduction of green hydrogen (0.001525 / 0.006864), the relative range of its loss reduction and of its gain",
+      "translations": {
+        "de": {"description": "das Verhältnis des unteren Werts zum Mittelwert der Verlustreduktion durch grünen Wasserstoff (0,001525 / 0,006864), der relative Bereich der Verlustreduktion und des Gewinns"},
+        "it": {"description": "il rapporto tra il valore inferiore e il valore centrale della riduzione della perdita ottenuta con l'idrogeno verde (0,001525 / 0,006864), l'intervallo relativo della riduzione della perdita e del guadagno"},
+        "fr": {"description": "le rapport entre la valeur inférieure et la valeur centrale de la réduction de la perte obtenue par l'hydrogène vert (0,001525 / 0,006864), l'intervalle relatif de la réduction de la perte et du gain"},
+        "es": {"description": "la relación entre el valor inferior y el valor central de la reducción de la pérdida lograda con el hidrógeno verde (0,001525 / 0,006864), el intervalo relativo de la reducción de la pérdida y de la ganancia"},
+        "zh": {"description": "绿氢的损失削减下限值与中心值之比（0.001525 / 0.006864），即其损失削减和增益的相对区间"},
+        "ar": {"description": "نسبة القيمة الدنيا إلى القيمة المركزية لتخفيض الخسارة بفضل الهيدروجين الأخضر (0.001525 / 0.006864)، وهي النطاق النسبي لتخفيض الخسارة وللكسب"}
+      }
     },
     {
       "words": [
@@ -14508,7 +15228,15 @@
         "variance high (system)"
       ],
       "number": 2.2224,
-      "description": "the ratio of the upper to the central loss reduction of green hydrogen (0.01525 / 0.006864)"
+      "description": "the ratio of the upper to the central loss reduction of green hydrogen (0.01525 / 0.006864)",
+      "translations": {
+        "de": {"description": "das Verhältnis des oberen Werts zum Mittelwert der Verlustreduktion durch grünen Wasserstoff (0,01525 / 0,006864)"},
+        "it": {"description": "il rapporto tra il valore superiore e il valore centrale della riduzione della perdita ottenuta con l'idrogeno verde (0,01525 / 0,006864)"},
+        "fr": {"description": "le rapport entre la valeur supérieure et la valeur centrale de la réduction de la perte obtenue par l'hydrogène vert (0,01525 / 0,006864)"},
+        "es": {"description": "la relación entre el valor superior y el valor central de la reducción de la pérdida lograda con el hidrógeno verde (0,01525 / 0,006864)"},
+        "zh": {"description": "绿氢的损失削减上限值与中心值之比（0.01525 / 0.006864）"},
+        "ar": {"description": "نسبة القيمة العليا إلى القيمة المركزية لتخفيض الخسارة بفضل الهيدروجين الأخضر (0.01525 / 0.006864)"}
+      }
     },
     {
       "words": [
@@ -14517,7 +15245,15 @@
         "variance low (system)"
       ],
       "number": 0.2667,
-      "description": "the ratio of the lower to the central loss reduction of sustainable agriculture (0.002543 / 0.009534), the relative range of its loss reduction and of its gain"
+      "description": "the ratio of the lower to the central loss reduction of sustainable agriculture (0.002543 / 0.009534), the relative range of its loss reduction and of its gain",
+      "translations": {
+        "de": {"description": "das Verhältnis des unteren Werts zum Mittelwert der Verlustreduktion durch die nachhaltige Landwirtschaft (0,002543 / 0,009534), der relative Bereich der Verlustreduktion und des Gewinns"},
+        "it": {"description": "il rapporto tra il valore inferiore e il valore centrale della riduzione della perdita ottenuta con l'agricoltura sostenibile (0,002543 / 0,009534), l'intervallo relativo della riduzione della perdita e del guadagno"},
+        "fr": {"description": "le rapport entre la valeur inférieure et la valeur centrale de la réduction de la perte obtenue par l'agriculture durable (0,002543 / 0,009534), l'intervalle relatif de la réduction de la perte et du gain"},
+        "es": {"description": "la relación entre el valor inferior y el valor central de la reducción de la pérdida lograda con la agricultura sostenible (0,002543 / 0,009534), el intervalo relativo de la reducción de la pérdida y de la ganancia"},
+        "zh": {"description": "可持续农业的损失削减下限值与中心值之比（0.002543 / 0.009534），即其损失削减和增益的相对区间"},
+        "ar": {"description": "نسبة القيمة الدنيا إلى القيمة المركزية لتخفيض الخسارة بفضل الزراعة المستدامة (0.002543 / 0.009534)، وهي النطاق النسبي لتخفيض الخسارة وللكسب"}
+      }
     },
     {
       "words": [
@@ -14526,7 +15262,15 @@
         "variance high (system)"
       ],
       "number": 2.1333,
-      "description": "the ratio of the upper to the central loss reduction of sustainable agriculture (0.02034 / 0.009534)"
+      "description": "the ratio of the upper to the central loss reduction of sustainable agriculture (0.02034 / 0.009534)",
+      "translations": {
+        "de": {"description": "das Verhältnis des oberen Werts zum Mittelwert der Verlustreduktion durch die nachhaltige Landwirtschaft (0,02034 / 0,009534)"},
+        "it": {"description": "il rapporto tra il valore superiore e il valore centrale della riduzione della perdita ottenuta con l'agricoltura sostenibile (0,02034 / 0,009534)"},
+        "fr": {"description": "le rapport entre la valeur supérieure et la valeur centrale de la réduction de la perte obtenue par l'agriculture durable (0,02034 / 0,009534)"},
+        "es": {"description": "la relación entre el valor superior y el valor central de la reducción de la pérdida lograda con la agricultura sostenible (0,02034 / 0,009534)"},
+        "zh": {"description": "可持续农业的损失削减上限值与中心值之比（0.02034 / 0.009534）"},
+        "ar": {"description": "نسبة القيمة العليا إلى القيمة المركزية لتخفيض الخسارة بفضل الزراعة المستدامة (0.02034 / 0.009534)"}
+      }
     },
     {
       "words": [
@@ -14535,7 +15279,15 @@
         "variance low (system)"
       ],
       "number": 0.309,
-      "description": "the ratio of the lower to the central loss reduction of reduced meat consumption (0.00339 / 0.01097), the relative range of its loss reduction and of its gain"
+      "description": "the ratio of the lower to the central loss reduction of reduced meat consumption (0.00339 / 0.01097), the relative range of its loss reduction and of its gain",
+      "translations": {
+        "de": {"description": "das Verhältnis des unteren Werts zum Mittelwert der Verlustreduktion durch reduzierten Fleischkonsum (0,00339 / 0,01097), der relative Bereich der Verlustreduktion und des Gewinns"},
+        "it": {"description": "il rapporto tra il valore inferiore e il valore centrale della riduzione della perdita ottenuta con un consumo di carne ridotto (0,00339 / 0,01097), l'intervallo relativo della riduzione della perdita e del guadagno"},
+        "fr": {"description": "le rapport entre la valeur inférieure et la valeur centrale de la réduction de la perte obtenue par une consommation de viande réduite (0,00339 / 0,01097), l'intervalle relatif de la réduction de la perte et du gain"},
+        "es": {"description": "la relación entre el valor inferior y el valor central de la reducción de la pérdida lograda con un consumo de carne reducido (0,00339 / 0,01097), el intervalo relativo de la reducción de la pérdida y de la ganancia"},
+        "zh": {"description": "减少肉类消费的损失削减下限值与中心值之比（0.00339 / 0.01097），即其损失削减和增益的相对区间"},
+        "ar": {"description": "نسبة القيمة الدنيا إلى القيمة المركزية لتخفيض الخسارة بفضل استهلاك اللحوم المخفض (0.00339 / 0.01097)، وهي النطاق النسبي لتخفيض الخسارة وللكسب"}
+      }
     },
     {
       "words": [
@@ -14544,7 +15296,15 @@
         "variance high (system)"
       ],
       "number": 2.0858,
-      "description": "the ratio of the upper to the central loss reduction of reduced meat consumption (0.02288 / 0.01097)"
+      "description": "the ratio of the upper to the central loss reduction of reduced meat consumption (0.02288 / 0.01097)",
+      "translations": {
+        "de": {"description": "das Verhältnis des oberen Werts zum Mittelwert der Verlustreduktion durch reduzierten Fleischkonsum (0,02288 / 0,01097)"},
+        "it": {"description": "il rapporto tra il valore superiore e il valore centrale della riduzione della perdita ottenuta con un consumo di carne ridotto (0,02288 / 0,01097)"},
+        "fr": {"description": "le rapport entre la valeur supérieure et la valeur centrale de la réduction de la perte obtenue par une consommation de viande réduite (0,02288 / 0,01097)"},
+        "es": {"description": "la relación entre el valor superior y el valor central de la reducción de la pérdida lograda con un consumo de carne reducido (0,02288 / 0,01097)"},
+        "zh": {"description": "减少肉类消费的损失削减上限值与中心值之比（0.02288 / 0.01097）"},
+        "ar": {"description": "نسبة القيمة العليا إلى القيمة المركزية لتخفيض الخسارة بفضل استهلاك اللحوم المخفض (0.02288 / 0.01097)"}
+      }
     },
     {
       "words": [
@@ -14553,7 +15313,15 @@
         "variance low (system)"
       ],
       "number": 0.291,
-      "description": "the ratio of the lower to the central loss reduction of food waste reduction (0.00339 / 0.01165), the relative range of its loss reduction and of its gain"
+      "description": "the ratio of the lower to the central loss reduction of food waste reduction (0.00339 / 0.01165), the relative range of its loss reduction and of its gain",
+      "translations": {
+        "de": {"description": "das Verhältnis des unteren Werts zum Mittelwert der Verlustreduktion durch die Reduktion der Lebensmittelverschwendung (0,00339 / 0,01165), der relative Bereich der Verlustreduktion und des Gewinns"},
+        "it": {"description": "il rapporto tra il valore inferiore e il valore centrale della riduzione della perdita ottenuta con la riduzione dello spreco alimentare (0,00339 / 0,01165), l'intervallo relativo della riduzione della perdita e del guadagno"},
+        "fr": {"description": "le rapport entre la valeur inférieure et la valeur centrale de la réduction de la perte obtenue par la réduction du gaspillage alimentaire (0,00339 / 0,01165), l'intervalle relatif de la réduction de la perte et du gain"},
+        "es": {"description": "la relación entre el valor inferior y el valor central de la reducción de la pérdida lograda con la reducción del desperdicio de alimentos (0,00339 / 0,01165), el intervalo relativo de la reducción de la pérdida y de la ganancia"},
+        "zh": {"description": "食物浪费削减的损失削减下限值与中心值之比（0.00339 / 0.01165），即其损失削减和增益的相对区间"},
+        "ar": {"description": "نسبة القيمة الدنيا إلى القيمة المركزية لتخفيض الخسارة بفضل تخفيض هدر الطعام (0.00339 / 0.01165)، وهي النطاق النسبي لتخفيض الخسارة وللكسب"}
+      }
     },
     {
       "words": [
@@ -14562,7 +15330,15 @@
         "variance high (system)"
       ],
       "number": 2.0368,
-      "description": "the ratio of the upper to the central loss reduction of food waste reduction (0.02373 / 0.01165)"
+      "description": "the ratio of the upper to the central loss reduction of food waste reduction (0.02373 / 0.01165)",
+      "translations": {
+        "de": {"description": "das Verhältnis des oberen Werts zum Mittelwert der Verlustreduktion durch die Reduktion der Lebensmittelverschwendung (0,02373 / 0,01165)"},
+        "it": {"description": "il rapporto tra il valore superiore e il valore centrale della riduzione della perdita ottenuta con la riduzione dello spreco alimentare (0,02373 / 0,01165)"},
+        "fr": {"description": "le rapport entre la valeur supérieure et la valeur centrale de la réduction de la perte obtenue par la réduction du gaspillage alimentaire (0,02373 / 0,01165)"},
+        "es": {"description": "la relación entre el valor superior y el valor central de la reducción de la pérdida lograda con la reducción del desperdicio de alimentos (0,02373 / 0,01165)"},
+        "zh": {"description": "食物浪费削减的损失削减上限值与中心值之比（0.02373 / 0.01165）"},
+        "ar": {"description": "نسبة القيمة العليا إلى القيمة المركزية لتخفيض الخسارة بفضل تخفيض هدر الطعام (0.02373 / 0.01165)"}
+      }
     },
     {
       "words": [
@@ -14571,7 +15347,15 @@
         "variance low (system)"
       ],
       "number": 0.2857,
-      "description": "the ratio of the lower to the central loss reduction of aviation emission reduction (0.000678 / 0.002373), the relative range of its loss reduction and of its gain"
+      "description": "the ratio of the lower to the central loss reduction of aviation emission reduction (0.000678 / 0.002373), the relative range of its loss reduction and of its gain",
+      "translations": {
+        "de": {"description": "das Verhältnis des unteren Werts zum Mittelwert der Verlustreduktion durch die Reduktion der Luftfahrtemission (0,000678 / 0,002373), der relative Bereich der Verlustreduktion und des Gewinns"},
+        "it": {"description": "il rapporto tra il valore inferiore e il valore centrale della riduzione della perdita ottenuta con la riduzione delle emissioni dell'aviazione (0,000678 / 0,002373), l'intervallo relativo della riduzione della perdita e del guadagno"},
+        "fr": {"description": "le rapport entre la valeur inférieure et la valeur centrale de la réduction de la perte obtenue par la réduction des émissions de l'aviation (0,000678 / 0,002373), l'intervalle relatif de la réduction de la perte et du gain"},
+        "es": {"description": "la relación entre el valor inferior y el valor central de la reducción de la pérdida lograda con la reducción de las emisiones de la aviación (0,000678 / 0,002373), el intervalo relativo de la reducción de la pérdida y de la ganancia"},
+        "zh": {"description": "航空排放削减的损失削减下限值与中心值之比（0.000678 / 0.002373），即其损失削减和增益的相对区间"},
+        "ar": {"description": "نسبة القيمة الدنيا إلى القيمة المركزية لتخفيض الخسارة بفضل تخفيض انبعاثات الطيران (0.000678 / 0.002373)، وهي النطاق النسبي لتخفيض الخسارة وللكسب"}
+      }
     },
     {
       "words": [
@@ -14580,7 +15364,15 @@
         "variance high (system)"
       ],
       "number": 2.1428,
-      "description": "the ratio of the upper to the central loss reduction of aviation emission reduction (0.005085 / 0.002373)"
+      "description": "the ratio of the upper to the central loss reduction of aviation emission reduction (0.005085 / 0.002373)",
+      "translations": {
+        "de": {"description": "das Verhältnis des oberen Werts zum Mittelwert der Verlustreduktion durch die Reduktion der Luftfahrtemission (0,005085 / 0,002373)"},
+        "it": {"description": "il rapporto tra il valore superiore e il valore centrale della riduzione della perdita ottenuta con la riduzione delle emissioni dell'aviazione (0,005085 / 0,002373)"},
+        "fr": {"description": "le rapport entre la valeur supérieure et la valeur centrale de la réduction de la perte obtenue par la réduction des émissions de l'aviation (0,005085 / 0,002373)"},
+        "es": {"description": "la relación entre el valor superior y el valor central de la reducción de la pérdida lograda con la reducción de las emisiones de la aviación (0,005085 / 0,002373)"},
+        "zh": {"description": "航空排放削减的损失削减上限值与中心值之比（0.005085 / 0.002373）"},
+        "ar": {"description": "نسبة القيمة العليا إلى القيمة المركزية لتخفيض الخسارة بفضل تخفيض انبعاثات الطيران (0.005085 / 0.002373)"}
+      }
     },
     {
       "words": [
@@ -14589,7 +15381,15 @@
         "variance low (system)"
       ],
       "number": 0.331,
-      "description": "the ratio of the lower to the central loss reduction of emission standards (0.005084 / 0.01536), the relative range of its loss reduction and of its gain"
+      "description": "the ratio of the lower to the central loss reduction of emission standards (0.005084 / 0.01536), the relative range of its loss reduction and of its gain",
+      "translations": {
+        "de": {"description": "das Verhältnis des unteren Werts zum Mittelwert der Verlustreduktion durch Emissionsstandards (0,005084 / 0,01536), der relative Bereich der Verlustreduktion und des Gewinns"},
+        "it": {"description": "il rapporto tra il valore inferiore e il valore centrale della riduzione della perdita ottenuta con le norme sulle emissioni (0,005084 / 0,01536), l'intervallo relativo della riduzione della perdita e del guadagno"},
+        "fr": {"description": "le rapport entre la valeur inférieure et la valeur centrale de la réduction de la perte obtenue par les normes d'émission (0,005084 / 0,01536), l'intervalle relatif de la réduction de la perte et du gain"},
+        "es": {"description": "la relación entre el valor inferior y el valor central de la reducción de la pérdida lograda con las normas de emisión (0,005084 / 0,01536), el intervalo relativo de la reducción de la pérdida y de la ganancia"},
+        "zh": {"description": "排放标准的损失削减下限值与中心值之比（0.005084 / 0.01536），即其损失削减和增益的相对区间"},
+        "ar": {"description": "نسبة القيمة الدنيا إلى القيمة المركزية لتخفيض الخسارة بفضل معايير الانبعاثات (0.005084 / 0.01536)، وهي النطاق النسبي لتخفيض الخسارة وللكسب"}
+      }
     },
     {
       "words": [
@@ -14598,7 +15398,15 @@
         "variance high (system)"
       ],
       "number": 1.8759,
-      "description": "the ratio of the upper to the central loss reduction of emission standards (0.02881 / 0.01536)"
+      "description": "the ratio of the upper to the central loss reduction of emission standards (0.02881 / 0.01536)",
+      "translations": {
+        "de": {"description": "das Verhältnis des oberen Werts zum Mittelwert der Verlustreduktion durch Emissionsstandards (0,02881 / 0,01536)"},
+        "it": {"description": "il rapporto tra il valore superiore e il valore centrale della riduzione della perdita ottenuta con le norme sulle emissioni (0,02881 / 0,01536)"},
+        "fr": {"description": "le rapport entre la valeur supérieure et la valeur centrale de la réduction de la perte obtenue par les normes d'émission (0,02881 / 0,01536)"},
+        "es": {"description": "la relación entre el valor superior y el valor central de la reducción de la pérdida lograda con las normas de emisión (0,02881 / 0,01536)"},
+        "zh": {"description": "排放标准的损失削减上限值与中心值之比（0.02881 / 0.01536）"},
+        "ar": {"description": "نسبة القيمة العليا إلى القيمة المركزية لتخفيض الخسارة بفضل معايير الانبعاثات (0.02881 / 0.01536)"}
+      }
     },
     {
       "words": [
@@ -14607,7 +15415,15 @@
         "variance low (system)"
       ],
       "number": 0.2198,
-      "description": "the ratio of the lower to the central loss reduction of research (0.004238 / 0.01928), the relative range of its loss reduction and of its gain"
+      "description": "the ratio of the lower to the central loss reduction of research (0.004238 / 0.01928), the relative range of its loss reduction and of its gain",
+      "translations": {
+        "de": {"description": "das Verhältnis des unteren Werts zum Mittelwert der Verlustreduktion durch Forschung (0,004238 / 0,01928), der relative Bereich der Verlustreduktion und des Gewinns"},
+        "it": {"description": "il rapporto tra il valore inferiore e il valore centrale della riduzione della perdita ottenuta con la ricerca (0,004238 / 0,01928), l'intervallo relativo della riduzione della perdita e del guadagno"},
+        "fr": {"description": "le rapport entre la valeur inférieure et la valeur centrale de la réduction de la perte obtenue par la recherche (0,004238 / 0,01928), l'intervalle relatif de la réduction de la perte et du gain"},
+        "es": {"description": "la relación entre el valor inferior y el valor central de la reducción de la pérdida lograda con la investigación (0,004238 / 0,01928), el intervalo relativo de la reducción de la pérdida y de la ganancia"},
+        "zh": {"description": "研究的损失削减下限值与中心值之比（0.004238 / 0.01928），即其损失削减和增益的相对区间"},
+        "ar": {"description": "نسبة القيمة الدنيا إلى القيمة المركزية لتخفيض الخسارة بفضل البحث (0.004238 / 0.01928)، وهي النطاق النسبي لتخفيض الخسارة وللكسب"}
+      }
     },
     {
       "words": [
@@ -14616,7 +15432,15 @@
         "variance high (system)"
       ],
       "number": 2.1099,
-      "description": "the ratio of the upper to the central loss reduction of research (0.04068 / 0.01928)"
+      "description": "the ratio of the upper to the central loss reduction of research (0.04068 / 0.01928)",
+      "translations": {
+        "de": {"description": "das Verhältnis des oberen Werts zum Mittelwert der Verlustreduktion durch Forschung (0,04068 / 0,01928)"},
+        "it": {"description": "il rapporto tra il valore superiore e il valore centrale della riduzione della perdita ottenuta con la ricerca (0,04068 / 0,01928)"},
+        "fr": {"description": "le rapport entre la valeur supérieure et la valeur centrale de la réduction de la perte obtenue par la recherche (0,04068 / 0,01928)"},
+        "es": {"description": "la relación entre el valor superior y el valor central de la reducción de la pérdida lograda con la investigación (0,04068 / 0,01928)"},
+        "zh": {"description": "研究的损失削减上限值与中心值之比（0.04068 / 0.01928）"},
+        "ar": {"description": "نسبة القيمة العليا إلى القيمة المركزية لتخفيض الخسارة بفضل البحث (0.04068 / 0.01928)"}
+      }
     },
     {
       "words": [
@@ -14625,7 +15449,15 @@
         "variance low (system)"
       ],
       "number": 0.2198,
-      "description": "the ratio of the lower to the central loss reduction of innovation (0.004238 / 0.01928), the relative range of its loss reduction and of its gain"
+      "description": "the ratio of the lower to the central loss reduction of innovation (0.004238 / 0.01928), the relative range of its loss reduction and of its gain",
+      "translations": {
+        "de": {"description": "das Verhältnis des unteren Werts zum Mittelwert der Verlustreduktion durch Innovation (0,004238 / 0,01928), der relative Bereich der Verlustreduktion und des Gewinns"},
+        "it": {"description": "il rapporto tra il valore inferiore e il valore centrale della riduzione della perdita ottenuta con l'innovazione (0,004238 / 0,01928), l'intervallo relativo della riduzione della perdita e del guadagno"},
+        "fr": {"description": "le rapport entre la valeur inférieure et la valeur centrale de la réduction de la perte obtenue par l'innovation (0,004238 / 0,01928), l'intervalle relatif de la réduction de la perte et du gain"},
+        "es": {"description": "la relación entre el valor inferior y el valor central de la reducción de la pérdida lograda con la innovación (0,004238 / 0,01928), el intervalo relativo de la reducción de la pérdida y de la ganancia"},
+        "zh": {"description": "创新的损失削减下限值与中心值之比（0.004238 / 0.01928），即其损失削减和增益的相对区间"},
+        "ar": {"description": "نسبة القيمة الدنيا إلى القيمة المركزية لتخفيض الخسارة بفضل الابتكار (0.004238 / 0.01928)، وهي النطاق النسبي لتخفيض الخسارة وللكسب"}
+      }
     },
     {
       "words": [
@@ -14634,7 +15466,15 @@
         "variance high (system)"
       ],
       "number": 2.1099,
-      "description": "the ratio of the upper to the central loss reduction of innovation (0.04068 / 0.01928)"
+      "description": "the ratio of the upper to the central loss reduction of innovation (0.04068 / 0.01928)",
+      "translations": {
+        "de": {"description": "das Verhältnis des oberen Werts zum Mittelwert der Verlustreduktion durch Innovation (0,04068 / 0,01928)"},
+        "it": {"description": "il rapporto tra il valore superiore e il valore centrale della riduzione della perdita ottenuta con l'innovazione (0,04068 / 0,01928)"},
+        "fr": {"description": "le rapport entre la valeur supérieure et la valeur centrale de la réduction de la perte obtenue par l'innovation (0,04068 / 0,01928)"},
+        "es": {"description": "la relación entre el valor superior y el valor central de la reducción de la pérdida lograda con la innovación (0,04068 / 0,01928)"},
+        "zh": {"description": "创新的损失削减上限值与中心值之比（0.04068 / 0.01928）"},
+        "ar": {"description": "نسبة القيمة العليا إلى القيمة المركزية لتخفيض الخسارة بفضل الابتكار (0.04068 / 0.01928)"}
+      }
     },
     {
       "words": [
@@ -14643,7 +15483,15 @@
         "variance low (system)"
       ],
       "number": 0.2666,
-      "description": "the ratio of the lower to the central loss reduction of climate finance (0.005084 / 0.01907), the relative range of its loss reduction and of its gain"
+      "description": "the ratio of the lower to the central loss reduction of climate finance (0.005084 / 0.01907), the relative range of its loss reduction and of its gain",
+      "translations": {
+        "de": {"description": "das Verhältnis des unteren Werts zum Mittelwert der Verlustreduktion durch die Klimafinanzierung (0,005084 / 0,01907), der relative Bereich der Verlustreduktion und des Gewinns"},
+        "it": {"description": "il rapporto tra il valore inferiore e il valore centrale della riduzione della perdita ottenuta con la finanza climatica (0,005084 / 0,01907), l'intervallo relativo della riduzione della perdita e del guadagno"},
+        "fr": {"description": "le rapport entre la valeur inférieure et la valeur centrale de la réduction de la perte obtenue par la finance climat (0,005084 / 0,01907), l'intervalle relatif de la réduction de la perte et du gain"},
+        "es": {"description": "la relación entre el valor inferior y el valor central de la reducción de la pérdida lograda con la financiación climática (0,005084 / 0,01907), el intervalo relativo de la reducción de la pérdida y de la ganancia"},
+        "zh": {"description": "气候融资的损失削减下限值与中心值之比（0.005084 / 0.01907），即其损失削减和增益的相对区间"},
+        "ar": {"description": "نسبة القيمة الدنيا إلى القيمة المركزية لتخفيض الخسارة بفضل تمويل المناخ (0.005084 / 0.01907)، وهي النطاق النسبي لتخفيض الخسارة وللكسب"}
+      }
     },
     {
       "words": [
@@ -14652,7 +15500,15 @@
         "variance high (system)"
       ],
       "number": 2.1331,
-      "description": "the ratio of the upper to the central loss reduction of climate finance (0.04068 / 0.01907)"
+      "description": "the ratio of the upper to the central loss reduction of climate finance (0.04068 / 0.01907)",
+      "translations": {
+        "de": {"description": "das Verhältnis des oberen Werts zum Mittelwert der Verlustreduktion durch die Klimafinanzierung (0,04068 / 0,01907)"},
+        "it": {"description": "il rapporto tra il valore superiore e il valore centrale della riduzione della perdita ottenuta con la finanza climatica (0,04068 / 0,01907)"},
+        "fr": {"description": "le rapport entre la valeur supérieure et la valeur centrale de la réduction de la perte obtenue par la finance climat (0,04068 / 0,01907)"},
+        "es": {"description": "la relación entre el valor superior y el valor central de la reducción de la pérdida lograda con la financiación climática (0,04068 / 0,01907)"},
+        "zh": {"description": "气候融资的损失削减上限值与中心值之比（0.04068 / 0.01907）"},
+        "ar": {"description": "نسبة القيمة العليا إلى القيمة المركزية لتخفيض الخسارة بفضل تمويل المناخ (0.04068 / 0.01907)"}
+      }
     },
     {
       "words": [
@@ -14661,7 +15517,15 @@
         "variance low (system)"
       ],
       "number": 0.2222,
-      "description": "the ratio of the lower to the central loss reduction of supply chain laws (0.0005084 / 0.002288), the relative range of its loss reduction and of its gain"
+      "description": "the ratio of the lower to the central loss reduction of supply chain laws (0.0005084 / 0.002288), the relative range of its loss reduction and of its gain",
+      "translations": {
+        "de": {"description": "das Verhältnis des unteren Werts zum Mittelwert der Verlustreduktion durch Lieferkettengesetze (0,0005084 / 0,002288), der relative Bereich der Verlustreduktion und des Gewinns"},
+        "it": {"description": "il rapporto tra il valore inferiore e il valore centrale della riduzione della perdita ottenuta con le leggi sulla catena di approvvigionamento (0,0005084 / 0,002288), l'intervallo relativo della riduzione della perdita e del guadagno"},
+        "fr": {"description": "le rapport entre la valeur inférieure et la valeur centrale de la réduction de la perte obtenue par les lois sur la chaîne d'approvisionnement (0,0005084 / 0,002288), l'intervalle relatif de la réduction de la perte et du gain"},
+        "es": {"description": "la relación entre el valor inferior y el valor central de la reducción de la pérdida lograda con las leyes de cadena de suministro (0,0005084 / 0,002288), el intervalo relativo de la reducción de la pérdida y de la ganancia"},
+        "zh": {"description": "供应链法律的损失削减下限值与中心值之比（0.0005084 / 0.002288），即其损失削减和增益的相对区间"},
+        "ar": {"description": "نسبة القيمة الدنيا إلى القيمة المركزية لتخفيض الخسارة بفضل قوانين سلسلة الإمداد (0.0005084 / 0.002288)، وهي النطاق النسبي لتخفيض الخسارة وللكسب"}
+      }
     },
     {
       "words": [
@@ -14670,7 +15534,15 @@
         "variance high (system)"
       ],
       "number": 2.2224,
-      "description": "the ratio of the upper to the central loss reduction of supply chain laws (0.005085 / 0.002288)"
+      "description": "the ratio of the upper to the central loss reduction of supply chain laws (0.005085 / 0.002288)",
+      "translations": {
+        "de": {"description": "das Verhältnis des oberen Werts zum Mittelwert der Verlustreduktion durch Lieferkettengesetze (0,005085 / 0,002288)"},
+        "it": {"description": "il rapporto tra il valore superiore e il valore centrale della riduzione della perdita ottenuta con le leggi sulla catena di approvvigionamento (0,005085 / 0,002288)"},
+        "fr": {"description": "le rapport entre la valeur supérieure et la valeur centrale de la réduction de la perte obtenue par les lois sur la chaîne d'approvisionnement (0,005085 / 0,002288)"},
+        "es": {"description": "la relación entre el valor superior y el valor central de la reducción de la pérdida lograda con las leyes de cadena de suministro (0,005085 / 0,002288)"},
+        "zh": {"description": "供应链法律的损失削减上限值与中心值之比（0.005085 / 0.002288）"},
+        "ar": {"description": "نسبة القيمة العليا إلى القيمة المركزية لتخفيض الخسارة بفضل قوانين سلسلة الإمداد (0.005085 / 0.002288)"}
+      }
     },
     {
       "words": [
@@ -14679,7 +15551,15 @@
         "variance low (system)"
       ],
       "number": 0.3809,
-      "description": "the ratio of the lower to the central loss reduction of fossil subsidy removal (0.005085 / 0.01335), the relative range of its loss reduction and of its gain"
+      "description": "the ratio of the lower to the central loss reduction of fossil subsidy removal (0.005085 / 0.01335), the relative range of its loss reduction and of its gain",
+      "translations": {
+        "de": {"description": "das Verhältnis des unteren Werts zum Mittelwert der Verlustreduktion durch den Abbau fossiler Subventionen (0,005085 / 0,01335), der relative Bereich der Verlustreduktion und des Gewinns"},
+        "it": {"description": "il rapporto tra il valore inferiore e il valore centrale della riduzione della perdita ottenuta con l'eliminazione dei sussidi ai combustibili fossili (0,005085 / 0,01335), l'intervallo relativo della riduzione della perdita e del guadagno"},
+        "fr": {"description": "le rapport entre la valeur inférieure et la valeur centrale de la réduction de la perte obtenue par la suppression des subventions aux énergies fossiles (0,005085 / 0,01335), l'intervalle relatif de la réduction de la perte et du gain"},
+        "es": {"description": "la relación entre el valor inferior y el valor central de la reducción de la pérdida lograda con la eliminación de las subvenciones a los combustibles fósiles (0,005085 / 0,01335), el intervalo relativo de la reducción de la pérdida y de la ganancia"},
+        "zh": {"description": "取消化石燃料补贴的损失削减下限值与中心值之比（0.005085 / 0.01335），即其损失削减和增益的相对区间"},
+        "ar": {"description": "نسبة القيمة الدنيا إلى القيمة المركزية لتخفيض الخسارة بفضل إلغاء إعانات الوقود الأحفوري (0.005085 / 0.01335)، وهي النطاق النسبي لتخفيض الخسارة وللكسب"}
+      }
     },
     {
       "words": [
@@ -14688,7 +15568,15 @@
         "variance high (system)"
       ],
       "number": 1.9044,
-      "description": "the ratio of the upper to the central loss reduction of fossil subsidy removal (0.02542 / 0.01335)"
+      "description": "the ratio of the upper to the central loss reduction of fossil subsidy removal (0.02542 / 0.01335)",
+      "translations": {
+        "de": {"description": "das Verhältnis des oberen Werts zum Mittelwert der Verlustreduktion durch den Abbau fossiler Subventionen (0,02542 / 0,01335)"},
+        "it": {"description": "il rapporto tra il valore superiore e il valore centrale della riduzione della perdita ottenuta con l'eliminazione dei sussidi ai combustibili fossili (0,02542 / 0,01335)"},
+        "fr": {"description": "le rapport entre la valeur supérieure et la valeur centrale de la réduction de la perte obtenue par la suppression des subventions aux énergies fossiles (0,02542 / 0,01335)"},
+        "es": {"description": "la relación entre el valor superior y el valor central de la reducción de la pérdida lograda con la eliminación de las subvenciones a los combustibles fósiles (0,02542 / 0,01335)"},
+        "zh": {"description": "取消化石燃料补贴的损失削减上限值与中心值之比（0.02542 / 0.01335）"},
+        "ar": {"description": "نسبة القيمة العليا إلى القيمة المركزية لتخفيض الخسارة بفضل إلغاء إعانات الوقود الأحفوري (0.02542 / 0.01335)"}
+      }
     },
     {
       "words": [
@@ -14697,7 +15585,15 @@
         "variance low (system)"
       ],
       "number": 0.1897,
-      "description": "the ratio of the lower to the central loss reduction of education (0.002034 / 0.01072), the relative range of its loss reduction and of its gain"
+      "description": "the ratio of the lower to the central loss reduction of education (0.002034 / 0.01072), the relative range of its loss reduction and of its gain",
+      "translations": {
+        "de": {"description": "das Verhältnis des unteren Werts zum Mittelwert der Verlustreduktion durch Bildung (0,002034 / 0,01072), der relative Bereich der Verlustreduktion und des Gewinns"},
+        "it": {"description": "il rapporto tra il valore inferiore e il valore centrale della riduzione della perdita ottenuta con l'istruzione (0,002034 / 0,01072), l'intervallo relativo della riduzione della perdita e del guadagno"},
+        "fr": {"description": "le rapport entre la valeur inférieure et la valeur centrale de la réduction de la perte obtenue par l'éducation (0,002034 / 0,01072), l'intervalle relatif de la réduction de la perte et du gain"},
+        "es": {"description": "la relación entre el valor inferior y el valor central de la reducción de la pérdida lograda con la educación (0,002034 / 0,01072), el intervalo relativo de la reducción de la pérdida y de la ganancia"},
+        "zh": {"description": "教育的损失削减下限值与中心值之比（0.002034 / 0.01072），即其损失削减和增益的相对区间"},
+        "ar": {"description": "نسبة القيمة الدنيا إلى القيمة المركزية لتخفيض الخسارة بفضل التعليم (0.002034 / 0.01072)، وهي النطاق النسبي لتخفيض الخسارة وللكسب"}
+      }
     },
     {
       "words": [
@@ -14706,7 +15602,15 @@
         "variance high (system)"
       ],
       "number": 2.2135,
-      "description": "the ratio of the upper to the central loss reduction of education (0.02373 / 0.01072)"
+      "description": "the ratio of the upper to the central loss reduction of education (0.02373 / 0.01072)",
+      "translations": {
+        "de": {"description": "das Verhältnis des oberen Werts zum Mittelwert der Verlustreduktion durch Bildung (0,02373 / 0,01072)"},
+        "it": {"description": "il rapporto tra il valore superiore e il valore centrale della riduzione della perdita ottenuta con l'istruzione (0,02373 / 0,01072)"},
+        "fr": {"description": "le rapport entre la valeur supérieure et la valeur centrale de la réduction de la perte obtenue par l'éducation (0,02373 / 0,01072)"},
+        "es": {"description": "la relación entre el valor superior y el valor central de la reducción de la pérdida lograda con la educación (0,02373 / 0,01072)"},
+        "zh": {"description": "教育的损失削减上限值与中心值之比（0.02373 / 0.01072）"},
+        "ar": {"description": "نسبة القيمة العليا إلى القيمة المركزية لتخفيض الخسارة بفضل التعليم (0.02373 / 0.01072)"}
+      }
     },
     {
       "words": [
@@ -14715,7 +15619,15 @@
         "variance low (system)"
       ],
       "number": 0.2078,
-      "description": "the ratio of the lower to the central loss reduction of digitalization (0.001356 / 0.006525), the relative range of its loss reduction and of its gain"
+      "description": "the ratio of the lower to the central loss reduction of digitalization (0.001356 / 0.006525), the relative range of its loss reduction and of its gain",
+      "translations": {
+        "de": {"description": "das Verhältnis des unteren Werts zum Mittelwert der Verlustreduktion durch die Digitalisierung (0,001356 / 0,006525), der relative Bereich der Verlustreduktion und des Gewinns"},
+        "it": {"description": "il rapporto tra il valore inferiore e il valore centrale della riduzione della perdita ottenuta con la digitalizzazione (0,001356 / 0,006525), l'intervallo relativo della riduzione della perdita e del guadagno"},
+        "fr": {"description": "le rapport entre la valeur inférieure et la valeur centrale de la réduction de la perte obtenue par la numérisation (0,001356 / 0,006525), l'intervalle relatif de la réduction de la perte et du gain"},
+        "es": {"description": "la relación entre el valor inferior y el valor central de la reducción de la pérdida lograda con la digitalización (0,001356 / 0,006525), el intervalo relativo de la reducción de la pérdida y de la ganancia"},
+        "zh": {"description": "数字化的损失削减下限值与中心值之比（0.001356 / 0.006525），即其损失削减和增益的相对区间"},
+        "ar": {"description": "نسبة القيمة الدنيا إلى القيمة المركزية لتخفيض الخسارة بفضل الرقمنة (0.001356 / 0.006525)، وهي النطاق النسبي لتخفيض الخسارة وللكسب"}
+      }
     },
     {
       "words": [
@@ -14724,7 +15636,15 @@
         "variance high (system)"
       ],
       "number": 2.182,
-      "description": "the ratio of the upper to the central loss reduction of digitalization (0.01424 / 0.006525)"
+      "description": "the ratio of the upper to the central loss reduction of digitalization (0.01424 / 0.006525)",
+      "translations": {
+        "de": {"description": "das Verhältnis des oberen Werts zum Mittelwert der Verlustreduktion durch die Digitalisierung (0,01424 / 0,006525)"},
+        "it": {"description": "il rapporto tra il valore superiore e il valore centrale della riduzione della perdita ottenuta con la digitalizzazione (0,01424 / 0,006525)"},
+        "fr": {"description": "le rapport entre la valeur supérieure et la valeur centrale de la réduction de la perte obtenue par la numérisation (0,01424 / 0,006525)"},
+        "es": {"description": "la relación entre el valor superior y el valor central de la reducción de la pérdida lograda con la digitalización (0,01424 / 0,006525)"},
+        "zh": {"description": "数字化的损失削减上限值与中心值之比（0.01424 / 0.006525）"},
+        "ar": {"description": "نسبة القيمة العليا إلى القيمة المركزية لتخفيض الخسارة بفضل الرقمنة (0.01424 / 0.006525)"}
+      }
     },
     {
       "words": [
@@ -14733,7 +15653,15 @@
         "variance low (system)"
       ],
       "number": 0.2424,
-      "description": "the ratio of the lower to the central loss reduction of international agreements (0.00678 / 0.02797), the relative range of its loss reduction and of its gain"
+      "description": "the ratio of the lower to the central loss reduction of international agreements (0.00678 / 0.02797), the relative range of its loss reduction and of its gain",
+      "translations": {
+        "de": {"description": "das Verhältnis des unteren Werts zum Mittelwert der Verlustreduktion durch internationale Abkommen (0,00678 / 0,02797), der relative Bereich der Verlustreduktion und des Gewinns"},
+        "it": {"description": "il rapporto tra il valore inferiore e il valore centrale della riduzione della perdita ottenuta con gli accordi internazionali (0,00678 / 0,02797), l'intervallo relativo della riduzione della perdita e del guadagno"},
+        "fr": {"description": "le rapport entre la valeur inférieure et la valeur centrale de la réduction de la perte obtenue par les accords internationaux (0,00678 / 0,02797), l'intervalle relatif de la réduction de la perte et du gain"},
+        "es": {"description": "la relación entre el valor inferior y el valor central de la reducción de la pérdida lograda con los acuerdos internacionales (0,00678 / 0,02797), el intervalo relativo de la reducción de la pérdida y de la ganancia"},
+        "zh": {"description": "国际协定的损失削减下限值与中心值之比（0.00678 / 0.02797），即其损失削减和增益的相对区间"},
+        "ar": {"description": "نسبة القيمة الدنيا إلى القيمة المركزية لتخفيض الخسارة بفضل الاتفاقيات الدولية (0.00678 / 0.02797)، وهي النطاق النسبي لتخفيض الخسارة وللكسب"}
+      }
     },
     {
       "words": [
@@ -14742,7 +15670,15 @@
         "variance high (system)"
       ],
       "number": 2.1209,
-      "description": "the ratio of the upper to the central loss reduction of international agreements (0.05932 / 0.02797)"
+      "description": "the ratio of the upper to the central loss reduction of international agreements (0.05932 / 0.02797)",
+      "translations": {
+        "de": {"description": "das Verhältnis des oberen Werts zum Mittelwert der Verlustreduktion durch internationale Abkommen (0,05932 / 0,02797)"},
+        "it": {"description": "il rapporto tra il valore superiore e il valore centrale della riduzione della perdita ottenuta con gli accordi internazionali (0,05932 / 0,02797)"},
+        "fr": {"description": "le rapport entre la valeur supérieure et la valeur centrale de la réduction de la perte obtenue par les accords internationaux (0,05932 / 0,02797)"},
+        "es": {"description": "la relación entre el valor superior y el valor central de la reducción de la pérdida lograda con los acuerdos internacionales (0,05932 / 0,02797)"},
+        "zh": {"description": "国际协定的损失削减上限值与中心值之比（0.05932 / 0.02797）"},
+        "ar": {"description": "نسبة القيمة العليا إلى القيمة المركزية لتخفيض الخسارة بفضل الاتفاقيات الدولية (0.05932 / 0.02797)"}
+      }
     }
   ],
   "calc-validation": [

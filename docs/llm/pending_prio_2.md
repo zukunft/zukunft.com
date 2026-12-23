@@ -191,6 +191,19 @@ shown, so its table of the slowest sections gets coarser.
 Tests: a subheader shortly after a line is not written, but is written before the next timeout; a main header shortly
 after a line is written; a second import progress line within the target period is skipped.
 
+### open in the log of 2026-12-22
+
+`docs/llm/exe-log/2026-12-22_test_log.txt`: 2647 s run time, 998 gaps above 2 s, 64 above 5 s, 807 timeout lines; the
+target is no gap above 2 s and no timeout line:
+
+- 39 s and 37 s without a line before "table numbers" and up to 17 s in "table html" in "view of a phrase without a
+  phrase" (lines 471 to 486), and 57 s in `triples_by_verb` (line 510); to measure again, because the quadratic search of
+  double messages in `Message::add`, the probable reason of the 57 s, is replaced by an index
+- 27 s without a line in the test diff of the calculator editor of the NPP vote (line 1513)
+- the pdf report "report of three children" takes 138 s, 36 s of them for the calculator copies and 85 s not named (line
+  4000); the font subset of `pdf_font::objects` has no own progress
+- no gap: the 109 s before "db read" (the group outputs are merged at `finish()`)
+
 #### Questions to the developer
 
 - should the timeouts be throttled, too? Suggested is no, because each is a test result and `bin/test_timeouts.php` reads
@@ -353,11 +366,10 @@ The results of a user (section 48) are read by `result_list` and `result::load_b
 `result::load_by_id` and the api of one result.
 
 The value update job reads the formulas, their results, terms and result phrases and the candidates of an operand
-once per job (`formula_cache`), but still per result of the chain: the "is follower of" triples of its row
-(`result::follower_rows`, `element_group::prior_names`), each phrase of a prior operand by its name
-(`element_group::prior_phrases`), the exact value and result of an operand before its best candidate
-(`element_group::add_figure`, also if the job has found no exact number for the same group before), the row of the
-result (`result::calc_row`) and the numbers of a list operand (`formula::fill_list_element_group`) (section 48).
+once per job (`formula_cache`), also the "is follower of" triples, the phrases of a prior operand, the phrases that a
+formula adds to a row and the exact value of an operand, but still per result of the chain: the exact result of an
+operand (`formula_cache::result_of_group`), the stored row with its phrases before a save (`result::save`) and the
+numbers of a list operand (`formula::fill_list_element_group`) (section 48).
 
 The value update job saves a result again only if it differs by one unit of the fifth decimal or more
 (`result::differs_from_stored`), so a smaller real change of a small number, e.g. a probability from 0.000003 to
@@ -453,7 +465,61 @@ pattern per name for all classes, so that a test written for one class works for
 | `test_mappers::class_to_add_filled_object` | word, triple, formula, view → `*_filled_add`; source, component, view_relation → excluded `*_filled` although `source_filled_add`, `component_filled_add` and `view_relation_filled_add` exist; ref → `reference_plus`, value → `value_16_filled`, result → `result_main_filled`, user → `user_filled` | the add object is an active add object for some classes and an excluded filled object for others |
 | type const aliases | `test_sources` uses `share_type_shared` and `protect_type_shared`; the other create classes use `share_types` and `protection_types` | the same enums are imported under different alias names |
 
+## fill up data
+
+all prompts of ~/zukunft-tasks/comment_topics_prompts.md have a file; still open:
+
+- the developer reviews the assumed values and looks at the pages of the ten new calculators, which no one has seen yet
+- a native speaker reads the translations of the 14 new calculators and the it, fr, es, zh and ar texts of about, the
+  docs and the privacy policy
+- study words with spaces (B1) are listed by `json_validation`
+- decided: A2 keeps the two second values of the leakage threshold (0 ex-post, 0.14 ex-ante); D1 keeps `max(…;…)`,
+  the columns of Germany and Switzerland and the behavioural haircut of 0.3
+- decided: the start values 5 % adoption of a petition, 1000 person years for the Delphi tool, 350 EUR/t for the
+  refrigerant deposit, a democracy weight of 0.8 and a reference carbon price of 93.44 EUR/t; the food page keeps the
+  world and the German columns; Alphabet, Amazon and Meta are named only in the sources of the market share tax; a
+  provider `is part of` a jurisdiction; the effects of the proposals without a source stay as assumed
+
+### swiss german names of the data
+
+- real `de_ch` names of the data (e.g. "Velo", "Spital" in `base_data/zh_city.json`) need a fallback to the base
+  language in `sql_creator::language_joins` / `set_field_usr_text_lan`, because a `de_ch` row would hide the German text
+- decided: the frontend derivation of the data names is enough, the sql fallback is no task for now; until then a name
+  edited on a `de_ch` page is saved in `de`
+- left with ss: Body-Mass-Index, Nassackerstrasse, Strauss, Masse (mass, crowd), Aussenden, Guss and
+  `use_cases/npp_ch_vote.json`, because its prime language is Swiss German
+
 ## speed up
+
+- the first call of a page of zukunft.com that is not cached takes up to 30 s, the next 0.5 s (2026-12-12)
+
+### the recalc job of a changed value within 12 s
+
+- the job of `value_write_url_tests::calculator_resort_write` took 53.6 s instead of the 12 s limit
+  (`docs/llm/exe-log/2026-12-22_test_log.txt` line 4472); the time with the followers, the row, the prior phrases and
+  the exact numbers of an operand in `formula_cache` is not measured; if still above the limit, next: the phrases read
+  by the `load_by_id` in `result::save` and the lists read per result in `formula::fill_list_element_group`
+- the time of the two updates more per save of a standard result (`result::save_mark_of_all`) is not measured
+
+### the NPP page within the 30 s of php
+
+decided by the developer (2026-12-18): the target is a stable solution, not a higher `max_execution_time`, because
+zukunft.com has the same limit; the first call of a page that is not cached takes up to 30 s on zukunft.com (`?q=de` 32 s,
+`m=2&id=-1333` 24 s, 2026-12-12), the next 0.5 s
+
+measured 2026-12-22 in the pod test (`docs/llm/exe-log/2026-12-22_test_log.txt` line 4020 and following): the German page
+is complete after about 18 s, more than 16 s of them loading the data from the api. The page script without the load of
+the data needs about 1.6 s cpu in an offline check (2026-12-20)
+
+- developer: measure the page on the local pod and the time of `load_config` (2.4 s on 2026-12-18) with `nc=1&debug=-1`
+- `ui_list::calculator_result` (per cell) and `calculator_best_values` (per field) go through all numbers of the page: an
+  index of the numbers by phrase id, built once per page in the cache of `ui_list`; test: the same number as without
+  the index, and none for phrases that select no number
+- `http/view.php` loads the frontend config with an api call on each request (TODO Prio 1 "load the config from cache if
+  nothing has been changed"), only if the measurement shows that `load_config` still takes seconds; test: a request
+  without change reads the kept config, a request after a change the new one
+- done when the page script needs less than 10 s cpu on the local pod and `test/test.php` is error free; then
+  `language_ui_tests::NPP_POD_TIMEOUT` of 120 s is removed
 
 ### group id index
 
@@ -1457,6 +1523,47 @@ doubtful names of wave T8 for a native speaker (log `docs/llm/dev-log/2026-12-14
   "marginal" zh "边缘" (economics 边际); "earnings elasticity" de "Einkommenselastizität" (income elasticity); "tax
   multiplier" es "multiplicador fiscal" (fiscal multiplier); "base currency" zh "基础货币" (monetary base); "dividend"
   zh "红利" (accounting 股利); "awareness" holds the plain terms of consciousness; "energy" zh "能源" (physics 能量)
+
+### the value descriptions without translation
+
+2,213 value descriptions have no translation in de, it, fr, es, zh and ar, so the page shows the English text
+("translation missing in a main language" of `docs/json_findings.md`):
+- 2,141 of the 13 `start_page/problem_*_solutions.json` (1,254 different texts), mostly the reasons of assumed numbers;
+  the texts on the 80 percent range have their translation in the problem and use case files
+- 72 of `solution_prio.json` (46), `base_data/GDP.json` (11), `base_data/education.json` (7), `engineering.json` (1) and
+  `system_unit_test_data` (7)
+
+### English value descriptions that the translation found wrong
+
+not changed and translated by their meaning; the files are in `start_page` and `use_cases`:
+- numbers to check: `problem_poverty.json` uses 700 million people below 2.15 USD, `poverty_loss.json` 811 million below
+  3.00 USD; `problem_black_box_ai_reasons.json` Bard "95 of 104" is 91.3 percent, the number is 0.914;
+  `pv_yield_by_country.json` NO-0150 "59.8905 N 10.7139 E, 0 m" looks like a point in the Oslofjord;
+  `disinformation_gain.json` "at most 8 %" of 5.5 billion, but 450 million are 8.2 %; `pv_lifetime_balance.json` "a factor
+  of five" for 37 to 212 kg (5.7); `cbam_calculator.json` unwrought aluminium 2.36 + 8.14 = 10.50, the text says 10.49
+- meaning to check: `problem_disinformation.json` 20 percent of the public decisions, `disinformation_loss.json` 20 percent
+  of the public discourse; `problem_global_warming.json` describes HTP in two ways (DALY extended by the basic needs or
+  the reverse) and has "8 percent leakage" for percentage points; `share_buy_sell_abb.json` compares an EBITDA multiple
+  of 11 with an EBITA multiple of 19 and does not say why the assumed dividend growth of 5 % is above the 3.5 % of
+  the past; `portfolio_split_calculator.json` "LISP share" (translated as the allotted part, not the stock);
+  `problem_proprietary_software_reasons.json` "3.5 times more"; `fx_rate_convention.json` rank 11 of the yen needs also
+  the Scandinavian currencies; `problem_market_power_reasons.json` "the author" of a source with two;
+  `education_gain.json` "the avoidable reduction"; `pv_lifetime_balance.json` hydropower "mix" of only the storage plants
+  and "incl. the imports per hour"
+- wording: `ahv_vat_vote.json` "gut 55 billion" (German); `health_gain.json`, `market_power_gain.json` and
+  `proprietary_software_gain.json` "110.047109 trillion" without EUR; `problem_wealth_concentration_reasons.json` "0.35
+  percentage point"; `pv_yield_by_country.json` and `pv_lifetime_balance.json` "39 degree"; `citizen_participation_gain.json`
+  "0.15 of the members"; `problem_biased_information_reasons.json` "95th percentile interval" (95 percent interval)
+
+### terms of the value descriptions to review
+
+doubtful terms for a native speaker:
+- "happy time points" is "Happy Time Points" in de and English in the other languages in the shared texts of the use cases,
+  while `solution_prio.json` has "zeitgewichtete Glückspunkte" and its translations
+- "gain" zh "收益" and "增益", ar "مكسب" and "كسب"; "loss reduction" de "Verlustminderung" and "Verlustreduktion"
+- ar "شخص-سنة" (person years), "هامش الربح" (markup), "سيناريو مضاد للواقع" (counterfactual), "انحدار تلوي"
+  (meta-regression); zh "论据层面投票" (argument level voting), "三元组" (triple), "合成对照体" (synthetic doppelganger)
+- "dread risk", "steering error", "advocacy source", "roll-up", "deal-contingent FX hedge" and "must-run" in all languages
 
 ### a placeholder of a text names its phrase in the language of the text
 
@@ -4433,7 +4540,7 @@ The add word button of a search fills the add view with the suggestions of wikip
   the api.
 - **speed of the wikidata groups:** the fallback reads the item of the word and one item per group, e.g. 11 requests for
   Hamburg, while the user waits for the add view; a single `wbgetentities` request for all labels would be faster.
-- **leftover parent words:** the cleanup of the workflow removes Hamburg with its triples and references and the
+- **leftover parent words:** the cleanup of the workflow removes Bremen with its triples and references and the
   parent words that the same run has added; a parent word added by an earlier run that stopped before its cleanup is
   not removed, because the next run does not know whether the pod had the word before.
 

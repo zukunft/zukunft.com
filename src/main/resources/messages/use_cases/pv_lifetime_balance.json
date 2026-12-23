@@ -9234,7 +9234,15 @@
         "assumed"
       ],
       "number": "10",
-      "description": "the system size, the first input of the page; 10 kWp is a typical single family roof"
+      "description": "the system size, the first input of the page; 10 kWp is a typical single family roof",
+      "translations": {
+        "de": {"description": "die Anlagengröße, die erste Eingabe der Seite; 10 kWp entsprechen einem typischen Einfamilienhausdach"},
+        "it": {"description": "la dimensione dell'impianto, il primo input della pagina; 10 kWp corrispondono al tetto tipico di una casa unifamiliare"},
+        "fr": {"description": "la taille de l'installation, la première saisie de la page ; 10 kWp correspondent à un toit typique de maison individuelle"},
+        "es": {"description": "el tamaño de la instalación, la primera entrada de la página; 10 kWp corresponden al tejado típico de una vivienda unifamiliar"},
+        "zh": {"description": "系统规模，本页的第一项输入；10 kWp 是典型的独户住宅屋顶规模"},
+        "ar": {"description": "حجم المنظومة، وهو المدخل الأول في الصفحة؛ و10 kWp هو الحجم النموذجي لسطح منزل أسرة واحدة"}
+      }
     },
     {
       "words": [
@@ -9244,7 +9252,15 @@
         "assumed"
       ],
       "number": "10",
-      "description": "the usable battery capacity, the third input of the page; set it to 0 for an installation without battery"
+      "description": "the usable battery capacity, the third input of the page; set it to 0 for an installation without battery",
+      "translations": {
+        "de": {"description": "die nutzbare Batteriekapazität, die dritte Eingabe der Seite; setzen Sie sie für eine Anlage ohne Batterie auf 0"},
+        "it": {"description": "la capacità utilizzabile della batteria, il terzo input della pagina; impostarla a 0 per un impianto senza batteria"},
+        "fr": {"description": "la capacité utilisable de la batterie, la troisième saisie de la page ; mettez-la à 0 pour une installation sans batterie"},
+        "es": {"description": "la capacidad utilizable de la batería, la tercera entrada de la página; póngala a 0 para una instalación sin batería"},
+        "zh": {"description": "可用电池容量，本页的第三项输入；没有电池的系统请设为 0"},
+        "ar": {"description": "سعة البطارية القابلة للاستخدام، وهي المدخل الثالث في الصفحة؛ اضبطها على 0 لمنظومة من دون بطارية"}
+      }
     },
     {
       "words": [
@@ -9256,7 +9272,15 @@
       ],
       "number": "4500",
       "source": "ElCom consumption profiles 2027",
-      "description": "the local electricity consumption, the fourth input of the page; 4500 kWh is a typical Swiss family household without heat pump or electric car, the ElCom profile H4 of a 5-room apartment"
+      "description": "the local electricity consumption, the fourth input of the page; 4500 kWh is a typical Swiss family household without heat pump or electric car, the ElCom profile H4 of a 5-room apartment",
+      "translations": {
+        "de": {"description": "der Stromverbrauch vor Ort, die vierte Eingabe der Seite; 4500 kWh entsprechen einem typischen Schweizer Familienhaushalt ohne Wärmepumpe und Elektroauto, dem ElCom-Profil H4 einer 5-Zimmer-Wohnung"},
+        "it": {"description": "il consumo locale di elettricità, il quarto input della pagina; 4500 kWh corrispondono a una tipica famiglia svizzera senza pompa di calore né auto elettrica, il profilo ElCom H4 di un appartamento di 5 locali"},
+        "fr": {"description": "la consommation locale d'électricité, la quatrième saisie de la page ; 4500 kWh correspondent à un ménage familial suisse typique sans pompe à chaleur ni voiture électrique, le profil ElCom H4 d'un appartement de 5 pièces"},
+        "es": {"description": "el consumo local de electricidad, la cuarta entrada de la página; 4500 kWh corresponden a un hogar familiar suizo típico sin bomba de calor ni coche eléctrico, el perfil H4 de ElCom de un piso de 5 habitaciones"},
+        "zh": {"description": "本地用电量，本页的第四项输入；4500 kWh 是没有热泵和电动汽车的典型瑞士家庭住户用电量，即 ElCom 的 5 居室公寓 H4 类型"},
+        "ar": {"description": "استهلاك الكهرباء المحلي، وهو المدخل الرابع في الصفحة؛ و4500 kWh هو استهلاك أسرة سويسرية نموذجية من دون مضخة حرارية أو سيارة كهربائية، وهو نمط ElCom H4 لشقة من 5 غرف"}
+      }
     },
     {
       "words": [
@@ -9266,7 +9290,15 @@
       ],
       "number": "1",
       "source": "Orientation yield table, 30° tilt: S 100 %, SE/SW 95 %, E/W 82 %, N 59 %",
-      "description": "the best case, the reference of the factor"
+      "description": "the best case, the reference of the factor",
+      "translations": {
+        "de": {"description": "der beste Fall, die Referenz des Faktors"},
+        "it": {"description": "il caso migliore, il riferimento del fattore"},
+        "fr": {"description": "le meilleur cas, la référence du facteur"},
+        "es": {"description": "el mejor caso, la referencia del factor"},
+        "zh": {"description": "最佳情形，即该系数的基准"},
+        "ar": {"description": "أفضل حالة، وهي مرجع العامل"}
+      }
     },
     {
       "words": [
@@ -9276,7 +9308,15 @@
       ],
       "number": "0.95",
       "source": "Orientation yield table, 30° tilt: S 100 %, SE/SW 95 %, E/W 82 %, N 59 %",
-      "description": "30 degree tilt facing south-east"
+      "description": "30 degree tilt facing south-east",
+      "translations": {
+        "de": {"description": "30 Grad Neigung nach Südosten"},
+        "it": {"description": "inclinazione di 30 gradi verso sud-est"},
+        "fr": {"description": "inclinaison de 30 degrés vers le sud-est"},
+        "es": {"description": "inclinación de 30 grados hacia el sureste"},
+        "zh": {"description": "倾角 30 度，朝向东南"},
+        "ar": {"description": "ميل 30 درجة باتجاه الجنوب الشرقي"}
+      }
     },
     {
       "words": [
@@ -9286,7 +9326,15 @@
       ],
       "number": "0.95",
       "source": "Orientation yield table, 30° tilt: S 100 %, SE/SW 95 %, E/W 82 %, N 59 %",
-      "description": "30 degree tilt facing south-west"
+      "description": "30 degree tilt facing south-west",
+      "translations": {
+        "de": {"description": "30 Grad Neigung nach Südwesten"},
+        "it": {"description": "inclinazione di 30 gradi verso sud-ovest"},
+        "fr": {"description": "inclinaison de 30 degrés vers le sud-ouest"},
+        "es": {"description": "inclinación de 30 grados hacia el suroeste"},
+        "zh": {"description": "倾角 30 度，朝向西南"},
+        "ar": {"description": "ميل 30 درجة باتجاه الجنوب الغربي"}
+      }
     },
     {
       "words": [
@@ -9296,7 +9344,15 @@
       ],
       "number": "0.82",
       "source": "Orientation yield table, 30° tilt: S 100 %, SE/SW 95 %, E/W 82 %, N 59 %",
-      "description": "30 degree tilt facing east"
+      "description": "30 degree tilt facing east",
+      "translations": {
+        "de": {"description": "30 Grad Neigung nach Osten"},
+        "it": {"description": "inclinazione di 30 gradi verso est"},
+        "fr": {"description": "inclinaison de 30 degrés vers l'est"},
+        "es": {"description": "inclinación de 30 grados hacia el este"},
+        "zh": {"description": "倾角 30 度，朝向东"},
+        "ar": {"description": "ميل 30 درجة باتجاه الشرق"}
+      }
     },
     {
       "words": [
@@ -9306,7 +9362,15 @@
       ],
       "number": "0.82",
       "source": "Orientation yield table, 30° tilt: S 100 %, SE/SW 95 %, E/W 82 %, N 59 %",
-      "description": "30 degree tilt facing west"
+      "description": "30 degree tilt facing west",
+      "translations": {
+        "de": {"description": "30 Grad Neigung nach Westen"},
+        "it": {"description": "inclinazione di 30 gradi verso ovest"},
+        "fr": {"description": "inclinaison de 30 degrés vers l'ouest"},
+        "es": {"description": "inclinación de 30 grados hacia el oeste"},
+        "zh": {"description": "倾角 30 度，朝向西"},
+        "ar": {"description": "ميل 30 درجة باتجاه الغرب"}
+      }
     },
     {
       "words": [
@@ -9316,7 +9380,15 @@
       ],
       "number": "0.59",
       "source": "Orientation yield table, 30° tilt: S 100 %, SE/SW 95 %, E/W 82 %, N 59 %",
-      "description": "30 degree tilt facing north"
+      "description": "30 degree tilt facing north",
+      "translations": {
+        "de": {"description": "30 Grad Neigung nach Norden"},
+        "it": {"description": "inclinazione di 30 gradi verso nord"},
+        "fr": {"description": "inclinaison de 30 degrés vers le nord"},
+        "es": {"description": "inclinación de 30 grados hacia el norte"},
+        "zh": {"description": "倾角 30 度，朝向北"},
+        "ar": {"description": "ميل 30 درجة باتجاه الشمال"}
+      }
     },
     {
       "words": [
@@ -9326,7 +9398,15 @@
       ],
       "number": "0.88",
       "source": "Orientation yield table, 30° tilt: S 100 %, SE/SW 95 %, E/W 82 %, N 59 %",
-      "description": "flat roof without tilt"
+      "description": "flat roof without tilt",
+      "translations": {
+        "de": {"description": "Flachdach ohne Neigung"},
+        "it": {"description": "tetto piano senza inclinazione"},
+        "fr": {"description": "toit plat sans inclinaison"},
+        "es": {"description": "cubierta plana sin inclinación"},
+        "zh": {"description": "无倾角的平屋顶"},
+        "ar": {"description": "سطح مستوٍ من دون ميل"}
+      }
     },
     {
       "words": [
@@ -9336,7 +9416,15 @@
       ],
       "number": "0.85",
       "source": "Orientation yield table, 30° tilt: S 100 %, SE/SW 95 %, E/W 82 %, N 59 %",
-      "description": "half east, half west with a flat tilt of 10 to 15 degree, the usual flat roof layout; the orientation of the example installation, the second input of the page"
+      "description": "half east, half west with a flat tilt of 10 to 15 degree, the usual flat roof layout; the orientation of the example installation, the second input of the page",
+      "translations": {
+        "de": {"description": "halb Ost, halb West mit einer flachen Neigung von 10 bis 15 Grad, die übliche Anordnung auf Flachdächern; die Ausrichtung der Beispielanlage, die zweite Eingabe der Seite"},
+        "it": {"description": "metà a est e metà a ovest con una leggera inclinazione da 10 a 15 gradi, la disposizione usuale sui tetti piani; l'orientamento dell'impianto di esempio, il secondo input della pagina"},
+        "fr": {"description": "moitié est, moitié ouest avec une faible inclinaison de 10 à 15 degrés, la disposition habituelle sur toit plat ; l'orientation de l'installation d'exemple, la deuxième saisie de la page"},
+        "es": {"description": "mitad este, mitad oeste con una ligera inclinación de 10 a 15 grados, la disposición habitual en cubiertas planas; la orientación de la instalación de ejemplo, la segunda entrada de la página"},
+        "zh": {"description": "一半朝东、一半朝西，倾角平缓，为 10 至 15 度，是平屋顶的常见布置；示例系统的朝向，本页的第二项输入"},
+        "ar": {"description": "نصفها نحو الشرق ونصفها نحو الغرب بميل طفيف من 10 إلى 15 درجة، وهو الترتيب المعتاد للأسطح المستوية؛ وهو توجيه المنظومة المثال، المدخل الثاني في الصفحة"}
+      }
     },
     {
       "words": [
@@ -9347,7 +9435,15 @@
       ],
       "number": "976",
       "source": "Stucki, Götz, de Wild-Scholten, Frischknecht: IEA PVPS Task 12 fact sheet, LCA of PV electricity, 2023 update",
-      "description": "the lifetime average annual yield of the reference system, a pitched roof facing south in Switzerland, including the linear degradation of 0.7 percent per year"
+      "description": "the lifetime average annual yield of the reference system, a pitched roof facing south in Switzerland, including the linear degradation of 0.7 percent per year",
+      "translations": {
+        "de": {"description": "der über die Lebensdauer gemittelte Jahresertrag des Referenzsystems, eines nach Süden ausgerichteten Schrägdachs in der Schweiz, einschließlich der linearen Degradation von 0,7 Prozent pro Jahr"},
+        "it": {"description": "la resa annua media sulla durata di vita del sistema di riferimento, un tetto a falda esposto a sud in Svizzera, incluso il degrado lineare dello 0,7 per cento all'anno"},
+        "fr": {"description": "la production annuelle moyenne sur la durée de vie du système de référence, un toit incliné orienté au sud en Suisse, y compris la dégradation linéaire de 0,7 pour cent par an"},
+        "es": {"description": "la producción anual media durante la vida útil del sistema de referencia, un tejado inclinado orientado al sur en Suiza, incluida la degradación lineal del 0,7 por ciento anual"},
+        "zh": {"description": "参考系统（瑞士朝南的坡屋顶）在整个寿命期内的平均年发电量，已计入每年 0.7% 的线性衰减"},
+        "ar": {"description": "متوسط الإنتاج السنوي على مدى العمر التشغيلي للنظام المرجعي، وهو سطح مائل متجه نحو الجنوب في سويسرا، بما في ذلك التدهور الخطي البالغ 0.7 في المئة سنويًا"}
+      }
     },
     {
       "words": [
@@ -9357,7 +9453,15 @@
       ],
       "number": "30",
       "source": "Stucki, Götz, de Wild-Scholten, Frischknecht: IEA PVPS Task 12 fact sheet, LCA of PV electricity, 2023 update",
-      "description": "the reference lifetime of the life cycle assessment"
+      "description": "the reference lifetime of the life cycle assessment",
+      "translations": {
+        "de": {"description": "die Referenzlebensdauer der Ökobilanz"},
+        "it": {"description": "la durata di vita di riferimento della valutazione del ciclo di vita"},
+        "fr": {"description": "la durée de vie de référence de l'analyse du cycle de vie"},
+        "es": {"description": "la vida útil de referencia del análisis del ciclo de vida"},
+        "zh": {"description": "生命周期评估的参考寿命"},
+        "ar": {"description": "العمر التشغيلي المرجعي لتقييم دورة الحياة"}
+      }
     },
     {
       "words": [
@@ -9369,7 +9473,15 @@
       ],
       "number": "35.8",
       "source": "Stucki, Götz, de Wild-Scholten, Frischknecht: IEA PVPS Task 12 fact sheet, LCA of PV electricity, 2023 update",
-      "description": "life cycle emission of one kWh AC from a 3 kWp mono-crystalline pitched roof system in Switzerland with the module technology of 2023; the 2018 figure of KBOB is 46.8, see the use case PV in Switzerland"
+      "description": "life cycle emission of one kWh AC from a 3 kWp mono-crystalline pitched roof system in Switzerland with the module technology of 2023; the 2018 figure of KBOB is 46.8, see the use case PV in Switzerland",
+      "translations": {
+        "de": {"description": "Lebenszyklusemission einer kWh AC aus einem monokristallinen 3-kWp-Schrägdachsystem in der Schweiz mit der Modultechnologie von 2023; der Wert der KBOB für 2018 ist 46,8, siehe den Anwendungsfall PV in der Schweiz"},
+        "it": {"description": "emissione del ciclo di vita di un kWh AC da un sistema monocristallino da 3 kWp su tetto a falda in Svizzera con la tecnologia dei moduli del 2023; il valore 2018 della KBOB è 46,8, vedi il caso d'uso PV in Svizzera"},
+        "fr": {"description": "émission sur le cycle de vie d'un kWh AC d'un système monocristallin de 3 kWp sur toit incliné en Suisse avec la technologie des modules de 2023 ; la valeur 2018 de la KBOB est de 46,8, voir le cas d'utilisation PV en Suisse"},
+        "es": {"description": "emisión del ciclo de vida de un kWh AC de un sistema monocristalino de 3 kWp sobre tejado inclinado en Suiza con la tecnología de módulos de 2023; el valor de 2018 de KBOB es 46,8, véase el caso de uso PV en Suiza"},
+        "zh": {"description": "瑞士 3 kWp 单晶坡屋顶系统采用 2023 年组件技术时每 kWh AC 的全生命周期排放；KBOB 2018 年的数值为 46.8，见用例“瑞士光伏”"},
+        "ar": {"description": "انبعاثات دورة الحياة لكل kWh AC من نظام أحادي البلورة بقدرة 3 kWp على سطح مائل في سويسرا بتقنية الألواح لعام 2023؛ وقيمة KBOB لعام 2018 هي 46.8، انظر حالة الاستخدام الخاصة بالطاقة الكهروضوئية في سويسرا"}
+      }
     },
     {
       "words": [
@@ -9383,7 +9495,15 @@
       ],
       "number": "128",
       "source": "Krebs & Frischknecht (treeze): Umweltbilanz Strommixe Schweiz 2018, for BAFU",
-      "description": "the average Swiss consumption mix of 2018 incl. the imports per hour at low voltage as the BAFU report gives it; the KBOB table rounds it per MJ (CH-Verbrauchermix 0.035 kg CO2-eq/MJ times 3.6 MJ per kWh gives 126)"
+      "description": "the average Swiss consumption mix of 2018 incl. the imports per hour at low voltage as the BAFU report gives it; the KBOB table rounds it per MJ (CH-Verbrauchermix 0.035 kg CO2-eq/MJ times 3.6 MJ per kWh gives 126)",
+      "translations": {
+        "de": {"description": "der durchschnittliche Schweizer Verbrauchermix von 2018 inkl. der Importe pro Stunde auf Niederspannung, wie ihn der BAFU-Bericht angibt; die KBOB-Tabelle rundet ihn pro MJ (CH-Verbrauchermix 0,035 kg CO2-eq/MJ mal 3,6 MJ pro kWh ergibt 126)"},
+        "it": {"description": "il mix di consumo svizzero medio del 2018, comprese le importazioni ora per ora, in bassa tensione, come indicato dal rapporto BAFU; la tabella KBOB lo arrotonda per MJ (CH-Verbrauchermix 0,035 kg CO2-eq/MJ moltiplicato per 3,6 MJ per kWh dà 126)"},
+        "fr": {"description": "le mix de consommation suisse moyen de 2018, y compris les importations heure par heure, en basse tension, tel que l'indique le rapport BAFU ; le tableau KBOB l'arrondit par MJ (CH-Verbrauchermix 0,035 kg CO2-eq/MJ multiplié par 3,6 MJ par kWh donne 126)"},
+        "es": {"description": "el mix de consumo suizo medio de 2018, incluidas las importaciones por hora, en baja tensión, tal como lo indica el informe BAFU; la tabla KBOB lo redondea por MJ (CH-Verbrauchermix 0,035 kg CO2-eq/MJ multiplicado por 3,6 MJ por kWh da 126)"},
+        "zh": {"description": "BAFU 报告给出的 2018 年瑞士低压侧平均电力消费结构，包括按小时计的进口电力；KBOB 表按每 MJ 取整（CH-Verbrauchermix 0.035 kg CO2-eq/MJ 乘以每 kWh 3.6 MJ 得 126）"},
+        "ar": {"description": "متوسط مزيج الاستهلاك السويسري لعام 2018 شاملًا الواردات بحسب الساعة عند الجهد المنخفض كما يورده تقرير BAFU؛ ويقربه جدول KBOB لكل MJ (CH-Verbrauchermix 0.035 kg CO2-eq/MJ مضروبًا في 3.6 MJ لكل kWh يعطي 126)"}
+      }
     },
     {
       "words": [
@@ -9397,7 +9517,15 @@
       ],
       "number": "8.3",
       "source": "Krebs & Frischknecht (treeze): Umweltbilanz Strommixe Schweiz 2018, for BAFU",
-      "description": "the electricity of the Swiss storage hydropower plants including the whole production chain; run-of-river plants emit 3.8 g CO2-eq per kWh"
+      "description": "the electricity of the Swiss storage hydropower plants including the whole production chain; run-of-river plants emit 3.8 g CO2-eq per kWh",
+      "translations": {
+        "de": {"description": "der Strom der Schweizer Speicherkraftwerke einschließlich der gesamten Produktionskette; Laufwasserkraftwerke emittieren 3,8 g CO2-eq pro kWh"},
+        "it": {"description": "l'elettricità delle centrali idroelettriche ad accumulazione svizzere, inclusa l'intera catena di produzione; le centrali ad acqua fluente emettono 3,8 g CO2-eq per kWh"},
+        "fr": {"description": "l'électricité des centrales hydroélectriques à accumulation suisses, y compris toute la chaîne de production ; les centrales au fil de l'eau émettent 3,8 g CO2-eq par kWh"},
+        "es": {"description": "la electricidad de las centrales hidroeléctricas de embalse suizas, incluida toda la cadena de producción; las centrales de agua fluyente emiten 3,8 g CO2-eq por kWh"},
+        "zh": {"description": "瑞士蓄水式水电站的电力，包括整个生产链；径流式电站每 kWh 排放 3.8 g CO2-eq"},
+        "ar": {"description": "كهرباء محطات الطاقة الكهرومائية السويسرية ذات الخزانات، بما في ذلك سلسلة الإنتاج بأكملها؛ وتطلق محطات الجريان النهري 3.8 g CO2-eq لكل kWh"}
+      }
     },
     {
       "words": [
@@ -9411,7 +9539,15 @@
       ],
       "number": "395",
       "source": "Frischknecht (treeze): Ökobilanz der monatlichen Strombereitstellung Schweiz und Europa, Stadt Zürich 2025 (monthly means 2018–2022)",
-      "description": "the European production mix of 2022 as the alternative replacement mix: the midpoint of the monthly range of about 350 (May) to 440 (September) g CO2-eq per kWh"
+      "description": "the European production mix of 2022 as the alternative replacement mix: the midpoint of the monthly range of about 350 (May) to 440 (September) g CO2-eq per kWh",
+      "translations": {
+        "de": {"description": "der europäische Produktionsmix von 2022 als alternativer Ersatzmix: die Mitte des monatlichen Bereichs von etwa 350 (Mai) bis 440 (September) g CO2-eq pro kWh"},
+        "it": {"description": "il mix di produzione europeo del 2022 come mix di sostituzione alternativo: il punto medio dell'intervallo mensile da circa 350 (maggio) a 440 (settembre) g CO2-eq per kWh"},
+        "fr": {"description": "le mix de production européen de 2022 comme mix de remplacement alternatif : le milieu de la plage mensuelle d'environ 350 (mai) à 440 (septembre) g CO2-eq par kWh"},
+        "es": {"description": "el mix de producción europeo de 2022 como mix de reemplazo alternativo: el punto medio del intervalo mensual de unos 350 (mayo) a 440 (septiembre) g CO2-eq por kWh"},
+        "zh": {"description": "以 2022 年欧洲电力生产结构作为备选的替换电力结构：月度范围约 350（五月）至 440（九月）g CO2-eq 每 kWh 的中点"},
+        "ar": {"description": "مزيج الإنتاج الأوروبي لعام 2022 بوصفه مزيج الإحلال البديل: نقطة منتصف النطاق الشهري من نحو 350 (مايو) إلى 440 (سبتمبر) g CO2-eq لكل kWh"}
+      }
     },
     {
       "words": [
@@ -9424,7 +9560,15 @@
       ],
       "number": "523",
       "source": "Swissolar: Fiche d'information Photovoltaïque, Feb 2024 (European residual mix)",
-      "description": "the European residual mix that Swissolar uses as the replacement mix for the CO2 saving of PV; the European production mix 2022 of treeze is lower, 350 to 440 g per month"
+      "description": "the European residual mix that Swissolar uses as the replacement mix for the CO2 saving of PV; the European production mix 2022 of treeze is lower, 350 to 440 g per month",
+      "translations": {
+        "de": {"description": "der europäische Residualmix, den Swissolar als Ersatzmix für die CO2-Einsparung durch PV verwendet; der europäische Produktionsmix 2022 von treeze ist niedriger, 350 bis 440 g je nach Monat"},
+        "it": {"description": "il mix residuo europeo che Swissolar usa come mix di sostituzione per il risparmio di CO2 del PV; il mix di produzione europeo 2022 di treeze è più basso, da 350 a 440 g a seconda del mese"},
+        "fr": {"description": "le mix résiduel européen que Swissolar utilise comme mix de remplacement pour l'économie de CO2 du PV ; le mix de production européen 2022 de treeze est plus bas, 350 à 440 g selon le mois"},
+        "es": {"description": "el mix residual europeo que Swissolar usa como mix de reemplazo para el ahorro de CO2 de la PV; el mix de producción europeo 2022 de treeze es más bajo, de 350 a 440 g según el mes"},
+        "zh": {"description": "Swissolar 用作替换电力结构来计算光伏 CO2 减排量的欧洲剩余电力结构；treeze 的 2022 年欧洲电力生产结构较低，各月为 350 至 440 g"},
+        "ar": {"description": "المزيج المتبقي الأوروبي الذي تستخدمه Swissolar مزيجًا للإحلال لحساب توفير CO2 بفضل الطاقة الكهروضوئية؛ ومزيج الإنتاج الأوروبي لعام 2022 من treeze أقل، من 350 إلى 440 g بحسب الشهر"}
+      }
     },
     {
       "words": [
@@ -9439,7 +9583,15 @@
       ],
       "number": "150.8",
       "source": "Frischknecht (treeze): Ökobilanz der monatlichen Strombereitstellung Schweiz und Europa, Stadt Zürich 2025 (monthly means 2018–2022)",
-      "description": "monthly mean of the five years 2018 to 2022 at low voltage, table 5.1; the twelve values are the base of the PV-weighted consumption mix"
+      "description": "monthly mean of the five years 2018 to 2022 at low voltage, table 5.1; the twelve values are the base of the PV-weighted consumption mix",
+      "translations": {
+        "de": {"description": "Monatsmittel der fünf Jahre 2018 bis 2022 auf Niederspannung, Tabelle 5.1; die zwölf Werte sind die Grundlage des PV-gewichteten Verbrauchermix"},
+        "it": {"description": "media mensile dei cinque anni dal 2018 al 2022 in bassa tensione, tabella 5.1; i dodici valori sono la base del mix di consumo ponderato con il PV"},
+        "fr": {"description": "moyenne mensuelle des cinq années 2018 à 2022 en basse tension, tableau 5.1 ; les douze valeurs sont la base du mix de consommation pondéré par le PV"},
+        "es": {"description": "media mensual de los cinco años de 2018 a 2022 en baja tensión, tabla 5.1; los doce valores son la base del mix de consumo ponderado por la PV"},
+        "zh": {"description": "2018 至 2022 五年低压侧的月平均值，表 5.1；这十二个数值是按光伏加权的电力消费结构的基础"},
+        "ar": {"description": "المتوسط الشهري للأعوام الخمسة من 2018 إلى 2022 عند الجهد المنخفض، الجدول 5.1؛ والقيم الاثنتا عشرة هي أساس مزيج الاستهلاك المرجح بالإنتاج الكهروضوئي"}
+      }
     },
     {
       "words": [
@@ -9604,7 +9756,15 @@
         "assumed"
       ],
       "number": "0.35",
-      "description": "the share of the household consumption that falls into the hours with PV production; a household where nobody is at home during the day, higher with home office or a heat pump running at noon"
+      "description": "the share of the household consumption that falls into the hours with PV production; a household where nobody is at home during the day, higher with home office or a heat pump running at noon",
+      "translations": {
+        "de": {"description": "der Anteil des Haushaltsverbrauchs, der in die Stunden mit PV-Produktion fällt; ein Haushalt, in dem tagsüber niemand zu Hause ist, höher mit Homeoffice oder einer mittags laufenden Wärmepumpe"},
+        "it": {"description": "la quota del consumo domestico che cade nelle ore con produzione PV; una famiglia in cui nessuno è in casa durante il giorno, più alta con il telelavoro o una pompa di calore in funzione a mezzogiorno"},
+        "fr": {"description": "la part de la consommation du ménage qui tombe dans les heures de production PV ; un ménage où personne n'est à la maison pendant la journée, plus élevée avec le télétravail ou une pompe à chaleur fonctionnant à midi"},
+        "es": {"description": "la parte del consumo del hogar que cae en las horas con producción PV; un hogar donde no hay nadie en casa durante el día, más alta con teletrabajo o una bomba de calor en marcha a mediodía"},
+        "zh": {"description": "住户用电量中落在光伏发电时段的份额；适用于白天无人在家的住户，若居家办公或热泵在中午运行则更高"},
+        "ar": {"description": "حصة استهلاك الأسرة المعيشية التي تقع في ساعات الإنتاج الكهروضوئي؛ لأسرة لا يكون أحد من أفرادها في المنزل نهارًا، وتكون أعلى مع العمل من المنزل أو مع مضخة حرارية تعمل ظهرًا"}
+      }
     },
     {
       "words": [
@@ -9616,7 +9776,15 @@
         "share (ratio)"
       ],
       "number": "0.6",
-      "description": "a rough split, the hourly profile of a household is well known but varies a lot between households"
+      "description": "a rough split, the hourly profile of a household is well known but varies a lot between households",
+      "translations": {
+        "de": {"description": "eine grobe Aufteilung, das Stundenprofil eines Haushalts ist gut bekannt, unterscheidet sich aber stark zwischen den Haushalten"},
+        "it": {"description": "una ripartizione approssimativa, il profilo orario di una famiglia è ben noto ma varia molto da una famiglia all'altra"},
+        "fr": {"description": "une répartition approximative, le profil horaire d'un ménage est bien connu mais varie beaucoup d'un ménage à l'autre"},
+        "es": {"description": "un reparto aproximado, el perfil horario de un hogar es bien conocido, pero varía mucho entre hogares"},
+        "zh": {"description": "粗略划分，住户的小时用电曲线为人熟知，但各住户之间差异很大"},
+        "ar": {"description": "تقسيم تقريبي، فالنمط الساعي لاستهلاك الأسرة معروف جيدًا لكنه يتباين كثيرًا بين الأسر"}
+      }
     },
     {
       "words": [
@@ -9627,7 +9795,15 @@
       ],
       "number": "0.9",
       "source": "Swissolar storage fact sheet 2022",
-      "description": "the usual system efficiency of a lithium-ion home storage incl. the inverter losses, the lower end of the 90 to 95 percent of a lithium iron phosphate battery"
+      "description": "the usual system efficiency of a lithium-ion home storage incl. the inverter losses, the lower end of the 90 to 95 percent of a lithium iron phosphate battery",
+      "translations": {
+        "de": {"description": "der übliche Systemwirkungsgrad eines Lithium-Ionen-Heimspeichers inkl. der Wechselrichterverluste, das untere Ende der 90 bis 95 Prozent einer Lithium-Eisenphosphat-Batterie"},
+        "it": {"description": "l'efficienza di sistema usuale di un accumulo domestico agli ioni di litio, incluse le perdite dell'inverter, l'estremo inferiore del 90-95 per cento di una batteria al litio-ferro-fosfato"},
+        "fr": {"description": "le rendement système habituel d'un stockage domestique lithium-ion, y compris les pertes de l'onduleur, l'extrémité inférieure des 90 à 95 pour cent d'une batterie lithium-fer-phosphate"},
+        "es": {"description": "la eficiencia habitual del sistema de un almacenamiento doméstico de iones de litio, incluidas las pérdidas del inversor, el extremo inferior del 90 al 95 por ciento de una batería de fosfato de hierro y litio"},
+        "zh": {"description": "锂离子家用储能包括逆变器损耗在内的常见系统效率，即磷酸铁锂电池 90% 至 95% 的下端"},
+        "ar": {"description": "كفاءة النظام المعتادة لتخزين منزلي بالليثيوم أيون بما في ذلك فواقد العاكس، وهي الطرف الأدنى لنطاق 90 إلى 95 في المئة لبطارية فوسفات الحديد والليثيوم"}
+      }
     },
     {
       "words": [
@@ -9638,7 +9814,15 @@
         "share (ratio)"
       ],
       "number": "0.7",
-      "description": "manufacturers state 90 to 95 percent for the cells, measured systems reach 80 to 92 percent"
+      "description": "manufacturers state 90 to 95 percent for the cells, measured systems reach 80 to 92 percent",
+      "translations": {
+        "de": {"description": "die Hersteller geben 90 bis 95 Prozent für die Zellen an, gemessene Systeme erreichen 80 bis 92 Prozent"},
+        "it": {"description": "i produttori indicano dal 90 al 95 per cento per le celle, i sistemi misurati raggiungono dall'80 al 92 per cento"},
+        "fr": {"description": "les fabricants indiquent 90 à 95 pour cent pour les cellules, les systèmes mesurés atteignent 80 à 92 pour cent"},
+        "es": {"description": "los fabricantes indican del 90 al 95 por ciento para las celdas, los sistemas medidos alcanzan del 80 al 92 por ciento"},
+        "zh": {"description": "制造商给出的电芯效率为 90% 至 95%，实测系统达到 80% 至 92%"},
+        "ar": {"description": "يذكر المصنّعون 90 إلى 95 في المئة للخلايا، وتبلغ الأنظمة المقيسة 80 إلى 92 في المئة"}
+      }
     },
     {
       "words": [
@@ -9648,7 +9832,15 @@
         "assumed"
       ],
       "number": "100",
-      "description": "the middle of the literature: cells alone 37 to 92 kg per kWh, a complete home storage system in the HTW study 212 kg per kWh"
+      "description": "the middle of the literature: cells alone 37 to 92 kg per kWh, a complete home storage system in the HTW study 212 kg per kWh",
+      "translations": {
+        "de": {"description": "die Mitte der Literatur: Zellen allein 37 bis 92 kg pro kWh, ein vollständiger Heimspeicher in der HTW-Studie 212 kg pro kWh"},
+        "it": {"description": "il centro della letteratura: le sole celle da 37 a 92 kg per kWh, un sistema di accumulo domestico completo nello studio HTW 212 kg per kWh"},
+        "fr": {"description": "le milieu de la littérature : les cellules seules 37 à 92 kg par kWh, un système de stockage domestique complet dans l'étude HTW 212 kg par kWh"},
+        "es": {"description": "el punto medio de la literatura: las celdas solas de 37 a 92 kg por kWh, un sistema de almacenamiento doméstico completo en el estudio HTW 212 kg por kWh"},
+        "zh": {"description": "文献的中间值：仅电芯为每 kWh 37 至 92 kg，HTW 研究中完整的家用储能系统为每 kWh 212 kg"},
+        "ar": {"description": "وسط القيم الواردة في الأدبيات: الخلايا وحدها 37 إلى 92 kg لكل kWh، ونظام تخزين منزلي كامل في دراسة HTW 212 kg لكل kWh"}
+      }
     },
     {
       "words": [
@@ -9659,7 +9851,15 @@
         "percent"
       ],
       "number": "0.5",
-      "description": "the published figures span a factor of five, so the middle is a guess"
+      "description": "the published figures span a factor of five, so the middle is a guess",
+      "translations": {
+        "de": {"description": "die veröffentlichten Zahlen liegen um einen Faktor fünf auseinander, daher ist die Mitte eine Vermutung"},
+        "it": {"description": "i dati pubblicati coprono un fattore cinque, quindi il centro è una congettura"},
+        "fr": {"description": "les chiffres publiés s'étendent sur un facteur cinq, le milieu est donc une conjecture"},
+        "es": {"description": "las cifras publicadas abarcan un factor de cinco, por lo que el punto medio es una conjetura"},
+        "zh": {"description": "已发表的数值相差五倍，因此中间值只是一种猜测"},
+        "ar": {"description": "تتفاوت الأرقام المنشورة بمعامل خمسة، ولذلك فإن القيمة الوسطى مجرد تخمين"}
+      }
     },
     {
       "words": [
@@ -9671,7 +9871,15 @@
       ],
       "number": "92",
       "source": "Comparative LCA of Li-ion, Na-ion and solid-state cells, J. Industrial Ecology 29 (2025): 58–92 kg CO₂-eq/kWh cell, LFP down to ~37",
-      "description": "the upper end of the cradle-to-gate production of lithium-ion cells, 58 to 92 kg per kWh of cell capacity; optimised LFP cells about 37 kg"
+      "description": "the upper end of the cradle-to-gate production of lithium-ion cells, 58 to 92 kg per kWh of cell capacity; optimised LFP cells about 37 kg",
+      "translations": {
+        "de": {"description": "das obere Ende der Cradle-to-Gate-Herstellung von Lithium-Ionen-Zellen, 58 bis 92 kg pro kWh Zellkapazität; optimierte LFP-Zellen etwa 37 kg"},
+        "it": {"description": "l'estremo superiore della produzione cradle-to-gate di celle agli ioni di litio, da 58 a 92 kg per kWh di capacità delle celle; celle LFP ottimizzate circa 37 kg"},
+        "fr": {"description": "l'extrémité supérieure de la production cradle-to-gate de cellules lithium-ion, 58 à 92 kg par kWh de capacité de cellule ; cellules LFP optimisées environ 37 kg"},
+        "es": {"description": "el extremo superior de la producción cradle-to-gate de celdas de iones de litio, de 58 a 92 kg por kWh de capacidad de celda; celdas LFP optimizadas, unos 37 kg"},
+        "zh": {"description": "锂离子电芯从摇篮到大门生产过程的上端，每 kWh 电芯容量为 58 至 92 kg；优化的 LFP 电芯约为 37 kg"},
+        "ar": {"description": "الطرف الأعلى لإنتاج خلايا ليثيوم أيون من المهد إلى بوابة المصنع، 58 إلى 92 kg لكل kWh من سعة الخلية؛ وخلايا LFP المحسّنة نحو 37 kg"}
+      }
     },
     {
       "words": [
@@ -9683,7 +9891,15 @@
       ],
       "number": "212",
       "source": "HTW Berlin (Weniger et al.) 2019: Sind Solarstromspeicher Klimaschützer? (212 kg CO₂-eq/kWh)",
-      "description": "the production of a complete lithium home storage system with housing, inverter and control, the upper end of the literature"
+      "description": "the production of a complete lithium home storage system with housing, inverter and control, the upper end of the literature",
+      "translations": {
+        "de": {"description": "die Herstellung eines vollständigen Lithium-Heimspeichers mit Gehäuse, Wechselrichter und Steuerung, das obere Ende der Literatur"},
+        "it": {"description": "la produzione di un sistema di accumulo domestico al litio completo di involucro, inverter e controllo, l'estremo superiore della letteratura"},
+        "fr": {"description": "la production d'un système de stockage domestique au lithium complet avec boîtier, onduleur et commande, l'extrémité supérieure de la littérature"},
+        "es": {"description": "la producción de un sistema de almacenamiento doméstico de litio completo con carcasa, inversor y control, el extremo superior de la literatura"},
+        "zh": {"description": "包括外壳、逆变器和控制装置的完整锂电池家用储能系统的生产，为文献数值的上端"},
+        "ar": {"description": "إنتاج نظام تخزين منزلي كامل بالليثيوم مع الهيكل والعاكس ووحدة التحكم، وهو الطرف الأعلى في الأدبيات"}
+      }
     },
     {
       "words": [
@@ -9693,7 +9909,15 @@
         "assumed"
       ],
       "number": "15",
-      "description": "a lithium-ion home storage with one cycle a day lasts 10 to 20 years"
+      "description": "a lithium-ion home storage with one cycle a day lasts 10 to 20 years",
+      "translations": {
+        "de": {"description": "ein Lithium-Ionen-Heimspeicher mit einem Zyklus pro Tag hält 10 bis 20 Jahre"},
+        "it": {"description": "un accumulo domestico agli ioni di litio con un ciclo al giorno dura da 10 a 20 anni"},
+        "fr": {"description": "un stockage domestique lithium-ion avec un cycle par jour dure 10 à 20 ans"},
+        "es": {"description": "un almacenamiento doméstico de iones de litio con un ciclo al día dura de 10 a 20 años"},
+        "zh": {"description": "每天循环一次的锂离子家用储能可使用 10 至 20 年"},
+        "ar": {"description": "يدوم التخزين المنزلي بالليثيوم أيون بدورة واحدة يوميًا من 10 إلى 20 عامًا"}
+      }
     },
     {
       "words": [
@@ -9712,7 +9936,15 @@
         "assumed"
       ],
       "number": "2",
-      "description": "the lifetime of 30 years divided by the battery lifetime of 15 years, rounded up: the first battery and one replacement"
+      "description": "the lifetime of 30 years divided by the battery lifetime of 15 years, rounded up: the first battery and one replacement",
+      "translations": {
+        "de": {"description": "die Lebensdauer von 30 Jahren geteilt durch die Batterielebensdauer von 15 Jahren, aufgerundet: die erste Batterie und ein Ersatz"},
+        "it": {"description": "la durata di vita di 30 anni divisa per la durata di vita della batteria di 15 anni, arrotondata per eccesso: la prima batteria e una sostituzione"},
+        "fr": {"description": "la durée de vie de 30 ans divisée par la durée de vie de la batterie de 15 ans, arrondie vers le haut : la première batterie et un remplacement"},
+        "es": {"description": "la vida útil de 30 años dividida por la vida útil de la batería de 15 años, redondeada hacia arriba: la primera batería y un reemplazo"},
+        "zh": {"description": "30 年的寿命除以 15 年的电池寿命，向上取整：首个电池加一次更换"},
+        "ar": {"description": "العمر التشغيلي البالغ 30 عامًا مقسومًا على عمر تشغيل البطارية البالغ 15 عامًا، مقربًا إلى الأعلى: البطارية الأولى وبديل واحد"}
+      }
     },
     {
       "words": [
@@ -9726,7 +9958,15 @@
       ],
       "number": "0.025",
       "source": "BFE electricity balance 2025",
-      "description": "the share of the annual PV production that falls into the month, a typical profile for the Swiss plateau with winter fog; the twelve shares sum to 1; within 2 points of the mean monthly shares of the Swiss PV production of 2024 and 2025"
+      "description": "the share of the annual PV production that falls into the month, a typical profile for the Swiss plateau with winter fog; the twelve shares sum to 1; within 2 points of the mean monthly shares of the Swiss PV production of 2024 and 2025",
+      "translations": {
+        "de": {"description": "der Anteil der jährlichen PV-Produktion, der in den Monat fällt, ein typisches Profil für das Schweizer Mittelland mit Winternebel; die zwölf Anteile ergeben zusammen 1; höchstens 2 Punkte Abweichung von den mittleren Monatsanteilen der Schweizer PV-Produktion von 2024 und 2025"},
+        "it": {"description": "la quota della produzione PV annua che cade nel mese, un profilo tipico per l'Altopiano svizzero con nebbia invernale; le dodici quote sommano a 1; entro 2 punti dalle quote mensili medie della produzione PV svizzera del 2024 e 2025"},
+        "fr": {"description": "la part de la production PV annuelle qui tombe dans le mois, un profil typique du Plateau suisse avec brouillard hivernal ; la somme des douze parts est 1 ; à 2 points près des parts mensuelles moyennes de la production PV suisse de 2024 et 2025"},
+        "es": {"description": "la parte de la producción PV anual que cae en el mes, un perfil típico de la Meseta suiza con niebla invernal; las doce partes suman 1; a menos de 2 puntos de las partes mensuales medias de la producción PV suiza de 2024 y 2025"},
+        "zh": {"description": "光伏年发电量中落在该月的份额，为冬季多雾的瑞士高原的典型曲线；十二个份额之和为 1；与 2024 年和 2025 年瑞士光伏发电的平均月度份额相差不超过 2 个百分点"},
+        "ar": {"description": "حصة الإنتاج الكهروضوئي السنوي التي تقع في الشهر، وهي نمط معتاد للهضبة السويسرية مع ضباب الشتاء؛ ومجموع الحصص الاثنتي عشرة هو 1؛ ولا تتجاوز الفروق 2 نقطة عن متوسط الحصص الشهرية للإنتاج الكهروضوئي السويسري لعامي 2024 و2025"}
+      }
     },
     {
       "words": [
@@ -9881,7 +10121,15 @@
         "percent"
       ],
       "number": "0.6",
-      "description": "the seasonal shape is well known from PVGIS, the exact shares depend on the place and the year"
+      "description": "the seasonal shape is well known from PVGIS, the exact shares depend on the place and the year",
+      "translations": {
+        "de": {"description": "der saisonale Verlauf ist aus PVGIS gut bekannt, die genauen Anteile hängen vom Ort und vom Jahr ab"},
+        "it": {"description": "l'andamento stagionale è ben noto da PVGIS, le quote esatte dipendono dal luogo e dall'anno"},
+        "fr": {"description": "l'allure saisonnière est bien connue grâce à PVGIS, les parts exactes dépendent du lieu et de l'année"},
+        "es": {"description": "la forma estacional es bien conocida por PVGIS, las partes exactas dependen del lugar y del año"},
+        "zh": {"description": "季节性形态由 PVGIS 已为人熟知，确切份额取决于地点和年份"},
+        "ar": {"description": "الشكل الموسمي معروف جيدًا من PVGIS، أما الحصص الدقيقة فتعتمد على المكان والعام"}
+      }
     },
     {
       "words": [
@@ -9894,7 +10142,15 @@
         "assumed"
       ],
       "number": "0.1",
-      "description": "the share of the annual household consumption that falls into the month, more in winter for light and heating pumps; the twelve shares sum to 1"
+      "description": "the share of the annual household consumption that falls into the month, more in winter for light and heating pumps; the twelve shares sum to 1",
+      "translations": {
+        "de": {"description": "der Anteil des jährlichen Haushaltsverbrauchs, der in den Monat fällt, im Winter mehr für Licht und Heizungspumpen; die zwölf Anteile ergeben zusammen 1"},
+        "it": {"description": "la quota del consumo domestico annuo che cade nel mese, maggiore in inverno per l'illuminazione e le pompe del riscaldamento; le dodici quote sommano a 1"},
+        "fr": {"description": "la part de la consommation annuelle du ménage qui tombe dans le mois, plus élevée en hiver pour l'éclairage et les pompes de chauffage ; la somme des douze parts est 1"},
+        "es": {"description": "la parte del consumo anual del hogar que cae en el mes, mayor en invierno por la iluminación y las bombas de calefacción; las doce partes suman 1"},
+        "zh": {"description": "住户年用电量中落在该月的份额，冬季因照明和供暖循环泵而较多；十二个份额之和为 1"},
+        "ar": {"description": "حصة الاستهلاك السنوي للأسرة المعيشية التي تقع في الشهر، وهي أكبر في الشتاء بسبب الإضاءة ومضخات التدفئة؛ ومجموع الحصص الاثنتي عشرة هو 1"}
+      }
     },
     {
       "words": [
@@ -10045,7 +10301,15 @@
         "field limit down"
       ],
       "number": "0.5",
-      "description": "the smallest PV installation the page accepts"
+      "description": "the smallest PV installation the page accepts",
+      "translations": {
+        "de": {"description": "die kleinste PV-Anlage, die die Seite akzeptiert"},
+        "it": {"description": "il più piccolo impianto PV accettato dalla pagina"},
+        "fr": {"description": "la plus petite installation PV que la page accepte"},
+        "es": {"description": "la instalación PV más pequeña que acepta la página"},
+        "zh": {"description": "本页接受的最小光伏系统"},
+        "ar": {"description": "أصغر منظومة كهروضوئية تقبلها الصفحة"}
+      }
     },
     {
       "words": [
@@ -10053,7 +10317,15 @@
         "field step"
       ],
       "number": "0.5",
-      "description": "the PV capacity is entered in half kWp steps"
+      "description": "the PV capacity is entered in half kWp steps",
+      "translations": {
+        "de": {"description": "die PV-Leistung wird in Schritten von einem halben kWp eingegeben"},
+        "it": {"description": "la potenza PV si inserisce in passi di mezzo kWp"},
+        "fr": {"description": "la puissance PV est saisie par pas d'un demi-kWp"},
+        "es": {"description": "la potencia PV se introduce en pasos de medio kWp"},
+        "zh": {"description": "光伏装机容量以半个 kWp 为步长输入"},
+        "ar": {"description": "تُدخل القدرة الكهروضوئية بخطوات من نصف kWp"}
+      }
     },
     {
       "words": [
@@ -10061,7 +10333,15 @@
         "field limit down"
       ],
       "number": "0",
-      "description": "no battery is a valid input"
+      "description": "no battery is a valid input",
+      "translations": {
+        "de": {"description": "keine Batterie ist eine gültige Eingabe"},
+        "it": {"description": "nessuna batteria è un input valido"},
+        "fr": {"description": "l'absence de batterie est une saisie valide"},
+        "es": {"description": "no tener batería es una entrada válida"},
+        "zh": {"description": "没有电池也是有效输入"},
+        "ar": {"description": "عدم وجود بطارية مدخل صالح"}
+      }
     },
     {
       "words": [
@@ -10069,7 +10349,15 @@
         "field step"
       ],
       "number": "1",
-      "description": "the battery capacity is entered in kWh steps"
+      "description": "the battery capacity is entered in kWh steps",
+      "translations": {
+        "de": {"description": "die Batteriekapazität wird in kWh-Schritten eingegeben"},
+        "it": {"description": "la capacità della batteria si inserisce in passi di un kWh"},
+        "fr": {"description": "la capacité de la batterie est saisie par pas d'un kWh"},
+        "es": {"description": "la capacidad de la batería se introduce en pasos de un kWh"},
+        "zh": {"description": "电池容量以 kWh 为步长输入"},
+        "ar": {"description": "تُدخل سعة البطارية بخطوات من kWh واحد"}
+      }
     },
     {
       "words": [
@@ -10077,7 +10365,15 @@
         "field limit down"
       ],
       "number": "0",
-      "description": "a household without consumption is a valid input, then every kWh is exported"
+      "description": "a household without consumption is a valid input, then every kWh is exported",
+      "translations": {
+        "de": {"description": "ein Haushalt ohne Verbrauch ist eine gültige Eingabe, dann wird jede kWh eingespeist"},
+        "it": {"description": "una famiglia senza consumo è un input valido, in tal caso ogni kWh viene immesso in rete"},
+        "fr": {"description": "un ménage sans consommation est une saisie valide, chaque kWh est alors injecté dans le réseau"},
+        "es": {"description": "un hogar sin consumo es una entrada válida, entonces cada kWh se inyecta a la red"},
+        "zh": {"description": "没有用电量的住户也是有效输入，此时每 kWh 都上网输出"},
+        "ar": {"description": "الأسرة من دون استهلاك مدخل صالح، وعندئذ يُضخ كل kWh في الشبكة"}
+      }
     },
     {
       "words": [
@@ -10085,7 +10381,15 @@
         "field step"
       ],
       "number": "100",
-      "description": "the household consumption is entered in steps of 100 kWh"
+      "description": "the household consumption is entered in steps of 100 kWh",
+      "translations": {
+        "de": {"description": "der Haushaltsverbrauch wird in Schritten von 100 kWh eingegeben"},
+        "it": {"description": "il consumo domestico si inserisce in passi di 100 kWh"},
+        "fr": {"description": "la consommation du ménage est saisie par pas de 100 kWh"},
+        "es": {"description": "el consumo del hogar se introduce en pasos de 100 kWh"},
+        "zh": {"description": "住户用电量以 100 kWh 为步长输入"},
+        "ar": {"description": "يُدخل استهلاك الأسرة المعيشية بخطوات من 100 kWh"}
+      }
     },
     {
       "words": [
@@ -10093,7 +10397,15 @@
         "field step"
       ],
       "number": "10",
-      "description": "the specific yield is entered in steps of 10 kWh per kWp and year"
+      "description": "the specific yield is entered in steps of 10 kWh per kWp and year",
+      "translations": {
+        "de": {"description": "der spezifische Ertrag wird in Schritten von 10 kWh pro kWp und Jahr eingegeben"},
+        "it": {"description": "la resa specifica si inserisce in passi di 10 kWh per kWp e anno"},
+        "fr": {"description": "la production spécifique est saisie par pas de 10 kWh par kWp et par an"},
+        "es": {"description": "la producción específica se introduce en pasos de 10 kWh por kWp y año"},
+        "zh": {"description": "单位装机发电量以每 kWp 每年 10 kWh 为步长输入"},
+        "ar": {"description": "يُدخل الإنتاج النوعي بخطوات من 10 kWh لكل kWp في العام"}
+      }
     },
     {
       "words": [
@@ -10101,7 +10413,15 @@
         "field step"
       ],
       "number": "1",
-      "description": "the lifetime is entered in years"
+      "description": "the lifetime is entered in years",
+      "translations": {
+        "de": {"description": "die Lebensdauer wird in Jahren eingegeben"},
+        "it": {"description": "la durata di vita si inserisce in anni"},
+        "fr": {"description": "la durée de vie est saisie en années"},
+        "es": {"description": "la vida útil se introduce en años"},
+        "zh": {"description": "寿命以年为单位输入"},
+        "ar": {"description": "يُدخل العمر التشغيلي بالأعوام"}
+      }
     },
     {
       "words": [
@@ -10109,7 +10429,15 @@
         "field step"
       ],
       "number": "0.1",
-      "description": "the life cycle emission is entered with one decimal like the IEA PVPS fact sheet"
+      "description": "the life cycle emission is entered with one decimal like the IEA PVPS fact sheet",
+      "translations": {
+        "de": {"description": "die Lebenszyklusemission wird wie im IEA PVPS Fact Sheet mit einer Nachkommastelle eingegeben"},
+        "it": {"description": "l'emissione del ciclo di vita si inserisce con un decimale come nella scheda informativa IEA PVPS"},
+        "fr": {"description": "l'émission sur le cycle de vie est saisie avec une décimale comme dans la fiche d'information IEA PVPS"},
+        "es": {"description": "la emisión del ciclo de vida se introduce con un decimal, como en la hoja informativa de IEA PVPS"},
+        "zh": {"description": "全生命周期排放按一位小数输入，与 IEA PVPS 情况说明书一致"},
+        "ar": {"description": "تُدخل انبعاثات دورة الحياة بمنزلة عشرية واحدة كما في صحيفة وقائع IEA PVPS"}
+      }
     },
     {
       "words": [
@@ -10117,7 +10445,15 @@
         "field step"
       ],
       "number": "1",
-      "description": "the consumption mix is entered in gram per kWh"
+      "description": "the consumption mix is entered in gram per kWh",
+      "translations": {
+        "de": {"description": "der Verbrauchermix wird in Gramm pro kWh eingegeben"},
+        "it": {"description": "il mix di consumo si inserisce in grammi per kWh"},
+        "fr": {"description": "le mix de consommation est saisi en grammes par kWh"},
+        "es": {"description": "el mix de consumo se introduce en gramos por kWh"},
+        "zh": {"description": "电力消费结构以克每 kWh 为单位输入"},
+        "ar": {"description": "يُدخل مزيج الاستهلاك بالغرام لكل kWh"}
+      }
     },
     {
       "words": [
@@ -10125,7 +10461,15 @@
         "field step"
       ],
       "number": "0.1",
-      "description": "the hydropower mix is entered with one decimal, because it is below 10 gram per kWh"
+      "description": "the hydropower mix is entered with one decimal, because it is below 10 gram per kWh",
+      "translations": {
+        "de": {"description": "der Wasserkraftmix wird mit einer Nachkommastelle eingegeben, weil er unter 10 Gramm pro kWh liegt"},
+        "it": {"description": "il mix idroelettrico si inserisce con un decimale, perché è inferiore a 10 grammi per kWh"},
+        "fr": {"description": "le mix hydroélectrique est saisi avec une décimale, car il est inférieur à 10 grammes par kWh"},
+        "es": {"description": "el mix hidroeléctrico se introduce con un decimal, porque está por debajo de 10 gramos por kWh"},
+        "zh": {"description": "水电电力结构按一位小数输入，因为它低于 10 克每 kWh"},
+        "ar": {"description": "يُدخل مزيج الطاقة الكهرومائية بمنزلة عشرية واحدة، لأنه أقل من 10 غرامات لكل kWh"}
+      }
     },
     {
       "words": [
@@ -10133,7 +10477,15 @@
         "field limit down"
       ],
       "number": "0",
-      "description": "a household without consumption during the PV hours"
+      "description": "a household without consumption during the PV hours",
+      "translations": {
+        "de": {"description": "ein Haushalt ohne Verbrauch während der PV-Stunden"},
+        "it": {"description": "una famiglia senza consumo durante le ore PV"},
+        "fr": {"description": "un ménage sans consommation pendant les heures PV"},
+        "es": {"description": "un hogar sin consumo durante las horas PV"},
+        "zh": {"description": "在光伏发电时段没有用电量的住户"},
+        "ar": {"description": "أسرة من دون استهلاك خلال ساعات الإنتاج الكهروضوئي"}
+      }
     },
     {
       "words": [
@@ -10141,7 +10493,15 @@
         "field limit up"
       ],
       "number": "1",
-      "description": "the whole consumption during the PV hours"
+      "description": "the whole consumption during the PV hours",
+      "translations": {
+        "de": {"description": "der gesamte Verbrauch während der PV-Stunden"},
+        "it": {"description": "l'intero consumo durante le ore PV"},
+        "fr": {"description": "toute la consommation pendant les heures PV"},
+        "es": {"description": "todo el consumo durante las horas PV"},
+        "zh": {"description": "全部用电量都在光伏发电时段"},
+        "ar": {"description": "الاستهلاك بأكمله خلال ساعات الإنتاج الكهروضوئي"}
+      }
     },
     {
       "words": [
@@ -10149,7 +10509,15 @@
         "field step"
       ],
       "number": "0.05",
-      "description": "the day share is entered in steps of five percent"
+      "description": "the day share is entered in steps of five percent",
+      "translations": {
+        "de": {"description": "der Tagesanteil wird in Schritten von fünf Prozent eingegeben"},
+        "it": {"description": "la quota diurna si inserisce in passi del cinque per cento"},
+        "fr": {"description": "la part diurne est saisie par pas de cinq pour cent"},
+        "es": {"description": "la cuota diurna se introduce en pasos del cinco por ciento"},
+        "zh": {"description": "日间份额以百分之五为步长输入"},
+        "ar": {"description": "تُدخل حصة النهار بخطوات من خمسة في المئة"}
+      }
     },
     {
       "words": [
@@ -10157,7 +10525,15 @@
         "field step"
       ],
       "number": "0.01",
-      "description": "the round-trip efficiency is entered in steps of one percent"
+      "description": "the round-trip efficiency is entered in steps of one percent",
+      "translations": {
+        "de": {"description": "der Round-Trip-Wirkungsgrad wird in Schritten von einem Prozent eingegeben"},
+        "it": {"description": "l'efficienza di andata e ritorno si inserisce in passi dell'uno per cento"},
+        "fr": {"description": "le rendement aller-retour est saisi par pas de un pour cent"},
+        "es": {"description": "la eficiencia de ida y vuelta se introduce en pasos del uno por ciento"},
+        "zh": {"description": "往返效率以百分之一为步长输入"},
+        "ar": {"description": "تُدخل كفاءة الذهاب والإياب بخطوات من واحد في المئة"}
+      }
     },
     {
       "words": [
@@ -10165,7 +10541,15 @@
         "field step"
       ],
       "number": "5",
-      "description": "the battery production emission is entered in steps of 5 kg per kWh"
+      "description": "the battery production emission is entered in steps of 5 kg per kWh",
+      "translations": {
+        "de": {"description": "die Herstellungsemission der Batterie wird in Schritten von 5 kg pro kWh eingegeben"},
+        "it": {"description": "l'emissione di produzione della batteria si inserisce in passi di 5 kg per kWh"},
+        "fr": {"description": "l'émission de production de la batterie est saisie par pas de 5 kg par kWh"},
+        "es": {"description": "la emisión de producción de la batería se introduce en pasos de 5 kg por kWh"},
+        "zh": {"description": "电池生产排放以每 kWh 5 kg 为步长输入"},
+        "ar": {"description": "يُدخل انبعاث إنتاج البطارية بخطوات من 5 kg لكل kWh"}
+      }
     },
     {
       "words": [
@@ -10173,12 +10557,28 @@
         "field step"
       ],
       "number": "1",
-      "description": "the battery lifetime is entered in years"
+      "description": "the battery lifetime is entered in years",
+      "translations": {
+        "de": {"description": "die Batterielebensdauer wird in Jahren eingegeben"},
+        "it": {"description": "la durata di vita della batteria si inserisce in anni"},
+        "fr": {"description": "la durée de vie de la batterie est saisie en années"},
+        "es": {"description": "la vida útil de la batería se introduce en años"},
+        "zh": {"description": "电池寿命以年为单位输入"},
+        "ar": {"description": "يُدخل عمر تشغيل البطارية بالأعوام"}
+      }
     },
     {
       "words": ["example PV installation", "battery cycle", "January", "assumed"],
       "number": "31",
-      "description": "the monthly dispatch of the page assumes at most one full battery cycle per day, so the full cycles of a month are its days in a year without leap day"
+      "description": "the monthly dispatch of the page assumes at most one full battery cycle per day, so the full cycles of a month are its days in a year without leap day",
+      "translations": {
+        "de": {"description": "die monatliche Einsatzrechnung der Seite nimmt höchstens einen vollen Batteriezyklus pro Tag an, daher entsprechen die Vollzyklen eines Monats seinen Tagen in einem Jahr ohne Schalttag"},
+        "it": {"description": "il calcolo mensile dell'impiego della batteria della pagina ipotizza al massimo un ciclo completo della batteria al giorno, quindi i cicli completi di un mese sono i suoi giorni in un anno senza giorno bisestile"},
+        "fr": {"description": "la répartition mensuelle de la page suppose au plus un cycle complet de la batterie par jour, les cycles complets d'un mois sont donc ses jours dans une année sans jour bissextile"},
+        "es": {"description": "el reparto mensual de la página supone como máximo un ciclo completo de la batería al día, por lo que los ciclos completos de un mes son sus días en un año sin día bisiesto"},
+        "zh": {"description": "本页的月度调度假设电池每天最多完成一次完整循环，因此一个月的完整循环次数等于该月在没有闰日的年份中的天数"},
+        "ar": {"description": "يفترض التوزيع الشهري في الصفحة دورة كاملة واحدة للبطارية في اليوم على الأكثر، ولذلك فإن الدورات الكاملة للشهر هي عدد أيامه في سنة من دون يوم كبيس"}
+      }
     },
     {"words": ["example PV installation", "battery cycle", "February", "assumed"], "number": "28"},
     {"words": ["example PV installation", "battery cycle", "March", "assumed"], "number": "31"},

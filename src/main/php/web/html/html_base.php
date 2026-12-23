@@ -3252,6 +3252,8 @@ class html_base
             $body = $this->p($title);
             $page_url = '';
         } else {
+            // e.g. "Strasse" of the German document on a Swiss German page
+            $text = Translator::variant_text($text, $lan);
             $title = $md->title($text);
             $body = $md->to_html($text, $lan);
             $page_url = $md->doc_url($md->doc_of_translation($doc));
