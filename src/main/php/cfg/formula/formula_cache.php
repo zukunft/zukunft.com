@@ -45,6 +45,7 @@ include_once paths::DB . 'sql_db.php';
 include_once paths::MODEL_FORMULA . 'expression.php';
 include_once paths::MODEL_FORMULA . 'formula.php';
 include_once paths::MODEL_FORMULA . 'formula_list.php';
+include_once paths::MODEL_GROUP . 'group.php';
 include_once paths::MODEL_HELPER . 'data_object.php';
 include_once paths::MODEL_PHRASE . 'phrase.php';
 include_once paths::MODEL_PHRASE . 'phrase_list.php';
@@ -52,12 +53,16 @@ include_once paths::MODEL_RESULT . 'result.php';
 include_once paths::MODEL_RESULT . 'result_list.php';
 include_once paths::MODEL_USER . 'user.php';
 include_once paths::MODEL_USER . 'user_message.php';
+include_once paths::MODEL_WORD . 'triple_list.php';
+include_once paths::SHARED_ENUM . 'foaf_direction.php';
+include_once paths::SHARED_TYPES . 'verbs.php';
 // included by formula.php, because value_base.php includes this file and value extends value_base
 //include_once paths::MODEL_VALUE . 'value.php';
 //include_once paths::MODEL_VALUE . 'value_list.php';
 
 use Closure;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
+use Zukunft\ZukunftCom\main\php\cfg\group\group;
 use Zukunft\ZukunftCom\main\php\cfg\helper\data_object;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
@@ -67,6 +72,9 @@ use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\value\value;
 use Zukunft\ZukunftCom\main\php\cfg\value\value_list;
+use Zukunft\ZukunftCom\main\php\cfg\word\triple_list;
+use Zukunft\ZukunftCom\main\php\shared\enum\foaf_direction;
+use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 
 class formula_cache
 {
@@ -89,6 +97,16 @@ class formula_cache
     private array $opr_numbers = [];
     // the ids of the results that the job has calculated again, whose stored number may have changed
     private array $calculated = [];
+    // per formula id the phrases that the formula adds to the row of a result
+    private array $add_phr = [];
+    // per phrase id the "is follower of" triples from or to the phrase by the triple id
+    private array $flw_by_phr = [];
+    // per name the phrase of an operand that reads the row before
+    private array $phr_by_name = [];
+    // per group id the value of exactly the group or null if the group has no value
+    private array $val_by_grp = [];
+    // the ids of the groups without a result, because the job adds none
+    private array $no_res = [];
 
     /**
      * @param user $usr the user of the job, for whom the formulas and the numbers are read
@@ -136,6 +154,14 @@ class formula_cache
             $res_lst->load_by_frm($frm, $msg);
             $res_lst->load_phrases($msg);
             $this->res_by_frm[$id] = $res_lst->lst();
+            // one read for the rows of all results, because the chain asks for the followers of each of them
+            $phr_by_id = [];
+            foreach ($res_lst->lst() as $res) {
+                foreach ($res->phr_lst()->lst() as $phr) {
+                    $phr_by_id[$phr->id()] = $phr;
+                }
+            }
+            $this->load_followers($phr_by_id, $msg);
         }
         return $this->res_by_frm[$id];
     }
@@ -183,6 +209,137 @@ class formula_cache
             $this->res_phr[$id] = $exp->load_result_phrases($msg);
         }
         return clone $this->res_phr[$id];
+    }
+
+    /**
+     * @param formula $frm the formula of a result that is calculated again (result::calc_row)
+     * @param user_message $msg to report a problem of the load
+     * @return phrase_list the phrases left of the equation sign and the name word of the formula, only to be read
+     */
+    function added_phrases(formula $frm, user_message $msg): phrase_list
+    {
+        $id = $frm->id();
+        if (!array_key_exists($id, $this->add_phr)) {
+            $added = new phrase_list($this->usr);
+            $exp = new expression($frm);
+            $exp->set_ref_text($frm->ref_text, $msg);
+            if ($exp->is_valid($msg)) {
+                foreach ($this->result_phrases($frm, $msg)->lst() as $phr) {
+                    $added->add($phr);
+                }
+            }
+            // without the automatic fix, because the row is only read
+            $frm->reload_wrd($msg, false);
+            if ($frm->name_phr != null) {
+                $added->add($frm->name_phr);
+            }
+            $this->add_phr[$id] = $added;
+        }
+        return $this->add_phr[$id];
+    }
+
+    /**
+     * @param phrase_list $phr_lst the phrases of a row e.g. LISP, cumulative deviation, first child portfolio and CHF
+     * @param user_message $msg to report a problem of the load
+     * @return array the "is follower of" triples from or to one of the phrases by their id, each once
+     */
+    function followers(phrase_list $phr_lst, user_message $msg): array
+    {
+        $this->load_followers($phr_lst->lst(), $msg);
+        $result = [];
+        foreach ($phr_lst->lst() as $phr) {
+            $result += $this->flw_by_phr[$phr->id()];
+        }
+        return $result;
+    }
+
+    /**
+     * read the "is follower of" triples of the phrases that the job has not yet asked for with one query
+     *
+     * @param array $phr_lst the phrases of one or more rows
+     * @param user_message $msg to report a problem of the load
+     * @return void
+     */
+    private function load_followers(array $phr_lst, user_message $msg): void
+    {
+        global $sys;
+        $missing = [];
+        foreach ($phr_lst as $phr) {
+            if (!array_key_exists($phr->id(), $this->flw_by_phr)) {
+                $missing[$phr->id()] = $phr;
+                $this->flw_by_phr[$phr->id()] = [];
+            }
+        }
+        if ($missing != []) {
+            $new_lst = new phrase_list($this->usr);
+            $new_lst->set_lst(array_values($missing));
+            $trp_lst = new triple_list($this->usr);
+            $trp_lst->load_by_phr_lst($new_lst, $msg, $sys->verb(verbs::FOLLOW), foaf_direction::BOTH);
+            foreach ($trp_lst->lst() as $trp) {
+                foreach ([$trp->get_from()?->id() ?? 0, $trp->get_to()?->id() ?? 0] as $id) {
+                    // the other side is only complete if it has been asked for too
+                    if (array_key_exists($id, $missing)) {
+                        $this->flw_by_phr[$id][$trp->id()] = $trp;
+                    }
+                }
+            }
+        }
+    }
+
+    /**
+     * @param string $name the name of a phrase of an operand that reads the row before (element_group::prior_phrases)
+     * @param user_message $msg to report a problem of the load
+     * @return phrase the phrase with the name, without an id if no phrase has the name
+     */
+    function phrase_by_name(string $name, user_message $msg): phrase
+    {
+        if (!array_key_exists($name, $this->phr_by_name)) {
+            $phr = new phrase($this->usr);
+            $phr->load_by_name($name, $msg);
+            $this->phr_by_name[$name] = $phr;
+        }
+        return $this->phr_by_name[$name];
+    }
+
+    /**
+     * @param group $grp the phrases of the exact selection of an operand (element_group::add_figure)
+     * @param user_message $msg to report a problem of the load
+     * @return value|null a copy of the value of exactly the group, because each use sets its own symbol, or null
+     */
+    function value_of_group(group $grp, user_message $msg): ?value
+    {
+        $key = (string)$grp->id();
+        if (!array_key_exists($key, $this->val_by_grp)) {
+            $val = new value($this->usr);
+            // the load result and not isset(), because load_by_grp sets the group also if no value is found
+            $this->val_by_grp[$key] = $val->load_by_grp($grp, $msg) ? $val : null;
+        }
+        $val = $this->val_by_grp[$key];
+        return $val === null ? null : clone $val;
+    }
+
+    /**
+     * the result of exactly the group, always read again, because the job changes the numbers of the results; only a
+     * group without a result is remembered
+     *
+     * @param group $grp the phrases of the exact selection of an operand (element_group::add_figure)
+     * @param user_message $msg to report a problem of the load
+     * @param bool $with_phrases false to read only the number of the result (result::load_by_grp)
+     * @return result|null the result or null if the group has none
+     */
+    function result_of_group(group $grp, user_message $msg, bool $with_phrases = false): ?result
+    {
+        $key = (string)$grp->id();
+        $result = null;
+        if (!array_key_exists($key, $this->no_res)) {
+            $res = new result($this->usr);
+            if ($res->load_by_grp($grp, $msg, true, $with_phrases)) {
+                $result = $res;
+            } else {
+                $this->no_res[$key] = true;
+            }
+        }
+        return $result;
     }
 
     /**

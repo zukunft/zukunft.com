@@ -3817,6 +3817,14 @@
         "assumed"
       ],
       "description": "the yearly payout of the basic income at its full size as share of the GDP, financed by a flat tax of the same rate; no source states the full size, because the basic income is raised as long as its net effect stays positive, so the size is the round policy anchor of 10 % of the GDP",
+      "translations": {
+        "de": {"description": "die jährliche Auszahlung des Grundeinkommens in voller Höhe als Anteil am BIP, finanziert durch eine Flat Tax mit demselben Satz; keine Quelle nennt die volle Höhe, weil das Grundeinkommen erhöht wird, solange sein Nettoeffekt positiv bleibt, daher ist die Höhe der runde politische Richtwert von 10 % des BIP"},
+        "it": {"description": "l'erogazione annua del reddito di base al suo livello pieno come quota del PIL, finanziata da un'imposta ad aliquota unica della stessa percentuale; nessuna fonte indica il livello pieno, perché il reddito di base viene aumentato finché il suo effetto netto resta positivo, quindi il livello è il valore politico di riferimento arrotondato del 10 % del PIL"},
+        "fr": {"description": "le versement annuel du revenu de base à son niveau complet en part du PIB, financé par un impôt à taux unique du même taux ; aucune source n'indique le niveau complet, car le revenu de base est relevé tant que son effet net reste positif, le niveau est donc le repère politique arrondi de 10 % du PIB"},
+        "es": {"description": "el pago anual de la renta básica en su nivel completo como proporción del PIB, financiado por un impuesto de tipo único con la misma tasa; ninguna fuente indica el nivel completo, porque la renta básica se aumenta mientras su efecto neto siga siendo positivo, por lo que el nivel es la referencia política redondeada del 10 % del PIB"},
+        "zh": {"description": "基本收入达到完整规模时每年的发放额占 GDP 的份额，由相同税率的单一税提供资金；没有来源说明完整规模，因为只要净效应保持为正，基本收入就会继续提高，因此该规模取 GDP 的 10% 这一整数政策基准"},
+        "ar": {"description": "المدفوعات السنوية للدخل الأساسي بحجمه الكامل كحصة من الناتج المحلي الإجمالي، مموَّلة بضريبة موحدة بالنسبة نفسها؛ لا يذكر أي مصدر الحجم الكامل، لأن الدخل الأساسي يُرفع ما دام أثره الصافي إيجابيًا، ولذلك فإن الحجم هو المرجع السياسي التقريبي البالغ 10 % من الناتج المحلي الإجمالي"}
+      },
       "number": 0.1
     },
     {
@@ -3828,6 +3836,14 @@
         "confidence"
       ],
       "description": "the confidence of 20 percent of an estimate, which the start page uses for the probability range of the basic income gain",
+      "translations": {
+        "de": {"description": "die Konfidenz von 20 Prozent einer Schätzung, die die Startseite für den Wahrscheinlichkeitsbereich des Gewinns durch das Grundeinkommen verwendet"},
+        "it": {"description": "la confidenza del 20 per cento di una stima, che la pagina iniziale usa per l'intervallo di probabilità del guadagno da reddito di base"},
+        "fr": {"description": "la confiance de 20 pour cent d'une estimation, que la page d'accueil utilise pour l'intervalle de probabilité du gain dû au revenu de base"},
+        "es": {"description": "la confianza del 20 por ciento de una estimación, que la página de inicio usa para el intervalo de probabilidad de la ganancia por renta básica"},
+        "zh": {"description": "估计的 20% 置信度，首页将其用于基本收入收益的概率区间"},
+        "ar": {"description": "درجة الثقة البالغة 20 في المئة لتقدير، والتي تستخدمها الصفحة الرئيسية لنطاق احتمال الكسب من الدخل الأساسي"}
+      },
       "number": 0.2
     },
     {
@@ -3837,6 +3853,14 @@
       ],
       "source": "Lakner, Cuesta, Negre & Silwal (2016) World Bank blog",
       "description": "the unweighted average income Gini index of all countries in 2013, the default of the loss calculator of wealth concentration",
+      "translations": {
+        "de": {"description": "der ungewichtete durchschnittliche Gini-Index des Einkommens aller Länder im Jahr 2013, der Standardwert des Rechners für den Verlust durch Vermögenskonzentration"},
+        "it": {"description": "l'indice di Gini medio non ponderato del reddito di tutti i paesi nel 2013, il valore predefinito del calcolatore della perdita da concentrazione della ricchezza"},
+        "fr": {"description": "l'indice de Gini moyen non pondéré du revenu de tous les pays en 2013, la valeur par défaut du calculateur de la perte due à la concentration de la richesse"},
+        "es": {"description": "el índice de Gini medio no ponderado de los ingresos de todos los países en 2013, el valor predeterminado de la calculadora de la pérdida por concentración de la riqueza"},
+        "zh": {"description": "2013 年所有国家收入基尼指数的未加权平均值，即财富集中损失计算器的默认值"},
+        "ar": {"description": "المتوسط غير المرجح لمؤشر جيني للدخل في جميع البلدان في 2013، وهو القيمة الافتراضية لحاسبة الخسارة بسبب تركز الثروة"}
+      },
       "number": 38
     },
     {
@@ -3846,6 +3870,14 @@
       ],
       "source": "Grigoli & Robles (2017)",
       "description": "the Gini index without growth loss of the loss calculator of wealth concentration: the net Gini of about 27 above which more inequality lowers the real GDP per capita",
+      "translations": {
+        "de": {"description": "der Gini-Index ohne Wachstumsverlust des Rechners für den Verlust durch Vermögenskonzentration: der Netto-Gini von etwa 27, oberhalb dessen mehr Ungleichheit das reale BIP pro Kopf senkt"},
+        "it": {"description": "l'indice di Gini senza perdita di crescita del calcolatore della perdita da concentrazione della ricchezza: il Gini netto di circa 27 oltre il quale una maggiore disuguaglianza riduce il PIL reale pro capite"},
+        "fr": {"description": "l'indice de Gini sans perte de croissance du calculateur de la perte due à la concentration de la richesse : le Gini net d'environ 27 au-dessus duquel davantage d'inégalité réduit le PIB réel par habitant"},
+        "es": {"description": "el índice de Gini sin pérdida de crecimiento de la calculadora de la pérdida por concentración de la riqueza: el Gini neto de aproximadamente 27 por encima del cual más desigualdad reduce el PIB real per cápita"},
+        "zh": {"description": "财富集中损失计算器中没有增长损失的基尼指数：净基尼系数约为 27，超过该值后不平等加剧会降低实际人均 GDP"},
+        "ar": {"description": "مؤشر جيني دون خسارة في النمو في حاسبة الخسارة بسبب تركز الثروة: معامل جيني الصافي البالغ نحو 27 الذي يؤدي فوقه مزيد من عدم المساواة إلى خفض نصيب الفرد من الناتج المحلي الإجمالي الحقيقي"}
+      },
       "number": 27
     },
     {
@@ -3856,6 +3888,14 @@
       ],
       "source": "Robins (1985) negative income tax experiments",
       "description": "the average reduction of the labour supply of the recipients in the four negative income tax experiments of the 1970s",
+      "translations": {
+        "de": {"description": "die durchschnittliche Verringerung des Arbeitsangebots der Empfänger in den vier Experimenten zur negativen Einkommensteuer der 1970er Jahre"},
+        "it": {"description": "la riduzione media dell'offerta di lavoro dei beneficiari nei quattro esperimenti sull'imposta negativa sul reddito degli anni 1970"},
+        "fr": {"description": "la réduction moyenne de l'offre de travail des bénéficiaires dans les quatre expériences d'impôt négatif sur le revenu des années 1970"},
+        "es": {"description": "la reducción media de la oferta de trabajo de los beneficiarios en los cuatro experimentos de impuesto negativo sobre la renta de los años 1970"},
+        "zh": {"description": "20 世纪 70 年代四项负所得税实验中受助者劳动力供给的平均减少幅度"},
+        "ar": {"description": "متوسط انخفاض عرض العمل لدى المستفيدين في تجارب ضريبة الدخل السلبية الأربع في سبعينيات القرن العشرين"}
+      },
       "number": 0.05
     },
     {
@@ -3866,6 +3906,14 @@
         "assumed"
       ],
       "description": "the years from the start of the basic income at a level that almost nobody feels to the payout at its full size",
+      "translations": {
+        "de": {"description": "die Jahre vom Start des Grundeinkommens auf einem Niveau, das fast niemand spürt, bis zur Auszahlung in voller Höhe"},
+        "it": {"description": "gli anni dall'avvio del reddito di base a un livello che quasi nessuno avverte fino all'erogazione al suo livello pieno"},
+        "fr": {"description": "les années entre le lancement du revenu de base à un niveau que presque personne ne ressent et le versement à son niveau complet"},
+        "es": {"description": "los años desde el inicio de la renta básica en un nivel que casi nadie nota hasta el pago en su nivel completo"},
+        "zh": {"description": "从基本收入以几乎无人察觉的水平起步到按完整规模发放所需的年数"},
+        "ar": {"description": "السنوات من بدء الدخل الأساسي بمستوى لا يكاد يشعر به أحد إلى صرفه بحجمه الكامل"}
+      },
       "number": 10
     },
     {
@@ -3877,6 +3925,14 @@
         "assumed"
       ],
       "description": "the potential loss of wealth concentration per year of the start page: 1.1 percent of the world GDP of 110.05 trillion EUR (IMF 2024), as calculated by the loss calculator of wealth concentration",
+      "translations": {
+        "de": {"description": "der potenzielle Verlust durch Vermögenskonzentration pro Jahr auf der Startseite: 1,1 Prozent des Welt-BIP von 110,05 Billionen EUR (IWF 2024), wie vom Rechner für den Verlust durch Vermögenskonzentration berechnet"},
+        "it": {"description": "la perdita potenziale annua da concentrazione della ricchezza della pagina iniziale: l'1,1 per cento del PIL mondiale di 110,05 migliaia di miliardi di EUR (FMI 2024), come calcolata dal calcolatore della perdita da concentrazione della ricchezza"},
+        "fr": {"description": "la perte potentielle par an due à la concentration de la richesse de la page d'accueil : 1,1 pour cent du PIB mondial de 110,05 billions d'EUR (FMI 2024), telle que calculée par le calculateur de la perte due à la concentration de la richesse"},
+        "es": {"description": "la pérdida potencial anual por concentración de la riqueza de la página de inicio: el 1,1 por ciento del PIB mundial de 110,05 billones de EUR (FMI 2024), según la calculadora de la pérdida por concentración de la riqueza"},
+        "zh": {"description": "首页上财富集中每年的潜在损失：世界 GDP 110.05 万亿 EUR（IMF 2024）的 1.1%，由财富集中损失计算器算出"},
+        "ar": {"description": "الخسارة المحتملة السنوية بسبب تركز الثروة في الصفحة الرئيسية: 1.1 في المئة من الناتج المحلي الإجمالي العالمي البالغ 110.05 تريليون EUR (صندوق النقد الدولي 2024)، كما تحسبها حاسبة الخسارة بسبب تركز الثروة"}
+      },
       "number": 1.210518
     },
     {
@@ -3887,6 +3943,14 @@
         "assumed"
       ],
       "description": "the years from 2026 to 2100 over which the gain per year is averaged, the end of the century as in the climate change cost calculator",
+      "translations": {
+        "de": {"description": "die Jahre von 2026 bis 2100, über die der Gewinn pro Jahr gemittelt wird, das Ende des Jahrhunderts wie im Rechner für die Kosten des Klimawandels"},
+        "it": {"description": "gli anni dal 2026 al 2100 sui quali viene calcolata la media del guadagno annuo, la fine del secolo come nel calcolatore dei costi del cambiamento climatico"},
+        "fr": {"description": "les années de 2026 à 2100 sur lesquelles le gain par an est moyenné, la fin du siècle comme dans le calculateur des coûts du changement climatique"},
+        "es": {"description": "los años de 2026 a 2100 sobre los que se promedia la ganancia anual, el fin de siglo como en la calculadora de los costes del cambio climático"},
+        "zh": {"description": "从 2026 年到 2100 年的年数，每年收益在此期间取平均，与气候变化成本计算器一样以本世纪末为止"},
+        "ar": {"description": "السنوات من 2026 إلى 2100 التي يُحسب على مداها متوسط الكسب السنوي، أي نهاية القرن كما في حاسبة تكاليف تغير المناخ"}
+      },
       "number": 74
     }
   ],

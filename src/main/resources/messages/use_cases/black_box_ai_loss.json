@@ -3624,6 +3624,14 @@
       ],
       "source": "Gillespie et al. (2025) Trust, attitudes and use of AI",
       "description": "100 % minus the 27 % of the employees who never intentionally use AI tools in their work (Figure 37); 58 % use them on a regular basis",
+      "translations": {
+        "de": {"description": "100 % minus die 27 % der Beschäftigten, die bei ihrer Arbeit nie bewusst KI-Werkzeuge nutzen (Abbildung 37); 58 % nutzen sie regelmäßig"},
+        "it": {"description": "100 % meno il 27 % dei dipendenti che non usano mai intenzionalmente strumenti di IA nel proprio lavoro (figura 37); il 58 % li usa regolarmente"},
+        "fr": {"description": "100 % moins les 27 % des employés qui n'utilisent jamais intentionnellement des outils d'IA dans leur travail (figure 37) ; 58 % les utilisent régulièrement"},
+        "es": {"description": "100 % menos el 27 % de los empleados que nunca usan intencionadamente herramientas de IA en su trabajo (figura 37); el 58 % las usa de forma habitual"},
+        "zh": {"description": "100% 减去从不在工作中有意使用人工智能工具的 27% 的员工（图 37）；58% 经常使用"},
+        "ar": {"description": "100 % ناقص 27 % من الموظفين الذين لا يستخدمون أدوات الذكاء الاصطناعي عمدًا في عملهم أبدًا (الشكل 37)؛ و58 % يستخدمونها بانتظام"}
+      },
       "number": 0.73
     },
     {
@@ -3634,6 +3642,14 @@
       ],
       "source": "Gillespie et al. (2025) Trust, attitudes and use of AI",
       "description": "the employees who use AI and report that they have made mistakes in their work due to AI rarely, sometimes, often or very often (Figure 44)",
+      "translations": {
+        "de": {"description": "die Beschäftigten, die KI nutzen und angeben, dass sie bei ihrer Arbeit selten, manchmal, oft oder sehr oft KI-bedingte Fehler gemacht haben (Abbildung 44)"},
+        "it": {"description": "i dipendenti che usano l'IA e riferiscono di aver commesso raramente, a volte, spesso o molto spesso errori nel proprio lavoro a causa dell'IA (figura 44)"},
+        "fr": {"description": "les employés qui utilisent l'IA et déclarent avoir commis rarement, parfois, souvent ou très souvent des erreurs dans leur travail à cause de l'IA (figure 44)"},
+        "es": {"description": "los empleados que usan la IA y declaran haber cometido rara vez, a veces, a menudo o muy a menudo errores en su trabajo debido a la IA (figura 44)"},
+        "zh": {"description": "使用人工智能并表示曾很少、有时、经常或非常频繁地因人工智能而在工作中犯错的员工（图 44）"},
+        "ar": {"description": "الموظفون الذين يستخدمون الذكاء الاصطناعي ويُفيدون بأنهم ارتكبوا أخطاء في عملهم بسبب الذكاء الاصطناعي نادرًا أو أحيانًا أو غالبًا أو في كثير جدًا من الأحيان (الشكل 44)"}
+      },
       "number": 0.56
     },
     {
@@ -3644,6 +3660,14 @@
       ],
       "source": "Dell'Acqua et al. (2023)",
       "description": "the 19 percentage points by which the consultants with AI produced a correct solution less often than the consultants without AI on the task outside the frontier of the AI, taken as the share of the work value that the mistakes destroy there",
+      "translations": {
+        "de": {"description": "die 19 Prozentpunkte, um die die Berater mit KI bei der Aufgabe außerhalb der Leistungsgrenze der KI seltener eine richtige Lösung lieferten als die Berater ohne KI, verwendet als Anteil des Arbeitswerts, den die Fehler dort zerstören"},
+        "it": {"description": "i 19 punti percentuali di cui i consulenti con l'IA hanno prodotto una soluzione corretta meno spesso dei consulenti senza IA nel compito al di fuori della frontiera dell'IA, presi come quota del valore del lavoro che gli errori vi distruggono"},
+        "fr": {"description": "les 19 points de pourcentage dont les consultants avec IA ont produit une solution correcte moins souvent que les consultants sans IA pour la tâche hors de la frontière de l'IA, pris comme la part de la valeur du travail que les erreurs y détruisent"},
+        "es": {"description": "los 19 puntos porcentuales en que los consultores con IA dieron una solución correcta con menos frecuencia que los consultores sin IA en la tarea fuera de la frontera de la IA, tomados como la proporción del valor del trabajo que los errores destruyen allí"},
+        "zh": {"description": "在人工智能能力边界之外的任务上，使用人工智能的顾问得出正确答案的比例比不使用人工智能的顾问低 19 个百分点，在此用作失误在该处所破坏的工作价值份额"},
+        "ar": {"description": "النقاط المئوية الـ 19 التي قلّ بها تقديم المستشارين المستخدمين للذكاء الاصطناعي حلًا صحيحًا مقارنة بالمستشارين الذين لا يستخدمونه في المهمة الواقعة خارج حدود قدرات الذكاء الاصطناعي، وقد أُخذت بوصفها حصة قيمة العمل التي تدمرها الأخطاء هناك"}
+      },
       "number": 0.19
     },
     {
@@ -3654,6 +3678,14 @@
         "black-box AI loss outside frontier share"
       ],
       "description": "no study measures the share of the work done on tasks outside the frontier of the AI, so a tenth is assumed",
+      "translations": {
+        "de": {"description": "keine Studie misst den Anteil der Arbeit an Aufgaben außerhalb der Leistungsgrenze der KI, daher wird ein Zehntel angenommen"},
+        "it": {"description": "nessuno studio misura la quota del lavoro svolto su compiti al di fuori della frontiera dell'IA, quindi si ipotizza un decimo"},
+        "fr": {"description": "aucune étude ne mesure la part du travail effectué sur des tâches hors de la frontière de l'IA, un dixième est donc supposé"},
+        "es": {"description": "ningún estudio mide la proporción del trabajo realizado en tareas fuera de la frontera de la IA, por lo que se supone una décima parte"},
+        "zh": {"description": "没有研究测量在人工智能能力边界之外的任务上完成的工作份额，因此假定为十分之一"},
+        "ar": {"description": "لا توجد دراسة تقيس حصة العمل المنجز في مهام خارج حدود قدرات الذكاء الاصطناعي، ولذلك يُفترض العُشر"}
+      },
       "number": 0.1
     },
     {
@@ -3665,6 +3697,14 @@
       ],
       "source": "ILO (2024) World Employment and Social Outlook September 2024 Update",
       "description": "the global labour income share, 52.3 percent since 2022",
+      "translations": {
+        "de": {"description": "die weltweite Lohnquote, 52,3 Prozent seit 2022"},
+        "it": {"description": "la quota globale del reddito da lavoro, il 52,3 per cento dal 2022"},
+        "fr": {"description": "la part mondiale des revenus du travail, 52,3 pour cent depuis 2022"},
+        "es": {"description": "la participación mundial de los ingresos del trabajo, el 52,3 por ciento desde 2022"},
+        "zh": {"description": "全球劳动收入份额，自 2022 年以来为 52.3%"},
+        "ar": {"description": "الحصة العالمية لدخل العمل، 52.3 في المئة منذ 2022"}
+      },
       "number": 0.523
     },
     {
@@ -3677,6 +3717,14 @@
       ],
       "source": "IMF World Economic Outlook 2024",
       "description": "the IMF world GDP 2024 of solution_prio.json in trillion EUR, as the start page uses it for every problem; the IMF states it in US dollars, the EUR label is still open (see docs/llm/pending_prio_2.md)",
+      "translations": {
+        "de": {"description": "das Welt-BIP 2024 des IWF aus solution_prio.json in Billionen EUR, wie es die Startseite für jedes Problem verwendet; der IWF gibt es in US-Dollar an, die Angabe EUR ist noch offen (siehe docs/llm/pending_prio_2.md)"},
+        "it": {"description": "il PIL mondiale 2024 del FMI di solution_prio.json in migliaia di miliardi di EUR, come lo usa la pagina iniziale per ogni problema; il FMI lo indica in dollari USA, l'indicazione EUR è ancora aperta (vedi docs/llm/pending_prio_2.md)"},
+        "fr": {"description": "le PIB mondial 2024 du FMI de solution_prio.json en billions d'EUR, tel que la page d'accueil l'utilise pour chaque problème ; le FMI l'indique en dollars US, l'indication EUR est encore ouverte (voir docs/llm/pending_prio_2.md)"},
+        "es": {"description": "el PIB mundial 2024 del FMI de solution_prio.json en billones de EUR, tal como lo usa la página de inicio para cada problema; el FMI lo indica en dólares estadounidenses, la indicación EUR sigue abierta (véase docs/llm/pending_prio_2.md)"},
+        "zh": {"description": "solution_prio.json 中 IMF 的 2024 年世界 GDP，单位为万亿 EUR，首页对每个问题都使用它；IMF 以美元给出，EUR 标注尚未解决（见 docs/llm/pending_prio_2.md）"},
+        "ar": {"description": "الناتج المحلي الإجمالي العالمي لعام 2024 لصندوق النقد الدولي من solution_prio.json بتريليونات EUR، كما تستخدمه الصفحة الرئيسية لكل مشكلة؛ ويذكره الصندوق بالدولار الأمريكي، ولا تزال تسمية EUR مفتوحة (انظر docs/llm/pending_prio_2.md)"}
+      },
       "number": 110.047109
     }
   ],

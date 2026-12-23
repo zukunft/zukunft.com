@@ -3250,6 +3250,14 @@
       ],
       "source": "World Bank poverty press release 2026",
       "description": "people living on less than 3.00 USD per person and day in prices of 2021 (PPP) in 2026, one in ten of the world population",
+      "translations": {
+        "de": {"description": "Menschen, die 2026 von weniger als 3,00 USD pro Person und Tag in Preisen von 2021 (KKP) leben, jeder zehnte Mensch der Weltbevölkerung"},
+        "it": {"description": "persone che nel 2026 vivono con meno di 3,00 USD per persona al giorno a prezzi del 2021 (PPA), una su dieci della popolazione mondiale"},
+        "fr": {"description": "personnes vivant en 2026 avec moins de 3,00 USD par personne et par jour aux prix de 2021 (PPA), une sur dix de la population mondiale"},
+        "es": {"description": "personas que en 2026 viven con menos de 3,00 USD por persona y día a precios de 2021 (PPA), una de cada diez de la población mundial"},
+        "zh": {"description": "2026 年按 2021 年价格（购买力平价）计每人每天生活费不足 3.00 USD 的人口，占世界人口的十分之一"},
+        "ar": {"description": "الأشخاص الذين يعيشون في عام 2026 على أقل من 3.00 USD للشخص في اليوم بأسعار عام 2021 (تعادل القوة الشرائية)، أي واحد من كل عشرة من سكان العالم"}
+      },
       "number": 811
     },
     {
@@ -3260,6 +3268,14 @@
       ],
       "source": "Our World in Data total shortfall from extreme poverty 2026",
       "description": "the international poverty line of 3.00 USD minus the average shortfall of 1.05 USD: the total shortfall of 311.34 billion international-$ at 2021 prices in 2026 divided by 811 million people and 365 days, rounded to cents",
+      "translations": {
+        "de": {"description": "die internationale Armutsgrenze von 3,00 USD abzüglich der durchschnittlichen Lücke von 1,05 USD: die gesamte Lücke von 311,34 Milliarden internationalen $ in Preisen von 2021 im Jahr 2026, geteilt durch 811 Millionen Menschen und 365 Tage, auf Cent gerundet"},
+        "it": {"description": "la linea internazionale di povertà di 3,00 USD meno il divario medio di 1,05 USD: il divario totale di 311,34 miliardi di $ internazionali a prezzi del 2021 nel 2026, diviso per 811 milioni di persone e 365 giorni, arrotondato ai centesimi"},
+        "fr": {"description": "le seuil international de pauvreté de 3,00 USD moins l'écart moyen de 1,05 USD : l'écart total de 311,34 milliards de $ internationaux aux prix de 2021 en 2026, divisé par 811 millions de personnes et 365 jours, arrondi au centime"},
+        "es": {"description": "la línea internacional de pobreza de 3,00 USD menos la brecha media de 1,05 USD: la brecha total de 311,34 mil millones de $ internacionales a precios de 2021 en 2026, dividida por 811 millones de personas y 365 días, redondeada a centavos"},
+        "zh": {"description": "3.00 USD 的国际贫困线减去 1.05 USD 的平均缺口：2026 年按 2021 年价格计的总缺口 3113.4 亿国际元，除以 8.11 亿人和 365 天，四舍五入到美分"},
+        "ar": {"description": "خط الفقر الدولي البالغ 3.00 USD مطروحًا منه متوسط الفجوة البالغ 1.05 USD: الفجوة الإجمالية البالغة 311.34 مليار دولار دولي بأسعار عام 2021 في عام 2026 مقسومة على 811 مليون شخص وعلى 365 يومًا، مع التقريب إلى السنت"}
+      },
       "number": 1.95
     },
     {
@@ -3270,6 +3286,14 @@
         "poverty loss basic needs line"
       ],
       "description": "the income at which the basic needs are met; assumed so that the default reproduces the potential loss of 2 trillion EUR per year of the start page table; the poverty line of the upper-middle-income countries of the World Bank is 8.30 USD at 2021 prices and gives 1.74 trillion EUR",
+      "translations": {
+        "de": {"description": "das Einkommen, bei dem die Grundbedürfnisse gedeckt sind; so angenommen, dass der Standardwert den potenziellen Verlust von 2 Billionen EUR pro Jahr aus der Tabelle der Startseite reproduziert; die Armutsgrenze der Weltbank für Länder mit höherem mittlerem Einkommen beträgt 8,30 USD in Preisen von 2021 und ergibt 1,74 Billionen EUR"},
+        "it": {"description": "il reddito al quale i bisogni di base sono soddisfatti; ipotizzato in modo che il valore predefinito riproduca la perdita potenziale di 2 mila miliardi di EUR all'anno della tabella della pagina iniziale; la linea di povertà della Banca Mondiale per i paesi a reddito medio-alto è di 8,30 USD a prezzi del 2021 e dà 1,74 mila miliardi di EUR"},
+        "fr": {"description": "le revenu auquel les besoins de base sont couverts ; supposé de sorte que la valeur par défaut reproduise la perte potentielle de 2 billions d'EUR par an du tableau de la page d'accueil ; le seuil de pauvreté de la Banque mondiale pour les pays à revenu intermédiaire de la tranche supérieure est de 8,30 USD aux prix de 2021 et donne 1,74 billion d'EUR"},
+        "es": {"description": "el ingreso en el que se cubren las necesidades básicas; supuesto de modo que el valor predeterminado reproduzca la pérdida potencial de 2 billones de EUR al año de la tabla de la página de inicio; la línea de pobreza del Banco Mundial para los países de ingresos medianos altos es de 8,30 USD a precios de 2021 y da 1,74 billones de EUR"},
+        "zh": {"description": "满足基本需求的收入；其假定值使默认结果重现首页表格中每年 2 万亿 EUR 的潜在损失；世界银行针对中等偏上收入国家的贫困线按 2021 年价格计为 8.30 USD，得出 1.74 万亿 EUR"},
+        "ar": {"description": "الدخل الذي تُلبّى عنده الاحتياجات الأساسية؛ وهو مفترض بحيث تعيد القيمة الافتراضية إنتاج الخسارة المحتملة البالغة 2 تريليون EUR سنويًا في جدول الصفحة الرئيسية؛ ويبلغ خط الفقر لدى البنك الدولي للبلدان ذات الدخل المتوسط الأعلى 8.30 USD بأسعار عام 2021 ويعطي 1.74 تريليون EUR"}
+      },
       "number": 9.25
     },
     {
@@ -3279,6 +3303,14 @@
       ],
       "source": "ECB euro foreign exchange reference rates",
       "description": "annual average of the daily reference rates of 2023, the rate with which the start page files convert US dollars to euro",
+      "translations": {
+        "de": {"description": "Jahresdurchschnitt der täglichen Referenzkurse von 2023, der Kurs, mit dem die Dateien der Startseite US-Dollar in Euro umrechnen"},
+        "it": {"description": "media annua dei tassi di riferimento giornalieri del 2023, il tasso con cui i file della pagina iniziale convertono i dollari USA in euro"},
+        "fr": {"description": "moyenne annuelle des taux de référence quotidiens de 2023, le taux avec lequel les fichiers de la page d'accueil convertissent les dollars américains en euros"},
+        "es": {"description": "media anual de los tipos de referencia diarios de 2023, el tipo con el que los archivos de la página de inicio convierten los dólares estadounidenses en euros"},
+        "zh": {"description": "2023 年每日参考汇率的年平均值，即首页文件将美元换算为欧元所用的汇率"},
+        "ar": {"description": "المتوسط السنوي لأسعار الصرف المرجعية اليومية لعام 2023، وهو السعر الذي تحوّل به ملفات الصفحة الرئيسية الدولار الأمريكي إلى اليورو"}
+      },
       "number": 1.0813
     },
     {
@@ -3291,6 +3323,14 @@
       ],
       "source": "IMF World Economic Outlook 2024",
       "description": "the IMF world GDP 2024 of solution_prio.json in trillion EUR, as the start page uses it for every problem; the IMF states it in US dollars, the EUR label is still open (see docs/llm/pending_prio_2.md)",
+      "translations": {
+        "de": {"description": "das Welt-BIP 2024 des IWF aus solution_prio.json in Billionen EUR, wie es die Startseite für jedes Problem verwendet; der IWF gibt es in US-Dollar an, die Angabe EUR ist noch offen (siehe docs/llm/pending_prio_2.md)"},
+        "it": {"description": "il PIL mondiale 2024 del FMI di solution_prio.json in migliaia di miliardi di EUR, come lo usa la pagina iniziale per ogni problema; il FMI lo indica in dollari USA, l'indicazione EUR è ancora aperta (vedi docs/llm/pending_prio_2.md)"},
+        "fr": {"description": "le PIB mondial 2024 du FMI de solution_prio.json en billions d'EUR, tel que la page d'accueil l'utilise pour chaque problème ; le FMI l'indique en dollars US, l'indication EUR est encore ouverte (voir docs/llm/pending_prio_2.md)"},
+        "es": {"description": "el PIB mundial 2024 del FMI de solution_prio.json en billones de EUR, tal como lo usa la página de inicio para cada problema; el FMI lo indica en dólares estadounidenses, la indicación EUR sigue abierta (véase docs/llm/pending_prio_2.md)"},
+        "zh": {"description": "solution_prio.json 中 IMF 的 2024 年世界 GDP，单位为万亿 EUR，首页对每个问题都使用它；IMF 以美元给出，EUR 标注尚未解决（见 docs/llm/pending_prio_2.md）"},
+        "ar": {"description": "الناتج المحلي الإجمالي العالمي لعام 2024 لصندوق النقد الدولي من solution_prio.json بتريليونات EUR، كما تستخدمه الصفحة الرئيسية لكل مشكلة؛ ويذكره الصندوق بالدولار الأمريكي، ولا تزال تسمية EUR مفتوحة (انظر docs/llm/pending_prio_2.md)"}
+      },
       "number": 110.047109
     }
   ],

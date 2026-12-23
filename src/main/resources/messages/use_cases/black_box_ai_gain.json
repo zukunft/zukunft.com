@@ -3122,6 +3122,14 @@
       ],
       "source": "Gillespie et al. (2025) Trust, attitudes and use of AI",
       "description": "66 percent of the people in 47 countries have relied on AI output without evaluating the information it provides; a share of the people, used here as the share of the wrong decisions taken on AI output that are taken without evaluating it",
+      "translations": {
+        "de": {"description": "66 Prozent der Menschen in 47 Ländern haben sich auf KI-Ausgaben verlassen, ohne die gelieferten Informationen zu prüfen; ein Anteil der Menschen, hier verwendet als Anteil der auf Grundlage von KI-Ausgaben getroffenen Fehlentscheidungen, die ohne deren Prüfung getroffen werden"},
+        "it": {"description": "il 66 per cento delle persone in 47 paesi si è affidato all'output dell'IA senza valutare le informazioni che fornisce; una quota delle persone, usata qui come quota delle decisioni sbagliate prese sulla base dell'output dell'IA che vengono prese senza valutarlo"},
+        "fr": {"description": "66 pour cent des personnes dans 47 pays se sont fiées aux résultats de l'IA sans évaluer les informations qu'ils fournissent ; une part des personnes, utilisée ici comme la part des mauvaises décisions prises sur la base des résultats de l'IA qui sont prises sans évaluer ceux-ci"},
+        "es": {"description": "el 66 por ciento de las personas en 47 países ha confiado en los resultados de la IA sin evaluar la información que proporcionan; una proporción de las personas, usada aquí como la proporción de las decisiones erróneas tomadas a partir de los resultados de la IA que se toman sin evaluarlos"},
+        "zh": {"description": "47 个国家中 66% 的人曾依赖人工智能输出而不评估其提供的信息；这是人的份额，在此用作基于人工智能输出作出的错误决策中未经评估输出即作出的份额"},
+        "ar": {"description": "اعتمد 66 في المئة من الناس في 47 بلدًا على مخرجات الذكاء الاصطناعي دون تقييم المعلومات التي تقدمها؛ وهي حصة من الناس، تُستخدم هنا بوصفها حصة القرارات الخاطئة المبنية على مخرجات الذكاء الاصطناعي التي تُتخذ دون تقييم هذه المخرجات"}
+      },
       "number": 0.66
     },
     {
@@ -3132,6 +3140,14 @@
       ],
       "source": "Raji and Buolamwini 2019",
       "description": "the mean of the relative reductions of the overall error of the three facial analysis systems named by the public audit between May 2017 and August 2018 (tables 1 and 2): IBM from 12.1 to 4.41 percent, minus 64 percent, Microsoft from 6.2 to 0.48 percent, minus 92 percent, and Face++ from 9.9 to 1.6 percent, minus 84 percent; an error of facial analysis, used here as the error of every AI system with societal decision relevance",
+      "translations": {
+        "de": {"description": "der Mittelwert der relativen Verringerungen des Gesamtfehlers der drei Gesichtsanalysesysteme, die das öffentliche Audit benannt hat, zwischen Mai 2017 und August 2018 (Tabellen 1 und 2): IBM von 12,1 auf 4,41 Prozent, minus 64 Prozent, Microsoft von 6,2 auf 0,48 Prozent, minus 92 Prozent, und Face++ von 9,9 auf 1,6 Prozent, minus 84 Prozent; ein Fehler der Gesichtsanalyse, hier verwendet als Fehler jedes KI-Systems mit gesellschaftlicher Entscheidungsrelevanz"},
+        "it": {"description": "la media delle riduzioni relative dell'errore complessivo dei tre sistemi di analisi facciale nominati dall'audit pubblico tra maggio 2017 e agosto 2018 (tabelle 1 e 2): IBM dal 12,1 al 4,41 per cento, meno 64 per cento, Microsoft dal 6,2 allo 0,48 per cento, meno 92 per cento, e Face++ dal 9,9 all'1,6 per cento, meno 84 per cento; un errore dell'analisi facciale, usato qui come errore di ogni sistema di IA rilevante per le decisioni della società"},
+        "fr": {"description": "la moyenne des réductions relatives de l'erreur globale des trois systèmes d'analyse faciale désignés par l'audit public entre mai 2017 et août 2018 (tableaux 1 et 2) : IBM de 12,1 à 4,41 pour cent, moins 64 pour cent, Microsoft de 6,2 à 0,48 pour cent, moins 92 pour cent, et Face++ de 9,9 à 1,6 pour cent, moins 84 pour cent ; une erreur d'analyse faciale, utilisée ici comme l'erreur de tout système d'IA pertinent pour les décisions de la société"},
+        "es": {"description": "la media de las reducciones relativas del error global de los tres sistemas de análisis facial señalados por la auditoría pública entre mayo de 2017 y agosto de 2018 (tablas 1 y 2): IBM del 12,1 al 4,41 por ciento, menos 64 por ciento, Microsoft del 6,2 al 0,48 por ciento, menos 92 por ciento, y Face++ del 9,9 al 1,6 por ciento, menos 84 por ciento; un error de análisis facial, usado aquí como el error de todo sistema de IA con relevancia para las decisiones de la sociedad"},
+        "zh": {"description": "公开审计所指出的三个人脸分析系统在 2017 年 5 月至 2018 年 8 月间总体错误率相对降幅的平均值（表 1 和表 2）：IBM 从 12.1% 降至 4.41%，降低 64%；Microsoft 从 6.2% 降至 0.48%，降低 92%；Face++ 从 9.9% 降至 1.6%，降低 84%；这是人脸分析的错误，在此用作每个对社会决策具有重要意义的人工智能系统的错误"},
+        "ar": {"description": "متوسط التخفيضات النسبية في الخطأ الإجمالي لأنظمة تحليل الوجه الثلاثة التي سمّاها التدقيق العام بين مايو 2017 وأغسطس 2018 (الجدولان 1 و2): IBM من 12.1 إلى 4.41 في المئة، أي ناقص 64 في المئة، وMicrosoft من 6.2 إلى 0.48 في المئة، أي ناقص 92 في المئة، وFace++ من 9.9 إلى 1.6 في المئة، أي ناقص 84 في المئة؛ وهو خطأ في تحليل الوجه، يُستخدم هنا بوصفه خطأ كل نظام ذكاء اصطناعي ذي صلة بالقرارات المجتمعية"}
+      },
       "number": 0.8
     },
     {
@@ -3142,6 +3158,14 @@
         "public AI gain for black-box AI reach"
       ],
       "description": "almost the whole AI use with societal decision relevance runs on public AI once it is organised, because public AI is defined by this use; the rest are the systems that stay outside its rules; no study states this share",
+      "translations": {
+        "de": {"description": "fast die gesamte KI-Nutzung mit gesellschaftlicher Entscheidungsrelevanz läuft über öffentliche KI, sobald diese organisiert ist, weil öffentliche KI durch diese Nutzung definiert ist; der Rest sind die Systeme, die außerhalb ihrer Regeln bleiben; keine Studie nennt diesen Anteil"},
+        "it": {"description": "quasi tutto l'uso dell'IA rilevante per le decisioni della società avviene tramite l'IA pubblica una volta che questa è organizzata, perché l'IA pubblica è definita da questo uso; il resto sono i sistemi che rimangono fuori dalle sue regole; nessuno studio indica questa quota"},
+        "fr": {"description": "presque toute l'utilisation de l'IA pertinente pour les décisions de la société passe par l'IA publique une fois celle-ci organisée, car l'IA publique est définie par cette utilisation ; le reste correspond aux systèmes qui demeurent en dehors de ses règles ; aucune étude n'indique cette part"},
+        "es": {"description": "casi todo el uso de la IA con relevancia para las decisiones de la sociedad funciona con IA pública una vez organizada esta, porque la IA pública se define por este uso; el resto son los sistemas que quedan fuera de sus reglas; ningún estudio indica esta proporción"},
+        "zh": {"description": "公共人工智能组织起来后，几乎所有对社会决策具有重要意义的人工智能使用都在公共人工智能上运行，因为公共人工智能正是由这种使用来定义的；其余是仍处于其规则之外的系统；没有研究给出这一份额"},
+        "ar": {"description": "يعمل كل استخدام الذكاء الاصطناعي ذي الصلة بالقرارات المجتمعية تقريبًا على الذكاء الاصطناعي العمومي بعد تنظيمه، لأن الذكاء الاصطناعي العمومي يُعرَّف بهذا الاستخدام؛ والباقي هو الأنظمة التي تظل خارج قواعده؛ ولا تذكر أي دراسة هذه الحصة"}
+      },
       "number": 0.95
     },
     {
@@ -3163,6 +3187,14 @@
         "public AI gain for black-box AI potential loss"
       ],
       "description": "the potential loss of black-box AI per year of the start page table: the world GDP of 110.047109 trillion times the 0.406224 percent that the wrong decisions taken on unverifiable AI output cost per year as calculated by the loss calculator of black-box AI, 0.447038 trillion EUR, rounded to the step of the slider",
+      "translations": {
+        "de": {"description": "der potenzielle Verlust durch Blackbox-KI pro Jahr aus der Tabelle der Startseite: das Welt-BIP von 110,047109 Billionen mal die 0,406224 Prozent, die die auf Grundlage nicht überprüfbarer KI-Ausgaben getroffenen Fehlentscheidungen pro Jahr kosten, wie vom Verlustrechner der Blackbox-KI berechnet, 0,447038 Billionen EUR, gerundet auf den Schritt des Schiebereglers"},
+        "it": {"description": "la perdita potenziale dovuta all'IA a scatola nera all'anno della tabella della pagina iniziale: il PIL mondiale di 110,047109 migliaia di miliardi moltiplicato per lo 0,406224 per cento che costano ogni anno le decisioni sbagliate prese sulla base di output dell'IA non verificabile, come calcolato dal calcolatore della perdita da IA a scatola nera, 0,447038 migliaia di miliardi di EUR, arrotondata al passo del cursore"},
+        "fr": {"description": "la perte potentielle due à l'IA boîte noire par an du tableau de la page d'accueil : le PIB mondial de 110,047109 billions multiplié par les 0,406224 pour cent que coûtent chaque année les mauvaises décisions prises sur la base de résultats d'IA invérifiables, tels que calculés par le calculateur de la perte due à l'IA boîte noire, soit 0,447038 billion d'EUR, arrondie au pas du curseur"},
+        "es": {"description": "la pérdida potencial debida a la IA de caja negra al año de la tabla de la página de inicio: el PIB mundial de 110,047109 billones por el 0,406224 por ciento que cuestan al año las decisiones erróneas tomadas a partir de resultados de IA no verificables, según el cálculo de la calculadora de la pérdida por IA de caja negra, 0,447038 billones de EUR, redondeada al paso del control deslizante"},
+        "zh": {"description": "首页表格中黑箱人工智能每年的潜在损失：世界 GDP 110.047109 万亿乘以基于无法核查的人工智能输出作出的错误决策每年造成的 0.406224%（由黑箱人工智能损失计算器计算），即 0.447038 万亿 EUR，按滑块的步长取整"},
+        "ar": {"description": "الخسارة المحتملة بسبب الذكاء الاصطناعي ذي الصندوق الأسود سنويًا في جدول الصفحة الرئيسية: الناتج المحلي الإجمالي العالمي البالغ 110.047109 تريليون مضروبًا في نسبة 0.406224 في المئة التي تكلفها سنويًا القرارات الخاطئة المتخذة بناءً على مخرجات ذكاء اصطناعي غير قابلة للتحقق، كما تحسبها حاسبة الخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود، أي 0.447038 تريليون EUR، مقرَّبة إلى خطوة شريط التمرير"}
+      },
       "number": 0.45
     },
     {
@@ -3174,6 +3206,14 @@
         "public AI gain for black-box AI potential loss"
       ],
       "description": "the confidence below 15 percent that the start page uses for the 80 percent probability range of the potential loss of black-box AI, which spans the centre divided and multiplied by 3",
+      "translations": {
+        "de": {"description": "die Konfidenz unter 15 Prozent, die die Startseite für den 80-Prozent-Wahrscheinlichkeitsbereich des potenziellen Verlusts durch Blackbox-KI verwendet, der vom Mittelwert geteilt durch 3 bis zum Mittelwert mal 3 reicht"},
+        "it": {"description": "la confidenza inferiore al 15 per cento che la pagina iniziale usa per l'intervallo di probabilità dell'80 per cento della perdita potenziale dovuta all'IA a scatola nera, che va dal valore centrale diviso per 3 al valore centrale moltiplicato per 3"},
+        "fr": {"description": "la confiance inférieure à 15 pour cent que la page d'accueil utilise pour l'intervalle de probabilité de 80 pour cent de la perte potentielle due à l'IA boîte noire, qui va de la valeur centrale divisée par 3 à la valeur centrale multipliée par 3"},
+        "es": {"description": "la confianza inferior al 15 por ciento que la página de inicio usa para el intervalo de probabilidad del 80 por ciento de la pérdida potencial debida a la IA de caja negra, que va del valor central dividido por 3 al valor central multiplicado por 3"},
+        "zh": {"description": "首页对黑箱人工智能潜在损失的 80% 概率区间所用的低于 15% 的置信度，该区间从中心值除以 3 到中心值乘以 3"},
+        "ar": {"description": "درجة الثقة الأقل من 15 في المئة التي تستخدمها الصفحة الرئيسية لنطاق الاحتمال البالغ 80 في المئة للخسارة المحتملة بسبب الذكاء الاصطناعي ذي الصندوق الأسود، والذي يمتد من القيمة المركزية مقسومة على 3 إلى القيمة المركزية مضروبة في 3"}
+      },
       "number": 0.1
     }
   ],

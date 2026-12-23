@@ -60,11 +60,8 @@ include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::MODEL_VALUE . 'value.php';
 include_once paths::MODEL_VALUE . 'value_list.php';
 include_once paths::MODEL_WORD . 'triple.php';
-include_once paths::MODEL_WORD . 'triple_list.php';
 include_once paths::MODEL_WORD . 'word.php';
 include_once paths::SHARED_CALC . 'prior_operand.php';
-include_once paths::SHARED_ENUM . 'foaf_direction.php';
-include_once paths::SHARED_TYPES . 'verbs.php';
 include_once paths::SHARED_TYPES . 'api_type_list.php';
 include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED . 'library.php';
@@ -84,12 +81,9 @@ use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\value\value;
 use Zukunft\ZukunftCom\main\php\cfg\value\value_list;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple;
-use Zukunft\ZukunftCom\main\php\cfg\word\triple_list;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_type;
 use Zukunft\ZukunftCom\main\php\shared\calc\prior_operand;
-use Zukunft\ZukunftCom\main\php\shared\enum\foaf_direction;
-use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
@@ -390,11 +384,10 @@ class element_group extends list_db_write
         // display the word group value and offer the user to change it
         // e.g. if the user has overwritten a result use the user overwrite
         log_debug('load word value for ' . $val_phr_lst->dsp_id());
-        $wrd_val = new value($this->usr);
+        $frm_cac = $this->cache();
+        $wrd_val = $frm_cac->value_of_group($val_phr_grp, $msg);
         // TODO Prio 2 create $wrd_val->load_best();
-        // the load result and not isset(), because load_by_grp sets the group also if no
-        // value is found, which would add a figure without a number
-        if ($wrd_val->load_by_grp($val_phr_grp, $msg)) {
+        if ($wrd_val !== null) {
             // save the value to the result
             $fig = $wrd_val->figure();
             $fig->set_symbol($val_symbol);
@@ -403,10 +396,10 @@ class element_group extends list_db_write
         } else {
             // if there is no number that the user has entered for the word list, try to get the most useful formula result
             log_debug('load result for ' . $val_phr_lst->dsp_name());
-            $grp_res = new result($this->usr);
-            // save the value to the result; never compare the id with a number, because php
-            // reports e.g. the text key '/x-' > 0 as false (see db_object_multi::is_id_set)
-            if ($grp_res->load_by_grp($val_phr_grp, $msg, true)) {
+            // a job needs only the number and not the source phrases of the result
+            $grp_res = $frm_cac->result_of_group($val_phr_grp, $msg, $this->frm_cac === null);
+            // save the value to the result
+            if ($grp_res !== null) {
                 $fig = $grp_res->figure();
                 $fig->set_symbol($this->symbol);
                 $fig_lst->add($fig, $msg);
@@ -444,10 +437,7 @@ class element_group extends list_db_write
     {
         $result = null;
         if ($limit_names !== null and $opr_lst !== null and !$opr_lst->is_empty()) {
-            $frm_cac = $this->frm_cac;
-            if ($frm_cac === null) {
-                $frm_cac = new formula_cache($this->usr);
-            }
+            $frm_cac = $this->cache();
             $numbers = $frm_cac->operand_numbers($opr_lst, $msg);
             $sel_names = $val_phr_lst->names();
             $allowed_names = [...$limit_names, ...$sel_names];
@@ -457,6 +447,14 @@ class element_group extends list_db_write
             }
         }
         return $result;
+    }
+
+    /**
+     * @return formula_cache the cache of the value update job or an empty one for a calculation outside a job
+     */
+    private function cache(): formula_cache
+    {
+        return $this->frm_cac ?? new formula_cache($this->usr);
     }
 
     /**
@@ -471,7 +469,7 @@ class element_group extends list_db_write
         $result = null;
         if ($frm_cac->is_calculated($num)) {
             $res = new result($this->usr);
-            if ($res->load_by_grp($num->grp(), $msg)) {
+            if ($res->load_by_grp($num->grp(), $msg, false, false)) {
                 $result = $res->figure();
             }
         } else {
@@ -499,10 +497,12 @@ class element_group extends list_db_write
         $sel_set = array_flip($sel_names);
         foreach ($numbers as $num) {
             $names = array_flip($num->phr_names());
-            $foreign = count(array_diff_key($names, $sel_set));
-            if (self::is_within($names, $opr_set, $allowed_set) and $foreign < $fewest_foreign) {
-                $result = $num;
-                $fewest_foreign = $foreign;
+            if (self::is_within($names, $opr_set, $allowed_set)) {
+                $foreign = count(array_diff_key($names, $sel_set));
+                if ($foreign < $fewest_foreign) {
+                    $result = $num;
+                    $fewest_foreign = $foreign;
+                }
             }
         }
         return $result;
@@ -602,10 +602,9 @@ class element_group extends list_db_write
     private function prior_phrases(array $names, array $ctx, user_message $msg): phrase_list
     {
         $result = new phrase_list($this->usr);
+        $frm_cac = $this->cache();
         foreach (array_unique([...$ctx, ...$names]) as $name) {
-            $phr = new phrase($this->usr);
-            $phr->load_by_name($name, $msg);
-            $result->add($phr, false, $msg);
+            $result->add($frm_cac->phrase_by_name($name, $msg), false, $msg);
         }
         return $result;
     }
@@ -616,11 +615,8 @@ class element_group extends list_db_write
      */
     private function prior_names(user_message $msg): array
     {
-        global $sys;
-        $trp_lst = new triple_list($this->usr);
-        $trp_lst->load_by_phr_lst($this->phr_lst, $msg, $sys->verb(verbs::FOLLOW), foaf_direction::BOTH);
         $result = [];
-        foreach ($trp_lst->lst() as $trp) {
+        foreach ($this->cache()->followers($this->phr_lst, $msg) as $trp) {
             $result = prior_operand::with_link($result, $trp->get_from()->name(), $trp->get_to()->name());
         }
         return $result;

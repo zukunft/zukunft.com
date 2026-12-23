@@ -863,13 +863,20 @@ class language_tests
         $frm_wrd = new word($t->usr1);
         $frm_wrd->set(word_names::MATH_ID, formula_names::SCALE_TO_SEC);
         $frm_wrd->set_type(phrase_types::FORMULA_LINK, $msg);
-        $is_other = $frm->is_other_object_with_name($frm_wrd);
+        $is_other = $frm->is_other_object_with_name($frm_wrd, formula_names::SCALE_TO_SEC);
         $t->assert_false($test_name, $is_other);
         $msg->reset();
         // negative: a normal word with the name is another object, so the name is not free
         $test_name = 'a normal word is another object with the name of a formula';
-        $is_other = $frm->is_other_object_with_name(new test_words($t)->word());
+        $wrd_other = new test_words($t)->word();
+        $is_other = $frm->is_other_object_with_name($wrd_other, $wrd_other->name());
         $t->assert_true($test_name, $is_other);
+        // a word found by its default name that shows its own translation does not block the name for another object
+        $test_name = 'the default name of a word with an own translation is free';
+        $name_default = $wrd_other->name();
+        $wrd_other->set_name($name_default . ' ' . languages::TRANSLATE);
+        $is_other = $frm->is_other_object_with_name($wrd_other, $name_default);
+        $t->assert_false($test_name, $is_other);
 
         // a verb has no user rows, so its name in the language is the text of the translation file
         global $sys;

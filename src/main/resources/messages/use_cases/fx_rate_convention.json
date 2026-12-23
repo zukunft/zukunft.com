@@ -1518,6 +1518,14 @@
       ],
       "number": "1",
       "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. Wikipedia lists the priority ranking euro, pound sterling, Australian dollar, US dollar, Canadian dollar, Swiss franc, Japanese yen, so the number is its position after the New Zealand dollar is inserted.",
+      "translations": {
+        "de": {"description": "Position in der zusammengeführten Reihenfolge aller Währungen dieser Datei; nur die Reihenfolge zählt, eine niedrigere Zahl ist die Basiswährung. Wikipedia nennt die Prioritätsrangfolge Euro, Pfund Sterling, australischer Dollar, US-Dollar, kanadischer Dollar, Schweizer Franken, japanischer Yen, daher ist die Zahl ihre Position nach dem Einfügen des Neuseeland-Dollars."},
+        "it": {"description": "posizione nell'ordine unificato di tutte le valute di questo file; conta solo l'ordine, un numero più basso è la valuta base. Wikipedia riporta la classifica di priorità euro, sterlina, dollaro australiano, dollaro statunitense, dollaro canadese, franco svizzero, yen giapponese, quindi il numero è la sua posizione dopo l'inserimento del dollaro neozelandese."},
+        "fr": {"description": "position dans l'ordre fusionné de toutes les monnaies de ce fichier ; seul l'ordre compte, un numéro plus bas est la devise de base. Wikipedia indique le classement de priorité euro, livre sterling, dollar australien, dollar américain, dollar canadien, franc suisse, yen japonais, le numéro est donc sa position après l'insertion du dollar néo-zélandais."},
+        "es": {"description": "posición en el orden combinado de todas las monedas de este archivo; solo cuenta el orden, un número más bajo es la divisa base. Wikipedia indica la clasificación de prioridad euro, libra esterlina, dólar australiano, dólar estadounidense, dólar canadiense, franco suizo, yen japonés, por lo que el número es su posición tras insertar el dólar neozelandés."},
+        "zh": {"description": "在本文件所有货币的合并顺序中的位置；只有顺序有意义，数字较小的为基础货币。Wikipedia 列出的优先级排名为欧元、英镑、澳元、美元、加元、瑞士法郎、日元，因此该数字是插入新西兰元之后的位置。"},
+        "ar": {"description": "الموضع في الترتيب المدمج لجميع العملات في هذا الملف؛ لا يهم إلا الترتيب، والرقم الأدنى هو العملة الأساسية. تورد Wikipedia ترتيب الأولوية: اليورو والجنيه الإسترليني والدولار الأسترالي والدولار الأمريكي والدولار الكندي والفرنك السويسري والين الياباني، ولذلك فالرقم هو موضعها بعد إدراج الدولار النيوزيلندي."}
+      },
       "source": "Wikipedia: Currency pair"
     },
     {
@@ -1527,6 +1535,14 @@
       ],
       "number": "2",
       "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. Wikipedia lists the priority ranking euro, pound sterling, Australian dollar, US dollar, Canadian dollar, Swiss franc, Japanese yen, so the number is its position after the New Zealand dollar is inserted.",
+      "translations": {
+        "de": {"description": "Position in der zusammengeführten Reihenfolge aller Währungen dieser Datei; nur die Reihenfolge zählt, eine niedrigere Zahl ist die Basiswährung. Wikipedia nennt die Prioritätsrangfolge Euro, Pfund Sterling, australischer Dollar, US-Dollar, kanadischer Dollar, Schweizer Franken, japanischer Yen, daher ist die Zahl ihre Position nach dem Einfügen des Neuseeland-Dollars."},
+        "it": {"description": "posizione nell'ordine unificato di tutte le valute di questo file; conta solo l'ordine, un numero più basso è la valuta base. Wikipedia riporta la classifica di priorità euro, sterlina, dollaro australiano, dollaro statunitense, dollaro canadese, franco svizzero, yen giapponese, quindi il numero è la sua posizione dopo l'inserimento del dollaro neozelandese."},
+        "fr": {"description": "position dans l'ordre fusionné de toutes les monnaies de ce fichier ; seul l'ordre compte, un numéro plus bas est la devise de base. Wikipedia indique le classement de priorité euro, livre sterling, dollar australien, dollar américain, dollar canadien, franc suisse, yen japonais, le numéro est donc sa position après l'insertion du dollar néo-zélandais."},
+        "es": {"description": "posición en el orden combinado de todas las monedas de este archivo; solo cuenta el orden, un número más bajo es la divisa base. Wikipedia indica la clasificación de prioridad euro, libra esterlina, dólar australiano, dólar estadounidense, dólar canadiense, franco suizo, yen japonés, por lo que el número es su posición tras insertar el dólar neozelandés."},
+        "zh": {"description": "在本文件所有货币的合并顺序中的位置；只有顺序有意义，数字较小的为基础货币。Wikipedia 列出的优先级排名为欧元、英镑、澳元、美元、加元、瑞士法郎、日元，因此该数字是插入新西兰元之后的位置。"},
+        "ar": {"description": "الموضع في الترتيب المدمج لجميع العملات في هذا الملف؛ لا يهم إلا الترتيب، والرقم الأدنى هو العملة الأساسية. تورد Wikipedia ترتيب الأولوية: اليورو والجنيه الإسترليني والدولار الأسترالي والدولار الأمريكي والدولار الكندي والفرنك السويسري والين الياباني، ولذلك فالرقم هو موضعها بعد إدراج الدولار النيوزيلندي."}
+      },
       "source": "Wikipedia: Currency pair"
     },
     {
@@ -1536,6 +1552,14 @@
       ],
       "number": "3",
       "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. Wikipedia lists the priority ranking euro, pound sterling, Australian dollar, US dollar, Canadian dollar, Swiss franc, Japanese yen, so the number is its position after the New Zealand dollar is inserted.",
+      "translations": {
+        "de": {"description": "Position in der zusammengeführten Reihenfolge aller Währungen dieser Datei; nur die Reihenfolge zählt, eine niedrigere Zahl ist die Basiswährung. Wikipedia nennt die Prioritätsrangfolge Euro, Pfund Sterling, australischer Dollar, US-Dollar, kanadischer Dollar, Schweizer Franken, japanischer Yen, daher ist die Zahl ihre Position nach dem Einfügen des Neuseeland-Dollars."},
+        "it": {"description": "posizione nell'ordine unificato di tutte le valute di questo file; conta solo l'ordine, un numero più basso è la valuta base. Wikipedia riporta la classifica di priorità euro, sterlina, dollaro australiano, dollaro statunitense, dollaro canadese, franco svizzero, yen giapponese, quindi il numero è la sua posizione dopo l'inserimento del dollaro neozelandese."},
+        "fr": {"description": "position dans l'ordre fusionné de toutes les monnaies de ce fichier ; seul l'ordre compte, un numéro plus bas est la devise de base. Wikipedia indique le classement de priorité euro, livre sterling, dollar australien, dollar américain, dollar canadien, franc suisse, yen japonais, le numéro est donc sa position après l'insertion du dollar néo-zélandais."},
+        "es": {"description": "posición en el orden combinado de todas las monedas de este archivo; solo cuenta el orden, un número más bajo es la divisa base. Wikipedia indica la clasificación de prioridad euro, libra esterlina, dólar australiano, dólar estadounidense, dólar canadiense, franco suizo, yen japonés, por lo que el número es su posición tras insertar el dólar neozelandés."},
+        "zh": {"description": "在本文件所有货币的合并顺序中的位置；只有顺序有意义，数字较小的为基础货币。Wikipedia 列出的优先级排名为欧元、英镑、澳元、美元、加元、瑞士法郎、日元，因此该数字是插入新西兰元之后的位置。"},
+        "ar": {"description": "الموضع في الترتيب المدمج لجميع العملات في هذا الملف؛ لا يهم إلا الترتيب، والرقم الأدنى هو العملة الأساسية. تورد Wikipedia ترتيب الأولوية: اليورو والجنيه الإسترليني والدولار الأسترالي والدولار الأمريكي والدولار الكندي والفرنك السويسري والين الياباني، ولذلك فالرقم هو موضعها بعد إدراج الدولار النيوزيلندي."}
+      },
       "source": "Wikipedia: Currency pair"
     },
     {
@@ -1545,6 +1569,14 @@
       ],
       "number": "4",
       "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. CMC Markets places the New Zealand dollar after the Australian dollar and before the US dollar, e.g. NZD/USD and AUD/NZD",
+      "translations": {
+        "de": {"description": "Position in der zusammengeführten Reihenfolge aller Währungen dieser Datei; nur die Reihenfolge zählt, eine niedrigere Zahl ist die Basiswährung. CMC Markets ordnet den Neuseeland-Dollar nach dem australischen Dollar und vor dem US-Dollar ein, z. B. NZD/USD und AUD/NZD"},
+        "it": {"description": "posizione nell'ordine unificato di tutte le valute di questo file; conta solo l'ordine, un numero più basso è la valuta base. CMC Markets colloca il dollaro neozelandese dopo il dollaro australiano e prima del dollaro statunitense, ad es. NZD/USD e AUD/NZD"},
+        "fr": {"description": "position dans l'ordre fusionné de toutes les monnaies de ce fichier ; seul l'ordre compte, un numéro plus bas est la devise de base. CMC Markets place le dollar néo-zélandais après le dollar australien et avant le dollar américain, p. ex. NZD/USD et AUD/NZD"},
+        "es": {"description": "posición en el orden combinado de todas las monedas de este archivo; solo cuenta el orden, un número más bajo es la divisa base. CMC Markets sitúa el dólar neozelandés después del dólar australiano y antes del dólar estadounidense, p. ej. NZD/USD y AUD/NZD"},
+        "zh": {"description": "在本文件所有货币的合并顺序中的位置；只有顺序有意义，数字较小的为基础货币。CMC Markets 将新西兰元排在澳元之后、美元之前，例如 NZD/USD 和 AUD/NZD"},
+        "ar": {"description": "الموضع في الترتيب المدمج لجميع العملات في هذا الملف؛ لا يهم إلا الترتيب، والرقم الأدنى هو العملة الأساسية. تضع CMC Markets الدولار النيوزيلندي بعد الدولار الأسترالي وقبل الدولار الأمريكي، مثلًا NZD/USD وAUD/NZD"}
+      },
       "source": "CMC Markets: Base currency explained"
     },
     {
@@ -1554,6 +1586,14 @@
       ],
       "number": "5",
       "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. Wikipedia lists the priority ranking euro, pound sterling, Australian dollar, US dollar, Canadian dollar, Swiss franc, Japanese yen, so the number is its position after the New Zealand dollar is inserted.",
+      "translations": {
+        "de": {"description": "Position in der zusammengeführten Reihenfolge aller Währungen dieser Datei; nur die Reihenfolge zählt, eine niedrigere Zahl ist die Basiswährung. Wikipedia nennt die Prioritätsrangfolge Euro, Pfund Sterling, australischer Dollar, US-Dollar, kanadischer Dollar, Schweizer Franken, japanischer Yen, daher ist die Zahl ihre Position nach dem Einfügen des Neuseeland-Dollars."},
+        "it": {"description": "posizione nell'ordine unificato di tutte le valute di questo file; conta solo l'ordine, un numero più basso è la valuta base. Wikipedia riporta la classifica di priorità euro, sterlina, dollaro australiano, dollaro statunitense, dollaro canadese, franco svizzero, yen giapponese, quindi il numero è la sua posizione dopo l'inserimento del dollaro neozelandese."},
+        "fr": {"description": "position dans l'ordre fusionné de toutes les monnaies de ce fichier ; seul l'ordre compte, un numéro plus bas est la devise de base. Wikipedia indique le classement de priorité euro, livre sterling, dollar australien, dollar américain, dollar canadien, franc suisse, yen japonais, le numéro est donc sa position après l'insertion du dollar néo-zélandais."},
+        "es": {"description": "posición en el orden combinado de todas las monedas de este archivo; solo cuenta el orden, un número más bajo es la divisa base. Wikipedia indica la clasificación de prioridad euro, libra esterlina, dólar australiano, dólar estadounidense, dólar canadiense, franco suizo, yen japonés, por lo que el número es su posición tras insertar el dólar neozelandés."},
+        "zh": {"description": "在本文件所有货币的合并顺序中的位置；只有顺序有意义，数字较小的为基础货币。Wikipedia 列出的优先级排名为欧元、英镑、澳元、美元、加元、瑞士法郎、日元，因此该数字是插入新西兰元之后的位置。"},
+        "ar": {"description": "الموضع في الترتيب المدمج لجميع العملات في هذا الملف؛ لا يهم إلا الترتيب، والرقم الأدنى هو العملة الأساسية. تورد Wikipedia ترتيب الأولوية: اليورو والجنيه الإسترليني والدولار الأسترالي والدولار الأمريكي والدولار الكندي والفرنك السويسري والين الياباني، ولذلك فالرقم هو موضعها بعد إدراج الدولار النيوزيلندي."}
+      },
       "source": "Wikipedia: Currency pair"
     },
     {
@@ -1563,6 +1603,14 @@
       ],
       "number": "6",
       "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. Wikipedia lists the priority ranking euro, pound sterling, Australian dollar, US dollar, Canadian dollar, Swiss franc, Japanese yen, so the number is its position after the New Zealand dollar is inserted.",
+      "translations": {
+        "de": {"description": "Position in der zusammengeführten Reihenfolge aller Währungen dieser Datei; nur die Reihenfolge zählt, eine niedrigere Zahl ist die Basiswährung. Wikipedia nennt die Prioritätsrangfolge Euro, Pfund Sterling, australischer Dollar, US-Dollar, kanadischer Dollar, Schweizer Franken, japanischer Yen, daher ist die Zahl ihre Position nach dem Einfügen des Neuseeland-Dollars."},
+        "it": {"description": "posizione nell'ordine unificato di tutte le valute di questo file; conta solo l'ordine, un numero più basso è la valuta base. Wikipedia riporta la classifica di priorità euro, sterlina, dollaro australiano, dollaro statunitense, dollaro canadese, franco svizzero, yen giapponese, quindi il numero è la sua posizione dopo l'inserimento del dollaro neozelandese."},
+        "fr": {"description": "position dans l'ordre fusionné de toutes les monnaies de ce fichier ; seul l'ordre compte, un numéro plus bas est la devise de base. Wikipedia indique le classement de priorité euro, livre sterling, dollar australien, dollar américain, dollar canadien, franc suisse, yen japonais, le numéro est donc sa position après l'insertion du dollar néo-zélandais."},
+        "es": {"description": "posición en el orden combinado de todas las monedas de este archivo; solo cuenta el orden, un número más bajo es la divisa base. Wikipedia indica la clasificación de prioridad euro, libra esterlina, dólar australiano, dólar estadounidense, dólar canadiense, franco suizo, yen japonés, por lo que el número es su posición tras insertar el dólar neozelandés."},
+        "zh": {"description": "在本文件所有货币的合并顺序中的位置；只有顺序有意义，数字较小的为基础货币。Wikipedia 列出的优先级排名为欧元、英镑、澳元、美元、加元、瑞士法郎、日元，因此该数字是插入新西兰元之后的位置。"},
+        "ar": {"description": "الموضع في الترتيب المدمج لجميع العملات في هذا الملف؛ لا يهم إلا الترتيب، والرقم الأدنى هو العملة الأساسية. تورد Wikipedia ترتيب الأولوية: اليورو والجنيه الإسترليني والدولار الأسترالي والدولار الأمريكي والدولار الكندي والفرنك السويسري والين الياباني، ولذلك فالرقم هو موضعها بعد إدراج الدولار النيوزيلندي."}
+      },
       "source": "Wikipedia: Currency pair"
     },
     {
@@ -1572,6 +1620,14 @@
       ],
       "number": "7",
       "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. Wikipedia lists the priority ranking euro, pound sterling, Australian dollar, US dollar, Canadian dollar, Swiss franc, Japanese yen, so the number is its position after the New Zealand dollar is inserted.",
+      "translations": {
+        "de": {"description": "Position in der zusammengeführten Reihenfolge aller Währungen dieser Datei; nur die Reihenfolge zählt, eine niedrigere Zahl ist die Basiswährung. Wikipedia nennt die Prioritätsrangfolge Euro, Pfund Sterling, australischer Dollar, US-Dollar, kanadischer Dollar, Schweizer Franken, japanischer Yen, daher ist die Zahl ihre Position nach dem Einfügen des Neuseeland-Dollars."},
+        "it": {"description": "posizione nell'ordine unificato di tutte le valute di questo file; conta solo l'ordine, un numero più basso è la valuta base. Wikipedia riporta la classifica di priorità euro, sterlina, dollaro australiano, dollaro statunitense, dollaro canadese, franco svizzero, yen giapponese, quindi il numero è la sua posizione dopo l'inserimento del dollaro neozelandese."},
+        "fr": {"description": "position dans l'ordre fusionné de toutes les monnaies de ce fichier ; seul l'ordre compte, un numéro plus bas est la devise de base. Wikipedia indique le classement de priorité euro, livre sterling, dollar australien, dollar américain, dollar canadien, franc suisse, yen japonais, le numéro est donc sa position après l'insertion du dollar néo-zélandais."},
+        "es": {"description": "posición en el orden combinado de todas las monedas de este archivo; solo cuenta el orden, un número más bajo es la divisa base. Wikipedia indica la clasificación de prioridad euro, libra esterlina, dólar australiano, dólar estadounidense, dólar canadiense, franco suizo, yen japonés, por lo que el número es su posición tras insertar el dólar neozelandés."},
+        "zh": {"description": "在本文件所有货币的合并顺序中的位置；只有顺序有意义，数字较小的为基础货币。Wikipedia 列出的优先级排名为欧元、英镑、澳元、美元、加元、瑞士法郎、日元，因此该数字是插入新西兰元之后的位置。"},
+        "ar": {"description": "الموضع في الترتيب المدمج لجميع العملات في هذا الملف؛ لا يهم إلا الترتيب، والرقم الأدنى هو العملة الأساسية. تورد Wikipedia ترتيب الأولوية: اليورو والجنيه الإسترليني والدولار الأسترالي والدولار الأمريكي والدولار الكندي والفرنك السويسري والين الياباني، ولذلك فالرقم هو موضعها بعد إدراج الدولار النيوزيلندي."}
+      },
       "source": "Wikipedia: Currency pair"
     },
     {
@@ -1582,7 +1638,15 @@
       ],
       "number": "9",
       "source": "OpenGamma Strata currency pair conventions 2020",
-      "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. assumed: the Scandinavian currencies are quoted against the majors above them, e.g. EUR/NOK, USD/NOK, CHF/NOK, and against each other as DKK/NOK and NOK/SEK"
+      "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. assumed: the Scandinavian currencies are quoted against the majors above them, e.g. EUR/NOK, USD/NOK, CHF/NOK, and against each other as DKK/NOK and NOK/SEK",
+      "translations": {
+        "de": {"description": "Position in der zusammengeführten Reihenfolge aller Währungen dieser Datei; nur die Reihenfolge zählt, eine niedrigere Zahl ist die Basiswährung. angenommen: die skandinavischen Währungen werden gegen die Hauptwährungen über ihnen notiert, z. B. EUR/NOK, USD/NOK, CHF/NOK, und gegeneinander als DKK/NOK und NOK/SEK"},
+        "it": {"description": "posizione nell'ordine unificato di tutte le valute di questo file; conta solo l'ordine, un numero più basso è la valuta base. ipotizzato: le valute scandinave sono quotate contro le valute principali sopra di esse, ad es. EUR/NOK, USD/NOK, CHF/NOK, e tra loro come DKK/NOK e NOK/SEK"},
+        "fr": {"description": "position dans l'ordre fusionné de toutes les monnaies de ce fichier ; seul l'ordre compte, un numéro plus bas est la devise de base. supposé : les monnaies scandinaves sont cotées contre les devises majeures placées au-dessus d'elles, p. ex. EUR/NOK, USD/NOK, CHF/NOK, et entre elles sous la forme DKK/NOK et NOK/SEK"},
+        "es": {"description": "posición en el orden combinado de todas las monedas de este archivo; solo cuenta el orden, un número más bajo es la divisa base. supuesto: las monedas escandinavas se cotizan frente a las divisas principales situadas por encima de ellas, p. ej. EUR/NOK, USD/NOK, CHF/NOK, y entre sí como DKK/NOK y NOK/SEK"},
+        "zh": {"description": "在本文件所有货币的合并顺序中的位置；只有顺序有意义，数字较小的为基础货币。假定：斯堪的纳维亚货币对排在其前面的主要货币报价，例如 EUR/NOK、USD/NOK、CHF/NOK，彼此之间则以 DKK/NOK 和 NOK/SEK 报价"},
+        "ar": {"description": "الموضع في الترتيب المدمج لجميع العملات في هذا الملف؛ لا يهم إلا الترتيب، والرقم الأدنى هو العملة الأساسية. مفترض: تُسعَّر العملات الإسكندنافية مقابل العملات الرئيسية التي تسبقها، مثلًا EUR/NOK وUSD/NOK وCHF/NOK، وفيما بينها بصيغة DKK/NOK وNOK/SEK"}
+      }
     },
     {
       "words": [
@@ -1592,7 +1656,15 @@
       ],
       "number": "10",
       "source": "OpenGamma Strata currency pair conventions 2020",
-      "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. assumed: quoted as EUR/SEK, USD/SEK, CHF/SEK, DKK/SEK and NOK/SEK"
+      "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. assumed: quoted as EUR/SEK, USD/SEK, CHF/SEK, DKK/SEK and NOK/SEK",
+      "translations": {
+        "de": {"description": "Position in der zusammengeführten Reihenfolge aller Währungen dieser Datei; nur die Reihenfolge zählt, eine niedrigere Zahl ist die Basiswährung. angenommen: notiert als EUR/SEK, USD/SEK, CHF/SEK, DKK/SEK und NOK/SEK"},
+        "it": {"description": "posizione nell'ordine unificato di tutte le valute di questo file; conta solo l'ordine, un numero più basso è la valuta base. ipotizzato: quotata come EUR/SEK, USD/SEK, CHF/SEK, DKK/SEK e NOK/SEK"},
+        "fr": {"description": "position dans l'ordre fusionné de toutes les monnaies de ce fichier ; seul l'ordre compte, un numéro plus bas est la devise de base. supposé : cotée sous la forme EUR/SEK, USD/SEK, CHF/SEK, DKK/SEK et NOK/SEK"},
+        "es": {"description": "posición en el orden combinado de todas las monedas de este archivo; solo cuenta el orden, un número más bajo es la divisa base. supuesto: cotizada como EUR/SEK, USD/SEK, CHF/SEK, DKK/SEK y NOK/SEK"},
+        "zh": {"description": "在本文件所有货币的合并顺序中的位置；只有顺序有意义，数字较小的为基础货币。假定：以 EUR/SEK、USD/SEK、CHF/SEK、DKK/SEK 和 NOK/SEK 报价"},
+        "ar": {"description": "الموضع في الترتيب المدمج لجميع العملات في هذا الملف؛ لا يهم إلا الترتيب، والرقم الأدنى هو العملة الأساسية. مفترض: تُسعَّر بصيغة EUR/SEK وUSD/SEK وCHF/SEK وDKK/SEK وNOK/SEK"}
+      }
     },
     {
       "words": [
@@ -1602,7 +1674,15 @@
       ],
       "number": "8",
       "source": "OpenGamma Strata currency pair conventions 2020",
-      "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. assumed: quoted as EUR/DKK, USD/DKK and CHF/DKK, and as DKK/NOK and DKK/SEK against the other Scandinavian currencies"
+      "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. assumed: quoted as EUR/DKK, USD/DKK and CHF/DKK, and as DKK/NOK and DKK/SEK against the other Scandinavian currencies",
+      "translations": {
+        "de": {"description": "Position in der zusammengeführten Reihenfolge aller Währungen dieser Datei; nur die Reihenfolge zählt, eine niedrigere Zahl ist die Basiswährung. angenommen: notiert als EUR/DKK, USD/DKK und CHF/DKK sowie als DKK/NOK und DKK/SEK gegen die anderen skandinavischen Währungen"},
+        "it": {"description": "posizione nell'ordine unificato di tutte le valute di questo file; conta solo l'ordine, un numero più basso è la valuta base. ipotizzato: quotata come EUR/DKK, USD/DKK e CHF/DKK, e come DKK/NOK e DKK/SEK contro le altre valute scandinave"},
+        "fr": {"description": "position dans l'ordre fusionné de toutes les monnaies de ce fichier ; seul l'ordre compte, un numéro plus bas est la devise de base. supposé : cotée sous la forme EUR/DKK, USD/DKK et CHF/DKK, et sous la forme DKK/NOK et DKK/SEK contre les autres monnaies scandinaves"},
+        "es": {"description": "posición en el orden combinado de todas las monedas de este archivo; solo cuenta el orden, un número más bajo es la divisa base. supuesto: cotizada como EUR/DKK, USD/DKK y CHF/DKK, y como DKK/NOK y DKK/SEK frente a las demás monedas escandinavas"},
+        "zh": {"description": "在本文件所有货币的合并顺序中的位置；只有顺序有意义，数字较小的为基础货币。假定：以 EUR/DKK、USD/DKK 和 CHF/DKK 报价，对其他斯堪的纳维亚货币则以 DKK/NOK 和 DKK/SEK 报价"},
+        "ar": {"description": "الموضع في الترتيب المدمج لجميع العملات في هذا الملف؛ لا يهم إلا الترتيب، والرقم الأدنى هو العملة الأساسية. مفترض: تُسعَّر بصيغة EUR/DKK وUSD/DKK وCHF/DKK، وبصيغة DKK/NOK وDKK/SEK مقابل العملات الإسكندنافية الأخرى"}
+      }
     },
     {
       "words": [
@@ -1611,6 +1691,14 @@
       ],
       "number": "11",
       "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. Wikipedia lists the priority ranking euro, pound sterling, Australian dollar, US dollar, Canadian dollar, Swiss franc, Japanese yen, so the number is its position after the New Zealand dollar is inserted.",
+      "translations": {
+        "de": {"description": "Position in der zusammengeführten Reihenfolge aller Währungen dieser Datei; nur die Reihenfolge zählt, eine niedrigere Zahl ist die Basiswährung. Wikipedia nennt die Prioritätsrangfolge Euro, Pfund Sterling, australischer Dollar, US-Dollar, kanadischer Dollar, Schweizer Franken, japanischer Yen, daher ist die Zahl ihre Position nach dem Einfügen des Neuseeland-Dollars."},
+        "it": {"description": "posizione nell'ordine unificato di tutte le valute di questo file; conta solo l'ordine, un numero più basso è la valuta base. Wikipedia riporta la classifica di priorità euro, sterlina, dollaro australiano, dollaro statunitense, dollaro canadese, franco svizzero, yen giapponese, quindi il numero è la sua posizione dopo l'inserimento del dollaro neozelandese."},
+        "fr": {"description": "position dans l'ordre fusionné de toutes les monnaies de ce fichier ; seul l'ordre compte, un numéro plus bas est la devise de base. Wikipedia indique le classement de priorité euro, livre sterling, dollar australien, dollar américain, dollar canadien, franc suisse, yen japonais, le numéro est donc sa position après l'insertion du dollar néo-zélandais."},
+        "es": {"description": "posición en el orden combinado de todas las monedas de este archivo; solo cuenta el orden, un número más bajo es la divisa base. Wikipedia indica la clasificación de prioridad euro, libra esterlina, dólar australiano, dólar estadounidense, dólar canadiense, franco suizo, yen japonés, por lo que el número es su posición tras insertar el dólar neozelandés."},
+        "zh": {"description": "在本文件所有货币的合并顺序中的位置；只有顺序有意义，数字较小的为基础货币。Wikipedia 列出的优先级排名为欧元、英镑、澳元、美元、加元、瑞士法郎、日元，因此该数字是插入新西兰元之后的位置。"},
+        "ar": {"description": "الموضع في الترتيب المدمج لجميع العملات في هذا الملف؛ لا يهم إلا الترتيب، والرقم الأدنى هو العملة الأساسية. تورد Wikipedia ترتيب الأولوية: اليورو والجنيه الإسترليني والدولار الأسترالي والدولار الأمريكي والدولار الكندي والفرنك السويسري والين الياباني، ولذلك فالرقم هو موضعها بعد إدراج الدولار النيوزيلندي."}
+      },
       "source": "Wikipedia: Currency pair"
     },
     {
@@ -1622,7 +1710,15 @@
         "assumed"
       ],
       "number": "0.6",
-      "description": "own judgement of the probability that the assumed rank of this currency is right relative to its neighbours"
+      "description": "own judgement of the probability that the assumed rank of this currency is right relative to its neighbours",
+      "translations": {
+        "de": {"description": "eigene Einschätzung der Wahrscheinlichkeit, dass der angenommene Rang dieser Währung relativ zu ihren Nachbarn richtig ist"},
+        "it": {"description": "valutazione propria della probabilità che il rango ipotizzato di questa valuta sia corretto rispetto alle valute vicine"},
+        "fr": {"description": "appréciation propre de la probabilité que le rang supposé de cette monnaie soit correct par rapport à ses voisines"},
+        "es": {"description": "valoración propia de la probabilidad de que el rango supuesto de esta moneda sea correcto respecto a sus vecinas"},
+        "zh": {"description": "自行判断该货币的假定排名相对于其相邻货币正确的概率"},
+        "ar": {"description": "تقدير شخصي لاحتمال أن يكون الترتيب المفترض لهذه العملة صحيحًا بالنسبة إلى العملات المجاورة لها"}
+      }
     },
     {
       "words": [
@@ -1633,7 +1729,15 @@
         "assumed"
       ],
       "number": "0.5",
-      "description": "own judgement of the probability that the assumed rank of this currency is right relative to its neighbours"
+      "description": "own judgement of the probability that the assumed rank of this currency is right relative to its neighbours",
+      "translations": {
+        "de": {"description": "eigene Einschätzung der Wahrscheinlichkeit, dass der angenommene Rang dieser Währung relativ zu ihren Nachbarn richtig ist"},
+        "it": {"description": "valutazione propria della probabilità che il rango ipotizzato di questa valuta sia corretto rispetto alle valute vicine"},
+        "fr": {"description": "appréciation propre de la probabilité que le rang supposé de cette monnaie soit correct par rapport à ses voisines"},
+        "es": {"description": "valoración propia de la probabilidad de que el rango supuesto de esta moneda sea correcto respecto a sus vecinas"},
+        "zh": {"description": "自行判断该货币的假定排名相对于其相邻货币正确的概率"},
+        "ar": {"description": "تقدير شخصي لاحتمال أن يكون الترتيب المفترض لهذه العملة صحيحًا بالنسبة إلى العملات المجاورة لها"}
+      }
     },
     {
       "words": [
@@ -1644,7 +1748,15 @@
         "assumed"
       ],
       "number": "0.4",
-      "description": "own judgement of the probability that the assumed rank of this currency is right relative to its neighbours"
+      "description": "own judgement of the probability that the assumed rank of this currency is right relative to its neighbours",
+      "translations": {
+        "de": {"description": "eigene Einschätzung der Wahrscheinlichkeit, dass der angenommene Rang dieser Währung relativ zu ihren Nachbarn richtig ist"},
+        "it": {"description": "valutazione propria della probabilità che il rango ipotizzato di questa valuta sia corretto rispetto alle valute vicine"},
+        "fr": {"description": "appréciation propre de la probabilité que le rang supposé de cette monnaie soit correct par rapport à ses voisines"},
+        "es": {"description": "valoración propia de la probabilidad de que el rango supuesto de esta moneda sea correcto respecto a sus vecinas"},
+        "zh": {"description": "自行判断该货币的假定排名相对于其相邻货币正确的概率"},
+        "ar": {"description": "تقدير شخصي لاحتمال أن يكون الترتيب المفترض لهذه العملة صحيحًا بالنسبة إلى العملات المجاورة لها"}
+      }
     }
   ]
 }

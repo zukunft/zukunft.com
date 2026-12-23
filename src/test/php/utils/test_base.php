@@ -7804,6 +7804,18 @@ class test_base
         echo "\n";
         echo $this->error_counter . self::SUMMARY_TEST_ERRORS;
         echo "\n";
+        $this->dsp_internal_errors();
+    }
+
+    /**
+     * display the number and the texts of the internal errors, also of a script that runs no test e.g. the setup of a
+     * prod pod by reset_db.php, whose errors the install counts by this line
+     * @return void
+     */
+    function dsp_internal_errors(): void
+    {
+        global $sys;
+
         echo $sys->errors . self::SUMMARY_INTERNAL_ERRORS;
         echo "\n";
         // the system log rows are removed by the database recreation of the run, so the texts are listed here,

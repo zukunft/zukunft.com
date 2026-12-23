@@ -11642,7 +11642,15 @@
       "number": "9.80665",
       "share": "public",
       "source": "by definition",
-      "description": "the conventional standard acceleration of gravity in metre per square second, fixed by the 3rd General Conference on Weights and Measures (CGPM) in 1901"
+      "description": "the conventional standard acceleration of gravity in metre per square second, fixed by the 3rd General Conference on Weights and Measures (CGPM) in 1901",
+      "translations": {
+        "de": {"description": "die vereinbarte Normfallbeschleunigung in Meter pro Quadratsekunde, festgelegt von der 3. Generalkonferenz für Maß und Gewicht (CGPM) im Jahr 1901"},
+        "it": {"description": "l'accelerazione di gravità standard convenzionale in metri al secondo quadrato, fissata dalla 3a Conferenza generale dei pesi e delle misure (CGPM) nel 1901"},
+        "fr": {"description": "l'accélération normale conventionnelle de la pesanteur en mètres par seconde carrée, fixée par la 3e Conférence générale des poids et mesures (CGPM) en 1901"},
+        "es": {"description": "la aceleración estándar convencional de la gravedad en metros por segundo cuadrado, fijada por la 3.ª Conferencia General de Pesas y Medidas (CGPM) en 1901"},
+        "zh": {"description": "约定的标准重力加速度，单位为米每二次方秒，由第 3 届国际计量大会（CGPM）于 1901 年确定"},
+        "ar": {"description": "تسارع الجاذبية القياسي المتفق عليه بالمتر لكل ثانية مربعة، حدده المؤتمر العام الثالث للأوزان والمقاييس (CGPM) عام 1901"}
+      }
     },
     {
       "words": [
@@ -11691,7 +11699,15 @@
       "number": "8.9875517923E9",
       "share": "public",
       "source": "CODATA 2018",
-      "description": "1 / (4 pi ε0) with the CODATA 2018 value of ε0, rounded to the eleven digits of ε0; the former 8.9875517873681764E9 was the exact value before the SI revision of 2019, when μ0 was still fixed"
+      "description": "1 / (4 pi ε0) with the CODATA 2018 value of ε0, rounded to the eleven digits of ε0; the former 8.9875517873681764E9 was the exact value before the SI revision of 2019, when μ0 was still fixed",
+      "translations": {
+        "de": {"description": "1 / (4 pi ε0) mit dem CODATA-2018-Wert von ε0, gerundet auf die elf Stellen von ε0; der frühere Wert 8,9875517873681764E9 war der exakte Wert vor der SI-Revision von 2019, als μ0 noch festgelegt war"},
+        "it": {"description": "1 / (4 pi ε0) con il valore CODATA 2018 di ε0, arrotondato alle undici cifre di ε0; il precedente 8,9875517873681764E9 era il valore esatto prima della revisione del SI del 2019, quando μ0 era ancora fissato"},
+        "fr": {"description": "1 / (4 pi ε0) avec la valeur CODATA 2018 de ε0, arrondi aux onze chiffres de ε0 ; l'ancien 8,9875517873681764E9 était la valeur exacte avant la révision du SI de 2019, lorsque μ0 était encore fixé"},
+        "es": {"description": "1 / (4 pi ε0) con el valor CODATA 2018 de ε0, redondeado a las once cifras de ε0; el anterior 8,9875517873681764E9 era el valor exacto antes de la revisión del SI de 2019, cuando μ0 aún estaba fijado"},
+        "zh": {"description": "1 / (4 pi ε0)，采用 CODATA 2018 的 ε0 值，并按 ε0 的十一位数字取整；先前的 8.9875517873681764E9 是 2019 年 SI 修订之前、μ0 仍为固定值时的精确值"},
+        "ar": {"description": "1 / (4 pi ε0) بقيمة CODATA 2018 لـ ε0، مقربة إلى الأرقام الأحد عشر لـ ε0؛ وكانت القيمة السابقة 8.9875517873681764E9 هي القيمة الدقيقة قبل مراجعة النظام الدولي SI عام 2019، حين كانت μ0 لا تزال ثابتة"}
+      }
     }
   ]
 }

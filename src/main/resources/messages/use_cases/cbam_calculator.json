@@ -5776,7 +5776,15 @@
       ],
       "number": "1",
       "source": "Regulation (EU) 2023/956",
-      "description": "one CBAM certificate corresponds to one tonne CO2-eq of embedded emission (Article 3)"
+      "description": "one CBAM certificate corresponds to one tonne CO2-eq of embedded emission (Article 3)",
+      "translations": {
+        "de": {"description": "ein CBAM-Zertifikat entspricht einer Tonne CO2-eq grauer Emission (Artikel 3)"},
+        "it": {"description": "un certificato CBAM corrisponde a una tonnellata di CO2-eq di emissione incorporata (articolo 3)"},
+        "fr": {"description": "un certificat MACF correspond à une tonne de CO2-eq d'émission intrinsèque (article 3)"},
+        "es": {"description": "un certificado MAFC corresponde a una tonelada de CO2-eq de emisión implícita (artículo 3)"},
+        "zh": {"description": "一张CBAM证书对应一吨CO2-eq的隐含排放（第3条）"},
+        "ar": {"description": "تقابل شهادة CBAM واحدة طنًا واحدًا من CO2-eq من الانبعاث المضمن (المادة 3)"}
+      }
     },
     {
       "words": [
@@ -5785,7 +5793,15 @@
       ],
       "number": "50",
       "source": "Regulation (EU) 2025/2083",
-      "description": "an importer whose imports of iron and steel, aluminium, cement and fertilisers stay below 50 tonne per year in total has no CBAM obligation; electricity and hydrogen are not covered by the threshold"
+      "description": "an importer whose imports of iron and steel, aluminium, cement and fertilisers stay below 50 tonne per year in total has no CBAM obligation; electricity and hydrogen are not covered by the threshold",
+      "translations": {
+        "de": {"description": "ein Importeur, dessen Importe von Eisen und Stahl, Aluminium, Zement und Düngemitteln insgesamt unter 50 Tonnen pro Jahr bleiben, hat keine CBAM-Pflicht; Strom und Wasserstoff fallen nicht unter die Schwelle"},
+        "it": {"description": "un importatore le cui importazioni di ferro e acciaio, alluminio, cemento e fertilizzanti restano complessivamente sotto le 50 tonnellate all'anno non ha obblighi CBAM; elettricità e idrogeno non rientrano nella soglia"},
+        "fr": {"description": "un importateur dont les importations de fer et d'acier, d'aluminium, de ciment et d'engrais restent au total inférieures à 50 tonnes par an n'a aucune obligation MACF ; l'électricité et l'hydrogène ne sont pas couverts par le seuil"},
+        "es": {"description": "un importador cuyas importaciones de hierro y acero, aluminio, cemento y fertilizantes se mantienen en total por debajo de 50 toneladas al año no tiene obligación MAFC; la electricidad y el hidrógeno no están cubiertos por el umbral"},
+        "zh": {"description": "钢铁、铝、水泥和肥料的进口总量每年低于50吨的进口商没有CBAM义务；该门槛不适用于电力和氢"},
+        "ar": {"description": "المستورد الذي تبقى وارداته من الحديد والصلب والألومنيوم والإسمنت والأسمدة دون 50 طنًا سنويًا في المجموع لا يخضع لالتزام CBAM؛ ولا تشمل العتبة الكهرباء والهيدروجين"}
+      }
     },
     {
       "words": [
@@ -5876,7 +5892,15 @@
       ],
       "number": "0",
       "source": "Directive (EU) 2023/959",
-      "description": "from 2034 no free allocation is left, so the full embedded emission is charged"
+      "description": "from 2034 no free allocation is left, so the full embedded emission is charged",
+      "translations": {
+        "de": {"description": "ab 2034 gibt es keine kostenlose Zuteilung mehr, daher wird die volle graue Emission belastet"},
+        "it": {"description": "dal 2034 non resta alcuna assegnazione gratuita, quindi viene addebitata l'intera emissione incorporata"},
+        "fr": {"description": "à partir de 2034, il ne reste plus d'allocation gratuite, la totalité de l'émission intrinsèque est donc facturée"},
+        "es": {"description": "a partir de 2034 no queda asignación gratuita, por lo que se cobra la totalidad de la emisión implícita"},
+        "zh": {"description": "自2034年起不再有免费分配，因此对全部隐含排放收费"},
+        "ar": {"description": "اعتبارًا من 2034 لا يبقى أي تخصيص مجاني، ولذلك يُحتسب الرسم على كامل الانبعاث المضمن"}
+      }
     },
     {
       "words": [
@@ -5907,7 +5931,15 @@
       ],
       "number": "1.464",
       "source": "Implementing Regulation (EU) 2021/447",
-      "description": "direct emissions of the electrolysis only; the indirect emissions of the electricity are not part of the benchmark"
+      "description": "direct emissions of the electrolysis only; the indirect emissions of the electricity are not part of the benchmark",
+      "translations": {
+        "de": {"description": "nur die direkten Emissionen der Elektrolyse; die indirekten Emissionen des Stroms sind nicht Teil des Benchmarks"},
+        "it": {"description": "solo le emissioni dirette dell'elettrolisi; le emissioni indirette dell'elettricità non fanno parte del parametro di riferimento"},
+        "fr": {"description": "uniquement les émissions directes de l'électrolyse ; les émissions indirectes de l'électricité ne font pas partie du référentiel"},
+        "es": {"description": "solo las emisiones directas de la electrólisis; las emisiones indirectas de la electricidad no forman parte del parámetro de referencia"},
+        "zh": {"description": "仅包括电解的直接排放；电力的间接排放不属于该基准"},
+        "ar": {"description": "الانبعاثات المباشرة للتحليل الكهربائي فقط؛ ولا تدخل الانبعاثات غير المباشرة للكهرباء ضمن المعيار المرجعي"}
+      }
     },
     {
       "words": [
@@ -5949,7 +5981,15 @@
       ],
       "number": "80",
       "source": "CBAM certificate price Q3 2026",
-      "description": "the round certificate price of the first worked example, the order of magnitude of the EU ETS auction prices; the measured quarterly prices of 2026 are the values with Q1, Q2 and Q3"
+      "description": "the round certificate price of the first worked example, the order of magnitude of the EU ETS auction prices; the measured quarterly prices of 2026 are the values with Q1, Q2 and Q3",
+      "translations": {
+        "de": {"description": "der runde Zertifikatspreis des ersten Rechenbeispiels, die Größenordnung der Versteigerungspreise des EU-EHS; die gemessenen Quartalspreise von 2026 sind die Werte mit Q1, Q2 und Q3"},
+        "it": {"description": "il prezzo tondo del certificato del primo esempio di calcolo, l'ordine di grandezza dei prezzi d'asta dell'EU ETS; i prezzi trimestrali misurati del 2026 sono i valori con Q1, Q2 e Q3"},
+        "fr": {"description": "le prix rond du certificat du premier exemple de calcul, l'ordre de grandeur des prix d'enchères du SEQE-UE ; les prix trimestriels mesurés de 2026 sont les valeurs avec Q1, Q2 et Q3"},
+        "es": {"description": "el precio redondo del certificado del primer ejemplo de cálculo, el orden de magnitud de los precios de subasta del RCDE UE; los precios trimestrales medidos de 2026 son los valores con Q1, Q2 y Q3"},
+        "zh": {"description": "第一个计算示例中取整的证书价格，与欧盟排放交易体系拍卖价格处于同一数量级；2026年的实测季度价格是带有Q1、Q2和Q3的数值"},
+        "ar": {"description": "سعر الشهادة المدوَّر في المثال الحسابي الأول، وهو في حدود أسعار مزادات نظام الاتحاد الأوروبي لتداول الانبعاثات؛ أما الأسعار الفصلية المقيسة لعام 2026 فهي القيم المقترنة بـ Q1 وQ2 وQ3"}
+      }
     },
     {
       "words": [
@@ -5959,7 +5999,15 @@
         "assumed"
       ],
       "number": "1000",
-      "description": "the imported mass of hot metal (pig iron) of the worked example, above the exemption threshold of 50 tonne per year"
+      "description": "the imported mass of hot metal (pig iron) of the worked example, above the exemption threshold of 50 tonne per year",
+      "translations": {
+        "de": {"description": "die importierte Masse an flüssigem Roheisen (Roheisen) des Rechenbeispiels, über der Befreiungsschwelle von 50 Tonnen pro Jahr"},
+        "it": {"description": "la massa importata di ghisa liquida (ghisa greggia) dell'esempio di calcolo, superiore alla soglia di esenzione di 50 tonnellate all'anno"},
+        "fr": {"description": "la masse importée de fonte liquide (fonte brute) de l'exemple de calcul, au-dessus du seuil d'exemption de 50 tonnes par an"},
+        "es": {"description": "la masa importada de arrabio líquido (arrabio) del ejemplo de cálculo, por encima del umbral de exención de 50 toneladas al año"},
+        "zh": {"description": "计算示例中进口铁水（生铁）的质量，高于每年50吨的豁免门槛"},
+        "ar": {"description": "الكتلة المستوردة من الحديد المنصهر (الحديد الخام) في المثال الحسابي، وهي أعلى من عتبة الإعفاء البالغة 50 طنًا سنويًا"}
+      }
     },
     {
       "words": [
@@ -5970,7 +6018,15 @@
       ],
       "number": "2",
       "source": "CBAM default values transitional period 2023",
-      "description": "a typical direct and indirect emission of hot metal from a blast furnace including the precursors coke and sinter, the total of 2.07 of pig iron 7201 (p. 7), rounded; replace it by the verified actual value of the installation or by the default value of the country of origin"
+      "description": "a typical direct and indirect emission of hot metal from a blast furnace including the precursors coke and sinter, the total of 2.07 of pig iron 7201 (p. 7), rounded; replace it by the verified actual value of the installation or by the default value of the country of origin",
+      "translations": {
+        "de": {"description": "eine typische direkte und indirekte Emission von flüssigem Roheisen aus einem Hochofen einschließlich der Vorprodukte Koks und Sinter, der Gesamtwert von 2,07 für Roheisen 7201 (S. 7), gerundet; ersetzen Sie ihn durch den verifizierten tatsächlichen Wert der Anlage oder durch den Standardwert des Ursprungslandes"},
+        "it": {"description": "una tipica emissione diretta e indiretta della ghisa liquida di un altoforno, compresi i precursori coke e sinterizzato, il totale di 2,07 della ghisa greggia 7201 (p. 7), arrotondato; lo sostituisca con il valore effettivo verificato dell'impianto o con il valore predefinito del Paese di origine"},
+        "fr": {"description": "une émission directe et indirecte typique de la fonte liquide d'un haut fourneau, y compris les précurseurs coke et aggloméré, le total de 2,07 de la fonte brute 7201 (p. 7), arrondi ; remplacez-le par la valeur réelle vérifiée de l'installation ou par la valeur par défaut du pays d'origine"},
+        "es": {"description": "una emisión directa e indirecta típica del arrabio líquido de un alto horno, incluidos los precursores coque y sínter, el total de 2,07 del arrabio 7201 (pág. 7), redondeado; sustitúyalo por el valor real verificado de la instalación o por el valor predeterminado del país de origen"},
+        "zh": {"description": "高炉铁水的典型直接和间接排放，包括前体焦炭和烧结矿，即生铁7201的总值2.07（第7页），经取整；请以经核查的设施实际值或原产国的默认值替换"},
+        "ar": {"description": "انبعاث نموذجي مباشر وغير مباشر للحديد المنصهر من فرن عالٍ، بما في ذلك السليفتان فحم الكوك والخام الملبد، وهو المجموع البالغ 2.07 للحديد الخام 7201 (ص 7)، مقربًا؛ استبدلوا به القيمة الفعلية المتحقق منها للمنشأة أو القيمة الافتراضية لبلد المنشأ"}
+      }
     },
     {
       "words": [
@@ -5980,7 +6036,15 @@
         "assumed"
       ],
       "number": "10",
-      "description": "a carbon tax effectively paid in the country of origin for the embedded emission, after any rebate"
+      "description": "a carbon tax effectively paid in the country of origin for the embedded emission, after any rebate",
+      "translations": {
+        "de": {"description": "eine im Ursprungsland für die graue Emission tatsächlich gezahlte CO2-Steuer, nach Abzug etwaiger Rückerstattungen"},
+        "it": {"description": "una tassa sul carbonio effettivamente pagata nel Paese di origine per l'emissione incorporata, al netto di eventuali rimborsi"},
+        "fr": {"description": "une taxe carbone effectivement payée dans le pays d'origine pour l'émission intrinsèque, après toute remise éventuelle"},
+        "es": {"description": "un impuesto sobre el carbono pagado efectivamente en el país de origen por la emisión implícita, después de cualquier devolución"},
+        "zh": {"description": "在原产国为隐含排放实际支付的碳税，已扣除任何返还"},
+        "ar": {"description": "ضريبة كربون مدفوعة فعليًا في بلد المنشأ عن الانبعاث المضمن، بعد خصم أي مبالغ مستردة"}
+      }
     },
     {
       "words": [
@@ -5990,7 +6054,15 @@
         "assumed"
       ],
       "number": "1",
-      "description": "the carbon tax of the country of origin covers the whole embedded emission"
+      "description": "the carbon tax of the country of origin covers the whole embedded emission",
+      "translations": {
+        "de": {"description": "die CO2-Steuer des Ursprungslandes deckt die gesamte graue Emission ab"},
+        "it": {"description": "la tassa sul carbonio del Paese di origine copre l'intera emissione incorporata"},
+        "fr": {"description": "la taxe carbone du pays d'origine couvre la totalité de l'émission intrinsèque"},
+        "es": {"description": "el impuesto sobre el carbono del país de origen cubre toda la emisión implícita"},
+        "zh": {"description": "原产国的碳税覆盖全部隐含排放"},
+        "ar": {"description": "تغطي ضريبة الكربون في بلد المنشأ كامل الانبعاث المضمن"}
+      }
     },
     {
       "words": [
@@ -6021,7 +6093,15 @@
       ],
       "number": "82.32",
       "source": "CBAM certificate price Q3 2026",
-      "description": "the average of the EU ETS auction clearing prices of the third quarter 2026, published on 5 October 2026"
+      "description": "the average of the EU ETS auction clearing prices of the third quarter 2026, published on 5 October 2026",
+      "translations": {
+        "de": {"description": "der Durchschnitt der Zuschlagspreise der EU-EHS-Versteigerungen des dritten Quartals 2026, veröffentlicht am 5. Oktober 2026"},
+        "it": {"description": "la media dei prezzi di aggiudicazione delle aste dell'EU ETS del terzo trimestre 2026, pubblicata il 5 ottobre 2026"},
+        "fr": {"description": "la moyenne des prix d'adjudication des enchères du SEQE-UE du troisième trimestre 2026, publiée le 5 octobre 2026"},
+        "es": {"description": "la media de los precios de adjudicación de las subastas del RCDE UE del tercer trimestre de 2026, publicada el 5 de octubre de 2026"},
+        "zh": {"description": "2026年第三季度欧盟排放交易体系拍卖结算价格的平均值，于2026年10月5日公布"},
+        "ar": {"description": "متوسط أسعار المقاصة في مزادات نظام الاتحاد الأوروبي لتداول الانبعاثات للربع الثالث من عام 2026، المنشور في 5 أكتوبر 2026"}
+      }
     },
     {
       "words": [
@@ -6062,7 +6142,15 @@
       ],
       "number": "1.55",
       "source": "CBAM guidance 4 free allocation adjustment",
-      "description": "the hot metal, coke and sintered ore benchmarks weighted by the quantities of a BF-BOF route, used for a flat-rolled product or tube declared by default value"
+      "description": "the hot metal, coke and sintered ore benchmarks weighted by the quantities of a BF-BOF route, used for a flat-rolled product or tube declared by default value",
+      "translations": {
+        "de": {"description": "die Benchmarks für flüssiges Roheisen, Koks und Sintererz, gewichtet mit den Mengen einer BF-BOF-Route, verwendet für ein nach Standardwert angemeldetes flachgewalztes Erzeugnis oder Rohr"},
+        "it": {"description": "i parametri di riferimento di ghisa liquida, coke e minerale sinterizzato ponderati con le quantità di un percorso BF-BOF, usati per un prodotto laminato piatto o un tubo dichiarato con il valore predefinito"},
+        "fr": {"description": "les référentiels de la fonte liquide, du coke et du minerai aggloméré pondérés par les quantités d'une filière BF-BOF, utilisés pour un produit laminé plat ou un tube déclaré avec la valeur par défaut"},
+        "es": {"description": "los parámetros de referencia del arrabio líquido, el coque y el mineral sinterizado ponderados con las cantidades de una ruta BF-BOF, usados para un producto laminado plano o un tubo declarado con el valor predeterminado"},
+        "zh": {"description": "铁水、焦炭和烧结矿的基准，按BF-BOF路线的用量加权，用于按默认值申报的扁平轧制产品或管材"},
+        "ar": {"description": "المعايير المرجعية للحديد المنصهر وفحم الكوك والخام الملبد مرجّحة بكميات مسار BF-BOF، وتُستخدم لمنتج مدرفل مسطح أو أنبوب مصرَّح به بالقيمة الافتراضية"}
+      }
     },
     {
       "words": [
@@ -6073,7 +6161,15 @@
       ],
       "number": "1.55",
       "source": "CBAM guidance 4 free allocation adjustment",
-      "description": "the hot metal, coke and sintered ore benchmarks weighted by the quantities of a BF-BOF route, used for crude steel declared by default value"
+      "description": "the hot metal, coke and sintered ore benchmarks weighted by the quantities of a BF-BOF route, used for crude steel declared by default value",
+      "translations": {
+        "de": {"description": "die Benchmarks für flüssiges Roheisen, Koks und Sintererz, gewichtet mit den Mengen einer BF-BOF-Route, verwendet für nach Standardwert angemeldeten Rohstahl"},
+        "it": {"description": "i parametri di riferimento di ghisa liquida, coke e minerale sinterizzato ponderati con le quantità di un percorso BF-BOF, usati per l'acciaio grezzo dichiarato con il valore predefinito"},
+        "fr": {"description": "les référentiels de la fonte liquide, du coke et du minerai aggloméré pondérés par les quantités d'une filière BF-BOF, utilisés pour l'acier brut déclaré avec la valeur par défaut"},
+        "es": {"description": "los parámetros de referencia del arrabio líquido, el coque y el mineral sinterizado ponderados con las cantidades de una ruta BF-BOF, usados para el acero bruto declarado con el valor predeterminado"},
+        "zh": {"description": "铁水、焦炭和烧结矿的基准，按BF-BOF路线的用量加权，用于按默认值申报的粗钢"},
+        "ar": {"description": "المعايير المرجعية للحديد المنصهر وفحم الكوك والخام الملبد مرجّحة بكميات مسار BF-BOF، وتُستخدم للصلب الخام المصرَّح به بالقيمة الافتراضية"}
+      }
     },
     {
       "words": [
@@ -6084,7 +6180,15 @@
       ],
       "number": "1.464",
       "source": "CBAM guidance 4 free allocation adjustment",
-      "description": "the primary aluminium benchmark, because the bars, profiles and sheets have no benchmark of their own"
+      "description": "the primary aluminium benchmark, because the bars, profiles and sheets have no benchmark of their own",
+      "translations": {
+        "de": {"description": "der Benchmark für Primäraluminium, weil Stangen, Profile und Bleche keinen eigenen Benchmark haben"},
+        "it": {"description": "il parametro di riferimento dell'alluminio primario, perché le barre, i profilati e le lamiere non hanno un parametro di riferimento proprio"},
+        "fr": {"description": "le référentiel de l'aluminium primaire, car les barres, les profilés et les tôles n'ont pas de référentiel propre"},
+        "es": {"description": "el parámetro de referencia del aluminio primario, porque las barras, los perfiles y las chapas no tienen un parámetro de referencia propio"},
+        "zh": {"description": "原铝的基准，因为棒材、型材和板材没有自己的基准"},
+        "ar": {"description": "المعيار المرجعي للألومنيوم الأولي، لأن القضبان والمقاطع والصفائح ليس لها معيار مرجعي خاص بها"}
+      }
     },
     {
       "words": [
@@ -6095,7 +6199,15 @@
       ],
       "number": "0.6",
       "source": "CBAM guidance 4 free allocation adjustment",
-      "description": "the grey cement clinker benchmark times the usual clinker share of cement"
+      "description": "the grey cement clinker benchmark times the usual clinker share of cement",
+      "translations": {
+        "de": {"description": "der Benchmark für Grauzementklinker mal der übliche Klinkeranteil von Zement"},
+        "it": {"description": "il parametro di riferimento del clinker di cemento grigio moltiplicato per la quota abituale di clinker nel cemento"},
+        "fr": {"description": "le référentiel du clinker de ciment gris multiplié par la part habituelle de clinker dans le ciment"},
+        "es": {"description": "el parámetro de referencia del clínker de cemento gris multiplicado por la proporción habitual de clínker en el cemento"},
+        "zh": {"description": "灰色水泥熟料基准乘以水泥中通常的熟料比例"},
+        "ar": {"description": "المعيار المرجعي لكلنكر الإسمنت الرمادي مضروبًا في الحصة المعتادة للكلنكر في الإسمنت"}
+      }
     },
     {
       "words": [
@@ -6105,7 +6217,15 @@
         "assumed"
       ],
       "number": "0.5",
-      "description": "the confidence of the assumed route benchmarks of a good declared by default value"
+      "description": "the confidence of the assumed route benchmarks of a good declared by default value",
+      "translations": {
+        "de": {"description": "die Konfidenz der angenommenen Routen-Benchmarks einer nach Standardwert angemeldeten Ware"},
+        "it": {"description": "la confidenza dei parametri di riferimento del percorso ipotizzati per una merce dichiarata con il valore predefinito"},
+        "fr": {"description": "la confiance des référentiels de filière supposés d'une marchandise déclarée avec la valeur par défaut"},
+        "es": {"description": "la confianza de los parámetros de referencia de la ruta supuestos de una mercancía declarada con el valor predeterminado"},
+        "zh": {"description": "按默认值申报的商品所假设的路线基准的置信度"},
+        "ar": {"description": "درجة الثقة في المعايير المرجعية المفترضة للمسار لسلعة مصرَّح بها بالقيمة الافتراضية"}
+      }
     },
     {
       "words": [
@@ -6116,7 +6236,15 @@
       ],
       "number": "2.428",
       "source": "Implementing Regulation (EU) 2025/2621",
-      "description": "the default value of hot-rolled flat products from Türkiye, before the mark-up"
+      "description": "the default value of hot-rolled flat products from Türkiye, before the mark-up",
+      "translations": {
+        "de": {"description": "der Standardwert warmgewalzter Flacherzeugnisse aus der Türkei, vor dem Aufschlag"},
+        "it": {"description": "il valore predefinito dei prodotti piatti laminati a caldo dalla Turchia, prima del supplemento"},
+        "fr": {"description": "la valeur par défaut des produits plats laminés à chaud de Turquie, avant la majoration"},
+        "es": {"description": "el valor predeterminado de los productos planos laminados en caliente de Turquía, antes del margen adicional"},
+        "zh": {"description": "来自土耳其的热轧扁平产品的默认值，未计加成"},
+        "ar": {"description": "القيمة الافتراضية للمنتجات المسطحة المدرفلة على الساخن من تركيا، قبل العلاوة"}
+      }
     },
     {
       "words": [
@@ -6127,7 +6255,15 @@
       ],
       "number": "4.881",
       "source": "Implementing Regulation (EU) 2025/2621",
-      "description": "the default value of the direct emission of aluminium bars and profiles from China, before the mark-up"
+      "description": "the default value of the direct emission of aluminium bars and profiles from China, before the mark-up",
+      "translations": {
+        "de": {"description": "der Standardwert der direkten Emission von Aluminiumstangen und -profilen aus China, vor dem Aufschlag"},
+        "it": {"description": "il valore predefinito dell'emissione diretta di barre e profilati di alluminio dalla Cina, prima del supplemento"},
+        "fr": {"description": "la valeur par défaut de l'émission directe des barres et profilés en aluminium de Chine, avant la majoration"},
+        "es": {"description": "el valor predeterminado de la emisión directa de las barras y los perfiles de aluminio de China, antes del margen adicional"},
+        "zh": {"description": "来自中国的铝棒材和铝型材直接排放的默认值，未计加成"},
+        "ar": {"description": "القيمة الافتراضية للانبعاث المباشر لقضبان ومقاطع الألومنيوم من الصين، قبل العلاوة"}
+      }
     },
     {
       "words": [
@@ -6137,7 +6273,15 @@
         "assumed"
       ],
       "number": "2.1",
-      "description": "the BF-BOF route of the other countries"
+      "description": "the BF-BOF route of the other countries",
+      "translations": {
+        "de": {"description": "die BF-BOF-Route der übrigen Länder"},
+        "it": {"description": "il percorso BF-BOF degli altri Paesi"},
+        "fr": {"description": "la filière BF-BOF des autres pays"},
+        "es": {"description": "la ruta BF-BOF de los demás países"},
+        "zh": {"description": "其他国家的BF-BOF路线"},
+        "ar": {"description": "مسار BF-BOF للبلدان الأخرى"}
+      }
     },
     {
       "words": [
@@ -6147,7 +6291,15 @@
         "assumed"
       ],
       "number": "0.6",
-      "description": "the scrap based route"
+      "description": "the scrap based route",
+      "translations": {
+        "de": {"description": "die schrottbasierte Route"},
+        "it": {"description": "il percorso basato sui rottami"},
+        "fr": {"description": "la filière à base de ferraille"},
+        "es": {"description": "la ruta basada en chatarra"},
+        "zh": {"description": "废钢路线"},
+        "ar": {"description": "المسار القائم على الخردة"}
+      }
     },
     {
       "words": [
@@ -6167,7 +6319,15 @@
       ],
       "number": "0.3",
       "source": "CBAM default values transitional period 2023",
-      "description": "the direct emission of 0.31 of sintered ore 2601 12 00 (p. 7), rounded"
+      "description": "the direct emission of 0.31 of sintered ore 2601 12 00 (p. 7), rounded",
+      "translations": {
+        "de": {"description": "die direkte Emission von 0,31 für Sintererz 2601 12 00 (S. 7), gerundet"},
+        "it": {"description": "l'emissione diretta di 0,31 del minerale sinterizzato 2601 12 00 (p. 7), arrotondata"},
+        "fr": {"description": "l'émission directe de 0,31 du minerai aggloméré 2601 12 00 (p. 7), arrondie"},
+        "es": {"description": "la emisión directa de 0,31 del mineral sinterizado 2601 12 00 (pág. 7), redondeada"},
+        "zh": {"description": "烧结矿2601 12 00的直接排放0.31（第7页），经取整"},
+        "ar": {"description": "الانبعاث المباشر البالغ 0.31 للخام الملبد 2601 12 00 (ص 7)، مقربًا"}
+      }
     },
     {
       "words": [
@@ -6178,7 +6338,15 @@
       ],
       "number": "2.4",
       "source": "CBAM default values transitional period 2023",
-      "description": "the direct emission of 2.36 of unwrought aluminium 7601 incl. the anode and the PFC emission (p. 19), rounded; the indirect 8.14 of the electricity, which gives the total of 10.49, is not counted, because CBAM counts no indirect emission for aluminium"
+      "description": "the direct emission of 2.36 of unwrought aluminium 7601 incl. the anode and the PFC emission (p. 19), rounded; the indirect 8.14 of the electricity, which gives the total of 10.49, is not counted, because CBAM counts no indirect emission for aluminium",
+      "translations": {
+        "de": {"description": "die direkte Emission von 2,36 für Rohaluminium 7601 einschließlich der Anode und der PFC-Emission (S. 19), gerundet; die indirekten 8,14 des Stroms, die den Gesamtwert von 10,49 ergeben, werden nicht gezählt, weil das CBAM für Aluminium keine indirekte Emission anrechnet"},
+        "it": {"description": "l'emissione diretta di 2,36 dell'alluminio greggio 7601, compresi l'anodo e l'emissione di PFC (p. 19), arrotondata; gli 8,14 indiretti dell'elettricità, che danno il totale di 10,49, non sono conteggiati, perché il CBAM non conteggia emissioni indirette per l'alluminio"},
+        "fr": {"description": "l'émission directe de 2,36 de l'aluminium sous forme brute 7601, y compris l'anode et l'émission de PFC (p. 19), arrondie ; les 8,14 indirects de l'électricité, qui donnent le total de 10,49, ne sont pas comptés, car le MACF ne compte aucune émission indirecte pour l'aluminium"},
+        "es": {"description": "la emisión directa de 2,36 del aluminio en bruto 7601, incluidos el ánodo y la emisión de PFC (pág. 19), redondeada; los 8,14 indirectos de la electricidad, que dan el total de 10,49, no se cuentan, porque el MAFC no contabiliza ninguna emisión indirecta para el aluminio"},
+        "zh": {"description": "未锻轧铝7601的直接排放2.36，包括阳极和PFC排放（第19页），经取整；电力的间接排放8.14（合计得出总值10.49）不计入，因为CBAM对铝不计间接排放"},
+        "ar": {"description": "الانبعاث المباشر البالغ 2.36 للألومنيوم غير المشغول 7601 شاملًا المصعد وانبعاث PFC (ص 19)، مقربًا؛ أما الانبعاث غير المباشر للكهرباء البالغ 8.14، الذي يعطي المجموع البالغ 10.49، فلا يُحتسب، لأن CBAM لا يحتسب أي انبعاث غير مباشر للألومنيوم"}
+      }
     },
     {
       "words": [
@@ -6189,7 +6357,15 @@
       ],
       "number": "0.9",
       "source": "CBAM default values transitional period 2023",
-      "description": "the total emission of 0.87 of cement clinker 2523 10 00 (p. 16), rounded"
+      "description": "the total emission of 0.87 of cement clinker 2523 10 00 (p. 16), rounded",
+      "translations": {
+        "de": {"description": "die Gesamtemission von 0,87 für Zementklinker 2523 10 00 (S. 16), gerundet"},
+        "it": {"description": "l'emissione totale di 0,87 del clinker di cemento 2523 10 00 (p. 16), arrotondata"},
+        "fr": {"description": "l'émission totale de 0,87 du clinker de ciment 2523 10 00 (p. 16), arrondie"},
+        "es": {"description": "la emisión total de 0,87 del clínker de cemento 2523 10 00 (pág. 16), redondeada"},
+        "zh": {"description": "水泥熟料2523 10 00的总排放0.87（第16页），经取整"},
+        "ar": {"description": "الانبعاث الكلي البالغ 0.87 لكلنكر الإسمنت 2523 10 00 (ص 16)، مقربًا"}
+      }
     },
     {
       "words": [
@@ -6227,7 +6403,15 @@
       ],
       "number": "10",
       "source": "CBAM default values transitional period 2023",
-      "description": "steam methane reforming; the direct emission of 10.4 of hydrogen 2804 10 00 (p. 21), rounded"
+      "description": "steam methane reforming; the direct emission of 10.4 of hydrogen 2804 10 00 (p. 21), rounded",
+      "translations": {
+        "de": {"description": "Dampfreformierung von Methan; die direkte Emission von 10,4 für Wasserstoff 2804 10 00 (S. 21), gerundet"},
+        "it": {"description": "reforming del metano con vapore; l'emissione diretta di 10,4 dell'idrogeno 2804 10 00 (p. 21), arrotondata"},
+        "fr": {"description": "vaporeformage du méthane ; l'émission directe de 10,4 de l'hydrogène 2804 10 00 (p. 21), arrondie"},
+        "es": {"description": "reformado de metano con vapor; la emisión directa de 10,4 del hidrógeno 2804 10 00 (pág. 21), redondeada"},
+        "zh": {"description": "蒸汽甲烷重整；氢2804 10 00的直接排放10.4（第21页），经取整"},
+        "ar": {"description": "إصلاح الميثان بالبخار؛ الانبعاث المباشر البالغ 10.4 للهيدروجين 2804 10 00 (ص 21)، مقربًا"}
+      }
     },
     {
       "words": [
@@ -6237,7 +6421,15 @@
         "assumed"
       ],
       "number": "0.4",
-      "description": "the confidence of the assumed default embedded emissions; the values of Implementing Regulation (EU) 2025/2621 are measured"
+      "description": "the confidence of the assumed default embedded emissions; the values of Implementing Regulation (EU) 2025/2621 are measured",
+      "translations": {
+        "de": {"description": "die Konfidenz der angenommenen grauen Emissionen nach Standardwert; die Werte der Durchführungsverordnung (EU) 2025/2621 sind gemessen"},
+        "it": {"description": "la confidenza delle emissioni incorporate predefinite ipotizzate; i valori del regolamento di esecuzione (UE) 2025/2621 sono misurati"},
+        "fr": {"description": "la confiance des émissions intrinsèques par défaut supposées ; les valeurs du règlement d'exécution (UE) 2025/2621 sont mesurées"},
+        "es": {"description": "la confianza de las emisiones implícitas predeterminadas supuestas; los valores del Reglamento de Ejecución (UE) 2025/2621 son medidos"},
+        "zh": {"description": "假设的默认隐含排放的置信度；(EU) 2025/2621号实施条例中的数值为实测值"},
+        "ar": {"description": "درجة الثقة في الانبعاثات المضمنة الافتراضية المفترضة؛ أما قيم اللائحة التنفيذية (الاتحاد الأوروبي) 2025/2621 فهي مقيسة"}
+      }
     },
     {
       "words": [
@@ -6265,7 +6457,15 @@
       ],
       "number": "0.3",
       "source": "Implementing Regulation (EU) 2025/2621",
-      "description": "the mark-up from 2028 on"
+      "description": "the mark-up from 2028 on",
+      "translations": {
+        "de": {"description": "der Aufschlag ab 2028"},
+        "it": {"description": "il supplemento a partire dal 2028"},
+        "fr": {"description": "la majoration à partir de 2028"},
+        "es": {"description": "el margen adicional a partir de 2028"},
+        "zh": {"description": "自2028年起的加成"},
+        "ar": {"description": "العلاوة اعتبارًا من عام 2028"}
+      }
     },
     {
       "words": [
@@ -6275,7 +6475,15 @@
       ],
       "number": "0.01",
       "source": "Implementing Regulation (EU) 2025/2621",
-      "description": "the mark-up of the fertilisers in every year"
+      "description": "the mark-up of the fertilisers in every year",
+      "translations": {
+        "de": {"description": "der Aufschlag für Düngemittel in jedem Jahr"},
+        "it": {"description": "il supplemento per i fertilizzanti in ogni anno"},
+        "fr": {"description": "la majoration des engrais pour chaque année"},
+        "es": {"description": "el margen adicional de los fertilizantes en cada año"},
+        "zh": {"description": "肥料在每一年的加成"},
+        "ar": {"description": "علاوة الأسمدة في كل سنة"}
+      }
     },
     {
       "words": [
@@ -6320,7 +6528,15 @@
         "assumed"
       ],
       "number": "700",
-      "description": "the grid emission intensity that the part tree example uses for the zinc coating from Kazakhstan"
+      "description": "the grid emission intensity that the part tree example uses for the zinc coating from Kazakhstan",
+      "translations": {
+        "de": {"description": "die Emissionsintensität des Stromnetzes, die das Teilebaum-Beispiel für die Zinkbeschichtung aus Kasachstan verwendet"},
+        "it": {"description": "l'intensità di emissione della rete che l'esempio dell'albero delle parti usa per il rivestimento di zinco dal Kazakistan"},
+        "fr": {"description": "l'intensité d'émission du réseau que l'exemple de l'arbre des composants utilise pour le revêtement de zinc du Kazakhstan"},
+        "es": {"description": "la intensidad de emisión de la red eléctrica que el ejemplo del árbol de componentes usa para el recubrimiento de zinc de Kazajistán"},
+        "zh": {"description": "部件树示例对来自哈萨克斯坦的镀锌层所使用的电网排放强度"},
+        "ar": {"description": "شدة انبعاثات الشبكة التي يستخدمها مثال شجرة الأجزاء لطلاء الزنك من كازاخستان"}
+      }
     },
     {
       "words": [
@@ -6332,7 +6548,15 @@
         "assumed"
       ],
       "number": "250",
-      "description": "the EU average"
+      "description": "the EU average",
+      "translations": {
+        "de": {"description": "der EU-Durchschnitt"},
+        "it": {"description": "la media dell'UE"},
+        "fr": {"description": "la moyenne de l'UE"},
+        "es": {"description": "la media de la UE"},
+        "zh": {"description": "欧盟平均值"},
+        "ar": {"description": "متوسط الاتحاد الأوروبي"}
+      }
     },
     {
       "words": [
@@ -6362,7 +6586,15 @@
         "assumed"
       ],
       "number": "0.6",
-      "description": "the confidence of the assumed grid emission intensities of the CBAM calculator"
+      "description": "the confidence of the assumed grid emission intensities of the CBAM calculator",
+      "translations": {
+        "de": {"description": "die Konfidenz der angenommenen Emissionsintensitäten der Stromnetze des CBAM-Rechners"},
+        "it": {"description": "la confidenza delle intensità di emissione della rete ipotizzate del calcolatore CBAM"},
+        "fr": {"description": "la confiance des intensités d'émission du réseau supposées du calculateur MACF"},
+        "es": {"description": "la confianza de las intensidades de emisión de la red eléctrica supuestas de la calculadora MAFC"},
+        "zh": {"description": "CBAM计算器中假设的电网排放强度的置信度"},
+        "ar": {"description": "درجة الثقة في شدات انبعاثات الشبكة المفترضة في حاسبة CBAM"}
+      }
     },
     {
       "words": [
@@ -6407,7 +6639,15 @@
       ],
       "number": "25",
       "source": "GLEC Framework",
-      "description": "a mix of electric and diesel traction"
+      "description": "a mix of electric and diesel traction",
+      "translations": {
+        "de": {"description": "eine Mischung aus elektrischer Traktion und Dieseltraktion"},
+        "it": {"description": "un mix di trazione elettrica e diesel"},
+        "fr": {"description": "un mélange de traction électrique et diesel"},
+        "es": {"description": "una combinación de tracción eléctrica y diésel"},
+        "zh": {"description": "电力牵引和柴油牵引的混合"},
+        "ar": {"description": "مزيج من الجر الكهربائي والجر بالديزل"}
+      }
     },
     {
       "words": [
@@ -6439,7 +6679,15 @@
         "assumed"
       ],
       "number": "0.6",
-      "description": "the confidence of the assumed transport intensities by mode"
+      "description": "the confidence of the assumed transport intensities by mode",
+      "translations": {
+        "de": {"description": "die Konfidenz der angenommenen Transportintensitäten nach Verkehrsträger"},
+        "it": {"description": "la confidenza delle intensità di trasporto ipotizzate per modalità di trasporto"},
+        "fr": {"description": "la confiance des intensités de transport supposées par mode de transport"},
+        "es": {"description": "la confianza de las intensidades de transporte supuestas por modo de transporte"},
+        "zh": {"description": "按运输方式假设的运输强度的置信度"},
+        "ar": {"description": "درجة الثقة في شدات النقل المفترضة حسب وسيلة النقل"}
+      }
     },
     {
       "words": [
@@ -6459,7 +6707,15 @@
       ],
       "number": "0",
       "source": "ICAP Türkiye ETS pilot 2026",
-      "description": "Türkiye runs a pilot emissions trading system from 2026 without a cash price yet"
+      "description": "Türkiye runs a pilot emissions trading system from 2026 without a cash price yet",
+      "translations": {
+        "de": {"description": "die Türkei betreibt ab 2026 ein Pilot-Emissionshandelssystem, noch ohne einen tatsächlich zu zahlenden Preis"},
+        "it": {"description": "la Turchia gestisce dal 2026 un sistema pilota di scambio di quote di emissione, ancora senza un prezzo effettivamente da pagare"},
+        "fr": {"description": "la Turquie exploite à partir de 2026 un système pilote d'échange de quotas d'émission, encore sans prix effectivement à payer"},
+        "es": {"description": "Turquía aplica desde 2026 un sistema piloto de comercio de derechos de emisión, todavía sin un precio que se pague en efectivo"},
+        "zh": {"description": "土耳其自2026年起运行试点排放交易体系，目前尚无需实际支付的价格"},
+        "ar": {"description": "تشغّل تركيا اعتبارًا من 2026 نظامًا تجريبيًا لتداول الانبعاثات دون سعر يُدفع نقدًا حتى الآن"}
+      }
     },
     {
       "words": [
@@ -6488,7 +6744,15 @@
         "assumed"
       ],
       "number": "1.03",
-      "description": "tonne of hot-rolled coil per tonne of the example tube"
+      "description": "tonne of hot-rolled coil per tonne of the example tube",
+      "translations": {
+        "de": {"description": "Tonnen Warmband pro Tonne des Beispielrohrs"},
+        "it": {"description": "tonnellate di rotolo laminato a caldo per tonnellata dell'esempio di tubo"},
+        "fr": {"description": "tonnes de bobine laminée à chaud par tonne de l'exemple de tube"},
+        "es": {"description": "toneladas de bobina laminada en caliente por tonelada del ejemplo de tubo"},
+        "zh": {"description": "每吨示例管所用热轧卷的吨数"},
+        "ar": {"description": "أطنان اللفافة المدرفلة على الساخن لكل طن من مثال الأنبوب"}
+      }
     },
     {
       "words": [
@@ -6498,7 +6762,15 @@
         "assumed"
       ],
       "number": "0.02",
-      "description": "tonne of zinc per tonne of the example tube"
+      "description": "tonne of zinc per tonne of the example tube",
+      "translations": {
+        "de": {"description": "Tonnen Zink pro Tonne des Beispielrohrs"},
+        "it": {"description": "tonnellate di zinco per tonnellata dell'esempio di tubo"},
+        "fr": {"description": "tonnes de zinc par tonne de l'exemple de tube"},
+        "es": {"description": "toneladas de zinc por tonelada del ejemplo de tubo"},
+        "zh": {"description": "每吨示例管所用锌的吨数"},
+        "ar": {"description": "أطنان الزنك لكل طن من مثال الأنبوب"}
+      }
     },
     {
       "words": [
@@ -6508,7 +6780,15 @@
         "assumed"
       ],
       "number": "1.05",
-      "description": "tonne of crude steel per tonne of the example coil"
+      "description": "tonne of crude steel per tonne of the example coil",
+      "translations": {
+        "de": {"description": "Tonnen Rohstahl pro Tonne des Beispiel-Coils"},
+        "it": {"description": "tonnellate di acciaio grezzo per tonnellata dell'esempio di rotolo"},
+        "fr": {"description": "tonnes d'acier brut par tonne de l'exemple de bobine"},
+        "es": {"description": "toneladas de acero bruto por tonelada del ejemplo de bobina"},
+        "zh": {"description": "每吨示例卷所用粗钢的吨数"},
+        "ar": {"description": "أطنان الصلب الخام لكل طن من مثال اللفافة"}
+      }
     },
     {
       "words": [
@@ -6518,7 +6798,15 @@
         "assumed"
       ],
       "number": "0.35",
-      "description": "tonne of coke per tonne of the example crude steel"
+      "description": "tonne of coke per tonne of the example crude steel",
+      "translations": {
+        "de": {"description": "Tonnen Koks pro Tonne des Beispiel-Rohstahls"},
+        "it": {"description": "tonnellate di coke per tonnellata dell'esempio di acciaio grezzo"},
+        "fr": {"description": "tonnes de coke par tonne de l'exemple d'acier brut"},
+        "es": {"description": "toneladas de coque por tonelada del ejemplo de acero bruto"},
+        "zh": {"description": "每吨示例粗钢所用焦炭的吨数"},
+        "ar": {"description": "أطنان فحم الكوك لكل طن من مثال الصلب الخام"}
+      }
     },
     {
       "words": [
@@ -6528,7 +6816,15 @@
         "assumed"
       ],
       "number": "1.2",
-      "description": "tonne of sintered ore per tonne of the example crude steel"
+      "description": "tonne of sintered ore per tonne of the example crude steel",
+      "translations": {
+        "de": {"description": "Tonnen Sintererz pro Tonne des Beispiel-Rohstahls"},
+        "it": {"description": "tonnellate di minerale sinterizzato per tonnellata dell'esempio di acciaio grezzo"},
+        "fr": {"description": "tonnes de minerai aggloméré par tonne de l'exemple d'acier brut"},
+        "es": {"description": "toneladas de mineral sinterizado por tonelada del ejemplo de acero bruto"},
+        "zh": {"description": "每吨示例粗钢所用烧结矿的吨数"},
+        "ar": {"description": "أطنان الخام الملبد لكل طن من مثال الصلب الخام"}
+      }
     },
     {
       "words": [
@@ -6777,7 +7073,15 @@
         "assumed"
       ],
       "number": "0.4",
-      "description": "the confidence of the assumed plant construction emissions"
+      "description": "the confidence of the assumed plant construction emissions",
+      "translations": {
+        "de": {"description": "die Konfidenz der angenommenen Emissionen der Anlagenerrichtung"},
+        "it": {"description": "la confidenza delle emissioni della costruzione dell'impianto ipotizzate"},
+        "fr": {"description": "la confiance des émissions supposées de la construction de l'usine"},
+        "es": {"description": "la confianza de las emisiones supuestas de la construcción de la planta"},
+        "zh": {"description": "假设的工厂建设排放的置信度"},
+        "ar": {"description": "درجة الثقة في انبعاثات تشييد المحطة المفترضة"}
+      }
     },
     {
       "words": [
@@ -6814,7 +7118,15 @@
         "assumed"
       ],
       "number": "0.5",
-      "description": "the confidence of the assumed recycling rates"
+      "description": "the confidence of the assumed recycling rates",
+      "translations": {
+        "de": {"description": "die Konfidenz der angenommenen Recyclingquoten"},
+        "it": {"description": "la confidenza dei tassi di riciclaggio ipotizzati"},
+        "fr": {"description": "la confiance des taux de recyclage supposés"},
+        "es": {"description": "la confianza de las tasas de reciclaje supuestas"},
+        "zh": {"description": "假设的回收利用率的置信度"},
+        "ar": {"description": "درجة الثقة في معدلات إعادة التدوير المفترضة"}
+      }
     },
     {
       "words": [
@@ -6824,7 +7136,15 @@
         "modelled"
       ],
       "number": "2.4571125",
-      "description": "the roll-up under the rules: 0.05 own direct emission + 1.03 x 2.27875 of the coil + 0.02 x 3 of the zinc coating; the indirect emission of steel is not in the rules"
+      "description": "the roll-up under the rules: 0.05 own direct emission + 1.03 x 2.27875 of the coil + 0.02 x 3 of the zinc coating; the indirect emission of steel is not in the rules",
+      "translations": {
+        "de": {"description": "die Aufsummierung nach den Regeln: 0,05 eigene direkte Emission + 1,03 x 2,27875 des Coils + 0,02 x 3 der Zinkbeschichtung; die indirekte Emission von Stahl ist nicht in den Regeln enthalten"},
+        "it": {"description": "l'aggregazione secondo le regole: 0,05 di emissione diretta propria + 1,03 x 2,27875 del rotolo + 0,02 x 3 del rivestimento di zinco; l'emissione indiretta dell'acciaio non è compresa nelle regole"},
+        "fr": {"description": "l'agrégation selon les règles : 0,05 d'émission directe propre + 1,03 x 2,27875 de la bobine + 0,02 x 3 du revêtement de zinc ; l'émission indirecte de l'acier n'est pas incluse dans les règles"},
+        "es": {"description": "la agregación según las normas: 0,05 de emisión directa propia + 1,03 x 2,27875 de la bobina + 0,02 x 3 del recubrimiento de zinc; la emisión indirecta del acero no está incluida en las normas"},
+        "zh": {"description": "按规则的汇总：自身直接排放0.05 + 卷的1.03 x 2.27875 + 镀锌层的0.02 x 3；钢的间接排放不在规则之内"},
+        "ar": {"description": "التجميع وفق القواعد: 0.05 انبعاث مباشر ذاتي + 1.03 x 2.27875 للفافة + 0.02 x 3 لطلاء الزنك؛ ولا يدخل الانبعاث غير المباشر للصلب ضمن القواعد"}
+      }
     },
     {
       "words": [
@@ -6834,7 +7154,15 @@
         "modelled"
       ],
       "number": "2.525491535",
-      "description": "the roll-up of the full chain: 2.4571125 under the rules + the own electricity 0.066, transport 0.113, capital goods 0.02 and end of life -0.4235 + 1.03 x 0.2314845 of the coil + 0.02 x 2.7225 of the zinc coating outside the rules"
+      "description": "the roll-up of the full chain: 2.4571125 under the rules + the own electricity 0.066, transport 0.113, capital goods 0.02 and end of life -0.4235 + 1.03 x 0.2314845 of the coil + 0.02 x 2.7225 of the zinc coating outside the rules",
+      "translations": {
+        "de": {"description": "die Aufsummierung der vollen Kette: 2,4571125 nach den Regeln + der eigene Strom 0,066, der Transport 0,113, die Investitionsgüter 0,02 und das Lebensende -0,4235 + 1,03 x 0,2314845 des Coils + 0,02 x 2,7225 der Zinkbeschichtung außerhalb der Regeln"},
+        "it": {"description": "l'aggregazione della catena completa: 2,4571125 secondo le regole + l'elettricità propria 0,066, il trasporto 0,113, i beni strumentali 0,02 e la fine vita -0,4235 + 1,03 x 0,2314845 del rotolo + 0,02 x 2,7225 del rivestimento di zinco al di fuori delle regole"},
+        "fr": {"description": "l'agrégation de la chaîne complète : 2,4571125 selon les règles + l'électricité propre 0,066, le transport 0,113, les biens d'équipement 0,02 et la fin de vie -0,4235 + 1,03 x 0,2314845 de la bobine + 0,02 x 2,7225 du revêtement de zinc hors des règles"},
+        "es": {"description": "la agregación de la cadena completa: 2,4571125 según las normas + la electricidad propia 0,066, el transporte 0,113, los bienes de capital 0,02 y el fin de vida -0,4235 + 1,03 x 0,2314845 de la bobina + 0,02 x 2,7225 del recubrimiento de zinc fuera de las normas"},
+        "zh": {"description": "全链的汇总：按规则的2.4571125 + 自身电力0.066、运输0.113、资本品0.02和寿命终止-0.4235 + 规则之外卷的1.03 x 0.2314845 + 规则之外镀锌层的0.02 x 2.7225"},
+        "ar": {"description": "تجميع السلسلة الكاملة: 2.4571125 وفق القواعد + الكهرباء الذاتية 0.066 والنقل 0.113 والسلع الرأسمالية 0.02 ونهاية العمر -0.4235 + 1.03 x 0.2314845 للفافة + 0.02 x 2.7225 لطلاء الزنك خارج القواعد"}
+      }
     },
     {
       "words": [
@@ -6844,7 +7172,15 @@
         "modelled"
       ],
       "number": "1.678866525",
-      "description": "the benchmarks of the precursors weighted by their quantity per tonne of the tube: 1.03 x 1.6299675 of the coil; tube forming and zinc have no benchmark"
+      "description": "the benchmarks of the precursors weighted by their quantity per tonne of the tube: 1.03 x 1.6299675 of the coil; tube forming and zinc have no benchmark",
+      "translations": {
+        "de": {"description": "die Benchmarks der Vorprodukte, gewichtet mit ihrer Menge pro Tonne des Rohrs: 1,03 x 1,6299675 des Coils; Rohrformung und Zink haben keinen Benchmark"},
+        "it": {"description": "i parametri di riferimento dei precursori ponderati con la loro quantità per tonnellata del tubo: 1,03 x 1,6299675 del rotolo; la formatura del tubo e lo zinco non hanno un parametro di riferimento"},
+        "fr": {"description": "les référentiels des précurseurs pondérés par leur quantité par tonne du tube : 1,03 x 1,6299675 de la bobine ; le formage du tube et le zinc n'ont pas de référentiel"},
+        "es": {"description": "los parámetros de referencia de los precursores ponderados con su cantidad por tonelada del tubo: 1,03 x 1,6299675 de la bobina; el conformado del tubo y el zinc no tienen parámetro de referencia"},
+        "zh": {"description": "前体的基准，按其每吨管的用量加权：卷的1.03 x 1.6299675；管材成型和锌没有基准"},
+        "ar": {"description": "المعايير المرجعية للسلائف مرجّحة بكميتها لكل طن من الأنبوب: 1.03 x 1.6299675 للفافة؛ وليس لتشكيل الأنابيب والزنك معيار مرجعي"}
+      }
     },
     {
       "words": [
@@ -6854,7 +7190,15 @@
         "modelled"
       ],
       "number": "2.27875",
-      "description": "0.1 own direct emission + 1.05 x 2.075 of the crude steel"
+      "description": "0.1 own direct emission + 1.05 x 2.075 of the crude steel",
+      "translations": {
+        "de": {"description": "0,1 eigene direkte Emission + 1,05 x 2,075 des Rohstahls"},
+        "it": {"description": "0,1 di emissione diretta propria + 1,05 x 2,075 dell'acciaio grezzo"},
+        "fr": {"description": "0,1 d'émission directe propre + 1,05 x 2,075 de l'acier brut"},
+        "es": {"description": "0,1 de emisión directa propia + 1,05 x 2,075 del acero bruto"},
+        "zh": {"description": "自身直接排放0.1 + 粗钢的1.05 x 2.075"},
+        "ar": {"description": "0.1 انبعاث مباشر ذاتي + 1.05 x 2.075 للصلب الخام"}
+      }
     },
     {
       "words": [
@@ -6864,7 +7208,15 @@
         "modelled"
       ],
       "number": "2.5102345",
-      "description": "2.27875 under the rules + the own electricity 0.044, transport 0.0096 and capital goods 0.01 + 1.05 x 0.15989 of the crude steel outside the rules"
+      "description": "2.27875 under the rules + the own electricity 0.044, transport 0.0096 and capital goods 0.01 + 1.05 x 0.15989 of the crude steel outside the rules",
+      "translations": {
+        "de": {"description": "2,27875 nach den Regeln + der eigene Strom 0,044, der Transport 0,0096 und die Investitionsgüter 0,01 + 1,05 x 0,15989 des Rohstahls außerhalb der Regeln"},
+        "it": {"description": "2,27875 secondo le regole + l'elettricità propria 0,044, il trasporto 0,0096 e i beni strumentali 0,01 + 1,05 x 0,15989 dell'acciaio grezzo al di fuori delle regole"},
+        "fr": {"description": "2,27875 selon les règles + l'électricité propre 0,044, le transport 0,0096 et les biens d'équipement 0,01 + 1,05 x 0,15989 de l'acier brut hors des règles"},
+        "es": {"description": "2,27875 según las normas + la electricidad propia 0,044, el transporte 0,0096 y los bienes de capital 0,01 + 1,05 x 0,15989 del acero bruto fuera de las normas"},
+        "zh": {"description": "按规则的2.27875 + 自身电力0.044、运输0.0096和资本品0.01 + 规则之外粗钢的1.05 x 0.15989"},
+        "ar": {"description": "2.27875 وفق القواعد + الكهرباء الذاتية 0.044 والنقل 0.0096 والسلع الرأسمالية 0.01 + 1.05 x 0.15989 للصلب الخام خارج القواعد"}
+      }
     },
     {
       "words": [
@@ -6874,7 +7226,15 @@
         "modelled"
       ],
       "number": "1.6299675",
-      "description": "1.05 x 1.55235 of the crude steel; rolling has no benchmark of its own"
+      "description": "1.05 x 1.55235 of the crude steel; rolling has no benchmark of its own",
+      "translations": {
+        "de": {"description": "1,05 x 1,55235 des Rohstahls; das Walzen hat keinen eigenen Benchmark"},
+        "it": {"description": "1,05 x 1,55235 dell'acciaio grezzo; la laminazione non ha un parametro di riferimento proprio"},
+        "fr": {"description": "1,05 x 1,55235 de l'acier brut ; le laminage n'a pas de référentiel propre"},
+        "es": {"description": "1,05 x 1,55235 del acero bruto; el laminado no tiene un parámetro de referencia propio"},
+        "zh": {"description": "粗钢的1.05 x 1.55235；轧制没有自己的基准"},
+        "ar": {"description": "1.05 x 1.55235 للصلب الخام؛ وليس للدرفلة معيار مرجعي خاص بها"}
+      }
     },
     {
       "words": [
@@ -6884,7 +7244,15 @@
         "modelled"
       ],
       "number": "2.075",
-      "description": "1.6 own direct emission + 0.35 x 0.5 of the coke + 1.2 x 0.25 of the sintered ore"
+      "description": "1.6 own direct emission + 0.35 x 0.5 of the coke + 1.2 x 0.25 of the sintered ore",
+      "translations": {
+        "de": {"description": "1,6 eigene direkte Emission + 0,35 x 0,5 des Kokses + 1,2 x 0,25 des Sintererzes"},
+        "it": {"description": "1,6 di emissione diretta propria + 0,35 x 0,5 del coke + 1,2 x 0,25 del minerale sinterizzato"},
+        "fr": {"description": "1,6 d'émission directe propre + 0,35 x 0,5 du coke + 1,2 x 0,25 du minerai aggloméré"},
+        "es": {"description": "1,6 de emisión directa propia + 0,35 x 0,5 del coque + 1,2 x 0,25 del mineral sinterizado"},
+        "zh": {"description": "自身直接排放1.6 + 焦炭的0.35 x 0.5 + 烧结矿的1.2 x 0.25"},
+        "ar": {"description": "1.6 انبعاث مباشر ذاتي + 0.35 x 0.5 لفحم الكوك + 1.2 x 0.25 للخام الملبد"}
+      }
     },
     {
       "words": [
@@ -6894,7 +7262,15 @@
         "modelled"
       ],
       "number": "2.23489",
-      "description": "2.075 under the rules + the own electricity 0.0264 and capital goods 0.02 + 0.35 x 0.0582 of the coke + 1.2 x 0.0776 of the sintered ore outside the rules"
+      "description": "2.075 under the rules + the own electricity 0.0264 and capital goods 0.02 + 0.35 x 0.0582 of the coke + 1.2 x 0.0776 of the sintered ore outside the rules",
+      "translations": {
+        "de": {"description": "2,075 nach den Regeln + der eigene Strom 0,0264 und die Investitionsgüter 0,02 + 0,35 x 0,0582 des Kokses + 1,2 x 0,0776 des Sintererzes außerhalb der Regeln"},
+        "it": {"description": "2,075 secondo le regole + l'elettricità propria 0,0264 e i beni strumentali 0,02 + 0,35 x 0,0582 del coke + 1,2 x 0,0776 del minerale sinterizzato al di fuori delle regole"},
+        "fr": {"description": "2,075 selon les règles + l'électricité propre 0,0264 et les biens d'équipement 0,02 + 0,35 x 0,0582 du coke + 1,2 x 0,0776 du minerai aggloméré hors des règles"},
+        "es": {"description": "2,075 según las normas + la electricidad propia 0,0264 y los bienes de capital 0,02 + 0,35 x 0,0582 del coque + 1,2 x 0,0776 del mineral sinterizado fuera de las normas"},
+        "zh": {"description": "按规则的2.075 + 自身电力0.0264和资本品0.02 + 规则之外焦炭的0.35 x 0.0582 + 规则之外烧结矿的1.2 x 0.0776"},
+        "ar": {"description": "2.075 وفق القواعد + الكهرباء الذاتية 0.0264 والسلع الرأسمالية 0.02 + 0.35 x 0.0582 لفحم الكوك + 1.2 x 0.0776 للخام الملبد خارج القواعد"}
+      }
     },
     {
       "words": [
@@ -6904,7 +7280,15 @@
         "modelled"
       ],
       "number": "1.55235",
-      "description": "the hot metal benchmark 1.288 + 0.35 x 0.217 of the coke + 1.2 x 0.157 of the sintered ore"
+      "description": "the hot metal benchmark 1.288 + 0.35 x 0.217 of the coke + 1.2 x 0.157 of the sintered ore",
+      "translations": {
+        "de": {"description": "der Benchmark für flüssiges Roheisen 1,288 + 0,35 x 0,217 des Kokses + 1,2 x 0,157 des Sintererzes"},
+        "it": {"description": "il parametro di riferimento della ghisa liquida 1,288 + 0,35 x 0,217 del coke + 1,2 x 0,157 del minerale sinterizzato"},
+        "fr": {"description": "le référentiel de la fonte liquide 1,288 + 0,35 x 0,217 du coke + 1,2 x 0,157 du minerai aggloméré"},
+        "es": {"description": "el parámetro de referencia del arrabio líquido 1,288 + 0,35 x 0,217 del coque + 1,2 x 0,157 del mineral sinterizado"},
+        "zh": {"description": "铁水基准1.288 + 焦炭的0.35 x 0.217 + 烧结矿的1.2 x 0.157"},
+        "ar": {"description": "المعيار المرجعي للحديد المنصهر 1.288 + 0.35 x 0.217 لفحم الكوك + 1.2 x 0.157 للخام الملبد"}
+      }
     },
     {
       "words": [
@@ -6914,7 +7298,15 @@
         "modelled"
       ],
       "number": "0.5",
-      "description": "the own direct emission, coke has no sub-parts"
+      "description": "the own direct emission, coke has no sub-parts",
+      "translations": {
+        "de": {"description": "die eigene direkte Emission, Koks hat keine Unterteile"},
+        "it": {"description": "l'emissione diretta propria, il coke non ha sottoparti"},
+        "fr": {"description": "l'émission directe propre, le coke n'a pas de sous-composants"},
+        "es": {"description": "la emisión directa propia, el coque no tiene subcomponentes"},
+        "zh": {"description": "自身直接排放，焦炭没有子部件"},
+        "ar": {"description": "الانبعاث المباشر الذاتي، وليس لفحم الكوك أجزاء فرعية"}
+      }
     },
     {
       "words": [
@@ -6924,7 +7316,15 @@
         "modelled"
       ],
       "number": "0.5582",
-      "description": "0.5 under the rules + the electricity 0.0132 and the transport 0.045"
+      "description": "0.5 under the rules + the electricity 0.0132 and the transport 0.045",
+      "translations": {
+        "de": {"description": "0,5 nach den Regeln + der Strom 0,0132 und der Transport 0,045"},
+        "it": {"description": "0,5 secondo le regole + l'elettricità 0,0132 e il trasporto 0,045"},
+        "fr": {"description": "0,5 selon les règles + l'électricité 0,0132 et le transport 0,045"},
+        "es": {"description": "0,5 según las normas + la electricidad 0,0132 y el transporte 0,045"},
+        "zh": {"description": "按规则的0.5 + 电力0.0132和运输0.045"},
+        "ar": {"description": "0.5 وفق القواعد + الكهرباء 0.0132 والنقل 0.045"}
+      }
     },
     {
       "words": [
@@ -6934,7 +7334,15 @@
         "modelled"
       ],
       "number": "0.25",
-      "description": "the own direct emission, the sintered ore has no sub-parts"
+      "description": "the own direct emission, the sintered ore has no sub-parts",
+      "translations": {
+        "de": {"description": "die eigene direkte Emission, das Sintererz hat keine Unterteile"},
+        "it": {"description": "l'emissione diretta propria, il minerale sinterizzato non ha sottoparti"},
+        "fr": {"description": "l'émission directe propre, le minerai aggloméré n'a pas de sous-composants"},
+        "es": {"description": "la emisión directa propia, el mineral sinterizado no tiene subcomponentes"},
+        "zh": {"description": "自身直接排放，烧结矿没有子部件"},
+        "ar": {"description": "الانبعاث المباشر الذاتي، وليس للخام الملبد أجزاء فرعية"}
+      }
     },
     {
       "words": [
@@ -6944,7 +7352,15 @@
         "modelled"
       ],
       "number": "0.3276",
-      "description": "0.25 under the rules + the electricity 0.0176 and the transport 0.06"
+      "description": "0.25 under the rules + the electricity 0.0176 and the transport 0.06",
+      "translations": {
+        "de": {"description": "0,25 nach den Regeln + der Strom 0,0176 und der Transport 0,06"},
+        "it": {"description": "0,25 secondo le regole + l'elettricità 0,0176 e il trasporto 0,06"},
+        "fr": {"description": "0,25 selon les règles + l'électricité 0,0176 et le transport 0,06"},
+        "es": {"description": "0,25 según las normas + la electricidad 0,0176 y el transporte 0,06"},
+        "zh": {"description": "按规则的0.25 + 电力0.0176和运输0.06"},
+        "ar": {"description": "0.25 وفق القواعد + الكهرباء 0.0176 والنقل 0.06"}
+      }
     },
     {
       "words": [
@@ -6954,7 +7370,15 @@
         "modelled"
       ],
       "number": "3",
-      "description": "the own direct emission, which the page counts in the rules column although zinc is no CBAM good"
+      "description": "the own direct emission, which the page counts in the rules column although zinc is no CBAM good",
+      "translations": {
+        "de": {"description": "die eigene direkte Emission, die die Seite in der Spalte der Regeln zählt, obwohl Zink keine CBAM-Ware ist"},
+        "it": {"description": "l'emissione diretta propria, che la pagina conteggia nella colonna delle regole anche se lo zinco non è una merce CBAM"},
+        "fr": {"description": "l'émission directe propre, que la page compte dans la colonne des règles bien que le zinc ne soit pas une marchandise MACF"},
+        "es": {"description": "la emisión directa propia, que la página cuenta en la columna de las normas aunque el zinc no es una mercancía MAFC"},
+        "zh": {"description": "自身直接排放，尽管锌不是CBAM商品，页面仍将其计入规则一栏"},
+        "ar": {"description": "الانبعاث المباشر الذاتي، الذي تحتسبه الصفحة في عمود القواعد مع أن الزنك ليس سلعة CBAM"}
+      }
     },
     {
       "words": [
@@ -6964,7 +7388,15 @@
         "modelled"
       ],
       "number": "5.7225",
-      "description": "3 under the rules + the electricity 2.66 and the transport 0.0625"
+      "description": "3 under the rules + the electricity 2.66 and the transport 0.0625",
+      "translations": {
+        "de": {"description": "3 nach den Regeln + der Strom 2,66 und der Transport 0,0625"},
+        "it": {"description": "3 secondo le regole + l'elettricità 2,66 e il trasporto 0,0625"},
+        "fr": {"description": "3 selon les règles + l'électricité 2,66 et le transport 0,0625"},
+        "es": {"description": "3 según las normas + la electricidad 2,66 y el transporte 0,0625"},
+        "zh": {"description": "按规则的3 + 电力2.66和运输0.0625"},
+        "ar": {"description": "3 وفق القواعد + الكهرباء 2.66 والنقل 0.0625"}
+      }
     }
   ],
   "calc-validation": [

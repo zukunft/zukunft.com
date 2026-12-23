@@ -254,8 +254,10 @@ class word_names
     const int CANTON_ID = 268;
     const string CITY = 'city';
     const int CITY_ID = 270;
-    // a city that the pod does not have, which the add word suggestions workflow adds and removes again
+    // the city of the saved conceptnet, wikipedia and wikidata answers of the unit tests
     const string HAMBURG = 'Hamburg';
+    // a city that the base data must not have, because the add word suggestions workflow adds and deletes it
+    const string BREMEN = 'Bremen';
     const string ZH = 'Zurich';
     const int ZH_ID = 295;
     const string BE = 'Bern';

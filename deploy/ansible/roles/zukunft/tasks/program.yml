@@ -61,7 +61,7 @@
     owner: root
     group: "{{ zukunft_web_user }}"
     mode: "0640"
-    force: "{{ zukunft_initial_install }}"
+    force: "{{ zukunft_initial_install | bool }}"
   no_log: true
 
 - name: Let the web user write the cache e.g. of the config and the known phrases

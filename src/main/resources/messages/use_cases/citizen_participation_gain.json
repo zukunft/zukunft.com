@@ -2884,6 +2884,14 @@
         "fluid democracy gain for citizen participation 2026"
       ],
       "description": "the assumption of the start page table that fluid democracy decides every binding public decision",
+      "translations": {
+        "de": {"description": "die Annahme der Tabelle auf der Startseite, dass die fließende Demokratie jede verbindliche öffentliche Entscheidung trifft"},
+        "it": {"description": "l'ipotesi della tabella della pagina iniziale che la democrazia fluida prenda ogni decisione pubblica vincolante"},
+        "fr": {"description": "l'hypothèse du tableau de la page d'accueil selon laquelle la démocratie fluide prend chaque décision publique contraignante"},
+        "es": {"description": "el supuesto de la tabla de la página de inicio de que la democracia fluida toma todas las decisiones públicas vinculantes"},
+        "zh": {"description": "首页表格的假设：每一项具有约束力的公共决策都由流动民主作出"},
+        "ar": {"description": "افتراض جدول الصفحة الرئيسية بأن الديمقراطية السائلة تتخذ كل قرار عام ملزم"}
+      },
       "number": 1
     },
     {
@@ -2894,6 +2902,14 @@
         "fluid democracy gain for citizen participation 2026"
       ],
       "description": "the assumption of the start page table that the positions of every citizen enter the decisions, by the own vote or by a delegation",
+      "translations": {
+        "de": {"description": "die Annahme der Tabelle auf der Startseite, dass die Positionen aller Bürger in die Entscheidungen einfließen, durch die eigene Stimme oder durch eine Delegation"},
+        "it": {"description": "l'ipotesi della tabella della pagina iniziale che le posizioni di ogni cittadino entrino nelle decisioni, con il proprio voto o tramite una delega"},
+        "fr": {"description": "l'hypothèse du tableau de la page d'accueil selon laquelle les positions de chaque citoyen entrent dans les décisions, par son propre vote ou par une délégation"},
+        "es": {"description": "el supuesto de la tabla de la página de inicio de que las posiciones de cada ciudadano entran en las decisiones, mediante el voto propio o mediante una delegación"},
+        "zh": {"description": "首页表格的假设：每个公民的立场都通过自己投票或委托投票进入决策"},
+        "ar": {"description": "افتراض جدول الصفحة الرئيسية بأن مواقف كل مواطن تدخل في القرارات، بتصويته الشخصي أو بالتفويض"}
+      },
       "number": 1
     },
     {
@@ -2904,6 +2920,14 @@
         "fluid democracy gain for citizen participation 2026"
       ],
       "description": "the assumption of the start page table that the argument level voting restores half of the positions lost in a binary referendum (problem_citizen_participation.json); no source states it",
+      "translations": {
+        "de": {"description": "die Annahme der Tabelle auf der Startseite, dass die Abstimmung auf Argumentebene die Hälfte der in einem binären Referendum verlorenen Positionen wiederherstellt (problem_citizen_participation.json); keine Quelle gibt dies an"},
+        "it": {"description": "l'ipotesi della tabella della pagina iniziale che il voto a livello di argomenti ripristini metà delle posizioni perse in un referendum binario (problem_citizen_participation.json); nessuna fonte lo indica"},
+        "fr": {"description": "l'hypothèse du tableau de la page d'accueil selon laquelle le vote au niveau des arguments rétablit la moitié des positions perdues dans un référendum binaire (problem_citizen_participation.json) ; aucune source ne l'indique"},
+        "es": {"description": "el supuesto de la tabla de la página de inicio de que la votación a nivel de argumentos restablece la mitad de las posiciones perdidas en un referéndum binario (problem_citizen_participation.json); ninguna fuente lo indica"},
+        "zh": {"description": "首页表格的假设：论据层面投票恢复二元公投中丧失的立场的一半（problem_citizen_participation.json）；没有来源给出该数值"},
+        "ar": {"description": "افتراض جدول الصفحة الرئيسية بأن التصويت على مستوى الحجج يستعيد نصف المواقف المفقودة في استفتاء ثنائي (problem_citizen_participation.json)؛ ولا يذكر ذلك أي مصدر"}
+      },
       "number": 0.5
     },
     {
@@ -2915,6 +2939,14 @@
         "fluid democracy gain for citizen participation 2026"
       ],
       "description": "the potential loss of the citizen participation row of the start page table: the world GDP of 110.047109 trillion EUR times the annual loss share of 0.222 percent of the loss calculator of citizen participation (problem_citizen_participation.json)",
+      "translations": {
+        "de": {"description": "der potenzielle Verlust der Zeile Bürgerbeteiligung der Tabelle auf der Startseite: das Welt-BIP von 110,047109 Billionen EUR mal der jährliche Verlustanteil von 0,222 Prozent aus dem Verlustrechner zur Bürgerbeteiligung (problem_citizen_participation.json)"},
+        "it": {"description": "la perdita potenziale della riga partecipazione dei cittadini della tabella della pagina iniziale: il PIL mondiale di 110,047109 migliaia di miliardi di EUR moltiplicato per la quota di perdita annua dello 0,222 per cento del calcolatore della perdita da mancata partecipazione dei cittadini (problem_citizen_participation.json)"},
+        "fr": {"description": "la perte potentielle de la ligne participation citoyenne du tableau de la page d'accueil : le PIB mondial de 110,047109 billions d'EUR multiplié par la part de perte annuelle de 0,222 pour cent du calculateur de la perte due au manque de participation citoyenne (problem_citizen_participation.json)"},
+        "es": {"description": "la pérdida potencial de la fila participación ciudadana de la tabla de la página de inicio: el PIB mundial de 110,047109 billones de EUR multiplicado por la proporción de pérdida anual del 0,222 por ciento de la calculadora de la pérdida por falta de participación ciudadana (problem_citizen_participation.json)"},
+        "zh": {"description": "首页表格中公民参与一行的潜在损失：110.047109 万亿 EUR 的世界 GDP 乘以公民参与损失计算器得出的 0.222% 年度损失份额（problem_citizen_participation.json）"},
+        "ar": {"description": "الخسارة المحتملة لصف مشاركة المواطنين في جدول الصفحة الرئيسية: الناتج المحلي الإجمالي العالمي البالغ 110.047109 تريليون EUR مضروبًا في حصة الخسارة السنوية البالغة 0.222 في المئة من حاسبة الخسارة الناتجة عن نقص مشاركة المواطنين (problem_citizen_participation.json)"}
+      },
       "number": 0.244305
     },
     {
@@ -2952,6 +2984,14 @@
         "fluid democracy gain for citizen participation low scenario"
       ],
       "description": "kept at the assumption of the start page table, because no measured share of the public decisions decided by fluid democracy is known",
+      "translations": {
+        "de": {"description": "bei der Annahme der Tabelle auf der Startseite belassen, weil kein gemessener Anteil der öffentlichen Entscheidungen bekannt ist, die durch fließende Demokratie getroffen werden"},
+        "it": {"description": "mantenuto all'ipotesi della tabella della pagina iniziale, perché non è nota alcuna quota misurata delle decisioni pubbliche prese con la democrazia fluida"},
+        "fr": {"description": "maintenu à l'hypothèse du tableau de la page d'accueil, car aucune part mesurée des décisions publiques prises par la démocratie fluide n'est connue"},
+        "es": {"description": "se mantiene en el supuesto de la tabla de la página de inicio, porque no se conoce ninguna proporción medida de las decisiones públicas tomadas mediante la democracia fluida"},
+        "zh": {"description": "保持首页表格的假设，因为尚无已知的、经测量的由流动民主作出的公共决策份额"},
+        "ar": {"description": "أُبقي على افتراض جدول الصفحة الرئيسية، لأنه لا تُعرف أي حصة مقيسة للقرارات العامة المتخذة عبر الديمقراطية السائلة"}
+      },
       "number": 1
     },
     {
@@ -2963,6 +3003,14 @@
       ],
       "source": "Kling, Kunegis, Hartmann, Strohmaier & Staab 2015",
       "description": "3'658 of the 24'438 members of the German Pirate Party voted more than 10 times on its LiquidFeedback platform from 2010 to 2013, so about 0.15 of the members took part regularly; a lower bound, because the votes of the members who delegated are not counted",
+      "translations": {
+        "de": {"description": "3'658 der 24'438 Mitglieder der Piratenpartei Deutschland haben von 2010 bis 2013 auf deren LiquidFeedback-Plattform mehr als 10 Mal abgestimmt, also hat ein Anteil von etwa 0,15 der Mitglieder regelmäßig teilgenommen; eine Untergrenze, weil die Stimmen der Mitglieder, die delegiert haben, nicht gezählt sind"},
+        "it": {"description": "3'658 dei 24'438 membri del Partito Pirata tedesco hanno votato più di 10 volte sulla sua piattaforma LiquidFeedback dal 2010 al 2013, quindi una quota di circa 0,15 dei membri ha partecipato regolarmente; un limite inferiore, perché i voti dei membri che hanno delegato non sono conteggiati"},
+        "fr": {"description": "3'658 des 24'438 membres du Parti pirate allemand ont voté plus de 10 fois sur sa plateforme LiquidFeedback de 2010 à 2013, soit une part d'environ 0,15 des membres ayant participé régulièrement ; une borne inférieure, car les votes des membres qui ont délégué ne sont pas comptés"},
+        "es": {"description": "3'658 de los 24'438 miembros del Partido Pirata alemán votaron más de 10 veces en su plataforma LiquidFeedback de 2010 a 2013, por lo que una proporción de alrededor de 0,15 de los miembros participó regularmente; un límite inferior, porque no se cuentan los votos de los miembros que delegaron"},
+        "zh": {"description": "德国海盗党的 24'438 名成员中有 3'658 名在 2010 年至 2013 年间在其 LiquidFeedback 平台上投票超过 10 次，因此约 0.15 的成员定期参与；这是下限，因为委托他人投票的成员的票数未计入"},
+        "ar": {"description": "صوّت 3'658 من أعضاء حزب القراصنة الألماني البالغ عددهم 24'438 أكثر من 10 مرات على منصته LiquidFeedback من 2010 إلى 2013، أي أن حصة تبلغ نحو 0.15 من الأعضاء شاركت بانتظام؛ وهذا حد أدنى، لأن أصوات الأعضاء الذين فوّضوا غيرهم غير محتسبة"}
+      },
       "number": 0.15
     },
     {
@@ -2973,6 +3021,14 @@
         "fluid democracy gain for citizen participation low scenario"
       ],
       "description": "kept at the assumption of the start page table, because no study measures the share of the lost positions that the argument level voting restores",
+      "translations": {
+        "de": {"description": "bei der Annahme der Tabelle auf der Startseite belassen, weil keine Studie den Anteil der verlorenen Positionen misst, den die Abstimmung auf Argumentebene wiederherstellt"},
+        "it": {"description": "mantenuto all'ipotesi della tabella della pagina iniziale, perché nessuno studio misura la quota delle posizioni perse che il voto a livello di argomenti ripristina"},
+        "fr": {"description": "maintenu à l'hypothèse du tableau de la page d'accueil, car aucune étude ne mesure la part des positions perdues que le vote au niveau des arguments rétablit"},
+        "es": {"description": "se mantiene en el supuesto de la tabla de la página de inicio, porque ningún estudio mide la proporción de las posiciones perdidas que restablece la votación a nivel de argumentos"},
+        "zh": {"description": "保持首页表格的假设，因为没有研究测量过论据层面投票所恢复的丧失立场的份额"},
+        "ar": {"description": "أُبقي على افتراض جدول الصفحة الرئيسية، لأنه لا توجد دراسة تقيس حصة المواقف المفقودة التي يستعيدها التصويت على مستوى الحجج"}
+      },
       "number": 0.5
     }
   ],

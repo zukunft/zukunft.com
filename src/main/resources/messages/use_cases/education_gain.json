@@ -3166,6 +3166,14 @@
       ],
       "source": "Azevedo et al. (2021) Will every child be able to read by 2030",
       "description": "the World Bank target to reduce the learning poverty by at least half by 2030; if every country reduced it like the top performers of 2000 to 2015, it would fall from 53 to 27 percent, a cut of 49 percent; a reduction of the learning poverty, used here as the share of the loss in GDP",
+      "translations": {
+        "de": {"description": "das Ziel der Weltbank, die Lernarmut bis 2030 mindestens zu halbieren; wenn jedes Land sie so verringern würde wie die leistungsstärksten Länder von 2000 bis 2015, würde sie von 53 auf 27 Prozent fallen, ein Rückgang um 49 Prozent; eine Verringerung der Lernarmut, hier als Anteil am Verlust an BIP verwendet"},
+        "it": {"description": "l'obiettivo della Banca Mondiale di ridurre almeno della metà la povertà di apprendimento entro il 2030; se ogni paese la riducesse come i paesi con i migliori risultati dal 2000 al 2015, scenderebbe dal 53 al 27 per cento, un calo del 49 per cento; una riduzione della povertà di apprendimento, usata qui come quota della perdita di PIL"},
+        "fr": {"description": "l'objectif de la Banque mondiale de réduire la pauvreté des apprentissages d'au moins la moitié d'ici 2030 ; si chaque pays la réduisait comme les pays les plus performants de 2000 à 2015, elle passerait de 53 à 27 pour cent, soit une baisse de 49 pour cent ; une réduction de la pauvreté des apprentissages, utilisée ici comme part de la perte de PIB"},
+        "es": {"description": "el objetivo del Banco Mundial de reducir la pobreza de aprendizajes al menos a la mitad para 2030; si cada país la redujera como los países con mejores resultados de 2000 a 2015, bajaría del 53 al 27 por ciento, un descenso del 49 por ciento; una reducción de la pobreza de aprendizajes, usada aquí como parte de la pérdida de PIB"},
+        "zh": {"description": "世界银行的目标是到 2030 年将学习贫困至少减少一半；如果每个国家都像 2000 至 2015 年表现最好的国家那样减少学习贫困，它将从 53% 降至 27%，即下降 49%；这是学习贫困的减少，此处用作 GDP 损失的份额"},
+        "ar": {"description": "هدف البنك الدولي المتمثل في خفض فقر التعلم إلى النصف على الأقل بحلول عام 2030؛ فلو خفضه كل بلد كما فعلت البلدان الأفضل أداءً من 2000 إلى 2015 لانخفض من 53 إلى 27 في المئة، أي بتراجع قدره 49 في المئة؛ وهو خفض لفقر التعلم يُستخدم هنا كحصة من الخسارة في الناتج المحلي الإجمالي"}
+      },
       "number": 0.5
     },
     {
@@ -3176,6 +3184,14 @@
         "spending gain for education funding share"
       ],
       "description": "one half of the avoidable reduction of the learning poverty needs additional money; no study states this share, the UNESCO financing gap of USD 97 billion per year shows that the money is missing, and the smart buys of the GEEAP show that a part of the reduction needs a better use of the budgets rather than more money",
+      "translations": {
+        "de": {"description": "die Hälfte der vermeidbaren Reduktion der Lernarmut braucht zusätzliches Geld; keine Studie nennt diesen Anteil, die Finanzierungslücke der UNESCO von 97 Milliarden USD pro Jahr zeigt, dass das Geld fehlt, und die Smart Buys des GEEAP zeigen, dass ein Teil der Reduktion eher eine bessere Nutzung der Budgets als mehr Geld braucht"},
+        "it": {"description": "la metà della riduzione evitabile della povertà di apprendimento richiede denaro aggiuntivo; nessuno studio indica questa quota, il divario di finanziamento dell'UNESCO di 97 miliardi di USD all'anno mostra che il denaro manca e gli smart buys del GEEAP mostrano che una parte della riduzione richiede un uso migliore dei bilanci piuttosto che più denaro"},
+        "fr": {"description": "la moitié de la réduction évitable de la pauvreté des apprentissages nécessite de l'argent supplémentaire ; aucune étude n'indique cette part, le déficit de financement de l'UNESCO de 97 milliards d'USD par an montre que l'argent manque, et les smart buys du GEEAP montrent qu'une partie de la réduction nécessite une meilleure utilisation des budgets plutôt que plus d'argent"},
+        "es": {"description": "la mitad de la reducción evitable de la pobreza de aprendizajes necesita dinero adicional; ningún estudio indica esta parte, la brecha de financiamiento de la UNESCO de 97 mil millones de USD al año muestra que falta el dinero, y los smart buys del GEEAP muestran que una parte de la reducción necesita un mejor uso de los presupuestos más que más dinero"},
+        "zh": {"description": "学习贫困可避免的减少中有一半需要额外资金；没有研究给出这一份额，UNESCO 每年 970 亿 USD 的资金缺口表明资金不足，而 GEEAP 的 smart buys 表明，其中一部分减少需要的是更好地利用预算，而不是更多资金"},
+        "ar": {"description": "يحتاج نصف التخفيض القابل للتجنب لفقر التعلم إلى أموال إضافية؛ ولا تذكر أي دراسة هذه الحصة، لكن فجوة التمويل التي حددتها UNESCO والبالغة 97 مليار USD سنويًا تُظهر أن المال ناقص، وتُظهر smart buys الصادرة عن GEEAP أن جزءًا من التخفيض يحتاج إلى استخدام أفضل للميزانيات لا إلى مزيد من المال"}
+      },
       "number": 0.5
     },
     {
@@ -3196,6 +3212,14 @@
         "spending gain for education fulfillment probability"
       ],
       "description": "a probability of two in five that every low and middle income country raises its public spending on education to the needed level and uses it for cost-effective approaches, below even odds because two thirds of these countries cut their education spending after the onset of the pandemic",
+      "translations": {
+        "de": {"description": "eine Wahrscheinlichkeit von zwei zu fünf, dass jedes Land mit niedrigem und mittlerem Einkommen seine öffentlichen Ausgaben für Bildung auf das nötige Niveau erhöht und für kosteneffektive Ansätze einsetzt; sie liegt unter fünfzig zu fünfzig, weil zwei Drittel dieser Länder ihre Bildungsausgaben nach dem Beginn der Pandemie gekürzt haben"},
+        "it": {"description": "una probabilità di due su cinque che ogni paese a basso e medio reddito aumenti la spesa pubblica per l'istruzione al livello necessario e la usi per approcci efficaci in termini di costi, inferiore a una probabilità alla pari perché due terzi di questi paesi hanno tagliato la spesa per l'istruzione dopo l'inizio della pandemia"},
+        "fr": {"description": "une probabilité de deux sur cinq que chaque pays à revenu faible et intermédiaire porte ses dépenses publiques d'éducation au niveau nécessaire et les utilise pour des approches d'un bon rapport coût-efficacité, moins d'une chance sur deux parce que deux tiers de ces pays ont réduit leurs dépenses d'éducation après le début de la pandémie"},
+        "es": {"description": "una probabilidad de dos entre cinco de que cada país de ingresos bajos y medianos eleve su gasto público en educación al nivel necesario y lo use para enfoques costo-efectivos, por debajo de la mitad porque dos tercios de estos países recortaron su gasto en educación tras el inicio de la pandemia"},
+        "zh": {"description": "每个低收入和中等收入国家都将公共教育支出提高到所需水平并用于具有成本效益的方法的概率为五分之二，低于一半，因为这些国家中有三分之二在疫情开始后削减了教育支出"},
+        "ar": {"description": "احتمال قدره اثنان من خمسة أن يرفع كل بلد منخفض ومتوسط الدخل إنفاقه العام على التعليم إلى المستوى المطلوب وأن يستخدمه في نُهج فعالة من حيث التكلفة، وهو أقل من النصف لأن ثلثي هذه البلدان خفضا إنفاقهما على التعليم بعد بداية الجائحة"}
+      },
       "number": 0.4
     },
     {
@@ -3217,6 +3241,14 @@
         "spending gain for education potential loss"
       ],
       "description": "the potential loss of education per year of the start page table: the world GDP of 110.047109 trillion times the assumed 0.4998 percent that the learning poverty costs per year (problem_education.json), rounded as the table shows it",
+      "translations": {
+        "de": {"description": "der potenzielle Verlust der Bildung pro Jahr aus der Tabelle der Startseite: das Welt-BIP von 110,047109 Billionen mal die angenommenen 0,4998 Prozent, die die Lernarmut pro Jahr kostet (problem_education.json), gerundet, wie die Tabelle es zeigt"},
+        "it": {"description": "la perdita potenziale dell'istruzione all'anno della tabella della pagina iniziale: il PIL mondiale di 110,047109 migliaia di miliardi moltiplicato per lo 0,4998 per cento ipotizzato che la povertà di apprendimento costa all'anno (problem_education.json), arrotondato come lo mostra la tabella"},
+        "fr": {"description": "la perte potentielle de l'éducation par an du tableau de la page d'accueil : le PIB mondial de 110,047109 billions multiplié par les 0,4998 pour cent supposés que la pauvreté des apprentissages coûte par an (problem_education.json), arrondi comme le tableau l'affiche"},
+        "es": {"description": "la pérdida potencial de la educación al año de la tabla de la página de inicio: el PIB mundial de 110,047109 billones multiplicado por el 0,4998 por ciento supuesto que cuesta al año la pobreza de aprendizajes (problem_education.json), redondeado como lo muestra la tabla"},
+        "zh": {"description": "首页表格中教育每年的潜在损失：110.047109 万亿的世界 GDP 乘以假定学习贫困每年造成的 0.4998% 的成本（problem_education.json），并按表格显示的方式取整"},
+        "ar": {"description": "الخسارة المحتملة للتعليم سنويًا في جدول الصفحة الرئيسية: الناتج المحلي الإجمالي العالمي البالغ 110.047109 تريليون مضروبًا في النسبة المفترضة البالغة 0.4998 في المئة التي يكلفها فقر التعلم سنويًا (problem_education.json)، مقرّبًا كما يعرضه الجدول"}
+      },
       "number": 0.55
     },
     {
@@ -3228,6 +3260,14 @@
         "spending gain for education potential loss"
       ],
       "description": "the confidence of 20 percent that the start page uses for the 80 percent probability range of the potential loss of education",
+      "translations": {
+        "de": {"description": "die Konfidenz von 20 Prozent, die die Startseite für den 80-Prozent-Wahrscheinlichkeitsbereich des potenziellen Verlusts der Bildung verwendet"},
+        "it": {"description": "la confidenza del 20 per cento che la pagina iniziale usa per l'intervallo di probabilità dell'80 per cento della perdita potenziale dell'istruzione"},
+        "fr": {"description": "la confiance de 20 pour cent que la page d'accueil utilise pour l'intervalle de probabilité de 80 pour cent de la perte potentielle de l'éducation"},
+        "es": {"description": "la confianza del 20 por ciento que la página de inicio usa para el intervalo de probabilidad del 80 por ciento de la pérdida potencial de la educación"},
+        "zh": {"description": "首页对教育潜在损失的 80% 概率区间所采用的 20% 置信度"},
+        "ar": {"description": "درجة الثقة البالغة 20 في المئة التي تستخدمها الصفحة الرئيسية لنطاق الاحتمال البالغ 80 في المئة للخسارة المحتملة للتعليم"}
+      },
       "number": 0.2
     }
   ],

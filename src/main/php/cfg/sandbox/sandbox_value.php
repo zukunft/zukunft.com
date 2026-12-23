@@ -1896,23 +1896,13 @@ class sandbox_value extends sandbox_multi
         $qp = $this->sql_common($sc, $sc_par_lst, $ext, $id_ext);
         // use the query name for the sql creation
         $sc->set_name($qp->name);
-        // the value might have more than one unique db key
-        $id_fields = $this->sql_id_fields();
-        // get the db key values related to the db prime key
-        $id_lst = $this->sql_id_val($id_fields);
-        // add the user id if a user-specific value should be saved, but not for the rows of all users (USER_TBL)
+        // the key has the user id if a user-specific value should be saved, but not for the rows of all users (USER_TBL)
+        $key_par_lst = new sql_type_list([sql_type::UPDATE]);
         if ($sc_par_lst->is_usr_tbl_and_select()) {
-            if (!is_array($id_fields)) {
-                $id_fields = [$id_fields];
-            }
-            $id_fields[] = user_db::FLD_ID;
-            if (!is_array($id_lst)) {
-                $id_lst = [$id_lst];
-            }
-            $id_lst[] = $this->get_user()->id;
+            $key_par_lst->add(sql_type::USER);
         }
         // finally actually create the sql
-        $qp->sql = $sc->create_sql_update($id_fields, $id_lst, $fvt_lst);
+        $qp->sql = $sc->create_sql_update_fvt($this->id_fvt_lst($key_par_lst), $fvt_lst);
         // and remember the parameters used
         $qp->par = $sc->par_values();
         return $qp;
@@ -2069,39 +2059,6 @@ class sandbox_value extends sandbox_multi
         // create the prepared function call
         // the values are given by pg_execute and never become part of the sql (sql injection)
         return $sc->sql_call($qp, $qp->name, $par_lst_out);
-    }
-
-    /**
-     * @return string|array with the id field name or with the array of id fields
-     */
-    private function sql_id_fields(): string|array
-    {
-        if ($this->grp()->is_prime()) {
-            return $this->grp()->id_names(true);
-        } else {
-            return $this->id_field();
-        }
-    }
-
-    /**
-     * @param string|array $id_fields the id field name or with the array of id fields
-     * @return int|string|array with the unique db key or with the array of keys that in combination are unique
-     */
-    private function sql_id_val(string|array $id_fields): int|string|array
-    {
-        $id = $this->id();
-        if (is_array($id_fields)) {
-            $grp_id = new group_id();
-            $id_lst = $grp_id->get_array($id, true);
-            foreach ($id_lst as $key => $value) {
-                if ($value == null) {
-                    $id_lst[$key] = 0;
-                }
-            }
-        } else {
-            $id_lst = $id;
-        }
-        return $id_lst;
     }
 
 

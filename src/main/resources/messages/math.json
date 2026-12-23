@@ -9120,7 +9120,15 @@
       "number": "6.283185307179586",
       "share": "public",
       "source": "by definition",
-      "description": "tau is defined as two times pi"
+      "description": "tau is defined as two times pi",
+      "translations": {
+        "de": {"description": "Tau ist als zweimal Pi definiert"},
+        "it": {"description": "tau è definito come due volte pi greco"},
+        "fr": {"description": "tau est défini comme deux fois pi"},
+        "es": {"description": "tau se define como dos veces pi"},
+        "zh": {"description": "τ 定义为 π 的两倍"},
+        "ar": {"description": "يُعرَّف تاو بأنه ضعف باي"}
+      }
     },
     {
       "words": [
@@ -9129,7 +9137,15 @@
       "number": "1.618033988749895",
       "share": "public",
       "source": "by definition",
-      "description": "the golden ratio is defined as (1 + square root of 5) / 2"
+      "description": "the golden ratio is defined as (1 + square root of 5) / 2",
+      "translations": {
+        "de": {"description": "der Goldene Schnitt ist als (1 + Quadratwurzel aus 5) / 2 definiert"},
+        "it": {"description": "il rapporto aureo è definito come (1 + radice quadrata di 5) / 2"},
+        "fr": {"description": "le nombre d'or est défini comme (1 + racine carrée de 5) / 2"},
+        "es": {"description": "la proporción áurea se define como (1 + raíz cuadrada de 5) / 2"},
+        "zh": {"description": "黄金比例定义为（1 + 5 的平方根）/ 2"},
+        "ar": {"description": "تُعرَّف النسبة الذهبية بأنها (1 + الجذر التربيعي للعدد 5) / 2"}
+      }
     }
   ]
 }

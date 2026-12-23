@@ -402,9 +402,9 @@ class phrase_list_read_tests
     {
         $from_name = $trp->get_from()?->name();
         $to_name = $trp->get_to()?->name();
-        // Hamburg is no reserved test name, but only the add word workflow writes it with its
-        // "is a" triples e.g. "Hamburg (big city)" (see word_write_url_tests::add_word_with_suggestions)
-        $test_names = array_merge(word_names::TEST_WORDS, [word_names::HAMBURG]);
+        // Bremen is no reserved test name, but only the add word workflow writes it with its
+        // "is a" triples e.g. "Bremen (big city)" (see word_write_url_tests::add_word_with_suggestions)
+        $test_names = array_merge(word_names::TEST_WORDS, [word_names::BREMEN]);
         return (in_array($from_name, $test_names) or in_array($to_name, $test_names));
     }
 

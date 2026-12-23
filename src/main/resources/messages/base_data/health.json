@@ -784,7 +784,15 @@
         "assumed"
       ],
       "number": "0.005",
-      "description": "an illustrative incidence of 0.5 percent of the population per year for a chronic disease, used to show the steady-state identity prevalence = incidence times duration of Rothman, Greenland & Lash (2008), Modern Epidemiology, which states no such number"
+      "description": "an illustrative incidence of 0.5 percent of the population per year for a chronic disease, used to show the steady-state identity prevalence = incidence times duration of Rothman, Greenland & Lash (2008), Modern Epidemiology, which states no such number",
+      "translations": {
+        "de": {"description": "eine beispielhafte Inzidenz einer chronischen Krankheit von 0,5 Prozent der Bevölkerung pro Jahr, die die Gleichgewichtsbeziehung Prävalenz = Inzidenz mal Dauer von Rothman, Greenland & Lash (2008), Modern Epidemiology, zeigt, wo keine solche Zahl steht"},
+        "it": {"description": "un'incidenza illustrativa dello 0,5 percento della popolazione all'anno per una malattia cronica, usata per mostrare l'identità di stato stazionario prevalenza = incidenza per durata di Rothman, Greenland & Lash (2008), Modern Epidemiology, che non riporta tale numero"},
+        "fr": {"description": "une incidence illustrative de 0,5 pour cent de la population par an pour une maladie chronique, utilisée pour montrer l'identité d'état stationnaire prévalence = incidence fois durée de Rothman, Greenland & Lash (2008), Modern Epidemiology, qui n'indique pas un tel nombre"},
+        "es": {"description": "una incidencia ilustrativa del 0,5 por ciento de la población al año para una enfermedad crónica, usada para mostrar la identidad de estado estacionario prevalencia = incidencia por duración de Rothman, Greenland & Lash (2008), Modern Epidemiology, que no indica tal número"},
+        "zh": {"description": "慢性病每年占人口 0.5% 的示例发病率，用于说明 Rothman、Greenland & Lash (2008)《Modern Epidemiology》中的稳态恒等式：患病率 = 发病率乘以病程；该书未给出这一数字"},
+        "ar": {"description": "معدل حدوث توضيحي قدره 0.5 بالمئة من السكان سنويًا لمرض مزمن، يُستخدم لبيان علاقة الحالة المستقرة: الانتشار = الحدوث مضروبًا في المدة، من Rothman, Greenland & Lash (2008), Modern Epidemiology، الذي لا يذكر مثل هذا الرقم"}
+      }
     },
     {
       "words": [
@@ -794,7 +802,15 @@
         "assumed"
       ],
       "number": "10",
-      "description": "an illustrative average duration of 10 years for a chronic disease, used to show the steady-state identity prevalence = incidence times duration of Rothman, Greenland & Lash (2008), which states no such number"
+      "description": "an illustrative average duration of 10 years for a chronic disease, used to show the steady-state identity prevalence = incidence times duration of Rothman, Greenland & Lash (2008), which states no such number",
+      "translations": {
+        "de": {"description": "eine beispielhafte durchschnittliche Dauer einer chronischen Krankheit von 10 Jahren, die die Gleichgewichtsbeziehung Prävalenz = Inzidenz mal Dauer von Rothman, Greenland & Lash (2008) zeigt, wo keine solche Zahl steht"},
+        "it": {"description": "una durata media illustrativa di 10 anni per una malattia cronica, usata per mostrare l'identità di stato stazionario prevalenza = incidenza per durata di Rothman, Greenland & Lash (2008), che non riporta tale numero"},
+        "fr": {"description": "une durée moyenne illustrative de 10 ans pour une maladie chronique, utilisée pour montrer l'identité d'état stationnaire prévalence = incidence fois durée de Rothman, Greenland & Lash (2008), qui n'indique pas un tel nombre"},
+        "es": {"description": "una duración media ilustrativa de 10 años para una enfermedad crónica, usada para mostrar la identidad de estado estacionario prevalencia = incidencia por duración de Rothman, Greenland & Lash (2008), que no indica tal número"},
+        "zh": {"description": "慢性病 10 年的示例平均病程，用于说明 Rothman、Greenland & Lash (2008) 中的稳态恒等式：患病率 = 发病率乘以病程；该书未给出这一数字"},
+        "ar": {"description": "متوسط مدة توضيحي قدره 10 سنوات لمرض مزمن، يُستخدم لبيان علاقة الحالة المستقرة: الانتشار = الحدوث مضروبًا في المدة، من Rothman, Greenland & Lash (2008)، الذي لا يذكر مثل هذا الرقم"}
+      }
     },
     {
       "words": [
@@ -803,7 +819,15 @@
         "assumed"
       ],
       "number": "10",
-      "description": "an illustrative number of life years gained by a treatment, used to show the QALY of Weinstein & Stason (1977, NEJM 296:716-721), which states no such number"
+      "description": "an illustrative number of life years gained by a treatment, used to show the QALY of Weinstein & Stason (1977, NEJM 296:716-721), which states no such number",
+      "translations": {
+        "de": {"description": "eine beispielhafte Zahl der durch eine Behandlung gewonnenen Lebensjahre, die das QALY von Weinstein & Stason (1977, NEJM 296:716-721) zeigt, wo keine solche Zahl steht"},
+        "it": {"description": "un numero illustrativo di anni di vita guadagnati con un trattamento, usato per mostrare il QALY di Weinstein & Stason (1977, NEJM 296:716-721), che non riporta tale numero"},
+        "fr": {"description": "un nombre illustratif d'années de vie gagnées par un traitement, utilisé pour montrer le QALY de Weinstein & Stason (1977, NEJM 296:716-721), qui n'indique pas un tel nombre"},
+        "es": {"description": "un número ilustrativo de años de vida ganados con un tratamiento, usado para mostrar el QALY de Weinstein & Stason (1977, NEJM 296:716-721), que no indica tal número"},
+        "zh": {"description": "一种治疗所获得生命年的示例数字，用于说明 Weinstein & Stason (1977, NEJM 296:716-721) 的 QALY；该文未给出这一数字"},
+        "ar": {"description": "عدد توضيحي لسنوات العمر المكتسبة بعلاج ما، يُستخدم لبيان QALY لدى Weinstein & Stason (1977, NEJM 296:716-721)، الذي لا يذكر مثل هذا الرقم"}
+      }
     },
     {
       "words": [
@@ -812,7 +836,15 @@
         "assumed"
       ],
       "number": "0.7",
-      "description": "an illustrative health utility of 0.7 between 0 (dead) and 1 (full health), used to show the QALY of Weinstein & Stason (1977), which states no such number"
+      "description": "an illustrative health utility of 0.7 between 0 (dead) and 1 (full health), used to show the QALY of Weinstein & Stason (1977), which states no such number",
+      "translations": {
+        "de": {"description": "ein beispielhafter Gesundheitsnutzwert von 0,7 zwischen 0 (tot) und 1 (volle Gesundheit), der das QALY von Weinstein & Stason (1977) zeigt, wo keine solche Zahl steht"},
+        "it": {"description": "un'utilità di salute illustrativa di 0,7 tra 0 (morto) e 1 (piena salute), usata per mostrare il QALY di Weinstein & Stason (1977), che non riporta tale numero"},
+        "fr": {"description": "une utilité de santé illustrative de 0,7 entre 0 (mort) et 1 (pleine santé), utilisée pour montrer le QALY de Weinstein & Stason (1977), qui n'indique pas un tel nombre"},
+        "es": {"description": "una utilidad de salud ilustrativa de 0,7 entre 0 (muerto) y 1 (salud plena), usada para mostrar el QALY de Weinstein & Stason (1977), que no indica tal número"},
+        "zh": {"description": "介于 0（死亡）和 1（完全健康）之间的示例健康效用值 0.7，用于说明 Weinstein & Stason (1977) 的 QALY；该文未给出这一数字"},
+        "ar": {"description": "منفعة صحية توضيحية قدرها 0.7 بين 0 (وفاة) و1 (صحة تامة)، تُستخدم لبيان QALY لدى Weinstein & Stason (1977)، الذي لا يذكر مثل هذا الرقم"}
+      }
     }
   ],
   "formulas": [

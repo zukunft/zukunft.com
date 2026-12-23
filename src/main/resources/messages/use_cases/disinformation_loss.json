@@ -3307,6 +3307,14 @@
         "disinformation loss discourse share"
       ],
       "description": "the 20 percent of the public discourse that the start page assumes to be disinformation (problem_disinformation.json); the measured share of untrustworthy websites in the US news diet of 2016 is 6 percent (Guess, Nyhan & Reifler 2020)",
+      "translations": {
+        "de": {"description": "die 20 Prozent des öffentlichen Diskurses, die die Startseite als Desinformation annimmt (problem_disinformation.json); der gemessene Anteil nicht vertrauenswürdiger Websites am Nachrichtenkonsum in den USA 2016 beträgt 6 Prozent (Guess, Nyhan & Reifler 2020)"},
+        "it": {"description": "il 20 per cento del discorso pubblico che la pagina iniziale ipotizza essere disinformazione (problem_disinformation.json); la quota misurata di siti web inaffidabili nella dieta informativa statunitense del 2016 è del 6 per cento (Guess, Nyhan & Reifler 2020)"},
+        "fr": {"description": "les 20 pour cent du discours public que la page d'accueil suppose être de la désinformation (problem_disinformation.json) ; la part mesurée des sites web non fiables dans la consommation d'actualités aux États-Unis en 2016 est de 6 pour cent (Guess, Nyhan & Reifler 2020)"},
+        "es": {"description": "el 20 por ciento del discurso público que la página de inicio supone que es desinformación (problem_disinformation.json); la proporción medida de sitios web poco fiables en el consumo de noticias de EE. UU. en 2016 es del 6 por ciento (Guess, Nyhan & Reifler 2020)"},
+        "zh": {"description": "首页假设公共话语中有 20% 是虚假信息（problem_disinformation.json）；2016 年美国新闻消费中不可信网站的实测份额为 6%（Guess, Nyhan & Reifler 2020）"},
+        "ar": {"description": "نسبة 20 في المئة من الخطاب العام التي تفترض الصفحة الرئيسية أنها تضليل إعلامي (problem_disinformation.json)؛ وتبلغ الحصة المقيسة للمواقع غير الجديرة بالثقة في استهلاك الأخبار في الولايات المتحدة عام 2016 نسبة 6 في المئة (Guess, Nyhan & Reifler 2020)"}
+      },
       "number": "0.2"
     },
     {
@@ -3318,6 +3326,14 @@
       ],
       "source": "IMF Fiscal Monitor October 2025",
       "description": "the general government expenditure 2024 of the advanced economies (40.8 percent of GDP), the emerging market and middle-income economies (32.0 percent) and the low-income developing countries (17.9 percent), weighted by an assumed 60, 38 and 2 percent of the world GDP; the IMF states no world average, so the weighted 37 percent is assumed, the same as on the page of the citizen participation",
+      "translations": {
+        "de": {"description": "die Ausgaben des Gesamtstaats 2024 der fortgeschrittenen Volkswirtschaften (40,8 Prozent des BIP), der Schwellenländer und Volkswirtschaften mit mittlerem Einkommen (32,0 Prozent) und der Entwicklungsländer mit niedrigem Einkommen (17,9 Prozent), gewichtet mit angenommenen 60, 38 und 2 Prozent des Welt-BIP; der IWF nennt keinen Weltdurchschnitt, daher werden die gewichteten 37 Prozent angenommen, dieselben wie auf der Seite der Bürgerbeteiligung"},
+        "it": {"description": "la spesa delle amministrazioni pubbliche 2024 delle economie avanzate (40,8 per cento del PIL), delle economie emergenti e a medio reddito (32,0 per cento) e dei paesi in via di sviluppo a basso reddito (17,9 per cento), ponderata con un ipotizzato 60, 38 e 2 per cento del PIL mondiale; il FMI non indica una media mondiale, quindi si ipotizza il 37 per cento ponderato, lo stesso della pagina della partecipazione dei cittadini"},
+        "fr": {"description": "les dépenses des administrations publiques 2024 des économies avancées (40,8 pour cent du PIB), des économies émergentes et à revenu intermédiaire (32,0 pour cent) et des pays en développement à faible revenu (17,9 pour cent), pondérées par une part supposée de 60, 38 et 2 pour cent du PIB mondial ; le FMI n'indique pas de moyenne mondiale, les 37 pour cent pondérés sont donc supposés, les mêmes que sur la page de la participation citoyenne"},
+        "es": {"description": "el gasto de las administraciones públicas de 2024 de las economías avanzadas (40,8 por ciento del PIB), de las economías emergentes y de ingresos medianos (32,0 por ciento) y de los países en desarrollo de bajos ingresos (17,9 por ciento), ponderado por un supuesto 60, 38 y 2 por ciento del PIB mundial; el FMI no indica un promedio mundial, por lo que se supone el 37 por ciento ponderado, el mismo que en la página de la participación ciudadana"},
+        "zh": {"description": "2024 年发达经济体（占 GDP 的 40.8%）、新兴市场和中等收入经济体（32.0%）以及低收入发展中国家（17.9%）的广义政府支出，按假设占世界 GDP 的 60%、38% 和 2% 加权；IMF 未给出世界平均值，因此采用加权得出的 37% 作为假设，与公民参与页面相同"},
+        "ar": {"description": "نفقات الحكومة العامة لعام 2024 في الاقتصادات المتقدمة (40.8 في المئة من الناتج المحلي الإجمالي) واقتصادات الأسواق الصاعدة والاقتصادات متوسطة الدخل (32.0 في المئة) والبلدان النامية منخفضة الدخل (17.9 في المئة)، مرجَّحة بنسب مفترضة قدرها 60 و38 و2 في المئة من الناتج المحلي الإجمالي العالمي؛ ولا يذكر صندوق النقد الدولي متوسطًا عالميًا، ولذلك تُفترض نسبة 37 في المئة المرجَّحة، وهي نفسها المستخدمة في صفحة مشاركة المواطنين"}
+      },
       "number": "0.37"
     },
     {
@@ -3328,6 +3344,14 @@
         "disinformation loss decision damage"
       ],
       "description": "the share of the value of a public spending decision lost if it rests on disinformation; no study measures it, so the 21.9 percent of the actual cost that the average cost overrun of 28 percent of the estimate of public transport projects is (Flyvbjerg, Holm and Buhl) are taken as the proxy of a decision taken on wrong information",
+      "translations": {
+        "de": {"description": "der Anteil des Werts einer öffentlichen Ausgabenentscheidung, der verloren geht, wenn sie auf Desinformation beruht; keine Studie misst ihn, daher dienen die 21,9 Prozent der tatsächlichen Kosten, denen die durchschnittliche Kostenüberschreitung öffentlicher Verkehrsprojekte von 28 Prozent der Schätzung entspricht (Flyvbjerg, Holm and Buhl), als Näherungswert für eine auf falschen Informationen beruhende Entscheidung"},
+        "it": {"description": "la quota del valore di una decisione di spesa pubblica che va persa se si basa sulla disinformazione; nessuno studio la misura, quindi il 21,9 per cento del costo effettivo, a cui corrisponde lo sforamento medio dei costi del 28 per cento della stima dei progetti di trasporto pubblici (Flyvbjerg, Holm and Buhl), è usato come approssimazione per una decisione presa su informazioni errate"},
+        "fr": {"description": "la part de la valeur d'une décision de dépense publique qui est perdue si elle repose sur la désinformation ; aucune étude ne la mesure, les 21,9 pour cent du coût réel auxquels correspond le dépassement moyen des coûts de 28 pour cent de l'estimation des projets de transport publics (Flyvbjerg, Holm and Buhl) servent donc d'approximation pour une décision prise sur la base d'informations fausses"},
+        "es": {"description": "la proporción del valor de una decisión de gasto público que se pierde si se basa en la desinformación; ningún estudio la mide, por lo que el 21,9 por ciento del coste real, al que equivale el sobrecoste medio del 28 por ciento de la estimación de los proyectos públicos de transporte (Flyvbjerg, Holm and Buhl), se toma como aproximación de una decisión tomada con información incorrecta"},
+        "zh": {"description": "公共支出决策若基于虚假信息而损失的价值份额；没有研究对其进行衡量，因此以实际成本的 21.9% 作为基于错误信息的决策的替代指标，它相当于公共交通运输项目平均超出估算成本 28%（Flyvbjerg, Holm and Buhl）"},
+        "ar": {"description": "حصة قيمة قرار الإنفاق العام التي تضيع إذا استند إلى التضليل الإعلامي؛ ولا تقيسها أي دراسة، ولذلك تُتخذ نسبة 21.9 في المئة من التكلفة الفعلية، التي يعادلها متوسط تجاوز التكاليف البالغ 28 في المئة من التقدير في مشاريع النقل العامة (Flyvbjerg, Holm and Buhl)، مؤشرًا بديلًا لقرار متخذ بناءً على معلومات خاطئة"}
+      },
       "number": "0.219"
     },
     {
@@ -3340,6 +3364,14 @@
       ],
       "source": "IMF World Economic Outlook 2024",
       "description": "the IMF world GDP 2024 of solution_prio.json in trillion EUR, as the start page uses it for every problem; the IMF states it in US dollars",
+      "translations": {
+        "de": {"description": "das Welt-BIP 2024 des IWF aus solution_prio.json in Billionen EUR, wie es die Startseite für jedes Problem verwendet; der IWF gibt es in US-Dollar an"},
+        "it": {"description": "il PIL mondiale 2024 del FMI di solution_prio.json in migliaia di miliardi di EUR, come lo usa la pagina iniziale per ogni problema; il FMI lo indica in dollari USA"},
+        "fr": {"description": "le PIB mondial 2024 du FMI de solution_prio.json en billions d'EUR, tel que la page d'accueil l'utilise pour chaque problème ; le FMI l'indique en dollars US"},
+        "es": {"description": "el PIB mundial 2024 del FMI de solution_prio.json en billones de EUR, tal como lo usa la página de inicio para cada problema; el FMI lo indica en dólares estadounidenses"},
+        "zh": {"description": "solution_prio.json 中 IMF 的 2024 年世界 GDP，单位为万亿 EUR，首页对每个问题都使用它；IMF 以美元给出"},
+        "ar": {"description": "الناتج المحلي الإجمالي العالمي لعام 2024 لصندوق النقد الدولي من solution_prio.json بتريليونات EUR، كما تستخدمه الصفحة الرئيسية لكل مشكلة؛ ويذكره الصندوق بالدولار الأمريكي"}
+      },
       "number": "110.047109"
     }
   ],

@@ -980,34 +980,34 @@
     },
     {
       "name": "Delphi method gain for biased information input effect hint",
-      "description": "Share of the reached loss that a Delphi consultation avoids where it is used; an assumed 50 %. The reviews give no effect size in percent but a tally: Delphi groups were more accurate than traditional groups in five studies to one with two ties, and more accurate than the averaged first round or statistical groups in 12 studies to two with two ties {source:Rowe & Wright 1999} {source:Rowe & Wright 2001}",
+      "description": "Share of the reached loss that a Delphi consultation avoids where it is used; an assumed 50 %. The reviews give no effect size in percent but a tally: Delphi groups were more accurate than traditional groups in five studies to one with one or two ties, and more accurate than the averaged first round or statistical groups in 12 studies to two with two ties {source:Rowe & Wright 1999} {source:Rowe & Wright 2001}",
       "from": "Delphi method gain for biased information input effect",
       "verb": "has a",
       "to": "calculator hint",
       "translations": {
         "de": {
           "name": "Hinweis der Eingabe Effekt des Gewinns durch Delphi-Methode bei einseitiger Information",
-          "description": "Anteil des erreichten Verlusts, den eine Delphi-Befragung dort vermeidet, wo sie eingesetzt wird; angenommen werden 50 %. Die Übersichtsarbeiten geben keine Effektgröße in Prozent an, sondern eine Auszählung: Delphi-Gruppen waren genauer als traditionelle Gruppen in fünf Studien zu einer bei zwei Unentschieden und genauer als die gemittelte erste Runde oder statistische Gruppen in 12 Studien zu zwei bei zwei Unentschieden {source:Rowe & Wright 1999} {source:Rowe & Wright 2001}"
+          "description": "Anteil des erreichten Verlusts, den eine Delphi-Befragung dort vermeidet, wo sie eingesetzt wird; angenommen werden 50 %. Die Übersichtsarbeiten geben keine Effektgröße in Prozent an, sondern eine Auszählung: Delphi-Gruppen waren genauer als traditionelle Gruppen in fünf Studien zu einer bei einem oder zwei Unentschieden und genauer als die gemittelte erste Runde oder statistische Gruppen in 12 Studien zu zwei bei zwei Unentschieden {source:Rowe & Wright 1999} {source:Rowe & Wright 2001}"
         },
         "it": {
           "name": "suggerimento dell'input effetto del guadagno da metodo Delphi per informazione distorta",
-          "description": "Quota della perdita raggiunta che una consultazione Delphi evita dove viene usata; si ipotizza il 50 %. Le rassegne non danno una dimensione dell'effetto in percentuale ma un conteggio: i gruppi Delphi sono stati più accurati dei gruppi tradizionali in cinque studi contro uno con due pareggi, e più accurati della media del primo round o dei gruppi statistici in 12 studi contro due con due pareggi {source:Rowe & Wright 1999} {source:Rowe & Wright 2001}"
+          "description": "Quota della perdita raggiunta che una consultazione Delphi evita dove viene usata; si ipotizza il 50 %. Le rassegne non danno una dimensione dell'effetto in percentuale ma un conteggio: i gruppi Delphi sono stati più accurati dei gruppi tradizionali in cinque studi contro uno con uno o due pareggi, e più accurati della media del primo round o dei gruppi statistici in 12 studi contro due con due pareggi {source:Rowe & Wright 1999} {source:Rowe & Wright 2001}"
         },
         "fr": {
           "name": "indication de la saisie effet du gain par méthode Delphi pour information biaisée",
-          "description": "Part de la perte atteinte qu'une consultation Delphi évite là où elle est utilisée ; 50 % sont supposés. Les revues ne donnent pas de taille d'effet en pourcentage mais un décompte : les groupes Delphi ont été plus précis que les groupes traditionnels dans cinq études contre une avec deux égalités, et plus précis que la moyenne du premier tour ou les groupes statistiques dans 12 études contre deux avec deux égalités {source:Rowe & Wright 1999} {source:Rowe & Wright 2001}"
+          "description": "Part de la perte atteinte qu'une consultation Delphi évite là où elle est utilisée ; 50 % sont supposés. Les revues ne donnent pas de taille d'effet en pourcentage mais un décompte : les groupes Delphi ont été plus précis que les groupes traditionnels dans cinq études contre une avec une ou deux égalités, et plus précis que la moyenne du premier tour ou les groupes statistiques dans 12 études contre deux avec deux égalités {source:Rowe & Wright 1999} {source:Rowe & Wright 2001}"
         },
         "es": {
           "name": "indicación de la entrada efecto de la ganancia por método Delphi para información sesgada",
-          "description": "Parte de la pérdida alcanzada que una consulta Delphi evita donde se usa; se supone un 50 %. Las revisiones no dan un tamaño del efecto en porcentaje sino un recuento: los grupos Delphi fueron más precisos que los grupos tradicionales en cinco estudios contra uno con dos empates, y más precisos que la media de la primera ronda o que los grupos estadísticos en 12 estudios contra dos con dos empates {source:Rowe & Wright 1999} {source:Rowe & Wright 2001}"
+          "description": "Parte de la pérdida alcanzada que una consulta Delphi evita donde se usa; se supone un 50 %. Las revisiones no dan un tamaño del efecto en porcentaje sino un recuento: los grupos Delphi fueron más precisos que los grupos tradicionales en cinco estudios contra uno con uno o dos empates, y más precisos que la media de la primera ronda o que los grupos estadísticos en 12 estudios contra dos con dos empates {source:Rowe & Wright 1999} {source:Rowe & Wright 2001}"
         },
         "zh": {
           "name": "德尔菲法对有偏信息的增益效应输入项提示",
-          "description": "德尔菲咨询在使用之处所避免的已触及损失的份额；假设为 50%。综述没有给出以百分比表示的效应量，而是给出计数：德尔菲小组比传统小组更准确的研究为五项对一项（另有两项持平），比第一轮平均值或统计小组更准确的研究为 12 项对两项（另有两项持平）{source:Rowe & Wright 1999} {source:Rowe & Wright 2001}"
+          "description": "德尔菲咨询在使用之处所避免的已触及损失的份额；假设为 50%。综述没有给出以百分比表示的效应量，而是给出计数：德尔菲小组比传统小组更准确的研究为五项对一项（另有一项或两项持平），比第一轮平均值或统计小组更准确的研究为 12 项对两项（另有两项持平）{source:Rowe & Wright 1999} {source:Rowe & Wright 2001}"
         },
         "ar": {
           "name": "تلميح مدخل الأثر لكسب طريقة دلفي في معلومات متحيزة",
-          "description": "حصة الخسارة المشمولة التي تتجنبها استشارة دلفي حيث تُستخدم؛ ويُفترض 50 %. لا تعطي المراجعات حجم أثر بالنسبة المئوية بل إحصاءً: كانت مجموعات دلفي أدق من المجموعات التقليدية في خمس دراسات مقابل دراسة واحدة مع تعادلين، وأدق من متوسط الجولة الأولى أو المجموعات الإحصائية في 12 دراسة مقابل دراستين مع تعادلين {source:Rowe & Wright 1999} {source:Rowe & Wright 2001}"
+          "description": "حصة الخسارة المشمولة التي تتجنبها استشارة دلفي حيث تُستخدم؛ ويُفترض 50 %. لا تعطي المراجعات حجم أثر بالنسبة المئوية بل إحصاءً: كانت مجموعات دلفي أدق من المجموعات التقليدية في خمس دراسات مقابل دراسة واحدة مع تعادل واحد أو تعادلين، وأدق من متوسط الجولة الأولى أو المجموعات الإحصائية في 12 دراسة مقابل دراستين مع تعادلين {source:Rowe & Wright 1999} {source:Rowe & Wright 2001}"
         }
       }
     },
@@ -2179,34 +2179,34 @@
     },
     {
       "name": "Delphi method gain for biased information note literature",
-      "description": "The start page table assumes that the Delphi method reduces the decisions taken on biased information by 15 %. The method lets a panel of anonymous experts answer in several rounds and shows them the answers and reasons of the others between the rounds {source:Linstone & Turoff (1975) Delphi method}. The reviews find that Delphi groups are more accurate than traditional groups in five studies to one with two ties, and more accurate than the averaged first round or statistical groups in 12 studies to two with two ties {source:Rowe & Wright 1999} {source:Rowe & Wright 2001}. So the direction of the effect is supported, but its size is not: the studies mostly compare estimates of almanac questions and short term forecasts, not the loss of public decisions, and no study measures how many decisions use the method. Therefore reach, effect and usage are assumed values that only reproduce the 15 % of the table.",
+      "description": "The start page table assumes that the Delphi method reduces the decisions taken on biased information by 15 %. The method lets a panel of anonymous experts answer in several rounds and shows them the answers and reasons of the others between the rounds {source:Linstone & Turoff (1975) Delphi method}. The reviews find that Delphi groups are more accurate than traditional groups in five studies to one with one or two ties, and more accurate than the averaged first round or statistical groups in 12 studies to two with two ties {source:Rowe & Wright 1999} {source:Rowe & Wright 2001}. So the direction of the effect is supported, but its size is not: the studies mostly compare estimates of almanac questions and short term forecasts, not the loss of public decisions, and no study measures how many decisions use the method. Therefore reach, effect and usage are assumed values that only reproduce the 15 % of the table.",
       "from": "Delphi method gain for biased information notes",
       "verb": "has a",
       "to": "Delphi method loss reduction",
       "translations": {
         "de": {
           "name": "Anmerkung Literatur des Gewinns durch Delphi-Methode bei einseitiger Information",
-          "description": "Die Tabelle der Startseite nimmt an, dass die Delphi-Methode die auf Grundlage einseitiger Information getroffenen Entscheidungen um 15 % verringert. Die Methode lässt ein Gremium anonymer Fachleute in mehreren Runden antworten und zeigt ihnen zwischen den Runden die Antworten und Begründungen der anderen {source:Linstone & Turoff (1975) Delphi method}. Die Übersichtsarbeiten finden, dass Delphi-Gruppen genauer sind als traditionelle Gruppen in fünf Studien zu einer bei zwei Unentschieden und genauer als die gemittelte erste Runde oder statistische Gruppen in 12 Studien zu zwei bei zwei Unentschieden {source:Rowe & Wright 1999} {source:Rowe & Wright 2001}. Die Richtung des Effekts ist also gestützt, seine Größe aber nicht: Die Studien vergleichen meist Schätzungen von Almanachfragen und kurzfristige Prognosen, nicht den Verlust öffentlicher Entscheidungen, und keine Studie misst, wie viele Entscheidungen die Methode nutzen. Daher sind Reichweite, Effekt und Nutzung angenommene Werte, die nur die 15 % der Tabelle nachbilden."
+          "description": "Die Tabelle der Startseite nimmt an, dass die Delphi-Methode die auf Grundlage einseitiger Information getroffenen Entscheidungen um 15 % verringert. Die Methode lässt ein Gremium anonymer Fachleute in mehreren Runden antworten und zeigt ihnen zwischen den Runden die Antworten und Begründungen der anderen {source:Linstone & Turoff (1975) Delphi method}. Die Übersichtsarbeiten finden, dass Delphi-Gruppen genauer sind als traditionelle Gruppen in fünf Studien zu einer bei einem oder zwei Unentschieden und genauer als die gemittelte erste Runde oder statistische Gruppen in 12 Studien zu zwei bei zwei Unentschieden {source:Rowe & Wright 1999} {source:Rowe & Wright 2001}. Die Richtung des Effekts ist also gestützt, seine Größe aber nicht: Die Studien vergleichen meist Schätzungen von Almanachfragen und kurzfristige Prognosen, nicht den Verlust öffentlicher Entscheidungen, und keine Studie misst, wie viele Entscheidungen die Methode nutzen. Daher sind Reichweite, Effekt und Nutzung angenommene Werte, die nur die 15 % der Tabelle nachbilden."
         },
         "it": {
           "name": "nota letteratura del guadagno da metodo Delphi per informazione distorta",
-          "description": "La tabella della pagina iniziale ipotizza che il metodo Delphi riduca del 15 % le decisioni prese sulla base di informazione distorta. Il metodo fa rispondere un panel di esperti anonimi in più round e mostra loro tra un round e l'altro le risposte e le motivazioni degli altri {source:Linstone & Turoff (1975) Delphi method}. Le rassegne rilevano che i gruppi Delphi sono più accurati dei gruppi tradizionali in cinque studi contro uno con due pareggi, e più accurati della media del primo round o dei gruppi statistici in 12 studi contro due con due pareggi {source:Rowe & Wright 1999} {source:Rowe & Wright 2001}. La direzione dell'effetto è quindi supportata, ma non la sua entità: gli studi confrontano per lo più stime di domande da almanacco e previsioni a breve termine, non la perdita delle decisioni pubbliche, e nessuno studio misura quante decisioni usano il metodo. Perciò portata, effetto e utilizzo sono valori ipotizzati che riproducono soltanto il 15 % della tabella."
+          "description": "La tabella della pagina iniziale ipotizza che il metodo Delphi riduca del 15 % le decisioni prese sulla base di informazione distorta. Il metodo fa rispondere un panel di esperti anonimi in più round e mostra loro tra un round e l'altro le risposte e le motivazioni degli altri {source:Linstone & Turoff (1975) Delphi method}. Le rassegne rilevano che i gruppi Delphi sono più accurati dei gruppi tradizionali in cinque studi contro uno con uno o due pareggi, e più accurati della media del primo round o dei gruppi statistici in 12 studi contro due con due pareggi {source:Rowe & Wright 1999} {source:Rowe & Wright 2001}. La direzione dell'effetto è quindi supportata, ma non la sua entità: gli studi confrontano per lo più stime di domande da almanacco e previsioni a breve termine, non la perdita delle decisioni pubbliche, e nessuno studio misura quante decisioni usano il metodo. Perciò portata, effetto e utilizzo sono valori ipotizzati che riproducono soltanto il 15 % della tabella."
         },
         "fr": {
           "name": "note littérature du gain par méthode Delphi pour information biaisée",
-          "description": "Le tableau de la page d'accueil suppose que la méthode Delphi réduit de 15 % les décisions prises sur la base d'une information biaisée. La méthode fait répondre un panel d'experts anonymes en plusieurs tours et leur montre entre les tours les réponses et les justifications des autres {source:Linstone & Turoff (1975) Delphi method}. Les revues constatent que les groupes Delphi sont plus précis que les groupes traditionnels dans cinq études contre une avec deux égalités, et plus précis que la moyenne du premier tour ou les groupes statistiques dans 12 études contre deux avec deux égalités {source:Rowe & Wright 1999} {source:Rowe & Wright 2001}. Le sens de l'effet est donc étayé, mais pas son ampleur : les études comparent surtout des estimations de questions d'almanach et des prévisions à court terme, non la perte des décisions publiques, et aucune étude ne mesure combien de décisions utilisent la méthode. C'est pourquoi la portée, l'effet et l'utilisation sont des valeurs supposées qui ne font que reproduire les 15 % du tableau."
+          "description": "Le tableau de la page d'accueil suppose que la méthode Delphi réduit de 15 % les décisions prises sur la base d'une information biaisée. La méthode fait répondre un panel d'experts anonymes en plusieurs tours et leur montre entre les tours les réponses et les justifications des autres {source:Linstone & Turoff (1975) Delphi method}. Les revues constatent que les groupes Delphi sont plus précis que les groupes traditionnels dans cinq études contre une avec une ou deux égalités, et plus précis que la moyenne du premier tour ou les groupes statistiques dans 12 études contre deux avec deux égalités {source:Rowe & Wright 1999} {source:Rowe & Wright 2001}. Le sens de l'effet est donc étayé, mais pas son ampleur : les études comparent surtout des estimations de questions d'almanach et des prévisions à court terme, non la perte des décisions publiques, et aucune étude ne mesure combien de décisions utilisent la méthode. C'est pourquoi la portée, l'effet et l'utilisation sont des valeurs supposées qui ne font que reproduire les 15 % du tableau."
         },
         "es": {
           "name": "nota literatura de la ganancia por método Delphi para información sesgada",
-          "description": "La tabla de la página de inicio supone que el método Delphi reduce en un 15 % las decisiones tomadas con información sesgada. El método hace que un panel de expertos anónimos responda en varias rondas y les muestra entre las rondas las respuestas y los motivos de los demás {source:Linstone & Turoff (1975) Delphi method}. Las revisiones encuentran que los grupos Delphi son más precisos que los grupos tradicionales en cinco estudios contra uno con dos empates, y más precisos que la media de la primera ronda o que los grupos estadísticos en 12 estudios contra dos con dos empates {source:Rowe & Wright 1999} {source:Rowe & Wright 2001}. Así pues, la dirección del efecto está respaldada, pero no su magnitud: los estudios comparan sobre todo estimaciones de preguntas de almanaque y pronósticos a corto plazo, no la pérdida de las decisiones públicas, y ningún estudio mide cuántas decisiones usan el método. Por ello, el alcance, el efecto y el uso son valores supuestos que solo reproducen el 15 % de la tabla."
+          "description": "La tabla de la página de inicio supone que el método Delphi reduce en un 15 % las decisiones tomadas con información sesgada. El método hace que un panel de expertos anónimos responda en varias rondas y les muestra entre las rondas las respuestas y los motivos de los demás {source:Linstone & Turoff (1975) Delphi method}. Las revisiones encuentran que los grupos Delphi son más precisos que los grupos tradicionales en cinco estudios contra uno con uno o dos empates, y más precisos que la media de la primera ronda o que los grupos estadísticos en 12 estudios contra dos con dos empates {source:Rowe & Wright 1999} {source:Rowe & Wright 2001}. Así pues, la dirección del efecto está respaldada, pero no su magnitud: los estudios comparan sobre todo estimaciones de preguntas de almanaque y pronósticos a corto plazo, no la pérdida de las decisiones públicas, y ningún estudio mide cuántas decisiones usan el método. Por ello, el alcance, el efecto y el uso son valores supuestos que solo reproducen el 15 % de la tabla."
         },
         "zh": {
           "name": "德尔菲法对有偏信息的增益文献注释",
-          "description": "首页表格假设德尔菲法使基于有偏信息作出的决策减少 15%。该方法让一组匿名专家分多轮作答，并在各轮之间向他们展示其他人的答案和理由{source:Linstone & Turoff (1975) Delphi method}。综述发现，德尔菲小组比传统小组更准确的研究为五项对一项（另有两项持平），比第一轮平均值或统计小组更准确的研究为 12 项对两项（另有两项持平）{source:Rowe & Wright 1999} {source:Rowe & Wright 2001}。因此，效应的方向得到了支持，但其大小没有：这些研究大多比较的是年鉴类问题的估计和短期预测，而非公共决策的损失，也没有研究测量有多少决策使用该方法。因此，实施范围、效应和使用率都是假设值，仅用于重现表格中的 15%。"
+          "description": "首页表格假设德尔菲法使基于有偏信息作出的决策减少 15%。该方法让一组匿名专家分多轮作答，并在各轮之间向他们展示其他人的答案和理由{source:Linstone & Turoff (1975) Delphi method}。综述发现，德尔菲小组比传统小组更准确的研究为五项对一项（另有一项或两项持平），比第一轮平均值或统计小组更准确的研究为 12 项对两项（另有两项持平）{source:Rowe & Wright 1999} {source:Rowe & Wright 2001}。因此，效应的方向得到了支持，但其大小没有：这些研究大多比较的是年鉴类问题的估计和短期预测，而非公共决策的损失，也没有研究测量有多少决策使用该方法。因此，实施范围、效应和使用率都是假设值，仅用于重现表格中的 15%。"
         },
         "ar": {
           "name": "ملاحظة الأدبيات لكسب طريقة دلفي في معلومات متحيزة",
-          "description": "يفترض جدول الصفحة الرئيسية أن طريقة دلفي تقلل القرارات المتخذة على أساس معلومات متحيزة بنسبة 15 %. تجعل الطريقة فريقًا من الخبراء المجهولي الهوية يجيبون على عدة جولات وتعرض عليهم بين الجولات إجابات الآخرين وأسبابهم {source:Linstone & Turoff (1975) Delphi method}. وتجد المراجعات أن مجموعات دلفي أدق من المجموعات التقليدية في خمس دراسات مقابل دراسة واحدة مع تعادلين، وأدق من متوسط الجولة الأولى أو المجموعات الإحصائية في 12 دراسة مقابل دراستين مع تعادلين {source:Rowe & Wright 1999} {source:Rowe & Wright 2001}. وبذلك فإن اتجاه الأثر مدعوم، أما حجمه فلا: إذ تقارن الدراسات في الغالب تقديرات لأسئلة من نوع التقاويم السنوية وتنبؤات قصيرة الأجل، لا خسارة القرارات العامة، ولا تقيس أي دراسة عدد القرارات التي تستخدم الطريقة. لذلك فإن نطاق التطبيق والأثر والاستخدام قيم مفترضة لا تفعل سوى إعادة إنتاج نسبة 15 % في الجدول."
+          "description": "يفترض جدول الصفحة الرئيسية أن طريقة دلفي تقلل القرارات المتخذة على أساس معلومات متحيزة بنسبة 15 %. تجعل الطريقة فريقًا من الخبراء المجهولي الهوية يجيبون على عدة جولات وتعرض عليهم بين الجولات إجابات الآخرين وأسبابهم {source:Linstone & Turoff (1975) Delphi method}. وتجد المراجعات أن مجموعات دلفي أدق من المجموعات التقليدية في خمس دراسات مقابل دراسة واحدة مع تعادل واحد أو تعادلين، وأدق من متوسط الجولة الأولى أو المجموعات الإحصائية في 12 دراسة مقابل دراستين مع تعادلين {source:Rowe & Wright 1999} {source:Rowe & Wright 2001}. وبذلك فإن اتجاه الأثر مدعوم، أما حجمه فلا: إذ تقارن الدراسات في الغالب تقديرات لأسئلة من نوع التقاويم السنوية وتنبؤات قصيرة الأجل، لا خسارة القرارات العامة، ولا تقيس أي دراسة عدد القرارات التي تستخدم الطريقة. لذلك فإن نطاق التطبيق والأثر والاستخدام قيم مفترضة لا تفعل سوى إعادة إنتاج نسبة 15 % في الجدول."
         }
       }
     },
@@ -2427,32 +2427,32 @@
     },
     {
       "name": "Rowe & Wright 2001",
-      "description": "Rowe, G., Wright, G. (2001) Expert Opinions in Forecasting: The Role of the Delphi Technique. In: Armstrong, J. S. (ed.) Principles of Forecasting, Springer. Summarizes the review of Rowe & Wright 1999: Delphi groups outperformed traditional groups by five studies to one with two ties, and the averaged first round or statistical groups by 12 studies to two with two ties.",
+      "description": "Rowe, G., Wright, G. (2001) Expert Opinions in Forecasting: The Role of the Delphi Technique. In: Armstrong, J. S. (ed.) Principles of Forecasting, Springer. Summarizes the review of Rowe & Wright 1999: Delphi groups outperformed traditional groups by five studies to one with one tie, and the averaged first round or statistical groups by 12 studies to two with two ties.",
       "doi": "10.1007/978-0-306-47630-3_7",
       "translations": {
         "de": {
           "name": "Rowe & Wright 2001",
-          "description": "Rowe, G., Wright, G. (2001) Expert Opinions in Forecasting: The Role of the Delphi Technique. In: Armstrong, J. S. (ed.) Principles of Forecasting, Springer. Fasst die Übersichtsarbeit von Rowe & Wright 1999 zusammen: Delphi-Gruppen schnitten besser ab als traditionelle Gruppen mit fünf Studien zu einer bei zwei Unentschieden und besser als die gemittelte erste Runde oder statistische Gruppen mit 12 Studien zu zwei bei zwei Unentschieden."
+          "description": "Rowe, G., Wright, G. (2001) Expert Opinions in Forecasting: The Role of the Delphi Technique. In: Armstrong, J. S. (ed.) Principles of Forecasting, Springer. Fasst die Übersichtsarbeit von Rowe & Wright 1999 zusammen: Delphi-Gruppen schnitten besser ab als traditionelle Gruppen mit fünf Studien zu einer bei einem Unentschieden und besser als die gemittelte erste Runde oder statistische Gruppen mit 12 Studien zu zwei bei zwei Unentschieden."
         },
         "it": {
           "name": "Rowe & Wright 2001",
-          "description": "Rowe, G., Wright, G. (2001) Expert Opinions in Forecasting: The Role of the Delphi Technique. In: Armstrong, J. S. (ed.) Principles of Forecasting, Springer. Riassume la rassegna di Rowe & Wright 1999: i gruppi Delphi hanno superato i gruppi tradizionali per cinque studi a uno con due pareggi, e la media del primo round o i gruppi statistici per 12 studi a due con due pareggi."
+          "description": "Rowe, G., Wright, G. (2001) Expert Opinions in Forecasting: The Role of the Delphi Technique. In: Armstrong, J. S. (ed.) Principles of Forecasting, Springer. Riassume la rassegna di Rowe & Wright 1999: i gruppi Delphi hanno superato i gruppi tradizionali per cinque studi a uno con un pareggio, e la media del primo round o i gruppi statistici per 12 studi a due con due pareggi."
         },
         "fr": {
           "name": "Rowe & Wright 2001",
-          "description": "Rowe, G., Wright, G. (2001) Expert Opinions in Forecasting: The Role of the Delphi Technique. In: Armstrong, J. S. (ed.) Principles of Forecasting, Springer. Résume la revue de Rowe & Wright 1999 : les groupes Delphi ont surpassé les groupes traditionnels par cinq études contre une avec deux égalités, et la moyenne du premier tour ou les groupes statistiques par 12 études contre deux avec deux égalités."
+          "description": "Rowe, G., Wright, G. (2001) Expert Opinions in Forecasting: The Role of the Delphi Technique. In: Armstrong, J. S. (ed.) Principles of Forecasting, Springer. Résume la revue de Rowe & Wright 1999 : les groupes Delphi ont surpassé les groupes traditionnels par cinq études contre une avec une égalité, et la moyenne du premier tour ou les groupes statistiques par 12 études contre deux avec deux égalités."
         },
         "es": {
           "name": "Rowe & Wright 2001",
-          "description": "Rowe, G., Wright, G. (2001) Expert Opinions in Forecasting: The Role of the Delphi Technique. In: Armstrong, J. S. (ed.) Principles of Forecasting, Springer. Resume la revisión de Rowe & Wright 1999: los grupos Delphi superaron a los grupos tradicionales por cinco estudios a uno con dos empates, y a la media de la primera ronda o a los grupos estadísticos por 12 estudios a dos con dos empates."
+          "description": "Rowe, G., Wright, G. (2001) Expert Opinions in Forecasting: The Role of the Delphi Technique. In: Armstrong, J. S. (ed.) Principles of Forecasting, Springer. Resume la revisión de Rowe & Wright 1999: los grupos Delphi superaron a los grupos tradicionales por cinco estudios a uno con un empate, y a la media de la primera ronda o a los grupos estadísticos por 12 estudios a dos con dos empates."
         },
         "zh": {
           "name": "Rowe & Wright 2001",
-          "description": "Rowe, G., Wright, G. (2001) Expert Opinions in Forecasting: The Role of the Delphi Technique. In: Armstrong, J. S. (ed.) Principles of Forecasting, Springer. 总结了 Rowe & Wright 1999 的综述：德尔菲小组优于传统小组的研究为五项对一项（另有两项持平），优于第一轮平均值或统计小组的研究为 12 项对两项（另有两项持平）。"
+          "description": "Rowe, G., Wright, G. (2001) Expert Opinions in Forecasting: The Role of the Delphi Technique. In: Armstrong, J. S. (ed.) Principles of Forecasting, Springer. 总结了 Rowe & Wright 1999 的综述：德尔菲小组优于传统小组的研究为五项对一项（另有一项持平），优于第一轮平均值或统计小组的研究为 12 项对两项（另有两项持平）。"
         },
         "ar": {
           "name": "Rowe & Wright 2001",
-          "description": "Rowe, G., Wright, G. (2001) Expert Opinions in Forecasting: The Role of the Delphi Technique. In: Armstrong, J. S. (ed.) Principles of Forecasting, Springer. يلخص مراجعة Rowe & Wright 1999: تفوقت مجموعات دلفي على المجموعات التقليدية بخمس دراسات مقابل دراسة واحدة مع تعادلين، وعلى متوسط الجولة الأولى أو المجموعات الإحصائية بـ12 دراسة مقابل دراستين مع تعادلين."
+          "description": "Rowe, G., Wright, G. (2001) Expert Opinions in Forecasting: The Role of the Delphi Technique. In: Armstrong, J. S. (ed.) Principles of Forecasting, Springer. يلخص مراجعة Rowe & Wright 1999: تفوقت مجموعات دلفي على المجموعات التقليدية بخمس دراسات مقابل دراسة واحدة مع تعادل واحد، وعلى متوسط الجولة الأولى أو المجموعات الإحصائية بـ12 دراسة مقابل دراستين مع تعادلين."
         }
       }
     }
@@ -2529,6 +2529,14 @@
         "Delphi method gain for biased information 2026"
       ],
       "description": "the assumed share of the loss of biased information that comes from decisions on questions that a panel of experts can judge; no measured share is known",
+      "translations": {
+        "de": {"description": "der angenommene Anteil des Verlusts durch einseitige Information, der aus Entscheidungen über Fragen stammt, die eine Expertengruppe beurteilen kann; ein gemessener Anteil ist nicht bekannt"},
+        "it": {"description": "la quota ipotizzata della perdita da informazione distorta che deriva da decisioni su questioni che un gruppo di esperti può giudicare; non è nota alcuna quota misurata"},
+        "fr": {"description": "la part supposée de la perte due à l'information biaisée qui provient de décisions sur des questions qu'un groupe d'experts peut juger ; aucune part mesurée n'est connue"},
+        "es": {"description": "la parte supuesta de la pérdida por información sesgada que procede de decisiones sobre cuestiones que un panel de expertos puede juzgar; no se conoce ninguna proporción medida"},
+        "zh": {"description": "有偏信息损失中来自专家小组能够判断的问题的决策的假设份额；没有已知的测量份额"},
+        "ar": {"description": "الحصة المفترضة من خسارة المعلومات المتحيزة الناتجة عن قرارات بشأن مسائل يمكن لفريق من الخبراء الحكم عليها؛ ولا تُعرف حصة مقيسة"}
+      },
       "number": 0.6
     },
     {
@@ -2540,6 +2548,14 @@
       ],
       "source": "Rowe & Wright 1999",
       "description": "the assumed share of the reached loss that a Delphi consultation avoids; the review supports that Delphi groups are more accurate than traditional and statistical groups, but gives no effect size in percent",
+      "translations": {
+        "de": {"description": "der angenommene Anteil des erreichten Verlusts, den eine Delphi-Befragung vermeidet; die Übersichtsarbeit stützt, dass Delphi-Gruppen genauer sind als herkömmliche und statistische Gruppen, nennt aber keine Effektstärke in Prozent"},
+        "it": {"description": "la quota ipotizzata della perdita raggiunta che una consultazione Delphi evita; la rassegna conferma che i gruppi Delphi sono più accurati dei gruppi tradizionali e statistici, ma non indica alcuna dimensione dell'effetto in per cento"},
+        "fr": {"description": "la part supposée de la perte atteinte qu'une consultation Delphi évite ; la revue confirme que les groupes Delphi sont plus précis que les groupes traditionnels et statistiques, mais n'indique aucune taille d'effet en pour cent"},
+        "es": {"description": "la parte supuesta de la pérdida alcanzada que evita una consulta Delphi; la revisión respalda que los grupos Delphi son más precisos que los grupos tradicionales y estadísticos, pero no indica ningún tamaño del efecto en por ciento"},
+        "zh": {"description": "在可触及的损失中，德尔菲咨询所避免的假设份额；该综述支持德尔菲小组比传统小组和统计小组更准确，但没有给出以百分比表示的效应量"},
+        "ar": {"description": "الحصة المفترضة من الخسارة المشمولة التي تتجنبها استشارة دلفي؛ وتدعم المراجعة أن مجموعات دلفي أدق من المجموعات التقليدية والإحصائية، لكنها لا تذكر حجم أثر بالنسبة المئوية"}
+      },
       "number": 0.5
     },
     {
@@ -2550,6 +2566,14 @@
         "Delphi method gain for biased information 2026"
       ],
       "description": "the assumed share of the reachable decisions that are prepared by a Delphi consultation; no measured usage is known",
+      "translations": {
+        "de": {"description": "der angenommene Anteil der erreichbaren Entscheidungen, die durch eine Delphi-Befragung vorbereitet werden; eine gemessene Nutzung ist nicht bekannt"},
+        "it": {"description": "la quota ipotizzata delle decisioni raggiungibili che sono preparate da una consultazione Delphi; non è noto alcun utilizzo misurato"},
+        "fr": {"description": "la part supposée des décisions atteignables qui sont préparées par une consultation Delphi ; aucune utilisation mesurée n'est connue"},
+        "es": {"description": "la parte supuesta de las decisiones alcanzables que se preparan mediante una consulta Delphi; no se conoce ningún uso medido"},
+        "zh": {"description": "在可触及的决策中，经德尔菲咨询准备的假设份额；没有已知的实测使用率"},
+        "ar": {"description": "الحصة المفترضة من القرارات الممكن شمولها التي يجري التحضير لها باستشارة دلفي؛ ولا يُعرف استخدام مقيس"}
+      },
       "number": 0.5
     },
     {
@@ -2561,6 +2585,14 @@
         "Delphi method gain for biased information 2026"
       ],
       "description": "the potential loss of the biased information row of the start page table: the world GDP of 110.047109 trillion EUR times the annual loss share of 0.7884 percent of the loss calculator of biased information (problem_biased_information.json)",
+      "translations": {
+        "de": {"description": "der potenzielle Verlust der Zeile einseitige Information in der Tabelle der Startseite: das Welt-BIP von 110,047109 Billionen EUR mal den jährlichen Verlustanteil von 0,7884 Prozent des Verlustrechners der einseitigen Information (problem_biased_information.json)"},
+        "it": {"description": "la perdita potenziale della riga informazione distorta della tabella della pagina iniziale: il PIL mondiale di 110,047109 migliaia di miliardi di EUR moltiplicato per la quota di perdita annua dello 0,7884 per cento del calcolatore della perdita da informazione distorta (problem_biased_information.json)"},
+        "fr": {"description": "la perte potentielle de la ligne information biaisée du tableau de la page d'accueil : le PIB mondial de 110,047109 billions d'EUR multiplié par la part de perte annuelle de 0,7884 pour cent du calculateur de la perte due à l'information biaisée (problem_biased_information.json)"},
+        "es": {"description": "la pérdida potencial de la fila información sesgada de la tabla de la página de inicio: el PIB mundial de 110,047109 billones de EUR multiplicado por la proporción de pérdida anual del 0,7884 por ciento de la calculadora de la pérdida por información sesgada (problem_biased_information.json)"},
+        "zh": {"description": "首页表格中有偏信息一行的潜在损失：世界 GDP 110.047109 万亿 EUR 乘以有偏信息损失计算器得出的 0.7884% 年度损失份额（problem_biased_information.json）"},
+        "ar": {"description": "الخسارة المحتملة لصف المعلومات المتحيزة في جدول الصفحة الرئيسية: الناتج المحلي الإجمالي العالمي البالغ 110.047109 تريليون EUR مضروبًا في حصة الخسارة السنوية البالغة 0.7884 في المئة من حاسبة خسارة المعلومات المتحيزة (problem_biased_information.json)"}
+      },
       "number": 0.867611
     }
   ],

@@ -9,7 +9,6 @@
   "word-list": [
     "country",
     "year",
-    "Democracy Index",
     "CAN",
     "USA",
     "AUT",
@@ -176,7 +175,9 @@
     "TGO",
     "UGA",
     "ZMB",
-    "ZWE"
+    "ZWE",
+    "Index",
+    "Democracy"
   ],
   "words": [
     {
@@ -242,6 +243,14 @@
     {
       "name": "2006",
       "type": "time"
+    }
+  ],
+  "triples": [
+    {
+      "name": "Democracy Index",
+      "from": "Index",
+      "verb": "of",
+      "to": "Democracy"
     }
   ],
   "sources": [

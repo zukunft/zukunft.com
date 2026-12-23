@@ -54,6 +54,9 @@ class Message
     // at the predefined and language specific place
     // and the severity of the entry e.g. msg_id::ERROR or msg_id::INFO
     public array $msg_var_lst;
+    // the position of the first entry of msg_var_lst per text and the number of entries that it covers (var_message_pos)
+    private array $var_pos_lst = [];
+    private int $var_pos_cnt = 0;
     // true only in a test that expects an internal error (test_base::assert_log_err) or a warning: log_err_on_msg and
     // log_warning_on_msg keep the text here and neither write nor count it, because it is the expected result of the test
     public bool $log_test_only = false;
@@ -84,6 +87,8 @@ class Message
         $this->msg_status = msg_id::OK;
         $this->msg_id_lst = [];
         $this->msg_var_lst = [];
+        $this->var_pos_lst = [];
+        $this->var_pos_cnt = 0;
     }
 
     /*
@@ -382,13 +387,15 @@ class Message
      */
     private function var_message_pos(string $key): ?int
     {
-        $result = null;
-        foreach ($this->msg_var_lst as $pos => $msg_row) {
-            if ($result === null and $msg_row[0]->name . ':' . implode(",", $msg_row[1]) == $key) {
-                $result = $pos;
-            }
+        // only the entries added since the last call, because e.g. the merge of a long list adds thousands of messages
+        $cnt = count($this->msg_var_lst);
+        while ($this->var_pos_cnt < $cnt) {
+            $msg_row = $this->msg_var_lst[$this->var_pos_cnt];
+            $row_key = $msg_row[0]->name . ':' . implode(",", $msg_row[1]);
+            $this->var_pos_lst[$row_key] ??= $this->var_pos_cnt;
+            $this->var_pos_cnt++;
         }
-        return $result;
+        return $this->var_pos_lst[$key] ?? null;
     }
 
     /**

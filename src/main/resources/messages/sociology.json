@@ -6750,7 +6750,15 @@
       ],
       "number": "73.3",
       "source": "UN World Population Prospects 2024",
-      "description": "the life expectancy at birth of the world population in 2024"
+      "description": "the life expectancy at birth of the world population in 2024",
+      "translations": {
+        "de": {"description": "die Lebenserwartung der Weltbevölkerung bei der Geburt im Jahr 2024"},
+        "it": {"description": "l'aspettativa di vita alla nascita della popolazione mondiale nel 2024"},
+        "fr": {"description": "l'espérance de vie à la naissance de la population mondiale en 2024"},
+        "es": {"description": "la esperanza de vida al nacer de la población mundial en 2024"},
+        "zh": {"description": "2024 年世界人口的出生时预期寿命"},
+        "ar": {"description": "متوسط العمر المتوقع عند الولادة لسكان العالم عام 2024"}
+      }
     }
   ]
 }

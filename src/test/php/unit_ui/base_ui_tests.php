@@ -1250,6 +1250,9 @@ class base_ui_tests
         $t->assert_text_contains($test_name, $docs_de, self::DOC_FAQ_HEADING_DE);
         $test_name = '... with the language of the page';
         $t->assert_text_contains($test_name, $docs_de, '<html lang="' . languages::TRANSLATE . '"');
+        $test_name = '... and in the base language for a regional variant without an own translation';
+        $doc_ch = $md->doc_in_language(markdown::DOC_CONCEPT, languages::SWISS_GERMAN);
+        $t->assert($test_name, $doc_ch, self::DOC_CONCEPT_DE);
         // negative: the document itself is shown without a translation, in the default and in an unknown language
         $test_name = '... but the document itself without a translation';
         $doc_de = $md->doc_in_language(self::DOC_WITHOUT_TRANSLATION, languages::TRANSLATE);

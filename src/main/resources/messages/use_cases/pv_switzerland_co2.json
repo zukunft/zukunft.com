@@ -727,7 +727,15 @@
       ],
       "number": "46.8",
       "source": "KBOB energy systems 2022",
-      "description": "life cycle emission of one kWh of photovoltaic electricity taken from the grid in Switzerland (table Elektrizität, Bezug via Netz, Fotovoltaik: 0.013 kg CO2-eq/MJ times 3.6 MJ per kWh), mostly from the production of the modules; the source rounds to three decimals per MJ, so the figure per kWh is exact to about 2 g"
+      "description": "life cycle emission of one kWh of photovoltaic electricity taken from the grid in Switzerland (table Elektrizität, Bezug via Netz, Fotovoltaik: 0.013 kg CO2-eq/MJ times 3.6 MJ per kWh), mostly from the production of the modules; the source rounds to three decimals per MJ, so the figure per kWh is exact to about 2 g",
+      "translations": {
+        "de": {"description": "Lebenszyklus-Emission einer kWh Photovoltaik-Elektrizität, die in der Schweiz aus dem Netz bezogen wird (Tabelle Elektrizität, Bezug via Netz, Fotovoltaik: 0,013 kg CO2-eq/MJ mal 3,6 MJ pro kWh), überwiegend aus der Herstellung der Module; die Quelle rundet auf drei Dezimalstellen pro MJ, daher ist die Zahl pro kWh auf etwa 2 g genau"},
+        "it": {"description": "emissione sul ciclo di vita di un kWh di elettricità fotovoltaica prelevata dalla rete in Svizzera (tabella Elektrizität, Bezug via Netz, Fotovoltaik: 0,013 kg CO2-eq/MJ per 3,6 MJ per kWh), per lo più dalla produzione dei moduli; la fonte arrotonda a tre decimali per MJ, quindi il dato per kWh è esatto a circa 2 g"},
+        "fr": {"description": "émission sur le cycle de vie d'un kWh d'électricité photovoltaïque prélevé sur le réseau en Suisse (tableau Elektrizität, Bezug via Netz, Fotovoltaik : 0,013 kg CO2-eq/MJ fois 3,6 MJ par kWh), provenant surtout de la production des modules ; la source arrondit à trois décimales par MJ, le chiffre par kWh est donc exact à environ 2 g près"},
+        "es": {"description": "emisión del ciclo de vida de un kWh de electricidad fotovoltaica tomada de la red en Suiza (tabla Elektrizität, Bezug via Netz, Fotovoltaik: 0,013 kg CO2-eq/MJ por 3,6 MJ por kWh), sobre todo por la producción de los módulos; la fuente redondea a tres decimales por MJ, por lo que la cifra por kWh es exacta hasta unos 2 g"},
+        "zh": {"description": "瑞士从电网取用一 kWh 光伏电力的全生命周期排放量（表 Elektrizität, Bezug via Netz, Fotovoltaik：0.013 kg CO2-eq/MJ 乘以每 kWh 3.6 MJ），主要来自组件的生产；来源按每 MJ 四舍五入到三位小数，因此每 kWh 的数值精确到约 2 g"},
+        "ar": {"description": "انبعاث دورة الحياة لكل kWh من الكهرباء الكهروضوئية المأخوذة من الشبكة في سويسرا (الجدول Elektrizität, Bezug via Netz, Fotovoltaik: 0.013 kg CO2-eq/MJ مضروبة في 3.6 MJ لكل kWh)، ومعظمه من إنتاج الوحدات؛ ويقرّب المصدر إلى ثلاث خانات عشرية لكل MJ، ولذلك تكون دقة الرقم لكل kWh نحو 2 g"}
+      }
     },
     {
       "words": [
@@ -742,7 +750,15 @@
       ],
       "number": "126",
       "source": "KBOB energy systems 2022",
-      "description": "the average Swiss consumption mix of 2018 incl. the imports per hour (table Elektrizität, Bezug via Netz, CH-Verbrauchermix: 0.035 kg CO2-eq/MJ times 3.6 MJ per kWh); exact to about 2 g per kWh, so it differs from the 128 that the BAFU report of Krebs & Frischknecht states for the same mix (use case PV lifetime balance) only by the rounding"
+      "description": "the average Swiss consumption mix of 2018 incl. the imports per hour (table Elektrizität, Bezug via Netz, CH-Verbrauchermix: 0.035 kg CO2-eq/MJ times 3.6 MJ per kWh); exact to about 2 g per kWh, so it differs from the 128 that the BAFU report of Krebs & Frischknecht states for the same mix (use case PV lifetime balance) only by the rounding",
+      "translations": {
+        "de": {"description": "der durchschnittliche Schweizer Verbrauchermix von 2018 inkl. der Importe pro Stunde (Tabelle Elektrizität, Bezug via Netz, CH-Verbrauchermix: 0,035 kg CO2-eq/MJ mal 3,6 MJ pro kWh); auf etwa 2 g pro kWh genau, daher unterscheidet er sich von den 128, die der BAFU-Bericht von Krebs & Frischknecht für denselben Mix angibt (Anwendungsfall PV-Bilanz über die Lebensdauer), nur durch die Rundung"},
+        "it": {"description": "il mix di consumo svizzero medio del 2018 comprese le importazioni per ora (tabella Elektrizität, Bezug via Netz, CH-Verbrauchermix: 0,035 kg CO2-eq/MJ per 3,6 MJ per kWh); esatto a circa 2 g per kWh, quindi differisce dai 128 che il rapporto BAFU di Krebs & Frischknecht indica per lo stesso mix (caso d'uso bilancio del PV sulla durata di vita) solo per l'arrotondamento"},
+        "fr": {"description": "le mix de consommation suisse moyen de 2018, y compris les importations par heure (tableau Elektrizität, Bezug via Netz, CH-Verbrauchermix : 0,035 kg CO2-eq/MJ fois 3,6 MJ par kWh) ; exact à environ 2 g par kWh près, il ne diffère donc des 128 que le rapport BAFU de Krebs & Frischknecht indique pour le même mix (cas d'usage bilan du PV sur la durée de vie) que par l'arrondi"},
+        "es": {"description": "el mix de consumo suizo medio de 2018, incluidas las importaciones por hora (tabla Elektrizität, Bezug via Netz, CH-Verbrauchermix: 0,035 kg CO2-eq/MJ por 3,6 MJ por kWh); exacto hasta unos 2 g por kWh, por lo que difiere de los 128 que el informe BAFU de Krebs & Frischknecht indica para el mismo mix (caso de uso balance de la PV durante la vida útil) solo por el redondeo"},
+        "zh": {"description": "2018 年瑞士平均电力消费结构，包括按小时计的进口（表 Elektrizität, Bezug via Netz, CH-Verbrauchermix：0.035 kg CO2-eq/MJ 乘以每 kWh 3.6 MJ）；精确到每 kWh 约 2 g，因此与 Krebs & Frischknecht 的 BAFU 报告对同一电力结构给出的 128（用例：光伏全寿命期平衡）仅因四舍五入而不同"},
+        "ar": {"description": "مزيج الاستهلاك السويسري المتوسط لعام 2018 بما في ذلك الواردات في كل ساعة (الجدول Elektrizität, Bezug via Netz, CH-Verbrauchermix: 0.035 kg CO2-eq/MJ مضروبة في 3.6 MJ لكل kWh)؛ بدقة نحو 2 g لكل kWh، ولذلك لا يختلف عن القيمة 128 التي يذكرها تقرير BAFU لـ Krebs & Frischknecht للمزيج نفسه (حالة الاستخدام: ميزان الطاقة الكهروضوئية على مدى العمر التشغيلي) إلا بالتقريب"}
+      }
     },
     {
       "words": [
@@ -756,7 +772,15 @@
       ],
       "number": "32.4",
       "source": "KBOB energy systems 2022",
-      "description": "the average Swiss production mix of 2018, mostly hydro and nuclear (table Elektrizität, Bezug via Netz, CH-Produktionsmix: 0.009 kg CO2-eq/MJ times 3.6 MJ per kWh); exact to about 2 g per kWh"
+      "description": "the average Swiss production mix of 2018, mostly hydro and nuclear (table Elektrizität, Bezug via Netz, CH-Produktionsmix: 0.009 kg CO2-eq/MJ times 3.6 MJ per kWh); exact to about 2 g per kWh",
+      "translations": {
+        "de": {"description": "der durchschnittliche Schweizer Produktionsmix von 2018, überwiegend Wasserkraft und Kernenergie (Tabelle Elektrizität, Bezug via Netz, CH-Produktionsmix: 0,009 kg CO2-eq/MJ mal 3,6 MJ pro kWh); auf etwa 2 g pro kWh genau"},
+        "it": {"description": "il mix di produzione svizzero medio del 2018, per lo più idroelettrico e nucleare (tabella Elektrizität, Bezug via Netz, CH-Produktionsmix: 0,009 kg CO2-eq/MJ per 3,6 MJ per kWh); esatto a circa 2 g per kWh"},
+        "fr": {"description": "le mix de production suisse moyen de 2018, surtout hydraulique et nucléaire (tableau Elektrizität, Bezug via Netz, CH-Produktionsmix : 0,009 kg CO2-eq/MJ fois 3,6 MJ par kWh) ; exact à environ 2 g par kWh près"},
+        "es": {"description": "el mix de producción suizo medio de 2018, sobre todo hidroeléctrica y nuclear (tabla Elektrizität, Bezug via Netz, CH-Produktionsmix: 0,009 kg CO2-eq/MJ por 3,6 MJ por kWh); exacto hasta unos 2 g por kWh"},
+        "zh": {"description": "2018 年瑞士平均电力生产结构，主要是水电和核电（表 Elektrizität, Bezug via Netz, CH-Produktionsmix：0.009 kg CO2-eq/MJ 乘以每 kWh 3.6 MJ）；精确到每 kWh 约 2 g"},
+        "ar": {"description": "مزيج الإنتاج السويسري المتوسط لعام 2018، ومعظمه من الطاقة الكهرومائية والنووية (الجدول Elektrizität, Bezug via Netz, CH-Produktionsmix: 0.009 kg CO2-eq/MJ مضروبة في 3.6 MJ لكل kWh)؛ بدقة نحو 2 g لكل kWh"}
+      }
     },
     {
       "words": [
@@ -770,7 +794,15 @@
       ],
       "number": "986",
       "source": "FfE EU displacement mix",
-      "description": "the marginal CO2 equivalent emission factor of the EU-28 displacement mix, mostly gas and coal plants, incl. the upstream chain and 5 percent grid losses and excluding nuclear power plants (executive summary, key findings); generation shares of 2015"
+      "description": "the marginal CO2 equivalent emission factor of the EU-28 displacement mix, mostly gas and coal plants, incl. the upstream chain and 5 percent grid losses and excluding nuclear power plants (executive summary, key findings); generation shares of 2015",
+      "translations": {
+        "de": {"description": "der marginale CO2-Äquivalent-Emissionsfaktor des EU-28-Verdrängungsmixes, überwiegend Gas- und Kohlekraftwerke, inkl. der Vorkette und 5 Prozent Netzverlusten und ohne Kernkraftwerke (Zusammenfassung, zentrale Ergebnisse); Erzeugungsanteile von 2015"},
+        "it": {"description": "il fattore di emissione marginale in CO2 equivalente del mix di spiazzamento dell'UE-28, per lo più centrali a gas e a carbone, comprese la catena a monte e il 5 per cento di perdite di rete ed escluse le centrali nucleari (sintesi, risultati principali); quote di generazione del 2015"},
+        "fr": {"description": "le facteur d'émission marginal en équivalent CO2 du mix d'éviction de l'UE-28, surtout des centrales à gaz et à charbon, y compris la chaîne amont et 5 pour cent de pertes de réseau et hors centrales nucléaires (résumé, principaux résultats) ; parts de production de 2015"},
+        "es": {"description": "el factor de emisión marginal en CO2 equivalente del mix de desplazamiento de la UE-28, sobre todo centrales de gas y de carbón, incluidas la cadena previa y un 5 por ciento de pérdidas de red y excluidas las centrales nucleares (resumen ejecutivo, resultados principales); cuotas de generación de 2015"},
+        "zh": {"description": "EU-28 被替代电力结构的边际 CO2 当量排放因子，主要是燃气和燃煤电厂，包括上游链和 5% 的电网损耗，不包括核电厂（执行摘要，主要结论）；采用 2015 年的发电份额"},
+        "ar": {"description": "معامل الانبعاث الحدّي بمكافئ CO2 لمزيج الإزاحة في EU-28، ومعظمه محطات غاز وفحم، بما في ذلك سلسلة المنبع و5 في المئة من فواقد الشبكة ومع استبعاد محطات الطاقة النووية (الملخص التنفيذي، النتائج الرئيسية)؛ حصص التوليد لعام 2015"}
+      }
     },
     {
       "words": [
@@ -785,7 +817,15 @@
       ],
       "number": "446",
       "source": "FfE EU displacement mix",
-      "description": "the lower bound of the displacement mix emission factor: the FfE sensitivity that includes nuclear power plants as must-run, so that they are part of the displaced generation (executive summary, key findings)"
+      "description": "the lower bound of the displacement mix emission factor: the FfE sensitivity that includes nuclear power plants as must-run, so that they are part of the displaced generation (executive summary, key findings)",
+      "translations": {
+        "de": {"description": "die Untergrenze des Emissionsfaktors des Verdrängungsmixes: die FfE-Sensitivität, die Kernkraftwerke als Must-run einschließt, sodass sie Teil der verdrängten Erzeugung sind (Zusammenfassung, zentrale Ergebnisse)"},
+        "it": {"description": "il limite inferiore del fattore di emissione del mix di spiazzamento: la sensibilità FfE che include le centrali nucleari come must-run, così che fanno parte della generazione spiazzata (sintesi, risultati principali)"},
+        "fr": {"description": "la borne inférieure du facteur d'émission du mix d'éviction : la sensibilité FfE qui inclut les centrales nucléaires comme must-run, de sorte qu'elles font partie de la production évincée (résumé, principaux résultats)"},
+        "es": {"description": "el límite inferior del factor de emisión del mix de desplazamiento: la sensibilidad de FfE que incluye las centrales nucleares como must-run, de modo que forman parte de la generación desplazada (resumen ejecutivo, resultados principales)"},
+        "zh": {"description": "被替代电力结构排放因子的下限：FfE 的敏感性分析将核电厂作为必须运行（must-run）机组纳入，使其成为被替代发电的一部分（执行摘要，主要结论）"},
+        "ar": {"description": "الحد الأدنى لمعامل انبعاث مزيج الإزاحة: حساسية FfE التي تُدرج محطات الطاقة النووية بوصفها واجبة التشغيل (must-run)، بحيث تكون جزءًا من التوليد المُزاح (الملخص التنفيذي، النتائج الرئيسية)"}
+      }
     },
     {
       "words": [
@@ -797,7 +837,15 @@
         "calculated"
       ],
       "number": "79.2",
-      "description": "the climate benefit of one kWh of Swiss PV without the displacement concept: the Swiss consumption mix minus the PV life cycle emission, 126 - 46.8"
+      "description": "the climate benefit of one kWh of Swiss PV without the displacement concept: the Swiss consumption mix minus the PV life cycle emission, 126 - 46.8",
+      "translations": {
+        "de": {"description": "der Klimanutzen einer kWh Schweizer PV ohne das Verdrängungskonzept: der Schweizer Verbrauchermix minus die Lebenszyklus-Emission der PV, 126 - 46,8"},
+        "it": {"description": "il beneficio climatico di un kWh di PV svizzero senza il concetto di spiazzamento: il mix di consumo svizzero meno l'emissione sul ciclo di vita del PV, 126 - 46,8"},
+        "fr": {"description": "le bénéfice climatique d'un kWh de PV suisse sans le concept d'éviction : le mix de consommation suisse moins l'émission sur le cycle de vie du PV, 126 - 46,8"},
+        "es": {"description": "el beneficio climático de un kWh de PV suiza sin el concepto de desplazamiento: el mix de consumo suizo menos la emisión del ciclo de vida de la PV, 126 - 46,8"},
+        "zh": {"description": "不采用替代概念时瑞士光伏每 kWh 的气候效益：瑞士电力消费结构减去光伏的全生命周期排放量，126 - 46.8"},
+        "ar": {"description": "الفائدة المناخية لكل kWh من الطاقة الكهروضوئية السويسرية من دون مفهوم الإزاحة: مزيج الاستهلاك السويسري ناقص انبعاث دورة الحياة للطاقة الكهروضوئية، 126 - 46.8"}
+      }
     },
     {
       "words": [
@@ -809,7 +857,15 @@
         "calculated"
       ],
       "number": "939.2",
-      "description": "the climate benefit of one kWh of Swiss PV with the displacement concept: the EU displacement mix minus the PV life cycle emission, 986 - 46.8, about twelve times the benefit of the classic comparison"
+      "description": "the climate benefit of one kWh of Swiss PV with the displacement concept: the EU displacement mix minus the PV life cycle emission, 986 - 46.8, about twelve times the benefit of the classic comparison",
+      "translations": {
+        "de": {"description": "der Klimanutzen einer kWh Schweizer PV mit dem Verdrängungskonzept: der EU-Verdrängungsmix minus die Lebenszyklus-Emission der PV, 986 - 46,8, etwa das Zwölffache des Nutzens des klassischen Vergleichs"},
+        "it": {"description": "il beneficio climatico di un kWh di PV svizzero con il concetto di spiazzamento: il mix di spiazzamento dell'UE meno l'emissione sul ciclo di vita del PV, 986 - 46,8, circa dodici volte il beneficio del confronto classico"},
+        "fr": {"description": "le bénéfice climatique d'un kWh de PV suisse avec le concept d'éviction : le mix d'éviction de l'UE moins l'émission sur le cycle de vie du PV, 986 - 46,8, environ douze fois le bénéfice de la comparaison classique"},
+        "es": {"description": "el beneficio climático de un kWh de PV suiza con el concepto de desplazamiento: el mix de desplazamiento de la UE menos la emisión del ciclo de vida de la PV, 986 - 46,8, unas doce veces el beneficio de la comparación clásica"},
+        "zh": {"description": "采用替代概念时瑞士光伏每 kWh 的气候效益：欧盟被替代电力结构减去光伏的全生命周期排放量，986 - 46.8，约为传统比较所得效益的十二倍"},
+        "ar": {"description": "الفائدة المناخية لكل kWh من الطاقة الكهروضوئية السويسرية مع مفهوم الإزاحة: مزيج الإزاحة في الاتحاد الأوروبي ناقص انبعاث دورة الحياة للطاقة الكهروضوئية، 986 - 46.8، أي نحو اثني عشر ضعف فائدة المقارنة التقليدية"}
+      }
     }
   ],
   "calc-validation": [

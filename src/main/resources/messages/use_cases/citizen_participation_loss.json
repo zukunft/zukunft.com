@@ -3301,6 +3301,14 @@
       ],
       "source": "IMF Fiscal Monitor October 2025",
       "description": "the general government expenditure 2024 of the advanced economies (40.8 percent of GDP), the emerging market and middle-income economies (32.0 percent) and the low-income developing countries (17.9 percent), weighted by an assumed 60, 38 and 2 percent of the world GDP; the IMF states no world average, so the weighted 37 percent is assumed",
+      "translations": {
+        "de": {"description": "die gesamtstaatlichen Ausgaben 2024 der fortgeschrittenen Volkswirtschaften (40,8 Prozent des BIP), der Schwellenländer und Länder mit mittlerem Einkommen (32,0 Prozent) und der Entwicklungsländer mit niedrigem Einkommen (17,9 Prozent), gewichtet mit angenommenen 60, 38 und 2 Prozent des Welt-BIP; der IWF gibt keinen Weltdurchschnitt an, daher sind die gewichteten 37 Prozent angenommen"},
+        "it": {"description": "la spesa delle amministrazioni pubbliche 2024 delle economie avanzate (40,8 per cento del PIL), delle economie emergenti e a medio reddito (32,0 per cento) e dei paesi in via di sviluppo a basso reddito (17,9 per cento), ponderata con quote ipotizzate del 60, 38 e 2 per cento del PIL mondiale; il FMI non indica una media mondiale, quindi il 37 per cento ponderato è ipotizzato"},
+        "fr": {"description": "les dépenses des administrations publiques 2024 des économies avancées (40,8 pour cent du PIB), des économies émergentes et à revenu intermédiaire (32,0 pour cent) et des pays en développement à faible revenu (17,9 pour cent), pondérées par des parts supposées de 60, 38 et 2 pour cent du PIB mondial ; le FMI n'indique pas de moyenne mondiale, les 37 pour cent pondérés sont donc supposés"},
+        "es": {"description": "el gasto de las administraciones públicas en 2024 de las economías avanzadas (40,8 por ciento del PIB), de las economías emergentes y de ingreso mediano (32,0 por ciento) y de los países en desarrollo de bajo ingreso (17,9 por ciento), ponderado con unas proporciones supuestas del 60, 38 y 2 por ciento del PIB mundial; el FMI no indica un promedio mundial, por lo que el 37 por ciento ponderado es un supuesto"},
+        "zh": {"description": "2024 年发达经济体（占 GDP 的 40.8%）、新兴市场和中等收入经济体（32.0%）以及低收入发展中国家（17.9%）的广义政府支出，按假设的占世界 GDP 60%、38% 和 2% 的比重加权；IMF 未给出世界平均值，因此加权得出的 37% 是假设值"},
+        "ar": {"description": "نفقات الحكومة العامة لعام 2024 في الاقتصادات المتقدمة (40.8 في المئة من الناتج المحلي الإجمالي) واقتصادات الأسواق الصاعدة والاقتصادات متوسطة الدخل (32.0 في المئة) والبلدان النامية منخفضة الدخل (17.9 في المئة)، مرجّحة بحصص مفترضة قدرها 60 و38 و2 في المئة من الناتج المحلي الإجمالي العالمي؛ ولا يذكر صندوق النقد الدولي متوسطًا عالميًا، ولذلك فإن النسبة المرجّحة البالغة 37 في المئة مفترضة"}
+      },
       "number": 0.37
     },
     {
@@ -3311,6 +3319,14 @@
       ],
       "source": "Gonçalves (2014)",
       "description": "the middle of the 2 to 3 percentage points of the municipal budget that participatory budgeting shifts to health and sanitation in Brazil 1990-2004, taken as the share of a public budget that is spent otherwise than the citizens would choose",
+      "translations": {
+        "de": {"description": "die Mitte der 2 bis 3 Prozentpunkte des Gemeindehaushalts, die der Bürgerhaushalt in Brasilien 1990-2004 zu Gesundheit und Sanitärversorgung verschiebt, verwendet als der Anteil eines öffentlichen Haushalts, der anders ausgegeben wird, als die Bürger es wählen würden"},
+        "it": {"description": "il punto medio dei 2-3 punti percentuali del bilancio comunale che il bilancio partecipativo sposta verso sanità e servizi igienico-sanitari in Brasile 1990-2004, preso come la quota di un bilancio pubblico che viene spesa diversamente da come sceglierebbero i cittadini"},
+        "fr": {"description": "le milieu des 2 à 3 points de pourcentage du budget municipal que le budget participatif déplace vers la santé et l'assainissement au Brésil 1990-2004, pris comme la part d'un budget public dépensée autrement que les citoyens ne le choisiraient"},
+        "es": {"description": "el punto medio de los 2 a 3 puntos porcentuales del presupuesto municipal que el presupuesto participativo desplaza hacia la salud y el saneamiento en Brasil 1990-2004, tomado como la proporción de un presupuesto público que se gasta de forma distinta a como elegirían los ciudadanos"},
+        "zh": {"description": "巴西 1990-2004 年参与式预算将市政预算的 2 至 3 个百分点转向卫生保健和卫生设施，此处取其中间值，作为公共预算中未按公民选择支出的份额"},
+        "ar": {"description": "منتصف النطاق من 2 إلى 3 نقاط مئوية من الميزانية البلدية التي تحولها الموازنة التشاركية إلى الصحة والصرف الصحي في البرازيل 1990-2004، مأخوذًا على أنه حصة الميزانية العامة التي تُنفق على غير ما يختاره المواطنون"}
+      },
       "number": 0.025
     },
     {
@@ -3321,6 +3337,14 @@
         "citizen participation loss lost value share"
       ],
       "description": "the share of the value of a misallocated euro that is lost; no source states it, so the 24 percent of the road expenditure that went missing in Indonesian village projects (Olken 2007) are taken as the proxy",
+      "translations": {
+        "de": {"description": "der Anteil des Werts eines fehlallokierten Euros, der verloren geht; keine Quelle gibt ihn an, daher werden die 24 Prozent der Straßenausgaben, die in indonesischen Dorfprojekten verschwanden (Olken 2007), als Näherungswert verwendet"},
+        "it": {"description": "la quota del valore di un euro mal allocato che va persa; nessuna fonte la indica, quindi il 24 per cento della spesa stradale scomparso nei progetti dei villaggi indonesiani (Olken 2007) è preso come approssimazione"},
+        "fr": {"description": "la part de la valeur d'un euro mal alloué qui est perdue ; aucune source ne l'indique, les 24 pour cent des dépenses routières qui ont disparu dans des projets villageois indonésiens (Olken 2007) sont donc pris comme approximation"},
+        "es": {"description": "la proporción del valor de un euro mal asignado que se pierde; ninguna fuente la indica, por lo que se toma como aproximación el 24 por ciento del gasto en caminos que desapareció en proyectos de aldeas indonesias (Olken 2007)"},
+        "zh": {"description": "错配的一欧元所损失的价值份额；没有来源给出该数值，因此以印度尼西亚村庄项目中不知去向的 24% 道路支出（Olken 2007）作为替代指标"},
+        "ar": {"description": "الحصة المفقودة من قيمة اليورو الذي أسيء تخصيصه؛ لا يذكرها أي مصدر، ولذلك تؤخذ نسبة 24 في المئة من نفقات الطرق التي اختفت في مشاريع قرى إندونيسية (Olken 2007) مؤشرًا تقريبيًا"}
+      },
       "number": 0.24
     },
     {
@@ -3333,6 +3357,14 @@
       ],
       "source": "IMF World Economic Outlook 2024",
       "description": "the IMF world GDP 2024 of solution_prio.json in trillion EUR, as the start page uses it for every problem; the IMF states it in US dollars, the EUR label is still open (see docs/llm/pending_prio_2.md)",
+      "translations": {
+        "de": {"description": "das Welt-BIP 2024 des IWF aus solution_prio.json in Billionen EUR, wie es die Startseite für jedes Problem verwendet; der IWF gibt es in US-Dollar an, die Angabe EUR ist noch offen (siehe docs/llm/pending_prio_2.md)"},
+        "it": {"description": "il PIL mondiale 2024 del FMI di solution_prio.json in migliaia di miliardi di EUR, come lo usa la pagina iniziale per ogni problema; il FMI lo indica in dollari USA, l'indicazione EUR è ancora aperta (vedi docs/llm/pending_prio_2.md)"},
+        "fr": {"description": "le PIB mondial 2024 du FMI de solution_prio.json en billions d'EUR, tel que la page d'accueil l'utilise pour chaque problème ; le FMI l'indique en dollars US, l'indication EUR est encore ouverte (voir docs/llm/pending_prio_2.md)"},
+        "es": {"description": "el PIB mundial 2024 del FMI de solution_prio.json en billones de EUR, tal como lo usa la página de inicio para cada problema; el FMI lo indica en dólares estadounidenses, la indicación EUR sigue abierta (véase docs/llm/pending_prio_2.md)"},
+        "zh": {"description": "solution_prio.json 中 IMF 的 2024 年世界 GDP，单位为万亿 EUR，首页对每个问题都使用它；IMF 以美元给出，EUR 标注尚未解决（见 docs/llm/pending_prio_2.md）"},
+        "ar": {"description": "الناتج المحلي الإجمالي العالمي لعام 2024 لصندوق النقد الدولي من solution_prio.json بتريليونات EUR، كما تستخدمه الصفحة الرئيسية لكل مشكلة؛ ويذكره الصندوق بالدولار الأمريكي، ولا تزال تسمية EUR مفتوحة (انظر docs/llm/pending_prio_2.md)"}
+      },
       "number": 110.047109
     }
   ],

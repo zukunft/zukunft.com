@@ -43,6 +43,7 @@ include_once html_paths::SHARED_CONST . 'def.php';
 include_once html_paths::SHARED_CONST . 'files.php';
 include_once html_paths::SHARED_ENUM . 'languages.php';
 include_once html_paths::SHARED_ENUM . 'messages.php';
+include_once html_paths::SHARED_HELPER . 'Translator.php';
 include_once html_paths::SHARED . 'library.php';
 include_once html_paths::SHARED . 'url_var.php';
 
@@ -51,6 +52,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\def;
 use Zukunft\ZukunftCom\main\php\shared\const\files;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\helper\Translator;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 
@@ -161,8 +163,9 @@ class markdown
      */
     function doc_in_language(string $doc, string $lan): string
     {
-        $translations = $this->doc_translations();
-        return $translations[$this->doc_of_translation($doc)][$lan] ?? $doc;
+        $lan_lst = $this->doc_translations()[$this->doc_of_translation($doc)] ?? [];
+        // e.g. the German document on a Swiss German page
+        return $lan_lst[$lan] ?? $lan_lst[Translator::base_language($lan)] ?? $doc;
     }
 
     /**

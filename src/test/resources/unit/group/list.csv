@@ -9,12 +9,16 @@ group_id,user_id,group_name,description
 0BH-0BF-1W+3l+,1,,"GDP of 2025 at current prices, status 25 November 2026"
 0BH-iV-1V+4L+6T+,1,,"global population-weighted mean in USD of 2022 at purchasing power parities, while the other numbers of the page are in USD of 2025 at market exchange rates"
 0BI-0BH-1X+4K+,1,,"one real rate for 2025 to 2150; below the 3.1 percent the IMF expects for 2026, because growth is expected to slow over the century"
+0B/-IQ-5V+C2+,1,,the median compensation to forgo all email for a year
+0B/-IQ-Ej-5V+,1,,the median compensation to forgo all social media for a year
+0B/-IQ-IF-5V+,1,,the median compensation to forgo all search engines for a year
 0BK-0BH-1X+4K+,1,,"no extra linear damage, so that the damage of the chosen estimate is used unchanged"
 0BN-0BH-0B/-3h+,1,,at current prices and market exchange rates
 0bt-0bs-1X+4K+,1,,"one half of the loss of disinformation spreads over the platforms that the rules cover; no study states this share: search and aggregators are the main gateway to online news for 33 % and social media for 29 % of the online news users in 47 markets, while television, private messages and talk carry a part of the disinformation outside of the covered platforms"
 0bu-0bs-1X+4K+,1,,"the enforced rules remove or keep from spreading 40 % of the disinformation on the covered platforms; no study measures the effect of a whole rule set: each single measure of the disinformation solutions comparison (problem_disinformation_solutions.json) avoids 2 to 10 % of the loss once it is fully in place, and the rules bundle several of them"
 0bv-0bs-1X+4K+,1,,"even odds that democratically legitimised platform rules are in place and enforced for the internet users of the whole world; today the Digital Services Act covers the European Union with about 450 million people, at most 8 % of the 5.5 billion people online (ITU Facts and Figures 2024)"
 0by-0bs-3h+3l+4K+,1,,"the potential loss of disinformation per year of the start page table: the world GDP of 110.047109 trillion EUR times the 1.6206 percent that disinformation costs per year by the loss calculator of disinformation (problem_disinformation.json), 1.78342, rounded as the table shows it, so that it fits the steps of the slider"
+0B/-Zs-IQ-5V+,1,,the median compensation to forgo all digital maps for a year
 0CD-0BH-1W+3l+,1,,the loss of economic output of Germany by the heat waves of the summer of 2026
 0dD-0B1-3h+3l+3p+,1,,"the IMF world GDP 2024 of solution_prio.json in trillion EUR, as the start page uses it for every problem; the IMF states it in US dollars, the EUR label is still open (see docs/llm/pending_prio_2.md)"
 0dD-0dC-1X+4K+,1,,"the part of the value that the GDP does not count correctly that a policy steering by the GDP wastes each year; no study measures it, so it is assumed"
@@ -75,14 +79,29 @@ group_id,user_id,group_name,description
 0Nu-0B1-3h+3l+3p+,1,,"the IMF world GDP 2024 of solution_prio.json in trillion EUR, as the start page uses it for every problem; the IMF states it in US dollars, the EUR label is still open (see docs/llm/pending_prio_2.md)"
 0Nu-0Nt-I4-4K+,1,,the income at which the basic needs are met; assumed so that the default reproduces the potential loss of 2 trillion EUR per year of the start page table; the poverty line of the upper-middle-income countries of the World Bank is 8.30 USD at 2021 prices and gives 1.74 trillion EUR
 0Nv-0Nu-1V+2P+,1,,"people living on less than 3.00 USD per person and day in prices of 2021 (PPP) in 2026, one in ten of the world population"
-0oL-0no-0ng-4K+,1,,"an own example: the Swiss CO2 levy on heating fuels of 120 CHF per tonne CO2 minus the German national price of 55 EUR per tonne CO2 of 2025, rounded; a Swiss greenhouse with a reduction commitment can be exempted from the levy, which makes the difference zero"
+0ny-0ni-zu-5Q+pi+rT+,1,,a winter tomato from a heated German greenhouse
+0ny-0nj-zu-Gs+pi+rT+,1,,a tomato from the open field in southern Europe including the transport to a German supermarket
+0ny-zu-2Z+Dx+rT+rh+,1,,"the group other pulses, without peas"
+0ny-zu-2Z+Dx+rT+ri+,1,,bread of wheat and rye
+0ny-zu-4K+Il+pi+,1,,the upper end of the range of the author's forum comments
+0ny-zu-4K+Io+pi+,1,,the lower end of the range of the author's forum comments
+0ny-zu-5Q+pi+rT+,1,,the average of fresh tomatoes
+0ny-zu-5Q+rT+ra+,1,,the average of conventional beef; the range is 11 to more than 30
+0ny-zu-5Q+rT+rb+,1,,the average of pork
+0ny-zu-5Q+rT+rc+,1,,the average of chicken
+0ny-zu-5Q+rT+re+,1,,fresh whole milk in a carton
+0ny-zu-5Q+rT+rf+,1,,the average of cheese
+0ny-zu-5Q+rT+rh+,1,,dried lentils
+0ny-zu-5Q+rT+ri+,1,,mixed wheat and rye bread
+0ny-zu-Io+pi+rl+,1,,a German tomato in season; contradicts the assumed minimum of 0.8
+0oL-0no-0ng-4K+,1,,"an own example: the Swiss CO2 levy on heating fuels of 120 CHF per tonne CO2 minus the German national price of 55 EUR per tonne CO2 of 2025, rounded down; a Swiss greenhouse with a reduction commitment can be exempted from the levy, which makes the difference zero"
 0oL-0nz-0ny-0ni-4K+,1,,"tomatoes from a Swiss greenhouse heated with fossil fuels in winter and spring; an own order of magnitude: Stoessel et al. 2012 (Environmental Science & Technology 46, 3253-3262, doi 10.1021/es2030577) find that a local tomato has the lower footprint only if no greenhouse is heated with fossil fuels, and Theurl et al. 2014 (Agronomy for Sustainable Development 34, 593-602, doi 10.1007/s13593-013-0171-8) find about twice the emissions of the Spanish and Italian imports for tomatoes from heated Austrian greenhouses"
 0oL-0o.-0ny-0ni-4K+,1,,tomatoes from a heated German greenhouse including the road transport to Switzerland; an own choice a little above the Swiss value for a heat supply with more natural gas and coal electricity
 0oL-0o/-0ny-0nj-4K+,1,,"tomatoes from the open field or an unheated tunnel in Spain including about 1500 km of road transport; an own choice at half of the Swiss value, in line with the factor of about two of Theurl et al. 2014"
 0oL-0oE-1X+4K+,1,,an own example of the shares of the origins before the price change
-0oL-0oF-1X+4K+,1,,an own example: the price difference moves part of the winter production from the Swiss to the German greenhouses
+0oL-0oF-1X+4K+,1,,an own example of the shares after the price change: the German greenhouses take over 15 percentage points from Switzerland and 5 from Spain
 0oL-0oG-1X+4K+,1,,an own example of the shares of the origins before the price change
-0oL-0oH-1X+4K+,1,,an own example: the price difference moves part of the winter production from the Swiss to the German greenhouses
+0oL-0oH-1X+4K+,1,,an own example of the shares after the price change: the German greenhouses take over 15 percentage points from Switzerland and 5 from Spain
 0PE-0PC-1X+4K+,1,,the share of the loss of the reached poor that a programme avoids in addition if its design follows the evidence; tuned so that the default inputs give the loss reduction of 1 % that the start page has used until now
 0PE-0PC-1X+4K+4O+,1,,the confidence of 20 percent that the start page uses for the loss reduction of the poverty research
 0PH-0PC-Jh-4K+,1,,"the years from 2026 to 2100 over which the gain per year is averaged, the end of the century as in the climate change cost calculator"
@@ -118,7 +137,7 @@ group_id,user_id,group_name,description
 /0r-z6-4K+CJ+,1,,below this difference of the average cost the cost argument is called undecided; about 13.5 CHF per year for an H4 household
 0s5-0s2-2Z+3p+,1,,38.6 ± 3.1 GtCO2
 0sA-0s4-0rz-0rx-0rg-2Z+Tv+,1,,"Table SPM.2: from the beginning of 2020 until global net zero CO2, 1.5 °C with 50 % likelihood"
-0sA-0s4-0s0-0s.-0rx-0rg-5Q+,1,,Table 1: maximal CO2 budget of Germany from 2022 for 1.5 °C with 50 % likelihood; the SRU wrote in 2024 that this budget is used up
+0sA-0s4-0s0-0s.-0rx-0rg-5Q+,1,,"Table 1: maximum CO2 budget of Germany from 2022 for 1.5 °C with 50 % likelihood; the SRU wrote in 2024 that this budget is used up; the calculation here uses the emission of 2024 for each year since 2022, so its remaining budget differs from this statement"
 0sA-0s4-0s/-0rx-0rg-2Z+Tv+,1,,the updated remaining carbon budget from the start of 2026 for 1.5 °C with 50 % likelihood
 0sA-0s8-0rz-0rx-07+2Z+4c+Tv+gJ+,1,,"1 - e^(-k) with the decay rate k = 0.0864 of the calc validation; precomputed, because the formulas have no exponential function"
 0sA-0s8-0rz-0rx-2Z+3p+4c+Tv+gJ+,1,,"1 - e^(-k) with the decay rate k = 0.132029 of the calc validation; precomputed, because the formulas have no exponential function"
@@ -133,7 +152,7 @@ group_id,user_id,group_name,description
 0sA-0s8-0rz-0rx-2Z+4c+9k+Tv+gJ+,1,,"1 - e^(-k) with the decay rate k = 0.094571 of the calc validation; precomputed, because the formulas have no exponential function"
 0sA-0s8-0s0-0s.-0rx-4c+5Q+9g+gJ+,1,,"1 - e^(-k) with the decay rate k = 2.492725 of the calc validation; precomputed, because the formulas have no exponential function"
 0sA-0s8-0s/-0rx-2Z+4c+9h+Tv+gJ+,1,,"1 - e^(-k) with the decay rate k = 0.332308 of the calc validation; precomputed, because the formulas have no exponential function"
-0sB-0s4-0s0-0s.-0ry-0rg-5Q+,1,,"Table 1: maximal CO2 budget of Germany from 2022 for 1.75 °C with 67 % likelihood, the share of the population of 2016 in the AR6 global budget"
+0sB-0s4-0s0-0s.-0ry-0rg-5Q+,1,,"Table 1: maximum CO2 budget of Germany from 2022 for 1.75 °C with 67 % likelihood, the share of the population of 2016 in the AR6 global budget"
 0sB-0s8-0s0-0s.-0ry-4c+5Q+9g+gJ+,1,,"1 - e^(-k) with the decay rate k = 0.17768 of the calc validation; precomputed, because the formulas have no exponential function"
 0sC-0rz-0rh-4K+5Q+,1,,"from the author's forum comments: according to the IPCC report about 50 t CO2-eq per person remain in total; the AR6 budget of 400 GtCO2 from 2020 for 1.5 °C with 67 % likelihood divided by about 8 billion people gives this number, so the value is tagged with the start of 2020"
 0sC-0rz-1X+4K+4O+5Q+,1,,"low, because the budget counts CO2 only and because the annual update leaves about 16 t CO2 per person from 2026"
@@ -201,22 +220,73 @@ group_id,user_id,group_name,description
 0uT-0tJ-4K+6g+,1,,"the same number in CHF, because the Swiss wealth bins are in CHF"
 0uU-0tJ-3l+4K+,1,,the half-point of the sigmoid wealth tax of the forum comments
 0uV-0tJ-Jh-4K+,1,,the forum comments: the largest wealth halves in 10 years; other comments name 30 years
-0uw-0tJ-1X+4K+,1,,the forum comments claim that a wealth tax should never reach 100 percent per year; stored as the upper bound 1
-0v6-0tJ-1X+4c+,1,,"precomputed, because the power is not linear: 1 - 0.5 ^ (1 / 10); the rate that halves the wealth above the start in the halving time"
+0ux-0tJ-1X+4K+,1,,the forum comments claim that a wealth tax should never reach 100 percent per year; stored as the upper bound 1
+0v7-0tJ-1X+4c+,1,,"precomputed, because the power is not linear: 1 - 0.5 ^ (1 / 10); the rate that halves the wealth above the start in the halving time"
 0VX-0B1-3h+3l+3p+,1,,"the IMF world GDP 2024 of solution_prio.json in trillion EUR, as the start page uses it for every problem; the IMF states it in US dollars, the EUR label is still open (see docs/llm/pending_prio_2.md)"
 0VX-0VV-3h+6R+6T+,1,,"the potential lifetime earnings in present value that the current generation of students is at risk of losing, 17 percent of the global GDP of 2022, the update of the 17 trillion USD of 2021"
 0VY-0VX-/e+4K+,1,,"the working life over which the lost lifetime earnings are spread, the working life of about 40 years with which problem_education.json annualises the lost earnings; with the lower bound of the crime share it reproduces the potential loss of 0.55 trillion EUR per year of the start page table"
+0wl-0wc-0wb-4K+,1,,"an own order of magnitude for a decision of a household, e.g. a heating, an insurance or an investment"
+0wl-0wi-1X+4K+,1,,"an own guess: one of twenty decisions turns from wrong to right; far below the 50 to 100 percent higher benefit that the author's forum comments expect from fewer bad decisions, because no study measures this share"
+0wl-0wk-1X+4K+,1,,an own guess: most new open source tools never reach a million users
+0wl-29-1X+4K+4O+,1,,own judgement: calculated from the past progress of one person and not from a plan
+0wl-2B-29-4K+,1,,"calculated by the author of the forum comments from the progress of the past 30 years: another 1000 years until the tool is finished if nobody helps, which are 1000 person years"
 0Ws-0Wq-1X+4K+,1,,"one half of the avoidable reduction of the learning poverty needs additional money; no study states this share, the UNESCO financing gap of USD 97 billion per year shows that the money is missing, and the smart buys of the GEEAP show that a part of the reduction needs a better use of the budgets rather than more money"
 0Wt-0Wq-1X+4K+,1,,"a probability of two in five that every low and middle income country raises its public spending on education to the needed level and uses it for cost-effective approaches, below even odds because two thirds of these countries cut their education spending after the onset of the pandemic"
 0Ww-0Wq-1X+4K+4O+,1,,the confidence of 20 percent that the start page uses for the 80 percent probability range of the potential loss of education
 0Ww-0Wq-3h+3l+4K+,1,,"the potential loss of education per year of the start page table: the world GDP of 110.047109 trillion times the assumed 0.4998 percent that the learning poverty costs per year (problem_education.json), rounded as the table shows it"
+0xo-0ny-4c+rU+,1,,"the mean of 2690 for R32 and 6740 for R125 of Table 7.SM.7 of the sixth IPCC report, because R410A is half R32 and half R125 by mass"
+0y6-0xu-1X+4K+4O+,1,,"own judgement: one heat pump of a single house, the charge of other heat pumps differs with the size and the refrigerant"
+0y6-0y4-1X+4K+4O+,1,,own judgement: about ten times the climate damage of the charge at the recommended cost rate; a higher deposit can still be reasonable as an incentive
+0y6-0y4-3l+4K+,1,,"the author's forum comments propose a deposit of about 10000 EUR for the refrigerant of a heat pump, one of them for a charge of 1.2 kg and another one per kg"
 0YC-0B1-3h+3l+3p+,1,,"the IMF world GDP 2024 of solution_prio.json in trillion EUR, as the start page uses it for every problem; the IMF states it in US dollars, the EUR label is still open (see docs/llm/pending_prio_2.md)"
 0YC-0Y9-1X+4K+,1,,"the assumed 30 percent of the decisions taken on incomplete information of problem_biased_information.json, applied to the public procurement spending"
 0YC-0YA-1X+4K+,1,,"the 21.9 percent of the actual cost that the average cost overrun of 28 percent of the estimate of Flyvbjerg, Holm and Buhl is, as the share of the spending decided on biased information that buys no value"
+0z9-0ny-zu-2Z+rT+rh+,1,,"the group other pulses, without peas"
+0z9-0ny-zu-2Z+rT+ri+,1,,bread of wheat and rye
+0zA-0ny-zu-2Z+rT+rh+,1,,"the group other pulses, without peas"
+0zA-0ny-zu-2Z+rT+ri+,1,,bread of wheat and rye
+0zc-1X+4K+4O+rU+,1,,"own judgement: the footprints per kg use IPCC factors with climate-carbon feedbacks, so the ratio is a little too high"
+0zI-0s3-4K+5Q+,1,,the German average that the author's forum comments cite from the UBA
+0zI-0s3-5Q+9h+,1,,16 percent of the average footprint of 9.8 tonnes; contradicts the assumed 1.7 tonnes slightly
+0zI-1X+4K+4O+5Q+,1,,own judgement: the UBA states nearly the same number for 2026
+0zp-0ze-0z7-4K+,1,,"the 1600 kg of the average footprint per person of the Umweltbundesamt minus the 729 kg of the nine foods of the German supermarket, rounded"
+0zp-0ze-1X+4K+4O+,1,,own judgement: the difference of two sources with different system boundaries
+0zp-0zf-0z7-4K+,1,,"the goal of the author's forum comments, about half of the German average"
+0zp-0zf-1X+4K+4O+,1,,own judgement: the number is a personal goal and not derived from a carbon budget
 0ZV-0ZR-1X+4K+,1,,the assumed share of the loss of biased information that comes from decisions on questions that a panel of experts can judge; no measured share is known
 0ZV-0ZS-1X+4K+,1,,"the assumed share of the reached loss that a Delphi consultation avoids; the review supports that Delphi groups are more accurate than traditional and statistical groups, but gives no effect size in percent"
 0ZV-0ZT-1X+4K+,1,,the assumed share of the reachable decisions that are prepared by a Delphi consultation; no measured usage is known
 0ZV-1m-3h+3l+4K+,1,,the potential loss of the biased information row of the start page table: the world GDP of 110.047109 trillion EUR times the annual loss share of 0.7884 percent of the loss calculator of biased information (problem_biased_information.json)
+11A-10y-4K+qa+,1,,"the emission per request that the author of the forum comments has read from the same website at an earlier, unknown date; the test of 2026 gives less than half"
+11A-1X+4K+4O+qa+,1,,the website and the method of the calculator have changed since then
+11D-0ng-3t+9j+,1,,the price of an international portfolio of myclimate for a private person
+11D-11/-10z-3p+3t+,1,,the average price of the avoided deforestation credits traded in 2024
+11E-0ng-06+3t+Il+,1,,the upper end of the 120 to 130 CHF per tonne that are paid for a high quality project; about half of the price that the author assumes for displaced electricity
+11F-11/-1X+9j+,1,,"5.4 of a potential 89 million credits of the forest projects compared with similar forests in this single study of 2023, far below the average over several studies"
+11O-10z-3t+9h+Dx+,1,,"the median disclosed price across the contracted transactions, mostly of large buyers and in USD; lower than the assumed price of a small private purchase"
+11U-119-1X+4K+4O+,1,,one statement about a single comment; the forum publishes no number of reads
+11U-11D-0ng-4K+,1,,the price that the author of the forum comments states for the own offset abroad
+11U-11D-1X+4K+4O+,1,,"an own payment, but rounded and without a date; close to the 29 CHF per tonne of 2023"
+11U-11E-0ng-4K+,1,,the price that the author of the forum comments states for the local offset by displaced electricity
+11U-11E-1X+4K+4O+,1,,an own calculation of the author without the emission of the displaced electricity
+11U-11G-1X+4K+,1,,"an own choice, because no study of the effect of local solar projects in Switzerland is used here: part of the solar power would have been built without the payment"
+11U-11G-1X+4K+4O+,1,,a guess in the middle of the possible range
+11U-11O-0ng-4K+,1,,the price that the author of the forum comments states for the own purchase of direct air capture at Climeworks
+11U-11O-1X+4K+4O+,1,,"an own payment, but rounded and without a date"
+12r-hM-1X+9i+,1,,the worldwide effective tax rate of the group that leads the micro market
+12v-hM-1X+9i+,1,,the worldwide effective tax rate of the group that leads the micro market; 11.8 percent in the year before
+132-2w-3l+4K+,1,,the yearly revenue from which the rule should apply by an example of the author's forum comments
+135-12r-1X+4K+,1,,the share and the tax rate of about 80 percent for the leading Internet search that the author's forum comments use as example; the comments expect that the real share is higher
+135-12r-1X+9h+,1,,"the leading search engine, by page views, November 2026"
+135-12v-1X+9j+,1,,"the share of the users of online communication services that use the leading messenger; a reach and not a share that adds up to 100 percent, because 77 percent use several services"
+13B-131-1X+9i+,1,,"the income before income taxes of 158826 million USD divided by the revenues of 402836 million USD of the whole group, because the author's forum comments want to spread the worldwide profit by the use in each country"
+13B-13/-3l+4K+9i+,1,,"an own estimate of the search revenue in Germany, which the group does not publish: the revenue in Europe, the Middle East and Africa of 117152 million USD times the worldwide search share of the revenue of 56 percent (annual report 2025) times an assumed German share of 15 percent, converted to EUR and rounded"
+13B-135-1X+9h+,1,,the share of the leading search engine in the page views from search engines in Germany in November 2026
+13B-hM-1X+9i+,1,,the worldwide effective tax rate of the group; the tax paid in Germany is not published
+13L-135-1X+9h+,1,,"the leading mobile operating system, by page views, November 2026"
+13L-hM-1X+9i+,1,,the worldwide effective tax rate of the group that leads the micro market
+13N-135-1X+92+,1,,"the leading online shop, by revenue in 2012; no newer figure of the micro market has been found"
+13N-hM-1X+9i+,1,,the worldwide effective tax rate of the group that leads the micro market
 14-09+2a+2c+4J+Am+Ca+Cb+,1,,a value or formula that is used by two times more user accounts used with factor e.g. of 2 for the ranking
 14-09+2a+2c+4J+Am+CY+CZ+,1,,a prediction that is used by two times more user accounts is used with factor e.g. of 2
 14-09+2a+2c+A3+Am+Ca+Cb+,1,,a value or formula with double the impact on others is used with factor e.g. of 2 for the ranking
@@ -368,7 +438,74 @@ group_id,user_id,group_name,description
 14-I+M+2R+2a+Am+Ax+C6+CI+CJ+CM+,1,,a user whose api requests have taken at least these milliseconds in the dashboard days is shown as critical
 14-I+/Y+2a+AI+Av+Aw+Ax+B.+,1,,if the log type is round robin older log entries are automatically deleted
 14-I+/Y+/b+2a+AC+AI+AY+Av+,1,,a cached html page older than this is recreated on the next request to prevent stale pages
+14s-14K-1X+9k+Ov+,1,,4.96 million downloads up to June 2021
+14s-14K-WP-1X+9k+,1,,25.3 million downloads up to June 2021
+14x-14f-1X+9k+,1,,participants of the follow-up survey who were tested positive
+14x-14g-14F-4b+9k+,1,,users tested positive after a red warning from the launch to June 2021; these cases are detected and not averted cases
+14x-14J-1X+4K+,1,,the author's forum comments state that only about 20 percent of the Germans use the app
+14x-14J-1X+4K+4O+,1,,"own judgement: a rough number without a source and a date, plausible for the first months of the app"
+14x-14J-1X+6R+,1,,the active users in February 2022 as a share of the population; contradicts the assumed adoption of about 20 percent of the author's forum comments for this date
+14x-14K-1X+9k+,1,,28.3 million downloads up to June 2021
+14x-14L-14F-4b+9k+,1,,"at least 2.4 million red warnings from the launch to June 2021, extrapolated by the ministry from almost 475,000 shared positive test results"
+14x-14n-14W-1X+4K+,1,,"the author's forum comments state that the probability that one more used app helps more than it harms is close to 100 percent, written here as 99 percent"
+14x-14n-14W-1X+4K+4O+,1,,"own judgement: the studies find a benefit that grows with the adoption, but they do not measure the harm of a false warning"
+14x-14Y-1X+4K+,1,,the author's forum comments state that 24 percent of the Germans have privacy concerns about the app
+14x-14Y-1X+4K+4O+,1,,"own judgement: the number matches a survey, but the survey states it for the non-users only"
+14x-14Z-14Y-1X+,1,,"the share of the non-users with privacy concerns in July 2020; contradicts the assumed value, which takes the same share for all Germans"
 14-/Y+09+2a+2c+Am+CY+CZ+,1,,a prediction with double the time period is used with factor e.g. of 2
+14y-14h-1X+9k+,1,,22 of 29 notified survey participants took at least one preventive action (95 percent confidence interval 60 to 92 percent); a preventive action does not prevent every transmission
+14y-14J-07+1X+,1,,1.62 million active users on 10 September 2020
+14y-14K-1X+9k+,1,,"more than 3.1 million downloads up to 15 June 2021, of which about 1.7 million were active"
+14y-14N-1X+9k+,1,,one in three upload codes was never used
+14z-14f-07+1X+,1,,"notified persons who showed symptoms and tested positive, similar to the manually traced close contacts"
+14z-14J-07+1X+,1,,about 16.5 million regular users from the launch to the end of December 2020
+14z-14S-07+4b+,1,,"modelled from the notifications and the positive share, including the transmission chains"
+14z-14T-14H-4b+,1,,"sensitivity analysis 4,600 to 13,000"
+14z-14X-14S-07+,1,,comparison of matched neighbouring local authorities with a different adoption
+150-14h-1X+4K+,1,,"the central assumption of Wymant et al. (2021) for England and Wales, used for Germany too: 45.5 percent of the notified persons quarantine perfectly, 31 percent with half of the effect and 23.5 percent not at all"
+150-14h-1X+4K+4O+,1,,own judgement: Wymant et al. (2021) explore 11 to 88 percent
+150-14Q-1X+4K+,1,,"an own choice: somewhat less than the 61 percent of the users who shared their positive test result, because part of the contacts are not detected or notified too late"
+150-14Q-1X+4K+4O+,1,,own judgement: no source states this share
+151-14h-1X+4K+,1,,"the central assumption of Wymant et al. (2021): 45.5 percent of the notified persons quarantine perfectly, 31 percent with half of the effect and 23.5 percent not at all"
+151-14h-1X+4K+4O+,1,,own judgement: the study explores 11 to 88 percent
+151-14Q-1X+4K+,1,,"an own choice: less than the 72 percent of the users who shared their positive test result, because part of the contacts are not detected or notified too late"
+151-14Q-1X+4K+4O+,1,,own judgement: no source states this share
+169-161-1X+4K+4O+,1,,a personal value judgement of the author
+169-161-1X+4K+K9+,1,,"the claim of the author's forum comments: a medicine of 20 EUR with half of its value added in China would lead to a donation of 116 EUR, which is 11.6 times the value added there; the complete country ranking also counts e.g. peace and international law, so it is higher than the result of this calculator"
+169-161-1X+4K+KA+,1,,"the claim of the author's forum comments: the same medicine with half of its value added in India would lead to a donation of 78 EUR, which is 7.8 times the value added there"
+169-161-1X+4K+UV+,1,,"the claim of the author's forum comments: Denmark has a positive ranking of 1.25 points, which makes a good virtually cheaper"
+16E-16D-1X+9k+K9+sz+,1,,the market share of 97 percent that the author's forum comments give for China is right for the wafers and too high for the other stages
+16E-1X+9k+K9+Ox+Uo+,1,,for comparison: the share of China in the newly used panels is less than half of its share in each manufacturing stage
+16V-162-3l+4K+,1,,"an own example, so that the surcharge in EUR is the same number as the surcharge in percent"
+16V-16H-1X+4K+,1,,"the personal scaling factor of 0.80 ranking points per point of the Democracy Index in the author's personal country ranking, times a surcharge of the full price per ranking point, which follows from an example in the author's forum comments"
+16V-16H-1X+4K+4O+,1,,a personal value judgement; no study derives a price from a democracy score
+18.-17z-qf-4K+,1,,an own choice for the comparison
+18/-17z-qf-4K+,1,,an own choice for the comparison
+185-17q-t8+tF+,1,,a new motor yacht of 58 m at 12 knots
+18D-17z-qf-9h+,1,,the damage per tonne emitted in 2026 with a pure rate of time preference of 1 percent
+18E-17z-qf-9h+,1,,the damage per tonne emitted in 2026 with a pure rate of time preference of 0 percent
+18f-17x-17v-1a+,1,,the average of the aviation of 2018 over 100 years
+18f-181-3l+4K+,1,,half of the average price of 623 EUR for the round trip in the last 12 months that the fare comparison kayak.de shows on 21 December 2026
+18f-18L-3l+4K+,1,,the price of a flight to New York that the author's forum comments think possible 4 years after a consistent emission cap; it includes the fare and is a scarcity price and not a damage cost; the comments expect less than 3000 EUR again after 10 to 20 years
+18f-qf-G5-9h+,1,,the damage per tonne emitted in 2026 if all generations count the same
+18T-17n-0rj-Q+tG+,1,,per economy passenger including the production of the fuel
+18W-17x-17v-1a+,1,,the average of the aviation of 2018 over 100 years; a short flight at a lower altitude can have fewer contrails
+18W-181-3l+4K+,1,,about half of the average price of 229 EUR that the fare comparison swoodoo.com shows for Hamburg-Munich on 19 December 2026 without separating one way and round trip
+18W-18L-3l+4K+,1,,"the author's forum comments expect 200 EUR or more for the emissions alone, depending on the calculation"
+18W-qf-G5-9h+,1,,the damage per tonne emitted in 2026 if all generations count the same
+18X-17r-Q+4c+tF+,1,,"11.4 litres per nautical mile times 20 km divided by 1.852 km per nautical mile times 0.85 kg per litre; contradicts the assumed 1000 litres, which are about 8 times more (SuperyachtNews 2019)"
+18X-17w-17v-1a+4K+,1,,"a ship causes no contrails at high altitude, so only the CO2 is counted"
+18X-181-3l+4K+,1,,"the author's forum comments ask only for the additional charge of the trip, so the cost of the yacht is left out"
+18X-18L-3l+4K+,1,,the additional charge that the author's forum comments expect for 1000 litres at 1000 EUR per tonne CO2-eq
+18X-qf-G5-9h+,1,,the damage per tonne emitted in 2026 if all generations count the same; the same price as in the author's forum comments
+1A1-19j-1X+4K+4O+5Q+,1,,"own judgement: more than half of the population is a majority of the voters, but no petition has come close to this number, so the claim cannot be tested, and a petition does not bind the parliament"
+1A1-19j-1X+4K+5Q+,1,,the author's forum comments are convinced that a petition with more than 50 million supporters in Germany would be implemented
+1A2-1X+4K+4O+,1,,"own judgement: plausible, but the low number of signatures can also have other reasons, e.g. that few people know the petition or that they do not agree with the demand"
+1A3-0sF-1X+4K+4O+,1,,"own judgement: a law would probably start with a smaller cut or later, see emission_cap_reduction_rate_calculator.json for the rate that the carbon budget needs"
+1A3-0sF-4K+gJ+,1,,the lower end of the 20 to 30 percent that the petition for a targeted climate protection demands; as an effect of the law it is assumed that the emissions follow the cap from the first year
+1A3-19j-1X+4K+,1,,"an own choice between two base rates of the decided petitions of 2025: 1.4 percent got one of the two strongest votes and 14.6 percent were met, which are mostly personal requests that need no new law; the reports do not count the laws that go back to a petition"
+1A3-19j-1X+4K+4O+,1,,"own judgement: no statistic of the adoption after a reached quorum is known, and a cut of 20 percent per year is a far larger change than the usual demand"
+1AG-4K+59+bX+,1,,the highest number that the author's forum comments name for the petition; the page shows more signatures by now
 1C-1V+2Z+3l+3n+3p+4K+,1,,"80 percent probability range, factor 1.5 on the centre; an own assessment, the sourced centre times the factor of a structural number of the range table"
 1C-C+1W+2I+3f+4K+,1,,"80 percent probability range, factor 1.5 on the centre; an own assessment, the sourced centre times the factor of a structural number of the range table"
 1D-1V+2Z+3l+3n+3p+4K+,1,,"80 percent probability range, factor 1.5 on the centre; an own assessment, the sourced centre divided by the factor of a structural number of the range table"
@@ -376,8 +513,22 @@ group_id,user_id,group_name,description
 1E-14-2a+2c+AP+Am+Ct+,1,,"1 to show the pages always light, which is the default, 2 always dark and 0 light or dark like the setting of the browser; the user menu switches between light and dark"
 1k-1C-1X+35+3C+3D+3m+3n+3o+,1,,"80 percent probability range, factor 1.2 on the centre"
 1k-1D-1X+35+3C+3D+3m+3n+3o+,1,,"80 percent probability range, factor 1.2 on the centre"
+1/l-1/a-1X+4K+4O+Mj+,1,,"about the revenue of the whole publisher including the Duden in 2002, so the encyclopedia alone has earned less"
+1/l-1/a-3l+4K+Mj+,1,,the revenue of the printed Brockhaus per year that the author of the forum comments states for 2001
+1/l-1/b-1X+4K+4O+Mj+,1,,"with a revenue of 60 million EUR each of the 300000 buyers pays 200 EUR, but the complete encyclopedia has cost 4992 EUR in 1999, and the sales target of the next edition was 20000 copies"
+1/l-1/b-4K+Mj+,1,,the number of buyers that the author of the forum comments states
 1l-1C-1X+35+3C+3D+3m+3n+3o+,1,,"80 percent probability range, factor 1.2 on the centre"
+1/l-1/c-1X+4K+4O+,1,,"it does not follow from the revenue, the buyers and the look-ups that the author states"
+1/l-1/c-3l+4K+,1,,"the cost per look-up that the author of the forum comments states; the author's own inputs give 2 EUR, but another comment derives the same 0.5 EUR from a price of 500 EUR and 1000 look-ups"
 1l-1D-1X+35+3C+3D+3m+3n+3o+,1,,"80 percent probability range, factor 1.2 on the centre"
+1/l-1/e-1X+4K+4O+,1,,"the right order of magnitude, but Wikimedia counts about twice as many"
+1/l-1/e-4K+4W+,1,,the pageviews of the German Wikipedia per year that the author of the forum comments states
+1/l-1/e-9i+s5+,1,,"the pageviews of the German Wikipedia by users in 2025; contradicts the assumed 5 billion, which is too low"
+1/l-1/i-1X+4K+,1,,"the decline that the GDP shows according to the author of the forum comments, because the Brockhaus is no longer printed"
+1/l-1/i-1X+4K+4O+,1,,the print edition has ended; the revenue of an online edition is not counted
+1/l-1/k-4c+9i+gJ+s5+,1,,"( 8885196084 / 30 million ) to the power of ( 1 / 24 ) minus 1, for the 24 years from 2001 to 2025"
+1/l-1/k-4W+4c+gJ+,1,,"( 5 billion / 30 million ) to the power of ( 1 / 20 ) minus 1, for the 20 years that the author of the forum comments names"
+1/l-1/V-1X+4K+4O+,1,,a guess of the author; no survey on the use of printed encyclopedias is used here
 1m-3N+3h+3l+4K+5K+Md+,1,,"the potential loss of poverty is the gap to the level at which the basic needs are met, food first (problem_poverty.json), so this reason causes the whole loss: 1.8174 percent of the world GDP of 110.047 trillion EUR"
 1p-2S+4K+EE+,1,,"an illustrative standard deviation of the test scores, chosen so that the tutored score is two standard deviations above the classroom score as Bloom (1984) reports"
 1r-1X+3m+3n+4K+,1,,"the share of the world GDP that the wealth concentration costs per year, as calculated by the loss calculator of wealth concentration: 0.1 percentage points of growth per Gini point (Ostry, Berg & Tsangarides 2014) times the 11 points of the average Gini of 38 above the net Gini of 27 from which more inequality lowers the GDP (Grigoli & Robles 2017)"
@@ -413,6 +564,8 @@ group_id,user_id,group_name,description
 1X+4K+4O+55+,1,,a mathematically derived number has no empirical uncertainty
 1X+4v+G.+NM+NN+NQ+,1,,the share of the same trials that are positive according to the FDA analysis; the comparison for the published literature
 1X+5W+LQ+LT+,1,,130'060.2 percent according to the Banco Central de Venezuela; not attributed to populism by the source
+1/y-1/l-1X+4K+4O+,1,,a tripling each year for 20 years would be a factor of about 3.5 billion
+1/y-1/l-4K+gJ+,1,,the real growth of the reference works of 200 percent per year over 20 years that the author of the forum comments states; the author's own inputs give about 29 percent per year
 1y-1X+3m+3n+4K+,1,,"the share of the world GDP that proprietary software costs per year: the assumed 10 billion EUR of annual public licence spending, extended to the lock-in cost of the wider public and private sector; the loss calculator of proprietary software (use_cases/proprietary_software_loss.json) derives 0.0908 percent from its sources"
 22-1t-1X+3I+4K+,1,,"the share by which the Delphi method reduces the decisions taken on biased information; the word decisions keeps this value out of the probability range of the ranking cells, which name the Delphi method and biased information as well"
 23-1r-1X+4K+Ja+,1,,"the share of the potential loss of wealth concentration that the basic income of 10 percent of the GDP avoids, as calculated by the gain calculator of wealth concentration: the Gini points removed of the Gini excess, minus the work given up, after the years to full size"
@@ -454,6 +607,9 @@ group_id,user_id,group_name,description
 3l+3n+5Q+9j+,1,,4456081e6 USD at the ECB 2023 average of 1.0813 USD per EUR
 3l+3n+6R+G.+,1,,25744.1e9 USD at the ECB 2022 average of 1.0530 USD per EUR
 3l+3n+9j+G.+,1,,"27362e9 USD at the ECB 2023 average of 1.0813 USD per EUR; one euro below the rounded conversion, so that the expenditure components sum exactly to it"
+3l+5z+s3+s7+,1,,the price of the 24 volumes of the 20th edition
+3l+94+Ne+s2+,1,,the sales of the whole publisher after it had taken over two other publishers
+3l+94+s2+s8+,1,,"the turnover of the whole publisher, whose financial backbone was the Duden; lower than the assumed 60 million EUR of the printed Brockhaus alone"
 3l+9j+AS+G.+,1,,3996.4e9 USD at the ECB 2023 average of 1.0813 USD per EUR
 3l+9j+Fx+G.+,1,,18799.6e9 USD at the ECB 2023 average of 1.0813 USD per EUR
 3l+9j+G.+G/+,1,,4945.1e9 USD at the ECB 2023 average of 1.0813 USD per EUR
@@ -2655,6 +2811,8 @@ zS-z9-z6-3p+Io+,1,,"EUR cent per kWh treated as Rp, Germany"
 ZT-29-1W+4K+6T+,1,,the cost to set up the solution worldwide: the cost of the community programmes and the enforcement
 ZT-G8-1X+4K+,1,,"the share of the loss of education that the solution avoids if it is fully in place: a small share, because a girl who marries early almost always leaves school"
 zT-z9-z1-Eu+KR+,1,,"Axpo market simulation, real in prices of 2024"
+zu-1X+4K+4O+Il+pi+,1,,"own judgement: the number is between the 90th percentile of 5.95 and the 95th percentile of 12.62 of Poore & Nemecek (2018), but three times the German heated greenhouse"
+zu-1X+4K+4O+Io+pi+,1,,own judgement: 0.8 is the German average and not the lower end
 zV-zJ-1X+4K+4O+,1,,"order of magnitude only; the ETH/PSI models optimise storage endogenously, so the published results carry no separate number"
 zV-zJ-z1-4K+,1,,"storage, backup and grid per renewable MWh; no Swiss figure per MWh exists (BAK and Nexus-e leave out the grid); the OECD NEA gives 17.5 USD at a wind and PV share of 30 percent and about 30 USD per MWh at 50 percent (figure 39, p. 121), lower with flexible hydro (p. 122)"
 zW-z9-1X+b/+,1,,6.675 TWh of 12.137 TWh fall into the winter half-year

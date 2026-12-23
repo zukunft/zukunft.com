@@ -2714,6 +2714,14 @@
       ],
       "source": "De Loecker & Eeckhout (2020) Global Market Power",
       "description": "the aggregate global markup of 2016, the price over the marginal cost (Table 1)",
+      "translations": {
+        "de": {"description": "der aggregierte globale Preisaufschlag von 2016, der Preis im Verhältnis zu den Grenzkosten (Tabelle 1)"},
+        "it": {"description": "il ricarico globale aggregato del 2016, il prezzo rispetto al costo marginale (Tabella 1)"},
+        "fr": {"description": "la marge mondiale agrégée de 2016, le prix rapporté au coût marginal (tableau 1)"},
+        "es": {"description": "el margen global agregado de 2016, el precio sobre el coste marginal (Tabla 1)"},
+        "zh": {"description": "2016 年的全球总体加价，即价格与边际成本之比（表 1）"},
+        "ar": {"description": "هامش الربح العالمي الإجمالي لعام 2016، أي السعر نسبةً إلى التكلفة الحدية (الجدول 1)"}
+      },
       "number": 1.61
     },
     {
@@ -2724,6 +2732,14 @@
       ],
       "source": "De Loecker & Eeckhout (2020) Global Market Power",
       "description": "the aggregate global markup of 1980, close to 1.15; that it is the markup without excess market power is the assumption of the loss calculator",
+      "translations": {
+        "de": {"description": "der aggregierte globale Preisaufschlag von 1980, knapp 1,15; dass er der Preisaufschlag ohne übermäßige Marktmacht ist, ist die Annahme des Verlustrechners"},
+        "it": {"description": "il ricarico globale aggregato del 1980, circa 1,15; che sia il ricarico senza potere di mercato eccessivo è l'ipotesi del calcolatore della perdita"},
+        "fr": {"description": "la marge mondiale agrégée de 1980, environ 1,15 ; qu'il s'agisse de la marge sans pouvoir de marché excessif est l'hypothèse du calculateur de perte"},
+        "es": {"description": "el margen global agregado de 1980, cerca de 1,15; que sea el margen sin poder de mercado excesivo es el supuesto de la calculadora de pérdidas"},
+        "zh": {"description": "1980 年的全球总体加价，接近 1.15；将其视为没有过度市场支配力时的加价是损失计算器的假设"},
+        "ar": {"description": "هامش الربح العالمي الإجمالي لعام 1980، نحو 1.15؛ أما كونه هامش الربح من دون قوة سوقية مفرطة فهو افتراض حاسبة الخسارة"}
+      },
       "number": 1.15
     },
     {
@@ -2734,6 +2750,14 @@
       ],
       "source": "Harberger (1954) Monopoly and Resource Allocation",
       "description": "unit elasticity as in Harberger (1954), who takes it as about as high as one can reasonably allow for",
+      "translations": {
+        "de": {"description": "Einheitselastizität wie bei Harberger (1954), der sie für etwa so hoch hält, wie man sie vernünftigerweise ansetzen kann"},
+        "it": {"description": "elasticità unitaria come in Harberger (1954), che la considera all'incirca il valore più alto che si possa ragionevolmente ammettere"},
+        "fr": {"description": "élasticité unitaire comme chez Harberger (1954), qui la considère comme à peu près la valeur la plus élevée que l'on puisse raisonnablement admettre"},
+        "es": {"description": "elasticidad unitaria como en Harberger (1954), que la considera aproximadamente el valor más alto que se puede admitir razonablemente"},
+        "zh": {"description": "单位弹性，与 Harberger (1954) 相同，他认为这大约是可以合理采用的最高值"},
+        "ar": {"description": "مرونة الوحدة كما في Harberger (1954)، الذي يعدّها تقريبًا أعلى قيمة يمكن قبولها على نحو معقول"}
+      },
       "number": 1
     },
     {
@@ -2744,6 +2768,14 @@
         "market power loss scope"
       ],
       "description": "no source states the share of the world GDP whose prices carry the global markup of the listed firms; tuned so that the default inputs reproduce the 1.6 trillion EUR per year of the market power row of the start page",
+      "translations": {
+        "de": {"description": "keine Quelle nennt den Anteil des Welt-BIP, dessen Preise den globalen Preisaufschlag der börsennotierten Unternehmen enthalten; so abgestimmt, dass die Standardeingaben die 1,6 Billionen EUR pro Jahr der Zeile Marktmacht der Startseite ergeben"},
+        "it": {"description": "nessuna fonte indica la quota del PIL mondiale i cui prezzi includono il ricarico globale delle imprese quotate; calibrata in modo che gli input predefiniti riproducano i 1,6 mila miliardi di EUR all'anno della riga del potere di mercato della pagina iniziale"},
+        "fr": {"description": "aucune source n'indique la part du PIB mondial dont les prix comportent la marge mondiale des entreprises cotées ; ajustée de sorte que les saisies par défaut reproduisent les 1,6 billion d'EUR par an de la ligne pouvoir de marché de la page d'accueil"},
+        "es": {"description": "ninguna fuente indica la proporción del PIB mundial cuyos precios incluyen el margen global de las empresas cotizadas; ajustada de modo que las entradas predeterminadas reproduzcan los 1,6 billones de EUR al año de la fila de poder de mercado de la página de inicio"},
+        "zh": {"description": "没有来源给出价格中含有上市企业全球加价的世界 GDP 份额；该值经过调整，使默认输入得出首页市场支配力一行的每年 1.6 万亿 EUR"},
+        "ar": {"description": "لا يذكر أي مصدر حصة الناتج المحلي الإجمالي العالمي التي تتضمن أسعارها هامش الربح العالمي للشركات المدرجة؛ وقد ضُبطت بحيث تعطي المدخلات الافتراضية 1.6 تريليون EUR سنويًا الواردة في صف القوة السوقية في الصفحة الرئيسية"}
+      },
       "number": 0.1817
     },
     {
@@ -2756,6 +2788,14 @@
       ],
       "source": "IMF World Economic Outlook 2024",
       "description": "the IMF world GDP 2024 as used by the start page; the IMF states it in US dollars and the EUR label is still open as in solution_prio.json",
+      "translations": {
+        "de": {"description": "das Welt-BIP 2024 des IWF, wie es die Startseite verwendet; der IWF gibt es in US-Dollar an, und die Angabe EUR ist wie in solution_prio.json noch offen"},
+        "it": {"description": "il PIL mondiale 2024 del FMI come usato dalla pagina iniziale; il FMI lo indica in dollari USA e l'indicazione EUR è ancora aperta come in solution_prio.json"},
+        "fr": {"description": "le PIB mondial 2024 du FMI tel que la page d'accueil l'utilise ; le FMI l'indique en dollars US et l'indication EUR est encore ouverte, comme dans solution_prio.json"},
+        "es": {"description": "el PIB mundial 2024 del FMI tal como lo usa la página de inicio; el FMI lo indica en dólares estadounidenses y la indicación EUR sigue abierta, como en solution_prio.json"},
+        "zh": {"description": "首页所使用的 IMF 的 2024 年世界 GDP；IMF 以美元给出，EUR 标注与 solution_prio.json 中一样尚未解决"},
+        "ar": {"description": "الناتج المحلي الإجمالي العالمي لعام 2024 لصندوق النقد الدولي كما تستخدمه الصفحة الرئيسية؛ ويذكره الصندوق بالدولار الأمريكي، ولا تزال تسمية EUR مفتوحة كما في solution_prio.json"}
+      },
       "number": 110.047109
     }
   ],

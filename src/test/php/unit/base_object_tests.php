@@ -186,6 +186,13 @@ class base_object_tests
         $msg->add(msg_id::RESET_MAIL_SENT, [word_names::MATH]);
         $cnt = count($msg->msg_var_lst);
         $t->assert($test_name, $cnt, 1);
+        // the position of a text is remembered, so a reset has to forget it
+        $test_name = '... and again after a reset';
+        $msg->reset();
+        $msg->add(msg_id::RESET_MAIL_SENT, [word_names::ZH]);
+        $msg->add(msg_id::RESET_MAIL_SENT, [word_names::MATH]);
+        $cnt = count($msg->msg_var_lst);
+        $t->assert($test_name, $cnt, 2);
         $msg->reset();
 
         // each entry has its severity, so that e.g. the errors of a failed import can be told apart from its infos

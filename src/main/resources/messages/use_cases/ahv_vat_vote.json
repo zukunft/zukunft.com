@@ -16152,7 +16152,15 @@
       ],
       "number": "4050",
       "source": "blue News ESTV household burden",
-      "description": "the first input of the page: the spending of the ESTV average household at the normal rate, derived from its 15 CHF a month of extra VAT: 15 times 108.1 divided by 0.4 equals about 4'050"
+      "description": "the first input of the page: the spending of the ESTV average household at the normal rate, derived from its 15 CHF a month of extra VAT: 15 times 108.1 divided by 0.4 equals about 4'050",
+      "translations": {
+        "de": {"description": "die erste Eingabe der Seite: die Ausgaben des ESTV-Durchschnittshaushalts zum Normalsatz, abgeleitet aus seinen 15 CHF zusätzlicher MWST im Monat: 15 mal 108,1 geteilt durch 0,4 ergibt rund 4'050"},
+        "it": {"description": "il primo input della pagina: la spesa all'aliquota normale dell'economia domestica media dell'AFC, derivata dai suoi 15 CHF al mese di IVA aggiuntiva: 15 per 108,1 diviso 0,4 dà circa 4'050"},
+        "fr": {"description": "la première saisie de la page : les dépenses au taux normal du ménage moyen de l'AFC, dérivées de ses 15 CHF par mois de TVA supplémentaire : 15 fois 108,1 divisé par 0,4 donne environ 4'050"},
+        "es": {"description": "la primera entrada de la página: el gasto al tipo normal del hogar medio de la AFC, derivado de sus 15 CHF al mes de IVA adicional: 15 por 108,1 dividido por 0,4 da unos 4 050"},
+        "zh": {"description": "本页面的第一个输入项：ESTV 平均住户按标准税率的支出，由其每月 15 CHF 的额外增值税推导得出：15 乘以 108.1 除以 0.4 约等于 4,050"},
+        "ar": {"description": "المدخل الأول للصفحة: إنفاق الأسرة المعيشية المتوسطة لدى ESTV بالمعدل العادي، مشتقًا من 15 CHF شهريًا من ضريبة القيمة المضافة الإضافية التي تتحملها: 15 مضروبة في 108.1 ومقسومة على 0.4 تساوي نحو 4,050"}
+      }
     },
     {
       "words": [
@@ -16162,7 +16170,15 @@
         "assumed"
       ],
       "number": "8000",
-      "description": "the second input of the page: the gross wages of all earners of the household; the ESTV average household has 9'900 CHF of income including pensions"
+      "description": "the second input of the page: the gross wages of all earners of the household; the ESTV average household has 9'900 CHF of income including pensions",
+      "translations": {
+        "de": {"description": "die zweite Eingabe der Seite: die Bruttolöhne aller Verdienenden des Haushalts; der ESTV-Durchschnittshaushalt hat 9'900 CHF Einkommen einschließlich Renten"},
+        "it": {"description": "il secondo input della pagina: i salari lordi di tutte le persone dell'economia domestica che percepiscono un reddito; l'economia domestica media dell'AFC ha 9'900 CHF di reddito comprese le rendite"},
+        "fr": {"description": "la deuxième saisie de la page : les salaires bruts de toutes les personnes actives du ménage ; le ménage moyen de l'AFC a 9'900 CHF de revenu, rentes comprises"},
+        "es": {"description": "la segunda entrada de la página: los salarios brutos de todos los perceptores de ingresos del hogar; el hogar medio de la AFC tiene 9 900 CHF de ingresos, pensiones incluidas"},
+        "zh": {"description": "本页面的第二个输入项：住户中所有有收入者的税前工资；ESTV 平均住户的收入为 9,900 CHF，包括养老金"},
+        "ar": {"description": "المدخل الثاني للصفحة: الأجور الإجمالية لجميع أصحاب الدخل في الأسرة المعيشية؛ ويبلغ دخل الأسرة المعيشية المتوسطة لدى ESTV 9,900 CHF بما في ذلك المعاشات"}
+      }
     },
     {
       "words": [
@@ -16173,7 +16189,15 @@
         "percent"
       ],
       "number": "0.4",
-      "description": "the ESTV gives the total income, the wage part is a guess"
+      "description": "the ESTV gives the total income, the wage part is a guess",
+      "translations": {
+        "de": {"description": "die ESTV gibt das Gesamteinkommen an, der Lohnanteil ist geraten"},
+        "it": {"description": "l'AFC indica il reddito totale, la parte salariale è una supposizione"},
+        "fr": {"description": "l'AFC indique le revenu total, la part salariale est une supposition"},
+        "es": {"description": "la AFC indica el ingreso total, la parte salarial es una suposición"},
+        "zh": {"description": "ESTV 给出的是总收入，其中的工资部分是猜测"},
+        "ar": {"description": "تذكر ESTV الدخل الإجمالي، أما الجزء الخاص بالأجور فهو تخمين"}
+      }
     },
     {
       "words": [
@@ -16183,7 +16207,15 @@
       ],
       "number": "0.4",
       "source": "BSV vote page 13th AHV pension",
-      "description": "the third input of the page: the decree raises the normal rate by 0.4 points from 8.1 to 8.5 percent"
+      "description": "the third input of the page: the decree raises the normal rate by 0.4 points from 8.1 to 8.5 percent",
+      "translations": {
+        "de": {"description": "die dritte Eingabe der Seite: der Beschluss erhöht den Normalsatz um 0,4 Punkte von 8,1 auf 8,5 Prozent"},
+        "it": {"description": "il terzo input della pagina: il decreto aumenta l'aliquota normale di 0,4 punti, dall'8,1 all'8,5 per cento"},
+        "fr": {"description": "la troisième saisie de la page : l'arrêté relève le taux normal de 0,4 point, de 8,1 à 8,5 pour cent"},
+        "es": {"description": "la tercera entrada de la página: el decreto sube el tipo normal 0,4 puntos, del 8,1 al 8,5 por ciento"},
+        "zh": {"description": "本页面的第三个输入项：该决议将标准税率提高 0.4 个百分点，从 8.1% 升至 8.5%"},
+        "ar": {"description": "المدخل الثالث للصفحة: يرفع القرار المعدل العادي بمقدار 0.4 نقطة من 8.1 إلى 8.5 في المئة"}
+      }
     },
     {
       "words": [
@@ -16193,7 +16225,15 @@
         "assumed"
       ],
       "number": "0.5",
-      "description": "the fourth input of the page: the share of the extra VAT revenue that payroll contributions replace on the no path"
+      "description": "the fourth input of the page: the share of the extra VAT revenue that payroll contributions replace on the no path",
+      "translations": {
+        "de": {"description": "die vierte Eingabe der Seite: der Anteil der zusätzlichen MWST-Einnahmen, den auf dem Nein-Weg Lohnbeiträge ersetzen"},
+        "it": {"description": "il quarto input della pagina: la quota delle entrate IVA aggiuntive che nel percorso del no è sostituita da contributi salariali"},
+        "fr": {"description": "la quatrième saisie de la page : la part des recettes supplémentaires de TVA que des cotisations salariales remplacent sur la voie du non"},
+        "es": {"description": "la cuarta entrada de la página: la parte de los ingresos adicionales del IVA que las cotizaciones salariales sustituyen en la vía del no"},
+        "zh": {"description": "本页面的第四个输入项：在反对路径上，额外增值税收入中由工资缴费替代的份额"},
+        "ar": {"description": "المدخل الرابع للصفحة: حصة الإيرادات الإضافية من ضريبة القيمة المضافة التي تحل محلها الاشتراكات على الأجور في مسار الرفض"}
+      }
     },
     {
       "words": [
@@ -16204,7 +16244,15 @@
         "percent"
       ],
       "number": "0.3",
-      "description": "the Council of States wanted a mix, the National Council none; the shape of a no is open"
+      "description": "the Council of States wanted a mix, the National Council none; the shape of a no is open",
+      "translations": {
+        "de": {"description": "der Ständerat wollte eine Mischung, der Nationalrat keine; wie ein Nein ausgestaltet würde, ist offen"},
+        "it": {"description": "il Consiglio degli Stati voleva una combinazione, il Consiglio nazionale nessuna; quale forma avrebbe un no è una questione aperta"},
+        "fr": {"description": "le Conseil des États voulait une combinaison, le Conseil national aucune ; la forme que prendrait un non est ouverte"},
+        "es": {"description": "el Consejo de los Estados quería una combinación, el Consejo Nacional ninguna; la forma que tomaría un no está abierta"},
+        "zh": {"description": "联邦院希望采用混合方案，国民院则不要混合方案；否决之后采取何种形式尚无定论"},
+        "ar": {"description": "أراد مجلس الولايات مزيجًا، ولم يُرد المجلس الوطني أي مزيج؛ أما الشكل الذي سيتخذه الرفض فلا يزال مفتوحًا"}
+      }
     },
     {
       "words": [
@@ -16214,7 +16262,15 @@
         "assumed"
       ],
       "number": "0.25",
-      "description": "the fifth input of the page: the share of the extra VAT revenue that federal savings replace on the no path"
+      "description": "the fifth input of the page: the share of the extra VAT revenue that federal savings replace on the no path",
+      "translations": {
+        "de": {"description": "die fünfte Eingabe der Seite: der Anteil der zusätzlichen MWST-Einnahmen, den auf dem Nein-Weg Einsparungen des Bundes ersetzen"},
+        "it": {"description": "il quinto input della pagina: la quota delle entrate IVA aggiuntive che nel percorso del no è sostituita da risparmi federali"},
+        "fr": {"description": "la cinquième saisie de la page : la part des recettes supplémentaires de TVA que des économies fédérales remplacent sur la voie du non"},
+        "es": {"description": "la quinta entrada de la página: la parte de los ingresos adicionales del IVA que los ahorros federales sustituyen en la vía del no"},
+        "zh": {"description": "本页面的第五个输入项：在反对路径上，额外增值税收入中由联邦节支替代的份额"},
+        "ar": {"description": "المدخل الخامس للصفحة: حصة الإيرادات الإضافية من ضريبة القيمة المضافة التي تحل محلها الوفورات الاتحادية في مسار الرفض"}
+      }
     },
     {
       "words": [
@@ -16234,7 +16290,15 @@
         "assumed"
       ],
       "number": "1",
-      "description": "the sixth input of the page: a franc missing in the fund counts in full, because the next reform has to raise it"
+      "description": "the sixth input of the page: a franc missing in the fund counts in full, because the next reform has to raise it",
+      "translations": {
+        "de": {"description": "die sechste Eingabe der Seite: ein im Fonds fehlender Franken zählt voll, weil ihn die nächste Reform beschaffen muss"},
+        "it": {"description": "il sesto input della pagina: un franco che manca nel fondo conta per intero, perché deve essere raccolto con la prossima riforma"},
+        "fr": {"description": "la sixième saisie de la page : un franc qui manque dans le fonds compte entièrement, car la prochaine réforme doit le lever"},
+        "es": {"description": "la sexta entrada de la página: un franco que falta en el fondo cuenta por completo, porque la próxima reforma tiene que obtenerlo"},
+        "zh": {"description": "本页面的第六个输入项：基金中缺少的一法郎按全额计算，因为必须由下一次改革来筹集"},
+        "ar": {"description": "المدخل السادس للصفحة: يُحسب كل فرنك ناقص في الصندوق بالكامل، لأن الإصلاح القادم يجب أن يجمعه"}
+      }
     },
     {
       "words": [
@@ -16245,7 +16309,15 @@
         "percent"
       ],
       "number": "0.4",
-      "description": "whether and when the gap is closed depends on the reform AHV 2030"
+      "description": "whether and when the gap is closed depends on the reform AHV 2030",
+      "translations": {
+        "de": {"description": "ob und wann die Lücke geschlossen wird, hängt von der Reform AHV 2030 ab"},
+        "it": {"description": "se e quando la lacuna sarà colmata dipende dalla riforma AVS 2030"},
+        "fr": {"description": "si et quand la lacune sera comblée dépend de la réforme AVS 2030"},
+        "es": {"description": "si se cierra la brecha y cuándo depende de la reforma AVS 2030"},
+        "zh": {"description": "缺口是否以及何时弥补，取决于 AHV 2030 改革"},
+        "ar": {"description": "يتوقف سد الفجوة وموعده على إصلاح AHV 2030"}
+      }
     },
     {
       "words": [
@@ -16256,7 +16328,15 @@
       ],
       "number": "1",
       "source": "blue News ESTV household burden",
-      "description": "the seventh input of the page: the ESTV assumes that firms pass the increase on in full"
+      "description": "the seventh input of the page: the ESTV assumes that firms pass the increase on in full",
+      "translations": {
+        "de": {"description": "die siebte Eingabe der Seite: die ESTV nimmt an, dass die Unternehmen die Erhöhung vollständig weitergeben"},
+        "it": {"description": "il settimo input della pagina: l'AFC presuppone che le imprese trasferiscano integralmente l'aumento"},
+        "fr": {"description": "la septième saisie de la page : l'AFC suppose que les entreprises répercutent intégralement la hausse"},
+        "es": {"description": "la séptima entrada de la página: la AFC supone que las empresas trasladan íntegramente el aumento"},
+        "zh": {"description": "本页面的第七个输入项：ESTV 假定企业会将上调全部转嫁"},
+        "ar": {"description": "المدخل السابع للصفحة: تفترض ESTV أن الشركات تمرر الزيادة بالكامل"}
+      }
     },
     {
       "words": [
@@ -16267,7 +16347,15 @@
         "percent"
       ],
       "number": "0.6",
-      "description": "the 2024 increase was passed on almost fully, retailers under price pressure may absorb part"
+      "description": "the 2024 increase was passed on almost fully, retailers under price pressure may absorb part",
+      "translations": {
+        "de": {"description": "die Erhöhung von 2024 wurde fast vollständig weitergegeben, Detailhändler unter Preisdruck könnten einen Teil selbst tragen"},
+        "it": {"description": "l'aumento del 2024 è stato trasferito quasi integralmente, i dettaglianti sotto pressione sui prezzi potrebbero assorbirne una parte"},
+        "fr": {"description": "la hausse de 2024 a été répercutée presque intégralement, les détaillants sous pression sur les prix pourraient en absorber une partie"},
+        "es": {"description": "el aumento de 2024 se trasladó casi por completo, los minoristas bajo presión de precios podrían absorber una parte"},
+        "zh": {"description": "2024 年的上调几乎全部转嫁，面临价格压力的零售商可能会自行消化一部分"},
+        "ar": {"description": "مُرِّرت زيادة 2024 بالكامل تقريبًا، وقد يتحمل تجار التجزئة الواقعون تحت ضغط الأسعار جزءًا منها"}
+      }
     },
     {
       "words": [
@@ -16278,7 +16366,15 @@
       ],
       "number": "3.5",
       "source": "BSV vote page 13th AHV pension",
-      "description": "the revenue of one point of the normal rate for the AHV: 1.4 billion CHF for 0.4 points from 2029"
+      "description": "the revenue of one point of the normal rate for the AHV: 1.4 billion CHF for 0.4 points from 2029",
+      "translations": {
+        "de": {"description": "die Einnahmen eines Punkts des Normalsatzes für die AHV: 1,4 Milliarden CHF für 0,4 Punkte ab 2029"},
+        "it": {"description": "il gettito di un punto dell'aliquota normale per l'AVS: 1,4 miliardi di CHF per 0,4 punti dal 2029"},
+        "fr": {"description": "les recettes d'un point du taux normal pour l'AVS : 1,4 milliard de CHF pour 0,4 point à partir de 2029"},
+        "es": {"description": "los ingresos de un punto del tipo normal para la AVS: 1,4 mil millones de CHF por 0,4 puntos a partir de 2029"},
+        "zh": {"description": "标准税率每个百分点为 AHV 带来的收入：自 2029 年起，0.4 个百分点带来 14 亿 CHF"},
+        "ar": {"description": "إيرادات نقطة واحدة من المعدل العادي لصالح AHV: 1.4 مليار CHF مقابل 0.4 نقطة اعتبارًا من 2029"}
+      }
     },
     {
       "words": [
@@ -16290,7 +16386,15 @@
       ],
       "number": "4.4",
       "source": "BSV vote page 13th AHV pension",
-      "description": "the revenue of one point of payroll contributions as the page uses it, rounded from the 2025 figures"
+      "description": "the revenue of one point of payroll contributions as the page uses it, rounded from the 2025 figures",
+      "translations": {
+        "de": {"description": "die Einnahmen eines Punkts der Lohnbeiträge, wie sie die Seite verwendet, gerundet aus den Zahlen von 2025"},
+        "it": {"description": "il gettito di un punto dei contributi salariali come lo usa la pagina, arrotondato dalle cifre del 2025"},
+        "fr": {"description": "les recettes d'un point de cotisations salariales telles que la page les utilise, arrondies à partir des chiffres de 2025"},
+        "es": {"description": "los ingresos de un punto de las cotizaciones salariales tal como los usa la página, redondeados a partir de las cifras de 2025"},
+        "zh": {"description": "本页面所用的工资缴费每个百分点带来的收入，由 2025 年的数据四舍五入得出"},
+        "ar": {"description": "إيرادات نقطة واحدة من الاشتراكات على الأجور كما تستخدمها الصفحة، مقرَّبة من أرقام 2025"}
+      }
     },
     {
       "words": [
@@ -16302,7 +16406,15 @@
       ],
       "number": "55",
       "source": "BSV vote page 13th AHV pension",
-      "description": "the income of the AHV in 2025, gut 55 Milliarden Franken"
+      "description": "the income of the AHV in 2025, gut 55 Milliarden Franken",
+      "translations": {
+        "de": {"description": "die Einnahmen der AHV im Jahr 2025, gut 55 Milliarden Franken"},
+        "it": {"description": "le entrate dell'AVS nel 2025, poco più di 55 miliardi di franchi"},
+        "fr": {"description": "les recettes de l'AVS en 2025, un peu plus de 55 milliards de francs"},
+        "es": {"description": "los ingresos de la AVS en 2025, algo más de 55 mil millones de francos"},
+        "zh": {"description": "AHV 2025 年的收入，略高于 550 亿法郎"},
+        "ar": {"description": "إيرادات AHV في 2025، ما يزيد قليلًا على 55 مليار فرنك"}
+      }
     },
     {
       "words": [
@@ -16314,7 +16426,15 @@
       ],
       "number": "0.7",
       "source": "BSV vote page 13th AHV pension",
-      "description": "the share of the contributions of the insured and the employers in the AHV income of 2025"
+      "description": "the share of the contributions of the insured and the employers in the AHV income of 2025",
+      "translations": {
+        "de": {"description": "der Anteil der Beiträge der Versicherten und der Arbeitgeber an den AHV-Einnahmen von 2025"},
+        "it": {"description": "la quota dei contributi degli assicurati e dei datori di lavoro sulle entrate dell'AVS del 2025"},
+        "fr": {"description": "la part des cotisations des assurés et des employeurs dans les recettes de l'AVS de 2025"},
+        "es": {"description": "la parte de las cotizaciones de los asegurados y de los empleadores en los ingresos de la AVS de 2025"},
+        "zh": {"description": "参保人和雇主的缴费在 2025 年 AHV 收入中所占的份额"},
+        "ar": {"description": "حصة اشتراكات المؤمَّن عليهم وأصحاب العمل من إيرادات AHV لعام 2025"}
+      }
     },
     {
       "words": [
@@ -16325,7 +16445,15 @@
       ],
       "number": "0.087",
       "source": "BSV vote page 13th AHV pension",
-      "description": "the AHV contribution rate on wages, 8.7 percent shared by employee and employer"
+      "description": "the AHV contribution rate on wages, 8.7 percent shared by employee and employer",
+      "translations": {
+        "de": {"description": "der AHV-Beitragssatz auf Löhnen, 8,7 Prozent, die sich Arbeitnehmer und Arbeitgeber teilen"},
+        "it": {"description": "l'aliquota contributiva AVS sui salari, l'8,7 per cento ripartito tra dipendente e datore di lavoro"},
+        "fr": {"description": "le taux de cotisation AVS sur les salaires, 8,7 pour cent partagés entre l'employé et l'employeur"},
+        "es": {"description": "el tipo de cotización a la AVS sobre los salarios, un 8,7 por ciento compartido entre empleado y empleador"},
+        "zh": {"description": "AHV 按工资征收的缴费率，8.7%，由员工和雇主分担"},
+        "ar": {"description": "معدل اشتراك AHV على الأجور، 8.7 في المئة يتقاسمها الموظف وصاحب العمل"}
+      }
     },
     {
       "words": [
@@ -16336,7 +16464,15 @@
       ],
       "number": "0.75",
       "source": "Blick Ecoplan payroll incidence 2024",
-      "description": "the share of a payroll contribution that the employee bears in the end; the Ecoplan study of 2020 finds 76 percent, the one of 2014 68 percent (via Blick)"
+      "description": "the share of a payroll contribution that the employee bears in the end; the Ecoplan study of 2020 finds 76 percent, the one of 2014 68 percent (via Blick)",
+      "translations": {
+        "de": {"description": "der Anteil eines Lohnbeitrags, den am Ende der Arbeitnehmer trägt; die Ecoplan-Studie von 2020 kommt auf 76 Prozent, jene von 2014 auf 68 Prozent (via Blick)"},
+        "it": {"description": "la quota di un contributo salariale che alla fine è sostenuta dal dipendente; lo studio Ecoplan del 2020 trova il 76 per cento, quello del 2014 il 68 per cento (tramite Blick)"},
+        "fr": {"description": "la part d'une cotisation salariale que l'employé supporte en fin de compte ; l'étude Ecoplan de 2020 trouve 76 pour cent, celle de 2014 68 pour cent (via Blick)"},
+        "es": {"description": "la parte de una cotización salarial que al final soporta el empleado; el estudio de Ecoplan de 2020 halla un 76 por ciento, el de 2014 un 68 por ciento (vía Blick)"},
+        "zh": {"description": "工资缴费中最终由员工承担的份额；Ecoplan 2020 年的研究得出 76%，2014 年的研究得出 68%（转引自 Blick）"},
+        "ar": {"description": "حصة الاشتراك على الأجور التي يتحملها الموظف في نهاية المطاف؛ تتوصل دراسة Ecoplan لعام 2020 إلى 76 في المئة، ودراسة عام 2014 إلى 68 في المئة (نقلًا عن Blick)"}
+      }
     },
     {
       "words": [
@@ -16347,7 +16483,15 @@
         "percent"
       ],
       "number": "0.5",
-      "description": "formally half, the shifting of the employer's half to wages is a matter of years"
+      "description": "formally half, the shifting of the employer's half to wages is a matter of years",
+      "translations": {
+        "de": {"description": "formell die Hälfte, die Überwälzung der Arbeitgeberhälfte auf die Löhne ist eine Frage von Jahren"},
+        "it": {"description": "formalmente la metà, il trasferimento sui salari della metà del datore di lavoro è questione di anni"},
+        "fr": {"description": "formellement la moitié, la répercussion de la moitié de l'employeur sur les salaires est une question d'années"},
+        "es": {"description": "formalmente la mitad, el traslado de la mitad del empleador a los salarios es cuestión de años"},
+        "zh": {"description": "形式上为一半，雇主承担的一半转嫁到工资上需要数年时间"},
+        "ar": {"description": "رسميًا النصف، أما نقل نصف صاحب العمل إلى الأجور فمسألة سنوات"}
+      }
     },
     {
       "words": [
@@ -16358,7 +16502,15 @@
       ],
       "number": "4.1",
       "source": "BFS household scenarios 2025-2055",
-      "description": "the private households of Switzerland around 2030, between the 4.0 million of 2025 and the 4.5 million of 2035"
+      "description": "the private households of Switzerland around 2030, between the 4.0 million of 2025 and the 4.5 million of 2035",
+      "translations": {
+        "de": {"description": "die Privathaushalte der Schweiz um 2030, zwischen den 4,0 Millionen von 2025 und den 4,5 Millionen von 2035"},
+        "it": {"description": "le economie domestiche private della Svizzera intorno al 2030, tra i 4,0 milioni del 2025 e i 4,5 milioni del 2035"},
+        "fr": {"description": "les ménages privés de Suisse vers 2030, entre les 4,0 millions de 2025 et les 4,5 millions de 2035"},
+        "es": {"description": "los hogares privados de Suiza hacia 2030, entre los 4,0 millones de 2025 y los 4,5 millones de 2035"},
+        "zh": {"description": "2030 年前后瑞士的私人住户数，介于 2025 年的 400 万和 2035 年的 450 万之间"},
+        "ar": {"description": "الأسر المعيشية الخاصة في سويسرا حوالي 2030، بين 4.0 مليون في 2025 و4.5 مليون في 2035"}
+      }
     },
     {
       "words": [
@@ -16369,7 +16521,15 @@
       ],
       "number": "240",
       "source": "BFS household scenarios 2025-2055",
-      "description": "an equal split of one billion CHF of federal savings over 4.1 million households, rounded"
+      "description": "an equal split of one billion CHF of federal savings over 4.1 million households, rounded",
+      "translations": {
+        "de": {"description": "eine gleichmäßige Aufteilung von einer Milliarde CHF Einsparungen des Bundes auf 4,1 Millionen Haushalte, gerundet"},
+        "it": {"description": "una ripartizione uniforme di un miliardo di CHF di risparmi federali su 4,1 milioni di economie domestiche, arrotondata"},
+        "fr": {"description": "une répartition égale d'un milliard de CHF d'économies fédérales entre 4,1 millions de ménages, arrondie"},
+        "es": {"description": "un reparto igual de mil millones de CHF de ahorros federales entre 4,1 millones de hogares, redondeado"},
+        "zh": {"description": "将十亿 CHF 联邦节支平均分摊到 410 万个住户，四舍五入"},
+        "ar": {"description": "توزيع متساوٍ لمليار CHF من الوفورات الاتحادية على 4.1 مليون أسرة معيشية، مقرَّبًا"}
+      }
     },
     {
       "words": [
@@ -16380,7 +16540,15 @@
         "percent"
       ],
       "number": "0.3",
-      "description": "a cut of subsidies or a higher federal tax hits households very differently"
+      "description": "a cut of subsidies or a higher federal tax hits households very differently",
+      "translations": {
+        "de": {"description": "eine Kürzung von Subventionen oder eine höhere Bundessteuer trifft die Haushalte sehr unterschiedlich"},
+        "it": {"description": "un taglio dei sussidi o un'imposta federale più alta colpisce le economie domestiche in modo molto diverso"},
+        "fr": {"description": "une réduction des subventions ou un impôt fédéral plus élevé touche les ménages de manière très différente"},
+        "es": {"description": "un recorte de subvenciones o un impuesto federal más alto afecta a los hogares de forma muy distinta"},
+        "zh": {"description": "削减补贴或提高联邦税对各住户的影响差异很大"},
+        "ar": {"description": "يصيب خفض الدعم الحكومي أو رفع الضريبة الاتحادية الأسر المعيشية بشكل مختلف جدًا"}
+      }
     },
     {
       "words": [
@@ -16390,7 +16558,15 @@
         "assumed"
       ],
       "number": "0",
-      "description": "the indirect economic cost per household and year; 0 counts only the direct VAT"
+      "description": "the indirect economic cost per household and year; 0 counts only the direct VAT",
+      "translations": {
+        "de": {"description": "die indirekten wirtschaftlichen Kosten pro Haushalt und Jahr; 0 zählt nur die direkte MWST"},
+        "it": {"description": "il costo economico indiretto per economia domestica e anno; 0 conta solo l'IVA diretta"},
+        "fr": {"description": "le coût économique indirect par ménage et par an ; 0 ne compte que la TVA directe"},
+        "es": {"description": "el coste económico indirecto por hogar y año; 0 cuenta solo el IVA directo"},
+        "zh": {"description": "每个住户每年的间接经济成本；0 表示只计入直接增值税"},
+        "ar": {"description": "التكلفة الاقتصادية غير المباشرة لكل أسرة معيشية في السنة؛ والقيمة 0 تحتسب ضريبة القيمة المضافة المباشرة فقط"}
+      }
     },
     {
       "words": [
@@ -16401,7 +16577,15 @@
         "percent"
       ],
       "number": "0.3",
-      "description": "the BAK study for the FDP sees about 90 CHF per household and year of lost output after ten years"
+      "description": "the BAK study for the FDP sees about 90 CHF per household and year of lost output after ten years",
+      "translations": {
+        "de": {"description": "die BAK-Studie im Auftrag der FDP sieht nach zehn Jahren rund 90 CHF verlorene Wirtschaftsleistung pro Haushalt und Jahr"},
+        "it": {"description": "lo studio BAK per il PLR stima dopo dieci anni circa 90 CHF di produzione persa per economia domestica e anno"},
+        "fr": {"description": "l'étude BAK pour le PLR voit après dix ans environ 90 CHF de production perdue par ménage et par an"},
+        "es": {"description": "el estudio de BAK para el PLR prevé tras diez años unos 90 CHF de producción perdida por hogar y año"},
+        "zh": {"description": "BAK 受 FDP 委托的研究认为，十年后每个住户每年损失的经济产出约为 90 CHF"},
+        "ar": {"description": "ترى دراسة BAK لصالح FDP أن الناتج المفقود بعد عشر سنوات يبلغ نحو 90 CHF لكل أسرة معيشية في السنة"}
+      }
     },
     {
       "words": [
@@ -16414,7 +16598,15 @@
       ],
       "number": "4.2",
       "source": "Parliament Q&A financing 13th AHV pension June 2026",
-      "description": "the cost of the first payment in December 2026"
+      "description": "the cost of the first payment in December 2026",
+      "translations": {
+        "de": {"description": "die Kosten der ersten Auszahlung im Dezember 2026"},
+        "it": {"description": "il costo del primo versamento nel dicembre 2026"},
+        "fr": {"description": "le coût du premier versement en décembre 2026"},
+        "es": {"description": "el coste del primer pago en diciembre de 2026"},
+        "zh": {"description": "2026 年 12 月首次发放的成本"},
+        "ar": {"description": "تكلفة الدفعة الأولى في ديسمبر 2026"}
+      }
     },
     {
       "words": [
@@ -16427,7 +16619,15 @@
       ],
       "number": "4.5",
       "source": "Parliament Q&A financing 13th AHV pension June 2026",
-      "description": "the cost in the model year 2030"
+      "description": "the cost in the model year 2030",
+      "translations": {
+        "de": {"description": "die Kosten im Modelljahr 2030"},
+        "it": {"description": "il costo nell'anno del modello 2030"},
+        "fr": {"description": "le coût dans l'année du modèle 2030"},
+        "es": {"description": "el coste en el año del modelo 2030"},
+        "zh": {"description": "模型年份 2030 年的成本"},
+        "ar": {"description": "التكلفة في سنة النموذج 2030"}
+      }
     },
     {
       "words": [
@@ -16450,7 +16650,15 @@
       ],
       "number": "0.202",
       "source": "Parliament Q&A financing 13th AHV pension June 2026",
-      "description": "the share of the AHV expenditure the Confederation pays by law; the proposed cut to 19.5 percent was rejected"
+      "description": "the share of the AHV expenditure the Confederation pays by law; the proposed cut to 19.5 percent was rejected",
+      "translations": {
+        "de": {"description": "der Anteil der AHV-Ausgaben, den der Bund von Gesetzes wegen bezahlt; die vorgeschlagene Kürzung auf 19,5 Prozent wurde abgelehnt"},
+        "it": {"description": "la quota delle uscite dell'AVS che la Confederazione paga per legge; la riduzione proposta al 19,5 per cento è stata respinta"},
+        "fr": {"description": "la part des dépenses de l'AVS que la Confédération paie de par la loi ; la réduction proposée à 19,5 pour cent a été rejetée"},
+        "es": {"description": "la parte del gasto de la AVS que la Confederación paga por ley; la reducción propuesta al 19,5 por ciento fue rechazada"},
+        "zh": {"description": "联邦依法承担的 AHV 支出份额；降至 19.5% 的提议被否决"},
+        "ar": {"description": "حصة نفقات AHV التي تدفعها الكنفدرالية بموجب القانون؛ وقد رُفض الخفض المقترح إلى 19.5 في المئة"}
+      }
     },
     {
       "words": [
@@ -16475,7 +16683,15 @@
       ],
       "number": "2.7",
       "source": "BSV financial perspectives July 2026",
-      "description": "the reference scenario without extra financing at prices of 2025"
+      "description": "the reference scenario without extra financing at prices of 2025",
+      "translations": {
+        "de": {"description": "das Referenzszenario ohne Zusatzfinanzierung zu Preisen von 2025"},
+        "it": {"description": "lo scenario di riferimento senza finanziamento aggiuntivo ai prezzi del 2025"},
+        "fr": {"description": "le scénario de référence sans financement additionnel, aux prix de 2025"},
+        "es": {"description": "el escenario de referencia sin financiación adicional a precios de 2025"},
+        "zh": {"description": "没有额外融资的参考情景，按 2025 年价格计"},
+        "ar": {"description": "السيناريو المرجعي دون تمويل إضافي بأسعار 2025"}
+      }
     },
     {
       "words": [
@@ -16502,7 +16718,15 @@
       ],
       "number": "1.2",
       "source": "BSV financial perspectives July 2026",
-      "description": "the BSV figure with 0.4 points of VAT from 2028, the check of the deficit yes formula"
+      "description": "the BSV figure with 0.4 points of VAT from 2028, the check of the deficit yes formula",
+      "translations": {
+        "de": {"description": "die Zahl des BSV mit 0,4 Punkten MWST ab 2028, die Kontrolle der Formel für das Defizit bei Ja"},
+        "it": {"description": "la cifra dell'UFAS con 0,4 punti di IVA dal 2028, la verifica della formula del deficit del sì"},
+        "fr": {"description": "le chiffre de l'OFAS avec 0,4 point de TVA à partir de 2028, le contrôle de la formule du déficit du oui"},
+        "es": {"description": "la cifra de la OFAS con 0,4 puntos de IVA a partir de 2028, la comprobación de la fórmula del déficit del sí"},
+        "zh": {"description": "BSV 的数据，自 2028 年起增值税提高 0.4 个百分点，用于检验赞成赤字公式"},
+        "ar": {"description": "رقم BSV مع 0.4 نقطة من ضريبة القيمة المضافة اعتبارًا من 2028، للتحقق من صيغة العجز عند نعم"}
+      }
     },
     {
       "words": [
@@ -16515,7 +16739,15 @@
       ],
       "number": "0.5",
       "source": "BSV vote page 13th AHV pension",
-      "description": "the fund at the end of 2035 without extra financing as a share of a year's expenditure, about 50 percent"
+      "description": "the fund at the end of 2035 without extra financing as a share of a year's expenditure, about 50 percent",
+      "translations": {
+        "de": {"description": "der Fonds Ende 2035 ohne Zusatzfinanzierung als Anteil der Ausgaben eines Jahres, rund 50 Prozent"},
+        "it": {"description": "il fondo alla fine del 2035 senza finanziamento aggiuntivo come quota delle uscite di un anno, circa il 50 per cento"},
+        "fr": {"description": "le fonds à la fin de 2035 sans financement additionnel, en part des dépenses d'une année, environ 50 pour cent"},
+        "es": {"description": "el fondo a finales de 2035 sin financiación adicional como proporción del gasto de un año, alrededor del 50 por ciento"},
+        "zh": {"description": "没有额外融资时 2035 年底的基金占一年支出的份额，约 50%"},
+        "ar": {"description": "الصندوق في نهاية 2035 دون تمويل إضافي كحصة من نفقات سنة، نحو 50 في المئة"}
+      }
     },
     {
       "words": [
@@ -16528,7 +16760,15 @@
       ],
       "number": "0.69",
       "source": "BSV vote page 13th AHV pension",
-      "description": "the fund at the end of 2035 with the VAT increase, just under 70 percent"
+      "description": "the fund at the end of 2035 with the VAT increase, just under 70 percent",
+      "translations": {
+        "de": {"description": "der Fonds Ende 2035 mit der MWST-Erhöhung, knapp 70 Prozent"},
+        "it": {"description": "il fondo alla fine del 2035 con l'aumento dell'IVA, poco meno del 70 per cento"},
+        "fr": {"description": "le fonds à la fin de 2035 avec la hausse de la TVA, un peu moins de 70 pour cent"},
+        "es": {"description": "el fondo a finales de 2035 con el aumento del IVA, algo menos del 70 por ciento"},
+        "zh": {"description": "增值税上调情况下 2035 年底的基金，略低于 70%"},
+        "ar": {"description": "الصندوق في نهاية 2035 مع زيادة ضريبة القيمة المضافة، أقل بقليل من 70 في المئة"}
+      }
     },
     {
       "words": [
@@ -16541,7 +16781,15 @@
         "assumed"
       ],
       "number": "64",
-      "description": "the AHV expenditure of 2035 at prices of 2025"
+      "description": "the AHV expenditure of 2035 at prices of 2025",
+      "translations": {
+        "de": {"description": "die AHV-Ausgaben von 2035 zu Preisen von 2025"},
+        "it": {"description": "le uscite dell'AVS del 2035 ai prezzi del 2025"},
+        "fr": {"description": "les dépenses de l'AVS de 2035 aux prix de 2025"},
+        "es": {"description": "el gasto de la AVS de 2035 a precios de 2025"},
+        "zh": {"description": "2035 年的 AHV 支出，按 2025 年价格计"},
+        "ar": {"description": "نفقات AHV لعام 2035 بأسعار 2025"}
+      }
     },
     {
       "words": [
@@ -16566,7 +16814,15 @@
       ],
       "number": "53",
       "source": "compenswiss result 2025",
-      "description": "about 53 billion CHF: the income of gut 55 billion minus the pay-as-you-go surplus of 1.8 billion"
+      "description": "about 53 billion CHF: the income of gut 55 billion minus the pay-as-you-go surplus of 1.8 billion",
+      "translations": {
+        "de": {"description": "rund 53 Milliarden CHF: die Einnahmen von gut 55 Milliarden minus der Umlageüberschuss von 1,8 Milliarden"},
+        "it": {"description": "circa 53 miliardi di CHF: le entrate di poco più di 55 miliardi meno l'eccedenza di ripartizione di 1,8 miliardi"},
+        "fr": {"description": "environ 53 milliards de CHF : les recettes d'un peu plus de 55 milliards moins l'excédent de répartition de 1,8 milliard"},
+        "es": {"description": "unos 53 mil millones de CHF: los ingresos de algo más de 55 mil millones menos el superávit de reparto de 1,8 mil millones"},
+        "zh": {"description": "约 530 亿 CHF：略高于 550 亿的收入减去 18 亿的现收现付盈余"},
+        "ar": {"description": "نحو 53 مليار CHF: الإيرادات التي تزيد قليلًا على 55 مليار ناقص فائض نظام التوزيع البالغ 1.8 مليار"}
+      }
     },
     {
       "words": [
@@ -16577,7 +16833,15 @@
         "assumed"
       ],
       "number": "4",
-      "description": "the years after 2028 without a replacement financing if the decree is rejected"
+      "description": "the years after 2028 without a replacement financing if the decree is rejected",
+      "translations": {
+        "de": {"description": "die Jahre nach 2028 ohne Ersatzfinanzierung, wenn der Beschluss abgelehnt wird"},
+        "it": {"description": "gli anni dopo il 2028 senza un finanziamento sostitutivo se il decreto è respinto"},
+        "fr": {"description": "les années après 2028 sans financement de remplacement si l'arrêté est rejeté"},
+        "es": {"description": "los años posteriores a 2028 sin una financiación sustitutiva si el decreto se rechaza"},
+        "zh": {"description": "如果决议被否决，2028 年之后没有替代融资的年数"},
+        "ar": {"description": "السنوات التي تلي 2028 دون تمويل بديل إذا رُفض القرار"}
+      }
     },
     {
       "words": [
@@ -16598,7 +16862,15 @@
         "assumed"
       ],
       "number": "0",
-      "description": "the household of the page is a working household without a 13th pension"
+      "description": "the household of the page is a working household without a 13th pension",
+      "translations": {
+        "de": {"description": "der Haushalt der Seite ist ein erwerbstätiger Haushalt ohne 13. Rente"},
+        "it": {"description": "l'economia domestica della pagina è un'economia domestica con attività lucrativa senza 13a rendita"},
+        "fr": {"description": "le ménage de la page est un ménage actif sans 13e rente"},
+        "es": {"description": "el hogar de la página es un hogar que trabaja, sin 13.ª pensión"},
+        "zh": {"description": "本页面的住户是没有第13个月养老金的在职住户"},
+        "ar": {"description": "الأسرة المعيشية في الصفحة أسرة عاملة دون معاش ثالث عشر"}
+      }
     },
     {
       "words": [
@@ -16610,7 +16882,15 @@
       ],
       "number": "2520",
       "source": "BSV vote page 13th AHV pension",
-      "description": "the maximum 13th pension of a single pensioner, one monthly maximum pension"
+      "description": "the maximum 13th pension of a single pensioner, one monthly maximum pension",
+      "translations": {
+        "de": {"description": "die maximale 13. Rente einer alleinstehenden Person im Ruhestand, eine monatliche Maximalrente"},
+        "it": {"description": "la 13a rendita massima di una persona pensionata sola, una rendita massima mensile"},
+        "fr": {"description": "la 13e rente maximale d'une personne retraitée seule, une rente maximale mensuelle"},
+        "es": {"description": "la 13.ª pensión máxima de una persona jubilada sola, una pensión máxima mensual"},
+        "zh": {"description": "单身退休人员的第13个月养老金上限，即一个月的最高养老金"},
+        "ar": {"description": "الحد الأقصى للمعاش الثالث عشر لمتقاعد أعزب، أي معاش شهري أقصى واحد"}
+      }
     },
     {
       "words": [
@@ -16622,7 +16902,15 @@
       ],
       "number": "3780",
       "source": "BSV vote page 13th AHV pension",
-      "description": "the maximum 13th pension of a couple, one monthly maximum couple pension"
+      "description": "the maximum 13th pension of a couple, one monthly maximum couple pension",
+      "translations": {
+        "de": {"description": "die maximale 13. Rente eines Paars, eine monatliche Maximalrente für Paare"},
+        "it": {"description": "la 13a rendita massima di una coppia, una rendita massima mensile per coppie"},
+        "fr": {"description": "la 13e rente maximale d'un couple, une rente maximale mensuelle pour couples"},
+        "es": {"description": "la 13.ª pensión máxima de una pareja, una pensión máxima mensual para parejas"},
+        "zh": {"description": "夫妇的第13个月养老金上限，即一个月的夫妇最高养老金"},
+        "ar": {"description": "الحد الأقصى للمعاش الثالث عشر لزوجين، أي معاش شهري أقصى واحد للزوجين"}
+      }
     },
     {
       "words": [
@@ -16633,7 +16921,15 @@
         "assumed"
       ],
       "number": "0.25",
-      "description": "the share of the normal-rate consumption of Switzerland that pensioner households make"
+      "description": "the share of the normal-rate consumption of Switzerland that pensioner households make",
+      "translations": {
+        "de": {"description": "der Anteil des Konsums der Schweiz zum Normalsatz, den Rentnerhaushalte tätigen"},
+        "it": {"description": "la quota dei consumi all'aliquota normale della Svizzera effettuata dalle economie domestiche di pensionati"},
+        "fr": {"description": "la part de la consommation au taux normal de la Suisse que réalisent les ménages de retraités"},
+        "es": {"description": "la parte del consumo al tipo normal de Suiza que realizan los hogares de jubilados"},
+        "zh": {"description": "退休人员住户在瑞士标准税率消费中所占的份额"},
+        "ar": {"description": "حصة استهلاك سويسرا بالمعدل العادي التي تقوم بها الأسر المعيشية من المتقاعدين"}
+      }
     },
     {
       "words": [
@@ -16645,7 +16941,15 @@
         "percent"
       ],
       "number": "0.4",
-      "description": "the ESTV gives the burden per pensioner household, not the share of all consumption"
+      "description": "the ESTV gives the burden per pensioner household, not the share of all consumption",
+      "translations": {
+        "de": {"description": "die ESTV gibt die Belastung pro Rentnerhaushalt an, nicht den Anteil am gesamten Konsum"},
+        "it": {"description": "l'AFC indica l'onere per economia domestica di pensionati, non la quota dei consumi totali"},
+        "fr": {"description": "l'AFC indique la charge par ménage de retraités, pas la part de la consommation totale"},
+        "es": {"description": "la AFC indica la carga por hogar de jubilados, no la parte del consumo total"},
+        "zh": {"description": "ESTV 给出的是每个退休人员住户的负担，而不是其在全部消费中的份额"},
+        "ar": {"description": "تذكر ESTV العبء لكل أسرة معيشية من المتقاعدين، وليس الحصة من إجمالي الاستهلاك"}
+      }
     },
     {
       "words": [
@@ -16655,7 +16959,15 @@
         "assumed"
       ],
       "number": "50",
-      "description": "below this cost difference the cost argument is called undecided"
+      "description": "below this cost difference the cost argument is called undecided",
+      "translations": {
+        "de": {"description": "unter dieser Kostendifferenz gilt das Kostenargument als unentschieden"},
+        "it": {"description": "al di sotto di questa differenza di costo l'argomento dei costi è considerato indeciso"},
+        "fr": {"description": "en dessous de cette différence de coût, l'argument du coût est dit indécis"},
+        "es": {"description": "por debajo de esta diferencia de coste, el argumento del coste se considera indeciso"},
+        "zh": {"description": "低于该成本差值时，成本论据被视为未定"},
+        "ar": {"description": "دون فرق التكلفة هذا تُعدّ حجة التكلفة غير محسومة"}
+      }
     },
     {
       "words": [
@@ -16667,7 +16979,15 @@
       ],
       "number": "0.081",
       "source": "BSV vote page 13th AHV pension",
-      "description": "the normal VAT rate since 2024"
+      "description": "the normal VAT rate since 2024",
+      "translations": {
+        "de": {"description": "der MWST-Normalsatz seit 2024"},
+        "it": {"description": "l'aliquota normale dell'IVA dal 2024"},
+        "fr": {"description": "le taux normal de TVA depuis 2024"},
+        "es": {"description": "el tipo normal del IVA desde 2024"},
+        "zh": {"description": "自 2024 年以来的增值税标准税率"},
+        "ar": {"description": "المعدل العادي لضريبة القيمة المضافة منذ 2024"}
+      }
     },
     {
       "words": [
@@ -16679,7 +16999,15 @@
       ],
       "number": "0.085",
       "source": "BSV vote page 13th AHV pension",
-      "description": "the normal VAT rate from 2028 if the decree is accepted"
+      "description": "the normal VAT rate from 2028 if the decree is accepted",
+      "translations": {
+        "de": {"description": "der MWST-Normalsatz ab 2028, wenn der Beschluss angenommen wird"},
+        "it": {"description": "l'aliquota normale dell'IVA dal 2028 se il decreto è accettato"},
+        "fr": {"description": "le taux normal de TVA à partir de 2028 si l'arrêté est accepté"},
+        "es": {"description": "el tipo normal del IVA a partir de 2028 si el decreto se aprueba"},
+        "zh": {"description": "如果决议获得通过，自 2028 年起的增值税标准税率"},
+        "ar": {"description": "المعدل العادي لضريبة القيمة المضافة اعتبارًا من 2028 إذا قُبل القرار"}
+      }
     },
     {
       "words": [
@@ -16690,7 +17018,15 @@
       ],
       "number": "0.026",
       "source": "BSV vote page 13th AHV pension",
-      "description": "unchanged by the decree"
+      "description": "unchanged by the decree",
+      "translations": {
+        "de": {"description": "durch den Beschluss nicht verändert"},
+        "it": {"description": "non modificata dal decreto"},
+        "fr": {"description": "inchangé par l'arrêté"},
+        "es": {"description": "no modificado por el decreto"},
+        "zh": {"description": "不因该决议而改变"},
+        "ar": {"description": "لا يغيّره القرار"}
+      }
     },
     {
       "words": [
@@ -16722,7 +17058,15 @@
         "modelled"
       ],
       "number": "0",
-      "description": "1 if the replacement financing of the no path is in force in 2030, 0 if not: with the start year 2028 plus a delay of 4 years the replacement starts in 2032, so 0; the comparison needs a condition that the formulas do not have, so the flag is stored as a modelled value"
+      "description": "1 if the replacement financing of the no path is in force in 2030, 0 if not: with the start year 2028 plus a delay of 4 years the replacement starts in 2032, so 0; the comparison needs a condition that the formulas do not have, so the flag is stored as a modelled value",
+      "translations": {
+        "de": {"description": "1, wenn die Ersatzfinanzierung des Nein-Wegs 2030 in Kraft ist, 0, wenn nicht: mit dem Startjahr 2028 plus einer Verzögerung von 4 Jahren beginnt der Ersatz 2032, also 0; der Vergleich braucht eine Bedingung, die die Formeln nicht haben, daher wird das Kennzeichen als modellierter Wert gespeichert"},
+        "it": {"description": "1 se il finanziamento sostitutivo del percorso del no è in vigore nel 2030, 0 se no: con l'anno di inizio 2028 più un ritardo di 4 anni la sostituzione inizia nel 2032, quindi 0; il confronto richiede una condizione che le formule non hanno, perciò il flag è memorizzato come valore modellato"},
+        "fr": {"description": "1 si le financement de remplacement de la voie du non est en vigueur en 2030, 0 sinon : avec l'année de début 2028 plus un retard de 4 ans, le remplacement commence en 2032, donc 0 ; la comparaison demande une condition que les formules n'ont pas, l'indicateur binaire est donc enregistré comme valeur modélisée"},
+        "es": {"description": "1 si la financiación sustitutiva de la vía del no está en vigor en 2030, 0 si no: con el año de inicio 2028 más un retraso de 4 años, la sustitución empieza en 2032, por tanto 0; la comparación requiere una condición que las fórmulas no tienen, por lo que el indicador binario se guarda como valor modelado"},
+        "zh": {"description": "如果反对路径的替代融资在 2030 年已生效则为 1，否则为 0：起始年份 2028 加上 4 年延迟，替代融资于 2032 年开始，因此为 0；该比较需要公式所不具备的条件判断，因此该标志存储为建模值"},
+        "ar": {"description": "1 إذا كان التمويل البديل لمسار الرفض ساريًا في 2030، و0 إذا لم يكن: مع سنة البدء 2028 مضافًا إليها تأخير قدره 4 سنوات يبدأ التمويل البديل في 2032، أي 0؛ وتحتاج المقارنة إلى شرط لا تملكه الصيغ، لذلك تُخزَّن الراية كقيمة منمذجة"}
+      }
     },
     {
       "words": [
@@ -16735,7 +17079,15 @@
       ],
       "number": "2.6",
       "source": "BSV vote page 13th AHV pension",
-      "description": "the people who receive an AHV pension"
+      "description": "the people who receive an AHV pension",
+      "translations": {
+        "de": {"description": "die Personen, die eine AHV-Rente beziehen"},
+        "it": {"description": "le persone che ricevono una rendita AVS"},
+        "fr": {"description": "les personnes qui reçoivent une rente AVS"},
+        "es": {"description": "las personas que reciben una pensión AVS"},
+        "zh": {"description": "领取 AHV 养老金的人"},
+        "ar": {"description": "الأشخاص الذين يتلقون معاش AHV"}
+      }
     },
     {
       "words": [
@@ -16748,7 +17100,15 @@
       ],
       "number": "0.582",
       "source": "SRF overview financing 13th AHV pension",
-      "description": "the share of yes votes for the initiative for a 13th AHV pension on 3 March 2024"
+      "description": "the share of yes votes for the initiative for a 13th AHV pension on 3 March 2024",
+      "translations": {
+        "de": {"description": "der Anteil der Ja-Stimmen für die Initiative für eine 13. AHV-Rente am 3. März 2024"},
+        "it": {"description": "la quota dei sì all'iniziativa per una 13a rendita AVS il 3 marzo 2024"},
+        "fr": {"description": "la part des oui à l'initiative pour une 13e rente AVS le 3 mars 2024"},
+        "es": {"description": "la proporción de votos a favor de la iniciativa para una 13.ª pensión AVS el 3 de marzo de 2024"},
+        "zh": {"description": "2024 年 3 月 3 日对第13个月 AHV 养老金倡议投赞成票的份额"},
+        "ar": {"description": "حصة أصوات نعم للمبادرة الداعية إلى معاش AHV الثالث عشر في 3 مارس 2024"}
+      }
     },
     {
       "words": [
@@ -16761,7 +17121,15 @@
       ],
       "number": "16",
       "source": "Parliament Q&A financing 13th AHV pension June 2026",
-      "description": "the cantons that accepted the initiative, of 26"
+      "description": "the cantons that accepted the initiative, of 26",
+      "translations": {
+        "de": {"description": "die Kantone, die die Initiative angenommen haben, von 26"},
+        "it": {"description": "i cantoni che hanno accettato l'iniziativa, su 26"},
+        "fr": {"description": "les cantons qui ont accepté l'initiative, sur 26"},
+        "es": {"description": "los cantones que aprobaron la iniciativa, de 26"},
+        "zh": {"description": "26 个州中通过该倡议的州"},
+        "ar": {"description": "الكانتونات التي قبلت المبادرة، من أصل 26"}
+      }
     },
     {
       "words": [
@@ -16774,7 +17142,15 @@
       ],
       "number": "108",
       "source": "SRF overview financing 13th AHV pension",
-      "description": "the final vote of 19 June 2026"
+      "description": "the final vote of 19 June 2026",
+      "translations": {
+        "de": {"description": "die Schlussabstimmung vom 19. Juni 2026"},
+        "it": {"description": "la votazione finale del 19 giugno 2026"},
+        "fr": {"description": "le vote final du 19 juin 2026"},
+        "es": {"description": "la votación final del 19 de junio de 2026"},
+        "zh": {"description": "2026 年 6 月 19 日的最终表决"},
+        "ar": {"description": "التصويت النهائي في 19 يونيو 2026"}
+      }
     },
     {
       "words": [
@@ -16853,7 +17229,15 @@
       ],
       "number": "0.6",
       "source": "20 Minuten VPOD says no",
-      "description": "60 percent against in the Leewas survey cited by cash.ch"
+      "description": "60 percent against in the Leewas survey cited by cash.ch",
+      "translations": {
+        "de": {"description": "60 Prozent dagegen in der von cash.ch zitierten Leewas-Umfrage"},
+        "it": {"description": "60 per cento contrari nel sondaggio Leewas citato da cash.ch"},
+        "fr": {"description": "60 pour cent contre dans le sondage Leewas cité par cash.ch"},
+        "es": {"description": "60 por ciento en contra en la encuesta de Leewas citada por cash.ch"},
+        "zh": {"description": "cash.ch 引用的 Leewas 民意调查中有 60% 反对"},
+        "ar": {"description": "60 في المئة ضد في استطلاع Leewas الذي استشهد به cash.ch"}
+      }
     },
     {
       "words": [
@@ -16865,7 +17249,15 @@
       ],
       "number": "1.0",
       "source": "Parliament Q&A financing 13th AHV pension June 2026",
-      "description": "the first year of the increase"
+      "description": "the first year of the increase",
+      "translations": {
+        "de": {"description": "das erste Jahr der Erhöhung"},
+        "it": {"description": "il primo anno dell'aumento"},
+        "fr": {"description": "la première année de la hausse"},
+        "es": {"description": "el primer año del aumento"},
+        "zh": {"description": "上调的第一年"},
+        "ar": {"description": "السنة الأولى للزيادة"}
+      }
     },
     {
       "words": [
@@ -16877,7 +17269,15 @@
       ],
       "number": "1.4",
       "source": "BSV vote page 13th AHV pension",
-      "description": "from 2029, the figure of the BSV"
+      "description": "from 2029, the figure of the BSV",
+      "translations": {
+        "de": {"description": "ab 2029, die Zahl des BSV"},
+        "it": {"description": "dal 2029, la cifra dell'UFAS"},
+        "fr": {"description": "à partir de 2029, le chiffre de l'OFAS"},
+        "es": {"description": "a partir de 2029, la cifra de la OFAS"},
+        "zh": {"description": "自 2029 年起，BSV 的数据"},
+        "ar": {"description": "اعتبارًا من 2029، رقم BSV"}
+      }
     },
     {
       "words": [
@@ -16892,7 +17292,15 @@
       ],
       "number": "3",
       "source": "BSV vote page 13th AHV pension",
-      "description": "about 3 instead of 5 billion CHF with the VAT increase"
+      "description": "about 3 instead of 5 billion CHF with the VAT increase",
+      "translations": {
+        "de": {"description": "rund 3 statt 5 Milliarden CHF mit der MWST-Erhöhung"},
+        "it": {"description": "circa 3 anziché 5 miliardi di CHF con l'aumento dell'IVA"},
+        "fr": {"description": "environ 3 au lieu de 5 milliards de CHF avec la hausse de la TVA"},
+        "es": {"description": "unos 3 en lugar de 5 mil millones de CHF con el aumento del IVA"},
+        "zh": {"description": "增值税上调后约为 30 亿 CHF，而不是 50 亿"},
+        "ar": {"description": "نحو 3 مليارات CHF بدلًا من 5 مليارات مع زيادة ضريبة القيمة المضافة"}
+      }
     },
     {
       "words": [
@@ -16903,7 +17311,15 @@
       ],
       "number": "0.7",
       "source": "Parliament Q&A financing 13th AHV pension June 2026",
-      "description": "the increase the Federal Council proposed in its message of 16 October 2024"
+      "description": "the increase the Federal Council proposed in its message of 16 October 2024",
+      "translations": {
+        "de": {"description": "die Erhöhung, die der Bundesrat in seiner Botschaft vom 16. Oktober 2024 vorgeschlagen hat"},
+        "it": {"description": "l'aumento proposto dal Consiglio federale nel suo messaggio del 16 ottobre 2024"},
+        "fr": {"description": "la hausse proposée par le Conseil fédéral dans son message du 16 octobre 2024"},
+        "es": {"description": "el aumento que el Consejo Federal propuso en su mensaje del 16 de octubre de 2024"},
+        "zh": {"description": "联邦委员会在其 2024 年 10 月 16 日的咨文中提议的上调幅度"},
+        "ar": {"description": "الزيادة التي اقترحها المجلس الاتحادي في رسالته المؤرخة 16 أكتوبر 2024"}
+      }
     },
     {
       "words": [
@@ -16915,7 +17331,15 @@
       ],
       "number": "0.2",
       "source": "Parliament Q&A financing 13th AHV pension June 2026",
-      "description": "the payroll contribution increase the Council of States wanted next to 0.4 points of VAT"
+      "description": "the payroll contribution increase the Council of States wanted next to 0.4 points of VAT",
+      "translations": {
+        "de": {"description": "die Erhöhung der Lohnbeiträge, die der Ständerat neben 0,4 Punkten MWST wollte"},
+        "it": {"description": "l'aumento dei contributi salariali che il Consiglio degli Stati voleva accanto a 0,4 punti di IVA"},
+        "fr": {"description": "la hausse des cotisations salariales que le Conseil des États voulait en plus de 0,4 point de TVA"},
+        "es": {"description": "el aumento de las cotizaciones salariales que el Consejo de los Estados quería junto a 0,4 puntos de IVA"},
+        "zh": {"description": "联邦院希望在增值税提高 0.4 个百分点之外上调的工资缴费幅度"},
+        "ar": {"description": "زيادة الاشتراكات على الأجور التي أرادها مجلس الولايات إلى جانب 0.4 نقطة من ضريبة القيمة المضافة"}
+      }
     },
     {
       "words": [
@@ -16928,7 +17352,15 @@
       ],
       "number": "0.9",
       "source": "Parliament Q&A financing 13th AHV pension June 2026",
-      "description": "over 900 million CHF the Confederation pays of the 13th pension in 2030"
+      "description": "over 900 million CHF the Confederation pays of the 13th pension in 2030",
+      "translations": {
+        "de": {"description": "über 900 Millionen CHF, die der Bund 2030 an die 13. Rente bezahlt"},
+        "it": {"description": "oltre 900 milioni di CHF che la Confederazione paga per la 13a rendita nel 2030"},
+        "fr": {"description": "plus de 900 millions de CHF que la Confédération paie pour la 13e rente en 2030"},
+        "es": {"description": "más de 900 millones de CHF que la Confederación paga de la 13.ª pensión en 2030"},
+        "zh": {"description": "联邦在 2030 年为第13个月养老金支付的超过 9 亿 CHF"},
+        "ar": {"description": "أكثر من 900 مليون CHF تدفعها الكنفدرالية من المعاش الثالث عشر في 2030"}
+      }
     },
     {
       "words": [
@@ -16940,7 +17372,15 @@
       ],
       "number": "90",
       "source": "blue News ESTV household burden",
-      "description": "the Confederation's expenditure the FDP says must suffice"
+      "description": "the Confederation's expenditure the FDP says must suffice",
+      "translations": {
+        "de": {"description": "die Ausgaben des Bundes, die laut FDP ausreichen müssen"},
+        "it": {"description": "le spese della Confederazione che secondo il PLR devono bastare"},
+        "fr": {"description": "les dépenses de la Confédération qui, selon le PLR, doivent suffire"},
+        "es": {"description": "el gasto de la Confederación que, según el PLR, debe bastar"},
+        "zh": {"description": "FDP 认为必须够用的联邦支出"},
+        "ar": {"description": "نفقات الكنفدرالية التي يقول FDP إنها يجب أن تكفي"}
+      }
     },
     {
       "words": [
@@ -16951,7 +17391,15 @@
       ],
       "number": "15",
       "source": "blue News ESTV household burden",
-      "description": "the ESTV estimate for the average household"
+      "description": "the ESTV estimate for the average household",
+      "translations": {
+        "de": {"description": "die Schätzung der ESTV für den Durchschnittshaushalt"},
+        "it": {"description": "la stima dell'AFC per l'economia domestica media"},
+        "fr": {"description": "l'estimation de l'AFC pour le ménage moyen"},
+        "es": {"description": "la estimación de la AFC para el hogar medio"},
+        "zh": {"description": "ESTV 对平均住户的估计"},
+        "ar": {"description": "تقدير ESTV للأسرة المعيشية المتوسطة"}
+      }
     },
     {
       "words": [
@@ -16964,7 +17412,15 @@
       ],
       "number": "7",
       "source": "blue News ESTV household burden",
-      "description": "households with an income up to 4'600 CHF"
+      "description": "households with an income up to 4'600 CHF",
+      "translations": {
+        "de": {"description": "Haushalte mit einem Einkommen bis 4'600 CHF"},
+        "it": {"description": "economie domestiche con un reddito fino a 4'600 CHF"},
+        "fr": {"description": "ménages avec un revenu jusqu'à 4'600 CHF"},
+        "es": {"description": "hogares con ingresos de hasta 4 600 CHF"},
+        "zh": {"description": "收入不超过 4,600 CHF 的住户"},
+        "ar": {"description": "الأسر المعيشية التي يصل دخلها إلى 4,600 CHF"}
+      }
     },
     {
       "words": [
@@ -16977,7 +17433,15 @@
       ],
       "number": "13",
       "source": "blue News ESTV household burden",
-      "description": "the middle class, 6'700 to 9'400 CHF"
+      "description": "the middle class, 6'700 to 9'400 CHF",
+      "translations": {
+        "de": {"description": "der Mittelstand, 6'700 bis 9'400 CHF"},
+        "it": {"description": "il ceto medio, da 6'700 a 9'400 CHF"},
+        "fr": {"description": "la classe moyenne, de 6'700 à 9'400 CHF"},
+        "es": {"description": "la clase media, de 6 700 a 9 400 CHF"},
+        "zh": {"description": "中产阶层，6,700 至 9,400 CHF"},
+        "ar": {"description": "الطبقة الوسطى، من 6,700 إلى 9,400 CHF"}
+      }
     },
     {
       "words": [
@@ -16990,7 +17454,15 @@
       ],
       "number": "28",
       "source": "blue News ESTV household burden",
-      "description": "households with an income above 13'400 CHF"
+      "description": "households with an income above 13'400 CHF",
+      "translations": {
+        "de": {"description": "Haushalte mit einem Einkommen über 13'400 CHF"},
+        "it": {"description": "economie domestiche con un reddito superiore a 13'400 CHF"},
+        "fr": {"description": "ménages avec un revenu supérieur à 13'400 CHF"},
+        "es": {"description": "hogares con ingresos superiores a 13 400 CHF"},
+        "zh": {"description": "收入高于 13,400 CHF 的住户"},
+        "ar": {"description": "الأسر المعيشية التي يزيد دخلها على 13,400 CHF"}
+      }
     },
     {
       "words": [
@@ -17026,7 +17498,15 @@
       ],
       "number": "9900",
       "source": "blue News ESTV household burden",
-      "description": "the income of the ESTV average household"
+      "description": "the income of the ESTV average household",
+      "translations": {
+        "de": {"description": "das Einkommen des ESTV-Durchschnittshaushalts"},
+        "it": {"description": "il reddito dell'economia domestica media dell'AFC"},
+        "fr": {"description": "le revenu du ménage moyen de l'AFC"},
+        "es": {"description": "los ingresos del hogar medio de la AFC"},
+        "zh": {"description": "ESTV 平均住户的收入"},
+        "ar": {"description": "دخل الأسرة المعيشية المتوسطة لدى ESTV"}
+      }
     },
     {
       "words": [
@@ -17039,7 +17519,15 @@
       ],
       "number": "3.6",
       "source": "cash FDP campaign launch",
-      "description": "the loss of output after ten years according to the BAK Economics study for the FDP"
+      "description": "the loss of output after ten years according to the BAK Economics study for the FDP",
+      "translations": {
+        "de": {"description": "der Verlust an Wirtschaftsleistung nach zehn Jahren gemäß der Studie von BAK Economics im Auftrag der FDP"},
+        "it": {"description": "la perdita di produzione dopo dieci anni secondo lo studio di BAK Economics per il PLR"},
+        "fr": {"description": "la perte de production après dix ans selon l'étude de BAK Economics pour le PLR"},
+        "es": {"description": "la pérdida de producción tras diez años según el estudio de BAK Economics para el PLR"},
+        "zh": {"description": "根据 BAK Economics 受 FDP 委托所做的研究，十年后的经济产出损失"},
+        "ar": {"description": "خسارة الناتج بعد عشر سنوات وفقًا لدراسة BAK Economics لصالح FDP"}
+      }
     },
     {
       "words": [
@@ -17052,7 +17540,15 @@
       ],
       "number": "545",
       "source": "cash FDP campaign launch",
-      "description": "the cost per household and year the FDP cites from the BAK study, including the direct VAT"
+      "description": "the cost per household and year the FDP cites from the BAK study, including the direct VAT",
+      "translations": {
+        "de": {"description": "die Kosten pro Haushalt und Jahr, die die FDP aus der BAK-Studie zitiert, einschließlich der direkten MWST"},
+        "it": {"description": "il costo per economia domestica e anno che il PLR cita dallo studio BAK, compresa l'IVA diretta"},
+        "fr": {"description": "le coût par ménage et par an que le PLR cite de l'étude BAK, TVA directe comprise"},
+        "es": {"description": "el coste por hogar y año que el PLR cita del estudio de BAK, incluido el IVA directo"},
+        "zh": {"description": "FDP 引用 BAK 研究得出的每个住户每年的成本，包含直接增值税"},
+        "ar": {"description": "التكلفة لكل أسرة معيشية في السنة التي يستشهد بها FDP من دراسة BAK، بما في ذلك ضريبة القيمة المضافة المباشرة"}
+      }
     },
     {
       "words": [
@@ -17063,7 +17559,15 @@
       ],
       "number": "10",
       "source": "Blick shopping tourism",
-      "description": "more than 10 billion CHF a year"
+      "description": "more than 10 billion CHF a year",
+      "translations": {
+        "de": {"description": "mehr als 10 Milliarden CHF pro Jahr"},
+        "it": {"description": "più di 10 miliardi di CHF all'anno"},
+        "fr": {"description": "plus de 10 milliards de CHF par an"},
+        "es": {"description": "más de 10 mil millones de CHF al año"},
+        "zh": {"description": "每年超过 100 亿 CHF"},
+        "ar": {"description": "أكثر من 10 مليارات CHF سنويًا"}
+      }
     },
     {
       "words": [
@@ -17075,7 +17579,15 @@
       ],
       "number": "44.8",
       "source": "compenswiss result 2025",
-      "description": "the AHV's share of the compenswiss assets at the end of 2025, including the 10.3 billion owed by the IV"
+      "description": "the AHV's share of the compenswiss assets at the end of 2025, including the 10.3 billion owed by the IV",
+      "translations": {
+        "de": {"description": "der Anteil der AHV am Vermögen von compenswiss Ende 2025, einschließlich der 10,3 Milliarden, die die IV schuldet"},
+        "it": {"description": "la quota dell'AVS nel patrimonio di compenswiss alla fine del 2025, compresi i 10,3 miliardi dovuti dall'AI"},
+        "fr": {"description": "la part de l'AVS dans les actifs de compenswiss à la fin de 2025, y compris les 10,3 milliards dus par l'AI"},
+        "es": {"description": "la parte de la AVS en los activos de compenswiss a finales de 2025, incluidos los 10,3 mil millones que adeuda la AI"},
+        "zh": {"description": "2025 年底 AHV 在 compenswiss 资产中的份额，包括 IV 所欠的 103 亿"},
+        "ar": {"description": "حصة AHV من أصول compenswiss في نهاية 2025، بما في ذلك 10.3 مليار مستحقة على IV"}
+      }
     },
     {
       "words": [
@@ -17097,7 +17609,15 @@
       ],
       "number": "60",
       "source": "20 Minuten VPOD says no",
-      "description": "the record fortune the VPOD names"
+      "description": "the record fortune the VPOD names",
+      "translations": {
+        "de": {"description": "das Rekordvermögen, das der VPOD nennt"},
+        "it": {"description": "il patrimonio record indicato dal VPOD"},
+        "fr": {"description": "la fortune record que cite le SSP"},
+        "es": {"description": "el patrimonio récord que menciona el SSP"},
+        "zh": {"description": "VPOD 所称的创纪录资产"},
+        "ar": {"description": "الثروة القياسية التي يذكرها VPOD"}
+      }
     },
     {
       "words": [
@@ -17111,7 +17631,15 @@
       ],
       "number": "10",
       "source": "20 Minuten VPOD says no",
-      "description": "the profit of the AHV over the two years 2024 and 2025 the VPOD names"
+      "description": "the profit of the AHV over the two years 2024 and 2025 the VPOD names",
+      "translations": {
+        "de": {"description": "der Gewinn der AHV über die beiden Jahre 2024 und 2025, den der VPOD nennt"},
+        "it": {"description": "l'utile dell'AVS nei due anni 2024 e 2025 indicato dal VPOD"},
+        "fr": {"description": "le bénéfice de l'AVS sur les deux années 2024 et 2025 que cite le SSP"},
+        "es": {"description": "el beneficio de la AVS en los dos años 2024 y 2025 que menciona el SSP"},
+        "zh": {"description": "VPOD 所称的 AHV 在 2024 年和 2025 年两年的盈利"},
+        "ar": {"description": "ربح AHV على مدى السنتين 2024 و2025 الذي يذكره VPOD"}
+      }
     },
     {
       "words": [
@@ -17123,7 +17651,15 @@
       ],
       "number": "0.9",
       "source": "Parliament National Council debate September 2025",
-      "description": "the fund level below which the FDP's mechanism raises the VAT by 0.5 points and the reference age by six months"
+      "description": "the fund level below which the FDP's mechanism raises the VAT by 0.5 points and the reference age by six months",
+      "translations": {
+        "de": {"description": "der Fondsstand, unter dem der Mechanismus der FDP die MWST um 0,5 Punkte und das Referenzalter um sechs Monate erhöht"},
+        "it": {"description": "il livello del fondo al di sotto del quale il meccanismo del PLR aumenta l'IVA di 0,5 punti e l'età di riferimento di sei mesi"},
+        "fr": {"description": "le niveau du fonds en dessous duquel le mécanisme du PLR relève la TVA de 0,5 point et l'âge de référence de six mois"},
+        "es": {"description": "el nivel del fondo por debajo del cual el mecanismo del PLR sube el IVA 0,5 puntos y la edad de referencia seis meses"},
+        "zh": {"description": "基金水平低于该值时，FDP 的机制将增值税提高 0.5 个百分点，并将参考年龄提高六个月"},
+        "ar": {"description": "مستوى الصندوق الذي ترفع دونه آلية FDP ضريبة القيمة المضافة بمقدار 0.5 نقطة والسن المرجعية بستة أشهر"}
+      }
     },
     {
       "words": [
@@ -17155,7 +17691,15 @@
       ],
       "number": "0.9",
       "source": "Blick yes alliance presentation",
-      "description": "nine of ten people get more out of the AHV than they pay in, according to Samira Marti"
+      "description": "nine of ten people get more out of the AHV than they pay in, according to Samira Marti",
+      "translations": {
+        "de": {"description": "neun von zehn Personen erhalten laut Samira Marti von der AHV mehr, als sie einzahlen"},
+        "it": {"description": "secondo Samira Marti, nove persone su dieci ricevono dall'AVS più di quanto versano"},
+        "fr": {"description": "selon Samira Marti, neuf personnes sur dix reçoivent de l'AVS plus qu'elles n'y versent"},
+        "es": {"description": "según Samira Marti, nueve de cada diez personas reciben de la AVS más de lo que aportan"},
+        "zh": {"description": "据 Samira Marti 称，十个人中有九个从 AHV 得到的多于缴纳的"},
+        "ar": {"description": "تسعة من كل عشرة أشخاص يحصلون من AHV على أكثر مما يدفعون، بحسب Samira Marti"}
+      }
     },
     {
       "words": [
@@ -17166,7 +17710,15 @@
       ],
       "number": "22",
       "source": "20 Minuten VPOD says no",
-      "description": "the votes of the VPOD base for the no"
+      "description": "the votes of the VPOD base for the no",
+      "translations": {
+        "de": {"description": "die Stimmen der VPOD-Basis für das Nein"},
+        "it": {"description": "i voti della base del VPOD per il no"},
+        "fr": {"description": "les voix de la base du SSP pour le non"},
+        "es": {"description": "los votos de las bases del SSP a favor del no"},
+        "zh": {"description": "VPOD 基层成员投反对的票数"},
+        "ar": {"description": "أصوات قاعدة VPOD لصالح الرفض"}
+      }
     },
     {
       "words": [
@@ -17189,7 +17741,15 @@
       ],
       "number": "0.54",
       "source": "watson YouGov poll October 2026",
-      "description": "the share that finds the VAT fair because all generations contribute"
+      "description": "the share that finds the VAT fair because all generations contribute",
+      "translations": {
+        "de": {"description": "der Anteil, der die MWST gerecht findet, weil alle Generationen beitragen"},
+        "it": {"description": "la quota che ritiene equa l'IVA perché tutte le generazioni contribuiscono"},
+        "fr": {"description": "la part de ceux qui trouvent la TVA équitable parce que toutes les générations contribuent"},
+        "es": {"description": "la proporción que considera justo el IVA porque contribuyen todas las generaciones"},
+        "zh": {"description": "因各代人都参与分担而认为增值税公平的人所占份额"},
+        "ar": {"description": "حصة من يرون أن ضريبة القيمة المضافة عادلة لأن جميع الأجيال تساهم فيها"}
+      }
     },
     {
       "words": [
@@ -17221,7 +17781,15 @@
       ],
       "number": "3780",
       "source": "BSV vote page 13th AHV pension",
-      "description": "the maximum 13th pension of a married couple"
+      "description": "the maximum 13th pension of a married couple",
+      "translations": {
+        "de": {"description": "die maximale 13. Rente eines Ehepaars"},
+        "it": {"description": "la 13a rendita massima di una coppia sposata"},
+        "fr": {"description": "la 13e rente maximale d'un couple marié"},
+        "es": {"description": "la 13.ª pensión máxima de un matrimonio"},
+        "zh": {"description": "已婚夫妇的第13个月养老金上限"},
+        "ar": {"description": "الحد الأقصى للمعاش الثالث عشر لزوجين متزوجين"}
+      }
     },
     {
       "words": [
@@ -17805,7 +18373,15 @@
         "assumed"
       ],
       "number": "1500",
-      "description": "the normal-rate spending of this row of the grid"
+      "description": "the normal-rate spending of this row of the grid",
+      "translations": {
+        "de": {"description": "die Ausgaben zum Normalsatz dieser Zeile des Rasters"},
+        "it": {"description": "la spesa all'aliquota normale di questa riga della griglia"},
+        "fr": {"description": "les dépenses au taux normal de cette ligne de la grille"},
+        "es": {"description": "el gasto al tipo normal de esta fila de la cuadrícula"},
+        "zh": {"description": "网格中该行的标准税率支出"},
+        "ar": {"description": "الإنفاق بالمعدل العادي لهذا الصف من الشبكة"}
+      }
     },
     {
       "words": [
@@ -17816,7 +18392,15 @@
         "assumed"
       ],
       "number": "2500",
-      "description": "the normal-rate spending of this row of the grid"
+      "description": "the normal-rate spending of this row of the grid",
+      "translations": {
+        "de": {"description": "die Ausgaben zum Normalsatz dieser Zeile des Rasters"},
+        "it": {"description": "la spesa all'aliquota normale di questa riga della griglia"},
+        "fr": {"description": "les dépenses au taux normal de cette ligne de la grille"},
+        "es": {"description": "el gasto al tipo normal de esta fila de la cuadrícula"},
+        "zh": {"description": "网格中该行的标准税率支出"},
+        "ar": {"description": "الإنفاق بالمعدل العادي لهذا الصف من الشبكة"}
+      }
     },
     {
       "words": [
@@ -17827,7 +18411,15 @@
         "assumed"
       ],
       "number": "4050",
-      "description": "the normal-rate spending of this row of the grid"
+      "description": "the normal-rate spending of this row of the grid",
+      "translations": {
+        "de": {"description": "die Ausgaben zum Normalsatz dieser Zeile des Rasters"},
+        "it": {"description": "la spesa all'aliquota normale di questa riga della griglia"},
+        "fr": {"description": "les dépenses au taux normal de cette ligne de la grille"},
+        "es": {"description": "el gasto al tipo normal de esta fila de la cuadrícula"},
+        "zh": {"description": "网格中该行的标准税率支出"},
+        "ar": {"description": "الإنفاق بالمعدل العادي لهذا الصف من الشبكة"}
+      }
     },
     {
       "words": [
@@ -17838,7 +18430,15 @@
         "assumed"
       ],
       "number": "6000",
-      "description": "the normal-rate spending of this row of the grid"
+      "description": "the normal-rate spending of this row of the grid",
+      "translations": {
+        "de": {"description": "die Ausgaben zum Normalsatz dieser Zeile des Rasters"},
+        "it": {"description": "la spesa all'aliquota normale di questa riga della griglia"},
+        "fr": {"description": "les dépenses au taux normal de cette ligne de la grille"},
+        "es": {"description": "el gasto al tipo normal de esta fila de la cuadrícula"},
+        "zh": {"description": "网格中该行的标准税率支出"},
+        "ar": {"description": "الإنفاق بالمعدل العادي لهذا الصف من الشبكة"}
+      }
     },
     {
       "words": [
@@ -17849,7 +18449,15 @@
         "assumed"
       ],
       "number": "9000",
-      "description": "the normal-rate spending of this row of the grid"
+      "description": "the normal-rate spending of this row of the grid",
+      "translations": {
+        "de": {"description": "die Ausgaben zum Normalsatz dieser Zeile des Rasters"},
+        "it": {"description": "la spesa all'aliquota normale di questa riga della griglia"},
+        "fr": {"description": "les dépenses au taux normal de cette ligne de la grille"},
+        "es": {"description": "el gasto al tipo normal de esta fila de la cuadrícula"},
+        "zh": {"description": "网格中该行的标准税率支出"},
+        "ar": {"description": "الإنفاق بالمعدل العادي لهذا الصف من الشبكة"}
+      }
     },
     {
       "words": [
@@ -17860,7 +18468,15 @@
         "assumed"
       ],
       "number": "0.0",
-      "description": "the payroll share of this column of the grid"
+      "description": "the payroll share of this column of the grid",
+      "translations": {
+        "de": {"description": "der Lohnbeitragsanteil dieser Spalte des Rasters"},
+        "it": {"description": "la quota dei contributi salariali di questa colonna della griglia"},
+        "fr": {"description": "la part des cotisations salariales de cette colonne de la grille"},
+        "es": {"description": "la cuota de cotizaciones salariales de esta columna de la cuadrícula"},
+        "zh": {"description": "网格中该列的工资缴费份额"},
+        "ar": {"description": "حصة الاشتراكات على الأجور لهذا العمود من الشبكة"}
+      }
     },
     {
       "words": [
@@ -17871,7 +18487,15 @@
         "assumed"
       ],
       "number": "0.5",
-      "description": "the payroll share of this column of the grid"
+      "description": "the payroll share of this column of the grid",
+      "translations": {
+        "de": {"description": "der Lohnbeitragsanteil dieser Spalte des Rasters"},
+        "it": {"description": "la quota dei contributi salariali di questa colonna della griglia"},
+        "fr": {"description": "la part des cotisations salariales de cette colonne de la grille"},
+        "es": {"description": "la cuota de cotizaciones salariales de esta columna de la cuadrícula"},
+        "zh": {"description": "网格中该列的工资缴费份额"},
+        "ar": {"description": "حصة الاشتراكات على الأجور لهذا العمود من الشبكة"}
+      }
     },
     {
       "words": [
@@ -17882,7 +18506,15 @@
         "assumed"
       ],
       "number": "1.0",
-      "description": "the payroll share of this column of the grid"
+      "description": "the payroll share of this column of the grid",
+      "translations": {
+        "de": {"description": "der Lohnbeitragsanteil dieser Spalte des Rasters"},
+        "it": {"description": "la quota dei contributi salariali di questa colonna della griglia"},
+        "fr": {"description": "la part des cotisations salariales de cette colonne de la grille"},
+        "es": {"description": "la cuota de cotizaciones salariales de esta columna de la cuadrícula"},
+        "zh": {"description": "网格中该列的工资缴费份额"},
+        "ar": {"description": "حصة الاشتراكات على الأجور لهذا العمود من الشبكة"}
+      }
     },
     {
       "words": [
@@ -17895,7 +18527,15 @@
         "modelled"
       ],
       "number": "66.6",
-      "description": "the extra VAT of the cell by the extra VAT formula with the spending of the row"
+      "description": "the extra VAT of the cell by the extra VAT formula with the spending of the row",
+      "translations": {
+        "de": {"description": "die zusätzliche MWST der Zelle nach der Formel für die zusätzliche MWST mit den Ausgaben der Zeile"},
+        "it": {"description": "l'IVA aggiuntiva della cella secondo la formula dell'IVA aggiuntiva con la spesa della riga"},
+        "fr": {"description": "la TVA supplémentaire de la cellule selon la formule de la TVA supplémentaire avec les dépenses de la ligne"},
+        "es": {"description": "el IVA adicional de la celda según la fórmula del IVA adicional con el gasto de la fila"},
+        "zh": {"description": "该单元格的额外增值税，用该行的支出按额外增值税公式计算"},
+        "ar": {"description": "ضريبة القيمة المضافة الإضافية للخلية وفق صيغة ضريبة القيمة المضافة الإضافية بإنفاق الصف"}
+      }
     },
     {
       "words": [
@@ -17908,7 +18548,15 @@
         "modelled"
       ],
       "number": "-273.49",
-      "description": "the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT cheaper"
+      "description": "the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT cheaper",
+      "translations": {
+        "de": {"description": "die Kostendifferenz der Zelle: die zusätzliche MWST der Zeile minus die Kosten bei Nein mit dem Lohnbeitragsanteil der Spalte, dem Bundesanteil von 25 % (in der 100-%-Spalte auf den Rest gekürzt) und dem ungedeckten Rest; MWST günstiger"},
+        "it": {"description": "la differenza di costo della cella: l'IVA aggiuntiva della riga meno il costo del no con la quota dei contributi salariali della colonna, la quota federale del 25 % (ridotta al resto nella colonna del 100 %) e il resto non finanziato; IVA più economica"},
+        "fr": {"description": "la différence de coût de la cellule : la TVA supplémentaire de la ligne moins le coût du non avec la part des cotisations salariales de la colonne, la part fédérale de 25 % (réduite au reste dans la colonne 100 %) et le reste non financé ; TVA moins chère"},
+        "es": {"description": "la diferencia de coste de la celda: el IVA adicional de la fila menos el coste del no con la cuota de cotizaciones salariales de la columna, la cuota federal del 25 % (recortada al resto en la columna del 100 %) y el resto no financiado; IVA más barato"},
+        "zh": {"description": "该单元格的成本差值：该行的额外增值税减去反对成本，其中工资缴费份额取自该列，联邦份额为 25%（在 100% 列中削减为剩余部分），其余为无资金保障部分；增值税更便宜"},
+        "ar": {"description": "فرق التكلفة للخلية: ضريبة القيمة المضافة الإضافية للصف ناقص تكلفة الرفض بحصة الاشتراكات على الأجور للعمود، والحصة الاتحادية البالغة 25 % (مخفَّضة إلى المتبقي في عمود 100 %)، والباقي غير ممول؛ ضريبة القيمة المضافة أرخص"}
+      }
     },
     {
       "words": [
@@ -17921,7 +18569,15 @@
         "modelled"
       ],
       "number": "66.6",
-      "description": "the extra VAT of the cell by the extra VAT formula with the spending of the row"
+      "description": "the extra VAT of the cell by the extra VAT formula with the spending of the row",
+      "translations": {
+        "de": {"description": "die zusätzliche MWST der Zelle nach der Formel für die zusätzliche MWST mit den Ausgaben der Zeile"},
+        "it": {"description": "l'IVA aggiuntiva della cella secondo la formula dell'IVA aggiuntiva con la spesa della riga"},
+        "fr": {"description": "la TVA supplémentaire de la cellule selon la formule de la TVA supplémentaire avec les dépenses de la ligne"},
+        "es": {"description": "el IVA adicional de la celda según la fórmula del IVA adicional con el gasto de la fila"},
+        "zh": {"description": "该单元格的额外增值税，用该行的支出按额外增值税公式计算"},
+        "ar": {"description": "ضريبة القيمة المضافة الإضافية للخلية وفق صيغة ضريبة القيمة المضافة الإضافية بإنفاق الصف"}
+      }
     },
     {
       "words": [
@@ -17934,7 +18590,15 @@
         "modelled"
       ],
       "number": "-217.31",
-      "description": "the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT cheaper"
+      "description": "the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT cheaper",
+      "translations": {
+        "de": {"description": "die Kostendifferenz der Zelle: die zusätzliche MWST der Zeile minus die Kosten bei Nein mit dem Lohnbeitragsanteil der Spalte, dem Bundesanteil von 25 % (in der 100-%-Spalte auf den Rest gekürzt) und dem ungedeckten Rest; MWST günstiger"},
+        "it": {"description": "la differenza di costo della cella: l'IVA aggiuntiva della riga meno il costo del no con la quota dei contributi salariali della colonna, la quota federale del 25 % (ridotta al resto nella colonna del 100 %) e il resto non finanziato; IVA più economica"},
+        "fr": {"description": "la différence de coût de la cellule : la TVA supplémentaire de la ligne moins le coût du non avec la part des cotisations salariales de la colonne, la part fédérale de 25 % (réduite au reste dans la colonne 100 %) et le reste non financé ; TVA moins chère"},
+        "es": {"description": "la diferencia de coste de la celda: el IVA adicional de la fila menos el coste del no con la cuota de cotizaciones salariales de la columna, la cuota federal del 25 % (recortada al resto en la columna del 100 %) y el resto no financiado; IVA más barato"},
+        "zh": {"description": "该单元格的成本差值：该行的额外增值税减去反对成本，其中工资缴费份额取自该列，联邦份额为 25%（在 100% 列中削减为剩余部分），其余为无资金保障部分；增值税更便宜"},
+        "ar": {"description": "فرق التكلفة للخلية: ضريبة القيمة المضافة الإضافية للصف ناقص تكلفة الرفض بحصة الاشتراكات على الأجور للعمود، والحصة الاتحادية البالغة 25 % (مخفَّضة إلى المتبقي في عمود 100 %)، والباقي غير ممول؛ ضريبة القيمة المضافة أرخص"}
+      }
     },
     {
       "words": [
@@ -17947,7 +18611,15 @@
         "modelled"
       ],
       "number": "66.6",
-      "description": "the extra VAT of the cell by the extra VAT formula with the spending of the row"
+      "description": "the extra VAT of the cell by the extra VAT formula with the spending of the row",
+      "translations": {
+        "de": {"description": "die zusätzliche MWST der Zelle nach der Formel für die zusätzliche MWST mit den Ausgaben der Zeile"},
+        "it": {"description": "l'IVA aggiuntiva della cella secondo la formula dell'IVA aggiuntiva con la spesa della riga"},
+        "fr": {"description": "la TVA supplémentaire de la cellule selon la formule de la TVA supplémentaire avec les dépenses de la ligne"},
+        "es": {"description": "el IVA adicional de la celda según la fórmula del IVA adicional con el gasto de la fila"},
+        "zh": {"description": "该单元格的额外增值税，用该行的支出按额外增值税公式计算"},
+        "ar": {"description": "ضريبة القيمة المضافة الإضافية للخلية وفق صيغة ضريبة القيمة المضافة الإضافية بإنفاق الصف"}
+      }
     },
     {
       "words": [
@@ -17960,7 +18632,15 @@
         "modelled"
       ],
       "number": "-162.49",
-      "description": "the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT cheaper"
+      "description": "the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT cheaper",
+      "translations": {
+        "de": {"description": "die Kostendifferenz der Zelle: die zusätzliche MWST der Zeile minus die Kosten bei Nein mit dem Lohnbeitragsanteil der Spalte, dem Bundesanteil von 25 % (in der 100-%-Spalte auf den Rest gekürzt) und dem ungedeckten Rest; MWST günstiger"},
+        "it": {"description": "la differenza di costo della cella: l'IVA aggiuntiva della riga meno il costo del no con la quota dei contributi salariali della colonna, la quota federale del 25 % (ridotta al resto nella colonna del 100 %) e il resto non finanziato; IVA più economica"},
+        "fr": {"description": "la différence de coût de la cellule : la TVA supplémentaire de la ligne moins le coût du non avec la part des cotisations salariales de la colonne, la part fédérale de 25 % (réduite au reste dans la colonne 100 %) et le reste non financé ; TVA moins chère"},
+        "es": {"description": "la diferencia de coste de la celda: el IVA adicional de la fila menos el coste del no con la cuota de cotizaciones salariales de la columna, la cuota federal del 25 % (recortada al resto en la columna del 100 %) y el resto no financiado; IVA más barato"},
+        "zh": {"description": "该单元格的成本差值：该行的额外增值税减去反对成本，其中工资缴费份额取自该列，联邦份额为 25%（在 100% 列中削减为剩余部分），其余为无资金保障部分；增值税更便宜"},
+        "ar": {"description": "فرق التكلفة للخلية: ضريبة القيمة المضافة الإضافية للصف ناقص تكلفة الرفض بحصة الاشتراكات على الأجور للعمود، والحصة الاتحادية البالغة 25 % (مخفَّضة إلى المتبقي في عمود 100 %)، والباقي غير ممول؛ ضريبة القيمة المضافة أرخص"}
+      }
     },
     {
       "words": [
@@ -17973,7 +18653,15 @@
         "modelled"
       ],
       "number": "111.01",
-      "description": "the extra VAT of the cell by the extra VAT formula with the spending of the row"
+      "description": "the extra VAT of the cell by the extra VAT formula with the spending of the row",
+      "translations": {
+        "de": {"description": "die zusätzliche MWST der Zelle nach der Formel für die zusätzliche MWST mit den Ausgaben der Zeile"},
+        "it": {"description": "l'IVA aggiuntiva della cella secondo la formula dell'IVA aggiuntiva con la spesa della riga"},
+        "fr": {"description": "la TVA supplémentaire de la cellule selon la formule de la TVA supplémentaire avec les dépenses de la ligne"},
+        "es": {"description": "el IVA adicional de la celda según la fórmula del IVA adicional con el gasto de la fila"},
+        "zh": {"description": "该单元格的额外增值税，用该行的支出按额外增值税公式计算"},
+        "ar": {"description": "ضريبة القيمة المضافة الإضافية للخلية وفق صيغة ضريبة القيمة المضافة الإضافية بإنفاق الصف"}
+      }
     },
     {
       "words": [
@@ -17986,7 +18674,15 @@
         "modelled"
       ],
       "number": "-229.09",
-      "description": "the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT cheaper"
+      "description": "the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT cheaper",
+      "translations": {
+        "de": {"description": "die Kostendifferenz der Zelle: die zusätzliche MWST der Zeile minus die Kosten bei Nein mit dem Lohnbeitragsanteil der Spalte, dem Bundesanteil von 25 % (in der 100-%-Spalte auf den Rest gekürzt) und dem ungedeckten Rest; MWST günstiger"},
+        "it": {"description": "la differenza di costo della cella: l'IVA aggiuntiva della riga meno il costo del no con la quota dei contributi salariali della colonna, la quota federale del 25 % (ridotta al resto nella colonna del 100 %) e il resto non finanziato; IVA più economica"},
+        "fr": {"description": "la différence de coût de la cellule : la TVA supplémentaire de la ligne moins le coût du non avec la part des cotisations salariales de la colonne, la part fédérale de 25 % (réduite au reste dans la colonne 100 %) et le reste non financé ; TVA moins chère"},
+        "es": {"description": "la diferencia de coste de la celda: el IVA adicional de la fila menos el coste del no con la cuota de cotizaciones salariales de la columna, la cuota federal del 25 % (recortada al resto en la columna del 100 %) y el resto no financiado; IVA más barato"},
+        "zh": {"description": "该单元格的成本差值：该行的额外增值税减去反对成本，其中工资缴费份额取自该列，联邦份额为 25%（在 100% 列中削减为剩余部分），其余为无资金保障部分；增值税更便宜"},
+        "ar": {"description": "فرق التكلفة للخلية: ضريبة القيمة المضافة الإضافية للصف ناقص تكلفة الرفض بحصة الاشتراكات على الأجور للعمود، والحصة الاتحادية البالغة 25 % (مخفَّضة إلى المتبقي في عمود 100 %)، والباقي غير ممول؛ ضريبة القيمة المضافة أرخص"}
+      }
     },
     {
       "words": [
@@ -17999,7 +18695,15 @@
         "modelled"
       ],
       "number": "111.01",
-      "description": "the extra VAT of the cell by the extra VAT formula with the spending of the row"
+      "description": "the extra VAT of the cell by the extra VAT formula with the spending of the row",
+      "translations": {
+        "de": {"description": "die zusätzliche MWST der Zelle nach der Formel für die zusätzliche MWST mit den Ausgaben der Zeile"},
+        "it": {"description": "l'IVA aggiuntiva della cella secondo la formula dell'IVA aggiuntiva con la spesa della riga"},
+        "fr": {"description": "la TVA supplémentaire de la cellule selon la formule de la TVA supplémentaire avec les dépenses de la ligne"},
+        "es": {"description": "el IVA adicional de la celda según la fórmula del IVA adicional con el gasto de la fila"},
+        "zh": {"description": "该单元格的额外增值税，用该行的支出按额外增值税公式计算"},
+        "ar": {"description": "ضريبة القيمة المضافة الإضافية للخلية وفق صيغة ضريبة القيمة المضافة الإضافية بإنفاق الصف"}
+      }
     },
     {
       "words": [
@@ -18012,7 +18716,15 @@
         "modelled"
       ],
       "number": "-172.9",
-      "description": "the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT cheaper"
+      "description": "the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT cheaper",
+      "translations": {
+        "de": {"description": "die Kostendifferenz der Zelle: die zusätzliche MWST der Zeile minus die Kosten bei Nein mit dem Lohnbeitragsanteil der Spalte, dem Bundesanteil von 25 % (in der 100-%-Spalte auf den Rest gekürzt) und dem ungedeckten Rest; MWST günstiger"},
+        "it": {"description": "la differenza di costo della cella: l'IVA aggiuntiva della riga meno il costo del no con la quota dei contributi salariali della colonna, la quota federale del 25 % (ridotta al resto nella colonna del 100 %) e il resto non finanziato; IVA più economica"},
+        "fr": {"description": "la différence de coût de la cellule : la TVA supplémentaire de la ligne moins le coût du non avec la part des cotisations salariales de la colonne, la part fédérale de 25 % (réduite au reste dans la colonne 100 %) et le reste non financé ; TVA moins chère"},
+        "es": {"description": "la diferencia de coste de la celda: el IVA adicional de la fila menos el coste del no con la cuota de cotizaciones salariales de la columna, la cuota federal del 25 % (recortada al resto en la columna del 100 %) y el resto no financiado; IVA más barato"},
+        "zh": {"description": "该单元格的成本差值：该行的额外增值税减去反对成本，其中工资缴费份额取自该列，联邦份额为 25%（在 100% 列中削减为剩余部分），其余为无资金保障部分；增值税更便宜"},
+        "ar": {"description": "فرق التكلفة للخلية: ضريبة القيمة المضافة الإضافية للصف ناقص تكلفة الرفض بحصة الاشتراكات على الأجور للعمود، والحصة الاتحادية البالغة 25 % (مخفَّضة إلى المتبقي في عمود 100 %)، والباقي غير ممول؛ ضريبة القيمة المضافة أرخص"}
+      }
     },
     {
       "words": [
@@ -18025,7 +18737,15 @@
         "modelled"
       ],
       "number": "111.01",
-      "description": "the extra VAT of the cell by the extra VAT formula with the spending of the row"
+      "description": "the extra VAT of the cell by the extra VAT formula with the spending of the row",
+      "translations": {
+        "de": {"description": "die zusätzliche MWST der Zelle nach der Formel für die zusätzliche MWST mit den Ausgaben der Zeile"},
+        "it": {"description": "l'IVA aggiuntiva della cella secondo la formula dell'IVA aggiuntiva con la spesa della riga"},
+        "fr": {"description": "la TVA supplémentaire de la cellule selon la formule de la TVA supplémentaire avec les dépenses de la ligne"},
+        "es": {"description": "el IVA adicional de la celda según la fórmula del IVA adicional con el gasto de la fila"},
+        "zh": {"description": "该单元格的额外增值税，用该行的支出按额外增值税公式计算"},
+        "ar": {"description": "ضريبة القيمة المضافة الإضافية للخلية وفق صيغة ضريبة القيمة المضافة الإضافية بإنفاق الصف"}
+      }
     },
     {
       "words": [
@@ -18038,7 +18758,15 @@
         "modelled"
       ],
       "number": "-118.08",
-      "description": "the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT cheaper"
+      "description": "the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT cheaper",
+      "translations": {
+        "de": {"description": "die Kostendifferenz der Zelle: die zusätzliche MWST der Zeile minus die Kosten bei Nein mit dem Lohnbeitragsanteil der Spalte, dem Bundesanteil von 25 % (in der 100-%-Spalte auf den Rest gekürzt) und dem ungedeckten Rest; MWST günstiger"},
+        "it": {"description": "la differenza di costo della cella: l'IVA aggiuntiva della riga meno il costo del no con la quota dei contributi salariali della colonna, la quota federale del 25 % (ridotta al resto nella colonna del 100 %) e il resto non finanziato; IVA più economica"},
+        "fr": {"description": "la différence de coût de la cellule : la TVA supplémentaire de la ligne moins le coût du non avec la part des cotisations salariales de la colonne, la part fédérale de 25 % (réduite au reste dans la colonne 100 %) et le reste non financé ; TVA moins chère"},
+        "es": {"description": "la diferencia de coste de la celda: el IVA adicional de la fila menos el coste del no con la cuota de cotizaciones salariales de la columna, la cuota federal del 25 % (recortada al resto en la columna del 100 %) y el resto no financiado; IVA más barato"},
+        "zh": {"description": "该单元格的成本差值：该行的额外增值税减去反对成本，其中工资缴费份额取自该列，联邦份额为 25%（在 100% 列中削减为剩余部分），其余为无资金保障部分；增值税更便宜"},
+        "ar": {"description": "فرق التكلفة للخلية: ضريبة القيمة المضافة الإضافية للصف ناقص تكلفة الرفض بحصة الاشتراكات على الأجور للعمود، والحصة الاتحادية البالغة 25 % (مخفَّضة إلى المتبقي في عمود 100 %)، والباقي غير ممول؛ ضريبة القيمة المضافة أرخص"}
+      }
     },
     {
       "words": [
@@ -18051,7 +18779,15 @@
         "modelled"
       ],
       "number": "179.83",
-      "description": "the extra VAT of the cell by the extra VAT formula with the spending of the row"
+      "description": "the extra VAT of the cell by the extra VAT formula with the spending of the row",
+      "translations": {
+        "de": {"description": "die zusätzliche MWST der Zelle nach der Formel für die zusätzliche MWST mit den Ausgaben der Zeile"},
+        "it": {"description": "l'IVA aggiuntiva della cella secondo la formula dell'IVA aggiuntiva con la spesa della riga"},
+        "fr": {"description": "la TVA supplémentaire de la cellule selon la formule de la TVA supplémentaire avec les dépenses de la ligne"},
+        "es": {"description": "el IVA adicional de la celda según la fórmula del IVA adicional con el gasto de la fila"},
+        "zh": {"description": "该单元格的额外增值税，用该行的支出按额外增值税公式计算"},
+        "ar": {"description": "ضريبة القيمة المضافة الإضافية للخلية وفق صيغة ضريبة القيمة المضافة الإضافية بإنفاق الصف"}
+      }
     },
     {
       "words": [
@@ -18064,7 +18800,15 @@
         "modelled"
       ],
       "number": "-160.26",
-      "description": "the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT cheaper"
+      "description": "the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT cheaper",
+      "translations": {
+        "de": {"description": "die Kostendifferenz der Zelle: die zusätzliche MWST der Zeile minus die Kosten bei Nein mit dem Lohnbeitragsanteil der Spalte, dem Bundesanteil von 25 % (in der 100-%-Spalte auf den Rest gekürzt) und dem ungedeckten Rest; MWST günstiger"},
+        "it": {"description": "la differenza di costo della cella: l'IVA aggiuntiva della riga meno il costo del no con la quota dei contributi salariali della colonna, la quota federale del 25 % (ridotta al resto nella colonna del 100 %) e il resto non finanziato; IVA più economica"},
+        "fr": {"description": "la différence de coût de la cellule : la TVA supplémentaire de la ligne moins le coût du non avec la part des cotisations salariales de la colonne, la part fédérale de 25 % (réduite au reste dans la colonne 100 %) et le reste non financé ; TVA moins chère"},
+        "es": {"description": "la diferencia de coste de la celda: el IVA adicional de la fila menos el coste del no con la cuota de cotizaciones salariales de la columna, la cuota federal del 25 % (recortada al resto en la columna del 100 %) y el resto no financiado; IVA más barato"},
+        "zh": {"description": "该单元格的成本差值：该行的额外增值税减去反对成本，其中工资缴费份额取自该列，联邦份额为 25%（在 100% 列中削减为剩余部分），其余为无资金保障部分；增值税更便宜"},
+        "ar": {"description": "فرق التكلفة للخلية: ضريبة القيمة المضافة الإضافية للصف ناقص تكلفة الرفض بحصة الاشتراكات على الأجور للعمود، والحصة الاتحادية البالغة 25 % (مخفَّضة إلى المتبقي في عمود 100 %)، والباقي غير ممول؛ ضريبة القيمة المضافة أرخص"}
+      }
     },
     {
       "words": [
@@ -18077,7 +18821,15 @@
         "modelled"
       ],
       "number": "179.83",
-      "description": "the extra VAT of the cell by the extra VAT formula with the spending of the row"
+      "description": "the extra VAT of the cell by the extra VAT formula with the spending of the row",
+      "translations": {
+        "de": {"description": "die zusätzliche MWST der Zelle nach der Formel für die zusätzliche MWST mit den Ausgaben der Zeile"},
+        "it": {"description": "l'IVA aggiuntiva della cella secondo la formula dell'IVA aggiuntiva con la spesa della riga"},
+        "fr": {"description": "la TVA supplémentaire de la cellule selon la formule de la TVA supplémentaire avec les dépenses de la ligne"},
+        "es": {"description": "el IVA adicional de la celda según la fórmula del IVA adicional con el gasto de la fila"},
+        "zh": {"description": "该单元格的额外增值税，用该行的支出按额外增值税公式计算"},
+        "ar": {"description": "ضريبة القيمة المضافة الإضافية للخلية وفق صيغة ضريبة القيمة المضافة الإضافية بإنفاق الصف"}
+      }
     },
     {
       "words": [
@@ -18090,7 +18842,15 @@
         "modelled"
       ],
       "number": "-104.08",
-      "description": "the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT cheaper"
+      "description": "the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT cheaper",
+      "translations": {
+        "de": {"description": "die Kostendifferenz der Zelle: die zusätzliche MWST der Zeile minus die Kosten bei Nein mit dem Lohnbeitragsanteil der Spalte, dem Bundesanteil von 25 % (in der 100-%-Spalte auf den Rest gekürzt) und dem ungedeckten Rest; MWST günstiger"},
+        "it": {"description": "la differenza di costo della cella: l'IVA aggiuntiva della riga meno il costo del no con la quota dei contributi salariali della colonna, la quota federale del 25 % (ridotta al resto nella colonna del 100 %) e il resto non finanziato; IVA più economica"},
+        "fr": {"description": "la différence de coût de la cellule : la TVA supplémentaire de la ligne moins le coût du non avec la part des cotisations salariales de la colonne, la part fédérale de 25 % (réduite au reste dans la colonne 100 %) et le reste non financé ; TVA moins chère"},
+        "es": {"description": "la diferencia de coste de la celda: el IVA adicional de la fila menos el coste del no con la cuota de cotizaciones salariales de la columna, la cuota federal del 25 % (recortada al resto en la columna del 100 %) y el resto no financiado; IVA más barato"},
+        "zh": {"description": "该单元格的成本差值：该行的额外增值税减去反对成本，其中工资缴费份额取自该列，联邦份额为 25%（在 100% 列中削减为剩余部分），其余为无资金保障部分；增值税更便宜"},
+        "ar": {"description": "فرق التكلفة للخلية: ضريبة القيمة المضافة الإضافية للصف ناقص تكلفة الرفض بحصة الاشتراكات على الأجور للعمود، والحصة الاتحادية البالغة 25 % (مخفَّضة إلى المتبقي في عمود 100 %)، والباقي غير ممول؛ ضريبة القيمة المضافة أرخص"}
+      }
     },
     {
       "words": [
@@ -18103,7 +18863,15 @@
         "modelled"
       ],
       "number": "179.83",
-      "description": "the extra VAT of the cell by the extra VAT formula with the spending of the row"
+      "description": "the extra VAT of the cell by the extra VAT formula with the spending of the row",
+      "translations": {
+        "de": {"description": "die zusätzliche MWST der Zelle nach der Formel für die zusätzliche MWST mit den Ausgaben der Zeile"},
+        "it": {"description": "l'IVA aggiuntiva della cella secondo la formula dell'IVA aggiuntiva con la spesa della riga"},
+        "fr": {"description": "la TVA supplémentaire de la cellule selon la formule de la TVA supplémentaire avec les dépenses de la ligne"},
+        "es": {"description": "el IVA adicional de la celda según la fórmula del IVA adicional con el gasto de la fila"},
+        "zh": {"description": "该单元格的额外增值税，用该行的支出按额外增值税公式计算"},
+        "ar": {"description": "ضريبة القيمة المضافة الإضافية للخلية وفق صيغة ضريبة القيمة المضافة الإضافية بإنفاق الصف"}
+      }
     },
     {
       "words": [
@@ -18116,7 +18884,15 @@
         "modelled"
       ],
       "number": "-49.26",
-      "description": "the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; within the threshold"
+      "description": "the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; within the threshold",
+      "translations": {
+        "de": {"description": "die Kostendifferenz der Zelle: die zusätzliche MWST der Zeile minus die Kosten bei Nein mit dem Lohnbeitragsanteil der Spalte, dem Bundesanteil von 25 % (in der 100-%-Spalte auf den Rest gekürzt) und dem ungedeckten Rest; innerhalb der Schwelle"},
+        "it": {"description": "la differenza di costo della cella: l'IVA aggiuntiva della riga meno il costo del no con la quota dei contributi salariali della colonna, la quota federale del 25 % (ridotta al resto nella colonna del 100 %) e il resto non finanziato; entro la soglia"},
+        "fr": {"description": "la différence de coût de la cellule : la TVA supplémentaire de la ligne moins le coût du non avec la part des cotisations salariales de la colonne, la part fédérale de 25 % (réduite au reste dans la colonne 100 %) et le reste non financé ; dans les limites du seuil"},
+        "es": {"description": "la diferencia de coste de la celda: el IVA adicional de la fila menos el coste del no con la cuota de cotizaciones salariales de la columna, la cuota federal del 25 % (recortada al resto en la columna del 100 %) y el resto no financiado; dentro del umbral"},
+        "zh": {"description": "该单元格的成本差值：该行的额外增值税减去反对成本，其中工资缴费份额取自该列，联邦份额为 25%（在 100% 列中削减为剩余部分），其余为无资金保障部分；在阈值之内"},
+        "ar": {"description": "فرق التكلفة للخلية: ضريبة القيمة المضافة الإضافية للصف ناقص تكلفة الرفض بحصة الاشتراكات على الأجور للعمود، والحصة الاتحادية البالغة 25 % (مخفَّضة إلى المتبقي في عمود 100 %)، والباقي غير ممول؛ ضمن العتبة"}
+      }
     },
     {
       "words": [
@@ -18129,7 +18905,15 @@
         "modelled"
       ],
       "number": "266.42",
-      "description": "the extra VAT of the cell by the extra VAT formula with the spending of the row"
+      "description": "the extra VAT of the cell by the extra VAT formula with the spending of the row",
+      "translations": {
+        "de": {"description": "die zusätzliche MWST der Zelle nach der Formel für die zusätzliche MWST mit den Ausgaben der Zeile"},
+        "it": {"description": "l'IVA aggiuntiva della cella secondo la formula dell'IVA aggiuntiva con la spesa della riga"},
+        "fr": {"description": "la TVA supplémentaire de la cellule selon la formule de la TVA supplémentaire avec les dépenses de la ligne"},
+        "es": {"description": "el IVA adicional de la celda según la fórmula del IVA adicional con el gasto de la fila"},
+        "zh": {"description": "该单元格的额外增值税，用该行的支出按额外增值税公式计算"},
+        "ar": {"description": "ضريبة القيمة المضافة الإضافية للخلية وفق صيغة ضريبة القيمة المضافة الإضافية بإنفاق الصف"}
+      }
     },
     {
       "words": [
@@ -18142,7 +18926,15 @@
         "modelled"
       ],
       "number": "-73.68",
-      "description": "the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT cheaper"
+      "description": "the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT cheaper",
+      "translations": {
+        "de": {"description": "die Kostendifferenz der Zelle: die zusätzliche MWST der Zeile minus die Kosten bei Nein mit dem Lohnbeitragsanteil der Spalte, dem Bundesanteil von 25 % (in der 100-%-Spalte auf den Rest gekürzt) und dem ungedeckten Rest; MWST günstiger"},
+        "it": {"description": "la differenza di costo della cella: l'IVA aggiuntiva della riga meno il costo del no con la quota dei contributi salariali della colonna, la quota federale del 25 % (ridotta al resto nella colonna del 100 %) e il resto non finanziato; IVA più economica"},
+        "fr": {"description": "la différence de coût de la cellule : la TVA supplémentaire de la ligne moins le coût du non avec la part des cotisations salariales de la colonne, la part fédérale de 25 % (réduite au reste dans la colonne 100 %) et le reste non financé ; TVA moins chère"},
+        "es": {"description": "la diferencia de coste de la celda: el IVA adicional de la fila menos el coste del no con la cuota de cotizaciones salariales de la columna, la cuota federal del 25 % (recortada al resto en la columna del 100 %) y el resto no financiado; IVA más barato"},
+        "zh": {"description": "该单元格的成本差值：该行的额外增值税减去反对成本，其中工资缴费份额取自该列，联邦份额为 25%（在 100% 列中削减为剩余部分），其余为无资金保障部分；增值税更便宜"},
+        "ar": {"description": "فرق التكلفة للخلية: ضريبة القيمة المضافة الإضافية للصف ناقص تكلفة الرفض بحصة الاشتراكات على الأجور للعمود، والحصة الاتحادية البالغة 25 % (مخفَّضة إلى المتبقي في عمود 100 %)، والباقي غير ممول؛ ضريبة القيمة المضافة أرخص"}
+      }
     },
     {
       "words": [
@@ -18155,7 +18947,15 @@
         "modelled"
       ],
       "number": "266.42",
-      "description": "the extra VAT of the cell by the extra VAT formula with the spending of the row"
+      "description": "the extra VAT of the cell by the extra VAT formula with the spending of the row",
+      "translations": {
+        "de": {"description": "die zusätzliche MWST der Zelle nach der Formel für die zusätzliche MWST mit den Ausgaben der Zeile"},
+        "it": {"description": "l'IVA aggiuntiva della cella secondo la formula dell'IVA aggiuntiva con la spesa della riga"},
+        "fr": {"description": "la TVA supplémentaire de la cellule selon la formule de la TVA supplémentaire avec les dépenses de la ligne"},
+        "es": {"description": "el IVA adicional de la celda según la fórmula del IVA adicional con el gasto de la fila"},
+        "zh": {"description": "该单元格的额外增值税，用该行的支出按额外增值税公式计算"},
+        "ar": {"description": "ضريبة القيمة المضافة الإضافية للخلية وفق صيغة ضريبة القيمة المضافة الإضافية بإنفاق الصف"}
+      }
     },
     {
       "words": [
@@ -18168,7 +18968,15 @@
         "modelled"
       ],
       "number": "-17.49",
-      "description": "the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; within the threshold"
+      "description": "the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; within the threshold",
+      "translations": {
+        "de": {"description": "die Kostendifferenz der Zelle: die zusätzliche MWST der Zeile minus die Kosten bei Nein mit dem Lohnbeitragsanteil der Spalte, dem Bundesanteil von 25 % (in der 100-%-Spalte auf den Rest gekürzt) und dem ungedeckten Rest; innerhalb der Schwelle"},
+        "it": {"description": "la differenza di costo della cella: l'IVA aggiuntiva della riga meno il costo del no con la quota dei contributi salariali della colonna, la quota federale del 25 % (ridotta al resto nella colonna del 100 %) e il resto non finanziato; entro la soglia"},
+        "fr": {"description": "la différence de coût de la cellule : la TVA supplémentaire de la ligne moins le coût du non avec la part des cotisations salariales de la colonne, la part fédérale de 25 % (réduite au reste dans la colonne 100 %) et le reste non financé ; dans les limites du seuil"},
+        "es": {"description": "la diferencia de coste de la celda: el IVA adicional de la fila menos el coste del no con la cuota de cotizaciones salariales de la columna, la cuota federal del 25 % (recortada al resto en la columna del 100 %) y el resto no financiado; dentro del umbral"},
+        "zh": {"description": "该单元格的成本差值：该行的额外增值税减去反对成本，其中工资缴费份额取自该列，联邦份额为 25%（在 100% 列中削减为剩余部分），其余为无资金保障部分；在阈值之内"},
+        "ar": {"description": "فرق التكلفة للخلية: ضريبة القيمة المضافة الإضافية للصف ناقص تكلفة الرفض بحصة الاشتراكات على الأجور للعمود، والحصة الاتحادية البالغة 25 % (مخفَّضة إلى المتبقي في عمود 100 %)، والباقي غير ممول؛ ضمن العتبة"}
+      }
     },
     {
       "words": [
@@ -18181,7 +18989,15 @@
         "modelled"
       ],
       "number": "266.42",
-      "description": "the extra VAT of the cell by the extra VAT formula with the spending of the row"
+      "description": "the extra VAT of the cell by the extra VAT formula with the spending of the row",
+      "translations": {
+        "de": {"description": "die zusätzliche MWST der Zelle nach der Formel für die zusätzliche MWST mit den Ausgaben der Zeile"},
+        "it": {"description": "l'IVA aggiuntiva della cella secondo la formula dell'IVA aggiuntiva con la spesa della riga"},
+        "fr": {"description": "la TVA supplémentaire de la cellule selon la formule de la TVA supplémentaire avec les dépenses de la ligne"},
+        "es": {"description": "el IVA adicional de la celda según la fórmula del IVA adicional con el gasto de la fila"},
+        "zh": {"description": "该单元格的额外增值税，用该行的支出按额外增值税公式计算"},
+        "ar": {"description": "ضريبة القيمة المضافة الإضافية للخلية وفق صيغة ضريبة القيمة المضافة الإضافية بإنفاق الصف"}
+      }
     },
     {
       "words": [
@@ -18194,7 +19010,15 @@
         "modelled"
       ],
       "number": "37.33",
-      "description": "the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; within the threshold"
+      "description": "the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; within the threshold",
+      "translations": {
+        "de": {"description": "die Kostendifferenz der Zelle: die zusätzliche MWST der Zeile minus die Kosten bei Nein mit dem Lohnbeitragsanteil der Spalte, dem Bundesanteil von 25 % (in der 100-%-Spalte auf den Rest gekürzt) und dem ungedeckten Rest; innerhalb der Schwelle"},
+        "it": {"description": "la differenza di costo della cella: l'IVA aggiuntiva della riga meno il costo del no con la quota dei contributi salariali della colonna, la quota federale del 25 % (ridotta al resto nella colonna del 100 %) e il resto non finanziato; entro la soglia"},
+        "fr": {"description": "la différence de coût de la cellule : la TVA supplémentaire de la ligne moins le coût du non avec la part des cotisations salariales de la colonne, la part fédérale de 25 % (réduite au reste dans la colonne 100 %) et le reste non financé ; dans les limites du seuil"},
+        "es": {"description": "la diferencia de coste de la celda: el IVA adicional de la fila menos el coste del no con la cuota de cotizaciones salariales de la columna, la cuota federal del 25 % (recortada al resto en la columna del 100 %) y el resto no financiado; dentro del umbral"},
+        "zh": {"description": "该单元格的成本差值：该行的额外增值税减去反对成本，其中工资缴费份额取自该列，联邦份额为 25%（在 100% 列中削减为剩余部分），其余为无资金保障部分；在阈值之内"},
+        "ar": {"description": "فرق التكلفة للخلية: ضريبة القيمة المضافة الإضافية للصف ناقص تكلفة الرفض بحصة الاشتراكات على الأجور للعمود، والحصة الاتحادية البالغة 25 % (مخفَّضة إلى المتبقي في عمود 100 %)، والباقي غير ممول؛ ضمن العتبة"}
+      }
     },
     {
       "words": [
@@ -18207,7 +19031,15 @@
         "modelled"
       ],
       "number": "399.63",
-      "description": "the extra VAT of the cell by the extra VAT formula with the spending of the row"
+      "description": "the extra VAT of the cell by the extra VAT formula with the spending of the row",
+      "translations": {
+        "de": {"description": "die zusätzliche MWST der Zelle nach der Formel für die zusätzliche MWST mit den Ausgaben der Zeile"},
+        "it": {"description": "l'IVA aggiuntiva della cella secondo la formula dell'IVA aggiuntiva con la spesa della riga"},
+        "fr": {"description": "la TVA supplémentaire de la cellule selon la formule de la TVA supplémentaire avec les dépenses de la ligne"},
+        "es": {"description": "el IVA adicional de la celda según la fórmula del IVA adicional con el gasto de la fila"},
+        "zh": {"description": "该单元格的额外增值税，用该行的支出按额外增值税公式计算"},
+        "ar": {"description": "ضريبة القيمة المضافة الإضافية للخلية وفق صيغة ضريبة القيمة المضافة الإضافية بإنفاق الصف"}
+      }
     },
     {
       "words": [
@@ -18220,7 +19052,15 @@
         "modelled"
       ],
       "number": "59.53",
-      "description": "the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT dearer"
+      "description": "the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT dearer",
+      "translations": {
+        "de": {"description": "die Kostendifferenz der Zelle: die zusätzliche MWST der Zeile minus die Kosten bei Nein mit dem Lohnbeitragsanteil der Spalte, dem Bundesanteil von 25 % (in der 100-%-Spalte auf den Rest gekürzt) und dem ungedeckten Rest; MWST teurer"},
+        "it": {"description": "la differenza di costo della cella: l'IVA aggiuntiva della riga meno il costo del no con la quota dei contributi salariali della colonna, la quota federale del 25 % (ridotta al resto nella colonna del 100 %) e il resto non finanziato; IVA più cara"},
+        "fr": {"description": "la différence de coût de la cellule : la TVA supplémentaire de la ligne moins le coût du non avec la part des cotisations salariales de la colonne, la part fédérale de 25 % (réduite au reste dans la colonne 100 %) et le reste non financé ; TVA plus chère"},
+        "es": {"description": "la diferencia de coste de la celda: el IVA adicional de la fila menos el coste del no con la cuota de cotizaciones salariales de la columna, la cuota federal del 25 % (recortada al resto en la columna del 100 %) y el resto no financiado; IVA más caro"},
+        "zh": {"description": "该单元格的成本差值：该行的额外增值税减去反对成本，其中工资缴费份额取自该列，联邦份额为 25%（在 100% 列中削减为剩余部分），其余为无资金保障部分；增值税更贵"},
+        "ar": {"description": "فرق التكلفة للخلية: ضريبة القيمة المضافة الإضافية للصف ناقص تكلفة الرفض بحصة الاشتراكات على الأجور للعمود، والحصة الاتحادية البالغة 25 % (مخفَّضة إلى المتبقي في عمود 100 %)، والباقي غير ممول؛ ضريبة القيمة المضافة أغلى"}
+      }
     },
     {
       "words": [
@@ -18233,7 +19073,15 @@
         "modelled"
       ],
       "number": "399.63",
-      "description": "the extra VAT of the cell by the extra VAT formula with the spending of the row"
+      "description": "the extra VAT of the cell by the extra VAT formula with the spending of the row",
+      "translations": {
+        "de": {"description": "die zusätzliche MWST der Zelle nach der Formel für die zusätzliche MWST mit den Ausgaben der Zeile"},
+        "it": {"description": "l'IVA aggiuntiva della cella secondo la formula dell'IVA aggiuntiva con la spesa della riga"},
+        "fr": {"description": "la TVA supplémentaire de la cellule selon la formule de la TVA supplémentaire avec les dépenses de la ligne"},
+        "es": {"description": "el IVA adicional de la celda según la fórmula del IVA adicional con el gasto de la fila"},
+        "zh": {"description": "该单元格的额外增值税，用该行的支出按额外增值税公式计算"},
+        "ar": {"description": "ضريبة القيمة المضافة الإضافية للخلية وفق صيغة ضريبة القيمة المضافة الإضافية بإنفاق الصف"}
+      }
     },
     {
       "words": [
@@ -18246,7 +19094,15 @@
         "modelled"
       ],
       "number": "115.72",
-      "description": "the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT dearer"
+      "description": "the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT dearer",
+      "translations": {
+        "de": {"description": "die Kostendifferenz der Zelle: die zusätzliche MWST der Zeile minus die Kosten bei Nein mit dem Lohnbeitragsanteil der Spalte, dem Bundesanteil von 25 % (in der 100-%-Spalte auf den Rest gekürzt) und dem ungedeckten Rest; MWST teurer"},
+        "it": {"description": "la differenza di costo della cella: l'IVA aggiuntiva della riga meno il costo del no con la quota dei contributi salariali della colonna, la quota federale del 25 % (ridotta al resto nella colonna del 100 %) e il resto non finanziato; IVA più cara"},
+        "fr": {"description": "la différence de coût de la cellule : la TVA supplémentaire de la ligne moins le coût du non avec la part des cotisations salariales de la colonne, la part fédérale de 25 % (réduite au reste dans la colonne 100 %) et le reste non financé ; TVA plus chère"},
+        "es": {"description": "la diferencia de coste de la celda: el IVA adicional de la fila menos el coste del no con la cuota de cotizaciones salariales de la columna, la cuota federal del 25 % (recortada al resto en la columna del 100 %) y el resto no financiado; IVA más caro"},
+        "zh": {"description": "该单元格的成本差值：该行的额外增值税减去反对成本，其中工资缴费份额取自该列，联邦份额为 25%（在 100% 列中削减为剩余部分），其余为无资金保障部分；增值税更贵"},
+        "ar": {"description": "فرق التكلفة للخلية: ضريبة القيمة المضافة الإضافية للصف ناقص تكلفة الرفض بحصة الاشتراكات على الأجور للعمود، والحصة الاتحادية البالغة 25 % (مخفَّضة إلى المتبقي في عمود 100 %)، والباقي غير ممول؛ ضريبة القيمة المضافة أغلى"}
+      }
     },
     {
       "words": [
@@ -18259,7 +19115,15 @@
         "modelled"
       ],
       "number": "399.63",
-      "description": "the extra VAT of the cell by the extra VAT formula with the spending of the row"
+      "description": "the extra VAT of the cell by the extra VAT formula with the spending of the row",
+      "translations": {
+        "de": {"description": "die zusätzliche MWST der Zelle nach der Formel für die zusätzliche MWST mit den Ausgaben der Zeile"},
+        "it": {"description": "l'IVA aggiuntiva della cella secondo la formula dell'IVA aggiuntiva con la spesa della riga"},
+        "fr": {"description": "la TVA supplémentaire de la cellule selon la formule de la TVA supplémentaire avec les dépenses de la ligne"},
+        "es": {"description": "el IVA adicional de la celda según la fórmula del IVA adicional con el gasto de la fila"},
+        "zh": {"description": "该单元格的额外增值税，用该行的支出按额外增值税公式计算"},
+        "ar": {"description": "ضريبة القيمة المضافة الإضافية للخلية وفق صيغة ضريبة القيمة المضافة الإضافية بإنفاق الصف"}
+      }
     },
     {
       "words": [
@@ -18272,7 +19136,15 @@
         "modelled"
       ],
       "number": "170.54",
-      "description": "the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT dearer"
+      "description": "the cost difference of the cell: the extra VAT of the row minus the no cost with the payroll share of the column, the federal share of 25 % (cut to the remainder in the 100 % column) and the rest unfunded; VAT dearer",
+      "translations": {
+        "de": {"description": "die Kostendifferenz der Zelle: die zusätzliche MWST der Zeile minus die Kosten bei Nein mit dem Lohnbeitragsanteil der Spalte, dem Bundesanteil von 25 % (in der 100-%-Spalte auf den Rest gekürzt) und dem ungedeckten Rest; MWST teurer"},
+        "it": {"description": "la differenza di costo della cella: l'IVA aggiuntiva della riga meno il costo del no con la quota dei contributi salariali della colonna, la quota federale del 25 % (ridotta al resto nella colonna del 100 %) e il resto non finanziato; IVA più cara"},
+        "fr": {"description": "la différence de coût de la cellule : la TVA supplémentaire de la ligne moins le coût du non avec la part des cotisations salariales de la colonne, la part fédérale de 25 % (réduite au reste dans la colonne 100 %) et le reste non financé ; TVA plus chère"},
+        "es": {"description": "la diferencia de coste de la celda: el IVA adicional de la fila menos el coste del no con la cuota de cotizaciones salariales de la columna, la cuota federal del 25 % (recortada al resto en la columna del 100 %) y el resto no financiado; IVA más caro"},
+        "zh": {"description": "该单元格的成本差值：该行的额外增值税减去反对成本，其中工资缴费份额取自该列，联邦份额为 25%（在 100% 列中削减为剩余部分），其余为无资金保障部分；增值税更贵"},
+        "ar": {"description": "فرق التكلفة للخلية: ضريبة القيمة المضافة الإضافية للصف ناقص تكلفة الرفض بحصة الاشتراكات على الأجور للعمود، والحصة الاتحادية البالغة 25 % (مخفَّضة إلى المتبقي في عمود 100 %)، والباقي غير ممول؛ ضريبة القيمة المضافة أغلى"}
+      }
     }
   ],
   "calc-validation": [

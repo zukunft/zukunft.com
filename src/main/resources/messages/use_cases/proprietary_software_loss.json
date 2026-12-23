@@ -2517,6 +2517,14 @@
       ],
       "source": "Gartner (2024) Worldwide IT Spending Forecast",
       "description": "the worldwide software spending forecast for 2024, 1'029'421 million US dollars, converted with the ECB 2023 annual average of 1.0813 US dollars per EUR (the value of GDP.json) like the reasons of proprietary software",
+      "translations": {
+        "de": {"description": "die Prognose der weltweiten Softwareausgaben für 2024, 1.029.421 Millionen US-Dollar, umgerechnet mit dem EZB-Jahresdurchschnitt 2023 von 1,0813 US-Dollar pro EUR (dem Wert aus GDP.json) wie bei den Gründen für proprietäre Software"},
+        "it": {"description": "la previsione della spesa mondiale per software per il 2024, 1.029.421 milioni di dollari USA, convertita con la media annua BCE 2023 di 1,0813 dollari USA per EUR (il valore di GDP.json) come per le ragioni del software proprietario"},
+        "fr": {"description": "la prévision des dépenses mondiales en logiciels pour 2024, 1 029 421 millions de dollars US, convertie avec la moyenne annuelle 2023 de la BCE de 1,0813 dollar US par EUR (la valeur de GDP.json) comme pour les raisons du logiciel propriétaire"},
+        "es": {"description": "la previsión del gasto mundial en software para 2024, 1.029.421 millones de dólares estadounidenses, convertida con la media anual de 2023 del BCE de 1,0813 dólares estadounidenses por EUR (el valor de GDP.json) como en las razones del software propietario"},
+        "zh": {"description": "2024 年全球软件支出预测，为 1,029,421 百万美元，按欧洲央行 2023 年年平均汇率 1 EUR 兑 1.0813 美元（GDP.json 中的值）换算，与专有软件的原因部分相同"},
+        "ar": {"description": "توقعات الإنفاق العالمي على البرمجيات لعام 2024، وهي 1,029,421 مليون دولار أمريكي، محوّلة بالمتوسط السنوي للبنك المركزي الأوروبي لعام 2023 البالغ 1.0813 دولار أمريكي لكل EUR (القيمة الواردة في GDP.json) كما في أسباب البرمجيات المملوكة"}
+      },
       "number": 0.952022
     },
     {
@@ -2527,6 +2535,14 @@
         "proprietary software loss lock-in share"
       ],
       "description": "no source states the share of the software spending that is paid for proprietary software that cannot be left without a costly migration; most of the software spending buys proprietary software, and the share that can be left at a low cost is assumed to be 30 percent",
+      "translations": {
+        "de": {"description": "keine Quelle nennt den Anteil der Softwareausgaben für proprietäre Software, die nicht ohne eine kostspielige Migration verlassen werden kann; mit dem größten Teil der Softwareausgaben wird proprietäre Software gekauft, und der Anteil, der zu geringen Kosten verlassen werden kann, wird mit 30 Prozent angenommen"},
+        "it": {"description": "nessuna fonte indica la quota della spesa per software destinata a software proprietario che non può essere abbandonato senza una migrazione costosa; la maggior parte della spesa per software acquista software proprietario, e la quota che può essere abbandonata a basso costo è ipotizzata al 30 per cento"},
+        "fr": {"description": "aucune source n'indique la part des dépenses en logiciels consacrée à des logiciels propriétaires qui ne peuvent être abandonnés sans une migration coûteuse ; la plupart des dépenses en logiciels servent à acheter des logiciels propriétaires, et la part qui peut être abandonnée à faible coût est supposée être de 30 pour cent"},
+        "es": {"description": "ninguna fuente indica la proporción del gasto en software que se paga por software propietario que no puede abandonarse sin una migración costosa; la mayor parte del gasto en software compra software propietario, y la proporción que puede abandonarse a bajo coste se supone del 30 por ciento"},
+        "zh": {"description": "没有来源给出软件支出中用于无法在不进行昂贵迁移的情况下放弃的专有软件的份额；大部分软件支出用于购买专有软件，而可以低成本放弃的份额假设为 30%"},
+        "ar": {"description": "لا يذكر أي مصدر حصة الإنفاق على البرمجيات التي تُدفع مقابل برمجيات مملوكة لا يمكن التخلي عنها دون انتقال مكلف؛ ومعظم الإنفاق على البرمجيات يذهب إلى شراء برمجيات مملوكة، ويُفترض أن الحصة التي يمكن التخلي عنها بتكلفة منخفضة تبلغ 30 في المئة"}
+      },
       "number": 0.7
     },
     {
@@ -2537,6 +2553,14 @@
         "proprietary software loss lock-in premium"
       ],
       "description": "no source states the price premium of the vendor lock-in for all software; assumed below the surcharge of about 28 percent that Jenny (2023) finds for Office 365 on a third-party cloud and chosen so that the default inputs reproduce the 0.1 trillion EUR per year of the proprietary software row of the start page",
+      "translations": {
+        "de": {"description": "keine Quelle nennt den Preisaufschlag des Anbieter-Lock-ins für die gesamte Software; angenommen unter dem Aufpreis von etwa 28 Prozent, den Jenny (2023) für Office 365 in einer Cloud eines Drittanbieters feststellt, und so gewählt, dass die Standardeingaben die 0,1 Billionen EUR pro Jahr der Zeile proprietäre Software der Startseite ergeben"},
+        "it": {"description": "nessuna fonte indica il sovrapprezzo del lock-in del fornitore per tutto il software; ipotizzato inferiore al supplemento di circa il 28 per cento che Jenny (2023) rileva per Office 365 su un cloud di terzi e scelto in modo che gli input predefiniti riproducano gli 0,1 mila miliardi di EUR all'anno della riga software proprietario della pagina iniziale"},
+        "fr": {"description": "aucune source n'indique le surcoût du verrouillage par le fournisseur pour l'ensemble des logiciels ; supposé inférieur au supplément d'environ 28 pour cent que Jenny (2023) constate pour Office 365 sur un cloud tiers et choisi de sorte que les entrées par défaut reproduisent les 0,1 billion d'EUR par an de la ligne logiciel propriétaire de la page d'accueil"},
+        "es": {"description": "ninguna fuente indica el sobreprecio de la dependencia del proveedor para todo el software; se supone inferior al recargo de alrededor del 28 por ciento que Jenny (2023) encuentra para Office 365 en una nube de terceros y se elige de modo que las entradas predeterminadas reproduzcan los 0,1 billones de EUR al año de la fila software propietario de la página de inicio"},
+        "zh": {"description": "没有来源给出供应商锁定对所有软件造成的价格溢价；假设低于 Jenny (2023) 发现的在第三方云上使用 Office 365 约 28% 的附加费，并选择使默认输入重现首页专有软件一行每年 0.1 万亿 EUR 的数值"},
+        "ar": {"description": "لا يذكر أي مصدر العلاوة السعرية للارتباط القسري بالمورّد لجميع البرمجيات؛ وقد افتُرضت أقل من الرسم الإضافي البالغ نحو 28 في المئة الذي وجده Jenny (2023) لـ Office 365 على سحابة طرف ثالث، واختيرت بحيث تعطي المدخلات الافتراضية 0.1 تريليون EUR سنويًا الواردة في صف البرمجيات المملوكة في الصفحة الرئيسية"}
+      },
       "number": 0.15
     },
     {
@@ -2549,6 +2573,14 @@
       ],
       "source": "IMF World Economic Outlook 2024",
       "description": "the IMF world GDP 2024 as used by the start page; the IMF states it in US dollars and the EUR label is still open as in solution_prio.json",
+      "translations": {
+        "de": {"description": "das Welt-BIP 2024 des IWF, wie es die Startseite verwendet; der IWF gibt es in US-Dollar an, und die Angabe EUR ist wie in solution_prio.json noch offen"},
+        "it": {"description": "il PIL mondiale 2024 del FMI come lo usa la pagina iniziale; il FMI lo indica in dollari USA e l'indicazione EUR è ancora aperta come in solution_prio.json"},
+        "fr": {"description": "le PIB mondial 2024 du FMI tel que la page d'accueil l'utilise ; le FMI l'indique en dollars US et l'indication EUR est encore ouverte comme dans solution_prio.json"},
+        "es": {"description": "el PIB mundial 2024 del FMI tal como lo usa la página de inicio; el FMI lo indica en dólares estadounidenses y la indicación EUR sigue abierta como en solution_prio.json"},
+        "zh": {"description": "首页所使用的 IMF 2024 年世界 GDP；IMF 以美元给出，EUR 标注与 solution_prio.json 中一样尚未解决"},
+        "ar": {"description": "الناتج المحلي الإجمالي العالمي لعام 2024 لصندوق النقد الدولي كما تستخدمه الصفحة الرئيسية؛ ويذكره الصندوق بالدولار الأمريكي، ولا تزال تسمية EUR مفتوحة كما في solution_prio.json"}
+      },
       "number": 110.047109
     }
   ],

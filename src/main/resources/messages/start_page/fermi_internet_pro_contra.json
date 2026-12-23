@@ -3631,7 +3631,15 @@
         "assumed"
       ],
       "number": "10",
-      "description": "Upper-bound scenario: status-quo harm is 10x larger than the lower-bound case."
+      "description": "Upper-bound scenario: status-quo harm is 10x larger than the lower-bound case.",
+      "translations": {
+        "de": {"description": "Szenario der Obergrenze: die Schädigung im Status quo ist 10-mal größer als im Fall der Untergrenze."},
+        "it": {"description": "Scenario del limite superiore: il nocumento nello status quo è 10 volte maggiore rispetto al caso del limite inferiore."},
+        "fr": {"description": "Scénario de la borne supérieure : le préjudice dans le statu quo est 10 fois plus grand que dans le cas de la borne inférieure."},
+        "es": {"description": "Escenario del límite superior: el perjuicio en el statu quo es 10 veces mayor que en el caso del límite inferior."},
+        "zh": {"description": "上界情景：现状危害是下界情形的 10 倍。"},
+        "ar": {"description": "سيناريو الحد الأعلى: الأذى في الوضع الراهن أكبر 10 مرات منه في حالة الحد الأدنى."}
+      }
     },
     {
       "words": [
@@ -3669,7 +3677,15 @@
         "assumed"
       ],
       "number": "0.001",
-      "description": "Normative value: the disutility of lost autonomy is a value judgement, not a measured quantity."
+      "description": "Normative value: the disutility of lost autonomy is a value judgement, not a measured quantity.",
+      "translations": {
+        "de": {"description": "Normativer Wert: der Nutzenverlust durch verlorene Autonomie ist ein Werturteil, keine gemessene Größe."},
+        "it": {"description": "Valore normativo: la disutilità dell'autonomia persa è un giudizio di valore, non una grandezza misurata."},
+        "fr": {"description": "Valeur normative : la désutilité de l'autonomie perdue est un jugement de valeur, pas une grandeur mesurée."},
+        "es": {"description": "Valor normativo: la desutilidad de la autonomía perdida es un juicio de valor, no una magnitud medida."},
+        "zh": {"description": "规范性数值：丧失自主权的负效用是一种价值判断，而不是测量得出的量。"},
+        "ar": {"description": "قيمة معيارية: خسارة المنفعة الناتجة عن فقدان الاستقلالية حكم قيمي وليست كمية مقيسة."}
+      }
     },
     {
       "words": [
@@ -3686,7 +3702,15 @@
         "assumed"
       ],
       "number": "10000000",
-      "description": "Normative value: the HTP cost assigned to misuse reflects a value judgement about its severity."
+      "description": "Normative value: the HTP cost assigned to misuse reflects a value judgement about its severity.",
+      "translations": {
+        "de": {"description": "Normativer Wert: die dem Missbrauch zugewiesenen HTP-Kosten spiegeln ein Werturteil über seine Schwere wider."},
+        "it": {"description": "Valore normativo: il costo in HTP assegnato all'abuso riflette un giudizio di valore sulla sua gravità."},
+        "fr": {"description": "Valeur normative : le coût en HTP attribué à l'abus reflète un jugement de valeur sur sa gravité."},
+        "es": {"description": "Valor normativo: el coste en HTP asignado al abuso refleja un juicio de valor sobre su gravedad."},
+        "zh": {"description": "规范性数值：赋予滥用的 HTP 成本反映了对其严重程度的价值判断。"},
+        "ar": {"description": "قيمة معيارية: تعكس تكلفة HTP المسندة إلى إساءة الاستخدام حكمًا قيميًا على مدى خطورتها."}
+      }
     },
     {
       "words": [
@@ -3883,7 +3907,15 @@
         "assumed"
       ],
       "number": "10",
-      "description": "Dose ratio component of the overstimulation gap."
+      "description": "Dose ratio component of the overstimulation gap.",
+      "translations": {
+        "de": {"description": "Dosisverhältnis-Komponente der Überstimulationslücke."},
+        "it": {"description": "Componente del rapporto di dose del divario di sovrastimolazione."},
+        "fr": {"description": "Composante du rapport de dose de l'écart de surstimulation."},
+        "es": {"description": "Componente de la relación de dosis de la brecha de sobreestimulación."},
+        "zh": {"description": "过度刺激差距的剂量比分量。"},
+        "ar": {"description": "مكوّن نسبة الجرعة في فجوة فرط التحفيز."}
+      }
     },
     {
       "words": [
@@ -3892,7 +3924,15 @@
         "assumed"
       ],
       "number": "10",
-      "description": "Developmental-window component. Product with intensity gap = 100, the lower-bound overstimulation gap."
+      "description": "Developmental-window component. Product with intensity gap = 100, the lower-bound overstimulation gap.",
+      "translations": {
+        "de": {"description": "Komponente des Entwicklungsfensters. Produkt mit der Intensitätslücke = 100, die Untergrenze der Überstimulationslücke."},
+        "it": {"description": "Componente della finestra di sviluppo. Prodotto con il divario di intensità = 100, il limite inferiore del divario di sovrastimolazione."},
+        "fr": {"description": "Composante de la fenêtre de développement. Produit avec l'écart d'intensité = 100, la borne inférieure de l'écart de surstimulation."},
+        "es": {"description": "Componente de la ventana de desarrollo. Producto con la brecha de intensidad = 100, el límite inferior de la brecha de sobreestimulación."},
+        "zh": {"description": "发育窗口期分量。与强度差距的乘积 = 100，即过度刺激差距的下界。"},
+        "ar": {"description": "مكوّن نافذة النمو. حاصل الضرب في فجوة الشدة = 100، وهو الحد الأدنى لفجوة فرط التحفيز."}
+      }
     },
     {
       "words": [
@@ -3900,7 +3940,15 @@
         "assumed"
       ],
       "number": "0.2",
-      "description": "Assumed share of hide-actions that wrongly target legitimate content."
+      "description": "Assumed share of hide-actions that wrongly target legitimate content.",
+      "translations": {
+        "de": {"description": "Angenommener Anteil der Ausblendaktionen, die fälschlicherweise legitime Inhalte treffen."},
+        "it": {"description": "Quota ipotizzata delle azioni di occultamento che colpiscono erroneamente contenuti legittimi."},
+        "fr": {"description": "Part supposée des actions de masquage qui visent à tort des contenus légitimes."},
+        "es": {"description": "Proporción supuesta de las acciones de ocultación que afectan erróneamente a contenidos legítimos."},
+        "zh": {"description": "错误针对合法内容的隐藏操作所占的假设份额。"},
+        "ar": {"description": "الحصة المفترضة من إجراءات الإخفاء التي تستهدف خطأً محتوى مشروعًا."}
+      }
     },
     {
       "words": [
@@ -3910,7 +3958,15 @@
         "assumed"
       ],
       "number": "5000000",
-      "description": "Normative value: HTP cost of the suppressed legitimate information if over-blocking were certain."
+      "description": "Normative value: HTP cost of the suppressed legitimate information if over-blocking were certain.",
+      "translations": {
+        "de": {"description": "Normativer Wert: HTP-Kosten der unterdrückten legitimen Informationen, wenn das Overblocking sicher wäre."},
+        "it": {"description": "Valore normativo: costo in HTP delle informazioni legittime soppresse se il blocco eccessivo fosse certo."},
+        "fr": {"description": "Valeur normative : coût en HTP des informations légitimes supprimées si le surblocage était certain."},
+        "es": {"description": "Valor normativo: coste en HTP de la información legítima suprimida si el bloqueo excesivo fuera seguro."},
+        "zh": {"description": "规范性数值：假如过度屏蔽必然发生，被压制的合法信息的 HTP 成本。"},
+        "ar": {"description": "قيمة معيارية: تكلفة HTP للمعلومات المشروعة المحجوبة لو كان الحجب المفرط مؤكدًا."}
+      }
     },
     {
       "words": [
@@ -3923,7 +3979,15 @@
       ],
       "number": "0.54",
       "source": "Digital News Report 2026",
-      "description": "Share of respondents across 48 markets who used social media and video networks for news in the last week; for the first time the most widely used source of news, ahead of news organisations' own websites and apps at 51%. The gap does not measure journalistic quality."
+      "description": "Share of respondents across 48 markets who used social media and video networks for news in the last week; for the first time the most widely used source of news, ahead of news organisations' own websites and apps at 51%. The gap does not measure journalistic quality.",
+      "translations": {
+        "de": {"description": "Anteil der Befragten in 48 Märkten, die in der letzten Woche soziale Medien und Videonetzwerke für Nachrichten genutzt haben; zum ersten Mal die meistgenutzte Nachrichtenquelle, vor den eigenen Websites und Apps der Nachrichtenorganisationen mit 51 %. Der Abstand misst nicht die journalistische Qualität."},
+        "it": {"description": "Quota degli intervistati in 48 mercati che nell'ultima settimana hanno usato social media e reti video per le notizie; per la prima volta la fonte di notizie più utilizzata, davanti ai siti web e alle app propri delle testate giornalistiche con il 51 %. Il divario non misura la qualità giornalistica."},
+        "fr": {"description": "Part des personnes interrogées sur 48 marchés qui ont utilisé les réseaux sociaux et les réseaux vidéo pour s'informer au cours de la dernière semaine ; pour la première fois la source d'information la plus utilisée, devant les propres sites web et applications des organes de presse avec 51 %. L'écart ne mesure pas la qualité journalistique."},
+        "es": {"description": "Proporción de los encuestados en 48 mercados que usaron las redes sociales y las redes de vídeo para informarse en la última semana; por primera vez la fuente de noticias más utilizada, por delante de los sitios web y las aplicaciones propios de los medios de comunicación con un 51 %. La brecha no mide la calidad periodística."},
+        "zh": {"description": "48 个市场中在过去一周使用社交媒体和视频网络获取新闻的受访者份额；首次成为使用最广泛的新闻来源，领先于新闻机构自有网站和应用的 51%。这一差距并不衡量新闻质量。"},
+        "ar": {"description": "حصة المستجيبين في 48 سوقًا الذين استخدموا وسائل التواصل الاجتماعي وشبكات الفيديو للحصول على الأخبار في الأسبوع الأخير؛ وهي للمرة الأولى مصدر الأخبار الأكثر استخدامًا، متقدمةً على المواقع والتطبيقات الخاصة بالمؤسسات الإخبارية التي بلغت 51%. ولا يقيس الفارق الجودة الصحفية."}
+      }
     },
     {
       "words": [
@@ -3936,7 +4000,15 @@
       ],
       "number": "0.51",
       "source": "Digital News Report 2026",
-      "description": "Share of respondents across 48 markets who used news organisations' own websites and apps for news in the last week; 12 percentage points less than in 2020."
+      "description": "Share of respondents across 48 markets who used news organisations' own websites and apps for news in the last week; 12 percentage points less than in 2020.",
+      "translations": {
+        "de": {"description": "Anteil der Befragten in 48 Märkten, die in der letzten Woche die eigenen Websites und Apps der Nachrichtenorganisationen für Nachrichten genutzt haben; 12 Prozentpunkte weniger als 2020."},
+        "it": {"description": "Quota degli intervistati in 48 mercati che nell'ultima settimana hanno usato i siti web e le app propri delle testate giornalistiche per le notizie; 12 punti percentuali in meno rispetto al 2020."},
+        "fr": {"description": "Part des personnes interrogées sur 48 marchés qui ont utilisé les propres sites web et applications des organes de presse pour s'informer au cours de la dernière semaine ; 12 points de pourcentage de moins qu'en 2020."},
+        "es": {"description": "Proporción de los encuestados en 48 mercados que usaron los sitios web y las aplicaciones propios de los medios de comunicación para informarse en la última semana; 12 puntos porcentuales menos que en 2020."},
+        "zh": {"description": "48 个市场中在过去一周使用新闻机构自有网站和应用获取新闻的受访者份额；比 2020 年低 12 个百分点。"},
+        "ar": {"description": "حصة المستجيبين في 48 سوقًا الذين استخدموا المواقع والتطبيقات الخاصة بالمؤسسات الإخبارية للحصول على الأخبار في الأسبوع الأخير؛ أقل بمقدار 12 نقطة مئوية مما كانت عليه في 2020."}
+      }
     },
     {
       "words": [
@@ -3949,7 +4021,15 @@
       ],
       "number": "0.30",
       "source": "Digital News Report 2026",
-      "description": "Share of respondents globally identifying social media and video networks as their main source of news; 22% five years earlier."
+      "description": "Share of respondents globally identifying social media and video networks as their main source of news; 22% five years earlier.",
+      "translations": {
+        "de": {"description": "Anteil der Befragten weltweit, die soziale Medien und Videonetzwerke als ihre wichtigste Nachrichtenquelle nennen; 22 % fünf Jahre zuvor."},
+        "it": {"description": "Quota degli intervistati a livello mondiale che indicano i social media e le reti video come loro principale fonte di notizie; 22 % cinque anni prima."},
+        "fr": {"description": "Part des personnes interrogées dans le monde qui désignent les réseaux sociaux et les réseaux vidéo comme leur principale source d'information ; 22 % cinq ans plus tôt."},
+        "es": {"description": "Proporción de los encuestados a nivel mundial que señalan las redes sociales y las redes de vídeo como su principal fuente de noticias; 22 % cinco años antes."},
+        "zh": {"description": "全球受访者中将社交媒体和视频网络视为其主要新闻来源者的份额；五年前为 22%。"},
+        "ar": {"description": "حصة المستجيبين على مستوى العالم الذين يعدّون وسائل التواصل الاجتماعي وشبكات الفيديو مصدرهم الرئيسي للأخبار؛ وكانت 22% قبل خمس سنوات."}
+      }
     },
     {
       "words": [
@@ -3962,7 +4042,15 @@
       ],
       "number": "0.12",
       "source": "Digital News Report 2026",
-      "description": "Share of respondents who now use only social media and video networks for news; 6% in 2020."
+      "description": "Share of respondents who now use only social media and video networks for news; 6% in 2020.",
+      "translations": {
+        "de": {"description": "Anteil der Befragten, die jetzt nur noch soziale Medien und Videonetzwerke für Nachrichten nutzen; 6 % im Jahr 2020."},
+        "it": {"description": "Quota degli intervistati che ora usano solo social media e reti video per le notizie; 6 % nel 2020."},
+        "fr": {"description": "Part des personnes interrogées qui n'utilisent désormais que les réseaux sociaux et les réseaux vidéo pour s'informer ; 6 % en 2020."},
+        "es": {"description": "Proporción de los encuestados que ahora solo usan las redes sociales y las redes de vídeo para informarse; 6 % en 2020."},
+        "zh": {"description": "如今仅使用社交媒体和视频网络获取新闻的受访者份额；2020 年为 6%。"},
+        "ar": {"description": "حصة المستجيبين الذين لا يستخدمون الآن سوى وسائل التواصل الاجتماعي وشبكات الفيديو للحصول على الأخبار؛ وكانت 6% في 2020."}
+      }
     },
     {
       "words": [
@@ -3974,7 +4062,15 @@
       ],
       "number": "0.10",
       "source": "Digital News Report 2026",
-      "description": "Weekly use of AI chatbots for news, up from 7% the previous year."
+      "description": "Weekly use of AI chatbots for news, up from 7% the previous year.",
+      "translations": {
+        "de": {"description": "Wöchentliche Nutzung von KI-Chatbots für Nachrichten, gestiegen von 7 % im Vorjahr."},
+        "it": {"description": "Uso settimanale di chatbot di IA per le notizie, in aumento dal 7 % dell'anno precedente."},
+        "fr": {"description": "Utilisation hebdomadaire de chatbots d'IA pour s'informer, en hausse par rapport à 7 % l'année précédente."},
+        "es": {"description": "Uso semanal de chatbots de IA para informarse, frente al 7 % del año anterior."},
+        "zh": {"description": "每周使用人工智能聊天机器人获取新闻的比例，高于上一年的 7%。"},
+        "ar": {"description": "الاستخدام الأسبوعي لروبوتات المحادثة بالذكاء الاصطناعي للحصول على الأخبار، ارتفاعًا من 7% في العام السابق."}
+      }
     },
     {
       "words": [
@@ -3987,7 +4083,15 @@
       ],
       "number": "0.52",
       "source": "Digital News Report 2026",
-      "description": "Share of respondents aged 18–24 whose main way of getting news is social media, video networks, or AI chatbots."
+      "description": "Share of respondents aged 18–24 whose main way of getting news is social media, video networks, or AI chatbots.",
+      "translations": {
+        "de": {"description": "Anteil der Befragten im Alter von 18–24 Jahren, die Nachrichten hauptsächlich über soziale Medien, Videonetzwerke oder KI-Chatbots beziehen."},
+        "it": {"description": "Quota degli intervistati di età 18–24 anni che si informano principalmente tramite social media, reti video o chatbot di IA."},
+        "fr": {"description": "Part des personnes interrogées âgées de 18–24 ans qui s'informent principalement par les réseaux sociaux, les réseaux vidéo ou les chatbots d'IA."},
+        "es": {"description": "Proporción de los encuestados de 18–24 años que se informan principalmente a través de redes sociales, redes de vídeo o chatbots de IA."},
+        "zh": {"description": "18–24 岁受访者中主要通过社交媒体、视频网络或人工智能聊天机器人获取新闻者的份额。"},
+        "ar": {"description": "حصة المستجيبين في الفئة العمرية 18–24 عامًا الذين يحصلون على الأخبار أساسًا عبر وسائل التواصل الاجتماعي أو شبكات الفيديو أو روبوتات المحادثة بالذكاء الاصطناعي."}
+      }
     },
     {
       "words": [
@@ -3998,7 +4102,15 @@
       ],
       "number": "0.77",
       "source": "Digital News Report 2026",
-      "description": "Share of respondents globally consuming online news video each week."
+      "description": "Share of respondents globally consuming online news video each week.",
+      "translations": {
+        "de": {"description": "Anteil der Befragten weltweit, die jede Woche Nachrichtenvideos im Internet ansehen."},
+        "it": {"description": "Quota degli intervistati a livello mondiale che ogni settimana guardano video di notizie online."},
+        "fr": {"description": "Part des personnes interrogées dans le monde qui regardent chaque semaine des vidéos d'information en ligne."},
+        "es": {"description": "Proporción de los encuestados a nivel mundial que ven vídeos de noticias en línea cada semana."},
+        "zh": {"description": "全球受访者中每周观看在线新闻视频者的份额。"},
+        "ar": {"description": "حصة المستجيبين على مستوى العالم الذين يشاهدون مقاطع فيديو إخبارية عبر الإنترنت كل أسبوع."}
+      }
     },
     {
       "words": [
@@ -4009,7 +4121,15 @@
       ],
       "number": "0.37",
       "source": "Digital News Report 2026",
-      "description": "Overall global trust in news in 2026, the lowest level recorded by the report since it began measuring trust in 2015."
+      "description": "Overall global trust in news in 2026, the lowest level recorded by the report since it began measuring trust in 2015.",
+      "translations": {
+        "de": {"description": "Weltweites Gesamtvertrauen in Nachrichten im Jahr 2026, der niedrigste Stand, den der Bericht seit Beginn der Vertrauensmessung im Jahr 2015 verzeichnet hat."},
+        "it": {"description": "Fiducia complessiva mondiale nelle notizie nel 2026, il livello più basso registrato dal rapporto da quando ha iniziato a misurare la fiducia nel 2015."},
+        "fr": {"description": "Confiance mondiale globale dans l'information en 2026, le niveau le plus bas enregistré par le rapport depuis qu'il a commencé à mesurer la confiance en 2015."},
+        "es": {"description": "Confianza mundial general en las noticias en 2026, el nivel más bajo registrado por el informe desde que empezó a medir la confianza en 2015."},
+        "zh": {"description": "2026 年全球对新闻的总体信任度，是该报告自 2015 年开始测量信任度以来记录的最低水平。"},
+        "ar": {"description": "الثقة العالمية الإجمالية بالأخبار في 2026، وهي أدنى مستوى سجله التقرير منذ أن بدأ قياس الثقة في 2015."}
+      }
     },
     {
       "words": [
@@ -4019,7 +4139,15 @@
       ],
       "number": "0.62",
       "source": "Digital News Report 2026",
-      "description": "Share of respondents globally concerned about fake news online; up 4 percentage points in 2026."
+      "description": "Share of respondents globally concerned about fake news online; up 4 percentage points in 2026.",
+      "translations": {
+        "de": {"description": "Anteil der Befragten weltweit, die über Falschnachrichten im Internet besorgt sind; Anstieg um 4 Prozentpunkte im Jahr 2026."},
+        "it": {"description": "Quota degli intervistati a livello mondiale preoccupati per le notizie false online; in aumento di 4 punti percentuali nel 2026."},
+        "fr": {"description": "Part des personnes interrogées dans le monde préoccupées par les fausses informations en ligne ; en hausse de 4 points de pourcentage en 2026."},
+        "es": {"description": "Proporción de los encuestados a nivel mundial preocupados por las noticias falsas en línea; un aumento de 4 puntos porcentuales en 2026."},
+        "zh": {"description": "全球受访者中对网络虚假新闻表示担忧者的份额；2026 年上升 4 个百分点。"},
+        "ar": {"description": "حصة المستجيبين على مستوى العالم القلقين من الأخبار الزائفة على الإنترنت؛ بارتفاع قدره 4 نقاط مئوية في 2026."}
+      }
     }
   ],
   "calc-validation": [

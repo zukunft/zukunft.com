@@ -1,6 +1,8 @@
 ---
 # the settings of a zukunft.com pod; test.yml and prod.yml set the environment and the branch,
 # the inventory sets the host specific values e.g. zukunft_this_url and the vault the secrets
+# the tasks use each true or false with "| bool", because a value of the command line e.g. -e zukunft_run_tests=false
+# is a text
 
 # prod, test or dev and the branch that matches it: master, release or develop
 zukunft_env: test

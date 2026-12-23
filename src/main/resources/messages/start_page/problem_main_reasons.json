@@ -2956,62 +2956,158 @@
     {
       "words": ["populism", "reason", "GDP per capita change", "potential loss", "trillion", "EUR", "assumed"],
       "number": "5.86",
-      "description": "the potential loss of populism is the decline of the GDP per capita under populist leaders, including the climate solutions they block and the deaths of their aid cuts (problem_populism.json), so this reason causes the whole loss: 5.321 percent of the world GDP of 110.047 trillion EUR"
+      "description": "the potential loss of populism is the decline of the GDP per capita under populist leaders, including the climate solutions they block and the deaths of their aid cuts (problem_populism.json), so this reason causes the whole loss: 5.321 percent of the world GDP of 110.047 trillion EUR",
+      "translations": {
+        "de": {"description": "der potenzielle Verlust durch Populismus ist der Rückgang des BIP pro Kopf unter populistischen Führern, einschließlich der von ihnen blockierten Klimalösungen und der Todesfälle durch ihre Kürzungen der Entwicklungshilfe (problem_populism.json), daher bewirkt diese Ursache den gesamten Verlust: 5,321 Prozent des Welt-BIP von 110,047 Billionen EUR"},
+        "it": {"description": "la perdita potenziale da populismo è il calo del PIL pro capite sotto leader populisti, comprese le soluzioni climatiche che bloccano e i decessi dovuti ai loro tagli agli aiuti (problem_populism.json), quindi questo motivo causa l'intera perdita: il 5,321 per cento del PIL mondiale di 110,047 migliaia di miliardi di EUR"},
+        "fr": {"description": "la perte potentielle due au populisme est la baisse du PIB par habitant sous des dirigeants populistes, y compris les solutions climatiques qu'ils bloquent et les décès dus à leurs coupes dans l'aide (problem_populism.json), cette raison cause donc toute la perte : 5,321 pour cent du PIB mondial de 110,047 billions d'EUR"},
+        "es": {"description": "la pérdida potencial por populismo es la caída del PIB per cápita bajo líderes populistas, incluidas las soluciones climáticas que bloquean y las muertes por sus recortes de la ayuda (problem_populism.json), por lo que este motivo causa toda la pérdida: el 5,321 por ciento del PIB mundial de 110,047 billones de EUR"},
+        "zh": {"description": "民粹主义的潜在损失是民粹主义领导人执政下人均 GDP 的下降，包括他们阻挠的气候解决方案以及他们削减援助造成的死亡（problem_populism.json），因此这一成因造成全部损失：世界 GDP 110.047 万亿 EUR 的 5.321%"},
+        "ar": {"description": "الخسارة المحتملة بسبب الشعبوية هي تراجع نصيب الفرد من الناتج المحلي الإجمالي في ظل القادة الشعبويين، بما في ذلك الحلول المناخية التي يعرقلونها والوفيات الناجمة عن تخفيضاتهم للمساعدات (problem_populism.json)، ولذلك يؤدي هذا السبب إلى كامل الخسارة: 5.321 في المئة من الناتج المحلي الإجمالي العالمي البالغ 110.047 تريليون EUR"}
+      }
     },
     {
       "words": ["poverty", "reason", "hunger", "potential loss", "trillion", "EUR", "assumed"],
       "number": "2",
-      "description": "the potential loss of poverty is the gap to the level at which the basic needs are met, food first (problem_poverty.json), so this reason causes the whole loss: 1.8174 percent of the world GDP of 110.047 trillion EUR"
+      "description": "the potential loss of poverty is the gap to the level at which the basic needs are met, food first (problem_poverty.json), so this reason causes the whole loss: 1.8174 percent of the world GDP of 110.047 trillion EUR",
+      "translations": {
+        "de": {"description": "der potenzielle Verlust durch Armut ist die Lücke zu dem Niveau, auf dem die Grundbedürfnisse gedeckt sind, zuerst die Ernährung (problem_poverty.json), daher bewirkt diese Ursache den gesamten Verlust: 1,8174 Prozent des Welt-BIP von 110,047 Billionen EUR"},
+        "it": {"description": "la perdita potenziale da povertà è il divario rispetto al livello al quale i bisogni di base sono soddisfatti, prima di tutto il cibo (problem_poverty.json), quindi questo motivo causa l'intera perdita: l'1,8174 per cento del PIL mondiale di 110,047 migliaia di miliardi di EUR"},
+        "fr": {"description": "la perte potentielle due à la pauvreté est l'écart avec le niveau auquel les besoins de base sont satisfaits, d'abord l'alimentation (problem_poverty.json), cette raison cause donc toute la perte : 1,8174 pour cent du PIB mondial de 110,047 billions d'EUR"},
+        "es": {"description": "la pérdida potencial por pobreza es la brecha hasta el nivel en el que las necesidades básicas están cubiertas, ante todo la alimentación (problem_poverty.json), por lo que este motivo causa toda la pérdida: el 1,8174 por ciento del PIB mundial de 110,047 billones de EUR"},
+        "zh": {"description": "贫困的潜在损失是与满足基本需求（首先是食物）的水平之间的差距（problem_poverty.json），因此这一成因造成全部损失：世界 GDP 110.047 万亿 EUR 的 1.8174%"},
+        "ar": {"description": "الخسارة المحتملة بسبب الفقر هي الفجوة حتى المستوى الذي تُلبّى عنده الاحتياجات الأساسية، والغذاء أولًا (problem_poverty.json)، ولذلك يؤدي هذا السبب إلى كامل الخسارة: 1.8174 في المئة من الناتج المحلي الإجمالي العالمي البالغ 110.047 تريليون EUR"}
+      }
     },
     {
       "words": ["health", "reason", "GDP loss", "potential loss", "trillion", "EUR", "assumed"],
       "number": "5.5",
-      "description": "the potential loss of ill health is the lost labour input and the avoidable treatment cost, the output that the economy loses (problem_health.json), so this reason causes the whole loss: 4.998 percent of the world GDP of 110.047 trillion EUR"
+      "description": "the potential loss of ill health is the lost labour input and the avoidable treatment cost, the output that the economy loses (problem_health.json), so this reason causes the whole loss: 4.998 percent of the world GDP of 110.047 trillion EUR",
+      "translations": {
+        "de": {"description": "der potenzielle Verlust durch schlechte Gesundheit sind der verlorene Arbeitseinsatz und die vermeidbaren Behandlungskosten, also die Wirtschaftsleistung, die der Wirtschaft verloren geht (problem_health.json), daher bewirkt diese Ursache den gesamten Verlust: 4,998 Prozent des Welt-BIP von 110,047 Billionen EUR"},
+        "it": {"description": "la perdita potenziale da cattiva salute è l'input di lavoro perso e il costo evitabile delle cure, la produzione che l'economia perde (problem_health.json), quindi questo motivo causa l'intera perdita: il 4,998 per cento del PIL mondiale di 110,047 migliaia di miliardi di EUR"},
+        "fr": {"description": "la perte potentielle due à la mauvaise santé est l'apport de travail perdu et le coût évitable des traitements, la production que l'économie perd (problem_health.json), cette raison cause donc toute la perte : 4,998 pour cent du PIB mondial de 110,047 billions d'EUR"},
+        "es": {"description": "la pérdida potencial por mala salud es el aporte de trabajo perdido y el coste de tratamiento evitable, la producción que pierde la economía (problem_health.json), por lo que este motivo causa toda la pérdida: el 4,998 por ciento del PIB mundial de 110,047 billones de EUR"},
+        "zh": {"description": "健康不佳的潜在损失是损失的劳动投入和可避免的治疗成本，即经济所损失的产出（problem_health.json），因此这一成因造成全部损失：世界 GDP 110.047 万亿 EUR 的 4.998%"},
+        "ar": {"description": "الخسارة المحتملة بسبب اعتلال الصحة هي مدخلات العمل المفقودة وتكلفة العلاج القابلة للتجنب، أي الناتج الذي يخسره الاقتصاد (problem_health.json)، ولذلك يؤدي هذا السبب إلى كامل الخسارة: 4.998 في المئة من الناتج المحلي الإجمالي العالمي البالغ 110.047 تريليون EUR"}
+      }
     },
     {
       "words": ["education", "reason", "income loss", "potential loss", "trillion", "EUR", "assumed"],
       "number": "0.55",
-      "description": "the potential loss of the lack of education is the lifetime earnings lost by the learning poor (problem_education.json), so this reason causes the whole loss: 0.4998 percent of the world GDP of 110.047 trillion EUR"
+      "description": "the potential loss of the lack of education is the lifetime earnings lost by the learning poor (problem_education.json), so this reason causes the whole loss: 0.4998 percent of the world GDP of 110.047 trillion EUR",
+      "translations": {
+        "de": {"description": "der potenzielle Verlust durch Bildungsmangel ist das Lebenseinkommen, das den von Lernarmut Betroffenen entgeht (problem_education.json), daher bewirkt diese Ursache den gesamten Verlust: 0,4998 Prozent des Welt-BIP von 110,047 Billionen EUR"},
+        "it": {"description": "la perdita potenziale da carenza di istruzione è costituita dai redditi da lavoro dell'intera vita persi da chi è in povertà di apprendimento (problem_education.json), quindi questo motivo causa l'intera perdita: lo 0,4998 per cento del PIL mondiale di 110,047 migliaia di miliardi di EUR"},
+        "fr": {"description": "la perte potentielle due au manque d'éducation correspond aux revenus du travail sur toute la vie perdus par les personnes en pauvreté des apprentissages (problem_education.json), cette raison cause donc toute la perte : 0,4998 pour cent du PIB mondial de 110,047 billions d'EUR"},
+        "es": {"description": "la pérdida potencial por falta de educación son los ingresos laborales de toda la vida que pierden las personas en pobreza de aprendizajes (problem_education.json), por lo que este motivo causa toda la pérdida: el 0,4998 por ciento del PIB mundial de 110,047 billones de EUR"},
+        "zh": {"description": "教育不足的潜在损失是学习贫困者损失的终身收入（problem_education.json），因此这一成因造成全部损失：世界 GDP 110.047 万亿 EUR 的 0.4998%"},
+        "ar": {"description": "الخسارة المحتملة بسبب نقص التعليم هي دخل العمل مدى الحياة الذي يفقده من يعانون فقر التعلم (problem_education.json)، ولذلك يؤدي هذا السبب إلى كامل الخسارة: 0.4998 في المئة من الناتج المحلي الإجمالي العالمي البالغ 110.047 تريليون EUR"}
+      }
     },
     {
       "words": ["wealth concentration", "reason", "growth loss", "potential loss", "trillion", "EUR", "assumed"],
       "number": "1.21",
-      "description": "the potential loss of the wealth concentration is the capital misallocation and the lost demand, the growth that is lost (problem_wealth_concentration.json), so this reason causes the whole loss: 1.1 percent of the world GDP of 110.047 trillion EUR"
+      "description": "the potential loss of the wealth concentration is the capital misallocation and the lost demand, the growth that is lost (problem_wealth_concentration.json), so this reason causes the whole loss: 1.1 percent of the world GDP of 110.047 trillion EUR",
+      "translations": {
+        "de": {"description": "der potenzielle Verlust durch Vermögenskonzentration sind die Fehlallokation des Kapitals und die verlorene Nachfrage, also das Wachstum, das verloren geht (problem_wealth_concentration.json), daher bewirkt diese Ursache den gesamten Verlust: 1,1 Prozent des Welt-BIP von 110,047 Billionen EUR"},
+        "it": {"description": "la perdita potenziale da concentrazione della ricchezza è l'allocazione errata del capitale e la domanda persa, la crescita che va perduta (problem_wealth_concentration.json), quindi questo motivo causa l'intera perdita: l'1,1 per cento del PIL mondiale di 110,047 migliaia di miliardi di EUR"},
+        "fr": {"description": "la perte potentielle due à la concentration de la richesse est la mauvaise allocation du capital et la demande perdue, la croissance qui est perdue (problem_wealth_concentration.json), cette raison cause donc toute la perte : 1,1 pour cent du PIB mondial de 110,047 billions d'EUR"},
+        "es": {"description": "la pérdida potencial por concentración de la riqueza es la mala asignación del capital y la demanda perdida, el crecimiento que se pierde (problem_wealth_concentration.json), por lo que este motivo causa toda la pérdida: el 1,1 por ciento del PIB mundial de 110,047 billones de EUR"},
+        "zh": {"description": "财富集中的潜在损失是资本错配和损失的需求，即所损失的增长（problem_wealth_concentration.json），因此这一成因造成全部损失：世界 GDP 110.047 万亿 EUR 的 1.1%"},
+        "ar": {"description": "الخسارة المحتملة بسبب تركز الثروة هي سوء تخصيص رأس المال والطلب المفقود، أي النمو الضائع (problem_wealth_concentration.json)، ولذلك يؤدي هذا السبب إلى كامل الخسارة: 1.1 في المئة من الناتج المحلي الإجمالي العالمي البالغ 110.047 تريليون EUR"}
+      }
     },
     {
       "words": ["disinformation", "reason", "election interference", "potential loss", "trillion", "EUR", "assumed"],
       "number": "1.78",
-      "description": "the potential loss of disinformation is its effect on the quality of the political decisions (problem_disinformation.json), so this reason causes the whole loss: 1.6206 percent of the world GDP of 110.047 trillion EUR"
+      "description": "the potential loss of disinformation is its effect on the quality of the political decisions (problem_disinformation.json), so this reason causes the whole loss: 1.6206 percent of the world GDP of 110.047 trillion EUR",
+      "translations": {
+        "de": {"description": "der potenzielle Verlust durch Desinformation ist ihre Wirkung auf die Qualität der politischen Entscheidungen (problem_disinformation.json), daher bewirkt diese Ursache den gesamten Verlust: 1,6206 Prozent des Welt-BIP von 110,047 Billionen EUR"},
+        "it": {"description": "la perdita potenziale da disinformazione è il suo effetto sulla qualità delle decisioni politiche (problem_disinformation.json), quindi questo motivo causa l'intera perdita: l'1,6206 per cento del PIL mondiale di 110,047 migliaia di miliardi di EUR"},
+        "fr": {"description": "la perte potentielle due à la désinformation est son effet sur la qualité des décisions politiques (problem_disinformation.json), cette raison cause donc toute la perte : 1,6206 pour cent du PIB mondial de 110,047 billions d'EUR"},
+        "es": {"description": "la pérdida potencial por desinformación es su efecto sobre la calidad de las decisiones políticas (problem_disinformation.json), por lo que este motivo causa toda la pérdida: el 1,6206 por ciento del PIB mundial de 110,047 billones de EUR"},
+        "zh": {"description": "虚假信息的潜在损失是其对政治决策质量的影响（problem_disinformation.json），因此这一成因造成全部损失：世界 GDP 110.047 万亿 EUR 的 1.6206%"},
+        "ar": {"description": "الخسارة المحتملة بسبب التضليل الإعلامي هي أثره في جودة القرارات السياسية (problem_disinformation.json)، ولذلك يؤدي هذا السبب إلى كامل الخسارة: 1.6206 في المئة من الناتج المحلي الإجمالي العالمي البالغ 110.047 تريليون EUR"}
+      }
     },
     {
       "words": ["market power", "reason", "deadweight loss", "potential loss", "trillion", "EUR", "assumed"],
       "number": "1.6",
-      "description": "the potential loss of the market power is the deadweight loss from the markups (problem_market_power.json), so this reason causes the whole loss: 1.4539 percent of the world GDP of 110.047 trillion EUR"
+      "description": "the potential loss of the market power is the deadweight loss from the markups (problem_market_power.json), so this reason causes the whole loss: 1.4539 percent of the world GDP of 110.047 trillion EUR",
+      "translations": {
+        "de": {"description": "der potenzielle Verlust durch Marktmacht ist der Wohlfahrtsverlust durch die Preisaufschläge (problem_market_power.json), daher bewirkt diese Ursache den gesamten Verlust: 1,4539 Prozent des Welt-BIP von 110,047 Billionen EUR"},
+        "it": {"description": "la perdita potenziale da potere di mercato è la perdita secca dovuta ai ricarichi (problem_market_power.json), quindi questo motivo causa l'intera perdita: l'1,4539 per cento del PIL mondiale di 110,047 migliaia di miliardi di EUR"},
+        "fr": {"description": "la perte potentielle due au pouvoir de marché est la perte sèche due aux marges (problem_market_power.json), cette raison cause donc toute la perte : 1,4539 pour cent du PIB mondial de 110,047 billions d'EUR"},
+        "es": {"description": "la pérdida potencial por poder de mercado es la pérdida de peso muerto debida a los márgenes (problem_market_power.json), por lo que este motivo causa toda la pérdida: el 1,4539 por ciento del PIB mundial de 110,047 billones de EUR"},
+        "zh": {"description": "市场支配力的潜在损失是加价造成的无谓损失（problem_market_power.json），因此这一成因造成全部损失：世界 GDP 110.047 万亿 EUR 的 1.4539%"},
+        "ar": {"description": "الخسارة المحتملة بسبب القوة السوقية هي خسارة الوزن الميت الناجمة عن هوامش الربح (problem_market_power.json)، ولذلك يؤدي هذا السبب إلى كامل الخسارة: 1.4539 في المئة من الناتج المحلي الإجمالي العالمي البالغ 110.047 تريليون EUR"}
+      }
     },
     {
       "words": ["biased information", "reason", "cost overrun", "potential loss", "trillion", "EUR", "assumed"],
       "number": "0.87",
-      "description": "the potential loss of the biased information is the value destroyed by public decisions taken on incomplete information, e.g. projects approved on underestimated costs (problem_biased_information.json), so this reason causes the whole loss: 0.7884 percent of the world GDP of 110.047 trillion EUR"
+      "description": "the potential loss of the biased information is the value destroyed by public decisions taken on incomplete information, e.g. projects approved on underestimated costs (problem_biased_information.json), so this reason causes the whole loss: 0.7884 percent of the world GDP of 110.047 trillion EUR",
+      "translations": {
+        "de": {"description": "der potenzielle Verlust durch einseitige Information ist der Wert, der durch öffentliche Entscheidungen auf der Grundlage unvollständiger Informationen vernichtet wird, z. B. durch Projekte, die auf Basis unterschätzter Kosten genehmigt werden (problem_biased_information.json), daher bewirkt diese Ursache den gesamten Verlust: 0,7884 Prozent des Welt-BIP von 110,047 Billionen EUR"},
+        "it": {"description": "la perdita potenziale da informazione distorta è il valore distrutto da decisioni pubbliche prese sulla base di informazioni incomplete, ad es. progetti approvati in base a costi sottostimati (problem_biased_information.json), quindi questo motivo causa l'intera perdita: lo 0,7884 per cento del PIL mondiale di 110,047 migliaia di miliardi di EUR"},
+        "fr": {"description": "la perte potentielle due à l'information biaisée est la valeur détruite par des décisions publiques prises sur la base d'informations incomplètes, p. ex. des projets approuvés sur la base de coûts sous-estimés (problem_biased_information.json), cette raison cause donc toute la perte : 0,7884 pour cent du PIB mondial de 110,047 billions d'EUR"},
+        "es": {"description": "la pérdida potencial por información sesgada es el valor destruido por decisiones públicas tomadas con información incompleta, p. ej., proyectos aprobados con costes subestimados (problem_biased_information.json), por lo que este motivo causa toda la pérdida: el 0,7884 por ciento del PIB mundial de 110,047 billones de EUR"},
+        "zh": {"description": "有偏信息的潜在损失是基于不完整信息作出的公共决策所毁掉的价值，例如基于被低估的成本而获批的项目（problem_biased_information.json），因此这一成因造成全部损失：世界 GDP 110.047 万亿 EUR 的 0.7884%"},
+        "ar": {"description": "الخسارة المحتملة بسبب المعلومات المتحيزة هي القيمة التي تدمرها القرارات العامة المتخذة بناءً على معلومات غير مكتملة، مثل المشاريع المعتمدة على أساس تكاليف مقدَّرة بأقل من حقيقتها (problem_biased_information.json)، ولذلك يؤدي هذا السبب إلى كامل الخسارة: 0.7884 في المئة من الناتج المحلي الإجمالي العالمي البالغ 110.047 تريليون EUR"}
+      }
     },
     {
       "words": ["black-box AI", "reason", "mistake", "potential loss", "trillion", "EUR", "assumed"],
       "number": "0.45",
-      "description": "the potential loss of the black-box AI is the cost of the wrong decisions taken on an AI output that cannot be checked (problem_black_box_ai.json), so this reason causes the whole loss: 0.406224 percent of the world GDP of 110.047 trillion EUR"
+      "description": "the potential loss of the black-box AI is the cost of the wrong decisions taken on an AI output that cannot be checked (problem_black_box_ai.json), so this reason causes the whole loss: 0.406224 percent of the world GDP of 110.047 trillion EUR",
+      "translations": {
+        "de": {"description": "der potenzielle Verlust durch Blackbox-KI sind die Kosten der falschen Entscheidungen, die auf Grundlage einer nicht überprüfbaren KI-Ausgabe getroffen werden (problem_black_box_ai.json), daher bewirkt diese Ursache den gesamten Verlust: 0,406224 Prozent des Welt-BIP von 110,047 Billionen EUR"},
+        "it": {"description": "la perdita potenziale da IA a scatola nera è il costo delle decisioni sbagliate prese sulla base di un output dell'IA che non può essere verificato (problem_black_box_ai.json), quindi questo motivo causa l'intera perdita: lo 0,406224 per cento del PIL mondiale di 110,047 migliaia di miliardi di EUR"},
+        "fr": {"description": "la perte potentielle due à l'IA boîte noire est le coût des mauvaises décisions prises sur la base d'un résultat d'IA qui ne peut pas être vérifié (problem_black_box_ai.json), cette raison cause donc toute la perte : 0,406224 pour cent du PIB mondial de 110,047 billions d'EUR"},
+        "es": {"description": "la pérdida potencial por IA de caja negra es el coste de las decisiones erróneas tomadas a partir de un resultado de IA que no se puede comprobar (problem_black_box_ai.json), por lo que este motivo causa toda la pérdida: el 0,406224 por ciento del PIB mundial de 110,047 billones de EUR"},
+        "zh": {"description": "黑箱人工智能的潜在损失是依据无法核查的人工智能输出作出错误决策的成本（problem_black_box_ai.json），因此这一成因造成全部损失：世界 GDP 110.047 万亿 EUR 的 0.406224%"},
+        "ar": {"description": "الخسارة المحتملة بسبب الذكاء الاصطناعي ذي الصندوق الأسود هي تكلفة القرارات الخاطئة المتخذة بناءً على مخرجات ذكاء اصطناعي لا يمكن التحقق منها (problem_black_box_ai.json)، ولذلك يؤدي هذا السبب إلى كامل الخسارة: 0.406224 في المئة من الناتج المحلي الإجمالي العالمي البالغ 110.047 تريليون EUR"}
+      }
     },
     {
       "words": ["citizen participation", "reason", "budget misallocation", "potential loss", "trillion", "EUR", "assumed"],
       "number": "0.24",
-      "description": "the potential loss of the missing citizen participation is the public money spent against the preferences of the citizens (problem_citizen_participation.json), so this reason causes the whole loss: 0.222 percent of the world GDP of 110.047 trillion EUR"
+      "description": "the potential loss of the missing citizen participation is the public money spent against the preferences of the citizens (problem_citizen_participation.json), so this reason causes the whole loss: 0.222 percent of the world GDP of 110.047 trillion EUR",
+      "translations": {
+        "de": {"description": "der potenzielle Verlust durch fehlende Bürgerbeteiligung ist das öffentliche Geld, das entgegen den Präferenzen der Bürger ausgegeben wird (problem_citizen_participation.json), daher bewirkt diese Ursache den gesamten Verlust: 0,222 Prozent des Welt-BIP von 110,047 Billionen EUR"},
+        "it": {"description": "la perdita potenziale da mancata partecipazione dei cittadini è il denaro pubblico speso contro le preferenze dei cittadini (problem_citizen_participation.json), quindi questo motivo causa l'intera perdita: lo 0,222 per cento del PIL mondiale di 110,047 migliaia di miliardi di EUR"},
+        "fr": {"description": "la perte potentielle due au manque de participation citoyenne est l'argent public dépensé contre les préférences des citoyens (problem_citizen_participation.json), cette raison cause donc toute la perte : 0,222 pour cent du PIB mondial de 110,047 billions d'EUR"},
+        "es": {"description": "la pérdida potencial por falta de participación ciudadana es el dinero público gastado en contra de las preferencias de los ciudadanos (problem_citizen_participation.json), por lo que este motivo causa toda la pérdida: el 0,222 por ciento del PIB mundial de 110,047 billones de EUR"},
+        "zh": {"description": "公民参与不足的潜在损失是违背公民偏好而花费的公共资金（problem_citizen_participation.json），因此这一成因造成全部损失：世界 GDP 110.047 万亿 EUR 的 0.222%"},
+        "ar": {"description": "الخسارة المحتملة بسبب غياب مشاركة المواطنين هي الأموال العامة المنفقة خلافًا لتفضيلات المواطنين (problem_citizen_participation.json)، ولذلك يؤدي هذا السبب إلى كامل الخسارة: 0.222 في المئة من الناتج المحلي الإجمالي العالمي البالغ 110.047 تريليون EUR"}
+      }
     },
     {
       "words": ["GDP mismeasurement", "reason", "GDP revision", "potential loss", "trillion", "EUR", "assumed"],
       "number": "0.28",
-      "description": "the potential loss of the GDP mismeasurement is the steering error of the understated GDP that a revision of the national accounts corrects (problem_gdp_mismeasurement.json), so this reason causes the whole loss: 0.258176 percent of the world GDP of 110.047 trillion EUR"
+      "description": "the potential loss of the GDP mismeasurement is the steering error of the understated GDP that a revision of the national accounts corrects (problem_gdp_mismeasurement.json), so this reason causes the whole loss: 0.258176 percent of the world GDP of 110.047 trillion EUR",
+      "translations": {
+        "de": {"description": "der potenzielle Verlust durch BIP-Fehlmessung ist der Steuerungsfehler des zu niedrig ausgewiesenen BIP, den eine Revision der volkswirtschaftlichen Gesamtrechnungen korrigiert (problem_gdp_mismeasurement.json), daher bewirkt diese Ursache den gesamten Verlust: 0,258176 Prozent des Welt-BIP von 110,047 Billionen EUR"},
+        "it": {"description": "la perdita potenziale da misurazione errata del PIL è l'errore di indirizzo dovuto al PIL sottostimato, che una revisione dei conti nazionali corregge (problem_gdp_mismeasurement.json), quindi questo motivo causa l'intera perdita: lo 0,258176 per cento del PIL mondiale di 110,047 migliaia di miliardi di EUR"},
+        "fr": {"description": "la perte potentielle due à la mauvaise mesure du PIB est l'erreur de pilotage due au PIB sous-estimé, qu'une révision des comptes nationaux corrige (problem_gdp_mismeasurement.json), cette raison cause donc toute la perte : 0,258176 pour cent du PIB mondial de 110,047 billions d'EUR"},
+        "es": {"description": "la pérdida potencial por medición errónea del PIB es el error de orientación debido al PIB subestimado, que una revisión de las cuentas nacionales corrige (problem_gdp_mismeasurement.json), por lo que este motivo causa toda la pérdida: el 0,258176 por ciento del PIB mundial de 110,047 billones de EUR"},
+        "zh": {"description": "国内生产总值误测的潜在损失是 GDP 被低估所导致的调控错误，可通过修订国民账户加以纠正（problem_gdp_mismeasurement.json），因此这一成因造成全部损失：世界 GDP 110.047 万亿 EUR 的 0.258176%"},
+        "ar": {"description": "الخسارة المحتملة بسبب القياس الخاطئ للناتج المحلي الإجمالي هي خطأ التوجيه الناجم عن الناتج المحلي الإجمالي المقدَّر بأقل من حقيقته، والذي تصححه مراجعة الحسابات القومية (problem_gdp_mismeasurement.json)، ولذلك يؤدي هذا السبب إلى كامل الخسارة: 0.258176 في المئة من الناتج المحلي الإجمالي العالمي البالغ 110.047 تريليون EUR"}
+      }
     },
     {
       "words": ["proprietary software", "reason", "licence cost", "potential loss", "trillion", "EUR", "assumed"],
       "number": "0.1",
-      "description": "the potential loss of the proprietary software is the licence spending extended to the lock-in cost (problem_proprietary_software.json), so this reason causes the whole loss: 0.09087 percent of the world GDP of 110.047 trillion EUR"
+      "description": "the potential loss of the proprietary software is the licence spending extended to the lock-in cost (problem_proprietary_software.json), so this reason causes the whole loss: 0.09087 percent of the world GDP of 110.047 trillion EUR",
+      "translations": {
+        "de": {"description": "der potenzielle Verlust durch proprietäre Software sind die Lizenzausgaben, erweitert um die Lock-in-Kosten (problem_proprietary_software.json), daher bewirkt diese Ursache den gesamten Verlust: 0,09087 Prozent des Welt-BIP von 110,047 Billionen EUR"},
+        "it": {"description": "la perdita potenziale da software proprietario è la spesa per le licenze estesa ai costi di lock-in (problem_proprietary_software.json), quindi questo motivo causa l'intera perdita: lo 0,09087 per cento del PIL mondiale di 110,047 migliaia di miliardi di EUR"},
+        "fr": {"description": "la perte potentielle due au logiciel propriétaire correspond aux dépenses de licences étendues aux coûts de verrouillage (problem_proprietary_software.json), cette raison cause donc toute la perte : 0,09087 pour cent du PIB mondial de 110,047 billions d'EUR"},
+        "es": {"description": "la pérdida potencial por software propietario es el gasto en licencias ampliado con los costes de lock-in (problem_proprietary_software.json), por lo que este motivo causa toda la pérdida: el 0,09087 por ciento del PIB mundial de 110,047 billones de EUR"},
+        "zh": {"description": "专有软件的潜在损失是许可证支出加上锁定成本（problem_proprietary_software.json），因此这一成因造成全部损失：世界 GDP 110.047 万亿 EUR 的 0.09087%"},
+        "ar": {"description": "الخسارة المحتملة بسبب البرمجيات المملوكة هي الإنفاق على التراخيص مضافةً إليه تكاليف الارتباط القسري (problem_proprietary_software.json)، ولذلك يؤدي هذا السبب إلى كامل الخسارة: 0.09087 في المئة من الناتج المحلي الإجمالي العالمي البالغ 110.047 تريليون EUR"}
+      }
     }
   ]
 }

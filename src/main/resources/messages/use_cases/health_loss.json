@@ -3481,6 +3481,14 @@
         "health loss 2026"
       ],
       "description": "the share of the potential working time of the world lost to ill health; no global measurement has been found, so it is tuned that the loss share is about 5 percent of the world GDP as on the start page; slightly below the 5.7 percent of the year that the certified sick days alone take in Germany (20.8 of 365 days in 2024, BAuA 2025)",
+      "translations": {
+        "de": {"description": "der Anteil der potenziellen Arbeitszeit der Welt, der durch schlechte Gesundheit verloren geht; es wurde keine weltweite Messung gefunden, daher ist er so abgestimmt, dass der Verlustanteil wie auf der Startseite etwa 5 Prozent des Welt-BIP beträgt; etwas unter den 5,7 Prozent des Jahres, die allein die bescheinigten Krankheitstage in Deutschland ausmachen (20,8 von 365 Tagen im Jahr 2024, BAuA 2025)"},
+        "it": {"description": "la quota del tempo di lavoro potenziale del mondo persa a causa della cattiva salute; non è stata trovata alcuna misurazione mondiale, quindi è calibrata in modo che la quota della perdita sia circa il 5 per cento del PIL mondiale come sulla pagina iniziale; leggermente inferiore al 5,7 per cento dell'anno che i soli giorni di malattia certificati rappresentano in Germania (20,8 di 365 giorni nel 2024, BAuA 2025)"},
+        "fr": {"description": "la part du temps de travail potentiel du monde perdue en raison de la mauvaise santé ; aucune mesure mondiale n'a été trouvée, elle est donc ajustée pour que la part de la perte soit d'environ 5 pour cent du PIB mondial comme sur la page d'accueil ; légèrement inférieure aux 5,7 pour cent de l'année que représentent à eux seuls les jours de maladie certifiés en Allemagne (20,8 jours sur 365 en 2024, BAuA 2025)"},
+        "es": {"description": "la parte del tiempo de trabajo potencial del mundo que se pierde por mala salud; no se ha encontrado ninguna medición mundial, por lo que está ajustada para que la proporción de la pérdida sea de alrededor del 5 por ciento del PIB mundial como en la página de inicio; ligeramente inferior al 5,7 por ciento del año que suponen por sí solos los días de enfermedad certificados en Alemania (20,8 de 365 días en 2024, BAuA 2025)"},
+        "zh": {"description": "世界潜在工作时间中因健康不佳而损失的份额；未找到全球性的测量数据，因此将其调整为使损失份额与首页一样约占世界 GDP 的 5%；略低于德国仅经证明的病假天数就占全年的 5.7%（2024 年 365 天中的 20.8 天，BAuA 2025）"},
+        "ar": {"description": "حصة وقت العمل المحتمل في العالم المفقودة بسبب اعتلال الصحة؛ لم يُعثر على أي قياس عالمي، ولذلك ضُبطت بحيث تبلغ حصة الخسارة نحو 5 في المئة من الناتج المحلي الإجمالي العالمي كما في الصفحة الرئيسية؛ وهي أقل بقليل من 5.7 في المئة من السنة التي تستغرقها وحدها أيام المرض الموثقة بشهادة طبية في ألمانيا (20.8 من 365 يومًا في 2024، BAuA 2025)"}
+      },
       "number": 0.0562
     },
     {
@@ -3491,6 +3499,14 @@
       ],
       "source": "WHO (2023) Global spending on health",
       "description": "the global spending on health in 2021, USD 9.8 trillion",
+      "translations": {
+        "de": {"description": "die weltweiten Gesundheitsausgaben im Jahr 2021, 9,8 Billionen USD"},
+        "it": {"description": "la spesa sanitaria mondiale nel 2021, 9,8 migliaia di miliardi di USD"},
+        "fr": {"description": "les dépenses mondiales de santé en 2021, 9,8 billions d'USD"},
+        "es": {"description": "el gasto sanitario mundial en 2021, 9,8 billones de USD"},
+        "zh": {"description": "2021 年全球卫生支出，9.8 万亿 USD"},
+        "ar": {"description": "الإنفاق الصحي العالمي في 2021، البالغ 9.8 تريليون USD"}
+      },
       "number": 0.103
     },
     {
@@ -3501,6 +3517,14 @@
       ],
       "source": "OECD (2017) Tackling Wasteful Spending on Health",
       "description": "around one fifth of the health spending of the OECD countries makes no or minimal contribution to good health outcomes; applied to the world",
+      "translations": {
+        "de": {"description": "rund ein Fünftel der Gesundheitsausgaben der OECD-Länder leistet keinen oder nur einen minimalen Beitrag zu guten Gesundheitsergebnissen; auf die Welt übertragen"},
+        "it": {"description": "circa un quinto della spesa sanitaria dei paesi OCSE non dà alcun contributo, o ne dà uno minimo, a buoni risultati di salute; applicato al mondo"},
+        "fr": {"description": "environ un cinquième des dépenses de santé des pays de l'OCDE n'apporte aucune contribution, ou une contribution minime, à de bons résultats de santé ; appliqué au monde"},
+        "es": {"description": "alrededor de una quinta parte del gasto sanitario de los países de la OCDE no contribuye, o contribuye mínimamente, a buenos resultados de salud; aplicado al mundo"},
+        "zh": {"description": "经合组织国家约五分之一的卫生支出对良好的健康结果没有贡献或贡献极小；此处应用于全世界"},
+        "ar": {"description": "نحو خُمس الإنفاق الصحي لبلدان منظمة التعاون الاقتصادي والتنمية لا يسهم أو يسهم إسهامًا ضئيلًا في تحقيق نتائج صحية جيدة؛ مع تطبيق ذلك على العالم"}
+      },
       "number": 0.2
     },
     {
@@ -3511,6 +3535,14 @@
       ],
       "source": "ILO (2024) World Employment and Social Outlook: September 2024 Update",
       "description": "the global labour income share of 2022, estimated to remain at that level in 2023 and 2024",
+      "translations": {
+        "de": {"description": "die weltweite Lohnquote (Anteil der Arbeitseinkommen) von 2022, die nach Schätzung 2023 und 2024 auf diesem Niveau bleibt"},
+        "it": {"description": "la quota mondiale dei redditi da lavoro del 2022, che secondo le stime rimane a quel livello nel 2023 e nel 2024"},
+        "fr": {"description": "la part mondiale des revenus du travail de 2022, qui devrait selon les estimations rester à ce niveau en 2023 et 2024"},
+        "es": {"description": "la participación mundial de los ingresos del trabajo de 2022, que según las estimaciones se mantiene en ese nivel en 2023 y 2024"},
+        "zh": {"description": "2022 年全球劳动收入份额，估计在 2023 年和 2024 年保持在该水平"},
+        "ar": {"description": "حصة دخل العمل العالمية لعام 2022، التي يُقدَّر أنها تبقى عند هذا المستوى في 2023 و2024"}
+      },
       "number": 0.523
     },
     {
@@ -3523,6 +3555,14 @@
       ],
       "source": "IMF World Economic Outlook 2024",
       "description": "the world GDP 2024 of the start page (solution_prio.json and problem_health.json), which the IMF states in US dollars; the EUR label is still open",
+      "translations": {
+        "de": {"description": "das Welt-BIP 2024 der Startseite (solution_prio.json und problem_health.json), das der IWF in US-Dollar angibt; die Angabe EUR ist noch offen"},
+        "it": {"description": "il PIL mondiale 2024 della pagina iniziale (solution_prio.json e problem_health.json), che il FMI indica in dollari USA; l'indicazione EUR è ancora aperta"},
+        "fr": {"description": "le PIB mondial 2024 de la page d'accueil (solution_prio.json et problem_health.json), que le FMI indique en dollars US ; l'indication EUR est encore ouverte"},
+        "es": {"description": "el PIB mundial 2024 de la página de inicio (solution_prio.json y problem_health.json), que el FMI indica en dólares estadounidenses; la indicación EUR sigue abierta"},
+        "zh": {"description": "首页的 2024 年世界 GDP（solution_prio.json 和 problem_health.json），IMF 以美元给出；EUR 标注尚未解决"},
+        "ar": {"description": "الناتج المحلي الإجمالي العالمي لعام 2024 في الصفحة الرئيسية (solution_prio.json وproblem_health.json)، الذي يذكره صندوق النقد الدولي بالدولار الأمريكي؛ ولا تزال تسمية EUR مفتوحة"}
+      },
       "number": 110.047109
     }
   ],

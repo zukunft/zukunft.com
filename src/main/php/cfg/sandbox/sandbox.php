@@ -3603,14 +3603,19 @@ class sandbox extends db_object_seq_id_user
     /**
      * public only so that a unit test can check it without database
      * @param sandbox $chk the object that has been loaded by the translated name, without id if none has it
-     * @return bool true if the loaded object is another object, so the translated name is already used
+     * @param string $name the translated name
+     * @return bool true if the loaded object is another object that shows the name in the language,
+     *              so the translated name is already used
      */
-    function is_other_object_with_name(sandbox $chk): bool
+    function is_other_object_with_name(sandbox $chk, string $name): bool
     {
+        // the load finds an object also by its default name, but an object with an own translation does not show it
+        // e.g. the French "compensation" of "offset" is free, because the word "compensation" is "indemnisation"
+        $has_name = ($chk->name_or_null() === $name);
         $is_this = ($chk::class == $this::class and $chk->id() == $this->id());
         // the word of a formula is the formula itself and any other formula with the name is found as a formula
         $is_frm_wrd = ($chk instanceof word and $chk->is_type(phrase_type_shared::FORMULA_LINK));
-        return ($chk->id() != 0 and !$is_this and !$is_frm_wrd);
+        return ($chk->id() != 0 and $has_name and !$is_this and !$is_frm_wrd);
     }
 
     /**

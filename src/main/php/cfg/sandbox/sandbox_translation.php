@@ -639,7 +639,7 @@ class sandbox_translation
      * a translated name is unique within its language like the name in the default language:
      * a word, triple or formula within the terms of the language, which are also the verbs of the translation file,
      * any other object within the objects of its class e.g. a group within the groups of all tables
-     * the default name of another object counts too, because a load by name in a language finds it as the fallback,
+     * the default name of another object without a translation counts too, because it is shown as the fallback,
      * so a German page never shows two objects with the same name (decided 2026-12-09, docs/llm/pending.md wave 4)
      *
      * @param sandbox|sandbox_multi $sbx the object whose translation is saved
@@ -658,7 +658,7 @@ class sandbox_translation
                 // has found for another object is read again in the language
                 if ($result and $this->may_have_other_with_name($sbx, $trl->name)) {
                     $chk->load_by_name_in_language($trl->name, $trl->lan_id, $msg);
-                    if ($sbx->is_other_object_with_name($chk)) {
+                    if ($sbx->is_other_object_with_name($chk, $trl->name)) {
                         $this->add_name_used($trl, $chk->dsp_id(), $msg);
                         $result = false;
                     }

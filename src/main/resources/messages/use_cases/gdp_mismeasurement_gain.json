@@ -3215,6 +3215,14 @@
       ],
       "source": "Brynjolfsson et al. (2019) GDP-B",
       "description": "the gross domestic usage captures the upper end of the 0.05 to 0.11 percentage points of growth per year that the GDP misses for one single free service (Brynjolfsson et al. 2019, GDP-B), as the start page assumes with 0.11 captured of 0.11 missed; no study measures what a gross domestic usage would capture",
+      "translations": {
+        "de": {"description": "die Bruttoinlandsnutzung erfasst das obere Ende der 0,05 bis 0,11 Prozentpunkte Wachstum pro Jahr, die das BIP für einen einzigen kostenlosen Dienst nicht erfasst (Brynjolfsson et al. 2019, GDP-B), wie es die Startseite mit 0,11 erfassten von 0,11 fehlenden annimmt; keine Studie misst, was eine Bruttoinlandsnutzung erfassen würde"},
+        "it": {"description": "l'utilizzo interno lordo rileva l'estremo superiore degli 0,05-0,11 punti percentuali di crescita all'anno che il PIL non rileva per un solo servizio gratuito (Brynjolfsson et al. 2019, GDP-B), come ipotizza la pagina iniziale con 0,11 rilevati su 0,11 mancanti; nessuno studio misura ciò che un utilizzo interno lordo rileverebbe"},
+        "fr": {"description": "l'utilisation intérieure brute saisit l'extrémité supérieure des 0,05 à 0,11 point de pourcentage de croissance par an que le PIB ne saisit pas pour un seul service gratuit (Brynjolfsson et al. 2019, GDP-B), comme le suppose la page d'accueil avec 0,11 saisi sur 0,11 manquant ; aucune étude ne mesure ce qu'une utilisation intérieure brute saisirait"},
+        "es": {"description": "el uso interno bruto recoge el extremo superior de los 0,05 a 0,11 puntos porcentuales de crecimiento anual que el PIB no recoge para un solo servicio gratuito (Brynjolfsson et al. 2019, GDP-B), como supone la página de inicio con 0,11 recogidos de 0,11 omitidos; ningún estudio mide lo que recogería un uso interno bruto"},
+        "zh": {"description": "国内使用总值捕捉到 GDP 对单独一项免费服务每年漏计的 0.05 至 0.11 个百分点增长的上端（Brynjolfsson et al. 2019, GDP-B），正如首页所假设的，漏计的 0.11 中捕捉到 0.11；没有研究测量国内使用总值会捕捉到什么"},
+        "ar": {"description": "يرصد الاستخدام المحلي الإجمالي الطرف الأعلى لنطاق النمو البالغ 0.05 إلى 0.11 نقطة مئوية سنويًا الذي يغفله الناتج المحلي الإجمالي لخدمة مجانية واحدة (Brynjolfsson et al. 2019, GDP-B)، كما تفترض الصفحة الرئيسية برصد 0.11 من أصل 0.11 مغفلة؛ ولا توجد دراسة تقيس ما قد يرصده الاستخدام المحلي الإجمالي"}
+      },
       "number": 1
     },
     {
@@ -3226,6 +3234,14 @@
         "gross domestic usage gain for GDP mismeasurement capture share"
       ],
       "description": "the confidence of 20 percent that the start page uses for the 80 percent probability range of the loss reduction of the gross domestic usage",
+      "translations": {
+        "de": {"description": "die Konfidenz von 20 Prozent, die die Startseite für den 80-Prozent-Wahrscheinlichkeitsbereich der Verlustminderung durch die Bruttoinlandsnutzung verwendet"},
+        "it": {"description": "la confidenza del 20 per cento che la pagina iniziale usa per l'intervallo di probabilità dell'80 per cento della riduzione della perdita dell'utilizzo interno lordo"},
+        "fr": {"description": "la confiance de 20 pour cent que la page d'accueil utilise pour l'intervalle de probabilité de 80 pour cent de la réduction de la perte par l'utilisation intérieure brute"},
+        "es": {"description": "la confianza del 20 por ciento que la página de inicio usa para el intervalo de probabilidad del 80 por ciento de la reducción de la pérdida del uso interno bruto"},
+        "zh": {"description": "首页对国内使用总值所减少损失的 80% 概率区间采用的 20% 置信度"},
+        "ar": {"description": "درجة الثقة البالغة 20 في المئة التي تستخدمها الصفحة الرئيسية لنطاق الاحتمال البالغ 80 في المئة لخفض الخسارة بواسطة الاستخدام المحلي الإجمالي"}
+      },
       "number": 0.2
     },
     {
@@ -3236,6 +3252,14 @@
         "gross domestic usage gain for GDP mismeasurement coverage share"
       ],
       "description": "the statistics of the whole world economy publish the gross domestic usage, because the start page counts the solution for the whole world",
+      "translations": {
+        "de": {"description": "die Statistiken der gesamten Weltwirtschaft veröffentlichen die Bruttoinlandsnutzung, weil die Startseite die Lösung für die ganze Welt zählt"},
+        "it": {"description": "le statistiche dell'intera economia mondiale pubblicano l'utilizzo interno lordo, perché la pagina iniziale conta la soluzione per il mondo intero"},
+        "fr": {"description": "les statistiques de l'ensemble de l'économie mondiale publient l'utilisation intérieure brute, car la page d'accueil compte la solution pour le monde entier"},
+        "es": {"description": "las estadísticas de toda la economía mundial publican el uso interno bruto, porque la página de inicio cuenta la solución para todo el mundo"},
+        "zh": {"description": "整个世界经济的统计都公布国内使用总值，因为首页按全世界计算该解决方案"},
+        "ar": {"description": "تنشر إحصاءات الاقتصاد العالمي بأكمله الاستخدام المحلي الإجمالي، لأن الصفحة الرئيسية تحتسب الحل للعالم بأسره"}
+      },
       "number": 1
     },
     {
@@ -3247,6 +3271,14 @@
         "gross domestic usage gain for GDP mismeasurement coverage share"
       ],
       "description": "the confidence of 20 percent that the start page uses for the 80 percent probability range of the loss reduction of the gross domestic usage",
+      "translations": {
+        "de": {"description": "die Konfidenz von 20 Prozent, die die Startseite für den 80-Prozent-Wahrscheinlichkeitsbereich der Verlustminderung durch die Bruttoinlandsnutzung verwendet"},
+        "it": {"description": "la confidenza del 20 per cento che la pagina iniziale usa per l'intervallo di probabilità dell'80 per cento della riduzione della perdita dell'utilizzo interno lordo"},
+        "fr": {"description": "la confiance de 20 pour cent que la page d'accueil utilise pour l'intervalle de probabilité de 80 pour cent de la réduction de la perte par l'utilisation intérieure brute"},
+        "es": {"description": "la confianza del 20 por ciento que la página de inicio usa para el intervalo de probabilidad del 80 por ciento de la reducción de la pérdida del uso interno bruto"},
+        "zh": {"description": "首页对国内使用总值所减少损失的 80% 概率区间采用的 20% 置信度"},
+        "ar": {"description": "درجة الثقة البالغة 20 في المئة التي تستخدمها الصفحة الرئيسية لنطاق الاحتمال البالغ 80 في المئة لخفض الخسارة بواسطة الاستخدام المحلي الإجمالي"}
+      },
       "number": 0.2
     },
     {
@@ -3257,6 +3289,14 @@
         "gross domestic usage gain for GDP mismeasurement fulfillment probability"
       ],
       "description": "the governments steer by the gross domestic usage wherever it is published, because the start page counts the solution as fully in place; the 30 compared parts of the solution have assumed fulfillment probabilities between 10 and 60 percent",
+      "translations": {
+        "de": {"description": "die Regierungen steuern nach der Bruttoinlandsnutzung, wo immer sie veröffentlicht wird, weil die Startseite die Lösung als vollständig umgesetzt zählt; die 30 verglichenen Teile der Lösung haben angenommene Erfüllungswahrscheinlichkeiten zwischen 10 und 60 Prozent"},
+        "it": {"description": "i governi si orientano in base all'utilizzo interno lordo ovunque sia pubblicato, perché la pagina iniziale conta la soluzione come pienamente attuata; le 30 parti della soluzione messe a confronto hanno probabilità di realizzazione ipotizzate tra il 10 e il 60 per cento"},
+        "fr": {"description": "les gouvernements pilotent selon l'utilisation intérieure brute partout où elle est publiée, car la page d'accueil compte la solution comme entièrement en place ; les 30 parties comparées de la solution ont des probabilités de réalisation supposées entre 10 et 60 pour cent"},
+        "es": {"description": "los gobiernos se guían por el uso interno bruto dondequiera que se publique, porque la página de inicio cuenta la solución como plenamente implantada; las 30 partes comparadas de la solución tienen probabilidades de realización supuestas de entre el 10 y el 60 por ciento"},
+        "zh": {"description": "凡是公布国内使用总值的地方，政府都据此进行调控，因为首页把该解决方案视为已完全落实；所比较的 30 个解决方案部分的假设实现概率在 10% 至 60% 之间"},
+        "ar": {"description": "تسترشد الحكومات بالاستخدام المحلي الإجمالي حيثما نُشر، لأن الصفحة الرئيسية تحتسب الحل كأنه مطبق بالكامل؛ وللأجزاء الـ 30 المقارنة من الحل احتمالات تحقيق مفترضة بين 10 و60 في المئة"}
+      },
       "number": 1
     },
     {
@@ -3268,6 +3308,14 @@
         "gross domestic usage gain for GDP mismeasurement fulfillment probability"
       ],
       "description": "the confidence of 20 percent that the start page uses for the 80 percent probability range of the loss reduction of the gross domestic usage",
+      "translations": {
+        "de": {"description": "die Konfidenz von 20 Prozent, die die Startseite für den 80-Prozent-Wahrscheinlichkeitsbereich der Verlustminderung durch die Bruttoinlandsnutzung verwendet"},
+        "it": {"description": "la confidenza del 20 per cento che la pagina iniziale usa per l'intervallo di probabilità dell'80 per cento della riduzione della perdita dell'utilizzo interno lordo"},
+        "fr": {"description": "la confiance de 20 pour cent que la page d'accueil utilise pour l'intervalle de probabilité de 80 pour cent de la réduction de la perte par l'utilisation intérieure brute"},
+        "es": {"description": "la confianza del 20 por ciento que la página de inicio usa para el intervalo de probabilidad del 80 por ciento de la reducción de la pérdida del uso interno bruto"},
+        "zh": {"description": "首页对国内使用总值所减少损失的 80% 概率区间采用的 20% 置信度"},
+        "ar": {"description": "درجة الثقة البالغة 20 في المئة التي تستخدمها الصفحة الرئيسية لنطاق الاحتمال البالغ 80 في المئة لخفض الخسارة بواسطة الاستخدام المحلي الإجمالي"}
+      },
       "number": 0.2
     },
     {
@@ -3279,6 +3327,14 @@
         "gross domestic usage gain for GDP mismeasurement potential loss"
       ],
       "description": "the potential loss of GDP mismeasurement per year of the start page table: the world GDP of 110.047109 trillion times the 0.258176 percent that the steering by the GDP costs per year by the loss calculator of GDP mismeasurement (problem_gdp_mismeasurement.json), 0.284115, rounded as the table shows it, so that it fits the steps of the slider",
+      "translations": {
+        "de": {"description": "der potenzielle Verlust pro Jahr durch die BIP-Fehlmessung aus der Tabelle der Startseite: das Welt-BIP von 110,047109 Billionen mal die 0,258176 Prozent, die die Steuerung nach dem BIP laut dem Verlustrechner der BIP-Fehlmessung (problem_gdp_mismeasurement.json) pro Jahr kostet, 0,284115, gerundet wie in der Tabelle gezeigt, damit er zu den Schritten des Schiebereglers passt"},
+        "it": {"description": "la perdita potenziale annua da misurazione errata del PIL della tabella della pagina iniziale: il PIL mondiale di 110,047109 migliaia di miliardi moltiplicato per lo 0,258176 per cento che l'indirizzo basato sul PIL costa ogni anno secondo il calcolatore della perdita da misurazione errata del PIL (problem_gdp_mismeasurement.json), 0,284115, arrotondata come la mostra la tabella, in modo che si adatti ai passi del cursore"},
+        "fr": {"description": "la perte potentielle par an due à la mauvaise mesure du PIB du tableau de la page d'accueil : le PIB mondial de 110,047109 billions multiplié par les 0,258176 pour cent que le pilotage selon le PIB coûte par an d'après le calculateur de la perte due à la mauvaise mesure du PIB (problem_gdp_mismeasurement.json), 0,284115, arrondie comme le tableau l'affiche, afin qu'elle corresponde aux pas du curseur"},
+        "es": {"description": "la pérdida potencial anual por medición errónea del PIB de la tabla de la página de inicio: el PIB mundial de 110,047109 billones multiplicado por el 0,258176 por ciento que cuesta al año guiarse por el PIB según la calculadora de la pérdida por medición errónea del PIB (problem_gdp_mismeasurement.json), 0,284115, redondeada como la muestra la tabla, para que se ajuste a los pasos del control deslizante"},
+        "zh": {"description": "首页表格中 GDP 误测每年的潜在损失：世界 GDP 110.047109 万亿乘以 GDP 误测损失计算器（problem_gdp_mismeasurement.json）得出的按 GDP 调控每年造成的 0.258176% 的代价，得 0.284115，并按表格显示的方式四舍五入，以符合滑块的步长"},
+        "ar": {"description": "الخسارة السنوية المحتملة للقياس الخاطئ للناتج المحلي الإجمالي في جدول الصفحة الرئيسية: الناتج المحلي الإجمالي العالمي البالغ 110.047109 تريليون مضروبًا في نسبة 0.258176 في المئة التي يكلفها التوجيه وفق الناتج المحلي الإجمالي سنويًا بحسب حاسبة خسارة القياس الخاطئ للناتج المحلي الإجمالي (problem_gdp_mismeasurement.json)، أي 0.284115، مقربة كما يعرضها الجدول، حتى تتوافق مع خطوات شريط التمرير"}
+      },
       "number": 0.28
     },
     {
@@ -3290,6 +3346,14 @@
         "gross domestic usage gain for GDP mismeasurement potential loss"
       ],
       "description": "the confidence of 15 percent that the start page uses for the 80 percent probability range of the potential loss of GDP mismeasurement",
+      "translations": {
+        "de": {"description": "die Konfidenz von 15 Prozent, die die Startseite für den 80-Prozent-Wahrscheinlichkeitsbereich des potenziellen Verlusts durch die BIP-Fehlmessung verwendet"},
+        "it": {"description": "la confidenza del 15 per cento che la pagina iniziale usa per l'intervallo di probabilità dell'80 per cento della perdita potenziale da misurazione errata del PIL"},
+        "fr": {"description": "la confiance de 15 pour cent que la page d'accueil utilise pour l'intervalle de probabilité de 80 pour cent de la perte potentielle due à la mauvaise mesure du PIB"},
+        "es": {"description": "la confianza del 15 por ciento que la página de inicio usa para el intervalo de probabilidad del 80 por ciento de la pérdida potencial por medición errónea del PIB"},
+        "zh": {"description": "首页对 GDP 误测潜在损失的 80% 概率区间采用的 15% 置信度"},
+        "ar": {"description": "درجة الثقة البالغة 15 في المئة التي تستخدمها الصفحة الرئيسية لنطاق الاحتمال البالغ 80 في المئة للخسارة المحتملة للقياس الخاطئ للناتج المحلي الإجمالي"}
+      },
       "number": 0.15
     }
   ],

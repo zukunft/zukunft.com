@@ -85,14 +85,11 @@ include_once paths::MODEL_USER . 'user_db.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::MODEL_VALUE . 'value_base.php';
 include_once paths::MODEL_VALUE . 'value_list.php';
-include_once paths::MODEL_WORD . 'triple_list.php';
 include_once paths::SHARED_CONST . 'chars.php';
-include_once paths::SHARED_ENUM . 'foaf_direction.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_TYPES . 'api_type_list.php';
 include_once paths::SHARED_TYPES . 'api_types.php';
 include_once paths::SHARED_TYPES . 'element_types.php';
-include_once paths::SHARED_TYPES . 'verbs.php';
 //include_once paths::SHARED_TYPES . 'system_time_type.php';
 include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED . 'library.php';
@@ -132,13 +129,10 @@ use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\value\value_list;
-use Zukunft\ZukunftCom\main\php\cfg\word\triple_list;
-use Zukunft\ZukunftCom\main\php\shared\enum\foaf_direction;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
 use Zukunft\ZukunftCom\main\php\shared\types\element_types;
-use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\main\php\shared\types\system_time_type;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
@@ -247,6 +241,9 @@ class result extends sandbox_value
     // the phrases that select the numbers used and if any of them is enough, decided once per
     // result, because each used list of the page asks for it (see used_phrase_selection)
     private ?array $used_selection = null;
+    // the phrase ids of the source group as the keys of a set and the group id that they are decoded of
+    private ?array $src_ids = null;
+    private int|string|null $src_ids_of = null;
     // the bigger table in which the fallback load looks for a result that its source group has
     // moved there (see load_moved), null if the result is in the table of its source group
     private ?sql_type $moved_table_type = null;
@@ -338,12 +335,21 @@ class result extends sandbox_value
      * @param array|null $db_row with the data directly from the database
      * @param user_message $msg to collect the mapping and loading problems
      * @param string $ext the table type e.g. to indicate if the id is int
+     * @param phrase_list|null $phr_lst the known phrases of the result, so that no phrase is loaded, also not the
+     *                                  source phrases, null to load both
      * @return bool true if the result has been mapped without problems
      */
-    private function row_mapper_with_phrases(?array $db_row, user_message $msg, string $ext): bool
+    private function row_mapper_with_phrases(
+        ?array       $db_row,
+        user_message $msg,
+        string       $ext,
+        ?phrase_list $phr_lst = null
+    ): bool
     {
         $result = $this->row_mapper_multi($db_row, $msg, $ext);
-        if ($result) {
+        if ($result and $phr_lst !== null) {
+            $this->grp()->set_phrase_list(clone $phr_lst);
+        } elseif ($result) {
             // the mapper has just set the groups, so the phrases are reloaded for them
             $this->load_phrases($msg, true);
         }
@@ -1135,9 +1141,10 @@ class result extends sandbox_value
      *
      * @param callable $load_sql creates the query for the given sql creator and table type
      * @param user_message $msg to collect the problems of the load
+     * @param phrase_list|null $phr_lst the known phrases of the result, null to load them (row_mapper_with_phrases)
      * @return bool true if the result has been found in one of the bigger tables
      */
-    private function load_moved(callable $load_sql, user_message $msg): bool
+    private function load_moved(callable $load_sql, user_message $msg, ?phrase_list $phr_lst = null): bool
     {
         global $db_con;
         $loaded = false;
@@ -1146,7 +1153,7 @@ class result extends sandbox_value
                 $qp = $load_sql($db_con->sql_creator(), $tbl_typ);
                 $db_row = $db_con->get1($qp, $msg);
                 if ($db_row !== false and $db_row !== null and $db_row !== []) {
-                    $this->row_mapper_with_phrases($db_row, $msg, $qp->ext);
+                    $this->row_mapper_with_phrases($db_row, $msg, $qp->ext, $phr_lst);
                     $loaded = true;
                 }
             }
@@ -1163,12 +1170,15 @@ class result extends sandbox_value
      *
      * @param group $grp to select the result
      * @param bool $by_source set to true to force the selection e.g. by source phrase group id
+     * @param bool $with_phrases false to take the phrases of the given group and leave out the source phrases, if
+     *                           only the number is needed e.g. of an operand of a value update job
      * @return bool true if result has been loaded
      */
-    function load_by_grp(group $grp, user_message $msg, bool $by_source = false): bool
+    function load_by_grp(group $grp, user_message $msg, bool $by_source = false, bool $with_phrases = true): bool
     {
         global $db_con;
         $result = false;
+        $phr_lst = $with_phrases ? null : $grp->phrase_list();
 
         if (!$grp->is_id_set()) {
             log_err('The result phrase group id and the user must be set ' .
@@ -1179,14 +1189,14 @@ class result extends sandbox_value
             if ($qp->name != '') {
                 $db_row = $db_con->get1($qp, $msg);
                 if ($db_row !== false and $db_row !== null and $db_row !== []) {
-                    $this->row_mapper_with_phrases($db_row, $msg, $qp->ext);
+                    $this->row_mapper_with_phrases($db_row, $msg, $qp->ext, $phr_lst);
                     $result = true;
                 }
             }
             // a result that its source group has moved to a bigger table has no row in its own table
             if (!$result) {
                 $load_sql = fn(sql_creator $sc, sql_type $typ) => $this->load_sql_by_grp_moved($sc, $grp, $typ);
-                $result = $this->load_moved($load_sql, $msg);
+                $result = $this->load_moved($load_sql, $msg, $phr_lst);
             }
             // e.g. an operand of the formula of the user reads the result of the user (element_group::add_figure)
             if ($result) {
@@ -2227,7 +2237,7 @@ class result extends sandbox_value
     {
         $res_lst = new result_list($this->get_user());
         $res_lst->load_depending($this->phr_lst(), false, $frm_cac, $msg);
-        foreach ($this->follower_rows($msg) as $row_lst) {
+        foreach ($this->follower_rows($frm_cac, $msg) as $row_lst) {
             $res_lst->load_depending($row_lst, true, $frm_cac, $msg);
         }
         return $res_lst;
@@ -2241,27 +2251,29 @@ class result extends sandbox_value
     {
         $result = false;
         if ($this->src_grp->is_id_set()) {
-            $grp_id = new group_id();
-            $src_ids = $grp_id->get_array($this->src_grp->id());
-            $result = (array_diff($phr_ids, $src_ids) == []);
+            // decoded once per source group, because a value update job asks each result of a formula many times
+            $src_id = $this->src_grp->id();
+            if ($this->src_ids === null or $this->src_ids_of !== $src_id) {
+                $this->src_ids = array_flip(new group_id()->get_array($src_id));
+                $this->src_ids_of = $src_id;
+            }
+            $result = (array_diff_key(array_flip($phr_ids), $this->src_ids) == []);
         }
         return $result;
     }
 
     /**
+     * @param formula_cache $frm_cac the "is follower of" triples read once per value update job
      * @param user_message $msg to report a problem of the load
      * @return array per phrase of this result that has a follower in its "is follower of" chain the phrases of this
      *               result with the follower instead, e.g. LISN, cumulative deviation, first child portfolio and CHF
      *               for the deviation of LISP
      */
-    private function follower_rows(user_message $msg): array
+    private function follower_rows(formula_cache $frm_cac, user_message $msg): array
     {
-        global $sys;
         $phr_lst = $this->phr_lst();
-        $trp_lst = new triple_list($this->get_user());
-        $trp_lst->load_by_phr_lst($phr_lst, $msg, $sys->verb(verbs::FOLLOW), foaf_direction::BOTH);
         $result = [];
-        foreach ($trp_lst->lst() as $trp) {
+        foreach ($frm_cac->followers($phr_lst, $msg) as $trp) {
             $before = $trp->get_to();
             $follower = $trp->get_from();
             if ($phr_lst->does_contain($before) and !$phr_lst->does_contain($follower)) {
@@ -2294,7 +2306,7 @@ class result extends sandbox_value
         }
         $res_add_phr_lst = null;
         $has_result_phrases = false;
-        $row = $this->calc_row($msg);
+        $row = $this->calc_row($msg, $frm_cac);
         $res_lst = $this->frm->build_result_list($row, $msg, $res_add_phr_lst, $has_result_phrases, $limit, $frm_cac);
         $with_number = [];
         foreach ($res_lst->lst() as $res) {
@@ -2335,25 +2347,14 @@ class result extends sandbox_value
      * e.g. LISN, first child portfolio and CHF for the cumulative deviation of LISN
      *
      * @param user_message $msg to report a problem of the load
+     * @param formula_cache|null $frm_cac the added phrases read once per value update job, null to read them here
      * @return phrase_list the phrases of the row of this result
      */
-    function calc_row(user_message $msg): phrase_list
+    function calc_row(user_message $msg, ?formula_cache $frm_cac = null): phrase_list
     {
-        $added = new phrase_list($this->get_user());
-        $exp = new expression($this->frm);
-        $exp->set_ref_text($this->frm->ref_text, $msg);
-        if ($exp->is_valid($msg)) {
-            foreach ($exp->load_result_phrases($msg)->lst() as $phr) {
-                $added->add($phr);
-            }
-        }
-        // without the automatic fix, because the row is only read
-        $this->frm->reload_wrd($msg, false);
-        if ($this->frm->name_phr != null) {
-            $added->add($this->frm->name_phr);
-        }
+        $frm_cac = $frm_cac ?? new formula_cache($this->get_user());
         $result = clone $this->phr_lst();
-        $result->remove($added);
+        $result->remove($frm_cac->added_phrases($this->frm, $msg));
         return $result;
     }
 

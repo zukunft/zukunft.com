@@ -214,6 +214,14 @@ class result_tests
         $t->assert_sql_update_user($sc, $res_main, $db_res_main, []);
         $t->assert_sql_update_user($sc, $res, $db_res, []);
         $t->assert_sql_update_user($sc, $usr_res_big_ex, $usr_db_res_big, []);
+        foreach ([$res_prime, $res_main, $res, $res_big] as $res_mark) {
+            $this->assert_sql_mark_of_all($t, $sc, $res_mark);
+        }
+        $test_name = 'the mark of a main result selects the row by the formula and not by the first phrase';
+        $sc->reset(sql_db::POSTGRES);
+        $mark_par = $t_res->result_main_max()->sql_mark_of_all($sc, true, false)->par;
+        $mark_frm_id = $mark_par[1] ?? 0;
+        $t->assert($test_name, $mark_frm_id, formula_names::SCALE_TO_SEC_ID);
         // the owner cannot be calculated again, so only this change of a result is logged
         foreach ([$t_res->result_prime(), $t_res->result_main(), $t_res->result(), $t_res->result_big()] as $res_own) {
             $res_own->set_last_update(new DateTime(values::TIME));
@@ -284,6 +292,22 @@ class result_tests
         $test_name = '... and a number without a stored one';
         $res->set_number(null);
         $t->assert_true($test_name, $res->differs_from_stored(self::TIE_TARGET));
+
+        // the job calculates a result again if its source group has all phrases of the changed number
+        $t->subheader($ts . 'source phrases');
+        $t_grp = new test_groups($t);
+        $res_src = $t_res->result_src_grp_big();
+        $src_ids = $t_grp->group_16()->phrase_list()->id_lst();
+        $test_name = 'a result is calculated of the phrases of its source group';
+        $t->assert_true($test_name, $res_src->has_source_phrases($src_ids));
+        $test_name = '... and of a part of them';
+        $t->assert_true($test_name, $res_src->has_source_phrases([$src_ids[0]]));
+        // negative: one phrase outside the source group is enough
+        $test_name = '... but not of a phrase that is not in the source group';
+        $t->assert_false($test_name, $res_src->has_source_phrases([$src_ids[0], word_names::POVERTY_ID]));
+        $test_name = '... also not of the phrases of the source group that it had before';
+        $res_src->set_src_grp($t_grp->group_prime_3());
+        $t->assert_false($test_name, $res_src->has_source_phrases($src_ids));
 
         // the job of a deleted value ends without a number and without an error for a result that has lost its input
         $t->subheader($ts . 'lost input');
@@ -941,6 +965,23 @@ class result_tests
         if ($result) {
             $sc->reset(sql_db::MYSQL);
             $t->assert_qp($res->sql_insert($sc, $msg), $sc->db_type, '', self::SQL_EXT_MOVED);
+        }
+    }
+
+    /**
+     * check the update of the outdated mark of the standard result and of the rows of all users
+     *
+     * @param test_cleanup $t the testing object with the error counter
+     * @param sql_creator $sc the sql creator that does not need a real database
+     * @param result $res the result whose table type is checked
+     */
+    private function assert_sql_mark_of_all(test_cleanup $t, sql_creator $sc, result $res): void
+    {
+        foreach ([false, true] as $usr_rows) {
+            foreach ([sql_db::POSTGRES, sql_db::MYSQL] as $db_type) {
+                $sc->reset($db_type);
+                $t->assert_qp($res->sql_mark_of_all($sc, true, $usr_rows), $db_type);
+            }
         }
     }
 

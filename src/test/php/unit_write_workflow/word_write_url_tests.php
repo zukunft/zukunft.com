@@ -139,16 +139,21 @@ class word_write_url_tests extends word_url_tests
         // login of user 1, the logout and the login of user 2
         $this->login_logout_login($t);
 
-        // the add of Hamburg via the add word button of a search with the suggestions of wikipedia
-        // and conceptnet, which are read live
-        $this->add_word_with_suggestions($t);
+        // the add of Bremen via the add word button of a search with the suggestions of wikipedia
+        // and conceptnet, which are read live; skipped for a word of the base data, because the
+        // suggestions are only for a new word and the cleanup would delete the word of the base data
+        $is_base_word = $this->is_base_word(word_names::BREMEN, $t);
+        $t->assert_false('the base data does not have the word ' . word_names::BREMEN, $is_base_word);
+        if (!$is_base_word) {
+            $this->add_word_with_suggestions($t);
+        }
 
 
         $t->subheader($this->ts . 'cleanup');
 
         // cleanup - fallback delete in case a workflow did not persist as expected
         $this->cleanup_test_words($t);
-        // the confirmed triples of Hamburg have set the verb "is a" as the last used verb of usr1
+        // the confirmed triples of Bremen have set the verb "is a" as the last used verb of usr1
         $t->cleanup_last_used();
 
     }
@@ -770,8 +775,8 @@ class word_write_url_tests extends word_url_tests
      * @param test_cleanup $t the test environment
      */
     /**
-     * the add of Hamburg via the add word button of a search: the button reads the description of the
-     * wikipedia page Hamburg and the 'is a' concepts of conceptnet, which fill the add view, and the
+     * the add of Bremen via the add word button of a search: the button reads the description of the
+     * wikipedia page Bremen and the 'is a' concepts of conceptnet, which fill the add view, and the
      * confirm writes the word with its references and 'is a' triples; the suggestions are read live, so
      * the steps are checked by their result and not by page snapshots; while the conceptnet api does not
      * answer, the triples come from the "instance of" items of wikidata, and if neither answers, the info
@@ -783,15 +788,15 @@ class word_write_url_tests extends word_url_tests
     {
         $msg = new user_message($t->usr1);
         $t->subheader($this->ts . 'add word suggestions');
-        $this->cleanup_hamburg($t);
+        $this->cleanup_suggested_word($t);
         // usr1 requests the add and not usr2 of the login workflow before (see wf_start), because the
         // confirmed triples set the verb as the last used verb of the requesting user
         $usr_ui = new user_ui($t->usr1->api_json());
 
-        // the url of the add word button of the search of Hamburg (see system_page::add_word_button)
+        // the url of the add word button of the search of Bremen (see system_page::add_word_button)
         $btn_url = [
             url_var::MASK => views::WORD_ADD_DETAIL_ID,
-            url_var::NAME => word_names::HAMBURG,
+            url_var::NAME => word_names::BREMEN,
             url_var::STEP => url_var::STEP_CONFIRM,
             url_var::REFRESH => url_var::REFRESH_SUGGEST,
         ];
@@ -801,16 +806,16 @@ class word_write_url_tests extends word_url_tests
         $t->assert_false($test_name, array_key_exists(url_var::STEP, $add_url));
         // negative: the steps of the collection are shown only below the loading text, not on the add view
         $test_name = '... without the steps of the collection e.g. the wikipedia page';
-        $wiki_url = ref_types::WIKIPEDIA_PAGE_URL . word_names::HAMBURG;
+        $wiki_url = ref_types::WIKIPEDIA_PAGE_URL . word_names::BREMEN;
         $t->assert_text_not_contains($test_name, $sug_msg->get_last_info_html(), $wiki_url);
-        $test_name = '... with the description of the wikipedia page ' . word_names::HAMBURG;
+        $test_name = '... with the description of the wikipedia page ' . word_names::BREMEN;
         $t->assert_true($test_name, ($add_url[url_var::DESCRIPTION] ?? '') != '');
         $test_name = '... and at least the wikipedia and the wikidata reference';
         $t->assert_true($test_name, count(url_var::ref_rows($add_url)) >= 2);
         $parents = array_column(url_var::triple_rows($add_url), url_var::PHRASE_TO);
         if ($parents == []) {
             $test_name = '... and without a group of conceptnet and wikidata the info that no triple is suggested';
-            $t->assert_text_contains($test_name, $sug_msg->get_last_info_html(), word_names::HAMBURG);
+            $t->assert_text_contains($test_name, $sug_msg->get_last_info_html(), word_names::BREMEN);
         }
         // only the parent words that the confirm adds are removed again, never e.g. the city of the base data
         $new_parents = [];
@@ -825,10 +830,10 @@ class word_write_url_tests extends word_url_tests
         $cnf_url[url_var::STEP] = url_var::STEP_CONFIRMED;
         $req = new user_request(new user_message_ui($usr_ui), $this->ui->dto, true, true);
         $this->ui->execute_and_next($cnf_url, $req);
-        $test_name = 'the confirm of the suggestions writes the word ' . word_names::HAMBURG;
+        $test_name = 'the confirm of the suggestions writes the word ' . word_names::BREMEN;
         $t->assert_msg($test_name, $req->msg);
         $wrd = new word($t->usr1);
-        $wrd->load_by_name(word_names::HAMBURG, $msg);
+        $wrd->load_by_name(word_names::BREMEN, $msg);
         $t->assert_true($test_name, $wrd->id() > 0, $t::TIMEOUT_LIMIT_PAGE_LONG);
         $test_name = '... with the description of wikipedia';
         $t->assert($test_name, $wrd->description ?? '', $add_url[url_var::DESCRIPTION] ?? '');
@@ -841,7 +846,19 @@ class word_write_url_tests extends word_url_tests
         $trp_lst->load_by_phr($wrd->phrase(), $msg);
         $t->assert($test_name, $trp_lst->count(), count($parents));
 
-        $this->cleanup_hamburg($t, $new_parents);
+        $this->cleanup_suggested_word($t, $new_parents);
+    }
+
+    /**
+     * @param string $name the name of the word that a workflow adds and deletes e.g. "Bremen"
+     * @param test_cleanup $t the test environment
+     * @return bool true if the pod has a word with this name that the system user owns
+     */
+    private function is_base_word(string $name, test_cleanup $t): bool
+    {
+        $msg = new user_message($t->usr_system);
+        $wrd = new word($t->usr_system);
+        return ($wrd->load_by_name($name, $msg) > 0 and $wrd->owner_id() == $t->usr_system->id());
     }
 
     /**
@@ -858,19 +875,19 @@ class word_write_url_tests extends word_url_tests
     }
 
     /**
-     * remove Hamburg with its triples and references and the parent words that the workflow has added,
+     * remove Bremen with its triples and references and the parent words that the workflow has added,
      * also the leftovers of an earlier run of the workflow
      *
      * @param test_cleanup $t the test environment
      * @param array $new_parents the names of the parent words that the workflow has added
      * @return void
      */
-    private function cleanup_hamburg(test_cleanup $t, array $new_parents = []): void
+    private function cleanup_suggested_word(test_cleanup $t, array $new_parents = []): void
     {
         $msg = new user_message($t->usr1);
         // loaded by the system user, so that a triple excluded by a test user is found too
         $wrd = new word($t->usr_system);
-        if ($wrd->load_by_name(word_names::HAMBURG, $msg) > 0) {
+        if ($wrd->load_by_name(word_names::BREMEN, $msg) > 0) {
             $trp_lst = new triple_list($t->usr_system);
             $trp_lst->load_by_phr($wrd->phrase(), $msg);
             // the change log of a test row is removed before the row (see docs/llm/testing.md)
@@ -883,23 +900,23 @@ class word_write_url_tests extends word_url_tests
                 }
                 $t->cleanup_change_log($trp, [$trp->name()]);
                 // by the owner, because e.g. a triple of usr2 is only excluded by the delete of usr1,
-                // which keeps Hamburg and the parent words in use (see word::used_by_data)
+                // which keeps Bremen and the parent words in use (see word::used_by_data)
                 $t->del_by_owner($trp, $msg);
             }
             $t->cleanup_leftover_refs($wrd->phrase(), $msg);
         }
-        $t->cleanup_change_log($wrd, [word_names::HAMBURG]);
-        $t->write_named_cleanup($wrd, word_names::HAMBURG);
+        $t->cleanup_change_log($wrd, [word_names::BREMEN]);
+        $t->write_named_cleanup($wrd, word_names::BREMEN);
         $new_parents = array_unique($new_parents);
         $t->cleanup_change_log($wrd, $new_parents);
         foreach ($new_parents as $parent) {
             $t->write_named_cleanup(new word($t->usr1), $parent);
         }
-        $t->assert_msg($this->ts . 'cleanup of ' . word_names::HAMBURG, $msg);
+        $t->assert_msg($this->ts . 'cleanup of ' . word_names::BREMEN, $msg);
     }
 
     /**
-     * @param string $name the name of a parent word of Hamburg e.g. "big city"
+     * @param string $name the name of a parent word of Bremen e.g. "big city"
      * @param test_cleanup $t the test environment
      * @return bool true if the pod has a word with this name that a test user owns
      */
