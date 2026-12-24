@@ -413,13 +413,14 @@ class a_selected_test extends all_unit_tests
         //new config_tests()->run($this);
         // only an admin or the system saves an ip range, also by the import (security finding 3)
         //new ip_range_tests()->run($this);
-        // every translation file has a text for every message e.g. the new it.yaml
-        //new coding_rule_tests()->run($this);
+        // every translation file has a text for every message e.g. the refused database reset
+        new coding_rule_tests()->run($this);
         // a page cut by the time limit of the pod does not replace the snapshot of the complete page
         // and the last loading step of a cut page names where the pod has stopped (log 2026-12-18_npp_page_loading.md)
         //new coding_rule_tests()->html_cut_page_tests($this);
         //new change_link_validation_tests()->run($this);
-        //new sql_tests()->run($this);
+        // a database reset only in dev and no setup outside dev of a database that has tables
+        new sql_tests()->run($this);
         // a warning is written to the sys_log, the reset of the sys_log throttle keeps its file, a throttle file
         // that cannot be written is noted once per time window in the text error log and a text error log that cannot
         // be written in the log of php; the status line of a slow api call names the last data step and sql;

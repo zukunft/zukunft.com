@@ -144,7 +144,7 @@ db_object: $dbo, $dbo_ui, $obj
 db_object_multi: $dbo
 element_group: $elm_grp, $elm_grp_ui
 element_group_list: $elm_grp_lst, $result
-element_list: $db_lst, $elm_lst, $frm_elm_lst, $result
+element_list: $db_lst, $elm_lst, $empty_lst, $frm_elm_lst, $not_loaded_lst, $other_lst, $own_lst, $result
 element_type: $elm_typ
 export: $exp
 export_type_list: $exp_typ, $exp_typ_lst

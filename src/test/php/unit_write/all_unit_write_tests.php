@@ -38,6 +38,7 @@ use Zukunft\ZukunftCom\main\php\cfg\application;
 use Zukunft\ZukunftCom\main\php\cfg\const\def;
 use Zukunft\ZukunftCom\main\php\cfg\const\files;
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\db\db_check;
 use Zukunft\ZukunftCom\main\php\cfg\import\import_file;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox;
 use Zukunft\ZukunftCom\main\php\cfg\system\ip_range;
@@ -59,6 +60,7 @@ use Zukunft\ZukunftCom\test\php\utils\all_tests;
 use const Zukunft\ZukunftCom\test\php\utils\ERROR_LIMIT;
 use const Zukunft\ZukunftCom\test\php\utils\INTEGRATION_TEST;
 
+include_once paths::DB . 'db_check.php';
 include_once paths::MODEL_CONST . 'def.php';
 include_once paths::MODEL_IMPORT . 'import_file.php';
 include_once paths::MODEL_SYSTEM . 'ip_range.php';
@@ -239,13 +241,27 @@ class all_unit_write_tests extends all_unit_read_tests
     }
 
     /**
-     * recreate the database to test the database setup script
-     * TODO Prio 1 make sure that this can never be called in PROD
+     * recreate the database to test the database setup script, but only if the database may be reset
      *
      * @param user_message $msg to collect the messages that should be shown to the user immediately
      * @return void
      */
     function run_db_recreate(user_message $msg): void
+    {
+        global $db_con;
+
+        if (new db_check()->check_reset($db_con, $msg)) {
+            $this->db_recreate($msg);
+        }
+    }
+
+    /**
+     * recreate the database without a check, so called only by run_db_recreate
+     *
+     * @param user_message $msg to collect the messages that should be shown to the user immediately
+     * @return void
+     */
+    private function db_recreate(user_message $msg): void
     {
         global $db_con;
         global $sys;

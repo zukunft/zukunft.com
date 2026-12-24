@@ -2,10 +2,10 @@
 
 /*
 
-    reset_db.php - drop and recreate the database.
+    reset_db.php - set up an empty database and, only in dev, drop and recreate an existing one.
     ------------
 
-    TODO Prio 1 FOR DEVELOPMENT ONLY! Remove completely before production.
+    In prod and test a database with any table is never changed (sql_db::setup_db, db_check::reset_allowed).
 
 
     This file is part of zukunft.com - calc with words
@@ -61,8 +61,10 @@ include_once test_paths::CREATE . 'test_db_load.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
+include_once paths::DB . 'db_check.php';
 include_once paths::MODEL_SYSTEM . 'job_runner.php';
 
+use Zukunft\ZukunftCom\main\php\cfg\db\db_check;
 use Zukunft\ZukunftCom\main\php\cfg\log_text\text_log_format;
 use Zukunft\ZukunftCom\main\php\cfg\system\job_runner;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
@@ -80,7 +82,7 @@ putenv(ENV_DB_SETUP . '=' . ENV_DB_SETUP_ON);
 
 // open database and display header
 $app = new test_app();
-$db_con = $app->start("db reset", $msg, true);
+$db_con = $app->start(test_app::DB_RESET, $msg, true);
 
 if ($db_con->is_open()) {
 
@@ -104,7 +106,11 @@ if ($db_con->is_open()) {
             $msg_ui = new user_message_ui($usr_ui);
             $ui->load_dummy_cache_from_test_resources($msg_ui, file_get_contents(test_files::TYPE_LISTS_CACHE));
 
-            if (getenv(ENVIRONMENT) == ENV_DEV) {
+            if (getenv(ENVIRONMENT) == ENV_DEV and !new db_check()->check_reset($db_con, $msg)) {
+                // e.g. a wrong ENV in the .env of a prod pod
+                echo $msg->all_message_text() . "\n";
+                $t->dsp_internal_errors();
+            } elseif (getenv(ENVIRONMENT) == ENV_DEV) {
 
                 // run the unit tests and reset the database
                 $t = new all_tests();

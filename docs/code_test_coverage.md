@@ -13,9 +13,9 @@ src/main/php, api, http or src/test/php calls, for the developer to decide per
 function whether it is removed or kept; a function whose name appears as a quoted
 text may be called by name e.g. as a callable or a property hook and is marked
 
-2188 of 6996 public functions have at least 2 unit test calls; the 4586 functions below do not; the 222 functions of the last section are called nowhere
+2190 of 7000 public functions have at least 2 unit test calls; the 4588 functions below do not; the 222 functions of the last section are called nowhere
 
-## 1759 functions of main backend have no test at all
+## 1760 functions of main backend have no test at all
 
 ```
 \-- application
@@ -238,6 +238,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- load_sql_by_url - 0 unit test calls
     \-- restore_session_token - 0 unit test calls
 \-- db_check
+    \-- check_reset - 0 unit test calls
     \-- db_check - 0 unit test calls
     \-- db_move_time_phrase_to_group - 0 unit test calls
     \-- db_upgrade_0_0_3 - 0 unit test calls
@@ -423,7 +424,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- db_ready - 0 unit test calls shared by 12 classes
     \-- del_links - 0 unit test calls shared by 9 classes
     \-- del_usr_cfg_exe - 0 unit test calls shared by 3 classes
-    \-- delete_elements - 0 unit test calls
     \-- element_refresh_or_delete - 0 unit test calls
     \-- formula_word - 0 unit test calls
     \-- generate_ref_text - 0 unit test calls shared by 2 classes
@@ -1239,6 +1239,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- get_tables - 0 unit test calls
     \-- get_usr_field - 0 unit test calls shared by 2 classes
     \-- get_value_2key - 0 unit test calls
+    \-- has_any_table - 0 unit test calls
     \-- has_column - 0 unit test calls shared by 2 classes
     \-- has_key - 0 unit test calls
     \-- has_query - 0 unit test calls
@@ -3020,7 +3021,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- time_lst - 0 unit test calls shared by 3 classes
 ```
 
-## 1258 functions of main backend have incomplete tests
+## 1259 functions of main backend have incomplete tests
 
 ```
 \-- change
@@ -3338,6 +3339,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- can_be_ready - 2 unit test calls shared by 8 classes
     \-- db_fields_all - 2 unit test calls shared by 43 classes
     \-- db_fields_changed - 45 unit test calls shared by 44 classes
+    \-- delete_elements - 1 unit test calls
     \-- delta - 3 unit test calls shared by 32 classes
     \-- diff_msg - 49 unit test calls shared by 28 classes
     \-- fill - 20 unit test calls shared by 37 classes

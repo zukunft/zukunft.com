@@ -1781,6 +1781,7 @@ messages:
   "The zukunft.com backend is older than the database used. This may cause damage on the database. Please upgrade the backend program.": "zukunft.com 后端比所使用的数据库旧。这可能会损坏数据库。请升级后端程序。"
   "The zukunft.com database is empty, but the setup of the database is switched off. Please check the database connection or set DB_SETUP=true in the .env file to create the database.": "zukunft.com 数据库为空，但数据库设置已关闭。请检查数据库连接，或在 .env 文件中设置 DB_SETUP=true 以创建数据库。"
   "The zukunft.com database has been set up, but DB_SETUP could not be switched off in the .env file. Please set DB_SETUP=false by hand, so that an empty database is not set up again.": "zukunft.com 数据库已设置完成，但无法在 .env 文件中关闭 DB_SETUP。请手动设置 DB_SETUP=false，以免再次设置空数据库。"
+  "The reset of the zukunft.com database has been refused, because it deletes all data. It is only possible if the environment is dev in the .env file and in the config table of the database.": "zukunft.com 数据库的重置已被拒绝，因为重置会删除所有数据。只有当 .env 文件和数据库的 config 表中的环境均为 dev 时才能重置。"
   "The setup of the zukunft.com database has been refused, because the database is not empty. Please reset the database by hand if it should really be created again.": "zukunft.com 数据库的设置已被拒绝，因为数据库不为空。如果确实需要重新创建数据库，请手动重置数据库。"
   "The zukunft.com database is just being set up. Please try again in some minutes.": "zukunft.com 数据库正在设置中。请几分钟后再试。"
   "The json to import is bigger than the import limit of z$VarValueCheck$z MB, so nothing has been imported; please split the file into smaller parts.": "要导入的 JSON 超过了 z$VarValueCheck$z MB 的导入上限，因此未导入任何内容；请将文件拆分为较小的部分。"

@@ -59,6 +59,7 @@ include_once test_paths::UTILS . 'test_base.php';
 include_once test_paths::UTILS . 'all_tests.php';
 include_once test_paths::CREATE . 'test_db_load.php';
 
+use Zukunft\ZukunftCom\main\php\cfg\db\db_check;
 use Zukunft\ZukunftCom\main\php\cfg\log_text\text_log_format;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
@@ -97,7 +98,7 @@ if ($start_usr->id() > 0) {
         $ui->load_dummy_cache_from_test_resources($msg_ui, file_get_contents(test_files::TYPE_LISTS_CACHE));
 
         // the database is dropped, so like reset_db.php this runs only on a development pod
-        if (getenv(ENVIRONMENT) == ENV_DEV) {
+        if (new db_check()->check_reset($db_con, $msg)) {
 
             // the unit tests upfront, because a re-pin on a broken code base is useless
             $t->run_unit($ui);
@@ -138,7 +139,8 @@ if ($start_usr->id() > 0) {
             // end the admin session used for the api calls of the test scripts
             $t->api_logout();
         } else {
-            echo 'The database recreation is only allowed on a development pod.' . "\n";
+            echo 'The database recreation is only allowed on a development pod. '
+                . $msg->all_message_text() . "\n";
         }
 
         // display the test results

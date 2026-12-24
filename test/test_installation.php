@@ -79,7 +79,7 @@ global $sys;
 // open database and display header
 $app = new test_app();
 $msg = new user_message();
-$db_con = $app->start("installation tests", $msg);
+$db_con = $app->start(test_app::INSTALLATION_TESTS, $msg);
 // an error for the install if the check could not run, because then no summary names the errors
 $exit_code = job_runner::EXIT_OK;
 

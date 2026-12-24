@@ -136,6 +136,24 @@ class install_steps_tests
     // the function of install.sh with the full load, which is skipped on prod, and the end of this condition
     const string INSTALL_LOAD = 'loadZukunft';
     const string INSTALL_IF_END = "\n    fi\n";
+    // the function of install.sh that runs the tests, which are skipped on prod by the condition
+    const string INSTALL_TEST = 'testZukunft';
+    const string INSTALL_NOT_PROD = 'if [[ "$ENV" != "prod" ]]; then';
+    // the function of install.sh that creates the database, run with commands that only write their parameters: sudo
+    // answers the question for the database with the number of the found databases, a text if the question fails
+    const string INSTALL_POSTGRES = 'installAndConfigurePostgresql';
+    const string INSTALL_POSTGRES_STUBS = 'apt-get() { :; }; sleep() { :; }; psql() { :; }' . "\n"
+        . 'sudo() { echo "$*" >&2; if [[ "$*" == *pg_database* ]]; then echo "$DB_COUNT"; fi; }' . "\n";
+    const string SQL_DROP_DATABASE = 'DROP DATABASE';
+    const string SQL_CREATE_DATABASE = 'CREATE DATABASE';
+    const string DB_FOUND = '1';
+    const string DB_MISSING = '0';
+    const string DB_UNKNOWN = '';
+    // the condition of the role that refuses to recreate a database of prod or test
+    const string ROLE_RESET_ONLY_DEV = "- not (zukunft_env != 'dev' and zukunft_reset_existing_db | bool)";
+    // the switch of the role as install.sh ansible writes it
+    const string VARS_RESET_ON = 'zukunft_reset_existing_db: true';
+    const string VARS_RESET_OFF = 'zukunft_reset_existing_db: false';
     // a call in install.sh that is switched off
     const string INSTALL_CALL_COMMENTED = '# php "$WWW_ROOT/test/test.php"';
     // a function of install.sh e.g. "testZukunft() {" with its lines up to the "}" at the start of a line
@@ -539,6 +557,7 @@ class install_steps_tests
         $diff = $t_pin->code_id_diff($no_code_twice, $no_code_twice, view::class);
         $t->assert($test_name, $diff, '');
 
+        $this->run_no_reset($t, $ts);
         $this->run_set_env($t, $ts);
         $this->run_ansible($t, $ts);
         $this->run_docker($t, $ts);
@@ -547,6 +566,55 @@ class install_steps_tests
         $this->run_file_rights($t, $ts);
         $this->run_log_files($t, $ts);
         $this->run_web_user($t, $ts);
+    }
+
+    /**
+     * an install never deletes the database of a prod or test pod
+     * @param test_cleanup $t the test environment
+     * @param string $ts the name of the test section
+     * @return void
+     */
+    private function run_no_reset(test_cleanup $t, string $ts): void
+    {
+        $t->subheader($ts . 'no reset of an existing database');
+        $install_text = (string)file_get_contents(test_files::INSTALL_SCRIPT);
+        $test_name = 'install.sh recreates an existing database in dev';
+        [$exit_code, $calls] = $this->run_install_postgres($install_text, ENV_DEV, self::DB_FOUND);
+        $t->assert($test_name, $exit_code, 0);
+        $t->assert_text_contains($test_name, $calls, self::SQL_DROP_DATABASE);
+        $test_name = '... and creates a missing one in prod without a drop';
+        [$exit_code, $calls] = $this->run_install_postgres($install_text, ENV_PROD, self::DB_MISSING);
+        $t->assert($test_name, $exit_code, 0);
+        $t->assert_text_contains($test_name, $calls, self::SQL_CREATE_DATABASE);
+        $t->assert_text_not_contains($test_name, $calls, self::SQL_DROP_DATABASE);
+        // negative: the user data of a pod would else be lost by a second install
+        foreach ([ENV_PROD, ENV_UA, ''] as $env) {
+            foreach ([self::DB_FOUND, self::DB_UNKNOWN] as $db_count) {
+                $test_name = '... but stops before any change with ENV "' . $env . '" and count "' . $db_count . '"';
+                [$exit_code, $calls] = $this->run_install_postgres($install_text, $env, $db_count);
+                $t->assert($test_name, $exit_code, self::EXIT_STOPPED);
+                $t->assert_text_not_contains($test_name, $calls, self::SQL_DROP_DATABASE);
+                $t->assert_text_not_contains($test_name, $calls, self::INSTALL_USER_CREATE);
+            }
+        }
+
+        $test_name = 'install.sh runs the tests, which write test rows, not on prod';
+        $test_lines = $this->install_function($install_text, self::INSTALL_TEST);
+        [$before, $not_prod] = explode(self::INSTALL_NOT_PROD, $test_lines, 2) + ['', ''];
+        [$inside, $after] = explode(self::INSTALL_IF_END, $not_prod, 2) + ['', ''];
+        $t->assert($test_name, $this->install_steps($before . $after), []);
+        $test_name = '... but on the other pods';
+        $t->assert($test_name, $this->install_steps($inside), [self::TEST_STEP]);
+
+        $test_name = 'the ansible role refuses to recreate a database of prod or test';
+        $role_text = (string)file_get_contents(test_files::ANSIBLE_MAIN_TASKS);
+        $t->assert_text_contains($test_name, $role_text, self::ROLE_RESET_ONLY_DEV);
+        $test_name = 'install.sh ansible asks the role to recreate the database in dev';
+        $t->assert_text_contains($test_name, $this->ansible_vars(ENV_DEV), self::VARS_RESET_ON);
+        $test_name = '... but not in prod';
+        $t->assert_text_contains($test_name, $this->ansible_vars(ENV_PROD), self::VARS_RESET_OFF);
+        $test_name = '... nor in test';
+        $t->assert_text_contains($test_name, $this->ansible_vars(ENV_UA), self::VARS_RESET_OFF);
     }
 
     /**
@@ -1108,6 +1176,35 @@ class install_steps_tests
         // sourced, so that only the function runs; "$@" are the arguments after the name of the script
         $code = 'source ' . self::SET_ENV . ' && "$@"';
         return $this->run_bash($folder, ['-c', $code, 'bash', ...$arguments]);
+    }
+
+    /**
+     * run the function of install.sh that creates the database, but with commands that change nothing
+     * @param string $script the text of install.sh
+     * @param string $env the environment of the .env e.g. ENV_PROD
+     * @param string $db_count the answer to the question for the number of databases with the name of the .env
+     * @return array the exit code and the output with the parameters of each sudo call
+     */
+    private function run_install_postgres(string $script, string $env, string $db_count): array
+    {
+        $code = self::INSTALL_POSTGRES_STUBS . 'ENV="$1"; DB_COUNT="$2"; PGSQL_DATABASE=zukunft' . "\n"
+            . self::INSTALL_POSTGRES . "() {\n" . $this->install_function($script, self::INSTALL_POSTGRES) . "}\n"
+            . self::INSTALL_POSTGRES;
+        return $this->run_bash(sys_get_temp_dir(), ['-c', $code, 'bash', $env, $db_count]);
+    }
+
+    /**
+     * @param string $env the environment of the .env e.g. ENV_PROD
+     * @return string the vars file that install.sh ansible writes for the environment
+     */
+    private function ansible_vars(string $env): string
+    {
+        $folder = $this->set_env_copy();
+        file_put_contents($folder . self::ENV_FILE, ENVIRONMENT . '=' . $env . "\n");
+        $this->run_set_env_function($folder, ['writeAnsibleVars', self::ENV_FILE, self::ANSIBLE_VARS]);
+        $result = (string)file_get_contents($folder . self::ANSIBLE_VARS);
+        $this->remove_folder($folder);
+        return $result;
     }
 
     /**

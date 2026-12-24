@@ -204,10 +204,10 @@ writeVault() {
     appendYamlVars "$env_file" "$vault_file" "!unsafe " "" "${VAULT_KEYS[@]}"
 }
 
-# $1 the .env, $2 the vars file; the install of a new pod, which recreates an existing database as the intro of
-# install.sh says, with the tests and the full load except on prod like install.sh
+# $1 the .env, $2 the vars file; the install of a new pod, which recreates an existing database only in dev as the
+# intro of install.sh says, with the tests and the full load except on prod like install.sh
 writeAnsibleVars() {
-    local env_file="$1" vars_file="$2" prefix db="postgres" run_tests=true
+    local env_file="$1" vars_file="$2" prefix db="postgres" run_tests=true reset_db=false
     prefix=$(dbPrefix "$env_file")
     if [[ "$prefix" == "MYSQL_" ]]; then
         db="mariadb"
@@ -215,11 +215,14 @@ writeAnsibleVars() {
     if [[ "$(envValue "$env_file" ENV)" == "prod" ]]; then
         run_tests=false
     fi
+    if [[ "$(envValue "$env_file" ENV)" == "dev" ]]; then
+        reset_db=true
+    fi
     {
         echo "# created by script/set_env.sh from the .env"
         echo "zukunft_db: $db"
         echo "zukunft_initial_install: true"
-        echo "zukunft_reset_existing_db: true"
+        echo "zukunft_reset_existing_db: $reset_db"
         echo "zukunft_run_tests: $run_tests"
     } > "$vars_file"
     appendYamlVars "$env_file" "$vars_file" "" "" "${ROLE_VAR_KEYS[@]}"

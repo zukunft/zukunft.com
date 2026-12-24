@@ -24,8 +24,9 @@
         that:
           - "zukunft_branch == {'prod': 'master', 'test': 'release', 'dev': 'develop'}[zukunft_env]"
           - not (zukunft_env == 'prod' and zukunft_run_tests | bool)
+          - not (zukunft_env != 'dev' and zukunft_reset_existing_db | bool)
           - zukunft_db in ['postgres', 'mariadb']
-        fail_msg: "{{ zukunft_env }} expects another branch than {{ zukunft_branch }}, prod is never tested and the database must be postgres or mariadb"
+        fail_msg: "{{ zukunft_env }} expects another branch than {{ zukunft_branch }}, prod is never tested, only a dev database is ever recreated and the database must be postgres or mariadb"
       tags: [zukunft]
 
     - name: Install the packages

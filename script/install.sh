@@ -95,7 +95,7 @@ displayIntro() {
     printf "\n"
     echo "This script will install a debian based LAPP stack and a zukunft.com pod"
     printf "\n"
-    echo "and it will recreated the zukunft database if it exists"
+    echo "and only with ENV=dev in the .env it will recreate the zukunft database if it exists, else it stops then"
     printf "\n\n"
     read -rp "Press enter to continue or CTRL+C to exit and keep the database named zukunft"
 }
@@ -286,6 +286,20 @@ installAndConfigurePostgresql() {
     # TODO Prio 1 use the generated or give db password in the php code
     # TODO Prio 2 add postgres admin username and password if postgres is ready running and the standard user name is changed
     # TODO Prio 1 secure the standard postgres user name after install
+
+    # an existing database may have user data, so only dev recreates it; else stop before any change of the database
+    # server, also if the question fails
+    if [[ "$ENV" != "dev" ]]; then
+        local db_query="SELECT count(*) FROM pg_database WHERE datname = '$PGSQL_DATABASE'"
+        local db_count
+        db_count=$(sudo -u postgres psql -d postgres -U postgres -tAc "$db_query")
+        if [[ "$db_count" != "0" ]]; then
+            echo -e "${RED}The database $PGSQL_DATABASE exists or cannot be checked, so nothing is changed.${NC}"
+            echo "Only with ENV=dev it is recreated; remove the database by hand if it is really not needed any more."
+            exit 1
+        fi
+    fi
+
     # create the user only on the first install, because a second install keeps it, so creating it again would fail;
     # else the password of the .env, so that the pod can log in also if it has changed, like the ansible role does
     local user_query="SELECT 1 FROM pg_roles WHERE rolname = '$PGSQL_USERNAME'"
@@ -299,7 +313,9 @@ installAndConfigurePostgresql() {
         sudo -u postgres psql -d postgres -U postgres -v ON_ERROR_STOP=1 <<< "ALTER USER $PGSQL_USERNAME WITH PASSWORD '$PGSQL_PASSWORD';"
     fi
     # drop any old database with the same name; if exists, because a new server has none, which is no error
-    sudo -u postgres psql -d postgres -U postgres -c "DROP DATABASE IF EXISTS $PGSQL_DATABASE"
+    if [[ "$ENV" == "dev" ]]; then
+        sudo -u postgres psql -d postgres -U postgres -c "DROP DATABASE IF EXISTS $PGSQL_DATABASE"
+    fi
     # create the database
     sudo -u postgres psql -d postgres -U postgres -c "CREATE DATABASE $PGSQL_DATABASE WITH OWNER $PGSQL_USERNAME ENCODING 'UTF8';"
     # TODO Prio 2 if the database existed change the owner of the tables or drop all tables
@@ -392,8 +408,7 @@ installZukunft() {
     # force to reread to www root ?
     systemctl restart apache2
 
-    # create the zukunft.com database tables
-    # TODO Prio 1 remove or deactivate the reset_db.php script in prod after successful install
+    # create the zukunft.com database tables; outside dev the script never changes a database that has tables
     runAndCountErrors runPhp "$WWW_ROOT/test/reset_db.php"
 
     # the initial users now exist in the database with a bcrypt-hashed password, so the cleartext
@@ -475,14 +490,16 @@ configureServerAdmin() {
 testZukunft() {
     echo -e "\n${GREEN}Test zukunft.com ...${NC}"
 
-    # test the zukunft.com; the errors of its summary are not counted, because the first run on a new pod has errors,
-    # but an exit code other than 0 is, by the ERR trap
-    runPhp "$WWW_ROOT/test/test.php"
+    # like the ansible role never on prod, because the tests write test rows
+    if [[ "$ENV" != "prod" ]]; then
+        # test the zukunft.com; the errors of its summary are not counted, because the first run on a new pod has
+        # errors, but an exit code other than 0 is, by the ERR trap
+        runPhp "$WWW_ROOT/test/test.php"
 
-    # TODO Prio 2 remove the test again the zukunft.com by fixing the errors in the first run
-    runAndCountErrors runPhp "$WWW_ROOT/test/test.php"
+        # TODO Prio 2 remove the test again the zukunft.com by fixing the errors in the first run
+        runAndCountErrors runPhp "$WWW_ROOT/test/test.php"
+    fi
 
-    # TODO Prio 1 if ENV is prod, remove the test script to avoid database reset by mistake
     # TODO Prio 2 if ENV is release add und use a script to clone the database from prod
 
     sleep 3

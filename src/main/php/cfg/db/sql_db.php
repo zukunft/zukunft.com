@@ -40,6 +40,7 @@ use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 include_once paths::DB . 'sql_par_type.php';
 include_once paths::DB . 'sql_creator.php';
 include_once paths::DB . 'sql_sync_sequences.php';
+//include_once paths::DB . 'db_check.php';
 include_once paths::MODEL_CONST . 'def.php';
 include_once paths::MODEL_CONST . 'files.php';
 include_once paths::MODEL_COMPONENT . 'component.php';
@@ -1236,7 +1237,8 @@ class sql_db
     function setup_db(user_message $msg): bool
     {
         // the setup starts with a reset that drops all tables, so a database with a config table, which may hold user
-        // data, is never set up again e.g. after a connection that has failed only for a moment
+        // data, is never set up again e.g. after a connection that has failed only for a moment;
+        // outside dev any table is enough, so that the admin has to remove the tables of a broken setup by hand
         $result = false;
         $lib = new library();
         // first the lock, because e.g. a page call or the job timer during an install also finds the empty database and
@@ -1244,7 +1246,8 @@ class sql_db
         if (!$this->setup_lock($msg)) {
             $msg->add(msg_id::DB_SETUP_RUNNING, []);
         } else {
-            if ($this->has_table($lib->class_to_name(config::class), $msg, 'check the config table before the setup')) {
+            if ($this->has_table($lib->class_to_name(config::class), $msg, 'check the config table before the setup')
+                or (getenv(ENVIRONMENT) != ENV_DEV and $this->has_any_table($msg))) {
                 // the caller logs the message e.g. setup() with log_err
                 $msg->add(msg_id::DB_SETUP_REFUSED, []);
             } else {
@@ -1310,8 +1313,8 @@ class sql_db
         // remove all tables, views and sql functions remaining from an outdated or incomplete setup
         // to avoid conflicts with the index and constraint creation of the setup script
         // dropping the remaining tables never causes a loss of user data
-        // because this function is only called if the config table is missing
-        // and without the config table the database is unusable anyway
+        // because outside dev this function is only called if the database has no table (see setup_db)
+        // and in dev only if the config table is missing, without which the database is unusable anyway
         $dropped_objects = $this->reset_db_core($msg);
         if ($dropped_objects > 0) {
             $log_txt->echo_text_log('Removed ' . $dropped_objects
@@ -1479,7 +1482,7 @@ class sql_db
     /**
      * force to drop any remaining tables of the database
      * used to clean up before a setup and for testing to reset the db after a broken db update script
-     * TODO Prio 1 remove or deactivate this before prod deployment
+     * without a check of its own, because the setup also calls it to retry; so it is called only by setup_db_empty
      *
      * @param user_message $msg to collect the messages that should be shown to the user immediately
      * @return int the number of dropped views, tables and sql functions
@@ -1524,9 +1527,22 @@ class sql_db
     }
 
     /**
-     * truncate all tables (use only for system testing)
+     * truncate all tables (use only for system testing), but only if the database may be reset
+     * @param user $sys_usr the system user for whom the truncate sql of the groups is created
+     * @param user_message $msg to tell the user why the truncate has been refused
      */
-    function run_db_truncate(user $sys_usr): void
+    function run_db_truncate(user $sys_usr, user_message $msg): void
+    {
+        if (new db_check()->check_reset($this, $msg)) {
+            $this->truncate_all($sys_usr);
+        }
+    }
+
+    /**
+     * truncate all tables without a check, so called only by run_db_truncate
+     * @param user $sys_usr the system user for whom the truncate sql of the groups is created
+     */
+    private function truncate_all(user $sys_usr): void
     {
         global $sys;
 
@@ -5588,6 +5604,23 @@ class sql_db
     }
 
     /**
+     * check if the database has any table, also one that the db user may not read
+     * @param user_message $msg to report a failed read
+     * @return bool false only if the database has no table for sure, so true also if the read has failed
+     */
+    function has_any_table(user_message $msg): bool
+    {
+        if ($this->db_type == sql_db::MYSQL) {
+            $sql = 'SELECT' . " TRUE FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA = '" . SQL_DB_NAME_MYSQL . "';";
+        } else {
+            $sql = 'SELECT' . " TRUE FROM pg_tables WHERE schemaname = 'public';";
+        }
+        $row = $this->get1_internal($sql, $msg, 'check if the database has any table');
+        // postgres returns an empty array and mysql null if no row is found, but both false if the read has failed
+        return ($row !== [] and $row !== null);
+    }
+
+    /**
      * check if a column name exists
      * @param string $table_name
      * @param string $column_name
@@ -6459,6 +6492,8 @@ class sql_db
         $sys_msg = new user_message(user::system()); // not reported: the system user sets the db version at install time
         // do not log db version setting because the db might not be ready to log changes
         $cfg->set(config::VERSION_DB, def::PRG_VERSION, $this, $sys_msg, '', [sql_type::NO_LOG]);
+        // so that a wrong .env never allows to reset the database of a prod pod (db_check::reset_allowed)
+        $cfg->set(config::ENVIRONMENT, (string)getenv(ENVIRONMENT), $this, $sys_msg, '', [sql_type::NO_LOG]);
     }
 
     /**

@@ -573,7 +573,11 @@ enum messages: string
     // the setup switches the flag off again, so that it allows one setup only (db_check::switch_setup_off)
     case DB_SETUP_NOT_SWITCHED_OFF = 'The zukunft.com database has been set up, but DB_SETUP could not be switched off '
         . 'in the .env file. Please set DB_SETUP=false by hand, so that an empty database is not set up again.';
-    // the setup drops all tables, so it never runs on a database that has a config table (sql_db::setup_db)
+    // a reset deletes all data, so it needs dev in the .env and in the database (db_check::reset_allowed)
+    case DB_RESET_REFUSED = 'The reset of the zukunft.com database has been refused, because it deletes all data. '
+        . 'It is only possible if the environment is dev in the .env file and in the config table of the database.';
+    // the setup drops all tables, so it never runs on a database that has a config table or, outside dev, any table
+    // (sql_db::setup_db)
     case DB_SETUP_REFUSED = 'The setup of the zukunft.com database has been refused, because the database is not empty. '
         . 'Please reset the database by hand if it should really be created again.';
     // only one process sets up the database, e.g. the install and not a page call during the install (sql_db::setup_lock)
