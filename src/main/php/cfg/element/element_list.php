@@ -241,6 +241,19 @@ class element_list extends sandbox_list
      */
 
     /**
+     * @param element_list $lst the elements to compare with e.g. of another user for the same formula
+     * @return bool true if each term of the given list is also used in this list; a term that is not loaded, which
+     *              has the id 0, is never seen as used
+     */
+    function has_terms_of(element_list $lst): bool
+    {
+        $trm_ids = array_map(fn(element $elm) => $elm->term()->id(), $this->lst());
+        $chk_ids = array_map(fn(element $elm) => $elm->term()->id(), $lst->lst());
+        $missing = array_diff($chk_ids, $trm_ids);
+        return ($missing == [] and !in_array(0, $chk_ids));
+    }
+
+    /**
      * get the first ids from the list e.g. to show it to humans
      *
      * @param ?int $limit the max number of ids to show

@@ -30,7 +30,7 @@
        have changed or have an own version of and what their objects need, without the name of an owner; the users
        json has only the name, the zukunft.com email and the profile of these users, so a user without a zukunft.com
        email stops
-       the sample; like in 2. each user who has created an object gets a data json (convert_v002_sample::data_file),
+       the sample; like in 2. each user who has created an object gets a data json (import_v002_files::data_file),
        which each database reset of the tests imports as this user (import_write_tests::run_v002_sample); no csv
        is written and the report only by --report=/path/report.md outside the repository, because they name other
        users
@@ -83,6 +83,7 @@ use Zukunft\ZukunftCom\main\php\cfg\const\files;
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql;
+use Zukunft\ZukunftCom\main\php\cfg\import\import_v002_files;
 use Zukunft\ZukunftCom\main\php\cfg\system\job_runner;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\enum\user_profiles;
@@ -107,6 +108,7 @@ const ROOT_PATH = __DIR__ . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR;
 const PHP_PATH = ROOT_PATH . 'src' . DIRECTORY_SEPARATOR . 'main' . DIRECTORY_SEPARATOR . 'php' . DIRECTORY_SEPARATOR;
 include_once PHP_PATH . 'init.php';
 include_once paths::MODEL_SYSTEM . 'job_runner.php';
+include_once paths::MODEL_IMPORT . 'import_v002_files.php';
 
 // set the path const for the test code to write the sample of the public users (mirrors bin/pod_check.php)
 const TEST_PATH = paths::SRC . 'test' . DIRECTORY_SEPARATOR;
@@ -152,8 +154,8 @@ class convert_v002
     const string PORT_DEFAULT = '3306';
     const string CHARSET = 'utf8mb4';
     const string REPORT_EXT = '.md';
-    // the users json next to --out, which names the data json of each user too (convert_v002_sample::data_file)
-    const string USERS_EXT = convert_v002_sample::USERS_END;
+    // the users json next to --out, which names the data json of each user too (import_v002_files::data_file)
+    const string USERS_EXT = import_v002_files::USERS_END;
     const string FILTERED_EXT = '_filtered_users.csv';
     const array FILTERED_HEADER = ['user_id', 'user_name', 'email', 'why'];
     // the users json and the filtered users csv hold personal data, so only the owner may read them
@@ -191,7 +193,7 @@ class convert_v002
     . 'UNIX_TIMESTAMP(dt) ' . sql::AS . ' dt_time, UNIX_TIMESTAMP(last_logoff) ' . sql::AS . ' logoff_time';
     // the old admin stays admin, so that the import does not lower the profile of an existing admin of the same name
     // and email; every other user gets the email profile, because the import gives a new user without profile the
-    // ip profile, which may not set e.g. the type of a word; 0.0.2 has not checked any email, but a user without
+    // ip profile, whose changes a pod can block; 0.0.2 has not checked any email, but a user without
     // password can log in only by the password reset to this email
     const int OLD_ADMIN_PROFILE_ID = 2;
     // the created time of a user is the earliest of these times, because the old field dt is changed with each
@@ -2098,7 +2100,7 @@ class convert_v002
      */
     private function write_user_data(string $usr_out): array
     {
-        $smp = new convert_v002_sample();
+        $ivf = new import_v002_files();
         $fil = $this->file_users();
         $all = $this->sel;
         $rep = $this->rep;
@@ -2113,7 +2115,7 @@ class convert_v002
             if ($this->sel != []) {
                 $this->take_needed();
                 $first_rep = array_merge($first_rep, $this->first_imports($usr_id, $fil));
-                $out = $smp->data_file($this->text($this->usr[$usr_id]['user_name']), $usr_out);
+                $out = $ivf->data_file($this->text($this->usr[$usr_id]['user_name']), $usr_out);
                 $is_ok = ($is_ok and $this->write_json($out, $this->json()));
                 $result[] = $out;
             }

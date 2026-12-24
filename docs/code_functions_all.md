@@ -161,6 +161,8 @@
     \-- save_related - section for function save_related is expected to be save in /formula/formula_map.php
     \-- element_refresh - section for function element_refresh not yet defined that it should be save helper in /formula
             /formula_map.php
+    \-- element_refresh_or_delete - section for function element_refresh_or_delete not yet defined that it should be sav
+            e helper in /formula/formula_map.php
     \-- delete_elements - section for function delete_elements is expected to be del in /formula/formula_map.php
     \-- load_element_list - section for function load_element_list is expected to be load in /formula/formula_map.php
     \-- elements - section for function elements not yet defined that it should be save helper in /formula/formula_map.p
@@ -1280,6 +1282,9 @@
         \-- formula_map - rename the formula word if the formula has been renamed
     \-- element_refresh
         \-- formula_map - update the database references to the formula elements
+    \-- element_refresh_or_delete
+        \-- formula_map - refresh the elements of the user,
+                 or delete them if the user sees the standard formula of another owner e.g.
     \-- delete_elements
         \-- formula_map - delete all elements related to this formula e.g. if the formula is supposed to be deleted
     \-- load_element_list
@@ -2788,6 +2793,11 @@
     \-- import_xbrl_data - section for function import_xbrl_data not yet defined that it should be set and get in /impor
             t/import_file.php
     \-- echo - section for function echo not yet defined that it should be set and get in /import/import_file.php
+\-- import_v002_files
+    \-- data_file - section for function data_file missing in /import/import_v002_files.php
+    \-- users_files - section for function users_files missing in /import/import_v002_files.php
+    \-- data_files - section for function data_files missing in /import/import_v002_files.php
+    \-- files_not_imported - section for function files_not_imported missing in /import/import_v002_files.php
 \-- import_wikidata
     \-- __construct - section for function __construct is expected to be construct and map in /import/import_wikidata.ph
             p
@@ -5088,6 +5098,16 @@
         \-- import_convert_xbrl - convert XBRL facts into the zukunft.com import JSON
     \-- convert_facts_to_file
         \-- import_convert_xbrl - convert an XBRL facts file into an import JSON file saved in the same folder
+    \-- data_file
+        \-- import_v002_files - the name is url encoded,
+                 so that two users never share a file e.g. "Jörg" and "Jürg"; only the case is ignored,
+    \-- users_files
+        \-- import_v002_files - @param string $imp_dir the folder of the import with a separator at the end e.g. paths::
+                UPGRADE_IMPORT_V002
+    \-- data_files
+        \-- import_v002_files - @param string $imp_dir the folder of the import with a separator at the end
+    \-- files_not_imported
+        \-- import_v002_files - @param string $imp_dir the folder of the import with a separator at the end
     \-- for_page
         \-- import_wikidata - read wikidata for a page that the user waits for e.g. the groups of the add word suggestio
                 ns: each

@@ -2178,7 +2178,7 @@ class data_object
                     }
                     if ($frm->ref_text != null) {
                         $msg_elm = $msg->clone_reset();
-                        if (!$frm->element_refresh($msg_elm, $cache)) {
+                        if (!$frm->element_refresh_or_delete($msg_elm, $cache)) {
                             // TODO Prio 3 the import intentionally tolerates first-try element refresh
                             //   failures, so $msg_elm is dropped instead of merged into $msg;
                             //   log the dropped messages as a warning so they are not lost for review

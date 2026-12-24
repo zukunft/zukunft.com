@@ -133,6 +133,9 @@ class install_steps_tests
     const string FULL_LOAD_STEP = 'test/test_full_load.php';
     // the one-time import of the users and the data of 0.0.2 for the release 0.0.3 (README.md)
     const string IMPORT_V002_STEP = 'bin/import_v0.0.2.php';
+    // the function of install.sh with the full load, which is skipped on prod, and the end of this condition
+    const string INSTALL_LOAD = 'loadZukunft';
+    const string INSTALL_IF_END = "\n    fi\n";
     // a call in install.sh that is switched off
     const string INSTALL_CALL_COMMENTED = '# php "$WWW_ROOT/test/test.php"';
     // a function of install.sh e.g. "testZukunft() {" with its lines up to the "}" at the start of a line
@@ -404,6 +407,11 @@ class install_steps_tests
         $test_name = '... also without the tests in every initial install';
         $condition = $this->step_condition(test_files::ANSIBLE_MAIN_TASKS, self::IMPORT_V002_STEP);
         $t->assert($test_name, $condition, self::WHEN_INITIAL);
+        $test_name = '... and by install.sh also on prod, unlike the full load';
+        $load_lines = $this->install_function($install_text, self::INSTALL_LOAD);
+        $load_parts = explode(self::INSTALL_IF_END, $load_lines);
+        $prod_steps = $this->install_steps((string)end($load_parts));
+        $t->assert($test_name, $prod_steps, [self::IMPORT_V002_STEP, self::PINNED_PAGES_STEP]);
         // e.g. the ids of the views and the pages that the update of the pinned pages has written are checked after it
         $test_name = '... followed by the check of the installed pod and of its pages as the last steps';
         $check_steps = array_slice($role_steps, -count(self::CHECK_STEPS));

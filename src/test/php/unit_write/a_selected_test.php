@@ -513,7 +513,7 @@ class a_selected_test extends all_unit_tests
         //new formula_list_tests()->run($this);
         //new formula_link_tests()->run($this);
         //new element_tests()->run($this);
-        //new element_list_tests()->run($this);
+        new element_list_tests()->run($this);
         //new expression_tests()->run($this);
         // the row of a user result with its number
         //new result_tests()->run($this);

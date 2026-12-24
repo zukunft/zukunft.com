@@ -13,9 +13,9 @@ src/main/php, api, http or src/test/php calls, for the developer to decide per
 function whether it is removed or kept; a function whose name appears as a quoted
 text may be called by name e.g. as a callable or a property hook and is marked
 
-2184 of 6991 public functions have at least 2 unit test calls; the 4585 functions below do not; the 222 functions of the last section are called nowhere
+2188 of 6996 public functions have at least 2 unit test calls; the 4586 functions below do not; the 222 functions of the last section are called nowhere
 
-## 1758 functions of main backend have no test at all
+## 1759 functions of main backend have no test at all
 
 ```
 \-- application
@@ -424,6 +424,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- del_links - 0 unit test calls shared by 9 classes
     \-- del_usr_cfg_exe - 0 unit test calls shared by 3 classes
     \-- delete_elements - 0 unit test calls
+    \-- element_refresh_or_delete - 0 unit test calls
     \-- formula_word - 0 unit test calls
     \-- generate_ref_text - 0 unit test calls shared by 2 classes
     \-- is_predefined - 0 unit test calls

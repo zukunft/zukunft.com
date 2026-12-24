@@ -45,6 +45,7 @@ include_once paths::MODEL_CONST . 'files.php';
 include_once paths::MODEL_HELPER . 'config_numbers.php';
 include_once paths::MODEL_HELPER . 'db_cache.php';
 include_once paths::MODEL_HELPER . 'db_cache_page.php';
+include_once paths::MODEL_IMPORT . 'import_v002_files.php';
 include_once paths::SHARED_TYPES . 'db_cache_types.php';
 include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::MODEL_SANDBOX . 'sandbox_named.php';
@@ -71,6 +72,7 @@ use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache_page;
 use Zukunft\ZukunftCom\main\php\cfg\helper\type_object;
 use Zukunft\ZukunftCom\main\php\cfg\import\import;
 use Zukunft\ZukunftCom\main\php\cfg\import\import_file;
+use Zukunft\ZukunftCom\main\php\cfg\import\import_v002_files;
 use Zukunft\ZukunftCom\main\php\cfg\ref\source;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_link_named;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_named;
@@ -431,8 +433,8 @@ class import_write_tests
     }
 
     /**
-     * import the sample of bin/convert_v0.0.2.php --sample like bin/import_v0.0.2.php by the normal import: the admin
-     * imports the users and then each user its own data json, so that each new object is owned by the user who has
+     * import the sample of bin/convert_v0.0.2.php --sample like bin/import_v0.0.2.php by the normal import: the system
+     * user imports the users and then each user its own data json, so that each new object is owned by the user who has
      * created it in 0.0.2 and the user sandbox keeps an own version of an object that exists already; the rows stay
      * e.g. as the sample data of the start page, so each database reset imports it (all_unit_write_tests::run_db_recreate)
      *
@@ -448,14 +450,20 @@ class import_write_tests
             $t->subheader('the 0.0.2 sample is not imported, because ' . test_files::IMPORT_V002_SAMPLE_USERS
                 . ' does not exist yet; create it by php bin/convert_v0.0.2.php --sample');
         } else {
-            $test_name = 'the admin imports the users of the 0.0.2 sample';
-            $imp_msg = new user_message($t->usr_admin);
+            $test_name = 'the system user imports the users of the 0.0.2 sample';
+            $sys_usr = user::system();
+            $imp_msg = new user_message($sys_usr);
             $imported = new import_file()->json_file(
-                test_files::IMPORT_V002_SAMPLE_USERS, $t->usr_admin, $imp_msg, false);
+                test_files::IMPORT_V002_SAMPLE_USERS, $sys_usr, $imp_msg, false);
             $t->assert($test_name, $imported, true, $t::TIMEOUT_LIMIT_IMPORT, $imp_msg->all_message_text());
+            $ivf = new import_v002_files();
+            $data_files = $ivf->data_files(test_paths::IMPORT_V002);
             foreach ($names as $usr_name) {
-                $this->assert_v002_user_import($t, $usr_name);
+                $this->assert_v002_user_import($t, $usr_name, $data_files);
             }
+            $test_name = 'each file of the 0.0.2 sample is imported';
+            $not_imported = $ivf->files_not_imported(test_paths::IMPORT_V002);
+            $t->assert($test_name, $not_imported, []);
         }
     }
 
@@ -464,17 +472,17 @@ class import_write_tests
      *
      * @param test_cleanup $t the test environment with the system user
      * @param string $usr_name the name of the user of the sample e.g. timon
+     * @param array $data_files the name of the user who imports each data json by its path
      * @return void
      */
-    private function assert_v002_user_import(test_cleanup $t, string $usr_name): void
+    private function assert_v002_user_import(test_cleanup $t, string $usr_name, array $data_files): void
     {
-        $file = new convert_v002_sample()->data_file($usr_name);
         $usr = new user();
         $usr->load_by_name($usr_name, new user_message($t->usr_system));
         $test_name = 'the user ' . $usr_name . ' of the 0.0.2 sample exists';
         $t->assert_greater_zero($test_name, $usr->id(), test_base::TIMEOUT_LIMIT_DB);
         // a user who has created no object has no data json
-        if (file_exists($file)) {
+        foreach (array_keys($data_files, $usr_name, true) as $file) {
             $this->assert_v002_data_import($t, $file, $usr);
         }
     }
@@ -976,10 +984,56 @@ class import_write_tests
         $sbx_other->load_by_name($add_name, $msg);
         $t->assert($test_name, $sbx_other->has_usr_cfg(), false, test_base::TIMEOUT_LIMIT_DB,
             $imp_msg->all_message_text());
+        if ($sbx instanceof formula) {
+            $this->assert_import_formula_elements($t, $sbx, $sbx_other, $upd_json, $description);
+        }
 
         if ($db_con !== null) {
             $db_con->usr_req = $prev_usr_req;
         }
+    }
+
+    /**
+     * test that the import of the standard formula by a user who is not the owner removes the formula elements of this
+     * user, but only if the owner has elements, because without any element no search finds the formula by its terms;
+     * the test formula is left without elements of the owner, because the caller deletes it
+     *
+     * @param test_cleanup $t the test object with the second test user
+     * @param formula $frm the formula as seen by the owner
+     * @param formula $frm_other the formula as seen by the second test user
+     * @param string $upd_json the import json with the standard description
+     * @param string $description the standard description
+     */
+    private function assert_import_formula_elements(
+        test_cleanup $t,
+        formula      $frm,
+        formula      $frm_other,
+        string       $upd_json,
+        string       $description
+    ): void
+    {
+        $msg = new user_message($t->usr2);
+        $other_json = str_replace($description, $description . self::OTHER_USER_EXT, $upd_json);
+
+        $test_name = 'the import of an own description adds the formula elements of this user';
+        $this->import_as($other_json, new user_message($t->usr2));
+        $elm_nbr = $frm_other->load_element_list($msg)->count();
+        $t->assert_greater_zero($test_name, $elm_nbr, test_base::TIMEOUT_LIMIT_IMPORT);
+        $test_name = '... and the import of the standard removes them';
+        $this->import_as($upd_json, new user_message($t->usr2));
+        $elm_nbr = $frm_other->load_element_list($msg)->count();
+        $t->assert($test_name, $elm_nbr, 0, test_base::TIMEOUT_LIMIT_IMPORT);
+        $test_name = '... but not the elements of the owner';
+        $elm_nbr = $frm->load_element_list($msg)->count();
+        $t->assert_greater_zero($test_name, $elm_nbr, test_base::TIMEOUT_LIMIT_DB);
+
+        // negative: e.g. a formula that the owner has created without an import has no elements of the owner
+        $test_name = '... and keeps the elements of this user if the owner has none';
+        $frm->delete_elements($msg);
+        $this->import_as($other_json, new user_message($t->usr2));
+        $this->import_as($upd_json, new user_message($t->usr2));
+        $elm_nbr = $frm_other->load_element_list($msg)->count();
+        $t->assert_greater_zero($test_name, $elm_nbr, test_base::TIMEOUT_LIMIT_IMPORT);
     }
 
     /**

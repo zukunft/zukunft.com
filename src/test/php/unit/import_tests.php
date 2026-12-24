@@ -64,6 +64,8 @@ include_once paths::SHARED_TYPES . 'view_styles.php';
 include_once test_paths::CONST . 'files.php';
 include_once test_paths::CONST . 'triple_names.php';
 include_once test_paths::CONST . 'word_names.php';
+include_once paths::MODEL_IMPORT . 'import_v002_files.php';
+include_once test_paths::CREATE . 'test_users.php';
 include_once test_paths::CREATE . 'test_values.php';
 include_once test_paths::UTILS . 'convert_v002_sample.php';
 
@@ -74,6 +76,7 @@ use Zukunft\ZukunftCom\main\php\cfg\helper\data_object;
 use Zukunft\ZukunftCom\main\php\cfg\import\convert_wikipedia_table;
 use Zukunft\ZukunftCom\main\php\cfg\import\import;
 use Zukunft\ZukunftCom\main\php\cfg\import\import_convert_xbrl;
+use Zukunft\ZukunftCom\main\php\cfg\import\import_v002_files;
 use Zukunft\ZukunftCom\main\php\cfg\import\known_phrases;
 use Zukunft\ZukunftCom\main\php\cfg\import\convert_csv;
 use Zukunft\ZukunftCom\main\php\cfg\import\update_put;
@@ -105,6 +108,7 @@ use Zukunft\ZukunftCom\test\php\const\triple_names;
 use Zukunft\ZukunftCom\test\php\const\word_names;
 use Zukunft\ZukunftCom\test\php\create\test_terms;
 use Zukunft\ZukunftCom\test\php\create\test_triples;
+use Zukunft\ZukunftCom\test\php\create\test_users;
 use Zukunft\ZukunftCom\test\php\create\test_values;
 use Zukunft\ZukunftCom\test\php\create\test_words;
 use Zukunft\ZukunftCom\test\php\utils\convert_v002_sample;
@@ -137,10 +141,12 @@ class import_tests
     const string V002_SAMPLE_CMD = 'php bin/convert_v0.0.2.php --db=zukunft_v002 --user=root --sample';
     // a user name with a capital and a space and the name of its data json in the sample
     const string V002_FILE_USER = 'Heang Lor';
-    const string V002_FILE_NAME = 'zukunft_v0.0.2_sample_data_heang_lor.json';
+    const string V002_FILE_NAME = 'zukunft_v0.0.2_sample_data_heang%20lor.json';
+    // the names of different users that differ only in an umlaut, a space or a sign
+    const array V002_SIMILAR_USERS = ['Jörg', 'Jürg', 'Heang Lor', 'heang_lor', 'heang.lor'];
     // the users json of a real conversion and the data json of the user next to it
     const string V002_USERS_FILE = '/path/zukunft_v0.0.2_users.json';
-    const string V002_DATA_FILE = 'zukunft_v0.0.2_data_heang_lor.json';
+    const string V002_DATA_FILE = 'zukunft_v0.0.2_data_heang%20lor.json';
     // the temp folder of the import of a real conversion with a user without data json and the data json of a user
     // that the users json does not have
     const string V002_IMPORT_FOLDER_PREFIX = 'zukunft_import_v002_';
@@ -359,6 +365,10 @@ class import_tests
         $t->assert_false($test_name, $imp->put_permitted(new user_message(new user())));
         $test_name = '... nor a request without user';
         $t->assert_false($test_name, $imp->put_permitted(new user_message()));
+        // by default config.yaml does not permit the changes of an ip user
+        $test_name = '... nor a user without login while the pod blocks the changes of an ip user';
+        $usr_ip = new test_users($t)->user_ip_loaded();
+        $t->assert_false($test_name, $imp->put_permitted(new user_message($usr_ip)));
         // the api reads one byte more than the limit, so a body with this byte is refused before the import
         $limit_mb = 0.001;
         $body_msg = new user_message($t->usr_admin);
@@ -2426,34 +2436,34 @@ class import_tests
      */
     private function v002_import_folder_tests(test_cleanup $t): void
     {
-        $smp = new convert_v002_sample();
+        $ivf = new import_v002_files();
         $test_name = 'the import of 0.0.2 imports the users json of its folder';
         $imp_dir = sys_get_temp_dir() . DIRECTORY_SEPARATOR . uniqid(self::V002_IMPORT_FOLDER_PREFIX) . DIRECTORY_SEPARATOR;
         mkdir($imp_dir, 0700);
         $usr_file = $imp_dir . basename(self::V002_USERS_FILE);
         $users = [[json_fields::NAME => self::V002_USER_WITHOUT_DATA], [json_fields::NAME => self::V002_FILE_USER]];
         file_put_contents($usr_file, json_encode([json_fields::USERS => $users]));
-        file_put_contents($smp->data_file(self::V002_FILE_USER, $usr_file), '{}');
+        file_put_contents($ivf->data_file(self::V002_FILE_USER, $usr_file), '{}');
         file_put_contents($imp_dir . self::V002_STRAY_FILE, '{}');
-        $usr_names = array_map(basename(...), $smp->users_files($imp_dir));
+        $usr_names = array_map(basename(...), $ivf->users_files($imp_dir));
         $t->assert($test_name, $usr_names, [basename(self::V002_USERS_FILE)]);
         $test_name = '... and the data json of each of its users as this user';
-        $data_files = $smp->data_files($imp_dir);
+        $data_files = $ivf->data_files($imp_dir);
         $data_names = array_map(basename(...), array_keys($data_files));
         $data_users = array_combine($data_names, $data_files);
         $t->assert($test_name, $data_users, [self::V002_DATA_FILE => self::V002_FILE_USER]);
         // negative: no user can import the data json of a user that the users json does not have
         $test_name = '... but names the data json of a user that no users json has';
-        $not_imported = array_map(basename(...), $smp->files_not_imported($imp_dir));
+        $not_imported = array_map(basename(...), $ivf->files_not_imported($imp_dir));
         $t->assert($test_name, $not_imported, [self::V002_STRAY_FILE]);
         $test_name = '... and no file if each is imported';
         unlink($imp_dir . self::V002_STRAY_FILE);
-        $not_imported = $smp->files_not_imported($imp_dir);
+        $not_imported = $ivf->files_not_imported($imp_dir);
         $t->assert($test_name, $not_imported, []);
         $test_name = 'a pod without the folder has nothing to import';
         array_map(unlink(...), glob($imp_dir . '*'));
         rmdir($imp_dir);
-        $usr_files = $smp->users_files($imp_dir);
+        $usr_files = $ivf->users_files($imp_dir);
         $t->assert($test_name, $usr_files, []);
     }
 
@@ -2520,16 +2530,22 @@ class import_tests
     private function v002_sample_file_tests(test_cleanup $t, string $ts): void
     {
         $smp = new convert_v002_sample();
+        $ivf = new import_v002_files();
         $test_name = 'the data json of a sample user is named by the user';
-        $t->assert($test_name, basename($smp->data_file(self::V002_FILE_USER)), self::V002_FILE_NAME);
+        $smp_file = $ivf->data_file(self::V002_FILE_USER, test_files::IMPORT_V002_SAMPLE_USERS);
+        $t->assert($test_name, basename($smp_file), self::V002_FILE_NAME);
         $test_name = '... and of a real user next to the users json of the conversion';
-        $real_file = $smp->data_file(self::V002_FILE_USER, self::V002_USERS_FILE);
+        $real_file = $ivf->data_file(self::V002_FILE_USER, self::V002_USERS_FILE);
         $t->assert($test_name, basename($real_file), self::V002_DATA_FILE);
+        // negative: else the data of one user would overwrite the data of the other
+        $test_name = '... but never the same for two users with a similar name';
+        $similar_files = array_map(
+            fn(string $nam) => $ivf->data_file($nam, self::V002_USERS_FILE), self::V002_SIMILAR_USERS);
+        $t->assert($test_name, count(array_unique($similar_files)) == count(self::V002_SIMILAR_USERS), true);
 
         // a user who has created no object has no data json
         $users = $smp->sample_users();
-        $usr_files = array_map(fn(array $usr) => $smp->data_file($usr[json_fields::NAME] ?? ''), $users);
-        $data_files = array_values(array_filter($usr_files, fn(string $file) => file_exists($file)));
+        $data_files = array_keys($ivf->data_files(test_paths::IMPORT_V002));
         if ($data_files == []) {
             $t->subheader($ts . 'v0.0.2 sample not checked, because ' . test_files::IMPORT_V002_SAMPLE_USERS
                 . ' or a data json of its users does not exist yet; create it by ' . self::V002_SAMPLE_CMD);
@@ -2558,8 +2574,8 @@ class import_tests
             $private = array_filter($users, fn(array $usr) => !$smp->has_public_email($usr));
             $private_emails = array_column($private, json_fields::EMAIL);
             $t->assert($test_name, $private_emails, []);
-            // because the import gives a new user without profile the ip profile, which may not set a word type
-            $test_name = '... and the profile may change e.g. the type of a word';
+            // because the import gives a new user without profile the ip profile, whose changes a pod can block
+            $test_name = '... and a profile that may change data';
             $no_change = array_filter($users, fn(array $usr)
                 => !in_array($usr[json_fields::PROFILE] ?? '', user_profiles::CAN_CHANGE));
             $t->assert($test_name, array_column($no_change, json_fields::NAME), []);
