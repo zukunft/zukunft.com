@@ -1135,6 +1135,7 @@ class html_base
         $url_msk_add = $this->url_with_back($this->view_url(views::VIEW_ADD), $url_array);
         $add_tip = $this->tip_with_names(msg_id::NAVBAR_ADD_VIEW_TIP, msg_id::NAVBAR_ADD_VIEW_FOR_TIP, $mnu->obj_name);
         $result .= $this->list_item($this->ref($url_msk_add, msg_id::NAVBAR_ADD_VIEW->text(), $add_tip)) . "\n";
+        $result .= $this->import_items($url_array, $is_admin);
         // the im- and export of the page e.g. the csv download of its table below its own sub header
         if ($mnu->export_items != '') {
             $result .= $this->list_item(msg_id::NAVBAR_IM_EXPORT->text(), styles::MENU_HEADER) . "\n";
@@ -1145,6 +1146,28 @@ class html_base
             $result .= $this->list_item($this->ref(api::SERVER_ADMIN_SCRIPT, msg_id::NAVBAR_SERVER_ADMIN->text())) . "\n";
         }
         return $this->list_unsorted($result);
+    }
+
+    /**
+     * the import of a json file as the own data for every user and of the users for an admin below one sub header;
+     * both open the file selector of the import view
+     * @param array $url_array the current request parameters used to build back-navigation links
+     * @param bool $is_admin true to offer the import of users
+     * @return string the html of the sub header and the menu entries
+     */
+    private function import_items(array $url_array, bool $is_admin): string
+    {
+        $result = $this->list_item(msg_id::NAVBAR_IMPORT->text(), styles::MENU_HEADER) . "\n";
+        $url_imp = $this->url_with_back($this->view_url(views::IMPORT), $url_array);
+        // like the editor grey with the request to log in if the user cannot save a change (import::put_permitted)
+        $imp_name = msg_id::NAVBAR_IMPORT_JSON->text();
+        [$imp_style, $imp_tip] = $this->change_style_and_tip('', $imp_name);
+        $result .= $this->list_item($this->ref($url_imp, $imp_name, $imp_tip, $imp_style)) . "\n";
+        // the save refuses the users of a user who is no admin (user::import_permitted), so only an admin gets it
+        if ($is_admin) {
+            $result .= $this->list_item($this->ref($url_imp, msg_id::NAVBAR_IMPORT_USERS->text())) . "\n";
+        }
+        return $result;
     }
 
     /**

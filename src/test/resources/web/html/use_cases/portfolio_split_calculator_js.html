@@ -107,6 +107,14 @@
                                         add view
                                     </a>
                                 </li>
+                                <li class="menu-header">
+                                    import
+                                </li>
+                                <li>
+                                    <a href="http://localhost/http/view.php?m=145">
+                                        import json
+                                    </a>
+                                </li>
                             </ul>
                         </details>
                         <details class="lang-menu">
@@ -8648,6 +8656,20 @@
                             "from": "motor liability minimum cover",
                             "verb": "has a",
                             "to": "calculator label"
+                        },
+                        {
+                            "id": 12083,
+                            "name": "million is alias of mio",
+                            "from": "million",
+                            "verb": "is alias of",
+                            "to": "mio"
+                        },
+                        {
+                            "id": 12084,
+                            "name": "mio is alias of million",
+                            "from": "mio",
+                            "verb": "is alias of",
+                            "to": "million"
                         }
                     ],
                     "formulas": [
@@ -9424,6 +9446,15 @@
                                 "EUR per month",
                                 "exchange rate"
                             ],
+                            "impact": null
+                        },
+                        {
+                            "id": 483,
+                            "name": "scale mio to one",
+                            "type_code_id": "default",
+                            "expression": "\"one\"=\"million\"*1000000",
+                            "latex": "\\text{one}=\\text{m}*1000000",
+                            "assigned_word": "million",
                             "impact": null
                         }
                     ],
@@ -28638,6 +28669,20 @@
                             "one",
                             "one",
                             1000000000000,
+                            4
+                        ],
+                        [
+                            "one",
+                            "million",
+                            "mio",
+                            1.0e-6,
+                            225
+                        ],
+                        [
+                            "million",
+                            "one",
+                            "one",
+                            1000000,
                             4
                         ]
                     ],

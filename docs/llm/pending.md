@@ -21,6 +21,34 @@ no code change is open; the next steps:
   `php bin/convert_v0.0.2.php --db=zukunft_v002 --user=root --sample`; until then `import_tests` skips the check of
   the files in `src/test/resources/import/v002/`
 
+### Problems
+
+1. Two users can get the same data file (src/test/php/utils/convert_v002_sample.php:76, bin/convert_v0.0.2.php:2116)
+- data_file replaces every character outside a-z0-9 with _, without the /u flag, so different names give the same file. I checked: "Jörg" and "Jürg" both become j__rg, and "Heang Lor", "heang_lor" and "heang.lor" all become heang_lor.
+- The converter only refuses two names that differ just in upper and lower case.
+- write_user_data then silently overwrites the first user's file, and data_files() gives the file to the last of those users. One user's objects are lost, and the rest are imported as another user.
+- This breaks rule 3 (a shortened value used as a key), and it matters for the real conversion, which has Swiss names with umlauts. The converter should refuse or report a clash before writing anything.
+
+2. The import script doesn't check the user it imports as (bin/import_v0.0.2.php:94)
+- It loads each user by name and imports that user's data file without checking $usr->id() > 0.
+- If the users file imported but skipped this one user, the data is imported as a user without an id. There's no message naming the user and the file.
+
+Smaller points
+
+3. The production install step needs test code. bin/import_v0.0.2.php:69 includes src/test/php/utils/convert_v002_sample.php and the test constants, but install.sh and the ansible role run it on prod. A release without src/test would break this step. The file name rule could move to the main code.
+4. Git state before the commit: src/main/php/cfg/import/import_v002.php is staged as added but deleted in the working tree. Run git rm --cached on it, or commit with git add -A, so it isn't committed. The files marked AM (bin/import_v0.0.2.php, 2026-12-22_import_menu.md and the five 0.0.2 sample files) also need adding again, because their staged versions are older.
+5. A missing test branch: import::put_permitted (src/main/php/cfg/import/import.php:645) is only tested for a user without an id (import_tests.php:345). The case of a visitor's ip user on a pod that blocks changes (is_blocked()) has no test, although the coding rules ask for both branches.
+6. Stale formula elements: in data_object.php:2181 the import refreshes the formula elements as the importing user after save_for_user_only has already removed that user's own row. Elements of users without an own row are left behind. Since today's fix they no longer block a delete, but they pile up.
+7. The 0.0.2 sample test differs from the production path. run_v002_sample (import_write_tests.php:451) imports the users as the admin, while bin/import_v0.0.2.php uses the system user. It also doesn't use data_files() or files_not_imported(), so the production path isn't tested, although the docblock says "like bin/import_v0.0.2.php".
+
+Minor notes
+
+8. In save_for_user_only (sandbox_list_named.php:1349), the $db_sbx == null branch can never run, because update_list only keeps objects it found by the same name. The docblock about new objects misleads for the same reason.
+9. Two comments give a reason that no longer applies, because the converter writes no types any more: import_tests.php:2548 and convert_v0.0.2.php:194 both say the ip profile "may not set … the type of a word". The real reason is that a pod can block changes by an ip user.
+10. install_steps_tests checks the new import step only in the ansible role, not in install.sh.
+11. AUTO_UPDATE_TEST_FILES goes from true (as committed) to false. That is the safe value; I just mention it because it's in the diff.
+12. a_selected_test.php switches on 28 tests. Check that you want to commit that.
+
 
 
 # after release

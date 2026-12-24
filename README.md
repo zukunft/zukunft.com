@@ -74,6 +74,19 @@ e.g. in /home/your_user/:
 The install ends with e.g. "zukunft.com installation finished with 0 error(s)". On a dev pod the start page is at
 [localhost/http/view.php](http://localhost/http/view.php). More in [install](docs/install.md), also for docker.
 
+### Upgrade from 0.0.2
+
+Only once, for the release 0.0.3: the last step of `install.sh` that changes the pod imports the users and their data
+of zukunft.com 0.0.2 from `/var/lib/zukunft/import_v0.0.2/`, the users json before the data json of each user. Before
+step 3, copy the files of `php bin/convert_v0.0.2.php --out=...` e.g. `zukunft_v0.0.2_users.json` and
+`zukunft_v0.0.2_data_justus.json` there:
+```bash
+install -d -m 0750 -o root -g www-data /var/lib/zukunft/import_v0.0.2
+install -m 0640 -o root -g www-data zukunft_v0.0.2_*.json /var/lib/zukunft/import_v0.0.2/
+```
+The folder is outside the docroot, because the users json holds personal data, so delete the files after the install.
+The install in docker has no such step. Each later release upgrades the database by a script instead.
+
 ### Samples of the .env
 
 A development pod on the own computer:

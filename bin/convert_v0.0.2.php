@@ -16,22 +16,33 @@
     1. create an empty MariaDB or MySQL database e.g. "CREATE DATABASE zukunft_v002;" and load the dump into it
        without the rows of the log tables, which are 98% of the dump:
        php bin/convert_v0.0.2.php --db=zukunft_v002 --user=root --load=/path/zukunft.gz
-    2. write the json, the users json and the report:
+    2. write the users json, a data json of each user who has created an object e.g. zukunft_v0.0.2_data_timon.json,
+       the csv and the report next to --out, but no data json of all users, because the import saves each object of
+       a file as the user who imports it; so the admin imports the users json and then each user its data json, once
+       in prod at the end of the upgrade by bin/import_v0.0.2.php (docs/llm/pending.md "upgrade from 0.0.2"); an
+       object that the data json of several users has is owned by the first of them in the users json, which the
+       report names if another user has created it:
        php bin/convert_v0.0.2.php --db=zukunft_v002 --user=root --out=/path/zukunft_v0.0.2.json
     3. or instead of 2. write the sample of the public users for the import test to src/test/resources/import/v002/:
        php bin/convert_v0.0.2.php --db=zukunft_v002 --user=root --sample
        --sample=4,997 takes the users with these ids, --sample without ids the users of the public emails e.g.
        timon@zukunft.com (convert_v002_sample::PUBLIC_EMAILS); the sample has only the objects that these users own,
        have changed or have an own version of and what their objects need, without the name of an owner; the users
-       json has only the name and the zukunft.com email of these users, so a user without a zukunft.com email stops
-       the sample; no csv is written and the report only by --report=/path/report.md outside the repository,
-       because they name other users
+       json has only the name, the zukunft.com email and the profile of these users, so a user without a zukunft.com
+       email stops
+       the sample; like in 2. each user who has created an object gets a data json (convert_v002_sample::data_file),
+       which each database reset of the tests imports as this user (import_write_tests::run_v002_sample); no csv
+       is written and the report only by --report=/path/report.md outside the repository, because they name other
+       users
 
-    the users json e.g. zukunft_v0.0.2_users.json has the name, the email and the created time of the real users,
+    the users json e.g. zukunft_v0.0.2_users.json has the name, the email, the profile (OLD_ADMIN_PROFILE_ID) and the
+    created time of the real users,
     which is the earliest of the old dt, the last logoff and the first change log row, without the password,
     because the sha256 hash of 0.0.2 cannot be checked by the login of 0.0.3, so each user sets a new password by
     the password reset; it is a separate file that only the owner can read, because it holds personal
-    data and because an admin imports it, while the data json does not create any user; the csv e.g.
+    data and because an admin imports it, while a data json does not create any user; the objects of a real user who
+    is not in the users json are in the data json of the user with the same email, else of the user with the most
+    contributions, which the report names; the csv e.g.
     zukunft_v0.0.2_filtered_users.csv lists each user with a login that is not in the users json with the name, the
     email and the reason, and only the owner can read it too
 
@@ -74,9 +85,10 @@ use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql;
 use Zukunft\ZukunftCom\main\php\cfg\system\job_runner;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Zukunft\ZukunftCom\main\php\shared\enum\user_profiles;
 use Zukunft\ZukunftCom\main\php\shared\types\formula_types;
-use Zukunft\ZukunftCom\main\php\shared\types\phrase_types;
 use Zukunft\ZukunftCom\main\php\shared\types\ref_types;
+use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\test\php\const\files as test_files;
 use Zukunft\ZukunftCom\test\php\utils\convert_v002_sample;
 
@@ -140,7 +152,8 @@ class convert_v002
     const string PORT_DEFAULT = '3306';
     const string CHARSET = 'utf8mb4';
     const string REPORT_EXT = '.md';
-    const string USERS_EXT = '_users.json';
+    // the users json next to --out, which names the data json of each user too (convert_v002_sample::data_file)
+    const string USERS_EXT = convert_v002_sample::USERS_END;
     const string FILTERED_EXT = '_filtered_users.csv';
     const array FILTERED_HEADER = ['user_id', 'user_name', 'email', 'why'];
     // the users json and the filtered users csv hold personal data, so only the owner may read them
@@ -174,8 +187,13 @@ class convert_v002
     const string DOT = '.';
 
     // the old user fields with the times as unix time, which does not depend on the time zone of the session
-    const string USER_FIELDS = 'user_id, user_name, email, password, first_name, last_name, UNIX_TIMESTAMP(dt) '
-    . sql::AS . ' dt_time, UNIX_TIMESTAMP(last_logoff) ' . sql::AS . ' logoff_time';
+    const string USER_FIELDS = 'user_id, user_name, email, password, first_name, last_name, user_profile_id, '
+    . 'UNIX_TIMESTAMP(dt) ' . sql::AS . ' dt_time, UNIX_TIMESTAMP(last_logoff) ' . sql::AS . ' logoff_time';
+    // the old admin stays admin, so that the import does not lower the profile of an existing admin of the same name
+    // and email; every other user gets the email profile, because the import gives a new user without profile the
+    // ip profile, which may not set e.g. the type of a word; 0.0.2 has not checked any email, but a user without
+    // password can log in only by the password reset to this email
+    const int OLD_ADMIN_PROFILE_ID = 2;
     // the created time of a user is the earliest of these times, because the old field dt is changed with each
     // update of the user row e.g. to 2023 for the user who has started in 2018
     const array FIRST_TIME_TABLES = ['changes', 'change_links'];
@@ -264,28 +282,10 @@ class convert_v002
     // the old change actions that add or change a row
     const array LOG_ACTIONS = ['add', 'update'];
 
-    // the old type code ids and their 0.0.3 code id; an old type that is missing here is not converted
-    const array PHRASE_TYPES = [
-        'default' => phrase_types::NORMAL,
-        'wrd_type_default' => phrase_types::NORMAL,
-        'time' => phrase_types::TIME,
-        'wrd_type_time' => phrase_types::TIME,
-        'measure' => phrase_types::MEASURE,
-        'time_jump' => phrase_types::TIME_JUMP,
-        'percent' => phrase_types::PERCENT,
-        'scaling' => phrase_types::SCALING,
-        'scaling_hidden' => phrase_types::SCALING_HIDDEN,
-        'view' => phrase_types::LAYER,
-        'formula_link' => phrase_types::FORMULA_LINK,
-        'wrd_type_formula_link' => phrase_types::FORMULA_LINK,
-        'type_other' => phrase_types::OTHER,
-        'this' => phrase_types::THIS,
-        'next' => phrase_types::NEXT,
-        'previous' => phrase_types::PRIOR,
-        'scaling_percent' => phrase_types::SCALING_PCT,
-        'wrd_type_scaling_percent' => phrase_types::SCALING_PCT,
-        'scaled_measure' => phrase_types::SCALED_MEASURE,
-    ];
+    // the old word type code ids of a normal word, which loses no type in the conversion
+    const array NORMAL_WORD_TYPES = ['default', 'wrd_type_default'];
+    // the old word type code ids of a formula word (drop_formula_words)
+    const array FORMULA_WORD_TYPES = ['formula_link', 'wrd_type_formula_link'];
     const array FORMULA_TYPES = [
         'default' => formula_types::CALC,
         'time_next' => formula_types::NEXT,
@@ -337,6 +337,8 @@ class convert_v002
     private array $lst = [];     // the old type and link rows: table => id => row
     private array $usr_row = []; // the own versions of the real users: kind => id => user id => row
     private array $sel = [];     // the taken objects: kind => id => why
+    private array $by = [];      // the real user who has created a taken object, if not only needed: kind => id => id
+    private array $imp_first = []; // the user of the users json who imports an object first: kind => id => user id
     private bool $is_sample = false; // true to write only the sample of the users of --sample
     private array $skp = [];     // the skipped objects: kind => id => why
     private array $nam = [];     // the names in the json: kind => id => name
@@ -573,6 +575,7 @@ class convert_v002
         if ($result) {
             $this->select_by_user_rows();
             $this->take_needed();
+            $this->drop_formula_words();
             $this->set_names();
         }
         if ($result and $this->is_sample) {
@@ -932,6 +935,7 @@ class convert_v002
             foreach ($rows as $id => $row) {
                 if ($this->is_real_owner($row) and !$this->is_excluded($row)) {
                     $this->sel[$knd][$id] = self::BY_OWNER;
+                    $this->by[$knd][$id] = (int)$row['user_id'];
                 }
             }
         }
@@ -1033,6 +1037,7 @@ class convert_v002
             $this->log_gone++;
         } elseif (in_array($act_name, self::LOG_ACTIONS) and !$this->is_excluded($row)) {
             $this->sel[$knd][$id] = $this->sel[$knd][$id] ?? self::BY_LOG;
+            $this->by[$knd][$id] = $this->by[$knd][$id] ?? $usr_id;
         }
     }
 
@@ -1046,6 +1051,7 @@ class convert_v002
                 $row = $this->row[$knd][$id] ?? [];
                 if ($row != [] and !$this->is_excluded($row)) {
                     $this->sel[$knd][$id] = $this->sel[$knd][$id] ?? self::BY_USER_ROW;
+                    $this->by[$knd][$id] = $this->by[$knd][$id] ?? min(array_keys($own));
                 }
             }
         }
@@ -1063,6 +1069,38 @@ class convert_v002
             $this->add_formula_links();
             $this->add_needed();
         } while ($this->skip_invalid() > 0);
+    }
+
+    /**
+     * forget each formula word that no taken object needs, because a formula of 0.0.3 is a term itself, so the import
+     * refuses a word with its name; a needed formula word stays as a normal word and its formula gets another name
+     */
+    private function drop_formula_words(): void
+    {
+        $needed = $this->needed_word_ids();
+        foreach (array_keys($this->sel[self::WORD] ?? []) as $id) {
+            $is_frm_wrd = in_array($this->old_word_type($this->row[self::WORD][$id]), self::FORMULA_WORD_TYPES);
+            if ($is_frm_wrd and !isset($needed[$id])) {
+                unset($this->sel[self::WORD][$id]);
+                $this->rep[] = 'the formula word ' . $id . ' is not converted, because 0.0.3 has the formula as term';
+            }
+        }
+    }
+
+    /**
+     * @return array the id of each word that a taken triple, value, formula, formula assignment or reference needs
+     */
+    private function needed_word_ids(): array
+    {
+        $result = [];
+        foreach ($this->taken_list() as [$knd, $id]) {
+            foreach ($this->needs($knd, $this->row[$knd][$id]) as [$need_knd, $need_id]) {
+                if ($need_knd == self::WORD) {
+                    $result[$need_id] = $need_id;
+                }
+            }
+        }
+        return $result;
     }
 
     /**
@@ -1202,6 +1240,16 @@ class convert_v002
             $is_verb = ($prt[1] == self::PART_VERB);
             if ($result == '' and $is_verb and !isset($this->lst['verbs'][(int)$prt[2]])) {
                 $result = 'uses the verb ' . $prt[2] . ', which does not exist';
+            }
+        }
+        // e.g. "yearly forecast" {t18}{f4}={f3}*(1+{t205}) with the time jump "next" as result phrase
+        $res_txt = (string)strstr($frm_txt, self::EXPRESSION_SIGN, true);
+        preg_match_all(self::FORMULA_PART, $res_txt, $res_lst, PREG_SET_ORDER);
+        foreach ($res_lst as $prt) {
+            if ($result == '' and $prt[1] == self::PART_FORMULA) {
+                $res_name = $this->text($this->row[self::FORMULA][(int)$prt[2]]['formula_name'] ?? '');
+                $result = 'has the formula ' . $prt[2] . ' "' . $res_name
+                    . '" in its result, where 0.0.3 allows only words and triples';
             }
         }
         return $result;
@@ -1367,17 +1415,19 @@ class convert_v002
      * @param int $id the id of the triple
      * @param array $row the old triple row
      * @param string $auto the name that the import creates for the triple
-     * @return string the given name of the triple or an empty string if it has none or only a part of the name that
-     *                the import creates, because the old code has created it without a phrase name e.g. "Nestlé uses"
+     * @return string the given name of the triple or an empty string if it has none, if it is the name that the import
+     *                creates or if it is only a part of the link, because the old code has created it as the link
+     *                e.g. "Nestlé is a Company" or without a phrase name e.g. "Nestlé uses"
      */
     private function given_triple_name(int $id, array $row, string $auto): string
     {
         $result = $this->text($row['name']);
         $one_spaced = preg_replace('/\s+/u', ' ', $result);
-        if ($result != '' and str_contains($auto, $one_spaced)) {
-            if ($one_spaced != $auto) {
+        $link = $this->triple_link_name($row);
+        if ($result != '' and ($one_spaced == $auto or str_contains($link, $one_spaced))) {
+            if ($one_spaced != $auto and $one_spaced != $link) {
                 $this->rep[] = 'the triple ' . $id . ' gets the name "' . $auto . '" instead of "' . $result
-                    . '", which is only a part of it';
+                    . '", which is only a part of "' . $link . '"';
             }
             $result = '';
         }
@@ -1386,9 +1436,25 @@ class convert_v002
 
     /**
      * @param array $row the old triple row
-     * @return string the name that the import creates for a triple without name e.g. "Zurich is a city"
+     * @return string the name that the import creates for a triple without name like triple::generate_name
+     *                e.g. "Zurich (city)" for the verb "is a" and "Nestlé uses Brand" for the other verbs
      */
     private function triple_auto_name(array $row): string
+    {
+        $result = $this->triple_link_name($row);
+        if ($this->verb_name($row) == verbs::IS_NAME) {
+            $result = $this->phrase_name((int)$row['from_phrase_id'])
+                . ' (' . $this->phrase_name((int)$row['to_phrase_id']) . ')';
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $row the old triple row
+     * @return string the link of the triple e.g. "Zurich is a city", which the old code has used as the name of a
+     *                triple without name
+     */
+    private function triple_link_name(array $row): string
     {
         $from = $this->phrase_name((int)$row['from_phrase_id']);
         $to = $this->phrase_name((int)$row['to_phrase_id']);
@@ -1429,17 +1495,12 @@ class convert_v002
 
     /**
      * @param string $name the name of a formula
-     * @return bool true if a triple or a word that is no formula word has the name
+     * @return bool true if a word, which may be a needed formula word (drop_formula_words), or a triple has the name
      */
     private function is_used_term_name(string $name): bool
     {
-        $wrd_id = array_search($name, $this->nam[self::WORD] ?? [], true);
-        $result = in_array($name, $this->nam[self::TRIPLE] ?? [], true);
-        if ($wrd_id !== false) {
-            $wrd_typ = $this->phrase_type($this->row[self::WORD][$wrd_id]);
-            $result = ($result or $wrd_typ != phrase_types::FORMULA_LINK);
-        }
-        return $result;
+        return (in_array($name, $this->nam[self::WORD] ?? [], true)
+            or in_array($name, $this->nam[self::TRIPLE] ?? [], true));
     }
 
     /**
@@ -1558,10 +1619,12 @@ class convert_v002
     /**
      * @param int $id the id of the word
      * @param array $row the old word row
-     * @return array the json entry of the word
+     * @return array the json entry of the word without a type, because 0.0.3 takes no type of 0.0.2, so that e.g. the
+     *               word "annual" does not become a unit
      */
     private function word_json(int $id, array $row): array
     {
+        $this->report_word_type($id, $row);
         $name = $this->nam[self::WORD][$id];
         $plural = $this->text($row['plural']);
         if ($plural == $name) {
@@ -1571,38 +1634,31 @@ class convert_v002
             json_fields::NAME => $name,
             json_fields::PLURAL => $plural,
             json_fields::DESCRIPTION => $this->text($row['description']),
-            json_fields::TYPE_NAME => $this->json_phrase_type($id, $row),
             json_fields::REFS => $this->refs_json($id),
         ]);
     }
 
     /**
+     * report the type of the word that the conversion drops e.g. the time of a year
      * @param int $id the id of the word
      * @param array $row the old word row
-     * @return string the 0.0.3 type code id of the word or an empty string for the default type
      */
-    private function json_phrase_type(int $id, array $row): string
+    private function report_word_type(int $id, array $row): void
     {
-        $result = $this->phrase_type($row);
-        $typ_id = (int)$row['word_type_id'];
-        if ($typ_id != 0 and $result == '') {
-            $code_id = $this->lst['word_types'][$typ_id]['code_id'] ?? '';
-            $this->rep[] = 'the word ' . $id . ' gets no type, because 0.0.3 has no type for "' . $code_id . '"';
+        $code_id = $this->old_word_type($row);
+        if ((int)$row['word_type_id'] != 0 and !in_array($code_id, self::NORMAL_WORD_TYPES)) {
+            $this->rep[] = 'the word ' . $id . ' is converted without its type "' . $code_id
+                . '", because 0.0.3 takes no type of 0.0.2';
         }
-        if ($result == phrase_types::DEFAULT) {
-            $result = '';
-        }
-        return $result;
     }
 
     /**
      * @param array $row the old word row
-     * @return string the 0.0.3 type code id of the word or an empty string if it has no 0.0.3 type
+     * @return string the old type code id of the word e.g. time or an empty string if the word has no type
      */
-    private function phrase_type(array $row): string
+    private function old_word_type(array $row): string
     {
-        $code_id = $this->lst['word_types'][(int)$row['word_type_id']]['code_id'] ?? '';
-        return self::PHRASE_TYPES[$code_id] ?? '';
+        return $this->lst['word_types'][(int)$row['word_type_id']]['code_id'] ?? '';
     }
 
     /**
@@ -1902,6 +1958,8 @@ class convert_v002
             $ent = $this->without_empty([
                 json_fields::NAME => $this->text($row['user_name']),
                 json_fields::EMAIL => trim((string)$row['email']),
+                json_fields::PROFILE => (int)$row['user_profile_id'] == self::OLD_ADMIN_PROFILE_ID
+                    ? user_profiles::ADMIN : user_profiles::EMAIL,
                 json_fields::FIRST_NAME => $this->text($row['first_name']),
                 json_fields::LAST_NAME => $this->text($row['last_name']),
                 json_fields::CREATED => $this->created($usr_id),
@@ -1976,9 +2034,11 @@ class convert_v002
      */
 
     /**
-     * @param array $opt the command line options with the json file and the report file
-     * @param array $json the import json
-     * @return bool true if the json, the users json and the report have been written
+     * write the users json, a data json of each user who has created an object, the csv and the report, but no data
+     * json of all users, because its import would link all objects to the user who imports it
+     * @param array $opt the command line options with the json file, whose name starts each file, and the report file
+     * @param array $json the import json of all real users for the report
+     * @return bool true if the users json, the data json files, the csv and the report have been written
      */
     private function write(array $opt, array $json): bool
     {
@@ -1986,43 +2046,159 @@ class convert_v002
         $usr_out = $this->side_file($out, self::USERS_EXT);
         $flt_out = $this->side_file($out, self::FILTERED_EXT);
         $rpt = $opt[self::OPT_REPORT] ?? $this->side_file($out, self::REPORT_EXT);
-        $result = ($this->write_json($out, $json) and $this->create_private_file($usr_out));
-        // the users json fills the filtered users, so it is written before the csv
+        $result = $this->create_private_file($usr_out);
+        // the users json fills the filtered users and sets the users of the data json files, so it is written first
         $result = ($result and $this->write_json($usr_out, $this->users_json()));
-        $result = ($result and $this->write_filtered($flt_out));
+        $files = $result ? $this->write_user_data($usr_out) : [];
+        $result = ($result and $files != [] and $this->write_filtered($flt_out));
         if ($result and file_put_contents($rpt, $this->report($opt, $json)) === false) {
             $result = $this->fail('the report cannot be written to ' . $rpt);
         }
         if ($result) {
-            echo 'written ' . $out . ', ' . $usr_out . ', ' . $flt_out . ' and ' . $rpt . PHP_EOL;
+            echo 'written ' . $usr_out . ', ' . count($files) . ' data json files e.g. ' . $files[0] . ', ' . $flt_out
+                . ' and ' . $rpt . PHP_EOL;
         }
         return $result;
     }
 
     /**
-     * write the json and the users json of the sample for the import test, but no csv, because it names other users
+     * write the users json and the data json of each user of the sample for the import test, but no csv, because it
+     * names other users
      * @param array $opt the command line options with the report file outside the repository or without it
-     * @param array $json the import json of the sample users
-     * @return bool true if both json files and the report, if asked for, have been written
+     * @param array $json the import json of all sample users for the report
+     * @return bool true if the json files and the report, if asked for, have been written
      */
     private function write_sample(array $opt, array $json): bool
     {
-        $out = test_files::IMPORT_V002_SAMPLE;
         $usr_out = test_files::IMPORT_V002_SAMPLE_USERS;
         $rpt = $opt[self::OPT_REPORT] ?? '';
         $result = (is_dir(test_paths::IMPORT_V002) or mkdir(test_paths::IMPORT_V002));
         if (!$result) {
             $this->fail('the folder ' . test_paths::IMPORT_V002 . ' cannot be created');
         }
-        $result = ($result and $this->write_json($out, $json) and $this->write_json($usr_out, $this->users_json()));
+        // the users json sets the users of the data json files, so it is written first
+        $result = ($result and $this->write_json($usr_out, $this->users_json()));
+        $files = $result ? $this->write_user_data($usr_out) : [];
+        $result = ($result and $files != []);
         // the users json adds its problems to the report, so the report is written after it
         if ($result and $rpt != '' and file_put_contents($rpt, $this->report($opt, $json)) === false) {
             $result = $this->fail('the report cannot be written to ' . $rpt);
         }
         if ($result) {
-            echo 'written ' . $out . ' and ' . $usr_out . PHP_EOL;
+            echo 'written ' . $usr_out . ' and ' . implode(', ', $files) . PHP_EOL;
         }
         return $result;
+    }
+
+    /**
+     * write a data json for each user of the users json who has created an object, with these objects and all that
+     * they need, so that the import of the file as this user links each new object to the user who has created it
+     * @param string $usr_out the users json, next to which the data json files are written
+     * @return array the data json files or an empty list if one cannot be written or no user has created an object
+     */
+    private function write_user_data(string $usr_out): array
+    {
+        $smp = new convert_v002_sample();
+        $fil = $this->file_users();
+        $all = $this->sel;
+        $rep = $this->rep;
+        $first_rep = [];
+        // in the order of the users json, in which the users import their data json (bin/import_v0.0.2.php)
+        $ids = $this->usr_file;
+        sort($ids);
+        $result = [];
+        $is_ok = true;
+        foreach ($ids as $usr_id) {
+            $this->sel = $this->created_by($all, $usr_id, $fil);
+            if ($this->sel != []) {
+                $this->take_needed();
+                $first_rep = array_merge($first_rep, $this->first_imports($usr_id, $fil));
+                $out = $smp->data_file($this->text($this->usr[$usr_id]['user_name']), $usr_out);
+                $is_ok = ($is_ok and $this->write_json($out, $this->json()));
+                $result[] = $out;
+            }
+        }
+        // the selection of all users is used by the report, which names each problem once
+        $this->sel = $all;
+        $this->rep = array_merge($rep, $first_rep);
+        if ($is_ok and $result == []) {
+            $is_ok = $this->fail('no user of the users json has created an object, so no data json is written');
+        }
+        return $is_ok ? $result : [];
+    }
+
+    /**
+     * @return array the user of the users json with the same email of each real user by the user id, e.g. timon for
+     *               "timon (ip)", or the user with the most contributions if no user of the users json has the email,
+     *               which the report names
+     */
+    private function file_users(): array
+    {
+        $eml = [];
+        foreach ($this->usr_file as $usr_id) {
+            $eml[$this->email_key($this->usr[$usr_id])] = $usr_id;
+        }
+        $top = $this->usr_file[0] ?? 0;
+        $result = [];
+        foreach ($this->usr as $usr_id => $row) {
+            $result[$usr_id] = $eml[$this->email_key($row)] ?? $top;
+            if (!array_key_exists($this->email_key($row), $eml)) {
+                $this->rep[] = 'the objects of the real user ' . $usr_id . ' are in the data json of the user ' . $top
+                    . ', because no user of the users json has its email';
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * remember the user who imports each object of its data json first, because this user owns it
+     * @param int $usr_id the user of the users json whose data json is written
+     * @param array $fil the user of the users json of each real user by the user id
+     * @return array the report line of each object that this user imports first, but another user has created
+     */
+    private function first_imports(int $usr_id, array $fil): array
+    {
+        $result = [];
+        foreach ($this->taken_list() as [$knd, $id]) {
+            $by_id = $fil[$this->by[$knd][$id] ?? 0] ?? 0;
+            if (!isset($this->imp_first[$knd][$id])) {
+                $this->imp_first[$knd][$id] = $usr_id;
+                if ($by_id != 0 and $by_id != $usr_id) {
+                    $result[] = 'the ' . $knd . ' ' . $id . ' of the user ' . $by_id . ' is owned by the user '
+                        . $usr_id . ', because this user imports it first';
+                }
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $all the taken objects of all real users: kind => id => why
+     * @param int $usr_id the id of the user of the users json
+     * @param array $fil the user of the users json of each real user by the user id
+     * @return array the taken objects that the user has created, without the objects that are only needed
+     */
+    private function created_by(array $all, int $usr_id, array $fil): array
+    {
+        $result = [];
+        foreach ($all as $knd => $ids) {
+            foreach ($ids as $id => $why) {
+                $is_created = !in_array($why, [self::BY_NEED, self::BY_FORMULA]);
+                if ($is_created and ($fil[$this->by[$knd][$id] ?? 0] ?? 0) == $usr_id) {
+                    $result[$knd][$id] = $why;
+                }
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $row the old user row
+     * @return string the email in lower case without spaces as the users json compares it
+     */
+    private function email_key(array $row): string
+    {
+        return mb_strtolower(trim((string)$row['email']));
     }
 
     /**

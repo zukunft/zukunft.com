@@ -131,6 +131,8 @@ class install_steps_tests
     const array CHECK_STEPS = [self::INSTALLATION_CHECK_STEP, self::POD_CHECK_STEP];
     const string TEST_STEP = 'test/test.php';
     const string FULL_LOAD_STEP = 'test/test_full_load.php';
+    // the one-time import of the users and the data of 0.0.2 for the release 0.0.3 (README.md)
+    const string IMPORT_V002_STEP = 'bin/import_v0.0.2.php';
     // a call in install.sh that is switched off
     const string INSTALL_CALL_COMMENTED = '# php "$WWW_ROOT/test/test.php"';
     // a function of install.sh e.g. "testZukunft() {" with its lines up to the "}" at the start of a line
@@ -394,6 +396,14 @@ class install_steps_tests
         $test_name = '... but the full load only with the tests';
         $condition = $this->step_condition(test_files::ANSIBLE_MAIN_TASKS, self::FULL_LOAD_STEP);
         $t->assert($test_name, $condition, self::WHEN_INITIAL_TESTS);
+        // the users of 0.0.2 before their data, which may use the base data
+        $test_name = '... and the one-time import of 0.0.2 directly after the full load';
+        $next_step = $role_steps[$load_pos + 1] ?? '';
+        $t->assert($test_name, $next_step, self::IMPORT_V002_STEP);
+        // e.g. the pod of zukunft.com is installed by prod.yml, which runs no tests
+        $test_name = '... also without the tests in every initial install';
+        $condition = $this->step_condition(test_files::ANSIBLE_MAIN_TASKS, self::IMPORT_V002_STEP);
+        $t->assert($test_name, $condition, self::WHEN_INITIAL);
         // e.g. the ids of the views and the pages that the update of the pinned pages has written are checked after it
         $test_name = '... followed by the check of the installed pod and of its pages as the last steps';
         $check_steps = array_slice($role_steps, -count(self::CHECK_STEPS));

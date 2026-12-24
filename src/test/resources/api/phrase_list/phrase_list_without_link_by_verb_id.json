@@ -7,6 +7,24 @@
         "class": "word"
     },
     {
+        "id": 3844,
+        "name": "Asset Class",
+        "type_id": 1,
+        "class": "word"
+    },
+    {
+        "id": 3618,
+        "name": "Bank",
+        "type_id": 1,
+        "class": "word"
+    },
+    {
+        "id": 3852,
+        "name": "Banks",
+        "type_id": 1,
+        "class": "word"
+    },
+    {
         "id": 8,
         "protection": 3,
         "name": "base unit",
@@ -43,9 +61,21 @@
         "class": "triple"
     },
     {
+        "id": 3624,
+        "name": "Brand",
+        "type_id": 1,
+        "class": "word"
+    },
+    {
         "id": 268,
         "name": "canton",
         "description": "a member state of the Swiss federation",
+        "type_id": 1,
+        "class": "word"
+    },
+    {
+        "id": 3599,
+        "name": "Canton",
         "type_id": 1,
         "class": "word"
     },
@@ -112,6 +142,19 @@
         "class": "word"
     },
     {
+        "id": 3800,
+        "name": "Company",
+        "type_id": 1,
+        "class": "word"
+    },
+    {
+        "id": 3572,
+        "name": "Company main ratio",
+        "description": "The main ratio relevant for a company",
+        "type_id": 1,
+        "class": "word"
+    },
+    {
         "id": 417,
         "name": "conjecture",
         "description": "an opinion or a number formed without a direct observation",
@@ -139,6 +182,12 @@
         "class": "word"
     },
     {
+        "id": 3847,
+        "name": "Country",
+        "type_id": 1,
+        "class": "word"
+    },
+    {
         "id": 3040,
         "name": "country code",
         "description": "the two-letter ISO 3166-1 alpha-2 code of a country, used as the prefix of its postal codes",
@@ -148,6 +197,12 @@
         "id": 495,
         "name": "currency",
         "description": "A currency is a system of money in common use within a specific environment over time, especially for people in a nation state. It is typically issued and controlled by a central bank or monetary authority and serves as a medium of exchange, unit of account, and store of value.",
+        "type_id": 1,
+        "class": "word"
+    },
+    {
+        "id": 3804,
+        "name": "Currency",
         "type_id": 1,
         "class": "word"
     },
@@ -407,6 +462,12 @@
         "class": "triple"
     },
     {
+        "id": 3626,
+        "name": "Product",
+        "type_id": 1,
+        "class": "word"
+    },
+    {
         "id": 2788,
         "name": "proprietary software reason",
         "description": "a reason of the potential loss of proprietary software; the page of this phrase shows the table of the reasons with the loss that each causes",
@@ -417,6 +478,13 @@
         "name": "proprietary software solution",
         "description": "a solution of proprietary software; the page of this phrase shows the table of the solutions with the gain that each reaches",
         "class": "triple"
+    },
+    {
+        "id": 413,
+        "name": "ratio",
+        "description": "the quotient of two values of the same or of a different unit",
+        "type_id": 1,
+        "class": "word"
     },
     {
         "id": 470,
@@ -436,6 +504,12 @@
         "id": 1074,
         "name": "region",
         "description": "an area of land larger than a city and its surroundings",
+        "type_id": 1,
+        "class": "word"
+    },
+    {
+        "id": 3848,
+        "name": "Region",
         "type_id": 1,
         "class": "word"
     },
@@ -490,6 +564,12 @@
         "id": 714,
         "name": "sector",
         "description": "a distinct part of a whole",
+        "type_id": 1,
+        "class": "word"
+    },
+    {
+        "id": 3846,
+        "name": "Sector",
         "type_id": 1,
         "class": "word"
     },
@@ -564,6 +644,12 @@
         "name": "year",
         "description": "A year is a unit of time equal to the orbital period of the Earth around the Sun, about 365.25 days.",
         "type_id": 11,
+        "class": "word"
+    },
+    {
+        "id": 3541,
+        "name": "Year",
+        "type_id": 1,
         "class": "word"
     },
     {

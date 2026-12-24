@@ -83,6 +83,12 @@ class element_list_tests
         $frm = $t_frm->formula();
         $t->assert_sql_by_frm_id($sc, $elm_lst, $frm->id(), $test_name);
 
+        $test_name = 'sql to load the elements of one formula of every user e.g. to delete them with the formula';
+        $sc->reset(sql_db::POSTGRES);
+        $t->assert_qp($elm_lst->load_sql_by_frm_all_users($sc, $frm->id()), $sc->db_type, $test_name);
+        $sc->reset(sql_db::MYSQL);
+        $t->assert_qp($elm_lst->load_sql_by_frm_all_users($sc, $frm->id()), $sc->db_type, $test_name);
+
         $test_name = 'sql to load one type of elements related in one formula';
         $elm_type_id = $sys->typ_lst->elm_typ->id(element_types::WORD_SELECTOR);
         $this->assert_sql_by_frm_and_type_id($t, $sc, $elm_lst, $frm->id(), $elm_type_id, $test_name);

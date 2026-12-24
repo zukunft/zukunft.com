@@ -270,6 +270,10 @@ class all_unit_write_tests extends all_unit_read_tests
         // (import_file::import_xbrl_data), so a pod and every development reset have the same data
         // and the workflow tests do not depend on whether reset_db.php or test.php has run before
 
+        // the 0.0.2 sample is part of every reset, so that the tests before and after the reset of the next run
+        // e.g. the pages with all phrases of the unit tests read the same data
+        new import_write_tests()->run_v002_sample($this);
+
         // the complete database recreation above is a known one-time heavy operation, so reset the
         // section timer to avoid charging its duration to the next test section as a false timeout
         $this->reset_section_timer();

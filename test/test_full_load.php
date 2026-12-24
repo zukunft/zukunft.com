@@ -67,6 +67,7 @@ use Zukunft\ZukunftCom\main\php\shared\helper\MapObject;
 use Zukunft\ZukunftCom\main\php\web\frontend;
 use Zukunft\ZukunftCom\test\php\unit_ui\all_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_workflow\all_workflow_tests;
+use Zukunft\ZukunftCom\test\php\unit_write\import_write_tests;
 use Zukunft\ZukunftCom\test\php\utils\all_tests;
 use const Zukunft\ZukunftCom\test\php\utils\ERROR_LIMIT;
 use const Zukunft\ZukunftCom\test\php\utils\FRONTEND_TEST;
@@ -153,7 +154,11 @@ if ($db_con->is_open()) {
 
             // additionally load the complete initial setup data into the database
             $t->header('Load the full initial setup data');
-            $result = $t->import_base_data($t->usr1);
+            // as the owner of the system data, because the import of another user changes it only for this user
+            $result = $t->import_base_data($t->usr_system);
+            // the requesting user of the test data import like in test_re_pin.php, because a save refuses a change
+            // without it
+            $msg->usr = $t->usr1;
             $imp_msg = $msg->clone_reset(); // a buffer, because $msg holds the reports of the tests before
             if (!$t->import_test_data($t->usr1, $imp_msg)) {
                 $result .= $imp_msg->all_message_text();
@@ -161,6 +166,9 @@ if ($db_con->is_open()) {
             if ($result != '') {
                 echo $result . "\n";
             }
+            // the 0.0.2 sample as the data of its public users also on a tested pod without a reset in test.php,
+            // until the real 0.0.2 users and their data are imported in prod (docs/llm/pending.md)
+            new import_write_tests()->run_v002_sample($t);
 
         } else {
             echo 'Only admin users are allowed to start the system testing. Login as an admin for system testing.' . "\n";
