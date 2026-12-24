@@ -162,6 +162,37 @@ class db_check
     }
 
     /**
+     * public, because it decides if all data may be deleted, so it is unit tested
+     * @param string $env the deployment level from the environment file (ENV_PROD, ENV_UA or ENV_DEV), empty if not set
+     * @param string $db_env the deployment level that the setup has written to the config table of the database
+     * @return bool true only if both are dev, so that a wrong environment file of a prod pod never allows a reset
+     */
+    function reset_allowed(string $env, string $db_env): bool
+    {
+        return ($env == ENV_DEV and $db_env == ENV_DEV);
+    }
+
+    /**
+     * the check before each reset of a database, to be called before the first table is dropped or truncated
+     * @param sql_db $db_con the open connection to the database that should be reset
+     * @param user_message $msg to tell the user why the reset has been refused
+     * @return bool true if the database may be reset
+     */
+    function check_reset(sql_db $db_con, user_message $msg): bool
+    {
+        $env = (string)getenv(ENVIRONMENT);
+        $sys_msg = new user_message(user::system()); // merged below: the system user adds a missing config row
+        $db_env = (string)new config()->get_db(config::ENVIRONMENT, $db_con, $sys_msg, 'get database environment');
+        $msg->merge($sys_msg);
+        // after a failed read get_db returns the default, which is the value of the .env, so it proves nothing
+        $result = ($sys_msg->is_ok() and $this->reset_allowed($env, $db_env));
+        if (!$result) {
+            $msg->add(msg_id::DB_RESET_REFUSED, []);
+        }
+        return $result;
+    }
+
+    /**
      * upgrade the database from any version prior of 0.0.3
      * the version 0.0.3 is the first version, which has a build in upgrade process
      * @param sql_db $db_con the database connection object to the database that should be upgraded
@@ -510,7 +541,8 @@ class db_check
      * structure has not yet been created, but only where it is allowed (see setup_allowed)
      * @param sql_db $db_con the database connection object to the database that should be tested
      * @param user_message $msg to collect the messages of the setup for the user who has requested the check
-     * @return bool false if the database is empty and the setup is switched off, else true also after a failed setup
+     * @return bool false if the database has no config table, because the setup is switched off or has been refused,
+     *              else true also after a failed setup
      */
     private function setup_if_empty(sql_db $db_con, user_message $msg): bool
     {
@@ -543,6 +575,8 @@ class db_check
             if ($sys_msg->is_ok() and $setup_flag == ENV_DB_SETUP_ON) {
                 $this->switch_setup_off($sys_msg);
             }
+            // e.g. a refused setup leaves the database without the config table, which the version check reads
+            $result = $db_con->has_table($main_tbl_name, $msg, 'check if the setup has created ' . $main_tbl_name);
             // report tbe system setup errors to the calling user
             $msg->merge($sys_msg);
         }

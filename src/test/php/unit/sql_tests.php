@@ -67,6 +67,7 @@ include_once test_paths::CREATE . 'test_triples.php';
 include_once test_paths::CREATE . 'test_views.php';
 include_once test_paths::CREATE . 'test_words.php';
 include_once paths::MODEL_USER . 'user_db.php';
+include_once TEST_PHP_PATH . 'test_app.php';
 
 use RuntimeException;
 use Zukunft\ZukunftCom\main\php\cfg\component\component_link_list;
@@ -123,6 +124,7 @@ use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\web\user\user;
 use Zukunft\ZukunftCom\test\php\create\test_sql;
+use Zukunft\ZukunftCom\test\php\test_app;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 use Zukunft\ZukunftCom\test\php\const\files as test_files;
 
@@ -131,6 +133,9 @@ class sql_tests
     // the server api of php for a web request of apache and for an api request of php-fpm (PHP_SAPI)
     const string SAPI_APACHE = 'apache2handler';
     const string SAPI_FPM = 'fpm-fcgi';
+    // an environment that the program does not know and the start name of test/test.php, which writes test rows
+    const string ENV_UNKNOWN = 'staging';
+    const string SCRIPT_WRITE_TESTS = 'unit and integration testing';
 
     function run(test_cleanup $t): void
     {
@@ -710,6 +715,7 @@ class sql_tests
         $t->assert_false($test_name, $db_chk->setup_allowed(ENV_UA, ENV_DB_SETUP_OFF));
         $test_name = '... nor if no environment is set';
         $t->assert_false($test_name, $db_chk->setup_allowed('', ''));
+        $this->reset_allowed_tests($t);
         // the setup switches the flag off in the environment file, so that the flag allows one setup only
         $test_name = 'the setup switches the flag of the environment file off';
         $flag_on = ENV_DB_SETUP . '=' . ENV_DB_SETUP_ON . PHP_EOL;
@@ -873,21 +879,87 @@ class sql_tests
         $t->assert($test_name, $con_running->resets, 0);
         $test_name = '... which the user is told';
         $t->assert_text_contains($test_name, $setup_msg->all_message_text(), msg_id::DB_SETUP_RUNNING->value);
+
+        // e.g. a config table dropped by mistake would else delete the user data of all other tables
+        $test_name = 'the setup of a database with tables, but without config table, is refused in prod';
+        $con_tables = $this->setup_stub(false, false, true);
+        $setup_msg = new user_message($t->usr1);
+        $this->setup_db_stubbed($con_tables, $setup_msg, ENV_PROD);
+        $t->assert($test_name, $con_tables->resets, 0);
+        $test_name = '... which the user is told';
+        $t->assert_text_contains($test_name, $setup_msg->all_message_text(), msg_id::DB_SETUP_REFUSED->value);
+        $test_name = '... and in test';
+        $this->setup_db_stubbed($con_tables, new user_message($t->usr1), ENV_UA);
+        $t->assert($test_name, $con_tables->resets, 0);
+        $test_name = '... and if no environment is set';
+        $this->setup_db_stubbed($con_tables, new user_message($t->usr1), '');
+        $t->assert($test_name, $con_tables->resets, 0);
+        $test_name = '... but not in dev';
+        $this->setup_db_stubbed($con_tables, new user_message($t->usr1));
+        $t->assert($test_name, $con_tables->resets, 1);
+        $test_name = 'a database without any table is set up in prod';
+        $con_new = $this->setup_stub(false);
+        $this->setup_db_stubbed($con_new, new user_message($t->usr1), ENV_PROD);
+        $t->assert($test_name, $con_new->resets, 1);
+    }
+
+    /**
+     * a reset deletes all data, so it is only possible if the .env and the database are of a development pod,
+     * and the scripts that write test rows never run on a prod pod
+     *
+     * @param test_cleanup $t the test harness used for the assertion
+     */
+    private function reset_allowed_tests(test_cleanup $t): void
+    {
+        $db_chk = new db_check();
+        $test_name = 'a database reset is allowed if the .env and the database are of dev';
+        $t->assert_true($test_name, $db_chk->reset_allowed(ENV_DEV, ENV_DEV));
+        // negative: e.g. a wrong ENV in the .env of a prod pod
+        $test_name = '... but not if only the .env is of dev';
+        $t->assert_false($test_name, $db_chk->reset_allowed(ENV_DEV, ENV_PROD));
+        $test_name = '... nor if only the database is of dev';
+        $t->assert_false($test_name, $db_chk->reset_allowed(ENV_PROD, ENV_DEV));
+        $test_name = '... nor in prod, in test, without environment or in an unknown one';
+        $allowed = array_filter([ENV_PROD, ENV_UA, '', self::ENV_UNKNOWN],
+            fn(string $env) => $db_chk->reset_allowed($env, $env));
+        $t->assert($test_name, $allowed, []);
+
+        $test_name = 'the test scripts run in dev';
+        $t->assert_true($test_name, test_app::is_allowed(self::SCRIPT_WRITE_TESTS, ENV_DEV));
+        $test_name = '... and in test';
+        $t->assert_true($test_name, test_app::is_allowed(self::SCRIPT_WRITE_TESTS, ENV_UA));
+        // negative: e.g. test.php would else write test rows to the user data
+        $test_name = '... but not in prod';
+        $t->assert_false($test_name, test_app::is_allowed(self::SCRIPT_WRITE_TESTS, ENV_PROD));
+        $test_name = '... where only the setup, the check of the installation and the unit tests run';
+        $refused = array_filter(test_app::PROD_SCRIPTS,
+            fn(string $script) => !test_app::is_allowed($script, ENV_PROD));
+        $t->assert($test_name, $refused, []);
     }
 
     /**
      * @param bool $has_config true if the database of the stub has a config table
      * @param bool $is_locked true if another process sets up the database of the stub
+     * @param bool $has_tables true if the database of the stub has any other table
      * @return sql_db a database connection without database, whose reset counts its calls and stops the setup
      */
-    private function setup_stub(bool $has_config, bool $is_locked = false): sql_db
+    private function setup_stub(bool $has_config, bool $is_locked = false, bool $has_tables = false): sql_db
     {
-        return new class($has_config, $is_locked) extends sql_db {
+        return new class($has_config, $is_locked, $has_tables) extends sql_db {
             public int $resets = 0;
 
-            function __construct(private readonly bool $has_config, private readonly bool $is_locked)
+            function __construct(
+                private readonly bool $has_config,
+                private readonly bool $is_locked,
+                private readonly bool $has_tables
+            )
             {
                 parent::__construct();
+            }
+
+            function has_any_table(user_message $msg): bool
+            {
+                return $this->has_config or $this->has_tables;
             }
 
             function setup_lock(user_message $msg): bool
@@ -916,18 +988,24 @@ class sql_tests
     /**
      * @param sql_db $con the database stub of setup_stub
      * @param user_message $msg to collect the message of a refused setup
+     * @param string $env the environment of the setup, because the unit tests also run on a prod pod
      * @return bool|null the result of the setup or null if the reset of the stub has stopped it
      */
-    private function setup_db_stubbed(sql_db $con, user_message $msg): ?bool
+    private function setup_db_stubbed(sql_db $con, user_message $msg, string $env = ENV_DEV): ?bool
     {
         global $sys;
         $result = null;
+        $pod_env = (string)getenv(ENVIRONMENT);
+        putenv(ENVIRONMENT . '=' . $env);
         // the setup switches the sys log off until it is filled again, which the stopped setup never does
         $log_ready = $sys->sys_log_ready;
         try {
             $result = $con->setup_db($msg);
         } catch (RuntimeException) {
             $result = null;
+        } finally {
+            // also after an unexpected error, because the next reset check reads it
+            putenv(ENVIRONMENT . '=' . $pod_env);
         }
         $sys->sys_log_ready = $log_ready;
         return $result;

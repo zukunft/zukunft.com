@@ -1878,6 +1878,43 @@ class formula_map extends sandbox_code_id
     }
 
     /**
+     * refresh the elements of the user and delete them if the elements of the owner are used instead e.g. after an
+     * import has removed the row of the user
+     *
+     * @param user_message $msg to collect problems and suggested solutions for the user
+     * @param term_list|null $trm_lst a list of preloaded terms that should be used for the transformation
+     * @return bool true if the update has been fine
+     */
+    function element_refresh_or_delete(user_message $msg, ?term_list $trm_lst = null): bool
+    {
+        $result = $this->element_refresh($msg, $trm_lst);
+        if ($result and $this->owner_has_elements($msg)) {
+            $result = $this->delete_elements($msg);
+        }
+        return $result;
+    }
+
+    /**
+     * the owner can have no or outdated elements, because only an import writes the elements
+     *
+     * @param user_message $msg to report a failed read
+     * @return bool true if the user sees the standard formula of another owner, who has an element for each term
+     */
+    private function owner_has_elements(user_message $msg): bool
+    {
+        $result = false;
+        $db_frm = $this->load_db($msg);
+        $owner = $db_frm->owner($msg);
+        $is_foreign = ($owner != null and $owner->id() != $this->get_user()->id());
+        if ($is_foreign and !$db_frm->has_usr_cfg()) {
+            $own_lst = new element_list($owner);
+            $own_lst->load_by_frm($this->id(), $msg);
+            $result = $own_lst->has_terms_of($this->load_element_list($msg));
+        }
+        return $result;
+    }
+
+    /**
      * delete all elements related to this formula e.g. if the formula is supposed to be deleted
      * @param user_message $msg to collect any error message for the requesting user
      * @return bool true is alle elements related to the formula have been deleted

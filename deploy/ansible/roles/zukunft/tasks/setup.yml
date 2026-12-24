@@ -21,7 +21,7 @@
     zukunft_table_count: "{{ zukunft_pg_tables.query_result[0].table_count if zukunft_db == 'postgres' else zukunft_maria_tables.query_result[0][0].table_count }}"
   ansible.builtin.assert:
     that: zukunft_table_count | int == 0 or zukunft_reset_existing_db | bool
-    fail_msg: "the database {{ zukunft_db_name }} has tables; set zukunft_reset_existing_db to recreate it"
+    fail_msg: "the database {{ zukunft_db_name }} has tables; in dev set zukunft_reset_existing_db to recreate it, in prod and test remove the tables by hand if they are really not needed any more"
   when: zukunft_initial_install | bool
 
 # reset_db.php recreates the database only in the dev environment; in the others the db check sets up a database

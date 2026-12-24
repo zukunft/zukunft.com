@@ -1333,8 +1333,8 @@ class sandbox_list_named extends sandbox_list
 
     /**
      * save each object of this list whose standard row the user may not change e.g. a word of the base data by the
-     * normal save, which writes the change to the row of the user, so that the other users keep the standard; an
-     * object that the import adds is not in the database list, so its insert makes the user the owner
+     * normal save, which writes the change to the row of the user, so that the other users keep the standard;
+     * this list is the result of update_list, so each object is in the database list
      *
      * @param sandbox_list_named $db_lst the objects as loaded from the database with their id and owner
      * @param user_message $msg to collect the problems of all objects
@@ -1346,7 +1346,7 @@ class sandbox_list_named extends sandbox_list
         $std_lst->reset();
         foreach ($this->lst() as $sbx) {
             $db_sbx = $db_lst->get_by_name($sbx->name(), $msg);
-            if ($db_sbx == null or $db_sbx->can_change($msg)) {
+            if ($db_sbx->can_change($msg)) {
                 $std_lst->add($sbx);
             } else {
                 $sbx_msg = $msg->clone_reset(); // merged below, so that the problem of one object does not stop the next

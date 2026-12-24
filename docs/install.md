@@ -45,6 +45,11 @@ itself `script/install.sh` does the same steps. Both end with the result e.g. "z
 with 3 error(s)", which counts the failed steps and the "test errors" and "internal errors" of the summary of
 the tests, because the test scripts end without an error code; the lines with ERROR or in red above name them.
 
+Only a dev pod can reset its database: a reset needs `ENV=dev` in the `.env` and `dev` in the row `environment` of the
+`config` table, which the setup writes. On a test or prod pod `script/install.sh` stops if the database exists, and the
+ansible role and `test/reset_db.php` stop if it has any table, so the admin has to remove a broken setup by hand. On a
+prod pod no test script runs that writes test rows.
+
 To install this version 0.0.3 use a LAPP or (LAMP for MySQL) server (https://wiki.debian.org/LaMp) and
 1) copy all files to the www root path (e.g. /var/www/html/)
 2) copy all files of bootstrap 4.1.3 or higher to /var/www/html/external_lib/bootstrap/4.1.3/

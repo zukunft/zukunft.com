@@ -36,12 +36,14 @@ use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 
 include_once paths::MODEL_ELEMENT . 'element_list.php';
+include_once paths::MODEL_FORMULA . 'formula.php';
 include_once paths::MODEL_PHRASE . 'term.php';
 include_once html_paths::ELEMENT . 'element_group.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\element\element_list;
+use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\term;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\const\chars;
@@ -141,6 +143,27 @@ class element_list_tests
         $elm_lst->add($t_frm->element());
         $cnt = $elm_lst->count();
         $t->assert($test_name, $cnt, 1);
+
+        $t->subheader($ts . 'info');
+        $test_name = 'the elements of the owner have each term of the elements of a user';
+        $elm_lst = $t_frm->element_list();
+        $t->assert_true($test_name, $elm_lst->has_terms_of($t_frm->element_list()));
+        // negative: e.g. an owner who has created the formula without an import
+        $test_name = '... but not if the owner has no elements';
+        $empty_lst = new element_list($t->usr1);
+        $t->assert_false($test_name, $empty_lst->has_terms_of($elm_lst));
+        $test_name = '... nor if the owner has only the element of another term';
+        $elm_this = $t_frm->element();
+        $elm_this->obj = $t_frm->formula_this();
+        $other_lst = new element_list($t->usr1);
+        $other_lst->add($elm_this);
+        $t->assert_false($test_name, $other_lst->has_terms_of($elm_lst));
+        $test_name = '... nor if a term of the user is not loaded';
+        $elm_empty = $t_frm->element();
+        $elm_empty->obj = new formula($t->usr1);
+        $not_loaded_lst = new element_list($t->usr1);
+        $not_loaded_lst->add($elm_empty);
+        $t->assert_false($test_name, $not_loaded_lst->has_terms_of($not_loaded_lst));
 
         $t->subheader($ts . 'api mapper');
         $test_name = 'the frontend api mapper adds every element of the group';

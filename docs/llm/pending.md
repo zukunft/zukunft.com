@@ -10,58 +10,44 @@ the open decisions of the sections below; the answer e.g. "-> A" is applied by t
 
 no code change is open; the next steps:
 
+- developer: test `install.sh` and the ansible role on a vm, once with an empty and once with an existing database, which
+  must stay unchanged with `ENV=prod` and `ENV=test`
 - developer: sync `/var/www/html` and run `test/test.php`
 - developer: if possible, test `test.yml` and `install.sh ansible` on a local Debian 13 vm
 - developer: the new installation of zukunft.com (`deploy/ansible/README.md`)
 - llm: after the installation run `bin/pod_check.php https://www.zukunft.com/` and fix what it finds
 
-## upgrade from 0.0.2 sample
-
-- in the #267 branch: the developer creates the sample files with the MariaDB copy of 0.0.2:
-  `php bin/convert_v0.0.2.php --db=zukunft_v002 --user=root --sample`; until then `import_tests` skips the check of
-  the files in `src/test/resources/import/v002/`
-
-### Problems
-
-1. Two users can get the same data file (src/test/php/utils/convert_v002_sample.php:76, bin/convert_v0.0.2.php:2116)
-- data_file replaces every character outside a-z0-9 with _, without the /u flag, so different names give the same file. I checked: "Jörg" and "Jürg" both become j__rg, and "Heang Lor", "heang_lor" and "heang.lor" all become heang_lor.
-- The converter only refuses two names that differ just in upper and lower case.
-- write_user_data then silently overwrites the first user's file, and data_files() gives the file to the last of those users. One user's objects are lost, and the rest are imported as another user.
-- This breaks rule 3 (a shortened value used as a key), and it matters for the real conversion, which has Swiss names with umlauts. The converter should refuse or report a clash before writing anything.
-
-2. The import script doesn't check the user it imports as (bin/import_v0.0.2.php:94)
-- It loads each user by name and imports that user's data file without checking $usr->id() > 0.
-- If the users file imported but skipped this one user, the data is imported as a user without an id. There's no message naming the user and the file.
-
-Smaller points
-
-3. The production install step needs test code. bin/import_v0.0.2.php:69 includes src/test/php/utils/convert_v002_sample.php and the test constants, but install.sh and the ansible role run it on prod. A release without src/test would break this step. The file name rule could move to the main code.
-4. Git state before the commit: src/main/php/cfg/import/import_v002.php is staged as added but deleted in the working tree. Run git rm --cached on it, or commit with git add -A, so it isn't committed. The files marked AM (bin/import_v0.0.2.php, 2026-12-22_import_menu.md and the five 0.0.2 sample files) also need adding again, because their staged versions are older.
-5. A missing test branch: import::put_permitted (src/main/php/cfg/import/import.php:645) is only tested for a user without an id (import_tests.php:345). The case of a visitor's ip user on a pod that blocks changes (is_blocked()) has no test, although the coding rules ask for both branches.
-6. Stale formula elements: in data_object.php:2181 the import refreshes the formula elements as the importing user after save_for_user_only has already removed that user's own row. Elements of users without an own row are left behind. Since today's fix they no longer block a delete, but they pile up.
-7. The 0.0.2 sample test differs from the production path. run_v002_sample (import_write_tests.php:451) imports the users as the admin, while bin/import_v0.0.2.php uses the system user. It also doesn't use data_files() or files_not_imported(), so the production path isn't tested, although the docblock says "like bin/import_v0.0.2.php".
-
-Minor notes
-
-8. In save_for_user_only (sandbox_list_named.php:1349), the $db_sbx == null branch can never run, because update_list only keeps objects it found by the same name. The docblock about new objects misleads for the same reason.
-9. Two comments give a reason that no longer applies, because the converter writes no types any more: import_tests.php:2548 and convert_v0.0.2.php:194 both say the ip profile "may not set … the type of a word". The real reason is that a pod can block changes by an ip user.
-10. install_steps_tests checks the new import step only in the ansible role, not in install.sh.
-11. AUTO_UPDATE_TEST_FILES goes from true (as committed) to false. That is the safe value; I just mention it because it's in the diff.
-12. a_selected_test.php switches on 28 tests. Check that you want to commit that.
-
-
-
-# after release
-
 ## security
 
-### db reset in prod
-
-make sure, that in prod a database reset can never happen
+the suggested order is the order of the sections
 
 ### db copy in test
 
-make sure, that in test a database reset also can never happen, but the database can be copied from the related prod server
+the database of test can be copied from the related prod server; a reset in test is already refused
+(`db_check::reset_allowed`)
+
+**Prompt:** copy the prod database to test (size M)
+
+suggested code changes:
+1. `script/copy_prod_db.sh`, started by root on the test server; it stops unless the `.env` has `ENV=test`, and it
+   only reads from prod: `pg_dump` via ssh with a key that prod limits to this one command
+2. new `.env` key for the ssh target of the related prod server, empty in `.env.example`
+3. the steps, so that a failed copy never leaves test without a database:
+   - load the dump into a new database next to the current one
+   - clean the new database: replace the emails and ip addresses and remove the passwords and keys of all users except
+     the admins (decided), and remove `sessions`, `db_caches`, `db_cache_pages` and the open `jobs`, so that test never
+     sends a mail to a user of prod
+   - set the row `environment` of the `config` table to `test`, because `test_app::start` stops on a database of prod
+   - stop the job timer and show the maintenance page
+   - rename the current database to `<name>_old` and the new one to `<name>`
+   - `server_admin.sh upgrade-database`, because the release branch can be newer than prod, which also writes the
+     pinned pages
+   - `test/test_installation.php`; if it fails, rename back
+4. only postgres; with mariadb the script stops with a message
+5. `docs/deployment.md`: the copy as a step before the user acceptance test
+
+tests first: `install_steps_tests` checks the stop for prod, dev and an empty `ENV`, that no command writes to the prod
+server and that the clean-up is before the rename
 
 ### separate the db users
 
@@ -75,15 +61,162 @@ create a admin db user that has the additional rights needed for an admin
 
 create a setup user that can do anything, but use this user only on the initial db setup
 
+the target:
+
+| db user | rights | used by |
+|---|---|---|
+| `zukunft_setup` | owner of the database and all tables | `reset_db.php` on an empty database and `db_upgrade.php` |
+| `zukunft_admin` | as write, plus the types, `config`, `ip_ranges` and the profile and right level of `users` | requests of an admin and the job runner |
+| `zukunft_write` | read, insert, update and delete of the user data, no `DROP`, `TRUNCATE` or `ALTER` | requests that change data, login and signup |
+| `zukunft_read` | read without `password`, `activation_key`, email, mobile and ip of `users` and without `sessions` | all other requests |
+| `zukunft_cache` | read of the cached pages without user | the first step of a request without login |
+
+what has to be solved first:
+- `db_check::check_version` runs the upgrade and the daily check in a page request, which needs the rights of the setup
+- each insert or update creates its sql function on first use (`sql_db::exe_postgres`), which needs the right to create
+  functions, and only the owner may replace one
+- `has_table` reads `information_schema`, which hides a table without rights, so a wrong db user looks like an empty
+  database
+- a page that only reads also writes: `user_log`, `sys_log`, `system_times`, the caches and the ip user
+- the page cache holds personal pages, whose key names the user only within the `url` text
+- a table right cannot limit a user to the own rows; this stays the task of `can_change` in the code
+
+**Prompt:** separate the db users (size XL; the parts 1 to 4 at once with one full test, decided)
+
+the worst case of all at once: a missing right or a wrong user stops many pages, the login or the writes at the same
+time, and the cause is harder to find among four parts; no data is lost, because no db user gets more rights than today
+and the reset is refused outside dev. So that this stays a short outage:
+- the `.env` can still name the owner for all users, which is the way back without a change of the database
+- a missing right is written to the `sys_log` with the db user and the table
+- first on dev and test with the full test, then on prod
+
+#### 1. setup and application user
+
+1. a page request only compares the version and tells the admin to upgrade; the upgrade runs only by `db_upgrade.php`,
+   the daily check by the job runner (see "daily status report via email")
+2. the setup password is in a file that only root can read and is given only to the process of `reset_db.php` and
+   `db_upgrade.php`; the `.env` of the web user has only the application user
+3. a schema per db user for its sql functions: the default search path of postgres (`"$user", public`) creates them
+   there without a change of the statements; `functions_to_drop.sql` includes these schemas
+4. `src/main/resources/db/setup/postgres/db_grants.sql` with all rights, executed at the end of each setup and upgrade
+5. `db_create_user.sql`: without `CREATEDB` for the application user
+6. `install.sh` and ansible `database.yml` create both users
+
+tests first: a unit test that each table of `def::DB_TABLE_LIST` has a line in `db_grants.sql`, so that a new table is
+not forgotten; a db test that `DROP TABLE` and `TRUNCATE` of the application user are refused by the database
+
+#### 2. admin user
+
+`sql_db::open` gets the db user as a parameter; the request starts with the application user and connects again as admin
+after the user is loaded and is an admin; the prepared names are reset with the connection (`prepared_sql_names`).
+`SET ROLE` on one connection is not used, because injected sql could switch back
+
+#### 3. read user
+
+a request starts with the read user and opens the write user only for a write; the password is read only by the login,
+so `user_db::FLD_NAMES` is split; the writes of a page that only reads (see above) use the write user at the end of the
+request
+
+#### 4. cache user
+
+- a view `db_cache_pages_public` with the pages without user, based on a new field `user_id` of `db_cache_pages` and not
+  on the text of the url
+- `http/view.php` asks with the cache user before `frontend::start`, if the request has no login and changes nothing;
+  the whitelist check (`server_guard::enforce`) stays before it
+
+mariadb has the same table and column rights, but no schema per user, so there the application user keeps the right to
+create functions
+
 ### add a WAF
+
+**Prompt:** add ModSecurity to apache (size S for the detection, M for the blocking; as an apache module, decided)
+
+1. ansible: the packages `libapache2-mod-security2` and `modsecurity-crs`, and `zukunft_waf` with `off`, `detect` or
+   `block`; the default is `detect`, which only writes to the log
+2. `apache_zukunft.conf.j2`: the exceptions of the program
+   - the size limit of the request body for the import of a json
+   - no check of the own api calls from the loopback address without forward header (as `server_guard::from_own_pod`)
+   - the formula and description fields, whose signs look like an attack; each exception names one field and one rule
+3. developer: use the pod for a week with `detect`; llm: add the exceptions for the false positives of the log
+4. `block` first in test, then in prod
+
+the WAF does not replace the limit per ip and user ("denial of service test" of `docs/llm/pending_prio_2.md`)
+
+tests first: `install_steps_tests` checks the default `detect` and the exceptions; `bin/pod_check.php` gets a request
+with a harmless attack pattern, which must be refused if the pod uses `block`
+
+`install.sh` and docker are not changed, because the developer decides if they get the WAF too
 
 ### daily status report via email
 
 based on the job scheduler the system should send out a daily status report via email that includes a consistency check
 
+**Prompt:** daily status report (size M; re-pin, because of the new job type)
+
+suggested code changes:
+1. `mail_sender` moves from `web/helper` to `shared/helper` and takes the parent `Message`, so that a job can use it; the
+   receiver of this mail and of the mails at critical events is `ADMIN_MAIL` of the `.env` (decided)
+2. a new job type `status_report` and the class `job_status_report` (interface `job_exe`), called by
+   `job_runner::run_maintenance`; it runs once per day after the hour of `config.yaml`, and the time of the last report
+   is a `config` row like `LAST_CONSISTENCY_CHECK`
+3. the consistency check of `db_check::check_version` becomes a public function that the job calls; it covers the code
+   links and the missing owners and returns the number of the repaired rows
+4. the content, each part from the list that the admin dashboard uses:
+   - pod, environment, program and database version
+   - result of the consistency check
+   - new and open errors of the `sys_log`
+   - failed and waiting jobs
+   - api requests, changes and the critical users of the `user_log`, and the slow requests
+   - failed logins
+   - database size and free disk space compared with `hardware > usage` of `config.yaml`
+5. only numbers and the link to the dashboard, no user name, email or ip address
+6. a mail that could not be sent is written to the `sys_log` and tried again at the next run, at most once per hour
+7. all texts by `msg_id` with translations
+
+tests first: the text of the report with and without findings; due after 24 hours and not before; a failed mail does not
+set the time of the last report; no test sends a mail
+
+known gap: no report is the only sign that the job runner or the server is down, so an external check of the url is
+suggested
+
 ### email at critical events
 
 In case of critical events, such as high or unusual traffic the system should send an email warning
+
+**Prompt:** mail at critical events (size M; after "daily status report via email"; re-pin, because of the new job type)
+
+suggested code changes:
+1. a new job type `critical_check` and the class `job_critical_check`, called every minute by
+   `job_runner::run_maintenance`
+2. a count of all page and api requests per hour, because the `user_log` counts only api calls and sums them per
+   session, so a page of the cache is not counted; the job reads the new lines of the apache access log, which also has
+   the requests refused by apache and the WAF; the web user needs the right to read this log (developer decides)
+3. the events, with the limits in `config.yaml`:
+
+| event | source |
+|---|---|
+| high traffic: more requests per hour than the limit | count per hour |
+| unusual traffic: more than a factor above the average of the same hour of the last days, and above a minimum | count per hour |
+| one user or ip above the limits of the dashboard | `user_log_sum_list`, `user_log > dashboard > threshold` |
+| many failed logins | `sys_log_functions::USER_LOGIN_FAILED` |
+| a fatal error or the limit of the `sys_log` inserts reached | `sys_log`, `sys_log_insert_allowed` |
+| disk or memory above the warning level | `hardware > usage` |
+| the whitelist or the db setup switched on | `server_admin/state.json`, `.env` |
+
+4. one mail per event type and period of `config.yaml` e.g. 6 hours, with the number of the events since the last mail,
+   so that an attack does not cause a flood of mails; the last time per event is kept in a file of the cache folder,
+   so that it also works without the database
+5. a database that cannot be opened: `bin/job_runner.php` sends the mail itself with the texts of the program, because
+   no job can be loaded
+
+tests first: each event with a value just below and at the limit; the second event within the period sends no mail; an
+average of zero of a new pod is no unusual traffic
+
+known gap: a flood that already blocks the server or its network is not reported by the server itself
+
+
+
+# after release
 
 ## global problem table
 

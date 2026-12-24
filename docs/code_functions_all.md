@@ -161,6 +161,8 @@
     \-- save_related - section for function save_related is expected to be save in /formula/formula_map.php
     \-- element_refresh - section for function element_refresh not yet defined that it should be save helper in /formula
             /formula_map.php
+    \-- element_refresh_or_delete - section for function element_refresh_or_delete not yet defined that it should be sav
+            e helper in /formula/formula_map.php
     \-- delete_elements - section for function delete_elements is expected to be del in /formula/formula_map.php
     \-- load_element_list - section for function load_element_list is expected to be load in /formula/formula_map.php
     \-- elements - section for function elements not yet defined that it should be save helper in /formula/formula_map.p
@@ -1280,6 +1282,9 @@
         \-- formula_map - rename the formula word if the formula has been renamed
     \-- element_refresh
         \-- formula_map - update the database references to the formula elements
+    \-- element_refresh_or_delete
+        \-- formula_map - refresh the elements of the user and delete them if the elements of the owner are used instead
+                 e.g. after an
     \-- delete_elements
         \-- formula_map - delete all elements related to this formula e.g. if the formula is supposed to be deleted
     \-- load_element_list
@@ -1357,6 +1362,8 @@
     \-- env_lines_setup_off - section for function env_lines_setup_off not yet defined that it should be upgrade in /db/
             db_check.php
     \-- setup_allowed - section for function setup_allowed is expected to be set and get in /db/db_check.php
+    \-- reset_allowed - section for function reset_allowed not yet defined that it should be upgrade in /db/db_check.php
+    \-- check_reset - section for function check_reset not yet defined that it should be upgrade in /db/db_check.php
 \-- sql_creator
     \-- db_type - section for function db_type not yet defined that it should be set and get in /db/sql_creator.php
     \-- par_list - section for function par_list not yet defined that it should be set and get in /db/sql_creator.php
@@ -1684,6 +1691,8 @@
             /sql_db.php
     \-- has_table - section for function has_table not yet defined that it should be private supporting functions in /db
             /sql_db.php
+    \-- has_any_table - section for function has_any_table not yet defined that it should be private supporting function
+            s in /db/sql_db.php
     \-- has_column - section for function has_column not yet defined that it should be private supporting functions in /
             db/sql_db.php
     \-- get_tables - section for function get_tables is expected to be set and get in /db/sql_db.php
@@ -2027,6 +2036,8 @@
     \-- load_sql_by_frm_and_type_id - section for function load_sql_by_frm_and_type_id is expected to be load sql in /el
             ement/element_list.php
     \-- get_by_link_id - section for function get_by_link_id is expected to be set and get in /element/element_list.php
+    \-- has_terms_of - section for function has_terms_of not yet defined that it should be info in /element/element_list
+            .php
     \-- ids - section for function ids not yet defined that it should be info in /element/element_list.php
     \-- add_by_link - section for function add_by_link not yet defined that it should be modify in /element/element_list
             .php
@@ -2788,6 +2799,11 @@
     \-- import_xbrl_data - section for function import_xbrl_data not yet defined that it should be set and get in /impor
             t/import_file.php
     \-- echo - section for function echo not yet defined that it should be set and get in /import/import_file.php
+\-- import_v002_files
+    \-- data_file - section for function data_file missing in /import/import_v002_files.php
+    \-- users_files - section for function users_files missing in /import/import_v002_files.php
+    \-- data_files - section for function data_files missing in /import/import_v002_files.php
+    \-- files_not_imported - section for function files_not_imported missing in /import/import_v002_files.php
 \-- import_wikidata
     \-- __construct - section for function __construct is expected to be construct and map in /import/import_wikidata.ph
             p
@@ -5088,6 +5104,16 @@
         \-- import_convert_xbrl - convert XBRL facts into the zukunft.com import JSON
     \-- convert_facts_to_file
         \-- import_convert_xbrl - convert an XBRL facts file into an import JSON file saved in the same folder
+    \-- data_file
+        \-- import_v002_files - the name is url encoded,
+                 so that two users never share a file e.g. "Jörg" and "Jürg"; only the case is ignored,
+    \-- users_files
+        \-- import_v002_files - @param string $imp_dir the folder of the import with a separator at the end e.g. paths::
+                UPGRADE_IMPORT_V002
+    \-- data_files
+        \-- import_v002_files - @param string $imp_dir the folder of the import with a separator at the end
+    \-- files_not_imported
+        \-- import_v002_files - @param string $imp_dir the folder of the import with a separator at the end
     \-- for_page
         \-- import_wikidata - read wikidata for a page that the user waits for e.g. the groups of the add word suggestio
                 ns: each
@@ -5689,6 +5715,9 @@
         \-- component_link_list - @return array with all component ids
     \-- names
         \-- component_link_list - @return array with all component names linked usually to one view
+    \-- has_terms_of
+        \-- element_list - @param element_list $lst the elements to compare with e.g. of another user for the same formu
+                la
     \-- ids
         \-- element_list - get the first ids from the list e.g. to show it to humans
     \-- is_valid
@@ -5816,6 +5845,11 @@
         \-- db_check - public, because it decides which line of the environment file is changed, so it is unit tested
     \-- setup_allowed
         \-- db_check - public, because it decides if an empty database is filled, so it is unit tested
+    \-- reset_allowed
+        \-- db_check - public, because it decides if all data may be deleted, so it is unit tested
+    \-- check_reset
+        \-- db_check - the check before each reset of a database,
+                 to be called before the first table is dropped or truncated
     \-- db_upgrade_0_0_3
         \-- db_check - upgrade the database from any version prior of 0.0.3
     \-- db_move_time_phrase_to_group

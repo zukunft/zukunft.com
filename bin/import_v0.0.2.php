@@ -42,10 +42,9 @@
 use Zukunft\ZukunftCom\main\php\cfg\application;
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 use Zukunft\ZukunftCom\main\php\cfg\import\import_file;
+use Zukunft\ZukunftCom\main\php\cfg\import\import_v002_files;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
-use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
-use Zukunft\ZukunftCom\test\php\utils\convert_v002_sample;
 
 // refuse to run via a web request, because the import creates users and their data
 if (PHP_SAPI !== 'cli') {
@@ -57,23 +56,19 @@ if (PHP_SAPI !== 'cli') {
 global $debug;
 $debug = 0;
 
-// set the path const for the backend and for the name rule of the data json (mirrors bin/convert_v0.0.2.php)
+// set the path const for the backend (mirrors bin/convert_v0.0.2.php)
 const ROOT_PATH = __DIR__ . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR;
 const PHP_PATH = ROOT_PATH . 'src' . DIRECTORY_SEPARATOR . 'main' . DIRECTORY_SEPARATOR . 'php' . DIRECTORY_SEPARATOR;
 include_once PHP_PATH . 'init.php';
 include_once paths::MODEL . 'application.php';
-const TEST_PATH = paths::SRC . 'test' . DIRECTORY_SEPARATOR;
-const TEST_PHP_PATH = TEST_PATH . 'php' . DIRECTORY_SEPARATOR;
-const TEST_CONST_PATH = TEST_PHP_PATH . 'const' . DIRECTORY_SEPARATOR;
-include_once TEST_CONST_PATH . 'paths.php';
-include_once test_paths::UTILS . 'convert_v002_sample.php';
+include_once paths::MODEL_IMPORT . 'import_v002_files.php';
 
 // the folder of the files of bin/convert_v0.0.2.php --out
 $imp_dir = rtrim($argv[1] ?? paths::UPGRADE_IMPORT_V002, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR;
-$smp = new convert_v002_sample();
-$usr_files = $smp->users_files($imp_dir);
+$ivf = new import_v002_files();
+$usr_files = $ivf->users_files($imp_dir);
 // e.g. every pod but the one of zukunft.com, which has no 0.0.2 data
-if ($usr_files == [] and $smp->files_not_imported($imp_dir) == []) {
+if ($usr_files == [] and $ivf->files_not_imported($imp_dir) == []) {
     echo 'no files of 0.0.2 to import in ' . $imp_dir . PHP_EOL;
     exit(0);
 }
@@ -86,20 +81,32 @@ $sys_usr = user::system();
 $msg = new user_message($sys_usr);
 $is_ok = true;
 foreach ($usr_files as $usr_file) {
-    $is_ok = ($is_ok and new import_file()->json_file($usr_file, $sys_usr, $msg, false));
+    if ($is_ok) {
+        $is_ok = new import_file()->json_file($usr_file, $sys_usr, $msg, false);
+        echo $usr_file . ($is_ok ? ' imported' : ' failed') . PHP_EOL;
+    } else {
+        echo $usr_file . ' skipped, because of the problem before' . PHP_EOL;
+    }
 }
-foreach ($smp->data_files($imp_dir) as $file => $usr_name) {
+foreach ($ivf->data_files($imp_dir) as $file => $usr_name) {
     if ($is_ok) {
         $usr = new user();
         $usr->load_by_name($usr_name, $msg);
-        $imp_msg = new user_message($usr);
-        $is_ok = new import_file()->json_file($file, $usr, $imp_msg, false);
-        $msg->merge($imp_msg);
-        echo $file . ($is_ok ? ' imported' : ' failed') . PHP_EOL;
+        if ($usr->id() > 0) {
+            $imp_msg = new user_message($usr);
+            $is_ok = new import_file()->json_file($file, $usr, $imp_msg, false);
+            $msg->merge($imp_msg);
+            echo $file . ($is_ok ? ' imported' : ' failed') . PHP_EOL;
+        } else {
+            $is_ok = false;
+            echo $file . ' failed, because the user "' . $usr_name . '" is not in the database' . PHP_EOL;
+        }
+    } else {
+        echo $file . ' skipped, because of the problem before' . PHP_EOL;
     }
 }
 // e.g. the data json of a user that the users json does not have, which no user can import
-foreach ($smp->files_not_imported($imp_dir) as $file) {
+foreach ($ivf->files_not_imported($imp_dir) as $file) {
     echo $file . ' not imported, because it is no users json and no data json of its users' . PHP_EOL;
     $is_ok = false;
 }

@@ -9,11 +9,11 @@ browser: librewolf, timer resolution: 0.02 ms
 | | sample | generated page |
 |---|---:|---:|
 | html size (kB) | 99 | 734 |
-| load until the test script (ms) | 102.46 | 146.34 |
-| - calc page build (ms) |  | 69.04 |
-| test call of the page load (ms) | 158.46 | 199.68 |
-| test call of the edits (ms) | 389.25 | 699.84 |
-| test call of the parts of an edit (ms) | 195.54 | 228.64 |
+| load until the test script (ms) | 42.96 | 90.38 |
+| - calc page build (ms) |  | 49.16 |
+| test call of the page load (ms) | 64.06 | 117.17 |
+| test call of the edits (ms) | 373.05 | 417.61 |
+| test call of the parts of an edit (ms) | 69.49 | 214.08 |
 | fields measured | 10 | 10 |
 | fields not measured | 14 | 14 |
 
@@ -21,17 +21,17 @@ browser: librewolf, timer resolution: 0.02 ms
 
 | field | sample (ms) | generated page (ms) | generated / sample |
 |---|---:|---:|---:|
-| Share price | 2.02 | 26.78 | 13.3 |
-| Earnings per share 2027 (estimate) | 1.95 | 24.66 | 12.6 |
-| Fair price-earnings ratio | 1.84 | 20.32 | 11.0 |
-| Analyst consensus target | 2.43 | 18.68 | 7.7 |
-| Margin of safety (decision threshold) | 2.73 | 18.17 | 6.6 |
-| Fair EV/EBITA multiple | 2.74 | 17.46 | 6.4 |
-| Earnings per share 2026 (estimate) | 2.34 | 17.21 | 7.4 |
-| Cash flow growth over the next ten years | 2.27 | 16.48 | 7.3 |
-| Free cash flow 2026 | 1.79 | 16.26 | 9.1 |
-| Required return (discount rate) | 2.92 | 16.12 | 5.5 |
-| mean | 2.30 | 19.21 | 8.3 |
+| Share price | 1.73 | 14.44 | 8.3 |
+| Earnings per share 2027 (estimate) | 1.69 | 13.76 | 8.1 |
+| Free cash flow 2026 | 1.63 | 13.63 | 8.4 |
+| Fair price-earnings ratio | 1.62 | 13.29 | 8.2 |
+| Cash flow growth over the next ten years | 1.68 | 12.87 | 7.7 |
+| Margin of safety (decision threshold) | 1.49 | 12.85 | 8.6 |
+| Analyst consensus target | 1.53 | 12.72 | 8.3 |
+| Earnings per share 2026 (estimate) | 1.45 | 12.68 | 8.7 |
+| Required return (discount rate) | 1.60 | 12.55 | 7.9 |
+| Fair EV/EBITA multiple | 1.58 | 12.54 | 7.9 |
+| mean | 1.60 | 13.13 | 8.2 |
 
 ## Most time consuming parts of the generated page by an edit of Share price
 
@@ -39,32 +39,32 @@ The steps that the page measures, each with the parts that it calls (4):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| calc result panel | step | 2.00 | 24.06 |
-| calc recalculate | step | 2.00 | 2.56 |
-| calc read only fields | step | 2.00 | 1.18 |
-| calc warnings | step | 2.00 | 0.16 |
+| calc result panel | step | 2.00 | 27.72 |
+| calc recalculate | step | 2.00 | 2.80 |
+| calc read only fields | step | 2.00 | 1.08 |
+| calc warnings | step | 2.00 | 0.12 |
 
 The functions and the html by their own time without the functions that they call (10 of 133):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| decimalsOf | function | 98.00 | 2.64 |
-| allKinds | function | 64.00 | 2.18 |
-| sorted | function | 1114.00 | 1.90 |
-| property | function | 3892.00 | 1.74 |
-| lowerChemicalDigits | function | 2.00 | 1.66 |
-| set outerHTML | html | 4.00 | 1.52 |
-| hasAll | function | 9062.00 | 1.06 |
-| hintNamesUnit | function | 26.00 | 0.98 |
-| hasFlag | function | 742.00 | 0.92 |
-| resultTable | function | 2.00 | 0.86 |
+| decimalsOf | function | 98.00 | 2.82 |
+| hasAll | function | 9062.00 | 2.12 |
+| property | function | 3892.00 | 2.12 |
+| allKinds | function | 64.00 | 2.08 |
+| sorted | function | 1114.00 | 1.70 |
+| lowerChemicalDigits | function | 2.00 | 1.52 |
+| triplesFrom | function | 5392.00 | 1.24 |
+| hasFlag | function | 742.00 | 1.22 |
+| subItems | function | 1050.00 | 1.16 |
+| set outerHTML | html | 4.00 | 1.16 |
 
-## Most time consuming parts of the sample by an edit of Required return (discount rate)
+## Most time consuming parts of the sample by an edit of Share price
 
 The functions and the html by their own time without the functions that they call (1 of 1):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| set innerHTML | html | 38.00 | 0.27 |
+| set innerHTML | html | 38.00 | 0.21 |
 
 ## Measured fields of only one page (0)
