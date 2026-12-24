@@ -7,19 +7,19 @@
         "class": "word"
     },
     {
-        "id": 3844,
+        "id": 4001,
         "name": "Asset Class",
         "type_id": 1,
         "class": "word"
     },
     {
-        "id": 3618,
+        "id": 3777,
         "name": "Bank",
         "type_id": 1,
         "class": "word"
     },
     {
-        "id": 3852,
+        "id": 4009,
         "name": "Banks",
         "type_id": 1,
         "class": "word"
@@ -61,7 +61,7 @@
         "class": "triple"
     },
     {
-        "id": 3624,
+        "id": 3782,
         "name": "Brand",
         "type_id": 1,
         "class": "word"
@@ -74,7 +74,7 @@
         "class": "word"
     },
     {
-        "id": 3599,
+        "id": 3758,
         "name": "Canton",
         "type_id": 1,
         "class": "word"
@@ -142,13 +142,13 @@
         "class": "word"
     },
     {
-        "id": 3800,
+        "id": 3957,
         "name": "Company",
         "type_id": 1,
         "class": "word"
     },
     {
-        "id": 3572,
+        "id": 3732,
         "name": "Company main ratio",
         "description": "The main ratio relevant for a company",
         "type_id": 1,
@@ -182,7 +182,7 @@
         "class": "word"
     },
     {
-        "id": 3847,
+        "id": 4004,
         "name": "Country",
         "type_id": 1,
         "class": "word"
@@ -201,7 +201,7 @@
         "class": "word"
     },
     {
-        "id": 3804,
+        "id": 3961,
         "name": "Currency",
         "type_id": 1,
         "class": "word"
@@ -462,7 +462,7 @@
         "class": "triple"
     },
     {
-        "id": 3626,
+        "id": 3784,
         "name": "Product",
         "type_id": 1,
         "class": "word"
@@ -508,7 +508,7 @@
         "class": "word"
     },
     {
-        "id": 3848,
+        "id": 4005,
         "name": "Region",
         "type_id": 1,
         "class": "word"
@@ -568,7 +568,7 @@
         "class": "word"
     },
     {
-        "id": 3846,
+        "id": 4003,
         "name": "Sector",
         "type_id": 1,
         "class": "word"
@@ -647,7 +647,7 @@
         "class": "word"
     },
     {
-        "id": 3541,
+        "id": 3701,
         "name": "Year",
         "type_id": 1,
         "class": "word"

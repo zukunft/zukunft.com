@@ -444,6 +444,7 @@ class test_base
 
     const string TEST_TYPE_CONTAINS = 'contains';
     const string TEST_TYPE_NOT = 'not';
+    const string TEST_TYPE_CSV = 'csv';
     // the chars shown before and after an unexpected hit of assert_text_not_contains
     const int NOT_CONTAINS_CONTEXT = 100;
     // the test log shows a progress line after twice the response time target of config.yaml without a line,
@@ -1037,6 +1038,8 @@ class test_base
             $msg = $lib->explain_missing($result, $target);
         } elseif ($test_type == self::TEST_TYPE_NOT) {
             $msg = $lib->not_msg($result, $target);
+        } elseif ($test_type == self::TEST_TYPE_CSV) {
+            $msg = $lib->csv_diff_msg($result, $target);
         } else {
             $msg = $lib->diff_msg($result, $target);
         }
@@ -2693,6 +2696,7 @@ class test_base
     ): bool
     {
         $lib = new library();
+        $test_type = '';
         if ($file_type == test_files::HTML) {
             $actual = $lib->trim_html($this->fix_volatile_loading_seconds($actual));
             $expected = $lib->trim_html($this->fix_volatile_loading_seconds($expected));
@@ -2705,8 +2709,10 @@ class test_base
         } elseif ($file_type == test_files::PDF) {
             $actual = $this->binary_compare_text($actual, $expected);
             $expected = self::BINARY_SAME;
+        } elseif ($file_type == test_files::CSV) {
+            $test_type = self::TEST_TYPE_CSV;
         }
-        return $this->assert($test_name, $actual, $expected, $exe_max_time);
+        return $this->assert($test_name, $actual, $expected, $exe_max_time, '', $test_type);
     }
 
     /**

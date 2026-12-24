@@ -2517,7 +2517,7 @@ class system_views_read_tests
         $t->assert($test_name, $file_count, 1, $t::TIMEOUT_LIMIT_LONG);
         $test_name = '... with the rates of the use case';
         $file_text = (string)($files[0][self::DOWNLOAD_TEXT] ?? '');
-        $t->assert_file($test_name, $file_text, test_files::PORTFOLIO_FX_RATES_PIP_CSV);
+        $t->assert_file($test_name, $file_text, test_files::PORTFOLIO_FX_RATES_PIP_CSV, test_files::CSV);
         $test_name = '... without a save and without a request';
         $sent_and_fetched = [$res[self::CASE_SENT] ?? null, $res[self::CASE_FETCHED] ?? null];
         $t->assert($test_name, $sent_and_fetched, [[], []]);
@@ -2555,7 +2555,7 @@ class system_views_read_tests
         $t->assert($test_name, count($files), 1, $t::TIMEOUT_LIMIT_LONG);
         $test_name = '... with the walk and the holdings of the use case';
         $file_text = (string)($files[0][self::DOWNLOAD_TEXT] ?? '');
-        $t->assert_file($test_name, $file_text, test_files::PORTFOLIO_TABLES_CSV);
+        $t->assert_file($test_name, $file_text, test_files::PORTFOLIO_TABLES_CSV, test_files::CSV);
         $test_name = '... without a save and without a request';
         $sent_and_fetched = [$res[self::CASE_SENT] ?? null, $res[self::CASE_FETCHED] ?? null];
         $t->assert($test_name, $sent_and_fetched, [[], []]);

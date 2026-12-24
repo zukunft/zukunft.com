@@ -53,6 +53,124 @@ Minor notes
 
 # after release
 
+## security
+
+### db reset in prod
+
+make sure, that in prod a database reset can never happen
+
+### db copy in test
+
+make sure, that in test a database reset also can never happen, but the database can be copied from the related prod server
+
+### separate the db users
+
+create a cache only db user that can only read the page cache
+
+create a read only db user that can only read non critical data from the database
+
+create a user write db user that can only do the changes that a normal user can do
+
+create a admin db user that has the additional rights needed for an admin
+
+create a setup user that can do anything, but use this user only on the initial db setup
+
+### add a WAF
+
+### daily status report via email
+
+based on the job scheduler the system should send out a daily status report via email that includes a consistency check
+
+### email at critical events
+
+In case of critical events, such as high or unusual traffic the system should send an email warning
+
+## global problem table
+
+### review the data
+
+Review the calculations for:
+
+    CBAM: 222.72 million person-years for an estimated benefit of €1.6 trillion.
+
+    Poverty research: 23.07 million person-years for only €20 billion in benefits.
+
+    GDP measurement errors: Just 590,000 person-years for an estimated benefit of €280 billion.
+
+    Free software: Just 110,000 person-years for an estimated benefit of €50 billion.
+
+#### CBAM implementation effort is particularly questionable
+Needs verification
+
+222.72 million person-years would correspond, for example, to:
+
+    1 million full-time employees working for 223 years.
+
+    10 million full-time employees working for 22 years.
+
+This seems extraordinarily high for developing and implementing a public CBAM calculation system.
+
+Possible sources of error:
+
+    The estimate includes not only development costs but also the costs of the entire implementation.
+
+    Units have been confused.
+
+    Economic follow-on costs have been counted instead of actual person-years.
+
+
+#### Populism
+
+
+€5.86 trillion in benefits equals 100% of the estimated damage. Assuming the entire damage can be eliminated is a very strong assumption.
+
+#### Health
+
+
+The proposed solution is assumed to compensate for 10% of the damage. The justification for this assumption would be interesting.
+
+#### Global warming
+
+
+€1.6 trillion in benefits against €2.2 trillion in damage. This implies an assumed reduction in damage of approximately 73%.
+
+#### Poverty
+
+
+23 million person-years of effort for only €20 billion in benefits. This seems highly inefficient.
+
+#### GDP measurement errors
+
+
+€280 billion in benefits with only 590,000 person-years of effort. This implies very high productivity of the proposed measure.
+
+#### Proprietary software
+
+
+€50 billion in benefits with only 110,000 person-years of effort. The transition costs included in the calculation should be checked.
+
+#### GDP percentages
+
+The potentially even bigger problem here.
+
+    Populism: €5.86 trillion corresponds to 85.14% of GDP.
+
+    Global warming: €2.2 trillion corresponds to 32% of GDP.
+
+    Poverty: €2 trillion corresponds to 29.08% of GDP.
+
+#### The priorities are:
+
+    CBAM: 222.72 million person-years – potentially a unit or modelling error.
+
+    GDP reference value: Why is GDP of approximately €6.88 trillion being used?
+
+    Poverty: Unusually high implementation effort relative to the expected benefit.
+
+    Populism: Does the model really assume that the entire estimated damage can be eliminated?
+
+    GDP measurement errors and free software: Are the implementation efforts potentially underestimated?
+
 ## Calculator editor
 
 ### separate load of data for the calculation, language translations and the user overwrites

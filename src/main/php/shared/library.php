@@ -245,6 +245,7 @@ class library
     private const string STR_DIFF_DEL_END = '//';
     private const int STR_DIFF_MSG_LEN = 100; // the max target length of the difference message to keep it human-readable
     private const int STR_DIFF_MATCH_LEN = 8; // the min length of a matching pattern to keep the diff human-readable
+    private const int CSV_DIFF_MAX_LINES = 10; // the different lines of a csv shown by default
 
     // the expected minimal length of 80% of the words
     private const int STR_WORD_MIN_LEN = 2;
@@ -2719,6 +2720,51 @@ class library
             $msg = 'The type combination of ' . gettype($target) . ' and ' . gettype($result) . ' are not expected.';
         }
         return $msg;
+    }
+
+    /**
+     * explains the difference between two csv texts line by line, because a char diff of a large csv takes hours
+     * a changed order or a repeated line is only shown if no other line differs
+     *
+     * @param string $result the actual csv text that should be checked
+     * @param string $target the expected csv text to compare
+     * @param int $max_lines the number of different lines to show; all lines are compared and counted anyway
+     * @return string an empty string if the actual text matches the expected
+     */
+    function csv_diff_msg(string $result, string $target, int $max_lines = self::CSV_DIFF_MAX_LINES): string
+    {
+        if ($result === $target) {
+            return '';
+        }
+        $result_lines = explode("\n", $result);
+        $target_lines = explode("\n", $target);
+        $added = array_diff($result_lines, $target_lines);
+        $removed = array_diff($target_lines, $result_lines);
+        if ($added == [] and $removed == []) {
+            $added = array_diff_assoc($result_lines, $target_lines);
+            $removed = array_diff_assoc($target_lines, $result_lines);
+        }
+
+        // the removed and the added text of the same line number are one difference
+        $diffs = [];
+        foreach ($removed as $pos => $line) {
+            $diffs[$pos] = self::STR_DIFF_DEL_START . $line . self::STR_DIFF_DEL_END;
+        }
+        foreach ($added as $pos => $line) {
+            $diffs[$pos] = ($diffs[$pos] ?? '') . self::STR_DIFF_ADD_START . $line . self::STR_DIFF_ADD_END;
+        }
+        ksort($diffs);
+
+        // the total is shown first, because the test log may cut the end of a long message
+        $msg = count($diffs) . ' lines differ';
+        if (count($diffs) > $max_lines) {
+            $msg .= ', the first ' . $max_lines;
+        }
+        $shown = [];
+        foreach (array_slice($diffs, 0, $max_lines, true) as $pos => $diff) {
+            $shown[] = 'line ' . ($pos + 1) . ' ' . $diff;
+        }
+        return $msg . ': ' . implode(', ', $shown);
     }
 
     /**

@@ -1678,6 +1678,41 @@ class lib_tests
         $target = '2//-2023-01-03 20:59:59zukunft.com system test////+2023-01-03T20:59:59+00:000//96//-////+2//197//-2////+0//';
         $t->assert($test_name, $result, $target);
 
+        $test_name = 'csv diff of the same text is empty';
+        $test_target = "id,name\n1,a\n2,b\n3,c\n";
+        $result = $lib->csv_diff_msg($test_target, $test_target);
+        $t->assert($test_name, $result, '');
+
+        $test_name = 'csv diff with a changed and an added line';
+        $test_result = "id,name\n1,a\n2,x\n3,c\n4,d\n";
+        $result = $lib->csv_diff_msg($test_result, $test_target);
+        $target = '2 lines differ: line 3 //-2,b////+2,x//, line 5 //+4,d//';
+        $t->assert($test_name, $result, $target);
+
+        $test_name = 'csv diff with a removed line';
+        $test_result = "id,name\n1,a\n3,c\n";
+        $result = $lib->csv_diff_msg($test_result, $test_target);
+        $target = '1 lines differ: line 3 //-2,b//';
+        $t->assert($test_name, $result, $target);
+
+        $test_name = 'csv diff counts all lines but shows only the limit';
+        $test_result = "id,name\n1,x\n2,y\n3,z\n";
+        $result = $lib->csv_diff_msg($test_result, $test_target, 1);
+        $target = '3 lines differ, the first 1: line 2 //-1,a////+1,x//';
+        $t->assert($test_name, $result, $target);
+
+        $test_name = 'csv diff reports a changed order';
+        $test_result = "id,name\n2,b\n1,a\n3,c\n";
+        $result = $lib->csv_diff_msg($test_result, $test_target);
+        $target = '2 lines differ: line 2 //-1,a////+2,b//, line 3 //-2,b////+1,a//';
+        $t->assert($test_name, $result, $target);
+
+        $test_name = 'csv diff reports a repeated line';
+        $test_result = "id,name\n1,a\n2,b\n3,c\n3,c\n";
+        $result = $lib->csv_diff_msg($test_result, $test_target);
+        $target = '2 lines differ: line 5 //-////+3,c//, line 6 //+//';
+        $t->assert($test_name, $result, $target);
+
         // a target entry that the result does not have is reported
         $test_name = 'explain_missing entry';
         $test_result = ['a' => '1'];

@@ -40072,7 +40072,7 @@
                 "class": "triple"
             },
             {
-                "id": 12488,
+                "id": 13555,
                 "name": "$ is alias of US-Dollar",
                 "from_id": 545,
                 "from_phrase": {
@@ -40214,7 +40214,7 @@
                 "class": "triple"
             },
             {
-                "id": 12493,
+                "id": 13560,
                 "name": "m2 is alias of square metre",
                 "from_id": 116,
                 "from_phrase": {
@@ -40239,9 +40239,9 @@
                     "impact": null,
                     "id": 19
                 },
-                "to_id": 3602,
+                "to_id": 3761,
                 "to_phrase": {
-                    "id": 3602,
+                    "id": 3761,
                     "name": "square metre",
                     "description": null,
                     "type_id": 1,
@@ -40280,7 +40280,7 @@
                 "class": "triple"
             },
             {
-                "id": 12083,
+                "id": 13150,
                 "name": "million is alias of mio",
                 "from_id": 225,
                 "from_phrase": {
@@ -40318,7 +40318,7 @@
                 "class": "triple"
             },
             {
-                "id": 12084,
+                "id": 13151,
                 "name": "mio is alias of million",
                 "from_id": 366,
                 "from_phrase": {
@@ -40492,11 +40492,11 @@
                 "class": "triple"
             },
             {
-                "id": 12505,
+                "id": 13572,
                 "name": "Net Income is alias of Net profit reported",
-                "from_id": 3887,
+                "from_id": 4044,
                 "from_phrase": {
-                    "id": 3887,
+                    "id": 4044,
                     "name": "Net Income",
                     "description": null,
                     "type_id": 1,
@@ -40516,9 +40516,9 @@
                     "impact": null,
                     "id": 19
                 },
-                "to_id": 3548,
+                "to_id": 3708,
                 "to_phrase": {
-                    "id": 3548,
+                    "id": 3708,
                     "name": "Net profit reported",
                     "description": null,
                     "type_id": 1,
@@ -40728,7 +40728,7 @@
                 "class": "triple"
             },
             {
-                "id": 3602,
+                "id": 3761,
                 "name": "square metre",
                 "type_id": 1,
                 "class": "word"
@@ -40785,13 +40785,13 @@
                 "class": "word"
             },
             {
-                "id": 3887,
+                "id": 4044,
                 "name": "Net Income",
                 "type_id": 1,
                 "class": "word"
             },
             {
-                "id": 3548,
+                "id": 3708,
                 "name": "Net profit reported",
                 "type_id": 1,
                 "class": "word"
@@ -41476,7 +41476,7 @@
                 "description": "the minimum cover of the German motor liability insurance for personal injury taken as the cap",
                 "type_id": 1,
                 "user_text": "\"motor liability minimum cover\",\"wealth cap level\",\"EUR\" = \"motor liability minimum cover\",\"personal injury\",\"EUR\"",
-                "ref_text": "{t11965},{t11862},{w369}={t11965},{t11867},{w369}",
+                "ref_text": "{t11966},{t11862},{w369}={t11966},{t11867},{w369}",
                 "latex": "\\text{motor liability minimum cover},\\text{wealth cap level},\\text{EUR} = \\text{motor liability minimum cover},\\text{personal injury},\\text{EUR}"
             },
             {
@@ -41489,7 +41489,7 @@
                 "latex": "\\text{wealth cap level},\\text{CHF} = \\text{wealth cap level},\\text{EUR} \\cdot \\text{exchange rate},\\text{CHF per EUR}"
             },
             {
-                "id": 483,
+                "id": 553,
                 "name": "scale mio to one",
                 "type_id": 1,
                 "user_text": "\"one\"=\"million\"*1000000",

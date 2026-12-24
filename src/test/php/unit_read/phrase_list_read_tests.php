@@ -418,7 +418,7 @@ class phrase_list_read_tests
         $csv_text = implode("\n", $csv_lines) . "\n";
         $csv_file_path = test_paths::UNIT_RES . 'phrase' . DIRECTORY_SEPARATOR . $file_name;
         if (file_exists($csv_file_path)) {
-            $t->assert_file($test_name, $csv_text, $csv_file_path);
+            $t->assert_file($test_name, $csv_text, $csv_file_path, test_files::CSV);
         } else {
             $t->assert_true($test_name . ' and the expected file exists', false);
             if (test_files::AUTO_UPDATE_TEST_FILES) {

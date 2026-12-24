@@ -86,7 +86,7 @@
     # files in its folder (paths::UPGRADE_IMPORT_V002) it imports nothing
     - name: Import the users and the data of zukunft.com 0.0.2
       ansible.builtin.command: runuser -u {{ zukunft_web_user }} -- php {{ zukunft_www_root }}/bin/import_v0.0.2.php
-      when: zukunft_initial_install
+      when: zukunft_initial_install | bool
       tags: [zukunft, zukunft_setup]
 
     # the last step that changes the pod, because the start pages and the short urls e.g. /pv of the repository link

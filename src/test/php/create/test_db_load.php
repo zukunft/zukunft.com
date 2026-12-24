@@ -1766,7 +1766,7 @@ class test_db_load
         $test_name = 'the ' . $lib->class_to_name($class) . 's of the database match ' . $csv_file_path;
         $exists = file_exists($csv_file_path);
         if ($exists) {
-            $result = $this->env->assert_file($test_name, $csv_text, $csv_file_path);
+            $result = $this->env->assert_file($test_name, $csv_text, $csv_file_path, test_files::CSV);
         } else {
             // a class that is checked for the first time has no expected file yet, which is reported
             // without the rows; assert_file cannot be used here, because reading the missing file

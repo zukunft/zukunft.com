@@ -420,7 +420,7 @@ class api_tests
         $test_name = 'the csv of the results of a formula';
         $par = [url_var::WORDS => formula_names::SCALE_TO_SEC, url_var::EXPORT_FORMAT => url_var::EXPORT_FORMAT_CSV];
         $csv = $t->api_call_timed(rest_ctrl::GET, $url, $par);
-        $t->assert_file($test_name, $csv, test_files::EXPORT_CSV_SCALE_TO_SEC, '', '', $t::TIMEOUT_LIMIT_REST);
+        $t->assert_file($test_name, $csv, test_files::EXPORT_CSV_SCALE_TO_SEC, test_files::CSV, '', $t::TIMEOUT_LIMIT_REST);
 
         $test_name = '... but a word is no formula';
         $par = [url_var::WORDS => word_names::PI, url_var::EXPORT_FORMAT => url_var::EXPORT_FORMAT_CSV];

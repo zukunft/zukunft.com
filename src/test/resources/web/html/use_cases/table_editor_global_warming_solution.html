@@ -203,7 +203,6 @@
             </div>
             <input type="hidden" name="token" value="5e18d78c56c5ccb645631d7e5c6657d02a2f7c579cd01d36d3f5539ba07a6c13">
             <script type="application/json" id="seed">
-                []
                 {
                     "pod": "zukunft.com",
                     "type": "phraseData",
@@ -6880,6 +6879,20 @@
                             "from": "full climate cost",
                             "verb": "of",
                             "to": "Frankfurt-New York flight"
+                        },
+                        {
+                            "id": 13150,
+                            "name": "million is alias of mio",
+                            "from": "million",
+                            "verb": "is alias of",
+                            "to": "mio"
+                        },
+                        {
+                            "id": 13151,
+                            "name": "mio is alias of million",
+                            "from": "mio",
+                            "verb": "is alias of",
+                            "to": "million"
                         }
                     ],
                     "formulas": [
@@ -6917,7 +6930,8 @@
                                 "GDP",
                                 "inhabitants",
                                 "population",
-                                "year"
+                                "year",
+                                "Year"
                             ],
                             "impact": null
                         },
@@ -7684,6 +7698,15 @@
                                 "carbon price",
                                 "trip CO2-eq emission"
                             ],
+                            "impact": null
+                        },
+                        {
+                            "id": 553,
+                            "name": "scale mio to one",
+                            "type_code_id": "default",
+                            "expression": "\"one\"=\"million\"*1000000",
+                            "latex": "\\text{one}=\\text{m}*1000000",
+                            "assigned_word": "million",
                             "impact": null
                         }
                     ],
