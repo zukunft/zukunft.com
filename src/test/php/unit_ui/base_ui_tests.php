@@ -582,6 +582,28 @@ class base_ui_tests
         $test_name = '... and not the edit menu without login';
         $t->assert_text_not_contains($test_name, $navbar_anon, api::SERVER_ADMIN_SCRIPT);
 
+        // the edit menu offers the import of a json file to every user and the import of users only to an admin,
+        // both with the file selector of the import view
+        $import_url = $html->view_url(views::IMPORT);
+        $import_json = '>' . $mtr->txt(msg_id::NAVBAR_IMPORT_JSON) . '<';
+        $import_users = '>' . $mtr->txt(msg_id::NAVBAR_IMPORT_USERS) . '<';
+        $test_name = 'the edit menu of a normal user has the sub header import';
+        $import_header = 'class="' . styles::MENU_HEADER . '">' . $mtr->txt(msg_id::NAVBAR_IMPORT) . '<';
+        $t->assert_text_contains($test_name, $navbar_logged, $import_header);
+        $test_name = '... with the import of a json file';
+        $t->assert_text_order($test_name, $navbar_logged, $import_header, $import_json);
+        $test_name = '... that opens the import view';
+        $t->assert($test_name, substr_count($navbar_logged, $import_url), 1);
+        $test_name = 'the edit menu of an admin offers the import of users';
+        $t->assert_text_order($test_name, $navbar_admin, $import_json, $import_users);
+        $test_name = '... that opens the import view too';
+        $t->assert($test_name, substr_count($navbar_admin, $import_url), 2);
+        // negative: only an admin may import users (user::import_permitted)
+        $test_name = '... but not the edit menu of a normal user';
+        $t->assert_text_not_contains($test_name, $navbar_logged, $import_users);
+        $test_name = '... and not the edit menu without login';
+        $t->assert_text_not_contains($test_name, $navbar_anon, $import_users);
+
         // the settings are the read only system configuration, which an ip user without login can see too
         $test_name = 'the settings link of a request without login is the short settings path';
         $t->assert_text_contains($test_name, $navbar_anon, api::SETTINGS_REL . '"');

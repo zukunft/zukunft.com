@@ -45,7 +45,7 @@ class files
      * CAUTION! auto fix setting -> set always to false after mass update!
      */
 
-    CONST bool AUTO_UPDATE_TEST_FILES = true;
+    CONST bool AUTO_UPDATE_TEST_FILES = false;
     CONST bool AUTO_RE_PIN_OBJECT_ID = false;
     CONST string API_ACTUAL_SUFFIX = '_actual';
 
@@ -666,7 +666,7 @@ class files
     CONST string IMPORT_OSTRACISM = test_paths::IMPORT_PROTECTED_TOLERANCE . 'ostracism' . self::JSON;
     CONST string IMPORT_V_DEM_SAMPLE = test_paths::IMPORT_V_DEM . 'v_dem_sample' . self::JSON;
     CONST string IMPORT_WTW_SAMPLE = test_paths::IMPORT_V_DEM . 'wtw_sample' . self::JSON;
-    CONST string IMPORT_V002_SAMPLE = test_paths::IMPORT_V002 . 'zukunft_v0.0.2_sample' . self::JSON;
+    // the users json of the 0.0.2 sample, next to the data json of each user (convert_v002_sample::data_file)
     CONST string IMPORT_V002_SAMPLE_USERS = test_paths::IMPORT_V002 . 'zukunft_v0.0.2_sample_users' . self::JSON;
     CONST string IMPORT_CURRENCY_WIKIPEDIA = test_paths::IMPORT_WIKIPEDIA . 'currency' . self::JSON;
     // the summary of the Zurich page with a pronunciation in the lead text for the wikipedia refresh tests

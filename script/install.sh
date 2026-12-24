@@ -493,6 +493,10 @@ loadZukunft() {
         runAndCountErrors runPhp "$WWW_ROOT/test/test_full_load.php"
     fi
 
+    # the one-time import of the users and their data of 0.0.2 for the release 0.0.3 (README.md), also on prod; without
+    # files in its folder (paths::UPGRADE_IMPORT_V002) it imports nothing
+    runAndCountErrors runPhp "$WWW_ROOT/bin/import_v0.0.2.php"
+
     # the last step that changes the pod, because the start pages and the short urls e.g. /pv of the repository link
     # the ids of the developer pod; the program update writes them again (see bin/pinned_pages.php)
     "$WWW_ROOT/script/server_admin.sh" update-pinned-pages

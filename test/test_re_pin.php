@@ -125,7 +125,8 @@ if ($start_usr->id() > 0) {
             // the complete import of the base and test data after the fixtures, because the
             // fixtures hold the seed rows only (see test_full_load.php)
             $t->header('Load the full initial setup data');
-            $result = $t->import_base_data($t->usr1);
+            // as the owner of the system data, because the import of another user changes it only for this user
+            $result = $t->import_base_data($t->usr_system);
             $imp_msg = $msg->clone_reset(); // a buffer, because $msg holds the reports of the steps before
             if (!$t->import_test_data($t->usr1, $imp_msg)) {
                 $result .= $imp_msg->all_message_text();

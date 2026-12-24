@@ -606,7 +606,8 @@ class import
 
     /**
      * import the json file that a user has uploaded on the import view as the requesting user, like the put of
-     * api/json, but only for a user who may import and only a json file of this request within the size limit
+     * api/json, but only for a user who may import (put_permitted) and only a json file of this request within the
+     * size limit
      *
      * @param array $upload the entry of the uploaded file as php gives it in $_FILES e.g. with the name, the size and the tmp name
      * @param bool $is_uploaded true if php has received the file with this request (is_uploaded_file of the entry point)
@@ -637,12 +638,13 @@ class import
     /**
      * public, because it decides who may import a json by the api (api/json PUT), so it is unit tested
      * @param user_message $msg with the requesting user
-     * @return bool true if the requesting user may import, which is the same right as for the upload of a file,
-     *              because an import can e.g. add an ip range that blocks every request or an active user
+     * @return bool true if the requesting user may import, which is the same right as for the upload of a file:
+     *              every user who may change data, because the save refuses the users, the ip ranges and the verbs
+     *              of a user who is no admin (user::import_permitted, ip_range::save, verb::save)
      */
     function put_permitted(user_message $msg): bool
     {
-        return ($msg->usr !== null and $msg->usr->id() > 0 and $msg->usr->can_import());
+        return ($msg->usr !== null and $msg->usr->id() > 0 and !$msg->usr->is_blocked());
     }
 
     /**
@@ -659,7 +661,7 @@ class import
         $is_json = str_ends_with(strtolower($file_name), files::JSON);
         $vars = [msg_id::VAR_FILE_NAME => $file_name];
         $refused = true;
-        if ($msg->usr == null or !$msg->usr->can_import()) {
+        if (!$this->put_permitted($msg)) {
             $msg->add(msg_id::IMPORT_UPLOAD_NOT_PERMITTED, $vars);
         } elseif (!$is_uploaded) {
             $msg->add(msg_id::IMPORT_UPLOAD_MISSING, $vars);

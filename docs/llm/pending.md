@@ -109,19 +109,113 @@ the translation plan is done: waves 1 to 4 (commits 39766b8d8 to 65117609d, logs
 
 
 
-## upgrade from 0.0.2 sample
+## upgrade from 0.0.2
 
-the bin/convert_v0.0.2.php should additional create some sample files for the import test that contain 'public' users like timon@zukunft.com, heang@zukunft.com, linus@zukunft.com and julian@zukunft.com.
 
+
+the plan of the developer (2026-12-22): the tests import the sample of the public 0.0.2 users timon@zukunft.com,
+heang@zukunft.com, linus@zukunft.com and julian@zukunft.com until the upgrade is done in prod; in prod the real 0.0.2
+users json and data json files are imported once at the end of the upgrade (log:
+`docs/llm/dev-log/2026-12-18_v002_convert.md`)
+
+- the import saves every object of a file as the user who imports it and has no owner per object, so
+  `bin/convert_v0.0.2.php` writes a data json for each user who has created an object; the admin imports the users
+  json and then each user its data json, so that each new object is owned by the user who has created it in 0.0.2
+  and an object that exists already gets at most an own version of the user (user sandbox)
 - the developer creates the sample files with the MariaDB copy of 0.0.2:
-  `php bin/convert_v0.0.2.php --db=zukunft_v002 --user=root --sample`
+  `php bin/convert_v0.0.2.php --db=zukunft_v002 --user=root --sample`, which writes
+  `src/test/resources/import/v002/zukunft_v0.0.2_sample_users.json` and `zukunft_v0.0.2_sample_data_<user>.json`
+- the real files are written outside the repository, because the users json holds personal data:
+  `php bin/convert_v0.0.2.php --db=zukunft_v002 --user=root --include-user=4,997 --exclude-user=<bots>
+  --timezone=Europe/Zurich --out=/path/zukunft_v0.0.2.json` writes `zukunft_v0.0.2_users.json` and
+  `zukunft_v0.0.2_data_<user>.json` (10 files on 2026-12-22); the objects of a real user who is not in the users json
+  go to the user with the same email, else to the user with the most contributions, e.g. the ip user 997 to timon
+- the prod import, once at the end of the upgrade: copy the users json and the data json files to the pod into
+  `/var/lib/zukunft/import_v0.0.2/` (`paths::UPGRADE_IMPORT_V002`, README.md), from which the initial install of
+  `install.sh` and of the ansible role starts `bin/import_v0.0.2.php` after the full load, which runs
+  the normal import (`import_file::json_file`): the system user imports the users json and then each data json is
+  imported as its user, like `import_write_tests::run_v002_sample` with the sample; a second start adds nothing
+- the users import their data in the order of the users json, so an object that the data json of several users has
+  is owned by the first of them; the report of the converter names each such object that another user has created,
+  on 2026-12-22 only the word "2018" (139) of "heang (old)", which timon imports first
+- after the prod import: remove the call of `import_write_tests::run_v002_sample` in
+  `all_unit_write_tests::run_db_recreate` and `test/test_full_load.php`, and delete the real files
+
+checked against the code and the setup (2026-12-22):
+
+- dev: each database reset of `test/test.php` and `test/reset_db.php` imports the sample after `setup_db`
+  (`all_unit_write_tests::run_db_recreate`), so that the unit tests of the next run, which read the database before
+  its reset, see the same rows as the tests after the reset
+- a tested pod (`deploy/ansible/test.yml`, `zukunft_env: test`): `test.php` does not reset there, so
+  `test/test_full_load.php` imports the sample after the base data
+- prod (`deploy/ansible/prod.yml`): neither `test.php` nor `test_full_load.php` runs there, so the sample never
+  reaches prod
+- the import view and the json api import as the requesting user, so `bin/import_v0.0.2.php` is the only way to
+  import a data json as another user; the install in docker has no such step
+- open: the users of the real users json get no password; each sets one by the password reset
+- open: the 0.0.2 formula 53 "yearly forecast" `"estimate" "next"="this"*(1+"annual growth rate")` is not converted,
+  because 0.0.3 allows only words and triples in the result of a formula, not the time jump "next"; decide whether
+  0.0.3 should support a time jump in the result or the formula is given up
+- decided: the converter takes no type and no code id of 0.0.2, so e.g. "mio" and "annual" keep the type of the base
+  data and a year that the base data lacks is a normal word
+- open: the converter still writes the ref type (`wikipedia`) and the user profile (`admin` for the 0.0.2 admin,
+  otherwise `email`); decide whether both go too
+- decided: the import of a user changes an object of another owner only for this user
+  (`sandbox_list_named::save_for_user_only`)
+- decided: `test/test_full_load.php` and `test/test_re_pin.php` import the base data as the system user, the test data
+  still as `usr1`
+- open: 49 names of the sample differ from a base name only by case, e.g. "Company", "Canton", "Sales", "Year", so both
+  words exist; an automatic mapping would be wrong e.g. for "Tesla" and "Siemens", which are units in the base data;
+  decide whether the converter maps a reviewed list of names
+- open before the prod import: a user of the users json with the name of a setup user of the prod `.env`
+  (`ADMIN_USER`, `CO_ADMIN_USER`, `USER_NAME`, `CO_USER_NAME`) but another email is refused as "not similar", so these
+  names are e.g. admin, vr and management like in `.env.example` and the local `.env`
+- open before the prod import: the real files of 2026-12-22 still have the 0.0.2 formula words, so they are written
+  again by the converter
 
 #### can be deleted after the next error free `test/test.php`
 
-- `--sample[=user ids]` of `bin/convert_v0.0.2.php` (without ids the users of the four public emails) writes
-  `src/test/resources/import/v002/zukunft_v0.0.2_sample.json` and `zukunft_v0.0.2_sample_users.json` without the
-  `owner` of an entry (decided by the developer); `import_tests` checks the users and that no entry has an `owner`
-  (`v002_sample_owner_tests`)
+- a 0.0.2 formula word is converted only if a value, triple, formula assignment or reference needs it, and then as a
+  normal word whose formula gets the suffix " formula" (`drop_formula_words`), because the 0.0.3 import refuses a word
+  with the name of a formula
+- `--sample[=user ids]` of `bin/convert_v0.0.2.php` (without ids the users of the four public emails) writes the
+  users json and a data json of each user without the `owner` of an entry; `import_tests` checks the users, the name
+  of a data json and that no entry has an `owner` (`v002_sample_*_tests`)
+- the users json gives the 0.0.2 admin the profile `admin` and every other user `email`, because a new user without
+  profile gets `ip`, which may not set a word type; `import_tests` checks the profile of the sample users
+- `test/test.php` and `test/test_full_load.php` import the sample (`import_write_tests::run_v002_sample`) like
+  `bin/import_v0.0.2.php`; `import_tests` checks the name of a data json (`convert_v002_sample::data_file`)
+
+
+#### Problems 
+
+1. Two users can get the same data file (src/test/php/utils/convert_v002_sample.php:76, bin/convert_v0.0.2.php:2116)
+- data_file replaces every character outside a-z0-9 with _, without the /u flag, so different names give the same file. I checked: "Jörg" and "Jürg" both become j__rg, and "Heang Lor", "heang_lor" and "heang.lor" all become heang_lor.
+- The converter only refuses two names that differ just in upper and lower case.
+- write_user_data then silently overwrites the first user's file, and data_files() gives the file to the last of those users. One user's objects are lost, and the rest are imported as another user.
+- This breaks rule 3 (a shortened value used as a key), and it matters for the real conversion, which has Swiss names with umlauts. The converter should refuse or report a clash before writing anything.
+
+2. The import script doesn't check the user it imports as (bin/import_v0.0.2.php:94)
+- It loads each user by name and imports that user's data file without checking $usr->id() > 0.
+- If the users file imported but skipped this one user, the data is imported as a user without an id. There's no message naming the user and the file.
+
+Smaller points
+
+3. The production install step needs test code. bin/import_v0.0.2.php:69 includes src/test/php/utils/convert_v002_sample.php and the test constants, but install.sh and the ansible role run it on prod. A release without src/test would break this step. The file name rule could move to the main code.
+4. Git state before the commit: src/main/php/cfg/import/import_v002.php is staged as added but deleted in the working tree. Run git rm --cached on it, or commit with git add -A, so it isn't committed. The files marked AM (bin/import_v0.0.2.php, 2026-12-22_import_menu.md and the five 0.0.2 sample files) also need adding again, because their staged versions are older.
+5. A missing test branch: import::put_permitted (src/main/php/cfg/import/import.php:645) is only tested for a user without an id (import_tests.php:345). The case of a visitor's ip user on a pod that blocks changes (is_blocked()) has no test, although the coding rules ask for both branches.
+6. Stale formula elements: in data_object.php:2181 the import refreshes the formula elements as the importing user after save_for_user_only has already removed that user's own row. Elements of users without an own row are left behind. Since today's fix they no longer block a delete, but they pile up.
+7. The 0.0.2 sample test differs from the production path. run_v002_sample (import_write_tests.php:451) imports the users as the admin, while bin/import_v0.0.2.php uses the system user. It also doesn't use data_files() or files_not_imported(), so the production path isn't tested, although the docblock says "like bin/import_v0.0.2.php".
+
+Minor notes
+
+8. In save_for_user_only (sandbox_list_named.php:1349), the $db_sbx == null branch can never run, because update_list only keeps objects it found by the same name. The docblock about new objects misleads for the same reason.
+9. Two comments give a reason that no longer applies, because the converter writes no types any more: import_tests.php:2548 and convert_v0.0.2.php:194 both say the ip profile "may not set … the type of a word". The real reason is that a pod can block changes by an ip user.
+10. install_steps_tests checks the new import step only in the ansible role, not in install.sh.
+11. AUTO_UPDATE_TEST_FILES goes from true (as committed) to false. That is the safe value; I just mention it because it's in the diff.
+12. a_selected_test.php switches on 28 tests. Check that you want to commit that.
+
+
 
 ## highlight buttons in server_admin.php
 

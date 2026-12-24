@@ -1,0 +1,87 @@
+{
+    "version": "0.0.3",
+    "data_version": "0.0.1",
+    "time": "2026-12-23T18:10:00+00:00",
+    "description": "the data of the real users of the zukunft.com 0.0.2 database",
+    "words": [
+        {
+            "name": "Rewe"
+        },
+        {
+            "name": "Sales"
+        },
+        {
+            "name": "percent"
+        },
+        {
+            "name": "Danone"
+        },
+        {
+            "name": "United States"
+        },
+        {
+            "name": "2016"
+        },
+        {
+            "name": "EUR"
+        },
+        {
+            "name": "million",
+            "plural": "millions"
+        },
+        {
+            "name": "2014"
+        },
+        {
+            "name": "2017"
+        }
+    ],
+    "sources": [
+        {
+            "name": "Danone  Financial Statement 2016",
+            "url": "http://danone-danonecom-prod.s3.amazonaws.com/user_upload/Investisseurs/DDR_2017/ANG/Danone_-_DDR_2016_-_VENG.pdf"
+        }
+    ],
+    "values": [
+        {
+            "words": [
+                "Sales",
+                "EUR",
+                "Danone",
+                "million",
+                "2017"
+            ],
+            "number": "12128"
+        },
+        {
+            "words": [
+                "Sales",
+                "EUR",
+                "Danone",
+                "million",
+                "2014"
+            ],
+            "number": "21144"
+        },
+        {
+            "words": [
+                "Sales",
+                "EUR",
+                "Danone",
+                "million"
+            ],
+            "number": "21144"
+        },
+        {
+            "words": [
+                "Sales",
+                "percent",
+                "Danone",
+                "United States",
+                "2016"
+            ],
+            "number": "0.11",
+            "source": "Danone  Financial Statement 2016"
+        }
+    ]
+}

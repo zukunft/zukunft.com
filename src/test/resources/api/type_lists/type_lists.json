@@ -40072,6 +40072,43 @@
                 "class": "triple"
             },
             {
+                "id": 12488,
+                "name": "$ is alias of US-Dollar",
+                "from_id": 545,
+                "from_phrase": {
+                    "id": 545,
+                    "name": "$",
+                    "description": "The dollar sign, most commonly used as the symbol for the United States dollar, although it is also used for many other dollar-denominated currencies.",
+                    "type_id": 1,
+                    "plural": null,
+                    "impact": null,
+                    "class": "word"
+                },
+                "verb_id": {
+                    "name": "is alias of",
+                    "code_id": "alias",
+                    "description": "to merge two names of the same thing into one phrase e.g. mol is alias of mole",
+                    "plural": "are aliases of",
+                    "reverse": "is alias of",
+                    "rev_plural": "are aliases of",
+                    "name_in_formula": null,
+                    "usage": null,
+                    "impact": null,
+                    "id": 19
+                },
+                "to_id": 546,
+                "to_phrase": {
+                    "id": 546,
+                    "name": "US-Dollar",
+                    "description": "Alternative (German) spelling of the United States dollar; an alias of 'US dollar'.",
+                    "type_id": 1,
+                    "plural": null,
+                    "impact": null,
+                    "class": "word"
+                },
+                "class": "triple"
+            },
+            {
                 "id": 526,
                 "name": "\u20ac is alias of Euro",
                 "description": "The euro sign is used in place of the currency name, so it names the same currency and not only a symbol pointing to it.",
@@ -40177,6 +40214,44 @@
                 "class": "triple"
             },
             {
+                "id": 12493,
+                "name": "m2 is alias of square metre",
+                "from_id": 116,
+                "from_phrase": {
+                    "id": 116,
+                    "protection": 3,
+                    "name": "m2",
+                    "description": "Is a symbol for square metre",
+                    "type_id": 2,
+                    "plural": null,
+                    "impact": null,
+                    "class": "word"
+                },
+                "verb_id": {
+                    "name": "is alias of",
+                    "code_id": "alias",
+                    "description": "to merge two names of the same thing into one phrase e.g. mol is alias of mole",
+                    "plural": "are aliases of",
+                    "reverse": "is alias of",
+                    "rev_plural": "are aliases of",
+                    "name_in_formula": null,
+                    "usage": null,
+                    "impact": null,
+                    "id": 19
+                },
+                "to_id": 3602,
+                "to_phrase": {
+                    "id": 3602,
+                    "name": "square metre",
+                    "description": null,
+                    "type_id": 1,
+                    "plural": null,
+                    "impact": null,
+                    "class": "word"
+                },
+                "class": "triple"
+            },
+            {
                 "id": 145,
                 "name": "m3\/s",
                 "verb_id": {
@@ -40201,6 +40276,82 @@
                     "usage": null,
                     "impact": null,
                     "class": "triple"
+                },
+                "class": "triple"
+            },
+            {
+                "id": 12083,
+                "name": "million is alias of mio",
+                "from_id": 225,
+                "from_phrase": {
+                    "id": 225,
+                    "protection": 3,
+                    "name": "million",
+                    "description": "to specify numbers in millions",
+                    "type_id": 6,
+                    "plural": null,
+                    "impact": null,
+                    "class": "word"
+                },
+                "verb_id": {
+                    "name": "is alias of",
+                    "code_id": "alias",
+                    "description": "to merge two names of the same thing into one phrase e.g. mol is alias of mole",
+                    "plural": "are aliases of",
+                    "reverse": "is alias of",
+                    "rev_plural": "are aliases of",
+                    "name_in_formula": null,
+                    "usage": null,
+                    "impact": null,
+                    "id": 19
+                },
+                "to_id": 366,
+                "to_phrase": {
+                    "id": 366,
+                    "name": "mio",
+                    "description": "the symbol used in formulas for million",
+                    "type_id": 6,
+                    "plural": null,
+                    "impact": null,
+                    "class": "word"
+                },
+                "class": "triple"
+            },
+            {
+                "id": 12084,
+                "name": "mio is alias of million",
+                "from_id": 366,
+                "from_phrase": {
+                    "id": 366,
+                    "name": "mio",
+                    "description": "the symbol used in formulas for million",
+                    "type_id": 6,
+                    "plural": null,
+                    "impact": null,
+                    "class": "word"
+                },
+                "verb_id": {
+                    "name": "is alias of",
+                    "code_id": "alias",
+                    "description": "to merge two names of the same thing into one phrase e.g. mol is alias of mole",
+                    "plural": "are aliases of",
+                    "reverse": "is alias of",
+                    "rev_plural": "are aliases of",
+                    "name_in_formula": null,
+                    "usage": null,
+                    "impact": null,
+                    "id": 19
+                },
+                "to_id": 225,
+                "to_phrase": {
+                    "id": 225,
+                    "protection": 3,
+                    "name": "million",
+                    "description": "to specify numbers in millions",
+                    "type_id": 6,
+                    "plural": null,
+                    "impact": null,
+                    "class": "word"
                 },
                 "class": "triple"
             },
@@ -40332,6 +40483,43 @@
                 "to_phrase": {
                     "id": 705,
                     "name": "Nestl\u00e9",
+                    "description": null,
+                    "type_id": 1,
+                    "plural": null,
+                    "impact": null,
+                    "class": "word"
+                },
+                "class": "triple"
+            },
+            {
+                "id": 12505,
+                "name": "Net Income is alias of Net profit reported",
+                "from_id": 3887,
+                "from_phrase": {
+                    "id": 3887,
+                    "name": "Net Income",
+                    "description": null,
+                    "type_id": 1,
+                    "plural": null,
+                    "impact": null,
+                    "class": "word"
+                },
+                "verb_id": {
+                    "name": "is alias of",
+                    "code_id": "alias",
+                    "description": "to merge two names of the same thing into one phrase e.g. mol is alias of mole",
+                    "plural": "are aliases of",
+                    "reverse": "is alias of",
+                    "rev_plural": "are aliases of",
+                    "name_in_formula": null,
+                    "usage": null,
+                    "impact": null,
+                    "id": 19
+                },
+                "to_id": 3548,
+                "to_phrase": {
+                    "id": 3548,
+                    "name": "Net profit reported",
                     "description": null,
                     "type_id": 1,
                     "plural": null,
@@ -40514,6 +40702,13 @@
                 "class": "triple"
             },
             {
+                "id": 546,
+                "name": "US-Dollar",
+                "description": "Alternative (German) spelling of the United States dollar; an alias of 'US dollar'.",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
                 "id": 225,
                 "name": "global warming",
                 "description": "the long-term rise in Earth's average surface temperature, driven mainly by human greenhouse-gas emissions, measured relative to the 1850-1900 pre-industrial baseline.",
@@ -40531,6 +40726,12 @@
                 "name": "hertz per second",
                 "type_id": 2,
                 "class": "triple"
+            },
+            {
+                "id": 3602,
+                "name": "square metre",
+                "type_id": 1,
+                "class": "word"
             },
             {
                 "id": 119,
@@ -40584,6 +40785,18 @@
                 "class": "word"
             },
             {
+                "id": 3887,
+                "name": "Net Income",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
+                "id": 3548,
+                "name": "Net profit reported",
+                "type_id": 1,
+                "class": "word"
+            },
+            {
                 "id": 56,
                 "protection": 3,
                 "name": "radian per second",
@@ -40609,13 +40822,6 @@
                 "name": "U.S. dollar",
                 "description": "The United States dollar (symbol: $; currency code: USD) is the official currency of the United States and several other countries. It is the world's primary reserve currency and the most-traded currency on the foreign exchange market. The dollar is divided into 100 cents.",
                 "class": "triple"
-            },
-            {
-                "id": 546,
-                "name": "US-Dollar",
-                "description": "Alternative (German) spelling of the United States dollar; an alias of 'US dollar'.",
-                "type_id": 1,
-                "class": "word"
             },
             {
                 "id": 4130,
@@ -41281,6 +41487,14 @@
                 "user_text": "\"wealth cap level\",\"CHF\" = \"wealth cap level\",\"EUR\" * \"exchange rate\",\"CHF per EUR\"",
                 "ref_text": "{t11862},{w556}={t11862},{w369}*{t430},{t535}",
                 "latex": "\\text{wealth cap level},\\text{CHF} = \\text{wealth cap level},\\text{EUR} \\cdot \\text{exchange rate},\\text{CHF per EUR}"
+            },
+            {
+                "id": 483,
+                "name": "scale mio to one",
+                "type_id": 1,
+                "user_text": "\"one\"=\"million\"*1000000",
+                "ref_text": "{w4}={w225}*1000000",
+                "latex": "\\text{one}=\\text{m}*1000000"
             }
         ]
     }

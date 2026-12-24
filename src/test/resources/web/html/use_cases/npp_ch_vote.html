@@ -107,6 +107,14 @@
                                         add view
                                     </a>
                                 </li>
+                                <li class="menu-header">
+                                    import
+                                </li>
+                                <li>
+                                    <a href="http://localhost/http/view.php?m=145">
+                                        import json
+                                    </a>
+                                </li>
                             </ul>
                         </details>
                         <details class="lang-menu">
@@ -8730,6 +8738,20 @@
                                         "from": "consumer price index",
                                         "verb": "of",
                                         "to": "US"
+                                    },
+                                    {
+                                        "id": 12083,
+                                        "name": "million is alias of mio",
+                                        "from": "million",
+                                        "verb": "is alias of",
+                                        "to": "mio"
+                                    },
+                                    {
+                                        "id": 12084,
+                                        "name": "mio is alias of million",
+                                        "from": "mio",
+                                        "verb": "is alias of",
+                                        "to": "million"
                                     }
                                 ],
                                 "formulas": [
@@ -9179,6 +9201,15 @@
                                             "exchange rate",
                                             "Swiss VOSL"
                                         ],
+                                        "impact": null
+                                    },
+                                    {
+                                        "id": 483,
+                                        "name": "scale mio to one",
+                                        "type_code_id": "default",
+                                        "expression": "\"one\"=\"million\"*1000000",
+                                        "latex": "\\text{one}=\\text{m}*1000000",
+                                        "assigned_word": "million",
                                         "impact": null
                                     }
                                 ],

@@ -2085,19 +2085,13 @@ class formula_map extends sandbox_code_id
             }
         }
 
-        // and the corresponding formula elements
+        // and the corresponding formula elements of every user, because the formula row cannot be deleted while
+        // any element refers to it e.g. the elements that the import of another user has added
         if ($usr_msg_del->is_ok()) {
             $elm_lst = new element_list($this->get_user());
-            $elm_lst->load_by_frm($this->id(), $msg);
+            $elm_lst->load_by_frm_all_users($this->id(), $msg);
             if (!$elm_lst->is_empty()) {
                 $usr_msg_del->merge($elm_lst->del_without_log());
-            }
-            if ($this->get_user()->id() != $msg->usr->id()) {
-                $elm_lst = new element_list($msg->usr);
-                $elm_lst->load_by_frm($this->id(), $msg);
-                if (!$elm_lst->is_empty()) {
-                    $usr_msg_del->merge($elm_lst->del_without_log());
-                }
             }
         }
 

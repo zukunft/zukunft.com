@@ -309,7 +309,7 @@ class test_users
     }
 
     /**
-     * a logged-in user with the normal profile as it is loaded from the database, so with the id set
+     * a logged-in user without admin rights as it is loaded from the database, so with the id set
      * unlike user_filled the id is set, because the frontend shows the user-specific parts of a page
      * (e.g. the 'my' tab of a word) only if the session user has an id
      *
@@ -321,7 +321,9 @@ class test_users
 
         $usr = new user();
         $usr->set(users::SYSTEM_TEST_NORMAL_ID, users::SYSTEM_TEST_NORMAL_NAME, users::SYSTEM_TEST_NORMAL_EMAIL);
-        $usr->profile_id = $sys->typ_lst->usr_pro->id(user_profiles::NORMAL);
+        // the email profile of the user in users.json, because user_profiles::NORMAL is the ip only profile of a
+        // user without login, whose changes a pod may block (user::is_blocked)
+        $usr->profile_id = $sys->typ_lst->usr_pro->id(user_profiles::EMAIL);
         return $usr;
     }
 

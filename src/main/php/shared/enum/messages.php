@@ -3569,6 +3569,10 @@ enum messages: string
     case NAVBAR_SERVER_ADMIN = 'navbar_server_admin';
     // the sub header of the im- and export entries at the end of the edit menu
     case NAVBAR_IM_EXPORT = 'navbar_im_export';
+    // the sub header of the import of a json file for every user and of the users for an admin (import_items)
+    case NAVBAR_IMPORT = 'navbar_import';
+    case NAVBAR_IMPORT_JSON = 'navbar_import_json';
+    case NAVBAR_IMPORT_USERS = 'navbar_import_users';
     case NAVBAR_LOGIN = 'navbar_login';
     case NAVBAR_SIGNUP = 'navbar_signup';
     // the switch between the dark and the light mode of the user menu (see html_base::theme_switch)

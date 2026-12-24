@@ -117,6 +117,21 @@ class element_list extends sandbox_list
         return $this->load($qp, $msg);
     }
 
+    /**
+     * load the elements of the formula of every user e.g. to delete them together with the formula
+     * @param int $frm_id the id of the formula which elements should be loaded
+     * @param user_message $msg to collect the problems e.g. a failed query
+     * @return bool true if at least one element has been loaded
+     */
+    function load_by_frm_all_users(int $frm_id, user_message $msg): bool
+    {
+        global $db_con;
+
+        $sc = $db_con->sql_creator();
+        $qp = $this->load_sql_by_frm_all_users($sc, $frm_id);
+        return $this->load($qp, $msg);
+    }
+
     function load_by_frm_and_type_id(int $frm_id, int $elm_type_id, user_message $msg): bool
     {
         global $db_con;
@@ -157,6 +172,25 @@ class element_list extends sandbox_list
         if ($frm_id > 0) {
             $sc->add_where(formula_fields::FLD_ID, $frm_id);
             $sc->add_where(user_db::FLD_ID, $this->get_user()->id);
+            $qp->sql = $sc->sql();
+        } else {
+            $qp->name = '';
+        }
+        $qp->par = $sc->get_par();
+        return $qp;
+    }
+
+    /**
+     * set the SQL query parameters to load the formula elements of every user by the formula id
+     * @param sql_creator $sc with the target db_type set
+     * @param int $frm_id the id of the formula which elements should be loaded
+     * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
+     */
+    function load_sql_by_frm_all_users(sql_creator $sc, int $frm_id): sql_par
+    {
+        $qp = $this->load_sql($sc, 'frm_all_users');
+        if ($frm_id > 0) {
+            $sc->add_where(formula_fields::FLD_ID, $frm_id);
             $qp->sql = $sc->sql();
         } else {
             $qp->name = '';

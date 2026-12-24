@@ -1306,6 +1306,9 @@ class sandbox_list_named extends sandbox_list
         $upd_lst = $this->update_list($db_lst, $msg);
         $imp->step_end($db_lst->count());
 
+        // e.g. the change of a word of the base data by the import of a user is only for this user
+        $upd_lst = $upd_lst->save_for_user_only($db_lst, $msg);
+
         if (!$upd_lst->is_empty()) {
 
             // one statement per sql function for the progress of the preparation and to report an object that
@@ -1326,6 +1329,34 @@ class sandbox_list_named extends sandbox_list
         }
 
         return $msg->is_ok();
+    }
+
+    /**
+     * save each object of this list whose standard row the user may not change e.g. a word of the base data by the
+     * normal save, which writes the change to the row of the user, so that the other users keep the standard; an
+     * object that the import adds is not in the database list, so its insert makes the user the owner
+     *
+     * @param sandbox_list_named $db_lst the objects as loaded from the database with their id and owner
+     * @param user_message $msg to collect the problems of all objects
+     * @return sandbox_list_named the objects whose standard row the user may change e.g. because the user is the owner
+     */
+    private function save_for_user_only(sandbox_list_named $db_lst, user_message $msg): sandbox_list_named
+    {
+        $std_lst = clone $this;
+        $std_lst->reset();
+        foreach ($this->lst() as $sbx) {
+            $db_sbx = $db_lst->get_by_name($sbx->name(), $msg);
+            if ($db_sbx == null or $db_sbx->can_change($msg)) {
+                $std_lst->add($sbx);
+            } else {
+                $sbx_msg = $msg->clone_reset(); // merged below, so that the problem of one object does not stop the next
+                // e.g. the id, which the save needs to find the row of the user
+                $sbx_msg->merge($sbx->fill($db_sbx, $this->get_user()));
+                $sbx->save($sbx_msg);
+                $msg->merge($sbx_msg);
+            }
+        }
+        return $std_lst;
     }
 
     /**

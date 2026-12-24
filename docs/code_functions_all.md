@@ -2020,6 +2020,8 @@
             t.php
     \-- load_sql_by_frm_id - section for function load_sql_by_frm_id is expected to be load sql in /element/element_list
             .php
+    \-- load_sql_by_frm_all_users - section for function load_sql_by_frm_all_users is expected to be load sql in /elemen
+            t/element_list.php
     \-- load_sql_by_frm_and_type_id - section for function load_sql_by_frm_and_type_id is expected to be load sql in /el
             ement/element_list.php
     \-- get_by_link_id - section for function get_by_link_id is expected to be set and get in /element/element_list.php
@@ -5273,11 +5275,15 @@
         \-- db_object_multi - create an SQL statement to retrieve a user sandbox object by id from the database
     \-- load_by_frm
         \-- element_list - add the element object
+    \-- load_by_frm_all_users
+        \-- element_list - load the elements of the formula of every user e.g. to delete them together with the formula
     \-- load_by_frm_and_type_id
-        \-- element_list - add the element object
+        \-- element_list - load the elements of the formula of every user e.g. to delete them together with the formula
     \-- load_sql_by_frm_id
         \-- element_list - set the SQL query parameters to load a list of formula elements by the formula id
         \-- formula_link_list - set the SQL query parameters to load a list of formula links by the formula id
+    \-- load_sql_by_frm_all_users
+        \-- element_list - set the SQL query parameters to load the formula elements of every user by the formula id
     \-- load_sql_by_frm_and_type_id
         \-- element_list - set the SQL query parameters to load a list of formula elements by the formula id and filter 
                 by the element type

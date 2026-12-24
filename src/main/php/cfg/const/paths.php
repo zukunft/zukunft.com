@@ -86,6 +86,10 @@ class paths
     // outside the web root, because the archived user sessions must never be served by the web server
     const string USER_LOG_ARCHIVE = DIRECTORY_SEPARATOR . 'var' . DIRECTORY_SEPARATOR . 'log'
         . DIRECTORY_SEPARATOR . 'zukunft' . DIRECTORY_SEPARATOR . 'user_log' . DIRECTORY_SEPARATOR;
+    // outside the web root, because the users json of the one-time import of 0.0.2 for the release 0.0.3 holds
+    // personal data (README.md); a later release upgrades the database by a script
+    const string UPGRADE_IMPORT_V002 = DIRECTORY_SEPARATOR . 'var' . DIRECTORY_SEPARATOR . 'lib'
+        . DIRECTORY_SEPARATOR . 'zukunft' . DIRECTORY_SEPARATOR . 'import_v0.0.2' . DIRECTORY_SEPARATOR;
 
     const string SHARED = self::PHP_LIB . 'shared' . DIRECTORY_SEPARATOR;
     const string SHARED_SECTION = 'Shared';
