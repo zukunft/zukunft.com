@@ -9,8 +9,11 @@ PREPARE job_list_by_job_type FROM
                parameter,
                change_field_id,
                row_id,
+               row_ids,
                source_id,
                ref_id,
                priority
           FROM jobs
-         WHERE job_type_id = ? LIMIT ? OFFSET ?';
+         WHERE job_type_id = ?
+         LIMIT ?
+        OFFSET ?';

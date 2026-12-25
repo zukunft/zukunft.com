@@ -44,6 +44,8 @@ include_once paths::SHARED_TYPES . 'verbs.php';
 include_once paths::SHARED_CONST . 'triples.php';
 include_once paths::SHARED_CONST . 'words.php';
 include_once test_paths::CREATE . 'test_db_load.php';
+include_once test_paths::UTILS . 'test_lib.php';
+include_once test_paths::UTILS . 'test_processes.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\application;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
@@ -58,11 +60,18 @@ use Zukunft\ZukunftCom\test\php\create\test_db_load;
 use Zukunft\ZukunftCom\test\php\unit\all_unit_tests;
 use Zukunft\ZukunftCom\test\php\unit_ui\start_ui_read_tests;
 use Zukunft\ZukunftCom\test\php\utils\all_tests;
+use Zukunft\ZukunftCom\test\php\utils\test_lib;
+use Zukunft\ZukunftCom\test\php\utils\test_processes;
 
 class all_unit_read_tests extends all_unit_tests
 {
 
-    function run_unit_db_tests(all_tests $t): void
+    /**
+     * @param all_tests $t the test object to collect the errors and calculate the execution times
+     * @param test_processes|null $prc the ended test groups, whose tests are not repeated; null to run all tests here
+     * @return void
+     */
+    function run_unit_db_tests(all_tests $t, ?test_processes $prc = null): void
     {
         global $db_con;
 
@@ -85,14 +94,20 @@ class all_unit_read_tests extends all_unit_tests
         $this->set_users();
 
         // run the unit database tests
-        $this->init_unit_db_tests($t, $msg);
+        if ($prc == null) {
+            $this->init_unit_db_tests($t, $msg);
+        }
         $this->usr1->load_usr_data($msg);
 
         // do the database unit tests
         $t->subheader($ts . 'general');
-        (new system_read_tests)->run($t);
         // the view snapshots before the test entries are created, so that the pages show only the seed data
-        (new system_views_read_tests)->run($t);
+        if ($prc == null) {
+            (new system_read_tests)->run($t);
+            (new system_views_read_tests)->run($t);
+        } else {
+            (new system_views_read_tests)->after_groups($t, $prc->is_complete());
+        }
 
         // the test entries that the following read tests use
         $t_db->create_test_db_entries($t);
@@ -104,6 +119,107 @@ class all_unit_read_tests extends all_unit_tests
         (new horizontal_read_tests)->run($this);
 
         $t->subheader($ts . 'objects');
+        $this->run_object_read_tests();
+
+        $t->subheader($ts . 'api based ui tests');
+        global $sys;
+        $ui = new frontend('api based ui tests');
+        $ui->load_cache($msg_ui);
+        (new type_lists_ui_tests)->run($t, $ui);
+        (new word_ui_read_tests)->run($this, $ui);
+        (new start_ui_read_tests)->run($t, $ui);
+
+        $t->subheader($ts . 'export');
+        new export_read_tests()->run($this);
+        if ($prc == null) {
+            new phrase_data_read_tests()->run($this);
+        }
+
+        // cleanup also before testing to remove any leftovers
+        $this->clean_up_unit_db_tests();
+
+    }
+
+    /**
+     * run one group of the db read tests in a process of its own (test/test_group.php)
+     *
+     * @param all_tests $t the test object to collect the errors and calculate the execution times
+     * @param string $group the name of the group e.g. test_processes::NPP
+     * @return void
+     */
+    function run_test_group(all_tests $t, string $group): void
+    {
+        $msg = new user_message();
+        $t->set_parallel_groups(test_processes::groups_at_once($group));
+        // the global frontend cache $ui_sys, which the unit tests have created before in a run in one process
+        new test_lib()->ui_test_cache($t->usr_dev, $t, new user_message_ui());
+        if ($group == test_processes::SYSTEM) {
+            $this->init_unit_db_tests($t, $msg);
+        }
+        $this->usr1->load_usr_data($msg);
+
+        if ($group == test_processes::SYSTEM) {
+            (new system_read_tests)->run($t);
+        } elseif ($group == test_processes::PHRASE_DATA) {
+            // the frontend that the view tests have created before in a run in one process
+            (new system_views_read_tests)->context($t);
+            new phrase_data_read_tests()->run($t);
+        } else {
+            (new system_views_read_tests)->run_group($t, $group);
+        }
+    }
+
+    /**
+     * the db read tests that need no test row and write nothing, so that an installed pod is checked without a
+     * change of its database (test/test_installation.php); the read tests that are left out write or need a test
+     * row (see docs/llm/dev-log/2026-12-12_installation_test.md)
+     *
+     * @param all_tests $t the test object to collect the errors and calculate the execution times
+     * @param frontend $ui with the types of the test resources, because the types api writes the type cache
+     * @return void
+     */
+    function run_installation_db_tests(all_tests $t, frontend $ui): void
+    {
+        global $db_con;
+
+        // init
+        $msg = new user_message();
+
+        // start the test section (ts)
+        $ts = 'db read installation ';
+        $t->header($ts);
+
+        // reload the setting lists after using dummy list for the unit tests
+        $db_con->close();
+        $app = new application();
+        $db_con = $app->open_db("reload cache after unit testing");
+
+        $t->subheader($ts . 'prepare');
+        $this->set_users();
+        $this->usr1->load_usr_data($msg);
+
+        $t->subheader($ts . 'general');
+        (new protection_read_tests)->run($this);
+        (new share_read_tests)->run($this);
+
+        $t->subheader($ts . 'objects');
+        $this->run_object_read_tests();
+
+        $t->subheader($ts . 'ui');
+        (new start_ui_read_tests)->run($t, $ui);
+
+        $t->subheader($ts . 'export');
+        new export_read_tests()->run($this);
+    }
+
+    /**
+     * the read tests of the objects, which are also run on an installed pod by run_installation_db_tests,
+     * so each of them reads only seed rows and never writes, also not by a load that creates a missing row
+     *
+     * @return void
+     */
+    private function run_object_read_tests(): void
+    {
         (new word_read_tests)->run($this);
         (new word_list_read_tests)->run($this);
         (new verb_read_tests)->run($this);
@@ -133,22 +249,6 @@ class all_unit_read_tests extends all_unit_tests
         (new change_log_read_tests)->run($this);
         (new sys_log_read_tests)->run($this);
         (new job_read_tests)->run($this);
-
-        $t->subheader($ts . 'api based ui tests');
-        global $sys;
-        $ui = new frontend('api based ui tests');
-        $ui->load_cache($msg_ui);
-        (new type_lists_ui_tests)->run($t, $ui);
-        (new word_ui_read_tests)->run($this, $ui);
-        (new start_ui_read_tests)->run($t, $ui);
-
-        $t->subheader($ts . 'export');
-        new export_read_tests()->run($this);
-        new phrase_data_read_tests()->run($this);
-
-        // cleanup also before testing to remove any leftovers
-        $this->clean_up_unit_db_tests();
-
     }
 
     private function init_unit_db_tests(all_tests $t, user_message $msg): void

@@ -64,6 +64,8 @@ use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\enum\language_codes;
 use Zukunft\ZukunftCom\main\php\shared\enum\language_forms;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\helper\Translator;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\web\frontend;
@@ -72,6 +74,7 @@ use Zukunft\ZukunftCom\main\php\web\html\rest_call;
 use Zukunft\ZukunftCom\main\php\web\types\language_list;
 use Zukunft\ZukunftCom\main\php\web\system\language as ui_language;
 use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
+use Zukunft\ZukunftCom\main\php\web\word\word as word_ui;
 use Zukunft\ZukunftCom\test\php\create\test_languages;
 use Zukunft\ZukunftCom\test\php\create\test_types;
 use Zukunft\ZukunftCom\test\php\create\test_words;
@@ -82,15 +85,29 @@ use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\test\php\const\triple_names;
 use Zukunft\ZukunftCom\test\php\create\test_triples;
+use Zukunft\ZukunftCom\test\php\const\formula_names;
+use Zukunft\ZukunftCom\test\php\create\test_formulas;
+use Zukunft\ZukunftCom\main\php\shared\types\phrase_types;
 
 class language_tests
 {
 
     // a language code that languages.csv does not name
     const string LANGUAGE_CODE_UNKNOWN = 'xx';
+    // a language code of a url that points from the folder of the translation files to config.yaml
+    const string LANGUAGE_CODE_PATH = '..' . DIRECTORY_SEPARATOR . 'config';
+    // the texts of de.yaml and de_ch.yaml of the regional variant test
+    const string TEXT_CLOSE_GROUPS_DE = 'Alle Gruppen schließen';
+    const string TEXT_CLOSE_GROUPS_CH = 'Alle Gruppen schliessen';
+    const string TEXT_DELAYED_FIX_DE = 'Ausstehende Fehlerbehebungen';
+    const string TEXT_DELAYED_FIX_CH = 'Pendente Fehlerbehebungen';
+    // a German name with ß and the same name in Swiss German
+    const string NAME_DE = 'Straße';
+    const string NAME_CH = 'Strasse';
 
     function run(test_cleanup $t): void
     {
+        global $sys;
 
         // init
         $t_lan = new test_languages();
@@ -269,7 +286,19 @@ class language_tests
         $lst = $t_lan->language_list();
         $t->assert_api($lst, 'language_list');
 
+        // the languages of the footer of the static start pages, of the dummy list of languages.csv
+        $t->subheader($ts . 'major languages');
+        $test_name = 'the major languages include a language of the menu e.g. Arabic';
+        $major_lst = $sys->typ_lst->lan->major_languages();
+        $t->assert_key_exists($test_name, languages::REVERSE, $major_lst);
+        // negative: e.g. Hindi, which only the view of all languages lists, until its translation has started
+        $test_name = '... but not a language without translation e.g. Hindi';
+        $t->assert_key_not_exists($test_name, languages::EXTRA, $major_lst);
+
         $t->subheader($ts . 'ui');
+        // the end of a link and of a list entry, which the expected texts below use
+        $a_end = '</' . html_base::A . '>';
+        $li_end = '</' . html_base::LI . '>';
         $test_name = 'header language select list';
         $lst = $t_lan->language_list();
         $api_json = $lst->api_json_array([], $msg);
@@ -279,8 +308,109 @@ class language_tests
         $url = $html->url_back(views::START_ID);
         $target = $t->file('unit/language/header_select_list.html');
         $t->assert_html($test_name, $ui_lst->select_list_item($url), $target);
+        // e.g. the view "Language selection", which the world icon of the static start page opens
+        $test_name = 'the list of all languages links a language to its start page e.g. Deutsch to index_de.html';
+        $links = $ui_lst->start_page_links();
+        $de_url = html_base::start_page_url(languages::TRANSLATE);
+        $de_tag = '<a href="' . $de_url . '" title="' . languages::TRANSLATE_NAME . '">';
+        $de_link = $de_tag . languages::TRANSLATE_LOCAL_NAME . $a_end;
+        $t->assert_text_contains($test_name, $links, $de_link);
+        $test_name = '... and English to the static start page of the docroot';
+        $en_url = html_base::start_page_url(languages::DEFAULT);
+        $en_link = '<a href="' . $en_url . '">' . languages::DEFAULT_LOCAL_NAME . $a_end;
+        $t->assert_text_contains($test_name, $links, $en_link);
+        // negative: by its local name, which the speakers of the language can read
+        $test_name = '... by its local name and not by its English name';
+        $de_by_name = '>' . languages::TRANSLATE_NAME . $a_end;
+        $t->assert_text_not_contains($test_name, $links, $de_by_name);
+        // e.g. all languages of the database in up to seven columns on a wide screen, without dots (style_html.css)
+        $test_name = '... in up to seven columns';
+        $columns_class = html_base::CLASS_HTML . '="' . html_base::CLASS_LIST_COLUMNS . '"';
+        $t->assert_text_contains($test_name, $links, $columns_class);
+        // negative: the language menu of the header is a drop-down list in one column
+        $test_name = '... but not the language menu of the header';
+        $menu = $ui_lst->select_list_item($url);
+        $t->assert_text_not_contains($test_name, $menu, $columns_class);
+        // e.g. a language that the database has without its name in the language
+        $test_name = 'a language without local name is linked by its English name e.g. Spanish';
+        $api_json = $t_lan->list_without_local_name()->api_json_array([], $msg);
+        $ui_lst = new language_list();
+        $ui_lst->set_from_json_array($api_json, $msg_ui, ui_language::class);
+        $links_no_local = $ui_lst->start_page_links();
+        $es_url = html_base::start_page_url(languages::OFTEN);
+        $es_link = '<a href="' . $es_url . '">' . languages::OFTEN_NAME . $a_end;
+        $t->assert_text_contains($test_name, $links_no_local, $es_link);
+        $test_name = '... also with an empty local name e.g. French';
+        $fr_url = html_base::start_page_url(languages::NICE);
+        $fr_link = '<a href="' . $fr_url . '">' . languages::NICE_NAME . $a_end;
+        $t->assert_text_contains($test_name, $links_no_local, $fr_link);
+        // negative: a link always shows a text (coding.md)
+        $test_name = '... and never as a link without text';
+        $no_text = '">' . $a_end;
+        $t->assert_text_not_contains($test_name, $links_no_local, $no_text);
+        // e.g. the api answers in another order, so that the menu, the list of all languages and the type list do
+        // not depend on it (coding.md)
+        $test_name = 'the language menu is sorted by id e.g. English first also if the api answer starts with German';
+        $api_json = $t_lan->list_reversed()->api_json_array([], $msg);
+        $ui_lst = new language_list();
+        $ui_lst->set_from_json_array($api_json, $msg_ui, ui_language::class);
+        $menu_rev = $ui_lst->select_list_item($url);
+        $menu_entries = explode($li_end, $menu_rev);
+        $first_entry = $menu_entries[0];
+        $en_entry = url_var::LANGUAGE . url_var::EQ . languages::DEFAULT . '">' . languages::DEFAULT_LOCAL_NAME;
+        $t->assert_text_contains($test_name, $first_entry, $en_entry);
+        // negative: not in the order of the api answer
+        $test_name = '... and not German first';
+        $de_entry = url_var::LANGUAGE . url_var::EQ . languages::TRANSLATE . '"';
+        $t->assert_text_not_contains($test_name, $first_entry, $de_entry);
+        $test_name = 'the list of all languages is sorted by id e.g. English before German';
+        $links_rev = $ui_lst->start_page_links();
+        $en_de = $html->list_item($en_link) . $html->list_item($de_link);
+        $t->assert_text_contains($test_name, $links_rev, $en_de);
+        // negative: not in the order of the api answer
+        $test_name = '... and not in the order of the api answer';
+        $de_en = $html->list_item($de_link) . $html->list_item($en_link);
+        $t->assert_text_not_contains($test_name, $links_rev, $de_en);
+        $test_name = 'a frontend type list sorted by id starts with the lowest id e.g. English';
+        $sorted = $ui_lst->sort_by_id();
+        $first_name = $sorted[0]->name();
+        $t->assert($test_name, $first_name, languages::DEFAULT_NAME);
+        // negative: an empty list
+        $test_name = '... and an empty list sorted is empty';
+        $no_sorted = new language_list()->sort_by_id();
+        $t->assert($test_name, $no_sorted, []);
+        // e.g. German, which is translated (languages::MENU_LANGUAGES)
+        $test_name = 'the language menu shows the languages of the menu e.g. German';
+        $api_json = $t_lan->list_with_extra()->api_json_array([], $msg);
+        $ui_lst = new language_list();
+        $ui_lst->set_from_json_array($api_json, $msg_ui, ui_language::class);
+        $menu_extra = $ui_lst->select_list_item($url);
+        $t->assert_text_contains($test_name, $menu_extra, $de_entry);
+        // negative: e.g. Hindi, which the database has, but into which nothing is translated yet
+        $test_name = '... but not a language without translation e.g. Hindi';
+        $hi_entry = url_var::LANGUAGE . url_var::EQ . languages::EXTRA . '"';
+        $t->assert_text_not_contains($test_name, $menu_extra, $hi_entry);
+        $test_name = 'the list of all languages shows also a language without translation e.g. Hindi by its local name';
+        $links_extra = $ui_lst->start_page_links();
+        $hi_url = html_base::start_page_url(languages::EXTRA);
+        $hi_tag = '<a href="' . $hi_url . '" title="' . languages::EXTRA_NAME . '">';
+        $hi_link = $hi_tag . languages::EXTRA_LOCAL_NAME . $a_end;
+        $t->assert_text_contains($test_name, $links_extra, $hi_link);
+        // e.g. the regional variant Swiss German, which the German speakers find under German
+        $test_name = 'the language menu does not show a regional variant e.g. Swiss German';
+        $ch_entry = url_var::LANGUAGE . url_var::EQ . languages::SWISS_GERMAN . '"';
+        $t->assert_text_not_contains($test_name, $menu_extra, $ch_entry);
+        // positive: the list of all languages has the regional variant
+        $test_name = '... but the list of all languages shows it by its local name';
+        $ch_url = html_base::start_page_url(languages::SWISS_GERMAN);
+        $ch_tag = '<a href="' . $ch_url . '" title="' . languages::SWISS_GERMAN_NAME . '">';
+        $ch_link = $ch_tag . languages::SWISS_GERMAN_LOCAL_NAME . $a_end;
+        $t->assert_text_contains($test_name, $links_extra, $ch_link);
         // e.g. to leave out the texts of the languages of a config value (ui_list::start_intro_text)
         $test_name = 'the frontend language list has the code ids of its languages';
+        $api_json = $t_lan->language_list()->api_json_array([], $msg);
+        $ui_lst = new language_list();
+        $ui_lst->set_from_json_array($api_json, $msg_ui, ui_language::class);
         $code_ids = $ui_lst->code_ids();
         $t->assert_contains($test_name, $code_ids, [languages::DEFAULT, languages::TRANSLATE]);
         $test_name = '... and an empty list has none';
@@ -351,8 +481,19 @@ class language_tests
         $ui_lan = frontend::ui_language(null, language_codes::SYS);
         $t->assert($test_name, $ui_lan, language_codes::SYS);
 
+        // e.g. the loading text "Collecting data …" of view.php?m=1&q=zh, because zh.yaml has every ui text
+        $test_name = 'the ui texts of a language of the start pages follow the page url e.g. Chinese';
+        $ui_lan = frontend::ui_language(languages::LONG_CHAR, language_codes::SYS);
+        $t->assert($test_name, $ui_lan, languages::LONG_CHAR);
+
+        // negative: e.g. Hindi, which has no translation file
         $test_name = 'the ui texts of a language without ui translation keep the configured language';
-        $ui_lan = frontend::ui_language(languages::NICE, language_codes::SYS);
+        $ui_lan = frontend::ui_language(languages::EXTRA, language_codes::SYS);
+        $t->assert($test_name, $ui_lan, language_codes::SYS);
+
+        // negative: the language of the url is never part of the path of a file, e.g. not of config.yaml
+        $test_name = 'the ui texts of a page url with a path as language keep the configured language';
+        $ui_lan = frontend::ui_language(self::LANGUAGE_CODE_PATH, language_codes::SYS);
         $t->assert($test_name, $ui_lan, language_codes::SYS);
 
         $t->subheader($ts . 'api call');
@@ -371,11 +512,79 @@ class language_tests
 
         $test_name = 'the api call without url vars names the language as the first var';
         $t->assert($test_name, $rest->url_with_language(rest_ctrl::PATH, $msg_ui), rest_ctrl::PATH . url_var::PAR . $lan_par);
+
+        // the database has no texts of a regional variant, so the page shows the texts of the base language
+        $test_name = 'the api call of a regional variant asks for its base language e.g. Swiss German for German';
+        $msg_ui->lan = languages::SWISS_GERMAN;
+        $t->assert($test_name, $rest->url_with_language($api_url, $msg_ui), $api_url . url_var::ADD . $lan_par);
         $msg_ui->reset();
 
+        $this->run_regional_variant($t);
         $this->run_translation($t);
         $this->run_translation_export($t);
         $this->run_translation_other_objects($t);
+    }
+
+    /**
+     * the texts of a regional variant: Swiss German writes "ss" for the "ß" of German, except its own texts
+     * @param test_cleanup $t the test environment
+     */
+    private function run_regional_variant(test_cleanup $t): void
+    {
+        $ts = 'unit regional variant ';
+        $t->header($ts);
+        $t->subheader($ts . 'ui texts');
+        $mtr_ch = new Translator(languages::SWISS_GERMAN);
+        $mtr_de = new Translator(languages::TRANSLATE);
+
+        $test_name = 'a German ui text with ß is shown with ss in Swiss German';
+        $t->assert($test_name, $mtr_ch->txt(msg_id::TABLE_EDITOR_CLOSE_GROUPS), self::TEXT_CLOSE_GROUPS_CH);
+        // negative: the German text keeps its ß
+        $test_name = '... but keeps its ß in German';
+        $t->assert($test_name, $mtr_de->txt(msg_id::TABLE_EDITOR_CLOSE_GROUPS), self::TEXT_CLOSE_GROUPS_DE);
+        $test_name = 'an own Swiss German text is shown unchanged';
+        $t->assert($test_name, $mtr_ch->txt(msg_id::ADMIN_TITLE_ERRORS_DELAYED_FIX), self::TEXT_DELAYED_FIX_CH);
+        // negative: German has its own text
+        $test_name = '... and not in German';
+        $t->assert($test_name, $mtr_de->txt(msg_id::ADMIN_TITLE_ERRORS_DELAYED_FIX), self::TEXT_DELAYED_FIX_DE);
+
+        $test_name = 'a regional variant has a text for every message by its base language';
+        $t->assert_true($test_name, Translator::has_texts(languages::SWISS_GERMAN));
+        // negative: its file has only its own texts, so no static start page
+        $test_name = '... but no translation file with every text';
+        $t->assert_false($test_name, Translator::has_language_file(languages::SWISS_GERMAN));
+        $test_name = 'the ui texts of a regional variant follow the page url';
+        $ui_lan = frontend::ui_language(languages::SWISS_GERMAN, language_codes::SYS);
+        $t->assert($test_name, $ui_lan, languages::SWISS_GERMAN);
+        // negative: e.g. US English, which is no variant with own texts, keeps the configured language
+        $test_name = '... but not a regional variant without texts e.g. US English';
+        $ui_lan = frontend::ui_language(languages::US_ENGLISH, language_codes::SYS);
+        $t->assert($test_name, $ui_lan, language_codes::SYS);
+
+        $t->subheader($ts . 'data names');
+        $msg_ui = new user_message_ui();
+
+        $test_name = 'a German name with ß is shown with ss on a Swiss German page';
+        $msg_ui->lan = languages::SWISS_GERMAN;
+        $wrd = new word_ui();
+        $wrd->api_mapper([json_fields::ID => word_names::MATH_ID, json_fields::NAME => self::NAME_DE], $msg_ui);
+        $t->assert($test_name, $wrd->name(), self::NAME_CH);
+        // the conversion is only shown, so that the edit form and a save keep the stored name
+        $test_name = '... but the edit form and the save keep the stored name with ß';
+        $wrd_api = $wrd->api_array([], $msg_ui);
+        $t->assert($test_name, [$wrd->name_to_edit(), $wrd_api[json_fields::NAME]], [self::NAME_DE, self::NAME_DE]);
+        // negative: a name changed by the user is saved as the user has written it
+        $test_name = '... and a name changed by the user is saved as written';
+        $wrd->set_name(self::NAME_CH);
+        $t->assert($test_name, $wrd->name_to_edit(), self::NAME_CH);
+        $msg_ui->reset();
+        // negative: the German page keeps the ß
+        $test_name = '... but with ß on a German page';
+        $msg_ui->lan = languages::TRANSLATE;
+        $wrd = new word_ui();
+        $wrd->api_mapper([json_fields::ID => word_names::MATH_ID, json_fields::NAME => self::NAME_DE], $msg_ui);
+        $t->assert($test_name, $wrd->name(), self::NAME_DE);
+        $msg_ui->reset();
     }
 
     /**
@@ -460,6 +669,21 @@ class language_tests
         $t->assert_false($test_name, $trl->is_same(null));
         $test_name = 'a translation with a name is not empty';
         $t->assert_false($test_name, $trl->is_empty());
+        // a user who is not the owner needs an own row only for a text that differs from the standard
+        $test_name = 'a translation that sets only a text of the standard is covered by the standard';
+        $t->assert_true($test_name, $trl->is_covered_by($trl_same));
+        $test_name = '... but not the other way round, because the description would get lost';
+        $t->assert_false($test_name, $trl_same->is_covered_by($trl));
+        $test_name = '... and not without a standard';
+        $t->assert_false($test_name, $trl->is_covered_by(null));
+        $test_name = 'a cleared description is not set, so that the description in the default language is shown';
+        $trl_same->clear_text(json_fields::DESCRIPTION);
+        $t->assert_null($test_name, $trl_same->description);
+        $test_name = '... but the name is kept';
+        $t->assert($test_name, $trl_same->name, $name_de);
+        $test_name = '... and without name the translation is empty, which removes the row of the user';
+        $trl_same->clear_text(json_fields::NAME);
+        $t->assert_true($test_name, $trl_same->is_empty());
 
         $t->subheader($ts . 'missing translation');
         $t->resource_path = 'db/sys_log/';
@@ -597,7 +821,7 @@ class language_tests
     /**
      * the translations of a triple and of a link without name, which the export writes with the same code as for
      * a word, and the uniqueness check of a translated name also within the formulas and the verbs of the language
-     * (docs/llm/log/2026-12-09_language_L4a.md)
+     * (docs/llm/dev-log/2026-12-09_language_L4a.md)
      * @param test_cleanup $t the test environment
      */
     private function run_translation_other_objects(test_cleanup $t): void
@@ -632,6 +856,27 @@ class language_tests
         $test_name = 'a translated source name is checked only within the sources';
         $chk_classes = array_map(fn($chk) => $chk::class, new source($t->usr1)->translated_name_check_objects());
         $t->assert($test_name, $chk_classes, [source::class]);
+
+        // the word of a formula has the formula name, so the Italian "QALY (formula)" is free for "QALY (formula)"
+        $test_name = 'the word of a formula is no other object with the name of the formula';
+        $frm = new test_formulas($t)->formula();
+        $frm_wrd = new word($t->usr1);
+        $frm_wrd->set(word_names::MATH_ID, formula_names::SCALE_TO_SEC);
+        $frm_wrd->set_type(phrase_types::FORMULA_LINK, $msg);
+        $is_other = $frm->is_other_object_with_name($frm_wrd, formula_names::SCALE_TO_SEC);
+        $t->assert_false($test_name, $is_other);
+        $msg->reset();
+        // negative: a normal word with the name is another object, so the name is not free
+        $test_name = 'a normal word is another object with the name of a formula';
+        $wrd_other = new test_words($t)->word();
+        $is_other = $frm->is_other_object_with_name($wrd_other, $wrd_other->name());
+        $t->assert_true($test_name, $is_other);
+        // a word found by its default name that shows its own translation does not block the name for another object
+        $test_name = 'the default name of a word with an own translation is free';
+        $name_default = $wrd_other->name();
+        $wrd_other->set_name($name_default . ' ' . languages::TRANSLATE);
+        $is_other = $frm->is_other_object_with_name($wrd_other, $name_default);
+        $t->assert_false($test_name, $is_other);
 
         // a verb has no user rows, so its name in the language is the text of the translation file
         global $sys;

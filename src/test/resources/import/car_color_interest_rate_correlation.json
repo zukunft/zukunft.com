@@ -1391,6 +1391,11 @@
       "name": "SECO Konsumentenstimmung",
       "url": "https://www.seco.admin.ch/seco/de/home/wirtschaftslage---wirtschaftspolitik/Wirtschaftslage/konsumentenstimmung.html",
       "description": "Swiss consumer sentiment survey of the State Secretariat for Economic Affairs, quarterly since 1972"
+    },
+    {
+      "name": "Wikipedia 1973 oil crisis",
+      "url": "https://en.wikipedia.org/wiki/1973_oil_crisis",
+      "description": "English Wikipedia article on the oil embargo that the Arab oil-producing countries declared in October 1973"
     }
   ],
   "values": [
@@ -1874,7 +1879,8 @@
         "Freigeld",
         "demurrage",
         "annual average",
-        "percent"
+        "percent",
+        "assumed"
       ],
       "number": 5.2
     },
@@ -2174,7 +2180,8 @@
         "oil price shock 1973",
         "1973"
       ],
-      "number": 1973
+      "number": 1973,
+      "source": "Wikipedia 1973 oil crisis"
     },
     {
       "words": [
@@ -2213,9 +2220,11 @@
     {
       "words": [
         "basic interest",
-        "percent"
+        "percent",
+        "assumed"
       ],
-      "number": 3
+      "number": 3,
+      "description": "Gesell's Urzins as the triple basic interest describes it; the German Wikipedia (Freiwirtschaft) states that Gesell estimated it at 4 to 5 percent a year"
     },
     {
       "words": [

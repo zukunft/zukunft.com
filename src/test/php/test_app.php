@@ -40,6 +40,7 @@ include_once paths::MODEL_HELPER . 'config_numbers.php';
 include_once paths::MODEL_HELPER . 'data_object.php';
 include_once paths::MODEL_LOG . 'change_log.php';
 include_once paths::MODEL_USER . 'user.php';
+include_once paths::SERVICE . 'config.php';
 include_once paths::SHARED_CONST . 'users.php';
 include_once paths::SHARED_HELPER . 'Translator.php';
 include_once paths::SHARED_TYPES . 'system_time_type.php';
@@ -54,6 +55,7 @@ use Zukunft\ZukunftCom\main\php\cfg\helper\system_object;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_log;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\service\config;
 use Zukunft\ZukunftCom\main\php\shared\const\rest_ctrl;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\shared\enum\language_codes;
@@ -67,12 +69,58 @@ use Zukunft\ZukunftCom\test\php\create\test_const;
 class test_app
 {
 
+    // the start names of the only scripts that run on a prod pod, because they write no test row: the setup of an
+    // empty database, the check of the installed pod and the unit tests
+    const string DB_RESET = 'db reset';
+    const string INSTALLATION_TESTS = 'installation tests';
+    const string UNIT_TESTS = 'unit tests';
+    const array PROD_SCRIPTS = [self::DB_RESET, self::INSTALLATION_TESTS, self::UNIT_TESTS];
+    // the exit code of a script that has been refused, so that the caller e.g. the install counts an error
+    const int EXIT_REFUSED = 1;
+
     /**
-     * start a test run
+     * public, because it decides if test rows are written to a prod pod, so it is unit tested
+     * @param string $code_name the start name of the test script e.g. self::DB_RESET
+     * @param string $env the environment of the .env or of the database e.g. ENV_PROD
+     * @return bool false if the script might write test rows to the user data of a prod pod
+     */
+    static function is_allowed(string $code_name, string $env): bool
+    {
+        return ($env != ENV_PROD or in_array($code_name, self::PROD_SCRIPTS, true));
+    }
+
+    /**
+     * end the script before its first write if it must not run in the environment
+     * @param string $code_name the start name of the test script
+     * @param string $env the environment of the .env or of the database
+     * @return void
+     */
+    private function stop_on_prod(string $code_name, string $env): void
+    {
+        if (!self::is_allowed($code_name, $env)) {
+            echo 'The script "' . $code_name . '" writes test data, so it never runs on a prod pod.' . "\n";
+            exit(self::EXIT_REFUSED);
+        }
+    }
+
+    /**
+     * end the script after a refused reset, so that no test runs on the old database and the install counts an error
+     * @param user_message $msg with the reason from db_check::check_reset
+     * @return never
+     */
+    static function stop_refused_reset(user_message $msg): never
+    {
+        echo 'ERROR ' . $msg->all_message_text() . "\n";
+        exit(self::EXIT_REFUSED);
+    }
+
+    /**
+     * start a test run, but on a prod pod only the scripts that write no test row
      * return null if the db connection fails or the db is not compatible
      * TODO Prio 2 create a separate class for starting the backend and frontend
      *
      * @param string $code_name the place that is displayed to the user e.g. add a word
+     * @param user_message $msg to collect the messages of the start
      * @param bool $echo_env if true, log the environment
      * @return sql_db the open database connection
      */
@@ -83,6 +131,8 @@ class test_app
     ): sql_db
     {
         global $sys;
+
+        $this->stop_on_prod($code_name, (string)getenv(ENVIRONMENT));
 
         $sys->script = $code_name;
         $sys->times->switch(system_time_type::INIT);
@@ -127,7 +177,15 @@ class test_app
             phpinfo(INFO_GENERAL);
         }
 
-        return $this->open_db($code_name, $msg);
+        $result = $this->open_db($code_name, $msg);
+        // also if the .env names another environment than the setup of the database e.g. a wrong ENV of a prod pod
+        if ($result->is_open() and !in_array($code_name, self::PROD_SCRIPTS, true)) {
+            $sys_msg = new user_message(user::system()); // merged below: the system user adds a missing config row
+            $db_env = new config()->get_db(config::ENVIRONMENT, $result, $sys_msg, 'get database environment');
+            $msg->merge($sys_msg);
+            $this->stop_on_prod($code_name, (string)$db_env);
+        }
+        return $result;
     }
 
     /**

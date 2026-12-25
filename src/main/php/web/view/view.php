@@ -94,9 +94,6 @@ class view extends view_exe
     const string VIEW_ADD = views::VIEW_ADD;
     const string VIEW_EDIT = views::VIEW_EDIT;
     const string VIEW_DEL = views::VIEW_DEL;
-    const int VIEW_ADD_ID = views::VIEW_ADD_ID;
-    const int VIEW_EDIT_ID = views::VIEW_EDIT_ID;
-    const int VIEW_DEL_ID = views::VIEW_DEL_ID;
 
     // curl message id
     const msg_id MSG_ADD = msg_id::VIEW_ADD;
@@ -226,7 +223,7 @@ class view extends view_exe
         $result .= $html->logo();
         $result .= '  <form action="' . api::MAIN_SCRIPT . '" class="form-inline my-2 my-lg-0">';
         // submit the search to the find view as a hidden field so the GET call is e.g. /http/view.php?m=67&pattern=ABB
-        $result .= $html->form_hidden(url_var::MASK, (string)views::WORD_FIND_ID);
+        $result .= $html->form_view_hidden(views::WORD_FIND);
         $result .= $html->form_user();
         $result .= $html->label('', url_var::PATTERN);
         $result .= $this->input_search_pattern();
@@ -243,7 +240,7 @@ class view extends view_exe
         if ($show_view) {
             $result .= '      <li class="active">';
             $result .= $this->dsp_view_name($url_arr);
-            //$url_edit = $html->url_back(views::VIEW_EDIT_ID, $this->id(), $url_arr);
+            //$url_edit = $html->url_back(views::VIEW_EDIT, $this->id(), $url_arr);
             // TODO Prio 2 fix for frontend based version
             //echo 'button init';
             $result .= $this->btn_edit();
@@ -251,7 +248,7 @@ class view extends view_exe
             //$btn = new button_dsp($url_edit, '');
             // TODO Prio 2 fix for frontend based version
             //$result .= $btn->edit(messages::VIEW_EDIT);
-            //$url_add = $html->url_back(views::VIEW_ADD_ID, 0, $url_arr);
+            //$url_add = $html->url_back(views::VIEW_ADD, 0, $url_arr);
             // TODO Prio 2 fix for frontend based version
             //$result .= (new button_dsp($url_add))->add(messages::VIEW_ADD);
             $result .= $this->btn_add($url_arr);
@@ -273,7 +270,7 @@ class view extends view_exe
         $result .= '          '.$this->name.'';
         $result .= '        </a>';
         $result .= '        <div class="dropdown-menu" aria-labelledby="navbarDropdown">';
-        $result .= '          <a class="dropdown-item" href="' . $html->url_back(views::VIEW_EDIT_ID, $this->id, $url_arr) . '">Edit</a>';
+        $result .= '          <a class="dropdown-item" href="' . $html->url_back(views::VIEW_EDIT, $this->id, $url_arr) . '">Edit</a>';
         $result .= '          <a class="dropdown-item" href="#">New</a>';
         $result .= '        </div>';
         $result .= '      </li>';
@@ -355,16 +352,16 @@ class view extends view_exe
         $result = $this->html_navbar_start();
         $result .= '<td class="' . styles::STYLE_RIGHT . '">';
         if ($this->is_system() and !$ui_sys->usr->is_admin()) {
-            $url = api::FIND_SCRIPT;
+            $url = $html->view_url(views::WORD_FIND);
             $result .= new button($url, $url_arr)->find(msg_id::SEARCH_MAIN) . ' - ';
             $result .= $this->name . ' ';
         } else {
-            $url = api::FIND_SCRIPT;
+            $url = $html->view_url(views::WORD_FIND);
             $result .= new button($url, $url_arr)->find(msg_id::SEARCH_MAIN) . ' - ';
             $result .= $this->dsp_view_name($url_arr);
-            $url = $html->url_back(views::VIEW_EDIT_ID, $this->id(), $url_arr);
+            $url = $html->url_back(views::VIEW_EDIT, $this->id(), $url_arr);
             $result .= new button($url, $url_arr)->edit(msg_id::VIEW_EDIT, $this->name) . ' ';
-            $url = $html->url_back(views::VIEW_ADD_ID, 0, $url_arr);
+            $url = $html->url_back(views::VIEW_ADD, 0, $url_arr);
             $result .= new button($url, $url_arr)->add(msg_id::VIEW_ADD);
         }
         $result .= ' - ';
@@ -556,19 +553,19 @@ class view extends view_exe
     /**
      * the switch icon that opens the edit view of the shown object with this view preselected as
      * the default view of that object, so the switch is a one-click action: the edit form reads
-     * the preselected view from url_var::VIEW (see word::url_mapper); the edit view id comes from
+     * the preselected view from url_var::VIEW (see word::url_mapper); the edit view comes from
      * the caller, because a triple and a formula are changed with another view than a word
      * TODO Prio 3 add the back trace url so the user can return after the switch
      *
      * @param int|string $dbo_id the id of the object whose default view should be set to this view
-     * @param int $edit_msk_id the id of the edit view of the object e.g. word::VIEW_EDIT_ID
+     * @param string $edit_msk the code id of the edit view of the object e.g. word::VIEW_EDIT
      * @param string $dbo_name the name of the object for the tooltip e.g. "Pi (math)"
      * @return string the html link with the switch icon and the tooltip
      */
-    function switch_link(int|string $dbo_id, int $edit_msk_id, string $dbo_name = ''): string
+    function switch_link(int|string $dbo_id, string $edit_msk, string $dbo_name = ''): string
     {
         $html = new html_base();
-        $url = api::MAIN_SCRIPT . url_var::PAR . url_var::MASK . url_var::EQ . $edit_msk_id
+        $url = $html->view_url($edit_msk)
             . url_var::ADD . url_var::ID . url_var::EQ . $dbo_id
             . url_var::ADD . url_var::VIEW . url_var::EQ . $this->id();
         return $html->ref($url, $html->icon(icons::VIEW_SWITCH),

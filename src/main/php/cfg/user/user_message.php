@@ -55,6 +55,7 @@ namespace Zukunft\ZukunftCom\main\php\cfg\user;
 
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
+include_once paths::DB . 'sql_type_list.php';
 include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_HELPER . 'Message.php';
@@ -62,6 +63,7 @@ include_once paths::SHARED_TYPES . 'api_type_list.php';
 include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED . 'library.php';
 
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\helper\Message;
@@ -355,6 +357,7 @@ class user_message extends Message
     /**
      * add a warning message with variables
      * and add the translated message to the log so that the admin can also see it
+     * a finding in the data or the refusal of a change of the user, which the admin cannot act on, uses add_finding_with_vars
      * TODO Prio 3 check if the causing user is added to the log
      *
      * @param msg_id|null $msg_id the message text to add
@@ -364,7 +367,7 @@ class user_message extends Message
     {
         $this->add_with_severity($msg_id, $var_lst, msg_id::WARNING);
         $msg = $this->get_last_message_translated();
-        log_warning($msg);
+        log_warning_on_msg($msg, $this);
     }
 
     /**
@@ -516,6 +519,30 @@ class user_message extends Message
     function unset_added_depending(): void
     {
         $this->added_depending = false;
+    }
+
+    /**
+     * @param string $obj_name the object that the requesting user wants to change e.g. the dsp_id of a word
+     * @return bool true if the message has a requesting user, else the missing user is reported to this message
+     */
+    function has_user_for(string $obj_name): bool
+    {
+        $result = ($this->usr?->id() != 0);
+        if (!$result) {
+            $this->add(msg_id::USER_MISSING, [msg_id::VAR_NAME => $obj_name]);
+        }
+        return $result;
+    }
+
+    /**
+     * @param sql_type_list $sc_par_lst the parameters of the sql, which say if the change is logged for the requesting user
+     * @param user $obj_usr the user of the changed row
+     * @return user|null the user of the change log: the requesting user of this message e.g. the admin who sets a new
+     *                   owner, if the sql has one, else the user of the row
+     */
+    function log_user(sql_type_list $sc_par_lst, user $obj_usr): ?user
+    {
+        return $sc_par_lst->has_requesting_user() ? $this->usr : $obj_usr;
     }
 
 

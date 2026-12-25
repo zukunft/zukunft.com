@@ -49,6 +49,7 @@ the object structure is:
 ├── id_list - a base object for a list of database IDs
 ├── object_mapper - $map - a library class to collect the backend object mappings
 ├── server_guard - enforce the tls, session and file based IP / user whitelist guards
+├── startup_config - $cfg_sta - the configuration of the start page read directly from the database
 ├── system_object - $sys - a header object for the system data cache and execution time tracking
 ├── type_lists - helper class to combine all preloaded types in one class for the API
 ├── convert_csv - $fmt_conv - convert a csv to a zukunft.com import by the phrases of its format
@@ -56,6 +57,7 @@ the object structure is:
 ├── import - $imp - import data - take a object from a json, yaml or XML message and trigger the object saves
 ├── import_convert_xbrl - convert an XBRL fileset to a zukunft.com import
 ├── import_file - IMPORT a json in the zukunft.com exchange format
+├── import_v002_files - $ivf - the names of the json files of the one-time import of zukunft.com 0.0.2
 ├── import_wikidata - retrieve and capture wikidata entity data
 ├── import_wikidata_preview - what the wikidata import of a phrase would add to this pod
 ├── json_key_scan - $jks - find the keys that are used twice in one object of a raw json text
@@ -75,14 +77,17 @@ the object structure is:
 ├── source_db - the database const for source tables
 ├── result_db - the database const for triple tables
 ├── sandbox_related - the related data of a sandbox object for its page tabs
+├── sandbox_translation - the translations of a sandbox object
 ├── user_service
 │   └── xml - to im- and export xml files
+├── access_log - $acc_log - count the requests per hour in the access log of the web server
 ├── ip_range_db - the database const for ip_range tables
 ├── job_cache_refresh implements job_exe - $job_refresh - the proactive cache refresh sweep backend job
 ├── job_db - the database const for job tables
 ├── job_db_cleanup implements job_exe - $job_clean - the database cleanup backend job
 ├── job_runner - $job_run - execute the pending non-interactive backend jobs
 ├── log - the simple log interface object
+├── pod_numbers - $pod_num - the numbers of the pod that the admin should know
 ├── sys_log_db - the database const for the system log table
 ├── system_time_list - $sys_tim_lst - a list of system error objects
 ├── user_list - a list of users
@@ -394,6 +399,7 @@ the object structure is:
 ├── TranslatorShared - $mtr - translates a message for the user into the user language
 ├── WorkflowShared - $wrk - defines which view to show next
 ├── api_statusShared - $sts - the status lines of a slow api call or pdf before its answer
+├── mail_senderShared - send the mails of the pod e.g. the signup confirmation or the daily status report
 ├── json_fieldsShared - list of json field names used for the api and im- and export
 ├── libraryShared - $lib - some useful function e.g. for string handling
 ├── api_type_listShared - a list of parameters to configure the api message
@@ -440,7 +446,6 @@ the object structure is:
 ├── config_treeUi - $cft - the tree of the system configuration in config.yaml
 ├── data_objectUi - frontend cache object
 ├── list_sizeUi - the configured number of entries of the short and the more version of a list
-├── mail_senderUi - send the mails of the pod e.g. the signup confirmation
 ├── number_formatUi - the unit and the decimals that a group of numbers is shown with
 ├── url_mapperUi - create human-readable or pod exchangeable urls
 ├── user_requestUi - bundle the context of a frontend user request
@@ -454,7 +459,7 @@ the object structure is:
 ├── markdownUi - show a markdown document of /docs/ as html
 ├── pdf_fontUi - a TrueType font that a pdf embeds as a subset with the Identity-H encoding
 ├── pdf_writerUi - a minimal writer for a pdf with text, tables and one jpeg image
-├── pinned_pagesUi - $pin_pag - the static pages of the pinned views of config.yaml in the docroot
+├── pinned_pagesUi - $pin_pag - the static pages of the pinned views of the configuration in the docroot
 ├── rest_callUi - functions used by the frontend to call the backend api of zukunft.com
 ├── scopesUi - scope constants used for html frontend
 ├── sheetUi - create the html code to display a spreadsheet

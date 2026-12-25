@@ -215,7 +215,7 @@ class word_names
     const string SPENDING = 'spending';
     const int SPENDING_ID = 348;
     const string SPENDING_COM = 'an outlay of money for goods or services';
-    const string HTP = 'htp';
+    const string HTP = 'HTP';
     const int HTP_ID = 364;
     const string TRILLION = 'trillion';
     const int TRILLION_ID = 365;
@@ -224,8 +224,8 @@ class word_names
     // the chart types of solution_prio.json and the tiers they are assigned to (see triples::SYSTEM_CHART_TYPE)
     const string DEFAULT = 'default';
     const int DEFAULT_ID = 296;
-    const string MAYOR = 'mayor';
-    const int MAYOR_ID = 352;
+    const string MAJOR = 'major';
+    const int MAJOR_ID = 352;
     const string MINOR = 'minor';
     const int MINOR_ID = 354;
     const string ALTERNATIVE = 'alternative';
@@ -254,8 +254,10 @@ class word_names
     const int CANTON_ID = 268;
     const string CITY = 'city';
     const int CITY_ID = 270;
-    // a city that the pod does not have, which the add word suggestions workflow adds and removes again
+    // the city of the saved conceptnet, wikipedia and wikidata answers of the unit tests
     const string HAMBURG = 'Hamburg';
+    // a city that the base data must not have, because the add word suggestions workflow adds and deletes it
+    const string BREMEN = 'Bremen';
     const string ZH = 'Zurich';
     const int ZH_ID = 295;
     const string BE = 'Bern';
@@ -554,6 +556,12 @@ class word_names
     const string TEST_UPD_API_COM = 'System Test Word API Description Renamed';
     const string TEST_ADD_VALUE = 'System Test Word for value curl testing';
     const string TEST_SPEED_PREFIX = 'System Test Word for speed testing ';
+    // a name with a quote, which the delete gives to the prepared call as a parameter (security finding 2)
+    const string TEST_QUOTED = "System Test Word O'Brien";
+    const string TEST_UNQUOTED = 'System Test Word OBrien';
+    // the words of the usage check of a delete (security finding 16)
+    const string TEST_USED_BY_EXCLUDED = 'System Test Word used by an excluded triple';
+    const string TEST_USED_BY_TEXT = 'System Test Word used only by a text value';
 
 
     // list of words used for system testing that should be removed after the system test has completed
@@ -605,7 +613,11 @@ class word_names
         self::TEST_CALC,
         self::TEST_LAYER,
         self::TEST_ADD_API,
-        self::TEST_UPD_API
+        self::TEST_UPD_API,
+        self::TEST_QUOTED,
+        self::TEST_UNQUOTED,
+        self::TEST_USED_BY_EXCLUDED,
+        self::TEST_USED_BY_TEXT
     );
 
     // list of words used for system testing that should be created before the system test starts

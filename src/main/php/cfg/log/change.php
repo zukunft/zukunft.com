@@ -68,6 +68,7 @@ include_once paths::MODEL_LOG . 'change_log.php';
 //include_once paths::MODEL_USER . 'user_message.php';
 //include_once paths::MODEL_VALUE . 'value_base.php';
 include_once paths::SHARED_ENUM . 'change_fields.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_TYPES . 'api_type_list.php';
 include_once paths::SHARED . 'json_fields.php';
@@ -90,6 +91,7 @@ use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\enum\change_fields;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
@@ -199,7 +201,7 @@ class change extends change_log
             if (array_key_exists(self::FLD_NEW_ID, $db_row)) {
                 $this->new_id = $db_row[self::FLD_NEW_ID];
             }
-            // only the changes table has the language, not changes_norm and changes_big
+            // the changes, changes_norm and changes_big table have the language, the change log of a value not
             if (array_key_exists(language::FLD_ID, $db_row)) {
                 $this->language_id = $db_row[language::FLD_ID];
             }
@@ -390,6 +392,10 @@ class change extends change_log
         $vars[json_fields::NEW_ID] = $this->new_id;
         $vars[json_fields::STD_VALUE] = $this->std_value;
         $vars[json_fields::STD_ID] = $this->std_id;
+        // only for a translation, because a change without language is a change in the default language
+        if ($this->language_id !== null and $this->language_id != languages::DEFAULT_ID) {
+            $vars[json_fields::LANGUAGE] = $this->language_id;
+        }
 
         return $vars;
     }

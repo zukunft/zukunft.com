@@ -384,7 +384,33 @@
       "description": "the income that the people in extreme poverty lack per year to a level at which their basic needs are met; the base phrase of the loss calculator of poverty with its lists and texts",
       "from": "loss",
       "verb": "of",
-      "to": "poverty"
+      "to": "poverty",
+      "translations": {
+        "de": {
+          "name": "Verlust durch Armut",
+          "description": "das Einkommen, das den Menschen in extremer Armut pro Jahr bis zu einem Niveau fehlt, bei dem ihre Grundbedürfnisse gedeckt sind; die Basisphrase des Verlustrechners für Armut mit seinen Listen und Texten"
+        },
+        "it": {
+          "name": "perdita da povertà",
+          "description": "il reddito che manca ogni anno alle persone in povertà estrema per raggiungere un livello al quale i loro bisogni di base siano soddisfatti; la frase base del calcolatore della perdita da povertà con i suoi elenchi e testi"
+        },
+        "fr": {
+          "name": "perte due à la pauvreté",
+          "description": "le revenu qui manque chaque année aux personnes en situation d'extrême pauvreté pour atteindre un niveau auquel leurs besoins de base sont couverts ; la phrase de base du calculateur de perte de la pauvreté avec ses listes et ses textes"
+        },
+        "es": {
+          "name": "pérdida por pobreza",
+          "description": "el ingreso que les falta cada año a las personas en pobreza extrema para alcanzar un nivel en el que se cubran sus necesidades básicas; la frase base de la calculadora de pérdidas de la pobreza con sus listas y textos"
+        },
+        "zh": {
+          "name": "贫困损失",
+          "description": "极端贫困人口每年为达到满足其基本需求的水平所缺少的收入；贫困损失计算器的基础短语，包含其列表和文本"
+        },
+        "ar": {
+          "name": "خسارة بسبب الفقر",
+          "description": "الدخل الذي ينقص الأشخاص الذين يعيشون في فقر مدقع سنويًا للوصول إلى مستوى تُلبّى عنده احتياجاتهم الأساسية؛ العبارة الأساسية لحاسبة الخسارة بسبب الفقر مع قوائمها ونصوصها"
+        }
+      }
     },
     {
       "name": "poverty loss 2026",
@@ -392,552 +418,2520 @@
       "from": "poverty loss",
       "verb": "kind of",
       "to": "example",
-      "view": "Calculator"
+      "view": "Calculator",
+      "translations": {
+        "de": {
+          "name": "Verlust durch Armut 2026",
+          "description": "die Seitenphrase des Verlustrechners für Armut, die die Listen und die Texte der Seite über den Verlust durch Armut findet"
+        },
+        "it": {
+          "name": "perdita da povertà 2026",
+          "description": "la frase della pagina del calcolatore della perdita da povertà, che trova gli elenchi e i testi della pagina tramite la perdita da povertà"
+        },
+        "fr": {
+          "name": "perte due à la pauvreté 2026",
+          "description": "la phrase de la page du calculateur de perte de la pauvreté, qui trouve les listes et les textes de la page par la perte due à la pauvreté"
+        },
+        "es": {
+          "name": "pérdida por pobreza 2026",
+          "description": "la frase de la página de la calculadora de pérdidas de la pobreza, que encuentra las listas y los textos de la página a través de la pérdida por pobreza"
+        },
+        "zh": {
+          "name": "贫困损失 2026",
+          "description": "贫困损失计算器的页面短语，通过贫困损失找到页面的列表和文本"
+        },
+        "ar": {
+          "name": "خسارة بسبب الفقر 2026",
+          "description": "عبارة الصفحة لحاسبة الخسارة بسبب الفقر، التي تجد قوائم الصفحة ونصوصها عبر الخسارة بسبب الفقر"
+        }
+      }
     },
     {
       "name": "poverty loss calculator",
       "description": "the loss calculator makes the poverty row of the start page more precise by the potential loss of poverty",
       "from": "poverty loss 2026",
       "verb": "refines",
-      "to": "poverty"
+      "to": "poverty",
+      "translations": {
+        "de": {
+          "name": "Rechner für den Verlust durch Armut",
+          "description": "der Verlustrechner präzisiert die Zeile Armut der Startseite durch den potenziellen Verlust durch Armut"
+        },
+        "it": {
+          "name": "calcolatore della perdita da povertà",
+          "description": "il calcolatore della perdita precisa la riga povertà della pagina iniziale con la perdita potenziale da povertà"
+        },
+        "fr": {
+          "name": "calculateur de la perte due à la pauvreté",
+          "description": "le calculateur de perte précise la ligne pauvreté de la page d'accueil par la perte potentielle due à la pauvreté"
+        },
+        "es": {
+          "name": "calculadora de la pérdida por pobreza",
+          "description": "la calculadora de pérdidas precisa la fila de pobreza de la página de inicio mediante la pérdida potencial por pobreza"
+        },
+        "zh": {
+          "name": "贫困损失计算器",
+          "description": "损失计算器通过贫困的潜在损失使首页的贫困行更加精确"
+        },
+        "ar": {
+          "name": "حاسبة الخسارة بسبب الفقر",
+          "description": "تجعل حاسبة الخسارة صف الفقر في الصفحة الرئيسية أكثر دقة من خلال الخسارة المحتملة بسبب الفقر"
+        }
+      }
     },
     {
       "name": "poverty loss calculator measure",
       "description": "the loss calculator explains the potential loss of the poverty row of the start page and not its potential gain",
       "from": "poverty loss 2026",
       "verb": "refines",
-      "to": "potential loss"
+      "to": "potential loss",
+      "translations": {
+        "de": {
+          "name": "Messgröße des Rechners für den Verlust durch Armut",
+          "description": "der Verlustrechner erklärt den potenziellen Verlust der Zeile Armut der Startseite und nicht ihren potenziellen Gewinn"
+        },
+        "it": {
+          "name": "grandezza del calcolatore della perdita da povertà",
+          "description": "il calcolatore della perdita spiega la perdita potenziale della riga povertà della pagina iniziale e non il suo guadagno potenziale"
+        },
+        "fr": {
+          "name": "grandeur du calculateur de la perte due à la pauvreté",
+          "description": "le calculateur de perte explique la perte potentielle de la ligne pauvreté de la page d'accueil et non son gain potentiel"
+        },
+        "es": {
+          "name": "magnitud de la calculadora de la pérdida por pobreza",
+          "description": "la calculadora de pérdidas explica la pérdida potencial de la fila de pobreza de la página de inicio y no su ganancia potencial"
+        },
+        "zh": {
+          "name": "贫困损失计算器度量",
+          "description": "损失计算器解释首页贫困行的潜在损失，而不是其潜在增益"
+        },
+        "ar": {
+          "name": "مقياس حاسبة الخسارة بسبب الفقر",
+          "description": "تشرح حاسبة الخسارة الخسارة المحتملة لصف الفقر في الصفحة الرئيسية لا كسبه المحتمل"
+        }
+      }
     },
     {
       "name": "poverty loss people",
       "description": "the people who live below the international poverty line of the World Bank, 3.00 USD per person and day in prices of 2021 (PPP), and whose income gap the poverty loss counts",
       "from": "person",
       "verb": "of",
-      "to": "poverty loss"
+      "to": "poverty loss",
+      "translations": {
+        "de": {
+          "name": "Personen des Verlusts durch Armut",
+          "description": "die Menschen, die unter der internationalen Armutsgrenze der Weltbank von 3,00 USD pro Person und Tag in Preisen von 2021 (KKP) leben und deren Einkommenslücke der Verlust durch Armut zählt"
+        },
+        "it": {
+          "name": "persone della perdita da povertà",
+          "description": "le persone che vivono al di sotto della linea internazionale di povertà della Banca Mondiale, 3,00 USD per persona al giorno a prezzi del 2021 (PPA), e il cui divario di reddito è conteggiato dalla perdita da povertà"
+        },
+        "fr": {
+          "name": "personnes de la perte due à la pauvreté",
+          "description": "les personnes qui vivent sous le seuil international de pauvreté de la Banque mondiale, 3,00 USD par personne et par jour aux prix de 2021 (PPA), et dont la perte due à la pauvreté compte l'écart de revenu"
+        },
+        "es": {
+          "name": "personas de la pérdida por pobreza",
+          "description": "las personas que viven por debajo de la línea internacional de pobreza del Banco Mundial, 3,00 USD por persona y día a precios de 2021 (PPA), y cuya brecha de ingresos cuenta la pérdida por pobreza"
+        },
+        "zh": {
+          "name": "贫困损失人数",
+          "description": "生活在世界银行国际贫困线（按 2021 年价格（购买力平价）计每人每天 3.00 USD）以下、其收入差距计入贫困损失的人"
+        },
+        "ar": {
+          "name": "أشخاص الخسارة بسبب الفقر",
+          "description": "الأشخاص الذين يعيشون دون خط الفقر الدولي للبنك الدولي، البالغ 3.00 USD للشخص في اليوم بأسعار عام 2021 (تعادل القوة الشرائية)، والذين تحسب الخسارة بسبب الفقر فجوة دخلهم"
+        }
+      }
     },
     {
       "name": "poverty loss income",
       "description": "the average income or consumption per person and day of the people in extreme poverty",
       "from": "income",
       "verb": "of",
-      "to": "poverty loss people"
+      "to": "poverty loss people",
+      "translations": {
+        "de": {
+          "name": "Einkommen des Verlusts durch Armut",
+          "description": "das durchschnittliche Einkommen oder der durchschnittliche Konsum pro Person und Tag der Menschen in extremer Armut"
+        },
+        "it": {
+          "name": "reddito della perdita da povertà",
+          "description": "il reddito o il consumo medio per persona al giorno delle persone in povertà estrema"
+        },
+        "fr": {
+          "name": "revenu de la perte due à la pauvreté",
+          "description": "le revenu ou la consommation moyens par personne et par jour des personnes en situation d'extrême pauvreté"
+        },
+        "es": {
+          "name": "ingreso de la pérdida por pobreza",
+          "description": "el ingreso o el consumo medio por persona y día de las personas en pobreza extrema"
+        },
+        "zh": {
+          "name": "贫困损失收入",
+          "description": "极端贫困人口每人每天的平均收入或消费"
+        },
+        "ar": {
+          "name": "دخل الخسارة بسبب الفقر",
+          "description": "متوسط الدخل أو الاستهلاك للشخص في اليوم لدى الأشخاص الذين يعيشون في فقر مدقع"
+        }
+      }
     },
     {
       "name": "poverty loss basic needs line",
       "description": "the income per person and day at which the basic needs of a person are met, the upper end of the poverty that the poverty loss counts",
       "from": "poverty line",
       "verb": "kind of",
-      "to": "basic"
+      "to": "basic",
+      "translations": {
+        "de": {
+          "name": "Grundbedarfsgrenze des Verlusts durch Armut",
+          "description": "das Einkommen pro Person und Tag, bei dem die Grundbedürfnisse einer Person gedeckt sind, das obere Ende der Armut, die der Verlust durch Armut zählt"
+        },
+        "it": {
+          "name": "linea dei bisogni di base della perdita da povertà",
+          "description": "il reddito per persona al giorno al quale i bisogni di base di una persona sono soddisfatti, il limite superiore della povertà che la perdita da povertà conteggia"
+        },
+        "fr": {
+          "name": "ligne des besoins de base de la perte due à la pauvreté",
+          "description": "le revenu par personne et par jour auquel les besoins de base d'une personne sont couverts, la limite supérieure de la pauvreté que compte la perte due à la pauvreté"
+        },
+        "es": {
+          "name": "línea de necesidades básicas de la pérdida por pobreza",
+          "description": "el ingreso por persona y día en el que se cubren las necesidades básicas de una persona, el límite superior de la pobreza que cuenta la pérdida por pobreza"
+        },
+        "zh": {
+          "name": "贫困损失基本需求线",
+          "description": "满足一个人基本需求的每人每天收入，即贫困损失所计贫困的上限"
+        },
+        "ar": {
+          "name": "خط الاحتياجات الأساسية للخسارة بسبب الفقر",
+          "description": "الدخل للشخص في اليوم الذي تُلبّى عنده الاحتياجات الأساسية للشخص، وهو الحد الأعلى للفقر الذي تحسبه الخسارة بسبب الفقر"
+        }
+      }
     },
     {
       "name": "poverty loss gap",
       "description": "the income that a person in extreme poverty lacks per day to the basic needs line: the basic needs line minus the average income",
       "from": "gap",
       "verb": "of",
-      "to": "poverty loss income"
+      "to": "poverty loss income",
+      "translations": {
+        "de": {
+          "name": "Lücke des Verlusts durch Armut",
+          "description": "das Einkommen, das einer Person in extremer Armut pro Tag bis zur Grundbedarfsgrenze fehlt: die Grundbedarfsgrenze minus das durchschnittliche Einkommen"
+        },
+        "it": {
+          "name": "divario della perdita da povertà",
+          "description": "il reddito che manca al giorno a una persona in povertà estrema per raggiungere la linea dei bisogni di base: la linea dei bisogni di base meno il reddito medio"
+        },
+        "fr": {
+          "name": "écart de la perte due à la pauvreté",
+          "description": "le revenu qui manque par jour à une personne en situation d'extrême pauvreté pour atteindre la ligne des besoins de base : la ligne des besoins de base moins le revenu moyen"
+        },
+        "es": {
+          "name": "brecha de la pérdida por pobreza",
+          "description": "el ingreso que le falta al día a una persona en pobreza extrema para llegar a la línea de necesidades básicas: la línea de necesidades básicas menos el ingreso medio"
+        },
+        "zh": {
+          "name": "贫困损失差距",
+          "description": "极端贫困人口每人每天距基本需求线所缺少的收入：基本需求线减去平均收入"
+        },
+        "ar": {
+          "name": "فجوة الخسارة بسبب الفقر",
+          "description": "الدخل الذي ينقص الشخص الذي يعيش في فقر مدقع في اليوم حتى خط الاحتياجات الأساسية: خط الاحتياجات الأساسية ناقص متوسط الدخل"
+        }
+      }
     },
     {
       "name": "poverty loss per year",
       "description": "the potential loss of poverty in trillion EUR per year: the people in extreme poverty times their gap to the basic needs line times 365 days, converted to euro",
       "from": "poverty loss",
       "verb": "kind of",
-      "to": "annual"
+      "to": "annual",
+      "translations": {
+        "de": {
+          "name": "Verlust durch Armut pro Jahr",
+          "description": "der potenzielle Verlust durch Armut in Billionen EUR pro Jahr: die Menschen in extremer Armut mal ihre Lücke zur Grundbedarfsgrenze mal 365 Tage, in Euro umgerechnet"
+        },
+        "it": {
+          "name": "perdita da povertà all'anno",
+          "description": "la perdita potenziale da povertà in mila miliardi di EUR all'anno: le persone in povertà estrema per il loro divario rispetto alla linea dei bisogni di base per 365 giorni, convertito in euro"
+        },
+        "fr": {
+          "name": "perte due à la pauvreté par an",
+          "description": "la perte potentielle due à la pauvreté en billions d'EUR par an : les personnes en situation d'extrême pauvreté multipliées par leur écart par rapport à la ligne des besoins de base et par 365 jours, converti en euros"
+        },
+        "es": {
+          "name": "pérdida por pobreza al año",
+          "description": "la pérdida potencial por pobreza en billones de EUR al año: las personas en pobreza extrema por su brecha respecto a la línea de necesidades básicas por 365 días, convertido a euros"
+        },
+        "zh": {
+          "name": "每年贫困损失",
+          "description": "以每年万亿 EUR 计的贫困潜在损失：极端贫困人口乘以他们与基本需求线的差距再乘以 365 天，并换算为欧元"
+        },
+        "ar": {
+          "name": "الخسارة السنوية بسبب الفقر",
+          "description": "الخسارة المحتملة بسبب الفقر بتريليون EUR سنويًا: عدد الأشخاص الذين يعيشون في فقر مدقع مضروبًا في فجوتهم حتى خط الاحتياجات الأساسية وفي 365 يومًا، محوَّلًا إلى اليورو"
+        }
+      }
     },
     {
       "name": "poverty loss GDP share",
       "description": "the poverty loss per year as share of the world GDP",
       "from": "poverty loss",
       "verb": "per",
-      "to": "world GDP"
+      "to": "world GDP",
+      "translations": {
+        "de": {
+          "name": "BIP-Anteil des Verlusts durch Armut",
+          "description": "der Verlust durch Armut pro Jahr als Anteil am Welt-BIP"
+        },
+        "it": {
+          "name": "quota del PIL della perdita da povertà",
+          "description": "la perdita da povertà all'anno come quota del PIL mondiale"
+        },
+        "fr": {
+          "name": "part du PIB de la perte due à la pauvreté",
+          "description": "la perte due à la pauvreté par an en part du PIB mondial"
+        },
+        "es": {
+          "name": "cuota del PIB de la pérdida por pobreza",
+          "description": "la pérdida por pobreza al año como cuota del PIB mundial"
+        },
+        "zh": {
+          "name": "贫困损失占国内生产总值比例",
+          "description": "每年贫困损失占世界国内生产总值的比例"
+        },
+        "ar": {
+          "name": "حصة الخسارة بسبب الفقر من الناتج المحلي الإجمالي",
+          "description": "الخسارة السنوية بسبب الفقر كحصة من الناتج المحلي الإجمالي العالمي"
+        }
+      }
     },
     {
       "name": "field poverty loss people",
       "from": "poverty loss people",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Personen des Verlusts durch Armut"
+        },
+        "it": {
+          "name": "campo persone della perdita da povertà"
+        },
+        "fr": {
+          "name": "champ personnes de la perte due à la pauvreté"
+        },
+        "es": {
+          "name": "campo personas de la pérdida por pobreza"
+        },
+        "zh": {
+          "name": "贫困损失人数字段"
+        },
+        "ar": {
+          "name": "حقل أشخاص الخسارة بسبب الفقر"
+        }
+      }
     },
     {
       "name": "field poverty loss income",
       "from": "poverty loss income",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Einkommen des Verlusts durch Armut"
+        },
+        "it": {
+          "name": "campo reddito della perdita da povertà"
+        },
+        "fr": {
+          "name": "champ revenu de la perte due à la pauvreté"
+        },
+        "es": {
+          "name": "campo ingreso de la pérdida por pobreza"
+        },
+        "zh": {
+          "name": "贫困损失收入字段"
+        },
+        "ar": {
+          "name": "حقل دخل الخسارة بسبب الفقر"
+        }
+      }
     },
     {
       "name": "field poverty loss basic needs line",
       "from": "poverty loss basic needs line",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Grundbedarfsgrenze des Verlusts durch Armut"
+        },
+        "it": {
+          "name": "campo linea dei bisogni di base della perdita da povertà"
+        },
+        "fr": {
+          "name": "champ ligne des besoins de base de la perte due à la pauvreté"
+        },
+        "es": {
+          "name": "campo línea de necesidades básicas de la pérdida por pobreza"
+        },
+        "zh": {
+          "name": "贫困损失基本需求线字段"
+        },
+        "ar": {
+          "name": "حقل خط الاحتياجات الأساسية للخسارة بسبب الفقر"
+        }
+      }
     },
     {
       "name": "poverty loss label",
       "description": "Global loss caused by poverty",
       "from": "poverty loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung des Verlusts durch Armut",
+          "description": "Globaler Verlust durch Armut"
+        },
+        "it": {
+          "name": "etichetta della perdita da povertà",
+          "description": "Perdita globale causata dalla povertà"
+        },
+        "fr": {
+          "name": "libellé de la perte due à la pauvreté",
+          "description": "Perte mondiale causée par la pauvreté"
+        },
+        "es": {
+          "name": "etiqueta de la pérdida por pobreza",
+          "description": "Pérdida global causada por la pobreza"
+        },
+        "zh": {
+          "name": "贫困损失标签",
+          "description": "贫困造成的全球损失"
+        },
+        "ar": {
+          "name": "تسمية الخسارة بسبب الفقر",
+          "description": "الخسارة العالمية الناجمة عن الفقر"
+        }
+      }
     },
     {
       "name": "poverty loss hint",
       "description": "The poverty row of the start page shows a potential loss of 2 trillion EUR per year: the world GDP of 110.05 trillion EUR times the 1.82 % that poverty costs. This page shows how the 2 trillion EUR follow from the income gap of the people in extreme poverty and lets you change the drivers.",
       "from": "poverty loss",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis des Verlusts durch Armut",
+          "description": "Die Zeile Armut der Startseite zeigt einen potenziellen Verlust von 2 Billionen EUR pro Jahr: das Welt-BIP von 110,05 Billionen EUR mal die 1,82 %, die Armut kostet. Diese Seite zeigt, wie sich die 2 Billionen EUR aus der Einkommenslücke der Menschen in extremer Armut ergeben, und lässt Sie die Treiber ändern."
+        },
+        "it": {
+          "name": "suggerimento della perdita da povertà",
+          "description": "La riga povertà della pagina iniziale mostra una perdita potenziale di 2 mila miliardi di EUR all'anno: il PIL mondiale di 110,05 mila miliardi di EUR per l'1,82 % che costa la povertà. Questa pagina mostra come i 2 mila miliardi di EUR derivino dal divario di reddito delle persone in povertà estrema e Le permette di modificare i fattori determinanti."
+        },
+        "fr": {
+          "name": "indication de la perte due à la pauvreté",
+          "description": "La ligne pauvreté de la page d'accueil affiche une perte potentielle de 2 billions d'EUR par an : le PIB mondial de 110,05 billions d'EUR multiplié par les 1,82 % que coûte la pauvreté. Cette page montre comment les 2 billions d'EUR découlent de l'écart de revenu des personnes en situation d'extrême pauvreté et vous permet de modifier les facteurs déterminants."
+        },
+        "es": {
+          "name": "indicación de la pérdida por pobreza",
+          "description": "La fila de pobreza de la página de inicio muestra una pérdida potencial de 2 billones de EUR al año: el PIB mundial de 110,05 billones de EUR por el 1,82 % que cuesta la pobreza. Esta página muestra cómo los 2 billones de EUR se derivan de la brecha de ingresos de las personas en pobreza extrema y le permite cambiar los factores determinantes."
+        },
+        "zh": {
+          "name": "贫困损失提示",
+          "description": "首页的贫困行显示每年 2 万亿 EUR 的潜在损失：110.05 万亿 EUR 的世界国内生产总值乘以贫困造成的 1.82 % 成本。本页展示这 2 万亿 EUR 如何由极端贫困人口的收入差距得出，并让您调整各驱动因素。"
+        },
+        "ar": {
+          "name": "تلميح الخسارة بسبب الفقر",
+          "description": "يعرض صف الفقر في الصفحة الرئيسية خسارة محتملة قدرها 2 تريليون EUR سنويًا: الناتج المحلي الإجمالي العالمي البالغ 110.05 تريليون EUR مضروبًا في نسبة 1.82 % التي يكلّفها الفقر. وتبيّن هذه الصفحة كيف تنتج الـ2 تريليون EUR عن فجوة الدخل لدى الأشخاص الذين يعيشون في فقر مدقع، وتتيح لك تغيير العوامل المحرّكة."
+        }
+      }
     },
     {
       "name": "poverty loss more",
       "description": "How much does poverty cost the world each year? The start page counts the loss of poverty as the income that the poorest people lack to a life in which their basic needs are met. In 2026 about 811 million people, one in ten, live on less than 3.00 USD a day, the international poverty line of the World Bank in prices of 2021 {source:World Bank poverty press release 2026}. To lift all of them to this line would take 311 billion USD per year {source:Our World in Data total shortfall from extreme poverty 2026}, so on average they live on about 1.95 USD a day. The line marks extreme poverty and not a life without want: the poverty line of the upper-middle-income countries is 8.30 USD {source:World Bank June 2025 update to global poverty lines}, and nearly half of the world population lives below it. The gap between the income of the extreme poor and the level at which the basic needs are met, times the people and 365 days and converted to euro {source:ECB euro foreign exchange reference rates}, is the potential loss in trillion EUR per year; divided by the world GDP of 2024 {source:IMF World Economic Outlook 2024} it is the share of the start page table. Change the people, their income and the basic needs level with the sliders.",
       "from": "poverty loss",
       "verb": "has a",
-      "to": "calculator more"
+      "to": "calculator more",
+      "translations": {
+        "de": {
+          "name": "Mehr zum Verlust durch Armut",
+          "description": "Wie viel kostet die Armut die Welt jedes Jahr? Die Startseite zählt den Verlust durch Armut als das Einkommen, das den ärmsten Menschen zu einem Leben fehlt, in dem ihre Grundbedürfnisse gedeckt sind. 2026 leben rund 811 Millionen Menschen, jeder zehnte, von weniger als 3,00 USD pro Tag, der internationalen Armutsgrenze der Weltbank in Preisen von 2021 {source:World Bank poverty press release 2026}. Sie alle auf diese Grenze anzuheben, würde 311 Milliarden USD pro Jahr kosten {source:Our World in Data total shortfall from extreme poverty 2026}, also leben sie im Durchschnitt von rund 1,95 USD pro Tag. Die Grenze markiert extreme Armut und nicht ein Leben ohne Not: Die Armutsgrenze der Länder mit höherem mittlerem Einkommen liegt bei 8,30 USD {source:World Bank June 2025 update to global poverty lines}, und fast die Hälfte der Weltbevölkerung lebt darunter. Die Lücke zwischen dem Einkommen der extrem Armen und dem Niveau, bei dem die Grundbedürfnisse gedeckt sind, mal die Menschen und 365 Tage und in Euro umgerechnet {source:Euro-Referenzkurse der EZB}, ist der potenzielle Verlust in Billionen EUR pro Jahr; geteilt durch das Welt-BIP von 2024 {source:IWF-Weltwirtschaftsausblick 2024} ist es der Anteil der Tabelle der Startseite. Ändern Sie mit den Schiebereglern die Zahl der Menschen, ihr Einkommen und das Grundbedarfsniveau."
+        },
+        "it": {
+          "name": "approfondimento sulla perdita da povertà",
+          "description": "Quanto costa ogni anno la povertà al mondo? La pagina iniziale calcola la perdita da povertà come il reddito che manca alle persone più povere per una vita in cui i loro bisogni di base siano soddisfatti. Nel 2026 circa 811 milioni di persone, una su dieci, vivono con meno di 3,00 USD al giorno, la linea internazionale di povertà della Banca Mondiale a prezzi del 2021 {source:World Bank poverty press release 2026}. Portarle tutte a questa linea costerebbe 311 miliardi di USD all'anno {source:Our World in Data total shortfall from extreme poverty 2026}, quindi in media vivono con circa 1,95 USD al giorno. La linea segna la povertà estrema e non una vita senza privazioni: la linea di povertà dei paesi a reddito medio-alto è di 8,30 USD {source:World Bank June 2025 update to global poverty lines}, e quasi metà della popolazione mondiale vive al di sotto. Il divario tra il reddito delle persone in povertà estrema e il livello al quale i bisogni di base sono soddisfatti, moltiplicato per le persone e per 365 giorni e convertito in euro {source:tassi di cambio di riferimento dell'euro della BCE}, è la perdita potenziale in mila miliardi di EUR all'anno; diviso per il PIL mondiale del 2024 {source:FMI Prospettive dell'economia mondiale 2024} dà la quota della tabella della pagina iniziale. Modifichi con i cursori il numero di persone, il loro reddito e il livello dei bisogni di base."
+        },
+        "fr": {
+          "name": "en savoir plus sur la perte due à la pauvreté",
+          "description": "Combien la pauvreté coûte-t-elle au monde chaque année ? La page d'accueil compte la perte due à la pauvreté comme le revenu qui manque aux personnes les plus pauvres pour une vie dans laquelle leurs besoins de base sont couverts. En 2026, environ 811 millions de personnes, une sur dix, vivent avec moins de 3,00 USD par jour, le seuil international de pauvreté de la Banque mondiale aux prix de 2021 {source:World Bank poverty press release 2026}. Les amener toutes à ce seuil coûterait 311 milliards d'USD par an {source:Our World in Data total shortfall from extreme poverty 2026}, si bien qu'elles vivent en moyenne avec environ 1,95 USD par jour. Ce seuil marque l'extrême pauvreté et non une vie sans privation : le seuil de pauvreté des pays à revenu intermédiaire de la tranche supérieure est de 8,30 USD {source:World Bank June 2025 update to global poverty lines}, et près de la moitié de la population mondiale vit en dessous. L'écart entre le revenu des personnes en situation d'extrême pauvreté et le niveau auquel les besoins de base sont couverts, multiplié par le nombre de personnes et par 365 jours et converti en euros {source:taux de change de référence de l'euro de la BCE}, est la perte potentielle en billions d'EUR par an ; divisé par le PIB mondial de 2024 {source:FMI Perspectives de l'économie mondiale 2024}, il donne la part du tableau de la page d'accueil. Modifiez avec les curseurs le nombre de personnes, leur revenu et le niveau des besoins de base."
+        },
+        "es": {
+          "name": "más sobre la pérdida por pobreza",
+          "description": "¿Cuánto le cuesta la pobreza al mundo cada año? La página de inicio cuenta la pérdida por pobreza como el ingreso que les falta a las personas más pobres para una vida en la que se cubran sus necesidades básicas. En 2026, unos 811 millones de personas, una de cada diez, viven con menos de 3,00 USD al día, la línea internacional de pobreza del Banco Mundial a precios de 2021 {source:World Bank poverty press release 2026}. Elevarlas a todas hasta esta línea costaría 311 mil millones de USD al año {source:Our World in Data total shortfall from extreme poverty 2026}, por lo que de media viven con unos 1,95 USD al día. La línea marca la pobreza extrema y no una vida sin carencias: la línea de pobreza de los países de ingreso mediano alto es de 8,30 USD {source:World Bank June 2025 update to global poverty lines}, y casi la mitad de la población mundial vive por debajo de ella. La brecha entre el ingreso de las personas en pobreza extrema y el nivel en el que se cubren las necesidades básicas, multiplicada por las personas y por 365 días y convertida a euros {source:tipos de cambio de referencia del euro del BCE}, es la pérdida potencial en billones de EUR al año; dividida por el PIB mundial de 2024 {source:FMI Perspectivas de la economía mundial 2024}, es la cuota de la tabla de la página de inicio. Cambie con los controles deslizantes el número de personas, su ingreso y el nivel de necesidades básicas."
+        },
+        "zh": {
+          "name": "贫困损失详情",
+          "description": "贫困每年让世界付出多少代价？首页将贫困造成的损失计为最贫穷的人为过上满足基本需求的生活所缺少的收入。2026 年约有 8.11 亿人，即每十人中有一人，每天生活费不足 3.00 USD，这是世界银行按 2021 年价格计算的国际贫困线 {source:World Bank poverty press release 2026}。要将他们全部提升到这条线，每年需要 3110 亿 USD {source:Our World in Data total shortfall from extreme poverty 2026}，因此他们平均每天的生活费约为 1.95 USD。这条线标志的是极端贫困，而不是没有匮乏的生活：中等偏上收入国家的贫困线为 8.30 USD {source:World Bank June 2025 update to global poverty lines}，全球近一半人口生活在这条线以下。极端贫困人口的收入与满足基本需求的水平之间的差距，乘以人数和 365 天并换算为欧元 {source:欧洲央行欧元外汇参考汇率}，就是以每年万亿 EUR 计的潜在损失；再除以 2024 年的世界国内生产总值 {source:国际货币基金组织《世界经济展望》2024}，就得到首页表格中的占比。请用滑块调整人数、他们的收入和基本需求水平。"
+        },
+        "ar": {
+          "name": "المزيد عن الخسارة بسبب الفقر",
+          "description": "كم يكلّف الفقر العالم كل عام؟ تحسب الصفحة الرئيسية الخسارة بسبب الفقر على أنها الدخل الذي ينقص أفقر الناس ليعيشوا حياة تُلبّى فيها احتياجاتهم الأساسية. ففي عام 2026 يعيش نحو 811 مليون شخص، أي واحد من كل عشرة، بأقل من 3.00 USD في اليوم، وهو خط الفقر الدولي للبنك الدولي بأسعار عام 2021 {source:World Bank poverty press release 2026}. ويتطلب رفعهم جميعًا إلى هذا الخط 311 مليار USD سنويًا {source:Our World in Data total shortfall from extreme poverty 2026}، أي أنهم يعيشون في المتوسط على نحو 1.95 USD في اليوم. ويحدد هذا الخط الفقر المدقع لا حياة خالية من العوز: إذ يبلغ خط الفقر للبلدان ذات الدخل المتوسط الأعلى 8.30 USD {source:World Bank June 2025 update to global poverty lines}، ويعيش ما يقرب من نصف سكان العالم دونه. والفجوة بين دخل من يعيشون في فقر مدقع والمستوى الذي تُلبّى عنده الاحتياجات الأساسية، مضروبةً في عدد الأشخاص وفي 365 يومًا ومحوَّلةً إلى اليورو {source:أسعار الصرف المرجعية لليورو من البنك المركزي الأوروبي}، هي الخسارة المحتملة بتريليون EUR سنويًا؛ وبقسمتها على الناتج المحلي الإجمالي العالمي لعام 2024 {source:صندوق النقد الدولي - آفاق الاقتصاد العالمي 2024} تُعطي الحصة الواردة في جدول الصفحة الرئيسية. غيّر باستخدام المنزلقات عدد الأشخاص ودخلهم ومستوى الاحتياجات الأساسية."
+        }
+      }
     },
     {
       "name": "poverty loss sources",
       "description": "{source:World Bank poverty press release 2026}{source:Our World in Data total shortfall from extreme poverty 2026}{source:World Bank June 2025 update to global poverty lines}{source:ECB euro foreign exchange reference rates}{source:IMF World Economic Outlook 2024}{source:McLaughlin & Rank (2018)}{source:Joseph Rowntree Foundation (2016) Counting the cost of UK poverty}",
       "from": "poverty loss",
       "verb": "has a",
-      "to": "calculator sources"
+      "to": "calculator sources",
+      "translations": {
+        "de": {
+          "name": "Quellen des Verlusts durch Armut",
+          "description": "{source:World Bank poverty press release 2026}{source:Our World in Data total shortfall from extreme poverty 2026}{source:World Bank June 2025 update to global poverty lines}{source:Euro-Referenzkurse der EZB}{source:IWF-Weltwirtschaftsausblick 2024}{source:McLaughlin & Rank (2018)}{source:Joseph Rowntree Foundation (2016) Counting the cost of UK poverty}"
+        },
+        "it": {
+          "name": "fonti della perdita da povertà",
+          "description": "{source:World Bank poverty press release 2026}{source:Our World in Data total shortfall from extreme poverty 2026}{source:World Bank June 2025 update to global poverty lines}{source:tassi di cambio di riferimento dell'euro della BCE}{source:FMI Prospettive dell'economia mondiale 2024}{source:McLaughlin & Rank (2018)}{source:Joseph Rowntree Foundation (2016) Counting the cost of UK poverty}"
+        },
+        "fr": {
+          "name": "sources de la perte due à la pauvreté",
+          "description": "{source:World Bank poverty press release 2026}{source:Our World in Data total shortfall from extreme poverty 2026}{source:World Bank June 2025 update to global poverty lines}{source:taux de change de référence de l'euro de la BCE}{source:FMI Perspectives de l'économie mondiale 2024}{source:McLaughlin & Rank (2018)}{source:Joseph Rowntree Foundation (2016) Counting the cost of UK poverty}"
+        },
+        "es": {
+          "name": "fuentes de la pérdida por pobreza",
+          "description": "{source:World Bank poverty press release 2026}{source:Our World in Data total shortfall from extreme poverty 2026}{source:World Bank June 2025 update to global poverty lines}{source:tipos de cambio de referencia del euro del BCE}{source:FMI Perspectivas de la economía mundial 2024}{source:McLaughlin & Rank (2018)}{source:Joseph Rowntree Foundation (2016) Counting the cost of UK poverty}"
+        },
+        "zh": {
+          "name": "贫困损失来源",
+          "description": "{source:World Bank poverty press release 2026}{source:Our World in Data total shortfall from extreme poverty 2026}{source:World Bank June 2025 update to global poverty lines}{source:欧洲央行欧元外汇参考汇率}{source:国际货币基金组织《世界经济展望》2024}{source:McLaughlin & Rank (2018)}{source:Joseph Rowntree Foundation (2016) Counting the cost of UK poverty}"
+        },
+        "ar": {
+          "name": "مصادر الخسارة بسبب الفقر",
+          "description": "{source:World Bank poverty press release 2026}{source:Our World in Data total shortfall from extreme poverty 2026}{source:World Bank June 2025 update to global poverty lines}{source:أسعار الصرف المرجعية لليورو من البنك المركزي الأوروبي}{source:صندوق النقد الدولي - آفاق الاقتصاد العالمي 2024}{source:McLaughlin & Rank (2018)}{source:Joseph Rowntree Foundation (2016) Counting the cost of UK poverty}"
+        }
+      }
     },
     {
       "name": "poverty loss inputs",
       "from": "poverty loss",
       "verb": "has a",
-      "to": "calculator input"
+      "to": "calculator input",
+      "translations": {
+        "de": {
+          "name": "Eingaben des Verlusts durch Armut"
+        },
+        "it": {
+          "name": "input della perdita da povertà"
+        },
+        "fr": {
+          "name": "saisies de la perte due à la pauvreté"
+        },
+        "es": {
+          "name": "entradas de la pérdida por pobreza"
+        },
+        "zh": {
+          "name": "贫困损失输入项"
+        },
+        "ar": {
+          "name": "مدخلات الخسارة بسبب الفقر"
+        }
+      }
     },
     {
       "name": "poverty loss inputs label",
       "description": "Your assumptions",
       "from": "poverty loss inputs",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingaben des Verlusts durch Armut",
+          "description": "Ihre Annahmen"
+        },
+        "it": {
+          "name": "etichetta degli input della perdita da povertà",
+          "description": "Le Sue ipotesi"
+        },
+        "fr": {
+          "name": "libellé des saisies de la perte due à la pauvreté",
+          "description": "Vos hypothèses"
+        },
+        "es": {
+          "name": "etiqueta de las entradas de la pérdida por pobreza",
+          "description": "Sus supuestos"
+        },
+        "zh": {
+          "name": "贫困损失输入项标签",
+          "description": "您的假设"
+        },
+        "ar": {
+          "name": "تسمية مدخلات الخسارة بسبب الفقر",
+          "description": "افتراضاتك"
+        }
+      }
     },
     {
       "name": "poverty loss input people",
       "from": "poverty loss inputs",
       "verb": "has a",
-      "to": "poverty loss people"
+      "to": "poverty loss people",
+      "translations": {
+        "de": {
+          "name": "Eingabe Personen des Verlusts durch Armut"
+        },
+        "it": {
+          "name": "input persone della perdita da povertà"
+        },
+        "fr": {
+          "name": "saisie personnes de la perte due à la pauvreté"
+        },
+        "es": {
+          "name": "entrada personas de la pérdida por pobreza"
+        },
+        "zh": {
+          "name": "贫困损失人数输入项"
+        },
+        "ar": {
+          "name": "مدخل الأشخاص للخسارة بسبب الفقر"
+        }
+      }
     },
     {
       "name": "poverty loss input people label",
       "description": "People in extreme poverty",
       "from": "poverty loss input people",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Personen des Verlusts durch Armut",
+          "description": "Menschen in extremer Armut"
+        },
+        "it": {
+          "name": "etichetta dell'input persone della perdita da povertà",
+          "description": "Persone in povertà estrema"
+        },
+        "fr": {
+          "name": "libellé de la saisie personnes de la perte due à la pauvreté",
+          "description": "Personnes en situation d'extrême pauvreté"
+        },
+        "es": {
+          "name": "etiqueta de la entrada personas de la pérdida por pobreza",
+          "description": "Personas en pobreza extrema"
+        },
+        "zh": {
+          "name": "贫困损失人数输入项标签",
+          "description": "极端贫困人口"
+        },
+        "ar": {
+          "name": "تسمية مدخل الأشخاص للخسارة بسبب الفقر",
+          "description": "الأشخاص الذين يعيشون في فقر مدقع"
+        }
+      }
     },
     {
       "name": "poverty loss input people hint",
       "description": "Million people living on less than 3.00 USD a day in prices of 2021 (PPP): about 811 million or one in ten in 2026; nearly half of the world, 3.7 billion people, lives on less than 8.30 USD a day {source:World Bank poverty press release 2026}",
       "from": "poverty loss input people",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Personen des Verlusts durch Armut",
+          "description": "Millionen Menschen, die von weniger als 3,00 USD pro Tag in Preisen von 2021 (KKP) leben: rund 811 Millionen oder jeder zehnte im Jahr 2026; fast die Hälfte der Welt, 3,7 Milliarden Menschen, lebt von weniger als 8,30 USD pro Tag {source:World Bank poverty press release 2026}"
+        },
+        "it": {
+          "name": "suggerimento dell'input persone della perdita da povertà",
+          "description": "Milioni di persone che vivono con meno di 3,00 USD al giorno a prezzi del 2021 (PPA): circa 811 milioni, ovvero una su dieci, nel 2026; quasi metà del mondo, 3,7 miliardi di persone, vive con meno di 8,30 USD al giorno {source:World Bank poverty press release 2026}"
+        },
+        "fr": {
+          "name": "indication de la saisie personnes de la perte due à la pauvreté",
+          "description": "Millions de personnes vivant avec moins de 3,00 USD par jour aux prix de 2021 (PPA) : environ 811 millions, soit une sur dix, en 2026 ; près de la moitié du monde, 3,7 milliards de personnes, vit avec moins de 8,30 USD par jour {source:World Bank poverty press release 2026}"
+        },
+        "es": {
+          "name": "indicación de la entrada personas de la pérdida por pobreza",
+          "description": "Millones de personas que viven con menos de 3,00 USD al día a precios de 2021 (PPA): unos 811 millones, o una de cada diez, en 2026; casi la mitad del mundo, 3,7 mil millones de personas, vive con menos de 8,30 USD al día {source:World Bank poverty press release 2026}"
+        },
+        "zh": {
+          "name": "贫困损失人数输入项提示",
+          "description": "按 2021 年价格（购买力平价）计每天生活费不足 3.00 USD 的人数（百万）：2026 年约 8.11 亿，即每十人中有一人；全球近一半人口，即 37 亿人，每天生活费不足 8.30 USD {source:World Bank poverty press release 2026}"
+        },
+        "ar": {
+          "name": "تلميح مدخل الأشخاص للخسارة بسبب الفقر",
+          "description": "عدد الأشخاص بالملايين الذين يعيشون بأقل من 3.00 USD في اليوم بأسعار عام 2021 (تعادل القوة الشرائية): نحو 811 مليونًا أو واحد من كل عشرة في عام 2026؛ ويعيش ما يقرب من نصف العالم، أي 3.7 مليار شخص، بأقل من 8.30 USD في اليوم {source:World Bank poverty press release 2026}"
+        }
+      }
     },
     {
       "name": "poverty loss input people slider",
       "from": "poverty loss input people",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Personen des Verlusts durch Armut"
+        },
+        "it": {
+          "name": "cursore dell'input persone della perdita da povertà"
+        },
+        "fr": {
+          "name": "curseur de la saisie personnes de la perte due à la pauvreté"
+        },
+        "es": {
+          "name": "control deslizante de la entrada personas de la pérdida por pobreza"
+        },
+        "zh": {
+          "name": "贫困损失人数输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل الأشخاص للخسارة بسبب الفقر"
+        }
+      }
     },
     {
       "name": "poverty loss input income",
       "from": "poverty loss inputs",
       "verb": "has a",
-      "to": "poverty loss income"
+      "to": "poverty loss income",
+      "translations": {
+        "de": {
+          "name": "Eingabe Einkommen des Verlusts durch Armut"
+        },
+        "it": {
+          "name": "input reddito della perdita da povertà"
+        },
+        "fr": {
+          "name": "saisie revenu de la perte due à la pauvreté"
+        },
+        "es": {
+          "name": "entrada ingreso de la pérdida por pobreza"
+        },
+        "zh": {
+          "name": "贫困损失收入输入项"
+        },
+        "ar": {
+          "name": "مدخل الدخل للخسارة بسبب الفقر"
+        }
+      }
     },
     {
       "name": "poverty loss input income label",
       "description": "Their average income",
       "from": "poverty loss input income",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Einkommen des Verlusts durch Armut",
+          "description": "Deren durchschnittliches Einkommen"
+        },
+        "it": {
+          "name": "etichetta dell'input reddito della perdita da povertà",
+          "description": "Il loro reddito medio"
+        },
+        "fr": {
+          "name": "libellé de la saisie revenu de la perte due à la pauvreté",
+          "description": "Leur revenu moyen"
+        },
+        "es": {
+          "name": "etiqueta de la entrada ingreso de la pérdida por pobreza",
+          "description": "Ingreso medio de estas personas"
+        },
+        "zh": {
+          "name": "贫困损失收入输入项标签",
+          "description": "他们的平均收入"
+        },
+        "ar": {
+          "name": "تسمية مدخل الدخل للخسارة بسبب الفقر",
+          "description": "متوسط دخلهم"
+        }
+      }
     },
     {
       "name": "poverty loss input income hint",
       "description": "USD per person and day: the poverty line of 3.00 USD minus the average shortfall of 1.05 USD, the total shortfall of 311 billion USD in 2026 {source:Our World in Data total shortfall from extreme poverty 2026} spread over the 811 million people and 365 days",
       "from": "poverty loss input income",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Einkommen des Verlusts durch Armut",
+          "description": "USD pro Person und Tag: die Armutsgrenze von 3,00 USD abzüglich des durchschnittlichen Fehlbetrags von 1,05 USD, also des gesamten Fehlbetrags von 311 Milliarden USD im Jahr 2026 {source:Our World in Data total shortfall from extreme poverty 2026}, verteilt auf die 811 Millionen Menschen und 365 Tage"
+        },
+        "it": {
+          "name": "suggerimento dell'input reddito della perdita da povertà",
+          "description": "USD per persona al giorno: la linea di povertà di 3,00 USD meno il deficit medio di 1,05 USD, ossia il deficit totale di 311 miliardi di USD nel 2026 {source:Our World in Data total shortfall from extreme poverty 2026} ripartito sulle 811 milioni di persone e sui 365 giorni"
+        },
+        "fr": {
+          "name": "indication de la saisie revenu de la perte due à la pauvreté",
+          "description": "USD par personne et par jour : le seuil de pauvreté de 3,00 USD moins le déficit moyen de 1,05 USD, soit le déficit total de 311 milliards d'USD en 2026 {source:Our World in Data total shortfall from extreme poverty 2026} réparti sur les 811 millions de personnes et 365 jours"
+        },
+        "es": {
+          "name": "indicación de la entrada ingreso de la pérdida por pobreza",
+          "description": "USD por persona y día: la línea de pobreza de 3,00 USD menos el déficit medio de 1,05 USD, es decir, el déficit total de 311 mil millones de USD en 2026 {source:Our World in Data total shortfall from extreme poverty 2026} repartido entre los 811 millones de personas y 365 días"
+        },
+        "zh": {
+          "name": "贫困损失收入输入项提示",
+          "description": "USD/人/天：3.00 USD 的贫困线减去 1.05 USD 的平均缺口，即 2026 年 3110 亿 USD 的总缺口 {source:Our World in Data total shortfall from extreme poverty 2026} 分摊到 8.11 亿人和 365 天"
+        },
+        "ar": {
+          "name": "تلميح مدخل الدخل للخسارة بسبب الفقر",
+          "description": "USD للشخص في اليوم: خط الفقر البالغ 3.00 USD ناقص متوسط العجز البالغ 1.05 USD، أي إجمالي العجز البالغ 311 مليار USD في عام 2026 {source:Our World in Data total shortfall from extreme poverty 2026} موزعًا على الـ811 مليون شخص و365 يومًا"
+        }
+      }
     },
     {
       "name": "poverty loss input income slider",
       "from": "poverty loss input income",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Einkommen des Verlusts durch Armut"
+        },
+        "it": {
+          "name": "cursore dell'input reddito della perdita da povertà"
+        },
+        "fr": {
+          "name": "curseur de la saisie revenu de la perte due à la pauvreté"
+        },
+        "es": {
+          "name": "control deslizante de la entrada ingreso de la pérdida por pobreza"
+        },
+        "zh": {
+          "name": "贫困损失收入输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل الدخل للخسارة بسبب الفقر"
+        }
+      }
     },
     {
       "name": "poverty loss input income order",
       "from": "poverty loss input income",
       "verb": "is follower of",
-      "to": "poverty loss input people"
+      "to": "poverty loss input people",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Eingabe Einkommen des Verlusts durch Armut"
+        },
+        "it": {
+          "name": "ordine dell'input reddito della perdita da povertà"
+        },
+        "fr": {
+          "name": "ordre de la saisie revenu de la perte due à la pauvreté"
+        },
+        "es": {
+          "name": "orden de la entrada ingreso de la pérdida por pobreza"
+        },
+        "zh": {
+          "name": "贫困损失收入输入项顺序"
+        },
+        "ar": {
+          "name": "ترتيب مدخل الدخل للخسارة بسبب الفقر"
+        }
+      }
     },
     {
       "name": "poverty loss input basic needs line",
       "from": "poverty loss inputs",
       "verb": "has a",
-      "to": "poverty loss basic needs line"
+      "to": "poverty loss basic needs line",
+      "translations": {
+        "de": {
+          "name": "Eingabe Grundbedarfsgrenze des Verlusts durch Armut"
+        },
+        "it": {
+          "name": "input linea dei bisogni di base della perdita da povertà"
+        },
+        "fr": {
+          "name": "saisie ligne des besoins de base de la perte due à la pauvreté"
+        },
+        "es": {
+          "name": "entrada línea de necesidades básicas de la pérdida por pobreza"
+        },
+        "zh": {
+          "name": "贫困损失基本需求线输入项"
+        },
+        "ar": {
+          "name": "مدخل خط الاحتياجات الأساسية للخسارة بسبب الفقر"
+        }
+      }
     },
     {
       "name": "poverty loss input basic needs line label",
       "description": "Level at which the basic needs are met",
       "from": "poverty loss input basic needs line",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Grundbedarfsgrenze des Verlusts durch Armut",
+          "description": "Niveau, bei dem die Grundbedürfnisse gedeckt sind"
+        },
+        "it": {
+          "name": "etichetta dell'input linea dei bisogni di base della perdita da povertà",
+          "description": "Livello al quale i bisogni di base sono soddisfatti"
+        },
+        "fr": {
+          "name": "libellé de la saisie ligne des besoins de base de la perte due à la pauvreté",
+          "description": "Niveau auquel les besoins de base sont couverts"
+        },
+        "es": {
+          "name": "etiqueta de la entrada línea de necesidades básicas de la pérdida por pobreza",
+          "description": "Nivel en el que se cubren las necesidades básicas"
+        },
+        "zh": {
+          "name": "贫困损失基本需求线输入项标签",
+          "description": "满足基本需求的水平"
+        },
+        "ar": {
+          "name": "تسمية مدخل خط الاحتياجات الأساسية للخسارة بسبب الفقر",
+          "description": "المستوى الذي تُلبّى عنده الاحتياجات الأساسية"
+        }
+      }
     },
     {
       "name": "poverty loss input basic needs line hint",
       "description": "USD per person and day in prices of 2021 (PPP); assumed at 9.25 so that the page reproduces the 2 trillion EUR of the start page; the poverty line of the upper-middle-income countries is 8.30 USD {source:World Bank June 2025 update to global poverty lines} and gives 1.74 trillion EUR",
       "from": "poverty loss input basic needs line",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Grundbedarfsgrenze des Verlusts durch Armut",
+          "description": "USD pro Person und Tag in Preisen von 2021 (KKP); mit 9,25 angenommen, damit die Seite die 2 Billionen EUR der Startseite reproduziert; die Armutsgrenze der Länder mit höherem mittlerem Einkommen liegt bei 8,30 USD {source:World Bank June 2025 update to global poverty lines} und ergibt 1,74 Billionen EUR"
+        },
+        "it": {
+          "name": "suggerimento dell'input linea dei bisogni di base della perdita da povertà",
+          "description": "USD per persona al giorno a prezzi del 2021 (PPA); ipotizzato a 9,25 affinché la pagina riproduca i 2 mila miliardi di EUR della pagina iniziale; la linea di povertà dei paesi a reddito medio-alto è di 8,30 USD {source:World Bank June 2025 update to global poverty lines} e dà 1,74 mila miliardi di EUR"
+        },
+        "fr": {
+          "name": "indication de la saisie ligne des besoins de base de la perte due à la pauvreté",
+          "description": "USD par personne et par jour aux prix de 2021 (PPA) ; supposé à 9,25 pour que la page reproduise les 2 billions d'EUR de la page d'accueil ; le seuil de pauvreté des pays à revenu intermédiaire de la tranche supérieure est de 8,30 USD {source:World Bank June 2025 update to global poverty lines} et donne 1,74 billion d'EUR"
+        },
+        "es": {
+          "name": "indicación de la entrada línea de necesidades básicas de la pérdida por pobreza",
+          "description": "USD por persona y día a precios de 2021 (PPA); supuesto en 9,25 para que la página reproduzca los 2 billones de EUR de la página de inicio; la línea de pobreza de los países de ingreso mediano alto es de 8,30 USD {source:World Bank June 2025 update to global poverty lines} y da 1,74 billones de EUR"
+        },
+        "zh": {
+          "name": "贫困损失基本需求线输入项提示",
+          "description": "USD/人/天，按 2021 年价格（购买力平价）计；假定为 9.25，使本页重现首页的 2 万亿 EUR；中等偏上收入国家的贫困线为 8.30 USD {source:World Bank June 2025 update to global poverty lines}，得出 1.74 万亿 EUR"
+        },
+        "ar": {
+          "name": "تلميح مدخل خط الاحتياجات الأساسية للخسارة بسبب الفقر",
+          "description": "USD للشخص في اليوم بأسعار عام 2021 (تعادل القوة الشرائية)؛ مفترض عند 9.25 كي تعيد الصفحة إنتاج الـ2 تريليون EUR في الصفحة الرئيسية؛ ويبلغ خط الفقر للبلدان ذات الدخل المتوسط الأعلى 8.30 USD {source:World Bank June 2025 update to global poverty lines} ويعطي 1.74 تريليون EUR"
+        }
+      }
     },
     {
       "name": "poverty loss input basic needs line slider",
       "from": "poverty loss input basic needs line",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Grundbedarfsgrenze des Verlusts durch Armut"
+        },
+        "it": {
+          "name": "cursore dell'input linea dei bisogni di base della perdita da povertà"
+        },
+        "fr": {
+          "name": "curseur de la saisie ligne des besoins de base de la perte due à la pauvreté"
+        },
+        "es": {
+          "name": "control deslizante de la entrada línea de necesidades básicas de la pérdida por pobreza"
+        },
+        "zh": {
+          "name": "贫困损失基本需求线输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل خط الاحتياجات الأساسية للخسارة بسبب الفقر"
+        }
+      }
     },
     {
       "name": "poverty loss input basic needs line tag",
       "description": "assumed, World Bank 8.30",
       "from": "poverty loss input basic needs line",
       "verb": "has a",
-      "to": "calculator tag"
+      "to": "calculator tag",
+      "translations": {
+        "de": {
+          "name": "Markierung der Eingabe Grundbedarfsgrenze des Verlusts durch Armut",
+          "description": "angenommen, Weltbank 8,30"
+        },
+        "it": {
+          "name": "contrassegno dell'input linea dei bisogni di base della perdita da povertà",
+          "description": "ipotizzato, Banca Mondiale 8,30"
+        },
+        "fr": {
+          "name": "étiquette de la saisie ligne des besoins de base de la perte due à la pauvreté",
+          "description": "supposé, Banque mondiale 8,30"
+        },
+        "es": {
+          "name": "marca de la entrada línea de necesidades básicas de la pérdida por pobreza",
+          "description": "supuesto, Banco Mundial 8,30"
+        },
+        "zh": {
+          "name": "贫困损失基本需求线输入项标记",
+          "description": "假定，世界银行 8.30"
+        },
+        "ar": {
+          "name": "وسم مدخل خط الاحتياجات الأساسية للخسارة بسبب الفقر",
+          "description": "مفترض، البنك الدولي 8.30"
+        }
+      }
     },
     {
       "name": "poverty loss input basic needs line order",
       "from": "poverty loss input basic needs line",
       "verb": "is follower of",
-      "to": "poverty loss input income"
+      "to": "poverty loss input income",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Eingabe Grundbedarfsgrenze des Verlusts durch Armut"
+        },
+        "it": {
+          "name": "ordine dell'input linea dei bisogni di base della perdita da povertà"
+        },
+        "fr": {
+          "name": "ordre de la saisie ligne des besoins de base de la perte due à la pauvreté"
+        },
+        "es": {
+          "name": "orden de la entrada línea de necesidades básicas de la pérdida por pobreza"
+        },
+        "zh": {
+          "name": "贫困损失基本需求线输入项顺序"
+        },
+        "ar": {
+          "name": "ترتيب مدخل خط الاحتياجات الأساسية للخسارة بسبب الفقر"
+        }
+      }
     },
     {
       "name": "poverty loss assumptions",
       "from": "poverty loss",
       "verb": "has a",
-      "to": "calculator assumption"
+      "to": "calculator assumption",
+      "translations": {
+        "de": {
+          "name": "Annahmen des Verlusts durch Armut"
+        },
+        "it": {
+          "name": "ipotesi della perdita da povertà"
+        },
+        "fr": {
+          "name": "hypothèses de la perte due à la pauvreté"
+        },
+        "es": {
+          "name": "supuestos de la pérdida por pobreza"
+        },
+        "zh": {
+          "name": "贫困损失假设"
+        },
+        "ar": {
+          "name": "افتراضات الخسارة بسبب الفقر"
+        }
+      }
     },
     {
       "name": "poverty loss assumptions label",
       "description": "Assumptions",
       "from": "poverty loss assumptions",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Annahmen des Verlusts durch Armut",
+          "description": "Annahmen"
+        },
+        "it": {
+          "name": "etichetta delle ipotesi della perdita da povertà",
+          "description": "Ipotesi"
+        },
+        "fr": {
+          "name": "libellé des hypothèses de la perte due à la pauvreté",
+          "description": "Hypothèses"
+        },
+        "es": {
+          "name": "etiqueta de los supuestos de la pérdida por pobreza",
+          "description": "Supuestos"
+        },
+        "zh": {
+          "name": "贫困损失假设标签",
+          "description": "假设"
+        },
+        "ar": {
+          "name": "تسمية افتراضات الخسارة بسبب الفقر",
+          "description": "الافتراضات"
+        }
+      }
     },
     {
       "name": "poverty loss assumption USD per EUR",
       "from": "poverty loss assumptions",
       "verb": "has a",
-      "to": "USD per EUR"
+      "to": "USD per EUR",
+      "translations": {
+        "de": {
+          "name": "Annahme USD pro EUR des Verlusts durch Armut"
+        },
+        "it": {
+          "name": "ipotesi USD per EUR della perdita da povertà"
+        },
+        "fr": {
+          "name": "hypothèse USD par EUR de la perte due à la pauvreté"
+        },
+        "es": {
+          "name": "supuesto USD por EUR de la pérdida por pobreza"
+        },
+        "zh": {
+          "name": "贫困损失 USD/EUR 假设"
+        },
+        "ar": {
+          "name": "افتراض USD لكل EUR للخسارة بسبب الفقر"
+        }
+      }
     },
     {
       "name": "poverty loss assumption USD per EUR label",
       "description": "Exchange rate",
       "from": "poverty loss assumption USD per EUR",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Annahme USD pro EUR des Verlusts durch Armut",
+          "description": "Wechselkurs"
+        },
+        "it": {
+          "name": "etichetta dell'ipotesi USD per EUR della perdita da povertà",
+          "description": "Tasso di cambio"
+        },
+        "fr": {
+          "name": "libellé de l'hypothèse USD par EUR de la perte due à la pauvreté",
+          "description": "Taux de change"
+        },
+        "es": {
+          "name": "etiqueta del supuesto USD por EUR de la pérdida por pobreza",
+          "description": "Tipo de cambio"
+        },
+        "zh": {
+          "name": "贫困损失 USD/EUR 假设标签",
+          "description": "汇率"
+        },
+        "ar": {
+          "name": "تسمية افتراض USD لكل EUR للخسارة بسبب الفقر",
+          "description": "سعر الصرف"
+        }
+      }
     },
     {
       "name": "poverty loss assumption USD per EUR hint",
       "description": "USD per EUR, the ECB annual average of 2023 that the start page files use to convert US dollars {source:ECB euro foreign exchange reference rates}",
       "from": "poverty loss assumption USD per EUR",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Annahme USD pro EUR des Verlusts durch Armut",
+          "description": "USD pro EUR, der EZB-Jahresdurchschnitt 2023, mit dem die Dateien der Startseite US-Dollar umrechnen {source:Euro-Referenzkurse der EZB}"
+        },
+        "it": {
+          "name": "suggerimento dell'ipotesi USD per EUR della perdita da povertà",
+          "description": "USD per EUR, la media annua 2023 della BCE che i file della pagina iniziale usano per convertire i dollari USA {source:tassi di cambio di riferimento dell'euro della BCE}"
+        },
+        "fr": {
+          "name": "indication de l'hypothèse USD par EUR de la perte due à la pauvreté",
+          "description": "USD par EUR, la moyenne annuelle 2023 de la BCE que les fichiers de la page d'accueil utilisent pour convertir les dollars américains {source:taux de change de référence de l'euro de la BCE}"
+        },
+        "es": {
+          "name": "indicación del supuesto USD por EUR de la pérdida por pobreza",
+          "description": "USD por EUR, la media anual de 2023 del BCE que los archivos de la página de inicio usan para convertir los dólares estadounidenses {source:tipos de cambio de referencia del euro del BCE}"
+        },
+        "zh": {
+          "name": "贫困损失 USD/EUR 假设提示",
+          "description": "USD/EUR，首页文件用于换算美元的欧洲央行 2023 年年均汇率 {source:欧洲央行欧元外汇参考汇率}"
+        },
+        "ar": {
+          "name": "تلميح افتراض USD لكل EUR للخسارة بسبب الفقر",
+          "description": "USD لكل EUR، المتوسط السنوي للبنك المركزي الأوروبي لعام 2023 الذي تستخدمه ملفات الصفحة الرئيسية لتحويل الدولار الأمريكي {source:أسعار الصرف المرجعية لليورو من البنك المركزي الأوروبي}"
+        }
+      }
     },
     {
       "name": "poverty loss assumption world GDP",
       "from": "poverty loss assumptions",
       "verb": "has a",
-      "to": "world GDP"
+      "to": "world GDP",
+      "translations": {
+        "de": {
+          "name": "Annahme Welt-BIP des Verlusts durch Armut"
+        },
+        "it": {
+          "name": "ipotesi PIL mondiale della perdita da povertà"
+        },
+        "fr": {
+          "name": "hypothèse PIB mondial de la perte due à la pauvreté"
+        },
+        "es": {
+          "name": "supuesto PIB mundial de la pérdida por pobreza"
+        },
+        "zh": {
+          "name": "贫困损失世界国内生产总值假设"
+        },
+        "ar": {
+          "name": "افتراض الناتج المحلي الإجمالي العالمي للخسارة بسبب الفقر"
+        }
+      }
     },
     {
       "name": "poverty loss assumption world GDP label",
       "description": "World GDP 2024",
       "from": "poverty loss assumption world GDP",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Annahme Welt-BIP des Verlusts durch Armut",
+          "description": "Welt-BIP 2024"
+        },
+        "it": {
+          "name": "etichetta dell'ipotesi PIL mondiale della perdita da povertà",
+          "description": "PIL mondiale 2024"
+        },
+        "fr": {
+          "name": "libellé de l'hypothèse PIB mondial de la perte due à la pauvreté",
+          "description": "PIB mondial 2024"
+        },
+        "es": {
+          "name": "etiqueta del supuesto PIB mundial de la pérdida por pobreza",
+          "description": "PIB mundial 2024"
+        },
+        "zh": {
+          "name": "贫困损失世界国内生产总值假设标签",
+          "description": "2024 年世界国内生产总值"
+        },
+        "ar": {
+          "name": "تسمية افتراض الناتج المحلي الإجمالي العالمي للخسارة بسبب الفقر",
+          "description": "الناتج المحلي الإجمالي العالمي 2024"
+        }
+      }
     },
     {
       "name": "poverty loss assumption world GDP hint",
       "description": "Trillion EUR; the IMF value of 2024 that the start page uses for every problem, which the IMF states in US dollars {source:IMF World Economic Outlook 2024}",
       "from": "poverty loss assumption world GDP",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Annahme Welt-BIP des Verlusts durch Armut",
+          "description": "Billionen EUR; der IWF-Wert von 2024, den die Startseite für jedes Problem verwendet und den der IWF in US-Dollar angibt {source:IWF-Weltwirtschaftsausblick 2024}"
+        },
+        "it": {
+          "name": "suggerimento dell'ipotesi PIL mondiale della perdita da povertà",
+          "description": "Mila miliardi di EUR; il valore del FMI del 2024 che la pagina iniziale usa per ogni problema e che il FMI indica in dollari USA {source:FMI Prospettive dell'economia mondiale 2024}"
+        },
+        "fr": {
+          "name": "indication de l'hypothèse PIB mondial de la perte due à la pauvreté",
+          "description": "Billions d'EUR ; la valeur du FMI de 2024 que la page d'accueil utilise pour chaque problème et que le FMI indique en dollars américains {source:FMI Perspectives de l'économie mondiale 2024}"
+        },
+        "es": {
+          "name": "indicación del supuesto PIB mundial de la pérdida por pobreza",
+          "description": "Billones de EUR; el valor del FMI de 2024 que la página de inicio usa para cada problema y que el FMI expresa en dólares estadounidenses {source:FMI Perspectivas de la economía mundial 2024}"
+        },
+        "zh": {
+          "name": "贫困损失世界国内生产总值假设提示",
+          "description": "万亿 EUR；首页对每个问题都使用的国际货币基金组织 2024 年数值，国际货币基金组织以美元公布该数值 {source:国际货币基金组织《世界经济展望》2024}"
+        },
+        "ar": {
+          "name": "تلميح افتراض الناتج المحلي الإجمالي العالمي للخسارة بسبب الفقر",
+          "description": "تريليون EUR؛ قيمة صندوق النقد الدولي لعام 2024 التي تستخدمها الصفحة الرئيسية لكل مشكلة، والتي يذكرها صندوق النقد الدولي بالدولار الأمريكي {source:صندوق النقد الدولي - آفاق الاقتصاد العالمي 2024}"
+        }
+      }
     },
     {
       "name": "poverty loss assumption world GDP order",
       "from": "poverty loss assumption world GDP",
       "verb": "is follower of",
-      "to": "poverty loss assumption USD per EUR"
+      "to": "poverty loss assumption USD per EUR",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Annahme Welt-BIP des Verlusts durch Armut"
+        },
+        "it": {
+          "name": "ordine dell'ipotesi PIL mondiale della perdita da povertà"
+        },
+        "fr": {
+          "name": "ordre de l'hypothèse PIB mondial de la perte due à la pauvreté"
+        },
+        "es": {
+          "name": "orden del supuesto PIB mundial de la pérdida por pobreza"
+        },
+        "zh": {
+          "name": "贫困损失世界国内生产总值假设顺序"
+        },
+        "ar": {
+          "name": "ترتيب افتراض الناتج المحلي الإجمالي العالمي للخسارة بسبب الفقر"
+        }
+      }
     },
     {
       "name": "poverty loss headline",
       "from": "poverty loss",
       "verb": "has a",
-      "to": "calculator headline"
+      "to": "calculator headline",
+      "translations": {
+        "de": {
+          "name": "Überschrift des Verlusts durch Armut"
+        },
+        "it": {
+          "name": "titolo della perdita da povertà"
+        },
+        "fr": {
+          "name": "titre de la perte due à la pauvreté"
+        },
+        "es": {
+          "name": "titular de la pérdida por pobreza"
+        },
+        "zh": {
+          "name": "贫困损失标题"
+        },
+        "ar": {
+          "name": "العنوان الرئيسي للخسارة بسبب الفقر"
+        }
+      }
     },
     {
       "name": "poverty loss headline label",
       "description": "Potential loss of poverty per year",
       "from": "poverty loss headline",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift des Verlusts durch Armut",
+          "description": "Potenzieller Verlust durch Armut pro Jahr"
+        },
+        "it": {
+          "name": "etichetta del titolo della perdita da povertà",
+          "description": "Perdita potenziale da povertà all'anno"
+        },
+        "fr": {
+          "name": "libellé du titre de la perte due à la pauvreté",
+          "description": "Perte potentielle due à la pauvreté par an"
+        },
+        "es": {
+          "name": "etiqueta del titular de la pérdida por pobreza",
+          "description": "Pérdida potencial por pobreza al año"
+        },
+        "zh": {
+          "name": "贫困损失标题标签",
+          "description": "每年贫困的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية العنوان الرئيسي للخسارة بسبب الفقر",
+          "description": "الخسارة المحتملة بسبب الفقر سنويًا"
+        }
+      }
     },
     {
       "name": "poverty loss headline hint",
       "description": "{result:poverty loss people:0} million people live in extreme poverty on {result:poverty loss income:2} USD a day on average. To reach the level of {result:poverty loss basic needs line:2} USD at which the basic needs are met each of them lacks {result:poverty loss gap:2} USD a day, together {result:poverty loss per year:2} trillion EUR per year or {result:poverty loss GDP share:2} % of the world GDP. The start page table shows 2 trillion EUR per year, the world GDP of 110.05 trillion EUR times 1.82 %.",
       "from": "poverty loss headline",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Überschrift des Verlusts durch Armut",
+          "description": "{result:Personen des Verlusts durch Armut:0} Millionen Menschen leben in extremer Armut von durchschnittlich {result:Einkommen des Verlusts durch Armut:2} USD pro Tag. Um das Niveau von {result:Grundbedarfsgrenze des Verlusts durch Armut:2} USD zu erreichen, bei dem die Grundbedürfnisse gedeckt sind, fehlen jeder Person {result:Lücke des Verlusts durch Armut:2} USD pro Tag, zusammen {result:Verlust durch Armut pro Jahr:2} Billionen EUR pro Jahr oder {result:BIP-Anteil des Verlusts durch Armut:2} % des Welt-BIP. Die Tabelle der Startseite zeigt 2 Billionen EUR pro Jahr, das Welt-BIP von 110,05 Billionen EUR mal 1,82 %."
+        },
+        "it": {
+          "name": "suggerimento del titolo della perdita da povertà",
+          "description": "{result:persone della perdita da povertà:0} milioni di persone vivono in povertà estrema con in media {result:reddito della perdita da povertà:2} USD al giorno. Per raggiungere il livello di {result:linea dei bisogni di base della perdita da povertà:2} USD al quale i bisogni di base sono soddisfatti, a ciascuna di esse mancano {result:divario della perdita da povertà:2} USD al giorno, in totale {result:perdita da povertà all'anno:2} mila miliardi di EUR all'anno o il {result:quota del PIL della perdita da povertà:2} % del PIL mondiale. La tabella della pagina iniziale mostra 2 mila miliardi di EUR all'anno, il PIL mondiale di 110,05 mila miliardi di EUR per l'1,82 %."
+        },
+        "fr": {
+          "name": "indication du titre de la perte due à la pauvreté",
+          "description": "{result:personnes de la perte due à la pauvreté:0} millions de personnes vivent dans l'extrême pauvreté avec en moyenne {result:revenu de la perte due à la pauvreté:2} USD par jour. Pour atteindre le niveau de {result:ligne des besoins de base de la perte due à la pauvreté:2} USD auquel les besoins de base sont couverts, il manque à chacune d'elles {result:écart de la perte due à la pauvreté:2} USD par jour, soit au total {result:perte due à la pauvreté par an:2} billions d'EUR par an ou {result:part du PIB de la perte due à la pauvreté:2} % du PIB mondial. Le tableau de la page d'accueil affiche 2 billions d'EUR par an, le PIB mondial de 110,05 billions d'EUR multiplié par 1,82 %."
+        },
+        "es": {
+          "name": "indicación del titular de la pérdida por pobreza",
+          "description": "{result:personas de la pérdida por pobreza:0} millones de personas viven en pobreza extrema con una media de {result:ingreso de la pérdida por pobreza:2} USD al día. Para alcanzar el nivel de {result:línea de necesidades básicas de la pérdida por pobreza:2} USD en el que se cubren las necesidades básicas, a cada una de ellas le faltan {result:brecha de la pérdida por pobreza:2} USD al día, en total {result:pérdida por pobreza al año:2} billones de EUR al año o el {result:cuota del PIB de la pérdida por pobreza:2} % del PIB mundial. La tabla de la página de inicio muestra 2 billones de EUR al año, el PIB mundial de 110,05 billones de EUR por el 1,82 %."
+        },
+        "zh": {
+          "name": "贫困损失标题提示",
+          "description": "{result:贫困损失人数:0} 百万人生活在极端贫困中，平均每天 {result:贫困损失收入:2} USD。要达到满足基本需求的 {result:贫困损失基本需求线:2} USD 水平，他们每人每天缺少 {result:贫困损失差距:2} USD，合计每年 {result:每年贫困损失:2} 万亿 EUR，即世界国内生产总值的 {result:贫困损失占国内生产总值比例:2} %。首页表格显示每年 2 万亿 EUR，即 110.05 万亿 EUR 的世界国内生产总值乘以 1.82 %。"
+        },
+        "ar": {
+          "name": "تلميح العنوان الرئيسي للخسارة بسبب الفقر",
+          "description": "يعيش {result:أشخاص الخسارة بسبب الفقر:0} مليون شخص في فقر مدقع بمتوسط {result:دخل الخسارة بسبب الفقر:2} USD في اليوم. وللوصول إلى مستوى {result:خط الاحتياجات الأساسية للخسارة بسبب الفقر:2} USD الذي تُلبّى عنده الاحتياجات الأساسية، ينقص كلًّا منهم {result:فجوة الخسارة بسبب الفقر:2} USD في اليوم، أي ما مجموعه {result:الخسارة السنوية بسبب الفقر:2} تريليون EUR سنويًا أو {result:حصة الخسارة بسبب الفقر من الناتج المحلي الإجمالي:2} % من الناتج المحلي الإجمالي العالمي. ويعرض جدول الصفحة الرئيسية 2 تريليون EUR سنويًا، أي الناتج المحلي الإجمالي العالمي البالغ 110.05 تريليون EUR مضروبًا في 1.82 %."
+        }
+      }
     },
     {
       "name": "poverty loss headline per year",
       "from": "poverty loss headline",
       "verb": "with",
-      "to": "poverty loss per year"
+      "to": "poverty loss per year",
+      "translations": {
+        "de": {
+          "name": "Überschrift Jahreswert des Verlusts durch Armut"
+        },
+        "it": {
+          "name": "titolo valore annuo della perdita da povertà"
+        },
+        "fr": {
+          "name": "titre valeur annuelle de la perte due à la pauvreté"
+        },
+        "es": {
+          "name": "titular valor anual de la pérdida por pobreza"
+        },
+        "zh": {
+          "name": "贫困损失标题年度值"
+        },
+        "ar": {
+          "name": "العنوان الرئيسي للقيمة السنوية للخسارة بسبب الفقر"
+        }
+      }
     },
     {
       "name": "poverty loss headline per year label",
       "description": "Trillion EUR per year",
       "from": "poverty loss headline per year",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift Jahreswert des Verlusts durch Armut",
+          "description": "Billionen EUR pro Jahr"
+        },
+        "it": {
+          "name": "etichetta del titolo valore annuo della perdita da povertà",
+          "description": "Mila miliardi di EUR all'anno"
+        },
+        "fr": {
+          "name": "libellé du titre valeur annuelle de la perte due à la pauvreté",
+          "description": "Billions d'EUR par an"
+        },
+        "es": {
+          "name": "etiqueta del titular valor anual de la pérdida por pobreza",
+          "description": "Billones de EUR al año"
+        },
+        "zh": {
+          "name": "贫困损失标题年度值标签",
+          "description": "每年万亿 EUR"
+        },
+        "ar": {
+          "name": "تسمية العنوان الرئيسي للقيمة السنوية للخسارة بسبب الفقر",
+          "description": "تريليون EUR سنويًا"
+        }
+      }
     },
     {
       "name": "poverty loss headline GDP share",
       "from": "poverty loss headline",
       "verb": "with",
-      "to": "poverty loss GDP share"
+      "to": "poverty loss GDP share",
+      "translations": {
+        "de": {
+          "name": "Überschrift BIP-Anteil des Verlusts durch Armut"
+        },
+        "it": {
+          "name": "titolo quota del PIL della perdita da povertà"
+        },
+        "fr": {
+          "name": "titre part du PIB de la perte due à la pauvreté"
+        },
+        "es": {
+          "name": "titular cuota del PIB de la pérdida por pobreza"
+        },
+        "zh": {
+          "name": "贫困损失标题国内生产总值占比"
+        },
+        "ar": {
+          "name": "العنوان الرئيسي لحصة الناتج المحلي الإجمالي للخسارة بسبب الفقر"
+        }
+      }
     },
     {
       "name": "poverty loss headline GDP share label",
       "description": "Share of the world GDP",
       "from": "poverty loss headline GDP share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift BIP-Anteil des Verlusts durch Armut",
+          "description": "Anteil am Welt-BIP"
+        },
+        "it": {
+          "name": "etichetta del titolo quota del PIL della perdita da povertà",
+          "description": "Quota del PIL mondiale"
+        },
+        "fr": {
+          "name": "libellé du titre part du PIB de la perte due à la pauvreté",
+          "description": "Part du PIB mondial"
+        },
+        "es": {
+          "name": "etiqueta del titular cuota del PIB de la pérdida por pobreza",
+          "description": "Cuota del PIB mundial"
+        },
+        "zh": {
+          "name": "贫困损失标题国内生产总值占比标签",
+          "description": "占世界国内生产总值的比例"
+        },
+        "ar": {
+          "name": "تسمية العنوان الرئيسي لحصة الناتج المحلي الإجمالي للخسارة بسبب الفقر",
+          "description": "الحصة من الناتج المحلي الإجمالي العالمي"
+        }
+      }
     },
     {
       "name": "poverty loss headline GDP share order",
       "from": "poverty loss headline GDP share",
       "verb": "is follower of",
-      "to": "poverty loss headline per year"
+      "to": "poverty loss headline per year",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Überschrift BIP-Anteil des Verlusts durch Armut"
+        },
+        "it": {
+          "name": "ordine del titolo quota del PIL della perdita da povertà"
+        },
+        "fr": {
+          "name": "ordre du titre part du PIB de la perte due à la pauvreté"
+        },
+        "es": {
+          "name": "orden del titular cuota del PIB de la pérdida por pobreza"
+        },
+        "zh": {
+          "name": "贫困损失标题国内生产总值占比顺序"
+        },
+        "ar": {
+          "name": "ترتيب العنوان الرئيسي لحصة الناتج المحلي الإجمالي للخسارة بسبب الفقر"
+        }
+      }
     },
     {
       "name": "poverty loss headline gap",
       "from": "poverty loss headline",
       "verb": "with",
-      "to": "poverty loss gap"
+      "to": "poverty loss gap",
+      "translations": {
+        "de": {
+          "name": "Überschrift Lücke des Verlusts durch Armut"
+        },
+        "it": {
+          "name": "titolo divario della perdita da povertà"
+        },
+        "fr": {
+          "name": "titre écart de la perte due à la pauvreté"
+        },
+        "es": {
+          "name": "titular brecha de la pérdida por pobreza"
+        },
+        "zh": {
+          "name": "贫困损失标题差距"
+        },
+        "ar": {
+          "name": "العنوان الرئيسي لفجوة الخسارة بسبب الفقر"
+        }
+      }
     },
     {
       "name": "poverty loss headline gap label",
       "description": "USD a day that each person lacks",
       "from": "poverty loss headline gap",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift Lücke des Verlusts durch Armut",
+          "description": "USD pro Tag, die jeder Person fehlen"
+        },
+        "it": {
+          "name": "etichetta del titolo divario della perdita da povertà",
+          "description": "USD al giorno che mancano a ogni persona"
+        },
+        "fr": {
+          "name": "libellé du titre écart de la perte due à la pauvreté",
+          "description": "USD par jour qui manquent à chaque personne"
+        },
+        "es": {
+          "name": "etiqueta del titular brecha de la pérdida por pobreza",
+          "description": "USD al día que le faltan a cada persona"
+        },
+        "zh": {
+          "name": "贫困损失标题差距标签",
+          "description": "每人每天缺少的 USD"
+        },
+        "ar": {
+          "name": "تسمية العنوان الرئيسي لفجوة الخسارة بسبب الفقر",
+          "description": "USD في اليوم ينقص كل شخص"
+        }
+      }
     },
     {
       "name": "poverty loss headline gap order",
       "from": "poverty loss headline gap",
       "verb": "is follower of",
-      "to": "poverty loss headline GDP share"
+      "to": "poverty loss headline GDP share",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Überschrift Lücke des Verlusts durch Armut"
+        },
+        "it": {
+          "name": "ordine del titolo divario della perdita da povertà"
+        },
+        "fr": {
+          "name": "ordre du titre écart de la perte due à la pauvreté"
+        },
+        "es": {
+          "name": "orden del titular brecha de la pérdida por pobreza"
+        },
+        "zh": {
+          "name": "贫困损失标题差距顺序"
+        },
+        "ar": {
+          "name": "ترتيب العنوان الرئيسي لفجوة الخسارة بسبب الفقر"
+        }
+      }
     },
     {
       "name": "poverty loss columns",
       "from": "poverty loss",
       "verb": "has a",
-      "to": "calculator result column"
+      "to": "calculator result column",
+      "translations": {
+        "de": {
+          "name": "Spalten des Verlusts durch Armut"
+        },
+        "it": {
+          "name": "colonne della perdita da povertà"
+        },
+        "fr": {
+          "name": "colonnes de la perte due à la pauvreté"
+        },
+        "es": {
+          "name": "columnas de la pérdida por pobreza"
+        },
+        "zh": {
+          "name": "贫困损失列"
+        },
+        "ar": {
+          "name": "أعمدة الخسارة بسبب الفقر"
+        }
+      }
     },
     {
       "name": "poverty loss columns label",
       "description": "How the loss is built",
       "from": "poverty loss columns",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Spalten des Verlusts durch Armut",
+          "description": "Wie sich der Verlust zusammensetzt"
+        },
+        "it": {
+          "name": "etichetta delle colonne della perdita da povertà",
+          "description": "Come si compone la perdita"
+        },
+        "fr": {
+          "name": "libellé des colonnes de la perte due à la pauvreté",
+          "description": "Comment la perte se construit"
+        },
+        "es": {
+          "name": "etiqueta de las columnas de la pérdida por pobreza",
+          "description": "Cómo se compone la pérdida"
+        },
+        "zh": {
+          "name": "贫困损失列标签",
+          "description": "损失的构成"
+        },
+        "ar": {
+          "name": "تسمية أعمدة الخسارة بسبب الفقر",
+          "description": "كيف تتكوّن الخسارة"
+        }
+      }
     },
     {
       "name": "poverty loss column value",
       "from": "poverty loss columns",
       "verb": "has a",
-      "to": "value"
+      "to": "value",
+      "translations": {
+        "de": {
+          "name": "Spalte Wert des Verlusts durch Armut"
+        },
+        "it": {
+          "name": "colonna valore della perdita da povertà"
+        },
+        "fr": {
+          "name": "colonne valeur de la perte due à la pauvreté"
+        },
+        "es": {
+          "name": "columna valor de la pérdida por pobreza"
+        },
+        "zh": {
+          "name": "贫困损失数值列"
+        },
+        "ar": {
+          "name": "عمود القيمة للخسارة بسبب الفقر"
+        }
+      }
     },
     {
       "name": "poverty loss column value label",
       "description": "Your case",
       "from": "poverty loss column value",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Spalte Wert des Verlusts durch Armut",
+          "description": "Ihr Fall"
+        },
+        "it": {
+          "name": "etichetta della colonna valore della perdita da povertà",
+          "description": "Il Suo caso"
+        },
+        "fr": {
+          "name": "libellé de la colonne valeur de la perte due à la pauvreté",
+          "description": "Votre cas"
+        },
+        "es": {
+          "name": "etiqueta de la columna valor de la pérdida por pobreza",
+          "description": "Su caso"
+        },
+        "zh": {
+          "name": "贫困损失数值列标签",
+          "description": "您的情况"
+        },
+        "ar": {
+          "name": "تسمية عمود القيمة للخسارة بسبب الفقر",
+          "description": "حالتك"
+        }
+      }
     },
     {
       "name": "poverty loss row groups",
       "from": "poverty loss",
       "verb": "has a",
-      "to": "calculator row group"
+      "to": "calculator row group",
+      "translations": {
+        "de": {
+          "name": "Zeilengruppen des Verlusts durch Armut"
+        },
+        "it": {
+          "name": "gruppi di righe della perdita da povertà"
+        },
+        "fr": {
+          "name": "groupes de lignes de la perte due à la pauvreté"
+        },
+        "es": {
+          "name": "grupos de filas de la pérdida por pobreza"
+        },
+        "zh": {
+          "name": "贫困损失行组"
+        },
+        "ar": {
+          "name": "مجموعات صفوف الخسارة بسبب الفقر"
+        }
+      }
     },
     {
       "name": "poverty loss rows loss",
       "from": "poverty loss row groups",
       "verb": "has a",
-      "to": "loss"
+      "to": "loss",
+      "translations": {
+        "de": {
+          "name": "Zeilen Verlust des Verlusts durch Armut"
+        },
+        "it": {
+          "name": "righe perdita della perdita da povertà"
+        },
+        "fr": {
+          "name": "lignes perte de la perte due à la pauvreté"
+        },
+        "es": {
+          "name": "filas pérdida de la pérdida por pobreza"
+        },
+        "zh": {
+          "name": "贫困损失的损失行"
+        },
+        "ar": {
+          "name": "صفوف الخسارة للخسارة بسبب الفقر"
+        }
+      }
     },
     {
       "name": "poverty loss rows loss label",
       "description": "From the gap of one person to the world",
       "from": "poverty loss rows loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeilen Verlust des Verlusts durch Armut",
+          "description": "Von der Lücke einer Person zur ganzen Welt"
+        },
+        "it": {
+          "name": "etichetta delle righe perdita della perdita da povertà",
+          "description": "Dal divario di una persona al mondo intero"
+        },
+        "fr": {
+          "name": "libellé des lignes perte de la perte due à la pauvreté",
+          "description": "De l'écart d'une personne au monde entier"
+        },
+        "es": {
+          "name": "etiqueta de las filas pérdida de la pérdida por pobreza",
+          "description": "De la brecha de una persona al mundo entero"
+        },
+        "zh": {
+          "name": "贫困损失的损失行标签",
+          "description": "从一个人的差距到全世界"
+        },
+        "ar": {
+          "name": "تسمية صفوف الخسارة للخسارة بسبب الفقر",
+          "description": "من فجوة شخص واحد إلى العالم بأسره"
+        }
+      }
     },
     {
       "name": "poverty loss row gap",
       "from": "poverty loss rows loss",
       "verb": "has a",
-      "to": "poverty loss gap"
+      "to": "poverty loss gap",
+      "translations": {
+        "de": {
+          "name": "Zeile Lücke des Verlusts durch Armut"
+        },
+        "it": {
+          "name": "riga divario della perdita da povertà"
+        },
+        "fr": {
+          "name": "ligne écart de la perte due à la pauvreté"
+        },
+        "es": {
+          "name": "fila brecha de la pérdida por pobreza"
+        },
+        "zh": {
+          "name": "贫困损失差距行"
+        },
+        "ar": {
+          "name": "صف الفجوة للخسارة بسبب الفقر"
+        }
+      }
     },
     {
       "name": "poverty loss row gap label",
       "description": "Gap to the basic needs level",
       "from": "poverty loss row gap",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile Lücke des Verlusts durch Armut",
+          "description": "Lücke zum Grundbedarfsniveau"
+        },
+        "it": {
+          "name": "etichetta della riga divario della perdita da povertà",
+          "description": "Divario rispetto al livello dei bisogni di base"
+        },
+        "fr": {
+          "name": "libellé de la ligne écart de la perte due à la pauvreté",
+          "description": "Écart par rapport au niveau des besoins de base"
+        },
+        "es": {
+          "name": "etiqueta de la fila brecha de la pérdida por pobreza",
+          "description": "Brecha respecto al nivel de necesidades básicas"
+        },
+        "zh": {
+          "name": "贫困损失差距行标签",
+          "description": "与基本需求水平的差距"
+        },
+        "ar": {
+          "name": "تسمية صف الفجوة للخسارة بسبب الفقر",
+          "description": "الفجوة حتى مستوى الاحتياجات الأساسية"
+        }
+      }
     },
     {
       "name": "poverty loss row gap hint",
       "description": "USD per person and day: the basic needs level minus the average income",
       "from": "poverty loss row gap",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile Lücke des Verlusts durch Armut",
+          "description": "USD pro Person und Tag: das Grundbedarfsniveau minus das durchschnittliche Einkommen"
+        },
+        "it": {
+          "name": "suggerimento della riga divario della perdita da povertà",
+          "description": "USD per persona al giorno: il livello dei bisogni di base meno il reddito medio"
+        },
+        "fr": {
+          "name": "indication de la ligne écart de la perte due à la pauvreté",
+          "description": "USD par personne et par jour : le niveau des besoins de base moins le revenu moyen"
+        },
+        "es": {
+          "name": "indicación de la fila brecha de la pérdida por pobreza",
+          "description": "USD por persona y día: el nivel de necesidades básicas menos el ingreso medio"
+        },
+        "zh": {
+          "name": "贫困损失差距行提示",
+          "description": "USD/人/天：基本需求水平减去平均收入"
+        },
+        "ar": {
+          "name": "تلميح صف الفجوة للخسارة بسبب الفقر",
+          "description": "USD للشخص في اليوم: مستوى الاحتياجات الأساسية ناقص متوسط الدخل"
+        }
+      }
     },
     {
       "name": "poverty loss row per year",
       "from": "poverty loss rows loss",
       "verb": "has a",
-      "to": "poverty loss per year"
+      "to": "poverty loss per year",
+      "translations": {
+        "de": {
+          "name": "Zeile Jahreswert des Verlusts durch Armut"
+        },
+        "it": {
+          "name": "riga valore annuo della perdita da povertà"
+        },
+        "fr": {
+          "name": "ligne valeur annuelle de la perte due à la pauvreté"
+        },
+        "es": {
+          "name": "fila valor anual de la pérdida por pobreza"
+        },
+        "zh": {
+          "name": "贫困损失年度值行"
+        },
+        "ar": {
+          "name": "صف القيمة السنوية للخسارة بسبب الفقر"
+        }
+      }
     },
     {
       "name": "poverty loss row per year label",
       "description": "Potential loss of poverty",
       "from": "poverty loss row per year",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile Jahreswert des Verlusts durch Armut",
+          "description": "Potenzieller Verlust durch Armut"
+        },
+        "it": {
+          "name": "etichetta della riga valore annuo della perdita da povertà",
+          "description": "Perdita potenziale da povertà"
+        },
+        "fr": {
+          "name": "libellé de la ligne valeur annuelle de la perte due à la pauvreté",
+          "description": "Perte potentielle due à la pauvreté"
+        },
+        "es": {
+          "name": "etiqueta de la fila valor anual de la pérdida por pobreza",
+          "description": "Pérdida potencial por pobreza"
+        },
+        "zh": {
+          "name": "贫困损失年度值行标签",
+          "description": "贫困的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية صف القيمة السنوية للخسارة بسبب الفقر",
+          "description": "الخسارة المحتملة بسبب الفقر"
+        }
+      }
     },
     {
       "name": "poverty loss row per year hint",
       "description": "trillion EUR per year: the people times the gap times 365 days, converted to euro; the start page table shows 2, the world GDP of 110.05 trillion EUR times 1.82 %",
       "from": "poverty loss row per year",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile Jahreswert des Verlusts durch Armut",
+          "description": "Billionen EUR pro Jahr: die Menschen mal die Lücke mal 365 Tage, in Euro umgerechnet; die Tabelle der Startseite zeigt 2, das Welt-BIP von 110,05 Billionen EUR mal 1,82 %"
+        },
+        "it": {
+          "name": "suggerimento della riga valore annuo della perdita da povertà",
+          "description": "mila miliardi di EUR all'anno: le persone per il divario per 365 giorni, convertito in euro; la tabella della pagina iniziale mostra 2, il PIL mondiale di 110,05 mila miliardi di EUR per l'1,82 %"
+        },
+        "fr": {
+          "name": "indication de la ligne valeur annuelle de la perte due à la pauvreté",
+          "description": "billions d'EUR par an : les personnes multipliées par l'écart et par 365 jours, converti en euros ; le tableau de la page d'accueil affiche 2, le PIB mondial de 110,05 billions d'EUR multiplié par 1,82 %"
+        },
+        "es": {
+          "name": "indicación de la fila valor anual de la pérdida por pobreza",
+          "description": "billones de EUR al año: las personas por la brecha por 365 días, convertido a euros; la tabla de la página de inicio muestra 2, el PIB mundial de 110,05 billones de EUR por el 1,82 %"
+        },
+        "zh": {
+          "name": "贫困损失年度值行提示",
+          "description": "每年万亿 EUR：人数乘以差距再乘以 365 天，换算为欧元；首页表格显示 2，即 110.05 万亿 EUR 的世界国内生产总值乘以 1.82 %"
+        },
+        "ar": {
+          "name": "تلميح صف القيمة السنوية للخسارة بسبب الفقر",
+          "description": "تريليون EUR سنويًا: عدد الأشخاص مضروبًا في الفجوة وفي 365 يومًا، محوَّلًا إلى اليورو؛ ويعرض جدول الصفحة الرئيسية 2، أي الناتج المحلي الإجمالي العالمي البالغ 110.05 تريليون EUR مضروبًا في 1.82 %"
+        }
+      }
     },
     {
       "name": "poverty loss row per year highlight",
       "from": "poverty loss row per year",
       "verb": "has a",
-      "to": "calculator highlight"
+      "to": "calculator highlight",
+      "translations": {
+        "de": {
+          "name": "Hervorhebung der Zeile Jahreswert des Verlusts durch Armut"
+        },
+        "it": {
+          "name": "evidenziazione della riga valore annuo della perdita da povertà"
+        },
+        "fr": {
+          "name": "mise en évidence de la ligne valeur annuelle de la perte due à la pauvreté"
+        },
+        "es": {
+          "name": "resaltado de la fila valor anual de la pérdida por pobreza"
+        },
+        "zh": {
+          "name": "贫困损失年度值行突出显示"
+        },
+        "ar": {
+          "name": "إبراز صف القيمة السنوية للخسارة بسبب الفقر"
+        }
+      }
     },
     {
       "name": "poverty loss row per year order",
       "from": "poverty loss row per year",
       "verb": "is follower of",
-      "to": "poverty loss row gap"
+      "to": "poverty loss row gap",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeile Jahreswert des Verlusts durch Armut"
+        },
+        "it": {
+          "name": "ordine della riga valore annuo della perdita da povertà"
+        },
+        "fr": {
+          "name": "ordre de la ligne valeur annuelle de la perte due à la pauvreté"
+        },
+        "es": {
+          "name": "orden de la fila valor anual de la pérdida por pobreza"
+        },
+        "zh": {
+          "name": "贫困损失年度值行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صف القيمة السنوية للخسارة بسبب الفقر"
+        }
+      }
     },
     {
       "name": "poverty loss row GDP share",
       "from": "poverty loss rows loss",
       "verb": "has a",
-      "to": "poverty loss GDP share"
+      "to": "poverty loss GDP share",
+      "translations": {
+        "de": {
+          "name": "Zeile BIP-Anteil des Verlusts durch Armut"
+        },
+        "it": {
+          "name": "riga quota del PIL della perdita da povertà"
+        },
+        "fr": {
+          "name": "ligne part du PIB de la perte due à la pauvreté"
+        },
+        "es": {
+          "name": "fila cuota del PIB de la pérdida por pobreza"
+        },
+        "zh": {
+          "name": "贫困损失国内生产总值占比行"
+        },
+        "ar": {
+          "name": "صف حصة الناتج المحلي الإجمالي للخسارة بسبب الفقر"
+        }
+      }
     },
     {
       "name": "poverty loss row GDP share label",
       "description": "Share of the world GDP",
       "from": "poverty loss row GDP share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile BIP-Anteil des Verlusts durch Armut",
+          "description": "Anteil am Welt-BIP"
+        },
+        "it": {
+          "name": "etichetta della riga quota del PIL della perdita da povertà",
+          "description": "Quota del PIL mondiale"
+        },
+        "fr": {
+          "name": "libellé de la ligne part du PIB de la perte due à la pauvreté",
+          "description": "Part du PIB mondial"
+        },
+        "es": {
+          "name": "etiqueta de la fila cuota del PIB de la pérdida por pobreza",
+          "description": "Cuota del PIB mundial"
+        },
+        "zh": {
+          "name": "贫困损失国内生产总值占比行标签",
+          "description": "占世界国内生产总值的比例"
+        },
+        "ar": {
+          "name": "تسمية صف حصة الناتج المحلي الإجمالي للخسارة بسبب الفقر",
+          "description": "الحصة من الناتج المحلي الإجمالي العالمي"
+        }
+      }
     },
     {
       "name": "poverty loss row GDP share hint",
       "description": "the loss divided by the world GDP of 110.05 trillion EUR; the start page table shows 1.82 %",
       "from": "poverty loss row GDP share",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile BIP-Anteil des Verlusts durch Armut",
+          "description": "der Verlust geteilt durch das Welt-BIP von 110,05 Billionen EUR; die Tabelle der Startseite zeigt 1,82 %"
+        },
+        "it": {
+          "name": "suggerimento della riga quota del PIL della perdita da povertà",
+          "description": "la perdita divisa per il PIL mondiale di 110,05 mila miliardi di EUR; la tabella della pagina iniziale mostra l'1,82 %"
+        },
+        "fr": {
+          "name": "indication de la ligne part du PIB de la perte due à la pauvreté",
+          "description": "la perte divisée par le PIB mondial de 110,05 billions d'EUR ; le tableau de la page d'accueil affiche 1,82 %"
+        },
+        "es": {
+          "name": "indicación de la fila cuota del PIB de la pérdida por pobreza",
+          "description": "la pérdida dividida por el PIB mundial de 110,05 billones de EUR; la tabla de la página de inicio muestra el 1,82 %"
+        },
+        "zh": {
+          "name": "贫困损失国内生产总值占比行提示",
+          "description": "损失除以 110.05 万亿 EUR 的世界国内生产总值；首页表格显示 1.82 %"
+        },
+        "ar": {
+          "name": "تلميح صف حصة الناتج المحلي الإجمالي للخسارة بسبب الفقر",
+          "description": "الخسارة مقسومة على الناتج المحلي الإجمالي العالمي البالغ 110.05 تريليون EUR؛ ويعرض جدول الصفحة الرئيسية 1.82 %"
+        }
+      }
     },
     {
       "name": "poverty loss row GDP share order",
       "from": "poverty loss row GDP share",
       "verb": "is follower of",
-      "to": "poverty loss row per year"
+      "to": "poverty loss row per year",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeile BIP-Anteil des Verlusts durch Armut"
+        },
+        "it": {
+          "name": "ordine della riga quota del PIL della perdita da povertà"
+        },
+        "fr": {
+          "name": "ordre de la ligne part du PIB de la perte due à la pauvreté"
+        },
+        "es": {
+          "name": "orden de la fila cuota del PIB de la pérdida por pobreza"
+        },
+        "zh": {
+          "name": "贫困损失国内生产总值占比行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صف حصة الناتج المحلي الإجمالي للخسارة بسبب الفقر"
+        }
+      }
     },
     {
       "name": "poverty loss detail tables",
       "from": "poverty loss",
       "verb": "has a",
-      "to": "calculator detail table"
+      "to": "calculator detail table",
+      "translations": {
+        "de": {
+          "name": "Detailtabellen des Verlusts durch Armut"
+        },
+        "it": {
+          "name": "tabelle di dettaglio della perdita da povertà"
+        },
+        "fr": {
+          "name": "tableaux de détail de la perte due à la pauvreté"
+        },
+        "es": {
+          "name": "tablas de detalle de la pérdida por pobreza"
+        },
+        "zh": {
+          "name": "贫困损失明细表"
+        },
+        "ar": {
+          "name": "جداول التفاصيل للخسارة بسبب الفقر"
+        }
+      }
     },
     {
       "name": "poverty loss detail tables label",
       "description": "Formulas and sources",
       "from": "poverty loss detail tables",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Detailtabellen des Verlusts durch Armut",
+          "description": "Formeln und Quellen"
+        },
+        "it": {
+          "name": "etichetta delle tabelle di dettaglio della perdita da povertà",
+          "description": "Formule e fonti"
+        },
+        "fr": {
+          "name": "libellé des tableaux de détail de la perte due à la pauvreté",
+          "description": "Formules et sources"
+        },
+        "es": {
+          "name": "etiqueta de las tablas de detalle de la pérdida por pobreza",
+          "description": "Fórmulas y fuentes"
+        },
+        "zh": {
+          "name": "贫困损失明细表标签",
+          "description": "公式与来源"
+        },
+        "ar": {
+          "name": "تسمية جداول التفاصيل للخسارة بسبب الفقر",
+          "description": "الصيغ والمصادر"
+        }
+      }
     },
     {
       "name": "poverty loss notes",
       "from": "poverty loss",
       "verb": "has a",
-      "to": "calculator note"
+      "to": "calculator note",
+      "translations": {
+        "de": {
+          "name": "Anmerkungen des Verlusts durch Armut"
+        },
+        "it": {
+          "name": "note della perdita da povertà"
+        },
+        "fr": {
+          "name": "notes de la perte due à la pauvreté"
+        },
+        "es": {
+          "name": "notas de la pérdida por pobreza"
+        },
+        "zh": {
+          "name": "贫困损失注释"
+        },
+        "ar": {
+          "name": "ملاحظات الخسارة بسبب الفقر"
+        }
+      }
     },
     {
       "name": "poverty loss notes label",
       "description": "Notes",
       "from": "poverty loss notes",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkungen des Verlusts durch Armut",
+          "description": "Anmerkungen"
+        },
+        "it": {
+          "name": "etichetta delle note della perdita da povertà",
+          "description": "Note"
+        },
+        "fr": {
+          "name": "libellé des notes de la perte due à la pauvreté",
+          "description": "Notes"
+        },
+        "es": {
+          "name": "etiqueta de las notas de la pérdida por pobreza",
+          "description": "Notas"
+        },
+        "zh": {
+          "name": "贫困损失注释标签",
+          "description": "注释"
+        },
+        "ar": {
+          "name": "تسمية ملاحظات الخسارة بسبب الفقر",
+          "description": "ملاحظات"
+        }
+      }
     },
     {
       "name": "poverty loss note basic needs line",
       "description": "The start page table assumes that poverty costs 1.82 % of the world GDP or 2 trillion EUR per year. The page reproduces this number with a basic needs level of 9.25 USD a day, which is an assumption. With the poverty line of the upper-middle-income countries of 8.30 USD {source:World Bank June 2025 update to global poverty lines} the 811 million people in extreme poverty lack 6.35 USD a day, together 1.74 trillion EUR per year or 1.58 % of the world GDP. The 2.9 billion people who live on 3.00 to 8.30 USD a day {source:World Bank poverty press release 2026} are not counted, although they also lack a part of the basic needs level; counting them would raise the loss.",
       "from": "poverty loss notes",
       "verb": "has a",
-      "to": "poverty loss basic needs line"
+      "to": "poverty loss basic needs line",
+      "translations": {
+        "de": {
+          "name": "Anmerkung Grundbedarfsgrenze des Verlusts durch Armut",
+          "description": "Die Tabelle der Startseite nimmt an, dass Armut 1,82 % des Welt-BIP oder 2 Billionen EUR pro Jahr kostet. Die Seite reproduziert diese Zahl mit einem Grundbedarfsniveau von 9,25 USD pro Tag, was eine Annahme ist. Mit der Armutsgrenze der Länder mit höherem mittlerem Einkommen von 8,30 USD {source:World Bank June 2025 update to global poverty lines} fehlen den 811 Millionen Menschen in extremer Armut 6,35 USD pro Tag, zusammen 1,74 Billionen EUR pro Jahr oder 1,58 % des Welt-BIP. Die 2,9 Milliarden Menschen, die von 3,00 bis 8,30 USD pro Tag leben {source:World Bank poverty press release 2026}, werden nicht gezählt, obwohl auch ihnen ein Teil des Grundbedarfsniveaus fehlt; sie mitzuzählen würde den Verlust erhöhen."
+        },
+        "it": {
+          "name": "nota linea dei bisogni di base della perdita da povertà",
+          "description": "La tabella della pagina iniziale ipotizza che la povertà costi l'1,82 % del PIL mondiale o 2 mila miliardi di EUR all'anno. La pagina riproduce questo numero con un livello dei bisogni di base di 9,25 USD al giorno, che è un'ipotesi. Con la linea di povertà dei paesi a reddito medio-alto di 8,30 USD {source:World Bank June 2025 update to global poverty lines} alle 811 milioni di persone in povertà estrema mancano 6,35 USD al giorno, in totale 1,74 mila miliardi di EUR all'anno o l'1,58 % del PIL mondiale. I 2,9 miliardi di persone che vivono con 3,00-8,30 USD al giorno {source:World Bank poverty press release 2026} non sono conteggiati, sebbene anche a loro manchi una parte del livello dei bisogni di base; conteggiarli aumenterebbe la perdita."
+        },
+        "fr": {
+          "name": "note ligne des besoins de base de la perte due à la pauvreté",
+          "description": "Le tableau de la page d'accueil suppose que la pauvreté coûte 1,82 % du PIB mondial, soit 2 billions d'EUR par an. La page reproduit ce nombre avec un niveau des besoins de base de 9,25 USD par jour, qui est une hypothèse. Avec le seuil de pauvreté des pays à revenu intermédiaire de la tranche supérieure de 8,30 USD {source:World Bank June 2025 update to global poverty lines}, il manque aux 811 millions de personnes en situation d'extrême pauvreté 6,35 USD par jour, soit au total 1,74 billion d'EUR par an ou 1,58 % du PIB mondial. Les 2,9 milliards de personnes qui vivent avec 3,00 à 8,30 USD par jour {source:World Bank poverty press release 2026} ne sont pas comptées, bien qu'il leur manque aussi une partie du niveau des besoins de base ; les compter augmenterait la perte."
+        },
+        "es": {
+          "name": "nota línea de necesidades básicas de la pérdida por pobreza",
+          "description": "La tabla de la página de inicio supone que la pobreza cuesta el 1,82 % del PIB mundial o 2 billones de EUR al año. La página reproduce esta cifra con un nivel de necesidades básicas de 9,25 USD al día, que es un supuesto. Con la línea de pobreza de los países de ingreso mediano alto de 8,30 USD {source:World Bank June 2025 update to global poverty lines}, a los 811 millones de personas en pobreza extrema les faltan 6,35 USD al día, en total 1,74 billones de EUR al año o el 1,58 % del PIB mundial. Los 2,9 mil millones de personas que viven con entre 3,00 y 8,30 USD al día {source:World Bank poverty press release 2026} no se cuentan, aunque también les falta una parte del nivel de necesidades básicas; contarlas aumentaría la pérdida."
+        },
+        "zh": {
+          "name": "贫困损失基本需求线注释",
+          "description": "首页表格假定贫困造成的成本为世界国内生产总值的 1.82 %，即每年 2 万亿 EUR。本页以每天 9.25 USD 的基本需求水平重现这一数字，这是一个假设。按中等偏上收入国家 8.30 USD 的贫困线 {source:World Bank June 2025 update to global poverty lines}，8.11 亿极端贫困人口每天缺少 6.35 USD，合计每年 1.74 万亿 EUR，即世界国内生产总值的 1.58 %。每天生活费在 3.00 至 8.30 USD 之间的 29 亿人 {source:World Bank poverty press release 2026} 未被计入，尽管他们也缺少部分基本需求水平；将他们计入会提高损失。"
+        },
+        "ar": {
+          "name": "ملاحظة خط الاحتياجات الأساسية للخسارة بسبب الفقر",
+          "description": "يفترض جدول الصفحة الرئيسية أن الفقر يكلّف 1.82 % من الناتج المحلي الإجمالي العالمي أو 2 تريليون EUR سنويًا. وتعيد الصفحة إنتاج هذا الرقم بمستوى احتياجات أساسية قدره 9.25 USD في اليوم، وهو افتراض. وبخط الفقر للبلدان ذات الدخل المتوسط الأعلى البالغ 8.30 USD {source:World Bank June 2025 update to global poverty lines} ينقص الـ811 مليون شخص الذين يعيشون في فقر مدقع 6.35 USD في اليوم، أي ما مجموعه 1.74 تريليون EUR سنويًا أو 1.58 % من الناتج المحلي الإجمالي العالمي. ولا يُحسب الـ2.9 مليار شخص الذين يعيشون على 3.00 إلى 8.30 USD في اليوم {source:World Bank poverty press release 2026}، مع أنه ينقصهم أيضًا جزء من مستوى الاحتياجات الأساسية؛ وحسابهم سيرفع الخسارة."
+        }
+      }
     },
     {
       "name": "poverty loss note basic needs line label",
       "description": "Why the default level is above the World Bank line",
       "from": "poverty loss note basic needs line",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkung Grundbedarfsgrenze des Verlusts durch Armut",
+          "description": "Warum das Standardniveau über der Grenze der Weltbank liegt"
+        },
+        "it": {
+          "name": "etichetta della nota linea dei bisogni di base della perdita da povertà",
+          "description": "Perché il livello predefinito è superiore alla linea della Banca Mondiale"
+        },
+        "fr": {
+          "name": "libellé de la note ligne des besoins de base de la perte due à la pauvreté",
+          "description": "Pourquoi le niveau par défaut est supérieur au seuil de la Banque mondiale"
+        },
+        "es": {
+          "name": "etiqueta de la nota línea de necesidades básicas de la pérdida por pobreza",
+          "description": "Por qué el nivel por defecto está por encima de la línea del Banco Mundial"
+        },
+        "zh": {
+          "name": "贫困损失基本需求线注释标签",
+          "description": "为何默认水平高于世界银行贫困线"
+        },
+        "ar": {
+          "name": "تسمية ملاحظة خط الاحتياجات الأساسية للخسارة بسبب الفقر",
+          "description": "لماذا يفوق المستوى الافتراضي خط البنك الدولي"
+        }
+      }
     },
     {
       "name": "poverty loss note other costs",
       "description": "The gap counts only the income that the poor lack and not what poverty costs the rest of the society. Studies of single rich countries find bigger shares: the child poverty of the United States costs 5.4 % of its GDP per year by crime, ill health and lower earnings {source:McLaughlin & Rank (2018)}, and poverty costs the public purse of the United Kingdom about 4 % of its GDP {source:Joseph Rowntree Foundation (2016) Counting the cost of UK poverty}. These shares measure other costs in countries with a much higher income and cannot be applied to the world GDP.",
       "from": "poverty loss notes",
       "verb": "has a",
-      "to": "loss"
+      "to": "loss",
+      "translations": {
+        "de": {
+          "name": "Anmerkung weitere Kosten des Verlusts durch Armut",
+          "description": "Die Lücke zählt nur das Einkommen, das den Armen fehlt, und nicht, was die Armut den Rest der Gesellschaft kostet. Studien einzelner reicher Länder finden größere Anteile: Die Kinderarmut der Vereinigten Staaten kostet durch Kriminalität, schlechte Gesundheit und geringere Verdienste 5,4 % ihres BIP pro Jahr {source:McLaughlin & Rank (2018)}, und die Armut kostet die öffentliche Hand des Vereinigten Königreichs rund 4 % seines BIP {source:Joseph Rowntree Foundation (2016) Counting the cost of UK poverty}. Diese Anteile messen andere Kosten in Ländern mit einem viel höheren Einkommen und lassen sich nicht auf das Welt-BIP übertragen."
+        },
+        "it": {
+          "name": "nota altri costi della perdita da povertà",
+          "description": "Il divario conta solo il reddito che manca ai poveri e non ciò che la povertà costa al resto della società. Gli studi su singoli paesi ricchi trovano quote maggiori: la povertà infantile degli Stati Uniti costa il 5,4 % del loro PIL all'anno per criminalità, cattiva salute e redditi più bassi {source:McLaughlin & Rank (2018)}, e la povertà costa alle finanze pubbliche del Regno Unito circa il 4 % del suo PIL {source:Joseph Rowntree Foundation (2016) Counting the cost of UK poverty}. Queste quote misurano altri costi in paesi con un reddito molto più alto e non possono essere applicate al PIL mondiale."
+        },
+        "fr": {
+          "name": "note autres coûts de la perte due à la pauvreté",
+          "description": "L'écart ne compte que le revenu qui manque aux pauvres et non ce que la pauvreté coûte au reste de la société. Les études de certains pays riches trouvent des parts plus élevées : la pauvreté infantile des États-Unis coûte 5,4 % de leur PIB par an par la criminalité, la mauvaise santé et des revenus plus faibles {source:McLaughlin & Rank (2018)}, et la pauvreté coûte aux finances publiques du Royaume-Uni environ 4 % de son PIB {source:Joseph Rowntree Foundation (2016) Counting the cost of UK poverty}. Ces parts mesurent d'autres coûts dans des pays au revenu beaucoup plus élevé et ne peuvent pas être appliquées au PIB mondial."
+        },
+        "es": {
+          "name": "nota otros costes de la pérdida por pobreza",
+          "description": "La brecha solo cuenta el ingreso que les falta a los pobres y no lo que la pobreza le cuesta al resto de la sociedad. Los estudios de países ricos concretos encuentran cuotas mayores: la pobreza infantil de Estados Unidos cuesta el 5,4 % de su PIB al año por la delincuencia, la mala salud y los menores ingresos {source:McLaughlin & Rank (2018)}, y la pobreza le cuesta a las arcas públicas del Reino Unido alrededor del 4 % de su PIB {source:Joseph Rowntree Foundation (2016) Counting the cost of UK poverty}. Estas cuotas miden otros costes en países con un ingreso mucho más alto y no pueden aplicarse al PIB mundial."
+        },
+        "zh": {
+          "name": "贫困损失其他成本注释",
+          "description": "差距只计算穷人缺少的收入，而不计算贫困给社会其他部分造成的成本。针对个别富裕国家的研究得出的份额更大：美国的儿童贫困因犯罪、健康不佳和收入降低，每年造成相当于其国内生产总值 5.4 % 的成本 {source:McLaughlin & Rank (2018)}，而贫困给英国公共财政造成的成本约为其国内生产总值的 4 % {source:Joseph Rowntree Foundation (2016) Counting the cost of UK poverty}。这些份额衡量的是收入高得多的国家中的其他成本，不能套用到世界国内生产总值上。"
+        },
+        "ar": {
+          "name": "ملاحظة التكاليف الأخرى للخسارة بسبب الفقر",
+          "description": "لا تحسب الفجوة إلا الدخل الذي ينقص الفقراء، لا ما يكلّفه الفقر لبقية المجتمع. وتجد دراسات عن بلدان غنية بعينها حصصًا أكبر: إذ يكلّف فقر الأطفال في الولايات المتحدة 5.4 % من ناتجها المحلي الإجمالي سنويًا بسبب الجريمة واعتلال الصحة وانخفاض الدخل {source:McLaughlin & Rank (2018)}، ويكلّف الفقر الخزينة العامة في المملكة المتحدة نحو 4 % من ناتجها المحلي الإجمالي {source:Joseph Rowntree Foundation (2016) Counting the cost of UK poverty}. وتقيس هذه الحصص تكاليف أخرى في بلدان ذات دخل أعلى بكثير، ولا يمكن تطبيقها على الناتج المحلي الإجمالي العالمي."
+        }
+      }
     },
     {
       "name": "poverty loss note other costs label",
       "description": "What the income gap does not count",
       "from": "poverty loss note other costs",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkung weitere Kosten des Verlusts durch Armut",
+          "description": "Was die Einkommenslücke nicht zählt"
+        },
+        "it": {
+          "name": "etichetta della nota altri costi della perdita da povertà",
+          "description": "Che cosa il divario di reddito non conta"
+        },
+        "fr": {
+          "name": "libellé de la note autres coûts de la perte due à la pauvreté",
+          "description": "Ce que l'écart de revenu ne compte pas"
+        },
+        "es": {
+          "name": "etiqueta de la nota otros costes de la pérdida por pobreza",
+          "description": "Lo que la brecha de ingresos no cuenta"
+        },
+        "zh": {
+          "name": "贫困损失其他成本注释标签",
+          "description": "收入差距未计入的部分"
+        },
+        "ar": {
+          "name": "تسمية ملاحظة التكاليف الأخرى للخسارة بسبب الفقر",
+          "description": "ما لا تحسبه فجوة الدخل"
+        }
+      }
     },
     {
       "name": "poverty loss note other costs order",
       "from": "poverty loss note other costs",
       "verb": "is follower of",
-      "to": "poverty loss note basic needs line"
+      "to": "poverty loss note basic needs line",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Anmerkung weitere Kosten des Verlusts durch Armut"
+        },
+        "it": {
+          "name": "ordine della nota altri costi della perdita da povertà"
+        },
+        "fr": {
+          "name": "ordre de la note autres coûts de la perte due à la pauvreté"
+        },
+        "es": {
+          "name": "orden de la nota otros costes de la pérdida por pobreza"
+        },
+        "zh": {
+          "name": "贫困损失其他成本注释顺序"
+        },
+        "ar": {
+          "name": "ترتيب ملاحظة التكاليف الأخرى للخسارة بسبب الفقر"
+        }
+      }
     },
     {
       "name": "poverty loss note model limits",
       "description": "the gap is counted in international dollars at prices of 2021 (purchasing power parity), in which one dollar buys in a poor country what it buys in the United States, and converted to euro at the market exchange rate of 2023, so the money needed at market prices is lower; the world GDP is the IMF number in US dollars that the start page uses with the EUR label: converted at 1.0813 USD per EUR it is about 101.8 trillion EUR and the default share 1.96 %; the people and the shortfall are World Bank nowcasts for 2026, the world GDP is of 2024; every person in extreme poverty lacks the same average gap; the cost of the transfers and any change of behaviour are not counted {source:Our World in Data total shortfall from extreme poverty 2026}",
       "from": "poverty loss notes",
       "verb": "has a",
-      "to": "model limits"
+      "to": "model limits",
+      "translations": {
+        "de": {
+          "name": "Anmerkung Grenzen des Modells des Verlusts durch Armut",
+          "description": "die Lücke wird in internationalen Dollar zu Preisen von 2021 (Kaufkraftparität) gezählt, mit denen ein Dollar in einem armen Land so viel kauft wie in den Vereinigten Staaten, und zum Marktwechselkurs von 2023 in Euro umgerechnet, sodass das zu Marktpreisen benötigte Geld geringer ist; das Welt-BIP ist die IWF-Zahl in US-Dollar, die die Startseite mit der Bezeichnung EUR verwendet: umgerechnet mit 1,0813 USD pro EUR sind es rund 101,8 Billionen EUR und der Standardanteil 1,96 %; die Menschen und der Fehlbetrag sind Nowcasts der Weltbank für 2026, das Welt-BIP ist von 2024; jeder Person in extremer Armut fehlt dieselbe durchschnittliche Lücke; die Kosten der Transfers und jede Verhaltensänderung werden nicht gezählt {source:Our World in Data total shortfall from extreme poverty 2026}"
+        },
+        "it": {
+          "name": "nota limiti del modello della perdita da povertà",
+          "description": "il divario è calcolato in dollari internazionali a prezzi del 2021 (parità del potere d'acquisto), con cui un dollaro compra in un paese povero ciò che compra negli Stati Uniti, e convertito in euro al tasso di cambio di mercato del 2023, per cui il denaro necessario a prezzi di mercato è inferiore; il PIL mondiale è il dato del FMI in dollari USA che la pagina iniziale usa con l'etichetta EUR: convertito a 1,0813 USD per EUR è di circa 101,8 mila miliardi di EUR e la quota predefinita è dell'1,96 %; le persone e il deficit sono stime in tempo reale (nowcast) della Banca Mondiale per il 2026, il PIL mondiale è del 2024; a ogni persona in povertà estrema manca lo stesso divario medio; il costo dei trasferimenti e qualsiasi cambiamento di comportamento non sono conteggiati {source:Our World in Data total shortfall from extreme poverty 2026}"
+        },
+        "fr": {
+          "name": "note limites du modèle de la perte due à la pauvreté",
+          "description": "l'écart est compté en dollars internationaux aux prix de 2021 (parité de pouvoir d'achat), avec lesquels un dollar achète dans un pays pauvre ce qu'il achète aux États-Unis, et converti en euros au taux de change du marché de 2023, de sorte que l'argent nécessaire aux prix du marché est plus faible ; le PIB mondial est le chiffre du FMI en dollars américains que la page d'accueil utilise avec l'étiquette EUR : converti à 1,0813 USD par EUR, il est d'environ 101,8 billions d'EUR et la part par défaut est de 1,96 % ; les personnes et le déficit sont des estimations immédiates (nowcasts) de la Banque mondiale pour 2026, le PIB mondial est celui de 2024 ; il manque à chaque personne en situation d'extrême pauvreté le même écart moyen ; le coût des transferts et tout changement de comportement ne sont pas comptés {source:Our World in Data total shortfall from extreme poverty 2026}"
+        },
+        "es": {
+          "name": "nota límites del modelo de la pérdida por pobreza",
+          "description": "la brecha se cuenta en dólares internacionales a precios de 2021 (paridad del poder adquisitivo), con los que un dólar compra en un país pobre lo mismo que en Estados Unidos, y se convierte a euros al tipo de cambio de mercado de 2023, por lo que el dinero necesario a precios de mercado es menor; el PIB mundial es la cifra del FMI en dólares estadounidenses que la página de inicio usa con la etiqueta EUR: convertido a 1,0813 USD por EUR son unos 101,8 billones de EUR y la cuota por defecto es del 1,96 %; las personas y el déficit son estimaciones inmediatas (nowcasts) del Banco Mundial para 2026, el PIB mundial es de 2024; a cada persona en pobreza extrema le falta la misma brecha media; no se cuentan el coste de las transferencias ni ningún cambio de comportamiento {source:Our World in Data total shortfall from extreme poverty 2026}"
+        },
+        "zh": {
+          "name": "贫困损失模型局限注释",
+          "description": "差距按 2021 年价格的国际元（购买力平价）计算，按此计价一美元在贫穷国家能买到的东西与在美国相同，再按 2023 年的市场汇率换算为欧元，因此按市场价格所需的资金更少；世界国内生产总值是首页以 EUR 标注使用的国际货币基金组织美元数字：按 1.0813 USD/EUR 换算约为 101.8 万亿 EUR，默认占比为 1.96 %；人数和缺口是世界银行对 2026 年的即时预测，世界国内生产总值为 2024 年数据；每个极端贫困人口缺少相同的平均差距；转移支付的成本和任何行为变化均未计入 {source:Our World in Data total shortfall from extreme poverty 2026}"
+        },
+        "ar": {
+          "name": "ملاحظة حدود النموذج للخسارة بسبب الفقر",
+          "description": "تُحسب الفجوة بالدولار الدولي بأسعار عام 2021 (تعادل القوة الشرائية)، الذي يشتري به الدولار في بلد فقير ما يشتريه في الولايات المتحدة، وتُحوَّل إلى اليورو بسعر صرف السوق لعام 2023، لذا فإن المال اللازم بأسعار السوق أقل؛ والناتج المحلي الإجمالي العالمي هو رقم صندوق النقد الدولي بالدولار الأمريكي الذي تستخدمه الصفحة الرئيسية بوحدة EUR: بعد تحويله بسعر 1.0813 USD لكل EUR يبلغ نحو 101.8 تريليون EUR وتبلغ الحصة الافتراضية 1.96 %؛ وعدد الأشخاص والعجز تقديرات آنية للبنك الدولي لعام 2026، أما الناتج المحلي الإجمالي العالمي فهو لعام 2024؛ وينقص كل شخص يعيش في فقر مدقع الفجوة المتوسطة نفسها؛ ولا تُحسب تكلفة التحويلات ولا أي تغيير في السلوك {source:Our World in Data total shortfall from extreme poverty 2026}"
+        }
+      }
     },
     {
       "name": "poverty loss note model limits label",
       "description": "Model limits",
       "from": "poverty loss note model limits",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkung Grenzen des Modells des Verlusts durch Armut",
+          "description": "Grenzen des Modells"
+        },
+        "it": {
+          "name": "etichetta della nota limiti del modello della perdita da povertà",
+          "description": "Limiti del modello"
+        },
+        "fr": {
+          "name": "libellé de la note limites du modèle de la perte due à la pauvreté",
+          "description": "Limites du modèle"
+        },
+        "es": {
+          "name": "etiqueta de la nota límites del modelo de la pérdida por pobreza",
+          "description": "Límites del modelo"
+        },
+        "zh": {
+          "name": "贫困损失模型局限注释标签",
+          "description": "模型局限"
+        },
+        "ar": {
+          "name": "تسمية ملاحظة حدود النموذج للخسارة بسبب الفقر",
+          "description": "حدود النموذج"
+        }
+      }
     },
     {
       "name": "poverty loss note model limits order",
       "from": "poverty loss note model limits",
       "verb": "is follower of",
-      "to": "poverty loss note other costs"
+      "to": "poverty loss note other costs",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Anmerkung Grenzen des Modells des Verlusts durch Armut"
+        },
+        "it": {
+          "name": "ordine della nota limiti del modello della perdita da povertà"
+        },
+        "fr": {
+          "name": "ordre de la note limites du modèle de la perte due à la pauvreté"
+        },
+        "es": {
+          "name": "orden de la nota límites del modelo de la pérdida por pobreza"
+        },
+        "zh": {
+          "name": "贫困损失模型局限注释顺序"
+        },
+        "ar": {
+          "name": "ترتيب ملاحظة حدود النموذج للخسارة بسبب الفقر"
+        }
+      }
     }
   ],
   "formulas": [
@@ -949,7 +2943,33 @@
       "assigned": [
         "poverty loss basic needs line",
         "poverty loss income"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für die Lücke des Verlusts durch Armut",
+          "description": "das Einkommen, das einer Person in extremer Armut pro Tag fehlt: das Grundbedarfsniveau minus das durchschnittliche Einkommen der Menschen in extremer Armut"
+        },
+        "it": {
+          "name": "formula del divario della perdita da povertà",
+          "description": "il reddito che manca al giorno a una persona in povertà estrema: il livello dei bisogni di base meno il reddito medio delle persone in povertà estrema"
+        },
+        "fr": {
+          "name": "formule de l'écart de la perte due à la pauvreté",
+          "description": "le revenu qui manque par jour à une personne en situation d'extrême pauvreté : le niveau des besoins de base moins le revenu moyen des personnes en situation d'extrême pauvreté"
+        },
+        "es": {
+          "name": "fórmula de la brecha de la pérdida por pobreza",
+          "description": "el ingreso que le falta al día a una persona en pobreza extrema: el nivel de necesidades básicas menos el ingreso medio de las personas en pobreza extrema"
+        },
+        "zh": {
+          "name": "贫困损失差距公式",
+          "description": "极端贫困人口每人每天缺少的收入：基本需求水平减去极端贫困人口的平均收入"
+        },
+        "ar": {
+          "name": "صيغة فجوة الخسارة بسبب الفقر",
+          "description": "الدخل الذي ينقص الشخص الذي يعيش في فقر مدقع في اليوم: مستوى الاحتياجات الأساسية ناقص متوسط دخل الأشخاص الذين يعيشون في فقر مدقع"
+        }
+      }
     },
     {
       "name": "poverty loss per year formula",
@@ -959,31 +2979,161 @@
       "assigned": [
         "poverty loss gap",
         "poverty loss people"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für den Verlust durch Armut pro Jahr",
+          "description": "die Menschen in extremer Armut in Millionen mal die Lücke pro Person und Tag mal 365 Tage, mit dem Wechselkurs von US-Dollar in Euro umgerechnet und durch eine Million geteilt, um Billionen EUR pro Jahr zu erhalten"
+        },
+        "it": {
+          "name": "formula della perdita da povertà all'anno",
+          "description": "le persone in povertà estrema in milioni per il divario per persona al giorno per 365 giorni, convertito da dollari USA in euro con il tasso di cambio e diviso per un milione per ottenere mila miliardi di EUR all'anno"
+        },
+        "fr": {
+          "name": "formule de la perte due à la pauvreté par an",
+          "description": "les personnes en situation d'extrême pauvreté en millions multipliées par l'écart par personne et par jour et par 365 jours, converti de dollars américains en euros au taux de change et divisé par un million pour obtenir des billions d'EUR par an"
+        },
+        "es": {
+          "name": "fórmula de la pérdida por pobreza al año",
+          "description": "las personas en pobreza extrema en millones por la brecha por persona y día por 365 días, convertido de dólares estadounidenses a euros con el tipo de cambio y dividido por un millón para obtener billones de EUR al año"
+        },
+        "zh": {
+          "name": "每年贫困损失公式",
+          "description": "极端贫困人口（百万人）乘以每人每天的差距再乘以 365 天，按汇率从美元换算为欧元，并除以一百万，得到每年万亿 EUR"
+        },
+        "ar": {
+          "name": "صيغة الخسارة السنوية بسبب الفقر",
+          "description": "عدد الأشخاص الذين يعيشون في فقر مدقع بالملايين مضروبًا في الفجوة للشخص في اليوم وفي 365 يومًا، محوَّلًا من الدولار الأمريكي إلى اليورو بسعر الصرف ومقسومًا على مليون للحصول على تريليون EUR سنويًا"
+        }
+      }
     },
     {
       "name": "poverty loss GDP share formula",
       "description": "the potential loss of poverty divided by the world GDP, both in trillion EUR",
       "expression": "\"poverty loss GDP share\",\"percent\" = \"poverty loss per year\" / \"world GDP\"",
       "latex": "s = L / Y",
-      "assigned_word": "poverty loss per year"
+      "assigned_word": "poverty loss per year",
+      "translations": {
+        "de": {
+          "name": "Formel für den BIP-Anteil des Verlusts durch Armut",
+          "description": "der potenzielle Verlust durch Armut geteilt durch das Welt-BIP, beide in Billionen EUR"
+        },
+        "it": {
+          "name": "formula della quota del PIL della perdita da povertà",
+          "description": "la perdita potenziale da povertà divisa per il PIL mondiale, entrambi in mila miliardi di EUR"
+        },
+        "fr": {
+          "name": "formule de la part du PIB de la perte due à la pauvreté",
+          "description": "la perte potentielle due à la pauvreté divisée par le PIB mondial, tous deux en billions d'EUR"
+        },
+        "es": {
+          "name": "fórmula de la cuota del PIB de la pérdida por pobreza",
+          "description": "la pérdida potencial por pobreza dividida por el PIB mundial, ambos en billones de EUR"
+        },
+        "zh": {
+          "name": "贫困损失占国内生产总值比例公式",
+          "description": "贫困的潜在损失除以世界国内生产总值，两者均以万亿 EUR 计"
+        },
+        "ar": {
+          "name": "صيغة حصة الخسارة بسبب الفقر من الناتج المحلي الإجمالي",
+          "description": "الخسارة المحتملة بسبب الفقر مقسومة على الناتج المحلي الإجمالي العالمي، وكلاهما بتريليون EUR"
+        }
+      }
     }
   ],
   "sources": [
     {
       "name": "World Bank poverty press release 2026",
       "description": "World Bank (26 October 2026). More and Better Jobs Key to Putting Poverty Reduction Back on Track, press release on the Poverty, Prosperity, and Planet Report 2026. About 811 million people, one in ten globally, live on less than 3.00 USD per person per day in 2026; nearly half the global population, 3.7 billion people, still lives on less than 8.30 USD per day, a number that has remained stagnant since 1990.",
-      "url": "https://www.worldbank.org/en/news/press-release/2026/10/26/more-and-better-jobs-key-to-putting-poverty-reduction-back-on-track"
+      "url": "https://www.worldbank.org/en/news/press-release/2026/10/26/more-and-better-jobs-key-to-putting-poverty-reduction-back-on-track",
+      "translations": {
+        "de": {
+          "name": "World Bank poverty press release 2026",
+          "description": "World Bank (26. Oktober 2026). More and Better Jobs Key to Putting Poverty Reduction Back on Track, Pressemitteilung zum Poverty, Prosperity, and Planet Report 2026. Rund 811 Millionen Menschen, weltweit jeder zehnte, leben 2026 von weniger als 3,00 USD pro Person und Tag; fast die Hälfte der Weltbevölkerung, 3,7 Milliarden Menschen, lebt noch immer von weniger als 8,30 USD pro Tag, eine Zahl, die seit 1990 stagniert."
+        },
+        "it": {
+          "name": "World Bank poverty press release 2026",
+          "description": "World Bank (26 ottobre 2026). More and Better Jobs Key to Putting Poverty Reduction Back on Track, comunicato stampa sul Poverty, Prosperity, and Planet Report 2026. Circa 811 milioni di persone, una su dieci nel mondo, vivono nel 2026 con meno di 3,00 USD per persona al giorno; quasi metà della popolazione mondiale, 3,7 miliardi di persone, vive ancora con meno di 8,30 USD al giorno, un numero rimasto stagnante dal 1990."
+        },
+        "fr": {
+          "name": "World Bank poverty press release 2026",
+          "description": "World Bank (26 octobre 2026). More and Better Jobs Key to Putting Poverty Reduction Back on Track, communiqué de presse sur le Poverty, Prosperity, and Planet Report 2026. Environ 811 millions de personnes, une sur dix dans le monde, vivent en 2026 avec moins de 3,00 USD par personne et par jour ; près de la moitié de la population mondiale, 3,7 milliards de personnes, vit encore avec moins de 8,30 USD par jour, un nombre qui stagne depuis 1990."
+        },
+        "es": {
+          "name": "World Bank poverty press release 2026",
+          "description": "World Bank (26 de octubre de 2026). More and Better Jobs Key to Putting Poverty Reduction Back on Track, comunicado de prensa sobre el Poverty, Prosperity, and Planet Report 2026. Unos 811 millones de personas, una de cada diez en el mundo, viven en 2026 con menos de 3,00 USD por persona al día; casi la mitad de la población mundial, 3,7 mil millones de personas, sigue viviendo con menos de 8,30 USD al día, una cifra que se ha mantenido estancada desde 1990."
+        },
+        "zh": {
+          "name": "World Bank poverty press release 2026",
+          "description": "World Bank (2026 年 10 月 26 日). More and Better Jobs Key to Putting Poverty Reduction Back on Track，关于 Poverty, Prosperity, and Planet Report 2026 的新闻稿。2026 年全球约 8.11 亿人，即每十人中就有一人，每人每天生活费不足 3.00 USD；全球近一半人口，即 37 亿人，每天生活费仍不足 8.30 USD，这一数字自 1990 年以来一直停滞不前。"
+        },
+        "ar": {
+          "name": "World Bank poverty press release 2026",
+          "description": "World Bank (26 أكتوبر 2026). More and Better Jobs Key to Putting Poverty Reduction Back on Track، بيان صحفي حول Poverty, Prosperity, and Planet Report 2026. يعيش نحو 811 مليون شخص، أي واحد من كل عشرة على مستوى العالم، بأقل من 3.00 USD للشخص في اليوم في عام 2026؛ ولا يزال ما يقرب من نصف سكان العالم، أي 3.7 مليار شخص، يعيشون بأقل من 8.30 USD في اليوم، وهو عدد ظل راكدًا منذ عام 1990."
+        }
+      }
     },
     {
       "name": "World Bank June 2025 update to global poverty lines",
       "description": "World Bank (5 June 2025). Factsheet: June 2025 Update to Global Poverty Lines. The new international poverty line is set at 3.00 USD per person per day using 2021 international dollars; the updated poverty line is 4.20 USD for lower-middle-income countries and 8.30 USD for upper-middle-income countries, which captures the typical poverty line of upper-middle-income countries.",
-      "url": "https://www.worldbank.org/en/news/factsheet/2025/06/05/june-2025-update-to-global-poverty-lines"
+      "url": "https://www.worldbank.org/en/news/factsheet/2025/06/05/june-2025-update-to-global-poverty-lines",
+      "translations": {
+        "de": {
+          "name": "World Bank June 2025 update to global poverty lines",
+          "description": "World Bank (5. Juni 2025). Factsheet: June 2025 Update to Global Poverty Lines. Die neue internationale Armutsgrenze liegt bei 3,00 USD pro Person und Tag in internationalen Dollar von 2021; die aktualisierte Armutsgrenze beträgt 4,20 USD für Länder mit niedrigem mittlerem Einkommen und 8,30 USD für Länder mit höherem mittlerem Einkommen, was die typische Armutsgrenze der Länder mit höherem mittlerem Einkommen abbildet."
+        },
+        "it": {
+          "name": "World Bank June 2025 update to global poverty lines",
+          "description": "World Bank (5 giugno 2025). Factsheet: June 2025 Update to Global Poverty Lines. La nuova linea internazionale di povertà è fissata a 3,00 USD per persona al giorno in dollari internazionali del 2021; la linea di povertà aggiornata è di 4,20 USD per i paesi a reddito medio-basso e di 8,30 USD per i paesi a reddito medio-alto, il che rispecchia la linea di povertà tipica dei paesi a reddito medio-alto."
+        },
+        "fr": {
+          "name": "World Bank June 2025 update to global poverty lines",
+          "description": "World Bank (5 juin 2025). Factsheet: June 2025 Update to Global Poverty Lines. Le nouveau seuil international de pauvreté est fixé à 3,00 USD par personne et par jour en dollars internationaux de 2021 ; le seuil de pauvreté actualisé est de 4,20 USD pour les pays à revenu intermédiaire de la tranche inférieure et de 8,30 USD pour les pays à revenu intermédiaire de la tranche supérieure, ce qui reflète le seuil de pauvreté typique des pays à revenu intermédiaire de la tranche supérieure."
+        },
+        "es": {
+          "name": "World Bank June 2025 update to global poverty lines",
+          "description": "World Bank (5 de junio de 2025). Factsheet: June 2025 Update to Global Poverty Lines. La nueva línea internacional de pobreza se fija en 3,00 USD por persona al día en dólares internacionales de 2021; la línea de pobreza actualizada es de 4,20 USD para los países de ingreso mediano bajo y de 8,30 USD para los países de ingreso mediano alto, lo que refleja la línea de pobreza típica de los países de ingreso mediano alto."
+        },
+        "zh": {
+          "name": "World Bank June 2025 update to global poverty lines",
+          "description": "World Bank (2025 年 6 月 5 日). Factsheet: June 2025 Update to Global Poverty Lines. 新的国际贫困线按 2021 年国际元计算，定为每人每天 3.00 USD；更新后的贫困线对中等偏下收入国家为 4.20 USD，对中等偏上收入国家为 8.30 USD，反映了中等偏上收入国家的典型贫困线。"
+        },
+        "ar": {
+          "name": "World Bank June 2025 update to global poverty lines",
+          "description": "World Bank (5 يونيو 2025). Factsheet: June 2025 Update to Global Poverty Lines. حُدِّد خط الفقر الدولي الجديد عند 3.00 USD للشخص في اليوم بالدولار الدولي لعام 2021؛ ويبلغ خط الفقر المحدَّث 4.20 USD للبلدان ذات الدخل المتوسط الأدنى و8.30 USD للبلدان ذات الدخل المتوسط الأعلى، وهو ما يعكس خط الفقر النموذجي في البلدان ذات الدخل المتوسط الأعلى."
+        }
+      }
     },
     {
       "name": "Our World in Data total shortfall from extreme poverty 2026",
       "description": "World Bank Poverty and Inequality Platform (2026), with major processing by Our World in Data, version 20260922: total shortfall from extreme poverty, the amount of money that would be theoretically needed to lift the income or consumption of all people in extreme poverty up to the international poverty line of 3.00 USD per day, in international-$ at 2021 prices; world 2024: 312.82 billion, 2026: 311.34 billion. Not a measure of the actual cost of eliminating poverty, because the cost of the transfers and the changes in behaviour are not counted.",
-      "url": "https://ourworldindata.org/grapher/total-shortfall-from-extreme-poverty"
+      "url": "https://ourworldindata.org/grapher/total-shortfall-from-extreme-poverty",
+      "translations": {
+        "de": {
+          "name": "Our World in Data total shortfall from extreme poverty 2026",
+          "description": "World Bank Poverty and Inequality Platform (2026), mit umfangreicher Aufbereitung durch Our World in Data, Version 20260922: gesamter Fehlbetrag zur extremen Armut, der Geldbetrag, der theoretisch nötig wäre, um das Einkommen oder den Konsum aller Menschen in extremer Armut auf die internationale Armutsgrenze von 3,00 USD pro Tag anzuheben, in internationalen Dollar zu Preisen von 2021; Welt 2024: 312,82 Milliarden, 2026: 311,34 Milliarden. Kein Maß für die tatsächlichen Kosten der Beseitigung der Armut, weil die Kosten der Transfers und die Verhaltensänderungen nicht gezählt werden."
+        },
+        "it": {
+          "name": "Our World in Data total shortfall from extreme poverty 2026",
+          "description": "World Bank Poverty and Inequality Platform (2026), con un'ampia elaborazione di Our World in Data, versione 20260922: deficit totale rispetto alla povertà estrema, la somma di denaro che sarebbe teoricamente necessaria per portare il reddito o il consumo di tutte le persone in povertà estrema fino alla linea internazionale di povertà di 3,00 USD al giorno, in dollari internazionali a prezzi del 2021; mondo 2024: 312,82 miliardi, 2026: 311,34 miliardi. Non è una misura del costo effettivo dell'eliminazione della povertà, perché il costo dei trasferimenti e i cambiamenti di comportamento non sono conteggiati."
+        },
+        "fr": {
+          "name": "Our World in Data total shortfall from extreme poverty 2026",
+          "description": "World Bank Poverty and Inequality Platform (2026), avec un traitement important par Our World in Data, version 20260922 : déficit total par rapport à l'extrême pauvreté, la somme d'argent théoriquement nécessaire pour porter le revenu ou la consommation de toutes les personnes en situation d'extrême pauvreté jusqu'au seuil international de pauvreté de 3,00 USD par jour, en dollars internationaux aux prix de 2021 ; monde 2024 : 312,82 milliards, 2026 : 311,34 milliards. Ce n'est pas une mesure du coût réel de l'élimination de la pauvreté, car le coût des transferts et les changements de comportement ne sont pas comptés."
+        },
+        "es": {
+          "name": "Our World in Data total shortfall from extreme poverty 2026",
+          "description": "World Bank Poverty and Inequality Platform (2026), con un amplio procesamiento de Our World in Data, versión 20260922: déficit total respecto a la pobreza extrema, la cantidad de dinero que teóricamente se necesitaría para elevar el ingreso o el consumo de todas las personas en pobreza extrema hasta la línea internacional de pobreza de 3,00 USD al día, en dólares internacionales a precios de 2021; mundo 2024: 312,82 mil millones, 2026: 311,34 mil millones. No es una medida del coste real de eliminar la pobreza, porque no se cuentan el coste de las transferencias ni los cambios de comportamiento."
+        },
+        "zh": {
+          "name": "Our World in Data total shortfall from extreme poverty 2026",
+          "description": "World Bank Poverty and Inequality Platform (2026)，经 Our World in Data 大幅处理，版本 20260922：极端贫困总缺口，即理论上将所有极端贫困人口的收入或消费提高到每天 3.00 USD 的国际贫困线所需的资金总额，以 2021 年价格的国际元计；世界 2024 年：3128.2 亿，2026 年：3113.4 亿。这并不衡量消除贫困的实际成本，因为转移支付的成本和行为变化未被计入。"
+        },
+        "ar": {
+          "name": "Our World in Data total shortfall from extreme poverty 2026",
+          "description": "World Bank Poverty and Inequality Platform (2026)، مع معالجة واسعة من Our World in Data، الإصدار 20260922: إجمالي العجز عن تجاوز الفقر المدقع، أي مبلغ المال اللازم نظريًا لرفع دخل أو استهلاك جميع الأشخاص الذين يعيشون في فقر مدقع إلى خط الفقر الدولي البالغ 3.00 USD في اليوم، بالدولار الدولي بأسعار عام 2021؛ العالم 2024: 312.82 مليار، 2026: 311.34 مليار. ليس مقياسًا للتكلفة الفعلية للقضاء على الفقر، لأن تكلفة التحويلات والتغيرات في السلوك غير محسوبة."
+        }
+      }
     },
     {
       "name": "ECB euro foreign exchange reference rates",
@@ -1100,6 +3250,14 @@
       ],
       "source": "World Bank poverty press release 2026",
       "description": "people living on less than 3.00 USD per person and day in prices of 2021 (PPP) in 2026, one in ten of the world population",
+      "translations": {
+        "de": {"description": "Menschen, die 2026 von weniger als 3,00 USD pro Person und Tag in Preisen von 2021 (KKP) leben, jeder zehnte Mensch der Weltbevölkerung"},
+        "it": {"description": "persone che nel 2026 vivono con meno di 3,00 USD per persona al giorno a prezzi del 2021 (PPA), una su dieci della popolazione mondiale"},
+        "fr": {"description": "personnes vivant en 2026 avec moins de 3,00 USD par personne et par jour aux prix de 2021 (PPA), une sur dix de la population mondiale"},
+        "es": {"description": "personas que en 2026 viven con menos de 3,00 USD por persona y día a precios de 2021 (PPA), una de cada diez de la población mundial"},
+        "zh": {"description": "2026 年按 2021 年价格（购买力平价）计每人每天生活费不足 3.00 USD 的人口，占世界人口的十分之一"},
+        "ar": {"description": "الأشخاص الذين يعيشون في عام 2026 على أقل من 3.00 USD للشخص في اليوم بأسعار عام 2021 (تعادل القوة الشرائية)، أي واحد من كل عشرة من سكان العالم"}
+      },
       "number": 811
     },
     {
@@ -1110,6 +3268,14 @@
       ],
       "source": "Our World in Data total shortfall from extreme poverty 2026",
       "description": "the international poverty line of 3.00 USD minus the average shortfall of 1.05 USD: the total shortfall of 311.34 billion international-$ at 2021 prices in 2026 divided by 811 million people and 365 days, rounded to cents",
+      "translations": {
+        "de": {"description": "die internationale Armutsgrenze von 3,00 USD abzüglich der durchschnittlichen Lücke von 1,05 USD: die gesamte Lücke von 311,34 Milliarden internationalen $ in Preisen von 2021 im Jahr 2026, geteilt durch 811 Millionen Menschen und 365 Tage, auf Cent gerundet"},
+        "it": {"description": "la linea internazionale di povertà di 3,00 USD meno il divario medio di 1,05 USD: il divario totale di 311,34 miliardi di $ internazionali a prezzi del 2021 nel 2026, diviso per 811 milioni di persone e 365 giorni, arrotondato ai centesimi"},
+        "fr": {"description": "le seuil international de pauvreté de 3,00 USD moins l'écart moyen de 1,05 USD : l'écart total de 311,34 milliards de $ internationaux aux prix de 2021 en 2026, divisé par 811 millions de personnes et 365 jours, arrondi au centime"},
+        "es": {"description": "la línea internacional de pobreza de 3,00 USD menos la brecha media de 1,05 USD: la brecha total de 311,34 mil millones de $ internacionales a precios de 2021 en 2026, dividida por 811 millones de personas y 365 días, redondeada a centavos"},
+        "zh": {"description": "3.00 USD 的国际贫困线减去 1.05 USD 的平均缺口：2026 年按 2021 年价格计的总缺口 3113.4 亿国际元，除以 8.11 亿人和 365 天，四舍五入到美分"},
+        "ar": {"description": "خط الفقر الدولي البالغ 3.00 USD مطروحًا منه متوسط الفجوة البالغ 1.05 USD: الفجوة الإجمالية البالغة 311.34 مليار دولار دولي بأسعار عام 2021 في عام 2026 مقسومة على 811 مليون شخص وعلى 365 يومًا، مع التقريب إلى السنت"}
+      },
       "number": 1.95
     },
     {
@@ -1120,6 +3286,14 @@
         "poverty loss basic needs line"
       ],
       "description": "the income at which the basic needs are met; assumed so that the default reproduces the potential loss of 2 trillion EUR per year of the start page table; the poverty line of the upper-middle-income countries of the World Bank is 8.30 USD at 2021 prices and gives 1.74 trillion EUR",
+      "translations": {
+        "de": {"description": "das Einkommen, bei dem die Grundbedürfnisse gedeckt sind; so angenommen, dass der Standardwert den potenziellen Verlust von 2 Billionen EUR pro Jahr aus der Tabelle der Startseite reproduziert; die Armutsgrenze der Weltbank für Länder mit höherem mittlerem Einkommen beträgt 8,30 USD in Preisen von 2021 und ergibt 1,74 Billionen EUR"},
+        "it": {"description": "il reddito al quale i bisogni di base sono soddisfatti; ipotizzato in modo che il valore predefinito riproduca la perdita potenziale di 2 mila miliardi di EUR all'anno della tabella della pagina iniziale; la linea di povertà della Banca Mondiale per i paesi a reddito medio-alto è di 8,30 USD a prezzi del 2021 e dà 1,74 mila miliardi di EUR"},
+        "fr": {"description": "le revenu auquel les besoins de base sont couverts ; supposé de sorte que la valeur par défaut reproduise la perte potentielle de 2 billions d'EUR par an du tableau de la page d'accueil ; le seuil de pauvreté de la Banque mondiale pour les pays à revenu intermédiaire de la tranche supérieure est de 8,30 USD aux prix de 2021 et donne 1,74 billion d'EUR"},
+        "es": {"description": "el ingreso en el que se cubren las necesidades básicas; supuesto de modo que el valor predeterminado reproduzca la pérdida potencial de 2 billones de EUR al año de la tabla de la página de inicio; la línea de pobreza del Banco Mundial para los países de ingresos medianos altos es de 8,30 USD a precios de 2021 y da 1,74 billones de EUR"},
+        "zh": {"description": "满足基本需求的收入；其假定值使默认结果重现首页表格中每年 2 万亿 EUR 的潜在损失；世界银行针对中等偏上收入国家的贫困线按 2021 年价格计为 8.30 USD，得出 1.74 万亿 EUR"},
+        "ar": {"description": "الدخل الذي تُلبّى عنده الاحتياجات الأساسية؛ وهو مفترض بحيث تعيد القيمة الافتراضية إنتاج الخسارة المحتملة البالغة 2 تريليون EUR سنويًا في جدول الصفحة الرئيسية؛ ويبلغ خط الفقر لدى البنك الدولي للبلدان ذات الدخل المتوسط الأعلى 8.30 USD بأسعار عام 2021 ويعطي 1.74 تريليون EUR"}
+      },
       "number": 9.25
     },
     {
@@ -1129,6 +3303,14 @@
       ],
       "source": "ECB euro foreign exchange reference rates",
       "description": "annual average of the daily reference rates of 2023, the rate with which the start page files convert US dollars to euro",
+      "translations": {
+        "de": {"description": "Jahresdurchschnitt der täglichen Referenzkurse von 2023, der Kurs, mit dem die Dateien der Startseite US-Dollar in Euro umrechnen"},
+        "it": {"description": "media annua dei tassi di riferimento giornalieri del 2023, il tasso con cui i file della pagina iniziale convertono i dollari USA in euro"},
+        "fr": {"description": "moyenne annuelle des taux de référence quotidiens de 2023, le taux avec lequel les fichiers de la page d'accueil convertissent les dollars américains en euros"},
+        "es": {"description": "media anual de los tipos de referencia diarios de 2023, el tipo con el que los archivos de la página de inicio convierten los dólares estadounidenses en euros"},
+        "zh": {"description": "2023 年每日参考汇率的年平均值，即首页文件将美元换算为欧元所用的汇率"},
+        "ar": {"description": "المتوسط السنوي لأسعار الصرف المرجعية اليومية لعام 2023، وهو السعر الذي تحوّل به ملفات الصفحة الرئيسية الدولار الأمريكي إلى اليورو"}
+      },
       "number": 1.0813
     },
     {
@@ -1141,6 +3323,14 @@
       ],
       "source": "IMF World Economic Outlook 2024",
       "description": "the IMF world GDP 2024 of solution_prio.json in trillion EUR, as the start page uses it for every problem; the IMF states it in US dollars, the EUR label is still open (see docs/llm/pending_prio_2.md)",
+      "translations": {
+        "de": {"description": "das Welt-BIP 2024 des IWF aus solution_prio.json in Billionen EUR, wie es die Startseite für jedes Problem verwendet; der IWF gibt es in US-Dollar an, die Angabe EUR ist noch offen (siehe docs/llm/pending_prio_2.md)"},
+        "it": {"description": "il PIL mondiale 2024 del FMI di solution_prio.json in migliaia di miliardi di EUR, come lo usa la pagina iniziale per ogni problema; il FMI lo indica in dollari USA, l'indicazione EUR è ancora aperta (vedi docs/llm/pending_prio_2.md)"},
+        "fr": {"description": "le PIB mondial 2024 du FMI de solution_prio.json en billions d'EUR, tel que la page d'accueil l'utilise pour chaque problème ; le FMI l'indique en dollars US, l'indication EUR est encore ouverte (voir docs/llm/pending_prio_2.md)"},
+        "es": {"description": "el PIB mundial 2024 del FMI de solution_prio.json en billones de EUR, tal como lo usa la página de inicio para cada problema; el FMI lo indica en dólares estadounidenses, la indicación EUR sigue abierta (véase docs/llm/pending_prio_2.md)"},
+        "zh": {"description": "solution_prio.json 中 IMF 的 2024 年世界 GDP，单位为万亿 EUR，首页对每个问题都使用它；IMF 以美元给出，EUR 标注尚未解决（见 docs/llm/pending_prio_2.md）"},
+        "ar": {"description": "الناتج المحلي الإجمالي العالمي لعام 2024 لصندوق النقد الدولي من solution_prio.json بتريليونات EUR، كما تستخدمه الصفحة الرئيسية لكل مشكلة؛ ويذكره الصندوق بالدولار الأمريكي، ولا تزال تسمية EUR مفتوحة (انظر docs/llm/pending_prio_2.md)"}
+      },
       "number": 110.047109
     }
   ],

@@ -164,14 +164,16 @@ class triples
     const array CONFIG_ROOT = [words::THIS_SYSTEM, self::SYSTEM_CONFIG];
     // the settings of the pod below this path can only be changed by an admin (see value_base::is_pod_setting_denied)
     const array CONFIG_SYSTEM_PATH = [...triples::CONFIG_ROOT, words::SYSTEM];
-    // the column priority of a table, defined in solution_prio.json: a mayor column is shown
+    // the part of the start page with the texts and the pinned views (see startup_config)
+    const array CONFIG_STARTUP_PATH = [...triples::CONFIG_SYSTEM_PATH, words::VIEW, words::STARTUP];
+    // the column priority of a table, defined in solution_prio.json: a major column is shown
     // on every screen, a main column only if the screen is not small, a minor column only if
     // it is wide and a marginal column only on the widest screen; a phrase is assigned to a
     // tier with "<phrase> can be <tier>"
     const string SYSTEM_COLUMN = 'column (system)';
     const string SYSTEM_COLUMN_CODE_ID = 'system_column';
-    const string SYSTEM_COLUMN_MAYOR = 'mayor column (system)';
-    const string SYSTEM_COLUMN_MAYOR_CODE_ID = 'system_column_mayor';
+    const string SYSTEM_COLUMN_MAJOR = 'major column (system)';
+    const string SYSTEM_COLUMN_MAJOR_CODE_ID = 'system_column_major';
     const string SYSTEM_COLUMN_MAIN = 'main column (system)';
     const string SYSTEM_COLUMN_MAIN_CODE_ID = 'system_column_main';
     const string SYSTEM_COLUMN_MINOR = 'minor column (system)';
@@ -182,7 +184,7 @@ class triples
     // the code ids of the column tiers in the order they are shown, widest priority first; by code id,
     // because the api sends the names in the language of the page e.g. "wichtige Spalte (System)"
     const array SYSTEM_COLUMN_TIER_CODE_IDS = [
-        self::SYSTEM_COLUMN_MAYOR_CODE_ID,
+        self::SYSTEM_COLUMN_MAJOR_CODE_ID,
         self::SYSTEM_COLUMN_MAIN_CODE_ID,
         self::SYSTEM_COLUMN_MINOR_CODE_ID,
         self::SYSTEM_COLUMN_MARGINAL_CODE_ID,
@@ -198,21 +200,21 @@ class triples
     const string SYSTEM_CHART_TYPE_DEFAULT_CODE_ID = 'system_chart_type_default';
     const string SYSTEM_CHART_TYPE_ALTERNATIVE = 'alternative chart type (system)';
     const string SYSTEM_CHART_TYPE_ALTERNATIVE_CODE_ID = 'system_chart_type_alternative';
-    // the charts of a table that shows the mayor columns only, e.g. the initial start page,
+    // the charts of a table that shows the major columns only, e.g. the initial start page,
     // which are shown instead of the default charts
-    const string SYSTEM_CHART_TYPE_MAYOR = 'mayor chart type (system)';
-    const string SYSTEM_CHART_TYPE_MAYOR_CODE_ID = 'system_chart_type_mayor';
+    const string SYSTEM_CHART_TYPE_MAJOR = 'major chart type (system)';
+    const string SYSTEM_CHART_TYPE_MAJOR_CODE_ID = 'system_chart_type_major';
     // the code ids of the column, chart and sort tiers by their name in the default language, for a
     // tier without code id e.g. of the phrase data answer, which names the sides of a triple only;
     // a tier with a name in another language is found by its code id only (see phrase_list::side_code_id)
     const array SYSTEM_TIER_CODE_IDS = [
-        self::SYSTEM_COLUMN_MAYOR => self::SYSTEM_COLUMN_MAYOR_CODE_ID,
+        self::SYSTEM_COLUMN_MAJOR => self::SYSTEM_COLUMN_MAJOR_CODE_ID,
         self::SYSTEM_COLUMN_MAIN => self::SYSTEM_COLUMN_MAIN_CODE_ID,
         self::SYSTEM_COLUMN_MINOR => self::SYSTEM_COLUMN_MINOR_CODE_ID,
         self::SYSTEM_COLUMN_MARGINAL => self::SYSTEM_COLUMN_MARGINAL_CODE_ID,
         self::SYSTEM_CHART_TYPE_DEFAULT => self::SYSTEM_CHART_TYPE_DEFAULT_CODE_ID,
         self::SYSTEM_CHART_TYPE_ALTERNATIVE => self::SYSTEM_CHART_TYPE_ALTERNATIVE_CODE_ID,
-        self::SYSTEM_CHART_TYPE_MAYOR => self::SYSTEM_CHART_TYPE_MAYOR_CODE_ID,
+        self::SYSTEM_CHART_TYPE_MAJOR => self::SYSTEM_CHART_TYPE_MAJOR_CODE_ID,
         self::SYSTEM_SORT_ORDER_DEFAULT => self::SYSTEM_SORT_ORDER_DEFAULT_CODE_ID,
     ];
     // the default sort orders of a table, defined in solution_prio.json like the charts: an

@@ -76,14 +76,20 @@ if ($db_con->is_open()) {
 
         // import the json of the body with the standard import as the requesting user
         // e.g. the file of the import button of the calculator editor
-        if ($usr->id > 0) {
+        // only a user who may import a file e.g. an admin, because an import can e.g. block every request
+        $imp = new import();
+        if ($imp->put_permitted($msg)) {
             if ($ctrl->change_permitted($msg)) {
-                $imp = new import();
                 $imp->usr = $usr;
-                // the import writes its progress for the console, which is no part of the api answer
-                ob_start();
-                $imp->put_json($ctrl->request_text(), $msg);
-                ob_end_clean();
+                // one byte more than the limit is enough to refuse a body, so a huge body is never read completely
+                $limit_mb = $imp->limit_mb();
+                $json_str = $ctrl->request_text($imp->limit_bytes($limit_mb) + 1);
+                if (!$imp->body_refused($json_str, $limit_mb, $msg)) {
+                    // the import writes its progress for the console, which is no part of the api answer
+                    ob_start();
+                    $imp->put_json($json_str, $msg);
+                    ob_end_clean();
+                }
                 $ctrl->get_json(json_encode([]), $msg);
             }
         } else {
@@ -103,7 +109,7 @@ if ($db_con->is_open()) {
         $result = '';
         if ($usr->id > 0) {
             // e.g. the export view of the own pod asks for the data of the browsing user (url_var::USER)
-            $load_usr = $usr->data_user($_GET[url_var::USER] ?? 0, $msg, server_guard::from_own_pod());
+            $load_usr = $usr->data_user($_GET[url_var::USER] ?? 0, $msg, server_guard::from_own_frontend());
             $exp_msg = new user_message($load_usr); // the export of the data user, merged into the message of the request
             // not the language of the request: the names are in the default language and the other languages in
             // "translations", like every import reads them (import::import_message), so that the export can be imported

@@ -46,10 +46,38 @@ enum languages: string
     const string DEFAULT_PLURAL_SUFFIX = "s";
     // the code ids of the languages for which every translation must exist e.g. the translation file and the docs
     const array MAIN_LANGUAGES = [languages::DEFAULT, languages::TRANSLATE];
+    // the languages besides English into which the json data of the pod is translated, the languages of the start pages
+    const array DATA_LANGUAGES = [
+        languages::TRANSLATE,
+        languages::EMOTIONAL,
+        languages::NICE,
+        languages::OFTEN,
+        languages::LONG_CHAR,
+        languages::REVERSE
+    ];
 
     // a regional variant of English without a translation file, so e.g. its footer link opens the start view
     const string US_ENGLISH = "en_us";
     const string US_ENGLISH_LOCAL_NAME = "US English";
+    // the languages of the world menu of the navbar and of the footer of the start pages; another language of the
+    // database e.g. Hindi or the regional variant Swiss German is shown only in the view of all languages
+    // (views::LANGUAGE_SELECT)
+    const array MENU_LANGUAGES = [
+        languages::DEFAULT,
+        languages::US_ENGLISH,
+        ...languages::DATA_LANGUAGES
+    ];
+
+    // a regional variant of German, whose translation file has only its own texts e.g. "Pendente" for "Ausstehende"
+    const string SWISS_GERMAN = "de_ch";
+    const string SWISS_GERMAN_LOCAL_NAME = "Deutsch (Schweiz)";
+    const int SWISS_GERMAN_ID = 149;
+    const string SWISS_GERMAN_NAME = "Swiss Standard German";
+    // the language of each regional variant whose texts it shows if it has none of its own
+    const array VARIANT_BASE = [languages::SWISS_GERMAN => languages::TRANSLATE];
+    // the letters that a regional variant writes differently in the texts of its base language e.g. "Strasse"
+    // TODO Prio 2 create a list with automatic language translations for different languages that have only small differences in written
+    const array VARIANT_LETTERS = [languages::SWISS_GERMAN => ['ß' => 'ss', 'ẞ' => 'SS']];
 
     const string TRANSLATE = "de";
     const string TRANSLATE_WIKI = "de";
@@ -85,5 +113,11 @@ enum languages: string
     const string REVERSE_NAME = "Arabic";
     const string REVERSE_COM = "ٱللُّغَةُ ٱلْعَرَبِيَّة هي أكثر اللغات السامية تحدثًا، وإحدى أكثر اللغات انتشاراً في العالم، يتحدثها أكثر من 467 مليون نسمة.";
     const string REVERSE_LOCAL_NAME = "العربية";
+
+    // a language of the database that is not in MENU_LANGUAGES, because nothing is translated into it yet
+    const string EXTRA = "hi";
+    const int EXTRA_ID = 9;
+    const string EXTRA_NAME = "Hindi";
+    const string EXTRA_LOCAL_NAME = "हिन्दी";
 
 }

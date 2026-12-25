@@ -244,7 +244,9 @@ class result_list extends sandbox_value_list
      *
      * @param array $uses per result key the keys of the results of the chain that it uses as the keys of a set
      * @return array the keys in an order in which every result comes after the results that it uses; the keys of
-     *               results that use each other are missing, because they have no such order
+     *               results that use each other are missing, because they have no such order; a result that uses
+     *               only itself is no loop, because one update gives its number e.g. a variance bound, whose formula
+     *               reads "assumed", which is one of its own phrases
      */
     static function dependency_order(array $uses): array
     {
@@ -254,7 +256,7 @@ class result_list extends sandbox_value_list
         while ($progress and $open != []) {
             $progress = false;
             foreach ($open as $key => $used) {
-                $is_ready = (array_diff_key($used, $done) == []);
+                $is_ready = (array_diff_key($used, $done, [$key => $key]) == []);
                 if ($is_ready) {
                     $done[$key] = $key;
                     unset($open[$key]);
@@ -350,15 +352,22 @@ class result_list extends sandbox_value_list
     function load(sql_par $qp, user_message $msg, bool $load_all = false): bool
     {
         global $db_con;
+        global $sys;
         $result = false;
         if ($qp->name != '') {
             $db_rows = $db_con->get($qp, $msg, 'result list');
+            $this->rows_read = is_array($db_rows) ? count($db_rows) : 0;
             // get() returns false only when the query itself failed, an empty result is []
             if ($db_rows === false) {
                 log_err('loading a ' . self::class . ' failed for the query ' . $qp->name, self::class . '->load');
             } else {
                 $mapped = [];
+                $total = count($db_rows);
+                $done = 0;
                 foreach ($db_rows as $db_row) {
+                    // like sandbox_list::rows_mapper_obj the status line names how far the mapping is
+                    $sys->times->progress_rows($done, $total);
+                    $done++;
                     $res = new result($this->get_user());
                     // the result mapper, because the inherited row_mapper of the key object is
                     // a stub that maps nothing; a row of any result table maps to a group
@@ -374,6 +383,7 @@ class result_list extends sandbox_value_list
                     }
                     $msg->merge($row_msg);
                 }
+                $sys->times->end_rows();
                 // the phrases of all results with one query instead of some queries per result,
                 // set before the results are added, because the phrases may complete the group id
                 $this->set_phrases($mapped, $msg, true);

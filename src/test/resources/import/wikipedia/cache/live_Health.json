@@ -13,11 +13,21 @@
         "display": "<span lang=\"en\" dir=\"ltr\"><span class=\"mw-page-title-main\">Health</span></span>"
     },
     "pageid": 80381,
+    "thumbnail": {
+        "source": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Physical_Exam_-_Stethoscope.jpg/330px-Physical_Exam_-_Stethoscope.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+        "width": 330,
+        "height": 495
+    },
+    "originalimage": {
+        "source": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Physical_Exam_-_Stethoscope.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
+        "width": 1800,
+        "height": 2700
+    },
     "lang": "en",
     "dir": "ltr",
-    "revision": "1389948556",
-    "tid": "dc184a70-f19b-11f1-bb89-9049dd701700",
-    "timestamp": "2026-12-06T17:38:34Z",
+    "revision": "1392773233",
+    "tid": "07f61ad7-fdab-11f1-96d8-a720601a2b67",
+    "timestamp": "2026-12-22T01:57:24Z",
     "description": "Desirable level of functional or metabolic efficiency of a living being",
     "description_source": "local",
     "content_urls": {

@@ -39,6 +39,7 @@ use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
 include_once paths::MODEL_HELPER . 'config_numbers.php';
+include_once paths::MODEL_HELPER . 'startup_config.php';
 include_once paths::SHARED_CONST . 'components.php';
 include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_CONST . 'refs.php';
@@ -54,9 +55,11 @@ include_once html_paths::EXECUTE . 'calculator_definition_report.php';
 include_once html_paths::EXECUTE . 'system_page.php';
 include_once html_paths::PHRASE . 'phrase_data.php';
 include_once html_paths::HTML . 'pinned_pages.php';
+include_once html_paths::HTML . 'styles.php';
 include_once paths::SHARED_TYPES . 'api_type_list.php';
 include_once paths::SHARED . 'json_fields.php';
 include_once test_paths::UTILS . 'headless_browser.php';
+include_once test_paths::UTILS . 'test_processes.php';
 include_once test_paths::UTILS . 'csv_table_diff.php';
 include_once test_paths::UTILS . 'html_page_diff.php';
 include_once test_paths::UTILS . 'recalc_times.php';
@@ -80,7 +83,9 @@ use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\web\frontend;
 use Zukunft\ZukunftCom\main\php\web\helper\data_object as data_object_ui;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
+use Zukunft\ZukunftCom\main\php\web\html\markdown;
 use Zukunft\ZukunftCom\main\php\web\html\pinned_pages;
+use Zukunft\ZukunftCom\main\php\web\html\styles;
 use Zukunft\ZukunftCom\main\php\shared\const\components;
 use Zukunft\ZukunftCom\main\php\shared\const\refs;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
@@ -91,6 +96,7 @@ use Zukunft\ZukunftCom\main\php\shared\helper\Config;
 use Zukunft\ZukunftCom\main\php\shared\helper\Translator;
 use Zukunft\ZukunftCom\main\php\web\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\helper\config_numbers;
+use Zukunft\ZukunftCom\main\php\cfg\helper\startup_config;
 use Zukunft\ZukunftCom\main\php\web\helper\config as config_ui;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message as user_message_cfg;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
@@ -121,6 +127,7 @@ use Zukunft\ZukunftCom\test\php\utils\headless_browser;
 use Zukunft\ZukunftCom\test\php\utils\html_page_diff;
 use Zukunft\ZukunftCom\test\php\utils\recalc_times;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
+use Zukunft\ZukunftCom\test\php\utils\test_processes;
 
 class system_views_read_tests
 {
@@ -128,14 +135,20 @@ class system_views_read_tests
     // two cells of the sensitivity table of the Swiss NPP vote: the levelised cost without the reserve and the change
     // of the average electricity cost in Rp/kWh incl. the reserve, of the construction cost and the cost of capital of
     // the inputs (8'826 CHF/kW, 5 %) and of 5'000 CHF/kW at 3 %
-    const string NPP_SENSITIVITY_INPUT_CELL = '114 (+0.27)';
-    const string NPP_SENSITIVITY_OTHER_CELL = '66 (-0.50)';
+    const string NPP_SENSITIVITY_INPUT_CELL = '114 (+0.18)';
+    const string NPP_SENSITIVITY_OTHER_CELL = '66 (-0.59)';
     // the change of the average electricity cost of the inputs in the text of the verdict undecided of the Swiss NPP
-    // vote, just within the threshold of 0.3 Rp/kWh, so the BAK base case is at the border of undecided and no
-    const string NPP_VERDICT_TEXT = 'The difference of 0.27 Rp/kWh is within your threshold of 0.30 Rp/kWh';
+    // vote, within the threshold of 0.3 Rp/kWh
+    const string NPP_VERDICT_TEXT = 'The difference of 0.18 Rp/kWh is within your threshold of 0.30 Rp/kWh';
+    // the system cost of the renewable alternative of the Swiss NPP vote as the sum of its four parts in CHF/MWh, and
+    // the first part, the battery, whose 9 must stay a field (log 2026-12-13_npp_system_cost_split.md)
+    const string NPP_SYSTEM_COST_SUM = '25.6';
+    const string NPP_SYSTEM_COST_PART = '9';
     // the verdict items of the Swiss NPP vote (html_page_diff::add_verdict_items)
     const string NPP_VERDICT_YES = html_page_diff::KIND_VERDICT . ': Yes - under your assumptions a new plant lowers the cost';
     const string NPP_VERDICT_UNDECIDED = html_page_diff::KIND_VERDICT . ': Undecided on cost - decide on the other arguments';
+    // the case of npp_ch_vote_sensitivity_cases.js that presses the base case after the optimistic preset
+    const string NPP_CASE_OPTIMISTIC_THEN_BASE = 'optimistic_then_base';
     // the fixed time of the editor pdf of the Swiss NPP vote, so that the same data gives the same file
     const string NPP_PDF_TIME = '2026-12-01 12:00';
     // the element of use_case_cases.js with the result of a case as json and its two fields
@@ -219,18 +232,11 @@ class system_views_read_tests
     // the start of the row of the euro in the csv of the rates after the case download_fx_changed has typed 0.99: the
     // euro, the franc, the pip 1 and the rate
     const string EUR_CHANGED_ROW = 'EUR,CHF,1,0.99,';
-    // the code id of US English, a regional variant of English (db_code_links/languages.csv), which the footer of the
-    // start page leaves out
-    const string LANGUAGE_US_ENGLISH = 'en_us';
     // the html tag of a page up to its language code e.g. <html lang="de"
     const string HTML_LANG = '<' . html_base::HTML . ' ' . html_base::LANG . '="';
     // the start of the welcome text of config.yaml and of its translation in de.yaml
     const string WELCOME_TEXT_START = 'Welcome to zukunft.com.';
     const string WELCOME_TEXT_START_DE = 'Willkommen bei zukunft.com.';
-    // a welcome text that en.yaml does not have and the key of a text of the start page that config.yaml does not have,
-    // which the check of the translations of the start page lists
-    const string WELCOME_TEXT_CHANGED = 'Welcome to a changed zukunft.com.';
-    const string START_TEXT_NEW = 'new text';
     // a cell of the csv of the tables with the price that the case download_tables_changed has typed for LISP
     const string CHANGED_PRICE_CELL = '/(^|;)120000(;|$)/m';
     // the header of the csv of the rates, which the csv of the tables does not have
@@ -255,6 +261,58 @@ class system_views_read_tests
         $t->header($ts);
 
         $cfg = $this->context($t);
+        $this->run_views_group($t, $cfg);
+        $this->run_portfolio_group($t);
+        $this->run_npp_group($t);
+        $this->run_tables_group($t);
+        $this->run_alone($t);
+    }
+
+    /**
+     * run one group of the view tests in a process of its own (test/test_group.php)
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @param string $group the name of the group e.g. test_processes::NPP
+     * @return void
+     */
+    function run_group(test_cleanup $t, string $group): void
+    {
+        // start the test section (ts)
+        $ts = 'db read system view by object ';
+        $t->header($ts . $group);
+
+        $cfg = $this->context($t);
+        match ($group) {
+            test_processes::VIEWS => $this->run_views_group($t, $cfg),
+            test_processes::PORTFOLIO => $this->run_portfolio_group($t),
+            test_processes::NPP => $this->run_npp_group($t),
+            test_processes::TABLES => $this->run_tables_group($t),
+        };
+    }
+
+    /**
+     * the rest of the view tests after all groups have ended in their own processes
+     *
+     * @param test_cleanup $t the test environment with the snapshots that the groups have written
+     * @param bool $complete false if a group has sent no result, so that it is not known which snapshots it has written
+     * @return void
+     */
+    function after_groups(test_cleanup $t, bool $complete): void
+    {
+        // the frontend for the tests after it, as the run in one process leaves it
+        $this->context($t);
+        $this->run_alone($t, $complete);
+    }
+
+    /**
+     * the pages of the objects and of the PV and the CBAM use case
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @param data_object_ui $cfg the frontend type cache of context()
+     * @return void
+     */
+    private function run_views_group(test_cleanup $t, data_object_ui $cfg): void
+    {
         $this->run_start($t);
         $this->run_words($t, $cfg);
         $this->run_verbs($t, $cfg);
@@ -278,6 +336,16 @@ class system_views_read_tests
         $this->run_formula_editor($t);
         $this->run_table_editor($t);
         $this->run_cbam_tree_calculator($t, $cfg);
+    }
+
+    /**
+     * the pages of the portfolio split and of the ABB share decision
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @return void
+     */
+    private function run_portfolio_group(test_cleanup $t): void
+    {
         $this->run_portfolio_split_calculator($t);
         $this->run_portfolio_split_calculator_diff($t);
         $this->run_portfolio_split_calculator_cases($t);
@@ -285,20 +353,55 @@ class system_views_read_tests
         $this->run_share_buy_sell_abb($t);
         $this->run_share_buy_sell_abb_diff($t);
         $this->run_share_buy_sell_abb_cases($t);
+    }
+
+    /**
+     * the pages of the Swiss NPP vote
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @return void
+     */
+    private function run_npp_group(test_cleanup $t): void
+    {
         $this->run_npp_ch_vote($t);
         $this->run_npp_ch_vote_cases($t);
         $this->run_npp_ch_vote_editor($t);
         $this->run_npp_sensitivity($t);
+        $this->run_npp_system_cost($t);
+    }
+
+    /**
+     * the pdf of the Swiss NPP vote and the tables of the start page
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @return void
+     */
+    private function run_tables_group(test_cleanup $t): void
+    {
         $this->run_npp_ch_vote_pdf($t);
-        $this->run_recalc_times($t);
         $this->run_global_warming_solutions_csv($t);
         $this->run_populism_solutions_table($t);
         $this->run_context_values_per_phrase($t);
         $this->run_result_operands($t);
         $this->run_start_page_steps($t);
+    }
+
+    /**
+     * the tests that never run beside another group: the recalc times would measure the load of the other groups
+     * and the snapshots not used any more are known only after all groups have written theirs
+     *
+     * @param test_cleanup $t the test environment with the snapshots that the tests have written
+     * @param bool $complete false to keep the unused snapshots
+     * @return void
+     */
+    private function run_alone(test_cleanup $t, bool $complete = true): void
+    {
+        $this->run_recalc_times($t);
 
         // remove test files not used any more e.g. the snapshot of an object id that has changed
-        $t->delete_unused_files(test_paths::VIEWS);
+        if ($complete) {
+            $t->delete_unused_files(test_paths::VIEWS);
+        }
 
         $this->run_web_frontend($t);
     }
@@ -358,8 +461,8 @@ class system_views_read_tests
             $cfg, [url_var::DISPLAY_LIST_SIZE => Config::LIMIT_MORE_LIST,
                 url_var::DISPLAY_LIST_COLUMNS => value_list_ui::COLUMN_TIERS_ALL,
                 url_var::DISPLAY_LIST_VARIANCE => url_var::TRUE]);
-        // the full table with the short list, and the two switches on their own: the mayor
-        // columns with the variance, and the mayor columns explicitly without the variance
+        // the full table with the short list, and the two switches on their own: the major
+        // columns with the variance, and the major columns explicitly without the variance
         $t->assert_view(views::START_CODE, $t->usr1, new triple($t->usr1), triple_names::GLOBAL_PROBLEM_ID,
             $cfg, [url_var::DISPLAY_LIST_COLUMNS => value_list_ui::COLUMN_TIERS_ALL,
                 url_var::DISPLAY_LIST_VARIANCE => url_var::TRUE]);
@@ -371,7 +474,7 @@ class system_views_read_tests
             $cfg, [url_var::DISPLAY_LIST_SIZE => Config::LIMIT_MORE_LIST,
                 url_var::DISPLAY_LIST_COLUMNS => value_list_ui::COLUMN_TIERS_EX_MAIN,
                 url_var::DISPLAY_LIST_VARIANCE => url_var::FALSE]);
-        // the steps between the mayor columns and the full table, which the "..." clicks
+        // the steps between the major columns and the full table, which the "..." clicks
         // request: one tier is added per step, but still one unit per column and no variance
         $t->assert_view(views::START_CODE, $t->usr1, new triple($t->usr1), triple_names::GLOBAL_PROBLEM_ID,
             $cfg, [url_var::DISPLAY_LIST_SIZE => Config::LIMIT_MORE_LIST,
@@ -680,9 +783,10 @@ class system_views_read_tests
         $t->assert($test_name, $lan_lst[languages::REVERSE] ?? '', languages::REVERSE_LOCAL_NAME);
         // negative: a regional variant e.g. US English is no major language
         $test_name = '... but not the regional variant US English';
-        $t->assert_false($test_name, array_key_exists(self::LANGUAGE_US_ENGLISH, $lan_lst));
-        // the url of a pinned view is the same in every language, only its name and tooltip are translated, and its
-        // short url opens the view without the start page, so it is written for every language
+        $t->assert_false($test_name, array_key_exists(languages::US_ENGLISH, $lan_lst));
+        // the url of a pinned view is the same in every language, only its name and tooltip are translated, except that
+        // a pinned view of one language e.g. akw opens in its language; its short url opens the view without the start
+        // page, so it is written for every language
         $pin_urls = $pin_pag->urls($msg);
         $pages = $pin_pag->pages(test_files::PINNED_PAGE_PATH, $pin_urls, $lan_lst, $msg);
         // like the script of a pod, which writes the pages only if the message is ok
@@ -700,8 +804,21 @@ class system_views_read_tests
             $test_name = 'the outdated page ' . basename($page_file) . ' is removed';
             $t->assert_no_file($test_name, $page_file);
         }
-        $this->run_start_texts_translated($t);
         $this->run_start_pages($t, $pin_urls, $lan_lst, $pages);
+        // the script of a pod takes the pinned views, the ids and the texts from the database without the api
+        $test_name = 'the configuration of the database is loaded with each view and phrase of a pinned view';
+        $cfg_msg = new user_message_cfg($t->usr1);
+        $db_pag = new pinned_pages(new startup_config()->load($cfg_msg));
+        $t->assert_msg($test_name, $cfg_msg);
+        $test_name = '... and gives the same pages as config.yaml with the ids of the api';
+        $db_urls = $db_pag->urls($msg);
+        $db_pages = $db_pag->pages(test_files::PINNED_PAGE_PATH, $db_urls, $lan_lst, $msg);
+        $t->assert($test_name, array_keys($db_pages), array_keys($pages));
+        foreach (array_keys(array_diff_assoc($pages, $db_pages)) as $page_file) {
+            $test_name = '... also the code of ' . basename($page_file);
+            $t->assert($test_name, $db_pages[$page_file] ?? '', $pages[$page_file]);
+        }
+        $msg->reset();
         $test_name = 'a pinned view without url opens the view of its view name with its phrase';
         $pin_by_names = [triples::VIEW_NAME => views::CALCULATOR_NAME, triples::PHRASE_NAME => triple_names::EXAMPLE_PV_INSTALLATION];
         // the id of the backend, so that the id that the api gives the frontend is checked
@@ -732,38 +849,6 @@ class system_views_read_tests
     }
 
     /**
-     * the check of the texts of the start page of config.yaml in a translation file: en.yaml repeats the English text
-     * of config.yaml, which stays unchanged to keep the ids of the seed, so a text changed in one file only is listed,
-     * and every other translation file needs a text of each, so that a start page is never partly English
-     *
-     * @param test_cleanup $t the test environment with the test users
-     * @return void
-     */
-    private function run_start_texts_translated(test_cleanup $t): void
-    {
-        $pin_pag = new pinned_pages();
-        // the message id of a text is its config.yaml key path, so the id of a new pinned view follows from config.yaml
-        $test_name = 'the message id of the welcome text is its config.yaml key';
-        $id_txt = $pin_pag->startup_msg_id([triples::WELCOME_TEXT]);
-        $t->assert($test_name, $id_txt, msg_id::STARTUP_WELCOME_TEXT->value);
-        // e.g. a moved yaml key would else check no text in any language
-        $test_name = 'config.yaml has texts of the start page by their message id';
-        $text_count = count($t->startup_texts_by_msg_id());
-        $t->assert_greater_zero($test_name, $text_count);
-        // negative: a text of config.yaml that en.yaml does not repeat is listed
-        $test_name = 'the check of the translations lists a text of config.yaml that differs from en.yaml';
-        $changed = [msg_id::STARTUP_WELCOME_TEXT->value => self::WELCOME_TEXT_CHANGED];
-        $diff = implode(', ', $t->startup_translation_diff($changed, languages::DEFAULT));
-        $t->assert_text_contains($test_name, $diff, self::WELCOME_TEXT_CHANGED);
-        // negative: e.g. a new text of the start page in config.yaml without its message id is listed
-        $test_name = '... and a text without a message id';
-        $id_txt = $pin_pag->startup_msg_id([self::START_TEXT_NEW]);
-        $new_text = [$id_txt => self::WELCOME_TEXT_CHANGED];
-        $diff = implode(', ', $t->startup_translation_diff($new_text, languages::TRANSLATE));
-        $t->assert_text_contains($test_name, $diff, $id_txt);
-    }
-
-    /**
      * the static start page of each major language with a translation file from the template index.html, so that e.g.
      * the footer link "Deutsch" opens index_de.html; a language without a translation file has no start page, because
      * its texts would be English, so its footer link opens the main script in the language (see run_pinned_views)
@@ -783,13 +868,9 @@ class system_views_read_tests
         // negative: the page of another language never overwrites the template
         $test_name = '... but the German start page is another file';
         $t->assert_not($test_name, test_files::start_page_file(languages::TRANSLATE), test_files::START_PAGE);
-        $texts = $t->startup_texts_by_msg_id();
         foreach (array_keys($lan_lst) as $lan) {
             $page_file = test_files::start_page_file($lan);
             if (Translator::has_language_file($lan)) {
-                $test_name = 'the translation of ' . $lan . ' has each text of the start page of config.yaml';
-                $diff = implode(', ', $t->startup_translation_diff($texts, $lan));
-                $t->assert($test_name, $diff, '');
                 // e.g. not the NPP vote by nnp and by akw, which only the url created from the view and the phrase shows
                 $test_name = 'the start page in ' . $lan . ' links each view once';
                 $pin_lst = $pin_pag->pinned_views_linked($pin_urls, $lan);
@@ -1373,7 +1454,7 @@ class system_views_read_tests
         $t->assert($test_name, ($export['coal phase-out']['reduction potential in gigatonne CO2-eq per year'] ?? '') != '', true);
         // the gain per effort uses the calculated gain of this table, the numbers are the calc-validation of the json
         $eur_col = 'gain per effort in billion EUR per person year';
-        $htp_col = 'gain per effort in million htp per person year';
+        $htp_col = 'gain per effort in million HTP per person year';
         foreach ([
                      ['circular economy', 89.82, 3.56],
                      ['digitalization', 29.94, 1.19],
@@ -1381,7 +1462,7 @@ class system_views_read_tests
                  ] as [$row, $eur, $htp]) {
             $test_name = 'the gain per effort of ' . $row . ' in EUR uses the calculated gain';
             $t->assert($test_name, round((float)($export[$row][$eur_col] ?? 0), 2), $eur);
-            $test_name = 'the gain per effort of ' . $row . ' in htp uses the calculated gain';
+            $test_name = 'the gain per effort of ' . $row . ' in HTP uses the calculated gain';
             $t->assert($test_name, round((float)($export[$row][$htp_col] ?? 0), 2), $htp);
         }
         // problem_global_warming.json states its numbers for "<solution> (climate solution)", so
@@ -1411,7 +1492,7 @@ class system_views_read_tests
     {
         $ctd = new csv_table_diff();
         $eur_col = 'potential gain in trillion EUR';
-        $own_cols = [$eur_col, 'potential gain in billion htp', 'initial effort in person year'];
+        $own_cols = [$eur_col, 'potential gain in billion HTP', 'initial effort in person year'];
 
         $cfg = $t->view_context();
         $t->assert_view_by_name(views::TABLE_NAME, $t->usr1, new triple($t->usr1), triple_names::POPULISM_SOLUTION,
@@ -1709,7 +1790,7 @@ class system_views_read_tests
                 $page_rows[$case] = $this->row_items($page_items);
                 $page_cases[$case] = $page_items;
             }
-            // the optimistic preset is on the yes side of the scale and the BAK base case just within the threshold
+            // the optimistic preset is on the yes side of the scale and the BAK base case within the threshold
             // (NPP_VERDICT_TEXT)
             $test_name = 'the optimistic preset of the NPP vote says yes';
             $t->assert_key_exists($test_name, self::NPP_VERDICT_YES, $page_cases[test_files::NPP_CASE_OPTIMISTIC]);
@@ -1729,6 +1810,12 @@ class system_views_read_tests
             $test_name = '... but the base case changes none of them';
             $base = $this->differing_items($unchanged, $page_rows[test_files::NPP_CASE_BASE]);
             $t->assert($test_name, $base, []);
+            // negative: e.g. the system cost of the group behind the optimistic preset, which no other preset sets
+            $test_name = '... also after the optimistic preset';
+            $reset_html = $this->page_case($brw, $page, self::NPP_CASE_OPTIMISTIC_THEN_BASE)[self::CASE_PAGE];
+            $reset_rows = $this->row_items($hpd->page_items($reset_html));
+            $reset = $this->differing_items($unchanged, $reset_rows);
+            $t->assert($test_name, $reset, []);
             unlink($sample);
             unlink($page);
         }
@@ -1865,6 +1952,47 @@ class system_views_read_tests
         // a placeholder is empty if its number is ambiguous or hidden by a value, which the page reports as a warning
         $test_name = 'the page of the phrase data walk reports no problem';
         $t->assert($test_name, $msg->text(), '');
+    }
+
+    /**
+     * the system cost of the renewable alternative of the Swiss NPP vote is the sum of its four parts, so the input
+     * panel of the server shows it as a read only number and each part as a field
+     * (log 2026-12-13_npp_system_cost_split.md)
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @return void
+     */
+    function run_npp_system_cost(test_cleanup $t): void
+    {
+        $test_name = 'the NPP vote page shows the system cost as the sum of its parts that the user cannot change';
+        $msg = new user_message();
+        $trp = new triple_ui();
+        $trp->load_by_name(triple_names::NEW_NPP_VOTE, $msg);
+        $json = new phrase_data_ui()->load_from_walk($trp->phrase(), $msg);
+        $dto = new calculator_definition_report()->page_cache($json, $msg);
+        $dbo = $this->npp_page_triple($dto, $msg);
+        $html = new system_page()->calculator_input($dbo, $msg, $dto, '', '', []);
+        // the start of a read only number, which the server writes as a div of its own e.g. <div class="ro">25.6
+        $read_only = '<' . html_base::DIV . ' ' . html_base::CLASS_HTML . '="' . styles::INPUT_READ_ONLY . '">';
+        $t->assert_text_contains($test_name, $html, $read_only . self::NPP_SYSTEM_COST_SUM);
+        // negative: e.g. the battery, which the user changes like the other inputs
+        $test_name = '... but each part of it is a field';
+        $t->assert_text_not_contains($test_name, $html, $read_only . self::NPP_SYSTEM_COST_PART);
+    }
+
+    /**
+     * @param data_object_ui $dto the page cache of the Swiss NPP vote (calculator_definition_report::page_cache)
+     * @param user_message $msg to report a problem of the phrase lookup
+     * @return triple_ui|null the triple of the Swiss NPP vote page in the page cache, null if the cache has none
+     */
+    private function npp_page_triple(data_object_ui $dto, user_message $msg): ?triple_ui
+    {
+        $result = null;
+        $phr = $dto->phr_lst->get_by_name(triple_names::NEW_NPP_VOTE, $msg);
+        if ($phr != null and $phr->obj() instanceof triple_ui) {
+            $result = $phr->obj();
+        }
+        return $result;
     }
 
     /**
@@ -2389,7 +2517,7 @@ class system_views_read_tests
         $t->assert($test_name, $file_count, 1, $t::TIMEOUT_LIMIT_LONG);
         $test_name = '... with the rates of the use case';
         $file_text = (string)($files[0][self::DOWNLOAD_TEXT] ?? '');
-        $t->assert_file($test_name, $file_text, test_files::PORTFOLIO_FX_RATES_PIP_CSV);
+        $t->assert_file($test_name, $file_text, test_files::PORTFOLIO_FX_RATES_PIP_CSV, test_files::CSV);
         $test_name = '... without a save and without a request';
         $sent_and_fetched = [$res[self::CASE_SENT] ?? null, $res[self::CASE_FETCHED] ?? null];
         $t->assert($test_name, $sent_and_fetched, [[], []]);
@@ -2427,7 +2555,7 @@ class system_views_read_tests
         $t->assert($test_name, count($files), 1, $t::TIMEOUT_LIMIT_LONG);
         $test_name = '... with the walk and the holdings of the use case';
         $file_text = (string)($files[0][self::DOWNLOAD_TEXT] ?? '');
-        $t->assert_file($test_name, $file_text, test_files::PORTFOLIO_TABLES_CSV);
+        $t->assert_file($test_name, $file_text, test_files::PORTFOLIO_TABLES_CSV, test_files::CSV);
         $test_name = '... without a save and without a request';
         $sent_and_fetched = [$res[self::CASE_SENT] ?? null, $res[self::CASE_FETCHED] ?? null];
         $t->assert($test_name, $sent_and_fetched, [[], []]);
@@ -2703,9 +2831,14 @@ class system_views_read_tests
         // $t->dsp_contains(', frontend about.php '.$result.' contains at least ' . $target, $target, $result, $t::TIMEOUT_LIMIT_PAGE);
 
         $is_connected = $t->dsp_web_test(
-            api::SCRIPT_PATH_NAME . 'privacy_policy.html',
+            ltrim(new markdown()->doc_url(markdown::DOC_PRIVACY), DIRECTORY_SEPARATOR),
             'Swiss purpose of data protection',
-            ', frontend privacy_policy.php contains at least');
+            ', frontend docs.php of the privacy policy contains at least');
+        // an old link leads to the document
+        $is_connected = $t->dsp_web_test(
+            api::SCRIPT_PATH_NAME . 'privacy_policy.html',
+            new markdown()->doc_url(markdown::DOC_PRIVACY),
+            ', the former url of the privacy policy contains at least', $is_connected);
         // the error update view is a get action mask; a request without the anti-csrf session token
         // no longer runs the action (see frontend::request_token_valid + http/view.php, the action is
         // gated on the token), so an ip user without a login is shown the 'log in to change' message

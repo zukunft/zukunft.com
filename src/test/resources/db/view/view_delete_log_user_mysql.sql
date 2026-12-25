@@ -5,7 +5,6 @@ CREATE PROCEDURE view_delete_log_user
      _field_id_view_name smallint,
      _view_name          text,
      _view_id            bigint)
-
 BEGIN
 
     INSERT INTO changes ( user_id, change_action_id, change_field_id,    old_value, row_id)
@@ -18,6 +17,9 @@ BEGIN
        AND language_id = 1;
 
 END;
+
+PREPARE view_delete_log_user_call FROM
+    'SELECT view_delete_log_user (?,?,?,?,?)';
 
 SELECT view_delete_log_user
        (3,

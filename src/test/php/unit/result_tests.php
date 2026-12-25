@@ -48,10 +48,12 @@ use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_list;
 use Zukunft\ZukunftCom\main\php\cfg\result\result;
 use Zukunft\ZukunftCom\main\php\cfg\result\result_list;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\value\value_list;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\result_fields;
 use Zukunft\ZukunftCom\main\php\shared\const\results;
+use Zukunft\ZukunftCom\main\php\shared\const\values;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
@@ -80,6 +82,7 @@ include_once paths::MODEL_GROUP . 'result_id.php';
 include_once paths::MODEL_RESULT . 'result_list.php';
 include_once paths::MODEL_VALUE . 'value_list.php';
 include_once paths::SHARED . 'json_fields.php';
+include_once paths::SHARED_CONST . 'values.php';
 include_once paths::SHARED_CONST . 'words.php';
 include_once paths::SHARED_CONST_FIELDS . 'result_fields.php';
 include_once paths::SHARED_ENUM . 'messages.php';
@@ -211,6 +214,37 @@ class result_tests
         $t->assert_sql_update_user($sc, $res_main, $db_res_main, []);
         $t->assert_sql_update_user($sc, $res, $db_res, []);
         $t->assert_sql_update_user($sc, $usr_res_big_ex, $usr_db_res_big, []);
+        foreach ([$res_prime, $res_main, $res, $res_big] as $res_mark) {
+            $this->assert_sql_mark_of_all($t, $sc, $res_mark);
+        }
+        $test_name = 'the mark of a main result selects the row by the formula and not by the first phrase';
+        $sc->reset(sql_db::POSTGRES);
+        $mark_par = $t_res->result_main_max()->sql_mark_of_all($sc, true, false)->par;
+        $mark_frm_id = $mark_par[1] ?? 0;
+        $t->assert($test_name, $mark_frm_id, formula_names::SCALE_TO_SEC_ID);
+        // the owner cannot be calculated again, so only this change of a result is logged
+        foreach ([$t_res->result_prime(), $t_res->result_main(), $t_res->result(), $t_res->result_big()] as $res_own) {
+            $res_own->set_last_update(new DateTime(values::TIME));
+            $t->assert_sql_update_owner($sc, $t->usr2, $res_own);
+            // negative: no statement if the owner stays the same
+            $test_name = 'no statement for the same owner of ' . $res_own->dsp_id();
+            $msg_adm = new user_message($t->usr_admin);
+            $qp_name = $res_own->clone_all()->sql_update_owner($sc, $res_own, $msg_adm)?->name;
+            $t->assert_null($test_name, $qp_name);
+            // negative: no right, so the owner is not changed without any read or write
+            $test_name = '... and a user who is no admin cannot take it over';
+            $t->assert_false($test_name, $res_own->take_ownership(new user_message($t->usr1)));
+        }
+        // a result that its source group has moved to the standard table is selected and logged by its text key
+        $test_name = 'the owner change of a moved result selects and logs the row by its text key';
+        $db_moved = $t_res->result_src_grp_big();
+        $res_moved = $t_res->result_src_grp_big();
+        $res_moved->set_user($t->usr2);
+        $moved_par = $res_moved->sql_update_owner($sc, $db_moved, new user_message($t->usr_admin))?->par ?? [];
+        $t->assert_true($test_name, in_array($db_moved->id(), $moved_par, true));
+        // negative: the id of its prime group is no key of the standard table
+        $test_name = '... and not by the id of its prime group';
+        $t->assert_false($test_name, in_array($db_moved->grp()->id(), $moved_par, true));
         $test_name = 'no user row update of a result if the user row has already all overwrites';
         $qp = $usr_db_res_big->sql_update_user($sc, $usr_db_res_big, $msg, new sql_type_list());
         $qp_name = $qp?->name;
@@ -258,6 +292,98 @@ class result_tests
         $test_name = '... and a number without a stored one';
         $res->set_number(null);
         $t->assert_true($test_name, $res->differs_from_stored(self::TIE_TARGET));
+
+        // the job calculates a result again if its source group has all phrases of the changed number
+        $t->subheader($ts . 'source phrases');
+        $t_grp = new test_groups($t);
+        $res_src = $t_res->result_src_grp_big();
+        $src_ids = $t_grp->group_16()->phrase_list()->id_lst();
+        $test_name = 'a result is calculated of the phrases of its source group';
+        $t->assert_true($test_name, $res_src->has_source_phrases($src_ids));
+        $test_name = '... and of a part of them';
+        $t->assert_true($test_name, $res_src->has_source_phrases([$src_ids[0]]));
+        // negative: one phrase outside the source group is enough
+        $test_name = '... but not of a phrase that is not in the source group';
+        $t->assert_false($test_name, $res_src->has_source_phrases([$src_ids[0], word_names::POVERTY_ID]));
+        $test_name = '... also not of the phrases of the source group that it had before';
+        $res_src->set_src_grp($t_grp->group_prime_3());
+        $t->assert_false($test_name, $res_src->has_source_phrases($src_ids));
+
+        // the job of a deleted value ends without a number and without an error for a result that has lost its input
+        $t->subheader($ts . 'lost input');
+        $test_name = 'a result that misses a needed value has lost its input';
+        $res_missing = $t_res->result_simple();
+        $res_missing->val_missing = true;
+        $t->assert_true($test_name, result::lost_input([$res_missing]));
+        // negative: a result with all its values is no lost input, so a recalculation without one number is reported
+        $test_name = '... but not a result with all its values';
+        $t->assert_false($test_name, result::lost_input([$res_missing, $t_res->result_simple()]));
+        $test_name = '... and not a row without any result';
+        $t->assert_false($test_name, result::lost_input([]));
+
+        // the number of a result that has lost its input is kept in the user row marked as outdated
+        $t->subheader($ts . 'outdated');
+        $test_name = 'the update of the user row of an outdated result sets the mark';
+        $res_old = $t_res->result_simple();
+        $res_old->outdated = true;
+        $usr_tbl = new sql_type_list([sql_type::USER]);
+        $fld_lst = $res_old->db_fields_changed($t_res->result_simple(), $msg, $usr_tbl);
+        $t->assert($test_name, $fld_lst->get_value(result_fields::FLD_OUTDATED), 1);
+        $test_name = '... and a number calculated again sets the user row to current';
+        $fld_lst = $t_res->result_simple()->db_fields_changed($res_old, $msg, $usr_tbl);
+        $t->assert($test_name, $fld_lst->get_value(result_fields::FLD_OUTDATED), 0);
+        $test_name = '... also for a new user row, so that it does not get the mark of the standard result';
+        $usr_ins = new sql_type_list([sql_type::USER, sql_type::INSERT]);
+        $fld_lst = $t_res->result_simple()->db_fields_changed($t_res->result_simple(), $msg, $usr_ins);
+        $t->assert($test_name, $fld_lst->get_value(result_fields::FLD_OUTDATED), 0);
+        $test_name = 'the standard result of all users gets the mark';
+        $fld_lst = $res_old->db_fields_changed($t_res->result_simple(), $msg);
+        $t->assert($test_name, $fld_lst->get_value(result_fields::FLD_OUTDATED), 1);
+        $test_name = '... and a number calculated again clears it';
+        $fld_lst = $t_res->result_simple()->db_fields_changed($res_old, $msg);
+        $t->assert_true($test_name, $fld_lst->has_name(result_fields::FLD_OUTDATED));
+        $t->assert_null($test_name, $fld_lst->get_value(result_fields::FLD_OUTDATED));
+        // negative: the pure key value table has no mark and an unchanged mark is not written
+        $test_name = '... but the key value table of the standard results has no mark';
+        $fld_lst = $res_old->db_fields_changed($t_res->result_simple(), $msg, new sql_type_list([sql_type::STANDARD]));
+        $t->assert_false($test_name, $fld_lst->has_name(result_fields::FLD_OUTDATED));
+        $test_name = '... and an update of a current result writes none';
+        $fld_lst = $t_res->result_simple()->db_fields_changed($t_res->result_simple(), $msg, $usr_tbl);
+        $t->assert_false($test_name, $fld_lst->has_name(result_fields::FLD_OUTDATED));
+        // one update for the standard result and one for the rows of all users (result::save_mark_of_all)
+        $test_name = 'the mark of the rows of all users is set without selecting a user';
+        $sql_all = $res_old->sql_mark_of_all(new sql_creator(), true, true)->sql;
+        $t->assert_text_contains($test_name, $sql_all, 'user_results');
+        $t->assert_text_not_contains($test_name, $sql_all, user_db::FLD_ID);
+        $test_name = '... and the mark of the standard result in the main table';
+        $sql_std = $res_old->sql_mark_of_all(new sql_creator(), true, false)->sql;
+        $t->assert_text_contains($test_name, $sql_std, result_fields::FLD_OUTDATED);
+        $t->assert_text_not_contains($test_name, $sql_std, 'user_results');
+        $test_name = 'each save of a standard number clears the mark of all, also after the job of another user';
+        $t->assert_false($test_name, result::mark_of_all(true, true, true));
+        $test_name = '... also if the job may not change the standard result';
+        $t->assert_false($test_name, result::mark_of_all(true, true, false));
+        $test_name = 'a lost input of the standard result marks all instead of clearing';
+        $t->assert_true($test_name, result::mark_of_all(false, true, true));
+        // negative: the number of a user and the lost input of a user change only the row of the user
+        $test_name = '... but the number of a user changes only the row of the user';
+        $t->assert_null($test_name, result::mark_of_all(true, false, true));
+        $test_name = '... and a lost input of a user marks only the row of the user';
+        $t->assert_null($test_name, result::mark_of_all(false, false, false));
+        $test_name = 'a user without an own row sees the mark of the standard result';
+        $t->assert_true($test_name, result::outdated_of_rows(true, null));
+        $test_name = '... and a user with an own outdated row its own mark';
+        $t->assert_true($test_name, result::outdated_of_rows(false, 1));
+        // negative: an own current row wins over the standard mark and a current result has none
+        $test_name = '... but not a user whose own row is current';
+        $t->assert_false($test_name, result::outdated_of_rows(true, 0));
+        $test_name = '... and not a user of a current standard result';
+        $t->assert_false($test_name, result::outdated_of_rows(false, null));
+        $test_name = 'the api json of an outdated result has the mark';
+        $t->assert_true($test_name, $res_old->api_json_array([], $msg)[json_fields::OUTDATED] ?? false);
+        $test_name = '... but not the api json of a current result';
+        $t->assert_false($test_name, array_key_exists(json_fields::OUTDATED, $t_res->result_simple()->api_json_array([], $msg)));
+        $msg->reset();
 
         $t->subheader($ts . 'api mapper');
         $test_name = 'the number of the api json is the number of the result';
@@ -839,6 +965,23 @@ class result_tests
         if ($result) {
             $sc->reset(sql_db::MYSQL);
             $t->assert_qp($res->sql_insert($sc, $msg), $sc->db_type, '', self::SQL_EXT_MOVED);
+        }
+    }
+
+    /**
+     * check the update of the outdated mark of the standard result and of the rows of all users
+     *
+     * @param test_cleanup $t the testing object with the error counter
+     * @param sql_creator $sc the sql creator that does not need a real database
+     * @param result $res the result whose table type is checked
+     */
+    private function assert_sql_mark_of_all(test_cleanup $t, sql_creator $sc, result $res): void
+    {
+        foreach ([false, true] as $usr_rows) {
+            foreach ([sql_db::POSTGRES, sql_db::MYSQL] as $db_type) {
+                $sc->reset($db_type);
+                $t->assert_qp($res->sql_mark_of_all($sc, true, $usr_rows), $db_type);
+            }
         }
     }
 

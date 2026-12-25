@@ -80,8 +80,8 @@ class triple_read_tests
         // load the words used for testing the triples (Zurich (city) and Zurich (canton)
         $wrd_zh = $t_db->load_word($msg, word_names::ZH);
         $wrd_canton = $t_db->load_word($msg, word_names::CANTON);
-        // create the group test word
-        $wrd_company = $t_db->test_word($msg, word_names::COMPANY);
+        // only loaded, because company is a seed word and a read test never writes (test/test_installation.php)
+        $wrd_company = $t_db->load_word($msg, word_names::COMPANY);
 
         $t->subheader($ts . 'load');
         $test_name = 'load triple ' . triple_names::MATH_CONST . ' by name and id';

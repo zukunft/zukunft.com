@@ -286,7 +286,7 @@
     },
     {
         "id": 364,
-        "name": "htp",
+        "name": "HTP",
         "description": "the symbol used in formulas for happy time points",
         "type_id": 2,
         "class": "word"

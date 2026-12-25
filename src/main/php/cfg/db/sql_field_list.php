@@ -90,6 +90,27 @@ class sql_field_list
     }
 
     /**
+     * insert a field at the given position e.g. because mysql needs the values in the order of the sql text
+     *
+     * @param int $pos the position of the new field starting with zero
+     * @param string $name the name of the field or empty for a repeated parameter
+     * @param string|int|float|DateTime|null $value the value of the new field
+     * @param sql_par_type $type the sql type of the new field
+     * @return void
+     */
+    function insert_field(
+        int                            $pos,
+        string                         $name,
+        string|int|float|DateTime|null $value,
+        sql_par_type                   $type
+    ): void
+    {
+        $this->add_field($name, $value, $type);
+        $fvt = array_pop($this->lst);
+        array_splice($this->lst, $pos, 0, [$fvt]);
+    }
+
+    /**
      * add a value without name e.g. for the sql function Now()
      *
      * @param string $value

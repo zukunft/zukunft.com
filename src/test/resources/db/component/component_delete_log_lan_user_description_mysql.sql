@@ -6,7 +6,6 @@ CREATE PROCEDURE component_delete_log_lan_user_description
      _description          text,
      _language_id          smallint,
      _component_id         bigint)
-
 BEGIN
 
     INSERT INTO changes ( user_id, change_action_id, change_field_id,      old_value,   row_id,       language_id)
@@ -19,6 +18,9 @@ BEGIN
        AND language_id = _language_id;
 
 END;
+
+PREPARE component_delete_log_lan_user_description_call FROM
+    'SELECT component_delete_log_lan_user_description (?,?,?,?,?,?)';
 
 SELECT component_delete_log_lan_user_description
        (3,

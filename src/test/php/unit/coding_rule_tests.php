@@ -43,6 +43,7 @@ include_once paths::MODEL_LOG . 'change_field.php';
 include_once paths::MODEL_LOG . 'change_table.php';
 include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED_CONST_FIELDS . 'fields.php';
+include_once paths::MODEL_VIEW . 'term_view.php';
 include_once paths::SHARED_ENUM . 'user_statuum.php';
 include_once paths::SHARED_TYPES . 'component_types.php';
 include_once paths::SHARED . 'library.php';
@@ -140,6 +141,7 @@ use Zukunft\ZukunftCom\test\php\create\test_db_load;
 use Zukunft\ZukunftCom\test\php\const\word_names;
 use Zukunft\ZukunftCom\test\php\const\triple_names;
 use Zukunft\ZukunftCom\main\php\cfg\verb\verb_list;
+use Zukunft\ZukunftCom\main\php\cfg\view\term_view;
 use ReflectionClass;
 use ReflectionClassConstant;
 use ReflectionMethod;
@@ -159,6 +161,10 @@ class coding_rule_tests
     // a language without a translation file and a message id that no translation file has, for the negative tests
     const string TRANSLATION_NO_FILE = 'system_test_no_file';
     const string TRANSLATION_NO_TEXT = 'system_test_no_text';
+    // a welcome text that en.yaml does not have and the key of a text of the start page that config.yaml does not have,
+    // which the check of the translations of the start page lists
+    const string WELCOME_TEXT_CHANGED = 'Welcome to a changed zukunft.com.';
+    const string START_TEXT_NEW = 'new text';
     // a markdown text with a heading in a code block, which is no heading, and its headings per level
     const array HEADING_SAMPLE = ['# Title', 'text', '```', '# a comment of a script', '```', '## Part', '  ## Indented part'];
     const array HEADING_SAMPLE_COUNTS = ['#' => 1, '##' => 2];
@@ -171,6 +177,11 @@ class coding_rule_tests
         . 'except in the system language, which shows the message id itself, and each document of the about page '
         . 'needs a translation with the same headings per level, which src/main/resources/translations/docs.csv names' . "\n\n";
     const string TRANSLATION_FINDINGS_NONE = 'no findings';
+    // the German names of the word "percent" for the tests of the translation checks of json_validation
+    const string TRL_NAME_DE = 'Prozent';
+    const string TRL_NAME_DE_OTHER = 'Prozentsatz';
+    // the English description of the word "percent", which each main language needs a translation of
+    const string TRL_DESCRIPTION = 'a number of hundredths';
     // word names for the tests of the joined word checks of json_validation
     const string WORD_HYPHEN = 'smoke-free';
     const string WORD_HYPHEN_PROPER = 'Guinea-Bissau';
@@ -189,6 +200,9 @@ class coding_rule_tests
     const array WORD_PROPER_COMBINED_PARTS = ['south', 'africa'];
     const string WORD_PROPER_BRACKET = 'Saint Martin (French part)';
     const string WORD_PROPER_LOWER_PART = 'Saint Martin french part';
+    // the label of a wikidata item with a lower case part and its key, as the wikidata import of the dollar writes it
+    const string WORD_WIKIDATA = 'United States dollar';
+    const string WORD_WIKIDATA_KEY = 'Q4917';
     const string WORD_ISIN = 'DE000BASF111';
     const string WORD_ISIN_WRONG_CHECK_DIGIT = 'DE000BASF112';
     const string WORD_ISIN_COMBINED = 'US02209S1033';
@@ -278,6 +292,11 @@ class coding_rule_tests
     // a date of a json field formatted by a literal e.g. $vars[json_fields::TIME] = $time->format('Y-m-d')
     // instead of DateTimeInterface::ATOM or a named const, so that every json date has the same format
     const string JSON_DATE_LITERAL_PATTERN = '/\$vars\[.*->format\(\s*[\'"]/';
+    // a pinned database id of a view or a verb or a list of them, but not a list of code ids e.g. views::ADD_MASKS_CODE_IDS
+    const string PINNED_ID_PATTERN = '/\b(?:views?|verbs)(?:_shared)?::(?!\w*_CODE_IDS?\b)[A-Z]\w*_IDS?\b/';
+    // the only functions of the production code that use pinned ids: the dummy list of the unit tests and the link that
+    // the setup writes to the still empty database, whose system rows always have the pinned ids
+    const array PINNED_ID_METHODS = [[verb_list::class, 'load_dummy'], [term_view::class, 'set_math_start']];
     // the creation of the bare shared message, which an http entry point replaces by the message of its layer
     const string BARE_MESSAGE_MARK = 'new Message(';
     // the file extension of a php class file e.g. of an enum class that is named like its code link csv
@@ -389,7 +408,8 @@ class coding_rule_tests
 
         // each math operation has one symbol, so a formula of the data uses no second spelling
         $test_name = 'no formula of the data uses a second symbol of a math operation';
-        $t->assert($test_name, $mth->symbols_to_replace($mth->data_expressions()), []);
+        // reads all json files of the data
+        $t->assert($test_name, $mth->symbols_to_replace($mth->data_expressions()), [], $t::TIMEOUT_LIMIT_LONG);
         $test_name = 'a second symbol of a math operation is reported with the symbol to use';
         $t->assert($test_name, $mth->symbols_to_replace(['"a" = 2 × 3']), ['× instead of *: "a" = 2 × 3']);
         // negative: the symbol to use and a phrase name in quotes are not reported
@@ -467,6 +487,12 @@ class coding_rule_tests
         $t->assert($test_name, array_map(fn($sec) => [$sec[0], $sec[1]], $sec_lst), [
             ['Start of all zukunft.com tests', 2.0], ['unit word', 3.0], ['unit word sql read', 5.0],
             ['db write word', 20.0], ['db read word', 1.0], ['unit verb', 9.0]]);
+        // the groups run at the same time (test_processes), so the output of the next group starts with an earlier time
+        $test_name = 'a section ends with its last line if the next group has started earlier';
+        $grp_log = "010.0000 db read a\n015.0000 updated a.html\n002.0000 db read b\n008.0000 updated b.html\n020.0000 db read c\n";
+        $grp_lst = $tim->sections($grp_log);
+        $t->assert($test_name, array_map(fn($sec) => [$sec[0], $sec[1]], $grp_lst),
+            [['db read a', 5.0], ['db read b', 18.0], ['db read c', 0.0]]);
         $test_name = 'the time of the sections is summed by the first word of the header';
         $t->assert($test_name, $tim->sums($sec_lst, 1), ['db' => 21.0, 'unit' => 17.0, 'Start' => 2.0]);
         $test_name = '... and by the first two words, the slowest first';
@@ -603,6 +629,7 @@ class coding_rule_tests
         $t->subheader($ts . 'config.yaml consistency');
         $this->config_yaml_word_triple_tests($t);
         $this->config_yaml_theme_fallback_tests($t);
+        $this->config_yaml_start_texts_translated_tests($t);
 
         $t->subheader($ts . 'translations');
         $missing = $this->translation_file_tests($t);
@@ -619,6 +646,7 @@ class coding_rule_tests
         $this->json_mandatory_value_tests($t);
         $this->json_value_number_type_tests($t);
         $this->json_source_link_tests($t);
+        $this->json_translation_tests($t);
         $this->json_view_component_defined_tests($t);
         $this->json_section_covered_tests($t);
         $this->json_file_loaded_tests($t);
@@ -628,6 +656,9 @@ class coding_rule_tests
         $this->verb_group_tests($t);
         $this->verb_code_read_tests($t);
         $this->json_verb_defined_tests($t);
+
+        $t->subheader($ts . 'pinned ids');
+        $this->php_no_pinned_id_tests($t);
 
         $t->subheader($ts . 'path consts');
         $this->php_path_const_tests($t);
@@ -645,7 +676,8 @@ class coding_rule_tests
 
     /**
      * check that a value found by test_db_load::add_value is registered for the cleanup only if
-     * it has a test word, so that a value left by a stopped run is removed, but never a seed value
+     * it has a test word, so that a value left by a stopped run is removed, but never a seed value,
+     * and that the expected type lists are never written with a test word
      *
      * @param test_cleanup $t the test harness used for the assertion
      */
@@ -665,6 +697,16 @@ class coding_rule_tests
         $t->assert_false($test_name, $t_db->has_test_word_name($names));
         $test_name = '... and nor is a value without words';
         $t->assert_false($test_name, $t_db->has_test_word_name([]));
+
+        // the expected type lists are never written with a test word in the system phrases
+        $phrases = [[json_fields::NAME => words::PCT], [json_fields::NAME => word_names::TEST_CHF]];
+        $api_json = [json_fields::BODY => [json_fields::LIST_SYSTEM_PHRASES => $phrases]];
+        $test_name = 'a test word in the system phrases is found';
+        $t->assert($test_name, $t_db->system_phrase_test_names($api_json), [word_names::TEST_CHF]);
+        $phrases = [[json_fields::NAME => words::PCT], [json_fields::NAME => word_names::MIO]];
+        $api_json = [json_fields::BODY => [json_fields::LIST_SYSTEM_PHRASES => $phrases]];
+        $test_name = '... but no seed system phrase';
+        $t->assert($test_name, $t_db->system_phrase_test_names($api_json), []);
     }
 
     /**
@@ -746,6 +788,42 @@ class coding_rule_tests
         $this->use_case_no_test_formula_tests($t);
         $this->html_form_balance_tests($t);
         $this->html_no_duplicate_id_tests($t);
+        $this->html_cut_page_tests($t);
+    }
+
+    /**
+     * check that a page that ends before its closing html tag is found, so that the test does not replace the snapshot
+     * of the complete page with it, e.g. the loading frame that the pod sends if it stops at the php time limit,
+     * and that the last loading step of such a page is found for the error of the test (test_base::assert_page_complete)
+     *
+     * @param test_cleanup $t the test harness used for the assertion
+     */
+    function html_cut_page_tests(test_cleanup $t): void
+    {
+        $end = '</' . html_base::HTML . '>';
+        $page = '<' . html_base::HTML . '><' . html_base::BODY . '><p>' . words::MATH . '</p></'
+            . html_base::BODY . '>' . "\n    " . $end . "\n";
+        $loading = '<' . html_base::HTML . '><' . html_base::BODY . '><p>' . words::MATH . '</p>';
+        $test_name = 'a page that ends before its closing html tag is cut';
+        $t->assert_true($test_name, $t->html_is_cut($loading, $page));
+        // negative: the complete page and a new snapshot, whose file is still empty, are written
+        $test_name = 'a complete page is not cut';
+        $t->assert_false($test_name, $t->html_is_cut($page, $page));
+        $test_name = '... and a new snapshot is written also from a part of a page';
+        $t->assert_false($test_name, $t->html_is_cut($loading, ''));
+        $test_name = 'a page with its closing html tag is complete';
+        $t->assert_true($test_name, $t->html_is_complete($page));
+        $test_name = '... but not a page that ends before it';
+        $t->assert_false($test_name, $t->html_is_complete($loading));
+        // a cut page of the pod is reported with the step after which the pod has stopped
+        $test_name = 'the last loading step of a cut page is found';
+        $html = new html_base();
+        $steps = $loading . $html->loading_step(words::MATH) . $html->loading_step(words::PERCENT);
+        $step = $t->last_loading_step($steps);
+        $t->assert($test_name, $step, words::PERCENT);
+        $test_name = '... but none in a page without a loading step';
+        $step = $t->last_loading_step($page);
+        $t->assert($test_name, $step, '');
     }
 
     /**
@@ -1099,6 +1177,44 @@ class coding_rule_tests
     }
 
     /**
+     * the check of the texts of the start page of config.yaml in a translation file: en.yaml repeats the English text
+     * of config.yaml, which stays unchanged to keep the ids of the seed, so a text changed in one file only is listed,
+     * and every other translation file needs a text of each, so that a start page is never partly English
+     *
+     * @param test_cleanup $t the test harness used for the assertion
+     * @return void
+     */
+    function config_yaml_start_texts_translated_tests(test_cleanup $t): void
+    {
+        $pin_pag = new pinned_pages();
+        // the message id of a text is its config.yaml key path, so the id of a new text of the start page follows from config.yaml
+        $test_name = 'the message id of the welcome text is its config.yaml key';
+        $id_txt = $pin_pag->startup_msg_id([triples::WELCOME_TEXT]);
+        $t->assert($test_name, $id_txt, msg_id::STARTUP_WELCOME_TEXT->value);
+        // e.g. a moved yaml key would else check no text in any language
+        $test_name = 'config.yaml has texts of the start page by their message id';
+        $texts = $t->startup_texts_by_msg_id();
+        $text_count = count($texts);
+        $t->assert_greater_zero($test_name, $text_count);
+        foreach ($this->translation_languages() as $lan) {
+            $test_name = 'the translation of ' . $lan . ' has each text of the start page of config.yaml';
+            $diff = implode(', ', $t->startup_translation_diff($texts, $lan));
+            $t->assert($test_name, $diff, '');
+        }
+        // negative: a text of config.yaml that en.yaml does not repeat is listed
+        $test_name = 'the check of the translations lists a text of config.yaml that differs from en.yaml';
+        $changed = [msg_id::STARTUP_WELCOME_TEXT->value => self::WELCOME_TEXT_CHANGED];
+        $diff = implode(', ', $t->startup_translation_diff($changed, languages::DEFAULT));
+        $t->assert_text_contains($test_name, $diff, self::WELCOME_TEXT_CHANGED);
+        // negative: e.g. a new text of the start page in config.yaml without its message id is listed
+        $test_name = '... and a text without a message id';
+        $id_txt = $pin_pag->startup_msg_id([self::START_TEXT_NEW]);
+        $new_text = [$id_txt => self::WELCOME_TEXT_CHANGED];
+        $diff = implode(', ', $t->startup_translation_diff($new_text, languages::TRANSLATE));
+        $t->assert_text_contains($test_name, $diff, $id_txt);
+    }
+
+    /**
      * @param string $name the config.yaml path of the setting for the difference list
      * @param string $fallback the fallback of def.php
      * @param array $entry the config.yaml entry with the sys-conf-value
@@ -1133,6 +1249,9 @@ class coding_rule_tests
         // negative: a language without a translation file has no texts to check
         $test_name = '... but not a language without one e.g. US English';
         $t->assert_contains_not($test_name, $lan_lst, languages::US_ENGLISH);
+        // negative: the translation file of a regional variant has only its own texts
+        $test_name = '... and not a regional variant e.g. Swiss German';
+        $t->assert_contains_not($test_name, $lan_lst, languages::SWISS_GERMAN);
         $test_name = '... and each main language, whose translation file must exist';
         $t->assert_contains($test_name, $lan_lst, languages::MAIN_LANGUAGES);
         foreach ($lan_lst as $lan) {
@@ -1153,13 +1272,17 @@ class coding_rule_tests
 
     /**
      * @return array the code ids of the main languages, whose translation file must exist, and of every other language
-     *               with a translation file e.g. "it", whose file must have a text for every message as well
+     *               with a translation file e.g. "it", whose file must have a text for every message as well, but not
+     *               of a regional variant e.g. "de_ch", whose file has only its own texts (Translator::has_language_file)
      */
     private function translation_languages(): array
     {
         $file_lans = [];
         foreach (glob(files::TRANSLATION_PATH . '*' . files::YAML) as $file) {
-            $file_lans[] = basename($file, files::YAML);
+            $lan = basename($file, files::YAML);
+            if (Translator::has_language_file($lan)) {
+                $file_lans[] = $lan;
+            }
         }
         return array_values(array_unique([...languages::MAIN_LANGUAGES, ...$file_lans]));
     }
@@ -1189,9 +1312,9 @@ class coding_rule_tests
     }
 
     /**
-     * verify that each document of the about page (markdown::ABOUT_DOCS) has a translation to each main
-     * language other than the system language and that each translation of files::DOC_TRANSLATIONS has
-     * as many headings per level as its document, so that a reader finds the same parts in both
+     * verify that each document of the about page (markdown::ABOUT_DOCS) and the privacy policy have a translation
+     * to each language of the start pages (languages::DATA_LANGUAGES) and that each translation of
+     * files::DOC_TRANSLATIONS has as many headings per level as its document, so that a reader finds the same parts
      *
      * @param test_cleanup $t the test harness used for the assertion
      * @return array the missing translations and the translations with other headings, for the findings report
@@ -1207,9 +1330,9 @@ class coding_rule_tests
         $t->assert($test_name, json_encode($counts), json_encode(self::HEADING_SAMPLE_SHORT_COUNTS));
         $translations = new markdown()->doc_translations();
         $diff = [];
-        foreach (array_keys(markdown::ABOUT_DOCS) as $doc) {
-            foreach (languages::MAIN_LANGUAGES as $lan) {
-                if ($lan != language_codes::SYS and !isset($translations[$doc][$lan])) {
+        foreach ([...array_keys(markdown::ABOUT_DOCS), markdown::DOC_PRIVACY] as $doc) {
+            foreach (languages::DATA_LANGUAGES as $lan) {
+                if (!isset($translations[$doc][$lan])) {
                     $diff[] = $doc . markdown::DOC_EXT . ' has no translation to ' . $lan . ' in ' . basename(files::DOC_TRANSLATIONS);
                 }
             }
@@ -1400,7 +1523,147 @@ class coding_rule_tests
                 $json_by_file[basename($path)] = $json_array;
             }
         }
-        $t->assert($test_name, implode(', ', $chk->source_link_conflicts($json_by_file)), '');
+        // reads all json files of the main data
+        $t->assert($test_name, implode(', ', $chk->source_link_conflicts($json_by_file)), '', $t::TIMEOUT_LIMIT_LONG);
+    }
+
+    /**
+     * verify that the translation checks of json_validation list a translation that two files give differently or
+     * both, with the home file of the object, a name that two objects have in one language, because the import
+     * refuses the name for the second object, and per home file the objects without a name or description in a main
+     * language; the files are in import order, so the first is the home
+     *
+     * @param test_cleanup $t the test environment
+     * @return void
+     */
+    function json_translation_tests(test_cleanup $t): void
+    {
+        $chk = new json_validation();
+        $home = files::SYSTEM_VIEWS_FILE;
+        $later = files::BASE_VIEWS_FILE;
+        $pct_de = $this->word_de(words::PERCENT, self::TRL_NAME_DE);
+        $pct_de_other = $this->word_de(words::PERCENT, self::TRL_NAME_DE_OTHER);
+        $pct_only = [json_fields::NAME => words::PERCENT];
+
+        $test_name = 'a translation that two files give differently is listed';
+        $hits = $chk->translation_hits([
+            $home => [json_fields::WORDS => [$pct_de]],
+            $later => [json_fields::WORDS => [$pct_de_other]],
+        ]);
+        $t->assert($test_name, count($hits[json_validation::CHK_TRL_DIFF]), 1);
+        $test_name = 'a translation that two files give is listed with the home file of the object';
+        $hits = $chk->translation_hits([
+            $home => [json_fields::WORDS => [$pct_de]],
+            $later => [json_fields::WORDS => [$pct_de]],
+        ]);
+        $repeat_txt = implode(', ', $hits[json_validation::CHK_TRL_REPEAT]);
+        $t->assert_text_contains($test_name, $repeat_txt, json_validation::HOME_FILE_TEXT . $home);
+        // negative: e.g. the translation in the home file, which every other file repeats by the name only
+        $test_name = 'a translation that only one file gives is neither listed as differing nor as repeated';
+        $hits = $chk->translation_hits([
+            $home => [json_fields::WORDS => [$pct_de]],
+            $later => [json_fields::WORDS => [$pct_only]],
+        ]);
+        $diff_and_repeat = array_merge($hits[json_validation::CHK_TRL_DIFF], $hits[json_validation::CHK_TRL_REPEAT]);
+        $t->assert($test_name, $diff_and_repeat, []);
+
+        $test_name = 'two objects with the same name in a language are listed';
+        $fac_de = $this->word_de(words::FACTOR, self::TRL_NAME_DE);
+        $hits = $chk->translation_hits([$home => [json_fields::WORDS => [$pct_de, $fac_de]]]);
+        $t->assert($test_name, count($hits[json_validation::CHK_TRL_CLASH]), 1);
+        // e.g. the Italian "nucleare" of "nuclear" next to the word "nucleare" without translation
+        $test_name = '... also if the name of one object is its English name, because it has no translation';
+        $fac_pct = $this->word_de(words::FACTOR, words::PERCENT);
+        $hits = $chk->translation_hits([$home => [json_fields::WORDS => [$pct_only, $fac_pct]]]);
+        $t->assert($test_name, count($hits[json_validation::CHK_TRL_CLASH]), 1);
+        // negative: e.g. a source that keeps its citation in every language
+        $test_name = '... but not an object whose translation is its own English name';
+        $pct_pct = $this->word_de(words::PERCENT, words::PERCENT);
+        $hits = $chk->translation_hits([$home => [json_fields::WORDS => [$pct_pct, $fac_de]]]);
+        $t->assert($test_name, $hits[json_validation::CHK_TRL_CLASH], []);
+
+        // the name of a value is the name of its group
+        $test_name = 'two groups with the same name in a language are listed';
+        $grp_pct = $this->word_de(words::PERCENT, self::TRL_NAME_DE) + [json_fields::WORDS => [words::PERCENT]];
+        $grp_fac = $this->word_de(words::FACTOR, self::TRL_NAME_DE) + [json_fields::WORDS => [words::FACTOR]];
+        $hits = $chk->translation_hits([$home => [json_fields::VALUES => [$grp_pct, $grp_fac]]]);
+        $t->assert($test_name, count($hits[json_validation::CHK_TRL_CLASH]), 1);
+        $test_name = '... also if the name of one group is its English name, because it has no translation';
+        $grp_en = [json_fields::NAME => self::TRL_NAME_DE, json_fields::WORDS => [words::FACTOR]];
+        $hits = $chk->translation_hits([$home => [json_fields::VALUES => [$grp_pct, $grp_en]]]);
+        $t->assert($test_name, count($hits[json_validation::CHK_TRL_CLASH]), 1);
+        // negative: the same group in two files, another name and the word with the name of a group are no clash
+        $test_name = '... but not one group of two values, another name or a word with the name of a group';
+        $grp_other = $this->word_de(words::FACTOR, self::TRL_NAME_DE_OTHER) + [json_fields::WORDS => [words::FACTOR]];
+        $hits = $chk->translation_hits([
+            $home => [json_fields::VALUES => [$grp_pct, $grp_other], json_fields::WORDS => [$pct_de]],
+            $later => [json_fields::VALUES => [$grp_pct]],
+        ]);
+        $t->assert($test_name, $hits[json_validation::CHK_TRL_CLASH], []);
+
+        // e.g. a word with only its German name misses the name in the other five main languages
+        $test_name = 'an object without a name in a main language is listed by its home file';
+        $hits = $chk->translation_hits([$home => [json_fields::WORDS => [$pct_de]]]);
+        $missing_txt = implode(', ', $hits[json_validation::CHK_TRL_MISSING]);
+        $t->assert_text_contains($test_name, $missing_txt, $home);
+        $test_name = '... also without a description in a main language if it has an English description';
+        $pct_all = $this->word_all_languages(words::PERCENT);
+        $pct_all_desc = $pct_all + [json_fields::DESCRIPTION => self::TRL_DESCRIPTION];
+        $hits = $chk->translation_hits([$home => [json_fields::WORDS => [$pct_all_desc]]]);
+        $t->assert($test_name, count($hits[json_validation::CHK_TRL_MISSING]), 1);
+        // negative: an object with a name in each main language and no description misses nothing
+        $test_name = '... but not an object with a name in each main language';
+        $hits = $chk->translation_hits([$home => [json_fields::WORDS => [$pct_all]]]);
+        $t->assert($test_name, $hits[json_validation::CHK_TRL_MISSING], []);
+        // negative: the name of a triple without an explicit name is generated in a language
+        $test_name = '... and not a triple without an explicit name and without a description';
+        $trp = [json_fields::EX_FROM => words::PERCENT, json_fields::EX_VERB => verbs::IS_NAME,
+            json_fields::EX_TO => words::FACTOR];
+        $hits = $chk->translation_hits([$home => [json_fields::TRIPLES => [$trp]]]);
+        $t->assert($test_name, $hits[json_validation::CHK_TRL_MISSING], []);
+
+        $test_name = 'a value with an English description that misses a main language is listed by its home file';
+        $val = [json_fields::WORDS => [words::PERCENT, words::FACTOR], json_fields::NUMBER => 1];
+        $val_desc = $val + [json_fields::DESCRIPTION => self::TRL_DESCRIPTION];
+        $hits = $chk->translation_hits([$home => [json_fields::VALUES => [$val_desc]]]);
+        $missing_txt = implode(', ', $hits[json_validation::CHK_TRL_MISSING]);
+        $t->assert_text_contains($test_name, $missing_txt, $home);
+        // negative: the description of the value is translated into each main language
+        $test_name = '... but not if its description has a translation in each main language';
+        $trl_all = array_fill_keys(languages::DATA_LANGUAGES, [json_fields::DESCRIPTION => self::TRL_DESCRIPTION]);
+        $val_all = $val_desc + [json_fields::TRANSLATIONS => $trl_all];
+        $hits = $chk->translation_hits([$home => [json_fields::VALUES => [$val_all]]]);
+        $t->assert($test_name, $hits[json_validation::CHK_TRL_MISSING], []);
+        // negative: most values have no description, so nothing is missing
+        $test_name = '... and not a value without description';
+        $hits = $chk->translation_hits([$home => [json_fields::VALUES => [$val]]]);
+        $t->assert($test_name, $hits[json_validation::CHK_TRL_MISSING], []);
+    }
+
+    /**
+     * @param string $name the English name of the word e.g. "percent"
+     * @return array the json of the word with a name in each main language besides English e.g. "percent de"
+     */
+    private function word_all_languages(string $name): array
+    {
+        $trl = [];
+        foreach (languages::DATA_LANGUAGES as $lan) {
+            $trl[$lan] = [json_fields::NAME => $name . ' ' . $lan];
+        }
+        $result = [json_fields::NAME => $name, json_fields::TRANSLATIONS => $trl];
+        return $result;
+    }
+
+    /**
+     * @param string $name the English name of the word e.g. "percent"
+     * @param string $name_de the German name of the word e.g. "Prozent"
+     * @return array the json of the word with its German name
+     */
+    private function word_de(string $name, string $name_de): array
+    {
+        $trl = [language_codes::DE => [json_fields::NAME => $name_de]];
+        $result = [json_fields::NAME => $name, json_fields::TRANSLATIONS => $trl];
+        return $result;
     }
 
     /**
@@ -1522,7 +1785,7 @@ class coding_rule_tests
      * verify that no word of the main data has a space, because a composition belongs in a triple of the single
      * words, and that the check of json_validation lists a word with a space or an abbreviation, but neither a proper
      * noun nor a percent typed word, which stays a word, because a percent typed triple is a ratio unit that is never
-     * shown times 100 (phrase::is_ratio_unit)
+     * shown times 100 (phrase::is_ratio_unit), nor the label of a wikidata item nor a test word
      *
      * @param test_cleanup $t the test environment
      * @return void
@@ -1539,7 +1802,8 @@ class coding_rule_tests
                 $names[] = basename($file_path) . ' - ' . $name;
             }
         }
-        $t->assert($test_name, implode(', ', $names), '');
+        // reads all json files of the main data
+        $t->assert($test_name, implode(', ', $names), '', $t::TIMEOUT_LIMIT_LONG);
 
         $test_name = 'a word with a space is listed';
         $space_name = words::PERCENT . ' ' . words::YEAR;
@@ -1567,12 +1831,43 @@ class coding_rule_tests
         $hits = $chk->word_space_hits([json_fields::WORDS => [[json_fields::NAME => self::WORD_PROPER_LOWER_PART]]]);
         $t->assert($test_name, array_keys($hits), ['"' . self::WORD_PROPER_LOWER_PART . '"']);
 
+        // the label of a wikidata item names one external concept like a proper noun
+        $test_name = 'a word with a wikidata ref is not listed';
+        $wiki_ref = [json_fields::NAME => self::WORD_WIKIDATA_KEY, json_fields::TYPE_NAME => ref_types::WIKIDATA];
+        $wrd = [json_fields::NAME => self::WORD_WIKIDATA, json_fields::REFS => [$wiki_ref]];
+        $hits = $chk->word_space_hits([json_fields::WORDS => [$wrd]]);
+        $t->assert($test_name, array_keys($hits), []);
+        // negative: a ref of another type names no wikidata item
+        $test_name = '... but a word with a wikipedia ref is listed';
+        $wiki_ref[json_fields::TYPE_NAME] = ref_types::WIKIPEDIA;
+        $wrd[json_fields::REFS] = [$wiki_ref];
+        $hits = $chk->word_space_hits([json_fields::WORDS => [$wrd]]);
+        $t->assert($test_name, array_keys($hits), ['"' . self::WORD_WIKIDATA . '"']);
+
+        // a reserved test word is no domain concept
+        $test_name = 'a test word is not listed';
+        $test_wrd = [json_fields::NAME => word_names::TEST_ONLY_TRANSLATED];
+        $hits = $chk->word_space_hits([json_fields::WORDS => [$test_wrd]]);
+        $t->assert($test_name, array_keys($hits), []);
+        // negative: the complete name is compared, so a name that only starts like a test word is listed
+        $test_name = '... but a name that only starts like a test word is listed';
+        $test_like = word_names::TEST_ONLY_TRANSLATED . ' ' . words::YEAR;
+        $hits = $chk->word_space_hits([json_fields::WORDS => [[json_fields::NAME => $test_like]]]);
+        $t->assert($test_name, array_keys($hits), ['"' . $test_like . '"']);
+
         $test_name = 'a converter input is no import file, so it is not checked';
         $wiki_files = $chk->json_file_list(test_paths::IMPORT_WIKIPEDIA);
         $t->assert_contains_not($test_name, $wiki_files, test_files::IMPORT_CURRENCY_WIKI);
         // negative: the converted json of the same folder is checked
         $test_name = '... but the converter output is';
         $t->assert_contains($test_name, $wiki_files, test_files::IMPORT_CURRENCY_CONVERT);
+        // the warning test file has an unknown section on purpose, which import_tests expects as a warning
+        $test_name = 'a file that breaks a rule on purpose is not checked';
+        $import_files = $chk->json_file_list(test_paths::IMPORT);
+        $t->assert_contains_not($test_name, $import_files, test_files::IMPORT_WARNING);
+        // negative: the other files of its folder are checked
+        $test_name = '... but the other files of its folder are';
+        $t->assert_contains($test_name, $import_files, test_files::IMPORT_ELECTRICITY_PRICES);
     }
 
     /**
@@ -1606,7 +1901,8 @@ class coding_rule_tests
                 $joined[] = basename($file_path) . ' - ' . $name;
             }
         }
-        $t->assert($test_name, implode(', ', $names), '');
+        // reads all json files of the main data
+        $t->assert($test_name, implode(', ', $names), '', $t::TIMEOUT_LIMIT_LONG);
         $test_name = 'no word of the main data is joined by a hyphen or a number followed by letters';
         $t->assert($test_name, implode(', ', $joined), '');
 
@@ -1704,7 +2000,8 @@ class coding_rule_tests
                 $bare[] = basename($file_path) . ': ' . $hit . ' (' . $name . ')';
             }
         }
-        $t->assert($test_name, $bare, []);
+        // reads all json files of the main data
+        $t->assert($test_name, $bare, [], $t::TIMEOUT_LIMIT_LONG);
 
         // negative: a triple that links the word itself is listed
         $test_name = '... and the check lists a triple that links the word itself';
@@ -1740,7 +2037,8 @@ class coding_rule_tests
         foreach ($chk->json_file_list(files::MESSAGE_PATH) as $file_path) {
             $json_lst[] = json_decode(file_get_contents($file_path), true) ?? [];
         }
-        $t->assert($test_name, $chk->mandatory_value_hits($json_lst), []);
+        // reads all json files of the main data
+        $t->assert($test_name, $chk->mandatory_value_hits($json_lst), [], $t::TIMEOUT_LIMIT_LONG);
 
         // negative: the child without the value is listed, but not the child with the value
         $test_name = '... and the check lists a child without the value';
@@ -2559,7 +2857,8 @@ class coding_rule_tests
             foreach ($hits as $hit) {
                 $var = $hit[1];
                 $token = $hit[2];
-                if (in_array($token, ['self', 'static', 'parent'])) {
+                // "class" is an anonymous class e.g. a database stub, which has no name to suggest a var name for
+                if (in_array($token, ['self', 'static', 'parent', 'class'])) {
                     continue;
                 }
                 $class = array_key_exists($token, $aliases) ? $aliases[$token] : $token;
@@ -2765,6 +3064,76 @@ class coding_rule_tests
         $t->assert_greater($test_name, 0, $files_checked);
         $test_name = 'no http entry point creates the bare shared message';
         $t->assert($test_name, $found, []);
+    }
+
+    /**
+     * check that the production code selects a view or a verb by its code id and never by its pinned database id, because
+     * a pod whose data has changed before an upgrade gives the same row another id (see docs/llm/constants.md)
+     *
+     * @param test_cleanup $t the test harness used for the assertion
+     * @return void
+     */
+    function php_no_pinned_id_tests(test_cleanup $t): void
+    {
+        $test_name = 'a view selected by its code id or by a list of code ids is fine';
+        $code_lines = ['in_array($msk, views::ADD_MASKS_CODE_IDS, true)', '$html->view_url(views::LOGIN)', 'verbs::IS'];
+        $t->assert($test_name, $this->pinned_id_lines($code_lines), []);
+        // negative: a pinned id and a list of them are reported with the line
+        $test_name = '... but not a pinned id of a view or a verb';
+        $id_lines = ['<?php', '$id = views::WORD_EDIT_ID;', 'views_shared::ADD_MASKS_IDS', '', '$id = verbs::IS_ID;'];
+        $t->assert($test_name, $this->pinned_id_lines($id_lines), [2, 3, 5]);
+
+        $const_files = [realpath(paths::SHARED_CONST . 'views.php'), realpath(paths::SHARED_TYPES . 'verbs.php')];
+        $found = [];
+        $files_checked = 0;
+        foreach ([paths::PHP_LIB, paths::API, html_paths::HTTP, ROOT_PATH . 'bin' . DIRECTORY_SEPARATOR] as $root) {
+            foreach ($this->php_file_list($root) as $code_file) {
+                if (!in_array(realpath($code_file), $const_files, true)) {
+                    $files_checked++;
+                    foreach ($this->pinned_id_lines($this->lines_without_pinned_methods($code_file)) as $line_nbr) {
+                        $found[] = $code_file . ':' . $line_nbr;
+                    }
+                }
+            }
+        }
+        // a scanner that reads no file would else pass silently
+        $test_name = 'production code checked for pinned ids in ' . $files_checked . ' files';
+        $t->assert_greater($test_name, 0, $files_checked);
+        $test_name = 'no production code uses the pinned id of a view or a verb';
+        $t->assert($test_name, $found, []);
+    }
+
+    /**
+     * @param array $lines the lines of a code file
+     * @return array the line numbers that use a pinned id of a view or a verb
+     */
+    private function pinned_id_lines(array $lines): array
+    {
+        $result = [];
+        foreach ($lines as $pos => $line) {
+            if (preg_match(self::PINNED_ID_PATTERN, $line) === 1) {
+                $result[] = $pos + 1;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $code_file the path of a code file
+     * @return array the lines of the file with empty lines for the functions of PINNED_ID_METHODS, which keeps the line
+     *               numbers of the other lines
+     */
+    private function lines_without_pinned_methods(string $code_file): array
+    {
+        $result = file($code_file);
+        foreach (self::PINNED_ID_METHODS as [$class, $name]) {
+            $method = new ReflectionMethod($class, $name);
+            if (realpath($method->getFileName()) == realpath($code_file)) {
+                $len = $method->getEndLine() - $method->getStartLine() + 1;
+                array_splice($result, $method->getStartLine() - 1, $len, array_fill(0, $len, ''));
+            }
+        }
+        return $result;
     }
 
     /**
@@ -3500,16 +3869,16 @@ class coding_rule_tests
 
     /**
      * check that every frontend page object that offers the switch icon has an edit view of its
-     * own: a class whose VIEW_EDIT_ID is only the word edit view inherited from db_object must set
+     * own: a class whose VIEW_EDIT is only the word edit view inherited from db_object must set
      * HAS_EDIT_VIEW to false, else the switch icon of the edit menu and of the views tab would
      * change the object as a word (see sandbox::HAS_EDIT_VIEW)
      *
      * each violation produces one failing assertion naming the class; a clean tree produces the
      * summary assertion only, which checks that at least one class has been checked
      *
-     * positive (test fires when it should): a new page class without its own VIEW_EDIT_ID and
+     * positive (test fires when it should): a new page class without its own VIEW_EDIT and
      *     without "const bool HAS_EDIT_VIEW = false" flags the rule violation
-     * negative (test tolerates good code): word with its own VIEW_EDIT_ID and group with
+     * negative (test tolerates good code): word with its own VIEW_EDIT and group with
      *     HAS_EDIT_VIEW = false pass; the base classes of WEB_SANDBOX_BASE_CLASSES are skipped
      *
      * @param test_cleanup $t the test harness used for the assertion
@@ -3523,7 +3892,7 @@ class coding_rule_tests
             $is_base = in_array($class, self::WEB_SANDBOX_BASE_CLASSES);
             if ($is_page and !$is_base) {
                 $classes_checked++;
-                $edit_const = new ReflectionClassConstant($class, 'VIEW_EDIT_ID');
+                $edit_const = new ReflectionClassConstant($class, 'VIEW_EDIT');
                 $edit_class = $edit_const->getDeclaringClass()->getName();
                 if ($edit_class == db_object_ui::class and $class::HAS_EDIT_VIEW) {
                     $test_name = $class . ' has no edit view of its own, so it must set HAS_EDIT_VIEW to false';

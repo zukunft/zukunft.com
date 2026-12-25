@@ -64,6 +64,7 @@ include_once paths::EXPORT . 'phrase_data.php';
 include_once paths::MODEL_PHRASE . 'phrase_list.php';
 include_once paths::MODEL_RESULT . 'result_list.php';
 include_once paths::MODEL_USER . 'user.php';
+include_once paths::MODEL_USER . 'user_db.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::MODEL_VALUE . 'value_list.php';
 include_once paths::SHARED_CONST . 'rest_ctrl.php';
@@ -88,6 +89,7 @@ use Zukunft\ZukunftCom\main\php\cfg\db\sql_par_field_list;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_par_type;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type_list;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\web\user\user as user_ui;
 use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
@@ -137,12 +139,14 @@ class db_cache_page extends db_object_seq_id
     const string FLD_URL = 'url';
     const string FLD_HTML_PAGE_COM = 'the pre-rendered html page returned for the url';
     const string FLD_HTML_PAGE = 'html_page';
+    const string FLD_USER_COM = 'the user of a personal page, zero for a page without login and empty if not known';
     const string FLD_LAST_UPDATE_COM = 'timestamp of the last rendering of the cached html page';
 
     // all database field names excluding the id
     const array FLD_NAMES = array(
         self::FLD_URL,
         self::FLD_HTML_PAGE,
+        user_db::FLD_ID,
         fields::FLD_LAST_UPDATE
     );
 
@@ -150,8 +154,14 @@ class db_cache_page extends db_object_seq_id
     const array FLD_LST_ALL = array(
         [self::FLD_URL, sql_field_type::TEXT, sql_field_default::NOT_NULL, sql::INDEX, '', self::FLD_URL_COM],
         [self::FLD_HTML_PAGE, sql_field_type::TEXT, sql_field_default::NULL, '', '', self::FLD_HTML_PAGE_COM],
+        [user_db::FLD_ID, sql_field_type::INT, sql_field_default::NULL, '', '', self::FLD_USER_COM],
         [fields::FLD_LAST_UPDATE, sql_field_type::TIME, sql_field_default::TIME_NOT_NULL, sql::INDEX, '', self::FLD_LAST_UPDATE_COM],
     );
+
+    // the user id of a page without login, used by the database view db_cache_pages_public (db_grants_cache.sql)
+    const int NO_LOGIN = 0;
+    // the end of the name of this view, which is the only list of pages that the cache user of the database can read
+    const string EXT_PUBLIC = '_public';
 
     // marker stored in place of the per-session anti-csrf token in a cached page so the page can be
     // shared across sessions; swapped for the reading user's token on read (see restore_session_token)
@@ -165,6 +175,7 @@ class db_cache_page extends db_object_seq_id
     // database fields
     public ?string $url = null;            // the request url that the cached html page belongs to
     public ?string $html_page = null;      // the pre-rendered html page returned for the url
+    public ?int $usr_id = null;            // the user of a personal page, NO_LOGIN or null if not known
     public ?DateTime $last_update = null;  // time when the cached html page has last been rendered
 
 
@@ -182,6 +193,7 @@ class db_cache_page extends db_object_seq_id
         parent::reset($keep_user);
         $this->url = null;
         $this->html_page = null;
+        $this->usr_id = null;
         $this->last_update = new DateTime();
     }
 
@@ -202,6 +214,11 @@ class db_cache_page extends db_object_seq_id
             }
             if (array_key_exists(self::FLD_HTML_PAGE, $db_row)) {
                 $this->html_page = $db_row[self::FLD_HTML_PAGE];
+            }
+            // an empty field is an unknown user and never a page without login
+            $this->usr_id = null;
+            if (isset($db_row[user_db::FLD_ID])) {
+                $this->usr_id = (int)$db_row[user_db::FLD_ID];
             }
             if (array_key_exists(fields::FLD_LAST_UPDATE, $db_row)) {
                 $this->last_update = $lib->get_datetime($db_row[fields::FLD_LAST_UPDATE], $this->dsp_id());
@@ -243,7 +260,11 @@ class db_cache_page extends db_object_seq_id
         global $db_con;
 
         $this->reset();
-        $qp = $this->load_sql_by_url($db_con->sql_creator(), $url);
+        $ext = '';
+        if ($db_con->is_cache_user()) {
+            $ext = self::EXT_PUBLIC;
+        }
+        $qp = $this->load_sql_by_url($db_con->sql_creator(), $url, $ext);
         return $this->load($qp, $msg);
     }
 
@@ -300,7 +321,7 @@ class db_cache_page extends db_object_seq_id
      *                    so that its key stays the key of a request without language
      * @return string the key that ends with the user like a personal page, so that del_by_user drops it
      */
-    static function api_key(string $class, array $par, int $usr_id, int $lan_id = languages::DEFAULT_ID): string
+    static function api_key(string $class, array $par, int $usr_id, int $lan_id): string
     {
         global $sys;
 
@@ -406,16 +427,43 @@ class db_cache_page extends db_object_seq_id
      * @param string $html the rendered html page that should be cached
      * @param user_message $msg to collect the problem messages for the requesting user
      * @param DateTime $snap_time when the data of the page has started to be read, by default the time of the write
+     * @param int|null $usr_id the user of the page, NO_LOGIN for a page without login or null if not known
      * @return bool true if the cached html page has been saved
      */
-    function save_html(string $url, string $html, user_message $msg, DateTime $snap_time = new DateTime()): bool
+    function save_html(
+        string       $url,
+        string       $html,
+        user_message $msg,
+        DateTime     $snap_time = new DateTime(),
+        ?int         $usr_id = null
+    ): bool
     {
+        global $cfg;
+
         $this->load_by_url($url, $msg);
         $this->url = $url;
         $this->html_page = $html;
+        // before the config is loaded a visitor may have own changes
+        $this->usr_id = $this->page_user($usr_id, $cfg?->ip_user_can_change() ?? true);
         $this->last_update = $snap_time;
         $this->save($msg);
         return $msg->is_ok();
+    }
+
+    /**
+     * a page without login is public only if no visitor can have own changes, because the cache user of the database
+     * does not know the visitor; public, because it decides about the rights, so it is unit tested
+     * @param int|null $usr_id the user of the page, NO_LOGIN for a page without login or null if not known
+     * @param bool $own_changes true if a visitor without login can change data
+     * @return int|null the user to save with the page, null if the page must not be public
+     */
+    function page_user(?int $usr_id, bool $own_changes): ?int
+    {
+        $result = $usr_id;
+        if ($usr_id === self::NO_LOGIN and $own_changes) {
+            $result = null;
+        }
+        return $result;
     }
 
     /**
@@ -518,17 +566,19 @@ class db_cache_page extends db_object_seq_id
 
     /**
      * remove the cached html pages and the cached answers of the data apis of all users,
-     * because e.g. an import or an update put changes the standard data that every user sees;
+     * because e.g. an import or an update put changes the standard data that every user sees,
+     * or of one user, because e.g. the value update job of a user value changes only the results of this user;
      * the other cached answers are kept
      *
      * @param user_message $msg to report a problem of the delete
+     * @param int $usr_id the user whose pages and answers are removed or zero for those of all users
      * @return void
      */
-    function del_data_answers(user_message $msg): void
+    function del_data_answers(user_message $msg, int $usr_id = 0): void
     {
-        $this->del_html($msg);
+        $this->del_html($msg, $usr_id);
         foreach (self::CACHED_APIS as $class) {
-            $this->del_api($class, $msg);
+            $this->del_api($class, $msg, $usr_id);
         }
     }
 
@@ -578,12 +628,13 @@ class db_cache_page extends db_object_seq_id
      * @param sql_creator $sc with the target db_type set
      * @param string $query_name the name of the selection fields to make the query name unique
      * @param string $class the name of the child class from where the call has been triggered
+     * @param string $ext EXT_PUBLIC to read only the pages without login from the database view
      * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
      */
-    function load_sql(sql_creator $sc, string $query_name, string $class = self::class): sql_par
+    function load_sql(sql_creator $sc, string $query_name, string $class = self::class, string $ext = ''): sql_par
     {
-        $qp = parent::load_sql($sc, $query_name, $class);
-        $sc->set_class($class);
+        $qp = parent::load_sql($sc, $query_name . $ext, $class);
+        $sc->set_class($class, ext: $ext);
 
         $sc->set_name($qp->name);
         $sc->set_fields(self::FLD_NAMES);
@@ -596,11 +647,12 @@ class db_cache_page extends db_object_seq_id
      *
      * @param sql_creator $sc with the target db_type set
      * @param string $url the request url of the cached html page
+     * @param string $ext EXT_PUBLIC to read only the pages without login from the database view
      * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
      */
-    function load_sql_by_url(sql_creator $sc, string $url): sql_par
+    function load_sql_by_url(sql_creator $sc, string $url, string $ext = ''): sql_par
     {
-        $qp = $this->load_sql($sc, self::FLD_URL);
+        $qp = $this->load_sql($sc, self::FLD_URL, ext: $ext);
         $sc->add_where(self::FLD_URL, $url);
         $qp->sql = $sc->sql();
         $qp->par = $sc->get_par();
@@ -656,6 +708,7 @@ class db_cache_page extends db_object_seq_id
             [
                 self::FLD_URL,
                 self::FLD_HTML_PAGE,
+                user_db::FLD_ID,
                 fields::FLD_LAST_UPDATE,
             ]
         );
@@ -690,6 +743,14 @@ class db_cache_page extends db_object_seq_id
                 $this->html_page,
                 sql_field_type::TEXT,
                 $obj->html_page
+            );
+        }
+        if ($obj->usr_id !== $this->usr_id) {
+            $lst->add_field(
+                user_db::FLD_ID,
+                $this->usr_id,
+                sql_field_type::INT,
+                $obj->usr_id
             );
         }
         if ($obj->last_update != $this->last_update) {

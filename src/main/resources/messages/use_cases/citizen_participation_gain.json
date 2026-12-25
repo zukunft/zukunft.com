@@ -357,7 +357,33 @@
       "description": "the potential gain of fluid democracy as the solution of the citizen participation row of the start page; the base phrase of the gain calculator with its lists and texts",
       "from": "potential gain",
       "verb": "of",
-      "to": "fluid democracy (citizen participation solution)"
+      "to": "fluid democracy (citizen participation solution)",
+      "translations": {
+        "de": {
+          "name": "Gewinn durch fließende Demokratie bei Bürgerbeteiligung",
+          "description": "der potenzielle Gewinn der fließenden Demokratie als Lösung der Zeile Bürgerbeteiligung der Startseite; die Basisphrase des Gewinnrechners mit seinen Listen und Texten"
+        },
+        "it": {
+          "name": "guadagno da democrazia fluida per partecipazione dei cittadini",
+          "description": "il guadagno potenziale della democrazia fluida come soluzione della riga partecipazione dei cittadini della pagina iniziale; la frase base del calcolatore del guadagno con le sue liste e i suoi testi"
+        },
+        "fr": {
+          "name": "gain par démocratie fluide pour participation citoyenne",
+          "description": "le gain potentiel de la démocratie fluide comme solution de la ligne participation citoyenne de la page d'accueil ; la phrase de base du calculateur de gain avec ses listes et ses textes"
+        },
+        "es": {
+          "name": "ganancia por democracia fluida para participación ciudadana",
+          "description": "la ganancia potencial de la democracia fluida como solución de la fila participación ciudadana de la página de inicio; la frase base de la calculadora de ganancia con sus listas y sus textos"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益",
+          "description": "流动民主作为首页公民参与行解决方案的潜在增益；增益计算器的基础短语及其列表和文本"
+        },
+        "ar": {
+          "name": "كسب ديمقراطية سائلة في مشاركة المواطنين",
+          "description": "الكسب المحتمل للديمقراطية السائلة بوصفها حل صف مشاركة المواطنين في الصفحة الرئيسية؛ العبارة الأساسية لحاسبة الكسب مع قوائمها ونصوصها"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation 2026",
@@ -365,505 +391,2303 @@
       "from": "fluid democracy gain for citizen participation",
       "verb": "kind of",
       "to": "example",
-      "view": "Calculator"
+      "view": "Calculator",
+      "translations": {
+        "de": {
+          "name": "Gewinn durch fließende Demokratie bei Bürgerbeteiligung 2026",
+          "description": "die Seitenphrase des Gewinnrechners der fließenden Demokratie für die Bürgerbeteiligung, die die Listen und die Texte der Seite über „Gewinn durch fließende Demokratie bei Bürgerbeteiligung“ findet"
+        },
+        "it": {
+          "name": "guadagno da democrazia fluida per partecipazione dei cittadini 2026",
+          "description": "la frase della pagina del calcolatore del guadagno della democrazia fluida per la partecipazione dei cittadini, che trova le liste e i testi della pagina tramite «guadagno da democrazia fluida per partecipazione dei cittadini»"
+        },
+        "fr": {
+          "name": "gain par démocratie fluide pour participation citoyenne 2026",
+          "description": "la phrase de la page du calculateur de gain de la démocratie fluide pour la participation citoyenne, qui trouve les listes et les textes de la page par « gain par démocratie fluide pour participation citoyenne »"
+        },
+        "es": {
+          "name": "ganancia por democracia fluida para participación ciudadana 2026",
+          "description": "la frase de la página de la calculadora de ganancia de la democracia fluida para la participación ciudadana, que encuentra las listas y los textos de la página a través de «ganancia por democracia fluida para participación ciudadana»"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益 2026",
+          "description": "流动民主对公民参与的增益计算器的页面短语，它通过“流动民主对公民参与的增益”找到页面的列表和文本"
+        },
+        "ar": {
+          "name": "كسب ديمقراطية سائلة في مشاركة المواطنين 2026",
+          "description": "عبارة الصفحة لحاسبة كسب الديمقراطية السائلة لمشاركة المواطنين، التي تجد قوائم الصفحة ونصوصها عبر «كسب ديمقراطية سائلة في مشاركة المواطنين»"
+        }
+      }
     },
     {
       "name": "citizen participation gain calculator",
       "description": "the gain calculator makes the citizen participation row of the start page more precise by the drivers of the loss reduction of fluid democracy",
       "from": "fluid democracy gain for citizen participation 2026",
       "verb": "refines",
-      "to": "citizen participation"
+      "to": "citizen participation",
+      "translations": {
+        "de": {
+          "name": "Rechner für den Gewinn bei Bürgerbeteiligung",
+          "description": "der Gewinnrechner präzisiert die Zeile Bürgerbeteiligung der Startseite durch die Treiber der Verlustreduktion der fließenden Demokratie"
+        },
+        "it": {
+          "name": "calcolatore del guadagno per partecipazione dei cittadini",
+          "description": "il calcolatore del guadagno precisa la riga partecipazione dei cittadini della pagina iniziale con i fattori della riduzione della perdita della democrazia fluida"
+        },
+        "fr": {
+          "name": "calculateur du gain pour participation citoyenne",
+          "description": "le calculateur de gain précise la ligne participation citoyenne de la page d'accueil par les facteurs de la réduction de la perte de la démocratie fluide"
+        },
+        "es": {
+          "name": "calculadora de la ganancia para participación ciudadana",
+          "description": "la calculadora de ganancia precisa la fila participación ciudadana de la página de inicio con los factores de la reducción de la pérdida de la democracia fluida"
+        },
+        "zh": {
+          "name": "公民参与增益计算器",
+          "description": "增益计算器通过流动民主损失削减的驱动因素使首页的公民参与行更加精确"
+        },
+        "ar": {
+          "name": "حاسبة الكسب في مشاركة المواطنين",
+          "description": "تجعل حاسبة الكسب صف مشاركة المواطنين في الصفحة الرئيسية أكثر دقة من خلال عوامل تخفيض الخسارة للديمقراطية السائلة"
+        }
+      }
     },
     {
       "name": "citizen participation gain calculator measure",
       "description": "the gain calculator explains the potential gain of the citizen participation row of the start page and not its potential loss",
       "from": "fluid democracy gain for citizen participation 2026",
       "verb": "refines",
-      "to": "potential gain"
+      "to": "potential gain",
+      "translations": {
+        "de": {
+          "name": "Messgröße des Rechners für den Gewinn bei Bürgerbeteiligung",
+          "description": "der Gewinnrechner erklärt den potenziellen Gewinn der Zeile Bürgerbeteiligung der Startseite und nicht ihren potenziellen Verlust"
+        },
+        "it": {
+          "name": "grandezza del calcolatore del guadagno per partecipazione dei cittadini",
+          "description": "il calcolatore del guadagno spiega il guadagno potenziale della riga partecipazione dei cittadini della pagina iniziale e non la sua perdita potenziale"
+        },
+        "fr": {
+          "name": "grandeur du calculateur du gain pour participation citoyenne",
+          "description": "le calculateur de gain explique le gain potentiel de la ligne participation citoyenne de la page d'accueil et non sa perte potentielle"
+        },
+        "es": {
+          "name": "magnitud de la calculadora de la ganancia para participación ciudadana",
+          "description": "la calculadora de ganancia explica la ganancia potencial de la fila participación ciudadana de la página de inicio y no su pérdida potencial"
+        },
+        "zh": {
+          "name": "公民参与增益计算器度量",
+          "description": "增益计算器解释首页公民参与行的潜在增益，而不是其潜在损失"
+        },
+        "ar": {
+          "name": "مقياس حاسبة الكسب في مشاركة المواطنين",
+          "description": "تشرح حاسبة الكسب الكسب المحتمل لصف مشاركة المواطنين في الصفحة الرئيسية وليس خسارته المحتملة"
+        }
+      }
     },
     {
       "name": "fluid democracy reach",
       "description": "the share of the binding public decisions, weighted by the public money they allocate, that are decided by fluid democracy instead of a binary referendum or a representative alone",
       "from": "reach",
       "verb": "of",
-      "to": "fluid democracy"
+      "to": "fluid democracy",
+      "translations": {
+        "de": {
+          "name": "Reichweite der fließenden Demokratie",
+          "description": "der Anteil der verbindlichen öffentlichen Entscheidungen, gewichtet mit den von ihnen zugeteilten öffentlichen Geldern, die von der fließenden Demokratie statt von einem binären Referendum oder allein von gewählten Vertretern getroffen werden"
+        },
+        "it": {
+          "name": "portata della democrazia fluida",
+          "description": "la quota delle decisioni pubbliche vincolanti, ponderate per il denaro pubblico che assegnano, che sono prese dalla democrazia fluida invece che da un referendum binario o dai soli rappresentanti"
+        },
+        "fr": {
+          "name": "portée de la démocratie fluide",
+          "description": "la part des décisions publiques contraignantes, pondérées par l'argent public qu'elles allouent, qui sont prises par la démocratie fluide au lieu d'un référendum binaire ou des seuls représentants"
+        },
+        "es": {
+          "name": "alcance de la democracia fluida",
+          "description": "la parte de las decisiones públicas vinculantes, ponderadas por el dinero público que asignan, que toma la democracia fluida en lugar de un referéndum binario o solo de los representantes"
+        },
+        "zh": {
+          "name": "流动民主实施范围",
+          "description": "按其分配的公共资金加权、由流动民主而非二元公投或仅由代表作出的具有约束力的公共决策份额"
+        },
+        "ar": {
+          "name": "نطاق تطبيق الديمقراطية السائلة",
+          "description": "حصة القرارات العامة الملزمة، مرجّحةً بالأموال العامة التي تخصصها، التي تتخذها الديمقراطية السائلة بدلًا من استفتاء ثنائي أو من الممثلين المنتخبين وحدهم"
+        }
+      }
     },
     {
       "name": "fluid democracy usage",
       "description": "the share of the citizens whose positions enter a decision of fluid democracy, by their own vote or by a delegation to another citizen",
       "from": "usage",
       "verb": "of",
-      "to": "fluid democracy"
+      "to": "fluid democracy",
+      "translations": {
+        "de": {
+          "name": "Nutzung der fließenden Demokratie",
+          "description": "der Anteil der Bürgerinnen und Bürger, deren Positionen in eine Entscheidung der fließenden Demokratie einfließen, durch die eigene Stimme oder durch eine Delegation an eine andere Bürgerin oder einen anderen Bürger"
+        },
+        "it": {
+          "name": "utilizzo della democrazia fluida",
+          "description": "la quota dei cittadini le cui posizioni confluiscono in una decisione della democrazia fluida, con il proprio voto o tramite una delega a un altro cittadino"
+        },
+        "fr": {
+          "name": "utilisation de la démocratie fluide",
+          "description": "la part des citoyens dont les positions entrent dans une décision de la démocratie fluide, par leur propre vote ou par une délégation à un autre citoyen"
+        },
+        "es": {
+          "name": "uso de la democracia fluida",
+          "description": "la parte de los ciudadanos cuyas posiciones entran en una decisión de la democracia fluida, con su propio voto o mediante una delegación a otro ciudadano"
+        },
+        "zh": {
+          "name": "流动民主使用率",
+          "description": "立场通过本人投票或委托给另一位公民而纳入流动民主决策的公民份额"
+        },
+        "ar": {
+          "name": "استخدام الديمقراطية السائلة",
+          "description": "حصة المواطنين الذين تدخل مواقفهم في قرار للديمقراطية السائلة، بتصويتهم الشخصي أو بتفويض مواطن آخر"
+        }
+      }
     },
     {
       "name": "fluid democracy effect",
       "description": "the share of the positions lost in a binary referendum that the argument level voting of fluid democracy restores where it decides and is used",
       "from": "effect",
       "verb": "of",
-      "to": "fluid democracy"
+      "to": "fluid democracy",
+      "translations": {
+        "de": {
+          "name": "Effekt der fließenden Demokratie",
+          "description": "der Anteil der in einem binären Referendum verlorenen Positionen, den die Abstimmung auf Argumentebene der fließenden Demokratie dort wiederherstellt, wo sie entscheidet und genutzt wird"
+        },
+        "it": {
+          "name": "effetto della democrazia fluida",
+          "description": "la quota delle posizioni perse in un referendum binario che il voto a livello di argomenti della democrazia fluida ripristina dove essa decide ed è utilizzata"
+        },
+        "fr": {
+          "name": "effet de la démocratie fluide",
+          "description": "la part des positions perdues dans un référendum binaire que le vote au niveau des arguments de la démocratie fluide rétablit là où elle décide et est utilisée"
+        },
+        "es": {
+          "name": "efecto de la democracia fluida",
+          "description": "la parte de las posiciones perdidas en un referéndum binario que la votación a nivel de argumentos de la democracia fluida restablece donde decide y se usa"
+        },
+        "zh": {
+          "name": "流动民主效应",
+          "description": "在流动民主作出决策并被使用的地方，其论据层面投票所恢复的、在二元公投中丧失的立场份额"
+        },
+        "ar": {
+          "name": "أثر الديمقراطية السائلة",
+          "description": "حصة المواقف المفقودة في استفتاء ثنائي التي يستعيدها التصويت على مستوى الحجج في الديمقراطية السائلة حيث تتخذ القرار وتُستخدم"
+        }
+      }
     },
     {
       "name": "fluid democracy loss reduction",
       "description": "the share of the potential loss of citizen participation that fluid democracy avoids: the reach times the usage times the effect",
       "from": "loss reduction",
       "verb": "of",
-      "to": "fluid democracy"
+      "to": "fluid democracy",
+      "translations": {
+        "de": {
+          "name": "Verlustreduktion durch die fließende Demokratie",
+          "description": "der Anteil des potenziellen Verlusts durch fehlende Bürgerbeteiligung, den die fließende Demokratie vermeidet: die Reichweite mal die Nutzung mal den Effekt"
+        },
+        "it": {
+          "name": "riduzione della perdita tramite la democrazia fluida",
+          "description": "la quota della perdita potenziale da mancata partecipazione dei cittadini che la democrazia fluida evita: la portata per l'utilizzo per l'effetto"
+        },
+        "fr": {
+          "name": "réduction de la perte grâce à la démocratie fluide",
+          "description": "la part de la perte potentielle due au manque de participation citoyenne que la démocratie fluide évite : la portée fois l'utilisation fois l'effet"
+        },
+        "es": {
+          "name": "reducción de la pérdida por la democracia fluida",
+          "description": "la parte de la pérdida potencial por falta de participación ciudadana que la democracia fluida evita: el alcance por el uso por el efecto"
+        },
+        "zh": {
+          "name": "流动民主损失削减",
+          "description": "流动民主所避免的公民参与不足潜在损失的份额：实施范围乘以使用率乘以效应"
+        },
+        "ar": {
+          "name": "تخفيض الخسارة بالديمقراطية السائلة",
+          "description": "حصة الخسارة المحتملة بسبب غياب مشاركة المواطنين التي تتجنبها الديمقراطية السائلة: نطاق التطبيق مضروبًا في الاستخدام مضروبًا في الأثر"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation scenario",
       "description": "a set of the drivers of the loss reduction of fluid democracy that a preset of the gain calculator applies at once",
       "from": "scenario",
       "verb": "of",
-      "to": "fluid democracy gain for citizen participation"
+      "to": "fluid democracy gain for citizen participation",
+      "translations": {
+        "de": {
+          "name": "Szenario des Gewinns durch fließende Demokratie bei Bürgerbeteiligung",
+          "description": "ein Satz von Treibern der Verlustreduktion der fließenden Demokratie, den eine Voreinstellung des Gewinnrechners auf einmal anwendet"
+        },
+        "it": {
+          "name": "scenario del guadagno da democrazia fluida per partecipazione dei cittadini",
+          "description": "un insieme dei fattori della riduzione della perdita della democrazia fluida che una preimpostazione del calcolatore del guadagno applica in una volta"
+        },
+        "fr": {
+          "name": "scénario du gain par démocratie fluide pour participation citoyenne",
+          "description": "un ensemble des facteurs de la réduction de la perte de la démocratie fluide qu'un préréglage du calculateur de gain applique en une fois"
+        },
+        "es": {
+          "name": "escenario de la ganancia por democracia fluida para participación ciudadana",
+          "description": "un conjunto de los factores de la reducción de la pérdida de la democracia fluida que un preajuste de la calculadora de ganancia aplica de una vez"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益情景",
+          "description": "流动民主损失削减驱动因素的一组取值，增益计算器的预设一次性应用这组取值"
+        },
+        "ar": {
+          "name": "سيناريو كسب ديمقراطية سائلة في مشاركة المواطنين",
+          "description": "مجموعة من عوامل تخفيض الخسارة للديمقراطية السائلة يطبّقها إعداد مسبق لحاسبة الكسب دفعة واحدة"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation high scenario",
       "description": "the assumption of the start page table: fluid democracy decides every binding public decision, every citizen takes part directly or by delegation and the argument level voting restores half of the positions lost in a binary referendum",
       "from": "fluid democracy gain for citizen participation scenario",
       "verb": "kind of",
-      "to": "high"
+      "to": "high",
+      "translations": {
+        "de": {
+          "name": "hohes Szenario des Gewinns durch fließende Demokratie bei Bürgerbeteiligung",
+          "description": "die Annahme der Tabelle der Startseite: die fließende Demokratie trifft jede verbindliche öffentliche Entscheidung, alle Bürgerinnen und Bürger nehmen direkt oder per Delegation teil, und die Abstimmung auf Argumentebene stellt die Hälfte der in einem binären Referendum verlorenen Positionen wieder her"
+        },
+        "it": {
+          "name": "scenario alto del guadagno da democrazia fluida per partecipazione dei cittadini",
+          "description": "l'ipotesi della tabella della pagina iniziale: la democrazia fluida prende ogni decisione pubblica vincolante, ogni cittadino partecipa direttamente o tramite delega e il voto a livello di argomenti ripristina la metà delle posizioni perse in un referendum binario"
+        },
+        "fr": {
+          "name": "scénario élevé du gain par démocratie fluide pour participation citoyenne",
+          "description": "l'hypothèse du tableau de la page d'accueil : la démocratie fluide prend chaque décision publique contraignante, chaque citoyen participe directement ou par délégation et le vote au niveau des arguments rétablit la moitié des positions perdues dans un référendum binaire"
+        },
+        "es": {
+          "name": "escenario alto de la ganancia por democracia fluida para participación ciudadana",
+          "description": "el supuesto de la tabla de la página de inicio: la democracia fluida toma cada decisión pública vinculante, cada ciudadano participa directamente o mediante delegación y la votación a nivel de argumentos restablece la mitad de las posiciones perdidas en un referéndum binario"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益高情景",
+          "description": "首页表格的假设：流动民主作出每一项具有约束力的公共决策，每位公民都直接或通过委托参与，且论据层面投票恢复在二元公投中丧失的立场的一半"
+        },
+        "ar": {
+          "name": "السيناريو المرتفع لكسب ديمقراطية سائلة في مشاركة المواطنين",
+          "description": "افتراض جدول الصفحة الرئيسية: تتخذ الديمقراطية السائلة كل قرار عام ملزم، ويشارك كل مواطن مباشرةً أو بالتفويض، ويستعيد التصويت على مستوى الحجج نصف المواقف المفقودة في استفتاء ثنائي"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation low scenario",
       "description": "the drivers of the start page table, but with the share of the members who voted regularly on the LiquidFeedback platform of the German Pirate Party as the usage",
       "from": "fluid democracy gain for citizen participation scenario",
       "verb": "kind of",
-      "to": "low"
+      "to": "low",
+      "translations": {
+        "de": {
+          "name": "niedriges Szenario des Gewinns durch fließende Demokratie bei Bürgerbeteiligung",
+          "description": "die Treiber der Tabelle der Startseite, aber mit dem Anteil der Mitglieder, die regelmäßig auf der LiquidFeedback-Plattform der Piratenpartei Deutschland abstimmten, als Nutzung"
+        },
+        "it": {
+          "name": "scenario basso del guadagno da democrazia fluida per partecipazione dei cittadini",
+          "description": "i fattori della tabella della pagina iniziale, ma con la quota degli iscritti che hanno votato regolarmente sulla piattaforma LiquidFeedback del Partito Pirata tedesco come utilizzo"
+        },
+        "fr": {
+          "name": "scénario bas du gain par démocratie fluide pour participation citoyenne",
+          "description": "les facteurs du tableau de la page d'accueil, mais avec comme utilisation la part des membres qui ont voté régulièrement sur la plateforme LiquidFeedback du Parti pirate allemand"
+        },
+        "es": {
+          "name": "escenario bajo de la ganancia por democracia fluida para participación ciudadana",
+          "description": "los factores de la tabla de la página de inicio, pero con la parte de los miembros que votaron regularmente en la plataforma LiquidFeedback del Partido Pirata alemán como uso"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益低情景",
+          "description": "首页表格的驱动因素，但以在德国海盗党 LiquidFeedback 平台上定期投票的党员份额作为使用率"
+        },
+        "ar": {
+          "name": "السيناريو المنخفض لكسب ديمقراطية سائلة في مشاركة المواطنين",
+          "description": "عوامل جدول الصفحة الرئيسية، ولكن مع اعتماد حصة الأعضاء الذين صوّتوا بانتظام على منصة LiquidFeedback التابعة لحزب القراصنة الألماني بوصفها الاستخدام"
+        }
+      }
     },
     {
       "name": "field fluid democracy reach",
       "from": "fluid democracy reach",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Reichweite der fließenden Demokratie"
+        },
+        "it": {
+          "name": "campo portata della democrazia fluida"
+        },
+        "fr": {
+          "name": "champ portée de la démocratie fluide"
+        },
+        "es": {
+          "name": "campo alcance de la democracia fluida"
+        },
+        "zh": {
+          "name": "流动民主实施范围字段"
+        },
+        "ar": {
+          "name": "حقل نطاق تطبيق الديمقراطية السائلة"
+        }
+      }
     },
     {
       "name": "field fluid democracy usage",
       "from": "fluid democracy usage",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Nutzung der fließenden Demokratie"
+        },
+        "it": {
+          "name": "campo utilizzo della democrazia fluida"
+        },
+        "fr": {
+          "name": "champ utilisation de la démocratie fluide"
+        },
+        "es": {
+          "name": "campo uso de la democracia fluida"
+        },
+        "zh": {
+          "name": "流动民主使用率字段"
+        },
+        "ar": {
+          "name": "حقل استخدام الديمقراطية السائلة"
+        }
+      }
     },
     {
       "name": "field fluid democracy effect",
       "from": "fluid democracy effect",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Effekt der fließenden Demokratie"
+        },
+        "it": {
+          "name": "campo effetto della democrazia fluida"
+        },
+        "fr": {
+          "name": "champ effet de la démocratie fluide"
+        },
+        "es": {
+          "name": "campo efecto de la democracia fluida"
+        },
+        "zh": {
+          "name": "流动民主效应字段"
+        },
+        "ar": {
+          "name": "حقل أثر الديمقراطية السائلة"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation label",
       "description": "Gain of fluid democracy for citizen participation",
       "from": "fluid democracy gain for citizen participation",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung des Gewinns durch fließende Demokratie bei Bürgerbeteiligung",
+          "description": "Gewinn der fließenden Demokratie für die Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "etichetta del guadagno da democrazia fluida per partecipazione dei cittadini",
+          "description": "Guadagno della democrazia fluida per la partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "libellé du gain par démocratie fluide pour participation citoyenne",
+          "description": "Gain de la démocratie fluide pour la participation citoyenne"
+        },
+        "es": {
+          "name": "etiqueta de la ganancia por democracia fluida para participación ciudadana",
+          "description": "Ganancia de la democracia fluida para la participación ciudadana"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益标签",
+          "description": "流动民主为公民参与带来的增益"
+        },
+        "ar": {
+          "name": "تسمية كسب ديمقراطية سائلة في مشاركة المواطنين",
+          "description": "كسب الديمقراطية السائلة لمشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation hint",
       "description": "How much of the yearly loss of citizen participation does fluid democracy avoid? A referendum reduces a multifaceted issue to a yes or a no, so the public money is spent against many of the positions of the voters. The gain is the potential loss of citizen participation times the loss reduction, and the loss reduction is the reach of fluid democracy times its usage times the share of the lost positions that its argument level voting restores. The start page table assumes full reach, full usage and half of the positions restored; the usage of the only large delegative voting platform that has been studied was much lower. Set the three drivers with the sliders or apply a preset.",
       "from": "fluid democracy gain for citizen participation",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis des Gewinns durch fließende Demokratie bei Bürgerbeteiligung",
+          "description": "Wie viel des jährlichen Verlusts durch fehlende Bürgerbeteiligung vermeidet die fließende Demokratie? Ein Referendum reduziert eine vielschichtige Frage auf ein Ja oder ein Nein, sodass die öffentlichen Gelder gegen viele der Positionen der Stimmenden ausgegeben werden. Der Gewinn ist der potenzielle Verlust durch fehlende Bürgerbeteiligung mal die Verlustreduktion, und die Verlustreduktion ist die Reichweite der fließenden Demokratie mal ihre Nutzung mal der Anteil der verlorenen Positionen, den ihre Abstimmung auf Argumentebene wiederherstellt. Die Tabelle der Startseite nimmt volle Reichweite, volle Nutzung und die Hälfte der Positionen als wiederhergestellt an; die Nutzung der einzigen großen Plattform für delegative Abstimmungen, die untersucht wurde, war viel geringer. Stellen Sie die drei Treiber mit den Schiebereglern ein oder wenden Sie eine Voreinstellung an."
+        },
+        "it": {
+          "name": "suggerimento del guadagno da democrazia fluida per partecipazione dei cittadini",
+          "description": "Quanta parte della perdita annua da mancata partecipazione dei cittadini evita la democrazia fluida? Un referendum riduce una questione sfaccettata a un sì o a un no, così il denaro pubblico viene speso contro molte delle posizioni dei votanti. Il guadagno è la perdita potenziale da mancata partecipazione dei cittadini per la riduzione della perdita, e la riduzione della perdita è la portata della democrazia fluida per il suo utilizzo per la quota delle posizioni perse che il suo voto a livello di argomenti ripristina. La tabella della pagina iniziale ipotizza piena portata, pieno utilizzo e la metà delle posizioni ripristinata; l'utilizzo dell'unica grande piattaforma di voto delegativo che sia stata studiata era molto più basso. Imposti i tre fattori con i cursori o applichi una preimpostazione."
+        },
+        "fr": {
+          "name": "indication du gain par démocratie fluide pour participation citoyenne",
+          "description": "Quelle part de la perte annuelle due au manque de participation citoyenne la démocratie fluide évite-t-elle ? Un référendum réduit une question à multiples facettes à un oui ou à un non, de sorte que l'argent public est dépensé à l'encontre de nombreuses positions des votants. Le gain est la perte potentielle due au manque de participation citoyenne fois la réduction de la perte, et la réduction de la perte est la portée de la démocratie fluide fois son utilisation fois la part des positions perdues que son vote au niveau des arguments rétablit. Le tableau de la page d'accueil suppose une portée complète, une utilisation complète et la moitié des positions rétablie ; l'utilisation de la seule grande plateforme de vote délégatif qui ait été étudiée était bien plus faible. Réglez les trois facteurs avec les curseurs ou appliquez un préréglage."
+        },
+        "es": {
+          "name": "indicación de la ganancia por democracia fluida para participación ciudadana",
+          "description": "¿Qué parte de la pérdida anual por falta de participación ciudadana evita la democracia fluida? Un referéndum reduce una cuestión con múltiples facetas a un sí o un no, de modo que el dinero público se gasta en contra de muchas de las posiciones de los votantes. La ganancia es la pérdida potencial por falta de participación ciudadana por la reducción de la pérdida, y la reducción de la pérdida es el alcance de la democracia fluida por su uso por la parte de las posiciones perdidas que su votación a nivel de argumentos restablece. La tabla de la página de inicio supone pleno alcance, pleno uso y la mitad de las posiciones restablecida; el uso de la única gran plataforma de votación delegativa que se ha estudiado fue mucho menor. Ajuste los tres factores con los controles deslizantes o aplique un preajuste."
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益提示",
+          "description": "流动民主能避免公民参与不足每年损失中的多少？全民公投把一个多层面的问题简化为“是”或“否”，因此公共资金的支出违背了许多选民的立场。增益是公民参与不足的潜在损失乘以损失削减，而损失削减是流动民主的实施范围乘以其使用率，再乘以其论据层面投票所恢复的已丧失立场的份额。首页表格假定实施范围和使用率均为 100%，且一半的立场得到恢复；唯一被研究过的大型委托投票平台的使用率要低得多。请用滑块设置这三个驱动因素，或应用一个预设。"
+        },
+        "ar": {
+          "name": "تلميح كسب ديمقراطية سائلة في مشاركة المواطنين",
+          "description": "ما مقدار الخسارة السنوية بسبب غياب مشاركة المواطنين الذي تتجنبه الديمقراطية السائلة؟ يختزل الاستفتاء قضية متعددة الأوجه في نعم أو لا، فتُنفق الأموال العامة خلافًا لكثير من مواقف الناخبين. والكسب هو الخسارة المحتملة بسبب غياب مشاركة المواطنين مضروبةً في تخفيض الخسارة، وتخفيض الخسارة هو نطاق تطبيق الديمقراطية السائلة مضروبًا في استخدامها مضروبًا في حصة المواقف المفقودة التي يستعيدها تصويتها على مستوى الحجج. ويفترض جدول الصفحة الرئيسية نطاق تطبيق كاملًا واستخدامًا كاملًا واستعادة نصف المواقف؛ أما استخدام المنصة الكبيرة الوحيدة للتصويت التفويضي التي دُرست فكان أقل بكثير. يُرجى ضبط العوامل الثلاثة بالمنزلقات أو تطبيق إعداد مسبق."
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation inputs",
       "from": "fluid democracy gain for citizen participation",
       "verb": "has a",
-      "to": "calculator input"
+      "to": "calculator input",
+      "translations": {
+        "de": {
+          "name": "Eingaben des Gewinns durch fließende Demokratie bei Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "input del guadagno da democrazia fluida per partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "saisies du gain par démocratie fluide pour participation citoyenne"
+        },
+        "es": {
+          "name": "entradas de la ganancia por democracia fluida para participación ciudadana"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益输入项"
+        },
+        "ar": {
+          "name": "مدخلات كسب ديمقراطية سائلة في مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation inputs label",
       "description": "Drivers of the loss reduction",
       "from": "fluid democracy gain for citizen participation inputs",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingaben des Gewinns durch fließende Demokratie bei Bürgerbeteiligung",
+          "description": "Treiber der Verlustreduktion"
+        },
+        "it": {
+          "name": "etichetta degli input del guadagno da democrazia fluida per partecipazione dei cittadini",
+          "description": "Fattori della riduzione della perdita"
+        },
+        "fr": {
+          "name": "libellé des saisies du gain par démocratie fluide pour participation citoyenne",
+          "description": "Facteurs de la réduction de la perte"
+        },
+        "es": {
+          "name": "etiqueta de las entradas de la ganancia por democracia fluida para participación ciudadana",
+          "description": "Factores de la reducción de la pérdida"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益输入项标签",
+          "description": "损失削减的驱动因素"
+        },
+        "ar": {
+          "name": "تسمية مدخلات كسب ديمقراطية سائلة في مشاركة المواطنين",
+          "description": "العوامل المحرِّكة لتخفيض الخسارة"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation input reach",
       "from": "fluid democracy gain for citizen participation inputs",
       "verb": "has a",
-      "to": "fluid democracy reach"
+      "to": "fluid democracy reach",
+      "translations": {
+        "de": {
+          "name": "Eingabe Reichweite des Gewinns durch fließende Demokratie bei Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "input copertura del guadagno da democrazia fluida per partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "saisie portée du gain par démocratie fluide pour participation citoyenne"
+        },
+        "es": {
+          "name": "entrada alcance de la ganancia por democracia fluida para participación ciudadana"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益覆盖面输入项"
+        },
+        "ar": {
+          "name": "مدخل مدى الوصول لكسب ديمقراطية سائلة في مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation input reach label",
       "description": "Reach: share of the public decisions",
       "from": "fluid democracy gain for citizen participation input reach",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Reichweite des Gewinns durch fließende Demokratie bei Bürgerbeteiligung",
+          "description": "Reichweite: Anteil der öffentlichen Entscheidungen"
+        },
+        "it": {
+          "name": "etichetta dell'input copertura del guadagno da democrazia fluida per partecipazione dei cittadini",
+          "description": "Portata: quota delle decisioni pubbliche"
+        },
+        "fr": {
+          "name": "libellé de la saisie portée du gain par démocratie fluide pour participation citoyenne",
+          "description": "Portée : part des décisions publiques"
+        },
+        "es": {
+          "name": "etiqueta de la entrada alcance de la ganancia por democracia fluida para participación ciudadana",
+          "description": "Alcance: parte de las decisiones públicas"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益覆盖面输入项标签",
+          "description": "实施范围：公共决策的份额"
+        },
+        "ar": {
+          "name": "تسمية مدخل مدى الوصول لكسب ديمقراطية سائلة في مشاركة المواطنين",
+          "description": "نطاق التطبيق: حصة القرارات العامة"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation input reach hint",
       "description": "Share of the binding public decisions, weighted by the public money they allocate, that fluid democracy decides; 100 % is the assumption of the start page table. No country decides its budget this way yet, so no measured share is known",
       "from": "fluid democracy gain for citizen participation input reach",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Reichweite des Gewinns durch fließende Demokratie bei Bürgerbeteiligung",
+          "description": "Anteil der verbindlichen öffentlichen Entscheidungen, gewichtet mit den von ihnen zugeteilten öffentlichen Geldern, die von der fließenden Demokratie getroffen werden; 100 % ist die Annahme der Tabelle der Startseite. Noch kein Land entscheidet so über sein Budget, daher ist kein gemessener Anteil bekannt"
+        },
+        "it": {
+          "name": "suggerimento dell'input copertura del guadagno da democrazia fluida per partecipazione dei cittadini",
+          "description": "Quota delle decisioni pubbliche vincolanti, ponderate per il denaro pubblico che assegnano, che la democrazia fluida prende; 100 % è l'ipotesi della tabella della pagina iniziale. Nessun paese decide ancora il proprio bilancio in questo modo, quindi non è nota alcuna quota misurata"
+        },
+        "fr": {
+          "name": "indication de la saisie portée du gain par démocratie fluide pour participation citoyenne",
+          "description": "Part des décisions publiques contraignantes, pondérées par l'argent public qu'elles allouent, que la démocratie fluide prend ; 100 % est l'hypothèse du tableau de la page d'accueil. Aucun pays ne décide encore son budget de cette manière, donc aucune part mesurée n'est connue"
+        },
+        "es": {
+          "name": "indicación de la entrada alcance de la ganancia por democracia fluida para participación ciudadana",
+          "description": "Parte de las decisiones públicas vinculantes, ponderadas por el dinero público que asignan, que toma la democracia fluida; 100 % es el supuesto de la tabla de la página de inicio. Ningún país decide todavía su presupuesto de esta manera, por lo que no se conoce ninguna parte medida"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益覆盖面输入项提示",
+          "description": "按其分配的公共资金加权、由流动民主作出的具有约束力的公共决策份额；100% 是首页表格的假设。目前还没有国家以这种方式决定其预算，因此没有已知的实测份额"
+        },
+        "ar": {
+          "name": "تلميح مدخل مدى الوصول لكسب ديمقراطية سائلة في مشاركة المواطنين",
+          "description": "حصة القرارات العامة الملزمة، مرجّحةً بالأموال العامة التي تخصصها، التي تتخذها الديمقراطية السائلة؛ و100 % هي افتراض جدول الصفحة الرئيسية. لا يوجد بلد يقرر ميزانيته بهذه الطريقة حتى الآن، ولذلك لا تُعرف أي حصة مقيسة"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation input reach slider",
       "from": "fluid democracy gain for citizen participation input reach",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Reichweite des Gewinns durch fließende Demokratie bei Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "cursore dell'input copertura del guadagno da democrazia fluida per partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "curseur de la saisie portée du gain par démocratie fluide pour participation citoyenne"
+        },
+        "es": {
+          "name": "control deslizante de la entrada alcance de la ganancia por democracia fluida para participación ciudadana"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益覆盖面输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل مدى الوصول لكسب ديمقراطية سائلة في مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation input usage",
       "from": "fluid democracy gain for citizen participation inputs",
       "verb": "has a",
-      "to": "fluid democracy usage"
+      "to": "fluid democracy usage",
+      "translations": {
+        "de": {
+          "name": "Eingabe Nutzung des Gewinns durch fließende Demokratie bei Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "input utilizzo del guadagno da democrazia fluida per partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "saisie utilisation du gain par démocratie fluide pour participation citoyenne"
+        },
+        "es": {
+          "name": "entrada uso de la ganancia por democracia fluida para participación ciudadana"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益使用率输入项"
+        },
+        "ar": {
+          "name": "مدخل الاستخدام لكسب ديمقراطية سائلة في مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation input usage label",
       "description": "Usage: share of the citizens taking part",
       "from": "fluid democracy gain for citizen participation input usage",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Nutzung des Gewinns durch fließende Demokratie bei Bürgerbeteiligung",
+          "description": "Nutzung: Anteil der teilnehmenden Bürgerinnen und Bürger"
+        },
+        "it": {
+          "name": "etichetta dell'input utilizzo del guadagno da democrazia fluida per partecipazione dei cittadini",
+          "description": "Utilizzo: quota dei cittadini che partecipano"
+        },
+        "fr": {
+          "name": "libellé de la saisie utilisation du gain par démocratie fluide pour participation citoyenne",
+          "description": "Utilisation : part des citoyens qui participent"
+        },
+        "es": {
+          "name": "etiqueta de la entrada uso de la ganancia por democracia fluida para participación ciudadana",
+          "description": "Uso: parte de los ciudadanos que participan"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益使用率输入项标签",
+          "description": "使用率：参与的公民份额"
+        },
+        "ar": {
+          "name": "تسمية مدخل الاستخدام لكسب ديمقراطية سائلة في مشاركة المواطنين",
+          "description": "الاستخدام: حصة المواطنين المشاركين"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation input usage hint",
       "description": "Share of the citizens whose positions enter the decision, by their own vote or by a delegation; 100 % in the start page table. On the LiquidFeedback platform of the German Pirate Party 3'658 of the 24'438 members, about 15 %, voted more than 10 times from 2010 to 2013 {source:Kling, Kunegis, Hartmann, Strohmaier & Staab 2015}; for comparison, 55.5 % of the voting age population voted in the elections of 2023 worldwide {source:International IDEA (2024) The Global State of Democracy 2024}",
       "from": "fluid democracy gain for citizen participation input usage",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Nutzung des Gewinns durch fließende Demokratie bei Bürgerbeteiligung",
+          "description": "Anteil der Bürgerinnen und Bürger, deren Positionen in die Entscheidung einfließen, durch die eigene Stimme oder durch eine Delegation; 100 % in der Tabelle der Startseite. Auf der LiquidFeedback-Plattform der Piratenpartei Deutschland stimmten von 2010 bis 2013 3'658 der 24'438 Mitglieder, etwa 15 %, mehr als 10-mal ab {source:Kling, Kunegis, Hartmann, Strohmaier & Staab 2015}; zum Vergleich: 55,5 % der Bevölkerung im Wahlalter nahmen 2023 weltweit an den Wahlen teil {source:International IDEA (2024) The Global State of Democracy 2024}"
+        },
+        "it": {
+          "name": "suggerimento dell'input utilizzo del guadagno da democrazia fluida per partecipazione dei cittadini",
+          "description": "Quota dei cittadini le cui posizioni confluiscono nella decisione, con il proprio voto o tramite una delega; 100 % nella tabella della pagina iniziale. Sulla piattaforma LiquidFeedback del Partito Pirata tedesco 3'658 dei 24'438 iscritti, circa il 15 %, hanno votato più di 10 volte dal 2010 al 2013 {source:Kling, Kunegis, Hartmann, Strohmaier & Staab 2015}; a titolo di confronto, il 55,5 % della popolazione in età di voto ha votato nelle elezioni del 2023 in tutto il mondo {source:International IDEA (2024) The Global State of Democracy 2024}"
+        },
+        "fr": {
+          "name": "indication de la saisie utilisation du gain par démocratie fluide pour participation citoyenne",
+          "description": "Part des citoyens dont les positions entrent dans la décision, par leur propre vote ou par une délégation ; 100 % dans le tableau de la page d'accueil. Sur la plateforme LiquidFeedback du Parti pirate allemand, 3'658 des 24'438 membres, soit environ 15 %, ont voté plus de 10 fois de 2010 à 2013 {source:Kling, Kunegis, Hartmann, Strohmaier & Staab 2015} ; à titre de comparaison, 55,5 % de la population en âge de voter ont voté lors des élections de 2023 dans le monde {source:International IDEA (2024) The Global State of Democracy 2024}"
+        },
+        "es": {
+          "name": "indicación de la entrada uso de la ganancia por democracia fluida para participación ciudadana",
+          "description": "Parte de los ciudadanos cuyas posiciones entran en la decisión, con su propio voto o mediante una delegación; 100 % en la tabla de la página de inicio. En la plataforma LiquidFeedback del Partido Pirata alemán, 3658 de los 24 438 miembros, alrededor del 15 %, votaron más de 10 veces de 2010 a 2013 {source:Kling, Kunegis, Hartmann, Strohmaier & Staab 2015}; a modo de comparación, el 55,5 % de la población en edad de votar votó en las elecciones de 2023 en todo el mundo {source:International IDEA (2024) The Global State of Democracy 2024}"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益使用率输入项提示",
+          "description": "立场通过本人投票或委托纳入决策的公民份额；首页表格中为 100%。在德国海盗党的 LiquidFeedback 平台上，2010 年至 2013 年间 24,438 名党员中有 3,658 名（约 15%）投票超过 10 次{source:Kling, Kunegis, Hartmann, Strohmaier & Staab 2015}；作为比较，2023 年全球选举中有 55.5% 的投票年龄人口参加了投票{source:International IDEA (2024) The Global State of Democracy 2024}"
+        },
+        "ar": {
+          "name": "تلميح مدخل الاستخدام لكسب ديمقراطية سائلة في مشاركة المواطنين",
+          "description": "حصة المواطنين الذين تدخل مواقفهم في القرار، بتصويتهم الشخصي أو بتفويض؛ 100 % في جدول الصفحة الرئيسية. على منصة LiquidFeedback التابعة لحزب القراصنة الألماني صوّت 3,658 من أصل 24,438 عضوًا، أي نحو 15 %، أكثر من 10 مرات من 2010 إلى 2013 {source:Kling, Kunegis, Hartmann, Strohmaier & Staab 2015}؛ وللمقارنة، صوّت 55.5 % من السكان في سن التصويت في انتخابات عام 2023 في أنحاء العالم {source:International IDEA (2024) The Global State of Democracy 2024}"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation input usage slider",
       "from": "fluid democracy gain for citizen participation input usage",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Nutzung des Gewinns durch fließende Demokratie bei Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "cursore dell'input utilizzo del guadagno da democrazia fluida per partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "curseur de la saisie utilisation du gain par démocratie fluide pour participation citoyenne"
+        },
+        "es": {
+          "name": "control deslizante de la entrada uso de la ganancia por democracia fluida para participación ciudadana"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益使用率输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل الاستخدام لكسب ديمقراطية سائلة في مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation input usage order",
       "from": "fluid democracy gain for citizen participation input usage",
       "verb": "is follower of",
-      "to": "fluid democracy gain for citizen participation input reach"
+      "to": "fluid democracy gain for citizen participation input reach",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Eingabe Nutzung des Gewinns durch fließende Demokratie bei Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "ordine dell'input utilizzo del guadagno da democrazia fluida per partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "ordre de la saisie utilisation du gain par démocratie fluide pour participation citoyenne"
+        },
+        "es": {
+          "name": "orden de la entrada uso de la ganancia por democracia fluida para participación ciudadana"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益使用率输入项顺序"
+        },
+        "ar": {
+          "name": "ترتيب مدخل الاستخدام لكسب ديمقراطية سائلة في مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation input effect",
       "from": "fluid democracy gain for citizen participation inputs",
       "verb": "has a",
-      "to": "fluid democracy effect"
+      "to": "fluid democracy effect",
+      "translations": {
+        "de": {
+          "name": "Eingabe Effekt des Gewinns durch fließende Demokratie bei Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "input effetto del guadagno da democrazia fluida per partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "saisie effet du gain par démocratie fluide pour participation citoyenne"
+        },
+        "es": {
+          "name": "entrada efecto de la ganancia por democracia fluida para participación ciudadana"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益效应输入项"
+        },
+        "ar": {
+          "name": "مدخل الأثر لكسب ديمقراطية سائلة في مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation input effect label",
       "description": "Effect: share of the lost positions restored",
       "from": "fluid democracy gain for citizen participation input effect",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Effekt des Gewinns durch fließende Demokratie bei Bürgerbeteiligung",
+          "description": "Effekt: wiederhergestellter Anteil der verlorenen Positionen"
+        },
+        "it": {
+          "name": "etichetta dell'input effetto del guadagno da democrazia fluida per partecipazione dei cittadini",
+          "description": "Effetto: quota delle posizioni perse ripristinata"
+        },
+        "fr": {
+          "name": "libellé de la saisie effet du gain par démocratie fluide pour participation citoyenne",
+          "description": "Effet : part des positions perdues rétablie"
+        },
+        "es": {
+          "name": "etiqueta de la entrada efecto de la ganancia por democracia fluida para participación ciudadana",
+          "description": "Efecto: parte de las posiciones perdidas restablecida"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益效应输入项标签",
+          "description": "效应：被恢复的已丧失立场份额"
+        },
+        "ar": {
+          "name": "تسمية مدخل الأثر لكسب ديمقراطية سائلة في مشاركة المواطنين",
+          "description": "الأثر: حصة المواقف المفقودة التي تُستعاد"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation input effect hint",
       "description": "Share of the positions lost in a binary referendum that the argument level voting restores; 50 % is the assumption of the start page table and no source states it. A referendum lets a voter express exactly two positions {source:Referendum (Wikipedia)}, the argument level voting an assumed twenty",
       "from": "fluid democracy gain for citizen participation input effect",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Effekt des Gewinns durch fließende Demokratie bei Bürgerbeteiligung",
+          "description": "Anteil der in einem binären Referendum verlorenen Positionen, den die Abstimmung auf Argumentebene wiederherstellt; 50 % ist die Annahme der Tabelle der Startseite, und keine Quelle nennt ihn. Ein Referendum lässt Stimmende genau zwei Positionen ausdrücken {source:Referendum (Wikipedia)}, die Abstimmung auf Argumentebene angenommene zwanzig"
+        },
+        "it": {
+          "name": "suggerimento dell'input effetto del guadagno da democrazia fluida per partecipazione dei cittadini",
+          "description": "Quota delle posizioni perse in un referendum binario che il voto a livello di argomenti ripristina; 50 % è l'ipotesi della tabella della pagina iniziale e nessuna fonte la indica. Un referendum permette a chi vota di esprimere esattamente due posizioni {source:Referendum (Wikipedia)}, il voto a livello di argomenti un numero ipotizzato di venti"
+        },
+        "fr": {
+          "name": "indication de la saisie effet du gain par démocratie fluide pour participation citoyenne",
+          "description": "Part des positions perdues dans un référendum binaire que le vote au niveau des arguments rétablit ; 50 % est l'hypothèse du tableau de la page d'accueil et aucune source ne l'indique. Un référendum permet à un votant d'exprimer exactement deux positions {source:Referendum (Wikipedia)}, le vote au niveau des arguments un nombre supposé de vingt"
+        },
+        "es": {
+          "name": "indicación de la entrada efecto de la ganancia por democracia fluida para participación ciudadana",
+          "description": "Parte de las posiciones perdidas en un referéndum binario que la votación a nivel de argumentos restablece; 50 % es el supuesto de la tabla de la página de inicio y ninguna fuente lo indica. Un referéndum permite a un votante expresar exactamente dos posiciones {source:Referendum (Wikipedia)}, la votación a nivel de argumentos un número supuesto de veinte"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益效应输入项提示",
+          "description": "论据层面投票所恢复的、在二元公投中丧失的立场份额；50% 是首页表格的假设，没有任何来源给出该数值。全民公投只让选民表达恰好两种立场{source:Referendum (Wikipedia)}，论据层面投票则假定为二十种"
+        },
+        "ar": {
+          "name": "تلميح مدخل الأثر لكسب ديمقراطية سائلة في مشاركة المواطنين",
+          "description": "حصة المواقف المفقودة في استفتاء ثنائي التي يستعيدها التصويت على مستوى الحجج؛ و50 % هي افتراض جدول الصفحة الرئيسية ولا يذكرها أي مصدر. يتيح الاستفتاء للناخب التعبير عن موقفين اثنين بالضبط {source:Referendum (Wikipedia)}، ويتيح التصويت على مستوى الحجج عشرين موقفًا مفترضًا"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation input effect slider",
       "from": "fluid democracy gain for citizen participation input effect",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Effekt des Gewinns durch fließende Demokratie bei Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "cursore dell'input effetto del guadagno da democrazia fluida per partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "curseur de la saisie effet du gain par démocratie fluide pour participation citoyenne"
+        },
+        "es": {
+          "name": "control deslizante de la entrada efecto de la ganancia por democracia fluida para participación ciudadana"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益效应输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل الأثر لكسب ديمقراطية سائلة في مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation input effect order",
       "from": "fluid democracy gain for citizen participation input effect",
       "verb": "is follower of",
-      "to": "fluid democracy gain for citizen participation input usage"
+      "to": "fluid democracy gain for citizen participation input usage",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Eingabe Effekt des Gewinns durch fließende Demokratie bei Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "ordine dell'input effetto del guadagno da democrazia fluida per partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "ordre de la saisie effet du gain par démocratie fluide pour participation citoyenne"
+        },
+        "es": {
+          "name": "orden de la entrada efecto de la ganancia por democracia fluida para participación ciudadana"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益效应输入项顺序"
+        },
+        "ar": {
+          "name": "ترتيب مدخل الأثر لكسب ديمقراطية سائلة في مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation assumptions",
       "from": "fluid democracy gain for citizen participation",
       "verb": "has a",
-      "to": "calculator assumption"
+      "to": "calculator assumption",
+      "translations": {
+        "de": {
+          "name": "Annahmen des Gewinns durch fließende Demokratie bei Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "ipotesi del guadagno da democrazia fluida per partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "hypothèses du gain par démocratie fluide pour participation citoyenne"
+        },
+        "es": {
+          "name": "supuestos de la ganancia por democracia fluida para participación ciudadana"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益假设"
+        },
+        "ar": {
+          "name": "افتراضات كسب ديمقراطية سائلة في مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation assumption potential loss",
       "from": "fluid democracy gain for citizen participation assumptions",
       "verb": "has a",
-      "to": "potential loss"
+      "to": "potential loss",
+      "translations": {
+        "de": {
+          "name": "Annahme potenzieller Verlust des Gewinns durch fließende Demokratie bei Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "ipotesi perdita potenziale del guadagno da democrazia fluida per partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "hypothèse perte potentielle du gain par démocratie fluide pour participation citoyenne"
+        },
+        "es": {
+          "name": "supuesto pérdida potencial de la ganancia por democracia fluida para participación ciudadana"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益潜在损失假设"
+        },
+        "ar": {
+          "name": "افتراض الخسارة المحتملة لكسب ديمقراطية سائلة في مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation assumption potential loss label",
       "description": "Potential loss of citizen participation",
       "from": "fluid democracy gain for citizen participation assumption potential loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Annahme potenzieller Verlust des Gewinns durch fließende Demokratie bei Bürgerbeteiligung",
+          "description": "Potenzieller Verlust durch fehlende Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "etichetta dell'ipotesi perdita potenziale del guadagno da democrazia fluida per partecipazione dei cittadini",
+          "description": "Perdita potenziale da mancata partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "libellé de l'hypothèse perte potentielle du gain par démocratie fluide pour participation citoyenne",
+          "description": "Perte potentielle due au manque de participation citoyenne"
+        },
+        "es": {
+          "name": "etiqueta del supuesto pérdida potencial de la ganancia por democracia fluida para participación ciudadana",
+          "description": "Pérdida potencial por falta de participación ciudadana"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益潜在损失假设标签",
+          "description": "公民参与不足的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية افتراض الخسارة المحتملة لكسب ديمقراطية سائلة في مشاركة المواطنين",
+          "description": "الخسارة المحتملة بسبب غياب مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation assumption potential loss hint",
       "description": "Trillion EUR per year, the loss of the citizen participation row of the start page table: 0.22 % of the world GDP of 110 trillion EUR spent against the positions that a binary referendum cannot express; the loss calculator of citizen participation explains it",
       "from": "fluid democracy gain for citizen participation assumption potential loss",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Annahme potenzieller Verlust des Gewinns durch fließende Demokratie bei Bürgerbeteiligung",
+          "description": "Billionen EUR pro Jahr, der Verlust der Zeile Bürgerbeteiligung der Tabelle der Startseite: 0,22 % des Welt-BIP von 110 Billionen EUR, die gegen die Positionen ausgegeben werden, die ein binäres Referendum nicht ausdrücken kann; der Rechner für den Verlust durch fehlende Bürgerbeteiligung erklärt ihn"
+        },
+        "it": {
+          "name": "suggerimento dell'ipotesi perdita potenziale del guadagno da democrazia fluida per partecipazione dei cittadini",
+          "description": "Mila miliardi di EUR all'anno, la perdita della riga partecipazione dei cittadini della tabella della pagina iniziale: lo 0,22 % del PIL mondiale di 110 mila miliardi di EUR speso contro le posizioni che un referendum binario non può esprimere; il calcolatore della perdita da mancata partecipazione dei cittadini la spiega"
+        },
+        "fr": {
+          "name": "indication de l'hypothèse perte potentielle du gain par démocratie fluide pour participation citoyenne",
+          "description": "Billions d'EUR par an, la perte de la ligne participation citoyenne du tableau de la page d'accueil : 0,22 % du PIB mondial de 110 billions d'EUR dépensés à l'encontre des positions qu'un référendum binaire ne peut pas exprimer ; le calculateur de la perte due au manque de participation citoyenne l'explique"
+        },
+        "es": {
+          "name": "indicación del supuesto pérdida potencial de la ganancia por democracia fluida para participación ciudadana",
+          "description": "Billones de EUR al año, la pérdida de la fila participación ciudadana de la tabla de la página de inicio: el 0,22 % del PIB mundial de 110 billones de EUR gastado en contra de las posiciones que un referéndum binario no puede expresar; la calculadora de la pérdida por falta de participación ciudadana la explica"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益潜在损失假设提示",
+          "description": "每年万亿 EUR，首页表格中公民参与行的损失：110 万亿 EUR 世界国内生产总值的 0.22%，这部分资金的支出违背了二元公投无法表达的立场；公民参与不足损失计算器对此作了解释"
+        },
+        "ar": {
+          "name": "تلميح افتراض الخسارة المحتملة لكسب ديمقراطية سائلة في مشاركة المواطنين",
+          "description": "تريليون EUR سنويًا، خسارة صف مشاركة المواطنين في جدول الصفحة الرئيسية: 0.22 % من الناتج المحلي الإجمالي العالمي البالغ 110 تريليون EUR تُنفق خلافًا للمواقف التي لا يستطيع الاستفتاء الثنائي التعبير عنها؛ وتشرحها حاسبة الخسارة بسبب غياب مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation headline",
       "from": "fluid democracy gain for citizen participation",
       "verb": "has a",
-      "to": "calculator headline"
+      "to": "calculator headline",
+      "translations": {
+        "de": {
+          "name": "Überschrift des Gewinns durch fließende Demokratie bei Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "titolo del guadagno da democrazia fluida per partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "titre du gain par démocratie fluide pour participation citoyenne"
+        },
+        "es": {
+          "name": "titular de la ganancia por democracia fluida para participación ciudadana"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益标题"
+        },
+        "ar": {
+          "name": "العنوان الرئيسي لكسب ديمقراطية سائلة في مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation headline label",
       "description": "Gain of fluid democracy per year",
       "from": "fluid democracy gain for citizen participation headline",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift des Gewinns durch fließende Demokratie bei Bürgerbeteiligung",
+          "description": "Gewinn der fließenden Demokratie pro Jahr"
+        },
+        "it": {
+          "name": "etichetta del titolo del guadagno da democrazia fluida per partecipazione dei cittadini",
+          "description": "Guadagno annuo della democrazia fluida"
+        },
+        "fr": {
+          "name": "libellé du titre du gain par démocratie fluide pour participation citoyenne",
+          "description": "Gain de la démocratie fluide par an"
+        },
+        "es": {
+          "name": "etiqueta del titular de la ganancia por democracia fluida para participación ciudadana",
+          "description": "Ganancia de la democracia fluida por año"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益标题标签",
+          "description": "流动民主每年的增益"
+        },
+        "ar": {
+          "name": "تسمية العنوان الرئيسي لكسب ديمقراطية سائلة في مشاركة المواطنين",
+          "description": "الكسب السنوي للديمقراطية السائلة"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation headline hint",
       "description": "Fluid democracy avoids {result:fluid democracy loss reduction:1} % of the potential loss of citizen participation of {result:potential loss:2} trillion EUR per year, a gain of {result:potential gain:3} trillion EUR per year. With the drivers of the start page table (reach 100 %, usage 100 %, effect 50 %) this is the full potential of 0.12 trillion EUR per year that the table shows; with the usage of the LiquidFeedback platform of the German Pirate Party (15 %) the loss reduction is 7.5 % and the gain about 0.018 trillion EUR per year.",
       "from": "fluid democracy gain for citizen participation headline",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Überschrift des Gewinns durch fließende Demokratie bei Bürgerbeteiligung",
+          "description": "Die fließende Demokratie vermeidet {result:Verlustreduktion durch die fließende Demokratie:1} % des potenziellen Verlusts durch fehlende Bürgerbeteiligung von {result:potenzieller Verlust:2} Billionen EUR pro Jahr, ein Gewinn von {result:potenzieller Gewinn:3} Billionen EUR pro Jahr. Mit den Treibern der Tabelle der Startseite (Reichweite 100 %, Nutzung 100 %, Effekt 50 %) ist dies das volle Potenzial von 0,12 Billionen EUR pro Jahr, das die Tabelle zeigt; mit der Nutzung der LiquidFeedback-Plattform der Piratenpartei Deutschland (15 %) beträgt die Verlustreduktion 7,5 % und der Gewinn etwa 0,018 Billionen EUR pro Jahr."
+        },
+        "it": {
+          "name": "suggerimento del titolo del guadagno da democrazia fluida per partecipazione dei cittadini",
+          "description": "La democrazia fluida evita il {result:riduzione della perdita tramite la democrazia fluida:1} % della perdita potenziale da mancata partecipazione dei cittadini di {result:perdita potenziale:2} mila miliardi di EUR all'anno, un guadagno di {result:guadagno potenziale:3} mila miliardi di EUR all'anno. Con i fattori della tabella della pagina iniziale (portata 100 %, utilizzo 100 %, effetto 50 %) questo è il pieno potenziale di 0,12 mila miliardi di EUR all'anno che la tabella mostra; con l'utilizzo della piattaforma LiquidFeedback del Partito Pirata tedesco (15 %) la riduzione della perdita è del 7,5 % e il guadagno di circa 0,018 mila miliardi di EUR all'anno."
+        },
+        "fr": {
+          "name": "indication du titre du gain par démocratie fluide pour participation citoyenne",
+          "description": "La démocratie fluide évite {result:réduction de la perte grâce à la démocratie fluide:1} % de la perte potentielle due au manque de participation citoyenne de {result:perte potentielle:2} billions d'EUR par an, soit un gain de {result:gain potentiel:3} billions d'EUR par an. Avec les facteurs du tableau de la page d'accueil (portée 100 %, utilisation 100 %, effet 50 %), c'est le plein potentiel de 0,12 billion d'EUR par an que montre le tableau ; avec l'utilisation de la plateforme LiquidFeedback du Parti pirate allemand (15 %), la réduction de la perte est de 7,5 % et le gain d'environ 0,018 billion d'EUR par an."
+        },
+        "es": {
+          "name": "indicación del titular de la ganancia por democracia fluida para participación ciudadana",
+          "description": "La democracia fluida evita el {result:reducción de la pérdida por la democracia fluida:1} % de la pérdida potencial por falta de participación ciudadana de {result:pérdida potencial:2} billones de EUR al año, una ganancia de {result:ganancia potencial:3} billones de EUR al año. Con los factores de la tabla de la página de inicio (alcance 100 %, uso 100 %, efecto 50 %) este es el pleno potencial de 0,12 billones de EUR al año que muestra la tabla; con el uso de la plataforma LiquidFeedback del Partido Pirata alemán (15 %) la reducción de la pérdida es del 7,5 % y la ganancia de unos 0,018 billones de EUR al año."
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益标题提示",
+          "description": "流动民主避免公民参与不足每年 {result:潜在损失:2} 万亿 EUR 潜在损失中的 {result:流动民主损失削减:1}%，即每年增益 {result:潜在增益:3} 万亿 EUR。按首页表格的驱动因素（实施范围 100%、使用率 100%、效应 50%），这就是表格所示的每年 0.12 万亿 EUR 的全部潜力；按德国海盗党 LiquidFeedback 平台的使用率（15%），损失削减为 7.5%，增益约为每年 0.018 万亿 EUR。"
+        },
+        "ar": {
+          "name": "تلميح العنوان الرئيسي لكسب ديمقراطية سائلة في مشاركة المواطنين",
+          "description": "تتجنب الديمقراطية السائلة {result:تخفيض الخسارة بالديمقراطية السائلة:1} % من الخسارة المحتملة بسبب غياب مشاركة المواطنين البالغة {result:خسارة محتملة:2} تريليون EUR سنويًا، أي كسبًا قدره {result:كسب محتمل:3} تريليون EUR سنويًا. ومع عوامل جدول الصفحة الرئيسية (نطاق التطبيق 100 %، والاستخدام 100 %، والأثر 50 %) يكون هذا هو كامل الإمكانية البالغة 0.12 تريليون EUR سنويًا التي يعرضها الجدول؛ ومع استخدام منصة LiquidFeedback التابعة لحزب القراصنة الألماني (15 %) يبلغ تخفيض الخسارة 7.5 % والكسب نحو 0.018 تريليون EUR سنويًا."
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation headline gain",
       "from": "fluid democracy gain for citizen participation headline",
       "verb": "with",
-      "to": "potential gain"
+      "to": "potential gain",
+      "translations": {
+        "de": {
+          "name": "Überschrift Gewinn des Gewinns durch fließende Demokratie bei Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "titolo guadagno del guadagno da democrazia fluida per partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "titre gain du gain par démocratie fluide pour participation citoyenne"
+        },
+        "es": {
+          "name": "titular ganancia de la ganancia por democracia fluida para participación ciudadana"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益标题增益"
+        },
+        "ar": {
+          "name": "الكسب في العنوان الرئيسي لكسب ديمقراطية سائلة في مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation headline gain label",
       "description": "Potential gain in trillion EUR per year",
       "from": "fluid democracy gain for citizen participation headline gain",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift Gewinn des Gewinns durch fließende Demokratie bei Bürgerbeteiligung",
+          "description": "Potenzieller Gewinn in Billionen EUR pro Jahr"
+        },
+        "it": {
+          "name": "etichetta del titolo guadagno del guadagno da democrazia fluida per partecipazione dei cittadini",
+          "description": "Guadagno potenziale in mila miliardi di EUR all'anno"
+        },
+        "fr": {
+          "name": "libellé du titre gain du gain par démocratie fluide pour participation citoyenne",
+          "description": "Gain potentiel en billions d'EUR par an"
+        },
+        "es": {
+          "name": "etiqueta del titular ganancia de la ganancia por democracia fluida para participación ciudadana",
+          "description": "Ganancia potencial en billones de EUR al año"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益标题增益标签",
+          "description": "潜在增益（每年万亿 EUR）"
+        },
+        "ar": {
+          "name": "تسمية الكسب في العنوان الرئيسي لكسب ديمقراطية سائلة في مشاركة المواطنين",
+          "description": "الكسب المحتمل بتريليون EUR سنويًا"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation headline loss reduction",
       "from": "fluid democracy gain for citizen participation headline",
       "verb": "with",
-      "to": "fluid democracy loss reduction"
+      "to": "fluid democracy loss reduction",
+      "translations": {
+        "de": {
+          "name": "Überschrift Verlustreduktion des Gewinns durch fließende Demokratie bei Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "titolo riduzione della perdita del guadagno da democrazia fluida per partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "titre réduction de la perte du gain par démocratie fluide pour participation citoyenne"
+        },
+        "es": {
+          "name": "titular reducción de la pérdida de la ganancia por democracia fluida para participación ciudadana"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益标题损失削减"
+        },
+        "ar": {
+          "name": "تخفيض الخسارة في العنوان الرئيسي لكسب ديمقراطية سائلة في مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation headline loss reduction label",
       "description": "Share of the loss avoided",
       "from": "fluid democracy gain for citizen participation headline loss reduction",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift Verlustreduktion des Gewinns durch fließende Demokratie bei Bürgerbeteiligung",
+          "description": "Anteil des vermiedenen Verlusts"
+        },
+        "it": {
+          "name": "etichetta del titolo riduzione della perdita del guadagno da democrazia fluida per partecipazione dei cittadini",
+          "description": "Quota della perdita evitata"
+        },
+        "fr": {
+          "name": "libellé du titre réduction de la perte du gain par démocratie fluide pour participation citoyenne",
+          "description": "Part de la perte évitée"
+        },
+        "es": {
+          "name": "etiqueta del titular reducción de la pérdida de la ganancia por democracia fluida para participación ciudadana",
+          "description": "Parte de la pérdida evitada"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益标题损失削减标签",
+          "description": "所避免的损失份额"
+        },
+        "ar": {
+          "name": "تسمية تخفيض الخسارة في العنوان الرئيسي لكسب ديمقراطية سائلة في مشاركة المواطنين",
+          "description": "حصة الخسارة المتجنَّبة"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation headline loss reduction order",
       "from": "fluid democracy gain for citizen participation headline loss reduction",
       "verb": "is follower of",
-      "to": "fluid democracy gain for citizen participation headline gain"
+      "to": "fluid democracy gain for citizen participation headline gain",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Überschrift Verlustreduktion des Gewinns durch fließende Demokratie bei Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "ordine del titolo riduzione della perdita del guadagno da democrazia fluida per partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "ordre du titre réduction de la perte du gain par démocratie fluide pour participation citoyenne"
+        },
+        "es": {
+          "name": "orden del titular reducción de la pérdida de la ganancia por democracia fluida para participación ciudadana"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益标题损失削减顺序"
+        },
+        "ar": {
+          "name": "ترتيب تخفيض الخسارة في العنوان الرئيسي لكسب ديمقراطية سائلة في مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation columns",
       "from": "fluid democracy gain for citizen participation",
       "verb": "has a",
-      "to": "calculator result column"
+      "to": "calculator result column",
+      "translations": {
+        "de": {
+          "name": "Spalten des Gewinns durch fließende Demokratie bei Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "colonne del guadagno da democrazia fluida per partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "colonnes du gain par démocratie fluide pour participation citoyenne"
+        },
+        "es": {
+          "name": "columnas de la ganancia por democracia fluida para participación ciudadana"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益列"
+        },
+        "ar": {
+          "name": "أعمدة كسب ديمقراطية سائلة في مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation columns label",
       "description": "From the drivers to the gain",
       "from": "fluid democracy gain for citizen participation columns",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Spalten des Gewinns durch fließende Demokratie bei Bürgerbeteiligung",
+          "description": "Von den Treibern zum Gewinn"
+        },
+        "it": {
+          "name": "etichetta delle colonne del guadagno da democrazia fluida per partecipazione dei cittadini",
+          "description": "Dai fattori al guadagno"
+        },
+        "fr": {
+          "name": "libellé des colonnes du gain par démocratie fluide pour participation citoyenne",
+          "description": "Des facteurs au gain"
+        },
+        "es": {
+          "name": "etiqueta de las columnas de la ganancia por democracia fluida para participación ciudadana",
+          "description": "De los factores a la ganancia"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益列标签",
+          "description": "从驱动因素到增益"
+        },
+        "ar": {
+          "name": "تسمية أعمدة كسب ديمقراطية سائلة في مشاركة المواطنين",
+          "description": "من العوامل المحرِّكة إلى الكسب"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation column annual",
       "from": "fluid democracy gain for citizen participation columns",
       "verb": "has a",
-      "to": "annual"
+      "to": "annual",
+      "translations": {
+        "de": {
+          "name": "Spalte jährlich des Gewinns durch fließende Demokratie bei Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "colonna annuale del guadagno da democrazia fluida per partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "colonne annuelle du gain par démocratie fluide pour participation citoyenne"
+        },
+        "es": {
+          "name": "columna anual de la ganancia por democracia fluida para participación ciudadana"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益年度列"
+        },
+        "ar": {
+          "name": "العمود السنوي لكسب ديمقراطية سائلة في مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation column annual label",
       "description": "Per year",
       "from": "fluid democracy gain for citizen participation column annual",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Spalte jährlich des Gewinns durch fließende Demokratie bei Bürgerbeteiligung",
+          "description": "Pro Jahr"
+        },
+        "it": {
+          "name": "etichetta della colonna annuale del guadagno da democrazia fluida per partecipazione dei cittadini",
+          "description": "All'anno"
+        },
+        "fr": {
+          "name": "libellé de la colonne annuelle du gain par démocratie fluide pour participation citoyenne",
+          "description": "Par an"
+        },
+        "es": {
+          "name": "etiqueta de la columna anual de la ganancia por democracia fluida para participación ciudadana",
+          "description": "Al año"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益年度列标签",
+          "description": "每年"
+        },
+        "ar": {
+          "name": "تسمية العمود السنوي لكسب ديمقراطية سائلة في مشاركة المواطنين",
+          "description": "سنويًا"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation row groups",
       "from": "fluid democracy gain for citizen participation",
       "verb": "has a",
-      "to": "calculator row group"
+      "to": "calculator row group",
+      "translations": {
+        "de": {
+          "name": "Zeilengruppen des Gewinns durch fließende Demokratie bei Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "gruppi di righe del guadagno da democrazia fluida per partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "groupes de lignes du gain par démocratie fluide pour participation citoyenne"
+        },
+        "es": {
+          "name": "grupos de filas de la ganancia por democracia fluida para participación ciudadana"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益行组"
+        },
+        "ar": {
+          "name": "مجموعات الصفوف لكسب ديمقراطية سائلة في مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation rows gain",
       "from": "fluid democracy gain for citizen participation row groups",
       "verb": "has a",
-      "to": "potential gain"
+      "to": "potential gain",
+      "translations": {
+        "de": {
+          "name": "Zeilen Gewinn des Gewinns durch fließende Demokratie bei Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "righe guadagno del guadagno da democrazia fluida per partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "lignes gain du gain par démocratie fluide pour participation citoyenne"
+        },
+        "es": {
+          "name": "filas ganancia de la ganancia por democracia fluida para participación ciudadana"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益增益行"
+        },
+        "ar": {
+          "name": "صفوف الكسب لكسب ديمقراطية سائلة في مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation rows gain label",
       "description": "Gain of fluid democracy",
       "from": "fluid democracy gain for citizen participation rows gain",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeilen Gewinn des Gewinns durch fließende Demokratie bei Bürgerbeteiligung",
+          "description": "Gewinn der fließenden Demokratie"
+        },
+        "it": {
+          "name": "etichetta delle righe guadagno del guadagno da democrazia fluida per partecipazione dei cittadini",
+          "description": "Guadagno della democrazia fluida"
+        },
+        "fr": {
+          "name": "libellé des lignes gain du gain par démocratie fluide pour participation citoyenne",
+          "description": "Gain de la démocratie fluide"
+        },
+        "es": {
+          "name": "etiqueta de las filas ganancia de la ganancia por democracia fluida para participación ciudadana",
+          "description": "Ganancia de la democracia fluida"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益增益行标签",
+          "description": "流动民主的增益"
+        },
+        "ar": {
+          "name": "تسمية صفوف الكسب لكسب ديمقراطية سائلة في مشاركة المواطنين",
+          "description": "كسب الديمقراطية السائلة"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation row loss reduction",
       "from": "fluid democracy gain for citizen participation rows gain",
       "verb": "has a",
-      "to": "fluid democracy loss reduction"
+      "to": "fluid democracy loss reduction",
+      "translations": {
+        "de": {
+          "name": "Zeile Verlustreduktion des Gewinns durch fließende Demokratie bei Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "riga riduzione della perdita del guadagno da democrazia fluida per partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "ligne réduction de la perte du gain par démocratie fluide pour participation citoyenne"
+        },
+        "es": {
+          "name": "fila reducción de la pérdida de la ganancia por democracia fluida para participación ciudadana"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益损失削减行"
+        },
+        "ar": {
+          "name": "صف تخفيض الخسارة لكسب ديمقراطية سائلة في مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation row loss reduction label",
       "description": "Loss reduction",
       "from": "fluid democracy gain for citizen participation row loss reduction",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile Verlustreduktion des Gewinns durch fließende Demokratie bei Bürgerbeteiligung",
+          "description": "Verlustreduktion"
+        },
+        "it": {
+          "name": "etichetta della riga riduzione della perdita del guadagno da democrazia fluida per partecipazione dei cittadini",
+          "description": "Riduzione della perdita"
+        },
+        "fr": {
+          "name": "libellé de la ligne réduction de la perte du gain par démocratie fluide pour participation citoyenne",
+          "description": "Réduction de la perte"
+        },
+        "es": {
+          "name": "etiqueta de la fila reducción de la pérdida de la ganancia por democracia fluida para participación ciudadana",
+          "description": "Reducción de la pérdida"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益损失削减行标签",
+          "description": "损失削减"
+        },
+        "ar": {
+          "name": "تسمية صف تخفيض الخسارة لكسب ديمقراطية سائلة في مشاركة المواطنين",
+          "description": "تخفيض الخسارة"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation row loss reduction hint",
       "description": "reach times usage times effect",
       "from": "fluid democracy gain for citizen participation row loss reduction",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile Verlustreduktion des Gewinns durch fließende Demokratie bei Bürgerbeteiligung",
+          "description": "Reichweite mal Nutzung mal Effekt"
+        },
+        "it": {
+          "name": "suggerimento della riga riduzione della perdita del guadagno da democrazia fluida per partecipazione dei cittadini",
+          "description": "portata per utilizzo per effetto"
+        },
+        "fr": {
+          "name": "indication de la ligne réduction de la perte du gain par démocratie fluide pour participation citoyenne",
+          "description": "portée fois utilisation fois effet"
+        },
+        "es": {
+          "name": "indicación de la fila reducción de la pérdida de la ganancia por democracia fluida para participación ciudadana",
+          "description": "alcance por uso por efecto"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益损失削减行提示",
+          "description": "实施范围乘以使用率乘以效应"
+        },
+        "ar": {
+          "name": "تلميح صف تخفيض الخسارة لكسب ديمقراطية سائلة في مشاركة المواطنين",
+          "description": "نطاق التطبيق مضروبًا في الاستخدام مضروبًا في الأثر"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation row potential loss",
       "from": "fluid democracy gain for citizen participation rows gain",
       "verb": "has a",
-      "to": "potential loss"
+      "to": "potential loss",
+      "translations": {
+        "de": {
+          "name": "Zeile potenzieller Verlust des Gewinns durch fließende Demokratie bei Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "riga perdita potenziale del guadagno da democrazia fluida per partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "ligne perte potentielle du gain par démocratie fluide pour participation citoyenne"
+        },
+        "es": {
+          "name": "fila pérdida potencial de la ganancia por democracia fluida para participación ciudadana"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益潜在损失行"
+        },
+        "ar": {
+          "name": "صف الخسارة المحتملة لكسب ديمقراطية سائلة في مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation row potential loss label",
       "description": "Potential loss of citizen participation",
       "from": "fluid democracy gain for citizen participation row potential loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile potenzieller Verlust des Gewinns durch fließende Demokratie bei Bürgerbeteiligung",
+          "description": "Potenzieller Verlust durch fehlende Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "etichetta della riga perdita potenziale del guadagno da democrazia fluida per partecipazione dei cittadini",
+          "description": "Perdita potenziale da mancata partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "libellé de la ligne perte potentielle du gain par démocratie fluide pour participation citoyenne",
+          "description": "Perte potentielle due au manque de participation citoyenne"
+        },
+        "es": {
+          "name": "etiqueta de la fila pérdida potencial de la ganancia por democracia fluida para participación ciudadana",
+          "description": "Pérdida potencial por falta de participación ciudadana"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益潜在损失行标签",
+          "description": "公民参与不足的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية صف الخسارة المحتملة لكسب ديمقراطية سائلة في مشاركة المواطنين",
+          "description": "الخسارة المحتملة بسبب غياب مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation row potential loss hint",
       "description": "trillion EUR per year as in the start page table",
       "from": "fluid democracy gain for citizen participation row potential loss",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile potenzieller Verlust des Gewinns durch fließende Demokratie bei Bürgerbeteiligung",
+          "description": "Billionen EUR pro Jahr wie in der Tabelle der Startseite"
+        },
+        "it": {
+          "name": "suggerimento della riga perdita potenziale del guadagno da democrazia fluida per partecipazione dei cittadini",
+          "description": "mila miliardi di EUR all'anno come nella tabella della pagina iniziale"
+        },
+        "fr": {
+          "name": "indication de la ligne perte potentielle du gain par démocratie fluide pour participation citoyenne",
+          "description": "billions d'EUR par an comme dans le tableau de la page d'accueil"
+        },
+        "es": {
+          "name": "indicación de la fila pérdida potencial de la ganancia por democracia fluida para participación ciudadana",
+          "description": "billones de EUR al año como en la tabla de la página de inicio"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益潜在损失行提示",
+          "description": "每年万亿 EUR，与首页表格相同"
+        },
+        "ar": {
+          "name": "تلميح صف الخسارة المحتملة لكسب ديمقراطية سائلة في مشاركة المواطنين",
+          "description": "تريليون EUR سنويًا كما في جدول الصفحة الرئيسية"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation row potential loss order",
       "from": "fluid democracy gain for citizen participation row potential loss",
       "verb": "is follower of",
-      "to": "fluid democracy gain for citizen participation row loss reduction"
+      "to": "fluid democracy gain for citizen participation row loss reduction",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeile potenzieller Verlust des Gewinns durch fließende Demokratie bei Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "ordine della riga perdita potenziale del guadagno da democrazia fluida per partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "ordre de la ligne perte potentielle du gain par démocratie fluide pour participation citoyenne"
+        },
+        "es": {
+          "name": "orden de la fila pérdida potencial de la ganancia por democracia fluida para participación ciudadana"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益潜在损失行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صف الخسارة المحتملة لكسب ديمقراطية سائلة في مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation row potential gain",
       "from": "fluid democracy gain for citizen participation rows gain",
       "verb": "has a",
-      "to": "potential gain"
+      "to": "potential gain",
+      "translations": {
+        "de": {
+          "name": "Zeile potenzieller Gewinn des Gewinns durch fließende Demokratie bei Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "riga guadagno potenziale del guadagno da democrazia fluida per partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "ligne gain potentiel du gain par démocratie fluide pour participation citoyenne"
+        },
+        "es": {
+          "name": "fila ganancia potencial de la ganancia por democracia fluida para participación ciudadana"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益潜在增益行"
+        },
+        "ar": {
+          "name": "صف الكسب المحتمل لكسب ديمقراطية سائلة في مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation row potential gain label",
       "description": "Potential gain",
       "from": "fluid democracy gain for citizen participation row potential gain",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile potenzieller Gewinn des Gewinns durch fließende Demokratie bei Bürgerbeteiligung",
+          "description": "Potenzieller Gewinn"
+        },
+        "it": {
+          "name": "etichetta della riga guadagno potenziale del guadagno da democrazia fluida per partecipazione dei cittadini",
+          "description": "Guadagno potenziale"
+        },
+        "fr": {
+          "name": "libellé de la ligne gain potentiel du gain par démocratie fluide pour participation citoyenne",
+          "description": "Gain potentiel"
+        },
+        "es": {
+          "name": "etiqueta de la fila ganancia potencial de la ganancia por democracia fluida para participación ciudadana",
+          "description": "Ganancia potencial"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益潜在增益行标签",
+          "description": "潜在增益"
+        },
+        "ar": {
+          "name": "تسمية صف الكسب المحتمل لكسب ديمقراطية سائلة في مشاركة المواطنين",
+          "description": "الكسب المحتمل"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation row potential gain hint",
       "description": "trillion EUR per year, the loss times the loss reduction; 0.12 in the start page table",
       "from": "fluid democracy gain for citizen participation row potential gain",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile potenzieller Gewinn des Gewinns durch fließende Demokratie bei Bürgerbeteiligung",
+          "description": "Billionen EUR pro Jahr, der Verlust mal die Verlustreduktion; 0,12 in der Tabelle der Startseite"
+        },
+        "it": {
+          "name": "suggerimento della riga guadagno potenziale del guadagno da democrazia fluida per partecipazione dei cittadini",
+          "description": "mila miliardi di EUR all'anno, la perdita per la riduzione della perdita; 0,12 nella tabella della pagina iniziale"
+        },
+        "fr": {
+          "name": "indication de la ligne gain potentiel du gain par démocratie fluide pour participation citoyenne",
+          "description": "billions d'EUR par an, la perte fois la réduction de la perte ; 0,12 dans le tableau de la page d'accueil"
+        },
+        "es": {
+          "name": "indicación de la fila ganancia potencial de la ganancia por democracia fluida para participación ciudadana",
+          "description": "billones de EUR al año, la pérdida por la reducción de la pérdida; 0,12 en la tabla de la página de inicio"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益潜在增益行提示",
+          "description": "每年万亿 EUR，损失乘以损失削减；首页表格中为 0.12"
+        },
+        "ar": {
+          "name": "تلميح صف الكسب المحتمل لكسب ديمقراطية سائلة في مشاركة المواطنين",
+          "description": "تريليون EUR سنويًا، الخسارة مضروبةً في تخفيض الخسارة؛ 0.12 في جدول الصفحة الرئيسية"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation row potential gain highlight",
       "from": "fluid democracy gain for citizen participation row potential gain",
       "verb": "has a",
-      "to": "calculator highlight"
+      "to": "calculator highlight",
+      "translations": {
+        "de": {
+          "name": "Hervorhebung der Zeile potenzieller Gewinn des Gewinns durch fließende Demokratie bei Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "evidenziazione della riga guadagno potenziale del guadagno da democrazia fluida per partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "mise en évidence de la ligne gain potentiel du gain par démocratie fluide pour participation citoyenne"
+        },
+        "es": {
+          "name": "resaltado de la fila ganancia potencial de la ganancia por democracia fluida para participación ciudadana"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益潜在增益行突出显示"
+        },
+        "ar": {
+          "name": "إبراز صف الكسب المحتمل لكسب ديمقراطية سائلة في مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation row potential gain order",
       "from": "fluid democracy gain for citizen participation row potential gain",
       "verb": "is follower of",
-      "to": "fluid democracy gain for citizen participation row potential loss"
+      "to": "fluid democracy gain for citizen participation row potential loss",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeile potenzieller Gewinn des Gewinns durch fließende Demokratie bei Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "ordine della riga guadagno potenziale del guadagno da democrazia fluida per partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "ordre de la ligne gain potentiel du gain par démocratie fluide pour participation citoyenne"
+        },
+        "es": {
+          "name": "orden de la fila ganancia potencial de la ganancia por democracia fluida para participación ciudadana"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益潜在增益行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صف الكسب المحتمل لكسب ديمقراطية سائلة في مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation presets",
       "from": "fluid democracy gain for citizen participation",
       "verb": "has a",
-      "to": "calculator preset"
+      "to": "calculator preset",
+      "translations": {
+        "de": {
+          "name": "Voreinstellungen des Gewinns durch fließende Demokratie bei Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "preimpostazioni del guadagno da democrazia fluida per partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "préréglages du gain par démocratie fluide pour participation citoyenne"
+        },
+        "es": {
+          "name": "preajustes de la ganancia por democracia fluida para participación ciudadana"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益预设"
+        },
+        "ar": {
+          "name": "إعدادات مسبقة لكسب ديمقراطية سائلة في مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation preset high",
       "from": "fluid democracy gain for citizen participation presets",
       "verb": "has a",
-      "to": "fluid democracy gain for citizen participation high scenario"
+      "to": "fluid democracy gain for citizen participation high scenario",
+      "translations": {
+        "de": {
+          "name": "Voreinstellung hoch des Gewinns durch fließende Demokratie bei Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "preimpostazione alto del guadagno da democrazia fluida per partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "préréglage élevé du gain par démocratie fluide pour participation citoyenne"
+        },
+        "es": {
+          "name": "preajuste alto de la ganancia por democracia fluida para participación ciudadana"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益高情景预设"
+        },
+        "ar": {
+          "name": "إعداد مسبق مرتفع لكسب ديمقراطية سائلة في مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation preset high label",
       "description": "Start page table (50 %)",
       "from": "fluid democracy gain for citizen participation preset high",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Voreinstellung hoch des Gewinns durch fließende Demokratie bei Bürgerbeteiligung",
+          "description": "Tabelle der Startseite (50 %)"
+        },
+        "it": {
+          "name": "etichetta della preimpostazione alto del guadagno da democrazia fluida per partecipazione dei cittadini",
+          "description": "Tabella della pagina iniziale (50 %)"
+        },
+        "fr": {
+          "name": "libellé du préréglage élevé du gain par démocratie fluide pour participation citoyenne",
+          "description": "Tableau de la page d'accueil (50 %)"
+        },
+        "es": {
+          "name": "etiqueta del preajuste alto de la ganancia por democracia fluida para participación ciudadana",
+          "description": "Tabla de la página de inicio (50 %)"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益高情景预设标签",
+          "description": "首页表格（50%）"
+        },
+        "ar": {
+          "name": "تسمية الإعداد المسبق المرتفع لكسب ديمقراطية سائلة في مشاركة المواطنين",
+          "description": "جدول الصفحة الرئيسية (50 %)"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation preset high hint",
       "description": "reach 100 %, usage 100 % and effect 50 %: fluid democracy avoids half of the loss of citizen participation, 0.12 trillion EUR per year",
       "from": "fluid democracy gain for citizen participation preset high",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Voreinstellung hoch des Gewinns durch fließende Demokratie bei Bürgerbeteiligung",
+          "description": "Reichweite 100 %, Nutzung 100 % und Effekt 50 %: die fließende Demokratie vermeidet die Hälfte des Verlusts durch fehlende Bürgerbeteiligung, 0,12 Billionen EUR pro Jahr"
+        },
+        "it": {
+          "name": "suggerimento della preimpostazione alto del guadagno da democrazia fluida per partecipazione dei cittadini",
+          "description": "portata 100 %, utilizzo 100 % ed effetto 50 %: la democrazia fluida evita la metà della perdita da mancata partecipazione dei cittadini, 0,12 mila miliardi di EUR all'anno"
+        },
+        "fr": {
+          "name": "indication du préréglage élevé du gain par démocratie fluide pour participation citoyenne",
+          "description": "portée 100 %, utilisation 100 % et effet 50 % : la démocratie fluide évite la moitié de la perte due au manque de participation citoyenne, 0,12 billion d'EUR par an"
+        },
+        "es": {
+          "name": "indicación del preajuste alto de la ganancia por democracia fluida para participación ciudadana",
+          "description": "alcance 100 %, uso 100 % y efecto 50 %: la democracia fluida evita la mitad de la pérdida por falta de participación ciudadana, 0,12 billones de EUR al año"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益高情景预设提示",
+          "description": "实施范围 100%、使用率 100%、效应 50%：流动民主避免公民参与不足损失的一半，即每年 0.12 万亿 EUR"
+        },
+        "ar": {
+          "name": "تلميح الإعداد المسبق المرتفع لكسب ديمقراطية سائلة في مشاركة المواطنين",
+          "description": "نطاق التطبيق 100 % والاستخدام 100 % والأثر 50 %: تتجنب الديمقراطية السائلة نصف الخسارة بسبب غياب مشاركة المواطنين، أي 0.12 تريليون EUR سنويًا"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation preset low",
       "from": "fluid democracy gain for citizen participation presets",
       "verb": "has a",
-      "to": "fluid democracy gain for citizen participation low scenario"
+      "to": "fluid democracy gain for citizen participation low scenario",
+      "translations": {
+        "de": {
+          "name": "Voreinstellung niedrig des Gewinns durch fließende Demokratie bei Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "preimpostazione basso del guadagno da democrazia fluida per partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "préréglage bas du gain par démocratie fluide pour participation citoyenne"
+        },
+        "es": {
+          "name": "preajuste bajo de la ganancia por democracia fluida para participación ciudadana"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益低情景预设"
+        },
+        "ar": {
+          "name": "إعداد مسبق منخفض لكسب ديمقراطية سائلة في مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation preset low label",
       "description": "Usage as on LiquidFeedback (7.5 %)",
       "from": "fluid democracy gain for citizen participation preset low",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Voreinstellung niedrig des Gewinns durch fließende Demokratie bei Bürgerbeteiligung",
+          "description": "Nutzung wie auf LiquidFeedback (7,5 %)"
+        },
+        "it": {
+          "name": "etichetta della preimpostazione basso del guadagno da democrazia fluida per partecipazione dei cittadini",
+          "description": "Utilizzo come su LiquidFeedback (7,5 %)"
+        },
+        "fr": {
+          "name": "libellé du préréglage bas du gain par démocratie fluide pour participation citoyenne",
+          "description": "Utilisation comme sur LiquidFeedback (7,5 %)"
+        },
+        "es": {
+          "name": "etiqueta del preajuste bajo de la ganancia por democracia fluida para participación ciudadana",
+          "description": "Uso como en LiquidFeedback (7,5 %)"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益低情景预设标签",
+          "description": "使用率与 LiquidFeedback 相同（7.5%）"
+        },
+        "ar": {
+          "name": "تسمية الإعداد المسبق المنخفض لكسب ديمقراطية سائلة في مشاركة المواطنين",
+          "description": "الاستخدام كما في LiquidFeedback (7.5 %)"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation preset low hint",
       "description": "reach 100 % and effect 50 % as in the start page table, usage 15 %, the share of the members of the German Pirate Party who voted more than 10 times on its LiquidFeedback platform from 2010 to 2013",
       "from": "fluid democracy gain for citizen participation preset low",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Voreinstellung niedrig des Gewinns durch fließende Demokratie bei Bürgerbeteiligung",
+          "description": "Reichweite 100 % und Effekt 50 % wie in der Tabelle der Startseite, Nutzung 15 %, der Anteil der Mitglieder der Piratenpartei Deutschland, die von 2010 bis 2013 mehr als 10-mal auf ihrer LiquidFeedback-Plattform abstimmten"
+        },
+        "it": {
+          "name": "suggerimento della preimpostazione basso del guadagno da democrazia fluida per partecipazione dei cittadini",
+          "description": "portata 100 % ed effetto 50 % come nella tabella della pagina iniziale, utilizzo 15 %, la quota degli iscritti del Partito Pirata tedesco che hanno votato più di 10 volte sulla sua piattaforma LiquidFeedback dal 2010 al 2013"
+        },
+        "fr": {
+          "name": "indication du préréglage bas du gain par démocratie fluide pour participation citoyenne",
+          "description": "portée 100 % et effet 50 % comme dans le tableau de la page d'accueil, utilisation 15 %, la part des membres du Parti pirate allemand qui ont voté plus de 10 fois sur sa plateforme LiquidFeedback de 2010 à 2013"
+        },
+        "es": {
+          "name": "indicación del preajuste bajo de la ganancia por democracia fluida para participación ciudadana",
+          "description": "alcance 100 % y efecto 50 % como en la tabla de la página de inicio, uso 15 %, la parte de los miembros del Partido Pirata alemán que votaron más de 10 veces en su plataforma LiquidFeedback de 2010 a 2013"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益低情景预设提示",
+          "description": "实施范围 100% 和效应 50% 与首页表格相同，使用率 15%，即 2010 年至 2013 年间在德国海盗党 LiquidFeedback 平台上投票超过 10 次的党员所占份额"
+        },
+        "ar": {
+          "name": "تلميح الإعداد المسبق المنخفض لكسب ديمقراطية سائلة في مشاركة المواطنين",
+          "description": "نطاق التطبيق 100 % والأثر 50 % كما في جدول الصفحة الرئيسية، والاستخدام 15 %، وهي حصة أعضاء حزب القراصنة الألماني الذين صوّتوا أكثر من 10 مرات على منصته LiquidFeedback من 2010 إلى 2013"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation preset low order",
       "from": "fluid democracy gain for citizen participation preset low",
       "verb": "is follower of",
-      "to": "fluid democracy gain for citizen participation preset high"
+      "to": "fluid democracy gain for citizen participation preset high",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Voreinstellung niedrig des Gewinns durch fließende Demokratie bei Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "ordine della preimpostazione basso del guadagno da democrazia fluida per partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "ordre du préréglage bas du gain par démocratie fluide pour participation citoyenne"
+        },
+        "es": {
+          "name": "orden del preajuste bajo de la ganancia por democracia fluida para participación ciudadana"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益低情景预设顺序"
+        },
+        "ar": {
+          "name": "ترتيب الإعداد المسبق المنخفض لكسب ديمقراطية سائلة في مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation notes",
       "from": "fluid democracy gain for citizen participation",
       "verb": "has a",
-      "to": "calculator note"
+      "to": "calculator note",
+      "translations": {
+        "de": {
+          "name": "Anmerkungen des Gewinns durch fließende Demokratie bei Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "note del guadagno da democrazia fluida per partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "notes du gain par démocratie fluide pour participation citoyenne"
+        },
+        "es": {
+          "name": "notas de la ganancia por democracia fluida para participación ciudadana"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益注释"
+        },
+        "ar": {
+          "name": "ملاحظات كسب ديمقراطية سائلة في مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation notes label",
       "description": "Notes",
       "from": "fluid democracy gain for citizen participation notes",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkungen des Gewinns durch fließende Demokratie bei Bürgerbeteiligung",
+          "description": "Anmerkungen"
+        },
+        "it": {
+          "name": "etichetta delle note del guadagno da democrazia fluida per partecipazione dei cittadini",
+          "description": "Note"
+        },
+        "fr": {
+          "name": "libellé des notes du gain par démocratie fluide pour participation citoyenne",
+          "description": "Notes"
+        },
+        "es": {
+          "name": "etiqueta de las notas de la ganancia por democracia fluida para participación ciudadana",
+          "description": "Notas"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益注释标签",
+          "description": "注释"
+        },
+        "ar": {
+          "name": "تسمية ملاحظات كسب ديمقراطية سائلة في مشاركة المواطنين",
+          "description": "ملاحظات"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation note evidence",
       "description": "The start page table counts half of the potential loss of citizen participation as the gain of fluid democracy, because it assumes that the argument level voting restores half of the positions that a binary referendum cannot express {source:Referendum (Wikipedia)}; no study measures this share. The comparison of the 31 parts of fluid democracy, from participatory budgeting to the citizens' assemblies, adds up to a loss reduction of about 47 %, close to the 50 % of the table, but each of its numbers is assumed too. The only large delegative voting platform that has been studied, LiquidFeedback of the German Pirate Party, had 13'836 registered users among 24'438 members, and 3'658 members voted more than 10 times from 2010 to 2013 {source:Kling, Kunegis, Hartmann, Strohmaier & Staab 2015}; with this usage of about 15 % the loss reduction is 7.5 % and the gain about 0.02 trillion EUR per year. The delegations raise the usage above the share of the active voters, but the study does not state by how much.",
       "from": "fluid democracy gain for citizen participation notes",
       "verb": "has a",
-      "to": "fluid democracy loss reduction"
+      "to": "fluid democracy loss reduction",
+      "translations": {
+        "de": {
+          "name": "Anmerkung Evidenz des Gewinns durch fließende Demokratie bei Bürgerbeteiligung",
+          "description": "Die Tabelle der Startseite zählt die Hälfte des potenziellen Verlusts durch fehlende Bürgerbeteiligung als Gewinn der fließenden Demokratie, weil sie annimmt, dass die Abstimmung auf Argumentebene die Hälfte der Positionen wiederherstellt, die ein binäres Referendum nicht ausdrücken kann {source:Referendum (Wikipedia)}; keine Studie misst diesen Anteil. Der Vergleich der 31 Teile der fließenden Demokratie, vom Bürgerhaushalt bis zu den Bürgerräten, ergibt zusammen eine Verlustreduktion von etwa 47 %, nahe an den 50 % der Tabelle, doch jede seiner Zahlen ist ebenfalls angenommen. Die einzige große Plattform für delegative Abstimmungen, die untersucht wurde, LiquidFeedback der Piratenpartei Deutschland, hatte 13'836 registrierte Nutzer bei 24'438 Mitgliedern, und 3'658 Mitglieder stimmten von 2010 bis 2013 mehr als 10-mal ab {source:Kling, Kunegis, Hartmann, Strohmaier & Staab 2015}; mit dieser Nutzung von etwa 15 % beträgt die Verlustreduktion 7,5 % und der Gewinn etwa 0,02 Billionen EUR pro Jahr. Die Delegationen heben die Nutzung über den Anteil der aktiven Abstimmenden, doch die Studie gibt nicht an, um wie viel."
+        },
+        "it": {
+          "name": "nota evidenze del guadagno da democrazia fluida per partecipazione dei cittadini",
+          "description": "La tabella della pagina iniziale conta la metà della perdita potenziale da mancata partecipazione dei cittadini come guadagno della democrazia fluida, perché ipotizza che il voto a livello di argomenti ripristini la metà delle posizioni che un referendum binario non può esprimere {source:Referendum (Wikipedia)}; nessuno studio misura questa quota. Il confronto delle 31 parti della democrazia fluida, dal bilancio partecipativo alle assemblee dei cittadini, dà nel complesso una riduzione della perdita di circa il 47 %, vicina al 50 % della tabella, ma anche ciascuno dei suoi numeri è ipotizzato. L'unica grande piattaforma di voto delegativo che sia stata studiata, LiquidFeedback del Partito Pirata tedesco, aveva 13'836 utenti registrati su 24'438 iscritti, e 3'658 iscritti hanno votato più di 10 volte dal 2010 al 2013 {source:Kling, Kunegis, Hartmann, Strohmaier & Staab 2015}; con questo utilizzo di circa il 15 % la riduzione della perdita è del 7,5 % e il guadagno di circa 0,02 mila miliardi di EUR all'anno. Le deleghe portano l'utilizzo al di sopra della quota dei votanti attivi, ma lo studio non dice di quanto."
+        },
+        "fr": {
+          "name": "note données probantes du gain par démocratie fluide pour participation citoyenne",
+          "description": "Le tableau de la page d'accueil compte la moitié de la perte potentielle due au manque de participation citoyenne comme gain de la démocratie fluide, car il suppose que le vote au niveau des arguments rétablit la moitié des positions qu'un référendum binaire ne peut pas exprimer {source:Referendum (Wikipedia)} ; aucune étude ne mesure cette part. La comparaison des 31 parties de la démocratie fluide, du budget participatif aux assemblées citoyennes, aboutit au total à une réduction de la perte d'environ 47 %, proche des 50 % du tableau, mais chacun de ses chiffres est lui aussi supposé. La seule grande plateforme de vote délégatif qui ait été étudiée, LiquidFeedback du Parti pirate allemand, comptait 13'836 utilisateurs inscrits pour 24'438 membres, et 3'658 membres ont voté plus de 10 fois de 2010 à 2013 {source:Kling, Kunegis, Hartmann, Strohmaier & Staab 2015} ; avec cette utilisation d'environ 15 %, la réduction de la perte est de 7,5 % et le gain d'environ 0,02 billion d'EUR par an. Les délégations portent l'utilisation au-dessus de la part des votants actifs, mais l'étude n'indique pas de combien."
+        },
+        "es": {
+          "name": "nota evidencia de la ganancia por democracia fluida para participación ciudadana",
+          "description": "La tabla de la página de inicio cuenta la mitad de la pérdida potencial por falta de participación ciudadana como ganancia de la democracia fluida, porque supone que la votación a nivel de argumentos restablece la mitad de las posiciones que un referéndum binario no puede expresar {source:Referendum (Wikipedia)}; ningún estudio mide esta parte. La comparación de las 31 partes de la democracia fluida, desde el presupuesto participativo hasta las asambleas ciudadanas, suma una reducción de la pérdida de alrededor del 47 %, cercana al 50 % de la tabla, pero cada una de sus cifras también es supuesta. La única gran plataforma de votación delegativa que se ha estudiado, LiquidFeedback del Partido Pirata alemán, tenía 13 836 usuarios registrados entre 24 438 miembros, y 3658 miembros votaron más de 10 veces de 2010 a 2013 {source:Kling, Kunegis, Hartmann, Strohmaier & Staab 2015}; con este uso de alrededor del 15 % la reducción de la pérdida es del 7,5 % y la ganancia de unos 0,02 billones de EUR al año. Las delegaciones elevan el uso por encima de la parte de los votantes activos, pero el estudio no indica en cuánto."
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益证据注释",
+          "description": "首页表格把公民参与不足潜在损失的一半计为流动民主的增益，因为它假定论据层面投票能恢复二元公投无法表达的立场中的一半{source:Referendum (Wikipedia)}；没有任何研究测量过这一份额。对流动民主 31 个组成部分（从参与式预算到公民大会）的比较，合计得出约 47% 的损失削减，接近表格中的 50%，但其中每个数字同样是假设的。唯一被研究过的大型委托投票平台——德国海盗党的 LiquidFeedback——在 24,438 名党员中有 13,836 名注册用户，2010 年至 2013 年间有 3,658 名党员投票超过 10 次{source:Kling, Kunegis, Hartmann, Strohmaier & Staab 2015}；按约 15% 的这一使用率，损失削减为 7.5%，增益约为每年 0.02 万亿 EUR。委托使使用率高于活跃投票者的份额，但该研究没有说明高出多少。"
+        },
+        "ar": {
+          "name": "ملاحظة الأدلة لكسب ديمقراطية سائلة في مشاركة المواطنين",
+          "description": "يحتسب جدول الصفحة الرئيسية نصف الخسارة المحتملة بسبب غياب مشاركة المواطنين كسبًا للديمقراطية السائلة، لأنه يفترض أن التصويت على مستوى الحجج يستعيد نصف المواقف التي لا يستطيع الاستفتاء الثنائي التعبير عنها {source:Referendum (Wikipedia)}؛ ولا تقيس أي دراسة هذه الحصة. وتصل مقارنة الأجزاء الـ31 للديمقراطية السائلة، من الموازنة التشاركية إلى جمعيات المواطنين، في مجموعها إلى تخفيض للخسارة بنحو 47 %، قريبًا من نسبة 50 % في الجدول، لكن كل رقم من أرقامها مفترض أيضًا. وكانت المنصة الكبيرة الوحيدة للتصويت التفويضي التي دُرست، وهي LiquidFeedback التابعة لحزب القراصنة الألماني، تضم 13,836 مستخدمًا مسجلًا من بين 24,438 عضوًا، وصوّت 3,658 عضوًا أكثر من 10 مرات من 2010 إلى 2013 {source:Kling, Kunegis, Hartmann, Strohmaier & Staab 2015}؛ ومع هذا الاستخدام البالغ نحو 15 % يبلغ تخفيض الخسارة 7.5 % والكسب نحو 0.02 تريليون EUR سنويًا. وترفع التفويضات الاستخدام فوق حصة المصوّتين النشطين، لكن الدراسة لا تذكر بأي قدر."
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation note evidence label",
       "description": "What the table assumes and what is measured",
       "from": "fluid democracy gain for citizen participation note evidence",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkung Evidenz des Gewinns durch fließende Demokratie bei Bürgerbeteiligung",
+          "description": "Was die Tabelle annimmt und was gemessen ist"
+        },
+        "it": {
+          "name": "etichetta della nota evidenze del guadagno da democrazia fluida per partecipazione dei cittadini",
+          "description": "Che cosa ipotizza la tabella e che cosa è misurato"
+        },
+        "fr": {
+          "name": "libellé de la note données probantes du gain par démocratie fluide pour participation citoyenne",
+          "description": "Ce que le tableau suppose et ce qui est mesuré"
+        },
+        "es": {
+          "name": "etiqueta de la nota evidencia de la ganancia por democracia fluida para participación ciudadana",
+          "description": "Lo que supone la tabla y lo que está medido"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益证据注释标签",
+          "description": "表格的假设与实测数据"
+        },
+        "ar": {
+          "name": "تسمية ملاحظة الأدلة لكسب ديمقراطية سائلة في مشاركة المواطنين",
+          "description": "ما يفترضه الجدول وما تم قياسه"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation note model limits",
       "description": "one chain of three shares that are taken as independent; the gain is the yearly gain once fluid democracy is in place and does not count the years until it is or the cost to set it up; a restored position is taken to avoid the same share of the misallocated public money; no concentration of the delegations on a few super-voters and no loss of quality by less informed votes; the potential loss of citizen participation is taken from the start page table as given",
       "from": "fluid democracy gain for citizen participation notes",
       "verb": "has a",
-      "to": "model limits"
+      "to": "model limits",
+      "translations": {
+        "de": {
+          "name": "Anmerkung Grenzen des Modells des Gewinns durch fließende Demokratie bei Bürgerbeteiligung",
+          "description": "eine Kette aus drei Anteilen, die als unabhängig angenommen werden; der Gewinn ist der jährliche Gewinn, sobald die fließende Demokratie eingeführt ist, und zählt weder die Jahre bis dahin noch die Kosten für ihren Aufbau; eine wiederhergestellte Position vermeidet annahmegemäß denselben Anteil der fehlgeleiteten öffentlichen Gelder; keine Konzentration der Delegationen auf wenige Super-Voter und kein Qualitätsverlust durch weniger informierte Stimmen; der potenzielle Verlust durch fehlende Bürgerbeteiligung wird aus der Tabelle der Startseite als gegeben übernommen"
+        },
+        "it": {
+          "name": "nota limiti del modello del guadagno da democrazia fluida per partecipazione dei cittadini",
+          "description": "una sola catena di tre quote considerate indipendenti; il guadagno è il guadagno annuo una volta che la democrazia fluida è in funzione e non conta gli anni fino ad allora né il costo per introdurla; si assume che una posizione ripristinata eviti la stessa quota del denaro pubblico mal allocato; nessuna concentrazione delle deleghe su pochi super-votanti e nessuna perdita di qualità dovuta a voti meno informati; la perdita potenziale da mancata partecipazione dei cittadini è ripresa come data dalla tabella della pagina iniziale"
+        },
+        "fr": {
+          "name": "note limites du modèle du gain par démocratie fluide pour participation citoyenne",
+          "description": "une seule chaîne de trois parts considérées comme indépendantes ; le gain est le gain annuel une fois la démocratie fluide en place et ne compte ni les années jusque-là ni le coût de sa mise en place ; une position rétablie est censée éviter la même part de l'argent public mal alloué ; aucune concentration des délégations sur quelques super-votants et aucune perte de qualité due à des votes moins informés ; la perte potentielle due au manque de participation citoyenne est reprise telle quelle du tableau de la page d'accueil"
+        },
+        "es": {
+          "name": "nota límites del modelo de la ganancia por democracia fluida para participación ciudadana",
+          "description": "una sola cadena de tres partes que se toman como independientes; la ganancia es la ganancia anual una vez que la democracia fluida está implantada y no cuenta los años hasta entonces ni el coste de ponerla en marcha; se supone que una posición restablecida evita la misma parte del dinero público mal asignado; ninguna concentración de las delegaciones en unos pocos supervotantes y ninguna pérdida de calidad por votos menos informados; la pérdida potencial por falta de participación ciudadana se toma como dada de la tabla de la página de inicio"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益模型局限注释",
+          "description": "一条由三个被视为相互独立的份额构成的链；增益是流动民主到位后的年度增益，不计到位之前的年份，也不计建立它的成本；假定一个被恢复的立场避免同样份额的错配公共资金；不考虑委托集中于少数超级投票者的情况，也不考虑信息较少的投票造成的质量损失；公民参与不足的潜在损失直接取自首页表格"
+        },
+        "ar": {
+          "name": "ملاحظة حدود النموذج لكسب ديمقراطية سائلة في مشاركة المواطنين",
+          "description": "سلسلة واحدة من ثلاث حصص تُعدّ مستقلة؛ والكسب هو الكسب السنوي بعد تطبيق الديمقراطية السائلة ولا يحتسب السنوات حتى تطبيقها ولا تكلفة إنشائها؛ ويُفترض أن الموقف المستعاد يتجنب الحصة نفسها من الأموال العامة سيئة التخصيص؛ ولا تركّز للتفويضات لدى عدد قليل من كبار المصوّتين ولا خسارة في الجودة بسبب أصوات أقل اطلاعًا؛ وتؤخذ الخسارة المحتملة بسبب غياب مشاركة المواطنين من جدول الصفحة الرئيسية كما هي"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation note model limits label",
       "description": "Model limits",
       "from": "fluid democracy gain for citizen participation note model limits",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkung Grenzen des Modells des Gewinns durch fließende Demokratie bei Bürgerbeteiligung",
+          "description": "Grenzen des Modells"
+        },
+        "it": {
+          "name": "etichetta della nota limiti del modello del guadagno da democrazia fluida per partecipazione dei cittadini",
+          "description": "Limiti del modello"
+        },
+        "fr": {
+          "name": "libellé de la note limites du modèle du gain par démocratie fluide pour participation citoyenne",
+          "description": "Limites du modèle"
+        },
+        "es": {
+          "name": "etiqueta de la nota límites del modelo de la ganancia por democracia fluida para participación ciudadana",
+          "description": "Límites del modelo"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益模型局限注释标签",
+          "description": "模型局限"
+        },
+        "ar": {
+          "name": "تسمية ملاحظة حدود النموذج لكسب ديمقراطية سائلة في مشاركة المواطنين",
+          "description": "حدود النموذج"
+        }
+      }
     },
     {
       "name": "fluid democracy gain for citizen participation note model limits order",
       "from": "fluid democracy gain for citizen participation note model limits",
       "verb": "is follower of",
-      "to": "fluid democracy gain for citizen participation note evidence"
+      "to": "fluid democracy gain for citizen participation note evidence",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Anmerkung Grenzen des Modells des Gewinns durch fließende Demokratie bei Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "ordine della nota limiti del modello del guadagno da democrazia fluida per partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "ordre de la note limites du modèle du gain par démocratie fluide pour participation citoyenne"
+        },
+        "es": {
+          "name": "orden de la nota límites del modelo de la ganancia por democracia fluida para participación ciudadana"
+        },
+        "zh": {
+          "name": "流动民主对公民参与的增益模型局限注释顺序"
+        },
+        "ar": {
+          "name": "ترتيب ملاحظة حدود النموذج لكسب ديمقراطية سائلة في مشاركة المواطنين"
+        }
+      }
     }
   ],
   "formulas": [
@@ -876,14 +2700,66 @@
         "fluid democracy effect",
         "fluid democracy reach",
         "fluid democracy usage"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel der Verlustreduktion durch die fließende Demokratie",
+          "description": "der Anteil des potenziellen Verlusts durch fehlende Bürgerbeteiligung, den die fließende Demokratie vermeidet: der Anteil der öffentlichen Entscheidungen, die sie trifft, mal den Anteil der Bürgerinnen und Bürger, deren Positionen in sie einfließen, mal den Anteil der in einem binären Referendum verlorenen Positionen, den ihre Abstimmung auf Argumentebene wiederherstellt"
+        },
+        "it": {
+          "name": "formula della riduzione della perdita tramite la democrazia fluida",
+          "description": "la quota della perdita potenziale da mancata partecipazione dei cittadini che la democrazia fluida evita: la quota delle decisioni pubbliche che essa prende per la quota dei cittadini le cui posizioni vi confluiscono per la quota delle posizioni perse in un referendum binario che il suo voto a livello di argomenti ripristina"
+        },
+        "fr": {
+          "name": "formule de la réduction de la perte grâce à la démocratie fluide",
+          "description": "la part de la perte potentielle due au manque de participation citoyenne que la démocratie fluide évite : la part des décisions publiques qu'elle prend fois la part des citoyens dont les positions y entrent fois la part des positions perdues dans un référendum binaire que son vote au niveau des arguments rétablit"
+        },
+        "es": {
+          "name": "fórmula de la reducción de la pérdida por la democracia fluida",
+          "description": "la parte de la pérdida potencial por falta de participación ciudadana que la democracia fluida evita: la parte de las decisiones públicas que toma por la parte de los ciudadanos cuyas posiciones entran en ellas por la parte de las posiciones perdidas en un referéndum binario que su votación a nivel de argumentos restablece"
+        },
+        "zh": {
+          "name": "流动民主损失削减公式",
+          "description": "流动民主所避免的公民参与不足潜在损失的份额：由其作出的公共决策份额，乘以立场纳入这些决策的公民份额，再乘以其论据层面投票所恢复的、在二元公投中丧失的立场份额"
+        },
+        "ar": {
+          "name": "صيغة تخفيض الخسارة بالديمقراطية السائلة",
+          "description": "حصة الخسارة المحتملة بسبب غياب مشاركة المواطنين التي تتجنبها الديمقراطية السائلة: حصة القرارات العامة التي تتخذها مضروبةً في حصة المواطنين الذين تدخل مواقفهم فيها مضروبةً في حصة المواقف المفقودة في استفتاء ثنائي التي يستعيدها تصويتها على مستوى الحجج"
+        }
+      }
     },
     {
       "name": "fluid democracy gain formula",
       "description": "the potential gain of fluid democracy in trillion EUR per year: the potential loss of citizen participation times the share of it that fluid democracy avoids, so that the gain is never bigger than the loss",
       "expression": "\"potential gain\",\"trillion\",\"EUR\" = \"potential loss\" * \"fluid democracy loss reduction\"",
       "latex": "\\text{potential gain} = \\text{potential loss} \\cdot \\text{fluid democracy loss reduction}",
-      "assigned_word": "fluid democracy loss reduction"
+      "assigned_word": "fluid democracy loss reduction",
+      "translations": {
+        "de": {
+          "name": "Formel des Gewinns der fließenden Demokratie",
+          "description": "der potenzielle Gewinn der fließenden Demokratie in Billionen EUR pro Jahr: der potenzielle Verlust durch fehlende Bürgerbeteiligung mal den Anteil davon, den die fließende Demokratie vermeidet, sodass der Gewinn nie größer ist als der Verlust"
+        },
+        "it": {
+          "name": "formula del guadagno della democrazia fluida",
+          "description": "il guadagno potenziale della democrazia fluida in mila miliardi di EUR all'anno: la perdita potenziale da mancata partecipazione dei cittadini moltiplicata per la quota di essa che la democrazia fluida evita, così che il guadagno non è mai maggiore della perdita"
+        },
+        "fr": {
+          "name": "formule du gain de la démocratie fluide",
+          "description": "le gain potentiel de la démocratie fluide en billions d'EUR par an : la perte potentielle due au manque de participation citoyenne multipliée par la part de celle-ci que la démocratie fluide évite, de sorte que le gain n'est jamais supérieur à la perte"
+        },
+        "es": {
+          "name": "fórmula de la ganancia de la democracia fluida",
+          "description": "la ganancia potencial de la democracia fluida en billones de EUR al año: la pérdida potencial por falta de participación ciudadana por la parte de ella que la democracia fluida evita, de modo que la ganancia nunca es mayor que la pérdida"
+        },
+        "zh": {
+          "name": "流动民主增益公式",
+          "description": "流动民主的潜在增益，单位为每年万亿 EUR：公民参与不足的潜在损失乘以流动民主所避免的其中份额，因此增益永远不会大于损失"
+        },
+        "ar": {
+          "name": "صيغة كسب الديمقراطية السائلة",
+          "description": "الكسب المحتمل للديمقراطية السائلة بتريليون EUR سنويًا: الخسارة المحتملة بسبب غياب مشاركة المواطنين مضروبةً في الحصة التي تتجنبها الديمقراطية السائلة منها، بحيث لا يكون الكسب أكبر من الخسارة أبدًا"
+        }
+      }
     }
   ],
   "sources": [
@@ -907,7 +2783,33 @@
       "name": "Kling, Kunegis, Hartmann, Strohmaier & Staab 2015",
       "description": "Kling, C. C., Kunegis, J., Hartmann, H., Strohmaier, M., Staab, S. (2015): Voting Behaviour and Power in Online Democracy: A Study of LiquidFeedback in Germany's Pirate Party. ICWSM 2015. The LiquidFeedback installation of the German Pirate Party, the largest online community implementing delegative democracy, had 13,836 registered users, while the party had 24,438 members as of January 2015; from August 2010 to November 2013 the dataset holds 499,009 votes on 6,517 initiatives and 14,964 delegations; 3,658 members voted more than 10 times, 1,156 more than 100 times and 54 more than 1,000 times.",
       "url": "https://arxiv.org/abs/1503.07723",
-      "doi": "10.48550/arXiv.1503.07723"
+      "doi": "10.48550/arXiv.1503.07723",
+      "translations": {
+        "de": {
+          "name": "Kling, Kunegis, Hartmann, Strohmaier & Staab 2015",
+          "description": "Kling, C. C., Kunegis, J., Hartmann, H., Strohmaier, M., Staab, S. (2015): Voting Behaviour and Power in Online Democracy: A Study of LiquidFeedback in Germany's Pirate Party. ICWSM 2015. Die LiquidFeedback-Installation der Piratenpartei Deutschland, die größte Online-Gemeinschaft, die delegative Demokratie umsetzt, hatte 13'836 registrierte Nutzer, während die Partei im Januar 2015 24'438 Mitglieder hatte; von August 2010 bis November 2013 enthält der Datensatz 499'009 Stimmen zu 6'517 Initiativen und 14'964 Delegationen; 3'658 Mitglieder stimmten mehr als 10-mal ab, 1'156 mehr als 100-mal und 54 mehr als 1'000-mal."
+        },
+        "it": {
+          "name": "Kling, Kunegis, Hartmann, Strohmaier & Staab 2015",
+          "description": "Kling, C. C., Kunegis, J., Hartmann, H., Strohmaier, M., Staab, S. (2015): Voting Behaviour and Power in Online Democracy: A Study of LiquidFeedback in Germany's Pirate Party. ICWSM 2015. L'installazione LiquidFeedback del Partito Pirata tedesco, la più grande comunità online che attua la democrazia delegativa, aveva 13'836 utenti registrati, mentre il partito contava 24'438 iscritti a gennaio 2015; da agosto 2010 a novembre 2013 il set di dati contiene 499'009 voti su 6'517 iniziative e 14'964 deleghe; 3'658 iscritti hanno votato più di 10 volte, 1'156 più di 100 volte e 54 più di 1'000 volte."
+        },
+        "fr": {
+          "name": "Kling, Kunegis, Hartmann, Strohmaier & Staab 2015",
+          "description": "Kling, C. C., Kunegis, J., Hartmann, H., Strohmaier, M., Staab, S. (2015): Voting Behaviour and Power in Online Democracy: A Study of LiquidFeedback in Germany's Pirate Party. ICWSM 2015. L'installation LiquidFeedback du Parti pirate allemand, la plus grande communauté en ligne mettant en œuvre la démocratie délégative, comptait 13'836 utilisateurs inscrits, alors que le parti comptait 24'438 membres en janvier 2015 ; d'août 2010 à novembre 2013, le jeu de données contient 499'009 votes sur 6'517 initiatives et 14'964 délégations ; 3'658 membres ont voté plus de 10 fois, 1'156 plus de 100 fois et 54 plus de 1'000 fois."
+        },
+        "es": {
+          "name": "Kling, Kunegis, Hartmann, Strohmaier & Staab 2015",
+          "description": "Kling, C. C., Kunegis, J., Hartmann, H., Strohmaier, M., Staab, S. (2015): Voting Behaviour and Power in Online Democracy: A Study of LiquidFeedback in Germany's Pirate Party. ICWSM 2015. La instalación de LiquidFeedback del Partido Pirata alemán, la mayor comunidad en línea que aplica la democracia delegativa, tenía 13 836 usuarios registrados, mientras que el partido tenía 24 438 miembros en enero de 2015; de agosto de 2010 a noviembre de 2013 el conjunto de datos contiene 499 009 votos sobre 6517 iniciativas y 14 964 delegaciones; 3658 miembros votaron más de 10 veces, 1156 más de 100 veces y 54 más de 1000 veces."
+        },
+        "zh": {
+          "name": "Kling, Kunegis, Hartmann, Strohmaier & Staab 2015",
+          "description": "Kling, C. C., Kunegis, J., Hartmann, H., Strohmaier, M., Staab, S. (2015): Voting Behaviour and Power in Online Democracy: A Study of LiquidFeedback in Germany's Pirate Party. ICWSM 2015. 德国海盗党的 LiquidFeedback 平台是实行委托民主的最大在线社区，拥有 13,836 名注册用户，而截至 2015 年 1 月该党有 24,438 名党员；2010 年 8 月至 2013 年 11 月，数据集包含针对 6,517 项倡议的 499,009 次投票和 14,964 次委托；3,658 名党员投票超过 10 次，1,156 名超过 100 次，54 名超过 1,000 次。"
+        },
+        "ar": {
+          "name": "Kling, Kunegis, Hartmann, Strohmaier & Staab 2015",
+          "description": "Kling, C. C., Kunegis, J., Hartmann, H., Strohmaier, M., Staab, S. (2015): Voting Behaviour and Power in Online Democracy: A Study of LiquidFeedback in Germany's Pirate Party. ICWSM 2015. كان لدى منصة LiquidFeedback التابعة لحزب القراصنة الألماني، وهي أكبر مجتمع إلكتروني يطبّق الديمقراطية التفويضية، 13,836 مستخدمًا مسجلًا، في حين كان للحزب 24,438 عضوًا في يناير 2015؛ ومن أغسطس 2010 إلى نوفمبر 2013 تضم مجموعة البيانات 499,009 أصوات على 6,517 مبادرة و14,964 تفويضًا؛ وصوّت 3,658 عضوًا أكثر من 10 مرات، و1,156 أكثر من 100 مرة، و54 أكثر من 1,000 مرة."
+        }
+      }
     }
   ],
   "values": [
@@ -982,6 +2884,14 @@
         "fluid democracy gain for citizen participation 2026"
       ],
       "description": "the assumption of the start page table that fluid democracy decides every binding public decision",
+      "translations": {
+        "de": {"description": "die Annahme der Tabelle auf der Startseite, dass die fließende Demokratie jede verbindliche öffentliche Entscheidung trifft"},
+        "it": {"description": "l'ipotesi della tabella della pagina iniziale che la democrazia fluida prenda ogni decisione pubblica vincolante"},
+        "fr": {"description": "l'hypothèse du tableau de la page d'accueil selon laquelle la démocratie fluide prend chaque décision publique contraignante"},
+        "es": {"description": "el supuesto de la tabla de la página de inicio de que la democracia fluida toma todas las decisiones públicas vinculantes"},
+        "zh": {"description": "首页表格的假设：每一项具有约束力的公共决策都由流动民主作出"},
+        "ar": {"description": "افتراض جدول الصفحة الرئيسية بأن الديمقراطية السائلة تتخذ كل قرار عام ملزم"}
+      },
       "number": 1
     },
     {
@@ -992,6 +2902,14 @@
         "fluid democracy gain for citizen participation 2026"
       ],
       "description": "the assumption of the start page table that the positions of every citizen enter the decisions, by the own vote or by a delegation",
+      "translations": {
+        "de": {"description": "die Annahme der Tabelle auf der Startseite, dass die Positionen aller Bürger in die Entscheidungen einfließen, durch die eigene Stimme oder durch eine Delegation"},
+        "it": {"description": "l'ipotesi della tabella della pagina iniziale che le posizioni di ogni cittadino entrino nelle decisioni, con il proprio voto o tramite una delega"},
+        "fr": {"description": "l'hypothèse du tableau de la page d'accueil selon laquelle les positions de chaque citoyen entrent dans les décisions, par son propre vote ou par une délégation"},
+        "es": {"description": "el supuesto de la tabla de la página de inicio de que las posiciones de cada ciudadano entran en las decisiones, mediante el voto propio o mediante una delegación"},
+        "zh": {"description": "首页表格的假设：每个公民的立场都通过自己投票或委托投票进入决策"},
+        "ar": {"description": "افتراض جدول الصفحة الرئيسية بأن مواقف كل مواطن تدخل في القرارات، بتصويته الشخصي أو بالتفويض"}
+      },
       "number": 1
     },
     {
@@ -1002,6 +2920,14 @@
         "fluid democracy gain for citizen participation 2026"
       ],
       "description": "the assumption of the start page table that the argument level voting restores half of the positions lost in a binary referendum (problem_citizen_participation.json); no source states it",
+      "translations": {
+        "de": {"description": "die Annahme der Tabelle auf der Startseite, dass die Abstimmung auf Argumentebene die Hälfte der in einem binären Referendum verlorenen Positionen wiederherstellt (problem_citizen_participation.json); keine Quelle gibt dies an"},
+        "it": {"description": "l'ipotesi della tabella della pagina iniziale che il voto a livello di argomenti ripristini metà delle posizioni perse in un referendum binario (problem_citizen_participation.json); nessuna fonte lo indica"},
+        "fr": {"description": "l'hypothèse du tableau de la page d'accueil selon laquelle le vote au niveau des arguments rétablit la moitié des positions perdues dans un référendum binaire (problem_citizen_participation.json) ; aucune source ne l'indique"},
+        "es": {"description": "el supuesto de la tabla de la página de inicio de que la votación a nivel de argumentos restablece la mitad de las posiciones perdidas en un referéndum binario (problem_citizen_participation.json); ninguna fuente lo indica"},
+        "zh": {"description": "首页表格的假设：论据层面投票恢复二元公投中丧失的立场的一半（problem_citizen_participation.json）；没有来源给出该数值"},
+        "ar": {"description": "افتراض جدول الصفحة الرئيسية بأن التصويت على مستوى الحجج يستعيد نصف المواقف المفقودة في استفتاء ثنائي (problem_citizen_participation.json)؛ ولا يذكر ذلك أي مصدر"}
+      },
       "number": 0.5
     },
     {
@@ -1013,6 +2939,14 @@
         "fluid democracy gain for citizen participation 2026"
       ],
       "description": "the potential loss of the citizen participation row of the start page table: the world GDP of 110.047109 trillion EUR times the annual loss share of 0.222 percent of the loss calculator of citizen participation (problem_citizen_participation.json)",
+      "translations": {
+        "de": {"description": "der potenzielle Verlust der Zeile Bürgerbeteiligung der Tabelle auf der Startseite: das Welt-BIP von 110,047109 Billionen EUR mal der jährliche Verlustanteil von 0,222 Prozent aus dem Verlustrechner zur Bürgerbeteiligung (problem_citizen_participation.json)"},
+        "it": {"description": "la perdita potenziale della riga partecipazione dei cittadini della tabella della pagina iniziale: il PIL mondiale di 110,047109 migliaia di miliardi di EUR moltiplicato per la quota di perdita annua dello 0,222 per cento del calcolatore della perdita da mancata partecipazione dei cittadini (problem_citizen_participation.json)"},
+        "fr": {"description": "la perte potentielle de la ligne participation citoyenne du tableau de la page d'accueil : le PIB mondial de 110,047109 billions d'EUR multiplié par la part de perte annuelle de 0,222 pour cent du calculateur de la perte due au manque de participation citoyenne (problem_citizen_participation.json)"},
+        "es": {"description": "la pérdida potencial de la fila participación ciudadana de la tabla de la página de inicio: el PIB mundial de 110,047109 billones de EUR multiplicado por la proporción de pérdida anual del 0,222 por ciento de la calculadora de la pérdida por falta de participación ciudadana (problem_citizen_participation.json)"},
+        "zh": {"description": "首页表格中公民参与一行的潜在损失：110.047109 万亿 EUR 的世界 GDP 乘以公民参与损失计算器得出的 0.222% 年度损失份额（problem_citizen_participation.json）"},
+        "ar": {"description": "الخسارة المحتملة لصف مشاركة المواطنين في جدول الصفحة الرئيسية: الناتج المحلي الإجمالي العالمي البالغ 110.047109 تريليون EUR مضروبًا في حصة الخسارة السنوية البالغة 0.222 في المئة من حاسبة الخسارة الناتجة عن نقص مشاركة المواطنين (problem_citizen_participation.json)"}
+      },
       "number": 0.244305
     },
     {
@@ -1050,6 +2984,14 @@
         "fluid democracy gain for citizen participation low scenario"
       ],
       "description": "kept at the assumption of the start page table, because no measured share of the public decisions decided by fluid democracy is known",
+      "translations": {
+        "de": {"description": "bei der Annahme der Tabelle auf der Startseite belassen, weil kein gemessener Anteil der öffentlichen Entscheidungen bekannt ist, die durch fließende Demokratie getroffen werden"},
+        "it": {"description": "mantenuto all'ipotesi della tabella della pagina iniziale, perché non è nota alcuna quota misurata delle decisioni pubbliche prese con la democrazia fluida"},
+        "fr": {"description": "maintenu à l'hypothèse du tableau de la page d'accueil, car aucune part mesurée des décisions publiques prises par la démocratie fluide n'est connue"},
+        "es": {"description": "se mantiene en el supuesto de la tabla de la página de inicio, porque no se conoce ninguna proporción medida de las decisiones públicas tomadas mediante la democracia fluida"},
+        "zh": {"description": "保持首页表格的假设，因为尚无已知的、经测量的由流动民主作出的公共决策份额"},
+        "ar": {"description": "أُبقي على افتراض جدول الصفحة الرئيسية، لأنه لا تُعرف أي حصة مقيسة للقرارات العامة المتخذة عبر الديمقراطية السائلة"}
+      },
       "number": 1
     },
     {
@@ -1061,6 +3003,14 @@
       ],
       "source": "Kling, Kunegis, Hartmann, Strohmaier & Staab 2015",
       "description": "3'658 of the 24'438 members of the German Pirate Party voted more than 10 times on its LiquidFeedback platform from 2010 to 2013, so about 0.15 of the members took part regularly; a lower bound, because the votes of the members who delegated are not counted",
+      "translations": {
+        "de": {"description": "3'658 der 24'438 Mitglieder der Piratenpartei Deutschland haben von 2010 bis 2013 auf deren LiquidFeedback-Plattform mehr als 10 Mal abgestimmt, also hat ein Anteil von etwa 0,15 der Mitglieder regelmäßig teilgenommen; eine Untergrenze, weil die Stimmen der Mitglieder, die delegiert haben, nicht gezählt sind"},
+        "it": {"description": "3'658 dei 24'438 membri del Partito Pirata tedesco hanno votato più di 10 volte sulla sua piattaforma LiquidFeedback dal 2010 al 2013, quindi una quota di circa 0,15 dei membri ha partecipato regolarmente; un limite inferiore, perché i voti dei membri che hanno delegato non sono conteggiati"},
+        "fr": {"description": "3'658 des 24'438 membres du Parti pirate allemand ont voté plus de 10 fois sur sa plateforme LiquidFeedback de 2010 à 2013, soit une part d'environ 0,15 des membres ayant participé régulièrement ; une borne inférieure, car les votes des membres qui ont délégué ne sont pas comptés"},
+        "es": {"description": "3'658 de los 24'438 miembros del Partido Pirata alemán votaron más de 10 veces en su plataforma LiquidFeedback de 2010 a 2013, por lo que una proporción de alrededor de 0,15 de los miembros participó regularmente; un límite inferior, porque no se cuentan los votos de los miembros que delegaron"},
+        "zh": {"description": "德国海盗党的 24'438 名成员中有 3'658 名在 2010 年至 2013 年间在其 LiquidFeedback 平台上投票超过 10 次，因此约 0.15 的成员定期参与；这是下限，因为委托他人投票的成员的票数未计入"},
+        "ar": {"description": "صوّت 3'658 من أعضاء حزب القراصنة الألماني البالغ عددهم 24'438 أكثر من 10 مرات على منصته LiquidFeedback من 2010 إلى 2013، أي أن حصة تبلغ نحو 0.15 من الأعضاء شاركت بانتظام؛ وهذا حد أدنى، لأن أصوات الأعضاء الذين فوّضوا غيرهم غير محتسبة"}
+      },
       "number": 0.15
     },
     {
@@ -1071,6 +3021,14 @@
         "fluid democracy gain for citizen participation low scenario"
       ],
       "description": "kept at the assumption of the start page table, because no study measures the share of the lost positions that the argument level voting restores",
+      "translations": {
+        "de": {"description": "bei der Annahme der Tabelle auf der Startseite belassen, weil keine Studie den Anteil der verlorenen Positionen misst, den die Abstimmung auf Argumentebene wiederherstellt"},
+        "it": {"description": "mantenuto all'ipotesi della tabella della pagina iniziale, perché nessuno studio misura la quota delle posizioni perse che il voto a livello di argomenti ripristina"},
+        "fr": {"description": "maintenu à l'hypothèse du tableau de la page d'accueil, car aucune étude ne mesure la part des positions perdues que le vote au niveau des arguments rétablit"},
+        "es": {"description": "se mantiene en el supuesto de la tabla de la página de inicio, porque ningún estudio mide la proporción de las posiciones perdidas que restablece la votación a nivel de argumentos"},
+        "zh": {"description": "保持首页表格的假设，因为没有研究测量过论据层面投票所恢复的丧失立场的份额"},
+        "ar": {"description": "أُبقي على افتراض جدول الصفحة الرئيسية، لأنه لا توجد دراسة تقيس حصة المواقف المفقودة التي يستعيدها التصويت على مستوى الحجج"}
+      },
       "number": 0.5
     }
   ],

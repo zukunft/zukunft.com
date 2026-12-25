@@ -2358,7 +2358,7 @@ components:
           example: Ein Problem ist ...
         plural:
           type: string
-          description: the plural of a word in the language
+          description: the plural of a word or triple in the language
           example: Probleme
     Verb:
       type: object
@@ -2393,6 +2393,10 @@ components:
           type: string
           description: the unique name used for the triple; if not set the automatic created name based on the verb settings is used
           example: canton of Zurich
+        plural:
+          type: string
+          description: the name used for several items of the triple e.g. in the header of a table
+          example: global problems
         description:
           type: string
           description: a more detailed description of the triple that is shown to the user on mouseover

@@ -47,7 +47,7 @@ is the table, which changes with every setting before anything is saved.
 
 ## 3) Choose the columns
 
-Type a phrase in **"Mayor columns"** (always shown), **"Main columns"**, **"Minor columns"** or
+Type a phrase in **"Major columns"** (always shown), **"Main columns"**, **"Minor columns"** or
 **"Marginal columns"** and pick it from the suggestions. Drag a column to change its order and click
 its **x** to remove it. **"Level shown"** selects down to which tier the columns are shown. Without an
 own column the table shows the columns of all tables.

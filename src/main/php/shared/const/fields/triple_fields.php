@@ -54,6 +54,7 @@ class triple_fields
     const string FLD_NAME_GIVEN = 'name_given';
     const string FLD_NAME_AUTO_COM = 'the generated name is saved in the database for database base unique check based on the phrases and verb, which can be overwritten by the given name';
     const string FLD_NAME_AUTO = 'name_generated';
+    const string FLD_PLURAL = word_fields::FLD_PLURAL; // the same name, because words and triples share the write of the plural
     const string FLD_DESCRIPTION_COM = 'text that should be shown to the user in case of mouseover on the triple name';
     const string FLD_WIGHT = 'weight';
     const string FLD_WIGHT_COM = 'the weight of this triple compared to others where 1 represents 100% weight';
@@ -67,6 +68,7 @@ class triple_fields
         self::FLD_NAME,
         self::FLD_NAME_GIVEN,
         self::FLD_NAME_AUTO,
+        self::FLD_PLURAL,
         fields::FLD_DESCRIPTION,
         self::FLD_WIGHT,
         phrase_fields::FLD_TYPE,

@@ -181,7 +181,7 @@ class sandbox_link extends sandbox
     public ?int $predicate_id = null;
 
     // the text that explains the link to the user, which the translation of a link sets in another language
-    // (docs/llm/log/2026-12-09_language_L4a.md); not used by a component link, which has no language in its key
+    // (docs/llm/dev-log/2026-12-09_language_L4a.md); not used by a component link, which has no language in its key
     public ?string $description = null;
 
     // database fields only used for objects that link two objects
@@ -1301,7 +1301,7 @@ class sandbox_link extends sandbox
      */
 
     // the load, save, ownership change and delete of the translations are in sandbox like for a named object,
-    // which uses the description of a link given here (docs/llm/log/2026-12-09_language_L4a.md)
+    // which uses the description of a link given here (docs/llm/dev-log/2026-12-09_language_L4a.md)
 
     /**
      * @return array the json fields of the texts of a link that can be translated, which a named link extends
@@ -1665,7 +1665,7 @@ class sandbox_link extends sandbox
         $db_chk = $this->clone_reset();
         $chk_msg = $msg->clone_reset(); // it is in this case ok if no db row a found so an error should not influence the later process steps
         if (in_array($this::class, def::LINK_TYPE_CLASSES)) {
-            $db_chk->load_standard_by_type_link($this->fob()->id(), $this->predicate_id(), $this->tob()->id(), $msg);
+            $db_chk->load_standard_by_type_link($this->fob()->id(), $this->predicate_id(), $this->tob()->id(), $chk_msg);
         } else {
             $db_chk->load_standard_by_link($this->fob()->id(), $this->tob()->id(), $chk_msg);
         }
@@ -2078,7 +2078,9 @@ class sandbox_link extends sandbox
                 }
                 // TODO Prio 2 check how to handle if the standard
                 if (($this->is_excluded() and !$obj->is_excluded()) or $is_delete) {
-                    if ($do_log) {
+                    // a delete logs the link by its table and its key fields (sql_delete_and_log), so it needs no
+                    // change field of the link, which e.g. the user table of a term view does not have
+                    if ($do_log and !$is_delete) {
                         $lst->add_field(
                             sql::FLD_LOG_FIELD_PREFIX . $this->from_field(),
                             $sys->typ_lst->cng_fld->id($table_id . $this->from_field()),
@@ -2091,7 +2093,7 @@ class sandbox_link extends sandbox
                         null,
                         $obj->fob()
                     );
-                    if ($do_log) {
+                    if ($do_log and !$is_delete) {
                         $lst->add_field(
                             sql::FLD_LOG_FIELD_PREFIX . $this->to_field(),
                             $sys->typ_lst->cng_fld->id($table_id . $this->to_field()),

@@ -1601,13 +1601,15 @@ class data_object
         [$sel_names, $sel_ctx] = $pri->select($phr_names, $ctx_names);
         if ($is_list) {
             $nums = $this->list_numbers($numbers, [...$sel_names, ...$sel_ctx], $frm);
-            $result = $nums == [] ? null : implode(chars::FUNC_ARG_SEPARATOR, $nums);
+            // with all digits that a float keeps, because the text of a float has only 14 (calc_internal::number_text)
+            $nums_txt = array_map(fn($num) => calc_internal::number_text($num ?? ''), $nums);
+            $result = $nums == [] ? null : implode(chars::FUNC_ARG_SEPARATOR, $nums_txt);
         } elseif ($pri->is_first($phr_names, $ctx_names)) {
             // the first row has no previous row and the number 0
             $result = '0';
         } else {
             $val = $this->number_by_names($numbers, $sel_names, array_flip($sel_ctx), $res_set);
-            $result = $val === null ? null : (string)$val->number();
+            $result = $val === null ? null : calc_internal::number_text($val->number() ?? '');
         }
         return $result;
     }
@@ -2076,7 +2078,7 @@ class data_object
         $this->save_sandbox_list($imp, words::WORDS, $this->word_list(), word::class, $msg);
         // a unit or scaling word is part of the system phrases of the cached types api message
         if ($this->word_list()->has_preload_type()) {
-            new db_cache($this->get_user())->del_types($msg);
+            new db_cache(user::system())->del_types($msg);
         }
     }
 
@@ -2122,7 +2124,7 @@ class data_object
 
             // a symbol triple is part of the system phrases of the cached types api message
             if ($trp_lst->has_preload_verb()) {
-                new db_cache($this->get_user())->del_types($msg);
+                new db_cache(user::system())->del_types($msg);
             }
 
             // fill up the data_object list to prevent reloading the same triples again
@@ -2163,6 +2165,8 @@ class data_object
             $imp->step_start(msg_id::SAVE, formula::class, $frm_lst->count(), $frm_est);
             $msg->merge($frm_lst->save_with_cache($imp, $cache, $msg));
             $imp->step_end($frm_lst->count(), $frm_per_sec);
+            // a formula can use another formula e.g. "increase" uses "this" and "prior" for the element refresh below
+            $cache->merge_by_name($frm_lst->term_list());
 
             // update the reference table for fast calculation
             // TODO Prio 2 use fast element_list block save process
@@ -2174,7 +2178,7 @@ class data_object
                     }
                     if ($frm->ref_text != null) {
                         $msg_elm = $msg->clone_reset();
-                        if (!$frm->element_refresh($msg_elm, $cache)) {
+                        if (!$frm->element_refresh_or_delete($msg_elm, $cache)) {
                             // TODO Prio 3 the import intentionally tolerates first-try element refresh
                             //   failures, so $msg_elm is dropped instead of merged into $msg;
                             //   log the dropped messages as a warning so they are not lost for review
@@ -2256,7 +2260,7 @@ class data_object
                 if ($src_grp !== null) {
                     $res->set_src_grp($src_grp);
                 } else {
-                    $msg->add_warning_with_vars(msg_id::IMPORT_RESULT_SOURCE_GROUP_MISSING, [
+                    $msg->add_finding_with_vars(msg_id::IMPORT_RESULT_SOURCE_GROUP_MISSING, [
                         msg_id::VAR_GROUP => $res->grp()->dsp_id()
                     ]);
                 }

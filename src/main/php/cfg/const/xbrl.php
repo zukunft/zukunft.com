@@ -75,6 +75,8 @@ class xbrl
 
     // the XBRL measure of a number of shares e.g. the denominator of the unit "USDPerShare"
     const string MEASURE_SHARES = 'xbrli:shares';
+    // the XBRL measure of a metric ton e.g. of the unit "Tonne" of the ABB fileset
+    const string MEASURE_TONNE = 'utr:t';
     // the units of the ABB fileset whose id is no single word
     const string UNIT_MEGAWATT_HOUR = 'Megawatt-Hour';
     const string UNIT_EQUITY_BETA = 'EquityBeta';

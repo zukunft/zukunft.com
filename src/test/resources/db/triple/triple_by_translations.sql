@@ -3,7 +3,8 @@ PREPARE triple_by_translations (bigint) AS
                user_id,
                language_id,
                triple_name,
-               description
+               description,
+               plural
           FROM user_triples
          WHERE triple_id = $1
            AND language_id <> 1;

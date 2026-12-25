@@ -46,6 +46,7 @@ include_once html_paths::HELPER . 'data_object.php';
 include_once html_paths::HTML . 'button.php';
 include_once html_paths::HTML . 'display_list.php';
 include_once html_paths::HTML . 'html_base.php';
+include_once html_paths::HTML . 'rest_call.php';
 include_once html_paths::HTML . 'styles.php';
 include_once html_paths::LOG . 'user_log_display.php';
 include_once html_paths::PHRASE . 'phrase.php';
@@ -79,6 +80,7 @@ include_once html_paths::SHARED . 'library.php';
 use Zukunft\ZukunftCom\main\php\web\component\execute\system_page;
 use Zukunft\ZukunftCom\main\php\web\helper\data_object;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
+use Zukunft\ZukunftCom\main\php\web\html\rest_call;
 use Zukunft\ZukunftCom\main\php\web\html\styles;
 use Zukunft\ZukunftCom\main\php\web\log\user_log_display;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase;
@@ -205,6 +207,21 @@ class view_exe extends view_base
     }
 
     /**
+     * public only so that the unit tests can check it (see base_ui_tests)
+     * @param string $tc_id the code id of the type of the component that is created e.g. "calculation_result"
+     * @param user_message $msg with the user who sees the loading text
+     * @return string the component type for an admin or a developer (user::can_see_code_id), else empty
+     */
+    function build_step_of_type(string $tc_id, user_message $msg): string
+    {
+        $step = '';
+        if ($msg->usr?->can_see_code_id()) {
+            $step = $tc_id;
+        }
+        return $step;
+    }
+
+    /**
      * create the html code for all components of this view
      *
      * @param db_object|type_object|combine_named|sandbox_list $dbo the word, triple or formula object that should be shown to the user
@@ -312,6 +329,7 @@ class view_exe extends view_base
                 $tc_id = $cmp->type_code_id($cfg->typ_lst_cache, $msg);
                 // the render time per component type splits the url to html time in the report
                 $ui_sys?->start_html_step(microtime(true));
+                rest_call::send_build_step($this->build_step_of_type($tc_id, $msg));
                 $cmp_html = $cmp->dsp_entries($dbo, $msg, $form_name, $this->id(), $cfg, $cmp->style_id, $pattern, $test_mode, $url_array);
                 $ui_sys?->end_html_step($tc_id, microtime(true));
                 // the time of this message is the creation of this component incl. its api calls, so a slow component can be found

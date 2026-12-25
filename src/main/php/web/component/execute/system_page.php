@@ -190,8 +190,8 @@ class system_page extends component
     const string CALC_EDITOR_SEED_ID = 'seed';
     const string CALC_EDITOR_TYPES_ID = 'calcEditorTypes';
     const string CALC_EDITOR_TEXTS_ID = 'calcEditorTexts';
-    // the urls that the calculator editor script links to by their key, because e.g. the login url names the pinned
-    // id of the login view, which the script does not know
+    // the urls that the calculator editor script links to by their key, because e.g. the login url names the
+    // id of the login view on this pod, which the script does not know
     const string CALC_EDITOR_LINKS_ID = 'calcEditorLinks';
     const string CALC_EDITOR_LOGIN = 'login';
     // the format of the json file, which the editor links next to its import button
@@ -513,7 +513,8 @@ class system_page extends component
             $result .= $html->text_h3($mtr->txt($ui_msg_code_id));
         }
         // only the default view of a word or triple offers to add, not e.g. its edit or delete form
-        if ($dbo instanceof db_object and in_array($msk_id, views::PHRASE_DEFAULT_IDS)) {
+        $msk_code_id = url_var::view_code_id($msk_id);
+        if ($dbo instanceof db_object and in_array($msk_code_id, views::PHRASE_DEFAULT_CODE_IDS, true)) {
             $list = new ui_list();
             // the formulas and the values subtitle of a word or triple page offer to add one for the phrase
             $icon = match ($ui_msg_code_id) {
@@ -692,7 +693,7 @@ class system_page extends component
         $usr_name = $url_array[url_var::USERNAME] ?? '';
         $email = $url_array[url_var::EMAIL] ?? '';
 
-        $extra_hidden = $html->form_hidden(url_var::MASK, (string)views::SIGNUP_ID);
+        $extra_hidden = $html->form_view_hidden(views::SIGNUP);
         foreach (url_var::back_par($url_array) as $key => $val) {
             $extra_hidden .= $html->form_hidden($key, $val);
         }
@@ -715,14 +716,14 @@ class system_page extends component
         $_SESSION[url_var::SESSION_LOGGED] = false;
 
         // embed the login mask and any BACK-prefixed params as hidden fields so they survive the POST
-        // view.php dispatches on url_var::MASK in url_to_action; without LOGIN_ID the POST has no routing key and action_login is never called
-        $extra_hidden = $html->form_hidden(url_var::MASK, (string)views::LOGIN_ID);
+        // view.php dispatches on url_var::MASK in url_to_action; without the login view the POST has no routing key and action_login is never called
+        $extra_hidden = $html->form_view_hidden(views::LOGIN);
         $back_par = url_var::back_par($url_array);
         foreach ($back_par as $key => $val) {
             $extra_hidden .= $html->form_hidden($key, $val);
         }
         // a signup instead of the login returns to the same page e.g. to the static start page
-        $signup_url = api::SIGNUP_SCRIPT;
+        $signup_url = $html->view_url(views::SIGNUP);
         if ($back_par != []) {
             $signup_url .= url_var::ADD . http_build_query($back_par);
         }
@@ -746,7 +747,7 @@ class system_page extends component
         $usr_id = (int)($url_array[url_var::ID] ?? 0);
         $key = $url_array[url_var::POST_KEY] ?? '';
 
-        $extra_hidden = $html->form_hidden(url_var::MASK, (string)views::LOGIN_ACTIVATE_ID);
+        $extra_hidden = $html->form_view_hidden(views::LOGIN_ACTIVATE);
         foreach (url_var::back_par($url_array) as $key_par => $val) {
             $extra_hidden .= $html->form_hidden($key_par, $val);
         }
@@ -772,7 +773,7 @@ class system_page extends component
 
         $html = new html_base();
 
-        $extra_hidden = $html->form_hidden(url_var::MASK, (string)views::LOGIN_RESET_ID);
+        $extra_hidden = $html->form_view_hidden(views::LOGIN_RESET);
         foreach (url_var::back_par($url_array) as $key => $val) {
             $extra_hidden .= $html->form_hidden($key, $val);
         }
@@ -838,7 +839,7 @@ class system_page extends component
             $trm_lst->get_by_pattern($msg, $pattern);
         }
         if ($trm_lst !== null and !$trm_lst->is_empty()) {
-            $result .= $trm_lst->links_with_context($url_array);
+            $result .= $trm_lst->links_with_context($msg, $url_array);
         } elseif ($pattern != '') {
             // nothing has been found, so say so and offer to create what the user has looked for
             $result .= $this->no_search_result($pattern);
@@ -892,7 +893,7 @@ class system_page extends component
         $par = url_var::STEP . url_var::EQ . url_var::STEP_CONFIRM
             . url_var::ADD . url_var::NAME . url_var::EQ . urlencode($pattern)
             . url_var::ADD . url_var::REFRESH . url_var::EQ . url_var::REFRESH_SUGGEST;
-        $url = $html->url_back(views::WORD_ADD_DETAIL_ID, 0, [], $par);
+        $url = $html->url_back(views::WORD_ADD_DETAIL, 0, [], $par);
         // ref escapes the pattern, which is user input reflected from the url
         $btn_text = $lib->msg_var_replace(
             $mtr->txt(msg_id::SEARCH_ADD_WORD),
@@ -1234,7 +1235,8 @@ class system_page extends component
      * @param array $url_arr the url vars of the page with the phrase or the wikidata id and the back target
      * @param bool $test_mode true to show the given preview without a backend call, so without reading wikidata
      * @param wikidata_import $imp the preview to show in the test mode
-     * @return string the html code of the preview with the confirm
+     * @return string the html code of the preview with the confirm, or the form of the wikidata id if the url names
+     *                neither a phrase nor a wikidata id
      */
     function import_preview(
         user_message    $msg,
@@ -1243,10 +1245,16 @@ class system_page extends component
         wikidata_import $imp = new wikidata_import()
     ): string
     {
-        if (!$test_mode) {
-            $imp->load($url_arr, $msg);
+        // e.g. a typed url asks for the wikidata id like the admin view "Import from Wikidata"
+        if (!$imp->has_item($url_arr)) {
+            $result = $imp->key_form();
+        } else {
+            if (!$test_mode) {
+                $imp->load($url_arr, $msg);
+            }
+            $result = $imp->html($url_arr, $msg);
         }
-        return $imp->html($url_arr, $msg);
+        return $result;
     }
 
     /**
@@ -1669,7 +1677,8 @@ class system_page extends component
         if ($msk != null and $msk->id() == $msk_id) {
             $html = new html_base();
             // the same heading as the phrase title, so the page title is bigger than its sections
-            $result = $html->text_h2($msk->name()) . $html->p($msk->get_description());
+            // the name and the description are user texts, so a tag in them is shown as text (stored xss)
+            $result = $html->text_h2($html->esc($msk->name())) . $html->p($html->esc($msk->get_description()));
         }
         return $result;
     }
@@ -1880,7 +1889,7 @@ class system_page extends component
                 . $html->script_data(self::CALC_EDITOR_TEXTS_ID, $this->calculator_editor_texts())
                 // a save refused for the session links to the login, which returns to the editor (calculator_editor.js reloginHtml)
                 . $html->script_data(self::CALC_EDITOR_LINKS_ID, [
-                    self::CALC_EDITOR_LOGIN => $html->url_with_back(api::LOGIN_SCRIPT, $url_arr),
+                    self::CALC_EDITOR_LOGIN => $html->url_with_back($html->view_url(views::LOGIN), $url_arr),
                     self::CALC_EDITOR_DOCS => new markdown()->doc_url(markdown::DOC_CALCULATOR_JSON)])
                 . $html->script_data(self::FORMULA_EDITOR_TEXTS_ID, $this->formula_editor_texts())
                 // the page preview is the calculator page, built by its script without a save, because a save of the preview would store a case
@@ -1934,8 +1943,9 @@ class system_page extends component
     private function table_editor_settings(phrase $phr): array
     {
         $html = new html_base();
-        $table_url = [url_var::MASK => views::TABLE_ID, url_var::ID => $phr->id()];
-        $editor_url = $html->page_url([url_var::MASK => views::TABLE_EDITOR_ID, url_var::ID => $phr->id()]);
+        $table_url = [url_var::MASK => html_base::view_for_url(views::TABLE), url_var::ID => $phr->id()];
+        $editor_url = [url_var::MASK => html_base::view_for_url(views::TABLE_EDITOR), url_var::ID => $phr->id()];
+        $editor_url = $html->page_url($editor_url);
         // added afterwards, because page_url keeps only the vars that identify the page
         $no_js_url = html_base::url_set_par($editor_url, url_var::JAVASCRIPT, url_var::FALSE);
         return [
@@ -2325,8 +2335,8 @@ class system_page extends component
             self::CALC_PAGE_PHRASE_TYPES => $this->calculator_type_names($ui_sys?->typ_lst_cache?->phr_typ, self::CALC_PAGE_PHRASE_TYPE_CODE_IDS),
             self::CALC_PAGE_CONVERSIONS => new number_format()->unit_conversions($msg),
             self::CALC_PAGE_UNIT_URL => [
-                self::CALC_PAGE_UNIT_URL_WORD => new html_base()->url_back(views::WORD_ID),
-                self::CALC_PAGE_UNIT_URL_TRIPLE => new html_base()->url_back(views::TRIPLE_ID),
+                self::CALC_PAGE_UNIT_URL_WORD => new html_base()->url_back(views::WORD),
+                self::CALC_PAGE_UNIT_URL_TRIPLE => new html_base()->url_back(views::TRIPLE),
                 self::CALC_PAGE_UNIT_URL_USER => $ui_sys?->usr?->id_for_url() ?? 0,
             ],
         ];
@@ -2476,7 +2486,7 @@ class system_page extends component
             if ($nbr == $this->process_catch_tab_selected($url_arr)) {
                 $result = $html->span($html->esc($label), styles::PROCESS_CATCH_TAB_SELECTED);
             } else {
-                $url = $html->url_back($msk_code_id, $this->process_catch_phrase_id($dbo), [],
+                $url = $html->url_back_as_named($msk_code_id, $this->process_catch_phrase_id($dbo), [],
                     url_var::TAB . url_var::EQ . $nbr);
                 $result = $html->ref($url, $label, '', styles::PROCESS_CATCH_TAB);
             }
@@ -2587,7 +2597,7 @@ class system_page extends component
         // e.g. the result page has no next page, so a misplaced next button is not shown
         if (array_key_exists($msk_code_id, $targets)) {
             $html = new html_base();
-            $url = $html->url_back($targets[$msk_code_id], $this->process_catch_phrase_id($dbo));
+            $url = $html->url_back_as_named($targets[$msk_code_id], $this->process_catch_phrase_id($dbo));
             $result = $html->ref($url, $mtr->txt($label), '', $style);
         }
         return $result;

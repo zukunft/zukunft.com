@@ -590,40 +590,47 @@ class term extends combine_named
     }
 
     /**
+     * @param user_message $msg with the requesting user, because e.g. only an admin may change a verb
      * @param array $url_array the url params of the calling page; the page-identifying params are
      *                         added with the url_var::BACK ('9') prefix so the edit mask can return
      *                         to the calling page
      * @return string the html code of a "fas fa-edit" icon that links to the edit page of the
      *                wrapped object e.g. /http/view.php?m=10&id=206&9m=67 for triple 206
+     *                or an empty string if the requesting user cannot open the edit page
      */
-    function edit_link(array $url_array = []): string
+    function edit_link(user_message $msg, array $url_array = []): string
     {
         global $mtr;
 
-        $html = new html_base();
-        $url = $html->url_with_back(
-            $html->url_back($this->edit_view_id(), $this->obj_id()),
-            $url_array
-        );
-        return $html->change_icon($url, icons::EDIT, $mtr->txt($this->obj()::MSG_EDIT), '');
+        $result = '';
+        $msk_code_id = $this->edit_view_code_id();
+        if ($msg->can_open_mask($msk_code_id)) {
+            $html = new html_base();
+            $url = $html->url_with_back(
+                $html->url_back($msk_code_id, $this->obj_id()),
+                $url_array
+            );
+            $result = $html->change_icon($url, icons::EDIT, $mtr->txt($this->obj()::MSG_EDIT), '');
+        }
+        return $result;
     }
 
     /**
-     * @return int the database id of the edit view that matches the wrapped object type
-     *             so that the edit link points to the right edit page (word, triple, formula or verb)
+     * @return string the code id of the edit view that matches the wrapped object type
+     *                so that the edit link points to the right edit page (word, triple, formula or verb)
      */
-    private function edit_view_id(): int
+    private function edit_view_code_id(): string
     {
         if ($this->is_triple()) {
-            $view_id = views::TRIPLE_EDIT_ID;
+            $code_id = views::TRIPLE_EDIT;
         } elseif ($this->is_formula()) {
-            $view_id = views::FORMULA_EDIT_ID;
+            $code_id = views::FORMULA_EDIT;
         } elseif ($this->is_verb()) {
-            $view_id = views::VERB_EDIT_ID;
+            $code_id = views::VERB_EDIT;
         } else {
-            $view_id = views::WORD_EDIT_ID;
+            $code_id = views::WORD_EDIT;
         }
-        return $view_id;
+        return $code_id;
     }
 
     /**
@@ -648,8 +655,8 @@ class term extends combine_named
         $btn = new button();
         $html = new html_base();
         // after the unlink the user returns to this phrase
-        $del_call = $html->url_back(views::TRIPLE_DEL_ID, $link_id,
-            [url_var::MASK => views::PHRASE_ID, url_var::ID => $this->id()]);
+        $del_call = $html->url_back(views::TRIPLE_DEL, $link_id,
+            [url_var::MASK => html_base::view_for_url(views::PHRASE), url_var::ID => $this->id()]);
         $result = '    <td>' . "\n";
         $result .= $btn->del(msg_id::WORD_UNLINK, $del_call);
         $result .= '    </td>' . "\n";

@@ -2085,7 +2085,6 @@
     {
       "words": [
         "software developer",
-        "person",
         "confidence",
         "percent",
         "assumed"
@@ -2095,7 +2094,6 @@
     {
       "words": [
         "Wikipedia editor",
-        "person",
         "confidence",
         "percent",
         "assumed"
@@ -2105,7 +2103,6 @@
     {
       "words": [
         "book author",
-        "person",
         "confidence",
         "percent",
         "assumed"
@@ -2115,7 +2112,6 @@
     {
       "words": [
         "visual artist",
-        "person",
         "confidence",
         "percent",
         "assumed"
@@ -2125,7 +2121,6 @@
     {
       "words": [
         "video creator",
-        "person",
         "confidence",
         "percent",
         "assumed"
@@ -2157,7 +2152,6 @@
     {
       "words": [
         "public poster",
-        "person",
         "confidence",
         "percent",
         "assumed"

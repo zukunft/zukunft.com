@@ -202,6 +202,14 @@ class user_db extends db_object_seq_id
         // TODO Prio 2 to be added
         //self::FLD_EMAIL_STATUS,
     );
+    // the fields that the read user of the database cannot read (db_grants_read.sql)
+    const array FLD_NAMES_CRITICAL = [
+        self::FLD_IP_ADDR,
+        self::FLD_EMAIL,
+        self::FLD_PASSWORD,
+        self::FLD_ACTIVATION_KEY,
+        self::FLD_ACTIVATION_TIMEOUT
+    ];
     // the helper fields of the workflow that only change a suggestion and never a result,
     // so they are neither logged nor registered as a change field
     const array FLD_NAMES_HELPER = [self::FLD_VERB];

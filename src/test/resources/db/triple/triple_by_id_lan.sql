@@ -12,6 +12,7 @@ PREPARE triple_by_id_lan (bigint, bigint, bigint) AS
                CASE WHEN (lu.language_id IS NULL) THEN CASE WHEN (lo.language_id IS NULL) THEN 0 ELSE 1 END ELSE 1 END AS triple_name_translated,
                CASE WHEN (lu.name_given <> '' IS NOT TRUE) THEN CASE WHEN (lo.name_given <> '' IS NOT TRUE) THEN CASE WHEN (u.name_given <> '' IS NOT TRUE) THEN s.name_given ELSE u.name_given END ELSE lo.name_given END ELSE lu.name_given END AS name_given,
                CASE WHEN (lu.name_generated <> '' IS NOT TRUE) THEN CASE WHEN (lo.name_generated <> '' IS NOT TRUE) THEN CASE WHEN (u.name_generated <> '' IS NOT TRUE) THEN s.name_generated ELSE u.name_generated END ELSE lo.name_generated END ELSE lu.name_generated END AS name_generated,
+               CASE WHEN (lu.plural <> '' IS NOT TRUE) THEN CASE WHEN (lo.plural <> '' IS NOT TRUE) THEN CASE WHEN (u.plural <> '' IS NOT TRUE) THEN s.plural ELSE u.plural END ELSE lo.plural END ELSE lu.plural END AS plural,
                CASE WHEN (lu.description IS NULL) THEN CASE WHEN (lo.description IS NULL) THEN CASE WHEN (u.description IS NULL) THEN s.description ELSE u.description END ELSE lo.description END ELSE lu.description END AS description,
                CASE WHEN (u.weight         IS     NULL) THEN s.weight         ELSE u.weight         END AS weight,
                CASE WHEN (u.phrase_type_id IS     NULL) THEN s.phrase_type_id ELSE u.phrase_type_id END AS phrase_type_id,

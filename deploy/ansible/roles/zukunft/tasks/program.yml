@@ -42,9 +42,10 @@
     version: "{{ zukunft_branch }}"
     update: false
 
+# as root, so that the web user cannot change the code of vendor, but without the plugins and scripts of the packages
 - name: Install the php libraries, because vendor is not part of the repository
   ansible.builtin.command:
-    cmd: composer install --no-dev --no-interaction
+    cmd: composer install --no-dev --no-interaction --no-plugins --no-scripts
     chdir: "{{ zukunft_www_root }}"
   environment:
     COMPOSER_ALLOW_SUPERUSER: "1"
@@ -60,7 +61,7 @@
     owner: root
     group: "{{ zukunft_web_user }}"
     mode: "0640"
-    force: "{{ zukunft_initial_install }}"
+    force: "{{ zukunft_initial_install | bool }}"
   no_log: true
 
 - name: Let the web user write the cache e.g. of the config and the known phrases
@@ -69,6 +70,7 @@
     state: directory
     owner: "{{ zukunft_web_user }}"
     group: "{{ zukunft_web_user }}"
+    mode: "0750"
 
 # the docroot belongs to root, so the web user cannot create the file itself (files::ERROR_LOG); without it the
 # fatal errors only go to the apache error log; touch keeps the content and the times of an existing file
@@ -81,6 +83,24 @@
     mode: "0640"
     modification_time: preserve
     access_time: preserve
+
+# for root first, because the file module would give each folder that it creates to the owner of the archive
+- name: Create the log folder of the program for root
+  ansible.builtin.file:
+    path: /var/log/zukunft
+    state: directory
+    owner: root
+    group: root
+    mode: "0755"
+
+# outside the docroot (paths::USER_LOG_ARCHIVE), because the job of the web user writes the archived sessions there
+- name: Let the web user write the archive of the user sessions
+  ansible.builtin.file:
+    path: /var/log/zukunft/user_log
+    state: directory
+    owner: "{{ zukunft_web_user }}"
+    group: "{{ zukunft_web_user }}"
+    mode: "0750"
 
 - name: Create the server admin state files from their samples, so that the web user can toggle the whitelist
   ansible.builtin.copy:
@@ -95,12 +115,13 @@
     - state.json
     - ip_whitelist.txt
 
-- name: Let the web user run exactly the two server admin actions as root
+- name: Let the web user run exactly the three server admin actions as root
   ansible.builtin.copy:
     dest: /etc/sudoers.d/zukunft-server-admin
     content: |
       # created by the zukunft.com ansible role: lets the server admin page update the program and upgrade the database
-      {{ zukunft_web_user }} ALL=(root) NOPASSWD: {{ zukunft_www_root }}/script/server_admin.sh update-program, {{ zukunft_www_root }}/script/server_admin.sh upgrade-database
+      # and write the pinned pages
+      {{ zukunft_web_user }} ALL=(root) NOPASSWD: {{ zukunft_www_root }}/script/server_admin.sh update-program, {{ zukunft_www_root }}/script/server_admin.sh upgrade-database, {{ zukunft_www_root }}/script/server_admin.sh update-pinned-pages
     mode: "0440"
     validate: visudo -cf %s
 

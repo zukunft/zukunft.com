@@ -1,0 +1,1698 @@
+{
+  "version": "0.0.3",
+  "data_version": "0.0.1",
+  "time": "2026-12-21 12:00:00",
+  "user": "timon",
+  "selection": [
+    "screen media to Flynn reversal step",
+    "Flynn effect reversal",
+    "democracy decline"
+  ],
+  "description": "The evidence chain of the standard footnote block of the forum comments: since smartphones and social media are used, the cognitive test scores fall (Flynn effect reversal) and the share of people living in democracies falls; populist votes rise and populist governments cost GDP. Side links: overstimulation of newborn mice and their orientation deficit, social conformity that changes the perception (Berns 2005, see conformity_mri_berns.json) and the omission bias that blocks action. Each step is a triple with its study design; each study names its measured numbers with source, country and period; the causal confidence of the author of the comments is an assumed value. Counter-evidence (earlier onset of the Flynn reversal and of the democracy decline, small screen-time effect sizes, the environmental cause of the reversal) is linked by limits and refines triples, and where it states the same number as an assumed value it is a second value with a reason phrase.",
+  "words": [
+    {
+      "name": "assumed"
+    },
+    {
+      "name": "confidence"
+    },
+    {
+      "name": "percent"
+    },
+    {
+      "name": "study"
+    },
+    {
+      "name": "experiment"
+    },
+    {
+      "name": "review"
+    },
+    {
+      "name": "systematic"
+    },
+    {
+      "name": "sectional"
+    },
+    {
+      "name": "cross"
+    },
+    {
+      "name": "within"
+    },
+    {
+      "name": "family"
+    },
+    {
+      "name": "natural"
+    },
+    {
+      "name": "model"
+    },
+    {
+      "name": "animal"
+    },
+    {
+      "name": "fMRI"
+    },
+    {
+      "name": "survey"
+    },
+    {
+      "name": "expert"
+    },
+    {
+      "name": "control"
+    },
+    {
+      "name": "synthetic",
+      "description": "made by combining parts; a synthetic control is a weighted mix of untreated units that imitates the treated unit before the treatment"
+    },
+    {
+      "name": "vignette",
+      "description": "a short hypothetical scenario that participants judge in an experiment"
+    },
+    {
+      "name": "correlational",
+      "description": "showing an association between two measures without a manipulation, so that the direction of the cause stays open"
+    },
+    {
+      "name": "Teasdale Owen 2005",
+      "description": "Intelligence test results of more than 500,000 young Danish men tested from 1959 to 2004: the scores peaked in the late 1990s and declined since then (Teasdale and Owen 2005)."
+    },
+    {
+      "name": "Teasdale Owen 2008",
+      "description": "Follow-up of the Danish draft board tests: a gain from 1988 to 1998 followed by a decline from 1998 to 2003/4, among men with and without higher academic education (Teasdale and Owen 2008)."
+    },
+    {
+      "name": "Bratsberg Rogeberg 2018",
+      "description": "Norwegian conscription test scores of the birth cohorts 1962 to 1991 linked to the family register: the Flynn effect, its turning point and the decline are all found within families, so genes and other factors shared by siblings do not explain the reversal (Bratsberg and Rogeberg 2018)."
+    },
+    {
+      "name": "Dworak Revelle Condon 2023",
+      "description": "Online cognitive ability items of 394,378 US adults from 2006 to 2018 (SAPA Project): matrix reasoning, letter and number series and the composite score declined, verbal reasoning stayed below the threshold of 0.02 SD per year and three-dimensional rotation rose (Dworak, Revelle and Condon 2023)."
+    },
+    {
+      "name": "Dutton van der Linden Lynn 2016",
+      "description": "Systematic literature review of the negative Flynn effect: with strict criteria for the sample and the study quality, nine studies report negative Flynn effects in seven countries (Dutton, van der Linden and Lynn 2016)."
+    },
+    {
+      "name": "Guriev Melnikov Zhuravskaya 2021",
+      "description": "Gallup World Poll surveys of 840,537 people in 2,232 subnational regions of 116 countries from 2008 to 2017 against the expansion of the 3G mobile networks: mobile broadband lowers the approval of the government where the internet is not censored, and in Europe it raised the vote share of the anti-establishment populist opposition (Guriev, Melnikov and Zhuravskaya 2021)."
+    },
+    {
+      "name": "Funke Schularick Trebesch 2023",
+      "description": "51 populist presidents and prime ministers from 1900 to 2020 compared with a synthetic nonpopulist counterfactual: after 15 years the GDP per capita is 10 percent lower (Funke, Schularick and Trebesch 2023)."
+    },
+    {
+      "name": "Christakis Ramirez Ramirez 2012",
+      "description": "Mouse model of overstimulation: mice exposed from postnatal day 10 to sound and flashing light for six hours a day over 42 days performed worse than controls in all four behavior tests ten days later (Christakis, Ramirez and Ramirez 2012)."
+    },
+    {
+      "name": "Ritov Baron 1990",
+      "description": "Vignette experiment on a hypothetical vaccination: people are reluctant to vaccinate a child when the vaccination itself can cause death, even when this is much less likely than death from the disease (Ritov and Baron 1990)."
+    },
+    {
+      "name": "Spranca Minsk Baron 1991",
+      "description": "Vignette experiments on omission and commission: a harmful act is judged worse than an equally harmful omission (Spranca, Minsk and Baron 1991)."
+    },
+    {
+      "name": "Orben Przybylski 2019",
+      "description": "Specification curve analysis of three large datasets of adolescents (n = 355,358): the association between digital technology use and well-being is negative but explains at most 0.4 percent of the variation in well-being (Orben and Przybylski 2019)."
+    },
+    {
+      "name": "conformity"
+    },
+    {
+      "name": "independence"
+    },
+    {
+      "name": "social"
+    },
+    {
+      "name": "neurobiological"
+    },
+    {
+      "name": "rotation"
+    },
+    {
+      "name": "mental"
+    },
+    {
+      "name": "2005"
+    },
+    {
+      "name": "year"
+    },
+    {
+      "name": "media"
+    },
+    {
+      "name": "smartphone"
+    },
+    {
+      "name": "adoption"
+    },
+    {
+      "name": "test"
+    },
+    {
+      "name": "score"
+    },
+    {
+      "name": "cognitive"
+    },
+    {
+      "name": "Flynn",
+      "description": "James R. Flynn, New Zealand political scientist after whom the Flynn effect is named"
+    },
+    {
+      "name": "effect"
+    },
+    {
+      "name": "reversal",
+      "description": "a change to the opposite direction"
+    },
+    {
+      "name": "birth"
+    },
+    {
+      "name": "cohort",
+      "description": "a group of people who share an event in the same period, e.g. the birth year"
+    },
+    {
+      "name": "turning"
+    },
+    {
+      "name": "point"
+    },
+    {
+      "name": "onset"
+    },
+    {
+      "name": "population"
+    },
+    {
+      "name": "share"
+    },
+    {
+      "name": "democracy"
+    },
+    {
+      "name": "autocracy",
+      "description": "a system of government in which absolute power is held by one person or a small group",
+      "refs": [
+        {
+          "name": "Autocracy",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "autocratizing",
+      "description": "losing democratic qualities by a substantial decline of the democracy index of a country"
+    },
+    {
+      "name": "autocratization",
+      "description": "the decline of the democratic traits of a regime, the opposite of democratization"
+    },
+    {
+      "name": "liberal",
+      "description": "protecting the individual and minority rights against the majority and the state"
+    },
+    {
+      "name": "country"
+    },
+    {
+      "name": "decline"
+    },
+    {
+      "name": "level"
+    },
+    {
+      "name": "citizen"
+    },
+    {
+      "name": "average"
+    },
+    {
+      "name": "equivalent"
+    },
+    {
+      "name": "wave"
+    },
+    {
+      "name": "populism"
+    },
+    {
+      "name": "populist"
+    },
+    {
+      "name": "vote"
+    },
+    {
+      "name": "leader"
+    },
+    {
+      "name": "government"
+    },
+    {
+      "name": "GDP"
+    },
+    {
+      "name": "inhabitant"
+    },
+    {
+      "name": "gap"
+    },
+    {
+      "name": "15"
+    },
+    {
+      "name": "aftermath"
+    },
+    {
+      "name": "job"
+    },
+    {
+      "name": "approval"
+    },
+    {
+      "name": "disapproval",
+      "description": "the share of people who reject the way a person does a job"
+    },
+    {
+      "name": "RealClearPolitics",
+      "description": "US political news website that publishes the average of the recent opinion polls",
+      "refs": [
+        {
+          "name": "RealClearPolitics",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "Trump"
+    },
+    {
+      "name": "United States"
+    },
+    {
+      "name": "December"
+    },
+    {
+      "name": "overstimulation"
+    },
+    {
+      "name": "mouse"
+    },
+    {
+      "name": "orientation"
+    },
+    {
+      "name": "deficit"
+    },
+    {
+      "name": "behavior"
+    },
+    {
+      "name": "impaired"
+    },
+    {
+      "name": "exposure"
+    },
+    {
+      "name": "start"
+    },
+    {
+      "name": "age"
+    },
+    {
+      "name": "delay"
+    },
+    {
+      "name": "perception"
+    },
+    {
+      "name": "change"
+    },
+    {
+      "name": "omission",
+      "description": "the failure to act, in contrast to a commission, an act"
+    },
+    {
+      "name": "bias"
+    },
+    {
+      "name": "inaction",
+      "description": "the lack of action where an action would be possible"
+    },
+    {
+      "name": "explained"
+    },
+    {
+      "name": "variance"
+    },
+    {
+      "name": "being"
+    },
+    {
+      "name": "well"
+    },
+    {
+      "name": "world"
+    },
+    {
+      "name": "count"
+    },
+    {
+      "name": "minimum"
+    },
+    {
+      "name": "maximum"
+    },
+    {
+      "name": "participant"
+    },
+    {
+      "name": "region"
+    },
+    {
+      "name": "first"
+    },
+    {
+      "name": "last"
+    },
+    {
+      "name": "Denmark"
+    },
+    {
+      "name": "Norway"
+    },
+    {
+      "name": "1985"
+    },
+    {
+      "name": "2000"
+    },
+    {
+      "name": "2004"
+    },
+    {
+      "name": "2024"
+    },
+    {
+      "name": "2026"
+    }
+  ],
+  "triples": [
+    {
+      "name": "cross-sectional",
+      "from": "sectional",
+      "verb": "kind of",
+      "to": "cross"
+    },
+    {
+      "name": "cross-sectional study",
+      "from": "study",
+      "verb": "kind of",
+      "to": "cross-sectional",
+      "description": "a study that compares different people measured at different times or at one time, without following the same people"
+    },
+    {
+      "name": "within-family",
+      "from": "family",
+      "verb": "kind of",
+      "to": "within"
+    },
+    {
+      "name": "within-family study",
+      "from": "study",
+      "verb": "kind of",
+      "to": "within-family",
+      "description": "a study that compares siblings, so that every factor shared within a family is held constant"
+    },
+    {
+      "name": "systematic review",
+      "from": "review",
+      "verb": "kind of",
+      "to": "systematic",
+      "description": "a review of the literature that searches and selects the studies by stated criteria",
+      "refs": [
+        {
+          "name": "Systematic_review",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "natural experiment",
+      "from": "experiment",
+      "verb": "kind of",
+      "to": "natural",
+      "description": "an observational study in which an outside event, not the researcher, assigns the exposure, e.g. the staggered rollout of a network",
+      "refs": [
+        {
+          "name": "Natural_experiment",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "synthetic control",
+      "from": "control",
+      "verb": "kind of",
+      "to": "synthetic"
+    },
+    {
+      "name": "synthetic control study",
+      "from": "study",
+      "verb": "kind of",
+      "to": "synthetic control",
+      "description": "an observational study that compares a treated unit with a weighted mix of untreated units that imitates it before the treatment"
+    },
+    {
+      "name": "animal model",
+      "from": "model",
+      "verb": "kind of",
+      "to": "animal",
+      "description": "an experiment on animals that stands in for a human condition, so that the transfer to humans is a further step",
+      "refs": [
+        {
+          "name": "Model_organism",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "fMRI experiment",
+      "from": "experiment",
+      "verb": "of",
+      "to": "fMRI"
+    },
+    {
+      "name": "vignette experiment",
+      "from": "experiment",
+      "verb": "kind of",
+      "to": "vignette"
+    },
+    {
+      "name": "correlational study",
+      "from": "study",
+      "verb": "kind of",
+      "to": "correlational"
+    },
+    {
+      "name": "expert survey",
+      "from": "survey",
+      "verb": "kind of",
+      "to": "expert",
+      "description": "a measurement that is coded by country experts, like the democracy indices of V-Dem"
+    },
+    {
+      "name": "Teasdale Owen 2005 (study)",
+      "from": "Teasdale Owen 2005",
+      "verb": "is a",
+      "to": "cross-sectional study"
+    },
+    {
+      "name": "Teasdale Owen 2008 (study)",
+      "from": "Teasdale Owen 2008",
+      "verb": "is a",
+      "to": "cross-sectional study"
+    },
+    {
+      "name": "Bratsberg Rogeberg 2018 (study)",
+      "from": "Bratsberg Rogeberg 2018",
+      "verb": "is a",
+      "to": "within-family study"
+    },
+    {
+      "name": "Dworak Revelle Condon 2023 (study)",
+      "from": "Dworak Revelle Condon 2023",
+      "verb": "is a",
+      "to": "cross-sectional study"
+    },
+    {
+      "name": "Dutton van der Linden Lynn 2016 (study)",
+      "from": "Dutton van der Linden Lynn 2016",
+      "verb": "is a",
+      "to": "systematic review"
+    },
+    {
+      "name": "Guriev Melnikov Zhuravskaya 2021 (study)",
+      "from": "Guriev Melnikov Zhuravskaya 2021",
+      "verb": "is a",
+      "to": "natural experiment"
+    },
+    {
+      "name": "Funke Schularick Trebesch 2023 (study)",
+      "from": "Funke Schularick Trebesch 2023",
+      "verb": "is a",
+      "to": "synthetic control study"
+    },
+    {
+      "name": "Christakis Ramirez Ramirez 2012 (study)",
+      "from": "Christakis Ramirez Ramirez 2012",
+      "verb": "is a",
+      "to": "animal model"
+    },
+    {
+      "name": "Ritov Baron 1990 (study)",
+      "from": "Ritov Baron 1990",
+      "verb": "is a",
+      "to": "vignette experiment"
+    },
+    {
+      "name": "Spranca Minsk Baron 1991 (study)",
+      "from": "Spranca Minsk Baron 1991",
+      "verb": "is a",
+      "to": "vignette experiment"
+    },
+    {
+      "name": "Orben Przybylski 2019 (study)",
+      "from": "Orben Przybylski 2019",
+      "verb": "is a",
+      "to": "correlational study"
+    },
+    {
+      "name": "social conformity",
+      "from": "conformity",
+      "verb": "kind of",
+      "to": "social"
+    },
+    {
+      "name": "social independence",
+      "from": "independence",
+      "verb": "kind of",
+      "to": "social"
+    },
+    {
+      "name": "social conformity and independence",
+      "from": "social conformity",
+      "verb": "and",
+      "to": "social independence"
+    },
+    {
+      "name": "neurobiological study",
+      "from": "study",
+      "verb": "kind of",
+      "to": "neurobiological"
+    },
+    {
+      "name": "mental rotation",
+      "from": "rotation",
+      "verb": "kind of",
+      "to": "mental"
+    },
+    {
+      "name": "mental rotation neurobiological study",
+      "from": "neurobiological study",
+      "verb": "of",
+      "to": "mental rotation"
+    },
+    {
+      "name": "social conformity neurobiological mental rotation study",
+      "from": "mental rotation neurobiological study",
+      "verb": "of",
+      "to": "social conformity and independence"
+    },
+    {
+      "name": "year 2005",
+      "from": "2005",
+      "verb": "kind of",
+      "to": "year"
+    },
+    {
+      "name": "social conformity study 2005 Berns",
+      "from": "social conformity neurobiological mental rotation study",
+      "verb": "in",
+      "to": "year 2005"
+    },
+    {
+      "name": "social conformity study 2005 Berns design",
+      "from": "social conformity study 2005 Berns",
+      "verb": "is a",
+      "to": "fMRI experiment"
+    },
+    {
+      "name": "social media",
+      "from": "media",
+      "verb": "kind of",
+      "to": "social"
+    },
+    {
+      "name": "smartphone adoption",
+      "from": "adoption",
+      "verb": "of",
+      "to": "smartphone"
+    },
+    {
+      "name": "social media adoption",
+      "from": "adoption",
+      "verb": "of",
+      "to": "social media"
+    },
+    {
+      "name": "smartphone and social media adoption",
+      "from": "smartphone adoption",
+      "verb": "and",
+      "to": "social media adoption",
+      "description": "the spread of smartphones and social media since the late 2000s, the first link of the chain"
+    },
+    {
+      "name": "test score",
+      "from": "score",
+      "verb": "of",
+      "to": "test"
+    },
+    {
+      "name": "cognitive test score",
+      "from": "test score",
+      "verb": "kind of",
+      "to": "cognitive"
+    },
+    {
+      "name": "Flynn effect",
+      "from": "Flynn",
+      "verb": "name of",
+      "to": "effect",
+      "description": "the substantial and long-sustained increase in both fluid and crystallized intelligence test scores that were measured in many parts of the world over the 20th century",
+      "refs": [
+        {
+          "name": "Flynn_effect",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "Flynn effect reversal",
+      "from": "reversal",
+      "verb": "of",
+      "to": "Flynn effect",
+      "description": "the decline of the cognitive test scores of later cohorts after the rise of the 20th century, also called the negative Flynn effect"
+    },
+    {
+      "name": "test year",
+      "from": "year",
+      "verb": "of",
+      "to": "test"
+    },
+    {
+      "name": "birth cohort",
+      "from": "cohort",
+      "verb": "of",
+      "to": "birth"
+    },
+    {
+      "name": "turning point",
+      "from": "point",
+      "verb": "of",
+      "to": "turning"
+    },
+    {
+      "name": "onset year",
+      "from": "year",
+      "verb": "of",
+      "to": "onset"
+    },
+    {
+      "name": "population share",
+      "from": "share",
+      "verb": "of",
+      "to": "population"
+    },
+    {
+      "name": "population share in democracies",
+      "from": "population share",
+      "verb": "of",
+      "to": "democracy"
+    },
+    {
+      "name": "population share in autocracies",
+      "from": "population share",
+      "verb": "of",
+      "to": "autocracy"
+    },
+    {
+      "name": "autocratizing country",
+      "from": "country",
+      "verb": "kind of",
+      "to": "autocratizing"
+    },
+    {
+      "name": "population share in autocratizing countries",
+      "from": "population share",
+      "verb": "of",
+      "to": "autocratizing country"
+    },
+    {
+      "name": "liberal democracy",
+      "from": "democracy",
+      "verb": "kind of",
+      "to": "liberal",
+      "refs": [
+        {
+          "name": "Liberal_democracy",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "democracy decline",
+      "from": "decline",
+      "verb": "of",
+      "to": "democracy",
+      "description": "the fall of the share of the world population that lives in democracies"
+    },
+    {
+      "name": "democracy level",
+      "from": "level",
+      "verb": "of",
+      "to": "democracy"
+    },
+    {
+      "name": "average citizen",
+      "from": "citizen",
+      "verb": "kind of",
+      "to": "average"
+    },
+    {
+      "name": "equivalent year",
+      "from": "year",
+      "verb": "kind of",
+      "to": "equivalent",
+      "description": "the earlier year that had the same level as the measured year"
+    },
+    {
+      "name": "autocratization wave",
+      "from": "wave",
+      "verb": "of",
+      "to": "autocratization",
+      "description": "the third wave of autocratization that V-Dem has measured for at least 25 years"
+    },
+    {
+      "name": "populist vote",
+      "from": "vote",
+      "verb": "kind of",
+      "to": "populist"
+    },
+    {
+      "name": "populist leader",
+      "from": "leader",
+      "verb": "kind of",
+      "to": "populist"
+    },
+    {
+      "name": "populist government",
+      "from": "government",
+      "verb": "kind of",
+      "to": "populist"
+    },
+    {
+      "name": "country share",
+      "from": "share",
+      "verb": "of",
+      "to": "country"
+    },
+    {
+      "name": "country share with populist government",
+      "from": "country share",
+      "verb": "of",
+      "to": "populist government"
+    },
+    {
+      "name": "GDP per capita",
+      "from": "GDP",
+      "verb": "per",
+      "to": "inhabitant"
+    },
+    {
+      "name": "GDP per capita gap",
+      "from": "gap",
+      "verb": "of",
+      "to": "GDP per capita",
+      "description": "the difference of the GDP per capita to the counterfactual without the event, as a share of the counterfactual"
+    },
+    {
+      "name": "15-year",
+      "from": "year",
+      "verb": "of",
+      "to": "15"
+    },
+    {
+      "name": "survey year",
+      "from": "year",
+      "verb": "of",
+      "to": "survey"
+    },
+    {
+      "name": "job approval",
+      "from": "approval",
+      "verb": "of",
+      "to": "job"
+    },
+    {
+      "name": "job disapproval",
+      "from": "disapproval",
+      "verb": "of",
+      "to": "job"
+    },
+    {
+      "name": "RealClearPolitics average",
+      "from": "average",
+      "verb": "of",
+      "to": "RealClearPolitics"
+    },
+    {
+      "name": "overstimulated mouse",
+      "from": "mouse",
+      "verb": "kind of",
+      "to": "overstimulation"
+    },
+    {
+      "name": "orientation deficit",
+      "from": "deficit",
+      "verb": "of",
+      "to": "orientation"
+    },
+    {
+      "name": "behavior test",
+      "from": "test",
+      "verb": "of",
+      "to": "behavior"
+    },
+    {
+      "name": "impaired behavior test",
+      "from": "behavior test",
+      "verb": "kind of",
+      "to": "impaired",
+      "description": "a behavior test in which the exposed animals performed significantly worse than the controls"
+    },
+    {
+      "name": "exposure start",
+      "from": "start",
+      "verb": "of",
+      "to": "exposure"
+    },
+    {
+      "name": "test delay",
+      "from": "delay",
+      "verb": "of",
+      "to": "test"
+    },
+    {
+      "name": "perception change",
+      "from": "change",
+      "verb": "of",
+      "to": "perception"
+    },
+    {
+      "name": "omission bias",
+      "from": "bias",
+      "verb": "kind of",
+      "to": "omission",
+      "description": "the tendency to judge harmful actions as worse than equally harmful inactions",
+      "refs": [
+        {
+          "name": "Omission_bias",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "explained variance",
+      "from": "variance",
+      "verb": "kind of",
+      "to": "explained"
+    },
+    {
+      "name": "well-being",
+      "from": "being",
+      "verb": "kind of",
+      "to": "well"
+    },
+    {
+      "name": "screen media to Flynn reversal step",
+      "from": "smartphone and social media adoption",
+      "verb": "can cause",
+      "to": "Flynn effect reversal",
+      "description": "the claim that the use of smartphones and social media lowers the cognitive test scores; evidence: repeated cross-sectional test series of conscripts and online samples, no study that assigns the exposure"
+    },
+    {
+      "name": "Flynn reversal to democracy decline step",
+      "from": "Flynn effect reversal",
+      "verb": "can cause",
+      "to": "democracy decline",
+      "description": "the claim that falling cognitive test scores lower the share of people living in democracies; evidence: two time series that fall in the same period, correlational only"
+    },
+    {
+      "name": "democracy decline to populist vote step",
+      "from": "democracy decline",
+      "verb": "influences",
+      "to": "populist vote",
+      "description": "the decline of democracy and the rise of the populist vote presented as one development; no study of this file separates the direction"
+    },
+    {
+      "name": "screen media to populist vote step",
+      "from": "smartphone and social media adoption",
+      "verb": "can cause",
+      "to": "populist vote",
+      "description": "the claim that the spread of mobile internet raises the populist vote; evidence: natural experiment of the staggered 3G rollout"
+    },
+    {
+      "name": "populist government to GDP loss step",
+      "from": "populist government",
+      "verb": "can cause",
+      "to": "GDP per capita gap",
+      "description": "the claim that populist governments lower the GDP per capita; evidence: synthetic control comparison of 51 populist leaders since 1900"
+    },
+    {
+      "name": "overstimulation to orientation deficit step",
+      "from": "overstimulation",
+      "verb": "can cause",
+      "to": "orientation deficit",
+      "description": "the claim that sensory overstimulation in early life impairs the orientation; evidence: animal model with newborn mice"
+    },
+    {
+      "name": "group pressure to perception change step",
+      "from": "social conformity",
+      "verb": "can cause",
+      "to": "perception change",
+      "description": "the claim that group pressure can change what a person perceives, so that the person cannot see the truth; evidence: fMRI experiment of Berns 2005"
+    },
+    {
+      "name": "omission bias to inaction step",
+      "from": "omission bias",
+      "verb": "can cause",
+      "to": "inaction",
+      "description": "the claim that the omission bias blocks the measures against overstimulation; evidence: vignette experiments on the bias itself, not on this decision"
+    },
+    {
+      "name": "animal model supports Flynn reversal step",
+      "from": "overstimulation to orientation deficit step",
+      "verb": "supports",
+      "to": "screen media to Flynn reversal step"
+    },
+    {
+      "name": "Teasdale Owen 2005 finds Flynn reversal",
+      "from": "Teasdale Owen 2005 (study)",
+      "verb": "is evidence for",
+      "to": "Flynn effect reversal"
+    },
+    {
+      "name": "Teasdale Owen 2008 finds Flynn reversal",
+      "from": "Teasdale Owen 2008 (study)",
+      "verb": "is evidence for",
+      "to": "Flynn effect reversal"
+    },
+    {
+      "name": "Bratsberg Rogeberg 2018 finds Flynn reversal",
+      "from": "Bratsberg Rogeberg 2018 (study)",
+      "verb": "is evidence for",
+      "to": "Flynn effect reversal"
+    },
+    {
+      "name": "Bratsberg Rogeberg 2018 finds environmental cause",
+      "from": "Bratsberg Rogeberg 2018 (study)",
+      "verb": "refines",
+      "to": "screen media to Flynn reversal step",
+      "description": "the reversal is found within families, so its cause is environmental and not genetic or compositional; this allows the screen media as a cause, but the turning point with the birth cohort 1975 lies before the smartphone"
+    },
+    {
+      "name": "Dworak Revelle Condon 2023 finds Flynn reversal",
+      "from": "Dworak Revelle Condon 2023 (study)",
+      "verb": "is evidence for",
+      "to": "Flynn effect reversal"
+    },
+    {
+      "name": "Dutton van der Linden Lynn 2016 finds Flynn reversal",
+      "from": "Dutton van der Linden Lynn 2016 (study)",
+      "verb": "is evidence for",
+      "to": "Flynn effect reversal"
+    },
+    {
+      "name": "Orben Przybylski 2019 finds small effect",
+      "from": "Orben Przybylski 2019 (study)",
+      "verb": "limits",
+      "to": "screen media to Flynn reversal step",
+      "description": "digital technology use explains at most 0.4 percent of the variation in the well-being of adolescents; the outcome is well-being and not cognition, so the study limits the size of a screen effect without measuring the same number"
+    },
+    {
+      "name": "autocratization wave shows democracy decline",
+      "from": "autocratization wave",
+      "verb": "is evidence for",
+      "to": "democracy decline"
+    },
+    {
+      "name": "Guriev Melnikov Zhuravskaya 2021 finds populist vote gain",
+      "from": "Guriev Melnikov Zhuravskaya 2021 (study)",
+      "verb": "is evidence for",
+      "to": "screen media to populist vote step"
+    },
+    {
+      "name": "Funke Schularick Trebesch 2023 finds GDP loss",
+      "from": "Funke Schularick Trebesch 2023 (study)",
+      "verb": "is evidence for",
+      "to": "populist government to GDP loss step"
+    },
+    {
+      "name": "Christakis Ramirez Ramirez 2012 finds orientation deficit",
+      "from": "Christakis Ramirez Ramirez 2012 (study)",
+      "verb": "is evidence for",
+      "to": "overstimulation to orientation deficit step"
+    },
+    {
+      "name": "Berns 2005 finds perception change",
+      "from": "social conformity study 2005 Berns",
+      "verb": "is evidence for",
+      "to": "group pressure to perception change step"
+    },
+    {
+      "name": "Ritov Baron 1990 finds omission bias",
+      "from": "Ritov Baron 1990 (study)",
+      "verb": "is evidence for",
+      "to": "omission bias to inaction step"
+    },
+    {
+      "name": "Spranca Minsk Baron 1991 finds omission bias",
+      "from": "Spranca Minsk Baron 1991 (study)",
+      "verb": "is evidence for",
+      "to": "omission bias to inaction step"
+    }
+  ],
+  "sources": [
+    {
+      "name": "Teasdale Owen 2005 PAID",
+      "description": "Teasdale TW, Owen DR (2005). A long-term rise and recent decline in intelligence test performance: The Flynn Effect in reverse. Personality and Individual Differences 39(4):837-843.",
+      "doi": "10.1016/j.paid.2005.01.029"
+    },
+    {
+      "name": "Teasdale Owen 2008 Intelligence",
+      "description": "Teasdale TW, Owen DR (2008). Secular declines in cognitive test scores: A reversal of the Flynn Effect. Intelligence 36(2):121-126.",
+      "doi": "10.1016/j.intell.2007.01.007"
+    },
+    {
+      "name": "Bratsberg Rogeberg 2018 PNAS",
+      "description": "Bratsberg B, Rogeberg O (2018). Flynn effect and its reversal are both environmentally caused. Proceedings of the National Academy of Sciences 115(26):6674-6678.",
+      "doi": "10.1073/pnas.1718793115"
+    },
+    {
+      "name": "Dworak Revelle Condon 2023 Intelligence",
+      "description": "Dworak EM, Revelle W, Condon DM (2023). Looking for Flynn effects in a recent online U.S. adult sample: Examining shifts within the SAPA Project. Intelligence 98:101734.",
+      "doi": "10.1016/j.intell.2023.101734"
+    },
+    {
+      "name": "Dutton van der Linden Lynn 2016 Intelligence",
+      "description": "Dutton E, van der Linden D, Lynn R (2016). The negative Flynn Effect: A systematic literature review. Intelligence 59:163-169.",
+      "doi": "10.1016/j.intell.2016.10.002"
+    },
+    {
+      "name": "V-Dem Democracy Report 2025",
+      "description": "V-Dem Institute (2025). Democracy Report 2025: 25 Years of Autocratization - Democracy Trumped? University of Gothenburg.",
+      "url": "https://www.v-dem.net/documents/54/v-dem_dr_2025_lowres_v1.pdf"
+    },
+    {
+      "name": "Guriev, Melnikov & Zhuravskaya 3G internet",
+      "description": "Guriev S, Melnikov N, Zhuravskaya E (2021). 3G Internet and Confidence in Government. The Quarterly Journal of Economics 136(4), 2533-2613. In Europe the expansion of mobile internet increased the vote shares of the anti-establishment populist parties. Numbers from the working paper draft of September 2019 (section on the elections in 409 subnational districts of 30 European countries, 2007-2018): moving from zero to full 3G coverage results in a 6.9 percentage points higher vote share of the right-wing and a 5.9 percentage points higher vote share of the left-wing populists, whose mean vote shares in the sample are 14.8 % and 6.0 %.",
+      "url": "https://economics.unibocconi.eu/sites/default/files/files/media/attachments/GurievMelnikovZhuravskaya20190920094220.pdf",
+      "doi": "10.1093/qje/qjaa040"
+    },
+    {
+      "name": "Populist Leaders and the Economy (American Economic Review 2023)",
+      "description": "Funke, Schularick & Trebesch (2023), American Economic Review 113(12), 3249-88, doi 10.1257/aer.20202045",
+      "url": "https://www.ifw-kiel.de/fileadmin/Dateiverwaltung/IfW-Publications/fis-import/63738460-817f-4a88-837b-794a7c021251-KWP_2169_update_june_2022.pdf",
+      "doi": "10.1257/aer.20202045",
+      "type": "PDF"
+    },
+    {
+      "name": "Kiel Focus 2024 economic consequences of populism",
+      "description": "Funke M, Trebesch C, Schularick M (2024). Die wirtschaftlichen Folgen von Populismus. Kiel Focus 09/2024, Kiel Institute for the World Economy. The German summary of the study, with 60 countries from 1900 to 2020.",
+      "url": "https://www.kielinstitut.de/de/publikationen/kiel-focus/die-wirtschaftlichen-folgen-von-populismus/"
+    },
+    {
+      "name": "Christakis 2012 mouse overstimulation",
+      "description": "Christakis DA, Ramirez JSB, Ramirez JM (2012). Overstimulation of newborn mice leads to behavioral differences and deficits in cognitive performance. Scientific Reports 2:546. p10 mice, 70 dB audio + flashing lights, 6 h/day, 42 days; overstimulated mice performed significantly worse on Light-Dark Latency, Elevated Plus Maze, Novel Object Recognition and Barnes Maze.",
+      "doi": "10.1038/srep00546"
+    },
+    {
+      "name": "Berns paper",
+      "description": "Berns GS, Chappelow J, Zink CF, Pagnoni G, Martin-Skurski ME, Richards J (2005): Neurobiological Correlates of Social Conformity and Independence During Mental Rotation. Biol Psychiatry 58:245-253",
+      "doi": "10.1016/j.biopsych.2005.04.012"
+    },
+    {
+      "name": "Ritov Baron 1990 JBDM",
+      "description": "Ritov I, Baron J (1990). Reluctance to vaccinate: Omission bias and ambiguity. Journal of Behavioral Decision Making 3(4):263-277.",
+      "doi": "10.1002/bdm.3960030404"
+    },
+    {
+      "name": "Spranca Minsk Baron 1991 JESP",
+      "description": "Spranca M, Minsk E, Baron J (1991). Omission and commission in judgment and choice. Journal of Experimental Social Psychology 27(1):76-105.",
+      "doi": "10.1016/0022-1031(91)90011-T"
+    },
+    {
+      "name": "Orben Przybylski 2019 Nature Human Behaviour",
+      "description": "Orben A, Przybylski AK (2019). The association between adolescent well-being and digital technology use. Nature Human Behaviour 3(2):173-182.",
+      "doi": "10.1038/s41562-018-0506-1"
+    },
+    {
+      "name": "RealClearPolitics Trump job approval average",
+      "description": "RealClearPolitics average of the polls on the job approval of President Trump, polls up to 14 December 2026. Retrieved on 21 December 2026 as reported by USA Today and National Security Journal, because the page refused the automated access.",
+      "url": "https://www.realclearpolling.com/polls/approval/donald-trump/approval-rating"
+    }
+  ],
+  "values": [
+    {
+      "words": [
+        "Teasdale Owen 2005 (study)",
+        "participant",
+        "count",
+        "minimum"
+      ],
+      "number": "500000",
+      "source": "Teasdale Owen 2005 PAID",
+      "description": "more than 500,000 young Danish men of the draft board tests"
+    },
+    {
+      "words": [
+        "Teasdale Owen 2005 (study)",
+        "test year",
+        "first"
+      ],
+      "number": "1959",
+      "source": "Teasdale Owen 2005 PAID"
+    },
+    {
+      "words": [
+        "Teasdale Owen 2005 (study)",
+        "test year",
+        "last"
+      ],
+      "number": "2004",
+      "source": "Teasdale Owen 2005 PAID",
+      "description": "the scores peaked in the late 1990s and declined to the level before 1991"
+    },
+    {
+      "words": [
+        "Bratsberg Rogeberg 2018 (study)",
+        "birth cohort",
+        "first"
+      ],
+      "number": "1962",
+      "source": "Bratsberg Rogeberg 2018 PNAS",
+      "description": "Norwegian male conscripts"
+    },
+    {
+      "words": [
+        "Bratsberg Rogeberg 2018 (study)",
+        "birth cohort",
+        "last"
+      ],
+      "number": "1991",
+      "source": "Bratsberg Rogeberg 2018 PNAS"
+    },
+    {
+      "words": [
+        "Flynn effect reversal",
+        "turning point",
+        "birth cohort",
+        "Norway"
+      ],
+      "number": "1975",
+      "source": "Bratsberg Rogeberg 2018 PNAS",
+      "description": "the scores of the Norwegian conscripts fall from the birth cohorts after 1975 on, also within families; these men were tested at about 18 to 19 years in the 1990s, before smartphones and social media spread, which contradicts the assumed onset of the reversal with the smartphone"
+    },
+    {
+      "words": [
+        "Dworak Revelle Condon 2023 (study)",
+        "participant",
+        "count"
+      ],
+      "number": "394378",
+      "source": "Dworak Revelle Condon 2023 Intelligence",
+      "description": "US adults of the online SAPA Project"
+    },
+    {
+      "words": [
+        "Dworak Revelle Condon 2023 (study)",
+        "test year",
+        "first"
+      ],
+      "number": "2006",
+      "source": "Dworak Revelle Condon 2023 Intelligence"
+    },
+    {
+      "words": [
+        "Dworak Revelle Condon 2023 (study)",
+        "test year",
+        "last"
+      ],
+      "number": "2018",
+      "source": "Dworak Revelle Condon 2023 Intelligence",
+      "description": "the composite score of 35 items, matrix reasoning and letter and number series declined from 2006 to 2018 across age, education and gender, three-dimensional rotation rose"
+    },
+    {
+      "words": [
+        "Dutton van der Linden Lynn 2016 (study)",
+        "Flynn effect reversal",
+        "study",
+        "count"
+      ],
+      "number": "9",
+      "source": "Dutton van der Linden Lynn 2016 Intelligence",
+      "description": "studies that report a negative Flynn effect and meet the strict criteria for the sample and the study quality"
+    },
+    {
+      "words": [
+        "Dutton van der Linden Lynn 2016 (study)",
+        "Flynn effect reversal",
+        "country",
+        "count"
+      ],
+      "number": "7",
+      "source": "Dutton van der Linden Lynn 2016 Intelligence"
+    },
+    {
+      "words": [
+        "Flynn effect reversal",
+        "onset year",
+        "assumed"
+      ],
+      "number": "2007",
+      "description": "the author of the forum comments dates the reversal of the Flynn effect to the time since smartphones and social media are used; 2007, the year in which the touch screen smartphone reached the mass market, is chosen here as the start of that time, because the comments name no year"
+    },
+    {
+      "words": [
+        "Flynn effect reversal",
+        "onset year",
+        "Denmark"
+      ],
+      "number": "1998",
+      "source": "Teasdale Owen 2008 Intelligence",
+      "description": "the Danish draft board scores rose from 1988 to 1998 and declined from 1998 to 2003/4; contradicts the assumed onset with the smartphone, which comes nine years later (Teasdale and Owen 2008)"
+    },
+    {
+      "words": [
+        "screen media to Flynn reversal step",
+        "confidence",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.5",
+      "description": "the author of the forum comments sees a correlation and hints of a causal link between the use of smartphones and social media and the reversal of the Flynn effect; the hints of a cause without a test of it are read as an even chance"
+    },
+    {
+      "words": [
+        "world",
+        "population share in autocracies",
+        "2024",
+        "percent"
+      ],
+      "number": "0.72",
+      "source": "V-Dem Democracy Report 2025",
+      "description": "nearly 3 out of 4 persons in the world live in autocracies, the highest share since 1978"
+    },
+    {
+      "words": [
+        "world",
+        "population share in autocracies",
+        "2004",
+        "percent"
+      ],
+      "number": "0.49",
+      "source": "V-Dem Democracy Report 2025"
+    },
+    {
+      "words": [
+        "world",
+        "population share in democracies",
+        "2024",
+        "percent"
+      ],
+      "number": "0.28",
+      "source": "V-Dem Democracy Report 2025"
+    },
+    {
+      "words": [
+        "world",
+        "population share in democracies",
+        "2004",
+        "percent"
+      ],
+      "number": "0.51",
+      "source": "V-Dem Democracy Report 2025"
+    },
+    {
+      "words": [
+        "world",
+        "population share in autocratizing countries",
+        "2024",
+        "percent"
+      ],
+      "number": "0.38",
+      "source": "V-Dem Democracy Report 2025",
+      "description": "almost 40 percent of the world population, 3.1 billion people, live in countries that are autocratizing"
+    },
+    {
+      "words": [
+        "world",
+        "population share in autocratizing countries",
+        "2004",
+        "percent"
+      ],
+      "number": "0.07",
+      "source": "V-Dem Democracy Report 2025"
+    },
+    {
+      "words": [
+        "world",
+        "democracy",
+        "count",
+        "2024"
+      ],
+      "number": "88",
+      "source": "V-Dem Democracy Report 2025",
+      "description": "fewer democracies than autocracies for the first time in over 20 years"
+    },
+    {
+      "words": [
+        "world",
+        "autocracy",
+        "count",
+        "2024"
+      ],
+      "number": "91",
+      "source": "V-Dem Democracy Report 2025"
+    },
+    {
+      "words": [
+        "world",
+        "liberal democracy",
+        "count",
+        "2024"
+      ],
+      "number": "29",
+      "source": "V-Dem Democracy Report 2025",
+      "description": "the least common regime type of the world in 2024"
+    },
+    {
+      "words": [
+        "world",
+        "autocratizing country",
+        "count",
+        "2024"
+      ],
+      "number": "45",
+      "source": "V-Dem Democracy Report 2025"
+    },
+    {
+      "words": [
+        "world",
+        "democracy level",
+        "average citizen",
+        "2024",
+        "equivalent year"
+      ],
+      "number": "1985",
+      "source": "V-Dem Democracy Report 2025",
+      "description": "the level of democracy that the average world citizen enjoys in 2024 is back to the level of 1985; by country averages it is back to 1996"
+    },
+    {
+      "words": [
+        "democracy decline",
+        "onset year",
+        "assumed"
+      ],
+      "number": "2007",
+      "description": "the author of the forum comments dates the fall of the share of people living in democracies to the time since smartphones and social media are used; 2007 is chosen as the start of that time like for the Flynn effect reversal, because the comments name no year"
+    },
+    {
+      "words": [
+        "democracy decline",
+        "onset year",
+        "expert survey"
+      ],
+      "number": "2000",
+      "source": "V-Dem Democracy Report 2025",
+      "description": "the third wave of autocratization has been rising for at least 25 years before the report of 2025, so it started in 2000 at the latest; contradicts the assumed onset with the smartphone (V-Dem Democracy Report 2025)"
+    },
+    {
+      "words": [
+        "Flynn reversal to democracy decline step",
+        "confidence",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.5",
+      "description": "the author of the forum comments names the falling test scores and the falling share of people in democracies in one sentence as a correlation with hints of a cause; read as an even chance like the first step"
+    },
+    {
+      "words": [
+        "democracy decline to populist vote step",
+        "confidence",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.5",
+      "description": "the author of the forum comments sees populism on the rise in almost all countries together with the decline of democracy and names no direction between them; read as an even chance"
+    },
+    {
+      "words": [
+        "Guriev Melnikov Zhuravskaya 2021 (study)",
+        "participant",
+        "count"
+      ],
+      "number": "840537",
+      "source": "Guriev, Melnikov & Zhuravskaya 3G internet",
+      "description": "respondents of the Gallup World Poll"
+    },
+    {
+      "words": [
+        "Guriev Melnikov Zhuravskaya 2021 (study)",
+        "region",
+        "count"
+      ],
+      "number": "2232",
+      "source": "Guriev, Melnikov & Zhuravskaya 3G internet",
+      "description": "subnational regions"
+    },
+    {
+      "words": [
+        "Guriev Melnikov Zhuravskaya 2021 (study)",
+        "country",
+        "count"
+      ],
+      "number": "116",
+      "source": "Guriev, Melnikov & Zhuravskaya 3G internet"
+    },
+    {
+      "words": [
+        "Guriev Melnikov Zhuravskaya 2021 (study)",
+        "survey year",
+        "first"
+      ],
+      "number": "2008",
+      "source": "Guriev, Melnikov & Zhuravskaya 3G internet"
+    },
+    {
+      "words": [
+        "Guriev Melnikov Zhuravskaya 2021 (study)",
+        "survey year",
+        "last"
+      ],
+      "number": "2017",
+      "source": "Guriev, Melnikov & Zhuravskaya 3G internet",
+      "description": "in Europe the 3G expansion lowered the vote shares of the incumbent parties and raised those of the anti-establishment populist opposition, the vote shares of the nonpopulist opposition were unaffected; the study measures the mobile internet and not the smartphone or social media use itself"
+    },
+    {
+      "words": [
+        "screen media to populist vote step",
+        "confidence",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.5",
+      "description": "the author of the forum comments expects that populism would never have reached its strength if a one-click hide had been introduced on the internet; read as an even chance, because the comments present it as a thesis to be refuted"
+    },
+    {
+      "words": [
+        "Funke Schularick Trebesch 2023 (study)",
+        "populist leader",
+        "count"
+      ],
+      "number": "51",
+      "source": "Populist Leaders and the Economy (American Economic Review 2023)",
+      "description": "populist presidents and prime ministers from 1900 to 2020"
+    },
+    {
+      "words": [
+        "Funke Schularick Trebesch 2023 (study)",
+        "country",
+        "count"
+      ],
+      "number": "60",
+      "source": "Kiel Focus 2024 economic consequences of populism"
+    },
+    {
+      "words": [
+        "populism",
+        "GDP per capita gap",
+        "15-year",
+        "aftermath",
+        "percent"
+      ],
+      "number": "-0.1",
+      "source": "Populist Leaders and the Economy (American Economic Review 2023)",
+      "description": "after 15 years of a populist government the GDP per capita is 10 percent lower than in a plausible nonpopulist counterfactual; the forum comments cite the same number from the Kiel Institute"
+    },
+    {
+      "words": [
+        "world",
+        "country share with populist government",
+        "minimum",
+        "percent"
+      ],
+      "number": "0.25",
+      "source": "Populist Leaders and the Economy (American Economic Review 2023)",
+      "description": "more than 25 percent of the nations were governed by populists when the study was published"
+    },
+    {
+      "words": [
+        "populist government to GDP loss step",
+        "confidence",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.8",
+      "description": "the author of the forum comments cites the cost of populism of the Kiel Institute as a fact; read as a high confidence"
+    },
+    {
+      "words": [
+        "Trump",
+        "job approval",
+        "RealClearPolitics average",
+        "December",
+        "2026",
+        "percent"
+      ],
+      "number": "0.379",
+      "source": "RealClearPolitics Trump job approval average",
+      "description": "the average of the polls up to 14 December 2026, retrieved on 21 December 2026; a dated measurement of the approval, no evidence for a cause"
+    },
+    {
+      "words": [
+        "Trump",
+        "job disapproval",
+        "RealClearPolitics average",
+        "December",
+        "2026",
+        "percent"
+      ],
+      "number": "0.597",
+      "source": "RealClearPolitics Trump job approval average",
+      "description": "the average of the polls up to 14 December 2026, retrieved on 21 December 2026"
+    },
+    {
+      "words": [
+        "Trump",
+        "job approval",
+        "United States",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.4",
+      "description": "the author of the forum comments states repeatedly that about 40 percent of the US voters still approve of Trump and so decide against their own interest and that of many others"
+    },
+    {
+      "words": [
+        "overstimulated mouse",
+        "exposure start",
+        "age"
+      ],
+      "number": "10",
+      "source": "Christakis 2012 mouse overstimulation",
+      "description": "the exposure started at postnatal day 10"
+    },
+    {
+      "words": [
+        "overstimulated mouse",
+        "test delay"
+      ],
+      "number": "10",
+      "source": "Christakis 2012 mouse overstimulation",
+      "description": "the days between the end of the 42 days of exposure and the behavior tests; the study tested only this one time, so it shows a deficit ten days after the exposure and not that the damage of the orientation is lasting, as the forum comments state"
+    },
+    {
+      "words": [
+        "Christakis Ramirez Ramirez 2012 (study)",
+        "behavior test",
+        "count"
+      ],
+      "number": "4",
+      "source": "Christakis 2012 mouse overstimulation",
+      "description": "Light Dark Latency, Elevated Plus Maze, Novel Object Recognition and Barnes Maze; the Barnes Maze tests the spatial learning and memory, the orientation of the comments"
+    },
+    {
+      "words": [
+        "Christakis Ramirez Ramirez 2012 (study)",
+        "impaired behavior test",
+        "count"
+      ],
+      "number": "4",
+      "source": "Christakis 2012 mouse overstimulation",
+      "description": "in all tests the overstimulated mice performed significantly worse than the controls"
+    },
+    {
+      "words": [
+        "overstimulation to orientation deficit step",
+        "confidence",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.8",
+      "description": "the author of the forum comments states that experiments with mice have shown that overstimulation damages the orientation lastingly; read as a high confidence for the mice, the transfer to humans is the separate step of the animal model"
+    },
+    {
+      "words": [
+        "group pressure to perception change step",
+        "confidence",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.8",
+      "description": "the author of the forum comments states that fMRI scans could show that a person under some conditions cannot see the truth at all; read as a high confidence"
+    },
+    {
+      "words": [
+        "omission bias to inaction step",
+        "confidence",
+        "percent",
+        "assumed"
+      ],
+      "number": "0.6",
+      "description": "the author of the forum comments names the omission bias as the probable main reason why no dam against the flood of the zone is built; probable is read as a little more than an even chance"
+    },
+    {
+      "words": [
+        "Orben Przybylski 2019 (study)",
+        "participant",
+        "count"
+      ],
+      "number": "355358",
+      "source": "Orben Przybylski 2019 Nature Human Behaviour",
+      "description": "adolescents of three large-scale social datasets"
+    },
+    {
+      "words": [
+        "Orben Przybylski 2019 (study)",
+        "explained variance",
+        "well-being",
+        "maximum",
+        "percent"
+      ],
+      "number": "0.004",
+      "source": "Orben Przybylski 2019 Nature Human Behaviour",
+      "description": "the association between digital technology use and the well-being of adolescents is negative but explains at most 0.4 percent of the variation in well-being; the authors find it too small to warrant a policy change"
+    }
+  ]
+}

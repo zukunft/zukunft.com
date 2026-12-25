@@ -40,6 +40,10 @@ include_once test_paths::CREATE . 'test_const.php';
 include_once paths::MODEL_CONST . 'def.php';
 include_once paths::MODEL_GROUP . 'group.php';
 include_once paths::MODEL_LANGUAGE . 'translation.php';
+include_once paths::MODEL_SANDBOX . 'sandbox.php';
+include_once paths::MODEL_SANDBOX . 'sandbox_multi.php';
+include_once paths::MODEL_SYSTEM . 'sys_log.php';
+include_once paths::MODEL_SYSTEM . 'sys_log_db.php';
 include_once paths::MODEL_SYSTEM . 'sys_log_function_list.php';
 include_once paths::MODEL_SYSTEM . 'sys_log_list.php';
 include_once paths::SHARED_ENUM . 'sys_log_statuum.php';
@@ -53,6 +57,10 @@ use Zukunft\ZukunftCom\main\php\cfg\component\component_link;
 use Zukunft\ZukunftCom\main\php\cfg\const\def;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_par;
 use Zukunft\ZukunftCom\main\php\cfg\language\translation;
+use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox;
+use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_multi;
+use Zukunft\ZukunftCom\main\php\cfg\system\sys_log;
+use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_db;
 use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_function_list;
 use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_list;
 use Zukunft\ZukunftCom\main\php\shared\enum\sys_log_statuum;
@@ -75,7 +83,6 @@ use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\test\php\const\files as test_files;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
-use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\const\components;
 use Zukunft\ZukunftCom\main\php\shared\const\sources;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
@@ -109,6 +116,9 @@ class test_cleanup extends test_api
     // the column name parts that mark the name of a test row in a cleanup check query e.g. word_name or name_generated
     const string NAME_FIELD_END = '_name';
     const string NAME_FIELD_START = 'name_';
+    // the file name parts of a cleanup check query around the table e.g. test_verbs.sql for the verbs
+    const string CLEAN_CHECK_START = 'test_';
+    const string CLEAN_CHECK_END = 's.sql';
 
     // the number of entries of the system log loaded at once to find the warnings to close
     const int LOG_PAGE_SIZE = 100;
@@ -271,9 +281,12 @@ class test_cleanup extends test_api
      * TODO Prio 2 split and use more internal functions for the parts
      * to remove all system test rows from the database
      *
+     * @param user_message $msg with the user messages that occurred until now
+     * @param bool $keep_section_rows true for the emergency cleanup of a single write test, so that a row of
+     *                                create_test_db_entries that a later test adds again is still no leftover
      * @return bool true if all test rows have been successfully deleted
      */
-    function cleanup(user_message $msg): bool
+    function cleanup(user_message $msg, bool $keep_section_rows = false): bool
     {
         global $db_con;
 
@@ -286,7 +299,9 @@ class test_cleanup extends test_api
         $ts = 'db cleanup ';
         $this->header($ts);
         // the full cleanup removes also the rows of create_test_db_entries, so the next check covers them again
-        $this->created_row_keys = [];
+        if (!$keep_section_rows) {
+            $this->created_row_keys = [];
+        }
 
         $this->cleanup_test_values($this->test_val_ids, $msg);
 
@@ -389,6 +404,7 @@ class test_cleanup extends test_api
                 // with a message of its own, because the shared message may already carry e.g. the
                 // leftover report of check_cleanup, which is no problem of this delete
                 $usr_msg_del = $msg->clone_reset();
+                $this->del_changer_rows($msk, $usr_msg_del);
                 $msk->del($usr_msg_del);
                 $result .= $usr_msg_del->get_last_message();
                 // deleting the view writes to the database, so a db timeout is used to avoid a false timeout
@@ -505,6 +521,7 @@ class test_cleanup extends test_api
                 $src = $t_db->load_source($src_name);
                 if ($src->id() > 0) {
                     $stp_msg = $msg->clone_reset(); // a buffer of this cleanup step, merged below
+                    $this->del_changer_rows($src, $stp_msg);
                     $this->assert_true($test_name, $src->del($stp_msg), self::TIMEOUT_LIMIT_DB);
                     $msg->merge($stp_msg);
                 }
@@ -525,6 +542,7 @@ class test_cleanup extends test_api
             $frm = $t_db->load_formula($frm_name);
             if ($frm->id() > 0) {
                 $stp_msg = $msg->clone_reset(); // a buffer of this cleanup step, merged below
+                $this->del_changer_rows($frm, $stp_msg);
                 $this->assert_true($test_name, $frm->del($stp_msg), self::TIMEOUT_LIMIT_DB);
                 $msg->merge($stp_msg);
             }
@@ -549,6 +567,10 @@ class test_cleanup extends test_api
         }
 
         $this->cleanup_unnamed_test_triples($msg);
+
+        // the test verbs e.g. of an interrupted verb test, with the triples that use them first,
+        // because a used verb is not deleted (test_verbs::cleanup)
+        new test_verbs($this)->cleanup($ts);
 
         // request to delete the added test word
         $test_name = 'request to delete the added test word "' . word_names::TEST_ADD . '"';
@@ -591,6 +613,7 @@ class test_cleanup extends test_api
                     // reload the word as owner
                     // TODO Prio 1 also reload the other objects as owner before trying to delete them
                     $wrd = $t_db->load_word($stp_msg, $wrd_name);
+                    $this->del_changer_rows($wrd, $stp_msg);
                     $wrd->del($stp_msg);
                     $this->assert_msg($test_name, $stp_msg, self::TIMEOUT_LIMIT_DB);
                 } else {
@@ -798,6 +821,45 @@ class test_cleanup extends test_api
     }
 
     /**
+     * @param string $txt the complete text of the warning
+     * @param user_message $msg to collect the problems of the load
+     * @return array the ids of the warnings with this text that are not yet resolved, none without a database
+     */
+    function open_log_ids(string $txt, user_message $msg): array
+    {
+        global $db_con;
+        $result = [];
+        // e.g. the unit tests without database write no entry to the system log
+        if ($db_con != null and $db_con->connected()) {
+            $qp = new translation(languages::TRANSLATE_ID)->load_sql_open_log($db_con->sql_creator(), $txt);
+            $db_rows = $db_con->get($qp, $msg, 'open warnings of a test');
+            // a failed read is reported on $msg and gives no warning
+            if (is_array($db_rows)) {
+                $result = array_column($db_rows, sys_log_db::FLD_ID);
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * close the open warnings that a test has written on purpose like an admin on the page of the system log,
+     * because a row of the system log is never deleted, but closed with a change log entry that shows who has closed it
+     * @param string $txt the complete text of the warning
+     * @param user_message $msg with the admin who closes the warnings and to collect the problems of the close
+     */
+    function close_log(string $txt, user_message $msg): void
+    {
+        global $sys;
+        foreach ($this->open_log_ids($txt, $msg) as $log_id) {
+            // loaded first, because the save writes every field that differs from the database row
+            $log = new sys_log();
+            $log->load_by_id((int)$log_id, $msg);
+            $log->status_id = $sys->typ_lst->sys_log_sta->id(sys_log_statuum::CLOSED);
+            $log->save($msg);
+        }
+    }
+
+    /**
      * remove a test value together with the group row that its creation has added, because
      * the value delete keeps the group row, which would otherwise stay as a leftover of the test
      *
@@ -808,9 +870,32 @@ class test_cleanup extends test_api
     function del_value(value $val, user_message $msg): bool
     {
         $grp_id = $val->grp()->id();
+        $this->del_changer_rows($val, $msg);
         $val->del($msg, false);
         $this->del_group_row($grp_id, $msg);
         return $msg->is_ok();
+    }
+
+    /**
+     * remove the changes of the other test users, because a changed object goes to the user who has changed it
+     * if the owner deletes it, so that the test row would survive the cleanup
+     *
+     * @param sandbox|sandbox_multi $sbx the loaded test object that is deleted next
+     * @param user_message $msg to collect the messages of the delete
+     * @return void
+     */
+    private function del_changer_rows(sandbox|sandbox_multi $sbx, user_message $msg): void
+    {
+        foreach ([$this->usr1, $this->usr2, $this->usr_normal] as $usr) {
+            if ($usr->id() != $sbx->get_user()->id()) {
+                // a new object and no clone, because the reset of a cloned value clears also the group of the original
+                $usr_sbx = new ($sbx::class)($usr);
+                $usr_sbx->load_by_id($sbx->id(), $msg);
+                if ($usr_sbx->has_usr_cfg()) {
+                    $usr_sbx->del_usr_cfg($msg);
+                }
+            }
+        }
     }
 
     /**
@@ -855,15 +940,16 @@ class test_cleanup extends test_api
         // check that no test row is left in any table incl. the change log
         $this->cleanup_change_log_deleted();
         $chk_msg = $msg->clone_reset(); // the leftover report, merged after the cleanup, because no load starts on an earlier error
-        if (!$this->cleanup_check_queries($chk_msg, $class)) {
-            $msg_start = 'there are ';
+        if (!$this->cleanup_check_queries($chk_msg)) {
+            // the tests that have run before the check e.g. user, so that the message names where to look first
+            $msg_start = 'after the ' . $class . ' tests there are ';
             $msg_text = 'unexpected system test rows in the database that could ';
-            if ($this->cleanup($msg)) {
-                if ($this->cleanup_check_queries($msg, $class)) {
-                    $msg_start = 'there have been ';
-                    $msg_text .= 'habe been removed: ';
+            if ($this->cleanup($msg, true)) {
+                if ($this->cleanup_check_queries($msg)) {
+                    $msg_start = 'after the ' . $class . ' tests there have been ';
+                    $msg_text .= 'have been removed: ';
                 } else {
-                    $msg_start = 'there are still ';
+                    $msg_start = 'after the ' . $class . ' tests there are still ';
                     $msg_text .= 'NOT be removed: ';
                 }
             } else {
@@ -892,11 +978,11 @@ class test_cleanup extends test_api
      * always run all queries to get an overview about all remaining rows
      * @return bool true if no system test rows remain in the database
      */
-    private function cleanup_check_queries(user_message $msg, string $class): bool
+    private function cleanup_check_queries(user_message $msg): bool
     {
 
         foreach (test_files::CLEAN_CHECKS as $sql_file_name) {
-            if (!$this->cleanup_check_query($msg, $class, $sql_file_name)) {
+            if (!$this->cleanup_check_query($msg, $sql_file_name)) {
                 log_warning('cleanup check failed for ' . $sql_file_name);
             };
         }
@@ -905,35 +991,56 @@ class test_cleanup extends test_api
     }
 
     /**
+     * @param user_message $msg to report each test row that the query finds
+     * @param string $sql_file_name the cleanup check query e.g. test_files::CLEAN_CHECK_VERBS
      * @return bool true if the given query finds no system test row
      */
-    private function cleanup_check_query(user_message $msg, string $class, string $sql_file_name): bool
+    private function cleanup_check_query(user_message $msg, string $sql_file_name): bool
     {
         $created_keys = $this->created_row_keys[$sql_file_name] ?? [];
         foreach ($this->cleanup_check_rows($msg, $sql_file_name) as $row) {
             // a row of create_test_db_entries is no leftover until the full cleanup has run
             $is_created = (is_array($row) and in_array($this->created_row_key($row), $created_keys));
             if (!$is_created) {
-                $name = 'name missing';
-                if (is_array($row)) {
-                    if (count($row) > 2) {
-                        $name = $row[2] . ' (' . $row[0] . ')';
-                    } else {
-                        $name = library::dsp_array($row);
-                    }
-                } elseif (is_string($row)) {
-                    $name = $row;
-                }
-
                 $msg->add(msg_id::DB_CLEANUP_ERROR, [
-                    msg_id::VAR_CLASS_NAME => $class,
-                    msg_id::VAR_NAME => $name,
+                    msg_id::VAR_CLASS_NAME => $this->cleanup_check_type($sql_file_name),
+                    msg_id::VAR_NAME => $this->cleanup_row_name($row),
                     msg_id::VAR_FILE_NAME => $sql_file_name
                 ]);
             }
         }
 
         return $msg->is_ok();
+    }
+
+    /**
+     * @param string $sql_file_name the cleanup check query e.g. test_files::CLEAN_CHECK_VERBS
+     * @return string the type of the rows that the query finds e.g. verb for test_verbs.sql
+     */
+    private function cleanup_check_type(string $sql_file_name): string
+    {
+        $file = basename($sql_file_name);
+        $type = $file;
+        if (str_starts_with($file, self::CLEAN_CHECK_START) and str_ends_with($file, self::CLEAN_CHECK_END)) {
+            $type = substr($file, strlen(self::CLEAN_CHECK_START), -strlen(self::CLEAN_CHECK_END));
+        }
+        return $type;
+    }
+
+    /**
+     * @param array|string $row a row of a cleanup check query with the column names, the id first
+     * @return string the name and the id of the row e.g. "System Test Verb (64)", or only the id of a row without a name
+     *                e.g. of a change log row, because the column of the name differs by table
+     */
+    private function cleanup_row_name(array|string $row): string
+    {
+        $result = $row;
+        if (is_array($row)) {
+            $id = (string)($row[0] ?? '');
+            $key = $this->created_row_key($row);
+            $result = ($key != $id) ? $key . ' (' . $id . ')' : $id;
+        }
+        return $result;
     }
 
     /**

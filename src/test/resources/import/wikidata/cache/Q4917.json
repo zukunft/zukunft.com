@@ -4,8 +4,8 @@
             "pageid": 5869,
             "ns": 0,
             "title": "Q4917",
-            "lastrevid": 2578288969,
-            "modified": "2026-12-05T18:31:22Z",
+            "lastrevid": 2583871854,
+            "modified": "2026-12-17T04:12:38Z",
             "type": "item",
             "id": "Q4917",
             "labels": {
@@ -19,7 +19,7 @@
                 },
                 "fr": {
                     "language": "fr",
-                    "value": "dollar des États-Unis"
+                    "value": "dollar"
                 },
                 "af": {
                     "language": "af",
@@ -844,6 +844,22 @@
                 "crh-latn": {
                     "language": "crh-latn",
                     "value": "ABD dolları"
+                },
+                "nv": {
+                    "language": "nv",
+                    "value": "Wááshindoon Bikéyah bibéeso"
+                },
+                "mg": {
+                    "language": "mg",
+                    "value": "Dôlara amerikana"
+                },
+                "isv": {
+                    "language": "isv",
+                    "value": "Dolar SŠA"
+                },
+                "lez": {
+                    "language": "lez",
+                    "value": "Доллар АСШ"
                 }
             },
             "descriptions": {
@@ -1705,12 +1721,6 @@
                         "value": "դոլար"
                     }
                 ],
-                "cy": [
-                    {
-                        "language": "cy",
-                        "value": "$"
-                    }
-                ],
                 "ckb": [
                     {
                         "language": "ckb",
@@ -1802,11 +1812,11 @@
                     },
                     {
                         "language": "fr",
-                        "value": "dollar"
+                        "value": "dollars"
                     },
                     {
                         "language": "fr",
-                        "value": "dollars"
+                        "value": "dollar des États-Unis"
                     }
                 ],
                 "co": [
@@ -6251,6 +6261,49 @@
                         "type": "statement",
                         "id": "Q4917$afa37ace-4298-266c-8943-b1d653d1c72a",
                         "rank": "normal"
+                    }
+                ],
+                "P15129": [
+                    {
+                        "mainsnak": {
+                            "snaktype": "value",
+                            "property": "P15129",
+                            "hash": "b4b51f519f78ecb922b450a87ec1ab41af8c9422",
+                            "datavalue": {
+                                "value": "CUL/アメリカドル",
+                                "type": "string"
+                            },
+                            "datatype": "external-id"
+                        },
+                        "type": "statement",
+                        "id": "Q4917$74E0179B-7DAE-4C9C-B30E-A0B089852862",
+                        "rank": "normal",
+                        "references": [
+                            {
+                                "hash": "533bb8505afd58359e47a303a7ad7ffde2a414b5",
+                                "snaks": {
+                                    "P248": [
+                                        {
+                                            "snaktype": "value",
+                                            "property": "P248",
+                                            "hash": "5b538cd988a2a613b74fcac11e161d0940c8d0cc",
+                                            "datavalue": {
+                                                "value": {
+                                                    "entity-type": "item",
+                                                    "numeric-id": 120598802,
+                                                    "id": "Q120598802"
+                                                },
+                                                "type": "wikibase-entityid"
+                                            },
+                                            "datatype": "wikibase-item"
+                                        }
+                                    ]
+                                },
+                                "snaks-order": [
+                                    "P248"
+                                ]
+                            }
+                        ]
                     }
                 ]
             },

@@ -65,6 +65,7 @@ include_once paths::MODEL_PHRASE . 'phr_ids.php';
 //include_once paths::MODEL_VALUE . 'value_time.php';
 //include_once paths::MODEL_VALUE . 'value_geo.php';
 include_once paths::SHARED_ENUM . 'messages.php';
+include_once paths::SHARED . 'group_id_url.php';
 include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED . 'library.php';
 include_once paths::SHARED_CONST_FIELDS . 'formula_fields.php';
@@ -99,6 +100,7 @@ use Zukunft\ZukunftCom\main\php\cfg\value\value_list;
 use Zukunft\ZukunftCom\main\php\cfg\value\value_text;
 use Zukunft\ZukunftCom\main\php\cfg\value\value_time;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\group_id_url;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\formula_fields;
@@ -117,6 +119,9 @@ class sandbox_value_list extends sandbox_list
     private bool $name_hash_dirty = true;
     // true if a paged load has filled its page, so that the caller asks for the next page (see load_by_phr_lst_multi)
     public bool $has_next_page = false;
+    // the number of rows of the last load, also of the excluded rows and the rows that could not be mapped, which the
+    // list does not keep, so that a page with such a row still counts as full
+    protected int $rows_read = 0;
 
 
     /*
@@ -236,6 +241,7 @@ class sandbox_value_list extends sandbox_list
     ): bool
     {
         global $db_con;
+        global $sys;
 
         if ($phr_lst->is_empty()) {
             log_warning("At lease one phrase should be given to load a value list");
@@ -244,13 +250,19 @@ class sandbox_value_list extends sandbox_list
         }
         $sc = $db_con->sql_creator();
         $qp = $this->load_sql_by_phr_lst_multi($sc, $phr_lst, $class, false, $or, $limit, $page);
+        // the status line of a slow read names its phrases e.g. '"PV capacity" ... and 306 more'
+        $sys->times->start_read($phr_lst->names());
+        // a load that stops before the read counts no row
+        $this->rows_read = 0;
         $result = $this->load($qp, $msg);
-        // counted before any filter of the caller, because a filtered page can be short although a next page exists
-        $is_full = ($limit > 0 and $this->count() >= $limit);
+        $sys->times->end_read();
+        // the rows of the database and not the kept objects, because e.g. an excluded row makes the page short
+        // although a next page exists
+        $is_full = ($limit > 0 and $this->rows_read >= $limit);
         $this->has_next_page = ($paged and $is_full);
         // the rows after the limit are only missing if nobody loads the next page
         if ($is_full and !$paged) {
-            $msg->add_warning_with_vars(msg_id::LIST_ROW_LIMIT_REACHED, [
+            $msg->add_finding_with_vars(msg_id::LIST_ROW_LIMIT_REACHED, [
                 msg_id::VAR_CLASS_NAME => library::class_to_name_translated($class),
                 msg_id::VAR_COUNTER => $limit
             ]);
@@ -320,8 +332,14 @@ class sandbox_value_list extends sandbox_list
             $sc->add_where_par(phrase::FLD_ID, $phr->id(), $spt, '', $par_name);
         }
 
-        // add the phrase group parameter
-        foreach ($phr_lst->lst() as $phr) {
+        // add the phrase group parameter: a value of any phrase by one pattern of all keys, because the database
+        // matches each pattern with each row e.g. 538 patterns took 9.7 s and one 0.1 s on 6400 rows
+        $grp_id = new group_id();
+        $keys = array_map(fn($phr) => $grp_id->int2alpha_num($phr->id()), $phr_lst->lst());
+        if ($or and $keys != []) {
+            $keys = [implode(group_id_url::KEY_OR, $keys)];
+        }
+        foreach ($keys as $key) {
             $pos_grp_lst[] = $par_pos;
             $par_pos++;
             $par_name = $sc->par_name($par_pos);
@@ -329,8 +347,7 @@ class sandbox_value_list extends sandbox_list
             if ($or) {
                 $spt = sql_par_type::LIKE_KEY_OR;
             }
-            $grp_id = new group_id();
-            $sc->add_where_par(group_fields::FLD_ID, $grp_id->int2alpha_num($phr->id()), $spt, '', $par_name);
+            $sc->add_where_par(group_fields::FLD_ID, $key, $spt, '', $par_name);
         }
 
         // add the user parameter
@@ -563,7 +580,8 @@ class sandbox_value_list extends sandbox_list
         }
 
         $tbl_ext = $this->table_extension($tbl_types);
-        $qp = new sql_par($list_class, new sql_type_list($tbl_types), $tbl_ext);
+        // the table types name the table before "_by_" e.g. value_list_big_by_phr, so the extension is not added again
+        $qp = new sql_par($list_class, new sql_type_list($tbl_types));
         $qp->name .= $query_name;
 
         $sc->set_class($class, new sql_type_list(), $tbl_ext);

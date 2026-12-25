@@ -19,6 +19,7 @@
       - activate / deactivate the file based IP  whitelist (else db blacklist)
       - update the program   (git) via script/server_admin.sh update-program
       - upgrade the database       via script/server_admin.sh upgrade-database
+      - update the pinned pages    via script/server_admin.sh update-pinned-pages
 
 
     This file is part of zukunft.com - calc with words
@@ -58,6 +59,10 @@ const VERSION_FILE = ROOT . 'version.txt';
 
 // idle timeout for an authenticated session, in seconds
 const SESSION_TTL = 1800;
+
+// the bootstrap class "btn" alone shows no border, so the main actions and the switches get a visible variant
+const BTN_MAIN = 'btn btn-outline-primary';
+const BTN_SWITCH = 'btn btn-outline-secondary';
 
 
 /* --------------------------------------------------------------------------
@@ -334,7 +339,7 @@ function page_foot(): string
     return '</main>' . "\n"
         . '<footer class="site-footer"><p>'
         . '<a href="/http/about.php">About</a> &middot; '
-        . '<a href="/http/privacy_policy.html">Privacy Policy</a> &middot; '
+        . '<a href="/http/docs.php?doc=privacy_policy">Privacy Policy</a> &middot; '
         . 'All structured data is available under the '
         . '<a href="https://creativecommons.org/publicdomain/zero/1.0/" title="CC0 License">Creative Commons CC0</a> '
         . 'Licence unless otherwise stated and the '
@@ -355,13 +360,73 @@ function pod_subtitle(string $pod_name, string $pod_url): string
     return $html . '</p>';
 }
 
+/**
+ * true if the request reaches this pod over https, directly or via a tls terminating proxy
+ * (same rule as server_guard::request_is_https, which this page cannot load)
+ * @param array $server the server variables of the request
+ * @return bool true if the request scheme is https
+ */
+function request_is_https(array $server): bool
+{
+    $https_flag = $server['HTTPS'] ?? '';
+    return ($https_flag !== '' and $https_flag !== 'off')
+        or ($server['SERVER_PORT'] ?? '') === '443'
+        or ($server['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
+}
+
+/**
+ * the https url of a plain http request on the prod and test pod, so that the admin password and the session
+ * cookie are never sent in the clear; the dev pod stays on plain http for the local docker setup
+ * (same rule as server_guard::enforce_tls)
+ * @param string $env_level the deployment level from .env e.g. prod, test or dev
+ * @param array $server the server variables of the request
+ * @return string the url to redirect to or '' if the request may stay
+ */
+function tls_redirect(string $env_level, array $server): string
+{
+    $url = '';
+    $tls_required = in_array($env_level, ['prod', 'test'], true);
+    if ($tls_required and !request_is_https($server)) {
+        $url = 'https://' . ($server['HTTP_HOST'] ?? '') . ($server['REQUEST_URI'] ?? '');
+    }
+    return $url;
+}
+
+/**
+ * the security headers of every page response: no framing at all (clickjacking of the admin buttons),
+ * no mime sniffing, no referrer and on https the pin to https
+ * @param bool $is_https true if the request uses tls
+ * @return array the header lines
+ */
+function security_headers(bool $is_https): array
+{
+    $headers = [
+        'X-Frame-Options: DENY',
+        "Content-Security-Policy: frame-ancestors 'none'",
+        'X-Content-Type-Options: nosniff',
+        'Referrer-Policy: no-referrer',
+    ];
+    if ($is_https) {
+        $headers[] = 'Strict-Transport-Security: max-age=31536000; includeSubDomains';
+    }
+    return $headers;
+}
+
+/**
+ * the flags of the session cookie: not readable by javascript, only sent over tls if the request uses tls
+ * and never sent on a cross-site request
+ * @param bool $is_https true if the request uses tls
+ * @return array the parameters for session_set_cookie_params
+ */
+function session_cookie_params(bool $is_https): array
+{
+    return ['httponly' => true, 'secure' => $is_https, 'samesite' => 'Strict'];
+}
+
 
 /* --------------------------------------------------------------------------
- *  bootstrap: session, config, gates
+ *  bootstrap: config, gates, session
  * ------------------------------------------------------------------------ */
-
-session_name('zu_srv_admin');
-session_start();
 
 // prefer the .env copy one level above the docroot (out of the web root) so the secrets cannot be
 // served even if the web server ever ignores the .htaccess rules; fall back to the docroot copy for
@@ -385,6 +450,23 @@ if (!ip_allowed(client_ip(), $ip_list)) {
     http_response_code(404);
     exit;
 }
+
+// after the ip gate, so that a rejected caller does not learn of the page from the redirect
+$env_level = $env['ENV'] ?? (string)getenv('ENV');
+$tls_url = tls_redirect($env_level, $_SERVER);
+if ($tls_url !== '') {
+    header('Location: ' . $tls_url, true, 301);
+    exit;
+}
+$is_https = request_is_https($_SERVER);
+foreach (security_headers($is_https) as $header_line) {
+    header($header_line);
+}
+// the cookie flags apply only if they are set before the session is started
+ini_set('session.use_strict_mode', '1');
+session_set_cookie_params(session_cookie_params($is_https));
+session_name('zu_srv_admin');
+session_start();
 
 // the page is only usable once at least one admin username + password is configured
 if ($admins === []) {
@@ -518,6 +600,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         $error = run_error('Database upgrade', $output, $code);
                     }
                     break;
+                case 'update_pinned_pages':
+                    [$output, $code] = run_admin_script('update-pinned-pages');
+                    $notice = $code === 0 ? 'Update of the pinned pages finished.' : '';
+                    if ($code !== 0) {
+                        $error = run_error('Update of the pinned pages', $output, $code);
+                    }
+                    break;
                 default:
                     $error = 'Unknown action.';
             }
@@ -571,7 +660,7 @@ echo page_head('Server admin');
             from <?= h(client_ip()) ?> &middot;
             <span class="auth-links"><form method="post" style="display:inline">
                 <input type="hidden" name="action" value="logout">
-                <input type="submit" value="log out" class="btn">
+                <input type="submit" value="log out" class="<?= BTN_SWITCH ?>">
             </form></span>
         </p>
 
@@ -591,7 +680,7 @@ echo page_head('Server admin');
         <form method="post">
             <input type="hidden" name="csrf" value="<?= h($csrf) ?>">
             <input type="hidden" name="action" value="toggle_user_wl">
-            <input type="submit" class="btn" value="<?= $state['user_whitelist_active'] ? 'Deactivate' : 'Activate' ?> user whitelist">
+            <input type="submit" class="<?= BTN_SWITCH ?>" value="<?= $state['user_whitelist_active'] ? 'Deactivate' : 'Activate' ?> user whitelist">
         </form>
 
         <hr>
@@ -614,7 +703,7 @@ echo page_head('Server admin');
         <form method="post">
             <input type="hidden" name="csrf" value="<?= h($csrf) ?>">
             <input type="hidden" name="action" value="toggle_ip_wl">
-            <input type="submit" class="btn" value="<?= $state['ip_whitelist_active'] ? 'Deactivate' : 'Activate' ?> IP whitelist">
+            <input type="submit" class="<?= BTN_SWITCH ?>" value="<?= $state['ip_whitelist_active'] ? 'Deactivate' : 'Activate' ?> IP whitelist">
         </form>
 
         <form method="post">
@@ -623,13 +712,14 @@ echo page_head('Server admin');
             <label for="ip_whitelist">IP whitelist entries (one IP or CIDR per line, # for comments):</label><br>
             <textarea id="ip_whitelist" name="ip_whitelist" rows="8" class="standard-input"
                       style="width:100%;font-family:monospace"><?= h(read_ip_whitelist()) ?></textarea><br>
-            <input type="submit" class="btn" value="Save IP whitelist">
+            <input type="submit" class="<?= BTN_SWITCH ?>" value="Save IP whitelist">
         </form>
 
         <hr>
 
         <h5>Maintenance</h5>
-        <p class="subtitle">These put an offline fallback page live, run the operation, then restore the site.</p>
+        <p class="subtitle">The program update and the database upgrade put an offline fallback page live,
+            run the operation, then restore the site.</p>
 
         <p>
             environment <strong><?= h($env['ENV'] ?? '') ?></strong> &middot;
@@ -643,7 +733,7 @@ echo page_head('Server admin');
         <form method="post" onsubmit="return confirm('Update the program now? The site shows a maintenance page while it runs.');">
             <input type="hidden" name="csrf" value="<?= h($csrf) ?>">
             <input type="hidden" name="action" value="update_program">
-            <input type="submit" class="btn" value="Update program">
+            <input type="submit" class="<?= BTN_MAIN ?>" value="Update program">
         </form>
         <br>
         <p>
@@ -653,7 +743,17 @@ echo page_head('Server admin');
         <form method="post" onsubmit="return confirm('Upgrade the database now? The site shows a maintenance page while it runs.');">
             <input type="hidden" name="csrf" value="<?= h($csrf) ?>">
             <input type="hidden" name="action" value="upgrade_database">
-            <input type="submit" class="btn" value="Upgrade database">
+            <input type="submit" class="<?= BTN_MAIN ?>" value="Upgrade database">
+        </form>
+        <br>
+        <p>
+            The start pages and the short url pages are written again with the pinned views of the
+            configuration; the site stays online.
+        </p>
+        <form method="post" onsubmit="return confirm('Update the pinned pages now?');">
+            <input type="hidden" name="csrf" value="<?= h($csrf) ?>">
+            <input type="hidden" name="action" value="update_pinned_pages">
+            <input type="submit" class="<?= BTN_MAIN ?>" value="Update the pinned pages">
         </form>
 
         <?php if ($output !== ''): ?>

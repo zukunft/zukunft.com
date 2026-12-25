@@ -1084,7 +1084,7 @@
             "name": "Entity"
         },
         {
-            "name": "Tonne"
+            "name": "tonne"
         },
         {
             "name": "MWh"
@@ -27315,7 +27315,7 @@
                 "ABB",
                 "derivative nonmonetary notional amount",
                 "copper swaps",
-                "Tonne",
+                "tonne",
                 "2011"
             ],
             "number": "38414",
@@ -27326,7 +27326,7 @@
                 "ABB",
                 "derivative nonmonetary notional amount",
                 "aluminum swaps",
-                "Tonne",
+                "tonne",
                 "2011"
             ],
             "number": "5068",
@@ -27337,7 +27337,7 @@
                 "ABB",
                 "derivative nonmonetary notional amount",
                 "nickel swaps",
-                "Tonne",
+                "tonne",
                 "2011"
             ],
             "number": "18",
@@ -27348,7 +27348,7 @@
                 "ABB",
                 "derivative nonmonetary notional amount",
                 "lead swaps",
-                "Tonne",
+                "tonne",
                 "2011"
             ],
             "number": "13325",
@@ -27381,7 +27381,7 @@
                 "ABB",
                 "derivative nonmonetary notional amount",
                 "zinc swaps",
-                "Tonne",
+                "tonne",
                 "2011"
             ],
             "number": "125",
@@ -27403,7 +27403,7 @@
                 "ABB",
                 "derivative nonmonetary notional amount",
                 "copper swaps",
-                "Tonne",
+                "tonne",
                 "2012"
             ],
             "number": "45222",
@@ -27414,7 +27414,7 @@
                 "ABB",
                 "derivative nonmonetary notional amount",
                 "aluminum swaps",
-                "Tonne",
+                "tonne",
                 "2012"
             ],
             "number": "5495",
@@ -27425,7 +27425,7 @@
                 "ABB",
                 "derivative nonmonetary notional amount",
                 "nickel swaps",
-                "Tonne",
+                "tonne",
                 "2012"
             ],
             "number": "21",
@@ -27436,7 +27436,7 @@
                 "ABB",
                 "derivative nonmonetary notional amount",
                 "lead swaps",
-                "Tonne",
+                "tonne",
                 "2012"
             ],
             "number": "13025",
@@ -27469,7 +27469,7 @@
                 "ABB",
                 "derivative nonmonetary notional amount",
                 "zinc swaps",
-                "Tonne",
+                "tonne",
                 "2012"
             ],
             "number": "225",
@@ -27491,7 +27491,7 @@
                 "ABB",
                 "derivative nonmonetary notional amount",
                 "copper swaps",
-                "Tonne",
+                "tonne",
                 "2013"
             ],
             "number": "42866",
@@ -27502,7 +27502,7 @@
                 "ABB",
                 "derivative nonmonetary notional amount",
                 "aluminum swaps",
-                "Tonne",
+                "tonne",
                 "2013"
             ],
             "number": "3525",
@@ -27513,7 +27513,7 @@
                 "ABB",
                 "derivative nonmonetary notional amount",
                 "nickel swaps",
-                "Tonne",
+                "tonne",
                 "2013"
             ],
             "number": "18",
@@ -27524,7 +27524,7 @@
                 "ABB",
                 "derivative nonmonetary notional amount",
                 "lead swaps",
-                "Tonne",
+                "tonne",
                 "2013"
             ],
             "number": "7100",
@@ -27557,7 +27557,7 @@
                 "ABB",
                 "derivative nonmonetary notional amount",
                 "zinc swaps",
-                "Tonne",
+                "tonne",
                 "2013"
             ],
             "number": "300",

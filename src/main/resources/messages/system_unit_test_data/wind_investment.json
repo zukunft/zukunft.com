@@ -21,10 +21,50 @@
           "name": "Wind",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Wind"
+        },
+        "it": {
+          "name": "vento (energia)"
+        },
+        "fr": {
+          "name": "vent (énergie)"
+        },
+        "es": {
+          "name": "viento (energía)"
+        },
+        "zh": {
+          "name": "风（能源）"
+        },
+        "ar": {
+          "name": "رياح (طاقة)"
+        }
+      }
     },
     {
-      "name": "Power"
+      "name": "Power",
+      "translations": {
+        "de": {
+          "name": "Leistung (elektrisch)"
+        },
+        "it": {
+          "name": "potenza (elettrica)"
+        },
+        "fr": {
+          "name": "puissance (électrique)"
+        },
+        "es": {
+          "name": "potencia (eléctrica)"
+        },
+        "zh": {
+          "name": "电功率"
+        },
+        "ar": {
+          "name": "قدرة (كهربائية)"
+        }
+      }
     },
     {
       "name": "energy"
@@ -51,7 +91,27 @@
       "name": "investment"
     },
     {
-      "name": "maintenance"
+      "name": "maintenance",
+      "translations": {
+        "de": {
+          "name": "Wartung"
+        },
+        "it": {
+          "name": "manutenzione"
+        },
+        "fr": {
+          "name": "maintenance"
+        },
+        "es": {
+          "name": "mantenimiento"
+        },
+        "zh": {
+          "name": "维护"
+        },
+        "ar": {
+          "name": "صيانة"
+        }
+      }
     },
     {
       "name": "replacement"
@@ -69,22 +129,102 @@
       "name": "gas"
     },
     {
-      "name": "investor"
+      "name": "investor",
+      "translations": {
+        "de": {
+          "name": "Investor"
+        },
+        "it": {
+          "name": "investitore"
+        },
+        "fr": {
+          "name": "investisseur"
+        },
+        "es": {
+          "name": "inversor"
+        },
+        "zh": {
+          "name": "投资者"
+        },
+        "ar": {
+          "name": "مستثمر"
+        }
+      }
     },
     {
       "name": "equity"
     },
     {
-      "name": "Outstanding"
+      "name": "Outstanding",
+      "translations": {
+        "de": {
+          "name": "ausstehend (Aktien)"
+        },
+        "it": {
+          "name": "in circolazione (azioni)"
+        },
+        "fr": {
+          "name": "en circulation (actions)"
+        },
+        "es": {
+          "name": "en circulación (acciones)"
+        },
+        "zh": {
+          "name": "流通在外（股份）"
+        },
+        "ar": {
+          "name": "متداول (أسهم)"
+        }
+      }
     },
     {
-      "name": "Investment"
+      "name": "Investment",
+      "translations": {
+        "de": {
+          "name": "Geldanlage"
+        },
+        "it": {
+          "name": "investimento finanziario"
+        },
+        "fr": {
+          "name": "placement"
+        },
+        "es": {
+          "name": "inversión financiera"
+        },
+        "zh": {
+          "name": "金融投资"
+        },
+        "ar": {
+          "name": "استثمار مالي"
+        }
+      }
     },
     {
       "name": "duration"
     },
     {
-      "name": "Production"
+      "name": "Production",
+      "translations": {
+        "de": {
+          "name": "Herstellung"
+        },
+        "it": {
+          "name": "fabbricazione"
+        },
+        "fr": {
+          "name": "fabrication"
+        },
+        "es": {
+          "name": "fabricación"
+        },
+        "zh": {
+          "name": "制造"
+        },
+        "ar": {
+          "name": "تصنيع"
+        }
+      }
     },
     {
       "name": "GWh"
@@ -151,31 +291,191 @@
           "name": "Turbine",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Turbine"
+        },
+        "it": {
+          "name": "turbina"
+        },
+        "fr": {
+          "name": "turbine"
+        },
+        "es": {
+          "name": "turbina"
+        },
+        "zh": {
+          "name": "涡轮机"
+        },
+        "ar": {
+          "name": "توربين"
+        }
+      }
     },
     {
       "name": "rating"
     },
     {
-      "name": "Top"
+      "name": "Top",
+      "translations": {
+        "de": {
+          "name": "Top"
+        },
+        "it": {
+          "name": "vertice"
+        },
+        "fr": {
+          "name": "sommet"
+        },
+        "es": {
+          "name": "cima"
+        },
+        "zh": {
+          "name": "顶尖"
+        },
+        "ar": {
+          "name": "قمة"
+        }
+      }
     },
     {
-      "name": "Seller"
+      "name": "Seller",
+      "translations": {
+        "de": {
+          "name": "Verkäufer"
+        },
+        "it": {
+          "name": "venditore"
+        },
+        "fr": {
+          "name": "vendeur"
+        },
+        "es": {
+          "name": "vendedor"
+        },
+        "zh": {
+          "name": "卖家"
+        },
+        "ar": {
+          "name": "بائع"
+        }
+      }
     },
     {
-      "name": "Watt"
+      "name": "Watt",
+      "translations": {
+        "de": {
+          "name": "Watt"
+        },
+        "it": {
+          "name": "Watt"
+        },
+        "fr": {
+          "name": "Watt"
+        },
+        "es": {
+          "name": "Watt"
+        },
+        "zh": {
+          "name": "瓦"
+        },
+        "ar": {
+          "name": "واط (وحدة القدرة)"
+        }
+      }
     },
     {
-      "name": "Kilo"
+      "name": "Kilo",
+      "translations": {
+        "de": {
+          "name": "Kilo"
+        },
+        "it": {
+          "name": "kilo"
+        },
+        "fr": {
+          "name": "kilo"
+        },
+        "es": {
+          "name": "kilo"
+        },
+        "zh": {
+          "name": "千（词头）"
+        },
+        "ar": {
+          "name": "كيلو"
+        }
+      }
     },
     {
-      "name": "Mega"
+      "name": "Mega",
+      "translations": {
+        "de": {
+          "name": "Mega"
+        },
+        "it": {
+          "name": "mega"
+        },
+        "fr": {
+          "name": "méga"
+        },
+        "es": {
+          "name": "mega"
+        },
+        "zh": {
+          "name": "兆（词头）"
+        },
+        "ar": {
+          "name": "ميغا"
+        }
+      }
     },
     {
-      "name": "Giga"
+      "name": "Giga",
+      "translations": {
+        "de": {
+          "name": "Giga"
+        },
+        "it": {
+          "name": "giga"
+        },
+        "fr": {
+          "name": "giga"
+        },
+        "es": {
+          "name": "giga"
+        },
+        "zh": {
+          "name": "吉（词头）"
+        },
+        "ar": {
+          "name": "جيجا"
+        }
+      }
     },
     {
-      "name": "Tera"
+      "name": "Tera",
+      "translations": {
+        "de": {
+          "name": "Tera"
+        },
+        "it": {
+          "name": "tera"
+        },
+        "fr": {
+          "name": "téra"
+        },
+        "es": {
+          "name": "tera"
+        },
+        "zh": {
+          "name": "太（词头）"
+        },
+        "ar": {
+          "name": "تيرا"
+        }
+      }
     },
     {
       "name": "Diameter",
@@ -184,7 +484,27 @@
           "name": "Diameter",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Rotordurchmesser"
+        },
+        "it": {
+          "name": "diametro del rotore"
+        },
+        "fr": {
+          "name": "diamètre du rotor"
+        },
+        "es": {
+          "name": "diámetro del rotor"
+        },
+        "zh": {
+          "name": "风轮直径"
+        },
+        "ar": {
+          "name": "قطر الدوار"
+        }
+      }
     },
     {
       "name": "metre"
@@ -199,7 +519,27 @@
           "name": "Square_metre",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "m²"
+        },
+        "it": {
+          "name": "m²"
+        },
+        "fr": {
+          "name": "m²"
+        },
+        "es": {
+          "name": "m²"
+        },
+        "zh": {
+          "name": "m²"
+        },
+        "ar": {
+          "name": "m²"
+        }
+      }
     },
     {
       "name": "cP,Betz",
@@ -208,7 +548,27 @@
           "name": "Betz's_law",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "cP,Betz"
+        },
+        "it": {
+          "name": "cP,Betz"
+        },
+        "fr": {
+          "name": "cP,Betz"
+        },
+        "es": {
+          "name": "cP,Betz"
+        },
+        "zh": {
+          "name": "cP,Betz"
+        },
+        "ar": {
+          "name": "cP,Betz"
+        }
+      }
     },
     {
       "name": "global"
@@ -220,10 +580,50 @@
       "name": "Germany"
     },
     {
-      "name": "Sea"
+      "name": "Sea",
+      "translations": {
+        "de": {
+          "name": "Meer (Geografie)"
+        },
+        "it": {
+          "name": "mare (geografia)"
+        },
+        "fr": {
+          "name": "mer (géographie)"
+        },
+        "es": {
+          "name": "mar (geografía)"
+        },
+        "zh": {
+          "name": "海域"
+        },
+        "ar": {
+          "name": "بحر (جغرافيا)"
+        }
+      }
     },
     {
-      "name": "Coast"
+      "name": "Coast",
+      "translations": {
+        "de": {
+          "name": "Küste"
+        },
+        "it": {
+          "name": "costa"
+        },
+        "fr": {
+          "name": "côte"
+        },
+        "es": {
+          "name": "costa"
+        },
+        "zh": {
+          "name": "海岸"
+        },
+        "ar": {
+          "name": "ساحل"
+        }
+      }
     },
     {
       "name": "median"
@@ -245,7 +645,27 @@
       "name": "company"
     },
     {
-      "name": "Plant"
+      "name": "Plant",
+      "translations": {
+        "de": {
+          "name": "Werk"
+        },
+        "it": {
+          "name": "stabilimento"
+        },
+        "fr": {
+          "name": "centrale"
+        },
+        "es": {
+          "name": "fábrica"
+        },
+        "zh": {
+          "name": "工厂"
+        },
+        "ar": {
+          "name": "مصنع"
+        }
+      }
     },
     {
       "name": "hour"
@@ -292,37 +712,157 @@
       "name": "Wind Turbine",
       "from": "Turbine",
       "verb": "can use",
-      "to": "Wind"
+      "to": "Wind",
+      "translations": {
+        "de": {
+          "name": "Windturbine"
+        },
+        "it": {
+          "name": "turbina eolica"
+        },
+        "fr": {
+          "name": "éolienne"
+        },
+        "es": {
+          "name": "aerogenerador"
+        },
+        "zh": {
+          "name": "风力涡轮机"
+        },
+        "ar": {
+          "name": "توربين رياح"
+        }
+      }
     },
     {
       "name": "North Sea",
       "from": "Sea",
       "verb": "kind of",
-      "to": "north"
+      "to": "north",
+      "translations": {
+        "de": {
+          "name": "Nordsee"
+        },
+        "it": {
+          "name": "Mare del Nord"
+        },
+        "fr": {
+          "name": "mer du Nord"
+        },
+        "es": {
+          "name": "mar del Norte"
+        },
+        "zh": {
+          "name": "北海"
+        },
+        "ar": {
+          "name": "بحر الشمال"
+        }
+      }
     },
     {
       "name": "North Sea Coast",
       "from": "North Sea",
       "verb": "has a",
-      "to": "Coast"
+      "to": "Coast",
+      "translations": {
+        "de": {
+          "name": "Nordseeküste"
+        },
+        "it": {
+          "name": "costa del Mare del Nord"
+        },
+        "fr": {
+          "name": "côte de la mer du Nord"
+        },
+        "es": {
+          "name": "costa del mar del Norte"
+        },
+        "zh": {
+          "name": "北海海岸"
+        },
+        "ar": {
+          "name": "ساحل بحر الشمال"
+        }
+      }
     },
     {
       "name": "Power Plant",
       "from": "Plant",
       "verb": "of",
-      "to": "Power"
+      "to": "Power",
+      "translations": {
+        "de": {
+          "name": "Elektrizitätswerk"
+        },
+        "it": {
+          "name": "centrale energetica"
+        },
+        "fr": {
+          "name": "centrale énergétique"
+        },
+        "es": {
+          "name": "planta de energía"
+        },
+        "zh": {
+          "name": "电站"
+        },
+        "ar": {
+          "name": "محطة كهرباء"
+        }
+      }
     },
     {
       "name": "Wind Turbine (Power Plant)",
       "from": "Wind Turbine",
       "verb": "is a",
-      "to": "Power Plant"
+      "to": "Power Plant",
+      "translations": {
+        "de": {
+          "name": "Windturbine (Elektrizitätswerk)"
+        },
+        "it": {
+          "name": "turbina eolica (centrale energetica)"
+        },
+        "fr": {
+          "name": "éolienne (centrale énergétique)"
+        },
+        "es": {
+          "name": "aerogenerador (planta de energía)"
+        },
+        "zh": {
+          "name": "风力涡轮机（电站）"
+        },
+        "ar": {
+          "name": "توربين رياح (محطة كهرباء)"
+        }
+      }
     },
     {
       "name": "German North Sea Coast",
       "from": "Germany",
       "verb": "has a",
-      "to": "North Sea Coast"
+      "to": "North Sea Coast",
+      "translations": {
+        "de": {
+          "name": "deutsche Nordseeküste"
+        },
+        "it": {
+          "name": "costa tedesca del Mare del Nord"
+        },
+        "fr": {
+          "name": "côte allemande de la mer du Nord"
+        },
+        "es": {
+          "name": "costa alemana del mar del Norte"
+        },
+        "zh": {
+          "name": "德国北海海岸"
+        },
+        "ar": {
+          "name": "ساحل بحر الشمال الألماني"
+        }
+      }
     },
     {
       "name": "metre per second",
@@ -339,7 +879,27 @@
       "name": "W/m²",
       "from": "Watt",
       "verb": "per",
-      "to": "m²"
+      "to": "m²",
+      "translations": {
+        "de": {
+          "name": "W/m²"
+        },
+        "it": {
+          "name": "W/m²"
+        },
+        "fr": {
+          "name": "W/m²"
+        },
+        "es": {
+          "name": "W/m²"
+        },
+        "zh": {
+          "name": "W/m²"
+        },
+        "ar": {
+          "name": "W/m²"
+        }
+      }
     },
     {
       "name": "per kWh",
@@ -352,85 +912,365 @@
       "name": "Power per Wind Turbine",
       "from": "Power",
       "verb": "per",
-      "to": "Wind Turbine"
+      "to": "Wind Turbine",
+      "translations": {
+        "de": {
+          "name": "Leistung pro Windturbine"
+        },
+        "it": {
+          "name": "potenza per turbina eolica"
+        },
+        "fr": {
+          "name": "puissance par éolienne"
+        },
+        "es": {
+          "name": "potencia por aerogenerador"
+        },
+        "zh": {
+          "name": "每台风力涡轮机的功率"
+        },
+        "ar": {
+          "name": "القدرة لكل توربين رياح"
+        }
+      }
     },
     {
       "name": "full load",
       "from": "load",
       "verb": "kind of",
-      "to": "full"
+      "to": "full",
+      "translations": {
+        "de": {
+          "name": "Volllast"
+        },
+        "it": {
+          "name": "pieno carico"
+        },
+        "fr": {
+          "name": "pleine charge"
+        },
+        "es": {
+          "name": "plena carga"
+        },
+        "zh": {
+          "name": "满负荷"
+        },
+        "ar": {
+          "name": "حمل كامل"
+        }
+      }
     },
     {
       "name": "Full load hours",
       "from": "hour",
       "verb": "with",
-      "to": "full load"
+      "to": "full load",
+      "translations": {
+        "de": {
+          "name": "Volllaststunden"
+        },
+        "it": {
+          "name": "ore di pieno carico"
+        },
+        "fr": {
+          "name": "heures de pleine charge"
+        },
+        "es": {
+          "name": "horas de plena carga"
+        },
+        "zh": {
+          "name": "满负荷小时数"
+        },
+        "ar": {
+          "name": "ساعات الحمل الكامل"
+        }
+      }
     },
     {
       "name": "GWh/a",
       "from": "GWh",
       "verb": "per",
-      "to": "year"
+      "to": "year",
+      "translations": {
+        "de": {
+          "name": "GWh/a"
+        },
+        "it": {
+          "name": "GWh/a"
+        },
+        "fr": {
+          "name": "GWh/a"
+        },
+        "es": {
+          "name": "GWh/a"
+        },
+        "zh": {
+          "name": "GWh/a"
+        },
+        "ar": {
+          "name": "GWh/a"
+        }
+      }
     },
     {
       "name": "h/a",
       "from": "hour",
       "verb": "per",
-      "to": "year"
+      "to": "year",
+      "translations": {
+        "de": {
+          "name": "h/a"
+        },
+        "it": {
+          "name": "h/a"
+        },
+        "fr": {
+          "name": "h/a"
+        },
+        "es": {
+          "name": "h/a"
+        },
+        "zh": {
+          "name": "h/a"
+        },
+        "ar": {
+          "name": "h/a"
+        }
+      }
     },
     {
       "name": "energy (product)",
       "from": "energy",
       "verb": "is a",
-      "to": "product"
+      "to": "product",
+      "translations": {
+        "de": {
+          "name": "Energie (Produkt)"
+        },
+        "it": {
+          "name": "energia (prodotto)"
+        },
+        "fr": {
+          "name": "énergie (produit)"
+        },
+        "es": {
+          "name": "energía (producto)"
+        },
+        "zh": {
+          "name": "能源（产出）"
+        },
+        "ar": {
+          "name": "طاقة (منتج)"
+        }
+      }
     },
     {
       "name": "time variable",
       "from": "time",
       "verb": "can be",
-      "to": "variable"
+      "to": "variable",
+      "translations": {
+        "de": {
+          "name": "Zeitvariable"
+        },
+        "it": {
+          "name": "variabile temporale"
+        },
+        "fr": {
+          "name": "variable temporelle"
+        },
+        "es": {
+          "name": "variable temporal"
+        },
+        "zh": {
+          "name": "时间变量"
+        },
+        "ar": {
+          "name": "متغير زمني"
+        }
+      }
     },
     {
       "name": "time constant",
       "from": "time",
       "verb": "can be",
-      "to": "constant"
+      "to": "constant",
+      "translations": {
+        "de": {
+          "name": "Zeitkonstante"
+        },
+        "it": {
+          "name": "costante di tempo"
+        },
+        "fr": {
+          "name": "constante de temps"
+        },
+        "es": {
+          "name": "constante de tiempo"
+        },
+        "zh": {
+          "name": "时间常数"
+        },
+        "ar": {
+          "name": "ثابت زمني"
+        }
+      }
     },
     {
       "name": "production per time",
       "from": "product",
       "verb": "per",
-      "to": "time variable"
+      "to": "time variable",
+      "translations": {
+        "de": {
+          "name": "Produktion pro Zeit"
+        },
+        "it": {
+          "name": "produzione per tempo"
+        },
+        "fr": {
+          "name": "production par temps"
+        },
+        "es": {
+          "name": "producción por tiempo"
+        },
+        "zh": {
+          "name": "单位时间产量"
+        },
+        "ar": {
+          "name": "الإنتاج لكل وحدة زمن"
+        }
+      }
     },
     {
       "name": "production per time constant",
       "from": "product",
       "verb": "per",
-      "to": "time constant"
+      "to": "time constant",
+      "translations": {
+        "de": {
+          "name": "Produktion pro Zeitkonstante"
+        },
+        "it": {
+          "name": "produzione per costante di tempo"
+        },
+        "fr": {
+          "name": "production par constante de temps"
+        },
+        "es": {
+          "name": "producción por constante de tiempo"
+        },
+        "zh": {
+          "name": "每时间常数产量"
+        },
+        "ar": {
+          "name": "الإنتاج لكل ثابت زمني"
+        }
+      }
     },
     {
       "name": "lifetime per time",
       "from": "lifetime",
       "verb": "is a",
-      "to": "time variable"
+      "to": "time variable",
+      "translations": {
+        "de": {
+          "name": "Lebensdauer pro Zeit"
+        },
+        "it": {
+          "name": "durata di vita per tempo"
+        },
+        "fr": {
+          "name": "durée de vie par temps"
+        },
+        "es": {
+          "name": "vida útil por tiempo"
+        },
+        "zh": {
+          "name": "单位时间寿命"
+        },
+        "ar": {
+          "name": "العمر التشغيلي لكل وحدة زمن"
+        }
+      }
     },
     {
       "name": "time variable scaled by time",
       "from": "time variable",
       "verb": "scaled by",
-      "to": "time constant"
+      "to": "time constant",
+      "translations": {
+        "de": {
+          "name": "Zeitvariable skaliert mit Zeit"
+        },
+        "it": {
+          "name": "variabile temporale scalata per tempo"
+        },
+        "fr": {
+          "name": "variable temporelle mise à l'échelle par le temps"
+        },
+        "es": {
+          "name": "variable temporal escalada por tiempo"
+        },
+        "zh": {
+          "name": "按时间缩放的时间变量"
+        },
+        "ar": {
+          "name": "متغير زمني مقيس بالزمن"
+        }
+      }
     },
     {
       "name": "savings (production)",
       "from": "savings",
       "verb": "scaled by",
-      "to": "production"
+      "to": "production",
+      "translations": {
+        "de": {
+          "name": "Ersparnis (Produktion)"
+        },
+        "it": {
+          "name": "risparmio (produzione)"
+        },
+        "fr": {
+          "name": "épargne (production)"
+        },
+        "es": {
+          "name": "ahorro (producción)"
+        },
+        "zh": {
+          "name": "储蓄（生产）"
+        },
+        "ar": {
+          "name": "مدخرات (إنتاج)"
+        }
+      }
     },
     {
       "name": "second (time constant)",
       "from": "second",
       "verb": "is a",
-      "to": "time constant"
+      "to": "time constant",
+      "translations": {
+        "de": {
+          "name": "Sekunde (Zeitkonstante)"
+        },
+        "it": {
+          "name": "secondo (costante di tempo)"
+        },
+        "fr": {
+          "name": "seconde (constante de temps)"
+        },
+        "es": {
+          "name": "segundo (constante de tiempo)"
+        },
+        "zh": {
+          "name": "秒（时间常数）"
+        },
+        "ar": {
+          "name": "ثانية (ثابت زمني)"
+        }
+      }
     },
     {
       "name": "per year",
@@ -453,51 +1293,223 @@
       "name": "North Germany",
       "from": "north",
       "verb": "is part of",
-      "to": "Germany"
+      "to": "Germany",
+      "translations": {
+        "de": {
+          "name": "Norddeutschland"
+        },
+        "it": {
+          "name": "Germania settentrionale"
+        },
+        "fr": {
+          "name": "Allemagne du Nord"
+        },
+        "es": {
+          "name": "norte de Alemania"
+        },
+        "zh": {
+          "name": "德国北部"
+        },
+        "ar": {
+          "name": "شمال ألمانيا"
+        }
+      }
     },
     {
       "name": "Production per year",
       "from": "Production",
       "verb": "per",
-      "to": "year"
+      "to": "year",
+      "translations": {
+        "de": {
+          "name": "Herstellung pro Jahr"
+        },
+        "it": {
+          "name": "fabbricazione per anno"
+        },
+        "fr": {
+          "name": "fabrication par an"
+        },
+        "es": {
+          "name": "fabricación por año"
+        },
+        "zh": {
+          "name": "年制造量"
+        },
+        "ar": {
+          "name": "التصنيع في السنة"
+        }
+      }
     },
     {
       "name": "energy production",
       "from": "production",
       "verb": "of",
-      "to": "energy"
+      "to": "energy",
+      "translations": {
+        "de": {
+          "name": "Energieproduktion"
+        },
+        "it": {
+          "name": "produzione di energia"
+        },
+        "fr": {
+          "name": "production d'énergie"
+        },
+        "es": {
+          "name": "producción de energía"
+        },
+        "zh": {
+          "name": "能源生产"
+        },
+        "ar": {
+          "name": "إنتاج الطاقة"
+        }
+      }
     },
     {
       "name": "energy production per year",
       "from": "energy production",
       "verb": "per",
-      "to": "year"
+      "to": "year",
+      "translations": {
+        "de": {
+          "name": "Energieproduktion pro Jahr"
+        },
+        "it": {
+          "name": "produzione di energia per anno"
+        },
+        "fr": {
+          "name": "production d'énergie par an"
+        },
+        "es": {
+          "name": "producción de energía por año"
+        },
+        "zh": {
+          "name": "每年能源生产量"
+        },
+        "ar": {
+          "name": "إنتاج الطاقة في السنة"
+        }
+      }
     },
     {
       "name": "lifetime in years",
       "from": "lifetime",
       "verb": "in",
-      "to": "year"
+      "to": "year",
+      "translations": {
+        "de": {
+          "name": "Lebensdauer in Jahren"
+        },
+        "it": {
+          "name": "durata di vita in anni"
+        },
+        "fr": {
+          "name": "durée de vie en années"
+        },
+        "es": {
+          "name": "vida útil en años"
+        },
+        "zh": {
+          "name": "以年计的寿命"
+        },
+        "ar": {
+          "name": "العمر التشغيلي بالسنوات"
+        }
+      }
     },
     {
       "name": "Investment duration",
       "from": "Investment",
       "verb": "has a",
-      "to": "duration"
+      "to": "duration",
+      "translations": {
+        "de": {
+          "name": "Anlagedauer"
+        },
+        "it": {
+          "name": "durata dell'investimento"
+        },
+        "fr": {
+          "name": "durée du placement"
+        },
+        "es": {
+          "name": "duración de la inversión"
+        },
+        "zh": {
+          "name": "投资期限"
+        },
+        "ar": {
+          "name": "مدة الاستثمار"
+        }
+      }
     },
     {
       "name": "Power rating",
       "from": "Power",
       "verb": "of",
       "to": "rating",
-      "description": "see Wikipedia: Power_rating"
+      "description": "see Wikipedia: Power_rating",
+      "translations": {
+        "de": {
+          "name": "Nennleistung",
+          "description": "siehe Wikipedia: Power_rating"
+        },
+        "it": {
+          "name": "potenza nominale",
+          "description": "vedi Wikipedia: Power_rating"
+        },
+        "fr": {
+          "name": "puissance nominale",
+          "description": "voir Wikipédia : Power_rating"
+        },
+        "es": {
+          "name": "potencia nominal",
+          "description": "véase Wikipedia: Power_rating"
+        },
+        "zh": {
+          "name": "额定功率",
+          "description": "参见维基百科：Power_rating"
+        },
+        "ar": {
+          "name": "القدرة المقننة",
+          "description": "انظر ويكيبيديا: Power_rating"
+        }
+      }
     },
     {
       "name": "Top Seller",
       "from": "Seller",
       "verb": "kind of",
       "to": "Top",
-      "description": "The most often sold product type"
+      "description": "The most often sold product type",
+      "translations": {
+        "de": {
+          "name": "Verkaufsschlager",
+          "description": "Der am häufigsten verkaufte Produkttyp"
+        },
+        "it": {
+          "name": "più venduto",
+          "description": "Il tipo di prodotto venduto più spesso"
+        },
+        "fr": {
+          "name": "meilleure vente",
+          "description": "Le type de produit le plus souvent vendu"
+        },
+        "es": {
+          "name": "más vendido",
+          "description": "El tipo de producto vendido con más frecuencia"
+        },
+        "zh": {
+          "name": "畅销款",
+          "description": "销量最多的产品类型"
+        },
+        "ar": {
+          "name": "الأكثر مبيعاً",
+          "description": "نوع المنتج الذي يُباع أكثر من غيره"
+        }
+      }
     },
     {
       "name": "global warming",
@@ -516,7 +1528,27 @@
       "name": "Power density",
       "from": "density",
       "verb": "of",
-      "to": "Power"
+      "to": "Power",
+      "translations": {
+        "de": {
+          "name": "Leistungsdichte"
+        },
+        "it": {
+          "name": "densità di potenza"
+        },
+        "fr": {
+          "name": "densité de puissance"
+        },
+        "es": {
+          "name": "densidad de potencia"
+        },
+        "zh": {
+          "name": "功率密度"
+        },
+        "ar": {
+          "name": "كثافة القدرة"
+        }
+      }
     },
     {
       "name": "share (equity)",
@@ -557,7 +1589,27 @@
       "name": "production climate emissions",
       "from": "climate gas emissions",
       "verb": "of",
-      "to": "production"
+      "to": "production",
+      "translations": {
+        "de": {
+          "name": "Klimagasemissionen der Produktion"
+        },
+        "it": {
+          "name": "emissioni di gas climalteranti della produzione"
+        },
+        "fr": {
+          "name": "émissions de gaz climatiques de la production"
+        },
+        "es": {
+          "name": "emisiones de gases climáticos de la producción"
+        },
+        "zh": {
+          "name": "生产的气候气体排放"
+        },
+        "ar": {
+          "name": "انبعاثات الغازات المناخية من الإنتاج"
+        }
+      }
     }
   ],
   "formulas": [
@@ -565,42 +1617,218 @@
       "name": "lifetime energy production",
       "description": "the energy a power plant produces over its whole lifetime, the yearly production multiplied by the years of operation",
       "expression": "=\"energy production per year\" * \"lifetime in years\"",
-      "assigned_word": "Power Plant"
+      "assigned_word": "Power Plant",
+      "translations": {
+        "de": {
+          "name": "Energieproduktion über die Lebensdauer",
+          "description": "die Energie, die ein Kraftwerk über seine gesamte Lebensdauer erzeugt, die jährliche Produktion multipliziert mit den Betriebsjahren"
+        },
+        "it": {
+          "name": "produzione di energia nella durata di vita",
+          "description": "l'energia che una centrale elettrica produce durante tutta la sua durata di vita, la produzione annua moltiplicata per gli anni di esercizio"
+        },
+        "fr": {
+          "name": "production d'énergie sur la durée de vie",
+          "description": "l'énergie qu'une centrale électrique produit sur toute sa durée de vie, la production annuelle multipliée par les années d'exploitation"
+        },
+        "es": {
+          "name": "producción de energía durante la vida útil",
+          "description": "la energía que una central eléctrica produce durante toda su vida útil, la producción anual multiplicada por los años de funcionamiento"
+        },
+        "zh": {
+          "name": "寿命期能源生产量",
+          "description": "发电厂在整个寿命期内产生的能源，即年产量乘以运行年数"
+        },
+        "ar": {
+          "name": "إنتاج الطاقة خلال العمر التشغيلي",
+          "description": "الطاقة التي تنتجها محطة توليد الكهرباء طوال عمرها التشغيلي، أي الإنتاج السنوي مضروباً في سنوات التشغيل"
+        }
+      }
     },
     {
       "name": "production climate emissions per kWh",
       "description": "the climate gas emissions caused by building a power plant spread over each kilowatt hour it produces, the production emissions divided by the energy produced",
       "expression": "=\"production climate emissions\" / \"kWh\"",
-      "assigned_word": "Power Plant"
+      "assigned_word": "Power Plant",
+      "translations": {
+        "de": {
+          "name": "Klimagasemissionen der Produktion pro kWh",
+          "description": "die Klimagasemissionen aus dem Bau eines Kraftwerks, verteilt auf jede Kilowattstunde, die es erzeugt, die Produktionsemissionen geteilt durch die erzeugte Energie"
+        },
+        "it": {
+          "name": "emissioni di gas climalteranti della produzione per kWh",
+          "description": "le emissioni di gas climalteranti causate dalla costruzione di una centrale elettrica ripartite su ogni chilowattora che produce, le emissioni di produzione divise per l'energia prodotta"
+        },
+        "fr": {
+          "name": "émissions de gaz climatiques de la production par kWh",
+          "description": "les émissions de gaz climatiques causées par la construction d'une centrale électrique réparties sur chaque kilowattheure qu'elle produit, les émissions de production divisées par l'énergie produite"
+        },
+        "es": {
+          "name": "emisiones de gases climáticos de la producción por kWh",
+          "description": "las emisiones de gases climáticos causadas por la construcción de una central eléctrica repartidas entre cada kilovatio hora que produce, las emisiones de producción divididas por la energía producida"
+        },
+        "zh": {
+          "name": "每kWh生产的气候气体排放",
+          "description": "建造发电厂造成的气候气体排放分摊到其产生的每千瓦时，即生产排放除以所产生的能源"
+        },
+        "ar": {
+          "name": "انبعاثات الغازات المناخية من الإنتاج لكل kWh",
+          "description": "انبعاثات الغازات المناخية الناتجة عن بناء محطة توليد الكهرباء موزعة على كل كيلوواط ساعة تنتجه، أي انبعاثات الإنتاج مقسومة على الطاقة المنتجة"
+        }
+      }
     },
     {
       "name": "CO2 reduction based on replacement mix",
       "description": "how many times less climate gas a power plant emits per kilowatt hour than the electricity mix it replaces, the emissions of the replaced mix divided by the emissions of the plant",
       "expression": "=\"CO2-eq\" \"replacement mix\" / \"CO2-eq\" \"production climate emissions per kWh\"",
-      "assigned_word": "Power Plant"
+      "assigned_word": "Power Plant",
+      "translations": {
+        "de": {
+          "name": "CO2-Reduktion auf Basis des Ersatzmix",
+          "description": "wie viel Mal weniger Klimagas ein Kraftwerk pro Kilowattstunde ausstößt als der Strommix, den es ersetzt, die Emissionen des ersetzten Mix geteilt durch die Emissionen des Kraftwerks"
+        },
+        "it": {
+          "name": "riduzione di CO2 in base al mix di sostituzione",
+          "description": "quante volte meno gas climalterante una centrale elettrica emette per chilowattora rispetto al mix elettrico che sostituisce, le emissioni del mix sostituito divise per le emissioni della centrale"
+        },
+        "fr": {
+          "name": "réduction de CO2 selon le mix de remplacement",
+          "description": "combien de fois moins de gaz climatique une centrale électrique émet par kilowattheure que le mix électrique qu'elle remplace, les émissions du mix remplacé divisées par les émissions de la centrale"
+        },
+        "es": {
+          "name": "reducción de CO2 según el mix de reemplazo",
+          "description": "cuántas veces menos gas climático emite una central eléctrica por kilovatio hora que el mix eléctrico al que sustituye, las emisiones del mix sustituido divididas por las emisiones de la central"
+        },
+        "zh": {
+          "name": "基于替换电力结构的CO2减排",
+          "description": "发电厂每千瓦时排放的气候气体比其所替换的电力结构少多少倍，即被替换电力结构的排放除以该电厂的排放"
+        },
+        "ar": {
+          "name": "خفض CO2 على أساس مزيج الإحلال",
+          "description": "كم مرة تقل الغازات المناخية التي تطلقها محطة توليد الكهرباء لكل كيلوواط ساعة عن مزيج الكهرباء الذي تحل محله، أي انبعاثات المزيج المستبدل مقسومة على انبعاثات المحطة"
+        }
+      }
     },
     {
       "name": "lifetime CO2 emissions",
       "description": "the climate gas emissions of a power plant over its whole lifetime, the yearly emissions multiplied by the years of operation",
       "expression": "=\"CO2-eq\" \"climate gas emissions\" * \"lifetime\"",
-      "assigned_word": "Power Plant"
+      "assigned_word": "Power Plant",
+      "translations": {
+        "de": {
+          "name": "CO2-Emissionen über die Lebensdauer",
+          "description": "die Klimagasemissionen eines Kraftwerks über seine gesamte Lebensdauer, die jährlichen Emissionen multipliziert mit den Betriebsjahren"
+        },
+        "it": {
+          "name": "emissioni di CO2 nella durata di vita",
+          "description": "le emissioni di gas climalteranti di una centrale elettrica durante tutta la sua durata di vita, le emissioni annue moltiplicate per gli anni di esercizio"
+        },
+        "fr": {
+          "name": "émissions de CO2 sur la durée de vie",
+          "description": "les émissions de gaz climatiques d'une centrale électrique sur toute sa durée de vie, les émissions annuelles multipliées par les années d'exploitation"
+        },
+        "es": {
+          "name": "emisiones de CO2 durante la vida útil",
+          "description": "las emisiones de gases climáticos de una central eléctrica durante toda su vida útil, las emisiones anuales multiplicadas por los años de funcionamiento"
+        },
+        "zh": {
+          "name": "寿命期CO2排放",
+          "description": "发电厂在整个寿命期内的气候气体排放，即年排放量乘以运行年数"
+        },
+        "ar": {
+          "name": "انبعاثات CO2 خلال العمر التشغيلي",
+          "description": "انبعاثات الغازات المناخية لمحطة توليد الكهرباء طوال عمرها التشغيلي، أي الانبعاثات السنوية مضروبة في سنوات التشغيل"
+        }
+      }
     },
     {
       "name": "Euro per tonne",
       "description": "the investment per tonne of climate gas emissions over the lifetime of a power plant, the investment divided by the lifetime emissions, to compare the climate effect of investments",
       "expression": "=\"investment\" / ( \"CO2-eq\" \"climate gas emissions\" * \"lifetime\" )",
-      "assigned_word": "Power Plant"
+      "assigned_word": "Power Plant",
+      "translations": {
+        "de": {
+          "name": "Euro pro Tonne",
+          "description": "die Investition pro Tonne Klimagasemissionen über die Lebensdauer eines Kraftwerks, die Investition geteilt durch die Emissionen über die Lebensdauer, um die Klimawirkung von Investitionen zu vergleichen"
+        },
+        "it": {
+          "name": "euro per tonnellata",
+          "description": "l'investimento per tonnellata di emissioni di gas climalteranti durante la durata di vita di una centrale elettrica, l'investimento diviso per le emissioni nella durata di vita, per confrontare l'effetto sul clima degli investimenti"
+        },
+        "fr": {
+          "name": "euro par tonne",
+          "description": "l'investissement par tonne d'émissions de gaz climatiques sur la durée de vie d'une centrale électrique, l'investissement divisé par les émissions sur la durée de vie, pour comparer l'effet climatique des investissements"
+        },
+        "es": {
+          "name": "euro por tonelada",
+          "description": "la inversión por tonelada de emisiones de gases climáticos durante la vida útil de una central eléctrica, la inversión dividida por las emisiones durante la vida útil, para comparar el efecto climático de las inversiones"
+        },
+        "zh": {
+          "name": "每吨欧元",
+          "description": "发电厂寿命期内每吨气候气体排放对应的投资，即投资除以寿命期排放，用于比较投资的气候效果"
+        },
+        "ar": {
+          "name": "يورو لكل طن",
+          "description": "الاستثمار لكل طن من انبعاثات الغازات المناخية خلال العمر التشغيلي لمحطة توليد الكهرباء، أي الاستثمار مقسوماً على انبعاثات العمر التشغيلي، لمقارنة الأثر المناخي للاستثمارات"
+        }
+      }
     }
   ],
   "sources": [
     {
       "name": "Windertrag Rechner Volker Quaschning",
-      "url": "https://www.volker-quaschning.de/software/windertrag/index.php"
+      "url": "https://www.volker-quaschning.de/software/windertrag/index.php",
+      "translations": {
+        "de": {
+          "name": "Windertrag Rechner Volker Quaschning"
+        },
+        "it": {
+          "name": "Windertrag Rechner Volker Quaschning"
+        },
+        "fr": {
+          "name": "Windertrag Rechner Volker Quaschning"
+        },
+        "es": {
+          "name": "Windertrag Rechner Volker Quaschning"
+        },
+        "zh": {
+          "name": "Windertrag Rechner Volker Quaschning"
+        },
+        "ar": {
+          "name": "Windertrag Rechner Volker Quaschning"
+        }
+      }
     },
     {
       "name": "Vestas share capital 28 April 2021",
       "description": "company announcement of Vestas Wind Systems A/S on the share capital and the number of shares after the share split 1:5",
-      "url": "https://www.vestas.com/en/media/company-news/2021/share-capital-and-total-number-of-voting-rights-as-at-2-c3335292"
+      "url": "https://www.vestas.com/en/media/company-news/2021/share-capital-and-total-number-of-voting-rights-as-at-2-c3335292",
+      "translations": {
+        "de": {
+          "name": "Vestas-Aktienkapital am 28. April 2021",
+          "description": "Unternehmensmitteilung der Vestas Wind Systems A/S zum Aktienkapital und zur Anzahl der Aktien nach dem Aktiensplit 1:5"
+        },
+        "it": {
+          "name": "capitale azionario Vestas 28 aprile 2021",
+          "description": "comunicato aziendale di Vestas Wind Systems A/S sul capitale azionario e sul numero di azioni dopo il frazionamento azionario 1:5"
+        },
+        "fr": {
+          "name": "capital social de Vestas au 28 avril 2021",
+          "description": "communiqué de la société Vestas Wind Systems A/S sur le capital social et le nombre d'actions après la division des actions 1:5"
+        },
+        "es": {
+          "name": "capital social de Vestas al 28 de abril de 2021",
+          "description": "comunicado corporativo de Vestas Wind Systems A/S sobre el capital social y el número de acciones tras el desdoblamiento de acciones 1:5"
+        },
+        "zh": {
+          "name": "Vestas 2021年4月28日股本",
+          "description": "Vestas Wind Systems A/S关于1:5股票拆分后股本和股份数量的公司公告"
+        },
+        "ar": {
+          "name": "رأس مال أسهم Vestas في 28 أبريل 2021",
+          "description": "إعلان شركة Vestas Wind Systems A/S بشأن رأس مال الأسهم وعدد الأسهم بعد تجزئة الأسهم بنسبة 1:5"
+        }
+      }
     }
   ],
   "values": [
@@ -845,7 +2073,33 @@
           "position": "1",
           "name": "Word"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Windinvestition",
+          "description": "zeigt, ob eine Investition in einen Windpark oder in einen Hersteller von Windturbinen besser ist"
+        },
+        "it": {
+          "name": "investimento eolico",
+          "description": "mostra se è meglio un investimento in un parco eolico o in un produttore di turbine eoliche"
+        },
+        "fr": {
+          "name": "investissement éolien",
+          "description": "montre si un investissement dans un parc éolien ou dans un fabricant d'éoliennes est préférable"
+        },
+        "es": {
+          "name": "inversión eólica",
+          "description": "muestra si es mejor una inversión en un parque eólico o en un fabricante de aerogeneradores"
+        },
+        "zh": {
+          "name": "风电投资",
+          "description": "显示投资风电场还是投资风力涡轮机制造商更好"
+        },
+        "ar": {
+          "name": "الاستثمار في طاقة الرياح",
+          "description": "يبيّن ما إذا كان الاستثمار في مزرعة رياح أو في شركة مصنّعة لتوربينات الرياح أفضل"
+        }
+      }
     }
   ]
 }

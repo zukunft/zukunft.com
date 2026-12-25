@@ -363,7 +363,7 @@ class triple_write_tests
     }
 
     /**
-     * the translation of a triple (docs/llm/log/2026-12-08_language_L3b.md): without an own translation the name
+     * the translation of a triple (docs/llm/dev-log/2026-12-08_language_L3b.md): without an own translation the name
      * in a language is generated from the translated from and to and the verb of the translation file; an explicit
      * name in a language is the row of the owner (the standard) or the own row of another user; the name is unique
      * within the words and triples of the language and a new owner takes over the standard
@@ -407,7 +407,7 @@ class triple_write_tests
         $t->assert($test_name, $trp_en->name(), $name_en);
 
         // the generated name in a language is not stored, so the search splits it into the from, the verb and the to
-        // (docs/llm/log/2026-12-09_language_L4d.md)
+        // (docs/llm/dev-log/2026-12-09_language_L4d.md)
         $test_name = 'a triple without own translation is found by its generated German name';
         $trp_by_name = new triple($t->usr1);
         $t->assert($test_name, $trp_by_name->load_by_name($name_gen_de, $msg_de), $trp_id);
@@ -437,7 +437,7 @@ class triple_write_tests
         $name_lst_en = $trp_nested_en?->name() ?? '';
         $t->assert($test_name, $name_lst_en, $name_en . ' (' . word_names::TEST_PARENT . ')');
         // the phrase view holds the default language only, so the phrase list translates its triples like its words
-        // (docs/llm/log/2026-12-09_language_L4d.md, follow-up)
+        // (docs/llm/dev-log/2026-12-09_language_L4d.md, follow-up)
         $test_name = 'a phrase list has the German name of a triple';
         $phr_lst = new phrase_list($t->usr1);
         $phr_lst->load_by_ids(new phr_ids(null, [$trp_nested_id]), $msg_de);
@@ -459,7 +459,7 @@ class triple_write_tests
         $trp_by_name = new triple($t->usr1);
         $t->assert($test_name, $trp_by_name->load_by_name($name_de, $msg_de), $trp_id);
         // the name in the default language, because no triple has a translation with this name
-        // (docs/llm/log/2026-12-09_language_L4d.md, follow-up)
+        // (docs/llm/dev-log/2026-12-09_language_L4d.md, follow-up)
         $test_name = '... and on a German load also by its name in the default language';
         $trp_by_name = new triple($t->usr1);
         $t->assert($test_name, $trp_by_name->load_by_name($name_en, $msg_de), $trp_id);
@@ -543,6 +543,23 @@ class triple_write_tests
         $t->assert($test_name, $this->translation_users($trp_en, $msg), []);
         $msg->reset();
 
+        // the plural e.g. for the header of a table on a page in German
+        $plural_de = triple_names::SYSTEM_TEST_ADD_PLURAL . ' ' . languages::TRANSLATE;
+        $test_name = 'the owner translates the plural of the triple';
+        $this->save_translation($trp_en, null, $msg, null, $plural_de);
+        $trp_de = new triple($t->usr1);
+        $trp_de->load_by_id($trp_id, $msg_de);
+        $t->assert($test_name, $trp_de->plural, $plural_de, $t::TIMEOUT_LIMIT_DB, $msg->text());
+        $test_name = '... but not in the default language';
+        $trp_chk = new triple($t->usr1);
+        $trp_chk->load_by_id($trp_id, $msg);
+        $plural_std = $trp_chk->plural ?? '';
+        $t->assert($test_name, $plural_std, '');
+        $test_name = '... and the owner removes the translation of the plural';
+        $this->save_translation($trp_en, null, $msg);
+        $t->assert($test_name, $this->translation_users($trp_en, $msg), []);
+        $msg->reset();
+
         // the words keep no translation and the triples are removed with their change log
         $this->save_translation($wrd_from, '', $msg);
         $this->save_translation($wrd_to, '', $msg);
@@ -558,17 +575,20 @@ class triple_write_tests
      *                          of the user; null for a translation that does not set the name
      * @param user_message $msg to collect the problems of the save
      * @param string|null $description the description in the language; null if the translation does not set it
+     * @param string|null $plural the plural in the language; null if the translation does not set it
      */
     private function save_translation(
         sandbox      $sbx,
         ?string      $name,
         user_message $msg,
-        ?string      $description = null
+        ?string      $description = null,
+        ?string      $plural = null
     ): void
     {
         $trl = new translation(languages::TRANSLATE_ID);
         $trl->name = $name;
         $trl->description = $description;
+        $trl->plural = $plural;
         $sbx->trl_lst = new translation_list();
         $sbx->trl_lst->add($trl);
         $sbx->save_translations($msg);
@@ -659,8 +679,8 @@ class triple_write_tests
     }
 
     /**
-     * the owner removes a triple that another user has changed, so the other user becomes the owner
-     * and set_owner writes the standard row with the linked objects that it has reloaded
+     * the owner removes a triple that another user has changed, so the other user becomes the owner with the own
+     * changes as the standard and set_owner writes the standard row with the linked objects that it has reloaded
      * public to run it also alone from the selected tests
      *
      * @param test_cleanup $t the test environment with the test users
@@ -704,12 +724,22 @@ class triple_write_tests
         $trp_chk = new triple($t->usr1);
         $removed = ($trp_chk->load_by_id($trp->id(), $chk_msg) == 0 or $trp_chk->is_excluded() === true);
         $t->assert_true($test_name, $removed);
-
-        // the second user removes the triple, if the owner change has kept it for them
+        $test_name = '... and the second user is the owner';
+        $trp_std->load_standard($trp->id(), $chk_msg);
+        $t->assert($test_name, $trp_std->owner_id(), $t->usr2->id);
+        $test_name = '... whose description is the standard';
+        $t->assert($test_name, $trp_std->get_description(), self::OWNER_CHANGE_COM);
+        $test_name = '... and who still sees the triple';
         $trp_left = new triple($t->usr2);
-        if ($trp_left->load_by_id($trp->id(), $usr2_msg) != 0) {
-            $trp_left->del($usr2_msg);
-        }
+        $t->assert_greater_zero($test_name, $trp_left->load_by_id($trp->id(), $usr2_msg));
+        $test_name = '... without a user row, because nothing differs from the standard';
+        $t->assert_false($test_name, $trp_left->has_usr_cfg());
+
+        // negative: the first user has excluded the triple, so no other user uses it any more
+        $test_name = 'the triple is deleted if also the second user removes it';
+        $trp_left->del($usr2_msg);
+        $trp_gone = new triple($t->usr_system);
+        $t->assert($test_name, $trp_gone->load_by_id($trp->id(), $chk_msg), 0, test_base::TIMEOUT_LIMIT_DB);
         $t->cleanup_change_log_of_deleted([$trp]);
     }
 

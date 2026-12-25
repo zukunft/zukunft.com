@@ -315,7 +315,7 @@ class job extends db_object
         } else {
             $result .= $html->td('');
         }
-        $result .= $html->td($this->user_name());
+        $result .= $html->td($html->esc($this->user_name()));
         $result .= $html->td($html->esc($this->type_text()));
         $result .= $html->td($html->esc($this->status_text()));
         $result .= $html->td($this->priority());
@@ -449,7 +449,7 @@ class job extends db_object
     function display_linked(array $url_arr = [], string $style = ''): string
     {
         $html = new html_base();
-        $url = $this->obj_url(views::JOB_DETAIL_ID, $url_arr);
+        $url = $this->obj_url(views::JOB_DETAIL, $url_arr);
         return $html->ref($url, $this->name(), $this->get_description(), $style);
     }
 

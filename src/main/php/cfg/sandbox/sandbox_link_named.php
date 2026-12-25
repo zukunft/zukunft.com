@@ -275,7 +275,7 @@ class sandbox_link_named extends sandbox_link
 
     // the load, save, ownership change and delete of the translations are in sandbox like for a named object,
     // which uses the texts of a named link: the description of every link (sandbox_link) and the name given here
-    // (docs/llm/log/2026-12-08_language_L3b.md and 2026-12-09_language_L4a.md)
+    // (docs/llm/dev-log/2026-12-08_language_L3b.md and 2026-12-09_language_L4a.md)
 
     /**
      * @return array the json fields of the texts that can be translated, the same as of a named object
@@ -479,7 +479,7 @@ class sandbox_link_named extends sandbox_link
             if ($typ_lst->has_code_id($code_id)) {
                 $result = $this->set_type_id($typ_lst->id($code_id), $msg);
             } else {
-                $msg->add_warning_with_vars($msg_id, [
+                $msg->add_finding_with_vars($msg_id, [
                     msg_id::VAR_NAME => $code_id
                 ]);
                 $this->type_id = null;
@@ -514,7 +514,7 @@ class sandbox_link_named extends sandbox_link
             if ($typ_lst->has_name($name)) {
                 $result = $this->set_type_id($typ_lst->id_by_name($name), $msg);
             } else {
-                $msg->add_warning_with_vars($msg_id, [
+                $msg->add_finding_with_vars($msg_id, [
                     msg_id::VAR_NAME => $name
                 ]);
                 $this->type_id = null;

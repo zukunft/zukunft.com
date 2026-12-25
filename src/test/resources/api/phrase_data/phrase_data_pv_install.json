@@ -361,7 +361,7 @@
       "description": "Expansion and modernization of hydroelectric generation, limited by sites, ecology and drought risk. Translation of the German keyword 'Wasserkraft'."
     },
     {
-      "id": 799,
+      "id": 798,
       "name": "import",
       "description": "a good or service brought into one country from another."
     },
@@ -481,7 +481,7 @@
       "name": "photovoltaic"
     },
     {
-      "id": 806,
+      "id": 805,
       "name": "phrase",
       "description": "a word or a triple, which selects or stores a value"
     },
@@ -545,7 +545,7 @@
       "description": "the increment by which the number of an input field changes"
     },
     {
-      "id": 831,
+      "id": 830,
       "name": "storage"
     },
     {
@@ -554,7 +554,7 @@
       "description": "A system is a group of interacting or interrelated elements that act according to a set of rules to form a unified whole."
     },
     {
-      "id": 816,
+      "id": 815,
       "name": "table"
     },
     {
@@ -573,7 +573,7 @@
       "name": "use"
     },
     {
-      "id": 820,
+      "id": 819,
       "name": "value"
     },
     {

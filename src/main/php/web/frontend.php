@@ -65,7 +65,6 @@ include_once html_paths::EXECUTE . 'calculator_report.php';
 include_once html_paths::GROUP . 'group.php';
 include_once html_paths::HELPER . 'config.php';
 include_once html_paths::HELPER . 'data_object.php';
-include_once html_paths::HELPER . 'mail_sender.php';
 include_once html_paths::HELPER . 'url_mapper.php';
 include_once html_paths::HELPER . 'user_request.php';
 include_once html_paths::HTML . 'html_base.php';
@@ -138,6 +137,7 @@ include_once html_paths::SHARED_ENUM . 'language_codes.php';
 include_once html_paths::SHARED_ENUM . 'sys_log_levels.php';
 include_once html_paths::SHARED_ENUM . 'table_orders.php';
 include_once html_paths::SHARED_ENUM . 'user_profiles.php';
+include_once html_paths::SHARED_HELPER . 'mail_sender.php';
 include_once html_paths::SHARED_HELPER . 'MapObject.php';
 include_once html_paths::SHARED_HELPER . 'Message.php';
 include_once html_paths::SHARED_HELPER . 'Translator.php';
@@ -190,7 +190,6 @@ use Zukunft\ZukunftCom\main\php\web\formula\formula as formula_ui;
 use Zukunft\ZukunftCom\main\php\web\formula\formula_link as formula_link_ui;
 use Zukunft\ZukunftCom\main\php\web\group\group as group_ui;
 use Zukunft\ZukunftCom\main\php\web\helper\data_object;
-use Zukunft\ZukunftCom\main\php\web\helper\mail_sender;
 use Zukunft\ZukunftCom\main\php\web\helper\url_mapper;
 use Zukunft\ZukunftCom\main\php\web\helper\user_request;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
@@ -244,6 +243,7 @@ use Zukunft\ZukunftCom\main\php\shared\enum\table_orders;
 use Zukunft\ZukunftCom\main\php\shared\enum\user_profiles;
 use Zukunft\ZukunftCom\main\php\shared\group_id_url;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Zukunft\ZukunftCom\main\php\shared\helper\mail_sender;
 use Zukunft\ZukunftCom\main\php\shared\helper\MapObject;
 use Zukunft\ZukunftCom\main\php\shared\helper\Message;
 use Zukunft\ZukunftCom\main\php\shared\helper\Translator;
@@ -310,6 +310,19 @@ class frontend
         component_ui::class,
         component_link_ui::class,
     ];
+    // with one of these url or session vars a request is no plain view of a visitor (see can_be_public_page), because
+    // e.g. the user of a shared link gets a notice and the message of an action is shown once and then dropped
+    const array URL_VARS_NOT_PUBLIC = [
+        url_var::USER,
+        url_var::SESSION_TOKEN,
+        url_var::POST_SUBMIT,
+        url_var::DEBUG,
+    ];
+    const array SESSION_VARS_NOT_PUBLIC = [
+        url_var::SESSION_LOGGED,
+        url_var::SESSION_REDIRECT_MSG,
+        url_var::SESSION_REPORT_PDF,
+    ];
 
 
     /*
@@ -336,6 +349,8 @@ class frontend
     public string $report_name = '';
     // the step of the pdf report that a request with url_var::REPORT is doing, to name it if the report fails
     private ?msg_id $report_step_id = null;
+    // the colours and the font that the start of the page has been sent with, so that the colours of the user follow only if they differ
+    private string $loading_theme = '';
 
 
     /*
@@ -392,32 +407,7 @@ class frontend
 
         // TODO Prio 2 check if cookies are actually needed
         // resume session (based on cookies)
-        // in prod/test upgrade a plain-http request to https first, then harden the session cookie
-        // (httponly/secure/samesite, use_strict_mode and hsts on tls) before the session starts
-        server_guard::enforce_tls();
-        server_guard::harden_session();
-        session_start();
-        if (empty($_SESSION[url_var::SESSION_TOKEN])) {
-            // no (or an expired) session: create a new token so the page can be shown again
-            try {
-                $_SESSION[url_var::SESSION_TOKEN] = bin2hex(random_bytes(32));
-            } catch (RandomException $e) {
-                log_err('RandomException ' . $e->getMessage());
-            }
-        }
-        // a data change (a submit of an add, edit or delete mask) must carry the session token that
-        // every crud form emits as a hidden field; when it is missing or wrong the action is never
-        // run (fail closed against csrf), so an attacker cannot csrf a victim into a change; the
-        // recovery (show the login page for a logged in user, else the page again) is done in
-        // http/view.php based on this flag (see session_recovery_url)
-        $this->session_token_valid = self::request_token_valid($url_arr, $_SESSION[url_var::SESSION_TOKEN] ?? '');
-        if (!$this->session_token_valid) {
-            log_warning('request for mask ' . ($url_arr[url_var::MASK] ?? 0) . ' with a missing or invalid session token');
-        }
-
-        // enforce the file based IP / user whitelist activated on the server admin page;
-        // done before opening the database so an IP reject also works while the db is offline
-        server_guard::enforce();
+        $this->start_session();
 
         /*
         require __DIR__ . '/vendor/autoload.php';
@@ -454,6 +444,18 @@ class frontend
         // is skipped in http/view.php), so the user gets a helpful page instead of a hard failure
         $db_con = $this->open_db($code_name, $url_lan);
 
+        // a data change (a submit of an add, edit or delete mask) must carry the session token that
+        // every crud form emits as a hidden field; when it is missing or wrong the action is never
+        // run (fail closed against csrf), so an attacker cannot csrf a victim into a change; the
+        // recovery (show the login page for a logged in user, else the page again) is done in
+        // http/view.php based on this flag (see session_recovery_url); checked after the db open,
+        // because only the loaded types tell which view of this pod is e.g. the logout; a refused change is a finding
+        // and not written to the system log
+        $this->session_token_valid = self::request_token_valid($url_arr, $_SESSION[url_var::SESSION_TOKEN] ?? '');
+        if (!$this->session_token_valid) {
+            log_finding('request for mask ' . ($url_arr[url_var::MASK] ?? 0) . ' with a missing or invalid session token');
+        }
+
         // the language of the page for the api calls (rest_call::url_with_language) and the links,
         // which is known only after the db open has loaded the languages; only a frontend message
         // carries it, because http/setup.php starts with a backend message
@@ -461,6 +463,34 @@ class frontend
             $msg->lan = self::known_language($url_lan, $sys->typ_lst->lan, $msg);
         }
         return $db_con;
+    }
+
+    /**
+     * start the session once per request, because the cached page of a visitor needs it before the start (see
+     * public_page_or_null), and check in any case if the request is allowed
+     * @return void only if no active whitelist rejects the request
+     */
+    private function start_session(): void
+    {
+        // in prod/test upgrade a plain-http request to https first, then harden the session cookie
+        // (httponly/secure/samesite, use_strict_mode and hsts on tls) before the session starts
+        server_guard::enforce_tls();
+        if (session_status() != PHP_SESSION_ACTIVE) {
+            server_guard::harden_session();
+            session_start();
+        }
+        if (empty($_SESSION[url_var::SESSION_TOKEN])) {
+            // no (or an expired) session: create a new token so the page can be shown again
+            try {
+                $_SESSION[url_var::SESSION_TOKEN] = bin2hex(random_bytes(32));
+            } catch (RandomException $e) {
+                log_err('RandomException ' . $e->getMessage());
+            }
+        }
+
+        // enforce the file based IP / user whitelist activated on the server admin page;
+        // done before opening the database so an IP reject also works while the db is offline
+        server_guard::enforce();
     }
 
     /**
@@ -514,16 +544,38 @@ class frontend
     }
 
     /**
+     * the url of the page with the language that it is shown in, which frontend::start takes from the url of the
+     * request, so that e.g. the back page of a blocked change, whose url names no language (see http/view.php), is
+     * cached in that language and not as the page in the default language
+     *
+     * @param array $url_array the url of the page e.g. [url_var::MASK => views::LANGUAGE_SELECT]
+     * @param user_message_ui $msg_ui with the known language of the page or null for a page without language
+     * @return array the url with url_var::LANGUAGE set to the language of the page or without it if the page has none
+     */
+    static function url_with_page_language(array $url_array, user_message_ui $msg_ui): array
+    {
+        unset($url_array[url_var::LANGUAGE]);
+        if ($msg_ui->lan !== null) {
+            $url_array[url_var::LANGUAGE] = $msg_ui->lan;
+        }
+        return $url_array;
+    }
+
+    /**
      * the language of the ui texts ($mtr) of the page (see docs/llm/state-and-messages.md)
      *
      * @param string|null $url_lan the code id of the language of the page url; null if the url names none
      * @param string $cfg_lan the code id of the configured ui language
-     * @return string the language of the url if the ui texts exist in it (languages::MAIN_LANGUAGES), else the configured one
+     * @return string the language of the url if it is a language of the start pages with a translation file e.g. "zh"
+     *                or a regional variant of such a language e.g. "de_ch", else the configured one; only a language
+     *                of the list, because the url is never part of a file path
      */
     static function ui_language(?string $url_lan, string $cfg_lan): string
     {
         $result = $cfg_lan;
-        if (in_array($url_lan, languages::MAIN_LANGUAGES, true)) {
+        $page_lan_lst = [languages::DEFAULT, ...languages::DATA_LANGUAGES, ...array_keys(languages::VARIANT_BASE)];
+        $is_page_lan = in_array($url_lan, $page_lan_lst, true);
+        if ($is_page_lan and Translator::has_texts($url_lan)) {
             $result = $url_lan;
         }
         return $result;
@@ -532,7 +584,7 @@ class frontend
     /**
      * true if the request will trigger a state change through url_to_action, i.e. it is either a
      * form submit (the post submit marker, e.g. a crud change, login, signup, import or paste) or a
-     * get action mask (views::GET_ACTION_IDS: logout and error_update, which act on a plain get).
+     * get action mask (see is_get_action).
      * this is the single decision shared by the dispatch in view.php and the anti-csrf token gate
      * below, so the two can never drift apart and leave an action reachable without a token
      *
@@ -542,9 +594,29 @@ class frontend
     static function request_triggers_action(array $url_arr): bool
     {
         $is_post_action = isset($url_arr[url_var::POST_SUBMIT]);
-        $is_get_action = in_array($url_arr[url_var::MASK] ?? 0, views::GET_ACTION_IDS);
-        $result = $is_post_action || $is_get_action;
+        $result = ($is_post_action or self::is_get_action($url_arr));
         return $result;
+    }
+
+    /**
+     * @param array $url_arr the parameters given with the url for the request
+     * @return bool true if the mask acts on a plain get (views::GET_ACTION_CODE_IDS: logout and error_update)
+     */
+    static function is_get_action(array $url_arr): bool
+    {
+        $msk_code_id = url_var::view_code_id($url_arr[url_var::MASK] ?? 0);
+        return in_array($msk_code_id, views::GET_ACTION_CODE_IDS, true);
+    }
+
+    /**
+     * @param mixed $msk the id or the code id of the requested view
+     * @return bool true if an ip user may not open the view on a pod that does not permit its changes; also for an id
+     *              whose view is not known, so that the block is never weaker if the views cannot be read
+     */
+    static function view_blocked_for_ip(mixed $msk): bool
+    {
+        return url_var::is_view_unknown($msk)
+            or in_array(url_var::view_code_id($msk), views::IP_BLOCKED_MASKS_CODE_IDS, true);
     }
 
     /**
@@ -599,7 +671,7 @@ class frontend
      */
     static function redirect_url(array $url_array, user_message_ui $msg_ui): string
     {
-        $drop = array_merge([url_var::POST_SUBMIT, url_var::SESSION_TOKEN, url_var::USER], url_var::SECRET_VARS);
+        $drop = array_merge([url_var::POST_SUBMIT, url_var::USER], url_var::SECRET_VARS);
         $next_url = array_diff_key($url_array, array_flip($drop));
         // the user of the next page, which differs from the posted one after a login or logout
         $usr_id = $msg_ui->usr?->id_for_url() ?? 0;
@@ -639,7 +711,9 @@ class frontend
     static function request_token_valid(array $url_arr, string $session_token): bool
     {
         $sent_token = $url_arr[url_var::SESSION_TOKEN] ?? '';
-        $token_required = self::request_triggers_action($url_arr);
+        // an id whose view is not known can be a get action
+        $token_required = (self::request_triggers_action($url_arr)
+            or url_var::is_view_unknown($url_arr[url_var::MASK] ?? 0));
         $result = true;
         if ($token_required or $sent_token != '') {
             $result = $session_token != '' && hash_equals($session_token, $sent_token);
@@ -664,13 +738,13 @@ class frontend
         $result = null;
         if (!$token_valid and $is_logged_in) {
             $back_arr = html_base::back_url_array($url_array);
-            $result = array_merge([url_var::MASK => views::LOGIN_ID], $back_arr);
+            $result = array_merge([url_var::MASK => html_base::view_for_url(views::LOGIN)], $back_arr);
         }
         return $result;
     }
 
     /**
-     * central authorization for the admin only masks (views::ADMIN_MASK_IDS, e.g. the admin main and
+     * central authorization for the admin only masks (views::ADMIN_MASK_CODE_IDS, e.g. the admin main and
      * the complete system view): only an admin (or the higher system user, or the reserved system
      * test user that keeps the system privileges but displays like a normal user) may render or act
      * on them, so the dispatch refuses the request once here instead of relying on scattered per
@@ -684,14 +758,36 @@ class frontend
     {
         $usr = $msg_ui->usr;
         $denied = false;
-        if (in_array($view_id, views::ADMIN_MASK_IDS)) {
-            if ($usr == null
-                or (!$usr->is_admin() and !$usr->is_system() and !$usr->is_system_test())) {
+        // an id whose view is not known can be an admin view
+        if (url_var::is_view_unknown($view_id)
+            or in_array(url_var::view_code_id($view_id), views::ADMIN_MASK_CODE_IDS, true)) {
+            if ($usr == null or !$usr->can_use_admin_masks()) {
                 $msg_ui->add(msg_id::ADMIN_MASK_DENIED, []);
                 $denied = true;
             }
         }
         return $denied;
+    }
+
+    /**
+     * the admin mask check of every mask that can decide the object of a request; public, because it decides who may
+     * act on an admin mask, so it is unit tested
+     *
+     * @param int|string $view the id or the code id of the requested view
+     * @param array $url_array the url of the request with the origin and the '9'-prefixed back mask as id or code id
+     * @param user_message_ui $msg_ui with the requesting user and to tell why the admin mask is not shown
+     * @return bool true if the requested view, the origin mask or for a confirm view the back mask is an admin mask that the user may not access
+     */
+    function admin_url_denied(int|string $view, array $url_array, user_message_ui $msg_ui): bool
+    {
+        $origin_view = $url_array[url_var::ORIGIN_MASK] ?? 0;
+        $back_view = $url_array[url_var::BACK . url_var::MASK] ?? 0;
+        // a confirm view takes its object from the origin or the back mask (see dbo_for_url); the back mask of
+        // another view is only the target after e.g. a login, where the user is not known yet
+        $is_confirm = in_array(url_var::view_code_id($view), views::CONFIRM_MASKS_CODE_IDS, true);
+        return ($this->admin_mask_denied($view, $msg_ui)
+            or $this->admin_mask_denied($origin_view, $msg_ui)
+            or ($is_confirm and $this->admin_mask_denied($back_view, $msg_ui)));
     }
 
     /**
@@ -719,7 +815,8 @@ class frontend
         $db_con->open();
         if (!$db_con->is_open()) {
             log_debug($code_name . ': start db setup');
-            if ($db_con->setup()) {
+            // a web request never creates the database, because its open may fail only for a moment
+            if ($db_con->setup_on_failed_open(PHP_SAPI) and $db_con->setup()) {
                 $db_con->open();
                 if (!$db_con->is_open()) {
                     log_fatal('Cannot connect to database', 'prg_restart');
@@ -733,7 +830,7 @@ class frontend
             $db_chk = new db_check();
             $sys_msg = new backend_user_message(user_backend::system());
             if (!$db_chk->db_check($db_con, $sys_msg)) {
-                echo '\n';
+                echo "\n";
                 echo $sys_msg->all_message_text();
                 $db_con->close();
                 $db_con = null;
@@ -776,6 +873,8 @@ class frontend
                         $sys->load_type_lists($db_con, $sys_msg);
                     }
                 }
+                // the ip block and the token check compare code ids before the view cache of the frontend is loaded
+                $sys->typ_lst->load_view_code_ids($db_con, $sys_msg);
             }
 
         }
@@ -847,12 +946,13 @@ class frontend
         } else {
             $duration = microtime(true) - $this->start_time;
         }
-        // a slow page is logged, so that the developer can start improving the really time critical parts
+        // a slow page is a finding, which the developer sees in the system times, so that the really time critical
+        // parts can be improved; it is not written to the system log, because the admin cannot act on a single page
         $msg_ui = new user_message_ui(); // not reported: the page has been sent already, so a config problem only means that the fallback limits are used
         $log_level = $this->slow_request_log_level($duration, $msg_ui);
         $slow_txt = 'script ' . $sys->script . ' took ' . round($duration, 3) . ' seconds';
-        if ($log_level == sys_log_levels::WARNING_ID) {
-            log_warning($slow_txt, 'frontend->end');
+        if ($log_level == sys_log_levels::FINDING_ID) {
+            log_finding($slow_txt, 'frontend->end');
         } elseif ($log_level == sys_log_levels::DEBUG_ID) {
             log_debug($slow_txt);
         }
@@ -878,7 +978,7 @@ class frontend
      *
      * @param float $duration the seconds that the page has taken
      * @param user_message_ui $msg_ui to report a problem of reading the config
-     * @return int|null the warning id above the detail limit, the debug id above the log limit or null if fast enough
+     * @return int|null the finding id above the detail limit, the debug id above the log limit or null if fast enough
      */
     function slow_request_log_level(float $duration, user_message_ui $msg_ui): ?int
     {
@@ -889,7 +989,7 @@ class frontend
         $detail_limit = (float)($ui_sys?->cfg?->get_by($detail_names, $msg_ui, def::FALLBACK_RESPONSE_TIME_DETAIL) ?? def::FALLBACK_RESPONSE_TIME_DETAIL);
         $result = null;
         if ($duration > $detail_limit) {
-            $result = sys_log_levels::WARNING_ID;
+            $result = sys_log_levels::FINDING_ID;
         } elseif ($duration > $log_limit) {
             $result = sys_log_levels::DEBUG_ID;
         }
@@ -1064,13 +1164,14 @@ class frontend
 
         // central admin mask authorization: refuse to act on an admin only view for a non-admin user
         // and send them to the start view, so an admin action cannot be triggered without the rights
-        if ($this->admin_mask_denied($view, $msg_ui)) {
-            return [url_var::MASK => views::START_ID];
+        if ($this->admin_url_denied($view, $url_array, $msg_ui)) {
+            return self::start_view_url();
         }
 
         // an unconfirmed change to a sandbox object is first shown in the confirm change view
         // so the user can check the impact before it is written to the database; the change
         // fields stay in the url so the confirm view can show the pending change
+        $msk_code_id = url_var::view_code_id($view);
         $confirm_view = $this->confirm_view_id($view, $step);
         if ($confirm_view != 0) {
             // before showing the confirm view validate the entered data so the user gets an orange
@@ -1081,8 +1182,8 @@ class frontend
             $dbo = $this->dbo_for_url($view, $url_array);
             if ($dbo instanceof db_object_ui) {
                 $crud = match (true) {
-                    in_array($view, views::DEL_MASKS_IDS) => url_var::CRUD_DELETE,
-                    in_array($view, views::ADD_MASKS_IDS) => url_var::CRUD_CREATE,
+                    in_array($msk_code_id, views::DEL_MASKS_CODE_IDS, true) => url_var::CRUD_DELETE,
+                    in_array($msk_code_id, views::ADD_MASKS_CODE_IDS, true) => url_var::CRUD_CREATE,
                     default => url_var::CRUD_UPDATE,
                 };
                 $dbo->url_mapper($url_array, $msg_ui, $dto);
@@ -1096,9 +1197,9 @@ class frontend
             // to the page that has opened the change, or without one to the object's own view + id;
             // the start page shows no object, so a change opened there also returns to the object
             $url[url_var::ORIGIN_MASK] = $view;
-            $back_view = $url_array[url_var::BACK . url_var::MASK] ?? views::START_ID;
-            if ($back_view == views::START_ID) {
-                $url[url_var::BACK . url_var::MASK] = new views()->id_to_base_id($view);
+            $back_view = $url_array[url_var::BACK . url_var::MASK] ?? views::START_CODE;
+            if (url_var::view_code_id($back_view) === views::START_CODE) {
+                $url[url_var::BACK . url_var::MASK] = $this->base_view($view);
                 if ($id != 0) {
                     $url[url_var::BACK . url_var::ID] = $id;
                 }
@@ -1108,12 +1209,12 @@ class frontend
         }
 
         match (true) {
-            $view == views::LOGIN_ID => $url = $this->action_login($url_array, $msg_ui, $usr_ui, $do_it),
-            $view == views::SIGNUP_ID => $url = $this->action_signup($url_array, $msg_ui, $usr_ui, $do_it),
-            $view == views::LOGIN_ACTIVATE_ID => $url = $this->action_login_activate($url_array, $msg_ui, $usr_ui, $do_it),
-            $view == views::LOGOUT_ID => $url = $this->action_logout($usr_ui, $msg_ui, $do_it, $url_array),
-            $view == views::LOGIN_RESET_ID => $url = $this->action_login_reset($url_array, $msg_ui, $do_it),
-            $view == views::ERROR_UPDATE_ID => $url = $this->action_error_update($url_array, $msg_ui, $do_it),
+            $msk_code_id === views::LOGIN => $url = $this->action_login($url_array, $msg_ui, $usr_ui, $do_it),
+            $msk_code_id === views::SIGNUP => $url = $this->action_signup($url_array, $msg_ui, $usr_ui, $do_it),
+            $msk_code_id === views::LOGIN_ACTIVATE => $url = $this->action_login_activate($url_array, $msg_ui, $usr_ui, $do_it),
+            $msk_code_id === views::LOGOUT => $url = $this->action_logout($usr_ui, $msg_ui, $do_it, $url_array),
+            $msk_code_id === views::LOGIN_RESET => $url = $this->action_login_reset($url_array, $msg_ui, $do_it),
+            $msk_code_id === views::ERROR_UPDATE => $url = $this->action_error_update($url_array, $msg_ui, $do_it),
             // a button of the job lists changes the priority of a job or cancels it without a confirm view
             in_array($action, url_var::JOB_ACTIONS) and $step == url_var::STEP_CONFIRMED => $url = $this->action_job(
                 $url_array, $msg_ui, $do_it),
@@ -1127,19 +1228,19 @@ class frontend
             // explicit action overrules the crud action derived from the mask, because e.g. the delete
             // of a just added object is posted with the add mask of the object
             $action == url_var::CRUD_DELETE and $step == url_var::STEP_CONFIRMED,
-                in_array($view, views::DEL_MASKS_IDS) and $step == url_var::STEP_CONFIRMED => $url = $this->action_crud(
+                in_array($msk_code_id, views::DEL_MASKS_CODE_IDS, true) and $step == url_var::STEP_CONFIRMED => $url = $this->action_crud(
                 $url_array, $view, $msg_ui, $dto, url_var::CRUD_DELETE, $do_it),
             // a confirmed create request: triggered by an add mask or by an explicit create action
             $action == url_var::CRUD_CREATE and $step == url_var::STEP_CONFIRMED,
-                in_array($view, views::ADD_MASKS_IDS) and $step == url_var::STEP_CONFIRMED => $url = $this->action_crud(
+                in_array($msk_code_id, views::ADD_MASKS_CODE_IDS, true) and $step == url_var::STEP_CONFIRMED => $url = $this->action_crud(
                 $url_array, $view, $msg_ui, $dto, url_var::CRUD_CREATE, $do_it),
-            in_array($view, views::EDIT_MASKS_IDS) and $step == url_var::STEP_CONFIRMED => $url = $this->action_crud(
+            in_array($msk_code_id, views::EDIT_MASKS_CODE_IDS, true) and $step == url_var::STEP_CONFIRMED => $url = $this->action_crud(
                 $url_array, $view, $msg_ui, $dto, url_var::CRUD_UPDATE, $do_it),
             // the save of a calculator page writes the changed numbers without a confirm view
-            $view == views::CALCULATOR_ID and $action == url_var::ACTION_SAVE => $url = $this->action_calculator_save(
+            $msk_code_id === views::CALCULATOR and $action == url_var::ACTION_SAVE => $url = $this->action_calculator_save(
                 $url_array, $msg_ui, $do_it),
             // the submit of the import view imports the uploaded json file without a confirm view
-            $view == views::IMPORT_ID => $url = $this->action_import_upload($upload, $is_uploaded, $msg_ui, $do_it),
+            $msk_code_id === views::IMPORT => $url = $this->action_import_upload($upload, $is_uploaded, $msg_ui, $do_it),
             default =>$this->log_ignored_write_step($view, $step, $msg_ui)
         };
 
@@ -1170,9 +1271,27 @@ class frontend
     {
         $result = $view;
         if (($view == 0 or $view == '' or $view == null or $view == 'null') and $id == 0) {
-            $result = views::START_ID;
+            $result = html_base::view_for_url(views::START_CODE);
         }
         return $result;
+    }
+
+    /**
+     * @return array the url of the start view, the next page of an action without a back target
+     */
+    private static function start_view_url(): array
+    {
+        return [url_var::MASK => html_base::view_for_url(views::START_CODE)];
+    }
+
+    /**
+     * @param mixed $view the id or the code id of an add, edit or del mask e.g. the origin mask of the url
+     * @return int|string the default view of the object that the mask changes, 0 if the mask has no such view
+     */
+    private function base_view(mixed $view): int|string
+    {
+        $base_code_id = new views()->system_to_base(url_var::view_code_id($view));
+        return $base_code_id == '' ? 0 : html_base::view_for_url($base_code_id);
     }
 
     /**
@@ -1332,41 +1451,18 @@ class frontend
                 'frontend->url_to_html');
         }
 
-        // get the view, id and code if the view code id or id is used
-        if (is_numeric($view)) {
-            $view_id = $view;
-            $msk = $this->dto->typ_lst_cache->get_view_by_id($view_id);
-            // a view id that the cache does not know is reported and answered with the start view
-            // like the code id below, because rendering without a view would fatal
-            if ($msk == null) {
-                log_err('view with id ' . $view_id . ' not found');
-                $view_id = views::START_ID;
-                $view_code_id = views::START_CODE;
-            } else {
-                $view_code_id = $msk->code_id;
-            }
-        } else {
-            $msk = $this->dto->typ_lst_cache->get_view($view);
-            if ($msk == null) {
-                log_err('view ' . $view . ' not found');
-                $view_id = views::START_ID;
-                $view_code_id = views::START_CODE;
-            } else {
-                $view_id = $msk->id();
-                $view_code_id = $view;
-            }
-        }
-
-        // central admin mask authorization: an admin only view is shown to no one but an admin (or
-        // system) user, so a non-admin request is sent to the start view with a message instead of
-        // rendering the admin page (which would otherwise leak the admin content to anyone)
-        if ($this->admin_mask_denied($view_id, $msg_ui)) {
-            $view_id = views::START_ID;
-            $view_code_id = views::START_CODE;
-        }
+        [$view_id, $view_code_id] = $this->permitted_view($view, $url_array, $msg_ui);
 
         $url_array = $this->url_with_selected_phrase($url_array, $view_code_id, $dto, $msg_ui);
         $id = $url_array[url_var::ID] ?? 0;
+
+        // a view of a phrase without a phrase has nothing to show, and e.g. the table would stop after the loading
+        // start, so the user selects the phrase with the search first; an id that is not found is reported by the load
+        if ($this->is_phrase_missing($view_id, $id)) {
+            $msg_ui->add_with_severity(msg_id::SEARCH_PHRASE_FIRST, [], msg_id::INFO);
+            $view_code_id = views::WORD_FIND;
+            $view_id = url_var::view_id($view_code_id);
+        }
 
         // select the main object to display (object-type-aware also for a confirm view, see dbo_for_url)
         $dbo = $this->dbo_for_url($view_id, $url_array);
@@ -1385,7 +1481,9 @@ class frontend
         // so the user can check the change before it is written to the database; without the submit
         // marker the url just renders the requested form, e.g. the add view with the given values
         if ($action != null and $step <= 0 and array_key_exists(url_var::POST_SUBMIT, $url_array)) {
-            $confirm_view_id = $this->confirm_view_id($view_id, url_var::STEP_CONFIRM);
+            // the id on this pod, which is 0 if the view cache does not know the confirm view
+            $confirm_code_id = url_var::view_code_id($this->confirm_view_id($view_id, url_var::STEP_CONFIRM));
+            $confirm_view_id = url_var::view_id($confirm_code_id);
             if ($confirm_view_id != 0) {
                 $view_id = $confirm_view_id;
             }
@@ -1393,6 +1491,8 @@ class frontend
 
         // get the main object to display
         $this->load_page_start();
+        // true if the object has got the values of the url, which gives e.g. the phrases of a value only by their id
+        $url_mapped = false;
         if ($id != 0) {
             // load the object from the database unless the url carries object field values (e.g. a
             // form submit, a confirm view url or a prefilled edit link), because a control var like
@@ -1431,6 +1531,7 @@ class frontend
                     $dbo->load_by_id($id, $msg_ui, $api_par, $usr_id);
                 }
                 $dbo->url_mapper($obj_url_array, $msg_ui, $dto);
+                $url_mapped = true;
             }
         } else {
             // an object without an id is not yet in the database (e.g. the page shown after the
@@ -1438,11 +1539,16 @@ class frontend
             // without this the page of the just entered object would render empty
             if ($this->url_has_object_values($url_array) and $dbo instanceof db_object_ui) {
                 $dbo->url_mapper($url_array, $msg_ui, $dto);
+                $url_mapped = true;
             }
             // get last term used by the user or a default value
             if ($usr != null) {
                 $wrd = $usr->last_term();
             }
+        }
+        // e.g. the preset phrase of the add value view, whose name the url does not carry
+        if ($url_mapped and !$test_mode and $dbo instanceof sandbox_value_ui) {
+            $dbo->load_missing_phrase_names($msg_ui);
         }
         $this->load_page_end();
 
@@ -1455,7 +1561,7 @@ class frontend
         // select the view
         // an edit or del mask is the view that the user has requested, so it is never overwritten here
         // and only a view that the user has selected for the object needs to be saved
-        if (in_array($view_id, views::EDIT_DEL_MASKS_IDS)) {
+        if (in_array(url_var::view_code_id($view_id), views::EDIT_DEL_MASKS_CODE_IDS, true)) {
             // TODO Prio 2 move as much a possible to backend functions
             if ($dbo->id() === 0 or $dbo->id() === '' or $dbo->id() === null) {
                 $result .= log_err("id of " . library::class_to_name($dbo::class) . " is empty", "view.php", '',
@@ -1484,6 +1590,13 @@ class frontend
                     $this->report_step(msg_id::CALCULATOR_REPORT_STEP_LOAD);
                 }
                 $this->load_page_start();
+                // a page without a phrase in the url, e.g. the table editor, gets an empty word, because the
+                // components stop on an untyped phrase, so that the page would never follow the loading start;
+                // the menu offers no other views for it
+                $menu_dbo = $dbo;
+                if ($dbo instanceof phrase_ui) {
+                    $dbo = new word_ui();
+                }
                 $msk_ui->add_page_cache($dbo, $msg_ui, $dto);
                 $this->load_page_end();
                 $this->report_pdf = $this->report_of_url($is_report, $dbo, $msg_ui, $dto);
@@ -1500,13 +1613,13 @@ class frontend
                 } elseif (!$is_report) {
                     $html = new html_base();
                     $result .= $html->header($title, $msg_ui, '', $lan);
-                    if (!in_array($view_id, views::NO_NAVBAR_IDS)) {
+                    if (!in_array(url_var::view_code_id($view_id), views::NO_NAVBAR_CODE_IDS, true)) {
                         $logged_in = $usr !== null && !$usr->is_ip_only();
                         $result .= $html->navbar($view_id, $url_array,
                             $logged_in ? $usr->name() : null,
                             $logged_in ? $usr->navbar_role() : null,
                             ($logged_in and $usr->is_admin()),
-                            $this->edit_menu($dbo, $msk_ui, $url_array, $dto, $msg_ui));
+                            $this->edit_menu($menu_dbo, $msk_ui, $url_array, $dto, $msg_ui));
                     }
                     $result .= $html->main($dsp_text);
                     $result .= $this->user_msg_html($msg_ui);
@@ -1519,6 +1632,49 @@ class frontend
         }
 
         return $result;
+    }
+
+    /**
+     * @param int|string $view the id or the code id of the requested view
+     * @param array $url_array the url of the request with the origin and the back mask that a confirm view shows
+     * @param user_message_ui $msg_ui with the requesting user and to tell why an admin view is not shown
+     * @return array the id and the code id of the view to show, which is the start view if the view is not known or if
+     *               the user may not see it
+     */
+    private function permitted_view(int|string $view, array $url_array, user_message_ui $msg_ui): array
+    {
+        if (is_numeric($view)) {
+            $view_id = $view;
+            $msk = $this->dto->typ_lst_cache->get_view_by_id($view_id);
+            // a view id that the cache does not know is reported and answered with the start view
+            // like the code id below, because rendering without a view would fatal
+            if ($msk == null) {
+                log_err('view with id ' . $view_id . ' not found');
+                $view_id = url_var::view_id(views::START_CODE);
+                $view_code_id = views::START_CODE;
+            } else {
+                $view_code_id = $msk->code_id;
+            }
+        } else {
+            $msk = $this->dto->typ_lst_cache->get_view($view);
+            if ($msk == null) {
+                log_err('view ' . $view . ' not found');
+                $view_id = url_var::view_id(views::START_CODE);
+                $view_code_id = views::START_CODE;
+            } else {
+                $view_id = $msk->id();
+                $view_code_id = $view;
+            }
+        }
+
+        // central admin mask authorization: an admin only view is shown to no one but an admin (or
+        // system) user, so a non-admin request is sent to the start view with a message instead of
+        // rendering the admin page (which would otherwise leak the admin content to anyone)
+        if ($this->admin_url_denied($view_id, $url_array, $msg_ui)) {
+            $view_id = url_var::view_id(views::START_CODE);
+            $view_code_id = views::START_CODE;
+        }
+        return [$view_id, $view_code_id];
     }
 
     /**
@@ -1545,15 +1701,101 @@ class frontend
      *
      * @param user_message_ui $msg_ui the message of this request that names the requesting user
      * @param float $start_time the start of the request, from which the loading text counts the seconds
+     * @param msg_id|null $step the first step that is no api call e.g. the user data of the setup
      * @return void
      */
-    function send_loading_start(user_message_ui $msg_ui, float $start_time): void
+    function send_loading_start(user_message_ui $msg_ui, float $start_time, ?msg_id $step = null): void
     {
+        global $mtr;
+        $this->loading_theme = new html_base()->theme_style(new user_message_ui()); // not reported: the loading start reports the messages
         $this->send_at_once($this->loading_start($msg_ui, $start_time));
         // from now on each api call shows its step below the loading text (see rest_call::send_loading_step)
         if ($this->dto != null) {
             $this->dto->loading_since = $start_time;
+            // and the creation of the html after the api calls shows its step once per period (rest_call::send_build_step)
+            $this->dto->loading_last = $start_time;
+            $this->dto->loading_period = $this->response_target($msg_ui);
         }
+        if ($step != null) {
+            rest_call::send_loading_text($mtr->txt($step));
+        }
+    }
+
+    /**
+     * create the cache of this request before the setup, so that a plain page can be started before the setup
+     * (with the language of the page for its links) and the api calls of the setup show their step
+     *
+     * @param user_message_ui $msg_ui with the language of the page
+     * @return data_object the cache, which the caller publishes as $ui_sys
+     */
+    function start_cache(user_message_ui $msg_ui): data_object
+    {
+        if ($this->dto == null) {
+            $this->dto = new data_object();
+        }
+        $this->dto->lan = $msg_ui->lan;
+        return $this->dto;
+    }
+
+    /**
+     * load the session user and the types e.g. the languages for the navbar of a page that is no view e.g. http/docs.php
+     *
+     * @param sql_db $db_con the connection of the start, because without a database the user is not known
+     * @param user_message_ui $msg_ui to set the user and to collect the load problems
+     * @param int $debug the debug level of the url, which the frontend reads only from its cache
+     * @return array the name and the role of the logged-in user, both null without a login, and true for an admin
+     */
+    function page_user(sql_db $db_con, user_message_ui $msg_ui, int $debug): array
+    {
+        $result = [null, null, false];
+        if ($db_con->is_open()) {
+            $usr = new user_backend();
+            $msg = new backend_user_message(); // the user of the message is not yet known
+            $usr->get($msg);
+            if ($usr->id() > 0) {
+                $usr_ui = new user_ui();
+                $usr_ui->set_from_json($usr->api_json([], $msg), $msg_ui);
+                $msg_ui->usr = $usr_ui;
+                $this->load_cache($msg_ui);
+                $this->start_cache($msg_ui)->debug = $debug;
+                if (!$usr_ui->is_ip_only()) {
+                    $result = [$usr_ui->name(), $usr_ui->navbar_role(), $usr_ui->is_admin()];
+                }
+            }
+            // e.g. a failed load of the session user is shown to the user like the other load problems
+            $msg_ui->merge($msg);
+        }
+        return $result;
+    }
+
+    /**
+     * send the colours and the font of the user, if the page has been started with others before the config was loaded
+     *
+     * @param user_message_ui $msg_ui to report a colour of the config that css could misread
+     * @return void
+     */
+    function send_loading_theme(user_message_ui $msg_ui): void
+    {
+        $theme = $this->theme_update($this->loading_theme, $msg_ui);
+        if ($theme != '') {
+            // like the loading end a style in the body, because the head has been sent
+            echo $theme;
+            flush();
+        }
+    }
+
+    /**
+     * @param string $sent the style with the colours and the font that the start of the page has been sent with
+     * @param user_message_ui $msg_ui to report a colour of the config that css could misread
+     * @return string the style with the colours and the font of the user or an empty string if they are the sent ones
+     */
+    function theme_update(string $sent, user_message_ui $msg_ui): string
+    {
+        $theme = new html_base()->theme_style($msg_ui);
+        if ($theme == $sent) {
+            $theme = '';
+        }
+        return $theme;
     }
 
     /**
@@ -1726,17 +1968,73 @@ class frontend
      */
     function loading_start(user_message_ui $msg_ui, float $start_time): string
     {
-        global $ui_sys;
-        $names = [triples::RESPONSE_TIME, words::TARGET, words::FRONTEND, words::BEHAVIOUR];
-        $delay = (float)$ui_sys->cfg->get_by($names, $msg_ui, def::FALLBACK_RESPONSE_TIME_TARGET);
+        $delay = $this->response_target($msg_ui);
         $since = (int)round(microtime(true) - $start_time + $delay);
         return new html_base()->loading_start($delay, $since, $msg_ui);
+    }
+
+    /**
+     * @param user_message_ui $msg_ui to report a problem of reading the config
+     * @return float the seconds of the response time target of the frontend e.g. after which the loading text is shown
+     */
+    private function response_target(user_message_ui $msg_ui): float
+    {
+        global $ui_sys;
+        $names = [triples::RESPONSE_TIME, words::TARGET, words::FRONTEND, words::BEHAVIOUR];
+        // a plain page is started before the config of the user is loaded (see start_cache)
+        $delay = $ui_sys?->cfg?->get_by($names, $msg_ui, def::FALLBACK_RESPONSE_TIME_TARGET);
+        return (float)($delay ?? def::FALLBACK_RESPONSE_TIME_TARGET);
     }
 
 
     /*
      * cached page
      */
+
+    /**
+     * the cached page of a visitor without login, read with the database user that can only read these pages, so that
+     * such a request has no connection that can read e.g. the data of a user
+     *
+     * @param array $url_array the parsed url as an array
+     * @param string $ip_addr the ip address of the request, which can be blocked
+     * @return string|null the html page or null if the request needs the normal way (see start), which tells the reason
+     */
+    function public_page_or_null(array $url_array, string $ip_addr): ?string
+    {
+        global $db_con;
+        global $sys;
+
+        $result = null;
+        $this->start_session();
+        $db_con = new sql_db();
+        $db_con->db_type = SQL_DB_TYPE;
+        if (self::can_be_public_page($url_array, $_SESSION) and $db_con->open_as_cache_user()) {
+            $msg = new backend_user_message(user_backend::system()); // not reported: a problem leads to the normal way
+            $msg_ui = new user_message_ui(); // not reported: a problem leads to the normal way
+            // an unknown language has no cached page
+            $msg_ui->lan = self::url_language($url_array);
+            $sys->typ_lst->load_view_code_ids($db_con, $msg);
+            new user_backend()->ip_check($ip_addr, $msg);
+            if ($msg->is_ok()) {
+                $result = $this->cached_page_or_null($url_array, $msg_ui);
+            }
+            $db_con->close();
+        }
+        return $result;
+    }
+
+    /**
+     * public, because it decides about the rights, so it is unit tested
+     * @param array $url_array the parsed url as an array
+     * @param array $session the vars of the php session
+     * @return bool true if the request can be answered with the cached page that all visitors without login get
+     */
+    static function can_be_public_page(array $url_array, array $session): bool
+    {
+        $url_vars = array_intersect(array_keys($url_array), self::URL_VARS_NOT_PUBLIC);
+        $session_vars = array_intersect(array_keys($session), self::SESSION_VARS_NOT_PUBLIC);
+        return ($url_vars == [] and $session_vars == []);
+    }
 
     /**
      * the fast path of the request routing that serves an already cached html page
@@ -1761,7 +2059,9 @@ class frontend
         $usr_id = self::session_user_id();
         $uses_sandbox = (($msg_ui->usr?->uses_sandbox ?? false) and $usr_id == 0);
         if (!$uses_sandbox) {
-            $url_key = $this->url_cache_key($url_array, $usr_id);
+            // the key names the language that the page is shown in, also if http/view.php has replaced the url
+            $key_url = self::url_with_page_language($url_array, $msg_ui);
+            $url_key = $this->url_cache_key($key_url, $usr_id);
             if ($url_key != '') {
                 $cac_page = new db_cache_page();
                 // TODO Prio 1 avoid the backend bridge
@@ -1859,7 +2159,9 @@ class frontend
         // an action request is always rendered live because the data has just been changed
         $url_key = '';
         if (!$is_action) {
-            $url_key = $this->url_cache_key($url_array, $usr_id);
+            // the key names the language that the page is shown in, also if http/view.php has replaced the url
+            $key_url = self::url_with_page_language($url_array, $msg_ui);
+            $url_key = $this->url_cache_key($key_url, $usr_id);
         }
         // a page that shows a user but is keyed without one - e.g. a render without a php session
         // like a workflow test or a page refresh job - would become the standard page of everybody
@@ -1899,7 +2201,7 @@ class frontend
                 $result = $this->url_to_html($url_array, $msg_ui, $dto);
                 // the time of this message is the rendering, so that the next one is only the cache write
                 log_debug('page rendered for ' . $url_key, url_var::DEBUG_LEVEL_MAIN_STEP);
-                $this->save_html_page($cac_page, $url_key, $result);
+                $this->save_html_page($cac_page, $url_key, $result, $usr_id);
             }
         } else {
             if ($cached_html !== null) {
@@ -1972,11 +2274,15 @@ class frontend
 
         $result = '';
         $mask_id = $url_array[url_var::MASK] ?? 0;
+        // a view named by its code id e.g. by the short url /settings shares the cached page of its id
+        if (is_string($mask_id)) {
+            $mask_id = html_base::view_for_url($mask_id);
+        }
         // e.g. the user page names its user by url_var::USER_TO_EDIT or by the id of an old link;
         // a group id is keyed as the database uses it, so its short and its long url form share
         // one cached page
         $obj_id = url_var::object_id($url_array);
-        if (in_array((int)$mask_id, views::GROUP_ID_MASKS_IDS)) {
+        if (in_array(url_var::view_code_id($mask_id), views::GROUP_ID_MASKS_CODE_IDS, true)) {
             $obj_id = group_id_url::from_url($obj_id);
         }
         $lan = $url_array[url_var::LANGUAGE] ?? '';
@@ -2014,9 +2320,7 @@ class frontend
                 $is_view_only = false;
             }
         }
-        // the checks below know the views by their id, so a view named by its code id e.g. the login
-        // link m=login of the static start page is rendered live, because its back part would be lost
-        if (!is_numeric($mask_id)) {
+        if (!$this->is_view_cacheable($mask_id, $obj_id, $back_par)) {
             $is_view_only = false;
         }
         // 'nc=1' (or 'nocache=1' in the human-readable url) switches the cache off for this request:
@@ -2028,28 +2332,6 @@ class frontend
         // the pod setting from config.yaml switches the html page cache off for all requests;
         // an empty key covers read and write, because a page is only cached with a non-empty key
         if (!($cfg?->page_cache_allowed() ?? true)) {
-            $is_view_only = false;
-        }
-        // a request that shows a change or process step view is not cached
-        if (in_array($mask_id, views::CHANGE_MASKS_IDS)) {
-            $is_view_only = false;
-        }
-        // a process step view is not cached, unless it is a login or signup form: the plain form has
-        // no started process step, its per-session token is stripped and restored by db_cache_page and
-        // the submit is a POST action that is never cached (see views::PAGE_CACHE_ALLOWED_MASKS_IDS)
-        if (in_array($mask_id, views::PROCESS_STEP_MASKS_IDS)
-            and !in_array($mask_id, views::PAGE_CACHE_ALLOWED_MASKS_IDS)) {
-            $is_view_only = false;
-        }
-        // a login or signup form with a back part is rendered live to keep the return to the calling page
-        if (in_array($mask_id, views::PAGE_CACHE_ALLOWED_MASKS_IDS) and $back_par != []) {
-            $is_view_only = false;
-        }
-        if (in_array($mask_id, views::GET_ACTION_IDS)) {
-            $is_view_only = false;
-        }
-        // a view of the live state of the pod e.g. the admin dashboard is always created again
-        if (in_array($mask_id, views::LIVE_MASKS_IDS)) {
             $is_view_only = false;
         }
         if ($is_view_only) {
@@ -2094,6 +2376,51 @@ class frontend
     }
 
     /**
+     * @param int|string $mask_id the id of the requested view or a code id that this pod does not know
+     * @param int|string $obj_id the id of the requested object, 0 if the url names none
+     * @param array $back_par the back part of the url
+     * @return bool false if the page of the view must always be created again
+     */
+    private function is_view_cacheable(int|string $mask_id, int|string $obj_id, array $back_par): bool
+    {
+        $msk_code_id = url_var::view_code_id($mask_id);
+        $result = true;
+        // a code id that this pod does not know is rendered live to report it, and the checks below would
+        // not exclude e.g. a change view if the views of this pod are not loaded
+        if (!is_numeric($mask_id) or url_var::is_view_unknown($mask_id)) {
+            $result = false;
+        }
+        // a request that shows a change or process step view is not cached
+        if (in_array($msk_code_id, views::CHANGE_MASKS_CODE_IDS, true)) {
+            $result = false;
+        }
+        // a process step view is not cached, unless it is a login or signup form: the plain form has
+        // no started process step, its per-session token is stripped and restored by db_cache_page and
+        // the submit is a POST action that is never cached (see views::PAGE_CACHE_ALLOWED_MASKS_CODE_IDS)
+        $is_cache_allowed = in_array($msk_code_id, views::PAGE_CACHE_ALLOWED_MASKS_CODE_IDS, true);
+        if (in_array($msk_code_id, views::PROCESS_STEP_MASKS_CODE_IDS, true) and !$is_cache_allowed) {
+            $result = false;
+        }
+        // a login or signup form with a back part is rendered live to keep the return to the calling page
+        if ($is_cache_allowed and $back_par != []) {
+            $result = false;
+        }
+        if (in_array($msk_code_id, views::GET_ACTION_CODE_IDS, true)) {
+            $result = false;
+        }
+        // a view of the live state of the pod e.g. the admin dashboard is always created again
+        if (in_array($msk_code_id, views::LIVE_MASKS_CODE_IDS, true)) {
+            $result = false;
+        }
+        // the search shown instead has a hint, which a cached page would lose; never saved, so the check
+        // of the cache before the view types are loaded (see cached_page_or_null) finds no page
+        if ($this->is_phrase_missing((int)$mask_id, $obj_id)) {
+            $result = false;
+        }
+        return $result;
+    }
+
+    /**
      * create the html notification for the user messages of the current request
      * used to render the message into a live page, to add it to a page loaded from the cache
      * and to keep it for the page after the redirect of an action (see http/view.php)
@@ -2110,8 +2437,8 @@ class frontend
             if ($msg_txt === '') {
                 $msg_txt = $msg_ui->get_last_message();
             }
-            // an info of a request without an issue confirms a done action e.g. a saved setting
-            $is_success = false;
+            // an info of a request without an issue confirms a done action e.g. a saved setting, and a hint is green too
+            $is_success = ($msg_ui->is_ok() and $msg_ui->is_hint());
             $info_html = '';
             if ($msg_txt === '') {
                 $info_html = $msg_ui->get_last_info_html();
@@ -2123,7 +2450,7 @@ class frontend
             } elseif ($msg_txt !== '') {
                 if ($msg_ui->has_msg_id(msg_id::PASSWORD_WRONG)) {
                     $reset_link = $html->ref(
-                        api::RESET_SCRIPT,
+                        $html->view_url(views::LOGIN_RESET),
                         msg_id::PASSWORD_WRONG->value,
                         msg_id::PASSWORD_WRONG_TITLE->value
                     );
@@ -2199,12 +2526,14 @@ class frontend
      * @param db_cache_page $cac_page the cache page object used to check the cache
      * @param string $url_key the canonical cache key of the request
      * @param string $html the rendered html page that should be cached
+     * @param int $usr_id the id of the logged-in user of this request, 0 for a request without login
      * @return void
      */
     function save_html_page(
         db_cache_page $cac_page,
         string        $url_key,
-        string        $html
+        string        $html,
+        int           $usr_id
     ): void
     {
         // store the page with the session token replaced by a placeholder so the shared cache does
@@ -2214,7 +2543,7 @@ class frontend
         // and must never be repeated to another user (see add_user_msg)
         $html = db_cache_page::strip_user_msg($html);
         $save_msg = new backend_user_message(user_backend::system());
-        $cac_page->save_html($url_key, $html, $save_msg);
+        $cac_page->save_html($url_key, $html, $save_msg, usr_id: $usr_id);
         if (!$save_msg->is_ok()) {
             log_warning('caching the html page for ' . $url_key
                 . ' failed because ' . $save_msg->get_message());
@@ -2263,6 +2592,10 @@ class frontend
             $cac_cfg->del_by_user($usr_id, $del_msg);
         } elseif ($cfg_outdated) {
             $cac_cfg->del_by_types(config_numbers::CACHE_TYPES, $del_msg);
+        }
+        // the answer of the config api is built from the cached config values (api/config)
+        if ($cfg_outdated) {
+            $cac_page->del_api(config_numbers::class, $del_msg, $del_usr_id);
         }
         if (!$del_msg->is_ok()) {
             log_warning('removing the cached pages after a change of user ' . $usr_id
@@ -2418,7 +2751,7 @@ class frontend
             server_guard::enforce_user((string)$usr_ui->id(), $usr_name);
             // without a back target show the start view after the login, not the login view again
             $back_array = html_base::url_par_from_back_part($url_array);
-            $next_url = empty($back_array) ? [url_var::MASK => views::START_ID] : $back_array;
+            $next_url = empty($back_array) ? self::start_view_url() : $back_array;
         } else {
             // strip credentials so they don't leak into the rendered page; preserve the mask and 9-prefixed back params
             $next_url = $url_array;
@@ -2527,7 +2860,7 @@ class frontend
 
         if ($signed_up) {
             $back_array = html_base::url_par_from_back_part($url_array);
-            $next_url = empty($back_array) ? [url_var::MASK => views::START_ID] : $back_array;
+            $next_url = empty($back_array) ? self::start_view_url() : $back_array;
         } else {
             // strip passwords so they don't leak into the rendered page; preserve mask and 9-prefixed back params
             $next_url = $url_array;
@@ -2714,7 +3047,7 @@ class frontend
 
         if ($activated) {
             $back_array = html_base::url_par_from_back_part($url_array);
-            $next_url = empty($back_array) ? [url_var::MASK => views::START_ID] : $back_array;
+            $next_url = empty($back_array) ? self::start_view_url() : $back_array;
         } else {
             $next_url = $url_array;
             unset($next_url[url_var::USER_PASSWORD], $next_url[url_var::USER_PASSWORD_HUMAN]);
@@ -2749,7 +3082,7 @@ class frontend
         $usr_ui = new user_ui();
         // keep the '9'-prefixed back target of the logout request in the logout page url, so the
         // logout page (and a login from there) can send the user back to the original page
-        $url = [url_var::MASK => views::LOGOUT_ID];
+        $url = [url_var::MASK => html_base::view_for_url(views::LOGOUT)];
         foreach ($url_array as $key => $val) {
             if (str_starts_with($key, url_var::BACK)) {
                 $url[$key] = $val;
@@ -2913,7 +3246,7 @@ class frontend
 
         // the same next page in both cases; a real account received the reset link (with its id and
         // key) by email, so the redirect carries no user id, which would leak that the account exists
-        return [url_var::MASK => views::LOGIN_ID];
+        return [url_var::MASK => html_base::view_for_url(views::LOGIN)];
     }
 
     /**
@@ -2957,7 +3290,7 @@ class frontend
         unset($next_url[url_var::ID]);
         unset($next_url[rest_ctrl::PAR_LOG_STATUS]);
         unset($next_url[url_var::POST_SUBMIT]);
-        $next_url[url_var::MASK] = views::ERROR_UPDATE_ID;
+        $next_url[url_var::MASK] = html_base::view_for_url(views::ERROR_UPDATE);
         return $next_url;
     }
 
@@ -2976,18 +3309,19 @@ class frontend
      *
      * @param int|string $view the requested edit / add / delete mask
      * @param string $step the user process step; only STEP_CONFIRM needs a confirm view
-     * @return int the confirm view id or 0 if the change does not need a confirm step
+     * @return int|string the confirm view as html_base::view_for_url names it or 0 if the change does not need a confirm step
      */
-    private function confirm_view_id(int|string $view, string $step): int
+    private function confirm_view_id(int|string $view, string $step): int|string
     {
         $confirm_view = 0;
+        $msk_code_id = url_var::view_code_id($view);
         if ($step == url_var::STEP_CONFIRM) {
-            if (in_array($view, views::ADD_MASKS_IDS)) {
-                $confirm_view = views::CONFIRM_ADD_ID;
-            } elseif (in_array($view, views::EDIT_MASKS_IDS)) {
-                $confirm_view = views::CONFIRM_EDIT_ID;
-            } elseif (in_array($view, views::DEL_MASKS_IDS)) {
-                $confirm_view = views::CONFIRM_DEL_ID;
+            if (in_array($msk_code_id, views::ADD_MASKS_CODE_IDS, true)) {
+                $confirm_view = html_base::view_for_url(views::CONFIRM_ADD);
+            } elseif (in_array($msk_code_id, views::EDIT_MASKS_CODE_IDS, true)) {
+                $confirm_view = html_base::view_for_url(views::CONFIRM_EDIT);
+            } elseif (in_array($msk_code_id, views::DEL_MASKS_CODE_IDS, true)) {
+                $confirm_view = html_base::view_for_url(views::CONFIRM_DEL);
             }
         }
         return $confirm_view;
@@ -3118,7 +3452,7 @@ class frontend
             if (url_var::ref_rows($open_url) != [] or url_var::triple_rows($open_url) != []) {
                 // the new phrase exists now, so the retry of its open rows changes it instead of adding it again
                 if ($is_phrase and $crud == url_var::CRUD_CREATE) {
-                    $open_url[url_var::MASK] = $dbo instanceof triple_ui ? views::TRIPLE_EDIT_ID : views::WORD_EDIT_ID;
+                    $open_url[url_var::MASK] = html_base::view_for_url($dbo::VIEW_EDIT);
                     $open_url[url_var::ID] = $dbo->id();
                 }
                 return $open_url;
@@ -3260,7 +3594,7 @@ class frontend
         global $mtr;
         $html = new html_base();
         $unit = $this->calculator_unit_text($url_array, $field);
-        $val_url = $html->url_back(views::VALUE, (string)$url_array[url_var::GROUP . $field], $url_array);
+        $val_url = $html->url_back_as_named(views::VALUE, (string)$url_array[url_var::GROUP . $field], $url_array);
         // both numbers in the same format, because the entered one can be e.g. "1e1" or "9.50"
         $new_num = $html->number_value((float)$url_array[url_var::NUMERIC_VALUE . $field]);
         $old_num = $html->number_value((float)$url_array[url_var::PRE . url_var::NUMERIC_VALUE . $field]);
@@ -3343,19 +3677,24 @@ class frontend
      * the phrase id of the repeated phrase behind the phrase id of the instance (see calculator_json.js numberField)
      *
      * @param array $url_array the submitted calculator form
-     * @param user_message_ui $msg_ui to report a phrase id that is not a number
+     * @param user_message_ui $msg_ui to report a phrase id that is not a number or a verb missing in the cache
      * @return triple_ui[] per field key, which is the phrase id of the instance, the triple "instance is a repeated phrase"
      */
     function calculator_new_links(array $url_array, user_message_ui $msg_ui): array
     {
+        global $ui_sys;
         $result = [];
+        $is_id = $ui_sys?->typ_lst_cache?->vrb?->id(verbs::IS) ?? 0;
         foreach ($this->calculator_field_vars($url_array, url_var::PHRASE_TO) as $field => $to_id) {
             if (filter_var($to_id, FILTER_VALIDATE_INT) === false) {
                 $msg_ui->add(msg_id::URL_VALUE_NOT_NUMERIC, [msg_id::VAR_VALUE => $to_id]);
+            } elseif ($is_id <= 0) {
+                log_err_msg_ui('the verb ' . verbs::IS . ' is missing in the cache, so the instance ' . $field
+                    . ' is not linked to its repeated phrase', $msg_ui);
             } else {
                 $trp = new triple_ui();
                 $trp->set_from_by_id((int)$field, $msg_ui);
-                $trp->set_verb_by_id(verbs::IS_ID);
+                $trp->set_verb_by_id($is_id);
                 $trp->set_to_by_id((int)$to_id, $msg_ui);
                 $result[$field] = $trp;
             }
@@ -3415,7 +3754,7 @@ class frontend
     {
         global $mtr;
         $html = new html_base();
-        $val_url = $html->url_back(views::VALUE, (string)$val->id(), $url_array);
+        $val_url = $html->url_back_as_named(views::VALUE, (string)$val->id(), $url_array);
         $new_num = $html->number_value((float)$url_array[url_var::NUMERIC_VALUE . $field]);
         // the label is the only free text and therefore filled in last, so it never fills a placeholder itself
         $vars = [
@@ -3509,9 +3848,9 @@ class frontend
      */
     private function is_setting_save(array $url_array, string $crud): bool
     {
-        $back_mask = (int)($url_array[url_var::BACK . url_var::MASK] ?? 0);
+        $back_code_id = url_var::view_code_id($url_array[url_var::BACK . url_var::MASK] ?? 0);
         $is_write = in_array($crud, [url_var::CRUD_UPDATE, url_var::CRUD_CREATE]);
-        return ($is_write and $back_mask == views::SYSTEM_CONFIG_ID);
+        return ($is_write and $back_code_id === views::SYSTEM_CONFIG);
     }
 
     /**
@@ -3559,7 +3898,7 @@ class frontend
                 $msg_ui->add_message_text($del_msg->get_message());
             }
         }
-        return [url_var::MASK => views::SYSTEM_CONFIG_ID];
+        return [url_var::MASK => html_base::view_for_url(views::SYSTEM_CONFIG)];
     }
 
     /**
@@ -3578,7 +3917,7 @@ class frontend
         if ($do_it) {
             $done = $this->import_confirmed($url_array, $msg_ui);
         }
-        $back_mask = $url_array[url_var::BACK . url_var::MASK] ?? views::IMPORT_WIKIDATA_ID;
+        $back_mask = $url_array[url_var::BACK . url_var::MASK] ?? html_base::view_for_url(views::IMPORT_WIKIDATA);
         if ($done) {
             $result = [url_var::MASK => $back_mask];
             if (array_key_exists(url_var::BACK . url_var::ID, $url_array)) {
@@ -3586,7 +3925,7 @@ class frontend
             }
         } else {
             $result = $url_array;
-            $result[url_var::MASK] = views::IMPORT_PREVIEW_ID;
+            $result[url_var::MASK] = html_base::view_for_url(views::IMPORT_PREVIEW);
             unset($result[url_var::ACTION], $result[url_var::STEP], $result[url_var::IMPORT_CHECKSUM]);
             unset($result[url_var::POST_SUBMIT]);
         }
@@ -3637,7 +3976,7 @@ class frontend
      */
     private function action_import_upload(array $upload, bool $is_uploaded, user_message_ui $msg_ui, bool $do_it): array
     {
-        $result = [url_var::MASK => views::IMPORT_ID];
+        $result = [url_var::MASK => html_base::view_for_url(views::IMPORT)];
         if ($do_it) {
             $map = new MapObject();
             $usr_db = $map->convertMsgToDb($msg_ui)->usr;
@@ -3651,7 +3990,7 @@ class frontend
                     msg_id::VAR_FILE_NAME => $imp->file_name,
                     msg_id::VAR_SUMMARY => $this->import_summary($imp->counts)
                 ], true);
-                $result = [url_var::MASK => views::IMPORT_RESULT_ID];
+                $result = [url_var::MASK => html_base::view_for_url(views::IMPORT_RESULT)];
             }
         }
         return $result;
@@ -3681,15 +4020,16 @@ class frontend
      */
     private function back_shows_object(array $url_array, array $back_url): bool
     {
-        $back_view = $back_url[url_var::MASK] ?? views::START_ID;
+        $back_view = $back_url[url_var::MASK] ?? views::START_CODE;
+        $is_start = (url_var::view_code_id($back_view) === views::START_CODE);
         // a url without origin mask (e.g. of a workflow test) names the own view as back mask
         $own_view = $back_view;
         if (array_key_exists(url_var::ORIGIN_MASK, $url_array)) {
-            $own_view = new views()->id_to_base_id((int)$url_array[url_var::ORIGIN_MASK]);
+            $own_view = $this->base_view($url_array[url_var::ORIGIN_MASK]);
         }
         $back_id = (string)($back_url[url_var::ID] ?? 0);
         $url_id = (string)($url_array[url_var::ID] ?? 0);
-        return ($back_view != views::START_ID and $back_view == $own_view and $back_id == $url_id);
+        return (!$is_start and $back_view == $own_view and $back_id == $url_id);
     }
 
     /**
@@ -3705,11 +4045,12 @@ class frontend
      */
     private function back_is_add_of_same_object(array $url_array, int $view, array $back_url): bool
     {
-        $back_view = (int)($back_url[url_var::MASK] ?? views::START_ID);
-        $add_view = (int)($url_array[url_var::ORIGIN_MASK] ?? $view);
+        $back_view = $back_url[url_var::MASK] ?? 0;
+        $is_add = in_array(url_var::view_code_id($back_view), views::ADD_MASKS_CODE_IDS, true);
+        $add_view = $url_array[url_var::ORIGIN_MASK] ?? $view;
         $result = false;
         // the object of a view is only asked for an add mask, because the back target can be any user view
-        if (in_array($back_view, views::ADD_MASKS_IDS) and $this->own_view($url_array, $view) != 0) {
+        if ($is_add and $this->own_view($url_array, $view) != 0) {
             $back_class = $this->view_id_to_dbo_ui($back_view)::class;
             $result = ($back_class == $this->view_id_to_dbo_ui($add_view)::class);
         }
@@ -3719,12 +4060,11 @@ class frontend
     /**
      * @param array $url_array the confirmed change url with the origin mask
      * @param int $view the mask of the request, which is the mask of the change if the url has no origin mask
-     * @return int the id of the view that shows the changed object or 0 if the mask has no such view
+     * @return int|string the view that shows the changed object (see base_view) or 0 if the mask has no such view
      */
-    private function own_view(array $url_array, int $view): int
+    private function own_view(array $url_array, int $view): int|string
     {
-        $change_view = (int)($url_array[url_var::ORIGIN_MASK] ?? $view);
-        return new views()->id_to_base_id($change_view);
+        return $this->base_view($url_array[url_var::ORIGIN_MASK] ?? $view);
     }
 
     /**
@@ -3766,7 +4106,7 @@ class frontend
     {
         $back_url = html_base::url_par_from_back_part($url_array);
         if (empty($back_url)) {
-            $back_url = [url_var::MASK => views::START_ID];
+            $back_url = self::start_view_url();
         }
         return $back_url;
     }
@@ -3815,7 +4155,7 @@ class frontend
         $result = $url_array;
         if (($url_array[url_var::REFRESH] ?? '') == url_var::REFRESH_WIKIPEDIA and !$test_mode) {
             unset($result[url_var::REFRESH]);
-            $view = (int)($url_array[url_var::MASK] ?? 0);
+            $view = $url_array[url_var::MASK] ?? 0;
             $dbo = $this->dbo_for_url($view, $url_array);
             if (html_base::change_blocked()) {
                 $msg_ui->add_id(msg_id::CHANGE_LOGIN_REQUIRED);
@@ -3866,7 +4206,7 @@ class frontend
         $result = $url_array;
         if (($url_array[url_var::REFRESH] ?? '') == url_var::REFRESH_WIKIDATA and !$test_mode) {
             unset($result[url_var::REFRESH]);
-            $view = (int)($url_array[url_var::MASK] ?? 0);
+            $view = $url_array[url_var::MASK] ?? 0;
             $dbo = $this->dbo_for_url($view, $url_array);
             if (html_base::change_blocked()) {
                 $msg_ui->add_id(msg_id::CHANGE_LOGIN_REQUIRED);
@@ -3875,7 +4215,7 @@ class frontend
                 // the preview shows no object of its own, so the phrase is named by its own url var and
                 // the back mask and id lead to the page of the phrase after the confirm or the cancel
                 unset($result[url_var::ID]);
-                $result[url_var::MASK] = views::IMPORT_PREVIEW_ID;
+                $result[url_var::MASK] = html_base::view_for_url(views::IMPORT_PREVIEW);
                 $result[url_var::PHRASE] = $phr->id();
                 $result[url_var::BACK . url_var::MASK] = $phr->view_id();
                 $result[url_var::BACK . url_var::ID] = $phr->obj_id();
@@ -3893,11 +4233,12 @@ class frontend
      * '9'-prefixed back target view (the object's own default view), so the confirm view and its write
      * are object-type-aware (a word change writes a word, a triple change a triple)
      *
-     * @param int $view_id the requested view id
+     * @param int|string $view_id the id or the code id of the requested view
      * @param array $url_array the url that may carry the '9'-prefixed back target
+     * @param bool $for_action true if the confirm view triggers a write, which needs the mask of the change
      * @return sandbox_ui|sandbox_named_ui|db_object_ui|combine_named_ui|type_object|sandbox_list_ui the matching frontend object
      */
-    private function dbo_for_url(int $view_id, array $url_array, bool $for_action = false): sandbox_ui|sandbox_named_ui|db_object_ui|combine_named_ui|type_object|sandbox_list_ui
+    private function dbo_for_url(int|string $view_id, array $url_array, bool $for_action = false): sandbox_ui|sandbox_named_ui|db_object_ui|combine_named_ui|type_object|sandbox_list_ui
     {
         $dbo = $this->view_id_to_dbo_ui($view_id);
         // a confirm view does not encode its own object type, so it takes the type from the origin mask
@@ -3907,11 +4248,12 @@ class frontend
         // inconsistency instead of defaulting silently (see docs/llm/structure.md). only a confirm view
         // that triggers a write ($for_action) needs the mask; rendering one standalone (e.g. the
         // view catalog test) legitimately has none, so it is not logged
-        if (in_array($view_id, views::CONFIRM_MASKS_IDS)) {
+        $msk_code_id = url_var::view_code_id($view_id);
+        if (in_array($msk_code_id, views::CONFIRM_MASKS_CODE_IDS, true)) {
             if (array_key_exists(url_var::ORIGIN_MASK, $url_array)) {
-                $dbo = $this->view_id_to_dbo_ui((int)$url_array[url_var::ORIGIN_MASK]);
+                $dbo = $this->view_id_to_dbo_ui($url_array[url_var::ORIGIN_MASK]);
             } elseif (array_key_exists(url_var::BACK . url_var::MASK, $url_array)) {
-                $dbo = $this->view_id_to_dbo_ui((int)$url_array[url_var::BACK . url_var::MASK]);
+                $dbo = $this->view_id_to_dbo_ui($url_array[url_var::BACK . url_var::MASK]);
             } elseif ($for_action) {
                 log_err('confirm view ' . $view_id . ' reached without a back mask, '
                     . 'so its object type is unknown and defaults to a word');
@@ -3926,7 +4268,7 @@ class frontend
         // pre-selected entry and drop the "please select ..." default option
         if ($dbo instanceof db_object_ui
             and array_key_exists(url_var::ID, $url_array)
-            and !in_array($view_id, views::ADD_MASKS_IDS)) {
+            and !in_array($msk_code_id, views::ADD_MASKS_CODE_IDS, true)) {
             $dbo->set_id($url_array[url_var::ID]);
         }
         // a phrase view (e.g. the calculator) shows a word or a triple, and the frontend objects
@@ -3980,7 +4322,7 @@ class frontend
         }
         $msk_id = $dbo->phrase()->own_view_id();
         if ($msk_id <= 0) {
-            $msk_id = $phr_id < 0 ? views::TRIPLE_ID : views::WORD_ID;
+            $msk_id = url_var::view_id($phr_id < 0 ? views::TRIPLE : views::WORD);
         }
         return $msk_id;
     }
@@ -4051,77 +4393,79 @@ class frontend
 
     /**
      * create the frontend object that is the base for the given view id
-     * @param int $view_id the id of the predefined view
+     * @param int|string $view_id the id or the code id of the predefined view
      * @return sandbox_ui|sandbox_named_ui|db_object_ui|combine_named_ui|type_object|sandbox_list_ui the matching main frontend object
      */
-    private function view_id_to_dbo_ui(int $view_id): sandbox_ui|sandbox_named_ui|db_object_ui|combine_named_ui|type_object|sandbox_list_ui
+    private function view_id_to_dbo_ui(int|string $view_id): sandbox_ui|sandbox_named_ui|db_object_ui|combine_named_ui|type_object|sandbox_list_ui
     {
+        // a view of a user has no code id, so it matches none of the lists and its type decides
+        $msk_code_id = url_var::view_code_id($view_id);
         // select the main object to display
-        if ($view_id == views::START_ID) {
+        if ($msk_code_id === views::START_CODE) {
             $dbo_ui = new word_ui();
-        } elseif (in_array($view_id, views::WORD_MASKS_IDS)) {
+        } elseif (in_array($msk_code_id, views::WORD_MASKS_CODE_IDS, true)) {
             $dbo_ui = new word_ui();
-        } elseif (in_array($view_id, views::VERB_MASKS_IDS)) {
+        } elseif (in_array($msk_code_id, views::VERB_MASKS_CODE_IDS, true)) {
             $dbo_ui = new verb_ui();
-        } elseif (in_array($view_id, views::TRIPLE_MASKS_IDS)) {
+        } elseif (in_array($msk_code_id, views::TRIPLE_MASKS_CODE_IDS, true)) {
             $dbo_ui = new triple_ui();
-        } elseif (in_array($view_id, views::SOURCE_MASKS_IDS)) {
+        } elseif (in_array($msk_code_id, views::SOURCE_MASKS_CODE_IDS, true)) {
             $dbo_ui = new source_ui();
-        } elseif (in_array($view_id, views::REF_MASKS_IDS)) {
+        } elseif (in_array($msk_code_id, views::REF_MASKS_CODE_IDS, true)) {
             $dbo_ui = new ref_ui();
-        } elseif (in_array($view_id, views::VALUE_MASKS_IDS)) {
+        } elseif (in_array($msk_code_id, views::VALUE_MASKS_CODE_IDS, true)) {
             $dbo_ui = new value_ui();
-        } elseif (in_array($view_id, views::GROUP_MASKS_IDS)) {
+        } elseif (in_array($msk_code_id, views::GROUP_MASKS_CODE_IDS, true)) {
             $dbo_ui = new group_ui();
-        } elseif (in_array($view_id, views::FORMULA_MASKS_IDS)) {
+        } elseif (in_array($msk_code_id, views::FORMULA_MASKS_CODE_IDS, true)) {
             $dbo_ui = new formula_ui();
-        } elseif (in_array($view_id, views::RESULT_MASKS_IDS)) {
+        } elseif (in_array($msk_code_id, views::RESULT_MASKS_CODE_IDS, true)) {
             $dbo_ui = new result_ui();
-        } elseif (in_array($view_id, views::VIEW_MASKS_IDS)) {
+        } elseif (in_array($msk_code_id, views::VIEW_MASKS_CODE_IDS, true)) {
             $dbo_ui = new view_ui();
-        } elseif (in_array($view_id, views::COMPONENT_MASKS_IDS)) {
+        } elseif (in_array($msk_code_id, views::COMPONENT_MASKS_CODE_IDS, true)) {
             $dbo_ui = new component_ui();
-        } elseif (in_array($view_id, views::VIEW_RELATION_MASKS_IDS)) {
+        } elseif (in_array($msk_code_id, views::VIEW_RELATION_MASKS_CODE_IDS, true)) {
             $dbo_ui = new view_relation_ui();
-        } elseif (in_array($view_id, views::VIEW_LINK_MASKS_IDS)) {
+        } elseif (in_array($msk_code_id, views::VIEW_LINK_MASKS_CODE_IDS, true)) {
             $dbo_ui = new term_view_ui();
-        } elseif (in_array($view_id, views::COMPONENT_LINK_MASKS_IDS)) {
+        } elseif (in_array($msk_code_id, views::COMPONENT_LINK_MASKS_CODE_IDS, true)) {
             $dbo_ui = new component_link_ui();
-        } elseif (in_array($view_id, views::FORMULA_LINK_MASKS_IDS)) {
+        } elseif (in_array($msk_code_id, views::FORMULA_LINK_MASKS_CODE_IDS, true)) {
             $dbo_ui = new formula_link_ui();
-        } elseif (in_array($view_id, views::USER_MASKS_IDS)) {
+        } elseif (in_array($msk_code_id, views::USER_MASKS_CODE_IDS, true)) {
             $dbo_ui = new user_ui();
-        } elseif (in_array($view_id, views::CHANGE_LOG_VIEW_IDS)) {
+        } elseif (in_array($msk_code_id, views::CHANGE_LOG_VIEW_CODE_IDS, true)) {
             $dbo_ui = new user_ui();
-        } elseif (in_array($view_id, views::LANGUAGE_MASKS_IDS)) {
+        } elseif (in_array($msk_code_id, views::LANGUAGE_MASKS_CODE_IDS, true)) {
             $dbo_ui = new language_ui(0, null);
-        } elseif (in_array($view_id, views::CONFIRM_MASKS_IDS)) {
+        } elseif (in_array($msk_code_id, views::CONFIRM_MASKS_CODE_IDS, true)) {
             $dbo_ui = new word_ui();
-        } elseif (in_array($view_id, views::PHRASE_MASKS_IDS)) {
+        } elseif (in_array($msk_code_id, views::PHRASE_MASKS_CODE_IDS, true)) {
             $dbo_ui = new phrase_ui();
-        } elseif (in_array($view_id, views::CHANGEABLE_PHRASE_VIEW_IDS)) {
+        } elseif (in_array($msk_code_id, views::CHANGEABLE_PHRASE_VIEW_CODE_IDS, true)) {
             $dbo_ui = new phrase_ui();
-        } elseif (in_array($view_id, views::CONTEXT_VIEW_IDS)) {
+        } elseif (in_array($msk_code_id, views::CONTEXT_VIEW_CODE_IDS, true)) {
             $dbo_ui = new phrase_list_ui();
-        } elseif (in_array($view_id, views::JOB_MASKS_IDS)) {
+        } elseif (in_array($msk_code_id, views::JOB_MASKS_CODE_IDS, true)) {
             $dbo_ui = new job_ui();
-        } elseif (in_array($view_id, views::SYSTEM_LOG_VIEW_IDS)) {
+        } elseif (in_array($msk_code_id, views::SYSTEM_LOG_VIEW_CODE_IDS, true)) {
             $dbo_ui = new sys_log_ui();
-        } elseif ($view_id === views::ABOUT_ID
-            or $view_id === views::SETUP_ID) {
+        } elseif ($msk_code_id === views::ABOUT
+            or $msk_code_id === views::SETUP) {
             $dbo_ui = new db_object_ui();
-        } elseif (in_array($view_id, views::USER_LOGIN_MASK_IDS)) {
+        } elseif (in_array($msk_code_id, views::USER_LOGIN_MASK_CODE_IDS, true)) {
             $dbo_ui = new user_ui();
-        } elseif (in_array($view_id, views::ADMIN_MASK_IDS)) {
+        } elseif (in_array($msk_code_id, views::ADMIN_MASK_CODE_IDS, true)) {
             $dbo_ui = new user_ui();
-        } elseif ($view_id === views::ERROR_LOG_ID
-            or $view_id === views::ERROR_UPDATE_ID) {
+        } elseif ($msk_code_id === views::ERROR_LOG
+            or $msk_code_id === views::ERROR_UPDATE) {
             $dbo_ui = new db_object_ui();
-        } elseif ($view_id === views::WORD_FIND_ID
-            or $view_id === views::SEARCH_FULL_ID) {
+        } elseif ($msk_code_id === views::WORD_FIND
+            or $msk_code_id === views::SEARCH_FULL) {
             $dbo_ui = new word_ui();
-        } elseif ($view_id === views::SANDBOX_ID
-            or $view_id === views::UNDO_ID) {
+        } elseif ($msk_code_id === views::SANDBOX
+            or $msk_code_id === views::UNDO) {
             $dbo_ui = new db_object_ui();
         } else {
             $dbo_ui = $this->dbo_ui_by_view_type($view_id);
@@ -4166,13 +4510,29 @@ class frontend
             }
             if ($dbo instanceof sandbox_ui) {
                 $menu_lst = $dbo->menu_views_ui($typ_lst, $msg_ui);
-                $mnu->view_items = $dbo->menu_view_items_ui($menu_lst, $msk_ui->id());
+                $can_edit = $msg_ui->can_open_mask($dbo::VIEW_EDIT);
+                $mnu->view_items = $dbo->menu_view_items_ui($menu_lst, $msk_ui->id(), $can_edit);
                 $mnu->more_names = $dbo->menu_more_names_ui($typ_lst, $menu_lst);
                 // e.g. a new word has no name yet
                 $mnu->obj_name = $dbo->name() ?? '';
             }
         }
         return $mnu;
+    }
+
+    /**
+     * @param int $view_id the id of the requested view
+     * @param int|string|null $id the id of the url, which names a phrase if the view shows a phrase
+     * @return bool true if the view shows a phrase, e.g. the table or the calculator, but the url names none;
+     *              false also for an id that is not in the database, because the load of the phrase reports it
+     */
+    private function is_phrase_missing(int $view_id, int|string|null $id): bool
+    {
+        $lst = $this->dto?->typ_lst_cache;
+        $typ_id = $lst?->get_view_by_id($view_id)?->type_id(new user_message_ui()); // not reported: only reads the type
+        return ($typ_id != null
+            and $typ_id == $lst->msk_typ?->id(view_types::PHRASE)
+            and in_array($id, [null, '', 0, '0'], true));
     }
 
     /**

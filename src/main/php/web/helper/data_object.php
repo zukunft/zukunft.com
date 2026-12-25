@@ -42,6 +42,7 @@ use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 //include_once html_paths::FORMULA . 'formula.php';
 //include_once html_paths::FORMULA . 'formula_list.php';
 //include_once html_paths::FORMULA . 'formula_link_list.php';
+include_once html_paths::HTML . 'rest_call.php';
 //include_once html_paths::LOG . 'change_log_list.php';
 //include_once html_paths::PHRASE . 'phrase_list.php';
 //include_once html_paths::REF . 'ref.php';
@@ -65,6 +66,7 @@ use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 //include_once html_paths::WORD . 'word_list.php';
 //include_once html_paths::WORD . 'triple_list.php';
 include_once html_paths::SHARED_CONST . 'chars.php';
+include_once html_paths::SHARED_CONST . 'def.php';
 include_once html_paths::SHARED_CONST . 'views.php';
 include_once html_paths::SHARED . 'json_fields.php';
 
@@ -73,6 +75,7 @@ use Zukunft\ZukunftCom\main\php\web\component\component_list;
 use Zukunft\ZukunftCom\main\php\web\formula\formula;
 use Zukunft\ZukunftCom\main\php\web\formula\formula_link_list;
 use Zukunft\ZukunftCom\main\php\web\formula\formula_list;
+use Zukunft\ZukunftCom\main\php\web\html\rest_call;
 use Zukunft\ZukunftCom\main\php\web\log\change_log_list;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\web\ref\ref;
@@ -96,6 +99,7 @@ use Zukunft\ZukunftCom\main\php\web\word\triple_list;
 use Zukunft\ZukunftCom\main\php\web\word\word;
 use Zukunft\ZukunftCom\main\php\web\word\word_list;
 use Zukunft\ZukunftCom\main\php\shared\const\chars;
+use Zukunft\ZukunftCom\main\php\shared\const\def;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Closure;
@@ -295,11 +299,16 @@ class data_object
     public float $loading_since = 0;
     // the step that has been sent last, so that the same step of the next api call is not sent again
     public string $loading_step = '';
+    // the seconds between two steps of the page creation below the loading text, which is the response time target
+    // like for the status lines of the api (see build_step_due)
+    public float $loading_period = def::FALLBACK_RESPONSE_TIME_TARGET;
+    // the time of the last line below the loading text, so that a step of the page creation is sent only once per period
+    public float $loading_last = 0;
     // per component that is being rendered its start, the api wait at the start and the time of
     // the components within it, the outermost first
     private array $html_step_starts = [];
-    // called with the name of each step at its end, so that the test log can show what a long page creation does;
-    // null outside the tests
+    // called with the name of each step at its end, so that the test log can show what a long page creation does,
+    // and with a closure for the detail of a long step; null outside the tests
     public ?Closure $on_step = null;
 
 
@@ -377,7 +386,7 @@ class data_object
     function set_from_json(string $json_api_msg, user_message $usr_msg): bool
     {
         $this->reset();
-        $json_array = json_decode($json_api_msg, true);
+        $json_array = rest_call::json_of_message($json_api_msg, $this::class, $usr_msg) ?? [];
         if (array_key_exists(json_fields::WORDS, $json_array)) {
             $msg = $this->wrd_lst->api_mapper($json_array[json_fields::WORDS]);
             $usr_msg->merge($msg);
@@ -976,6 +985,22 @@ class data_object
     }
 
     /**
+     * name the step that runs again while it runs, so that the test log shows a long php loop within one step e.g.
+     * the calculation of the calculator copies, which reads no sql and ends no step for many seconds
+     *
+     * @param string $step the name of the step that runs e.g. ui_list::STEP_CALC_COPIES
+     * @param Closure|null $detail returns the data that the step works on e.g. the result that is calculated;
+     *                             called only if the test log writes a line, because e.g. a result name is costly
+     * @return void
+     */
+    function progress(string $step, ?Closure $detail = null): void
+    {
+        if ($this->on_step !== null) {
+            ($this->on_step)($step, $detail);
+        }
+    }
+
+    /**
      * time one step of the html creation of a component e.g. the check of the results of a table, which is
      * then booked under its own name and not under the component type around it (see end_html_step)
      *
@@ -988,6 +1013,18 @@ class data_object
         $this->start_html_step(microtime(true));
         $result = $step();
         $this->end_html_step($name, microtime(true));
+        return $result;
+    }
+
+    /**
+     * @param float $now the microtime now
+     * @return bool true if the loading text is shown and its last line is at least one period ago, so that a step
+     *              of the page creation is shown (see rest_call::send_build_step); a page has many components and
+     *              each line is part of the page, so not every component is named
+     */
+    function build_step_due(float $now): bool
+    {
+        $result = ($this->loading_since > 0 and $now - $this->loading_last >= $this->loading_period);
         return $result;
     }
 

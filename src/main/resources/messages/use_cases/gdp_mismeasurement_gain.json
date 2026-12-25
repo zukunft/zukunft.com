@@ -385,7 +385,33 @@
       "description": "the gain of the gross domestic usage: the part of the potential loss of GDP mismeasurement that the measure of the actual usage instead of the market turnover avoids; the base phrase of the gain calculator with its lists and texts",
       "from": "gain",
       "verb": "of",
-      "to": "gross domestic usage"
+      "to": "gross domestic usage",
+      "translations": {
+        "de": {
+          "name": "Gewinn durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "der Gewinn der Bruttoinlandsnutzung: der Teil des potenziellen Verlusts durch BIP-Fehlmessung, den das Maß der tatsächlichen Nutzung statt des Marktumsatzes vermeidet; die Basisphrase des Gewinnrechners mit seinen Listen und Texten"
+        },
+        "it": {
+          "name": "guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "il guadagno dell'utilizzo interno lordo: la parte della perdita potenziale da misurazione errata del PIL che la misura dell'utilizzo effettivo invece del fatturato di mercato evita; la frase di base del calcolatore del guadagno con i suoi elenchi e testi"
+        },
+        "fr": {
+          "name": "gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "le gain de l'utilisation intérieure brute : la partie de la perte potentielle due à la mauvaise mesure du PIB que la mesure de l'utilisation effective au lieu du chiffre d'affaires du marché évite ; la phrase de base du calculateur de gain avec ses listes et ses textes"
+        },
+        "es": {
+          "name": "ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "la ganancia del uso interno bruto: la parte de la pérdida potencial por medición errónea del PIB que evita la medida del uso real en lugar de la facturación del mercado; la frase base de la calculadora de ganancia con sus listas y textos"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益",
+          "description": "国内使用总值的增益：以实际使用而非市场营业额进行衡量所避免的那部分国内生产总值误测潜在损失；增益计算器的基础短语，带有其列表和文本"
+        },
+        "ar": {
+          "name": "كسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "كسب الاستخدام المحلي الإجمالي: الجزء من الخسارة المحتملة بسبب القياس الخاطئ للناتج المحلي الإجمالي الذي يتجنبه قياس الاستخدام الفعلي بدلًا من حجم المبيعات في السوق؛ العبارة الأساسية لحاسبة الكسب مع قوائمها ونصوصها"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement 2026",
@@ -393,564 +419,2572 @@
       "from": "gross domestic usage gain for GDP mismeasurement",
       "verb": "kind of",
       "to": "example",
-      "view": "Calculator"
+      "view": "Calculator",
+      "translations": {
+        "de": {
+          "name": "Gewinn durch Bruttoinlandsnutzung bei BIP-Fehlmessung 2026",
+          "description": "die Seitenphrase des Gewinnrechners der Lösung Bruttoinlandsnutzung der Zeile BIP-Fehlmessung der Startseite, die die Listen und die Texte der Seite über „Gewinn durch Bruttoinlandsnutzung bei BIP-Fehlmessung“ findet"
+        },
+        "it": {
+          "name": "guadagno da utilizzo interno lordo per misurazione errata del PIL 2026",
+          "description": "la frase della pagina del calcolatore del guadagno della soluzione utilizzo interno lordo della riga misurazione errata del PIL della pagina iniziale, che trova gli elenchi e i testi della pagina tramite «guadagno da utilizzo interno lordo per misurazione errata del PIL»"
+        },
+        "fr": {
+          "name": "gain par utilisation intérieure brute pour mauvaise mesure du PIB 2026",
+          "description": "la phrase de page du calculateur de gain de la solution utilisation intérieure brute de la ligne mauvaise mesure du PIB de la page d'accueil, qui trouve les listes et les textes de la page par « gain par utilisation intérieure brute pour mauvaise mesure du PIB »"
+        },
+        "es": {
+          "name": "ganancia por uso interno bruto para medición errónea del PIB 2026",
+          "description": "la frase de página de la calculadora de ganancia de la solución uso interno bruto de la fila medición errónea del PIB de la página de inicio, que encuentra las listas y los textos de la página a través de «ganancia por uso interno bruto para medición errónea del PIB»"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益 2026",
+          "description": "首页国内生产总值误测一行的解决方案国内使用总值的增益计算器的页面短语，它通过“国内使用总值对国内生产总值误测的增益”查找页面的列表和文本"
+        },
+        "ar": {
+          "name": "كسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي 2026",
+          "description": "عبارة صفحة حاسبة الكسب لحل الاستخدام المحلي الإجمالي في صف القياس الخاطئ للناتج المحلي الإجمالي في الصفحة الرئيسية، التي تجد قوائم الصفحة ونصوصها عبر «كسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي»"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement gain calculator",
       "description": "the gain calculator makes the GDP mismeasurement row of the start page more precise by the gain of its solution gross domestic usage",
       "from": "gross domestic usage gain for GDP mismeasurement 2026",
       "verb": "refines",
-      "to": "GDP mismeasurement"
+      "to": "GDP mismeasurement",
+      "translations": {
+        "de": {
+          "name": "Rechner für den Gewinn bei BIP-Fehlmessung",
+          "description": "der Gewinnrechner präzisiert die Zeile BIP-Fehlmessung der Startseite durch den Gewinn ihrer Lösung Bruttoinlandsnutzung"
+        },
+        "it": {
+          "name": "calcolatore del guadagno per misurazione errata del PIL",
+          "description": "il calcolatore del guadagno precisa la riga misurazione errata del PIL della pagina iniziale con il guadagno della sua soluzione utilizzo interno lordo"
+        },
+        "fr": {
+          "name": "calculateur du gain pour mauvaise mesure du PIB",
+          "description": "le calculateur de gain précise la ligne mauvaise mesure du PIB de la page d'accueil par le gain de sa solution utilisation intérieure brute"
+        },
+        "es": {
+          "name": "calculadora de la ganancia para medición errónea del PIB",
+          "description": "la calculadora de ganancia precisa la fila medición errónea del PIB de la página de inicio mediante la ganancia de su solución uso interno bruto"
+        },
+        "zh": {
+          "name": "国内生产总值误测增益计算器",
+          "description": "增益计算器通过其解决方案国内使用总值的增益使首页国内生产总值误测一行更为精确"
+        },
+        "ar": {
+          "name": "حاسبة الكسب في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "تجعل حاسبة الكسب صف القياس الخاطئ للناتج المحلي الإجمالي في الصفحة الرئيسية أكثر دقة من خلال كسب حله الاستخدام المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "GDP mismeasurement gain calculator measure",
       "description": "the gain calculator explains the potential gain of the GDP mismeasurement row of the start page and not its potential loss",
       "from": "gross domestic usage gain for GDP mismeasurement 2026",
       "verb": "refines",
-      "to": "potential gain"
+      "to": "potential gain",
+      "translations": {
+        "de": {
+          "name": "Messgröße des Rechners für den Gewinn bei BIP-Fehlmessung",
+          "description": "der Gewinnrechner erklärt den potenziellen Gewinn der Zeile BIP-Fehlmessung der Startseite und nicht ihren potenziellen Verlust"
+        },
+        "it": {
+          "name": "grandezza del calcolatore del guadagno per misurazione errata del PIL",
+          "description": "il calcolatore del guadagno spiega il guadagno potenziale della riga misurazione errata del PIL della pagina iniziale e non la sua perdita potenziale"
+        },
+        "fr": {
+          "name": "grandeur du calculateur du gain pour mauvaise mesure du PIB",
+          "description": "le calculateur de gain explique le gain potentiel de la ligne mauvaise mesure du PIB de la page d'accueil et non sa perte potentielle"
+        },
+        "es": {
+          "name": "magnitud de la calculadora de la ganancia para medición errónea del PIB",
+          "description": "la calculadora de ganancia explica la ganancia potencial de la fila medición errónea del PIB de la página de inicio y no su pérdida potencial"
+        },
+        "zh": {
+          "name": "国内生产总值误测增益计算器度量",
+          "description": "增益计算器解释首页国内生产总值误测一行的潜在增益，而不是其潜在损失"
+        },
+        "ar": {
+          "name": "مقياس حاسبة الكسب في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "تشرح حاسبة الكسب الكسب المحتمل لصف القياس الخاطئ للناتج المحلي الإجمالي في الصفحة الرئيسية وليس خسارته المحتملة"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement capture share",
       "description": "the share of the growth that the GDP misses, because free goods count as zero, which the gross domestic usage captures and shows to the policy",
       "from": "capture",
       "verb": "of",
-      "to": "gross domestic usage gain for GDP mismeasurement"
+      "to": "gross domestic usage gain for GDP mismeasurement",
+      "translations": {
+        "de": {
+          "name": "Erfassungsanteil des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "der Anteil des Wachstums, das dem BIP entgeht, weil kostenlose Güter als null zählen, den die Bruttoinlandsnutzung erfasst und der Politik zeigt"
+        },
+        "it": {
+          "name": "quota rilevata del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "la quota della crescita che il PIL non coglie, perché i beni gratuiti contano come zero, che l'utilizzo interno lordo rileva e mostra alla politica"
+        },
+        "fr": {
+          "name": "quote-part captée du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "la part de la croissance que le PIB manque, parce que les biens gratuits comptent pour zéro, que l'utilisation intérieure brute saisit et montre à la politique"
+        },
+        "es": {
+          "name": "cuota captada de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "la parte del crecimiento que el PIB no recoge, porque los bienes gratuitos cuentan como cero, que el uso interno bruto capta y muestra a la política"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益捕捉份额",
+          "description": "国内生产总值因免费物品计为零而遗漏的增长中，被国内使用总值捕捉到并呈现给政策制定者的份额"
+        },
+        "ar": {
+          "name": "الحصة المرصودة لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "حصة النمو الذي يُغفله الناتج المحلي الإجمالي، لأن السلع المجانية تُحتسب صفرًا، والتي يرصدها الاستخدام المحلي الإجمالي ويُظهرها للسياسة"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement coverage share",
       "description": "the share of the world economy whose official statistics publish the gross domestic usage next to or instead of the GDP",
       "from": "coverage",
       "verb": "of",
-      "to": "gross domestic usage gain for GDP mismeasurement"
+      "to": "gross domestic usage gain for GDP mismeasurement",
+      "translations": {
+        "de": {
+          "name": "Abdeckungsanteil des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "der Anteil der Weltwirtschaft, dessen amtliche Statistiken die Bruttoinlandsnutzung neben dem oder anstelle des BIP veröffentlichen"
+        },
+        "it": {
+          "name": "quota di copertura del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "la quota dell'economia mondiale le cui statistiche ufficiali pubblicano l'utilizzo interno lordo accanto al PIL o al suo posto"
+        },
+        "fr": {
+          "name": "quote-part de couverture du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "la part de l'économie mondiale dont les statistiques officielles publient l'utilisation intérieure brute à côté du PIB ou à sa place"
+        },
+        "es": {
+          "name": "cuota de cobertura de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "la parte de la economía mundial cuyas estadísticas oficiales publican el uso interno bruto junto al PIB o en su lugar"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益覆盖份额",
+          "description": "官方统计在国内生产总值之外或替代国内生产总值公布国内使用总值的世界经济份额"
+        },
+        "ar": {
+          "name": "حصة التغطية لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "حصة الاقتصاد العالمي التي تنشر إحصاءاتها الرسمية الاستخدام المحلي الإجمالي إلى جانب الناتج المحلي الإجمالي أو بدلًا منه"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement fulfillment probability",
       "description": "the probability that the governments steer their decisions by the gross domestic usage instead of the GDP where it is published",
       "from": "fulfillment probability",
       "verb": "of",
-      "to": "gross domestic usage gain for GDP mismeasurement"
+      "to": "gross domestic usage gain for GDP mismeasurement",
+      "translations": {
+        "de": {
+          "name": "Erfüllungswahrscheinlichkeit des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "die Wahrscheinlichkeit, dass die Regierungen ihre Entscheidungen nach der Bruttoinlandsnutzung statt nach dem BIP ausrichten, wo sie veröffentlicht wird"
+        },
+        "it": {
+          "name": "probabilità di realizzazione del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "la probabilità che i governi orientino le loro decisioni in base all'utilizzo interno lordo invece che al PIL dove esso è pubblicato"
+        },
+        "fr": {
+          "name": "probabilité de réalisation du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "la probabilité que les gouvernements orientent leurs décisions d'après l'utilisation intérieure brute au lieu du PIB là où elle est publiée"
+        },
+        "es": {
+          "name": "probabilidad de realización de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "la probabilidad de que los gobiernos orienten sus decisiones según el uso interno bruto en lugar del PIB allí donde se publica"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益实现概率",
+          "description": "在公布国内使用总值的地方，政府以国内使用总值而非国内生产总值来指导其决策的概率"
+        },
+        "ar": {
+          "name": "احتمال التحقيق لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "احتمال أن توجّه الحكومات قراراتها بحسب الاستخدام المحلي الإجمالي بدلًا من الناتج المحلي الإجمالي حيثما يُنشر"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement reduction potential",
       "description": "the share of the potential loss of GDP mismeasurement that the gross domestic usage avoids once the policy steers by it everywhere: the capture share times the coverage share",
       "from": "reduction potential",
       "verb": "of",
-      "to": "gross domestic usage gain for GDP mismeasurement"
+      "to": "gross domestic usage gain for GDP mismeasurement",
+      "translations": {
+        "de": {
+          "name": "Reduktionspotenzial des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "der Anteil des potenziellen Verlusts durch BIP-Fehlmessung, den die Bruttoinlandsnutzung vermeidet, sobald sich die Politik überall nach ihr richtet: der Erfassungsanteil mal der Abdeckungsanteil"
+        },
+        "it": {
+          "name": "potenziale di riduzione del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "la quota della perdita potenziale da misurazione errata del PIL che l'utilizzo interno lordo evita una volta che la politica si orienta ovunque in base a esso: la quota rilevata moltiplicata per la quota di copertura"
+        },
+        "fr": {
+          "name": "potentiel de réduction du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "la part de la perte potentielle due à la mauvaise mesure du PIB que l'utilisation intérieure brute évite dès que la politique se guide partout sur elle : la part captée multipliée par la part de couverture"
+        },
+        "es": {
+          "name": "potencial de reducción de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "la parte de la pérdida potencial por medición errónea del PIB que evita el uso interno bruto una vez que la política se guía por él en todas partes: la cuota captada multiplicada por la cuota de cobertura"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益削减潜力",
+          "description": "一旦各地政策都以国内使用总值为导向，它所避免的国内生产总值误测潜在损失的份额：捕捉份额乘以覆盖份额"
+        },
+        "ar": {
+          "name": "إمكانية التخفيض لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "حصة الخسارة المحتملة بسبب القياس الخاطئ للناتج المحلي الإجمالي التي يتجنبها الاستخدام المحلي الإجمالي متى استرشدت السياسة به في كل مكان: الحصة المرصودة مضروبة في حصة التغطية"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement loss reduction",
       "description": "the share of the potential loss of GDP mismeasurement that the gross domestic usage avoids: the reduction potential times the fulfillment probability",
       "from": "loss reduction",
       "verb": "of",
-      "to": "gross domestic usage gain for GDP mismeasurement"
+      "to": "gross domestic usage gain for GDP mismeasurement",
+      "translations": {
+        "de": {
+          "name": "Verlustreduktion des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "der Anteil des potenziellen Verlusts durch BIP-Fehlmessung, den die Bruttoinlandsnutzung vermeidet: das Reduktionspotenzial mal die Erfüllungswahrscheinlichkeit"
+        },
+        "it": {
+          "name": "riduzione della perdita del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "la quota della perdita potenziale da misurazione errata del PIL che l'utilizzo interno lordo evita: il potenziale di riduzione moltiplicato per la probabilità di realizzazione"
+        },
+        "fr": {
+          "name": "réduction de la perte du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "la part de la perte potentielle due à la mauvaise mesure du PIB que l'utilisation intérieure brute évite : le potentiel de réduction multiplié par la probabilité de réalisation"
+        },
+        "es": {
+          "name": "reducción de la pérdida de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "la parte de la pérdida potencial por medición errónea del PIB que evita el uso interno bruto: el potencial de reducción multiplicado por la probabilidad de realización"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益损失削减",
+          "description": "国内使用总值所避免的国内生产总值误测潜在损失的份额：削减潜力乘以实现概率"
+        },
+        "ar": {
+          "name": "تخفيض الخسارة لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "حصة الخسارة المحتملة بسبب القياس الخاطئ للناتج المحلي الإجمالي التي يتجنبها الاستخدام المحلي الإجمالي: إمكانية التخفيض مضروبة في احتمال التحقيق"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement potential loss",
       "description": "the potential loss of GDP mismeasurement per year of the start page table, the loss that the gross domestic usage reduces",
       "from": "potential loss",
       "verb": "of",
-      "to": "gross domestic usage gain for GDP mismeasurement"
+      "to": "gross domestic usage gain for GDP mismeasurement",
+      "translations": {
+        "de": {
+          "name": "potenzieller Verlust des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "der potenzielle Verlust durch BIP-Fehlmessung pro Jahr aus der Tabelle der Startseite, der Verlust, den die Bruttoinlandsnutzung verringert"
+        },
+        "it": {
+          "name": "perdita potenziale del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "la perdita potenziale da misurazione errata del PIL all'anno della tabella della pagina iniziale, la perdita che l'utilizzo interno lordo riduce"
+        },
+        "fr": {
+          "name": "perte potentielle du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "la perte potentielle due à la mauvaise mesure du PIB par an du tableau de la page d'accueil, la perte que l'utilisation intérieure brute réduit"
+        },
+        "es": {
+          "name": "pérdida potencial de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "la pérdida potencial por medición errónea del PIB al año de la tabla de la página de inicio, la pérdida que reduce el uso interno bruto"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益潜在损失",
+          "description": "首页表格中国内生产总值误测每年的潜在损失，即国内使用总值所减少的损失"
+        },
+        "ar": {
+          "name": "الخسارة المحتملة لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "الخسارة المحتملة بسبب القياس الخاطئ للناتج المحلي الإجمالي سنويًا في جدول الصفحة الرئيسية، وهي الخسارة التي يخفضها الاستخدام المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement potential gain",
       "description": "the potential gain of the gross domestic usage per year: the potential loss of GDP mismeasurement times the loss reduction",
       "from": "potential gain",
       "verb": "of",
-      "to": "gross domestic usage gain for GDP mismeasurement"
+      "to": "gross domestic usage gain for GDP mismeasurement",
+      "translations": {
+        "de": {
+          "name": "potenzieller Gewinn des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "der potenzielle Gewinn der Bruttoinlandsnutzung pro Jahr: der potenzielle Verlust durch BIP-Fehlmessung mal die Verlustreduktion"
+        },
+        "it": {
+          "name": "guadagno potenziale del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "il guadagno potenziale dell'utilizzo interno lordo all'anno: la perdita potenziale da misurazione errata del PIL moltiplicata per la riduzione della perdita"
+        },
+        "fr": {
+          "name": "gain potentiel du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "le gain potentiel de l'utilisation intérieure brute par an : la perte potentielle due à la mauvaise mesure du PIB multipliée par la réduction de la perte"
+        },
+        "es": {
+          "name": "ganancia potencial de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "la ganancia potencial del uso interno bruto al año: la pérdida potencial por medición errónea del PIB multiplicada por la reducción de la pérdida"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益潜在增益",
+          "description": "国内使用总值每年的潜在增益：国内生产总值误测的潜在损失乘以损失削减"
+        },
+        "ar": {
+          "name": "الكسب المحتمل لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "الكسب المحتمل للاستخدام المحلي الإجمالي سنويًا: الخسارة المحتملة بسبب القياس الخاطئ للناتج المحلي الإجمالي مضروبة في تخفيض الخسارة"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement field capture share",
       "from": "gross domestic usage gain for GDP mismeasurement capture share",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Erfassungsanteil des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "campo quota rilevata del guadagno da utilizzo interno lordo per misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "champ quote-part captée du gain par utilisation intérieure brute pour mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "campo cuota captada de la ganancia por uso interno bruto para medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益捕捉份额字段"
+        },
+        "ar": {
+          "name": "حقل الحصة المرصودة لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement field coverage share",
       "from": "gross domestic usage gain for GDP mismeasurement coverage share",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Abdeckungsanteil des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "campo quota di copertura del guadagno da utilizzo interno lordo per misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "champ quote-part de couverture du gain par utilisation intérieure brute pour mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "campo cuota de cobertura de la ganancia por uso interno bruto para medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益覆盖份额字段"
+        },
+        "ar": {
+          "name": "حقل حصة التغطية لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement field fulfillment probability",
       "from": "gross domestic usage gain for GDP mismeasurement fulfillment probability",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Erfüllungswahrscheinlichkeit des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "campo probabilità di realizzazione del guadagno da utilizzo interno lordo per misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "champ probabilité de réalisation du gain par utilisation intérieure brute pour mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "campo probabilidad de realización de la ganancia por uso interno bruto para medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益实现概率字段"
+        },
+        "ar": {
+          "name": "حقل احتمال التحقيق لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement field potential loss",
       "from": "gross domestic usage gain for GDP mismeasurement potential loss",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld potenzieller Verlust des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "campo perdita potenziale del guadagno da utilizzo interno lordo per misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "champ perte potentielle du gain par utilisation intérieure brute pour mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "campo pérdida potencial de la ganancia por uso interno bruto para medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益潜在损失字段"
+        },
+        "ar": {
+          "name": "حقل الخسارة المحتملة لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement label",
       "description": "Gain of measuring the gross domestic usage",
       "from": "gross domestic usage gain for GDP mismeasurement",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "Gewinn durch die Messung der Bruttoinlandsnutzung"
+        },
+        "it": {
+          "name": "etichetta del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "Guadagno della misurazione dell'utilizzo interno lordo"
+        },
+        "fr": {
+          "name": "libellé du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "Gain de la mesure de l'utilisation intérieure brute"
+        },
+        "es": {
+          "name": "etiqueta de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "Ganancia de medir el uso interno bruto"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益标签",
+          "description": "衡量国内使用总值的增益"
+        },
+        "ar": {
+          "name": "تسمية كسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "كسب قياس الاستخدام المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement hint",
       "description": "How much of the yearly loss of steering by the GDP does a measure of the actual usage avoid? Set the three drivers of the loss reduction; the default reproduces the gain of the start page.",
       "from": "gross domestic usage gain for GDP mismeasurement",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "Wie viel des jährlichen Verlusts durch die Steuerung nach dem BIP vermeidet ein Maß der tatsächlichen Nutzung? Stellen Sie die drei Treiber der Verlustreduktion ein; die Voreinstellung gibt den Gewinn der Startseite wieder."
+        },
+        "it": {
+          "name": "suggerimento del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "Quanta parte della perdita annua dovuta all'orientamento in base al PIL evita una misura dell'utilizzo effettivo? Imposti i tre fattori della riduzione della perdita; il valore predefinito riproduce il guadagno della pagina iniziale."
+        },
+        "fr": {
+          "name": "indication du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "Quelle part de la perte annuelle due au pilotage par le PIB une mesure de l'utilisation effective évite-t-elle ? Réglez les trois facteurs de la réduction de la perte ; la valeur par défaut reproduit le gain de la page d'accueil."
+        },
+        "es": {
+          "name": "indicación de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "¿Cuánto de la pérdida anual por la orientación por el PIB evita una medida del uso real? Ajuste los tres factores de la reducción de la pérdida; el valor predeterminado reproduce la ganancia de la página de inicio."
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益提示",
+          "description": "一种衡量实际使用的指标能避免以国内生产总值为导向的调控每年造成的损失中的多少？请设置损失削减的三个驱动因素；默认值再现首页的增益。"
+        },
+        "ar": {
+          "name": "تلميح كسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "ما مقدار الخسارة السنوية الناجمة عن التوجيه بحسب الناتج المحلي الإجمالي الذي يتجنبه مقياس للاستخدام الفعلي؟ اضبط المحركات الثلاثة لتخفيض الخسارة؛ وتعيد القيمة الافتراضية إنتاج كسب الصفحة الرئيسية."
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement more",
       "description": "The start page counts the potential loss of GDP mismeasurement at about 0.26 % of the world GDP, 0.28 trillion EUR per year: the cost of the wrong policy decisions that follow from a growth number that counts the unpaid care work and the free goods as zero and does not deduct the natural capital used up. One single free service alone would have added 0.05 to 0.11 percentage points per year to the measured growth of the US {source:Brynjolfsson et al. (2019) GDP-B}. The solution of the start page is the gross domestic usage, a measure of the actual usage instead of the market turnover, so that free goods and avoided damage are part of the result. The start page assumes that it captures the upper end of the missed growth and so avoids the whole loss. This page builds the share of the loss that the solution avoids from three drivers: how much of the missed growth it captures, how much of the world economy publishes it and how likely the policy steers by it. Set the drivers with the sliders; the result is the potential gain in trillion EUR per year.",
       "from": "gross domestic usage gain for GDP mismeasurement",
       "verb": "has a",
-      "to": "calculator more"
+      "to": "calculator more",
+      "translations": {
+        "de": {
+          "name": "Mehr zum Gewinn durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "Die Startseite beziffert den potenziellen Verlust durch BIP-Fehlmessung auf etwa 0,26 % des Welt-BIP, 0,28 Billionen EUR pro Jahr: die Kosten der falschen politischen Entscheidungen, die aus einer Wachstumszahl folgen, die die unbezahlte Sorgearbeit und die kostenlosen Güter als null zählt und das verbrauchte Naturkapital nicht abzieht. Ein einziger kostenloser Dienst allein hätte das gemessene Wachstum der USA um 0,05 bis 0,11 Prozentpunkte pro Jahr erhöht {source:Brynjolfsson et al. (2019) GDP-B}. Die Lösung der Startseite ist die Bruttoinlandsnutzung, ein Maß der tatsächlichen Nutzung statt des Marktumsatzes, sodass kostenlose Güter und vermiedener Schaden Teil des Ergebnisses sind. Die Startseite nimmt an, dass sie das obere Ende des entgangenen Wachstums erfasst und so den ganzen Verlust vermeidet. Diese Seite bildet den Anteil des Verlusts, den die Lösung vermeidet, aus drei Treibern: wie viel des entgangenen Wachstums sie erfasst, welcher Anteil der Weltwirtschaft sie veröffentlicht und wie wahrscheinlich sich die Politik nach ihr richtet. Stellen Sie die Treiber mit den Schiebereglern ein; das Ergebnis ist der potenzielle Gewinn in Billionen EUR pro Jahr."
+        },
+        "it": {
+          "name": "approfondimento sul guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "La pagina iniziale stima la perdita potenziale da misurazione errata del PIL in circa lo 0,26 % del PIL mondiale, 0,28 migliaia di miliardi di EUR all'anno: il costo delle decisioni politiche sbagliate che derivano da un dato di crescita che conta come zero il lavoro di cura non retribuito e i beni gratuiti e non detrae il capitale naturale consumato. Un unico servizio gratuito da solo avrebbe aggiunto da 0,05 a 0,11 punti percentuali all'anno alla crescita misurata degli Stati Uniti {source:Brynjolfsson et al. (2019) GDP-B}. La soluzione della pagina iniziale è l'utilizzo interno lordo, una misura dell'utilizzo effettivo invece del fatturato di mercato, così che i beni gratuiti e i danni evitati facciano parte del risultato. La pagina iniziale ipotizza che esso rilevi l'estremo superiore della crescita non colta e quindi eviti l'intera perdita. Questa pagina costruisce la quota della perdita che la soluzione evita a partire da tre fattori: quanta parte della crescita non colta rileva, quanta parte dell'economia mondiale lo pubblica e con quale probabilità la politica si orienta in base a esso. Imposti i fattori con i cursori; il risultato è il guadagno potenziale in migliaia di miliardi di EUR all'anno."
+        },
+        "fr": {
+          "name": "en savoir plus sur le gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "La page d'accueil évalue la perte potentielle due à la mauvaise mesure du PIB à environ 0,26 % du PIB mondial, soit 0,28 billion d'EUR par an : le coût des mauvaises décisions politiques qui découlent d'un chiffre de croissance qui compte pour zéro le travail de soin non rémunéré et les biens gratuits et ne déduit pas le capital naturel consommé. Un seul service gratuit aurait à lui seul ajouté 0,05 à 0,11 point de pourcentage par an à la croissance mesurée des États-Unis {source:Brynjolfsson et al. (2019) GDP-B}. La solution de la page d'accueil est l'utilisation intérieure brute, une mesure de l'utilisation effective au lieu du chiffre d'affaires du marché, de sorte que les biens gratuits et les dommages évités font partie du résultat. La page d'accueil suppose qu'elle saisit la borne supérieure de la croissance manquée et évite ainsi toute la perte. Cette page construit la part de la perte que la solution évite à partir de trois facteurs : quelle part de la croissance manquée elle saisit, quelle part de l'économie mondiale la publie et avec quelle probabilité la politique se guide sur elle. Réglez les facteurs avec les curseurs ; le résultat est le gain potentiel en billions d'EUR par an."
+        },
+        "es": {
+          "name": "más sobre la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "La página de inicio cifra la pérdida potencial por medición errónea del PIB en alrededor del 0,26 % del PIB mundial, 0,28 billones de EUR al año: el coste de las decisiones políticas erróneas que se derivan de una cifra de crecimiento que cuenta como cero el trabajo de cuidados no remunerado y los bienes gratuitos y no descuenta el capital natural consumido. Un único servicio gratuito por sí solo habría añadido entre 0,05 y 0,11 puntos porcentuales al año al crecimiento medido de los EE. UU. {source:Brynjolfsson et al. (2019) GDP-B}. La solución de la página de inicio es el uso interno bruto, una medida del uso real en lugar de la facturación del mercado, de modo que los bienes gratuitos y los daños evitados forman parte del resultado. La página de inicio supone que capta el extremo superior del crecimiento no recogido y así evita toda la pérdida. Esta página construye la parte de la pérdida que la solución evita a partir de tres factores: cuánto del crecimiento no recogido capta, qué parte de la economía mundial lo publica y con qué probabilidad la política se guía por él. Ajuste los factores con los controles deslizantes; el resultado es la ganancia potencial en billones de EUR al año."
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益详情",
+          "description": "首页将国内生产总值误测的潜在损失估计为世界国内生产总值的约 0.26%，即每年 0.28 万亿 EUR：这是错误政策决策的代价，这些决策源于一个将无偿照护工作和免费物品计为零、且不扣除所消耗自然资本的增长数字。仅单一一项免费服务每年就会使美国测得的增长提高 0.05 至 0.11 个百分点{source:Brynjolfsson et al. (2019) GDP-B}。首页的解决方案是国内使用总值，它衡量实际使用而非市场营业额，使免费物品和已避免的损害成为结果的一部分。首页假设它捕捉到遗漏增长的上限，从而避免全部损失。本页由三个驱动因素构建该解决方案所避免的损失份额：它捕捉到多少遗漏增长、多少世界经济公布它，以及政策以其为导向的可能性有多大。请用滑块设置驱动因素；结果为以万亿 EUR/年计的潜在增益。"
+        },
+        "ar": {
+          "name": "المزيد عن كسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "تقدّر الصفحة الرئيسية الخسارة المحتملة بسبب القياس الخاطئ للناتج المحلي الإجمالي بنحو 0.26 % من الناتج المحلي الإجمالي العالمي، أي 0.28 تريليون EUR سنويًا: وهي تكلفة القرارات السياسية الخاطئة الناتجة عن رقم نمو يحتسب أعمال الرعاية غير مدفوعة الأجر والسلع المجانية صفرًا ولا يخصم رأس المال الطبيعي المستهلك. كانت خدمة مجانية واحدة وحدها ستضيف ما بين 0.05 و0.11 نقطة مئوية سنويًا إلى النمو المقيس للولايات المتحدة {source:Brynjolfsson et al. (2019) GDP-B}. حل الصفحة الرئيسية هو الاستخدام المحلي الإجمالي، وهو مقياس للاستخدام الفعلي بدلًا من حجم المبيعات في السوق، بحيث تصبح السلع المجانية والضرر المتجنَّب جزءًا من النتيجة. وتفترض الصفحة الرئيسية أنه يرصد الحد الأعلى للنمو المُغفَل فيتجنب بذلك الخسارة كلها. تبني هذه الصفحة حصة الخسارة التي يتجنبها الحل من ثلاثة محركات: مقدار ما يرصده من النمو المُغفَل، ومقدار الاقتصاد العالمي الذي ينشره، ومدى احتمال أن تسترشد السياسة به. اضبط المحركات بالمنزلقات؛ والنتيجة هي الكسب المحتمل بتريليونات EUR سنويًا."
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement sources",
       "description": "{source:Brynjolfsson et al. (2019) GDP-B}{source:IMF World Economic Outlook 2024}",
       "from": "gross domestic usage gain for GDP mismeasurement",
       "verb": "has a",
-      "to": "calculator sources"
+      "to": "calculator sources",
+      "translations": {
+        "de": {
+          "name": "Quellen des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "{source:Brynjolfsson et al. (2019) GDP-B}{source:IWF-Weltwirtschaftsausblick 2024}"
+        },
+        "it": {
+          "name": "fonti del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "{source:Brynjolfsson et al. (2019) GDP-B}{source:FMI Prospettive dell'economia mondiale 2024}"
+        },
+        "fr": {
+          "name": "sources du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "{source:Brynjolfsson et al. (2019) GDP-B}{source:FMI Perspectives de l'économie mondiale 2024}"
+        },
+        "es": {
+          "name": "fuentes de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "{source:Brynjolfsson et al. (2019) GDP-B}{source:FMI Perspectivas de la economía mundial 2024}"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益来源",
+          "description": "{source:Brynjolfsson et al. (2019) GDP-B}{source:国际货币基金组织《世界经济展望》2024}"
+        },
+        "ar": {
+          "name": "مصادر كسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "{source:Brynjolfsson et al. (2019) GDP-B}{source:صندوق النقد الدولي - آفاق الاقتصاد العالمي 2024}"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement inputs",
       "from": "gross domestic usage gain for GDP mismeasurement",
       "verb": "has a",
-      "to": "calculator input"
+      "to": "calculator input",
+      "translations": {
+        "de": {
+          "name": "Eingaben des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "input del guadagno da utilizzo interno lordo per misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "saisies du gain par utilisation intérieure brute pour mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "entradas de la ganancia por uso interno bruto para medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益输入项"
+        },
+        "ar": {
+          "name": "مدخلات كسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement inputs label",
       "description": "Drivers of the loss reduction",
       "from": "gross domestic usage gain for GDP mismeasurement inputs",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingaben des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "Treiber der Verlustreduktion"
+        },
+        "it": {
+          "name": "etichetta degli input del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "Fattori della riduzione della perdita"
+        },
+        "fr": {
+          "name": "libellé des saisies du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "Facteurs de la réduction de la perte"
+        },
+        "es": {
+          "name": "etiqueta de las entradas de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "Factores de la reducción de la pérdida"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益输入项标签",
+          "description": "损失削减的驱动因素"
+        },
+        "ar": {
+          "name": "تسمية مدخلات كسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "محركات تخفيض الخسارة"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement input capture share",
       "from": "gross domestic usage gain for GDP mismeasurement inputs",
       "verb": "has a",
-      "to": "gross domestic usage gain for GDP mismeasurement capture share"
+      "to": "gross domestic usage gain for GDP mismeasurement capture share",
+      "translations": {
+        "de": {
+          "name": "Eingabe Erfassungsanteil des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "input quota rilevata del guadagno da utilizzo interno lordo per misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "saisie quote-part captée du gain par utilisation intérieure brute pour mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "entrada cuota captada de la ganancia por uso interno bruto para medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益捕捉份额输入项"
+        },
+        "ar": {
+          "name": "مدخل الحصة المرصودة لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement input capture share label",
       "description": "Share of the missed growth captured",
       "from": "gross domestic usage gain for GDP mismeasurement input capture share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Erfassungsanteil des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "Erfasster Anteil des entgangenen Wachstums"
+        },
+        "it": {
+          "name": "etichetta dell'input quota rilevata del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "Quota rilevata della crescita non colta"
+        },
+        "fr": {
+          "name": "libellé de la saisie quote-part captée du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "Part captée de la croissance manquée"
+        },
+        "es": {
+          "name": "etiqueta de la entrada cuota captada de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "Parte captada del crecimiento no recogido"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益捕捉份额输入项标签",
+          "description": "所捕捉的遗漏增长份额"
+        },
+        "ar": {
+          "name": "تسمية مدخل الحصة المرصودة لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "الحصة المرصودة من النمو المُغفَل"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement input capture share hint",
       "description": "Share of the growth that the GDP misses because free goods count as zero which the gross domestic usage captures. One single free service alone would have added 0.05 to 0.11 percentage points per year to the US growth, measured with incentive compatible choice experiments {source:Brynjolfsson et al. (2019) GDP-B}; the start page assumes that the gross domestic usage captures the upper end, 0.11 of 0.11 percentage points, so 100 %",
       "from": "gross domestic usage gain for GDP mismeasurement input capture share",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Erfassungsanteil des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "Anteil des Wachstums, das dem BIP entgeht, weil kostenlose Güter als null zählen, den die Bruttoinlandsnutzung erfasst. Ein einziger kostenloser Dienst allein hätte das Wachstum der USA um 0,05 bis 0,11 Prozentpunkte pro Jahr erhöht, gemessen mit anreizkompatiblen Wahlexperimenten {source:Brynjolfsson et al. (2019) GDP-B}; die Startseite nimmt an, dass die Bruttoinlandsnutzung das obere Ende erfasst, 0,11 von 0,11 Prozentpunkten, also 100 %"
+        },
+        "it": {
+          "name": "suggerimento dell'input quota rilevata del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "Quota della crescita che il PIL non coglie perché i beni gratuiti contano come zero e che l'utilizzo interno lordo rileva. Un unico servizio gratuito da solo avrebbe aggiunto da 0,05 a 0,11 punti percentuali all'anno alla crescita degli Stati Uniti, misurati con esperimenti di scelta compatibili con gli incentivi {source:Brynjolfsson et al. (2019) GDP-B}; la pagina iniziale ipotizza che l'utilizzo interno lordo rilevi l'estremo superiore, 0,11 su 0,11 punti percentuali, quindi il 100 %"
+        },
+        "fr": {
+          "name": "indication de la saisie quote-part captée du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "Part de la croissance que le PIB manque parce que les biens gratuits comptent pour zéro et que l'utilisation intérieure brute saisit. Un seul service gratuit aurait à lui seul ajouté 0,05 à 0,11 point de pourcentage par an à la croissance des États-Unis, mesurés par des expériences de choix incitatives {source:Brynjolfsson et al. (2019) GDP-B} ; la page d'accueil suppose que l'utilisation intérieure brute saisit la borne supérieure, 0,11 sur 0,11 point de pourcentage, donc 100 %"
+        },
+        "es": {
+          "name": "indicación de la entrada cuota captada de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "Parte del crecimiento que el PIB no recoge porque los bienes gratuitos cuentan como cero y que capta el uso interno bruto. Un único servicio gratuito por sí solo habría añadido entre 0,05 y 0,11 puntos porcentuales al año al crecimiento de los EE. UU., medidos con experimentos de elección compatibles con los incentivos {source:Brynjolfsson et al. (2019) GDP-B}; la página de inicio supone que el uso interno bruto capta el extremo superior, 0,11 de 0,11 puntos porcentuales, es decir, el 100 %"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益捕捉份额输入项提示",
+          "description": "国内生产总值因免费物品计为零而遗漏、但被国内使用总值捕捉到的增长份额。仅单一一项免费服务每年就会使美国增长提高 0.05 至 0.11 个百分点，这是通过激励相容的选择实验测得的{source:Brynjolfsson et al. (2019) GDP-B}；首页假设国内使用总值捕捉到上限，即 0.11 个百分点中的 0.11 个百分点，因此为 100%"
+        },
+        "ar": {
+          "name": "تلميح مدخل الحصة المرصودة لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "حصة النمو الذي يُغفله الناتج المحلي الإجمالي لأن السلع المجانية تُحتسب صفرًا والتي يرصدها الاستخدام المحلي الإجمالي. كانت خدمة مجانية واحدة وحدها ستضيف ما بين 0.05 و0.11 نقطة مئوية سنويًا إلى نمو الولايات المتحدة، وقد قيس ذلك بتجارب اختيار متوافقة مع الحوافز {source:Brynjolfsson et al. (2019) GDP-B}؛ وتفترض الصفحة الرئيسية أن الاستخدام المحلي الإجمالي يرصد الحد الأعلى، أي 0.11 من 0.11 نقطة مئوية، وبالتالي 100 %"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement input capture share slider",
       "from": "gross domestic usage gain for GDP mismeasurement input capture share",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Erfassungsanteil des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "cursore dell'input quota rilevata del guadagno da utilizzo interno lordo per misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "curseur de la saisie quote-part captée du gain par utilisation intérieure brute pour mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "control deslizante de la entrada cuota captada de la ganancia por uso interno bruto para medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益捕捉份额输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل الحصة المرصودة لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement input coverage share",
       "from": "gross domestic usage gain for GDP mismeasurement inputs",
       "verb": "has a",
-      "to": "gross domestic usage gain for GDP mismeasurement coverage share"
+      "to": "gross domestic usage gain for GDP mismeasurement coverage share",
+      "translations": {
+        "de": {
+          "name": "Eingabe Abdeckungsanteil des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "input quota di copertura del guadagno da utilizzo interno lordo per misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "saisie quote-part de couverture du gain par utilisation intérieure brute pour mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "entrada cuota de cobertura de la ganancia por uso interno bruto para medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益覆盖份额输入项"
+        },
+        "ar": {
+          "name": "مدخل حصة التغطية لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement input coverage share label",
       "description": "Share of the world economy that publishes it",
       "from": "gross domestic usage gain for GDP mismeasurement input coverage share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Abdeckungsanteil des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "Anteil der Weltwirtschaft, der sie veröffentlicht"
+        },
+        "it": {
+          "name": "etichetta dell'input quota di copertura del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "Quota dell'economia mondiale che lo pubblica"
+        },
+        "fr": {
+          "name": "libellé de la saisie quote-part de couverture du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "Part de l'économie mondiale qui la publie"
+        },
+        "es": {
+          "name": "etiqueta de la entrada cuota de cobertura de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "Parte de la economía mundial que lo publica"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益覆盖份额输入项标签",
+          "description": "公布它的世界经济份额"
+        },
+        "ar": {
+          "name": "تسمية مدخل حصة التغطية لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "حصة الاقتصاد العالمي التي تنشره"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement input coverage share hint",
       "description": "Share of the world GDP whose official statistics publish the gross domestic usage next to or instead of the GDP; assumed at 100 % as on the start page, which counts the solution for the whole world",
       "from": "gross domestic usage gain for GDP mismeasurement input coverage share",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Abdeckungsanteil des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "Anteil des Welt-BIP, dessen amtliche Statistiken die Bruttoinlandsnutzung neben dem oder anstelle des BIP veröffentlichen; mit 100 % angenommen wie auf der Startseite, die die Lösung für die ganze Welt zählt"
+        },
+        "it": {
+          "name": "suggerimento dell'input quota di copertura del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "Quota del PIL mondiale le cui statistiche ufficiali pubblicano l'utilizzo interno lordo accanto al PIL o al suo posto; ipotizzata al 100 % come nella pagina iniziale, che conta la soluzione per il mondo intero"
+        },
+        "fr": {
+          "name": "indication de la saisie quote-part de couverture du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "Part du PIB mondial dont les statistiques officielles publient l'utilisation intérieure brute à côté du PIB ou à sa place ; supposée à 100 % comme sur la page d'accueil, qui compte la solution pour le monde entier"
+        },
+        "es": {
+          "name": "indicación de la entrada cuota de cobertura de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "Parte del PIB mundial cuyas estadísticas oficiales publican el uso interno bruto junto al PIB o en su lugar; supuesta en el 100 % como en la página de inicio, que cuenta la solución para todo el mundo"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益覆盖份额输入项提示",
+          "description": "官方统计在国内生产总值之外或替代国内生产总值公布国内使用总值的世界国内生产总值份额；与首页一样假设为 100%，首页将该解决方案计入全世界"
+        },
+        "ar": {
+          "name": "تلميح مدخل حصة التغطية لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "حصة الناتج المحلي الإجمالي العالمي التي تنشر إحصاءاتها الرسمية الاستخدام المحلي الإجمالي إلى جانب الناتج المحلي الإجمالي أو بدلًا منه؛ ويُفترض أنها 100 % كما في الصفحة الرئيسية، التي تحتسب الحل للعالم كله"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement input coverage share slider",
       "from": "gross domestic usage gain for GDP mismeasurement input coverage share",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Abdeckungsanteil des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "cursore dell'input quota di copertura del guadagno da utilizzo interno lordo per misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "curseur de la saisie quote-part de couverture du gain par utilisation intérieure brute pour mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "control deslizante de la entrada cuota de cobertura de la ganancia por uso interno bruto para medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益覆盖份额输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل حصة التغطية لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement input coverage share order",
       "from": "gross domestic usage gain for GDP mismeasurement input coverage share",
       "verb": "is follower of",
-      "to": "gross domestic usage gain for GDP mismeasurement input capture share"
+      "to": "gross domestic usage gain for GDP mismeasurement input capture share",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Eingabe Abdeckungsanteil des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "ordine dell'input quota di copertura del guadagno da utilizzo interno lordo per misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "ordre de la saisie quote-part de couverture du gain par utilisation intérieure brute pour mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "orden de la entrada cuota de cobertura de la ganancia por uso interno bruto para medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益覆盖份额输入项顺序"
+        },
+        "ar": {
+          "name": "ترتيب مدخل حصة التغطية لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement input fulfillment probability",
       "from": "gross domestic usage gain for GDP mismeasurement inputs",
       "verb": "has a",
-      "to": "gross domestic usage gain for GDP mismeasurement fulfillment probability"
+      "to": "gross domestic usage gain for GDP mismeasurement fulfillment probability",
+      "translations": {
+        "de": {
+          "name": "Eingabe Erfüllungswahrscheinlichkeit des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "input probabilità di realizzazione del guadagno da utilizzo interno lordo per misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "saisie probabilité de réalisation du gain par utilisation intérieure brute pour mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "entrada probabilidad de realización de la ganancia por uso interno bruto para medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益实现概率输入项"
+        },
+        "ar": {
+          "name": "مدخل احتمال التحقيق لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement input fulfillment probability label",
       "description": "Probability that the policy steers by it",
       "from": "gross domestic usage gain for GDP mismeasurement input fulfillment probability",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Erfüllungswahrscheinlichkeit des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "Wahrscheinlichkeit, dass sich die Politik nach ihr richtet"
+        },
+        "it": {
+          "name": "etichetta dell'input probabilità di realizzazione del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "Probabilità che la politica si orienti in base a esso"
+        },
+        "fr": {
+          "name": "libellé de la saisie probabilité de réalisation du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "Probabilité que la politique se guide sur elle"
+        },
+        "es": {
+          "name": "etiqueta de la entrada probabilidad de realización de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "Probabilidad de que la política se guíe por él"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益实现概率输入项标签",
+          "description": "政策以其为导向的概率"
+        },
+        "ar": {
+          "name": "تسمية مدخل احتمال التحقيق لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "احتمال أن تسترشد السياسة به"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement input fulfillment probability hint",
       "description": "Probability that the governments take their decisions by the gross domestic usage instead of the GDP where it is published; assumed at 100 % as on the start page, which counts the solution as fully in place",
       "from": "gross domestic usage gain for GDP mismeasurement input fulfillment probability",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Erfüllungswahrscheinlichkeit des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "Wahrscheinlichkeit, dass die Regierungen ihre Entscheidungen nach der Bruttoinlandsnutzung statt nach dem BIP treffen, wo sie veröffentlicht wird; mit 100 % angenommen wie auf der Startseite, die die Lösung als vollständig umgesetzt zählt"
+        },
+        "it": {
+          "name": "suggerimento dell'input probabilità di realizzazione del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "Probabilità che i governi prendano le loro decisioni in base all'utilizzo interno lordo invece che al PIL dove esso è pubblicato; ipotizzata al 100 % come nella pagina iniziale, che considera la soluzione pienamente attuata"
+        },
+        "fr": {
+          "name": "indication de la saisie probabilité de réalisation du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "Probabilité que les gouvernements prennent leurs décisions d'après l'utilisation intérieure brute au lieu du PIB là où elle est publiée ; supposée à 100 % comme sur la page d'accueil, qui compte la solution comme entièrement en place"
+        },
+        "es": {
+          "name": "indicación de la entrada probabilidad de realización de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "Probabilidad de que los gobiernos tomen sus decisiones según el uso interno bruto en lugar del PIB allí donde se publica; supuesta en el 100 % como en la página de inicio, que cuenta la solución como plenamente implantada"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益实现概率输入项提示",
+          "description": "在公布国内使用总值的地方，政府依据国内使用总值而非国内生产总值作出决策的概率；与首页一样假设为 100%，首页将该解决方案计为已全面实施"
+        },
+        "ar": {
+          "name": "تلميح مدخل احتمال التحقيق لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "احتمال أن تتخذ الحكومات قراراتها بحسب الاستخدام المحلي الإجمالي بدلًا من الناتج المحلي الإجمالي حيثما يُنشر؛ ويُفترض أنه 100 % كما في الصفحة الرئيسية، التي تحتسب الحل مطبَّقًا بالكامل"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement input fulfillment probability slider",
       "from": "gross domestic usage gain for GDP mismeasurement input fulfillment probability",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Erfüllungswahrscheinlichkeit des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "cursore dell'input probabilità di realizzazione del guadagno da utilizzo interno lordo per misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "curseur de la saisie probabilité de réalisation du gain par utilisation intérieure brute pour mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "control deslizante de la entrada probabilidad de realización de la ganancia por uso interno bruto para medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益实现概率输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل احتمال التحقيق لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement input fulfillment probability order",
       "from": "gross domestic usage gain for GDP mismeasurement input fulfillment probability",
       "verb": "is follower of",
-      "to": "gross domestic usage gain for GDP mismeasurement input coverage share"
+      "to": "gross domestic usage gain for GDP mismeasurement input coverage share",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Eingabe Erfüllungswahrscheinlichkeit des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "ordine dell'input probabilità di realizzazione del guadagno da utilizzo interno lordo per misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "ordre de la saisie probabilité de réalisation du gain par utilisation intérieure brute pour mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "orden de la entrada probabilidad de realización de la ganancia por uso interno bruto para medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益实现概率输入项顺序"
+        },
+        "ar": {
+          "name": "ترتيب مدخل احتمال التحقيق لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement assumptions",
       "from": "gross domestic usage gain for GDP mismeasurement",
       "verb": "has a",
-      "to": "calculator assumption"
+      "to": "calculator assumption",
+      "translations": {
+        "de": {
+          "name": "Annahmen des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "ipotesi del guadagno da utilizzo interno lordo per misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "hypothèses du gain par utilisation intérieure brute pour mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "supuestos de la ganancia por uso interno bruto para medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益假设"
+        },
+        "ar": {
+          "name": "افتراضات كسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement assumptions label",
       "description": "Assumptions",
       "from": "gross domestic usage gain for GDP mismeasurement assumptions",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Annahmen des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "Annahmen"
+        },
+        "it": {
+          "name": "etichetta delle ipotesi del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "Ipotesi"
+        },
+        "fr": {
+          "name": "libellé des hypothèses du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "Hypothèses"
+        },
+        "es": {
+          "name": "etiqueta de los supuestos de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "Supuestos"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益假设标签",
+          "description": "假设"
+        },
+        "ar": {
+          "name": "تسمية افتراضات كسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "الافتراضات"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement assumption potential loss",
       "from": "gross domestic usage gain for GDP mismeasurement assumptions",
       "verb": "has a",
-      "to": "gross domestic usage gain for GDP mismeasurement potential loss"
+      "to": "gross domestic usage gain for GDP mismeasurement potential loss",
+      "translations": {
+        "de": {
+          "name": "Annahme potenzieller Verlust des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "ipotesi perdita potenziale del guadagno da utilizzo interno lordo per misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "hypothèse perte potentielle du gain par utilisation intérieure brute pour mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "supuesto pérdida potencial de la ganancia por uso interno bruto para medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益潜在损失假设"
+        },
+        "ar": {
+          "name": "افتراض الخسارة المحتملة لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement assumption potential loss label",
       "description": "Potential loss of GDP mismeasurement per year",
       "from": "gross domestic usage gain for GDP mismeasurement assumption potential loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Annahme potenzieller Verlust des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "Potenzieller Verlust durch BIP-Fehlmessung pro Jahr"
+        },
+        "it": {
+          "name": "etichetta dell'ipotesi perdita potenziale del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "Perdita potenziale da misurazione errata del PIL all'anno"
+        },
+        "fr": {
+          "name": "libellé de l'hypothèse perte potentielle du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "Perte potentielle due à la mauvaise mesure du PIB par an"
+        },
+        "es": {
+          "name": "etiqueta del supuesto pérdida potencial de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "Pérdida potencial por medición errónea del PIB al año"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益潜在损失假设标签",
+          "description": "每年国内生产总值误测的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية افتراض الخسارة المحتملة لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "الخسارة المحتملة بسبب القياس الخاطئ للناتج المحلي الإجمالي سنويًا"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement assumption potential loss hint",
       "description": "Trillion EUR per year, the number of the start page table: the world GDP of 110.05 trillion {source:IMF World Economic Outlook 2024} times the 0.26 % of it that the steering by the GDP is assumed to cost per year; its own calculator, GDP mismeasurement loss 2026, explains it",
       "from": "gross domestic usage gain for GDP mismeasurement assumption potential loss",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Annahme potenzieller Verlust des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "Billionen EUR pro Jahr, die Zahl der Tabelle der Startseite: das Welt-BIP von 110,05 Billionen {source:IWF-Weltwirtschaftsausblick 2024} mal die 0,26 % davon, die die Steuerung nach dem BIP annahmegemäß pro Jahr kostet; ihr eigener Rechner, Verlust durch BIP-Fehlmessung 2026, erklärt sie"
+        },
+        "it": {
+          "name": "suggerimento dell'ipotesi perdita potenziale del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "Migliaia di miliardi di EUR all'anno, il numero della tabella della pagina iniziale: il PIL mondiale di 110,05 migliaia di miliardi {source:FMI Prospettive dell'economia mondiale 2024} moltiplicato per lo 0,26 % di esso che si ipotizza costi ogni anno l'orientamento in base al PIL; lo spiega il suo calcolatore, perdita da misurazione errata del PIL 2026"
+        },
+        "fr": {
+          "name": "indication de l'hypothèse perte potentielle du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "Billions d'EUR par an, le nombre du tableau de la page d'accueil : le PIB mondial de 110,05 billions {source:FMI Perspectives de l'économie mondiale 2024} multiplié par les 0,26 % de celui-ci que le pilotage par le PIB est supposé coûter chaque année ; son propre calculateur, perte due à la mauvaise mesure du PIB 2026, l'explique"
+        },
+        "es": {
+          "name": "indicación del supuesto pérdida potencial de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "Billones de EUR al año, el número de la tabla de la página de inicio: el PIB mundial de 110,05 billones {source:FMI Perspectivas de la economía mundial 2024} multiplicado por el 0,26 % de él que se supone que cuesta cada año la orientación por el PIB; lo explica su propia calculadora, pérdida por medición errónea del PIB 2026"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益潜在损失假设提示",
+          "description": "万亿 EUR/年，首页表格中的数字：世界国内生产总值 110.05 万亿{source:国际货币基金组织《世界经济展望》2024}乘以假定以国内生产总值为导向的调控每年造成的其中 0.26%；其自己的计算器——国内生产总值误测损失 2026——对此作了解释"
+        },
+        "ar": {
+          "name": "تلميح افتراض الخسارة المحتملة لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "تريليون EUR سنويًا، رقم جدول الصفحة الرئيسية: الناتج المحلي الإجمالي العالمي البالغ 110.05 تريليون {source:صندوق النقد الدولي - آفاق الاقتصاد العالمي 2024} مضروبًا في نسبة 0.26 % منه التي يُفترض أن يكلفها التوجيه بحسب الناتج المحلي الإجمالي سنويًا؛ وتشرحه حاسبته الخاصة، خسارة بسبب القياس الخاطئ للناتج المحلي الإجمالي 2026"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement headline",
       "from": "gross domestic usage gain for GDP mismeasurement",
       "verb": "has a",
-      "to": "calculator headline"
+      "to": "calculator headline",
+      "translations": {
+        "de": {
+          "name": "Überschrift des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "titolo del guadagno da utilizzo interno lordo per misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "titre du gain par utilisation intérieure brute pour mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "titular de la ganancia por uso interno bruto para medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益标题"
+        },
+        "ar": {
+          "name": "العنوان الرئيسي لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement headline label",
       "description": "Potential gain of the gross domestic usage",
       "from": "gross domestic usage gain for GDP mismeasurement headline",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "Potenzieller Gewinn der Bruttoinlandsnutzung"
+        },
+        "it": {
+          "name": "etichetta del titolo del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "Guadagno potenziale dell'utilizzo interno lordo"
+        },
+        "fr": {
+          "name": "libellé du titre du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "Gain potentiel de l'utilisation intérieure brute"
+        },
+        "es": {
+          "name": "etiqueta del titular de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "Ganancia potencial del uso interno bruto"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益标题标签",
+          "description": "国内使用总值的潜在增益"
+        },
+        "ar": {
+          "name": "تسمية العنوان الرئيسي لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "الكسب المحتمل للاستخدام المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement headline hint",
       "description": "The gross domestic usage avoids {result:gross domestic usage gain for GDP mismeasurement loss reduction:1} % of the potential loss of GDP mismeasurement of {result:gross domestic usage gain for GDP mismeasurement potential loss:2} trillion EUR per year, a potential gain of {result:gross domestic usage gain for GDP mismeasurement potential gain:2} trillion EUR per year: it captures {result:gross domestic usage gain for GDP mismeasurement capture share:0} % of the missed growth, is published for {result:gross domestic usage gain for GDP mismeasurement coverage share:0} % of the world economy and the policy steers by it with a probability of {result:gross domestic usage gain for GDP mismeasurement fulfillment probability:0} %. With the default drivers of 100 % each the gain is the full potential of 0.28 trillion EUR per year that the start page table shows; with the lower end of the study, 0.05 of 0.11 percentage points, the gain is about 0.13 and with the 30 compared parts of the solution weighted by their fulfillment about 0.15 trillion EUR per year (see the notes).",
       "from": "gross domestic usage gain for GDP mismeasurement headline",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Überschrift des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "Die Bruttoinlandsnutzung vermeidet {result:Verlustreduktion des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung:1} % des potenziellen Verlusts durch BIP-Fehlmessung von {result:potenzieller Verlust des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung:2} Billionen EUR pro Jahr, ein potenzieller Gewinn von {result:potenzieller Gewinn des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung:2} Billionen EUR pro Jahr: Sie erfasst {result:Erfassungsanteil des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung:0} % des entgangenen Wachstums, wird für {result:Abdeckungsanteil des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung:0} % der Weltwirtschaft veröffentlicht, und die Politik richtet sich mit einer Wahrscheinlichkeit von {result:Erfüllungswahrscheinlichkeit des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung:0} % nach ihr. Mit den voreingestellten Treibern von je 100 % ist der Gewinn das volle Potenzial von 0,28 Billionen EUR pro Jahr, das die Tabelle der Startseite zeigt; mit dem unteren Ende der Studie, 0,05 von 0,11 Prozentpunkten, beträgt der Gewinn etwa 0,13 und mit den 30 verglichenen Teilen der Lösung, gewichtet nach ihrer Erfüllung, etwa 0,15 Billionen EUR pro Jahr (siehe die Anmerkungen)."
+        },
+        "it": {
+          "name": "suggerimento del titolo del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "L'utilizzo interno lordo evita il {result:riduzione della perdita del guadagno da utilizzo interno lordo per misurazione errata del PIL:1} % della perdita potenziale da misurazione errata del PIL di {result:perdita potenziale del guadagno da utilizzo interno lordo per misurazione errata del PIL:2} migliaia di miliardi di EUR all'anno, un guadagno potenziale di {result:guadagno potenziale del guadagno da utilizzo interno lordo per misurazione errata del PIL:2} migliaia di miliardi di EUR all'anno: rileva il {result:quota rilevata del guadagno da utilizzo interno lordo per misurazione errata del PIL:0} % della crescita non colta, è pubblicato per il {result:quota di copertura del guadagno da utilizzo interno lordo per misurazione errata del PIL:0} % dell'economia mondiale e la politica si orienta in base a esso con una probabilità del {result:probabilità di realizzazione del guadagno da utilizzo interno lordo per misurazione errata del PIL:0} %. Con i fattori predefiniti del 100 % ciascuno il guadagno è l'intero potenziale di 0,28 migliaia di miliardi di EUR all'anno che mostra la tabella della pagina iniziale; con l'estremo inferiore dello studio, 0,05 su 0,11 punti percentuali, il guadagno è di circa 0,13 e con le 30 parti confrontate della soluzione ponderate per la loro realizzazione di circa 0,15 migliaia di miliardi di EUR all'anno (si vedano le note)."
+        },
+        "fr": {
+          "name": "indication du titre du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "L'utilisation intérieure brute évite {result:réduction de la perte du gain par utilisation intérieure brute pour mauvaise mesure du PIB:1} % de la perte potentielle due à la mauvaise mesure du PIB de {result:perte potentielle du gain par utilisation intérieure brute pour mauvaise mesure du PIB:2} billions d'EUR par an, soit un gain potentiel de {result:gain potentiel du gain par utilisation intérieure brute pour mauvaise mesure du PIB:2} billions d'EUR par an : elle saisit {result:quote-part captée du gain par utilisation intérieure brute pour mauvaise mesure du PIB:0} % de la croissance manquée, est publiée pour {result:quote-part de couverture du gain par utilisation intérieure brute pour mauvaise mesure du PIB:0} % de l'économie mondiale et la politique se guide sur elle avec une probabilité de {result:probabilité de réalisation du gain par utilisation intérieure brute pour mauvaise mesure du PIB:0} %. Avec les facteurs par défaut de 100 % chacun, le gain est le plein potentiel de 0,28 billion d'EUR par an que montre le tableau de la page d'accueil ; avec la borne inférieure de l'étude, 0,05 sur 0,11 point de pourcentage, le gain est d'environ 0,13 et avec les 30 parties comparées de la solution pondérées par leur réalisation d'environ 0,15 billion d'EUR par an (voir les notes)."
+        },
+        "es": {
+          "name": "indicación del titular de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "El uso interno bruto evita el {result:reducción de la pérdida de la ganancia por uso interno bruto para medición errónea del PIB:1} % de la pérdida potencial por medición errónea del PIB de {result:pérdida potencial de la ganancia por uso interno bruto para medición errónea del PIB:2} billones de EUR al año, una ganancia potencial de {result:ganancia potencial de la ganancia por uso interno bruto para medición errónea del PIB:2} billones de EUR al año: capta el {result:cuota captada de la ganancia por uso interno bruto para medición errónea del PIB:0} % del crecimiento no recogido, se publica para el {result:cuota de cobertura de la ganancia por uso interno bruto para medición errónea del PIB:0} % de la economía mundial y la política se guía por él con una probabilidad del {result:probabilidad de realización de la ganancia por uso interno bruto para medición errónea del PIB:0} %. Con los factores predeterminados del 100 % cada uno, la ganancia es el potencial completo de 0,28 billones de EUR al año que muestra la tabla de la página de inicio; con el extremo inferior del estudio, 0,05 de 0,11 puntos porcentuales, la ganancia es de unos 0,13 y con las 30 partes comparadas de la solución ponderadas por su realización de unos 0,15 billones de EUR al año (véanse las notas)."
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益标题提示",
+          "description": "国内使用总值避免了每年{result:国内使用总值对国内生产总值误测的增益潜在损失:2}万亿 EUR 的国内生产总值误测潜在损失中的{result:国内使用总值对国内生产总值误测的增益损失削减:1}%，即每年{result:国内使用总值对国内生产总值误测的增益潜在增益:2}万亿 EUR 的潜在增益：它捕捉到{result:国内使用总值对国内生产总值误测的增益捕捉份额:0}%的遗漏增长，在{result:国内使用总值对国内生产总值误测的增益覆盖份额:0}%的世界经济中得到公布，而政策以其为导向的概率为{result:国内使用总值对国内生产总值误测的增益实现概率:0}%。在各为 100% 的默认驱动因素下，增益即为首页表格所示的每年 0.28 万亿 EUR 的全部潜力；按研究的下限，即 0.11 个百分点中的 0.05 个百分点，增益约为 0.13，而按以其实现程度加权的该解决方案的 30 个比较组成部分，增益约为每年 0.15 万亿 EUR（见注释）。"
+        },
+        "ar": {
+          "name": "تلميح العنوان الرئيسي لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "يتجنب الاستخدام المحلي الإجمالي {result:تخفيض الخسارة لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي:1} % من الخسارة المحتملة بسبب القياس الخاطئ للناتج المحلي الإجمالي البالغة {result:الخسارة المحتملة لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي:2} تريليون EUR سنويًا، أي كسبًا محتملًا قدره {result:الكسب المحتمل لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي:2} تريليون EUR سنويًا: فهو يرصد {result:الحصة المرصودة لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي:0} % من النمو المُغفَل، ويُنشر في {result:حصة التغطية لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي:0} % من الاقتصاد العالمي، وتسترشد السياسة به باحتمال قدره {result:احتمال التحقيق لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي:0} %. ومع المحركات الافتراضية البالغة 100 % لكل منها يكون الكسب كامل الإمكانية البالغة 0.28 تريليون EUR سنويًا التي يعرضها جدول الصفحة الرئيسية؛ ومع الحد الأدنى للدراسة، أي 0.05 من 0.11 نقطة مئوية، يبلغ الكسب نحو 0.13، ومع الأجزاء الثلاثين المقارنة من الحل مرجَّحةً بدرجة تحققها نحو 0.15 تريليون EUR سنويًا (انظر الملاحظات)."
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement headline gain",
       "from": "gross domestic usage gain for GDP mismeasurement headline",
       "verb": "with",
-      "to": "gross domestic usage gain for GDP mismeasurement potential gain"
+      "to": "gross domestic usage gain for GDP mismeasurement potential gain",
+      "translations": {
+        "de": {
+          "name": "Überschrift Gewinn des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "titolo guadagno del guadagno da utilizzo interno lordo per misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "titre gain du gain par utilisation intérieure brute pour mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "titular ganancia de la ganancia por uso interno bruto para medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益标题增益"
+        },
+        "ar": {
+          "name": "الكسب في العنوان الرئيسي لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement headline gain label",
       "description": "Potential gain, trillion EUR per year",
       "from": "gross domestic usage gain for GDP mismeasurement headline gain",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift Gewinn des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "Potenzieller Gewinn, Billionen EUR pro Jahr"
+        },
+        "it": {
+          "name": "etichetta del titolo guadagno del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "Guadagno potenziale, migliaia di miliardi di EUR all'anno"
+        },
+        "fr": {
+          "name": "libellé du titre gain du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "Gain potentiel, billions d'EUR par an"
+        },
+        "es": {
+          "name": "etiqueta del titular ganancia de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "Ganancia potencial, billones de EUR al año"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益标题增益标签",
+          "description": "潜在增益，万亿 EUR/年"
+        },
+        "ar": {
+          "name": "تسمية الكسب في العنوان الرئيسي لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "الكسب المحتمل، تريليون EUR سنويًا"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement headline loss reduction",
       "from": "gross domestic usage gain for GDP mismeasurement headline",
       "verb": "with",
-      "to": "gross domestic usage gain for GDP mismeasurement loss reduction"
+      "to": "gross domestic usage gain for GDP mismeasurement loss reduction",
+      "translations": {
+        "de": {
+          "name": "Überschrift Verlustreduktion des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "titolo riduzione della perdita del guadagno da utilizzo interno lordo per misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "titre réduction de la perte du gain par utilisation intérieure brute pour mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "titular reducción de la pérdida de la ganancia por uso interno bruto para medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益标题损失削减"
+        },
+        "ar": {
+          "name": "تخفيض الخسارة في العنوان الرئيسي لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement headline loss reduction label",
       "description": "Share of the loss avoided",
       "from": "gross domestic usage gain for GDP mismeasurement headline loss reduction",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift Verlustreduktion des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "Vermiedener Anteil des Verlusts"
+        },
+        "it": {
+          "name": "etichetta del titolo riduzione della perdita del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "Quota della perdita evitata"
+        },
+        "fr": {
+          "name": "libellé du titre réduction de la perte du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "Part de la perte évitée"
+        },
+        "es": {
+          "name": "etiqueta del titular reducción de la pérdida de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "Parte de la pérdida evitada"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益标题损失削减标签",
+          "description": "所避免的损失份额"
+        },
+        "ar": {
+          "name": "تسمية تخفيض الخسارة في العنوان الرئيسي لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "حصة الخسارة المتجنَّبة"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement headline loss reduction order",
       "from": "gross domestic usage gain for GDP mismeasurement headline loss reduction",
       "verb": "is follower of",
-      "to": "gross domestic usage gain for GDP mismeasurement headline gain"
+      "to": "gross domestic usage gain for GDP mismeasurement headline gain",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Überschrift Verlustreduktion des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "ordine del titolo riduzione della perdita del guadagno da utilizzo interno lordo per misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "ordre du titre réduction de la perte du gain par utilisation intérieure brute pour mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "orden del titular reducción de la pérdida de la ganancia por uso interno bruto para medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益标题损失削减顺序"
+        },
+        "ar": {
+          "name": "ترتيب تخفيض الخسارة في العنوان الرئيسي لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement headline potential loss",
       "from": "gross domestic usage gain for GDP mismeasurement headline",
       "verb": "with",
-      "to": "gross domestic usage gain for GDP mismeasurement potential loss"
+      "to": "gross domestic usage gain for GDP mismeasurement potential loss",
+      "translations": {
+        "de": {
+          "name": "Überschrift potenzieller Verlust des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "titolo perdita potenziale del guadagno da utilizzo interno lordo per misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "titre perte potentielle du gain par utilisation intérieure brute pour mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "titular pérdida potencial de la ganancia por uso interno bruto para medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益标题潜在损失"
+        },
+        "ar": {
+          "name": "الخسارة المحتملة في العنوان الرئيسي لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement headline potential loss label",
       "description": "Potential loss of GDP mismeasurement per year",
       "from": "gross domestic usage gain for GDP mismeasurement headline potential loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift potenzieller Verlust des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "Potenzieller Verlust durch BIP-Fehlmessung pro Jahr"
+        },
+        "it": {
+          "name": "etichetta del titolo perdita potenziale del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "Perdita potenziale da misurazione errata del PIL all'anno"
+        },
+        "fr": {
+          "name": "libellé du titre perte potentielle du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "Perte potentielle due à la mauvaise mesure du PIB par an"
+        },
+        "es": {
+          "name": "etiqueta del titular pérdida potencial de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "Pérdida potencial por medición errónea del PIB al año"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益标题潜在损失标签",
+          "description": "每年国内生产总值误测的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية الخسارة المحتملة في العنوان الرئيسي لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "الخسارة المحتملة بسبب القياس الخاطئ للناتج المحلي الإجمالي سنويًا"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement headline potential loss order",
       "from": "gross domestic usage gain for GDP mismeasurement headline potential loss",
       "verb": "is follower of",
-      "to": "gross domestic usage gain for GDP mismeasurement headline loss reduction"
+      "to": "gross domestic usage gain for GDP mismeasurement headline loss reduction",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Überschrift potenzieller Verlust des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "ordine del titolo perdita potenziale del guadagno da utilizzo interno lordo per misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "ordre du titre perte potentielle du gain par utilisation intérieure brute pour mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "orden del titular pérdida potencial de la ganancia por uso interno bruto para medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益标题潜在损失顺序"
+        },
+        "ar": {
+          "name": "ترتيب الخسارة المحتملة في العنوان الرئيسي لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement columns",
       "from": "gross domestic usage gain for GDP mismeasurement",
       "verb": "has a",
-      "to": "calculator result column"
+      "to": "calculator result column",
+      "translations": {
+        "de": {
+          "name": "Spalten des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "colonne del guadagno da utilizzo interno lordo per misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "colonnes du gain par utilisation intérieure brute pour mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "columnas de la ganancia por uso interno bruto para medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益列"
+        },
+        "ar": {
+          "name": "أعمدة كسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement columns label",
       "description": "How the gain is built",
       "from": "gross domestic usage gain for GDP mismeasurement columns",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Spalten des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "Wie der Gewinn entsteht"
+        },
+        "it": {
+          "name": "etichetta delle colonne del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "Come si forma il guadagno"
+        },
+        "fr": {
+          "name": "libellé des colonnes du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "Comment le gain se construit"
+        },
+        "es": {
+          "name": "etiqueta de las columnas de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "Cómo se forma la ganancia"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益列标签",
+          "description": "增益的构成"
+        },
+        "ar": {
+          "name": "تسمية أعمدة كسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "كيف يتكوّن الكسب"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement column annual",
       "from": "gross domestic usage gain for GDP mismeasurement columns",
       "verb": "has a",
-      "to": "annual"
+      "to": "annual",
+      "translations": {
+        "de": {
+          "name": "Spalte jährlich des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "colonna annuale del guadagno da utilizzo interno lordo per misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "colonne annuelle du gain par utilisation intérieure brute pour mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "columna anual de la ganancia por uso interno bruto para medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益年度列"
+        },
+        "ar": {
+          "name": "العمود السنوي لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement column annual label",
       "description": "Per year",
       "from": "gross domestic usage gain for GDP mismeasurement column annual",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Spalte jährlich des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "Pro Jahr"
+        },
+        "it": {
+          "name": "etichetta della colonna annuale del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "All'anno"
+        },
+        "fr": {
+          "name": "libellé de la colonne annuelle du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "Par an"
+        },
+        "es": {
+          "name": "etiqueta de la columna anual de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "Al año"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益年度列标签",
+          "description": "每年"
+        },
+        "ar": {
+          "name": "تسمية العمود السنوي لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "سنويًا"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement row groups",
       "from": "gross domestic usage gain for GDP mismeasurement",
       "verb": "has a",
-      "to": "calculator row group"
+      "to": "calculator row group",
+      "translations": {
+        "de": {
+          "name": "Zeilengruppen des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "gruppi di righe del guadagno da utilizzo interno lordo per misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "groupes de lignes du gain par utilisation intérieure brute pour mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "grupos de filas de la ganancia por uso interno bruto para medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益行组"
+        },
+        "ar": {
+          "name": "مجموعات الصفوف لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement rows loss reduction",
       "from": "gross domestic usage gain for GDP mismeasurement row groups",
       "verb": "has a",
-      "to": "loss reduction"
+      "to": "loss reduction",
+      "translations": {
+        "de": {
+          "name": "Zeilen Verlustreduktion des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "righe riduzione della perdita del guadagno da utilizzo interno lordo per misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "lignes réduction de la perte du gain par utilisation intérieure brute pour mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "filas reducción de la pérdida de la ganancia por uso interno bruto para medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益损失削减行组"
+        },
+        "ar": {
+          "name": "صفوف تخفيض الخسارة لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement rows loss reduction label",
       "description": "Share of the loss avoided",
       "from": "gross domestic usage gain for GDP mismeasurement rows loss reduction",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeilen Verlustreduktion des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "Vermiedener Anteil des Verlusts"
+        },
+        "it": {
+          "name": "etichetta delle righe riduzione della perdita del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "Quota della perdita evitata"
+        },
+        "fr": {
+          "name": "libellé des lignes réduction de la perte du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "Part de la perte évitée"
+        },
+        "es": {
+          "name": "etiqueta de las filas reducción de la pérdida de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "Parte de la pérdida evitada"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益损失削减行组标签",
+          "description": "所避免的损失份额"
+        },
+        "ar": {
+          "name": "تسمية صفوف تخفيض الخسارة لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "حصة الخسارة المتجنَّبة"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement row reduction potential",
       "from": "gross domestic usage gain for GDP mismeasurement rows loss reduction",
       "verb": "has a",
-      "to": "gross domestic usage gain for GDP mismeasurement reduction potential"
+      "to": "gross domestic usage gain for GDP mismeasurement reduction potential",
+      "translations": {
+        "de": {
+          "name": "Zeile Reduktionspotenzial des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "riga potenziale di riduzione del guadagno da utilizzo interno lordo per misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "ligne potentiel de réduction du gain par utilisation intérieure brute pour mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "fila potencial de reducción de la ganancia por uso interno bruto para medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益削减潜力行"
+        },
+        "ar": {
+          "name": "صف إمكانية التخفيض لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement row reduction potential label",
       "description": "Reduction potential once the policy steers by it",
       "from": "gross domestic usage gain for GDP mismeasurement row reduction potential",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile Reduktionspotenzial des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "Reduktionspotenzial, sobald sich die Politik nach ihr richtet"
+        },
+        "it": {
+          "name": "etichetta della riga potenziale di riduzione del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "Potenziale di riduzione una volta che la politica si orienta in base a esso"
+        },
+        "fr": {
+          "name": "libellé de la ligne potentiel de réduction du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "Potentiel de réduction dès que la politique se guide sur elle"
+        },
+        "es": {
+          "name": "etiqueta de la fila potencial de reducción de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "Potencial de reducción una vez que la política se guía por él"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益削减潜力行标签",
+          "description": "政策以其为导向后的削减潜力"
+        },
+        "ar": {
+          "name": "تسمية صف إمكانية التخفيض لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "إمكانية التخفيض متى استرشدت السياسة به"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement row reduction potential hint",
       "description": "{result:gross domestic usage gain for GDP mismeasurement capture share:0} % of the missed growth captured times {result:gross domestic usage gain for GDP mismeasurement coverage share:0} % of the world economy that publishes it",
       "from": "gross domestic usage gain for GDP mismeasurement row reduction potential",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile Reduktionspotenzial des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "{result:Erfassungsanteil des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung:0} % des entgangenen Wachstums erfasst mal {result:Abdeckungsanteil des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung:0} % der Weltwirtschaft, die sie veröffentlicht"
+        },
+        "it": {
+          "name": "suggerimento della riga potenziale di riduzione del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "{result:quota rilevata del guadagno da utilizzo interno lordo per misurazione errata del PIL:0} % della crescita non colta rilevato moltiplicato per {result:quota di copertura del guadagno da utilizzo interno lordo per misurazione errata del PIL:0} % dell'economia mondiale che lo pubblica"
+        },
+        "fr": {
+          "name": "indication de la ligne potentiel de réduction du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "{result:quote-part captée du gain par utilisation intérieure brute pour mauvaise mesure du PIB:0} % de la croissance manquée captés multipliés par {result:quote-part de couverture du gain par utilisation intérieure brute pour mauvaise mesure du PIB:0} % de l'économie mondiale qui la publie"
+        },
+        "es": {
+          "name": "indicación de la fila potencial de reducción de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "{result:cuota captada de la ganancia por uso interno bruto para medición errónea del PIB:0} % del crecimiento no recogido captado multiplicado por {result:cuota de cobertura de la ganancia por uso interno bruto para medición errónea del PIB:0} % de la economía mundial que lo publica"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益削减潜力行提示",
+          "description": "捕捉到的遗漏增长{result:国内使用总值对国内生产总值误测的增益捕捉份额:0}%乘以公布它的世界经济{result:国内使用总值对国内生产总值误测的增益覆盖份额:0}%"
+        },
+        "ar": {
+          "name": "تلميح صف إمكانية التخفيض لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "{result:الحصة المرصودة لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي:0} % من النمو المُغفَل مرصودة مضروبة في {result:حصة التغطية لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي:0} % من الاقتصاد العالمي التي تنشره"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement row loss reduction",
       "from": "gross domestic usage gain for GDP mismeasurement rows loss reduction",
       "verb": "has a",
-      "to": "gross domestic usage gain for GDP mismeasurement loss reduction"
+      "to": "gross domestic usage gain for GDP mismeasurement loss reduction",
+      "translations": {
+        "de": {
+          "name": "Zeile Verlustreduktion des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "riga riduzione della perdita del guadagno da utilizzo interno lordo per misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "ligne réduction de la perte du gain par utilisation intérieure brute pour mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "fila reducción de la pérdida de la ganancia por uso interno bruto para medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益损失削减行"
+        },
+        "ar": {
+          "name": "صف تخفيض الخسارة لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement row loss reduction label",
       "description": "Loss reduction",
       "from": "gross domestic usage gain for GDP mismeasurement row loss reduction",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile Verlustreduktion des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "Verlustreduktion"
+        },
+        "it": {
+          "name": "etichetta della riga riduzione della perdita del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "Riduzione della perdita"
+        },
+        "fr": {
+          "name": "libellé de la ligne réduction de la perte du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "Réduction de la perte"
+        },
+        "es": {
+          "name": "etiqueta de la fila reducción de la pérdida de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "Reducción de la pérdida"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益损失削减行标签",
+          "description": "损失削减"
+        },
+        "ar": {
+          "name": "تسمية صف تخفيض الخسارة لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "تخفيض الخسارة"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement row loss reduction hint",
       "description": "the reduction potential times the probability of {result:gross domestic usage gain for GDP mismeasurement fulfillment probability:0} % that the policy steers by it",
       "from": "gross domestic usage gain for GDP mismeasurement row loss reduction",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile Verlustreduktion des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "das Reduktionspotenzial mal die Wahrscheinlichkeit von {result:Erfüllungswahrscheinlichkeit des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung:0} %, dass sich die Politik nach ihr richtet"
+        },
+        "it": {
+          "name": "suggerimento della riga riduzione della perdita del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "il potenziale di riduzione moltiplicato per la probabilità del {result:probabilità di realizzazione del guadagno da utilizzo interno lordo per misurazione errata del PIL:0} % che la politica si orienti in base a esso"
+        },
+        "fr": {
+          "name": "indication de la ligne réduction de la perte du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "le potentiel de réduction multiplié par la probabilité de {result:probabilité de réalisation du gain par utilisation intérieure brute pour mauvaise mesure du PIB:0} % que la politique se guide sur elle"
+        },
+        "es": {
+          "name": "indicación de la fila reducción de la pérdida de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "el potencial de reducción multiplicado por la probabilidad del {result:probabilidad de realización de la ganancia por uso interno bruto para medición errónea del PIB:0} % de que la política se guíe por él"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益损失削减行提示",
+          "description": "削减潜力乘以政策以其为导向的概率{result:国内使用总值对国内生产总值误测的增益实现概率:0}%"
+        },
+        "ar": {
+          "name": "تلميح صف تخفيض الخسارة لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "إمكانية التخفيض مضروبة في احتمال استرشاد السياسة به البالغ {result:احتمال التحقيق لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي:0} %"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement row loss reduction highlight",
       "from": "gross domestic usage gain for GDP mismeasurement row loss reduction",
       "verb": "has a",
-      "to": "calculator highlight"
+      "to": "calculator highlight",
+      "translations": {
+        "de": {
+          "name": "Hervorhebung der Zeile Verlustreduktion des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "evidenziazione della riga riduzione della perdita del guadagno da utilizzo interno lordo per misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "mise en évidence de la ligne réduction de la perte du gain par utilisation intérieure brute pour mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "resaltado de la fila reducción de la pérdida de la ganancia por uso interno bruto para medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益损失削减行突出显示"
+        },
+        "ar": {
+          "name": "إبراز صف تخفيض الخسارة لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement row loss reduction order",
       "from": "gross domestic usage gain for GDP mismeasurement row loss reduction",
       "verb": "is follower of",
-      "to": "gross domestic usage gain for GDP mismeasurement row reduction potential"
+      "to": "gross domestic usage gain for GDP mismeasurement row reduction potential",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeile Verlustreduktion des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "ordine della riga riduzione della perdita del guadagno da utilizzo interno lordo per misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "ordre de la ligne réduction de la perte du gain par utilisation intérieure brute pour mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "orden de la fila reducción de la pérdida de la ganancia por uso interno bruto para medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益损失削减行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صف تخفيض الخسارة لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement rows gain",
       "from": "gross domestic usage gain for GDP mismeasurement row groups",
       "verb": "has a",
-      "to": "gain"
+      "to": "gain",
+      "translations": {
+        "de": {
+          "name": "Zeilen Gewinn des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "righe guadagno del guadagno da utilizzo interno lordo per misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "lignes gain du gain par utilisation intérieure brute pour mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "filas ganancia de la ganancia por uso interno bruto para medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益增益行"
+        },
+        "ar": {
+          "name": "صفوف الكسب لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement rows gain label",
       "description": "Gain in trillion EUR per year",
       "from": "gross domestic usage gain for GDP mismeasurement rows gain",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeilen Gewinn des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "Gewinn in Billionen EUR pro Jahr"
+        },
+        "it": {
+          "name": "etichetta delle righe guadagno del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "Guadagno in migliaia di miliardi di EUR all'anno"
+        },
+        "fr": {
+          "name": "libellé des lignes gain du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "Gain en billions d'EUR par an"
+        },
+        "es": {
+          "name": "etiqueta de las filas ganancia de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "Ganancia en billones de EUR al año"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益增益行标签",
+          "description": "增益（万亿 EUR/年）"
+        },
+        "ar": {
+          "name": "تسمية صفوف الكسب لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "الكسب بتريليونات EUR سنويًا"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement rows gain order",
       "from": "gross domestic usage gain for GDP mismeasurement rows gain",
       "verb": "is follower of",
-      "to": "gross domestic usage gain for GDP mismeasurement rows loss reduction"
+      "to": "gross domestic usage gain for GDP mismeasurement rows loss reduction",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeilen Gewinn des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "ordine delle righe guadagno del guadagno da utilizzo interno lordo per misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "ordre des lignes gain du gain par utilisation intérieure brute pour mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "orden de las filas ganancia de la ganancia por uso interno bruto para medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益增益行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صفوف الكسب لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement row potential loss",
       "from": "gross domestic usage gain for GDP mismeasurement rows gain",
       "verb": "has a",
-      "to": "gross domestic usage gain for GDP mismeasurement potential loss"
+      "to": "gross domestic usage gain for GDP mismeasurement potential loss",
+      "translations": {
+        "de": {
+          "name": "Zeile potenzieller Verlust des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "riga perdita potenziale del guadagno da utilizzo interno lordo per misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "ligne perte potentielle du gain par utilisation intérieure brute pour mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "fila pérdida potencial de la ganancia por uso interno bruto para medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益潜在损失行"
+        },
+        "ar": {
+          "name": "صف الخسارة المحتملة لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement row potential loss label",
       "description": "Potential loss of GDP mismeasurement",
       "from": "gross domestic usage gain for GDP mismeasurement row potential loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile potenzieller Verlust des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "Potenzieller Verlust durch BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "etichetta della riga perdita potenziale del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "Perdita potenziale da misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "libellé de la ligne perte potentielle du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "Perte potentielle due à la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "etiqueta de la fila pérdida potencial de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "Pérdida potencial por medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益潜在损失行标签",
+          "description": "国内生产总值误测的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية صف الخسارة المحتملة لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "الخسارة المحتملة بسبب القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement row potential loss hint",
       "description": "the number of the start page table, explained by its own calculator",
       "from": "gross domestic usage gain for GDP mismeasurement row potential loss",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile potenzieller Verlust des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "die Zahl der Tabelle der Startseite, erklärt durch ihren eigenen Rechner"
+        },
+        "it": {
+          "name": "suggerimento della riga perdita potenziale del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "il numero della tabella della pagina iniziale, spiegato dal suo calcolatore"
+        },
+        "fr": {
+          "name": "indication de la ligne perte potentielle du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "le nombre du tableau de la page d'accueil, expliqué par son propre calculateur"
+        },
+        "es": {
+          "name": "indicación de la fila pérdida potencial de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "el número de la tabla de la página de inicio, explicado por su propia calculadora"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益潜在损失行提示",
+          "description": "首页表格中的数字，由其自己的计算器解释"
+        },
+        "ar": {
+          "name": "تلميح صف الخسارة المحتملة لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "رقم جدول الصفحة الرئيسية، الذي تشرحه حاسبته الخاصة"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement row potential gain",
       "from": "gross domestic usage gain for GDP mismeasurement rows gain",
       "verb": "has a",
-      "to": "gross domestic usage gain for GDP mismeasurement potential gain"
+      "to": "gross domestic usage gain for GDP mismeasurement potential gain",
+      "translations": {
+        "de": {
+          "name": "Zeile potenzieller Gewinn des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "riga guadagno potenziale del guadagno da utilizzo interno lordo per misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "ligne gain potentiel du gain par utilisation intérieure brute pour mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "fila ganancia potencial de la ganancia por uso interno bruto para medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益潜在增益行"
+        },
+        "ar": {
+          "name": "صف الكسب المحتمل لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement row potential gain label",
       "description": "Potential gain",
       "from": "gross domestic usage gain for GDP mismeasurement row potential gain",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile potenzieller Gewinn des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "Potenzieller Gewinn"
+        },
+        "it": {
+          "name": "etichetta della riga guadagno potenziale del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "Guadagno potenziale"
+        },
+        "fr": {
+          "name": "libellé de la ligne gain potentiel du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "Gain potentiel"
+        },
+        "es": {
+          "name": "etiqueta de la fila ganancia potencial de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "Ganancia potencial"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益潜在增益行标签",
+          "description": "潜在增益"
+        },
+        "ar": {
+          "name": "تسمية صف الكسب المحتمل لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "الكسب المحتمل"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement row potential gain hint",
       "description": "the potential loss times the loss reduction of {result:gross domestic usage gain for GDP mismeasurement loss reduction:1} %",
       "from": "gross domestic usage gain for GDP mismeasurement row potential gain",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile potenzieller Gewinn des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "der potenzielle Verlust mal die Verlustreduktion von {result:Verlustreduktion des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung:1} %"
+        },
+        "it": {
+          "name": "suggerimento della riga guadagno potenziale del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "la perdita potenziale moltiplicata per la riduzione della perdita del {result:riduzione della perdita del guadagno da utilizzo interno lordo per misurazione errata del PIL:1} %"
+        },
+        "fr": {
+          "name": "indication de la ligne gain potentiel du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "la perte potentielle multipliée par la réduction de la perte de {result:réduction de la perte du gain par utilisation intérieure brute pour mauvaise mesure du PIB:1} %"
+        },
+        "es": {
+          "name": "indicación de la fila ganancia potencial de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "la pérdida potencial multiplicada por la reducción de la pérdida del {result:reducción de la pérdida de la ganancia por uso interno bruto para medición errónea del PIB:1} %"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益潜在增益行提示",
+          "description": "潜在损失乘以{result:国内使用总值对国内生产总值误测的增益损失削减:1}%的损失削减"
+        },
+        "ar": {
+          "name": "تلميح صف الكسب المحتمل لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "الخسارة المحتملة مضروبة في تخفيض الخسارة البالغ {result:تخفيض الخسارة لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي:1} %"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement row potential gain highlight",
       "from": "gross domestic usage gain for GDP mismeasurement row potential gain",
       "verb": "has a",
-      "to": "calculator highlight"
+      "to": "calculator highlight",
+      "translations": {
+        "de": {
+          "name": "Hervorhebung der Zeile potenzieller Gewinn des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "evidenziazione della riga guadagno potenziale del guadagno da utilizzo interno lordo per misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "mise en évidence de la ligne gain potentiel du gain par utilisation intérieure brute pour mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "resaltado de la fila ganancia potencial de la ganancia por uso interno bruto para medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益潜在增益行突出显示"
+        },
+        "ar": {
+          "name": "إبراز صف الكسب المحتمل لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement row potential gain order",
       "from": "gross domestic usage gain for GDP mismeasurement row potential gain",
       "verb": "is follower of",
-      "to": "gross domestic usage gain for GDP mismeasurement row potential loss"
+      "to": "gross domestic usage gain for GDP mismeasurement row potential loss",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeile potenzieller Gewinn des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "ordine della riga guadagno potenziale del guadagno da utilizzo interno lordo per misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "ordre de la ligne gain potentiel du gain par utilisation intérieure brute pour mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "orden de la fila ganancia potencial de la ganancia por uso interno bruto para medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益潜在增益行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صف الكسب المحتمل لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement notes",
       "from": "gross domestic usage gain for GDP mismeasurement",
       "verb": "has a",
-      "to": "calculator note"
+      "to": "calculator note",
+      "translations": {
+        "de": {
+          "name": "Anmerkungen des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "note del guadagno da utilizzo interno lordo per misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "notes du gain par utilisation intérieure brute pour mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "notas de la ganancia por uso interno bruto para medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益注释"
+        },
+        "ar": {
+          "name": "ملاحظات كسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement notes label",
       "description": "Notes",
       "from": "gross domestic usage gain for GDP mismeasurement notes",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkungen des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "Anmerkungen"
+        },
+        "it": {
+          "name": "etichetta delle note del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "Note"
+        },
+        "fr": {
+          "name": "libellé des notes du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "Notes"
+        },
+        "es": {
+          "name": "etiqueta de las notas de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "Notas"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益注释标签",
+          "description": "注释"
+        },
+        "ar": {
+          "name": "تسمية ملاحظات كسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "ملاحظات"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement note free good",
       "description": "The start page sets the loss reduction of the gross domestic usage to the growth that it captures divided by the upper end of the growth that the GDP misses for one single free service, 0.11 of 0.11 percentage points per year {source:Brynjolfsson et al. (2019) GDP-B}, so 100 %. This page keeps the 100 % as the default and builds it from the three drivers above. The study range is 0.05 to 0.11 percentage points: if the gross domestic usage captures only the lower end, the capture share is 0.05 of 0.11, about 45 %, and the potential gain about 0.13 trillion EUR per year.",
       "from": "gross domestic usage gain for GDP mismeasurement notes",
       "verb": "has a",
-      "to": "free good"
+      "to": "free good",
+      "translations": {
+        "de": {
+          "name": "Anmerkung kostenloses Gut des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "Die Startseite setzt die Verlustreduktion der Bruttoinlandsnutzung gleich dem Wachstum, das sie erfasst, geteilt durch das obere Ende des Wachstums, das dem BIP bei einem einzigen kostenlosen Dienst entgeht, 0,11 von 0,11 Prozentpunkten pro Jahr {source:Brynjolfsson et al. (2019) GDP-B}, also 100 %. Diese Seite behält die 100 % als Voreinstellung bei und bildet sie aus den drei Treibern oben. Die Spanne der Studie reicht von 0,05 bis 0,11 Prozentpunkten: Erfasst die Bruttoinlandsnutzung nur das untere Ende, beträgt der Erfassungsanteil 0,05 von 0,11, etwa 45 %, und der potenzielle Gewinn etwa 0,13 Billionen EUR pro Jahr."
+        },
+        "it": {
+          "name": "nota bene gratuito del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "La pagina iniziale pone la riduzione della perdita dell'utilizzo interno lordo pari alla crescita che esso rileva divisa per l'estremo superiore della crescita che il PIL non coglie per un unico servizio gratuito, 0,11 su 0,11 punti percentuali all'anno {source:Brynjolfsson et al. (2019) GDP-B}, quindi il 100 %. Questa pagina mantiene il 100 % come valore predefinito e lo costruisce dai tre fattori sopra indicati. L'intervallo dello studio va da 0,05 a 0,11 punti percentuali: se l'utilizzo interno lordo rileva solo l'estremo inferiore, la quota rilevata è 0,05 su 0,11, circa il 45 %, e il guadagno potenziale circa 0,13 migliaia di miliardi di EUR all'anno."
+        },
+        "fr": {
+          "name": "note bien gratuit du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "La page d'accueil fixe la réduction de la perte de l'utilisation intérieure brute à la croissance qu'elle saisit divisée par la borne supérieure de la croissance que le PIB manque pour un seul service gratuit, 0,11 sur 0,11 point de pourcentage par an {source:Brynjolfsson et al. (2019) GDP-B}, donc 100 %. Cette page garde les 100 % comme valeur par défaut et les construit à partir des trois facteurs ci-dessus. La fourchette de l'étude va de 0,05 à 0,11 point de pourcentage : si l'utilisation intérieure brute ne saisit que la borne inférieure, la part captée est de 0,05 sur 0,11, environ 45 %, et le gain potentiel d'environ 0,13 billion d'EUR par an."
+        },
+        "es": {
+          "name": "nota bien gratuito de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "La página de inicio fija la reducción de la pérdida del uso interno bruto en el crecimiento que capta dividido por el extremo superior del crecimiento que el PIB no recoge para un único servicio gratuito, 0,11 de 0,11 puntos porcentuales al año {source:Brynjolfsson et al. (2019) GDP-B}, es decir, el 100 %. Esta página mantiene el 100 % como valor predeterminado y lo construye a partir de los tres factores anteriores. El rango del estudio va de 0,05 a 0,11 puntos porcentuales: si el uso interno bruto capta solo el extremo inferior, la cuota captada es de 0,05 de 0,11, alrededor del 45 %, y la ganancia potencial de unos 0,13 billones de EUR al año."
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益免费物品注释",
+          "description": "首页将国内使用总值的损失削减设定为它所捕捉到的增长除以国内生产总值在单一一项免费服务上遗漏的增长的上限，即每年 0.11 个百分点中的 0.11 个百分点{source:Brynjolfsson et al. (2019) GDP-B}，因此为 100%。本页将 100% 保留为默认值，并由上述三个驱动因素构建。该研究的范围为 0.05 至 0.11 个百分点：如果国内使用总值只捕捉到下限，则捕捉份额为 0.11 中的 0.05，约 45%，潜在增益约为每年 0.13 万亿 EUR。"
+        },
+        "ar": {
+          "name": "ملاحظة السلعة المجانية لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "تجعل الصفحة الرئيسية تخفيض الخسارة للاستخدام المحلي الإجمالي مساويًا للنمو الذي يرصده مقسومًا على الحد الأعلى للنمو الذي يُغفله الناتج المحلي الإجمالي لخدمة مجانية واحدة فقط، أي 0.11 من 0.11 نقطة مئوية سنويًا {source:Brynjolfsson et al. (2019) GDP-B}، وبالتالي 100 %. تحتفظ هذه الصفحة بنسبة 100 % قيمةً افتراضية وتبنيها من المحركات الثلاثة أعلاه. يتراوح نطاق الدراسة بين 0.05 و0.11 نقطة مئوية: إذا لم يرصد الاستخدام المحلي الإجمالي إلا الحد الأدنى، فإن الحصة المرصودة تبلغ 0.05 من 0.11، أي نحو 45 %، والكسب المحتمل نحو 0.13 تريليون EUR سنويًا."
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement note free good label",
       "description": "Why 100 percent",
       "from": "gross domestic usage gain for GDP mismeasurement note free good",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkung kostenloses Gut des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "Warum 100 Prozent"
+        },
+        "it": {
+          "name": "etichetta della nota bene gratuito del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "Perché il 100 per cento"
+        },
+        "fr": {
+          "name": "libellé de la note bien gratuit du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "Pourquoi 100 pour cent"
+        },
+        "es": {
+          "name": "etiqueta de la nota bien gratuito de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "Por qué el 100 por ciento"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益免费物品注释标签",
+          "description": "为什么是百分之百"
+        },
+        "ar": {
+          "name": "تسمية ملاحظة السلعة المجانية لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "لماذا 100 في المئة"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement note reduction potential",
       "description": "The start page compares 30 parts of the gross domestic usage, from the natural capital accounting to the wellbeing budget, each with an assumed reduction potential and an assumed fulfillment probability (problem_gdp_mismeasurement_solutions.json). Their reduction potentials add up to 150 %, so they overlap; weighted by their fulfillment probabilities they add up to a loss reduction of 53.4 %, which is a potential gain of about 0.15 trillion EUR per year. Set the probability that the policy steers by it to 53 % to see this alternative.",
       "from": "gross domestic usage gain for GDP mismeasurement notes",
       "verb": "has a",
-      "to": "reduction potential"
+      "to": "reduction potential",
+      "translations": {
+        "de": {
+          "name": "Anmerkung Reduktionspotenzial des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "Die Startseite vergleicht 30 Teile der Bruttoinlandsnutzung, von der Naturkapitalbilanzierung bis zum Wohlbefindensbudget, jeder mit einem angenommenen Reduktionspotenzial und einer angenommenen Erfüllungswahrscheinlichkeit (problem_gdp_mismeasurement_solutions.json). Ihre Reduktionspotenziale ergeben zusammen 150 %, sie überschneiden sich also; gewichtet mit ihren Erfüllungswahrscheinlichkeiten ergeben sie zusammen eine Verlustreduktion von 53,4 %, was einem potenziellen Gewinn von etwa 0,15 Billionen EUR pro Jahr entspricht. Stellen Sie die Wahrscheinlichkeit, dass sich die Politik nach ihr richtet, auf 53 % ein, um diese Alternative zu sehen."
+        },
+        "it": {
+          "name": "nota potenziale di riduzione del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "La pagina iniziale confronta 30 parti dell'utilizzo interno lordo, dalla contabilità del capitale naturale al bilancio del benessere, ciascuna con un potenziale di riduzione ipotizzato e una probabilità di realizzazione ipotizzata (problem_gdp_mismeasurement_solutions.json). I loro potenziali di riduzione sommati danno il 150 %, quindi si sovrappongono; ponderati con le loro probabilità di realizzazione danno una riduzione della perdita del 53,4 %, pari a un guadagno potenziale di circa 0,15 migliaia di miliardi di EUR all'anno. Imposti al 53 % la probabilità che la politica si orienti in base a esso per vedere questa alternativa."
+        },
+        "fr": {
+          "name": "note potentiel de réduction du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "La page d'accueil compare 30 parties de l'utilisation intérieure brute, de la comptabilité du capital naturel au budget du bien-être, chacune avec un potentiel de réduction supposé et une probabilité de réalisation supposée (problem_gdp_mismeasurement_solutions.json). Leurs potentiels de réduction totalisent 150 %, ils se recoupent donc ; pondérés par leurs probabilités de réalisation, ils totalisent une réduction de la perte de 53,4 %, soit un gain potentiel d'environ 0,15 billion d'EUR par an. Réglez à 53 % la probabilité que la politique se guide sur elle pour voir cette alternative."
+        },
+        "es": {
+          "name": "nota potencial de reducción de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "La página de inicio compara 30 partes del uso interno bruto, desde la contabilidad del capital natural hasta el presupuesto de bienestar, cada una con un potencial de reducción supuesto y una probabilidad de realización supuesta (problem_gdp_mismeasurement_solutions.json). Sus potenciales de reducción suman el 150 %, por lo que se solapan; ponderados por sus probabilidades de realización suman una reducción de la pérdida del 53,4 %, lo que supone una ganancia potencial de unos 0,15 billones de EUR al año. Ajuste al 53 % la probabilidad de que la política se guíe por él para ver esta alternativa."
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益削减潜力注释",
+          "description": "首页比较了国内使用总值的 30 个组成部分，从自然资本核算到幸福预算，每个部分都有一个假设的削减潜力和一个假设的实现概率（problem_gdp_mismeasurement_solutions.json）。它们的削减潜力合计为 150%，因此相互重叠；按其实现概率加权后，合计的损失削减为 53.4%，即每年约 0.15 万亿 EUR 的潜在增益。将政策以其为导向的概率设为 53%，即可查看这一替代方案。"
+        },
+        "ar": {
+          "name": "ملاحظة إمكانية التخفيض لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "تقارن الصفحة الرئيسية 30 جزءًا من الاستخدام المحلي الإجمالي، من محاسبة رأس المال الطبيعي إلى ميزانية الرفاه، لكل منها إمكانية تخفيض مفترضة واحتمال تحقيق مفترض (problem_gdp_mismeasurement_solutions.json). يبلغ مجموع إمكانيات التخفيض لديها 150 %، أي أنها متداخلة؛ وإذا رُجِّحت باحتمالات تحققها بلغ مجموعها تخفيضًا للخسارة قدره 53.4 %، أي كسبًا محتملًا بنحو 0.15 تريليون EUR سنويًا. اضبط احتمال أن تسترشد السياسة به على 53 % لترى هذا البديل."
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement note reduction potential label",
       "description": "The compared solutions",
       "from": "gross domestic usage gain for GDP mismeasurement note reduction potential",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkung Reduktionspotenzial des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "Die verglichenen Lösungen"
+        },
+        "it": {
+          "name": "etichetta della nota potenziale di riduzione del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "Le soluzioni confrontate"
+        },
+        "fr": {
+          "name": "libellé de la note potentiel de réduction du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "Les solutions comparées"
+        },
+        "es": {
+          "name": "etiqueta de la nota potencial de reducción de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "Las soluciones comparadas"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益削减潜力注释标签",
+          "description": "所比较的解决方案"
+        },
+        "ar": {
+          "name": "تسمية ملاحظة إمكانية التخفيض لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "الحلول المقارنة"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement note reduction potential order",
       "from": "gross domestic usage gain for GDP mismeasurement note reduction potential",
       "verb": "is follower of",
-      "to": "gross domestic usage gain for GDP mismeasurement note free good"
+      "to": "gross domestic usage gain for GDP mismeasurement note free good",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Anmerkung Reduktionspotenzial des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "ordine della nota potenziale di riduzione del guadagno da utilizzo interno lordo per misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "ordre de la note potentiel de réduction du gain par utilisation intérieure brute pour mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "orden de la nota potencial de reducción de la ganancia por uso interno bruto para medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益削减潜力注释顺序"
+        },
+        "ar": {
+          "name": "ترتيب ملاحظة إمكانية التخفيض لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement note model limits",
       "description": "one yearly loss times three shares that are independent of each other, of the country and of the time; the years until the statistics publish the gross domestic usage and until the better decisions show in the welfare are not counted; the study measures the missed growth of one single free service in the US and is applied to the whole loss of the world unchanged; the avoided damage that the gross domestic usage also counts is not modelled separately, because the start page loss is the steering error of the missed growth only; the coverage share and the fulfillment probability are assumed for the world as a whole without a split by income",
       "from": "gross domestic usage gain for GDP mismeasurement notes",
       "verb": "has a",
-      "to": "model limits"
+      "to": "model limits",
+      "translations": {
+        "de": {
+          "name": "Anmerkung Grenzen des Modells des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "ein jährlicher Verlust mal drei Anteile, die voneinander, vom Land und von der Zeit unabhängig sind; die Jahre, bis die Statistiken die Bruttoinlandsnutzung veröffentlichen und bis sich die besseren Entscheidungen in der Wohlfahrt zeigen, werden nicht gezählt; die Studie misst das entgangene Wachstum eines einzigen kostenlosen Dienstes in den USA und wird unverändert auf den ganzen Verlust der Welt angewendet; der vermiedene Schaden, den die Bruttoinlandsnutzung ebenfalls zählt, wird nicht gesondert modelliert, weil der Verlust der Startseite nur der Steuerungsfehler des entgangenen Wachstums ist; der Abdeckungsanteil und die Erfüllungswahrscheinlichkeit werden für die Welt als Ganzes ohne Aufteilung nach Einkommen angenommen"
+        },
+        "it": {
+          "name": "nota limiti del modello del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "una perdita annua moltiplicata per tre quote indipendenti l'una dall'altra, dal paese e dal tempo; gli anni fino a quando le statistiche pubblicano l'utilizzo interno lordo e fino a quando le decisioni migliori si manifestano nel benessere non sono contati; lo studio misura la crescita non colta di un unico servizio gratuito negli Stati Uniti ed è applicato invariato all'intera perdita del mondo; il danno evitato che l'utilizzo interno lordo conta anch'esso non è modellato separatamente, perché la perdita della pagina iniziale è solo l'errore di orientamento dovuto alla crescita non colta; la quota di copertura e la probabilità di realizzazione sono ipotizzate per il mondo nel suo insieme senza suddivisione per reddito"
+        },
+        "fr": {
+          "name": "note limites du modèle du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "une perte annuelle multipliée par trois parts indépendantes les unes des autres, du pays et du temps ; les années jusqu'à ce que les statistiques publient l'utilisation intérieure brute et jusqu'à ce que les meilleures décisions apparaissent dans le bien-être ne sont pas comptées ; l'étude mesure la croissance manquée d'un seul service gratuit aux États-Unis et est appliquée telle quelle à toute la perte du monde ; les dommages évités que l'utilisation intérieure brute compte aussi ne sont pas modélisés séparément, car la perte de la page d'accueil n'est que l'erreur de pilotage due à la croissance manquée ; la part de couverture et la probabilité de réalisation sont supposées pour le monde dans son ensemble sans ventilation par revenu"
+        },
+        "es": {
+          "name": "nota límites del modelo de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "una pérdida anual multiplicada por tres partes independientes entre sí, del país y del tiempo; no se cuentan los años hasta que las estadísticas publiquen el uso interno bruto ni hasta que las mejores decisiones se reflejen en el bienestar; el estudio mide el crecimiento no recogido de un único servicio gratuito en los EE. UU. y se aplica sin cambios a toda la pérdida del mundo; el daño evitado que el uso interno bruto también cuenta no se modela por separado, porque la pérdida de la página de inicio es solo el error de orientación del crecimiento no recogido; la cuota de cobertura y la probabilidad de realización se suponen para el mundo en su conjunto sin desglose por ingresos"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益模型局限注释",
+          "description": "一个年度损失乘以三个份额，这三个份额彼此独立，也与国家和时间无关；统计部门公布国内使用总值之前的年份以及更好的决策在福利中显现之前的年份未计入；该研究测量的是美国单一一项免费服务的遗漏增长，并被原样应用于全世界的全部损失；国内使用总值同样计入的已避免损害未单独建模，因为首页的损失仅是遗漏增长造成的调控错误；覆盖份额和实现概率是针对整个世界假设的，未按收入划分"
+        },
+        "ar": {
+          "name": "ملاحظة حدود النموذج لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "خسارة سنوية واحدة مضروبة في ثلاث حصص مستقلة بعضها عن بعض وعن البلد وعن الزمن؛ لا تُحتسب السنوات حتى تنشر الإحصاءات الاستخدام المحلي الإجمالي وحتى تظهر القرارات الأفضل في الرفاه؛ تقيس الدراسة النمو المُغفَل لخدمة مجانية واحدة فقط في الولايات المتحدة وتُطبَّق على كامل خسارة العالم دون تغيير؛ لا يُنمذَج الضرر المتجنَّب الذي يحتسبه الاستخدام المحلي الإجمالي أيضًا بشكل منفصل، لأن خسارة الصفحة الرئيسية هي خطأ التوجيه الناجم عن النمو المُغفَل فقط؛ تُفترض حصة التغطية واحتمال التحقيق للعالم ككل دون تقسيم حسب الدخل"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement note model limits label",
       "description": "Model limits",
       "from": "gross domestic usage gain for GDP mismeasurement note model limits",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkung Grenzen des Modells des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "Grenzen des Modells"
+        },
+        "it": {
+          "name": "etichetta della nota limiti del modello del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "Limiti del modello"
+        },
+        "fr": {
+          "name": "libellé de la note limites du modèle du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "Limites du modèle"
+        },
+        "es": {
+          "name": "etiqueta de la nota límites del modelo de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "Límites del modelo"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益模型局限注释标签",
+          "description": "模型局限"
+        },
+        "ar": {
+          "name": "تسمية ملاحظة حدود النموذج لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "حدود النموذج"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement note model limits order",
       "from": "gross domestic usage gain for GDP mismeasurement note model limits",
       "verb": "is follower of",
-      "to": "gross domestic usage gain for GDP mismeasurement note reduction potential"
+      "to": "gross domestic usage gain for GDP mismeasurement note reduction potential",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Anmerkung Grenzen des Modells des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "ordine della nota limiti del modello del guadagno da utilizzo interno lordo per misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "ordre de la note limites du modèle du gain par utilisation intérieure brute pour mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "orden de la nota límites del modelo de la ganancia por uso interno bruto para medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益模型局限注释顺序"
+        },
+        "ar": {
+          "name": "ترتيب ملاحظة حدود النموذج لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي"
+        }
+      }
     }
   ],
   "formulas": [
@@ -961,7 +2995,33 @@
       "assigned": [
         "gross domestic usage gain for GDP mismeasurement capture share",
         "gross domestic usage gain for GDP mismeasurement coverage share"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für das Reduktionspotenzial des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "der Anteil des potenziellen Verlusts durch BIP-Fehlmessung, den die Bruttoinlandsnutzung vermeidet, sobald sich die Politik nach ihr richtet: der Anteil des entgangenen Wachstums, den sie erfasst, mal der Anteil der Weltwirtschaft, der sie veröffentlicht"
+        },
+        "it": {
+          "name": "formula del potenziale di riduzione del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "la quota della perdita potenziale da misurazione errata del PIL che l'utilizzo interno lordo evita una volta che la politica si orienta in base a esso: la quota della crescita non colta che esso rileva moltiplicata per la quota dell'economia mondiale che lo pubblica"
+        },
+        "fr": {
+          "name": "formule du potentiel de réduction du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "la part de la perte potentielle due à la mauvaise mesure du PIB que l'utilisation intérieure brute évite dès que la politique se guide sur elle : la part de la croissance manquée qu'elle saisit multipliée par la part de l'économie mondiale qui la publie"
+        },
+        "es": {
+          "name": "fórmula del potencial de reducción de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "la parte de la pérdida potencial por medición errónea del PIB que evita el uso interno bruto una vez que la política se guía por él: la parte del crecimiento no recogido que capta multiplicada por la parte de la economía mundial que lo publica"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益削减潜力公式",
+          "description": "一旦政策以国内使用总值为导向，它所避免的国内生产总值误测潜在损失的份额：它所捕捉到的遗漏增长份额乘以公布它的世界经济份额"
+        },
+        "ar": {
+          "name": "صيغة إمكانية التخفيض لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "حصة الخسارة المحتملة بسبب القياس الخاطئ للناتج المحلي الإجمالي التي يتجنبها الاستخدام المحلي الإجمالي متى استرشدت السياسة به: حصة النمو المُغفَل التي يرصدها مضروبة في حصة الاقتصاد العالمي التي تنشره"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement loss reduction formula",
@@ -970,7 +3030,33 @@
       "assigned": [
         "gross domestic usage gain for GDP mismeasurement fulfillment probability",
         "gross domestic usage gain for GDP mismeasurement reduction potential"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für die Verlustreduktion des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "der Anteil des potenziellen Verlusts durch BIP-Fehlmessung, den die Bruttoinlandsnutzung vermeidet: das Reduktionspotenzial mal die Wahrscheinlichkeit, dass sich die Politik nach ihr richtet, dieselbe Kette wie bei der Verlustreduktion der verglichenen Lösungen gegen BIP-Fehlmessung"
+        },
+        "it": {
+          "name": "formula della riduzione della perdita del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "la quota della perdita potenziale da misurazione errata del PIL che l'utilizzo interno lordo evita: il potenziale di riduzione moltiplicato per la probabilità che la politica si orienti in base a esso, la stessa catena della riduzione della perdita delle soluzioni confrontate per la misurazione errata del PIL"
+        },
+        "fr": {
+          "name": "formule de la réduction de la perte du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "la part de la perte potentielle due à la mauvaise mesure du PIB que l'utilisation intérieure brute évite : le potentiel de réduction multiplié par la probabilité que la politique se guide sur elle, la même chaîne que pour la réduction de la perte des solutions comparées contre la mauvaise mesure du PIB"
+        },
+        "es": {
+          "name": "fórmula de la reducción de la pérdida de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "la parte de la pérdida potencial por medición errónea del PIB que evita el uso interno bruto: el potencial de reducción multiplicado por la probabilidad de que la política se guíe por él, la misma cadena que la reducción de la pérdida de las soluciones comparadas para la medición errónea del PIB"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益损失削减公式",
+          "description": "国内使用总值所避免的国内生产总值误测潜在损失的份额：削减潜力乘以政策以其为导向的概率，与所比较的国内生产总值误测解决方案的损失削减为同一链条"
+        },
+        "ar": {
+          "name": "صيغة تخفيض الخسارة لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "حصة الخسارة المحتملة بسبب القياس الخاطئ للناتج المحلي الإجمالي التي يتجنبها الاستخدام المحلي الإجمالي: إمكانية التخفيض مضروبة في احتمال أن تسترشد السياسة به، وهي السلسلة نفسها المستخدمة في تخفيض الخسارة لحلول القياس الخاطئ للناتج المحلي الإجمالي المقارنة"
+        }
+      }
     },
     {
       "name": "gross domestic usage gain for GDP mismeasurement potential gain formula",
@@ -979,7 +3065,33 @@
       "assigned": [
         "gross domestic usage gain for GDP mismeasurement loss reduction",
         "gross domestic usage gain for GDP mismeasurement potential loss"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für den potenziellen Gewinn des Gewinns durch Bruttoinlandsnutzung bei BIP-Fehlmessung",
+          "description": "der potenzielle Gewinn der Bruttoinlandsnutzung in Billionen EUR pro Jahr: der potenzielle Verlust durch BIP-Fehlmessung mal die Verlustreduktion, sodass der Gewinn nie größer ist als der Verlust"
+        },
+        "it": {
+          "name": "formula del guadagno potenziale del guadagno da utilizzo interno lordo per misurazione errata del PIL",
+          "description": "il guadagno potenziale dell'utilizzo interno lordo in migliaia di miliardi di EUR all'anno: la perdita potenziale da misurazione errata del PIL moltiplicata per la riduzione della perdita, così che il guadagno non sia mai maggiore della perdita"
+        },
+        "fr": {
+          "name": "formule du gain potentiel du gain par utilisation intérieure brute pour mauvaise mesure du PIB",
+          "description": "le gain potentiel de l'utilisation intérieure brute en billions d'EUR par an : la perte potentielle due à la mauvaise mesure du PIB multipliée par la réduction de la perte, de sorte que le gain ne soit jamais supérieur à la perte"
+        },
+        "es": {
+          "name": "fórmula de la ganancia potencial de la ganancia por uso interno bruto para medición errónea del PIB",
+          "description": "la ganancia potencial del uso interno bruto en billones de EUR al año: la pérdida potencial por medición errónea del PIB multiplicada por la reducción de la pérdida, de modo que la ganancia nunca sea mayor que la pérdida"
+        },
+        "zh": {
+          "name": "国内使用总值对国内生产总值误测的增益潜在增益公式",
+          "description": "国内使用总值每年的潜在增益，单位为万亿 EUR：国内生产总值误测的潜在损失乘以损失削减，因此增益永远不会大于损失"
+        },
+        "ar": {
+          "name": "صيغة الكسب المحتمل لكسب الاستخدام المحلي الإجمالي في القياس الخاطئ للناتج المحلي الإجمالي",
+          "description": "الكسب المحتمل للاستخدام المحلي الإجمالي بتريليونات EUR سنويًا: الخسارة المحتملة بسبب القياس الخاطئ للناتج المحلي الإجمالي مضروبة في تخفيض الخسارة، بحيث لا يكون الكسب أكبر من الخسارة أبدًا"
+        }
+      }
     }
   ],
   "sources": [
@@ -1103,6 +3215,14 @@
       ],
       "source": "Brynjolfsson et al. (2019) GDP-B",
       "description": "the gross domestic usage captures the upper end of the 0.05 to 0.11 percentage points of growth per year that the GDP misses for one single free service (Brynjolfsson et al. 2019, GDP-B), as the start page assumes with 0.11 captured of 0.11 missed; no study measures what a gross domestic usage would capture",
+      "translations": {
+        "de": {"description": "die Bruttoinlandsnutzung erfasst das obere Ende der 0,05 bis 0,11 Prozentpunkte Wachstum pro Jahr, die das BIP für einen einzigen kostenlosen Dienst nicht erfasst (Brynjolfsson et al. 2019, GDP-B), wie es die Startseite mit 0,11 erfassten von 0,11 fehlenden annimmt; keine Studie misst, was eine Bruttoinlandsnutzung erfassen würde"},
+        "it": {"description": "l'utilizzo interno lordo rileva l'estremo superiore degli 0,05-0,11 punti percentuali di crescita all'anno che il PIL non rileva per un solo servizio gratuito (Brynjolfsson et al. 2019, GDP-B), come ipotizza la pagina iniziale con 0,11 rilevati su 0,11 mancanti; nessuno studio misura ciò che un utilizzo interno lordo rileverebbe"},
+        "fr": {"description": "l'utilisation intérieure brute saisit l'extrémité supérieure des 0,05 à 0,11 point de pourcentage de croissance par an que le PIB ne saisit pas pour un seul service gratuit (Brynjolfsson et al. 2019, GDP-B), comme le suppose la page d'accueil avec 0,11 saisi sur 0,11 manquant ; aucune étude ne mesure ce qu'une utilisation intérieure brute saisirait"},
+        "es": {"description": "el uso interno bruto recoge el extremo superior de los 0,05 a 0,11 puntos porcentuales de crecimiento anual que el PIB no recoge para un solo servicio gratuito (Brynjolfsson et al. 2019, GDP-B), como supone la página de inicio con 0,11 recogidos de 0,11 omitidos; ningún estudio mide lo que recogería un uso interno bruto"},
+        "zh": {"description": "国内使用总值捕捉到 GDP 对单独一项免费服务每年漏计的 0.05 至 0.11 个百分点增长的上端（Brynjolfsson et al. 2019, GDP-B），正如首页所假设的，漏计的 0.11 中捕捉到 0.11；没有研究测量国内使用总值会捕捉到什么"},
+        "ar": {"description": "يرصد الاستخدام المحلي الإجمالي الطرف الأعلى لنطاق النمو البالغ 0.05 إلى 0.11 نقطة مئوية سنويًا الذي يغفله الناتج المحلي الإجمالي لخدمة مجانية واحدة (Brynjolfsson et al. 2019, GDP-B)، كما تفترض الصفحة الرئيسية برصد 0.11 من أصل 0.11 مغفلة؛ ولا توجد دراسة تقيس ما قد يرصده الاستخدام المحلي الإجمالي"}
+      },
       "number": 1
     },
     {
@@ -1114,6 +3234,14 @@
         "gross domestic usage gain for GDP mismeasurement capture share"
       ],
       "description": "the confidence of 20 percent that the start page uses for the 80 percent probability range of the loss reduction of the gross domestic usage",
+      "translations": {
+        "de": {"description": "die Konfidenz von 20 Prozent, die die Startseite für den 80-Prozent-Wahrscheinlichkeitsbereich der Verlustminderung durch die Bruttoinlandsnutzung verwendet"},
+        "it": {"description": "la confidenza del 20 per cento che la pagina iniziale usa per l'intervallo di probabilità dell'80 per cento della riduzione della perdita dell'utilizzo interno lordo"},
+        "fr": {"description": "la confiance de 20 pour cent que la page d'accueil utilise pour l'intervalle de probabilité de 80 pour cent de la réduction de la perte par l'utilisation intérieure brute"},
+        "es": {"description": "la confianza del 20 por ciento que la página de inicio usa para el intervalo de probabilidad del 80 por ciento de la reducción de la pérdida del uso interno bruto"},
+        "zh": {"description": "首页对国内使用总值所减少损失的 80% 概率区间采用的 20% 置信度"},
+        "ar": {"description": "درجة الثقة البالغة 20 في المئة التي تستخدمها الصفحة الرئيسية لنطاق الاحتمال البالغ 80 في المئة لخفض الخسارة بواسطة الاستخدام المحلي الإجمالي"}
+      },
       "number": 0.2
     },
     {
@@ -1124,6 +3252,14 @@
         "gross domestic usage gain for GDP mismeasurement coverage share"
       ],
       "description": "the statistics of the whole world economy publish the gross domestic usage, because the start page counts the solution for the whole world",
+      "translations": {
+        "de": {"description": "die Statistiken der gesamten Weltwirtschaft veröffentlichen die Bruttoinlandsnutzung, weil die Startseite die Lösung für die ganze Welt zählt"},
+        "it": {"description": "le statistiche dell'intera economia mondiale pubblicano l'utilizzo interno lordo, perché la pagina iniziale conta la soluzione per il mondo intero"},
+        "fr": {"description": "les statistiques de l'ensemble de l'économie mondiale publient l'utilisation intérieure brute, car la page d'accueil compte la solution pour le monde entier"},
+        "es": {"description": "las estadísticas de toda la economía mundial publican el uso interno bruto, porque la página de inicio cuenta la solución para todo el mundo"},
+        "zh": {"description": "整个世界经济的统计都公布国内使用总值，因为首页按全世界计算该解决方案"},
+        "ar": {"description": "تنشر إحصاءات الاقتصاد العالمي بأكمله الاستخدام المحلي الإجمالي، لأن الصفحة الرئيسية تحتسب الحل للعالم بأسره"}
+      },
       "number": 1
     },
     {
@@ -1135,6 +3271,14 @@
         "gross domestic usage gain for GDP mismeasurement coverage share"
       ],
       "description": "the confidence of 20 percent that the start page uses for the 80 percent probability range of the loss reduction of the gross domestic usage",
+      "translations": {
+        "de": {"description": "die Konfidenz von 20 Prozent, die die Startseite für den 80-Prozent-Wahrscheinlichkeitsbereich der Verlustminderung durch die Bruttoinlandsnutzung verwendet"},
+        "it": {"description": "la confidenza del 20 per cento che la pagina iniziale usa per l'intervallo di probabilità dell'80 per cento della riduzione della perdita dell'utilizzo interno lordo"},
+        "fr": {"description": "la confiance de 20 pour cent que la page d'accueil utilise pour l'intervalle de probabilité de 80 pour cent de la réduction de la perte par l'utilisation intérieure brute"},
+        "es": {"description": "la confianza del 20 por ciento que la página de inicio usa para el intervalo de probabilidad del 80 por ciento de la reducción de la pérdida del uso interno bruto"},
+        "zh": {"description": "首页对国内使用总值所减少损失的 80% 概率区间采用的 20% 置信度"},
+        "ar": {"description": "درجة الثقة البالغة 20 في المئة التي تستخدمها الصفحة الرئيسية لنطاق الاحتمال البالغ 80 في المئة لخفض الخسارة بواسطة الاستخدام المحلي الإجمالي"}
+      },
       "number": 0.2
     },
     {
@@ -1145,6 +3289,14 @@
         "gross domestic usage gain for GDP mismeasurement fulfillment probability"
       ],
       "description": "the governments steer by the gross domestic usage wherever it is published, because the start page counts the solution as fully in place; the 30 compared parts of the solution have assumed fulfillment probabilities between 10 and 60 percent",
+      "translations": {
+        "de": {"description": "die Regierungen steuern nach der Bruttoinlandsnutzung, wo immer sie veröffentlicht wird, weil die Startseite die Lösung als vollständig umgesetzt zählt; die 30 verglichenen Teile der Lösung haben angenommene Erfüllungswahrscheinlichkeiten zwischen 10 und 60 Prozent"},
+        "it": {"description": "i governi si orientano in base all'utilizzo interno lordo ovunque sia pubblicato, perché la pagina iniziale conta la soluzione come pienamente attuata; le 30 parti della soluzione messe a confronto hanno probabilità di realizzazione ipotizzate tra il 10 e il 60 per cento"},
+        "fr": {"description": "les gouvernements pilotent selon l'utilisation intérieure brute partout où elle est publiée, car la page d'accueil compte la solution comme entièrement en place ; les 30 parties comparées de la solution ont des probabilités de réalisation supposées entre 10 et 60 pour cent"},
+        "es": {"description": "los gobiernos se guían por el uso interno bruto dondequiera que se publique, porque la página de inicio cuenta la solución como plenamente implantada; las 30 partes comparadas de la solución tienen probabilidades de realización supuestas de entre el 10 y el 60 por ciento"},
+        "zh": {"description": "凡是公布国内使用总值的地方，政府都据此进行调控，因为首页把该解决方案视为已完全落实；所比较的 30 个解决方案部分的假设实现概率在 10% 至 60% 之间"},
+        "ar": {"description": "تسترشد الحكومات بالاستخدام المحلي الإجمالي حيثما نُشر، لأن الصفحة الرئيسية تحتسب الحل كأنه مطبق بالكامل؛ وللأجزاء الـ 30 المقارنة من الحل احتمالات تحقيق مفترضة بين 10 و60 في المئة"}
+      },
       "number": 1
     },
     {
@@ -1156,6 +3308,14 @@
         "gross domestic usage gain for GDP mismeasurement fulfillment probability"
       ],
       "description": "the confidence of 20 percent that the start page uses for the 80 percent probability range of the loss reduction of the gross domestic usage",
+      "translations": {
+        "de": {"description": "die Konfidenz von 20 Prozent, die die Startseite für den 80-Prozent-Wahrscheinlichkeitsbereich der Verlustminderung durch die Bruttoinlandsnutzung verwendet"},
+        "it": {"description": "la confidenza del 20 per cento che la pagina iniziale usa per l'intervallo di probabilità dell'80 per cento della riduzione della perdita dell'utilizzo interno lordo"},
+        "fr": {"description": "la confiance de 20 pour cent que la page d'accueil utilise pour l'intervalle de probabilité de 80 pour cent de la réduction de la perte par l'utilisation intérieure brute"},
+        "es": {"description": "la confianza del 20 por ciento que la página de inicio usa para el intervalo de probabilidad del 80 por ciento de la reducción de la pérdida del uso interno bruto"},
+        "zh": {"description": "首页对国内使用总值所减少损失的 80% 概率区间采用的 20% 置信度"},
+        "ar": {"description": "درجة الثقة البالغة 20 في المئة التي تستخدمها الصفحة الرئيسية لنطاق الاحتمال البالغ 80 في المئة لخفض الخسارة بواسطة الاستخدام المحلي الإجمالي"}
+      },
       "number": 0.2
     },
     {
@@ -1167,6 +3327,14 @@
         "gross domestic usage gain for GDP mismeasurement potential loss"
       ],
       "description": "the potential loss of GDP mismeasurement per year of the start page table: the world GDP of 110.047109 trillion times the 0.258176 percent that the steering by the GDP costs per year by the loss calculator of GDP mismeasurement (problem_gdp_mismeasurement.json), 0.284115, rounded as the table shows it, so that it fits the steps of the slider",
+      "translations": {
+        "de": {"description": "der potenzielle Verlust pro Jahr durch die BIP-Fehlmessung aus der Tabelle der Startseite: das Welt-BIP von 110,047109 Billionen mal die 0,258176 Prozent, die die Steuerung nach dem BIP laut dem Verlustrechner der BIP-Fehlmessung (problem_gdp_mismeasurement.json) pro Jahr kostet, 0,284115, gerundet wie in der Tabelle gezeigt, damit er zu den Schritten des Schiebereglers passt"},
+        "it": {"description": "la perdita potenziale annua da misurazione errata del PIL della tabella della pagina iniziale: il PIL mondiale di 110,047109 migliaia di miliardi moltiplicato per lo 0,258176 per cento che l'indirizzo basato sul PIL costa ogni anno secondo il calcolatore della perdita da misurazione errata del PIL (problem_gdp_mismeasurement.json), 0,284115, arrotondata come la mostra la tabella, in modo che si adatti ai passi del cursore"},
+        "fr": {"description": "la perte potentielle par an due à la mauvaise mesure du PIB du tableau de la page d'accueil : le PIB mondial de 110,047109 billions multiplié par les 0,258176 pour cent que le pilotage selon le PIB coûte par an d'après le calculateur de la perte due à la mauvaise mesure du PIB (problem_gdp_mismeasurement.json), 0,284115, arrondie comme le tableau l'affiche, afin qu'elle corresponde aux pas du curseur"},
+        "es": {"description": "la pérdida potencial anual por medición errónea del PIB de la tabla de la página de inicio: el PIB mundial de 110,047109 billones multiplicado por el 0,258176 por ciento que cuesta al año guiarse por el PIB según la calculadora de la pérdida por medición errónea del PIB (problem_gdp_mismeasurement.json), 0,284115, redondeada como la muestra la tabla, para que se ajuste a los pasos del control deslizante"},
+        "zh": {"description": "首页表格中 GDP 误测每年的潜在损失：世界 GDP 110.047109 万亿乘以 GDP 误测损失计算器（problem_gdp_mismeasurement.json）得出的按 GDP 调控每年造成的 0.258176% 的代价，得 0.284115，并按表格显示的方式四舍五入，以符合滑块的步长"},
+        "ar": {"description": "الخسارة السنوية المحتملة للقياس الخاطئ للناتج المحلي الإجمالي في جدول الصفحة الرئيسية: الناتج المحلي الإجمالي العالمي البالغ 110.047109 تريليون مضروبًا في نسبة 0.258176 في المئة التي يكلفها التوجيه وفق الناتج المحلي الإجمالي سنويًا بحسب حاسبة خسارة القياس الخاطئ للناتج المحلي الإجمالي (problem_gdp_mismeasurement.json)، أي 0.284115، مقربة كما يعرضها الجدول، حتى تتوافق مع خطوات شريط التمرير"}
+      },
       "number": 0.28
     },
     {
@@ -1178,6 +3346,14 @@
         "gross domestic usage gain for GDP mismeasurement potential loss"
       ],
       "description": "the confidence of 15 percent that the start page uses for the 80 percent probability range of the potential loss of GDP mismeasurement",
+      "translations": {
+        "de": {"description": "die Konfidenz von 15 Prozent, die die Startseite für den 80-Prozent-Wahrscheinlichkeitsbereich des potenziellen Verlusts durch die BIP-Fehlmessung verwendet"},
+        "it": {"description": "la confidenza del 15 per cento che la pagina iniziale usa per l'intervallo di probabilità dell'80 per cento della perdita potenziale da misurazione errata del PIL"},
+        "fr": {"description": "la confiance de 15 pour cent que la page d'accueil utilise pour l'intervalle de probabilité de 80 pour cent de la perte potentielle due à la mauvaise mesure du PIB"},
+        "es": {"description": "la confianza del 15 por ciento que la página de inicio usa para el intervalo de probabilidad del 80 por ciento de la pérdida potencial por medición errónea del PIB"},
+        "zh": {"description": "首页对 GDP 误测潜在损失的 80% 概率区间采用的 15% 置信度"},
+        "ar": {"description": "درجة الثقة البالغة 15 في المئة التي تستخدمها الصفحة الرئيسية لنطاق الاحتمال البالغ 80 في المئة للخسارة المحتملة للقياس الخاطئ للناتج المحلي الإجمالي"}
+      },
       "number": 0.15
     }
   ],

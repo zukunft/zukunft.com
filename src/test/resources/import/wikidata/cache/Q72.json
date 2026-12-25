@@ -4,8 +4,8 @@
             "pageid": 200,
             "ns": 0,
             "title": "Q72",
-            "lastrevid": 2575398886,
-            "modified": "2026-11-27T06:01:11Z",
+            "lastrevid": 2583337173,
+            "modified": "2026-12-16T04:52:18Z",
             "type": "item",
             "id": "Q72",
             "labels": {
@@ -816,6 +816,18 @@
                 "to": {
                     "language": "to",
                     "value": "Sūliki"
+                },
+                "mi": {
+                    "language": "mi",
+                    "value": "Hūrika"
+                },
+                "chr": {
+                    "language": "chr",
+                    "value": "ᏑᎵᏥ"
+                },
+                "aig": {
+                    "language": "aig",
+                    "value": "Zurik"
                 }
             },
             "descriptions": {
@@ -44058,6 +44070,175 @@
                         },
                         "type": "statement",
                         "id": "Q72$C44FC9DB-A9E7-4733-80E9-3179D312FFE3",
+                        "rank": "normal"
+                    }
+                ],
+                "P1015": [
+                    {
+                        "mainsnak": {
+                            "snaktype": "value",
+                            "property": "P1015",
+                            "hash": "634cf3090cbf58e9905f88d49f951ba685050dd6",
+                            "datavalue": {
+                                "value": "90944806",
+                                "type": "string"
+                            },
+                            "datatype": "external-id"
+                        },
+                        "type": "statement",
+                        "id": "Q72$21DDE3F5-AA54-4826-B212-588E6E779551",
+                        "rank": "normal",
+                        "references": [
+                            {
+                                "hash": "1a2136eaa4e319442a8ec2be253411d934f3371a",
+                                "snaks": {
+                                    "P248": [
+                                        {
+                                            "snaktype": "value",
+                                            "property": "P248",
+                                            "hash": "6b7d4330c4aac4caec4ede9de0311ce273f88ecd",
+                                            "datavalue": {
+                                                "value": {
+                                                    "entity-type": "item",
+                                                    "numeric-id": 54919,
+                                                    "id": "Q54919"
+                                                },
+                                                "type": "wikibase-entityid"
+                                            },
+                                            "datatype": "wikibase-item"
+                                        }
+                                    ],
+                                    "P813": [
+                                        {
+                                            "snaktype": "value",
+                                            "property": "P813",
+                                            "hash": "0b83ba6d07166e191f15f5e96d427db6fe9f1423",
+                                            "datavalue": {
+                                                "value": {
+                                                    "time": "+2026-12-12T00:00:00Z",
+                                                    "timezone": 0,
+                                                    "before": 0,
+                                                    "after": 0,
+                                                    "precision": 11,
+                                                    "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                                                },
+                                                "type": "time"
+                                            },
+                                            "datatype": "time"
+                                        }
+                                    ],
+                                    "P854": [
+                                        {
+                                            "snaktype": "value",
+                                            "property": "P854",
+                                            "hash": "c8e81449fe8e605672899b8a2c8052052d39bb06",
+                                            "datavalue": {
+                                                "value": "https://viaf.org/en/processed/BIBSYS%7C90944806",
+                                                "type": "string"
+                                            },
+                                            "datatype": "url"
+                                        }
+                                    ]
+                                },
+                                "snaks-order": [
+                                    "P248",
+                                    "P813",
+                                    "P854"
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "P9984": [
+                    {
+                        "mainsnak": {
+                            "snaktype": "value",
+                            "property": "P9984",
+                            "hash": "3a287671a5565ccdee96f5ff74c66a5fc62ed65b",
+                            "datavalue": {
+                                "value": "981061988317606706",
+                                "type": "string"
+                            },
+                            "datatype": "external-id"
+                        },
+                        "type": "statement",
+                        "id": "Q72$DFBAD0BC-A4CE-4178-9764-D5A4D6E63151",
+                        "rank": "normal",
+                        "references": [
+                            {
+                                "hash": "5e61fbce9d66332e3896f23cd94d39d56b0f9668",
+                                "snaks": {
+                                    "P248": [
+                                        {
+                                            "snaktype": "value",
+                                            "property": "P248",
+                                            "hash": "6b7d4330c4aac4caec4ede9de0311ce273f88ecd",
+                                            "datavalue": {
+                                                "value": {
+                                                    "entity-type": "item",
+                                                    "numeric-id": 54919,
+                                                    "id": "Q54919"
+                                                },
+                                                "type": "wikibase-entityid"
+                                            },
+                                            "datatype": "wikibase-item"
+                                        }
+                                    ],
+                                    "P813": [
+                                        {
+                                            "snaktype": "value",
+                                            "property": "P813",
+                                            "hash": "0b83ba6d07166e191f15f5e96d427db6fe9f1423",
+                                            "datavalue": {
+                                                "value": {
+                                                    "time": "+2026-12-12T00:00:00Z",
+                                                    "timezone": 0,
+                                                    "before": 0,
+                                                    "after": 0,
+                                                    "precision": 11,
+                                                    "calendarmodel": "http://www.wikidata.org/entity/Q1985727"
+                                                },
+                                                "type": "time"
+                                            },
+                                            "datatype": "time"
+                                        }
+                                    ],
+                                    "P854": [
+                                        {
+                                            "snaktype": "value",
+                                            "property": "P854",
+                                            "hash": "1826ed95fefc0688d253b217f35961c633b1d9c1",
+                                            "datavalue": {
+                                                "value": "https://viaf.org/en/processed/BNC%7C981061988317606706",
+                                                "type": "string"
+                                            },
+                                            "datatype": "url"
+                                        }
+                                    ]
+                                },
+                                "snaks-order": [
+                                    "P248",
+                                    "P813",
+                                    "P854"
+                                ]
+                            }
+                        ]
+                    }
+                ],
+                "P15079": [
+                    {
+                        "mainsnak": {
+                            "snaktype": "value",
+                            "property": "P15079",
+                            "hash": "221e2f7819956d7f2870877b8f196b1a3aafc33c",
+                            "datavalue": {
+                                "value": "412825",
+                                "type": "string"
+                            },
+                            "datatype": "external-id"
+                        },
+                        "type": "statement",
+                        "id": "Q72$61492566-E3B1-4260-B7B0-2B1979C2CD1D",
                         "rank": "normal"
                     }
                 ]

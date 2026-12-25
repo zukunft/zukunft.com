@@ -40,19 +40,29 @@ include_once paths::DB . 'sql_par_field_list.php';
 include_once paths::DB . 'sql_par_list.php';
 include_once paths::DB . 'sql_type_list.php';
 include_once paths::DB . 'sql_where_list.php';
+include_once paths::MODEL_CONST . 'def.php';
 include_once paths::MODEL_CONST . 'files.php';
 include_once paths::MODEL_HELPER . 'db_cache_page.php';
 include_once paths::SHARED . 'library.php';
 include_once paths::SHARED . 'url_var.php';
 include_once paths::SHARED_CONST . 'users.php';
+include_once paths::SHARED_CONST . 'words.php';
 include_once paths::MODEL_COMPONENT . 'component_link_list.php';
 include_once paths::MODEL_LANGUAGE . 'language.php';
+include_once paths::MODEL_LOG . 'change_field.php';
+include_once paths::MODEL_LOG . 'change_table.php';
+include_once paths::MODEL_SYSTEM . 'ip_range.php';
+include_once paths::MODEL_SYSTEM . 'sys_log_function.php';
 include_once paths::MODEL_REF . 'source.php';
 include_once paths::MODEL_REF . 'source_list.php';
 include_once paths::MODEL_VIEW . 'view.php';
 include_once paths::MODEL_VIEW . 'view_relation_list.php';
+include_once paths::MODEL_WORD . 'triple_list.php';
 include_once paths::MODEL_WORD . 'word.php';
+include_once paths::MODEL_WORD . 'word_list.php';
 include_once paths::SHARED_ENUM . 'languages.php';
+include_once paths::SHARED_ENUM . 'messages.php';
+include_once paths::SHARED_ENUM . 'sys_log_levels.php';
 include_once test_paths::CONST . 'files.php';
 include_once test_paths::CREATE . 'test_components.php';
 include_once test_paths::CREATE . 'test_groups.php';
@@ -62,17 +72,28 @@ include_once test_paths::CREATE . 'test_triples.php';
 include_once test_paths::CREATE . 'test_views.php';
 include_once test_paths::CREATE . 'test_words.php';
 include_once paths::MODEL_USER . 'user_db.php';
+include_once paths::SERVICE . 'config.php';
+include_once TEST_PHP_PATH . 'test_app.php';
 
+use mysqli_result;
+use RuntimeException;
 use Zukunft\ZukunftCom\main\php\cfg\component\component_link_list;
 use Zukunft\ZukunftCom\main\php\cfg\component\component_link;
+use Zukunft\ZukunftCom\main\php\cfg\const\def;
 use Zukunft\ZukunftCom\main\php\cfg\const\files;
 use Zukunft\ZukunftCom\main\php\cfg\language\language;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_field;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_table;
+use Zukunft\ZukunftCom\main\php\cfg\system\ip_range;
+use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_function;
 use Zukunft\ZukunftCom\main\php\cfg\ref\source_list;
 use Zukunft\ZukunftCom\main\php\cfg\view\view;
 use Zukunft\ZukunftCom\main\php\cfg\view\view_relation_list;
 use Zukunft\ZukunftCom\main\php\cfg\view\view_relation;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\enum\sys_log_levels;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\test\php\create\test_components;
 use Zukunft\ZukunftCom\test\php\create\test_groups;
@@ -102,20 +123,80 @@ use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\verb\verb_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple;
+use Zukunft\ZukunftCom\main\php\cfg\word\triple_list;
+use Zukunft\ZukunftCom\main\php\cfg\word\word_list;
+use Zukunft\ZukunftCom\main\php\service\config;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\triple_fields;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\word_fields;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
+use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\web\user\user;
 use Zukunft\ZukunftCom\test\php\create\test_sql;
+use Zukunft\ZukunftCom\test\php\test_app;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 use Zukunft\ZukunftCom\test\php\const\files as test_files;
 
 class sql_tests
 {
+    // the server api of php for a web request of apache and for an api request of php-fpm (PHP_SAPI)
+    const string SAPI_APACHE = 'apache2handler';
+    const string SAPI_FPM = 'fpm-fcgi';
+    // an environment that the program does not know and the start name of test/test.php, which writes test rows
+    const string ENV_UNKNOWN = 'staging';
+    const string SCRIPT_WRITE_TESTS = 'unit and integration testing';
+    const string SQL_ANY_ROW = 'SELECT TRUE;';
+    // the message of a simulated failed read and the statements that check if a database has any table
+    const string READ_FAILED = 'read failed';
+    const string SQL_ANY_TABLE = "SELECT TRUE FROM pg_tables WHERE schemaname = 'public';";
+    const string SQL_ANY_TABLE_MYSQL = 'SELECT TRUE FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA = ';
+    // the names for the rights of the user of the pod and the rights that it has and that it never gets
+    const string APP_USER = 'pod_user';
+    const string APP_DB = 'pod_db';
+    const string APP_TABLE = 'config';
+    const string SQL_GRANT_ROWS
+        = 'GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO "' . self::APP_USER . '";';
+    const array SQL_NO_GRANT = ['TRUNCATE', 'GRANT ALL', 'OWNER', 'CREATE ON SCHEMA public'];
+    // all rights of the cache user of the database
+    const string SQL_CACHE_GRANT = '/GRANT ([^;]*) TO "' . self::APP_USER . SQL_DB_CACHE_EXT . '";/';
+    const array CACHE_RIGHTS = [
+        'USAGE ON SCHEMA public',
+        'SELECT ON db_cache_pages_public, ip_ranges',
+        'SELECT (view_id, code_id) ON views'
+    ];
+    // the fields of a user that the read user of the database may read
+    const string SQL_READ_FIELDS = '/GRANT SELECT \(([^)]*)\)\s+ON users/';
+    const array FIELDS_NOT_READ = [
+        ...user_db::FLD_NAMES_CRITICAL,
+        user_db::FLD_EMAIL_ALT,
+        user_db::FLD_TWO_FACTOR_ID,
+        user_db::FLD_OFFICIAL_ID
+    ];
+    const string SQL_ADMIN_ONLY = '/REVOKE INSERT, UPDATE, DELETE ON ([^;]*) FROM/';
+    // each request may add a row to these type tables
+    const array TYPES_OF_REQUESTS = [sys_log_function::class, change_table::class, change_field::class];
+    // no real password
+    const string DUMMY_PW = 'dummy password of the unit test';
+    const string OTHER_DB_USER = 'dummy_setup_user';
+    const array SQL_READ = [
+        'SELECT 1;',
+        ' select user_id FROM users',
+        'PREPARE user_by_id (bigint) AS     SELECT user_id FROM users WHERE user_id = $1;',
+        'PREPARE word_all AS SELECT word_id FROM words;'
+    ];
+    const array SQL_WRITE = [
+        'PREPARE db_cache_page_delete_all AS DELETE FROM db_cache_pages;',
+        'PREPARE word_update (text) AS UPDATE words SET word_name = $1;',
+        'CREATE OR REPLACE FUNCTION word_insert() RETURNS bigint AS $$ BEGIN SELECT 1; END $$',
+        'INSERT INTO words SELECT 1',
+        'BEGIN',
+        ''
+    ];
+
     function run(test_cleanup $t): void
     {
 
@@ -134,6 +215,8 @@ class sql_tests
         $created = $sc->create_db_role(SQL_DB_USER_DEFAULT, SQL_DB_PASSWD_FALLBACK);
         $expected = file_get_contents(files::DB_SETUP_PG_PATH . files::DB_ROLE_FILE);
         $t->assert_sql($test_name, $created, $expected);
+        $test_name = '... which may not create a database';
+        $t->assert_text_contains($test_name, $created, 'NOCREATEDB');
         //$test_name = ' user role mysql';
 
         $t->subheader($ts . 'count');
@@ -280,6 +363,30 @@ class sql_tests
         $test_name = ' ... without the postgres ILIKE';
         $t->assert_text_not_contains($test_name, $mysql_like, sql::LIKE_NO_UP_CASE);
 
+        // the wildcards of a user text are escaped, so that a search for "50%" does not find "500"
+        $t->subheader($ts . 'pattern escape');
+        $test_name = ' the percent sign of a search text is matched as it is';
+        $sc->reset(sql_db::POSTGRES);
+        $sc->set_class(phrase::class);
+        $sc->add_where(phrase::FLD_NAME, '50%', sql_par_type::LIKE_R);
+        $t->assert($test_name, implode(',', $sc->get_par()), '50\%%');
+        $test_name = ' the underscore and the backslash of a search text are matched as they are';
+        $t->assert($test_name, $sc->like_esc('a_b\c'), 'a\_b\\\\c');
+        // negative: a plain text and the single wildcard of the frontend to select all are unchanged
+        $test_name = ' a plain search text is unchanged';
+        $sc->reset(sql_db::POSTGRES);
+        $sc->set_class(phrase::class);
+        $sc->add_where(phrase::FLD_NAME, word_names::MATH, sql_par_type::LIKE);
+        $t->assert($test_name, implode(',', $sc->get_par()), '%' . word_names::MATH . '%');
+        $test_name = ' the single wildcard still selects all';
+        $t->assert($test_name, $sc->like_esc(sql::WILDCARD), sql::WILDCARD);
+        $test_name = ' the internal pattern of a delete keeps its wildcard';
+        $html_pattern = db_cache_page::html_key_pattern($t->usr1->id());
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $sc->del_sql_list_by_text(
+            db_cache_page::class, db_cache_page::FLD_URL, $html_pattern, sql_par_type::LIKE_R);
+        $t->assert($test_name, implode(',', $qp->par), $html_pattern . sql::WILDCARD);
+
         // a user table with the language in its key can hold one row per language, so the existing reads
         // and the delete of a user row use only the row of the default language (pending.md "language 1")
         $t->subheader($ts . 'default language');
@@ -334,7 +441,7 @@ class sql_tests
         $t->assert_text_not_contains($test_name, $qp->sql, language::FLD_ID);
         $msg->reset();
 
-        // the texts in the language of the request (docs/llm/log/2026-12-07_language_L2a.md)
+        // the texts in the language of the request (docs/llm/dev-log/2026-12-07_language_L2a.md)
         $t->subheader($ts . 'statement in a language');
         $sc_lan = new sql_creator();
         $sc_lan->set_language(languages::TRANSLATE_ID);
@@ -380,7 +487,7 @@ class sql_tests
         $qp = $trp->load_sql_by_id($sc_lan, $trp->id());
         $t->assert_text_contains($test_name, $qp->name, $lan_ext);
 
-        // the other user tables with texts have the language in their key (docs/llm/log/2026-12-08_language_L3c.md);
+        // the other user tables with texts have the language in their key (docs/llm/dev-log/2026-12-08_language_L3c.md);
         // the view relation needs the forward of the const in view_relation.php
         $t->subheader($ts . 'default language of the other user tables');
         $sc->reset(sql_db::POSTGRES);
@@ -394,7 +501,7 @@ class sql_tests
         $t->assert_false($test_name, $sc->has_language_key(component_link::class));
 
         // the update of a user row by its list of id fields, e.g. of a group, changes only the row of the user in
-        // the default language like the update of a word (create_sql_update_fvt, docs/llm/log/2026-12-08_language_L3b.md)
+        // the default language like the update of a word (create_sql_update_fvt, docs/llm/dev-log/2026-12-08_language_L3b.md)
         $t->subheader($ts . 'update of a user row by its id fields');
         $msg_grp = new user_message($t->usr1);
         $sc->reset(sql_db::POSTGRES);
@@ -402,7 +509,7 @@ class sql_tests
         $test_name = 'the user row update of a group changes the default language';
         $qp = $grp->renamed(groups::TN_RENAMED)->sql_update($sc, $grp, $msg_grp, new sql_type_list([sql_type::USER]));
         $t->assert_text_contains($test_name, $qp?->sql ?? '', $lan_cond);
-        // needs the user id in group::id_fvt_lst like value::id_fvt_lst (docs/llm/log/2026-12-08_language_L3b.md "Open")
+        // needs the user id in group::id_fvt_lst like value::id_fvt_lst (docs/llm/dev-log/2026-12-08_language_L3b.md "Open")
         $test_name = '... and only the row of the user';
         $t->assert_text_contains($test_name, $qp?->sql ?? '', user_db::FLD_ID . ' = ');
         // negative: the standard row is the same for all languages
@@ -414,7 +521,7 @@ class sql_tests
 
         // mysql has one parameter value per placeholder "?" in the order of the sql text, so a statement repeats the
         // user and the language of its joins and the text that it selects in the user and in the standard row and in a
-        // language also in the row of the user and of the owner in the language (docs/llm/log/2026-12-09_language_L4d.md)
+        // language also in the row of the user and of the owner in the language (docs/llm/dev-log/2026-12-09_language_L4d.md)
         $t->subheader($ts . 'mysql parameters');
         $sc_my = new sql_creator();
         $sc_my->set_language(languages::TRANSLATE_ID);
@@ -427,10 +534,11 @@ class sql_tests
         $name_par = word_names::MATH;
 
         // the name in the language of the user and of the owner and in the default language of the user and of the
-        // standard row, then the user and the language of the check that no word has a translation with this name
+        // standard row, then the user, again the user and the language of the check that no word, which the user has not
+        // excluded, has a translation with this name
         $test_name = 'a word by name in a language has a mysql parameter for each placeholder';
         $expected = implode(',', [$usr_par, $usr_par, $lan_par, $lan_par, $name_par, $name_par, $name_par, $name_par,
-            $usr_par, $lan_par, $lan_par]);
+            $usr_par, $usr_par, $lan_par, $lan_par]);
         $qp = $wrd->load_sql_by_name($sc_my, word_names::MATH);
         $par_txt = implode(',', $qp->par);
         $t->assert($test_name, $par_txt, $expected);
@@ -445,6 +553,77 @@ class sql_tests
         $qp = $wrd->load_sql_by_name($sc_my_def, word_names::MATH);
         $par_txt = implode(',', $qp->par);
         $t->assert($test_name, $par_txt, $expected);
+        // the joins of the linked phrases are in the sql text before the where, so their users are too
+        $test_name = 'a triple list by ids has the users of the joined phrases before the ids';
+        $trp_lst = new triple_list($t->usr1);
+        $ids_par = '{' . $trp->id() . '}';
+        $expected = implode(',', [$usr_par, $usr_par, $usr_par, $ids_par]);
+        $sc_my_def->reset(sql_db::MYSQL);
+        $qp = $trp_lst->load_sql_by_ids($sc_my_def, [$trp->id()]);
+        $par_txt = implode(',', $qp->par);
+        $t->assert($test_name, $par_txt, $expected);
+        $test_name = '... and in a language after the user and the language of the triple';
+        $expected = implode(',', [$usr_par, $usr_par, $lan_par, $lan_par, $usr_par, $usr_par, $ids_par]);
+        $sc_my->reset(sql_db::MYSQL);
+        $qp = $trp_lst->load_sql_by_ids($sc_my, [$trp->id()]);
+        $par_txt = implode(',', $qp->par);
+        $t->assert($test_name, $par_txt, $expected);
+        $test_name = '... and postgres has the user only once';
+        $expected = implode(',', [$usr_par, $ids_par]);
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $trp_lst->load_sql_by_ids($sc, [$trp->id()]);
+        $par_txt = implode(',', $qp->par);
+        $t->assert($test_name, $par_txt, $expected);
+
+        // the statement itself can only be executed with a mysql server
+        $test_name = 'mysql gets the type of any number of parameters';
+        $db_con = new sql_db();
+        $t->assert($test_name, $db_con->mysql_array_to_types([1, '2', 3.5, null, 5]), 'isdsi');
+        $test_name = '... but no type without a parameter';
+        $t->assert($test_name, $db_con->mysql_array_to_types([]), '');
+        $test_name = 'mysql gets one placeholder for each entry of a list';
+        $sc_my_def->reset(sql_db::MYSQL);
+        $qp = $trp_lst->load_sql_by_ids($sc_my_def, [1, 2, 3]);
+        $qp_my = $db_con->mysql_prepared_par($qp->sql, $qp->name, $qp->par);
+        $t->assert_text_contains($test_name, $qp_my->sql, sql::IN . ' (?,?,?)');
+        $test_name = '... with the entry as the value';
+        $par_txt = implode(',', $qp_my->par);
+        $t->assert($test_name, $par_txt, implode(',', [$usr_par, $usr_par, $usr_par, 1, 2, 3]));
+        $test_name = '... and an own name, because another number of entries is another statement';
+        $t->assert($test_name, $qp_my->name, $qp->name . sql::NAME_SEP . 3);
+        $test_name = '... and without the prepare, which mysqli adds itself';
+        $t->assert_text_not_contains($test_name, $qp_my->sql, sql::PREPARE);
+        $test_name = 'a name with a comma is one entry of the list';
+        $qp = new word_list($t->usr1)->load_sql_by_names($sc_my_def, ['a, b', 'c']);
+        $qp_my = $db_con->mysql_prepared_par($qp->sql, $qp->name, $qp->par);
+        $t->assert($test_name, array_slice($qp_my->par, -2), ['a, b', 'c']);
+        // a quote, a backslash or a comma in a name must neither split the postgres array nor break it
+        $test_name = 'the names of a list are quoted and escaped for the postgres array';
+        $names = ['a"b', 'c\d', 'e, f'];
+        $sc->reset(sql_db::POSTGRES);
+        $sc->set_class(word::class);
+        $sc->add_where(word_fields::FLD_NAME, $names, sql_par_type::TEXT_LIST);
+        $t->assert($test_name, implode(',', $sc->get_par()), '{"a\"b","c\\\\d","e, f"}');
+        $test_name = '... and mysql gets the same names back';
+        $sc_my_def->reset(sql_db::MYSQL);
+        $qp = new word_list($t->usr1)->load_sql_by_names($sc_my_def, $names);
+        $qp_my = $db_con->mysql_prepared_par($qp->sql, $qp->name, $qp->par);
+        $t->assert($test_name, array_slice($qp_my->par, -3), $names);
+        // negative: a plain name is only quoted
+        $test_name = 'a plain name of a list is unchanged in the quotes';
+        $sc->reset(sql_db::POSTGRES);
+        $sc->set_class(word::class);
+        $sc->add_where(word_fields::FLD_NAME, [word_names::MATH], sql_par_type::TEXT_LIST);
+        $t->assert($test_name, implode(',', $sc->get_par()), '{"' . word_names::MATH . '"}');
+        // negative: only a list is split
+        $test_name = 'a name that looks like a list is one value';
+        $sc_my_def->reset(sql_db::MYSQL);
+        $qp = $wrd->load_sql_by_name($sc_my_def, '{1,2}');
+        $qp_my = $db_con->mysql_prepared_par($qp->sql, $qp->name, $qp->par);
+        $t->assert($test_name, $qp_my->par, $qp->par);
+        $test_name = '... so the statement keeps its name';
+        $t->assert($test_name, $qp_my->name, $qp->name);
+
         // negative: postgres numbers the placeholders, so each value is given once
         $test_name = 'a word by name in a language has each postgres parameter once';
         $expected = implode(',', [$usr_par, $lan_par, $name_par]);
@@ -455,7 +634,7 @@ class sql_tests
 
         // a name in a language selects the object with a translation of this name and only if no object has one the
         // object with this name in the default language, e.g. a German user who types an English name
-        // (docs/llm/log/2026-12-09_language_L4d.md, follow-up)
+        // (docs/llm/dev-log/2026-12-09_language_L4d.md, follow-up)
         $t->subheader($ts . 'default name in a language');
         $wrd_fld = word_fields::FLD_NAME;
         $no_translation = sql::AND . ' ' . sql::NOT_EXISTS . ' (' . sql::SELECT . ' ';
@@ -467,6 +646,11 @@ class sql_tests
         $default_name = sql::COALESCE . '(' . sql_db::USR_TBL . '.' . $wrd_fld . ', ' . sql_db::STD_TBL . '.' . $wrd_fld . ')';
         $chk_match = sql_creator::LAN_CHK_USR_TBL . '.' . $wrd_fld . ' = ' . $default_name;
         $t->assert_text_contains($test_name, $qp->sql, $chk_match);
+        $test_name = '... and that is not excluded, because the user never sees an excluded word';
+        $excluded_fld = '.' . fields::FLD_EXCLUDED . ', ';
+        $not_excluded = sql::COALESCE . '(' . sql_creator::LAN_CHK_DEF_TBL . $excluded_fld
+            . sql_creator::LAN_CHK_STD_TBL . $excluded_fld . sql::FALSE . ') = ' . sql::FALSE;
+        $t->assert_text_contains($test_name, $qp->sql, $not_excluded);
         $test_name = '... and the translation of the user wins over the standard translation';
         $lan_match = sql_creator::LAN_USR_TBL . '.' . $wrd_fld . ' ' . sql::IS_NULL . ' ' . sql::AND . ' '
             . sql_creator::LAN_OWN_TBL . '.' . $wrd_fld . ' = ';
@@ -484,6 +668,8 @@ class sql_tests
         $sc->reset(sql_db::POSTGRES);
         $qp = $wrd->load_sql_by_name($sc, word_names::MATH);
         $t->assert_text_not_contains($test_name, $qp->sql, sql::NOT_EXISTS);
+        $test_name = '... and so also no check of the excluded words';
+        $t->assert_text_not_contains($test_name, $qp->sql, $not_excluded);
         $test_name = '... and a word by id in a language neither';
         $sc_lan->reset(sql_db::POSTGRES);
         $qp = $wrd->load_sql_by_id($sc_lan, word_names::MATH_ID);
@@ -500,7 +686,7 @@ class sql_tests
         $sc->reset(sql_db::POSTGRES);
         $wrd->load_sql_by_id($sc, word_names::MATH_ID);
         $t->assert_false($test_name, $sc->reads_language());
-        // a source is translatable since docs/llm/log/2026-12-09_language_L4a.md and its list reads the language
+        // a source is translatable since docs/llm/dev-log/2026-12-09_language_L4a.md and its list reads the language
         // like the word list, e.g. for the sources of the phrase data of a page (L4d follow-up 2)
         $test_name = 'a source list in a language reads the language';
         $sc_lan->reset(sql_db::POSTGRES);
@@ -521,7 +707,7 @@ class sql_tests
         $test_name = '... but not for its other texts';
         $t->assert_text_not_contains($test_name, $qp->sql, word_fields::FLD_PLURAL . sql_creator::FLD_EXT_TRANSLATED);
 
-        // one comment for the language column of every user table (docs/llm/log/2026-12-09_language_L4d.md)
+        // one comment for the language column of every user table (docs/llm/dev-log/2026-12-09_language_L4d.md)
         $t->subheader($ts . 'comment of the language column');
         $test_name = 'the language column of the user table of a word has the comment of all user tables';
         $sc_tbl = new sql_creator(sql_db::POSTGRES);
@@ -576,6 +762,7 @@ class sql_tests
         $test_name = '... and the user is told';
         $t->assert_false($test_name, $msg->is_ok());
         $msg->reset();
+        $this->mysql_row_tests($t);
 
         // an empty database is filled by db_check only where it is allowed
         $t->subheader($ts . 'setup of an empty database');
@@ -591,6 +778,11 @@ class sql_tests
         $t->assert_false($test_name, $db_chk->setup_allowed(ENV_UA, ENV_DB_SETUP_OFF));
         $test_name = '... nor if no environment is set';
         $t->assert_false($test_name, $db_chk->setup_allowed('', ''));
+        $this->reset_allowed_tests($t);
+        $this->app_user_tests($t);
+        $this->db_role_tests($t);
+        $this->db_cache_user_grant_tests($t);
+        $this->db_role_grant_tests($t);
         // the setup switches the flag off in the environment file, so that the flag allows one setup only
         $test_name = 'the setup switches the flag of the environment file off';
         $flag_on = ENV_DB_SETUP . '=' . ENV_DB_SETUP_ON . PHP_EOL;
@@ -603,6 +795,9 @@ class sql_tests
         $commented = '# ' . $flag_on;
         $result = $db_chk->env_lines_setup_off([$commented, $env_line]);
         $t->assert($test_name, $result, [$commented, $env_line]);
+
+        $t->subheader($ts . 'setup after a failed open');
+        $this->setup_after_failed_open_tests($t);
 
         // the lists that collect the parts of a sql statement before it is created
         $t->subheader($ts . 'add');
@@ -700,6 +895,540 @@ class sql_tests
         $dsp = $par_lst->dsp_id();
         $t->assert_text_not_contains($test_name, $dsp, word_names::MATH);
 
+        // the writes of a list are committed once per block (sql_db::exe_block); the config has the fallback size
+        $test_name = 'one more insert than the block size is written in a second transaction';
+        $par_lst = new sql_par_list();
+        $par_lst->lst = array_fill(0, def::FALLBACK_DB_BLOCK_INSERT + 1, $t_sql->par_list_math()->lst[0]);
+        $sizes = array_map('count', $par_lst->blocks(words::INSERT, def::FALLBACK_DB_BLOCK_INSERT));
+        $t->assert($test_name, $sizes, [def::FALLBACK_DB_BLOCK_INSERT, 1]);
+        // negative: e.g. an import without new words starts no transaction
+        $test_name = '... and an empty list none';
+        $t->assert($test_name, new sql_par_list()->blocks(words::INSERT, def::FALLBACK_DB_BLOCK_INSERT), []);
+
+    }
+
+    /**
+     * a mariadb read without a row has the same result as with postgres, e.g. the check for the config table of an
+     * empty database, with which each setup starts
+     *
+     * @param test_cleanup $t the test harness used for the assertion
+     */
+    private function mysql_row_tests(test_cleanup $t): void
+    {
+        $msg = new user_message($t->usr1);
+        $test_name = 'a mariadb read returns the row';
+        $row = $this->mysql_stub([true])->get1_internal(self::SQL_ANY_ROW, $msg);
+        $t->assert($test_name, $row, [true]);
+        $test_name = '... an empty array if no row is found';
+        $row = $this->mysql_stub(null)->get1_internal(self::SQL_ANY_ROW, $msg);
+        $t->assert($test_name, $row, []);
+        $test_name = '... which is no error';
+        $t->assert_true($test_name, $msg->is_ok());
+        // negative: a failed read must not look like a read without a row
+        $test_name = '... but false if the read has failed';
+        $row = $this->mysql_stub(false)->get1_internal(self::SQL_ANY_ROW, $msg);
+        $t->assert_false($test_name, $row);
+    }
+
+    /**
+     * @param array|false|null $row the answer of the mysqli driver: null for no row and false for a failed read
+     * @return sql_db a mariadb connection without database
+     */
+    private function mysql_stub(array|false|null $row): sql_db
+    {
+        $con = new class($row) extends sql_db {
+            function __construct(private readonly array|false|null $row)
+            {
+                parent::__construct();
+            }
+
+            function exe(
+                string $sql,
+                string $sql_name = '',
+                array  $sql_array = array(),
+                string $sql_call = '',
+                string $sql_call_name = '',
+                int    $log_level = sys_log_levels::ERROR_ID,
+                string $debug_txt = ''
+            ): mysqli_result
+            {
+                return new class($this->row) extends mysqli_result {
+                    // without the parent, which needs a database connection
+                    function __construct(private readonly array|false|null $row)
+                    {
+                    }
+
+                    function fetch_array(int $mode = MYSQLI_BOTH): array|false|null
+                    {
+                        return $this->row;
+                    }
+                };
+            }
+        };
+        $con->db_type = sql_db::MYSQL;
+        $con->mysql = true; // any value but null is an open connection
+        return $con;
+    }
+
+    /**
+     * a failed open of a web request never creates the database, and the setup, which starts with dropping all tables,
+     * is refused for a database with a config table, so that e.g. a postgres restart never deletes the user data
+     *
+     * @param test_cleanup $t the test harness used for the assertion
+     */
+    private function setup_after_failed_open_tests(test_cleanup $t): void
+    {
+        $db_con = new sql_db();
+        $test_name = 'a script may create the database after a failed open';
+        $t->assert_true($test_name, $db_con->setup_on_failed_open(sql_db::SAPI_CLI));
+        // negative: e.g. a web request during a postgres restart never reaches the setup
+        $test_name = '... but not a web request';
+        $t->assert_false($test_name, $db_con->setup_on_failed_open(self::SAPI_APACHE));
+        $test_name = '... nor an api request of php-fpm';
+        $t->assert_false($test_name, $db_con->setup_on_failed_open(self::SAPI_FPM));
+
+        // negative: a database with a config table may hold user data
+        $test_name = 'the setup of a database with a config table is refused';
+        $con_cfg = $this->setup_stub(true);
+        $setup_msg = new user_message($t->usr1);
+        $result = $this->setup_db_stubbed($con_cfg, $setup_msg);
+        $t->assert_false($test_name, $result === true);
+        $test_name = '... without dropping a table';
+        $t->assert($test_name, $con_cfg->resets, 0);
+        $test_name = '... and the user is told';
+        $t->assert_false($test_name, $setup_msg->is_ok());
+        $test_name = 'the setup of a database without config table starts with the reset';
+        $con_empty = $this->setup_stub(false);
+        $this->setup_db_stubbed($con_empty, new user_message($t->usr1));
+        $t->assert($test_name, $con_empty->resets, 1);
+        // negative: e.g. a page call during an install would else drop the tables that the install has just created
+        $test_name = '... but not while another process sets up the database';
+        $con_running = $this->setup_stub(false, true);
+        $setup_msg = new user_message($t->usr1);
+        $this->setup_db_stubbed($con_running, $setup_msg);
+        $t->assert($test_name, $con_running->resets, 0);
+        $test_name = '... which the user is told';
+        $t->assert_text_contains($test_name, $setup_msg->all_message_text(), msg_id::DB_SETUP_RUNNING->value);
+
+        // e.g. a config table dropped by mistake would else delete the user data of all other tables
+        $test_name = 'the setup of a database with tables, but without config table, is refused in prod';
+        $con_tables = $this->setup_stub(false, false, true);
+        $setup_msg = new user_message($t->usr1);
+        $this->setup_db_stubbed($con_tables, $setup_msg, ENV_PROD);
+        $t->assert($test_name, $con_tables->resets, 0);
+        $test_name = '... which the user is told';
+        $t->assert_text_contains($test_name, $setup_msg->all_message_text(), msg_id::DB_SETUP_REFUSED->value);
+        $test_name = '... and in test';
+        $this->setup_db_stubbed($con_tables, new user_message($t->usr1), ENV_UA);
+        $t->assert($test_name, $con_tables->resets, 0);
+        $test_name = '... and if no environment is set';
+        $this->setup_db_stubbed($con_tables, new user_message($t->usr1), '');
+        $t->assert($test_name, $con_tables->resets, 0);
+        $test_name = '... but not in dev';
+        $this->setup_db_stubbed($con_tables, new user_message($t->usr1));
+        $t->assert($test_name, $con_tables->resets, 1);
+        $test_name = 'a database without any table is set up in prod';
+        $con_new = $this->setup_stub(false);
+        $this->setup_db_stubbed($con_new, new user_message($t->usr1), ENV_PROD);
+        $t->assert($test_name, $con_new->resets, 1);
+    }
+
+    /**
+     * a reset deletes all data, so it is only possible if the .env and the database are of a development pod,
+     * and the scripts that write test rows never run on a prod pod
+     *
+     * @param test_cleanup $t the test harness used for the assertion
+     */
+    private function reset_allowed_tests(test_cleanup $t): void
+    {
+        $db_chk = new db_check();
+        $test_name = 'a database reset is allowed if the .env and the database are of dev';
+        $t->assert_true($test_name, $db_chk->reset_allowed(ENV_DEV, ENV_DEV));
+        // negative: e.g. a wrong ENV in the .env of a prod pod
+        $test_name = '... but not if only the .env is of dev';
+        $t->assert_false($test_name, $db_chk->reset_allowed(ENV_DEV, ENV_PROD));
+        $test_name = '... nor if only the database is of dev';
+        $t->assert_false($test_name, $db_chk->reset_allowed(ENV_PROD, ENV_DEV));
+        $test_name = '... nor in prod, in test, without environment or in an unknown one';
+        $allowed = array_filter([ENV_PROD, ENV_UA, '', self::ENV_UNKNOWN],
+            fn(string $env) => $db_chk->reset_allowed($env, $env));
+        $t->assert($test_name, $allowed, []);
+
+        $test_name = 'the check before a reset reads the environment of the database';
+        $msg = new user_message($t->usr1);
+        $t->assert_true($test_name, $this->check_reset_stubbed(ENV_DEV, ENV_DEV, $msg));
+        $test_name = '... and reports nothing if the reset is allowed';
+        $t->assert_true($test_name, $msg->is_ok());
+        $test_name = '... but refuses the reset of a test database';
+        $t->assert_false($test_name, $this->check_reset_stubbed(ENV_DEV, ENV_UA, $msg));
+        $test_name = '... which the user is told';
+        $t->assert_text_contains($test_name, $msg->all_message_text(), msg_id::DB_RESET_REFUSED->value);
+        $msg->reset();
+        $test_name = '... and of a dev database with the .env of prod';
+        $t->assert_false($test_name, $this->check_reset_stubbed(ENV_PROD, ENV_DEV, $msg));
+        $msg->reset();
+        // negative: after a failed read the environment of the database is only assumed
+        $test_name = '... and after a failed read';
+        $t->assert_false($test_name, $this->check_reset_stubbed(ENV_DEV, ENV_DEV, $msg, self::READ_FAILED));
+        $test_name = '... with the reason of the failed read';
+        $t->assert_text_contains($test_name, $msg->all_message_text(), self::READ_FAILED);
+        $msg->reset();
+
+        $test_name = 'a postgres database with a table is not empty';
+        $con = $this->any_table_stub(sql_db::POSTGRES, [true]);
+        $t->assert_true($test_name, $con->has_any_table($msg));
+        $test_name = '... which is read from the catalog, that also lists the tables without rights';
+        $t->assert($test_name, $con->sql, self::SQL_ANY_TABLE);
+        $test_name = '... and without a table it is empty';
+        $t->assert_false($test_name, $this->any_table_stub(sql_db::POSTGRES, [])->has_any_table($msg));
+        // negative: a failed read must not look like an empty database
+        $test_name = '... but not after a failed read';
+        $t->assert_true($test_name, $this->any_table_stub(sql_db::POSTGRES, false)->has_any_table($msg));
+        $test_name = 'a mariadb database with a table is not empty';
+        $con = $this->any_table_stub(sql_db::MYSQL, [true]);
+        $t->assert_true($test_name, $con->has_any_table($msg));
+        $test_name = '... which is read only for the database of the pod';
+        $sql_mysql = self::SQL_ANY_TABLE_MYSQL . "'" . SQL_DB_NAME_MYSQL . "';";
+        $t->assert($test_name, $con->sql, $sql_mysql);
+        $test_name = '... and without a table it is empty';
+        $t->assert_false($test_name, $this->any_table_stub(sql_db::MYSQL, [])->has_any_table($msg));
+
+        $test_name = 'the test scripts run in dev';
+        $t->assert_true($test_name, test_app::is_allowed(self::SCRIPT_WRITE_TESTS, ENV_DEV));
+        $test_name = '... and in test';
+        $t->assert_true($test_name, test_app::is_allowed(self::SCRIPT_WRITE_TESTS, ENV_UA));
+        // negative: e.g. test.php would else write test rows to the user data
+        $test_name = '... but not in prod';
+        $t->assert_false($test_name, test_app::is_allowed(self::SCRIPT_WRITE_TESTS, ENV_PROD));
+        $test_name = '... where only the setup, the check of the installation and the unit tests run';
+        $refused = array_filter(test_app::PROD_SCRIPTS,
+            fn(string $script) => !test_app::is_allowed($script, ENV_PROD));
+        $t->assert($test_name, $refused, []);
+    }
+
+    /**
+     * a request starts with the read user, a script with the admin user and a write uses the user of the pod
+     *
+     * @param test_cleanup $t the test harness used for the assertion
+     */
+    private function db_role_tests(test_cleanup $t): void
+    {
+        $t->subheader('unit sql users with less and with more rights');
+        $con = new sql_db();
+        $test_name = 'a page request starts with the right to read';
+        $t->assert($test_name, $con->role_at_start(self::SAPI_APACHE), sql_db::ROLE_READ);
+        $test_name = '... and a script e.g. the job runner with the rights of an admin';
+        $t->assert($test_name, $con->role_at_start(sql_db::SAPI_CLI), sql_db::ROLE_ADMIN);
+
+        $test_name = 'the read user is used if it has a password';
+        $usr = $con->role_user(sql_db::ROLE_READ, SQL_DB_APP_USER, self::DUMMY_PW, '');
+        $t->assert($test_name, $usr, SQL_DB_READ_USER);
+        $test_name = '... and the admin user too';
+        $usr = $con->role_user(sql_db::ROLE_ADMIN, SQL_DB_APP_USER, '', self::DUMMY_PW);
+        $t->assert($test_name, $usr, SQL_DB_POD_ADMIN_USER);
+        $test_name = '... and the cache user';
+        $usr = $con->role_user(sql_db::ROLE_CACHE, SQL_DB_APP_USER, '', '', self::DUMMY_PW);
+        $t->assert($test_name, $usr, SQL_DB_CACHE_USER);
+        $test_name = '... but a write uses the user of the pod';
+        $usr = $con->role_user(sql_db::ROLE_WRITE, SQL_DB_APP_USER, self::DUMMY_PW, self::DUMMY_PW, self::DUMMY_PW);
+        $t->assert($test_name, $usr, SQL_DB_APP_USER);
+        // negative: without passwords or as the setup user there is only one user
+        foreach (sql_db::ROLE_ORDER as $role) {
+            $test_name = 'without password the role ' . $role . ' uses the user of the pod';
+            $t->assert($test_name, $con->role_user($role, SQL_DB_APP_USER, '', '', ''), SQL_DB_APP_USER);
+            $test_name = '... and the setup user is kept';
+            $usr = $con->role_user($role, self::OTHER_DB_USER, self::DUMMY_PW, self::DUMMY_PW, self::DUMMY_PW);
+            $t->assert($test_name, $usr, self::OTHER_DB_USER);
+        }
+        $test_name = 'a connection with the rights to write is not the cache user';
+        $t->assert_false($test_name, $con->is_cache_user());
+
+        foreach (self::SQL_READ as $sql) {
+            $test_name = 'the read user can execute ' . $sql;
+            $t->assert_true($test_name, $con->is_read_sql($sql));
+        }
+        // negative: each other statement needs the write user
+        foreach (self::SQL_WRITE as $sql) {
+            $test_name = 'the write user is needed for "' . $sql . '"';
+            $t->assert_false($test_name, $con->is_read_sql($sql));
+        }
+    }
+
+    /**
+     * the rights of the cache user of the pod
+     *
+     * @param test_cleanup $t the test harness used for the assertion
+     */
+    private function db_cache_user_grant_tests(test_cleanup $t): void
+    {
+        $t->subheader('unit sql rights of the cache user');
+        $sql = new sql_db()->sql_grants(self::APP_USER, self::APP_DB, files::DB_GRANTS_CACHE_FILE);
+        $test_name = 'the cache user has only the rights that a cached page without login needs';
+        preg_match_all(self::SQL_CACHE_GRANT, $sql, $matches);
+        $t->assert($test_name, $matches[1], self::CACHE_RIGHTS);
+        $test_name = '... and reads all fields of these pages, but never the page of a user or of an unknown user';
+        $sql_view = 'AS SELECT ' . implode(', ', [db_cache_page::FLD_ID, ...db_cache_page::FLD_NAMES])
+            . ' FROM public.db_cache_pages WHERE ' . user_db::FLD_ID . ' = ' . db_cache_page::NO_LOGIN . ';';
+        $t->assert_text_contains($test_name, preg_replace('/\s+/', ' ', $sql), $sql_view);
+        $test_name = '... also not with a function in the where condition';
+        $t->assert_text_contains($test_name, $sql, 'security_barrier');
+        $test_name = '... and all names are replaced';
+        $t->assert_text_not_contains($test_name, $sql, '{');
+    }
+
+    /**
+     * the rights of the read and the admin user of the pod
+     *
+     * @param test_cleanup $t the test harness used for the assertion
+     */
+    private function db_role_grant_tests(test_cleanup $t): void
+    {
+        $t->subheader('unit sql rights of the users with less and with more rights');
+        $con = new sql_db();
+        $test_name = 'the rights are only set for the users with a password';
+        $t->assert($test_name, $con->grant_files('', '', ''), [files::DB_GRANTS_FILE]);
+        $all_files = [files::DB_GRANTS_FILE, files::DB_GRANTS_CACHE_FILE, files::DB_GRANTS_READ_FILE,
+            files::DB_GRANTS_ADMIN_FILE];
+        $t->assert($test_name, $con->grant_files(self::DUMMY_PW, self::DUMMY_PW, self::DUMMY_PW), $all_files);
+
+        // e.g. a new field of a user is either readable or listed as critical
+        $test_name = 'the read user can read all but the critical fields of a user';
+        $sql = $con->sql_grants(self::APP_USER, self::APP_DB, files::DB_GRANTS_READ_FILE);
+        preg_match(self::SQL_READ_FIELDS, $sql, $matches);
+        $read_fields = preg_split('/,\s*/', $matches[1] ?? '');
+        $all_fields = [user_db::FLD_ID, ...array_column(user_db::FLD_LST_ALL, 0)];
+        $target = array_diff($all_fields, self::FIELDS_NOT_READ);
+        sort($read_fields);
+        sort($target);
+        $t->assert($test_name, $read_fields, $target);
+        $test_name = '... and never writes';
+        $t->assert_text_not_contains($test_name, $sql, 'INSERT');
+        $test_name = '... and all names are replaced';
+        $t->assert_text_not_contains($test_name, $sql, '{');
+
+        $test_name = 'only the admin user can change the configuration and the types';
+        $sql = $con->sql_grants(self::APP_USER, self::APP_DB, files::DB_GRANTS_ADMIN_FILE);
+        preg_match(self::SQL_ADMIN_ONLY, $sql, $matches);
+        $admin_tables = preg_split('/,\s*/', $matches[1] ?? '');
+        $lib = new library();
+        $classes = array_diff(def::BASE_CODE_LINK_FILES, self::TYPES_OF_REQUESTS);
+        $classes = [...$classes, config::class, ip_range::class];
+        $target = array_map(fn(string $class) => $lib->class_to_table($class), $classes);
+        sort($admin_tables);
+        sort($target);
+        $t->assert($test_name, $admin_tables, $target);
+        $test_name = '... and set the profile of an admin';
+        $t->assert_text_contains($test_name, $sql, "session_user <> '" . self::APP_USER . SQL_DB_POD_ADMIN_EXT . "'");
+        $test_name = '... and all names are replaced';
+        $t->assert_text_not_contains($test_name, $sql, '{');
+        $test_name = 'without admin user the profile is not checked any more';
+        $sql = $con->sql_grants(self::APP_USER, self::APP_DB);
+        $t->assert_text_contains($test_name, $sql, 'DROP TRIGGER IF EXISTS users_profile_check');
+    }
+
+    /**
+     * the user of the pod changes rows, but only the setup user, who is used by the setup and the upgrade, the tables
+     *
+     * @param test_cleanup $t the test harness used for the assertion
+     */
+    private function app_user_tests(test_cleanup $t): void
+    {
+        $t->subheader('unit sql rights of the user of the pod');
+        $sql = new sql_db()->sql_grants(self::APP_USER, self::APP_DB);
+        $test_name = 'the user of the pod may read and change the rows of all tables';
+        $t->assert_text_contains($test_name, $sql, self::SQL_GRANT_ROWS);
+        $test_name = '... of the database of the pod';
+        $t->assert_text_contains($test_name, $sql, 'ALTER DATABASE "' . self::APP_DB . '" SET search_path');
+        // negative: the names are always replaced
+        $test_name = '... without a name that is not replaced';
+        $t->assert_text_not_contains($test_name, $sql, '{');
+        // negative: a right on the tables that would allow to lose the data
+        foreach (self::SQL_NO_GRANT as $right) {
+            $test_name = '... but has no right with ' . $right;
+            $t->assert_text_not_contains($test_name, $sql, $right);
+        }
+        // negative: a name never ends the statement
+        $test_name = 'a quote in the name of the user is escaped';
+        $sql = new sql_db()->sql_grants('a"b', self::APP_DB);
+        $t->assert_text_contains($test_name, $sql, 'TO "a""b";');
+        // the tests run as the owner of the tables or without setup user, so there is no other user
+        $test_name = 'no rights are given if the user of the pod is the owner of the tables';
+        $con = $this->any_table_stub(sql_db::POSTGRES, []);
+        $msg = new user_message($t->usr1);
+        $con->grant_app_user($msg);
+        $t->assert($test_name, $con->exe_sql, '');
+
+        $test_name = 'a table is searched in the catalog, that also lists the tables without rights';
+        $con = $this->any_table_stub(sql_db::POSTGRES, [true]);
+        $t->assert_true($test_name, $con->has_table(self::APP_TABLE, $msg));
+        $t->assert_text_contains($test_name, $con->sql, "pg_tables WHERE schemaname = 'public' AND tablename = '");
+        $test_name = '... where a missing table is not found';
+        $con = $this->any_table_stub(sql_db::POSTGRES, []);
+        $t->assert_false($test_name, $con->has_table(self::APP_TABLE, $msg));
+
+        $test_name = 'only the process of the database upgrade may change the tables';
+        $db_chk = new db_check();
+        $t->assert_true($test_name, $db_chk->upgrade_allowed(ENV_DB_UPGRADE_ON));
+        // negative: e.g. a page request
+        $test_name = '... but no other process';
+        $t->assert_false($test_name, $db_chk->upgrade_allowed(''));
+    }
+
+    /**
+     * @param string $env the environment of the .env
+     * @param string $db_env the environment in the config table of the database
+     * @param user_message $msg to collect the reason of a refused reset
+     * @param string $read_error the message of a failed read or empty if the read is fine
+     * @return bool the result of the check before a reset, but without database
+     */
+    private function check_reset_stubbed(
+        string       $env,
+        string       $db_env,
+        user_message $msg,
+        string       $read_error = ''
+    ): bool
+    {
+        $con = new class($db_env, $read_error) extends sql_db {
+            function __construct(private readonly string $db_env, private readonly string $read_error)
+            {
+                parent::__construct();
+            }
+
+            function get1(sql_par $qp, user_message $msg, string $debug_txt = ''): array
+            {
+                if ($this->read_error != '') {
+                    $msg->add_message_text($this->read_error);
+                }
+                return [
+                    fields::FLD_CODE_ID => config::ENVIRONMENT,
+                    fields::FLD_VALUE => $this->db_env,
+                    fields::FLD_DESCRIPTION => ''
+                ];
+            }
+        };
+        $pod_env = (string)getenv(ENVIRONMENT);
+        putenv(ENVIRONMENT . '=' . $env);
+        try {
+            $result = new db_check()->check_reset($con, $msg);
+        } finally {
+            // also after an unexpected error, because the next reset check reads it
+            putenv(ENVIRONMENT . '=' . $pod_env);
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $db_type the database type e.g. sql_db::POSTGRES
+     * @param array|false $row the answer of the database: false for a failed read and [] for no row
+     * @return sql_db a database connection without database, that keeps the last sql statement
+     */
+    private function any_table_stub(string $db_type, array|false $row): sql_db
+    {
+        $con = new class($row) extends sql_db {
+            public string $sql = '';
+            public string $exe_sql = '';
+
+            function __construct(private readonly array|false $row)
+            {
+                parent::__construct();
+            }
+
+            function exe(
+                string $sql,
+                string $sql_name = '',
+                array  $sql_array = array(),
+                string $sql_call = '',
+                string $sql_call_name = '',
+                int    $log_level = 0,
+                string $debug_txt = ''
+            ): null
+            {
+                $this->exe_sql = $sql;
+                return null;
+            }
+
+            function get1_internal(string $sql, user_message $msg, string $debug_txt = ''): array|false
+            {
+                $this->sql = $sql;
+                return $this->row;
+            }
+        };
+        $con->db_type = $db_type;
+        return $con;
+    }
+
+    /**
+     * @param bool $has_config true if the database of the stub has a config table
+     * @param bool $is_locked true if another process sets up the database of the stub
+     * @param bool $has_tables true if the database of the stub has any other table
+     * @return sql_db a database connection without database, whose reset counts its calls and stops the setup
+     */
+    private function setup_stub(bool $has_config, bool $is_locked = false, bool $has_tables = false): sql_db
+    {
+        return new class($has_config, $is_locked, $has_tables) extends sql_db {
+            public int $resets = 0;
+
+            function __construct(
+                private readonly bool $has_config,
+                private readonly bool $is_locked,
+                private readonly bool $has_tables
+            )
+            {
+                parent::__construct();
+            }
+
+            function has_any_table(user_message $msg): bool
+            {
+                return $this->has_config or $this->has_tables;
+            }
+
+            function setup_lock(user_message $msg): bool
+            {
+                return !$this->is_locked;
+            }
+
+            function setup_unlock(user_message $msg): void
+            {
+            }
+
+            function has_table(string $table_name, user_message $msg, string $debug_txt = ''): bool
+            {
+                return $this->has_config;
+            }
+
+            function reset_db_core(user_message $msg): int
+            {
+                $this->resets++;
+                // the sql script after the reset would need a database
+                throw new RuntimeException('setup stopped after the reset of the stub');
+            }
+        };
+    }
+
+    /**
+     * @param sql_db $con the database stub of setup_stub
+     * @param user_message $msg to collect the message of a refused setup
+     * @param string $env the environment of the setup, because the unit tests also run on a prod pod
+     * @return bool|null the result of the setup or null if the reset of the stub has stopped it
+     */
+    private function setup_db_stubbed(sql_db $con, user_message $msg, string $env = ENV_DEV): ?bool
+    {
+        global $sys;
+        $result = null;
+        $pod_env = (string)getenv(ENVIRONMENT);
+        putenv(ENVIRONMENT . '=' . $env);
+        // the setup switches the sys log off until it is filled again, which the stopped setup never does
+        $log_ready = $sys->sys_log_ready;
+        try {
+            $result = $con->setup_db($msg);
+        } catch (RuntimeException) {
+            $result = null;
+        } finally {
+            // also after an unexpected error, because the next reset check reads it
+            putenv(ENVIRONMENT . '=' . $pod_env);
+        }
+        $sys->sys_log_ready = $log_ready;
+        return $result;
     }
 
 }

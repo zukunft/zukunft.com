@@ -1,0 +1,163 @@
+{
+    "version": "0.0.3",
+    "data_version": "0.0.1",
+    "time": "2026-12-23T18:10:00+00:00",
+    "description": "the data of the real users of the zukunft.com 0.0.2 database",
+    "words": [
+        {
+            "name": "2018"
+        },
+        {
+            "name": "Income/(loss) before income taxes"
+        },
+        {
+            "name": "Provision for/(benefit from) income taxes"
+        },
+        {
+            "name": "Net Income"
+        },
+        {
+            "name": "EUR"
+        },
+        {
+            "name": "million",
+            "plural": "millions"
+        },
+        {
+            "name": "Kraft Foods"
+        },
+        {
+            "name": "2017"
+        },
+        {
+            "name": "Other financial income/expense, net"
+        },
+        {
+            "name": "Interest expense"
+        },
+        {
+            "name": "Operating Profit"
+        },
+        {
+            "name": "expenses"
+        },
+        {
+            "name": "Gross profit"
+        },
+        {
+            "name": "Cost of goods sold"
+        },
+        {
+            "name": "Sales"
+        },
+        {
+            "name": "Net profit reported"
+        }
+    ],
+    "triples": [
+        {
+            "from": "Net Income",
+            "verb": "is alias of",
+            "to": "Net profit reported"
+        }
+    ],
+    "sources": [
+        {
+            "name": "Kraft Foods Full Year Results 2017",
+            "url": "http://ir.kraftheinzcompany.com/news-releases/news-release-details/kraft-heinz-reports-fourth-quarter-and-full-year-2017-results"
+        }
+    ],
+    "values": [
+        {
+            "words": [
+                "Sales",
+                "EUR",
+                "million",
+                "Kraft Foods",
+                "2017"
+            ],
+            "number": "26232"
+        },
+        {
+            "words": [
+                "EUR",
+                "million",
+                "Cost of goods sold",
+                "Kraft Foods",
+                "2017"
+            ],
+            "number": "16529"
+        },
+        {
+            "words": [
+                "EUR",
+                "million",
+                "Gross profit",
+                "Kraft Foods",
+                "2017"
+            ],
+            "number": "9703"
+        },
+        {
+            "words": [
+                "EUR",
+                "million",
+                "expenses",
+                "Kraft Foods",
+                "2017"
+            ],
+            "number": "2930"
+        },
+        {
+            "words": [
+                "EUR",
+                "million",
+                "Operating Profit",
+                "Kraft Foods",
+                "2017"
+            ],
+            "number": "6773"
+        },
+        {
+            "words": [
+                "EUR",
+                "million",
+                "Interest expense",
+                "Kraft Foods",
+                "2017"
+            ],
+            "number": "1234"
+        },
+        {
+            "words": [
+                "EUR",
+                "million",
+                "Other financial income/expense, net",
+                "Kraft Foods",
+                "2017"
+            ],
+            "number": "9"
+        },
+        {
+            "words": [
+                "EUR",
+                "million",
+                "Kraft Foods",
+                "Income/(loss) before income taxes",
+                "2017"
+            ],
+            "number": "5530"
+        },
+        {
+            "words": [
+                "EUR",
+                "million",
+                "Kraft Foods",
+                "Provision for/(benefit from) income taxes",
+                "2017"
+            ],
+            "number": "-5460",
+            "source": "Kraft Foods Full Year Results 2017"
+        }
+    ]
+}

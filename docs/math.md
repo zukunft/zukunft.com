@@ -95,7 +95,7 @@ Each text is calculated by each calculation; a difference is marked with **diff*
 | `2.` | 2 | no number | no number | no number | no number | **diff** |
 | `1000000000000000000000 * 10` | 1e+22 | 1e+22 | 1e+22 | 1e+22 | 1e+22 |  |
 | `0.1 + 0.2` | 0.3 | 0.30000000000000004 | 0.30000000000000004 | 0.30000000000000004 | 0.30000000000000004 | **diff** |
-| `( 1 / 3 ) * 3` | 0.99999999999999 | 1 | 1 | 1 | 1 | **diff** |
+| `( 1 / 3 ) * 3` | 0.999999999999999 | 1 | 1 | 1 | 1 | **diff** |
 | `( 0.1 + 0.2 ) * 10` | 3 | 3.0000000000000004 | 3.0000000000000004 | 3.0000000000000004 | 3.0000000000000004 | **diff** |
 | (empty) | no number | no number | no number | no number | no number |  |
 | (blank) | no number | no number | no number | no number | no number |  |

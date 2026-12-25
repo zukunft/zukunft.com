@@ -25,7 +25,33 @@
           "name": "Nonconformity_(quality)",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Unabhängigkeit",
+          "description": "die richtige Antwort geben, wenn die dargebotene externe Information falsch ist"
+        },
+        "it": {
+          "name": "indipendenza",
+          "description": "dare la risposta corretta quando l'informazione esterna presentata è sbagliata"
+        },
+        "fr": {
+          "name": "indépendance",
+          "description": "donner la bonne réponse lorsque l'information externe présentée est fausse"
+        },
+        "es": {
+          "name": "independencia",
+          "description": "dar la respuesta correcta cuando la información externa presentada es errónea"
+        },
+        "zh": {
+          "name": "独立性",
+          "description": "在所呈现的外部信息错误时给出正确答案"
+        },
+        "ar": {
+          "name": "استقلال",
+          "description": "إعطاء الإجابة الصحيحة عندما تكون المعلومات الخارجية المعروضة خاطئة"
+        }
+      }
     },
     {
       "name": "social",
@@ -38,7 +64,27 @@
       ]
     },
     {
-      "name": "fMRI"
+      "name": "fMRI",
+      "translations": {
+        "de": {
+          "name": "fMRT"
+        },
+        "it": {
+          "name": "fMRI"
+        },
+        "fr": {
+          "name": "IRMf"
+        },
+        "es": {
+          "name": "IRMf"
+        },
+        "zh": {
+          "name": "功能磁共振成像"
+        },
+        "ar": {
+          "name": "التصوير بالرنين المغناطيسي الوظيفي"
+        }
+      }
     },
     {
       "name": "participant",
@@ -46,11 +92,63 @@
     },
     {
       "name": "actor",
-      "description": "hired confederate who posed as a fellow participant and gave predetermined answers"
+      "description": "hired confederate who posed as a fellow participant and gave predetermined answers",
+      "translations": {
+        "de": {
+          "name": "Schauspieler",
+          "description": "angeheuerter Komplize, der sich als Mitteilnehmer ausgab und vorher festgelegte Antworten gab"
+        },
+        "it": {
+          "name": "attore",
+          "description": "complice ingaggiato che si fingeva un altro partecipante e dava risposte prestabilite"
+        },
+        "fr": {
+          "name": "acteur",
+          "description": "complice engagé qui se faisait passer pour un autre participant et donnait des réponses prédéterminées"
+        },
+        "es": {
+          "name": "actor",
+          "description": "cómplice contratado que se hacía pasar por otro participante y daba respuestas predeterminadas"
+        },
+        "zh": {
+          "name": "演员",
+          "description": "受雇的实验同谋，冒充其他参与者并给出预先设定的答案"
+        },
+        "ar": {
+          "name": "ممثل",
+          "description": "شريك مستأجر تظاهر بأنه مشارك آخر وقدّم إجابات محددة مسبقًا"
+        }
+      }
     },
     {
       "name": "error",
-      "description": "an incorrect same/different judgment in the mental rotation task"
+      "description": "an incorrect same/different judgment in the mental rotation task",
+      "translations": {
+        "de": {
+          "name": "Fehler (Urteil)",
+          "description": "ein unrichtiges Urteil gleich/verschieden in der Aufgabe zur mentalen Rotation"
+        },
+        "it": {
+          "name": "errore (giudizio)",
+          "description": "un giudizio uguale/diverso errato nel compito di rotazione mentale"
+        },
+        "fr": {
+          "name": "erreur (jugement)",
+          "description": "un jugement identique/différent incorrect dans la tâche de rotation mentale"
+        },
+        "es": {
+          "name": "error",
+          "description": "un juicio igual/diferente incorrecto en la tarea de rotación mental"
+        },
+        "zh": {
+          "name": "判断错误",
+          "description": "心理旋转任务中不正确的相同/不同判断"
+        },
+        "ar": {
+          "name": "خطأ في الحكم",
+          "description": "حكم غير صحيح بالتطابق/الاختلاف في مهمة التدوير الذهني"
+        }
+      }
     },
     {
       "name": "rate"
@@ -63,7 +161,33 @@
     },
     {
       "name": "baseline",
-      "description": "trials in which no group or computer information was given"
+      "description": "trials in which no group or computer information was given",
+      "translations": {
+        "de": {
+          "name": "Baseline",
+          "description": "Durchgänge, in denen keine Information der Gruppe oder des Computers gegeben wurde"
+        },
+        "it": {
+          "name": "linea di base",
+          "description": "prove in cui non veniva data alcuna informazione del gruppo o del computer"
+        },
+        "fr": {
+          "name": "ligne de base",
+          "description": "essais au cours desquels aucune information du groupe ou de l'ordinateur n'était donnée"
+        },
+        "es": {
+          "name": "línea base",
+          "description": "ensayos en los que no se daba ninguna información del grupo ni de la computadora"
+        },
+        "zh": {
+          "name": "基线",
+          "description": "未给出组或计算机信息的试验"
+        },
+        "ar": {
+          "name": "خط الأساس",
+          "description": "تجارب لم تُقدَّم فيها أي معلومات من المجموعة أو الحاسوب"
+        }
+      }
     },
     {
       "name": "group"
@@ -74,7 +198,33 @@
     },
     {
       "name": "incorrect",
-      "description": "external information that was wrong"
+      "description": "external information that was wrong",
+      "translations": {
+        "de": {
+          "name": "unrichtig",
+          "description": "externe Information, die falsch war"
+        },
+        "it": {
+          "name": "errato",
+          "description": "informazione esterna che era sbagliata"
+        },
+        "fr": {
+          "name": "incorrect",
+          "description": "information externe qui était fausse"
+        },
+        "es": {
+          "name": "incorrecto",
+          "description": "información externa que era errónea"
+        },
+        "zh": {
+          "name": "不正确",
+          "description": "错误的外部信息"
+        },
+        "ar": {
+          "name": "غير صحيح",
+          "description": "معلومات خارجية كانت خاطئة"
+        }
+      }
     },
     {
       "name": "reaction"
@@ -84,7 +234,33 @@
     },
     {
       "name": "disparity",
-      "description": "angular difference of orientation between the two rotated objects"
+      "description": "angular difference of orientation between the two rotated objects",
+      "translations": {
+        "de": {
+          "name": "Disparität",
+          "description": "Winkelunterschied der Ausrichtung zwischen den beiden gedrehten Objekten"
+        },
+        "it": {
+          "name": "disparità",
+          "description": "differenza angolare di orientamento tra i due oggetti ruotati"
+        },
+        "fr": {
+          "name": "disparité",
+          "description": "différence angulaire d'orientation entre les deux objets tournés"
+        },
+        "es": {
+          "name": "disparidad",
+          "description": "diferencia angular de orientación entre los dos objetos rotados"
+        },
+        "zh": {
+          "name": "差异",
+          "description": "两个旋转物体之间朝向的角度差"
+        },
+        "ar": {
+          "name": "تفاوت",
+          "description": "الفرق الزاوي في الاتجاه بين الجسمين المدوَّرين"
+        }
+      }
     },
     {
       "name": "angle"
@@ -94,11 +270,63 @@
     },
     {
       "name": "same",
-      "description": "stimulus pairs that are the same object rotated relative to each other"
+      "description": "stimulus pairs that are the same object rotated relative to each other",
+      "translations": {
+        "de": {
+          "name": "gleich",
+          "description": "Reizpaare, die dasselbe Objekt gegeneinander gedreht zeigen"
+        },
+        "it": {
+          "name": "uguale",
+          "description": "coppie di stimoli che sono lo stesso oggetto ruotato l'uno rispetto all'altro"
+        },
+        "fr": {
+          "name": "identique",
+          "description": "paires de stimuli qui sont le même objet tourné l'un par rapport à l'autre"
+        },
+        "es": {
+          "name": "igual",
+          "description": "pares de estímulos que son el mismo objeto rotado uno respecto al otro"
+        },
+        "zh": {
+          "name": "相同",
+          "description": "由同一物体相互旋转构成的刺激对"
+        },
+        "ar": {
+          "name": "متطابق",
+          "description": "أزواج مثيرات تمثل الجسم نفسه مدوَّرًا بالنسبة إلى بعضه"
+        }
+      }
     },
     {
       "name": "different",
-      "description": "stimulus pairs that are mirror images rotated relative to each other"
+      "description": "stimulus pairs that are mirror images rotated relative to each other",
+      "translations": {
+        "de": {
+          "name": "verschieden",
+          "description": "Reizpaare, die gegeneinander gedrehte Spiegelbilder sind"
+        },
+        "it": {
+          "name": "diverso",
+          "description": "coppie di stimoli che sono immagini speculari ruotate l'una rispetto all'altra"
+        },
+        "fr": {
+          "name": "différent",
+          "description": "paires de stimuli qui sont des images miroirs tournées l'une par rapport à l'autre"
+        },
+        "es": {
+          "name": "diferente",
+          "description": "pares de estímulos que son imágenes especulares rotadas una respecto a la otra"
+        },
+        "zh": {
+          "name": "不同",
+          "description": "由相互旋转的镜像构成的刺激对"
+        },
+        "ar": {
+          "name": "مختلف",
+          "description": "أزواج مثيرات تمثل صورًا معكوسة مدوَّرة بالنسبة إلى بعضها"
+        }
+      }
     },
     {
       "name": "accuracy",
@@ -117,7 +345,33 @@
     },
     {
       "name": "voxel",
-      "description": "a volumetric pixel, the unit of a functional MRI image"
+      "description": "a volumetric pixel, the unit of a functional MRI image",
+      "translations": {
+        "de": {
+          "name": "Voxel",
+          "description": "ein Volumenpixel, die Einheit eines funktionellen MRT-Bildes"
+        },
+        "it": {
+          "name": "voxel",
+          "description": "un pixel volumetrico, l'unità di un'immagine di RM funzionale"
+        },
+        "fr": {
+          "name": "voxel",
+          "description": "un pixel volumique, l'unité d'une image d'IRM fonctionnelle"
+        },
+        "es": {
+          "name": "vóxel",
+          "description": "un píxel volumétrico, la unidad de una imagen de RM funcional"
+        },
+        "zh": {
+          "name": "体素",
+          "description": "体积像素，功能磁共振图像的单位"
+        },
+        "ar": {
+          "name": "فوكسل",
+          "description": "بكسل حجمي، وهو وحدة صورة الرنين المغناطيسي الوظيفي"
+        }
+      }
     },
     {
       "name": "cluster",
@@ -131,11 +385,63 @@
     },
     {
       "name": "scan",
-      "description": "an individual echo-planar imaging acquisition volume"
+      "description": "an individual echo-planar imaging acquisition volume",
+      "translations": {
+        "de": {
+          "name": "Scan",
+          "description": "ein einzelnes Aufnahmevolumen der Echo-Planar-Bildgebung"
+        },
+        "it": {
+          "name": "scansione",
+          "description": "un singolo volume di acquisizione dell'imaging eco-planare"
+        },
+        "fr": {
+          "name": "scan",
+          "description": "un volume d'acquisition individuel en imagerie écho-planaire"
+        },
+        "es": {
+          "name": "escaneo",
+          "description": "un volumen de adquisición individual de imagen ecoplanar"
+        },
+        "zh": {
+          "name": "扫描",
+          "description": "单个平面回波成像采集容积"
+        },
+        "ar": {
+          "name": "مسح تصويري",
+          "description": "حجم اكتساب فردي في التصوير بالصدى المستوي"
+        }
+      }
     },
     {
       "name": "kernel",
-      "description": "the gaussian smoothing kernel applied to functional images"
+      "description": "the gaussian smoothing kernel applied to functional images",
+      "translations": {
+        "de": {
+          "name": "Faltungskern",
+          "description": "der auf die funktionellen Bilder angewandte gaußsche Glättungskern"
+        },
+        "it": {
+          "name": "kernel di convoluzione",
+          "description": "il kernel di smoothing gaussiano applicato alle immagini funzionali"
+        },
+        "fr": {
+          "name": "noyau de convolution",
+          "description": "le noyau de lissage gaussien appliqué aux images fonctionnelles"
+        },
+        "es": {
+          "name": "núcleo de convolución",
+          "description": "el núcleo de suavizado gaussiano aplicado a las imágenes funcionales"
+        },
+        "zh": {
+          "name": "卷积核",
+          "description": "应用于功能图像的高斯平滑核"
+        },
+        "ar": {
+          "name": "نواة الالتفاف",
+          "description": "نواة التنعيم الغاوسية المطبقة على الصور الوظيفية"
+        }
+      }
     },
     {
       "name": "field",
@@ -149,7 +455,33 @@
     },
     {
       "name": "statistic",
-      "description": "a value summarising a statistical test (t or F)"
+      "description": "a value summarising a statistical test (t or F)",
+      "translations": {
+        "de": {
+          "name": "Teststatistik",
+          "description": "ein Wert, der einen statistischen Test zusammenfasst (t oder F)"
+        },
+        "it": {
+          "name": "statistica test",
+          "description": "un valore che riassume un test statistico (t o F)"
+        },
+        "fr": {
+          "name": "statistique de test",
+          "description": "une valeur qui résume un test statistique (t ou F)"
+        },
+        "es": {
+          "name": "estadístico de prueba",
+          "description": "un valor que resume una prueba estadística (t o F)"
+        },
+        "zh": {
+          "name": "统计量",
+          "description": "概括一项统计检验的数值（t或F）"
+        },
+        "ar": {
+          "name": "إحصائية",
+          "description": "قيمة تلخص اختبارًا إحصائيًا (t أو F)"
+        }
+      }
     },
     {
       "name": "amygdala",
@@ -159,7 +491,33 @@
           "name": "Amygdala",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Amygdala",
+          "description": "subkortikale Struktur, die mit emotionaler Salienz in Verbindung gebracht wird"
+        },
+        "it": {
+          "name": "amigdala",
+          "description": "struttura sottocorticale associata alla salienza emotiva"
+        },
+        "fr": {
+          "name": "amygdale",
+          "description": "structure sous-corticale associée à la saillance émotionnelle"
+        },
+        "es": {
+          "name": "amígdala",
+          "description": "estructura subcortical asociada a la saliencia emocional"
+        },
+        "zh": {
+          "name": "杏仁核",
+          "description": "与情绪显著性相关的皮层下结构"
+        },
+        "ar": {
+          "name": "اللوزة الدماغية",
+          "description": "بنية تحت قشرية مرتبطة بالبروز العاطفي"
+        }
+      }
     },
     {
       "name": "caudate",
@@ -169,7 +527,33 @@
           "name": "Caudate_nucleus",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Nucleus caudatus",
+          "description": "Kopf des Nucleus caudatus, Teil des Striatums"
+        },
+        "it": {
+          "name": "nucleo caudato",
+          "description": "testa del nucleo caudato, parte dello striato"
+        },
+        "fr": {
+          "name": "noyau caudé",
+          "description": "tête du noyau caudé, partie du striatum"
+        },
+        "es": {
+          "name": "núcleo caudado",
+          "description": "cabeza del núcleo caudado, parte del cuerpo estriado"
+        },
+        "zh": {
+          "name": "尾状核",
+          "description": "尾状核头部，纹状体的一部分"
+        },
+        "ar": {
+          "name": "النواة المذنبة",
+          "description": "رأس النواة المذنبة، وهي جزء من الجسم المخطط"
+        }
+      }
     },
     {
       "name": "study",
@@ -189,7 +573,33 @@
           "name": "Neuroscience",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "neurobiologisch",
+          "description": "die Biologie des Nervensystems betreffend, insbesondere Struktur und Funktion des Gehirns"
+        },
+        "it": {
+          "name": "neurobiologico",
+          "description": "relativo alla biologia del sistema nervoso, in particolare alla struttura e alla funzione del cervello"
+        },
+        "fr": {
+          "name": "neurobiologique",
+          "description": "relatif à la biologie du système nerveux, en particulier à la structure et au fonctionnement du cerveau"
+        },
+        "es": {
+          "name": "neurobiológico",
+          "description": "relativo a la biología del sistema nervioso, en particular a la estructura y la función del cerebro"
+        },
+        "zh": {
+          "name": "神经生物学的",
+          "description": "与神经系统生物学相关，特别是大脑的结构和功能"
+        },
+        "ar": {
+          "name": "بيولوجي عصبي",
+          "description": "متعلق ببيولوجيا الجهاز العصبي، ولا سيما بنية الدماغ ووظيفته"
+        }
+      }
     },
     {
       "name": "mental",
@@ -209,7 +619,33 @@
           "name": "Rotation",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Rotation",
+          "description": "das Drehen eines Objekts um eine Achse"
+        },
+        "it": {
+          "name": "rotazione",
+          "description": "l'azione di far ruotare un oggetto attorno a un asse"
+        },
+        "fr": {
+          "name": "rotation",
+          "description": "l'action de faire tourner un objet autour d'un axe"
+        },
+        "es": {
+          "name": "rotación",
+          "description": "la acción de girar un objeto alrededor de un eje"
+        },
+        "zh": {
+          "name": "旋转",
+          "description": "使物体绕轴转动的动作"
+        },
+        "ar": {
+          "name": "دوران",
+          "description": "فعل تدوير جسم حول محور"
+        }
+      }
     },
     {
       "name": "year"
@@ -222,7 +658,33 @@
           "name": "2005",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "2005",
+          "description": "das Kalenderjahr 2005 unserer Zeitrechnung"
+        },
+        "it": {
+          "name": "2005",
+          "description": "l'anno 2005 del calendario dell'era volgare"
+        },
+        "fr": {
+          "name": "2005",
+          "description": "l'année civile 2005 de l'ère commune"
+        },
+        "es": {
+          "name": "2005",
+          "description": "el año 2005 del calendario de la era común"
+        },
+        "zh": {
+          "name": "2005",
+          "description": "公元纪年的 2005 年"
+        },
+        "ar": {
+          "name": "2005",
+          "description": "السنة الميلادية 2005"
+        }
+      }
     },
     {
       "name": "duration"
@@ -250,11 +712,63 @@
     },
     {
       "name": "SD",
-      "description": "standard deviation"
+      "description": "standard deviation",
+      "translations": {
+        "de": {
+          "name": "SD",
+          "description": "Standardabweichung"
+        },
+        "it": {
+          "name": "DS",
+          "description": "deviazione standard"
+        },
+        "fr": {
+          "name": "ET",
+          "description": "écart type"
+        },
+        "es": {
+          "name": "DT",
+          "description": "desviación estándar"
+        },
+        "zh": {
+          "name": "SD",
+          "description": "标准差"
+        },
+        "ar": {
+          "name": "SD",
+          "description": "انحراف معياري"
+        }
+      }
     },
     {
       "name": "SEM",
-      "description": "standard error of the mean"
+      "description": "standard error of the mean",
+      "translations": {
+        "de": {
+          "name": "SEM",
+          "description": "Standardfehler des Mittelwerts"
+        },
+        "it": {
+          "name": "SEM",
+          "description": "errore standard della media"
+        },
+        "fr": {
+          "name": "SEM",
+          "description": "erreur type de la moyenne"
+        },
+        "es": {
+          "name": "EEM",
+          "description": "error estándar de la media"
+        },
+        "zh": {
+          "name": "SEM",
+          "description": "均值标准误"
+        },
+        "ar": {
+          "name": "SEM",
+          "description": "خطأ معياري للمتوسط"
+        }
+      }
     },
     {
       "name": "minimum",
@@ -281,11 +795,63 @@
     },
     {
       "name": "upper",
-      "description": "upper value of a stated range"
+      "description": "upper value of a stated range",
+      "translations": {
+        "de": {
+          "name": "obere",
+          "description": "oberer Wert eines angegebenen Bereichs"
+        },
+        "it": {
+          "name": "superiore",
+          "description": "valore superiore di un intervallo indicato"
+        },
+        "fr": {
+          "name": "supérieur",
+          "description": "valeur supérieure d'une plage indiquée"
+        },
+        "es": {
+          "name": "superior (rango)",
+          "description": "valor superior de un rango indicado"
+        },
+        "zh": {
+          "name": "较高",
+          "description": "所述范围的上限值"
+        },
+        "ar": {
+          "name": "أعلى",
+          "description": "القيمة العليا لنطاق محدد"
+        }
+      }
     },
     {
       "name": "uncorrected",
-      "description": "uncorrected for multiple comparisons"
+      "description": "uncorrected for multiple comparisons",
+      "translations": {
+        "de": {
+          "name": "unkorrigiert",
+          "description": "nicht für multiple Vergleiche korrigiert"
+        },
+        "it": {
+          "name": "non corretto",
+          "description": "non corretto per confronti multipli"
+        },
+        "fr": {
+          "name": "non corrigé",
+          "description": "non corrigé pour les comparaisons multiples"
+        },
+        "es": {
+          "name": "no corregido",
+          "description": "no corregido por comparaciones múltiples"
+        },
+        "zh": {
+          "name": "未校正",
+          "description": "未针对多重比较进行校正"
+        },
+        "ar": {
+          "name": "غير مصحح",
+          "description": "غير مصحح للمقارنات المتعددة"
+        }
+      }
     },
     {
       "name": "female"
@@ -299,7 +865,33 @@
     },
     {
       "name": "discarded",
-      "description": "participant discarded for imaging artifact"
+      "description": "participant discarded for imaging artifact",
+      "translations": {
+        "de": {
+          "name": "verworfen",
+          "description": "Teilnehmer, der wegen eines Bildartefakts verworfen wurde"
+        },
+        "it": {
+          "name": "scartato",
+          "description": "partecipante scartato a causa di un artefatto di imaging"
+        },
+        "fr": {
+          "name": "écarté",
+          "description": "participant écarté en raison d'un artefact d'imagerie"
+        },
+        "es": {
+          "name": "descartado",
+          "description": "participante descartado por un artefacto de imagen"
+        },
+        "zh": {
+          "name": "剔除",
+          "description": "因成像伪影而被剔除的参与者"
+        },
+        "ar": {
+          "name": "مُهمَل",
+          "description": "مشارك أُهمل بسبب تشوه في التصوير"
+        }
+      }
     },
     {
       "name": "initial"
@@ -310,11 +902,63 @@
     },
     {
       "name": "display",
-      "description": "stimulus/response display duration"
+      "description": "stimulus/response display duration",
+      "translations": {
+        "de": {
+          "name": "Anzeige",
+          "description": "Anzeigedauer von Reiz/Antwort"
+        },
+        "it": {
+          "name": "visualizzazione",
+          "description": "durata di visualizzazione di stimolo/risposta"
+        },
+        "fr": {
+          "name": "affichage",
+          "description": "durée d'affichage du stimulus/de la réponse"
+        },
+        "es": {
+          "name": "visualización",
+          "description": "duración de la visualización del estímulo/de la respuesta"
+        },
+        "zh": {
+          "name": "显示",
+          "description": "刺激/反应的显示时长"
+        },
+        "ar": {
+          "name": "عرض",
+          "description": "مدة عرض المثير/الاستجابة"
+        }
+      }
     },
     {
       "name": "reslicing",
-      "description": "spatial normalization reslicing resolution"
+      "description": "spatial normalization reslicing resolution",
+      "translations": {
+        "de": {
+          "name": "Reslicing",
+          "description": "Auflösung des Reslicings bei der räumlichen Normalisierung"
+        },
+        "it": {
+          "name": "reslicing",
+          "description": "risoluzione del reslicing nella normalizzazione spaziale"
+        },
+        "fr": {
+          "name": "rééchantillonnage",
+          "description": "résolution du rééchantillonnage lors de la normalisation spatiale"
+        },
+        "es": {
+          "name": "remuestreo",
+          "description": "resolución del remuestreo en la normalización espacial"
+        },
+        "zh": {
+          "name": "重切片",
+          "description": "空间标准化的重切片分辨率"
+        },
+        "ar": {
+          "name": "إعادة التقطيع",
+          "description": "دقة إعادة التقطيع في التطبيع المكاني"
+        }
+      }
     },
     {
       "name": "1",
@@ -329,19 +973,123 @@
     },
     {
       "name": "MNI",
-      "description": "Montreal Neurological Institute stereotactic space"
+      "description": "Montreal Neurological Institute stereotactic space",
+      "translations": {
+        "de": {
+          "name": "MNI",
+          "description": "stereotaktischer Raum des Montreal Neurological Institute"
+        },
+        "it": {
+          "name": "MNI",
+          "description": "spazio stereotassico del Montreal Neurological Institute"
+        },
+        "fr": {
+          "name": "MNI",
+          "description": "espace stéréotaxique de l'Institut neurologique de Montréal"
+        },
+        "es": {
+          "name": "MNI",
+          "description": "espacio estereotáctico del Instituto Neurológico de Montreal"
+        },
+        "zh": {
+          "name": "MNI",
+          "description": "蒙特利尔神经研究所立体定位空间"
+        },
+        "ar": {
+          "name": "MNI",
+          "description": "الفضاء التجسيمي لمعهد مونتريال لطب الأعصاب"
+        }
+      }
     },
     {
       "name": "ROI",
-      "description": "region of interest selected for analysis"
+      "description": "region of interest selected for analysis",
+      "translations": {
+        "de": {
+          "name": "ROI",
+          "description": "für die Analyse ausgewählte Region von Interesse"
+        },
+        "it": {
+          "name": "ROI",
+          "description": "regione di interesse selezionata per l'analisi"
+        },
+        "fr": {
+          "name": "ROI",
+          "description": "région d'intérêt sélectionnée pour l'analyse"
+        },
+        "es": {
+          "name": "ROI",
+          "description": "región de interés seleccionada para el análisis"
+        },
+        "zh": {
+          "name": "感兴趣区",
+          "description": "为分析选定的感兴趣区域"
+        },
+        "ar": {
+          "name": "منطقة الاهتمام",
+          "description": "منطقة اهتمام مختارة للتحليل"
+        }
+      }
     },
     {
       "name": "answer",
-      "description": "response given to a stimulus"
+      "description": "response given to a stimulus",
+      "translations": {
+        "de": {
+          "name": "Antwort",
+          "description": "auf einen Reiz gegebene Reaktion"
+        },
+        "it": {
+          "name": "risposta",
+          "description": "reazione data a uno stimolo"
+        },
+        "fr": {
+          "name": "réponse",
+          "description": "réaction donnée à un stimulus"
+        },
+        "es": {
+          "name": "respuesta",
+          "description": "reacción dada a un estímulo"
+        },
+        "zh": {
+          "name": "答案",
+          "description": "对刺激作出的应答"
+        },
+        "ar": {
+          "name": "إجابة",
+          "description": "استجابة تُعطى لمثير"
+        }
+      }
     },
     {
       "name": "both",
-      "description": "two qualifying entities holding simultaneously"
+      "description": "two qualifying entities holding simultaneously",
+      "translations": {
+        "de": {
+          "name": "beide",
+          "description": "zwei qualifizierende Größen, die gleichzeitig zutreffen"
+        },
+        "it": {
+          "name": "entrambi",
+          "description": "due entità qualificanti valide contemporaneamente"
+        },
+        "fr": {
+          "name": "les deux",
+          "description": "deux entités qualifiantes valables simultanément"
+        },
+        "es": {
+          "name": "ambos",
+          "description": "dos entidades calificativas que se cumplen simultáneamente"
+        },
+        "zh": {
+          "name": "两者",
+          "description": "两个限定实体同时成立"
+        },
+        "ar": {
+          "name": "كلاهما",
+          "description": "كيانان مؤهِّلان يتحققان في آن واحد"
+        }
+      }
     },
     {
       "name": "centre"
@@ -351,19 +1099,123 @@
     },
     {
       "name": "condition",
-      "description": "experimental condition under which a trial was run"
+      "description": "experimental condition under which a trial was run",
+      "translations": {
+        "de": {
+          "name": "Bedingung",
+          "description": "experimentelle Bedingung, unter der ein Durchgang durchgeführt wurde"
+        },
+        "it": {
+          "name": "condizione",
+          "description": "condizione sperimentale in cui è stata svolta una prova"
+        },
+        "fr": {
+          "name": "condition",
+          "description": "condition expérimentale dans laquelle un essai a été réalisé"
+        },
+        "es": {
+          "name": "condición",
+          "description": "condición experimental en la que se realizó un ensayo"
+        },
+        "zh": {
+          "name": "条件",
+          "description": "进行一次试验时所处的实验条件"
+        },
+        "ar": {
+          "name": "حالة تجريبية",
+          "description": "الحالة التجريبية التي أُجريت فيها التجربة"
+        }
+      }
     },
     {
       "name": "conformed",
-      "description": "agreed with the external information despite being confident"
+      "description": "agreed with the external information despite being confident",
+      "translations": {
+        "de": {
+          "name": "angepasst",
+          "description": "stimmte der externen Information zu, obwohl er sich sicher war"
+        },
+        "it": {
+          "name": "conformato",
+          "description": "ha concordato con l'informazione esterna pur essendo sicuro"
+        },
+        "fr": {
+          "name": "conformé",
+          "description": "s'est rallié à l'information externe bien qu'il fût sûr de lui"
+        },
+        "es": {
+          "name": "conformado",
+          "description": "estuvo de acuerdo con la información externa a pesar de estar seguro"
+        },
+        "zh": {
+          "name": "已从众",
+          "description": "尽管有把握，仍认同外部信息"
+        },
+        "ar": {
+          "name": "ممتثل",
+          "description": "وافق على المعلومات الخارجية رغم ثقته"
+        }
+      }
     },
     {
       "name": "coordinate",
-      "description": "numerical position in a coordinate system"
+      "description": "numerical position in a coordinate system",
+      "translations": {
+        "de": {
+          "name": "Koordinate",
+          "description": "numerische Position in einem Koordinatensystem"
+        },
+        "it": {
+          "name": "coordinata",
+          "description": "posizione numerica in un sistema di coordinate"
+        },
+        "fr": {
+          "name": "coordonnée",
+          "description": "position numérique dans un système de coordonnées"
+        },
+        "es": {
+          "name": "coordenada",
+          "description": "posición numérica en un sistema de coordenadas"
+        },
+        "zh": {
+          "name": "坐标",
+          "description": "坐标系中的数值位置"
+        },
+        "ar": {
+          "name": "إحداثي",
+          "description": "موضع عددي في نظام إحداثيات"
+        }
+      }
     },
     {
       "name": "correct",
-      "description": "matching the ground truth answer"
+      "description": "matching the ground truth answer",
+      "translations": {
+        "de": {
+          "name": "richtig",
+          "description": "der tatsächlich richtigen Antwort entsprechend"
+        },
+        "it": {
+          "name": "corretto (risposta)",
+          "description": "che corrisponde alla risposta vera"
+        },
+        "fr": {
+          "name": "correct",
+          "description": "qui correspond à la bonne réponse de référence"
+        },
+        "es": {
+          "name": "correcto",
+          "description": "que coincide con la respuesta verdadera"
+        },
+        "zh": {
+          "name": "正确",
+          "description": "与真实答案相符"
+        },
+        "ar": {
+          "name": "صائب",
+          "description": "مطابق للإجابة الصحيحة الفعلية"
+        }
+      }
     },
     {
       "name": "correlation"
@@ -385,11 +1237,63 @@
     },
     {
       "name": "dimension",
-      "description": "size of one axis of a multi-axis array"
+      "description": "size of one axis of a multi-axis array",
+      "translations": {
+        "de": {
+          "name": "Dimension",
+          "description": "Größe einer Achse eines mehrachsigen Arrays"
+        },
+        "it": {
+          "name": "dimensione (asse)",
+          "description": "grandezza di un asse di un array a più assi"
+        },
+        "fr": {
+          "name": "dimension",
+          "description": "taille d'un axe d'un tableau à plusieurs axes"
+        },
+        "es": {
+          "name": "dimensión",
+          "description": "tamaño de un eje de un arreglo de varios ejes"
+        },
+        "zh": {
+          "name": "维度",
+          "description": "多轴数组中一个轴的大小"
+        },
+        "ar": {
+          "name": "بُعد",
+          "description": "حجم محور واحد من مصفوفة متعددة المحاور"
+        }
+      }
     },
     {
       "name": "echo",
-      "description": "reflected signal recorded after excitation"
+      "description": "reflected signal recorded after excitation",
+      "translations": {
+        "de": {
+          "name": "Echo",
+          "description": "nach der Anregung aufgezeichnetes reflektiertes Signal"
+        },
+        "it": {
+          "name": "eco",
+          "description": "segnale riflesso registrato dopo l'eccitazione"
+        },
+        "fr": {
+          "name": "écho",
+          "description": "signal réfléchi enregistré après l'excitation"
+        },
+        "es": {
+          "name": "eco",
+          "description": "señal reflejada registrada tras la excitación"
+        },
+        "zh": {
+          "name": "回波",
+          "description": "激发后记录的反射信号"
+        },
+        "ar": {
+          "name": "صدى",
+          "description": "إشارة منعكسة تُسجَّل بعد الإثارة"
+        }
+      }
     },
     {
       "name": "effect",
@@ -397,21 +1301,99 @@
     },
     {
       "name": "extent",
-      "description": "spatial reach of a contiguous activation cluster"
+      "description": "spatial reach of a contiguous activation cluster",
+      "translations": {
+        "de": {
+          "name": "Ausdehnung",
+          "description": "räumliche Reichweite eines zusammenhängenden Aktivierungsclusters"
+        },
+        "it": {
+          "name": "estensione spaziale",
+          "description": "portata spaziale di un cluster di attivazione contiguo"
+        },
+        "fr": {
+          "name": "étendue",
+          "description": "portée spatiale d'un cluster d'activation contigu"
+        },
+        "es": {
+          "name": "extensión espacial",
+          "description": "alcance espacial de un clúster de activación contiguo"
+        },
+        "zh": {
+          "name": "空间范围",
+          "description": "连续激活簇的空间覆盖范围"
+        },
+        "ar": {
+          "name": "امتداد",
+          "description": "المدى المكاني لعنقود تنشيط متصل"
+        }
+      }
     },
     {
       "name": "freedom"
     },
     {
       "name": "gyrus",
-      "description": "rounded ridge on the cerebral cortex"
+      "description": "rounded ridge on the cerebral cortex",
+      "translations": {
+        "de": {
+          "name": "Gyrus",
+          "description": "abgerundete Windung der Großhirnrinde"
+        },
+        "it": {
+          "name": "giro",
+          "description": "rilievo arrotondato della corteccia cerebrale"
+        },
+        "fr": {
+          "name": "gyrus",
+          "description": "crête arrondie du cortex cérébral"
+        },
+        "es": {
+          "name": "giro",
+          "description": "cresta redondeada de la corteza cerebral"
+        },
+        "zh": {
+          "name": "脑回",
+          "description": "大脑皮层上的圆形隆起"
+        },
+        "ar": {
+          "name": "تلفيف",
+          "description": "نتوء مستدير على القشرة الدماغية"
+        }
+      }
     },
     {
       "name": "head"
     },
     {
       "name": "hoc",
-      "description": "for the specific purpose described"
+      "description": "for the specific purpose described",
+      "translations": {
+        "de": {
+          "name": "hoc",
+          "description": "für den beschriebenen speziellen Zweck"
+        },
+        "it": {
+          "name": "hoc",
+          "description": "per lo scopo specifico descritto"
+        },
+        "fr": {
+          "name": "hoc",
+          "description": "pour l'objectif spécifique décrit"
+        },
+        "es": {
+          "name": "hoc",
+          "description": "para el fin específico descrito"
+        },
+        "zh": {
+          "name": "hoc",
+          "description": "为所述的特定目的"
+        },
+        "ar": {
+          "name": "hoc",
+          "description": "للغرض المحدد الموصوف"
+        }
+      }
     },
     {
       "name": "information"
@@ -422,11 +1404,63 @@
     },
     {
       "name": "intraparietal",
-      "description": "within the parietal lobe, between the somatosensory and visual areas"
+      "description": "within the parietal lobe, between the somatosensory and visual areas",
+      "translations": {
+        "de": {
+          "name": "intraparietal",
+          "description": "innerhalb des Parietallappens, zwischen den somatosensorischen und den visuellen Arealen"
+        },
+        "it": {
+          "name": "intraparietale",
+          "description": "all'interno del lobo parietale, tra le aree somatosensoriali e visive"
+        },
+        "fr": {
+          "name": "intrapariétal",
+          "description": "à l'intérieur du lobe pariétal, entre les aires somatosensorielles et visuelles"
+        },
+        "es": {
+          "name": "intraparietal",
+          "description": "dentro del lóbulo parietal, entre las áreas somatosensoriales y visuales"
+        },
+        "zh": {
+          "name": "顶内",
+          "description": "位于顶叶内，介于躯体感觉区与视觉区之间"
+        },
+        "ar": {
+          "name": "داخل الجداري",
+          "description": "داخل الفص الجداري، بين المناطق الحسية الجسدية والبصرية"
+        }
+      }
     },
     {
       "name": "laptop",
-      "description": "portable personal computer"
+      "description": "portable personal computer",
+      "translations": {
+        "de": {
+          "name": "Laptop",
+          "description": "tragbarer Personal Computer"
+        },
+        "it": {
+          "name": "computer portatile",
+          "description": "personal computer portatile"
+        },
+        "fr": {
+          "name": "ordinateur portable",
+          "description": "ordinateur personnel portable"
+        },
+        "es": {
+          "name": "computadora portátil",
+          "description": "computadora personal portátil"
+        },
+        "zh": {
+          "name": "笔记本电脑",
+          "description": "便携式个人计算机"
+        },
+        "ar": {
+          "name": "حاسوب محمول",
+          "description": "حاسوب شخصي محمول"
+        }
+      }
     },
     {
       "name": "left"
@@ -439,11 +1473,63 @@
     },
     {
       "name": "majority",
-      "description": "larger fraction of a group"
+      "description": "larger fraction of a group",
+      "translations": {
+        "de": {
+          "name": "Mehrheit",
+          "description": "größerer Teil einer Gruppe"
+        },
+        "it": {
+          "name": "maggioranza",
+          "description": "parte più grande di un gruppo"
+        },
+        "fr": {
+          "name": "majorité",
+          "description": "plus grande fraction d'un groupe"
+        },
+        "es": {
+          "name": "mayoría",
+          "description": "fracción mayor de un grupo"
+        },
+        "zh": {
+          "name": "多数",
+          "description": "群体中较大的部分"
+        },
+        "ar": {
+          "name": "أغلبية",
+          "description": "الجزء الأكبر من مجموعة"
+        }
+      }
     },
     {
       "name": "matrix",
-      "description": "rectangular grid of acquired samples"
+      "description": "rectangular grid of acquired samples",
+      "translations": {
+        "de": {
+          "name": "Matrix",
+          "description": "rechteckiges Raster der aufgenommenen Abtastwerte"
+        },
+        "it": {
+          "name": "matrice",
+          "description": "griglia rettangolare dei campioni acquisiti"
+        },
+        "fr": {
+          "name": "matrice",
+          "description": "grille rectangulaire des échantillons acquis"
+        },
+        "es": {
+          "name": "matriz",
+          "description": "cuadrícula rectangular de las muestras adquiridas"
+        },
+        "zh": {
+          "name": "矩阵",
+          "description": "采集样本的矩形网格"
+        },
+        "ar": {
+          "name": "مصفوفة",
+          "description": "شبكة مستطيلة من العينات المكتسبة"
+        }
+      }
     },
     {
       "name": "no",
@@ -451,7 +1537,33 @@
     },
     {
       "name": "occipital",
-      "description": "relating to the occipital lobe of the brain"
+      "description": "relating to the occipital lobe of the brain",
+      "translations": {
+        "de": {
+          "name": "okzipital",
+          "description": "den Hinterhauptslappen des Gehirns betreffend"
+        },
+        "it": {
+          "name": "occipitale",
+          "description": "relativo al lobo occipitale del cervello"
+        },
+        "fr": {
+          "name": "occipital",
+          "description": "relatif au lobe occipital du cerveau"
+        },
+        "es": {
+          "name": "occipital",
+          "description": "relativo al lóbulo occipital del cerebro"
+        },
+        "zh": {
+          "name": "枕叶",
+          "description": "与大脑枕叶相关"
+        },
+        "ar": {
+          "name": "قذالي",
+          "description": "متعلق بالفص القذالي من الدماغ"
+        }
+      }
     },
     {
       "name": "origin",
@@ -463,7 +1575,33 @@
     },
     {
       "name": "per",
-      "description": "partitioning qualifier; once for each instance of the named unit"
+      "description": "partitioning qualifier; once for each instance of the named unit",
+      "translations": {
+        "de": {
+          "name": "je",
+          "description": "aufteilender Qualifikator; einmal für jede Instanz der genannten Einheit"
+        },
+        "it": {
+          "name": "per ogni",
+          "description": "qualificatore di ripartizione; una volta per ogni istanza dell'unità indicata"
+        },
+        "fr": {
+          "name": "pour chaque",
+          "description": "qualificatif de répartition ; une fois pour chaque instance de l'unité nommée"
+        },
+        "es": {
+          "name": "por cada",
+          "description": "calificador de partición; una vez por cada instancia de la unidad indicada"
+        },
+        "zh": {
+          "name": "每个",
+          "description": "划分限定词；所指单位的每个实例各一次"
+        },
+        "ar": {
+          "name": "لكل واحد",
+          "description": "مؤهِّل تقسيم؛ مرة واحدة لكل مثيل من الوحدة المسماة"
+        }
+      }
     },
     {
       "name": "phase",
@@ -475,34 +1613,216 @@
     },
     {
       "name": "practice",
-      "description": "preparatory exercise before the actual measurement"
+      "description": "preparatory exercise before the actual measurement",
+      "translations": {
+        "de": {
+          "name": "Übung",
+          "description": "vorbereitende Übung vor der eigentlichen Messung"
+        },
+        "it": {
+          "name": "esercitazione",
+          "description": "esercizio preparatorio prima della misurazione vera e propria"
+        },
+        "fr": {
+          "name": "entraînement",
+          "description": "exercice préparatoire avant la mesure proprement dite"
+        },
+        "es": {
+          "name": "práctica",
+          "description": "ejercicio preparatorio antes de la medición propiamente dicha"
+        },
+        "zh": {
+          "name": "练习",
+          "description": "正式测量前的准备性练习"
+        },
+        "ar": {
+          "name": "تمرين",
+          "description": "تمرين تحضيري قبل القياس الفعلي"
+        }
+      }
     },
     {
       "name": "publication",
-      "description": "release of a written work"
+      "description": "release of a written work",
+      "translations": {
+        "de": {
+          "name": "Veröffentlichung",
+          "description": "Herausgabe eines schriftlichen Werks"
+        },
+        "it": {
+          "name": "pubblicazione",
+          "description": "diffusione di un'opera scritta"
+        },
+        "fr": {
+          "name": "publication",
+          "description": "parution d'une œuvre écrite"
+        },
+        "es": {
+          "name": "publicación",
+          "description": "difusión de una obra escrita"
+        },
+        "zh": {
+          "name": "发表",
+          "description": "书面作品的发布"
+        },
+        "ar": {
+          "name": "إصدار",
+          "description": "إصدار عمل مكتوب"
+        }
+      }
     },
     {
       "name": "questionnaire",
-      "description": "set of written questions used to gather responses"
+      "description": "set of written questions used to gather responses",
+      "translations": {
+        "de": {
+          "name": "Fragebogen",
+          "description": "Satz schriftlicher Fragen, mit dem Antworten erhoben werden"
+        },
+        "it": {
+          "name": "questionario",
+          "description": "insieme di domande scritte usate per raccogliere risposte"
+        },
+        "fr": {
+          "name": "questionnaire",
+          "description": "ensemble de questions écrites servant à recueillir des réponses"
+        },
+        "es": {
+          "name": "cuestionario",
+          "description": "conjunto de preguntas escritas utilizadas para recopilar respuestas"
+        },
+        "zh": {
+          "name": "问卷",
+          "description": "用于收集回答的一组书面问题"
+        },
+        "ar": {
+          "name": "استبيان",
+          "description": "مجموعة من الأسئلة المكتوبة تُستخدم لجمع الإجابات"
+        }
+      }
     },
     {
       "name": "rating"
     },
     {
       "name": "regression",
-      "description": "fit of a relationship between variables"
+      "description": "fit of a relationship between variables",
+      "translations": {
+        "de": {
+          "name": "Regression",
+          "description": "Anpassung einer Beziehung zwischen Variablen"
+        },
+        "it": {
+          "name": "regressione",
+          "description": "adattamento di una relazione tra variabili"
+        },
+        "fr": {
+          "name": "régression",
+          "description": "ajustement d'une relation entre variables"
+        },
+        "es": {
+          "name": "regresión",
+          "description": "ajuste de una relación entre variables"
+        },
+        "zh": {
+          "name": "回归",
+          "description": "变量之间关系的拟合"
+        },
+        "ar": {
+          "name": "انحدار",
+          "description": "ملاءمة علاقة بين المتغيرات"
+        }
+      }
     },
     {
       "name": "repetition",
-      "description": "periodic interval at which an event repeats"
+      "description": "periodic interval at which an event repeats",
+      "translations": {
+        "de": {
+          "name": "Wiederholung",
+          "description": "periodisches Intervall, in dem sich ein Ereignis wiederholt"
+        },
+        "it": {
+          "name": "ripetizione",
+          "description": "intervallo periodico con cui un evento si ripete"
+        },
+        "fr": {
+          "name": "répétition",
+          "description": "intervalle périodique auquel un événement se répète"
+        },
+        "es": {
+          "name": "repetición",
+          "description": "intervalo periódico en el que se repite un evento"
+        },
+        "zh": {
+          "name": "重复（周期）",
+          "description": "事件重复的周期性间隔"
+        },
+        "ar": {
+          "name": "تكرار دوري",
+          "description": "فاصل دوري يتكرر عنده حدث"
+        }
+      }
     },
     {
       "name": "resolution",
-      "description": "smallest distinguishable difference"
+      "description": "smallest distinguishable difference",
+      "translations": {
+        "de": {
+          "name": "Auflösung",
+          "description": "kleinster unterscheidbarer Unterschied"
+        },
+        "it": {
+          "name": "risoluzione",
+          "description": "più piccola differenza distinguibile"
+        },
+        "fr": {
+          "name": "résolution",
+          "description": "plus petite différence discernable"
+        },
+        "es": {
+          "name": "resolución",
+          "description": "diferencia distinguible más pequeña"
+        },
+        "zh": {
+          "name": "分辨率",
+          "description": "可分辨的最小差异"
+        },
+        "ar": {
+          "name": "دقة التمييز",
+          "description": "أصغر فرق يمكن تمييزه"
+        }
+      }
     },
     {
       "name": "response",
-      "description": "reaction emitted by the participant"
+      "description": "reaction emitted by the participant",
+      "translations": {
+        "de": {
+          "name": "Verhaltensreaktion",
+          "description": "vom Teilnehmer abgegebene Reaktion"
+        },
+        "it": {
+          "name": "risposta comportamentale",
+          "description": "reazione emessa dal partecipante"
+        },
+        "fr": {
+          "name": "réponse comportementale",
+          "description": "réaction émise par le participant"
+        },
+        "es": {
+          "name": "respuesta conductual",
+          "description": "reacción emitida por el participante"
+        },
+        "zh": {
+          "name": "应答",
+          "description": "参与者作出的反应"
+        },
+        "ar": {
+          "name": "استجابة",
+          "description": "رد فعل يصدر عن المشارك"
+        }
+      }
     },
     {
       "name": "right",
@@ -514,7 +1834,33 @@
     },
     {
       "name": "rt",
-      "description": "reaction time abbreviation"
+      "description": "reaction time abbreviation",
+      "translations": {
+        "de": {
+          "name": "rt",
+          "description": "Abkürzung für Reaktionszeit"
+        },
+        "it": {
+          "name": "rt",
+          "description": "abbreviazione di tempo di reazione"
+        },
+        "fr": {
+          "name": "rt",
+          "description": "abréviation de temps de réaction"
+        },
+        "es": {
+          "name": "rt",
+          "description": "abreviatura de tiempo de reacción"
+        },
+        "zh": {
+          "name": "rt",
+          "description": "反应时间的缩写"
+        },
+        "ar": {
+          "name": "rt",
+          "description": "اختصار زمن رد الفعل"
+        }
+      }
     },
     {
       "name": "second"
@@ -525,7 +1871,33 @@
     },
     {
       "name": "slice",
-      "description": "one two-dimensional acquisition plane of a volume"
+      "description": "one two-dimensional acquisition plane of a volume",
+      "translations": {
+        "de": {
+          "name": "Schicht",
+          "description": "eine zweidimensionale Aufnahmeebene eines Volumens"
+        },
+        "it": {
+          "name": "strato",
+          "description": "un piano di acquisizione bidimensionale di un volume"
+        },
+        "fr": {
+          "name": "coupe",
+          "description": "un plan d'acquisition bidimensionnel d'un volume"
+        },
+        "es": {
+          "name": "corte",
+          "description": "un plano de adquisición bidimensional de un volumen"
+        },
+        "zh": {
+          "name": "层面",
+          "description": "容积中的一个二维采集平面"
+        },
+        "ar": {
+          "name": "شريحة",
+          "description": "مستوى اكتساب ثنائي الأبعاد واحد من حجم"
+        }
+      }
     },
     {
       "name": "slope"
@@ -539,15 +1911,93 @@
     },
     {
       "name": "sulcus",
-      "description": "fissure between two brain gyri"
+      "description": "fissure between two brain gyri",
+      "translations": {
+        "de": {
+          "name": "Sulcus",
+          "description": "Furche zwischen zwei Hirnwindungen"
+        },
+        "it": {
+          "name": "solco",
+          "description": "fessura tra due giri cerebrali"
+        },
+        "fr": {
+          "name": "sillon",
+          "description": "fissure entre deux gyri cérébraux"
+        },
+        "es": {
+          "name": "surco",
+          "description": "fisura entre dos giros cerebrales"
+        },
+        "zh": {
+          "name": "脑沟",
+          "description": "两个脑回之间的裂隙"
+        },
+        "ar": {
+          "name": "تلم",
+          "description": "شق بين تلفيفين دماغيين"
+        }
+      }
     },
     {
       "name": "superior",
-      "description": "upper, located dorsally"
+      "description": "upper, located dorsally",
+      "translations": {
+        "de": {
+          "name": "superior",
+          "description": "oben, dorsal gelegen"
+        },
+        "it": {
+          "name": "superiore (anatomia)",
+          "description": "superiore, situato dorsalmente"
+        },
+        "fr": {
+          "name": "supérieur (anatomie)",
+          "description": "supérieur, situé dorsalement"
+        },
+        "es": {
+          "name": "superior",
+          "description": "superior, situado dorsalmente"
+        },
+        "zh": {
+          "name": "上部",
+          "description": "上方，位于背侧"
+        },
+        "ar": {
+          "name": "علوي",
+          "description": "علوي، يقع في الجهة الظهرية"
+        }
+      }
     },
     {
       "name": "sure",
-      "description": "participant is confident in their own answer"
+      "description": "participant is confident in their own answer",
+      "translations": {
+        "de": {
+          "name": "sicher (Antwort)",
+          "description": "der Teilnehmer ist sich seiner eigenen Antwort sicher"
+        },
+        "it": {
+          "name": "sicuro",
+          "description": "il partecipante è sicuro della propria risposta"
+        },
+        "fr": {
+          "name": "sûr",
+          "description": "le participant est sûr de sa propre réponse"
+        },
+        "es": {
+          "name": "seguro (respuesta)",
+          "description": "el participante está seguro de su propia respuesta"
+        },
+        "zh": {
+          "name": "确定",
+          "description": "参与者对自己的答案有把握"
+        },
+        "ar": {
+          "name": "متأكد",
+          "description": "المشارك واثق من إجابته"
+        }
+      }
     },
     {
       "name": "t"
@@ -561,7 +2011,33 @@
     },
     {
       "name": "unsure",
-      "description": "participant lacks confidence in their own answer"
+      "description": "participant lacks confidence in their own answer",
+      "translations": {
+        "de": {
+          "name": "unsicher (Antwort)",
+          "description": "dem Teilnehmer fehlt das Vertrauen in seine eigene Antwort"
+        },
+        "it": {
+          "name": "incerto",
+          "description": "il partecipante non ha fiducia nella propria risposta"
+        },
+        "fr": {
+          "name": "incertain",
+          "description": "le participant manque de confiance dans sa propre réponse"
+        },
+        "es": {
+          "name": "inseguro (respuesta)",
+          "description": "el participante no confía en su propia respuesta"
+        },
+        "zh": {
+          "name": "不确定",
+          "description": "参与者对自己的答案缺乏信心"
+        },
+        "ar": {
+          "name": "غير متأكد",
+          "description": "المشارك يفتقر إلى الثقة في إجابته"
+        }
+      }
     },
     {
       "name": "value"
@@ -573,7 +2049,33 @@
       "from": "group",
       "verb": "must be one of",
       "to": "actor",
-      "description": "the social source of external information, i.e. the four peer actors; the study reading of the ambiguous word 'group', displayed as 'group' with 'actor' shown only in the tooltip"
+      "description": "the social source of external information, i.e. the four peer actors; the study reading of the ambiguous word 'group', displayed as 'group' with 'actor' shown only in the tooltip",
+      "translations": {
+        "de": {
+          "name": "Gruppe (Schauspieler)",
+          "description": "die soziale Quelle der externen Information, d. h. die vier gleichgestellten Schauspieler; die Lesart der Studie des mehrdeutigen Wortes „Gruppe“, angezeigt als „Gruppe“, wobei „Schauspieler“ nur im Tooltip erscheint"
+        },
+        "it": {
+          "name": "gruppo (attore)",
+          "description": "la fonte sociale dell'informazione esterna, cioè i quattro attori alla pari; la lettura dello studio della parola ambigua «gruppo», visualizzata come «gruppo» con «attore» mostrato solo nel tooltip"
+        },
+        "fr": {
+          "name": "groupe (acteur)",
+          "description": "la source sociale de l'information externe, c'est-à-dire les quatre acteurs pairs ; la lecture de l'étude du mot ambigu « groupe », affiché comme « groupe » avec « acteur » affiché uniquement dans l'infobulle"
+        },
+        "es": {
+          "name": "grupo (actor)",
+          "description": "la fuente social de la información externa, es decir, los cuatro actores pares; la lectura del estudio de la palabra ambigua «grupo», mostrada como «grupo» con «actor» visible solo en el tooltip"
+        },
+        "zh": {
+          "name": "组（演员）",
+          "description": "外部信息的社会来源，即四名同伴演员；歧义词“组”在本研究中的含义，显示为“组”，“演员”仅在工具提示中显示"
+        },
+        "ar": {
+          "name": "مجموعة (ممثل)",
+          "description": "المصدر الاجتماعي للمعلومات الخارجية، أي الممثلون الأربعة الأقران؛ قراءة الدراسة للكلمة الملتبسة «مجموعة»، تُعرض بوصفها «مجموعة»، ولا يظهر «ممثل» إلا في تلميح الأداة"
+        }
+      }
     },
     {
       "name": "reaction (response)",
@@ -586,7 +2088,33 @@
           "name": "Mental_chronometry",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Reaktion (Antwort)",
+          "description": "das Antworten auf einen Reiz; die Lesart als Antwort des mehrdeutigen Wortes „Reaktion“, angezeigt als „Reaktion“, wobei „Verhaltensreaktion“ nur im Tooltip erscheint"
+        },
+        "it": {
+          "name": "reazione (risposta)",
+          "description": "l'atto di rispondere a uno stimolo; la lettura come risposta della parola ambigua «reazione», visualizzata come «reazione» con «risposta comportamentale» mostrato solo nel tooltip"
+        },
+        "fr": {
+          "name": "réaction (réponse)",
+          "description": "le fait de répondre à un stimulus ; la lecture comme réponse du mot ambigu « réaction », affiché comme « réaction » avec « réponse comportementale » affiché uniquement dans l'infobulle"
+        },
+        "es": {
+          "name": "reacción (respuesta)",
+          "description": "el acto de responder a un estímulo; la lectura como respuesta de la palabra ambigua «reacción», mostrada como «reacción» con «respuesta conductual» visible solo en el tooltip"
+        },
+        "zh": {
+          "name": "反应（应答）",
+          "description": "对刺激作出回应的行为；歧义词“反应”作为应答的含义，显示为“反应”，“应答”仅在工具提示中显示"
+        },
+        "ar": {
+          "name": "رد فعل (استجابة)",
+          "description": "فعل الاستجابة لمثير؛ قراءة الكلمة الملتبسة «رد فعل» بوصفها استجابة، تُعرض بوصفها «رد فعل»، ولا يظهر «استجابة» إلا في تلميح الأداة"
+        }
+      }
     },
     {
       "name": "activation (fMRI)",
@@ -599,330 +2127,1526 @@
           "name": "Blood-oxygen-level-dependent_imaging",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Aktivierung (fMRT)",
+          "description": "Anstieg des vom Blutsauerstoffgehalt abhängigen Signals (BOLD); die fMRT-Lesart des mehrdeutigen Wortes „Aktivierung“, angezeigt als „Aktivierung“, wobei „fMRT“ nur im Tooltip erscheint"
+        },
+        "it": {
+          "name": "attivazione (fMRI)",
+          "description": "aumento del segnale dipendente dal livello di ossigenazione del sangue (BOLD); la lettura fMRI della parola ambigua «attivazione», visualizzata come «attivazione» con «fMRI» mostrato solo nel tooltip"
+        },
+        "fr": {
+          "name": "activation (IRMf)",
+          "description": "augmentation du signal dépendant du niveau d'oxygénation du sang (BOLD) ; la lecture IRMf du mot ambigu « activation », affiché comme « activation » avec « IRMf » affiché uniquement dans l'infobulle"
+        },
+        "es": {
+          "name": "activación (IRMf)",
+          "description": "aumento de la señal dependiente del nivel de oxigenación de la sangre (BOLD); la lectura de IRMf de la palabra ambigua «activación», mostrada como «activación» con «IRMf» visible solo en el tooltip"
+        },
+        "zh": {
+          "name": "激活（功能磁共振成像）",
+          "description": "血氧水平依赖（BOLD）信号的增强；歧义词“激活”在功能磁共振成像中的含义，显示为“激活”，“功能磁共振成像”仅在工具提示中显示"
+        },
+        "ar": {
+          "name": "تنشيط (التصوير بالرنين المغناطيسي الوظيفي)",
+          "description": "زيادة في الإشارة المعتمدة على مستوى أكسجة الدم (BOLD)؛ قراءة التصوير بالرنين المغناطيسي الوظيفي للكلمة الملتبسة «تنشيط»، تُعرض بوصفها «تنشيط»، ولا يظهر «التصوير بالرنين المغناطيسي الوظيفي» إلا في تلميح الأداة"
+        }
+      }
     },
     {
       "name": "head (caudate)",
       "from": "head",
       "verb": "must be one of",
       "to": "caudate",
-      "description": "anterior portion of the caudate nucleus; the anatomy reading of the ambiguous word 'head', displayed as 'head' with 'caudate' shown only in the tooltip"
+      "description": "anterior portion of the caudate nucleus; the anatomy reading of the ambiguous word 'head', displayed as 'head' with 'caudate' shown only in the tooltip",
+      "translations": {
+        "de": {
+          "name": "Kopf (Nucleus caudatus)",
+          "description": "vorderer Teil des Nucleus caudatus; die anatomische Lesart des mehrdeutigen Wortes „Kopf“, angezeigt als „Kopf“, wobei „Nucleus caudatus“ nur im Tooltip erscheint"
+        },
+        "it": {
+          "name": "testa (nucleo caudato)",
+          "description": "porzione anteriore del nucleo caudato; la lettura anatomica della parola ambigua «testa», visualizzata come «testa» con «nucleo caudato» mostrato solo nel tooltip"
+        },
+        "fr": {
+          "name": "tête (noyau caudé)",
+          "description": "partie antérieure du noyau caudé ; la lecture anatomique du mot ambigu « tête », affiché comme « tête » avec « noyau caudé » affiché uniquement dans l'infobulle"
+        },
+        "es": {
+          "name": "cabeza (núcleo caudado)",
+          "description": "porción anterior del núcleo caudado; la lectura anatómica de la palabra ambigua «cabeza», mostrada como «cabeza» con «núcleo caudado» visible solo en el tooltip"
+        },
+        "zh": {
+          "name": "头部（尾状核）",
+          "description": "尾状核的前部；歧义词“头部”的解剖学含义，显示为“头部”，“尾状核”仅在工具提示中显示"
+        },
+        "ar": {
+          "name": "رأس (النواة المذنبة)",
+          "description": "الجزء الأمامي من النواة المذنبة؛ القراءة التشريحية للكلمة الملتبسة «رأس»، تُعرض بوصفها «رأس»، ولا يظهر «النواة المذنبة» إلا في تلميح الأداة"
+        }
+      }
     },
     {
       "name": "information (answer)",
       "from": "information",
       "verb": "must be one of",
       "to": "answer",
-      "description": "message provided to the participant about the correct response; the study reading of the ambiguous word 'information', displayed as 'information' with 'answer' shown only in the tooltip"
+      "description": "message provided to the participant about the correct response; the study reading of the ambiguous word 'information', displayed as 'information' with 'answer' shown only in the tooltip",
+      "translations": {
+        "de": {
+          "name": "Information (Antwort)",
+          "description": "dem Teilnehmer gegebene Mitteilung über die richtige Antwort; die Lesart der Studie des mehrdeutigen Wortes „Information“, angezeigt als „Information“, wobei „Antwort“ nur im Tooltip erscheint"
+        },
+        "it": {
+          "name": "informazione (risposta)",
+          "description": "messaggio fornito al partecipante sulla risposta corretta; la lettura dello studio della parola ambigua «informazione», visualizzata come «informazione» con «risposta» mostrato solo nel tooltip"
+        },
+        "fr": {
+          "name": "information (réponse)",
+          "description": "message fourni au participant sur la bonne réponse ; la lecture de l'étude du mot ambigu « information », affiché comme « information » avec « réponse » affiché uniquement dans l'infobulle"
+        },
+        "es": {
+          "name": "información (respuesta)",
+          "description": "mensaje proporcionado al participante sobre la respuesta correcta; la lectura del estudio de la palabra ambigua «información», mostrada como «información» con «respuesta» visible solo en el tooltip"
+        },
+        "zh": {
+          "name": "信息（答案）",
+          "description": "向参与者提供的关于正确应答的消息；歧义词“信息”在本研究中的含义，显示为“信息”，“答案”仅在工具提示中显示"
+        },
+        "ar": {
+          "name": "معلومات (إجابة)",
+          "description": "رسالة تُقدَّم إلى المشارك بشأن الاستجابة الصحيحة؛ قراءة الدراسة للكلمة الملتبسة «معلومات»، تُعرض بوصفها «معلومات»، ولا يظهر «إجابة» إلا في تلميح الأداة"
+        }
+      }
     },
     {
       "name": "left (MNI)",
       "from": "left",
       "verb": "must be one of",
       "to": "MNI",
-      "description": "on the left side of the brain, i.e. at a negative x coordinate of the MNI space; the brain side reading of the ambiguous word 'left', displayed as 'left' with 'MNI' shown only in the tooltip"
+      "description": "on the left side of the brain, i.e. at a negative x coordinate of the MNI space; the brain side reading of the ambiguous word 'left', displayed as 'left' with 'MNI' shown only in the tooltip",
+      "translations": {
+        "de": {
+          "name": "links (MNI)",
+          "description": "auf der linken Seite des Gehirns, d. h. bei einer negativen x-Koordinate des MNI-Raums; die Lesart als Hirnseite des mehrdeutigen Wortes „links“, angezeigt als „links“, wobei „MNI“ nur im Tooltip erscheint"
+        },
+        "it": {
+          "name": "sinistra (MNI)",
+          "description": "sul lato sinistro del cervello, cioè a una coordinata x negativa dello spazio MNI; la lettura come lato del cervello della parola ambigua «sinistra», visualizzata come «sinistra» con «MNI» mostrato solo nel tooltip"
+        },
+        "fr": {
+          "name": "gauche (MNI)",
+          "description": "du côté gauche du cerveau, c'est-à-dire à une coordonnée x négative de l'espace MNI ; la lecture comme côté du cerveau du mot ambigu « gauche », affiché comme « gauche » avec « MNI » affiché uniquement dans l'infobulle"
+        },
+        "es": {
+          "name": "izquierda (MNI)",
+          "description": "en el lado izquierdo del cerebro, es decir, en una coordenada x negativa del espacio MNI; la lectura como lado del cerebro de la palabra ambigua «izquierda», mostrada como «izquierda» con «MNI» visible solo en el tooltip"
+        },
+        "zh": {
+          "name": "左（MNI）",
+          "description": "位于大脑左侧，即MNI空间中x坐标为负的位置；歧义词“左”作为大脑侧别的含义，显示为“左”，“MNI”仅在工具提示中显示"
+        },
+        "ar": {
+          "name": "يسار (MNI)",
+          "description": "في الجانب الأيسر من الدماغ، أي عند إحداثي x سالب في فضاء MNI؛ قراءة الكلمة الملتبسة «يسار» بوصفها جانب الدماغ، تُعرض بوصفها «يسار»، ولا يظهر «MNI» إلا في تلميح الأداة"
+        }
+      }
     },
     {
       "name": "main (statistic)",
       "from": "main",
       "verb": "must be one of",
       "to": "statistic",
-      "description": "primary, isolated from interactions, as the main effect of a factor in an analysis of variance; the statistics reading of the ambiguous word 'main', displayed as 'main' with 'statistic' shown only in the tooltip"
+      "description": "primary, isolated from interactions, as the main effect of a factor in an analysis of variance; the statistics reading of the ambiguous word 'main', displayed as 'main' with 'statistic' shown only in the tooltip",
+      "translations": {
+        "de": {
+          "name": "hauptsächlich (Statistik)",
+          "description": "primär, von Interaktionen getrennt, wie der Haupteffekt eines Faktors in einer Varianzanalyse; die statistische Lesart des mehrdeutigen Wortes „hauptsächlich“, angezeigt als „hauptsächlich“, wobei „Teststatistik“ nur im Tooltip erscheint"
+        },
+        "it": {
+          "name": "principale (statistica)",
+          "description": "primario, isolato dalle interazioni, come l'effetto principale di un fattore in un'analisi della varianza; la lettura statistica della parola ambigua «principale», visualizzata come «principale» con «statistica test» mostrato solo nel tooltip"
+        },
+        "fr": {
+          "name": "principal (statistique)",
+          "description": "primaire, isolé des interactions, comme l'effet principal d'un facteur dans une analyse de variance ; la lecture statistique du mot ambigu « principal (rang) », affiché comme « principal (rang) » avec « statistique de test » affiché uniquement dans l'infobulle"
+        },
+        "es": {
+          "name": "principal (estadística)",
+          "description": "primario, aislado de las interacciones, como el efecto principal de un factor en un análisis de varianza; la lectura estadística de la palabra ambigua «principal (rango)», mostrada como «principal (rango)» con «estadístico de prueba» visible solo en el tooltip"
+        },
+        "zh": {
+          "name": "主要（统计量）",
+          "description": "首要的、与交互作用分离的，如方差分析中某个因子的主效应；歧义词“主要”的统计学含义，显示为“主要”，“统计量”仅在工具提示中显示"
+        },
+        "ar": {
+          "name": "رئيسي (إحصائية)",
+          "description": "أولي، معزول عن التفاعلات، مثل الأثر الرئيسي لعامل في تحليل التباين؛ القراءة الإحصائية للكلمة الملتبسة «رئيسي»، تُعرض بوصفها «رئيسي»، ولا يظهر «إحصائية» إلا في تلميح الأداة"
+        }
+      }
     },
     {
       "name": "participant count",
       "from": "count",
       "verb": "of",
       "to": "participant",
-      "description": "number of participants retained in the final analysis"
+      "description": "number of participants retained in the final analysis",
+      "translations": {
+        "de": {
+          "name": "Teilnehmerzahl",
+          "description": "Anzahl der in der endgültigen Analyse berücksichtigten Teilnehmer"
+        },
+        "it": {
+          "name": "numero di partecipanti",
+          "description": "numero di partecipanti mantenuti nell'analisi finale"
+        },
+        "fr": {
+          "name": "nombre de participants",
+          "description": "nombre de participants retenus dans l'analyse finale"
+        },
+        "es": {
+          "name": "número de participantes",
+          "description": "número de participantes retenidos en el análisis final"
+        },
+        "zh": {
+          "name": "参与者人数",
+          "description": "最终分析中保留的参与者人数"
+        },
+        "ar": {
+          "name": "عدد المشاركين",
+          "description": "عدد المشاركين الذين أُبقي عليهم في التحليل النهائي"
+        }
+      }
     },
     {
       "name": "actor count",
       "from": "count",
       "verb": "of",
       "to": "actor",
-      "description": "number of hired actors who played the role of the group"
+      "description": "number of hired actors who played the role of the group",
+      "translations": {
+        "de": {
+          "name": "Anzahl Schauspieler",
+          "description": "Anzahl der angeheuerten Schauspieler, die die Rolle der Gruppe spielten"
+        },
+        "it": {
+          "name": "numero di attori",
+          "description": "numero di attori ingaggiati che interpretavano il ruolo del gruppo"
+        },
+        "fr": {
+          "name": "nombre d'acteurs",
+          "description": "nombre d'acteurs engagés qui jouaient le rôle du groupe"
+        },
+        "es": {
+          "name": "número de actores",
+          "description": "número de actores contratados que representaban el papel del grupo"
+        },
+        "zh": {
+          "name": "演员人数",
+          "description": "扮演组角色的受雇演员人数"
+        },
+        "ar": {
+          "name": "عدد الممثلين",
+          "description": "عدد الممثلين المستأجرين الذين أدّوا دور المجموعة"
+        }
+      }
     },
     {
       "name": "mean participant age",
       "from": "age",
       "verb": "of",
       "to": "participant",
-      "description": "mean age of the participant sample in years"
+      "description": "mean age of the participant sample in years",
+      "translations": {
+        "de": {
+          "name": "Durchschnittsalter der Teilnehmer",
+          "description": "mittleres Alter der Teilnehmerstichprobe in Jahren"
+        },
+        "it": {
+          "name": "età media dei partecipanti",
+          "description": "età media del campione di partecipanti in anni"
+        },
+        "fr": {
+          "name": "âge moyen des participants",
+          "description": "âge moyen de l'échantillon de participants en années"
+        },
+        "es": {
+          "name": "edad media de los participantes",
+          "description": "edad media de la muestra de participantes en años"
+        },
+        "zh": {
+          "name": "参与者平均年龄",
+          "description": "参与者样本的平均年龄，以年计"
+        },
+        "ar": {
+          "name": "متوسط عمر المشاركين",
+          "description": "متوسط عمر عينة المشاركين بالسنوات"
+        }
+      }
     },
     {
       "name": "error rate",
       "from": "rate",
       "verb": "of",
-      "to": "error"
+      "to": "error",
+      "translations": {
+        "de": {
+          "name": "Fehlerrate"
+        },
+        "it": {
+          "name": "tasso di errore"
+        },
+        "fr": {
+          "name": "taux d'erreur"
+        },
+        "es": {
+          "name": "tasa de error"
+        },
+        "zh": {
+          "name": "错误率"
+        },
+        "ar": {
+          "name": "معدل الخطأ"
+        }
+      }
     },
     {
       "name": "baseline error rate",
       "from": "error rate",
       "verb": "kind of",
       "to": "baseline",
-      "description": "mean error rate on trials with no external information"
+      "description": "mean error rate on trials with no external information",
+      "translations": {
+        "de": {
+          "name": "Baseline-Fehlerrate",
+          "description": "mittlere Fehlerrate in Durchgängen ohne externe Information"
+        },
+        "it": {
+          "name": "tasso di errore di base",
+          "description": "tasso di errore medio nelle prove senza informazione esterna"
+        },
+        "fr": {
+          "name": "taux d'erreur de base",
+          "description": "taux d'erreur moyen lors des essais sans information externe"
+        },
+        "es": {
+          "name": "tasa de error de base",
+          "description": "tasa de error media en los ensayos sin información externa"
+        },
+        "zh": {
+          "name": "基线错误率",
+          "description": "无外部信息试验中的平均错误率"
+        },
+        "ar": {
+          "name": "معدل الخطأ في خط الأساس",
+          "description": "متوسط معدل الخطأ في التجارب التي لا تتضمن معلومات خارجية"
+        }
+      }
     },
     {
       "name": "group incorrect error rate",
       "from": "error rate",
       "verb": "kind of",
       "to": "group (actor)",
-      "description": "mean error rate when the group gave wrong information"
+      "description": "mean error rate when the group gave wrong information",
+      "translations": {
+        "de": {
+          "name": "Fehlerrate Gruppe unrichtig",
+          "description": "mittlere Fehlerrate, wenn die Gruppe falsche Information gab"
+        },
+        "it": {
+          "name": "tasso di errore gruppo errato",
+          "description": "tasso di errore medio quando il gruppo dava informazioni sbagliate"
+        },
+        "fr": {
+          "name": "taux d'erreur groupe incorrect",
+          "description": "taux d'erreur moyen lorsque le groupe donnait une information fausse"
+        },
+        "es": {
+          "name": "tasa de error grupo incorrecto",
+          "description": "tasa de error media cuando el grupo daba información errónea"
+        },
+        "zh": {
+          "name": "组不正确错误率",
+          "description": "组给出错误信息时的平均错误率"
+        },
+        "ar": {
+          "name": "معدل الخطأ عند عدم صحة المجموعة",
+          "description": "متوسط معدل الخطأ عندما قدمت المجموعة معلومات خاطئة"
+        }
+      }
     },
     {
       "name": "computer incorrect error rate",
       "from": "error rate",
       "verb": "kind of",
       "to": "computer",
-      "description": "mean error rate when the computers gave wrong information"
+      "description": "mean error rate when the computers gave wrong information",
+      "translations": {
+        "de": {
+          "name": "Fehlerrate Computer unrichtig",
+          "description": "mittlere Fehlerrate, wenn die Computer falsche Information gaben"
+        },
+        "it": {
+          "name": "tasso di errore computer errato",
+          "description": "tasso di errore medio quando i computer davano informazioni sbagliate"
+        },
+        "fr": {
+          "name": "taux d'erreur ordinateur incorrect",
+          "description": "taux d'erreur moyen lorsque les ordinateurs donnaient une information fausse"
+        },
+        "es": {
+          "name": "tasa de error computadora incorrecta",
+          "description": "tasa de error media cuando las computadoras daban información errónea"
+        },
+        "zh": {
+          "name": "计算机不正确错误率",
+          "description": "计算机给出错误信息时的平均错误率"
+        },
+        "ar": {
+          "name": "معدل الخطأ عند عدم صحة الحاسوب",
+          "description": "متوسط معدل الخطأ عندما قدمت الحواسيب معلومات خاطئة"
+        }
+      }
     },
     {
       "name": "reaction time",
       "from": "time",
       "verb": "of",
-      "to": "reaction (response)"
+      "to": "reaction (response)",
+      "translations": {
+        "de": {
+          "name": "Reaktionszeit"
+        },
+        "it": {
+          "name": "tempo di reazione"
+        },
+        "fr": {
+          "name": "temps de réaction"
+        },
+        "es": {
+          "name": "tiempo de reacción"
+        },
+        "zh": {
+          "name": "反应时间"
+        },
+        "ar": {
+          "name": "زمن رد الفعل"
+        }
+      }
     },
     {
       "name": "different minus same reaction time",
       "from": "reaction time",
       "verb": "kind of",
       "to": "different",
-      "description": "additional reaction time for Different stimuli relative to Same stimuli"
+      "description": "additional reaction time for Different stimuli relative to Same stimuli",
+      "translations": {
+        "de": {
+          "name": "Reaktionszeit verschieden minus gleich",
+          "description": "zusätzliche Reaktionszeit für verschiedene Reize gegenüber gleichen Reizen"
+        },
+        "it": {
+          "name": "tempo di reazione diverso meno uguale",
+          "description": "tempo di reazione aggiuntivo per gli stimoli diversi rispetto agli stimoli uguali"
+        },
+        "fr": {
+          "name": "temps de réaction différent moins identique",
+          "description": "temps de réaction supplémentaire pour les stimuli différents par rapport aux stimuli identiques"
+        },
+        "es": {
+          "name": "tiempo de reacción diferente menos igual",
+          "description": "tiempo de reacción adicional para los estímulos diferentes respecto a los estímulos iguales"
+        },
+        "zh": {
+          "name": "不同减相同反应时间",
+          "description": "不同刺激相对于相同刺激的额外反应时间"
+        },
+        "ar": {
+          "name": "زمن رد الفعل المختلف ناقص المتطابق",
+          "description": "زمن رد الفعل الإضافي للمثيرات المختلفة مقارنة بالمثيرات المتطابقة"
+        }
+      }
     },
     {
       "name": "incorrect minus correct reaction time",
       "from": "reaction time",
       "verb": "kind of",
       "to": "incorrect",
-      "description": "additional reaction time for incorrect responses relative to correct responses"
+      "description": "additional reaction time for incorrect responses relative to correct responses",
+      "translations": {
+        "de": {
+          "name": "Reaktionszeit unrichtig minus richtig",
+          "description": "zusätzliche Reaktionszeit für unrichtige Antworten gegenüber richtigen Antworten"
+        },
+        "it": {
+          "name": "tempo di reazione errato meno corretto",
+          "description": "tempo di reazione aggiuntivo per le risposte errate rispetto alle risposte corrette"
+        },
+        "fr": {
+          "name": "temps de réaction incorrect moins correct",
+          "description": "temps de réaction supplémentaire pour les réponses incorrectes par rapport aux réponses correctes"
+        },
+        "es": {
+          "name": "tiempo de reacción incorrecto menos correcto",
+          "description": "tiempo de reacción adicional para las respuestas incorrectas respecto a las respuestas correctas"
+        },
+        "zh": {
+          "name": "不正确减正确反应时间",
+          "description": "不正确应答相对于正确应答的额外反应时间"
+        },
+        "ar": {
+          "name": "زمن رد الفعل غير الصحيح ناقص الصحيح",
+          "description": "زمن رد الفعل الإضافي للاستجابات غير الصحيحة مقارنة بالاستجابات الصحيحة"
+        }
+      }
     },
     {
       "name": "disparity angle",
       "from": "angle",
       "verb": "of",
-      "to": "disparity"
+      "to": "disparity",
+      "translations": {
+        "de": {
+          "name": "Disparitätswinkel"
+        },
+        "it": {
+          "name": "angolo di disparità"
+        },
+        "fr": {
+          "name": "angle de disparité"
+        },
+        "es": {
+          "name": "ángulo de disparidad"
+        },
+        "zh": {
+          "name": "差异角"
+        },
+        "ar": {
+          "name": "زاوية التفاوت"
+        }
+      }
     },
     {
       "name": "mean disparity angle",
       "from": "disparity angle",
       "verb": "kind of",
       "to": "same",
-      "description": "mean angle of disparity of the stimulus pairs used"
+      "description": "mean angle of disparity of the stimulus pairs used",
+      "translations": {
+        "de": {
+          "name": "mittlerer Disparitätswinkel",
+          "description": "mittlerer Disparitätswinkel der verwendeten Reizpaare"
+        },
+        "it": {
+          "name": "angolo di disparità medio",
+          "description": "angolo medio di disparità delle coppie di stimoli utilizzate"
+        },
+        "fr": {
+          "name": "angle de disparité moyen",
+          "description": "angle moyen de disparité des paires de stimuli utilisées"
+        },
+        "es": {
+          "name": "ángulo de disparidad medio",
+          "description": "ángulo medio de disparidad de los pares de estímulos utilizados"
+        },
+        "zh": {
+          "name": "平均差异角",
+          "description": "所用刺激对的平均差异角"
+        },
+        "ar": {
+          "name": "متوسط زاوية التفاوت",
+          "description": "متوسط زاوية التفاوت لأزواج المثيرات المستخدمة"
+        }
+      }
     },
     {
       "name": "accuracy rate",
       "from": "rate",
       "verb": "of",
-      "to": "accuracy"
+      "to": "accuracy",
+      "translations": {
+        "de": {
+          "name": "Genauigkeitsrate"
+        },
+        "it": {
+          "name": "tasso di accuratezza"
+        },
+        "fr": {
+          "name": "taux d'exactitude"
+        },
+        "es": {
+          "name": "tasa de exactitud"
+        },
+        "zh": {
+          "name": "准确率"
+        },
+        "ar": {
+          "name": "معدل الدقة"
+        }
+      }
     },
     {
       "name": "self rated group accuracy",
       "from": "accuracy rate",
       "verb": "kind of",
       "to": "group (actor)",
-      "description": "participants' mean rating of the group's accuracy"
+      "description": "participants' mean rating of the group's accuracy",
+      "translations": {
+        "de": {
+          "name": "selbst eingeschätzte Gruppengenauigkeit",
+          "description": "mittlere Einschätzung der Genauigkeit der Gruppe durch die Teilnehmer"
+        },
+        "it": {
+          "name": "accuratezza del gruppo autovalutata",
+          "description": "valutazione media dei partecipanti sull'accuratezza del gruppo"
+        },
+        "fr": {
+          "name": "exactitude du groupe autoévaluée",
+          "description": "évaluation moyenne de l'exactitude du groupe par les participants"
+        },
+        "es": {
+          "name": "exactitud del grupo autoevaluada",
+          "description": "valoración media de los participantes sobre la exactitud del grupo"
+        },
+        "zh": {
+          "name": "自评组准确性",
+          "description": "参与者对组准确性的平均评分"
+        },
+        "ar": {
+          "name": "دقة المجموعة حسب التقييم الذاتي",
+          "description": "متوسط تقييم المشاركين لدقة المجموعة"
+        }
+      }
     },
     {
       "name": "self rated computer accuracy",
       "from": "accuracy rate",
       "verb": "kind of",
       "to": "computer",
-      "description": "participants' mean rating of the computers' accuracy"
+      "description": "participants' mean rating of the computers' accuracy",
+      "translations": {
+        "de": {
+          "name": "selbst eingeschätzte Computergenauigkeit",
+          "description": "mittlere Einschätzung der Genauigkeit der Computer durch die Teilnehmer"
+        },
+        "it": {
+          "name": "accuratezza dei computer autovalutata",
+          "description": "valutazione media dei partecipanti sull'accuratezza dei computer"
+        },
+        "fr": {
+          "name": "exactitude des ordinateurs autoévaluée",
+          "description": "évaluation moyenne de l'exactitude des ordinateurs par les participants"
+        },
+        "es": {
+          "name": "exactitud de las computadoras autoevaluada",
+          "description": "valoración media de los participantes sobre la exactitud de las computadoras"
+        },
+        "zh": {
+          "name": "自评计算机准确性",
+          "description": "参与者对计算机准确性的平均评分"
+        },
+        "ar": {
+          "name": "دقة الحواسيب حسب التقييم الذاتي",
+          "description": "متوسط تقييم المشاركين لدقة الحواسيب"
+        }
+      }
     },
     {
       "name": "trial count",
       "from": "count",
       "verb": "of",
-      "to": "trial"
+      "to": "trial",
+      "translations": {
+        "de": {
+          "name": "Versuchsanzahl"
+        },
+        "it": {
+          "name": "numero di prove"
+        },
+        "fr": {
+          "name": "nombre d'essais"
+        },
+        "es": {
+          "name": "número de ensayos"
+        },
+        "zh": {
+          "name": "试验次数"
+        },
+        "ar": {
+          "name": "عدد التجارب"
+        }
+      }
     },
     {
       "name": "run trial count",
       "from": "trial count",
       "verb": "kind of",
       "to": "stimulus",
-      "description": "number of trials in one run with the group (or computers)"
+      "description": "number of trials in one run with the group (or computers)",
+      "translations": {
+        "de": {
+          "name": "Versuchsanzahl pro Durchlauf",
+          "description": "Anzahl der Versuche in einem Durchlauf mit der Gruppe (oder den Computern)"
+        },
+        "it": {
+          "name": "numero di prove per sessione",
+          "description": "numero di prove in una sessione con il gruppo (o i computer)"
+        },
+        "fr": {
+          "name": "nombre d'essais par session",
+          "description": "nombre d'essais dans une session avec le groupe (ou les ordinateurs)"
+        },
+        "es": {
+          "name": "número de ensayos por sesión",
+          "description": "número de ensayos en una sesión con el grupo (o las computadoras)"
+        },
+        "zh": {
+          "name": "每轮试验次数",
+          "description": "与组（或计算机）进行的一轮中的试验次数"
+        },
+        "ar": {
+          "name": "عدد التجارب في الجلسة",
+          "description": "عدد التجارب في جلسة واحدة مع المجموعة (أو الحواسيب)"
+        }
+      }
     },
     {
       "name": "conformity trial count",
       "from": "trial count",
       "verb": "kind of",
       "to": "conformity",
-      "description": "mean number of conformity trials per participant"
+      "description": "mean number of conformity trials per participant",
+      "translations": {
+        "de": {
+          "name": "Anzahl Konformitätsversuche",
+          "description": "mittlere Anzahl der Konformitätsversuche pro Teilnehmer"
+        },
+        "it": {
+          "name": "numero di prove di conformismo",
+          "description": "numero medio di prove di conformismo per partecipante"
+        },
+        "fr": {
+          "name": "nombre d'essais de conformisme",
+          "description": "nombre moyen d'essais de conformisme par participant"
+        },
+        "es": {
+          "name": "número de ensayos de conformidad",
+          "description": "número medio de ensayos de conformidad por participante"
+        },
+        "zh": {
+          "name": "从众试验次数",
+          "description": "每名参与者的平均从众试验次数"
+        },
+        "ar": {
+          "name": "عدد تجارب الامتثال",
+          "description": "متوسط عدد تجارب الامتثال لكل مشارك"
+        }
+      }
     },
     {
       "name": "field strength",
       "from": "field",
       "verb": "of",
       "to": "scan",
-      "description": "magnetic field strength of the MRI scanner in tesla"
+      "description": "magnetic field strength of the MRI scanner in tesla",
+      "translations": {
+        "de": {
+          "name": "Feldstärke",
+          "description": "magnetische Feldstärke des MRT-Scanners in Tesla"
+        },
+        "it": {
+          "name": "intensità di campo",
+          "description": "intensità del campo magnetico dello scanner RM in tesla"
+        },
+        "fr": {
+          "name": "intensité de champ",
+          "description": "intensité du champ magnétique du scanner IRM en tesla"
+        },
+        "es": {
+          "name": "intensidad de campo",
+          "description": "intensidad del campo magnético del escáner de RM en teslas"
+        },
+        "zh": {
+          "name": "场强",
+          "description": "磁共振扫描仪的磁场强度，单位为特斯拉"
+        },
+        "ar": {
+          "name": "شدة المجال",
+          "description": "شدة المجال المغناطيسي لماسح الرنين المغناطيسي بوحدة تسلا"
+        }
+      }
     },
     {
       "name": "smoothing kernel",
       "from": "kernel",
       "verb": "of",
       "to": "scan",
-      "description": "full width of the isotropic gaussian smoothing kernel in mm"
+      "description": "full width of the isotropic gaussian smoothing kernel in mm",
+      "translations": {
+        "de": {
+          "name": "Glättungskern",
+          "description": "volle Breite des isotropen gaußschen Glättungskerns in mm"
+        },
+        "it": {
+          "name": "kernel di smoothing",
+          "description": "larghezza totale del kernel di smoothing gaussiano isotropo in mm"
+        },
+        "fr": {
+          "name": "noyau de lissage",
+          "description": "largeur totale du noyau de lissage gaussien isotrope en mm"
+        },
+        "es": {
+          "name": "núcleo de suavizado",
+          "description": "anchura total del núcleo de suavizado gaussiano isótropo en mm"
+        },
+        "zh": {
+          "name": "平滑核",
+          "description": "各向同性高斯平滑核的全宽，单位为mm"
+        },
+        "ar": {
+          "name": "نواة التنعيم",
+          "description": "العرض الكامل لنواة التنعيم الغاوسية المتساوية الخواص بوحدة mm"
+        }
+      }
     },
     {
       "name": "significance threshold",
       "from": "threshold",
       "verb": "of",
       "to": "activation (fMRI)",
-      "description": "uncorrected p-value threshold used for selecting activated voxels"
+      "description": "uncorrected p-value threshold used for selecting activated voxels",
+      "translations": {
+        "de": {
+          "name": "Signifikanzschwelle",
+          "description": "unkorrigierte p-Wert-Schwelle, die für die Auswahl aktivierter Voxel verwendet wird"
+        },
+        "it": {
+          "name": "soglia di significatività",
+          "description": "soglia del valore p non corretta usata per selezionare i voxel attivati"
+        },
+        "fr": {
+          "name": "seuil de significativité",
+          "description": "seuil de valeur p non corrigé utilisé pour sélectionner les voxels activés"
+        },
+        "es": {
+          "name": "umbral de significación",
+          "description": "umbral de valor p no corregido utilizado para seleccionar los vóxeles activados"
+        },
+        "zh": {
+          "name": "显著性阈值",
+          "description": "用于选择激活体素的未校正p值阈值"
+        },
+        "ar": {
+          "name": "عتبة الدلالة",
+          "description": "عتبة قيمة p غير المصححة المستخدمة لاختيار الفوكسلات المنشَّطة"
+        }
+      }
     },
     {
       "name": "minimum cluster size",
       "from": "count",
       "verb": "of",
       "to": "voxel",
-      "description": "minimum number of contiguous voxels required for a significant cluster"
+      "description": "minimum number of contiguous voxels required for a significant cluster",
+      "translations": {
+        "de": {
+          "name": "minimale Clustergröße",
+          "description": "Mindestanzahl zusammenhängender Voxel, die für einen signifikanten Cluster erforderlich ist"
+        },
+        "it": {
+          "name": "dimensione minima del cluster",
+          "description": "numero minimo di voxel contigui necessario per un cluster significativo"
+        },
+        "fr": {
+          "name": "taille minimale de cluster",
+          "description": "nombre minimal de voxels contigus requis pour un cluster significatif"
+        },
+        "es": {
+          "name": "tamaño mínimo de clúster",
+          "description": "número mínimo de vóxeles contiguos necesario para un clúster significativo"
+        },
+        "zh": {
+          "name": "最小簇大小",
+          "description": "构成显著簇所需的最少连续体素数"
+        },
+        "ar": {
+          "name": "الحد الأدنى لحجم العنقود",
+          "description": "الحد الأدنى لعدد الفوكسلات المتصلة اللازمة لعنقود دال"
+        }
+      }
     },
     {
       "name": "conformity error increase",
       "from": "error rate",
       "verb": "kind of",
       "to": "conformity",
-      "description": "absolute increase in error rate from baseline to the group-incorrect condition"
+      "description": "absolute increase in error rate from baseline to the group-incorrect condition",
+      "translations": {
+        "de": {
+          "name": "konformitätsbedingter Fehleranstieg",
+          "description": "absoluter Anstieg der Fehlerrate von der Baseline zur Bedingung Gruppe unrichtig"
+        },
+        "it": {
+          "name": "aumento degli errori da conformismo",
+          "description": "aumento assoluto del tasso di errore dalla linea di base alla condizione gruppo errato"
+        },
+        "fr": {
+          "name": "augmentation des erreurs par conformisme",
+          "description": "augmentation absolue du taux d'erreur entre la ligne de base et la condition groupe incorrect"
+        },
+        "es": {
+          "name": "aumento de errores por conformidad",
+          "description": "aumento absoluto de la tasa de error desde la línea base hasta la condición grupo incorrecto"
+        },
+        "zh": {
+          "name": "从众错误增幅",
+          "description": "错误率从基线到组不正确条件的绝对增幅"
+        },
+        "ar": {
+          "name": "زيادة الخطأ بسبب الامتثال",
+          "description": "الزيادة المطلقة في معدل الخطأ من خط الأساس إلى حالة عدم صحة المجموعة"
+        }
+      }
     },
     {
       "name": "social conformity error factor",
       "from": "error rate",
       "verb": "kind of",
       "to": "social",
-      "description": "ratio of group-incorrect error rate to computer-incorrect error rate; isolates the human social component"
+      "description": "ratio of group-incorrect error rate to computer-incorrect error rate; isolates the human social component",
+      "translations": {
+        "de": {
+          "name": "Fehlerfaktor sozialer Konformität",
+          "description": "Verhältnis der Fehlerrate bei unrichtiger Gruppe zur Fehlerrate bei unrichtigem Computer; isoliert die menschliche soziale Komponente"
+        },
+        "it": {
+          "name": "fattore di errore del conformismo sociale",
+          "description": "rapporto tra il tasso di errore con gruppo errato e il tasso di errore con computer errato; isola la componente sociale umana"
+        },
+        "fr": {
+          "name": "facteur d'erreur du conformisme social",
+          "description": "rapport entre le taux d'erreur avec groupe incorrect et le taux d'erreur avec ordinateur incorrect ; isole la composante sociale humaine"
+        },
+        "es": {
+          "name": "factor de error de la conformidad social",
+          "description": "cociente entre la tasa de error con grupo incorrecto y la tasa de error con computadora incorrecta; aísla el componente social humano"
+        },
+        "zh": {
+          "name": "社会从众错误因子",
+          "description": "组不正确错误率与计算机不正确错误率之比；分离出人类的社会成分"
+        },
+        "ar": {
+          "name": "عامل الخطأ للامتثال الاجتماعي",
+          "description": "نسبة معدل الخطأ عند عدم صحة المجموعة إلى معدل الخطأ عند عدم صحة الحاسوب؛ تعزل المكوّن الاجتماعي البشري"
+        }
+      }
     },
     {
       "name": "intraparietal sulcus cluster size",
       "from": "count",
       "verb": "of",
       "to": "cluster",
-      "description": "size in voxels of the right intraparietal sulcus cluster for Group > Computer information"
+      "description": "size in voxels of the right intraparietal sulcus cluster for Group > Computer information",
+      "translations": {
+        "de": {
+          "name": "Clustergröße Sulcus intraparietalis",
+          "description": "Größe des Clusters im rechten Sulcus intraparietalis in Voxeln für Gruppen- > Computerinformation"
+        },
+        "it": {
+          "name": "dimensione del cluster del solco intraparietale",
+          "description": "dimensione in voxel del cluster del solco intraparietale destro per informazione del gruppo > del computer"
+        },
+        "fr": {
+          "name": "taille du cluster du sillon intrapariétal",
+          "description": "taille en voxels du cluster du sillon intrapariétal droit pour l'information du groupe > de l'ordinateur"
+        },
+        "es": {
+          "name": "tamaño del clúster del surco intraparietal",
+          "description": "tamaño en vóxeles del clúster del surco intraparietal derecho para información del grupo > de la computadora"
+        },
+        "zh": {
+          "name": "顶内沟簇大小",
+          "description": "组信息 > 计算机信息时右侧顶内沟簇的大小，以体素计"
+        },
+        "ar": {
+          "name": "حجم عنقود التلم داخل الجداري",
+          "description": "حجم عنقود التلم داخل الجداري الأيمن بالفوكسلات لمعلومات المجموعة > معلومات الحاسوب"
+        }
+      }
     },
     {
       "name": "intraparietal sulcus t statistic",
       "from": "statistic",
       "verb": "of",
       "to": "cluster",
-      "description": "t statistic of the right intraparietal sulcus cluster for Group > Computer information"
+      "description": "t statistic of the right intraparietal sulcus cluster for Group > Computer information",
+      "translations": {
+        "de": {
+          "name": "t-Statistik Sulcus intraparietalis",
+          "description": "t-Statistik des Clusters im rechten Sulcus intraparietalis für Gruppen- > Computerinformation"
+        },
+        "it": {
+          "name": "statistica t del solco intraparietale",
+          "description": "statistica t del cluster del solco intraparietale destro per informazione del gruppo > del computer"
+        },
+        "fr": {
+          "name": "statistique t du sillon intrapariétal",
+          "description": "statistique t du cluster du sillon intrapariétal droit pour l'information du groupe > de l'ordinateur"
+        },
+        "es": {
+          "name": "estadístico t del surco intraparietal",
+          "description": "estadístico t del clúster del surco intraparietal derecho para información del grupo > de la computadora"
+        },
+        "zh": {
+          "name": "顶内沟t统计量",
+          "description": "组信息 > 计算机信息时右侧顶内沟簇的t统计量"
+        },
+        "ar": {
+          "name": "إحصائية t للتلم داخل الجداري",
+          "description": "إحصائية t لعنقود التلم داخل الجداري الأيمن لمعلومات المجموعة > معلومات الحاسوب"
+        }
+      }
     },
     {
       "name": "conformity ROI mean difference",
       "from": "activation (fMRI)",
       "verb": "kind of",
       "to": "conformity",
-      "description": "mean BOLD beta difference for conforming to the Group versus the Computers in the right intraparietal sulcus ROI"
+      "description": "mean BOLD beta difference for conforming to the Group versus the Computers in the right intraparietal sulcus ROI",
+      "translations": {
+        "de": {
+          "name": "mittlere ROI-Differenz der Konformität",
+          "description": "mittlere BOLD-Beta-Differenz für die Anpassung an die Gruppe gegenüber den Computern in der ROI des rechten Sulcus intraparietalis"
+        },
+        "it": {
+          "name": "differenza media ROI del conformismo",
+          "description": "differenza media dei beta BOLD per il conformarsi al gruppo rispetto ai computer nella ROI del solco intraparietale destro"
+        },
+        "fr": {
+          "name": "différence moyenne de ROI du conformisme",
+          "description": "différence moyenne des bêtas BOLD pour la conformité au groupe par rapport aux ordinateurs dans la ROI du sillon intrapariétal droit"
+        },
+        "es": {
+          "name": "diferencia media en la ROI de la conformidad",
+          "description": "diferencia media de las betas BOLD al conformarse al grupo frente a las computadoras en la ROI del surco intraparietal derecho"
+        },
+        "zh": {
+          "name": "从众感兴趣区均值差",
+          "description": "在右侧顶内沟感兴趣区中，从众于组与从众于计算机相比的平均BOLD beta差值"
+        },
+        "ar": {
+          "name": "متوسط فرق منطقة الاهتمام للامتثال",
+          "description": "متوسط فرق قيم بيتا لإشارة BOLD عند الامتثال للمجموعة مقارنة بالحواسيب في منطقة الاهتمام للتلم داخل الجداري الأيمن"
+        }
+      }
     },
     {
       "name": "amygdala activation",
       "from": "activation (fMRI)",
       "verb": "of",
       "to": "amygdala",
-      "description": "right amygdala activation associated with social independence"
+      "description": "right amygdala activation associated with social independence",
+      "translations": {
+        "de": {
+          "name": "Amygdala-Aktivierung",
+          "description": "Aktivierung der rechten Amygdala im Zusammenhang mit sozialer Unabhängigkeit"
+        },
+        "it": {
+          "name": "attivazione dell'amigdala",
+          "description": "attivazione dell'amigdala destra associata all'indipendenza sociale"
+        },
+        "fr": {
+          "name": "activation de l'amygdale",
+          "description": "activation de l'amygdale droite associée à l'indépendance sociale"
+        },
+        "es": {
+          "name": "activación de la amígdala",
+          "description": "activación de la amígdala derecha asociada a la independencia social"
+        },
+        "zh": {
+          "name": "杏仁核激活",
+          "description": "与社会独立性相关的右侧杏仁核激活"
+        },
+        "ar": {
+          "name": "تنشيط اللوزة الدماغية",
+          "description": "تنشيط اللوزة الدماغية اليمنى المرتبط بالاستقلال الاجتماعي"
+        }
+      }
     },
     {
       "name": "caudate activation",
       "from": "activation (fMRI)",
       "verb": "of",
       "to": "caudate",
-      "description": "right caudate head activation associated with social independence"
+      "description": "right caudate head activation associated with social independence",
+      "translations": {
+        "de": {
+          "name": "Aktivierung des Nucleus caudatus",
+          "description": "Aktivierung des rechten Kopfes des Nucleus caudatus im Zusammenhang mit sozialer Unabhängigkeit"
+        },
+        "it": {
+          "name": "attivazione del nucleo caudato",
+          "description": "attivazione della testa del nucleo caudato destro associata all'indipendenza sociale"
+        },
+        "fr": {
+          "name": "activation du noyau caudé",
+          "description": "activation de la tête du noyau caudé droit associée à l'indépendance sociale"
+        },
+        "es": {
+          "name": "activación del núcleo caudado",
+          "description": "activación de la cabeza del núcleo caudado derecho asociada a la independencia social"
+        },
+        "zh": {
+          "name": "尾状核激活",
+          "description": "与社会独立性相关的右侧尾状核头激活"
+        },
+        "ar": {
+          "name": "تنشيط النواة المذنبة",
+          "description": "تنشيط رأس النواة المذنبة اليمنى المرتبط بالاستقلال الاجتماعي"
+        }
+      }
     },
     {
       "name": "social conformity",
       "from": "conformity",
       "verb": "kind of",
-      "to": "social"
+      "to": "social",
+      "translations": {
+        "de": {
+          "name": "soziale Konformität"
+        },
+        "it": {
+          "name": "conformismo sociale"
+        },
+        "fr": {
+          "name": "conformisme social"
+        },
+        "es": {
+          "name": "conformidad social"
+        },
+        "zh": {
+          "name": "社会从众"
+        },
+        "ar": {
+          "name": "الامتثال الاجتماعي"
+        }
+      }
     },
     {
       "name": "social independence",
       "from": "independence",
       "verb": "kind of",
-      "to": "social"
+      "to": "social",
+      "translations": {
+        "de": {
+          "name": "soziale Unabhängigkeit"
+        },
+        "it": {
+          "name": "indipendenza sociale"
+        },
+        "fr": {
+          "name": "indépendance sociale"
+        },
+        "es": {
+          "name": "independencia social"
+        },
+        "zh": {
+          "name": "社会独立性"
+        },
+        "ar": {
+          "name": "الاستقلال الاجتماعي"
+        }
+      }
     },
     {
       "name": "mental rotation",
       "from": "rotation",
       "verb": "kind of",
-      "to": "mental"
+      "to": "mental",
+      "translations": {
+        "de": {
+          "name": "mentale Rotation"
+        },
+        "it": {
+          "name": "rotazione mentale"
+        },
+        "fr": {
+          "name": "rotation mentale"
+        },
+        "es": {
+          "name": "rotación mental"
+        },
+        "zh": {
+          "name": "心理旋转"
+        },
+        "ar": {
+          "name": "التدوير الذهني"
+        }
+      }
     },
     {
       "name": "neurobiological study",
       "from": "study",
       "verb": "kind of",
-      "to": "neurobiological"
+      "to": "neurobiological",
+      "translations": {
+        "de": {
+          "name": "neurobiologische Studie"
+        },
+        "it": {
+          "name": "studio neurobiologico"
+        },
+        "fr": {
+          "name": "étude neurobiologique"
+        },
+        "es": {
+          "name": "estudio neurobiológico"
+        },
+        "zh": {
+          "name": "神经生物学研究"
+        },
+        "ar": {
+          "name": "دراسة بيولوجية عصبية"
+        }
+      }
     },
     {
       "name": "year 2005",
       "from": "2005",
       "verb": "kind of",
-      "to": "year"
+      "to": "year",
+      "translations": {
+        "de": {
+          "name": "Jahr 2005"
+        },
+        "it": {
+          "name": "anno 2005"
+        },
+        "fr": {
+          "name": "année 2005"
+        },
+        "es": {
+          "name": "año 2005"
+        },
+        "zh": {
+          "name": "2005年"
+        },
+        "ar": {
+          "name": "سنة 2005"
+        }
+      }
     },
     {
       "name": "social conformity and independence",
       "from": "social conformity",
       "verb": "and",
-      "to": "social independence"
+      "to": "social independence",
+      "translations": {
+        "de": {
+          "name": "soziale Konformität und Unabhängigkeit"
+        },
+        "it": {
+          "name": "conformismo e indipendenza sociale"
+        },
+        "fr": {
+          "name": "conformisme et indépendance sociale"
+        },
+        "es": {
+          "name": "conformidad e independencia social"
+        },
+        "zh": {
+          "name": "社会从众与独立性"
+        },
+        "ar": {
+          "name": "الامتثال والاستقلال الاجتماعيان"
+        }
+      }
     },
     {
       "name": "mental rotation neurobiological study",
       "from": "neurobiological study",
       "verb": "of",
-      "to": "mental rotation"
+      "to": "mental rotation",
+      "translations": {
+        "de": {
+          "name": "neurobiologische Studie zur mentalen Rotation"
+        },
+        "it": {
+          "name": "studio neurobiologico sulla rotazione mentale"
+        },
+        "fr": {
+          "name": "étude neurobiologique de la rotation mentale"
+        },
+        "es": {
+          "name": "estudio neurobiológico de la rotación mental"
+        },
+        "zh": {
+          "name": "心理旋转神经生物学研究"
+        },
+        "ar": {
+          "name": "دراسة بيولوجية عصبية للتدوير الذهني"
+        }
+      }
     },
     {
       "name": "social conformity neurobiological mental rotation study",
       "from": "mental rotation neurobiological study",
       "verb": "of",
-      "to": "social conformity and independence"
+      "to": "social conformity and independence",
+      "translations": {
+        "de": {
+          "name": "neurobiologische Studie zu sozialer Konformität bei mentaler Rotation"
+        },
+        "it": {
+          "name": "studio neurobiologico sul conformismo sociale nella rotazione mentale"
+        },
+        "fr": {
+          "name": "étude neurobiologique du conformisme social lors de la rotation mentale"
+        },
+        "es": {
+          "name": "estudio neurobiológico de la conformidad social en la rotación mental"
+        },
+        "zh": {
+          "name": "社会从众心理旋转神经生物学研究"
+        },
+        "ar": {
+          "name": "دراسة بيولوجية عصبية للامتثال الاجتماعي أثناء التدوير الذهني"
+        }
+      }
     },
     {
       "name": "social conformity study 2005 Berns",
       "from": "social conformity neurobiological mental rotation study",
       "verb": "in",
       "to": "year 2005",
-      "description": "Berns et al. (2005) fMRI study of social conformity and independence during mental rotation; used as a per-value qualifier so every measurement in this file points back to its originating study"
+      "description": "Berns et al. (2005) fMRI study of social conformity and independence during mental rotation; used as a per-value qualifier so every measurement in this file points back to its originating study",
+      "translations": {
+        "de": {
+          "name": "Studie zur sozialen Konformität 2005 Berns",
+          "description": "fMRT-Studie von Berns et al. (2005) zu sozialer Konformität und Unabhängigkeit während der mentalen Rotation; wird als Qualifikator je Wert verwendet, damit jede Messung in dieser Datei auf ihre Ursprungsstudie verweist"
+        },
+        "it": {
+          "name": "studio sul conformismo sociale 2005 Berns",
+          "description": "studio fMRI di Berns et al. (2005) sul conformismo e l'indipendenza sociale durante la rotazione mentale; usato come qualificatore per valore, affinché ogni misurazione di questo file rimandi al suo studio di origine"
+        },
+        "fr": {
+          "name": "étude sur le conformisme social 2005 Berns",
+          "description": "étude IRMf de Berns et al. (2005) sur le conformisme et l'indépendance sociale pendant la rotation mentale ; utilisée comme qualificatif par valeur afin que chaque mesure de ce fichier renvoie à son étude d'origine"
+        },
+        "es": {
+          "name": "estudio de conformidad social 2005 Berns",
+          "description": "estudio de IRMf de Berns et al. (2005) sobre la conformidad y la independencia social durante la rotación mental; se usa como calificador por valor para que cada medición de este archivo remita a su estudio de origen"
+        },
+        "zh": {
+          "name": "2005年Berns社会从众研究",
+          "description": "Berns et al. (2005) 关于心理旋转过程中社会从众与独立性的功能磁共振成像研究；用作每个数值的限定词，使本文件中的每项测量都指回其来源研究"
+        },
+        "ar": {
+          "name": "دراسة الامتثال الاجتماعي 2005 Berns",
+          "description": "دراسة Berns et al. (2005) بالتصوير بالرنين المغناطيسي الوظيفي حول الامتثال والاستقلال الاجتماعيين أثناء التدوير الذهني؛ تُستخدم مؤهِّلًا لكل قيمة بحيث تحيل كل قياسة في هذا الملف إلى دراستها الأصلية"
+        }
+      }
     },
     {
       "name": "accuracy rating",
       "from": "rating",
       "verb": "of",
       "to": "accuracy",
-      "description": "self- or other-rated accuracy on a visual analogue scale"
+      "description": "self- or other-rated accuracy on a visual analogue scale",
+      "translations": {
+        "de": {
+          "name": "Genauigkeitseinschätzung",
+          "description": "selbst oder von anderen eingeschätzte Genauigkeit auf einer visuellen Analogskala"
+        },
+        "it": {
+          "name": "valutazione dell'accuratezza",
+          "description": "accuratezza autovalutata o valutata da altri su una scala analogica visiva"
+        },
+        "fr": {
+          "name": "évaluation de l'exactitude",
+          "description": "exactitude autoévaluée ou évaluée par autrui sur une échelle visuelle analogique"
+        },
+        "es": {
+          "name": "valoración de la exactitud",
+          "description": "exactitud autoevaluada o evaluada por otros en una escala visual analógica"
+        },
+        "zh": {
+          "name": "准确性评分",
+          "description": "在视觉模拟量表上自评或他评的准确性"
+        },
+        "ar": {
+          "name": "تقييم الدقة",
+          "description": "الدقة المقيَّمة ذاتيًا أو من قبل الآخرين على مقياس تناظري بصري"
+        }
+      }
     },
     {
       "name": "MNI coordinate",
       "from": "coordinate",
       "verb": "of",
       "to": "MNI",
-      "description": "Montreal Neurological Institute stereotactic coordinate"
+      "description": "Montreal Neurological Institute stereotactic coordinate",
+      "translations": {
+        "de": {
+          "name": "MNI-Koordinate",
+          "description": "stereotaktische Koordinate des Montreal Neurological Institute"
+        },
+        "it": {
+          "name": "coordinata MNI",
+          "description": "coordinata stereotassica del Montreal Neurological Institute"
+        },
+        "fr": {
+          "name": "coordonnée MNI",
+          "description": "coordonnée stéréotaxique de l'Institut neurologique de Montréal"
+        },
+        "es": {
+          "name": "coordenada MNI",
+          "description": "coordenada estereotáctica del Instituto Neurológico de Montreal"
+        },
+        "zh": {
+          "name": "MNI坐标",
+          "description": "蒙特利尔神经研究所立体定位坐标"
+        },
+        "ar": {
+          "name": "إحداثي MNI",
+          "description": "الإحداثي التجسيمي لمعهد مونتريال لطب الأعصاب"
+        }
+      }
     },
     {
       "name": "cluster size",
       "from": "size",
       "verb": "of",
       "to": "cluster",
-      "description": "number of voxels in an activation cluster"
+      "description": "number of voxels in an activation cluster",
+      "translations": {
+        "de": {
+          "name": "Clustergröße",
+          "description": "Anzahl der Voxel in einem Aktivierungscluster"
+        },
+        "it": {
+          "name": "dimensione del cluster",
+          "description": "numero di voxel in un cluster di attivazione"
+        },
+        "fr": {
+          "name": "taille du cluster",
+          "description": "nombre de voxels dans un cluster d'activation"
+        },
+        "es": {
+          "name": "tamaño del clúster",
+          "description": "número de vóxeles en un clúster de activación"
+        },
+        "zh": {
+          "name": "簇大小",
+          "description": "激活簇中的体素数"
+        },
+        "ar": {
+          "name": "حجم العنقود",
+          "description": "عدد الفوكسلات في عنقود تنشيط"
+        }
+      }
     },
     {
       "name": "t statistic",
       "from": "statistic",
       "verb": "kind of",
       "to": "t",
-      "description": "t value of a statistical test"
+      "description": "t value of a statistical test",
+      "translations": {
+        "de": {
+          "name": "t-Statistik",
+          "description": "t-Wert eines statistischen Tests"
+        },
+        "it": {
+          "name": "statistica t",
+          "description": "valore t di un test statistico"
+        },
+        "fr": {
+          "name": "statistique t",
+          "description": "valeur t d'un test statistique"
+        },
+        "es": {
+          "name": "estadístico t",
+          "description": "valor t de una prueba estadística"
+        },
+        "zh": {
+          "name": "t统计量",
+          "description": "统计检验的t值"
+        },
+        "ar": {
+          "name": "إحصائية t",
+          "description": "قيمة t لاختبار إحصائي"
+        }
+      }
     },
     {
       "name": "F statistic",
       "from": "statistic",
       "verb": "kind of",
       "to": "F",
-      "description": "F value of an analysis of variance"
+      "description": "F value of an analysis of variance",
+      "translations": {
+        "de": {
+          "name": "F-Statistik",
+          "description": "F-Wert einer Varianzanalyse"
+        },
+        "it": {
+          "name": "statistica F",
+          "description": "valore F di un'analisi della varianza"
+        },
+        "fr": {
+          "name": "statistique F",
+          "description": "valeur F d'une analyse de variance"
+        },
+        "es": {
+          "name": "estadístico F",
+          "description": "valor F de un análisis de varianza"
+        },
+        "zh": {
+          "name": "F统计量",
+          "description": "方差分析的F值"
+        },
+        "ar": {
+          "name": "إحصائية F",
+          "description": "قيمة F لتحليل التباين"
+        }
+      }
     },
     {
       "name": "p value",
       "from": "value",
       "verb": "kind of",
       "to": "p",
-      "description": "probability value of a statistical test"
+      "description": "probability value of a statistical test",
+      "translations": {
+        "de": {
+          "name": "p-Wert",
+          "description": "Wahrscheinlichkeitswert eines statistischen Tests"
+        },
+        "it": {
+          "name": "valore p",
+          "description": "valore di probabilità di un test statistico"
+        },
+        "fr": {
+          "name": "valeur p",
+          "description": "valeur de probabilité d'un test statistique"
+        },
+        "es": {
+          "name": "valor p",
+          "description": "valor de probabilidad de una prueba estadística"
+        },
+        "zh": {
+          "name": "p值",
+          "description": "统计检验的概率值"
+        },
+        "ar": {
+          "name": "قيمة p",
+          "description": "قيمة الاحتمال لاختبار إحصائي"
+        }
+      }
     },
     {
       "name": "correlation coefficient",
@@ -935,294 +3659,1386 @@
       "from": "intercept",
       "verb": "of",
       "to": "regression",
-      "description": "intercept of a linear regression"
+      "description": "intercept of a linear regression",
+      "translations": {
+        "de": {
+          "name": "Achsenabschnitt der Regression",
+          "description": "Achsenabschnitt einer linearen Regression"
+        },
+        "it": {
+          "name": "intercetta della regressione",
+          "description": "intercetta di una regressione lineare"
+        },
+        "fr": {
+          "name": "ordonnée à l'origine de la régression",
+          "description": "ordonnée à l'origine d'une régression linéaire"
+        },
+        "es": {
+          "name": "intercepto de la regresión",
+          "description": "intercepto de una regresión lineal"
+        },
+        "zh": {
+          "name": "回归截距",
+          "description": "线性回归的截距"
+        },
+        "ar": {
+          "name": "مقطع الانحدار",
+          "description": "مقطع انحدار خطي"
+        }
+      }
     },
     {
       "name": "regression slope",
       "from": "slope",
       "verb": "of",
       "to": "regression",
-      "description": "slope of a linear regression"
+      "description": "slope of a linear regression",
+      "translations": {
+        "de": {
+          "name": "Regressionssteigung",
+          "description": "Steigung einer linearen Regression"
+        },
+        "it": {
+          "name": "pendenza della regressione",
+          "description": "pendenza di una regressione lineare"
+        },
+        "fr": {
+          "name": "pente de la régression",
+          "description": "pente d'une régression linéaire"
+        },
+        "es": {
+          "name": "pendiente de la regresión",
+          "description": "pendiente de una regresión lineal"
+        },
+        "zh": {
+          "name": "回归斜率",
+          "description": "线性回归的斜率"
+        },
+        "ar": {
+          "name": "ميل الانحدار",
+          "description": "ميل انحدار خطي"
+        }
+      }
     },
     {
       "name": "scan count",
       "from": "count",
       "verb": "of",
       "to": "scan",
-      "description": "number of MRI scans acquired in a run"
+      "description": "number of MRI scans acquired in a run",
+      "translations": {
+        "de": {
+          "name": "Anzahl Scans",
+          "description": "Anzahl der in einem Durchlauf aufgenommenen MRT-Scans"
+        },
+        "it": {
+          "name": "numero di scansioni",
+          "description": "numero di scansioni RM acquisite in una sessione"
+        },
+        "fr": {
+          "name": "nombre de scans",
+          "description": "nombre de scans IRM acquis au cours d'une session"
+        },
+        "es": {
+          "name": "número de escaneos",
+          "description": "número de escaneos de RM adquiridos en una sesión"
+        },
+        "zh": {
+          "name": "扫描次数",
+          "description": "一轮中采集的磁共振扫描次数"
+        },
+        "ar": {
+          "name": "عدد عمليات المسح",
+          "description": "عدد عمليات مسح الرنين المغناطيسي المكتسبة في جلسة واحدة"
+        }
+      }
     },
     {
       "name": "matrix dimension",
       "from": "dimension",
       "verb": "of",
       "to": "matrix",
-      "description": "in-plane acquisition matrix size"
+      "description": "in-plane acquisition matrix size",
+      "translations": {
+        "de": {
+          "name": "Matrixdimension",
+          "description": "Größe der Aufnahmematrix in der Schichtebene"
+        },
+        "it": {
+          "name": "dimensione della matrice",
+          "description": "dimensione della matrice di acquisizione nel piano"
+        },
+        "fr": {
+          "name": "dimension de la matrice",
+          "description": "taille de la matrice d'acquisition dans le plan"
+        },
+        "es": {
+          "name": "dimensión de la matriz",
+          "description": "tamaño de la matriz de adquisición en el plano"
+        },
+        "zh": {
+          "name": "矩阵维度",
+          "description": "层面内采集矩阵的大小"
+        },
+        "ar": {
+          "name": "بُعد المصفوفة",
+          "description": "حجم مصفوفة الاكتساب داخل المستوى"
+        }
+      }
     },
     {
       "name": "slice count",
       "from": "count",
       "verb": "of",
       "to": "slice",
-      "description": "number of imaging slices"
+      "description": "number of imaging slices",
+      "translations": {
+        "de": {
+          "name": "Schichtanzahl",
+          "description": "Anzahl der Bildgebungsschichten"
+        },
+        "it": {
+          "name": "numero di strati",
+          "description": "numero di strati di imaging"
+        },
+        "fr": {
+          "name": "nombre de coupes",
+          "description": "nombre de coupes d'imagerie"
+        },
+        "es": {
+          "name": "número de cortes",
+          "description": "número de cortes de imagen"
+        },
+        "zh": {
+          "name": "层数",
+          "description": "成像层面的数量"
+        },
+        "ar": {
+          "name": "عدد الشرائح",
+          "description": "عدد شرائح التصوير"
+        }
+      }
     },
     {
       "name": "voxel resolution",
       "from": "resolution",
       "verb": "of",
       "to": "voxel",
-      "description": "spatial resolution of a voxel"
+      "description": "spatial resolution of a voxel",
+      "translations": {
+        "de": {
+          "name": "Voxelauflösung",
+          "description": "räumliche Auflösung eines Voxels"
+        },
+        "it": {
+          "name": "risoluzione dei voxel",
+          "description": "risoluzione spaziale di un voxel"
+        },
+        "fr": {
+          "name": "résolution des voxels",
+          "description": "résolution spatiale d'un voxel"
+        },
+        "es": {
+          "name": "resolución de vóxel",
+          "description": "resolución espacial de un vóxel"
+        },
+        "zh": {
+          "name": "体素分辨率",
+          "description": "体素的空间分辨率"
+        },
+        "ar": {
+          "name": "دقة تمييز الفوكسل",
+          "description": "دقة التمييز المكانية للفوكسل"
+        }
+      }
     },
     {
       "name": "mean difference",
       "from": "difference",
       "verb": "of",
       "to": "mean",
-      "description": "difference between two means in the ROI analysis"
+      "description": "difference between two means in the ROI analysis",
+      "translations": {
+        "de": {
+          "name": "Mittelwertdifferenz",
+          "description": "Differenz zwischen zwei Mittelwerten in der ROI-Analyse"
+        },
+        "it": {
+          "name": "differenza tra le medie",
+          "description": "differenza tra due medie nell'analisi ROI"
+        },
+        "fr": {
+          "name": "différence de moyennes",
+          "description": "différence entre deux moyennes dans l'analyse de ROI"
+        },
+        "es": {
+          "name": "diferencia de medias",
+          "description": "diferencia entre dos medias en el análisis de ROI"
+        },
+        "zh": {
+          "name": "均值差",
+          "description": "感兴趣区分析中两个均值之间的差值"
+        },
+        "ar": {
+          "name": "فرق المتوسطات",
+          "description": "الفرق بين متوسطين في تحليل منطقة الاهتمام"
+        }
+      }
     },
     {
       "name": "repetition time",
       "from": "time",
       "verb": "of",
       "to": "repetition",
-      "description": "MRI TR"
+      "description": "MRI TR",
+      "translations": {
+        "de": {
+          "name": "Repetitionszeit",
+          "description": "TR der MRT"
+        },
+        "it": {
+          "name": "tempo di ripetizione",
+          "description": "TR della RM"
+        },
+        "fr": {
+          "name": "temps de répétition",
+          "description": "TR de l'IRM"
+        },
+        "es": {
+          "name": "tiempo de repetición",
+          "description": "TR de la RM"
+        },
+        "zh": {
+          "name": "重复时间",
+          "description": "磁共振成像的TR"
+        },
+        "ar": {
+          "name": "زمن التكرار",
+          "description": "TR في التصوير بالرنين المغناطيسي"
+        }
+      }
     },
     {
       "name": "echo time",
       "from": "time",
       "verb": "of",
       "to": "echo",
-      "description": "MRI TE"
+      "description": "MRI TE",
+      "translations": {
+        "de": {
+          "name": "Echozeit",
+          "description": "TE der MRT"
+        },
+        "it": {
+          "name": "tempo di eco",
+          "description": "TE della RM"
+        },
+        "fr": {
+          "name": "temps d'écho",
+          "description": "TE de l'IRM"
+        },
+        "es": {
+          "name": "tiempo de eco",
+          "description": "TE de la RM"
+        },
+        "zh": {
+          "name": "回波时间",
+          "description": "磁共振成像的TE"
+        },
+        "ar": {
+          "name": "زمن الصدى",
+          "description": "TE في التصوير بالرنين المغناطيسي"
+        }
+      }
     },
     {
       "name": "ROI diameter",
       "from": "diameter",
       "verb": "of",
       "to": "ROI",
-      "description": "diameter of the region-of-interest sphere"
+      "description": "diameter of the region-of-interest sphere",
+      "translations": {
+        "de": {
+          "name": "ROI-Durchmesser",
+          "description": "Durchmesser der Kugel der Region von Interesse"
+        },
+        "it": {
+          "name": "diametro della ROI",
+          "description": "diametro della sfera della regione di interesse"
+        },
+        "fr": {
+          "name": "diamètre de la ROI",
+          "description": "diamètre de la sphère de la région d'intérêt"
+        },
+        "es": {
+          "name": "diámetro de la ROI",
+          "description": "diámetro de la esfera de la región de interés"
+        },
+        "zh": {
+          "name": "感兴趣区直径",
+          "description": "感兴趣区球体的直径"
+        },
+        "ar": {
+          "name": "قطر منطقة الاهتمام",
+          "description": "قطر كرة منطقة الاهتمام"
+        }
+      }
     },
     {
       "name": "extent threshold",
       "from": "threshold",
       "verb": "of",
       "to": "extent",
-      "description": "minimum cluster extent for significance"
+      "description": "minimum cluster extent for significance",
+      "translations": {
+        "de": {
+          "name": "Ausdehnungsschwelle",
+          "description": "minimale Clusterausdehnung für Signifikanz"
+        },
+        "it": {
+          "name": "soglia di estensione",
+          "description": "estensione minima del cluster per la significatività"
+        },
+        "fr": {
+          "name": "seuil d'étendue",
+          "description": "étendue minimale du cluster pour la significativité"
+        },
+        "es": {
+          "name": "umbral de extensión",
+          "description": "extensión mínima del clúster para la significación"
+        },
+        "zh": {
+          "name": "范围阈值",
+          "description": "达到显著性所需的最小簇范围"
+        },
+        "ar": {
+          "name": "عتبة الامتداد",
+          "description": "الحد الأدنى لامتداد العنقود لبلوغ الدلالة"
+        }
+      }
     },
     {
       "name": "publication year",
       "from": "year",
       "verb": "of",
       "to": "publication",
-      "description": "year of publication"
+      "description": "year of publication",
+      "translations": {
+        "de": {
+          "name": "Erscheinungsjahr",
+          "description": "Jahr der Veröffentlichung"
+        },
+        "it": {
+          "name": "anno di pubblicazione",
+          "description": "anno della pubblicazione"
+        },
+        "fr": {
+          "name": "année de publication",
+          "description": "année de la publication"
+        },
+        "es": {
+          "name": "año de publicación",
+          "description": "año de la publicación"
+        },
+        "zh": {
+          "name": "发表年份",
+          "description": "发表的年份"
+        },
+        "ar": {
+          "name": "سنة النشر",
+          "description": "سنة الإصدار"
+        }
+      }
     },
     {
       "name": "laptop count",
       "from": "count",
       "verb": "of",
       "to": "laptop",
-      "description": "number of networked laptop computers"
+      "description": "number of networked laptop computers",
+      "translations": {
+        "de": {
+          "name": "Anzahl Laptops",
+          "description": "Anzahl der vernetzten Laptop-Computer"
+        },
+        "it": {
+          "name": "numero di computer portatili",
+          "description": "numero di computer portatili collegati in rete"
+        },
+        "fr": {
+          "name": "nombre d'ordinateurs portables",
+          "description": "nombre d'ordinateurs portables connectés en réseau"
+        },
+        "es": {
+          "name": "número de computadoras portátiles",
+          "description": "número de computadoras portátiles conectadas en red"
+        },
+        "zh": {
+          "name": "笔记本电脑数量",
+          "description": "联网笔记本电脑的数量"
+        },
+        "ar": {
+          "name": "عدد الحواسيب المحمولة",
+          "description": "عدد الحواسيب المحمولة المتصلة بالشبكة"
+        }
+      }
     },
     {
       "name": "cluster 1",
       "from": "cluster",
       "verb": "kind of",
       "to": "1",
-      "description": "first cluster of a pair"
+      "description": "first cluster of a pair",
+      "translations": {
+        "de": {
+          "name": "Cluster 1",
+          "description": "erster Cluster eines Paares"
+        },
+        "it": {
+          "name": "cluster 1",
+          "description": "primo cluster di una coppia"
+        },
+        "fr": {
+          "name": "cluster 1",
+          "description": "premier cluster d'une paire"
+        },
+        "es": {
+          "name": "clúster 1",
+          "description": "primer clúster de un par"
+        },
+        "zh": {
+          "name": "簇1",
+          "description": "一对簇中的第一个"
+        },
+        "ar": {
+          "name": "العنقود 1",
+          "description": "العنقود الأول من زوج"
+        }
+      }
     },
     {
       "name": "cluster 2",
       "from": "cluster",
       "verb": "kind of",
       "to": "2",
-      "description": "second cluster of a pair"
+      "description": "second cluster of a pair",
+      "translations": {
+        "de": {
+          "name": "Cluster 2",
+          "description": "zweiter Cluster eines Paares"
+        },
+        "it": {
+          "name": "cluster 2",
+          "description": "secondo cluster di una coppia"
+        },
+        "fr": {
+          "name": "cluster 2",
+          "description": "deuxième cluster d'une paire"
+        },
+        "es": {
+          "name": "clúster 2",
+          "description": "segundo clúster de un par"
+        },
+        "zh": {
+          "name": "簇2",
+          "description": "一对簇中的第二个"
+        },
+        "ar": {
+          "name": "العنقود 2",
+          "description": "العنقود الثاني من زوج"
+        }
+      }
     },
     {
       "name": "no questionnaire",
       "from": "questionnaire",
       "verb": "kind of",
       "to": "no",
-      "description": "participants who did not complete the questionnaire"
+      "description": "participants who did not complete the questionnaire",
+      "translations": {
+        "de": {
+          "name": "kein Fragebogen",
+          "description": "Teilnehmer, die den Fragebogen nicht ausgefüllt haben"
+        },
+        "it": {
+          "name": "nessun questionario",
+          "description": "partecipanti che non hanno compilato il questionario"
+        },
+        "fr": {
+          "name": "aucun questionnaire",
+          "description": "participants qui n'ont pas rempli le questionnaire"
+        },
+        "es": {
+          "name": "ningún cuestionario",
+          "description": "participantes que no completaron el cuestionario"
+        },
+        "zh": {
+          "name": "无问卷",
+          "description": "未完成问卷的参与者"
+        },
+        "ar": {
+          "name": "لا استبيان",
+          "description": "المشاركون الذين لم يكملوا الاستبيان"
+        }
+      }
     },
     {
       "name": "practice round",
       "from": "round",
       "verb": "of",
       "to": "practice",
-      "description": "the pre-scan practice round"
+      "description": "the pre-scan practice round",
+      "translations": {
+        "de": {
+          "name": "Übungsrunde",
+          "description": "die Übungsrunde vor dem Scan"
+        },
+        "it": {
+          "name": "turno di esercitazione",
+          "description": "il turno di esercitazione prima della scansione"
+        },
+        "fr": {
+          "name": "manche d'entraînement",
+          "description": "la manche d'entraînement avant le scan"
+        },
+        "es": {
+          "name": "ronda de práctica",
+          "description": "la ronda de práctica previa al escaneo"
+        },
+        "zh": {
+          "name": "练习轮次",
+          "description": "扫描前的练习轮次"
+        },
+        "ar": {
+          "name": "جولة تدريبية",
+          "description": "الجولة التدريبية قبل المسح التصويري"
+        }
+      }
     },
     {
       "name": "per type",
       "from": "type",
       "verb": "kind of",
       "to": "per",
-      "description": "per trial type"
+      "description": "per trial type",
+      "translations": {
+        "de": {
+          "name": "je Typ",
+          "description": "je Versuchstyp"
+        },
+        "it": {
+          "name": "per tipo",
+          "description": "per tipo di prova"
+        },
+        "fr": {
+          "name": "par type",
+          "description": "par type d'essai"
+        },
+        "es": {
+          "name": "por tipo",
+          "description": "por tipo de ensayo"
+        },
+        "zh": {
+          "name": "每种类型",
+          "description": "每种试验类型"
+        },
+        "ar": {
+          "name": "لكل نوع",
+          "description": "لكل نوع من التجارب"
+        }
+      }
     },
     {
       "name": "split-decision",
       "from": "decision",
       "verb": "kind of",
       "to": "split",
-      "description": "split-decision filler trials"
+      "description": "split-decision filler trials",
+      "translations": {
+        "de": {
+          "name": "geteilte Entscheidung",
+          "description": "Füllversuche mit geteilter Entscheidung"
+        },
+        "it": {
+          "name": "decisione divisa",
+          "description": "prove di riempimento a decisione divisa"
+        },
+        "fr": {
+          "name": "décision partagée",
+          "description": "essais de remplissage à décision partagée"
+        },
+        "es": {
+          "name": "decisión dividida",
+          "description": "ensayos de relleno de decisión dividida"
+        },
+        "zh": {
+          "name": "分歧决策",
+          "description": "分歧决策的填充试验"
+        },
+        "ar": {
+          "name": "قرار منقسم",
+          "description": "تجارب حشو ذات قرار منقسم"
+        }
+      }
     },
     {
       "name": "baseline condition",
       "from": "condition",
       "verb": "kind of",
       "to": "baseline",
-      "description": "trials with no group/computer information"
+      "description": "trials with no group/computer information",
+      "translations": {
+        "de": {
+          "name": "Baseline-Bedingung",
+          "description": "Durchgänge ohne Information der Gruppe/des Computers"
+        },
+        "it": {
+          "name": "condizione di base",
+          "description": "prove senza informazione del gruppo/del computer"
+        },
+        "fr": {
+          "name": "condition de base",
+          "description": "essais sans information du groupe/de l'ordinateur"
+        },
+        "es": {
+          "name": "condición de línea base",
+          "description": "ensayos sin información del grupo/de la computadora"
+        },
+        "zh": {
+          "name": "基线条件",
+          "description": "没有组/计算机信息的试验"
+        },
+        "ar": {
+          "name": "حالة خط الأساس",
+          "description": "تجارب دون معلومات من المجموعة/الحاسوب"
+        }
+      }
     },
     {
       "name": "group incorrect",
       "from": "incorrect",
       "verb": "kind of",
       "to": "group (actor)",
-      "description": "trials where the group gave wrong information"
+      "description": "trials where the group gave wrong information",
+      "translations": {
+        "de": {
+          "name": "Gruppe unrichtig",
+          "description": "Durchgänge, in denen die Gruppe falsche Information gab"
+        },
+        "it": {
+          "name": "gruppo errato",
+          "description": "prove in cui il gruppo dava informazioni sbagliate"
+        },
+        "fr": {
+          "name": "groupe incorrect",
+          "description": "essais où le groupe donnait une information fausse"
+        },
+        "es": {
+          "name": "grupo incorrecto",
+          "description": "ensayos en los que el grupo daba información errónea"
+        },
+        "zh": {
+          "name": "组不正确",
+          "description": "组给出错误信息的试验"
+        },
+        "ar": {
+          "name": "المجموعة غير صحيحة",
+          "description": "تجارب قدمت فيها المجموعة معلومات خاطئة"
+        }
+      }
     },
     {
       "name": "computers incorrect",
       "from": "incorrect",
       "verb": "kind of",
       "to": "computer",
-      "description": "trials where the computers gave wrong information"
+      "description": "trials where the computers gave wrong information",
+      "translations": {
+        "de": {
+          "name": "Computer unrichtig",
+          "description": "Durchgänge, in denen die Computer falsche Information gaben"
+        },
+        "it": {
+          "name": "computer errati",
+          "description": "prove in cui i computer davano informazioni sbagliate"
+        },
+        "fr": {
+          "name": "ordinateurs incorrects",
+          "description": "essais où les ordinateurs donnaient une information fausse"
+        },
+        "es": {
+          "name": "computadoras incorrectas",
+          "description": "ensayos en los que las computadoras daban información errónea"
+        },
+        "zh": {
+          "name": "计算机不正确",
+          "description": "计算机给出错误信息的试验"
+        },
+        "ar": {
+          "name": "الحواسيب غير صحيحة",
+          "description": "تجارب قدمت فيها الحواسيب معلومات خاطئة"
+        }
+      }
     },
     {
       "name": "group correct",
       "from": "correct",
       "verb": "kind of",
       "to": "group (actor)",
-      "description": "trials where the group gave correct information"
+      "description": "trials where the group gave correct information",
+      "translations": {
+        "de": {
+          "name": "Gruppe richtig",
+          "description": "Durchgänge, in denen die Gruppe richtige Information gab"
+        },
+        "it": {
+          "name": "gruppo corretto",
+          "description": "prove in cui il gruppo dava informazioni corrette"
+        },
+        "fr": {
+          "name": "groupe correct",
+          "description": "essais où le groupe donnait une information correcte"
+        },
+        "es": {
+          "name": "grupo correcto",
+          "description": "ensayos en los que el grupo daba información correcta"
+        },
+        "zh": {
+          "name": "组正确",
+          "description": "组给出正确信息的试验"
+        },
+        "ar": {
+          "name": "المجموعة صحيحة",
+          "description": "تجارب قدمت فيها المجموعة معلومات صحيحة"
+        }
+      }
     },
     {
       "name": "group accuracy",
       "from": "accuracy",
       "verb": "of",
       "to": "group (actor)",
-      "description": "rated accuracy of the group"
+      "description": "rated accuracy of the group",
+      "translations": {
+        "de": {
+          "name": "Gruppengenauigkeit",
+          "description": "eingeschätzte Genauigkeit der Gruppe"
+        },
+        "it": {
+          "name": "accuratezza del gruppo",
+          "description": "accuratezza valutata del gruppo"
+        },
+        "fr": {
+          "name": "exactitude du groupe",
+          "description": "exactitude évaluée du groupe"
+        },
+        "es": {
+          "name": "exactitud del grupo",
+          "description": "exactitud valorada del grupo"
+        },
+        "zh": {
+          "name": "组准确性",
+          "description": "组的评定准确性"
+        },
+        "ar": {
+          "name": "دقة المجموعة",
+          "description": "الدقة المقيَّمة للمجموعة"
+        }
+      }
     },
     {
       "name": "computers accuracy",
       "from": "accuracy",
       "verb": "of",
       "to": "computer",
-      "description": "rated accuracy of the computers"
+      "description": "rated accuracy of the computers",
+      "translations": {
+        "de": {
+          "name": "Computergenauigkeit",
+          "description": "eingeschätzte Genauigkeit der Computer"
+        },
+        "it": {
+          "name": "accuratezza dei computer",
+          "description": "accuratezza valutata dei computer"
+        },
+        "fr": {
+          "name": "exactitude des ordinateurs",
+          "description": "exactitude évaluée des ordinateurs"
+        },
+        "es": {
+          "name": "exactitud de las computadoras",
+          "description": "exactitud valorada de las computadoras"
+        },
+        "zh": {
+          "name": "计算机准确性",
+          "description": "计算机的评定准确性"
+        },
+        "ar": {
+          "name": "دقة الحواسيب",
+          "description": "الدقة المقيَّمة للحواسيب"
+        }
+      }
     },
     {
       "name": "right amygdala",
       "from": "amygdala",
       "verb": "kind of",
       "to": "right",
-      "description": "brain region"
+      "description": "brain region",
+      "translations": {
+        "de": {
+          "name": "rechte Amygdala",
+          "description": "Hirnregion"
+        },
+        "it": {
+          "name": "amigdala destra",
+          "description": "regione cerebrale"
+        },
+        "fr": {
+          "name": "amygdale droite",
+          "description": "région cérébrale"
+        },
+        "es": {
+          "name": "amígdala derecha",
+          "description": "región cerebral"
+        },
+        "zh": {
+          "name": "右侧杏仁核",
+          "description": "脑区"
+        },
+        "ar": {
+          "name": "اللوزة الدماغية اليمنى",
+          "description": "منطقة دماغية"
+        }
+      }
     },
     {
       "name": "group vs computers",
       "from": "group (actor)",
       "verb": "and",
       "to": "computer",
-      "description": "contrast of group versus computer source"
+      "description": "contrast of group versus computer source",
+      "translations": {
+        "de": {
+          "name": "Gruppe vs. Computer",
+          "description": "Kontrast der Quelle Gruppe gegenüber der Quelle Computer"
+        },
+        "it": {
+          "name": "gruppo vs computer",
+          "description": "contrasto tra la fonte gruppo e la fonte computer"
+        },
+        "fr": {
+          "name": "groupe vs ordinateurs",
+          "description": "contraste entre la source groupe et la source ordinateur"
+        },
+        "es": {
+          "name": "grupo vs. computadoras",
+          "description": "contraste entre la fuente grupo y la fuente computadora"
+        },
+        "zh": {
+          "name": "组对计算机",
+          "description": "组来源与计算机来源的对比"
+        },
+        "ar": {
+          "name": "المجموعة مقابل الحواسيب",
+          "description": "مقارنة مصدر المجموعة بمصدر الحاسوب"
+        }
+      }
     },
     {
       "name": "no answer",
       "from": "answer",
       "verb": "kind of",
       "to": "no",
-      "description": "trials with no response within the time limit"
+      "description": "trials with no response within the time limit",
+      "translations": {
+        "de": {
+          "name": "keine Antwort",
+          "description": "Durchgänge ohne Antwort innerhalb des Zeitlimits"
+        },
+        "it": {
+          "name": "nessuna risposta",
+          "description": "prove senza risposta entro il limite di tempo"
+        },
+        "fr": {
+          "name": "aucune réponse",
+          "description": "essais sans réponse dans le délai imparti"
+        },
+        "es": {
+          "name": "ninguna respuesta",
+          "description": "ensayos sin respuesta dentro del límite de tiempo"
+        },
+        "zh": {
+          "name": "无答案",
+          "description": "在时限内没有应答的试验"
+        },
+        "ar": {
+          "name": "لا إجابة",
+          "description": "تجارب بلا استجابة ضمن المهلة الزمنية"
+        }
+      }
     },
     {
       "name": "same different",
       "from": "same",
       "verb": "and",
       "to": "different",
-      "description": "effect of Same vs Different stimulus pairs"
+      "description": "effect of Same vs Different stimulus pairs",
+      "translations": {
+        "de": {
+          "name": "gleich verschieden",
+          "description": "Effekt gleicher vs. verschiedener Reizpaare"
+        },
+        "it": {
+          "name": "uguale diverso",
+          "description": "effetto delle coppie di stimoli uguali vs diverse"
+        },
+        "fr": {
+          "name": "identique différent",
+          "description": "effet des paires de stimuli identiques vs différentes"
+        },
+        "es": {
+          "name": "igual diferente",
+          "description": "efecto de los pares de estímulos iguales vs. diferentes"
+        },
+        "zh": {
+          "name": "相同不同",
+          "description": "相同与不同刺激对的效应"
+        },
+        "ar": {
+          "name": "متطابق مختلف",
+          "description": "أثر أزواج المثيرات المتطابقة مقابل المختلفة"
+        }
+      }
     },
     {
       "name": "type of information",
       "from": "type",
       "verb": "of",
       "to": "information (answer)",
-      "description": "correct, incorrect or none"
+      "description": "correct, incorrect or none",
+      "translations": {
+        "de": {
+          "name": "Informationstyp",
+          "description": "richtig, unrichtig oder keine"
+        },
+        "it": {
+          "name": "tipo di informazione",
+          "description": "corretta, errata o nessuna"
+        },
+        "fr": {
+          "name": "type d'information",
+          "description": "correcte, incorrecte ou aucune"
+        },
+        "es": {
+          "name": "tipo de información",
+          "description": "correcta, incorrecta o ninguna"
+        },
+        "zh": {
+          "name": "信息类型",
+          "description": "正确、不正确或无"
+        },
+        "ar": {
+          "name": "نوع المعلومات",
+          "description": "صحيحة أو غير صحيحة أو لا شيء"
+        }
+      }
     },
     {
       "name": "conformity vs independence",
       "from": "conformity",
       "verb": "and",
       "to": "independence",
-      "description": "contrast of conforming versus independent behaviour"
+      "description": "contrast of conforming versus independent behaviour",
+      "translations": {
+        "de": {
+          "name": "Konformität vs. Unabhängigkeit",
+          "description": "Kontrast von konformem gegenüber unabhängigem Verhalten"
+        },
+        "it": {
+          "name": "conformismo vs indipendenza",
+          "description": "contrasto tra comportamento conformista e indipendente"
+        },
+        "fr": {
+          "name": "conformisme vs indépendance",
+          "description": "contraste entre comportement conformiste et comportement indépendant"
+        },
+        "es": {
+          "name": "conformidad vs. independencia",
+          "description": "contraste entre el comportamiento conformista y el independiente"
+        },
+        "zh": {
+          "name": "从众对独立性",
+          "description": "从众行为与独立行为的对比"
+        },
+        "ar": {
+          "name": "الامتثال مقابل الاستقلال",
+          "description": "مقارنة السلوك الممتثل بالسلوك المستقل"
+        }
+      }
     },
     {
       "name": "incorrect vs correct",
       "from": "incorrect",
       "verb": "and",
       "to": "correct",
-      "description": "contrast of incorrect versus correct responses"
+      "description": "contrast of incorrect versus correct responses",
+      "translations": {
+        "de": {
+          "name": "unrichtig vs. richtig",
+          "description": "Kontrast unrichtiger gegenüber richtigen Antworten"
+        },
+        "it": {
+          "name": "errato vs corretto",
+          "description": "contrasto tra risposte errate e corrette"
+        },
+        "fr": {
+          "name": "incorrect vs correct",
+          "description": "contraste entre réponses incorrectes et réponses correctes"
+        },
+        "es": {
+          "name": "incorrecto vs. correcto",
+          "description": "contraste entre respuestas incorrectas y correctas"
+        },
+        "zh": {
+          "name": "不正确对正确",
+          "description": "不正确应答与正确应答的对比"
+        },
+        "ar": {
+          "name": "غير صحيح مقابل صحيح",
+          "description": "مقارنة الاستجابات غير الصحيحة بالاستجابات الصحيحة"
+        }
+      }
     },
     {
       "name": "self vs actual",
       "from": "self",
       "verb": "and",
       "to": "actual",
-      "description": "self-rated versus actual accuracy"
+      "description": "self-rated versus actual accuracy",
+      "translations": {
+        "de": {
+          "name": "selbst vs. tatsächlich",
+          "description": "selbst eingeschätzte gegenüber tatsächlicher Genauigkeit"
+        },
+        "it": {
+          "name": "sé stesso vs effettivo",
+          "description": "accuratezza autovalutata rispetto a quella effettiva"
+        },
+        "fr": {
+          "name": "soi-même vs réel",
+          "description": "exactitude autoévaluée par rapport à l'exactitude réelle"
+        },
+        "es": {
+          "name": "uno mismo vs. real",
+          "description": "exactitud autoevaluada frente a la exactitud real"
+        },
+        "zh": {
+          "name": "自我对实际",
+          "description": "自评准确性与实际准确性的对比"
+        },
+        "ar": {
+          "name": "الذات مقابل الفعلي",
+          "description": "الدقة المقيَّمة ذاتيًا مقابل الدقة الفعلية"
+        }
+      }
     },
     {
       "name": "origin intercept",
       "from": "intercept",
       "verb": "kind of",
       "to": "origin",
-      "description": "regression assuming intercept at the origin"
+      "description": "regression assuming intercept at the origin",
+      "translations": {
+        "de": {
+          "name": "Achsenabschnitt im Ursprung",
+          "description": "Regression unter der Annahme eines Achsenabschnitts im Ursprung"
+        },
+        "it": {
+          "name": "intercetta nell'origine",
+          "description": "regressione che assume l'intercetta nell'origine"
+        },
+        "fr": {
+          "name": "ordonnée à l'origine nulle",
+          "description": "régression supposant que l'ordonnée à l'origine se situe à l'origine"
+        },
+        "es": {
+          "name": "intercepto en el origen",
+          "description": "regresión que supone el intercepto en el origen"
+        },
+        "zh": {
+          "name": "原点截距",
+          "description": "假设截距位于原点的回归"
+        },
+        "ar": {
+          "name": "مقطع عند نقطة الأصل",
+          "description": "انحدار يفترض أن المقطع عند نقطة الأصل"
+        }
+      }
     },
     {
       "name": "both right",
       "from": "right",
       "verb": "kind of",
       "to": "both",
-      "description": "sure self and source were both right"
+      "description": "sure self and source were both right",
+      "translations": {
+        "de": {
+          "name": "beide richtig",
+          "description": "sicher, eigene Antwort und Quelle lagen beide richtig"
+        },
+        "it": {
+          "name": "entrambi giusti",
+          "description": "sicuro, sé stesso e la fonte avevano entrambi ragione"
+        },
+        "fr": {
+          "name": "les deux justes",
+          "description": "sûr, soi-même et la source avaient tous deux raison"
+        },
+        "es": {
+          "name": "ambos acertados",
+          "description": "seguro, uno mismo y la fuente acertaron ambos"
+        },
+        "zh": {
+          "name": "两者都对",
+          "description": "有把握，自己和来源都正确"
+        },
+        "ar": {
+          "name": "كلاهما على صواب",
+          "description": "متأكد، وكانت الذات والمصدر كلاهما على صواب"
+        }
+      }
     },
     {
       "name": "unsure majority",
       "from": "majority",
       "verb": "kind of",
       "to": "unsure",
-      "description": "unsure, went with the majority"
+      "description": "unsure, went with the majority",
+      "translations": {
+        "de": {
+          "name": "unsicher mit Mehrheit",
+          "description": "unsicher, folgte der Mehrheit"
+        },
+        "it": {
+          "name": "incerto con la maggioranza",
+          "description": "incerto, ha seguito la maggioranza"
+        },
+        "fr": {
+          "name": "incertain avec la majorité",
+          "description": "incertain, a suivi la majorité"
+        },
+        "es": {
+          "name": "inseguro con la mayoría",
+          "description": "inseguro, siguió a la mayoría"
+        },
+        "zh": {
+          "name": "不确定随多数",
+          "description": "不确定，随了多数"
+        },
+        "ar": {
+          "name": "غير متأكد مع الأغلبية",
+          "description": "غير متأكد، فاتبع الأغلبية"
+        }
+      }
     },
     {
       "name": "sure but conformed",
       "from": "conformed",
       "verb": "kind of",
       "to": "sure",
-      "description": "sure of answer but went with majority anyway"
+      "description": "sure of answer but went with majority anyway",
+      "translations": {
+        "de": {
+          "name": "sicher aber angepasst",
+          "description": "der Antwort sicher, folgte aber trotzdem der Mehrheit"
+        },
+        "it": {
+          "name": "sicuro ma conformato",
+          "description": "sicuro della risposta, ma ha comunque seguito la maggioranza"
+        },
+        "fr": {
+          "name": "sûr mais conformé",
+          "description": "sûr de la réponse, mais a quand même suivi la majorité"
+        },
+        "es": {
+          "name": "seguro pero conformado",
+          "description": "seguro de la respuesta, pero siguió igualmente a la mayoría"
+        },
+        "zh": {
+          "name": "确定但从众",
+          "description": "对答案有把握，但仍随了多数"
+        },
+        "ar": {
+          "name": "متأكد لكنه امتثل",
+          "description": "متأكد من الإجابة لكنه اتبع الأغلبية مع ذلك"
+        }
+      }
     },
     {
       "name": "post hoc",
       "from": "hoc",
       "verb": "kind of",
       "to": "post",
-      "description": "post hoc comparison"
+      "description": "post hoc comparison",
+      "translations": {
+        "de": {
+          "name": "post hoc",
+          "description": "Post-hoc-Vergleich"
+        },
+        "it": {
+          "name": "post hoc",
+          "description": "confronto post hoc"
+        },
+        "fr": {
+          "name": "post hoc",
+          "description": "comparaison post hoc"
+        },
+        "es": {
+          "name": "post hoc",
+          "description": "comparación post hoc"
+        },
+        "zh": {
+          "name": "事后",
+          "description": "事后比较"
+        },
+        "ar": {
+          "name": "بعدي",
+          "description": "مقارنة بعدية"
+        }
+      }
     },
     {
       "name": "main effect",
       "from": "effect",
       "verb": "kind of",
       "to": "main (statistic)",
-      "description": "main effect in the ANOVA model"
+      "description": "main effect in the ANOVA model",
+      "translations": {
+        "de": {
+          "name": "Haupteffekt",
+          "description": "Haupteffekt im ANOVA-Modell"
+        },
+        "it": {
+          "name": "effetto principale",
+          "description": "effetto principale nel modello ANOVA"
+        },
+        "fr": {
+          "name": "effet principal",
+          "description": "effet principal dans le modèle ANOVA"
+        },
+        "es": {
+          "name": "efecto principal",
+          "description": "efecto principal en el modelo ANOVA"
+        },
+        "zh": {
+          "name": "主效应",
+          "description": "方差分析模型中的主效应"
+        },
+        "ar": {
+          "name": "الأثر الرئيسي",
+          "description": "الأثر الرئيسي في نموذج تحليل التباين"
+        }
+      }
     },
     {
       "name": "response limit",
       "from": "limit",
       "verb": "of",
       "to": "response",
-      "description": "time limit to respond"
+      "description": "time limit to respond",
+      "translations": {
+        "de": {
+          "name": "Antwortlimit",
+          "description": "Zeitlimit für die Antwort"
+        },
+        "it": {
+          "name": "limite di risposta",
+          "description": "limite di tempo per rispondere"
+        },
+        "fr": {
+          "name": "limite de réponse",
+          "description": "délai imparti pour répondre"
+        },
+        "es": {
+          "name": "límite de respuesta",
+          "description": "límite de tiempo para responder"
+        },
+        "zh": {
+          "name": "应答时限",
+          "description": "作答的时间限制"
+        },
+        "ar": {
+          "name": "حد الاستجابة",
+          "description": "المهلة الزمنية للاستجابة"
+        }
+      }
     },
     {
       "name": "decision phase",
       "from": "phase",
       "verb": "of",
       "to": "decision",
-      "description": "group decision phase duration"
+      "description": "group decision phase duration",
+      "translations": {
+        "de": {
+          "name": "Entscheidungsphase",
+          "description": "Dauer der Entscheidungsphase der Gruppe"
+        },
+        "it": {
+          "name": "fase decisionale",
+          "description": "durata della fase decisionale del gruppo"
+        },
+        "fr": {
+          "name": "phase de décision",
+          "description": "durée de la phase de décision du groupe"
+        },
+        "es": {
+          "name": "fase de decisión",
+          "description": "duración de la fase de decisión del grupo"
+        },
+        "zh": {
+          "name": "决策阶段",
+          "description": "组决策阶段的时长"
+        },
+        "ar": {
+          "name": "مرحلة القرار",
+          "description": "مدة مرحلة قرار المجموعة"
+        }
+      }
     },
     {
       "name": "degrees of freedom",
       "from": "degree",
       "verb": "of",
       "to": "freedom",
-      "description": "degrees of freedom of a statistical test"
+      "description": "degrees of freedom of a statistical test",
+      "translations": {
+        "de": {
+          "name": "Freiheitsgrade",
+          "description": "Freiheitsgrade eines statistischen Tests"
+        },
+        "it": {
+          "name": "gradi di libertà",
+          "description": "gradi di libertà di un test statistico"
+        },
+        "fr": {
+          "name": "degrés de liberté",
+          "description": "degrés de liberté d'un test statistique"
+        },
+        "es": {
+          "name": "grados de libertad",
+          "description": "grados de libertad de una prueba estadística"
+        },
+        "zh": {
+          "name": "自由度",
+          "description": "统计检验的自由度"
+        },
+        "ar": {
+          "name": "درجات الحرية",
+          "description": "درجات الحرية لاختبار إحصائي"
+        }
+      }
     },
     {
       "name": "year (unit)",
@@ -1251,86 +5067,394 @@
       "verb": "must be one of",
       "to": "angle",
       "description": "unit of plane angle",
-      "type": "measure_unit"
+      "type": "measure_unit",
+      "translations": {
+        "de": {
+          "name": "Grad (Winkel)",
+          "description": "Einheit des ebenen Winkels"
+        },
+        "it": {
+          "name": "grado (angolo)",
+          "description": "unità di angolo piano"
+        },
+        "fr": {
+          "name": "degré (angle)",
+          "description": "unité d'angle plan"
+        },
+        "es": {
+          "name": "grado (ángulo)",
+          "description": "unidad de ángulo plano"
+        },
+        "zh": {
+          "name": "度（角）",
+          "description": "平面角的单位"
+        },
+        "ar": {
+          "name": "درجة (زاوية)",
+          "description": "وحدة الزاوية المستوية"
+        }
+      }
     },
     {
       "name": "intraparietal sulcus",
       "from": "sulcus",
       "verb": "kind of",
-      "to": "intraparietal"
+      "to": "intraparietal",
+      "translations": {
+        "de": {
+          "name": "Sulcus intraparietalis"
+        },
+        "it": {
+          "name": "solco intraparietale"
+        },
+        "fr": {
+          "name": "sillon intrapariétal"
+        },
+        "es": {
+          "name": "surco intraparietal"
+        },
+        "zh": {
+          "name": "顶内沟"
+        },
+        "ar": {
+          "name": "التلم داخل الجداري"
+        }
+      }
     },
     {
       "name": "occipital gyrus",
       "from": "gyrus",
       "verb": "kind of",
-      "to": "occipital"
+      "to": "occipital",
+      "translations": {
+        "de": {
+          "name": "Gyrus occipitalis"
+        },
+        "it": {
+          "name": "giro occipitale"
+        },
+        "fr": {
+          "name": "gyrus occipital"
+        },
+        "es": {
+          "name": "giro occipital"
+        },
+        "zh": {
+          "name": "枕回"
+        },
+        "ar": {
+          "name": "التلفيف القذالي"
+        }
+      }
     },
     {
       "name": "caudate head",
       "from": "head (caudate)",
       "verb": "of",
-      "to": "caudate"
+      "to": "caudate",
+      "translations": {
+        "de": {
+          "name": "Kopf des Nucleus caudatus"
+        },
+        "it": {
+          "name": "testa del nucleo caudato"
+        },
+        "fr": {
+          "name": "tête du noyau caudé"
+        },
+        "es": {
+          "name": "cabeza del núcleo caudado"
+        },
+        "zh": {
+          "name": "尾状核头"
+        },
+        "ar": {
+          "name": "رأس النواة المذنبة"
+        }
+      }
     },
     {
       "name": "ROI sphere",
       "from": "sphere",
       "verb": "of",
-      "to": "ROI"
+      "to": "ROI",
+      "translations": {
+        "de": {
+          "name": "ROI-Kugel"
+        },
+        "it": {
+          "name": "sfera ROI"
+        },
+        "fr": {
+          "name": "sphère de la ROI"
+        },
+        "es": {
+          "name": "esfera de la ROI"
+        },
+        "zh": {
+          "name": "感兴趣区球体"
+        },
+        "ar": {
+          "name": "كرة منطقة الاهتمام"
+        }
+      }
     },
     {
       "name": "rt interaction",
       "from": "interaction",
       "verb": "kind of",
       "to": "rt",
-      "description": "interaction of RT with nature of external information"
+      "description": "interaction of RT with nature of external information",
+      "translations": {
+        "de": {
+          "name": "rt-Interaktion",
+          "description": "Interaktion der Reaktionszeit mit der Art der externen Information"
+        },
+        "it": {
+          "name": "interazione rt",
+          "description": "interazione del tempo di reazione con la natura dell'informazione esterna"
+        },
+        "fr": {
+          "name": "interaction rt",
+          "description": "interaction du temps de réaction avec la nature de l'information externe"
+        },
+        "es": {
+          "name": "interacción rt",
+          "description": "interacción del tiempo de reacción con la naturaleza de la información externa"
+        },
+        "zh": {
+          "name": "rt交互作用",
+          "description": "反应时间与外部信息性质的交互作用"
+        },
+        "ar": {
+          "name": "تفاعل rt",
+          "description": "تفاعل زمن رد الفعل مع طبيعة المعلومات الخارجية"
+        }
+      }
     },
     {
       "name": "superior occipital gyrus",
       "from": "occipital gyrus",
       "verb": "kind of",
-      "to": "superior"
+      "to": "superior",
+      "translations": {
+        "de": {
+          "name": "Gyrus occipitalis superior"
+        },
+        "it": {
+          "name": "giro occipitale superiore"
+        },
+        "fr": {
+          "name": "gyrus occipital supérieur"
+        },
+        "es": {
+          "name": "giro occipital superior"
+        },
+        "zh": {
+          "name": "枕上回"
+        },
+        "ar": {
+          "name": "التلفيف القذالي العلوي"
+        }
+      }
     },
     {
       "name": "source x type interaction",
       "from": "interaction",
       "verb": "of",
       "to": "type of information",
-      "description": "interaction of source and type of information"
+      "description": "interaction of source and type of information",
+      "translations": {
+        "de": {
+          "name": "Interaktion Quelle x Typ",
+          "description": "Interaktion von Quelle und Informationstyp"
+        },
+        "it": {
+          "name": "interazione fonte x tipo",
+          "description": "interazione tra fonte e tipo di informazione"
+        },
+        "fr": {
+          "name": "interaction source x type",
+          "description": "interaction entre la source et le type d'information"
+        },
+        "es": {
+          "name": "interacción fuente x tipo",
+          "description": "interacción entre la fuente y el tipo de información"
+        },
+        "zh": {
+          "name": "来源x类型交互作用",
+          "description": "来源与信息类型的交互作用"
+        },
+        "ar": {
+          "name": "تفاعل المصدر x النوع",
+          "description": "التفاعل بين المصدر ونوع المعلومات"
+        }
+      }
     },
     {
       "name": "right intraparietal sulcus",
       "from": "intraparietal sulcus",
       "verb": "kind of",
       "to": "right",
-      "description": "brain region, right intraparietal sulcus"
+      "description": "brain region, right intraparietal sulcus",
+      "translations": {
+        "de": {
+          "name": "rechter Sulcus intraparietalis",
+          "description": "Hirnregion, rechter Sulcus intraparietalis"
+        },
+        "it": {
+          "name": "solco intraparietale destro",
+          "description": "regione cerebrale, solco intraparietale destro"
+        },
+        "fr": {
+          "name": "sillon intrapariétal droit",
+          "description": "région cérébrale, sillon intrapariétal droit"
+        },
+        "es": {
+          "name": "surco intraparietal derecho",
+          "description": "región cerebral, surco intraparietal derecho"
+        },
+        "zh": {
+          "name": "右侧顶内沟",
+          "description": "脑区，右侧顶内沟"
+        },
+        "ar": {
+          "name": "التلم داخل الجداري الأيمن",
+          "description": "منطقة دماغية، التلم داخل الجداري الأيمن"
+        }
+      }
     },
     {
       "name": "right caudate head",
       "from": "caudate head",
       "verb": "kind of",
       "to": "right",
-      "description": "brain region, head of the caudate nucleus"
+      "description": "brain region, head of the caudate nucleus",
+      "translations": {
+        "de": {
+          "name": "rechter Kopf des Nucleus caudatus",
+          "description": "Hirnregion, Kopf des Nucleus caudatus"
+        },
+        "it": {
+          "name": "testa del nucleo caudato destro",
+          "description": "regione cerebrale, testa del nucleo caudato"
+        },
+        "fr": {
+          "name": "tête du noyau caudé droit",
+          "description": "région cérébrale, tête du noyau caudé"
+        },
+        "es": {
+          "name": "cabeza del núcleo caudado derecho",
+          "description": "región cerebral, cabeza del núcleo caudado"
+        },
+        "zh": {
+          "name": "右侧尾状核头",
+          "description": "脑区，尾状核头部"
+        },
+        "ar": {
+          "name": "رأس النواة المذنبة اليمنى",
+          "description": "منطقة دماغية، رأس النواة المذنبة"
+        }
+      }
     },
     {
       "name": "ROI sphere centre",
       "from": "centre",
       "verb": "of",
       "to": "ROI sphere",
-      "description": "centre of the region-of-interest sphere"
+      "description": "centre of the region-of-interest sphere",
+      "translations": {
+        "de": {
+          "name": "Mittelpunkt der ROI-Kugel",
+          "description": "Mittelpunkt der Kugel der Region von Interesse"
+        },
+        "it": {
+          "name": "centro della sfera ROI",
+          "description": "centro della sfera della regione di interesse"
+        },
+        "fr": {
+          "name": "centre de la sphère de la ROI",
+          "description": "centre de la sphère de la région d'intérêt"
+        },
+        "es": {
+          "name": "centro de la esfera de la ROI",
+          "description": "centro de la esfera de la región de interés"
+        },
+        "zh": {
+          "name": "感兴趣区球体中心",
+          "description": "感兴趣区球体的中心"
+        },
+        "ar": {
+          "name": "مركز كرة منطقة الاهتمام",
+          "description": "مركز كرة منطقة الاهتمام"
+        }
+      }
     },
     {
       "name": "left superior occipital gyrus",
       "from": "superior occipital gyrus",
       "verb": "kind of",
       "to": "left (MNI)",
-      "description": "brain region"
+      "description": "brain region",
+      "translations": {
+        "de": {
+          "name": "linker Gyrus occipitalis superior",
+          "description": "Hirnregion"
+        },
+        "it": {
+          "name": "giro occipitale superiore sinistro",
+          "description": "regione cerebrale"
+        },
+        "fr": {
+          "name": "gyrus occipital supérieur gauche",
+          "description": "région cérébrale"
+        },
+        "es": {
+          "name": "giro occipital superior izquierdo",
+          "description": "región cerebral"
+        },
+        "zh": {
+          "name": "左侧枕上回",
+          "description": "脑区"
+        },
+        "ar": {
+          "name": "التلفيف القذالي العلوي الأيسر",
+          "description": "منطقة دماغية"
+        }
+      }
     },
     {
       "name": "right superior occipital gyrus",
       "from": "superior occipital gyrus",
       "verb": "kind of",
       "to": "right",
-      "description": "brain region"
+      "description": "brain region",
+      "translations": {
+        "de": {
+          "name": "rechter Gyrus occipitalis superior",
+          "description": "Hirnregion"
+        },
+        "it": {
+          "name": "giro occipitale superiore destro",
+          "description": "regione cerebrale"
+        },
+        "fr": {
+          "name": "gyrus occipital supérieur droit",
+          "description": "région cérébrale"
+        },
+        "es": {
+          "name": "giro occipital superior derecho",
+          "description": "región cerebral"
+        },
+        "zh": {
+          "name": "右侧枕上回",
+          "description": "脑区"
+        },
+        "ar": {
+          "name": "التلفيف القذالي العلوي الأيمن",
+          "description": "منطقة دماغية"
+        }
+      }
     }
   ],
   "formulas": [
@@ -1342,7 +5466,33 @@
       "assigned": [
         "group incorrect error rate",
         "computer incorrect error rate"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für den Fehlerfaktor sozialer Konformität",
+          "description": "wie viel Mal häufiger eine Person eine falsche Antwort übernimmt, wenn sie von einer Gruppe von Menschen kommt, als wenn sie von Computern kommt, aus der Studie zur mentalen Rotation von Berns"
+        },
+        "it": {
+          "name": "formula del fattore di errore del conformismo sociale",
+          "description": "quante volte più spesso una persona adotta una risposta sbagliata quando proviene da un gruppo di persone rispetto a quando proviene da computer, dallo studio sulla rotazione mentale di Berns"
+        },
+        "fr": {
+          "name": "formule du facteur d'erreur du conformisme social",
+          "description": "combien de fois plus souvent une personne adopte une réponse fausse lorsqu'elle provient d'un groupe de personnes que lorsqu'elle provient d'ordinateurs, d'après l'étude de Berns sur la rotation mentale"
+        },
+        "es": {
+          "name": "fórmula del factor de error de la conformidad social",
+          "description": "cuántas veces más a menudo una persona adopta una respuesta errónea cuando procede de un grupo de personas que cuando procede de computadoras, según el estudio de rotación mental de Berns"
+        },
+        "zh": {
+          "name": "社会从众错误因子公式",
+          "description": "一个人采纳来自一群人的错误答案的频率是采纳来自计算机的错误答案的多少倍，出自Berns的心理旋转研究"
+        },
+        "ar": {
+          "name": "صيغة عامل الخطأ للامتثال الاجتماعي",
+          "description": "كم مرة يتبنى الشخص إجابة خاطئة أكثر عندما تأتي من مجموعة من الناس مقارنةً بما إذا جاءت من الحواسيب، من دراسة Berns حول التدوير الذهني"
+        }
+      }
     },
     {
       "name": "conformity error increase formula",
@@ -1352,7 +5502,33 @@
       "assigned": [
         "group incorrect error rate",
         "baseline error rate"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für den konformitätsbedingten Fehleranstieg",
+          "description": "der zusätzliche Anteil falscher Antworten, der durch die falschen Antworten einer Gruppe verursacht wird, die Fehlerrate unter Gruppendruck minus die Fehlerrate beim Antworten allein"
+        },
+        "it": {
+          "name": "formula dell'aumento degli errori da conformismo",
+          "description": "la quota aggiuntiva di risposte sbagliate causata dalle risposte sbagliate di un gruppo, il tasso di errore sotto la pressione del gruppo meno il tasso di errore quando si risponde da soli"
+        },
+        "fr": {
+          "name": "formule de l'augmentation des erreurs par conformisme",
+          "description": "la part supplémentaire de réponses fausses causée par les réponses fausses d'un groupe, le taux d'erreur sous la pression du groupe moins le taux d'erreur lorsqu'on répond seul"
+        },
+        "es": {
+          "name": "fórmula del aumento de errores por conformidad",
+          "description": "la proporción adicional de respuestas erróneas causada por las respuestas erróneas de un grupo, la tasa de error bajo la presión del grupo menos la tasa de error al responder solo"
+        },
+        "zh": {
+          "name": "从众错误增幅公式",
+          "description": "由群体的错误答案引起的额外错误答案比例，即群体压力下的错误率减去独自作答时的错误率"
+        },
+        "ar": {
+          "name": "صيغة زيادة الخطأ بسبب الامتثال",
+          "description": "الحصة الإضافية من الإجابات الخاطئة الناجمة عن الإجابات الخاطئة لمجموعة، أي معدل الخطأ تحت ضغط المجموعة ناقص معدل الخطأ عند الإجابة منفردًا"
+        }
+      }
     },
     {
       "name": "self accuracy regression formula",
@@ -1362,21 +5538,99 @@
       "assigned": [
         "self rated group accuracy",
         "self rated computer accuracy"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Regressionsformel der selbst eingeschätzten Genauigkeit",
+          "description": "die Regressionsgerade der selbst eingeschätzten Genauigkeit auf die tatsächliche Genauigkeit in der Studie von Berns, die zeigt, dass Menschen eine niedrige Genauigkeit überschätzen und eine hohe unterschätzen"
+        },
+        "it": {
+          "name": "formula di regressione dell'accuratezza autovalutata",
+          "description": "la retta di regressione dell'accuratezza autovalutata sull'accuratezza effettiva nello studio di Berns, che mostra che le persone sovrastimano un'accuratezza bassa e sottostimano un'accuratezza alta"
+        },
+        "fr": {
+          "name": "formule de régression de l'exactitude autoévaluée",
+          "description": "la droite de régression de l'exactitude autoévaluée sur l'exactitude réelle dans l'étude de Berns, qui montre que les gens surestiment une exactitude faible et sous-estiment une exactitude élevée"
+        },
+        "es": {
+          "name": "fórmula de regresión de la exactitud autoevaluada",
+          "description": "la recta de regresión de la exactitud autoevaluada sobre la exactitud real en el estudio de Berns, que muestra que las personas sobrestiman una exactitud baja y subestiman una exactitud alta"
+        },
+        "zh": {
+          "name": "自评准确性回归公式",
+          "description": "Berns研究中自评准确性对实际准确性的回归线，表明人们高估低准确性而低估高准确性"
+        },
+        "ar": {
+          "name": "صيغة انحدار الدقة الذاتية",
+          "description": "خط انحدار الدقة المقيَّمة ذاتيًا على الدقة الفعلية في دراسة Berns، الذي يبيّن أن الناس يبالغون في تقدير الدقة المنخفضة ويقللون من تقدير الدقة العالية"
+        }
+      }
     },
     {
       "name": "self accuracy origin formula",
       "description": "the simplified relation of the self-rated to the actual accuracy through the origin, which says that people rate themselves about 10 percent worse than they are",
       "expression": "\"self\" = 0.90 * \"actual\"",
       "latex": "S = 0.90 \\cdot A",
-      "assigned": []
+      "assigned": [],
+      "translations": {
+        "de": {
+          "name": "Ursprungsformel der selbst eingeschätzten Genauigkeit",
+          "description": "die vereinfachte Beziehung der selbst eingeschätzten zur tatsächlichen Genauigkeit durch den Ursprung, nach der sich Menschen etwa 10 Prozent schlechter einschätzen, als sie sind"
+        },
+        "it": {
+          "name": "formula per l'origine dell'accuratezza autovalutata",
+          "description": "la relazione semplificata tra l'accuratezza autovalutata e quella effettiva passante per l'origine, secondo cui le persone si valutano circa il 10 percento peggio di quanto siano"
+        },
+        "fr": {
+          "name": "formule par l'origine de l'exactitude autoévaluée",
+          "description": "la relation simplifiée de l'exactitude autoévaluée à l'exactitude réelle passant par l'origine, selon laquelle les gens s'évaluent environ 10 pour cent moins bien qu'ils ne le sont"
+        },
+        "es": {
+          "name": "fórmula por el origen de la exactitud autoevaluada",
+          "description": "la relación simplificada de la exactitud autoevaluada con la exactitud real a través del origen, según la cual las personas se valoran aproximadamente un 10 por ciento peor de lo que son"
+        },
+        "zh": {
+          "name": "自评准确性过原点公式",
+          "description": "自评准确性与实际准确性之间经过原点的简化关系，表明人们对自己的评价比实际差约10%"
+        },
+        "ar": {
+          "name": "صيغة الدقة الذاتية عبر نقطة الأصل",
+          "description": "العلاقة المبسطة بين الدقة المقيَّمة ذاتيًا والدقة الفعلية عبر نقطة الأصل، والتي تفيد بأن الناس يقيّمون أنفسهم أسوأ بنحو 10 في المئة مما هم عليه"
+        }
+      }
     }
   ],
   "sources": [
     {
       "name": "Berns paper",
       "description": "Berns GS, Chappelow J, Zink CF, Pagnoni G, Martin-Skurski ME, Richards J (2005): Neurobiological Correlates of Social Conformity and Independence During Mental Rotation. Biol Psychiatry 58:245-253",
-      "doi": "10.1016/j.biopsych.2005.04.012"
+      "doi": "10.1016/j.biopsych.2005.04.012",
+      "translations": {
+        "de": {
+          "name": "Artikel von Berns",
+          "description": "Berns GS, Chappelow J, Zink CF, Pagnoni G, Martin-Skurski ME, Richards J (2005): Neurobiological Correlates of Social Conformity and Independence During Mental Rotation. Biol Psychiatry 58:245-253"
+        },
+        "it": {
+          "name": "articolo di Berns",
+          "description": "Berns GS, Chappelow J, Zink CF, Pagnoni G, Martin-Skurski ME, Richards J (2005): Neurobiological Correlates of Social Conformity and Independence During Mental Rotation. Biol Psychiatry 58:245-253"
+        },
+        "fr": {
+          "name": "article de Berns",
+          "description": "Berns GS, Chappelow J, Zink CF, Pagnoni G, Martin-Skurski ME, Richards J (2005): Neurobiological Correlates of Social Conformity and Independence During Mental Rotation. Biol Psychiatry 58:245-253"
+        },
+        "es": {
+          "name": "artículo de Berns",
+          "description": "Berns GS, Chappelow J, Zink CF, Pagnoni G, Martin-Skurski ME, Richards J (2005): Neurobiological Correlates of Social Conformity and Independence During Mental Rotation. Biol Psychiatry 58:245-253"
+        },
+        "zh": {
+          "name": "Berns论文",
+          "description": "Berns GS, Chappelow J, Zink CF, Pagnoni G, Martin-Skurski ME, Richards J (2005): Neurobiological Correlates of Social Conformity and Independence During Mental Rotation. Biol Psychiatry 58:245-253"
+        },
+        "ar": {
+          "name": "ورقة Berns البحثية",
+          "description": "Berns GS, Chappelow J, Zink CF, Pagnoni G, Martin-Skurski ME, Richards J (2005): Neurobiological Correlates of Social Conformity and Independence During Mental Rotation. Biol Psychiatry 58:245-253"
+        }
+      }
     }
   ],
   "values": [

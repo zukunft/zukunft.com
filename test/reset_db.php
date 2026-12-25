@@ -2,10 +2,10 @@
 
 /*
 
-    reset_db.php - drop and recreate the database.
+    reset_db.php - set up an empty database and, only in dev, drop and recreate an existing one.
     ------------
 
-    TODO Prio 1 FOR DEVELOPMENT ONLY! Remove completely before production.
+    In prod and test a database with any table is never changed (sql_db::setup_db, db_check::reset_allowed).
 
 
     This file is part of zukunft.com - calc with words
@@ -59,7 +59,14 @@ include_once test_paths::UTILS . 'all_tests.php';
 
 include_once test_paths::CREATE . 'test_db_load.php';
 
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
+
+include_once paths::DB . 'db_check.php';
+include_once paths::MODEL_SYSTEM . 'job_runner.php';
+
+use Zukunft\ZukunftCom\main\php\cfg\db\db_check;
 use Zukunft\ZukunftCom\main\php\cfg\log_text\text_log_format;
+use Zukunft\ZukunftCom\main\php\cfg\system\job_runner;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\test\php\create\test_db_load;
 use Zukunft\ZukunftCom\test\php\utils\all_tests;
@@ -69,9 +76,13 @@ global $db_con;
 // init main objects
 $msg = new user_message();
 
+// this script is the setup of a new prod or test pod, so it may fill an empty database; only this process and not the
+// .env allows it, so that no page call and no job sets up the database at the same time (db_check::setup_allowed)
+putenv(ENV_DB_SETUP . '=' . ENV_DB_SETUP_ON);
+
 // open database and display header
 $app = new test_app();
-$db_con = $app->start("db reset", $msg, true);
+$db_con = $app->start(test_app::DB_RESET, $msg, true);
 
 if ($db_con->is_open()) {
 
@@ -95,7 +106,10 @@ if ($db_con->is_open()) {
             $msg_ui = new user_message_ui($usr_ui);
             $ui->load_dummy_cache_from_test_resources($msg_ui, file_get_contents(test_files::TYPE_LISTS_CACHE));
 
-            if (getenv(ENVIRONMENT) == ENV_DEV) {
+            if (getenv(ENVIRONMENT) == ENV_DEV and !new db_check()->check_reset($db_con, $msg)) {
+                // e.g. a wrong ENV in the .env of a prod pod
+                test_app::stop_refused_reset($msg);
+            } elseif (getenv(ENVIRONMENT) == ENV_DEV) {
 
                 // run the unit tests and reset the database
                 $t = new all_tests();
@@ -149,9 +163,12 @@ if ($db_con->is_open()) {
                     $t->dsp_result();
                 }
             } elseif (getenv(ENVIRONMENT) == ENV_UA) {
-                echo 'planned is an automatic copy from the corresponding production database to this user acceptance test database, but it is not yet implemented' . "\n";
+                echo 'a user acceptance test database is not reset, but replaced by a copy of the related production database with script/copy_prod_db.sh' . "\n";
+                // the errors of the setup by the db check, which the install counts
+                $t->dsp_internal_errors();
             } else {
                 echo 'Only admin users are allowed to reset the database' . "\n";
+                $t->dsp_internal_errors();
             }
 
         } else {
@@ -161,4 +178,8 @@ if ($db_con->is_open()) {
 
     // Closing connection
     $app->end($db_con, false);
+} else {
+    // never end silently, because the install would else go on with an empty database
+    echo 'The database has not been set up, because it could not be opened or its check has failed' . "\n";
+    exit(job_runner::EXIT_ERROR);
 }

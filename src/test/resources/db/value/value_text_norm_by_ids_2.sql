@@ -1,4 +1,4 @@
-PREPARE value_text_norm_by_ids_2 (text[]) AS
+PREPARE value_text_norm_by_ids_2 (bigint[]) AS
     SELECT     group_id,
                text_value,
                source_id,

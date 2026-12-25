@@ -274,6 +274,8 @@ class html_base
     const string CLASS_MAIN = 'main-container';
     // a markdown document of /docs/ (see docs_page)
     const string CLASS_DOC = 'doc-page';
+    // the browser takes the writing direction from the first letter of the text
+    const string DIRECTION_AUTO = 'dir="auto"';
     const string CLASS_FOOTER = 'site-footer';
     // the start of a page shown while the page is created (see loading_start)
     const string CLASS_LOADING = 'page-loading';
@@ -312,6 +314,8 @@ class html_base
     const string CLASS_WELCOME_SECTION = 'welcome-section';
     // the text above the search field of the start page
     const string CLASS_SEARCH_TEXT_SECTION = 'search-text-section';
+    // the rest of the search text below the search field of the start page in a smaller font
+    const string CLASS_SEARCH_HINT_SECTION = 'search-hint-section';
     const string CLASS_CONTAINER = 'container';
     // the css-only tab box classes (see tab_box and the matching :target rules in style_html.css)
     const string CLASS_TABS = 'css-tabs';
@@ -353,6 +357,15 @@ class html_base
     // writes the search text of config.yaml (see start_page)
     const string SEARCH_TEXT_BEGIN = '<!-- search text: written by the test run from config.yaml -->';
     const string SEARCH_TEXT_END = '<!-- search text end -->';
+    // the html comments below the search field of the static start page index.html, between which the test run
+    // writes the part of the search text of config.yaml after SEARCH_PLACEHOLDER (see start_page)
+    const string SEARCH_HINT_BEGIN = '<!-- search hint: written by the test run from config.yaml -->';
+    const string SEARCH_HINT_END = '<!-- search hint end -->';
+    // the placeholder in the search text of config.yaml for the place of the search field: the text before it is
+    // shown above the field and the text after it below the field, so that a translation keeps both parts together
+    const string SEARCH_PLACEHOLDER = '{search}';
+    // the text above and the text below the search field, so a second placeholder stays in the text below
+    const int SEARCH_TEXT_PARTS = 2;
     // the html comments above the signup and the login button of the static start page index.html, between which
     // the test run writes the login text of config.yaml (see start_page)
     const string LOGIN_TEXT_BEGIN = '<!-- login text: written by the test run from config.yaml -->';
@@ -365,6 +378,8 @@ class html_base
     const string LANGUAGES_END = '<!-- languages end -->';
     // the line of the links to the major languages in the footer of the start page
     const string CLASS_LANGUAGE_LINKS = 'language-links';
+    // a list of links in up to seven columns without dots e.g. the list of all languages
+    const string CLASS_LIST_COLUMNS = 'list-columns';
     // the placeholder in a text of the start page of config.yaml for the link to the idea and introduction of
     // zukunft.com (docs/idea_and_intro.md), whose text is the intro link of config.yaml
     const string INTRO_PLACEHOLDER = '{intro}';
@@ -433,12 +448,13 @@ class html_base
     }
 
     /**
-     * @param int $msk_id the id of the view that the forward page opens e.g. views::SYSTEM_CONFIG_ID
+     * @param string $msk_code_id the code id of the view that the forward page opens e.g. views::SYSTEM_CONFIG, because
+     *                            the static page is the same on every pod, but the id of the view can differ
      * @return string the html code of the static forward page in the docroot e.g. of /settings
      */
-    function forward_page(int $msk_id): string
+    function forward_page(string $msk_code_id): string
     {
-        return sprintf(self::FORWARD_PAGE, api::MAIN_SCRIPT . url_var::PAR, url_var::MASK, $msk_id);
+        return sprintf(self::FORWARD_PAGE, api::MAIN_SCRIPT . url_var::PAR, url_var::MASK, $msk_code_id);
     }
 
     /**
@@ -458,7 +474,8 @@ class html_base
      * @param string $page the html code of the start page e.g. of index.html
      * @param array $pin_lst the pinned views by url name, each with the url, name and tooltip of config.yaml
      * @param array $texts the texts of config.yaml by their key of triples::START_TEXTS e.g. the welcome text
-     *                     below the logo, a missing or empty text without a block
+     *                     below the logo, a missing or empty text without a block; the search text up to
+     *                     SEARCH_PLACEHOLDER above the search field and the rest below it
      * @param array $lan_lst the local names of the major languages by their code id e.g. ["ar" => "العربية"]
      * @param string $lan the code id of the language of the page e.g. languages::TRANSLATE for index_de.html, which
      *                    the texts and the pinned views already have and whose labels and links are written here
@@ -485,13 +502,31 @@ class html_base
         $result = $this->static_page($page, $msg);
         $result = $this->static_block($result, self::PINNED_VIEWS_BEGIN, self::PINNED_VIEWS_END, $pinned);
         $result = $this->static_block($result, self::PINNED_LINKS_BEGIN, self::PINNED_LINKS_END, $pinned_links);
+        $intro = $texts[triples::INTRO_LINK] ?? '';
+        [$search, $hint] = $this->search_text_parts($texts[triples::SEARCH_TEXT] ?? '');
+        $block_texts = [triples::SEARCH_TEXT => $search] + $texts;
         foreach (self::START_TEXT_BLOCKS as $key => [$begin, $end, $class]) {
             $result = $this->static_block($result, $begin, $end,
-                $this->start_text($texts[$key] ?? '', $class, $texts[triples::INTRO_LINK] ?? ''));
+                $this->start_text($block_texts[$key] ?? '', $class, $intro, $lan));
         }
+        $hint_block = $this->start_text($hint, self::CLASS_SEARCH_HINT_SECTION, $intro, $lan);
+        $result = $this->static_block($result, self::SEARCH_HINT_BEGIN, self::SEARCH_HINT_END, $hint_block);
         $languages = $this->start_languages($lan_lst, $lan);
         $result = $this->static_block($result, self::LANGUAGES_BEGIN, self::LANGUAGES_END, $languages);
         return $this->start_labels($result, $lan);
+    }
+
+    /**
+     * @param string $text the search text of config.yaml e.g. "Use the field below … {search} Do not yet expect …"
+     * @return array the text above the search field and the text below it, '' without SEARCH_PLACEHOLDER, so that a
+     *               search text without it is shown above the field as before
+     */
+    private function search_text_parts(string $text): array
+    {
+        $parts = explode(self::SEARCH_PLACEHOLDER, $text, self::SEARCH_TEXT_PARTS);
+        // without the spaces around the placeholder, which would else end the text above and start the one below
+        $result = [trim($parts[0]), trim($parts[1] ?? '')];
+        return $result;
     }
 
     /**
@@ -528,7 +563,8 @@ class html_base
         global $mtr;
         $placeholder = htmlspecialchars($mtr->txt(msg_id::START_PAGE_SEARCH_PLACEHOLDER, $lan), ENT_QUOTES);
         // a get form drops the parameters of its action url, so the view and the language are hidden fields
-        $result = $this->form_hidden(url_var::MASK, (string)views::WORD_FIND_ID);
+        // and the view is named by its code id, because the static page is the same on every pod
+        $result = $this->form_hidden(url_var::MASK, views::WORD_FIND);
         if ($lan != languages::DEFAULT) {
             $result .= $this->form_hidden(url_var::LANGUAGE, $lan);
         }
@@ -564,13 +600,28 @@ class html_base
      */
     private function start_view_button(string $msk_code_id, string $name, string $lan): string
     {
-        $url = api::MAIN_SCRIPT . url_var::PAR . url_var::MASK . url_var::EQ . $msk_code_id
-            . url_var::ADD . url_var::BACK . url_var::START_PAGE . url_var::EQ . url_var::TRUE;
-        return $this->ref($this->start_link_url($url, $lan), $name, css_class: self::CLASS_BUTTON, with_user: false);
+        $url = $this->start_view_url($msk_code_id, $lan);
+        $result = $this->ref($url, $name, css_class: self::CLASS_BUTTON, with_user: false);
+        return $result;
     }
 
     /**
-     * @param string $url the target of a link of the static start page e.g. api::MAIN_SCRIPT
+     * @param string $msk_code_id the code id of the view e.g. views::LOGIN, because the view id changes if the views
+     *                            are re-pinned, but the static start page is written only by the next test run
+     * @param string $lan the code id of the language of the page e.g. languages::TRANSLATE
+     * @return string the url of the view in the language of the page with the static start page as its back target
+     */
+    private function start_view_url(string $msk_code_id, string $lan): string
+    {
+        $url = api::MAIN_SCRIPT . url_var::PAR . url_var::MASK . url_var::EQ . $msk_code_id
+            . url_var::ADD . url_var::BACK . url_var::START_PAGE . url_var::EQ . url_var::TRUE;
+        $result = $this->start_link_url($url, $lan);
+        return $result;
+    }
+
+    /**
+     * @param string $url the target of a link of the static start page e.g. api::MAIN_SCRIPT or of a link to a script
+     *                    that is no view e.g. api::ABOUT_SCRIPT, to which url_with_language adds no language
      * @param string $lan the code id of the language of the page e.g. languages::TRANSLATE
      * @return string the url with the language of the page e.g. '/http/view.php?q=de', unchanged for the default
      *                language, because the views show it without a language in the url
@@ -621,12 +672,13 @@ class html_base
     /**
      * @param array $lan_lst the local names of the major languages by their code id e.g. ["ar" => "العربية"]
      * @param string $lan the code id of the language of the page e.g. languages::TRANSLATE
-     * @return string the html code of the line with the icon of the language menu and per language its local name,
-     *                linked to the start page of the language and for the language of the page marked as the current
-     *                one without a link, '' without a language
+     * @return string the html code of the line with the icon of the language menu, linked to the view of all
+     *                languages, and per language its local name, linked to the start page of the language and for the
+     *                language of the page marked as the current one without a link, '' without a language
      */
     private function start_languages(array $lan_lst, string $lan): string
     {
+        global $mtr;
         $links = [];
         foreach ($lan_lst as $code_id => $local_name) {
             if ($code_id == $lan) {
@@ -636,23 +688,40 @@ class html_base
                 $links[] = $this->ref(self::start_page_url($code_id), $local_name, with_user: false);
             }
         }
-        $icon = '<' . self::I . ' ' . self::CLASS_HTML . '="' . icons::GLOBE . '"></' . self::I . '> ';
-        return $links == [] ? '' : $this->div($icon . implode(' &middot; ', $links), self::CLASS_LANGUAGE_LINKS);
+        $icon = '<' . self::I . ' ' . self::CLASS_HTML . '="' . icons::GLOBE . '"></' . self::I . '>';
+        // e.g. for a language that the line does not show; the title, because the icon has no text
+        $url = $this->start_view_url(views::LANGUAGE_SELECT, $lan);
+        $title = $mtr->txt(msg_id::TITLE_LANGUAGE_SELECT, $lan);
+        $icon_link = $this->ref($url, $icon, $title, name_is_html: true, with_user: false);
+        $result = '';
+        if ($links != []) {
+            // the space outside the link, so that it is not underlined
+            $line = $icon_link . ' ' . implode(' &middot; ', $links);
+            $result = $this->div($line, self::CLASS_LANGUAGE_LINKS);
+        }
+        return $result;
     }
 
     /**
      * @param string $text a text of the start page of config.yaml e.g. the welcome text
      * @param string $class the class of its block e.g. self::CLASS_WELCOME_SECTION, '' for the paragraph only
      * @param string $intro the text of the link to the idea and introduction instead of INTRO_PLACEHOLDER, '' for
-     *                      no link
+     *                      no link and no line break
+     * @param string $lan the code id of the language of the page, in which the link opens the idea and introduction
      * @return string the html code of the text as a paragraph with the version of version.txt instead of
-     *                VERSION_PLACEHOLDER and the link to the idea instead of INTRO_PLACEHOLDER, '' without a text, so
-     *                no empty block
+     *                VERSION_PLACEHOLDER and the link to the idea on a line of its own instead of INTRO_PLACEHOLDER,
+     *                '' without a text, so no empty block
      */
-    private function start_text(string $text, string $class, string $intro = ''): string
+    private function start_text(string $text, string $class, string $intro, string $lan): string
     {
         $md = new markdown();
-        $link = $intro == '' ? '' : $this->ref($md->doc_url(markdown::DOC_INTRO), $intro, with_user: false);
+        $link = '';
+        if ($intro != '') {
+            $url = $md->doc_url(markdown::DOC_INTRO, $lan);
+            $ref = $this->ref($url, $intro, with_user: false);
+            // on a line of its own, so that the link stands out of the text around it
+            $link = $this->br() . $ref . $this->br();
+        }
         // the link after the escape, because it is html
         $par = $this->p(str_replace(self::INTRO_PLACEHOLDER, $link,
             $this->esc(str_replace(self::VERSION_PLACEHOLDER, SYSTEM_MINOR_VERSION, $text))));
@@ -956,6 +1025,7 @@ class html_base
      * @param view_menu $mnu what the page knows for the edit menu e.g. the editor and the views of the shown word
      * @param string $edit_lock_tip if not empty the edit icon is grey, opens no menu and shows this tooltip
      *                              e.g. for the documents of /docs/, which only an admin can change
+     * @param string $page_url the url that the language menu opens for a page that is no view e.g. /http/docs.php?doc=faq
      */
     function navbar(
         int       $msk_id = 0,
@@ -964,14 +1034,15 @@ class html_base
         ?string   $usr_role = null,
         bool      $is_admin = false,
         view_menu $mnu = new view_menu(),
-        string    $edit_lock_tip = ''
+        string    $edit_lock_tip = '',
+        string    $page_url = ''
     ): string
     {
         global $ui_sys;
 
         $lan_lst = $ui_sys?->typ_lst_cache?->lan ?? new language_list();
         $html = new html_base();
-        $url = $html->url_back($msk_id);
+        $url = $page_url == '' ? $html->url_back($msk_id) : $page_url;
         $lan_txt = $lan_lst->select_list_item($url);
 
         global $mtr;
@@ -979,7 +1050,7 @@ class html_base
         $result .= '<' . self::FORM . ' ' . self::ACTION . '="' . api::MAIN_SCRIPT . '" ' . self::CLASS_HTML . '="d-flex align-items-center my-2 my-lg-0 flex-grow-1 mx-3">' . "\n";
         // submit the search to the find view as a hidden field so the GET call is e.g. /http/view.php?m=67&pattern=ABB
         // (a query string in the form action would be dropped by the browser on a GET submit)
-        $result .= $this->form_hidden(url_var::MASK, (string)views::WORD_FIND_ID) . "\n";
+        $result .= $this->form_view_hidden(views::WORD_FIND) . "\n";
         $result .= $this->form_user();
         $result .= '<' . self::LABEL . ' ' . self::FOR . '="kp" ' . self::CLASS_HTML . '="visually-hidden">' . $mtr->txt(msg_id::NAVBAR_SEARCH) . '</' . self::LABEL . '>' . "\n";
         $result .= '<' . self::INPUT . ' ' . self::CLASS_HTML . '="form-control me-2" ' . self::TYPE . '="search" ' . self::NAME . '="pattern" ' . self::ID . '="kp" ' . self::PLACEHOLDER . '="' . $mtr->txt(msg_id::NAVBAR_SEARCH_PLACEHOLDER) . '" ' . self::STYLE . '="min-width: 40vw; max-width: 800px;">' . "\n";
@@ -1057,15 +1128,14 @@ class html_base
         $result .= $this->list_item($this->ref('?view=more', msg_id::AND_MORE->text(), $more_tip)) . "\n";
         // changing or adding a view below one sub header like the entries of the page
         $result .= $this->list_item(msg_id::NAVBAR_CUSTOMIZE->text(), styles::MENU_HEADER) . "\n";
-        $url_msk_edit = $this->url_with_back(api::MAIN_SCRIPT
-            . '?' . url_var::MASK . '=' . views::VIEW_EDIT_ID
+        $url_msk_edit = $this->url_with_back($this->view_url(views::VIEW_EDIT)
             . '&' . url_var::ID . '=' . $msk_id, $url_array);
         $result .= $this->list_item($this->ref($url_msk_edit, msg_id::NAVBAR_CHANGE_VIEW->text(),
                 msg_id::NAVBAR_CHANGE_VIEW_TIP->text())) . "\n";
-        $url_msk_add = $this->url_with_back(api::MAIN_SCRIPT
-            . '?' . url_var::MASK . '=' . views::VIEW_ADD_ID, $url_array);
+        $url_msk_add = $this->url_with_back($this->view_url(views::VIEW_ADD), $url_array);
         $add_tip = $this->tip_with_names(msg_id::NAVBAR_ADD_VIEW_TIP, msg_id::NAVBAR_ADD_VIEW_FOR_TIP, $mnu->obj_name);
         $result .= $this->list_item($this->ref($url_msk_add, msg_id::NAVBAR_ADD_VIEW->text(), $add_tip)) . "\n";
+        $result .= $this->import_items($url_array, $is_admin);
         // the im- and export of the page e.g. the csv download of its table below its own sub header
         if ($mnu->export_items != '') {
             $result .= $this->list_item(msg_id::NAVBAR_IM_EXPORT->text(), styles::MENU_HEADER) . "\n";
@@ -1076,6 +1146,28 @@ class html_base
             $result .= $this->list_item($this->ref(api::SERVER_ADMIN_SCRIPT, msg_id::NAVBAR_SERVER_ADMIN->text())) . "\n";
         }
         return $this->list_unsorted($result);
+    }
+
+    /**
+     * the import of a json file as the own data for every user and of the users for an admin below one sub header;
+     * both open the file selector of the import view
+     * @param array $url_array the current request parameters used to build back-navigation links
+     * @param bool $is_admin true to offer the import of users
+     * @return string the html of the sub header and the menu entries
+     */
+    private function import_items(array $url_array, bool $is_admin): string
+    {
+        $result = $this->list_item(msg_id::NAVBAR_IMPORT->text(), styles::MENU_HEADER) . "\n";
+        $url_imp = $this->url_with_back($this->view_url(views::IMPORT), $url_array);
+        // like the editor grey with the request to log in if the user cannot save a change (import::put_permitted)
+        $imp_name = msg_id::NAVBAR_IMPORT_JSON->text();
+        [$imp_style, $imp_tip] = $this->change_style_and_tip('', $imp_name);
+        $result .= $this->list_item($this->ref($url_imp, $imp_name, $imp_tip, $imp_style)) . "\n";
+        // the save refuses the users of a user who is no admin (user::import_permitted), so only an admin gets it
+        if ($is_admin) {
+            $result .= $this->list_item($this->ref($url_imp, msg_id::NAVBAR_IMPORT_USERS->text())) . "\n";
+        }
+        return $result;
     }
 
     /**
@@ -1118,7 +1210,8 @@ class html_base
         if ($usr_name !== null) {
             // logout acts on a plain get, so the link carries the anti-csrf token (see request_token_valid);
             // the back target is the last normal page, so the back button of the logout page never repeats a change
-            $url_logout = $this->url_with_token($this->url_with_back(api::LOGOUT_SCRIPT, self::normal_page_array($url_array)));
+            $url_logout = $this->url_with_back($this->view_url(views::LOGOUT), self::normal_page_array($url_array));
+            $url_logout = $this->url_with_token($url_logout);
             $result .= $this->list_item($this->ref($url_logout, $mtr->txt(msg_id::NAVBAR_LOGOUT))) . "\n";
         } else {
             // a page that itself carries a '9'-prefixed back target (e.g. the logout page, see
@@ -1128,9 +1221,9 @@ class html_base
             if ($login_back == []) {
                 $login_back = $url_array;
             }
-            $url_login = $this->url_with_back(api::LOGIN_SCRIPT, $login_back);
+            $url_login = $this->url_with_back($this->view_url(views::LOGIN), $login_back);
             $result .= $this->list_item($this->ref($url_login, $mtr->txt(msg_id::NAVBAR_LOGIN))) . "\n";
-            $url_signup = $this->url_with_back(api::SIGNUP_SCRIPT, $url_array);
+            $url_signup = $this->url_with_back($this->view_url(views::SIGNUP), $url_array);
             $result .= $this->list_item($this->ref($url_signup, $mtr->txt(msg_id::NAVBAR_SIGNUP))) . "\n";
         }
         // only a logged-in user can keep the mode as an own setting, an ip user follows the browser
@@ -1143,12 +1236,12 @@ class html_base
         $result .= $this->list_item($this->ref($url_settings, $mtr->txt(msg_id::NAVBAR_SETTINGS))) . "\n";
         // only a logged-in user can request a job, so an ip user has no job dashboard
         if ($usr_name !== null) {
-            $url_jobs = $this->url_with_back(api::MAIN_SCRIPT . '?' . url_var::MASK . '=' . views::USER_JOBS_ID, $url_array);
+            $url_jobs = $this->url_with_back($this->view_url(views::USER_JOBS), $url_array);
             $result .= $this->list_item($this->ref($url_jobs, $mtr->txt(msg_id::NAVBAR_JOBS))) . "\n";
         }
-        // the view itself is admin only (views::ADMIN_MASK_IDS), the link is just not offered to the others
+        // the view itself is admin only (views::ADMIN_MASK_CODE_IDS), the link is just not offered to the others
         if ($is_admin) {
-            $url_dashboard = $this->url_with_back(api::MAIN_SCRIPT . '?' . url_var::MASK . '=' . views::ADMIN_MAIN_ID, $url_array);
+            $url_dashboard = $this->url_with_back($this->view_url(views::ADMIN_MAIN), $url_array);
             $result .= $this->list_item($this->ref($url_dashboard, $mtr->txt(msg_id::NAVBAR_DASHBOARD))) . "\n";
         }
         return $this->list_unsorted($result);
@@ -1208,7 +1301,7 @@ class html_base
         // the shown mode and the yaml keys of the mode, so that the confirmation can say what has changed from what
         $txt .= $this->form_hidden(url_var::PRE . url_var::NUMERIC_VALUE, (string)$mode);
         $txt .= $this->form_hidden(url_var::CONFIG_KEY, implode(' ', html_base::MODE_PATH));
-        $txt .= $this->form_hidden(url_var::MASK, (string)views::VALUE_EDIT_ID);
+        $txt .= $this->form_view_hidden(views::VALUE_EDIT);
         $txt .= $this->form_hidden(url_var::ID, group_id_url::to_url($val_id));
         $txt .= $this->form_hidden(url_var::STEP, url_var::STEP_CONFIRMED);
         // a submit that reads like the links of the menu, named so that the entry point runs the save
@@ -1427,8 +1520,9 @@ class html_base
         $result .= '<' . self::P . '> ' . "\n";
         if (!$no_about) {
             $url = rest_ctrl::PATH_FIXED . rest_ctrl::URL_ABOUT . rest_ctrl::EXT;
+            $url = $this->start_link_url($url, self::page_language());
             $result .= $this->ref($url, $mtr->txt(msg_id::SYSTEM_TITLE_ABOUT)) . ' &middot; ' . "\n";
-            $result .= $this->ref(api::PRIVACY_SCRIPT, $mtr->txt(msg_id::PRIVACY_POLICY)) . ' &middot; ' . "\n";
+            $result .= $this->privacy() . ' &middot; ' . "\n";
         }
         $result .= $mtr->txt(msg_id::FOOTER_DATA_LICENCE) . ' ';
         $result .= $this->ref(def::LINK_CC0, $mtr->txt(msg_id::CC0), $mtr->txt(msg_id::CC0_LICENSE)) . ' ' . "\n";
@@ -1451,13 +1545,13 @@ class html_base
     // TODO Prio 1 use this everywhere if possible
 
     // the url schemes that are linked; any other scheme e.g. javascript: is never linked
-    const array LINK_SCHEMES = ['http', 'https'];
+    const array LINK_SCHEMES = ['http', 'https', 'mailto'];
 
     /**
      * create the html code for a link
      * the url and the link text are escaped here at the output sink, so that a user supplied
      * url e.g. of a source or reference can neither break the href attribute nor add a script,
-     * and only a http, https or relative url is linked (e.g. a javascript: url is never linked)
+     * and only a http, https, mailto or relative url is linked (e.g. a javascript: url is never linked)
      *
      * @param string $url the target url
      * @param string $name the text shown to the user for the link e.g. 'global warming' to show the triple global warming
@@ -1481,7 +1575,7 @@ class html_base
         }
         if (!$this->url_scheme_allowed($url)) {
             // show the text without the link and report the unexpected scheme
-            log_warning('link to "' . $url . '" is blocked due to the unexpected url scheme');
+            log_warning($this->blocked_link_text($url));
             $result = $name;
         } else {
             $url = $this->url_with_id_var($url);
@@ -1503,13 +1597,27 @@ class html_base
     }
 
     /**
+     * @param string $url the target url of a link with a scheme that is not allowed e.g. javascript:
+     * @return string the warning for the admin that the link is shown as text only
+     */
+    function blocked_link_text(string $url): string
+    {
+        // json encoded, so that e.g. a tab or a line break of the url shows up as \t or \n in the system log
+        $url_txt = json_encode($url, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_INVALID_UTF8_SUBSTITUTE);
+        $result = 'link to ' . $url_txt . ' is blocked due to the unexpected url scheme';
+        return $result;
+    }
+
+    /**
      * @param string $url the target url of a link
      * @return bool true if the url is relative or uses one of the allowed schemes
      */
     private function url_scheme_allowed(string $url): bool
     {
         $result = true;
-        if (preg_match('/^\s*([a-z][a-z0-9+.\-]*):/i', $url, $matches)) {
+        // a browser ignores the control chars and spaces e.g. of 'java\tscript:', so the check does too
+        $url_chk = preg_replace('/[\x00-\x20\x7f]/', '', $url);
+        if (preg_match('/^([a-z][a-z0-9+.\-]*):/i', $url_chk, $matches)) {
             $result = in_array(strtolower($matches[1]), self::LINK_SCHEMES);
         }
         return $result;
@@ -1518,14 +1626,16 @@ class html_base
     /**
      * create the html code to show an object
      *
-     * @param int $msk_id the view id related to the object that should be shown e.g. views::FORMULA_ID
+     * @param int|string $msk the code id of the view related to the object that should be shown e.g. views::FORMULA
+     *                        or the id e.g. of the view of a user
      * @param int $id the object id that should be shown
      * @param string $name the text shown to the user for the link e.g. 'global warming' to show the triple global warming
      * @param string $par additional parameter that could be added to the target url
      * @return string the html
      */
-    function ref_view(int $msk_id, int $id, string $name, string $par = ''): string
+    function ref_view(int|string $msk, int $id, string $name, string $par = ''): string
     {
+        $msk_id = self::view_for_url($msk);
         // $name is always the plain object name shown as the link text, so
         // escape it here to stop a name like '<img src=x onerror=...>' from
         // running when another user browses or searches for the object
@@ -1612,16 +1722,16 @@ class html_base
      * an icon that links to a view of an object, e.g. the edit and the delete icon of a component
      * link shown in the component list of a view
      *
-     * @param int $msk_id the database id of the view to open e.g. views::COMPONENT_LINK_EDIT_ID
+     * @param int|string $msk the code id of the view to open e.g. views::COMPONENT_LINK_EDIT or its database id
      * @param int|string $id the database id of the object to show in that view
      * @param string $icon the icon css class from web/const/icons.php e.g. icons::EDIT
      * @param string $title the hover tooltip of the icon
      * @param array $url_arr the url vars of the calling page for the back link
      * @return string the html code of the icon link
      */
-    function icon_link(int $msk_id, int|string $id, string $icon, string $title, array $url_arr = []): string
+    function icon_link(int|string $msk, int|string $id, string $icon, string $title, array $url_arr = []): string
     {
-        $url = $this->url_back($msk_id, $id, $url_arr);
+        $url = $this->url_back($msk, $id, $url_arr);
         return $this->ref($url, $this->icon($icon), $title, styles::HEADING_ICON_INLINE, true);
     }
 
@@ -1832,7 +1942,71 @@ class html_base
     }
 
     /**
+     * the single place that decides how a url, a hidden field or a link names a view: a system view is named in the
+     * code by its code id, because its database id can differ between the pods, and in a url by its id on this pod
+     *
+     * @param int|string $msk the code id of a system view e.g. views::WORD_EDIT or the id e.g. of the view of a user
+     * @return int|string the id of the view on this pod or the unchanged code id if the view cache is not loaded or
+     *                    does not know the view, because a url with the code id works too (url_mapper::url_to_standard)
+     */
+    static function view_for_url(int|string $msk): int|string
+    {
+        $result = $msk;
+        if (is_string($msk)) {
+            $msk_id = url_var::view_id($msk);
+            if ($msk_id != 0) {
+                $result = $msk_id;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $msk_code_id the code id of the view to call e.g. views::LOGIN
+     * @return string the url of the view without an object e.g. '/http/view.php?m=11'
+     */
+    function view_url(string $msk_code_id): string
+    {
+        return api::MAIN_SCRIPT . url_var::PAR . url_var::MASK . url_var::EQ . self::view_for_url($msk_code_id);
+    }
+
+    /**
+     * the hidden field with the view that a submitted form opens or to which it returns
+     *
+     * @param string $msk_code_id the code id of the view e.g. views::WORD_FIND
+     * @param string $form the id of the form if the field is outside of it
+     * @param string $prefix url_var::BACK for the view to which the form returns
+     * @return string the html code of the hidden field
+     */
+    function form_view_hidden(string $msk_code_id, string $form = '', string $prefix = ''): string
+    {
+        return $this->form_hidden($prefix . url_var::MASK, (string)self::view_for_url($msk_code_id), $form);
+    }
+
+    /**
      * the url of a view for an object with the calling page as the back part
+     *
+     * @param int|string $view the code id of the view to call or its id e.g. of the view of a user
+     * @param int|string $id the id of the object to show, 0 for a view without an object
+     * @param array $url_arr the url parameters of the calling page, which become the
+     *                       '9'-prefixed back part so that the called page can return to it
+     * @param string $id_ext an additional url parameter e.g. to link two objects
+     * @param string $base_url the base url of the pod, empty for a relative url
+     * @return string the url of the view with the id of the view on this pod (see view_for_url)
+     */
+    function url_back(
+        int|string $view,
+        int|string $id = 0,
+        array      $url_arr = [],
+        string     $id_ext = '',
+        string     $base_url = ''
+    ): string
+    {
+        return $this->url_back_as_named(self::view_for_url($view), $id, $url_arr, $id_ext, $base_url);
+    }
+
+    /**
+     * like url_back, but the url names the view as given e.g. m=language_select, so that the url is the same on every pod
      *
      * @param int|string $view the id or the code id of the view to call
      * @param int|string $id the id of the object to show, 0 for a view without an object
@@ -1842,7 +2016,7 @@ class html_base
      * @param string $base_url the base url of the pod, empty for a relative url
      * @return string the url of the view
      */
-    function url_back(
+    function url_back_as_named(
         int|string $view,
         int|string $id = 0,
         array      $url_arr = [],
@@ -1885,7 +2059,7 @@ class html_base
     {
         $url = self::base_url_clean($base_url);
         $url .= rest_ctrl::PATH_FIXED . rest_ctrl::URL_MAIN_SCRIPT . rest_ctrl::EXT . url_var::PAR;
-        $url .= url_var::MASK . url_var::EQ . $view;
+        $url .= url_var::MASK . url_var::EQ . self::view_for_url($view);
         // a string id e.g. the group id of a value is written in its short url form
         if (is_string($id)) {
             $url .= url_var::ADD . url_var::ID . url_var::EQ . rawurlencode(group_id_url::to_url($id));
@@ -1977,45 +2151,45 @@ class html_base
     static function normal_page_array(array $url_arr): array
     {
         $page_arr = self::page_url_array($url_arr);
-        $msk_id = (int)($page_arr[url_var::MASK] ?? 0);
-        if (!self::is_change_mask($msk_id)) {
+        $msk_code_id = url_var::view_code_id($page_arr[url_var::MASK] ?? 0);
+        if (!self::is_change_mask($msk_code_id)) {
             return $page_arr;
         }
         $back_arr = self::page_url_array(self::url_par_from_back_part($url_arr));
-        $back_msk_id = (int)($back_arr[url_var::MASK] ?? 0);
-        if ($back_arr != [] and !self::is_change_mask($back_msk_id)) {
+        $back_code_id = url_var::view_code_id($back_arr[url_var::MASK] ?? 0);
+        if ($back_arr != [] and !self::is_change_mask($back_code_id)) {
             $result = $back_arr;
         } else {
-            $result = self::object_page_array($url_arr, $msk_id);
+            $result = self::object_page_array($url_arr, $msk_code_id);
         }
         return $result;
     }
 
     /**
-     * @param int $msk_id the id of the view mask
+     * @param string $msk_code_id the code id of the view mask
      * @return bool true if the mask adds, changes or deletes an object or confirms such a change
      */
-    private static function is_change_mask(int $msk_id): bool
+    private static function is_change_mask(string $msk_code_id): bool
     {
-        return (in_array($msk_id, views::CHANGE_MASKS_IDS) or in_array($msk_id, views::CONFIRM_MASKS_IDS));
+        return (in_array($msk_code_id, views::CHANGE_MASKS_CODE_IDS, true)
+            or in_array($msk_code_id, views::CONFIRM_MASKS_CODE_IDS, true));
     }
 
     /**
      * @param array $url_arr the url params of an add, edit, del or confirm page
-     * @param int $msk_id the id of the change mask, which a confirm page replaces by its origin mask
+     * @param string $msk_code_id the code id of the change mask, which a confirm page replaces by its origin mask
      * @return array the page params of the default view of the changed object, empty if it is unknown
      */
-    private static function object_page_array(array $url_arr, int $msk_id): array
+    private static function object_page_array(array $url_arr, string $msk_code_id): array
     {
-        $msk = new views();
-        $chg_msk_id = (int)($url_arr[url_var::ORIGIN_MASK] ?? $msk_id);
+        $chg_code_id = url_var::view_code_id($url_arr[url_var::ORIGIN_MASK] ?? $msk_code_id);
         $id = $url_arr[url_var::ID] ?? '';
         $result = [];
         // the origin mask is url input, so only a known change mask is resolved
-        if (in_array($chg_msk_id, views::CHANGE_MASKS_IDS) and $id != '' and $id != '0') {
-            $base_code_id = $msk->system_to_base($msk->id_to_code_id($chg_msk_id));
+        if (in_array($chg_code_id, views::CHANGE_MASKS_CODE_IDS, true) and $id != '' and $id != '0') {
+            $base_code_id = new views()->system_to_base($chg_code_id);
             if ($base_code_id != '') {
-                $result = [url_var::MASK => $msk->code_id_to_id($base_code_id), url_var::ID => $id];
+                $result = [url_var::MASK => self::view_for_url($base_code_id), url_var::ID => $id];
             }
         }
         return $result;
@@ -2223,7 +2397,7 @@ class html_base
      * read from the request cache, because the static url builders are called without the message
      * @return string the code id of the known language of the page e.g. "de", the default language without one
      */
-    private static function page_language(): string
+    static function page_language(): string
     {
         global $ui_sys;
         // ?? and not ?->, like the user of the cache
@@ -2717,7 +2891,7 @@ class html_base
         if (array_key_exists($name, def::TABLE_DESIGNS)) {
             $result = $name;
         } else {
-            $msg->add_warning_with_vars(msg_id::TABLE_DESIGN_UNKNOWN, [msg_id::VAR_VALUE => $name]);
+            $msg->add_finding_with_vars(msg_id::TABLE_DESIGN_UNKNOWN, [msg_id::VAR_VALUE => $name]);
             $result = def::TABLE_DESIGN_DEFAULT;
         }
         return $result;
@@ -3009,13 +3183,22 @@ class html_base
     }
 
     /**
-     * @param user_message|Message $msg to colle
+     * @param user_message|Message $msg to collect the problems of the page
+     * @param string|null $usr_name the name of the logged-in user for the user menu; null if not logged in
+     * @param string|null $usr_role the profile name shown next to the user name; null for a regular user
+     * @param bool $is_admin true if the user is an admin, who gets the edit menu; for the others the edit icon is grey
      * @return string the HTML code of the about page
      */
-    function about_page(user_message|Message $msg): string
+    function about_page(
+        user_message|Message $msg,
+        ?string              $usr_name = null,
+        ?string              $usr_role = null,
+        bool                 $is_admin = false
+    ): string
     {
         global $mtr;
-        $result = $this->header($mtr->txt(msg_id::SYSTEM_TITLE_ABOUT), $msg, "center_form");
+        $result = $this->header($mtr->txt(msg_id::SYSTEM_TITLE_ABOUT), $msg, "center_form", self::page_language());
+        $result .= $this->fixed_navbar(api::ABOUT_SCRIPT, $usr_name, $usr_role, $is_admin);
         $result .= $this->about_body();
         // the about page needs no link to itself in the footer
         $result .= $this->footer(true);
@@ -3047,7 +3230,8 @@ class html_base
         $result .= $mtr->txt(msg_id::ABOUT_DOCS) . ' ';
         $doc_links = [];
         foreach (markdown::ABOUT_DOCS as $doc => $txt_id) {
-            $doc_links[] = $this->ref($md->doc_url($doc), $mtr->txt($txt_id), '', '', false, false);
+            $doc_url = $md->doc_url($doc, self::page_language());
+            $doc_links[] = $this->ref($doc_url, $mtr->txt($txt_id), '', '', false, false);
         }
         $result .= implode(' &middot; ', $doc_links);
         $result .= '<' . self::BR . '><' . self::BR . '>';
@@ -3063,7 +3247,8 @@ class html_base
     }
 
     /**
-     * a markdown document of /docs/ as a html page with the css of zukunft.com
+     * a markdown document of /docs/ as a html page with the css of zukunft.com, in the language of the page if it is
+     * translated
      *
      * @param string $doc the name of the document without the extension e.g. "faq"
      * @param user_message|Message $msg to report a configured font or colour that css could misread
@@ -3082,23 +3267,43 @@ class html_base
     {
         global $mtr;
         $md = new markdown();
-        $path = $md->doc_path($doc);
+        $lan = self::page_language();
+        $path = $md->doc_path($md->doc_in_language($doc, $lan));
         $text = $path == '' ? false : file_get_contents($path);
         if ($text === false) {
             $title = $mtr->txt(msg_id::DOC_NOT_FOUND);
             $body = $this->p($title);
+            $page_url = '';
         } else {
+            // e.g. "Strasse" of the German document on a Swiss German page
+            $text = Translator::variant_text($text, $lan);
             $title = $md->title($text);
-            $body = $md->to_html($text);
+            $body = $md->to_html($text, $lan);
+            $page_url = $md->doc_url($md->doc_of_translation($doc));
         }
-        $result = $this->header($title, $msg);
-        // the standard navbar; the documents of /docs/ are changed only by an admin
-        $lock_tip = $is_admin ? '' : $mtr->txt(msg_id::DOC_CHANGE_ADMIN_ONLY);
-        $result .= $this->navbar(0, [], $usr_name, $usr_role, $is_admin, new view_menu(), $lock_tip);
-        $result .= $this->main('<' . self::DIV . ' ' . self::CLASS_HTML . '="' . self::CLASS_DOC . '">'
-            . $body . '</' . self::DIV . '>');
+        $result = $this->header($title, $msg, '', $lan);
+        $result .= $this->fixed_navbar($page_url, $usr_name, $usr_role, $is_admin);
+        // the text sets the writing direction, because e.g. Arabic is written from right to left
+        $result .= $this->main('<' . self::DIV . ' ' . self::CLASS_HTML . '="' . self::CLASS_DOC . '" '
+            . self::DIRECTION_AUTO . '>' . $body . '</' . self::DIV . '>');
         $result .= $this->footer();
         return $result;
+    }
+
+    /**
+     * the standard navbar of a page that is no view; its text is changed only by an admin
+     *
+     * @param string $page_url the url that the language menu opens e.g. /http/about.php, '' for the start view
+     * @param string|null $usr_name the name of the logged-in user for the user menu; null if not logged in
+     * @param string|null $usr_role the profile name shown next to the user name; null for a regular user
+     * @param bool $is_admin true if the user is an admin, who gets the edit menu; for the others the edit icon is grey
+     * @return string the navigation bar HTML code
+     */
+    private function fixed_navbar(string $page_url, ?string $usr_name, ?string $usr_role, bool $is_admin): string
+    {
+        global $mtr;
+        $lock_tip = $is_admin ? '' : $mtr->txt(msg_id::DOC_CHANGE_ADMIN_ONLY);
+        return $this->navbar(0, [], $usr_name, $usr_role, $is_admin, new view_menu(), $lock_tip, $page_url);
     }
 
 
@@ -3144,12 +3349,12 @@ class html_base
 
         foreach ($item_lst as $item) {
             if ($item->id() != null) {
-                $url = $this->url_back($class_name . rest_ctrl::UPDATE, $item->id(), $url_arr);
+                $url = $this->url_back_as_named($class_name . rest_ctrl::UPDATE, $item->id(), $url_arr);
                 $result .= $this->ref($url, $item->name());
                 $result .= '<' . self::BR . '>';
             }
         }
-        $url_add = $this->url_back($class_name . rest_ctrl::CREATE, 0, $url_arr);
+        $url_add = $this->url_back_as_named($class_name . rest_ctrl::CREATE, 0, $url_arr);
         $msg_id = $lib->class_to_add_msg_id($class);
         $result .= (new button($url_add, $url_arr))->add($msg_id);
         $result .= '<' . self::BR . '>';
@@ -3955,12 +4160,13 @@ class html_base
      * because the columns of a row wrap if the screen is smaller than the sum of the column widths
      *
      * @param string $text the html code to show within the column
-     * @param int $min_width the minimal column width in pixel before the column is wrapped to a new line
+     * @param int $min_width the minimal column width in pixel before the column is wrapped to a new line; a smaller
+     *                       screen e.g. of a phone shows one column that fills the screen
      * @return string the html code of the wrapping column
      */
     function div_col_min_width(string $text, int $min_width): string
     {
-        return '<div class="col" style="min-width: ' . $min_width . 'px">' . $text . '</div>';
+        return '<div class="col" style="min-width: min(' . $min_width . 'px, 100%)">' . $text . '</div>';
     }
 
     /**
@@ -4627,7 +4833,8 @@ class html_base
     private function about(string $lan = ''): string
     {
         global $mtr;
-        return $this->ref(api::ABOUT_SCRIPT, $mtr->txt(msg_id::SYSTEM_TITLE_ABOUT, $lan));
+        $url = $this->start_link_url(api::ABOUT_SCRIPT, $lan == '' ? self::page_language() : $lan);
+        return $this->ref($url, $mtr->txt(msg_id::SYSTEM_TITLE_ABOUT, $lan));
     }
 
     /**
@@ -4637,7 +4844,8 @@ class html_base
     private function privacy(string $lan = ''): string
     {
         global $mtr;
-        return $this->ref(api::PRIVACY_SCRIPT, $mtr->txt(msg_id::PRIVACY_POLICY, $lan));
+        $url = new markdown()->doc_url(markdown::DOC_PRIVACY, $lan == '' ? self::page_language() : $lan);
+        return $this->ref($url, $mtr->txt(msg_id::PRIVACY_POLICY, $lan));
     }
 
     /**

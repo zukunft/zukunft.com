@@ -111,6 +111,23 @@ class phrase_list_ui_tests
 
         $t->html_page_test($test_page, 'phrase_list', 'phrase_list', $msg);
 
+        // a word and a triple with the same name e.g. "operating income" in the datalist of an add form
+        $t->subheader($ts . 'sort by name');
+        $test_name = 'two phrases with the same name are sorted by their id';
+        $same_trp = new phrase($phr_city->api_json());
+        $same_trp->set_name($phr_ch_ui->name());
+        $tie_lst = new phrase_list();
+        $tie_lst->add_phrase($phr_ch_ui);
+        $tie_lst->add_phrase($same_trp);
+        $tie_ids = [$same_trp->id(), $phr_ch_ui->id()];
+        $t->assert($test_name, array_keys($tie_lst->lst_key_sort_by_name()), $tie_ids);
+        // negative: the order of the load does not change the order
+        $test_name = '... also if they are added the other way round';
+        $rev_lst = new phrase_list();
+        $rev_lst->add_phrase($same_trp);
+        $rev_lst->add_phrase($phr_ch_ui);
+        $t->assert($test_name, array_keys($rev_lst->lst_key_sort_by_name()), $tie_ids);
+
         // the phrase list uses the add function of sandbox_list_named
         $t->subheader($ts . 'add');
 

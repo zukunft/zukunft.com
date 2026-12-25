@@ -6,21 +6,144 @@
   "selection": [
     "sector of revenue"
   ],
-  "description": "Use case: the table of the third-party revenues of ABB Ltd by business area and region in million USD for 2024 and 2025 as published in the ABB Financial Report 2025, the example of the table editor (src/test/resources/web/html/use_cases/table_editor_sample.html). The rows are the phrases that are a 'sector of revenue', the sub-rows are the regions linked by 'is part of'; each business area is a triple of ABB e.g. 'ABB Electrification', so that its abbreviation, its parent and its values are never part of the data of the shared word e.g. 'electrification' that another page uses; the Robotics division is sold to SoftBank Group, so it is shown with its revenue as a discontinued operation and has no regions. The columns are the years, the growth against the prior year and the share of the total of the latest year, the source and the confidence, each column item with its tier as a choice triple to the to side of the tier keyword e.g. 'mayor' of 'mayor column (system)', because a triple to the tier keyword itself would be listed with the column tiers of every table. The definition of the table is a triple from 'sector of revenue' to each table keyword of editor_views.json: a text in the description of the triple, a number as a value with the keyword, a flag as the triple itself and a choice as a triple from the parameter triple to the selected phrase; a flag that is off and an empty parameter have no triple.",
+  "description": "Use case: the table of the third-party revenues of ABB Ltd by business area and region in million USD for 2024 and 2025 as published in the ABB Financial Report 2025, the example of the table editor (src/test/resources/web/html/use_cases/table_editor_sample.html). The rows are the phrases that are a 'sector of revenue', the sub-rows are the regions linked by 'is part of'; each business area is a triple of ABB e.g. 'ABB Electrification', so that its abbreviation, its parent and its values are never part of the data of the shared word e.g. 'electrification' that another page uses; the Robotics division is sold to SoftBank Group, so it is shown with its revenue as a discontinued operation and has no regions. The columns are the years, the growth against the prior year and the share of the total of the latest year, the source and the confidence, each column item with its tier as a choice triple to the to side of the tier keyword e.g. 'major' of 'major column (system)', because a triple to the tier keyword itself would be listed with the column tiers of every table. The definition of the table is a triple from 'sector of revenue' to each table keyword of editor_views.json: a text in the description of the triple, a number as a value with the keyword, a flag as the triple itself and a choice as a triple from the parameter triple to the selected phrase; a flag that is off and an empty parameter have no triple.",
   "words": [
     {"name": "ABB"},
     {"name": "revenue"},
     {"name": "sector"},
     {"name": "electrification"},
     {"name": "motion"},
-    {"name": "automation", "description": "the control of a process or a machine by a technical system instead of a person, e.g. the control system of a chemical plant"},
+    {"name": "automation", "description": "the control of a process or a machine by a technical system instead of a person, e.g. the control system of a chemical plant",
+      "translations": {
+        "de": {
+          "name": "Automatisierung",
+          "description": "die Steuerung eines Prozesses oder einer Maschine durch ein technisches System statt durch eine Person, z. B. das Leitsystem einer Chemieanlage"
+        },
+        "it": {
+          "name": "automazione",
+          "description": "il controllo di un processo o di una macchina da parte di un sistema tecnico invece che di una persona, ad es. il sistema di controllo di un impianto chimico"
+        },
+        "fr": {
+          "name": "automatisation",
+          "description": "la commande d'un processus ou d'une machine par un système technique au lieu d'une personne, p. ex. le système de contrôle-commande d'une usine chimique"
+        },
+        "es": {
+          "name": "automatización",
+          "description": "el control de un proceso o de una máquina por un sistema técnico en lugar de una persona, p. ej. el sistema de control de una planta química"
+        },
+        "zh": {
+          "name": "自动化",
+          "description": "由技术系统而非人来控制过程或机器，例如化工厂的控制系统"
+        },
+        "ar": {
+          "name": "أتمتة",
+          "description": "التحكم في عملية أو آلة بواسطة نظام تقني بدلاً من شخص، مثل نظام التحكم في مصنع كيميائي"
+        }
+      }
+    },
     {"name": "corporate"},
     {"name": "robotics"},
     {"name": "Europe"},
-    {"name": "Americas", "description": "North, Central and South America together, e.g. as a sales region of a company"},
-    {"name": "AMEA", "description": "Asia, Middle East and Africa, a sales region of a company e.g. of ABB"},
-    {"name": "EL"},
-    {"name": "MO"},
+    {"name": "Americas", "description": "North, Central and South America together, e.g. as a sales region of a company",
+      "translations": {
+        "de": {
+          "name": "Amerikas",
+          "description": "Nord-, Mittel- und Südamerika zusammen, z. B. als Verkaufsregion eines Unternehmens"
+        },
+        "it": {
+          "name": "Americhe",
+          "description": "America del Nord, centrale e del Sud insieme, ad es. come regione di vendita di un'azienda"
+        },
+        "fr": {
+          "name": "Amériques",
+          "description": "l'Amérique du Nord, centrale et du Sud ensemble, p. ex. comme région de vente d'une entreprise"
+        },
+        "es": {
+          "name": "Américas",
+          "description": "América del Norte, Central y del Sur juntas, p. ej. como región de ventas de una empresa"
+        },
+        "zh": {
+          "name": "美洲地区",
+          "description": "北美洲、中美洲和南美洲的合称，例如作为公司的销售区域"
+        },
+        "ar": {
+          "name": "منطقة الأمريكتين",
+          "description": "أمريكا الشمالية والوسطى والجنوبية معاً، مثلاً كمنطقة مبيعات لشركة"
+        }
+      }
+    },
+    {"name": "AMEA", "description": "Asia, Middle East and Africa, a sales region of a company e.g. of ABB",
+      "translations": {
+        "de": {
+          "name": "AMEA",
+          "description": "Asien, Naher Osten und Afrika, eine Verkaufsregion eines Unternehmens, z. B. von ABB"
+        },
+        "it": {
+          "name": "AMEA",
+          "description": "Asia, Medio Oriente e Africa, una regione di vendita di un'azienda, ad es. di ABB"
+        },
+        "fr": {
+          "name": "AMEA",
+          "description": "Asie, Moyen-Orient et Afrique, une région de vente d'une entreprise, p. ex. d'ABB"
+        },
+        "es": {
+          "name": "AMEA",
+          "description": "Asia, Oriente Medio y África, una región de ventas de una empresa, p. ej. de ABB"
+        },
+        "zh": {
+          "name": "AMEA",
+          "description": "亚洲、中东和非洲，公司的一个销售区域，例如 ABB 的销售区域"
+        },
+        "ar": {
+          "name": "AMEA",
+          "description": "آسيا والشرق الأوسط وأفريقيا، منطقة مبيعات لشركة، مثلاً لشركة ABB"
+        }
+      }
+    },
+    {"name": "EL",
+      "translations": {
+        "de": {
+          "name": "EL"
+        },
+        "it": {
+          "name": "EL"
+        },
+        "fr": {
+          "name": "EL"
+        },
+        "es": {
+          "name": "EL"
+        },
+        "zh": {
+          "name": "EL"
+        },
+        "ar": {
+          "name": "EL"
+        }
+      }
+    },
+    {"name": "MO",
+      "translations": {
+        "de": {
+          "name": "MO"
+        },
+        "it": {
+          "name": "MO"
+        },
+        "fr": {
+          "name": "MO"
+        },
+        "es": {
+          "name": "MO"
+        },
+        "zh": {
+          "name": "MO"
+        },
+        "ar": {
+          "name": "MO"
+        }
+      }
+    },
     {"name": "2024"},
     {"name": "2025"},
     {"name": "year"},
@@ -32,7 +155,28 @@
     {"name": "share"},
     {"name": "total"},
     {"name": "source"},
-    {"name": "this"},
+    {"name": "this",
+      "translations": {
+        "de": {
+          "name": "dies"
+        },
+        "it": {
+          "name": "ciò"
+        },
+        "fr": {
+          "name": "ceci"
+        },
+        "es": {
+          "name": "esto"
+        },
+        "zh": {
+          "name": "这个"
+        },
+        "ar": {
+          "name": "هذا"
+        }
+      }
+    },
     {"name": "prior"},
     {"name": "zukunft.com"},
     {"name": "system"},
@@ -90,54 +234,810 @@
     {"name": "sources"},
     {"name": "persist"},
     {"name": "version"},
-    {"name": "mayor"},
+    {"name": "major"},
     {"name": "main"},
     {"name": "minor"},
     {"name": "marginal"},
     {"name": "format"},
-    {"name": "listed", "description": "in the order of the list as it is given, e.g. the own columns of a table in the order the user has set"},
+    {"name": "listed", "description": "in the order of the list as it is given, e.g. the own columns of a table in the order the user has set",
+      "translations": {
+        "de": {
+          "name": "aufgelistet",
+          "description": "in der Reihenfolge der Liste, wie sie gegeben ist, z. B. die eigenen Spalten einer Tabelle in der vom Benutzer festgelegten Reihenfolge"
+        },
+        "it": {
+          "name": "elencato",
+          "description": "nell'ordine dell'elenco così come è dato, ad es. le colonne proprie di una tabella nell'ordine impostato dall'utente"
+        },
+        "fr": {
+          "name": "listé",
+          "description": "dans l'ordre de la liste telle qu'elle est donnée, p. ex. les colonnes propres d'un tableau dans l'ordre défini par l'utilisateur"
+        },
+        "es": {
+          "name": "listado",
+          "description": "en el orden de la lista tal como se da, p. ej. las columnas propias de una tabla en el orden que ha fijado el usuario"
+        },
+        "zh": {
+          "name": "按列表顺序",
+          "description": "按给定列表的顺序，例如表格的自有列按用户设定的顺序排列"
+        },
+        "ar": {
+          "name": "حسب القائمة",
+          "description": "بترتيب القائمة كما هي معطاة، مثلاً الأعمدة الخاصة بجدول بالترتيب الذي حدده المستخدم"
+        }
+      }
+    },
     {"name": "full"},
-    {"name": "subject", "description": "the from side of a triple, e.g. 'ABB Motion' in 'ABB Motion is a sector of revenue'"},
-    {"name": "show", "description": "to display something, e.g. a table row without a value"},
+    {"name": "subject", "description": "the from side of a triple, e.g. 'ABB Motion' in 'ABB Motion is a sector of revenue'",
+      "translations": {
+        "de": {
+          "name": "Subjekt",
+          "description": "die Von-Seite eines Tripels, z. B. „ABB Motion“ in „ABB Motion ist ein Erlössektor“"
+        },
+        "it": {
+          "name": "soggetto",
+          "description": "il lato «da» di una tripla, ad es. «ABB Motion» in «ABB Motion è un settore dei ricavi»"
+        },
+        "fr": {
+          "name": "sujet",
+          "description": "le côté « de » d'un triplet, p. ex. « ABB Motion » dans « ABB Motion est un secteur des recettes »"
+        },
+        "es": {
+          "name": "sujeto",
+          "description": "el lado «desde» de un triple, p. ej. «ABB Motion» en «ABB Motion es un sector de ingresos»"
+        },
+        "zh": {
+          "name": "主语",
+          "description": "三元组的起始端，例如“ABB运动控制是一个营收部门”中的“ABB运动控制”"
+        },
+        "ar": {
+          "name": "موضوع",
+          "description": "الطرف «من» في ثلاثية، مثلاً «ABB لأنظمة الحركة» في «ABB لأنظمة الحركة هو قطاع الإيرادات»"
+        }
+      }
+    },
+    {"name": "show", "description": "to display something, e.g. a table row without a value",
+      "translations": {
+        "de": {
+          "name": "zeigen",
+          "description": "etwas anzeigen, z. B. eine Tabellenzeile ohne Wert"
+        },
+        "it": {
+          "name": "mostrare",
+          "description": "visualizzare qualcosa, ad es. una riga della tabella senza valore"
+        },
+        "fr": {
+          "name": "afficher",
+          "description": "afficher quelque chose, p. ex. une ligne de tableau sans valeur"
+        },
+        "es": {
+          "name": "mostrar",
+          "description": "mostrar algo, p. ej. una fila de la tabla sin valor"
+        },
+        "zh": {
+          "name": "展示",
+          "description": "显示某物，例如没有数值的表格行"
+        },
+        "ar": {
+          "name": "إظهار",
+          "description": "عرض شيء ما، مثلاً صف جدول بلا قيمة"
+        }
+      }
+    },
     {"name": "name"},
-    {"name": "expanded", "description": "opened, so that the parts below are visible, e.g. the sub-rows of a table row"},
-    {"name": "own", "description": "belonging to the object itself and not derived from its parts, e.g. the own value of a parent row instead of the sum of its children"},
+    {"name": "expanded", "description": "opened, so that the parts below are visible, e.g. the sub-rows of a table row",
+      "translations": {
+        "de": {
+          "name": "aufgeklappt",
+          "description": "geöffnet, sodass die Teile darunter sichtbar sind, z. B. die Unterzeilen einer Tabellenzeile"
+        },
+        "it": {
+          "name": "espanso",
+          "description": "aperto, in modo che le parti sottostanti siano visibili, ad es. le sottorighe di una riga della tabella"
+        },
+        "fr": {
+          "name": "développé",
+          "description": "ouvert, de sorte que les parties en dessous soient visibles, p. ex. les sous-lignes d'une ligne de tableau"
+        },
+        "es": {
+          "name": "expandido",
+          "description": "abierto, de modo que las partes de debajo sean visibles, p. ej. las subfilas de una fila de la tabla"
+        },
+        "zh": {
+          "name": "已展开",
+          "description": "已打开，使下方的部分可见，例如表格行的子行"
+        },
+        "ar": {
+          "name": "موسع",
+          "description": "مفتوح بحيث تظهر الأجزاء التي تحته، مثلاً الصفوف الفرعية لصف جدول"
+        }
+      }
+    },
+    {"name": "own", "description": "belonging to the object itself and not derived from its parts, e.g. the own value of a parent row instead of the sum of its children",
+      "translations": {
+        "de": {
+          "name": "eigen",
+          "description": "zum Objekt selbst gehörend und nicht aus seinen Teilen abgeleitet, z. B. der eigene Wert einer übergeordneten Zeile statt der Summe ihrer Unterelemente"
+        },
+        "it": {
+          "name": "proprio",
+          "description": "appartenente all'oggetto stesso e non derivato dalle sue parti, ad es. il valore proprio di una riga padre invece della somma dei suoi figli"
+        },
+        "fr": {
+          "name": "en propre",
+          "description": "appartenant à l'objet lui-même et non dérivé de ses parties, p. ex. la valeur propre d'une ligne parente au lieu de la somme de ses enfants"
+        },
+        "es": {
+          "name": "propio",
+          "description": "perteneciente al propio objeto y no derivado de sus partes, p. ej. el valor propio de una fila padre en lugar de la suma de sus hijos"
+        },
+        "zh": {
+          "name": "自有",
+          "description": "属于对象本身而非由其组成部分推导得出，例如父行的自有数值，而不是其子项的总和"
+        },
+        "ar": {
+          "name": "خاص به",
+          "description": "يخص الكائن نفسه ولا يُشتق من أجزائه، مثلاً القيمة الخاصة لصف أب بدلاً من مجموع أبنائه"
+        }
+      }
+    },
     {"name": "bottom"},
-    {"name": "siblings", "description": "the phrases with the same parent, e.g. the sub-sectors of one sector"},
-    {"name": "dash", "description": "the sign - shown in place of a missing number"},
-    {"name": "none", "description": "nothing of the kind, e.g. no delta shown"},
+    {"name": "siblings", "description": "the phrases with the same parent, e.g. the sub-sectors of one sector",
+      "translations": {
+        "de": {
+          "name": "Geschwister",
+          "description": "die Phrasen mit demselben Elternelement, z. B. die Untersektoren eines Sektors"
+        },
+        "it": {
+          "name": "fratelli",
+          "description": "le frasi con lo stesso elemento padre, ad es. i sottosettori di un settore"
+        },
+        "fr": {
+          "name": "frères",
+          "description": "les phrases ayant le même parent, p. ex. les sous-secteurs d'un secteur"
+        },
+        "es": {
+          "name": "hermanos",
+          "description": "las frases con el mismo elemento padre, p. ej. los subsectores de un sector"
+        },
+        "zh": {
+          "name": "同级项",
+          "description": "具有相同父项的短语，例如一个部门的各子部门"
+        },
+        "ar": {
+          "name": "عناصر شقيقة",
+          "description": "العبارات ذات العنصر الأب نفسه، مثلاً القطاعات الفرعية لقطاع واحد"
+        }
+      }
+    },
+    {"name": "dash", "description": "the sign - shown in place of a missing number",
+      "translations": {
+        "de": {
+          "name": "Strich",
+          "description": "das Zeichen -, das anstelle einer fehlenden Zahl angezeigt wird"
+        },
+        "it": {
+          "name": "trattino",
+          "description": "il segno - mostrato al posto di un numero mancante"
+        },
+        "fr": {
+          "name": "tiret",
+          "description": "le signe - affiché à la place d'un nombre manquant"
+        },
+        "es": {
+          "name": "guion",
+          "description": "el signo - que se muestra en lugar de un número que falta"
+        },
+        "zh": {
+          "name": "短横线",
+          "description": "代替缺失数字显示的符号 -"
+        },
+        "ar": {
+          "name": "شرطة",
+          "description": "العلامة - التي تُعرض مكان رقم مفقود"
+        }
+      }
+    },
+    {"name": "none", "description": "nothing of the kind, e.g. no delta shown",
+      "translations": {
+        "de": {
+          "name": "keine",
+          "description": "nichts dergleichen, z. B. kein Delta angezeigt"
+        },
+        "it": {
+          "name": "niente",
+          "description": "niente del genere, ad es. nessun delta mostrato"
+        },
+        "fr": {
+          "name": "rien",
+          "description": "rien de tel, p. ex. aucun delta affiché"
+        },
+        "es": {
+          "name": "nada",
+          "description": "nada de ese tipo, p. ej. ningún delta mostrado"
+        },
+        "zh": {
+          "name": "全无",
+          "description": "没有任何此类内容，例如不显示变化量"
+        },
+        "ar": {
+          "name": "لا شيء",
+          "description": "لا شيء من هذا النوع، مثلاً عدم عرض أي دلتا"
+        }
+      }
+    },
     {"name": "tooltip"},
-    {"name": "auto", "description": "decided by the system from the type of the content, e.g. numbers right and texts left"},
+    {"name": "auto", "description": "decided by the system from the type of the content, e.g. numbers right and texts left",
+      "translations": {
+        "de": {
+          "name": "automatisch (vom System)",
+          "description": "vom System anhand der Art des Inhalts bestimmt, z. B. Zahlen rechts und Texte links"
+        },
+        "it": {
+          "name": "automatico (dal sistema)",
+          "description": "deciso dal sistema in base al tipo di contenuto, ad es. numeri a destra e testi a sinistra"
+        },
+        "fr": {
+          "name": "automatique (par le système)",
+          "description": "décidé par le système selon le type de contenu, p. ex. les nombres à droite et les textes à gauche"
+        },
+        "es": {
+          "name": "automático (por el sistema)",
+          "description": "decidido por el sistema según el tipo de contenido, p. ej. los números a la derecha y los textos a la izquierda"
+        },
+        "zh": {
+          "name": "自动（系统决定）",
+          "description": "由系统根据内容类型决定，例如数字靠右、文本靠左"
+        },
+        "ar": {
+          "name": "تلقائي (يحدده النظام)",
+          "description": "يحدده النظام حسب نوع المحتوى، مثلاً الأرقام إلى اليمين والنصوص إلى اليسار"
+        }
+      }
+    },
     {"name": "latest"},
-    {"name": "preferred", "description": "chosen before the others, e.g. the value of the preferred source if several sources have a value"},
+    {"name": "preferred", "description": "chosen before the others, e.g. the value of the preferred source if several sources have a value",
+      "translations": {
+        "de": {
+          "name": "bevorzugt",
+          "description": "vor den anderen gewählt, z. B. der Wert der bevorzugten Quelle, wenn mehrere Quellen einen Wert haben"
+        },
+        "it": {
+          "name": "preferito",
+          "description": "scelto prima degli altri, ad es. il valore della fonte preferita se più fonti hanno un valore"
+        },
+        "fr": {
+          "name": "préféré",
+          "description": "choisi avant les autres, p. ex. la valeur de la source préférée si plusieurs sources ont une valeur"
+        },
+        "es": {
+          "name": "preferido",
+          "description": "elegido antes que los demás, p. ej. el valor de la fuente preferida si varias fuentes tienen un valor"
+        },
+        "zh": {
+          "name": "首选",
+          "description": "优先于其他选项被选中，例如当多个来源都有数值时采用首选来源的数值"
+        },
+        "ar": {
+          "name": "مفضل",
+          "description": "يُختار قبل غيره، مثلاً قيمة المصدر المفضل إذا كان لعدة مصادر قيمة"
+        }
+      }
+    },
     {"name": "sum"},
     {"name": "all"},
     {"name": "normal"},
     {"name": "horizontal"},
-    {"name": "scroll", "description": "to move the visible part of a page or a table, e.g. a wide table on a small screen"},
-    {"name": "static", "description": "not updated by itself, only when the page is read again"},
-    {"name": "English", "description": "the language of England, the USA and many other countries, e.g. the language of the texts of a table"},
+    {"name": "scroll", "description": "to move the visible part of a page or a table, e.g. a wide table on a small screen",
+      "translations": {
+        "de": {
+          "name": "scrollen",
+          "description": "den sichtbaren Teil einer Seite oder einer Tabelle verschieben, z. B. eine breite Tabelle auf einem kleinen Bildschirm"
+        },
+        "it": {
+          "name": "scorrere",
+          "description": "spostare la parte visibile di una pagina o di una tabella, ad es. una tabella larga su uno schermo piccolo"
+        },
+        "fr": {
+          "name": "défiler",
+          "description": "déplacer la partie visible d'une page ou d'un tableau, p. ex. un tableau large sur un petit écran"
+        },
+        "es": {
+          "name": "desplazar",
+          "description": "mover la parte visible de una página o de una tabla, p. ej. una tabla ancha en una pantalla pequeña"
+        },
+        "zh": {
+          "name": "滚动",
+          "description": "移动页面或表格的可见部分，例如小屏幕上的宽表格"
+        },
+        "ar": {
+          "name": "تمرير",
+          "description": "تحريك الجزء المرئي من صفحة أو جدول، مثلاً جدول عريض على شاشة صغيرة"
+        }
+      }
+    },
+    {"name": "static", "description": "not updated by itself, only when the page is read again",
+      "translations": {
+        "de": {
+          "name": "statisch",
+          "description": "nicht von selbst aktualisiert, nur wenn die Seite neu gelesen wird"
+        },
+        "it": {
+          "name": "statico",
+          "description": "non aggiornato da solo, solo quando la pagina viene riletta"
+        },
+        "fr": {
+          "name": "statique",
+          "description": "pas mis à jour de lui-même, seulement lorsque la page est relue"
+        },
+        "es": {
+          "name": "estático",
+          "description": "no se actualiza por sí solo, solo cuando se vuelve a leer la página"
+        },
+        "zh": {
+          "name": "静态",
+          "description": "不会自行更新，仅在重新读取页面时更新"
+        },
+        "ar": {
+          "name": "ثابت (دون تحديث)",
+          "description": "لا يتحدث من تلقاء نفسه، بل فقط عند قراءة الصفحة من جديد"
+        }
+      }
+    },
+    {"name": "English", "description": "the language of England, the USA and many other countries, e.g. the language of the texts of a table",
+      "translations": {
+        "de": {
+          "name": "Englisch",
+          "description": "die Sprache Englands, der USA und vieler anderer Länder, z. B. die Sprache der Texte einer Tabelle"
+        },
+        "it": {
+          "name": "inglese",
+          "description": "la lingua dell'Inghilterra, degli USA e di molti altri paesi, ad es. la lingua dei testi di una tabella"
+        },
+        "fr": {
+          "name": "anglais",
+          "description": "la langue de l'Angleterre, des États-Unis et de nombreux autres pays, p. ex. la langue des textes d'un tableau"
+        },
+        "es": {
+          "name": "inglés",
+          "description": "el idioma de Inglaterra, de EE. UU. y de muchos otros países, p. ej. el idioma de los textos de una tabla"
+        },
+        "zh": {
+          "name": "英语",
+          "description": "英格兰、美国和许多其他国家的语言，例如表格文本的语言"
+        },
+        "ar": {
+          "name": "الإنجليزية",
+          "description": "لغة إنجلترا والولايات المتحدة الأمريكية وكثير من البلدان الأخرى، مثلاً لغة نصوص جدول"
+        }
+      }
+    },
     {"name": "default"},
     {"name": "csv", "description": "comma-separated values, a text format with one line per table row"},
-    {"name": "json", "description": "JavaScript Object Notation, a text format for structured data"},
-    {"name": "visible", "description": "what the user sees at the moment, e.g. the rows of the current page of a table"}
+    {"name": "json", "description": "JavaScript Object Notation, a text format for structured data",
+      "translations": {
+        "de": {
+          "name": "json",
+          "description": "JavaScript Object Notation, ein Textformat für strukturierte Daten"
+        },
+        "it": {
+          "name": "json",
+          "description": "JavaScript Object Notation, un formato di testo per dati strutturati"
+        },
+        "fr": {
+          "name": "json",
+          "description": "JavaScript Object Notation, un format texte pour les données structurées"
+        },
+        "es": {
+          "name": "json",
+          "description": "JavaScript Object Notation, un formato de texto para datos estructurados"
+        },
+        "zh": {
+          "name": "json",
+          "description": "JavaScript Object Notation，一种用于结构化数据的文本格式"
+        },
+        "ar": {
+          "name": "json",
+          "description": "JavaScript Object Notation، صيغة نصية للبيانات المنظمة"
+        }
+      }
+    },
+    {"name": "visible", "description": "what the user sees at the moment, e.g. the rows of the current page of a table",
+      "translations": {
+        "de": {
+          "name": "sichtbar",
+          "description": "was der Benutzer im Moment sieht, z. B. die Zeilen der aktuellen Seite einer Tabelle"
+        },
+        "it": {
+          "name": "visibile",
+          "description": "ciò che l'utente vede al momento, ad es. le righe della pagina corrente di una tabella"
+        },
+        "fr": {
+          "name": "visible",
+          "description": "ce que l'utilisateur voit en ce moment, p. ex. les lignes de la page actuelle d'un tableau"
+        },
+        "es": {
+          "name": "visible",
+          "description": "lo que el usuario ve en este momento, p. ej. las filas de la página actual de una tabla"
+        },
+        "zh": {
+          "name": "可见",
+          "description": "用户当前看到的内容，例如表格当前页的行"
+        },
+        "ar": {
+          "name": "مرئي",
+          "description": "ما يراه المستخدم في الوقت الحالي، مثلاً صفوف الصفحة الحالية من جدول"
+        }
+      }
+    }
   ],
   "triples": [
-    {"name": "sector of revenue", "description": "a part of the revenue of a company split by its business area, the rows of the table of this use case", "from": "sector", "verb": "of", "to": "revenue"},
-    {"name": "ABB Electrification", "description": "the business area of ABB for the distribution of electricity from source to socket, e.g. switchgear, circuit breakers and building automation", "from": "ABB", "verb": "has a", "to": "electrification"},
-    {"name": "ABB Motion", "description": "the business area of ABB for drives, motors, generators and traction converters", "from": "ABB", "verb": "has a", "to": "motion"},
-    {"name": "ABB Automation", "description": "the business area of ABB for the automation of the process, hybrid and marine industries, which includes the Machine Automation division since 2025", "from": "ABB", "verb": "has a", "to": "automation"},
-    {"name": "ABB Corporate and Other", "description": "the headquarters, the real estate, the treasury, E-mobility and the other non-core activities of ABB", "from": "ABB", "verb": "has a", "to": "corporate"},
-    {"name": "ABB Robotics division", "description": "the Robotics division of ABB, which is sold to SoftBank Group and shown as a discontinued operation since 2025", "from": "ABB", "verb": "has a", "to": "robotics"},
-    {"name": "ABB Electrification Europe", "from": "ABB Electrification", "verb": "has a", "to": "Europe"},
-    {"name": "ABB Electrification Americas", "from": "ABB Electrification", "verb": "has a", "to": "Americas"},
-    {"name": "ABB Electrification AMEA", "from": "ABB Electrification", "verb": "has a", "to": "AMEA"},
-    {"name": "ABB Motion Europe", "from": "ABB Motion", "verb": "has a", "to": "Europe"},
-    {"name": "ABB Motion Americas", "from": "ABB Motion", "verb": "has a", "to": "Americas"},
-    {"name": "ABB Motion AMEA", "from": "ABB Motion", "verb": "has a", "to": "AMEA"},
-    {"name": "ABB Automation Europe", "from": "ABB Automation", "verb": "has a", "to": "Europe"},
-    {"name": "ABB Automation Americas", "from": "ABB Automation", "verb": "has a", "to": "Americas"},
-    {"name": "ABB Automation AMEA", "from": "ABB Automation", "verb": "has a", "to": "AMEA"},
+    {"name": "sector of revenue", "description": "a part of the revenue of a company split by its business area, the rows of the table of this use case", "from": "sector", "verb": "of", "to": "revenue",
+      "translations": {
+        "de": {
+          "name": "Erlössektor",
+          "description": "ein Teil des Erlöses eines Unternehmens, aufgeteilt nach seinem Geschäftsbereich, die Zeilen der Tabelle dieses Anwendungsfalls"
+        },
+        "it": {
+          "name": "settore dei ricavi",
+          "description": "una parte dei ricavi di un'azienda suddivisi per area di business, le righe della tabella di questo caso d'uso"
+        },
+        "fr": {
+          "name": "secteur des recettes",
+          "description": "une partie des recettes d'une entreprise réparties par domaine d'activité, les lignes du tableau de ce cas d'utilisation"
+        },
+        "es": {
+          "name": "sector de ingresos",
+          "description": "una parte de los ingresos de una empresa desglosados por su área de negocio, las filas de la tabla de este caso de uso"
+        },
+        "zh": {
+          "name": "营收部门",
+          "description": "按业务领域划分的公司营收的一部分，即本用例表格的行"
+        },
+        "ar": {
+          "name": "قطاع الإيرادات",
+          "description": "جزء من إيرادات شركة مقسمة حسب مجال أعمالها، وهي صفوف جدول حالة الاستخدام هذه"
+        }
+      }
+    },
+    {"name": "ABB Electrification", "description": "the business area of ABB for the distribution of electricity from source to socket, e.g. switchgear, circuit breakers and building automation", "from": "ABB", "verb": "has a", "to": "electrification",
+      "translations": {
+        "de": {
+          "name": "ABB Elektrifizierung",
+          "description": "der Geschäftsbereich von ABB für die Verteilung von Elektrizität von der Quelle bis zur Steckdose, z. B. Schaltanlagen, Leistungsschalter und Gebäudeautomation"
+        },
+        "it": {
+          "name": "ABB Elettrificazione",
+          "description": "l'area di business di ABB per la distribuzione dell'elettricità dalla fonte alla presa, ad es. quadri elettrici, interruttori automatici e automazione degli edifici"
+        },
+        "fr": {
+          "name": "ABB Électrification",
+          "description": "le domaine d'activité d'ABB pour la distribution de l'électricité de la source à la prise, p. ex. appareillages de commutation, disjoncteurs et automatisation des bâtiments"
+        },
+        "es": {
+          "name": "ABB Electrificación",
+          "description": "el área de negocio de ABB para la distribución de la electricidad desde la fuente hasta el enchufe, p. ej. aparamenta, interruptores automáticos y automatización de edificios"
+        },
+        "zh": {
+          "name": "ABB电气化",
+          "description": "ABB 负责从电源到插座的电力分配的业务领域，例如开关设备、断路器和楼宇自动化"
+        },
+        "ar": {
+          "name": "ABB للكهربة",
+          "description": "مجال أعمال ABB لتوزيع الكهرباء من المصدر إلى المقبس، مثل لوحات المفاتيح الكهربائية وقواطع الدوائر وأتمتة المباني"
+        }
+      }
+    },
+    {"name": "ABB Motion", "description": "the business area of ABB for drives, motors, generators and traction converters", "from": "ABB", "verb": "has a", "to": "motion",
+      "translations": {
+        "de": {
+          "name": "ABB Motion",
+          "description": "der Geschäftsbereich von ABB für Antriebe, Motoren, Generatoren und Traktionsumrichter"
+        },
+        "it": {
+          "name": "ABB Motion",
+          "description": "l'area di business di ABB per azionamenti, motori, generatori e convertitori di trazione"
+        },
+        "fr": {
+          "name": "ABB Motion",
+          "description": "le domaine d'activité d'ABB pour les entraînements, les moteurs, les générateurs et les convertisseurs de traction"
+        },
+        "es": {
+          "name": "ABB Motion",
+          "description": "el área de negocio de ABB para accionamientos, motores, generadores y convertidores de tracción"
+        },
+        "zh": {
+          "name": "ABB运动控制",
+          "description": "ABB 负责驱动器、电机、发电机和牵引变流器的业务领域"
+        },
+        "ar": {
+          "name": "ABB لأنظمة الحركة",
+          "description": "مجال أعمال ABB لأنظمة الدفع والمحركات والمولدات ومحولات الجر"
+        }
+      }
+    },
+    {"name": "ABB Automation", "description": "the business area of ABB for the automation of the process, hybrid and marine industries, which includes the Machine Automation division since 2025", "from": "ABB", "verb": "has a", "to": "automation",
+      "translations": {
+        "de": {
+          "name": "ABB Automatisierung",
+          "description": "der Geschäftsbereich von ABB für die Automatisierung der Prozess-, Hybrid- und Schiffsindustrie, zu dem seit 2025 die Division Machine Automation gehört"
+        },
+        "it": {
+          "name": "ABB Automazione",
+          "description": "l'area di business di ABB per l'automazione delle industrie di processo, ibride e navali, che comprende dal 2025 la divisione Machine Automation"
+        },
+        "fr": {
+          "name": "ABB Automatisation",
+          "description": "le domaine d'activité d'ABB pour l'automatisation des industries de process, hybrides et navales, qui comprend la division Machine Automation depuis 2025"
+        },
+        "es": {
+          "name": "ABB Automatización",
+          "description": "el área de negocio de ABB para la automatización de las industrias de proceso, híbridas y marítimas, que incluye la división Machine Automation desde 2025"
+        },
+        "zh": {
+          "name": "ABB自动化",
+          "description": "ABB 负责流程、混合和船舶行业自动化的业务领域，自2025年起包括 Machine Automation 事业部"
+        },
+        "ar": {
+          "name": "ABB للأتمتة",
+          "description": "مجال أعمال ABB لأتمتة صناعات العمليات والصناعات الهجينة والبحرية، والذي يضم قسم Machine Automation منذ 2025"
+        }
+      }
+    },
+    {"name": "ABB Corporate and Other", "description": "the headquarters, the real estate, the treasury, E-mobility and the other non-core activities of ABB", "from": "ABB", "verb": "has a", "to": "corporate",
+      "translations": {
+        "de": {
+          "name": "ABB Konzern und Sonstiges",
+          "description": "der Hauptsitz, die Immobilien, das Treasury, E-mobility und die anderen Nicht-Kernaktivitäten von ABB"
+        },
+        "it": {
+          "name": "ABB Corporate e altro",
+          "description": "la sede centrale, gli immobili, la tesoreria, E-mobility e le altre attività non principali di ABB"
+        },
+        "fr": {
+          "name": "ABB Corporate et autres",
+          "description": "le siège, l'immobilier, la trésorerie, E-mobility et les autres activités non essentielles d'ABB"
+        },
+        "es": {
+          "name": "ABB Corporativo y otros",
+          "description": "la sede central, los inmuebles, la tesorería, E-mobility y las demás actividades no principales de ABB"
+        },
+        "zh": {
+          "name": "ABB企业及其他",
+          "description": "ABB 的总部、房地产、财资、E-mobility 以及其他非核心业务"
+        },
+        "ar": {
+          "name": "ABB الأنشطة المؤسسية وأخرى",
+          "description": "المقر الرئيسي والعقارات والخزينة وE-mobility والأنشطة الأخرى غير الأساسية لشركة ABB"
+        }
+      }
+    },
+    {"name": "ABB Robotics division", "description": "the Robotics division of ABB, which is sold to SoftBank Group and shown as a discontinued operation since 2025", "from": "ABB", "verb": "has a", "to": "robotics",
+      "translations": {
+        "de": {
+          "name": "ABB Division Robotik",
+          "description": "die Division Robotik von ABB, die an die SoftBank Group verkauft wird und seit 2025 als aufgegebener Geschäftsbereich ausgewiesen ist"
+        },
+        "it": {
+          "name": "ABB divisione Robotica",
+          "description": "la divisione Robotica di ABB, che viene venduta a SoftBank Group ed è esposta come attività cessata dal 2025"
+        },
+        "fr": {
+          "name": "ABB division Robotique",
+          "description": "la division Robotique d'ABB, qui est vendue à SoftBank Group et présentée comme activité abandonnée depuis 2025"
+        },
+        "es": {
+          "name": "ABB división de Robótica",
+          "description": "la división de Robótica de ABB, que se vende a SoftBank Group y se presenta como actividad interrumpida desde 2025"
+        },
+        "zh": {
+          "name": "ABB机器人事业部",
+          "description": "ABB 的机器人事业部，出售给软银集团，自2025年起作为已终止经营业务列示"
+        },
+        "ar": {
+          "name": "ABB قسم الروبوتات",
+          "description": "قسم الروبوتات في ABB، الذي يُباع إلى مجموعة SoftBank ويُعرض كعملية متوقفة منذ 2025"
+        }
+      }
+    },
+    {"name": "ABB Electrification Europe", "from": "ABB Electrification", "verb": "has a", "to": "Europe",
+      "translations": {
+        "de": {
+          "name": "ABB Elektrifizierung Europa"
+        },
+        "it": {
+          "name": "ABB Elettrificazione Europa"
+        },
+        "fr": {
+          "name": "ABB Électrification Europe"
+        },
+        "es": {
+          "name": "ABB Electrificación Europa"
+        },
+        "zh": {
+          "name": "ABB电气化欧洲区"
+        },
+        "ar": {
+          "name": "ABB للكهربة في أوروبا"
+        }
+      }
+    },
+    {"name": "ABB Electrification Americas", "from": "ABB Electrification", "verb": "has a", "to": "Americas",
+      "translations": {
+        "de": {
+          "name": "ABB Elektrifizierung Amerikas"
+        },
+        "it": {
+          "name": "ABB Elettrificazione Americhe"
+        },
+        "fr": {
+          "name": "ABB Électrification Amériques"
+        },
+        "es": {
+          "name": "ABB Electrificación Américas"
+        },
+        "zh": {
+          "name": "ABB电气化美洲区"
+        },
+        "ar": {
+          "name": "ABB للكهربة في الأمريكتين"
+        }
+      }
+    },
+    {"name": "ABB Electrification AMEA", "from": "ABB Electrification", "verb": "has a", "to": "AMEA",
+      "translations": {
+        "de": {
+          "name": "ABB Elektrifizierung AMEA"
+        },
+        "it": {
+          "name": "ABB Elettrificazione AMEA"
+        },
+        "fr": {
+          "name": "ABB Électrification AMEA"
+        },
+        "es": {
+          "name": "ABB Electrificación AMEA"
+        },
+        "zh": {
+          "name": "ABB电气化AMEA区"
+        },
+        "ar": {
+          "name": "ABB للكهربة في منطقة AMEA"
+        }
+      }
+    },
+    {"name": "ABB Motion Europe", "from": "ABB Motion", "verb": "has a", "to": "Europe",
+      "translations": {
+        "de": {
+          "name": "ABB Motion Europa"
+        },
+        "it": {
+          "name": "ABB Motion Europa"
+        },
+        "fr": {
+          "name": "ABB Motion Europe"
+        },
+        "es": {
+          "name": "ABB Motion Europa"
+        },
+        "zh": {
+          "name": "ABB运动控制欧洲区"
+        },
+        "ar": {
+          "name": "ABB لأنظمة الحركة في أوروبا"
+        }
+      }
+    },
+    {"name": "ABB Motion Americas", "from": "ABB Motion", "verb": "has a", "to": "Americas",
+      "translations": {
+        "de": {
+          "name": "ABB Motion Amerikas"
+        },
+        "it": {
+          "name": "ABB Motion Americhe"
+        },
+        "fr": {
+          "name": "ABB Motion Amériques"
+        },
+        "es": {
+          "name": "ABB Motion Américas"
+        },
+        "zh": {
+          "name": "ABB运动控制美洲区"
+        },
+        "ar": {
+          "name": "ABB لأنظمة الحركة في الأمريكتين"
+        }
+      }
+    },
+    {"name": "ABB Motion AMEA", "from": "ABB Motion", "verb": "has a", "to": "AMEA",
+      "translations": {
+        "de": {
+          "name": "ABB Motion AMEA"
+        },
+        "it": {
+          "name": "ABB Motion AMEA"
+        },
+        "fr": {
+          "name": "ABB Motion AMEA"
+        },
+        "es": {
+          "name": "ABB Motion AMEA"
+        },
+        "zh": {
+          "name": "ABB运动控制AMEA区"
+        },
+        "ar": {
+          "name": "ABB لأنظمة الحركة في منطقة AMEA"
+        }
+      }
+    },
+    {"name": "ABB Automation Europe", "from": "ABB Automation", "verb": "has a", "to": "Europe",
+      "translations": {
+        "de": {
+          "name": "ABB Automatisierung Europa"
+        },
+        "it": {
+          "name": "ABB Automazione Europa"
+        },
+        "fr": {
+          "name": "ABB Automatisation Europe"
+        },
+        "es": {
+          "name": "ABB Automatización Europa"
+        },
+        "zh": {
+          "name": "ABB自动化欧洲区"
+        },
+        "ar": {
+          "name": "ABB للأتمتة في أوروبا"
+        }
+      }
+    },
+    {"name": "ABB Automation Americas", "from": "ABB Automation", "verb": "has a", "to": "Americas",
+      "translations": {
+        "de": {
+          "name": "ABB Automatisierung Amerikas"
+        },
+        "it": {
+          "name": "ABB Automazione Americhe"
+        },
+        "fr": {
+          "name": "ABB Automatisation Amériques"
+        },
+        "es": {
+          "name": "ABB Automatización Américas"
+        },
+        "zh": {
+          "name": "ABB自动化美洲区"
+        },
+        "ar": {
+          "name": "ABB للأتمتة في الأمريكتين"
+        }
+      }
+    },
+    {"name": "ABB Automation AMEA", "from": "ABB Automation", "verb": "has a", "to": "AMEA",
+      "translations": {
+        "de": {
+          "name": "ABB Automatisierung AMEA"
+        },
+        "it": {
+          "name": "ABB Automazione AMEA"
+        },
+        "fr": {
+          "name": "ABB Automatisation AMEA"
+        },
+        "es": {
+          "name": "ABB Automatización AMEA"
+        },
+        "zh": {
+          "name": "ABB自动化AMEA区"
+        },
+        "ar": {
+          "name": "ABB للأتمتة في منطقة AMEA"
+        }
+      }
+    },
     {"from": "ABB Electrification", "verb": "is a", "to": "sector of revenue"},
     {"from": "ABB Electrification Europe", "verb": "is a", "to": "sector of revenue"},
     {"from": "ABB Electrification Americas", "verb": "is a", "to": "sector of revenue"},
@@ -166,7 +1066,7 @@
     {"name": "zukunft.com system", "description": "keyword for system internal triples such as the column definitions", "from": "zukunft.com", "verb": "is a", "to": "system"},
     {"name": "table column", "description": "list: the items of a triple from a phrase to this keyword are the own columns of the table of the phrase in their order, instead of the columns of all tables", "from": "table", "verb": "has a", "to": "column"},
     {"name": "table parameter (system)", "description": "keyword for the parameters of a table; the groups are on its to side, so that the phrase data of a page that uses a word such as export does not walk to them", "from": "zukunft.com system", "verb": "has a", "to": "parameter"},
-    {"name": "table column (system)", "description": "keyword for the parameters of the columns of a table; the column tiers mayor, main and minor are the children of column (system)", "from": "table parameter (system)", "verb": "can be", "to": "table column"},
+    {"name": "table column (system)", "description": "keyword for the parameters of the columns of a table; the column tiers major, main and minor are the children of column (system)", "from": "table parameter (system)", "verb": "can be", "to": "table column"},
     {"name": "level table column (system)", "description": "Which level is currently active: major / main / minor / all.", "from": "table column (system)", "verb": "can be", "to": "level"},
     {"name": "order rule table column (system)", "description": "Rule used when no explicit order is given: alphabetical, by value count, by last change, by relevance.", "from": "table column (system)", "verb": "can be", "to": "rule"},
     {"name": "frozen table column (system)", "description": "Number of leading columns that stay fixed when scrolling horizontally.", "from": "table column (system)", "verb": "can be", "to": "frozen"},
@@ -227,104 +1127,2057 @@
     {"name": "state (system)", "description": "keyword for the parameters of the state of a table", "from": "table parameter (system)", "verb": "can be", "to": "state"},
     {"name": "persist user changes state (system)", "description": "Remember the user’s column/row choices between sessions.", "from": "state (system)", "verb": "can be", "to": "persist"},
     {"name": "view version state (system)", "description": "Version of the definition, so changes to the view can be traced like values.", "from": "state (system)", "verb": "can be", "to": "version"},
-    {"name": "sector of revenue columns", "description": "the own columns of the table of the sectors of revenue", "from": "sector of revenue", "verb": "has a", "to": "table column"},
-    {"name": "sector of revenue columns 2024", "from": "sector of revenue columns", "verb": "has a", "to": "2024"},
-    {"name": "sector of revenue columns 2025", "from": "sector of revenue columns", "verb": "has a", "to": "2025"},
-    {"name": "sector of revenue columns growth", "from": "sector of revenue columns", "verb": "has a", "to": "growth"},
-    {"name": "sector of revenue columns share", "from": "sector of revenue columns", "verb": "has a", "to": "share"},
-    {"name": "sector of revenue columns source", "from": "sector of revenue columns", "verb": "has a", "to": "source"},
-    {"name": "sector of revenue columns confidence", "from": "sector of revenue columns", "verb": "has a", "to": "confidence"},
+    {"name": "sector of revenue columns", "description": "the own columns of the table of the sectors of revenue", "from": "sector of revenue", "verb": "has a", "to": "table column",
+      "translations": {
+        "de": {
+          "name": "Spalten des Erlössektors",
+          "description": "die eigenen Spalten der Tabelle der Erlössektoren"
+        },
+        "it": {
+          "name": "colonne del settore dei ricavi",
+          "description": "le colonne proprie della tabella dei settori dei ricavi"
+        },
+        "fr": {
+          "name": "colonnes du secteur des recettes",
+          "description": "les colonnes propres du tableau des secteurs des recettes"
+        },
+        "es": {
+          "name": "columnas del sector de ingresos",
+          "description": "las columnas propias de la tabla de los sectores de ingresos"
+        },
+        "zh": {
+          "name": "营收部门的列",
+          "description": "营收部门表格的自有列"
+        },
+        "ar": {
+          "name": "أعمدة قطاع الإيرادات",
+          "description": "الأعمدة الخاصة بجدول قطاعات الإيرادات"
+        }
+      }
+    },
+    {"name": "sector of revenue columns 2024", "from": "sector of revenue columns", "verb": "has a", "to": "2024",
+      "translations": {
+        "de": {
+          "name": "Spalte 2024 des Erlössektors"
+        },
+        "it": {
+          "name": "colonna 2024 del settore dei ricavi"
+        },
+        "fr": {
+          "name": "colonne 2024 du secteur des recettes"
+        },
+        "es": {
+          "name": "columna 2024 del sector de ingresos"
+        },
+        "zh": {
+          "name": "营收部门的2024年列"
+        },
+        "ar": {
+          "name": "عمود 2024 لقطاع الإيرادات"
+        }
+      }
+    },
+    {"name": "sector of revenue columns 2025", "from": "sector of revenue columns", "verb": "has a", "to": "2025",
+      "translations": {
+        "de": {
+          "name": "Spalte 2025 des Erlössektors"
+        },
+        "it": {
+          "name": "colonna 2025 del settore dei ricavi"
+        },
+        "fr": {
+          "name": "colonne 2025 du secteur des recettes"
+        },
+        "es": {
+          "name": "columna 2025 del sector de ingresos"
+        },
+        "zh": {
+          "name": "营收部门的2025年列"
+        },
+        "ar": {
+          "name": "عمود 2025 لقطاع الإيرادات"
+        }
+      }
+    },
+    {"name": "sector of revenue columns growth", "from": "sector of revenue columns", "verb": "has a", "to": "growth",
+      "translations": {
+        "de": {
+          "name": "Spalte Wachstum des Erlössektors"
+        },
+        "it": {
+          "name": "colonna crescita del settore dei ricavi"
+        },
+        "fr": {
+          "name": "colonne croissance du secteur des recettes"
+        },
+        "es": {
+          "name": "columna crecimiento del sector de ingresos"
+        },
+        "zh": {
+          "name": "营收部门的增长列"
+        },
+        "ar": {
+          "name": "عمود النمو لقطاع الإيرادات"
+        }
+      }
+    },
+    {"name": "sector of revenue columns share", "from": "sector of revenue columns", "verb": "has a", "to": "share",
+      "translations": {
+        "de": {
+          "name": "Spalte Anteil des Erlössektors"
+        },
+        "it": {
+          "name": "colonna quota del settore dei ricavi"
+        },
+        "fr": {
+          "name": "colonne quote-part du secteur des recettes"
+        },
+        "es": {
+          "name": "columna cuota del sector de ingresos"
+        },
+        "zh": {
+          "name": "营收部门的份额列"
+        },
+        "ar": {
+          "name": "عمود الحصة لقطاع الإيرادات"
+        }
+      }
+    },
+    {"name": "sector of revenue columns source", "from": "sector of revenue columns", "verb": "has a", "to": "source",
+      "translations": {
+        "de": {
+          "name": "Spalte Quelle des Erlössektors"
+        },
+        "it": {
+          "name": "colonna fonte del settore dei ricavi"
+        },
+        "fr": {
+          "name": "colonne source du secteur des recettes"
+        },
+        "es": {
+          "name": "columna fuente del sector de ingresos"
+        },
+        "zh": {
+          "name": "营收部门的来源列"
+        },
+        "ar": {
+          "name": "عمود المصدر لقطاع الإيرادات"
+        }
+      }
+    },
+    {"name": "sector of revenue columns confidence", "from": "sector of revenue columns", "verb": "has a", "to": "confidence",
+      "translations": {
+        "de": {
+          "name": "Spalte Konfidenz des Erlössektors"
+        },
+        "it": {
+          "name": "colonna confidenza del settore dei ricavi"
+        },
+        "fr": {
+          "name": "colonne confiance du secteur des recettes"
+        },
+        "es": {
+          "name": "columna confianza del sector de ingresos"
+        },
+        "zh": {
+          "name": "营收部门的置信度列"
+        },
+        "ar": {
+          "name": "عمود الثقة لقطاع الإيرادات"
+        }
+      }
+    },
     {"from": "sector of revenue columns 2025", "verb": "is follower of", "to": "sector of revenue columns 2024"},
     {"from": "sector of revenue columns growth", "verb": "is follower of", "to": "sector of revenue columns 2025"},
     {"from": "sector of revenue columns share", "verb": "is follower of", "to": "sector of revenue columns growth"},
     {"from": "sector of revenue columns source", "verb": "is follower of", "to": "sector of revenue columns share"},
     {"from": "sector of revenue columns confidence", "verb": "is follower of", "to": "sector of revenue columns source"},
-    {"name": "sector of revenue columns 2024 mayor", "from": "sector of revenue columns 2024", "verb": "has a", "to": "mayor"},
-    {"name": "sector of revenue columns 2025 mayor", "from": "sector of revenue columns 2025", "verb": "has a", "to": "mayor"},
-    {"name": "sector of revenue columns growth main", "from": "sector of revenue columns growth", "verb": "has a", "to": "main"},
-    {"name": "sector of revenue columns share minor", "from": "sector of revenue columns share", "verb": "has a", "to": "minor"},
-    {"name": "sector of revenue columns source marginal", "from": "sector of revenue columns source", "verb": "has a", "to": "marginal"},
-    {"name": "sector of revenue columns confidence marginal", "from": "sector of revenue columns confidence", "verb": "has a", "to": "marginal"},
-    {"name": "sector of revenue column level", "from": "sector of revenue", "verb": "has a", "to": "level table column (system)"},
-    {"name": "sector of revenue column level mayor", "from": "sector of revenue column level", "verb": "has a", "to": "mayor"},
-    {"name": "sector of revenue column order rule", "from": "sector of revenue", "verb": "has a", "to": "order rule table column (system)"},
-    {"name": "sector of revenue column order rule listed", "from": "sector of revenue column order rule", "verb": "has a", "to": "listed"},
-    {"name": "sector of revenue header label", "from": "sector of revenue", "verb": "has a", "to": "label header (system)"},
-    {"name": "sector of revenue header label full", "from": "sector of revenue header label", "verb": "has a", "to": "full"},
-    {"name": "sector of revenue header unit", "from": "sector of revenue", "verb": "has a", "to": "show unit header (system)"},
-    {"name": "sector of revenue column pivot", "from": "sector of revenue", "verb": "has a", "to": "pivot phrase table column (system)"},
-    {"name": "sector of revenue column pivot year", "from": "sector of revenue column pivot", "verb": "has a", "to": "year"},
-    {"name": "sector of revenue row phrase", "from": "sector of revenue", "verb": "has a", "to": "phrase row (system)"},
-    {"name": "sector of revenue row phrase sector of revenue", "from": "sector of revenue row phrase", "verb": "has a", "to": "sector of revenue"},
-    {"name": "sector of revenue row verb", "description": "is a", "from": "sector of revenue", "verb": "has a", "to": "verb row (system)"},
-    {"name": "sector of revenue row direction", "from": "sector of revenue", "verb": "has a", "to": "direction row (system)"},
-    {"name": "sector of revenue row direction subject", "from": "sector of revenue row direction", "verb": "has a", "to": "subject"},
-    {"name": "sector of revenue row empty", "from": "sector of revenue", "verb": "has a", "to": "empty row (system)"},
-    {"name": "sector of revenue row empty show", "from": "sector of revenue row empty", "verb": "has a", "to": "show"},
-    {"name": "sector of revenue row label", "from": "sector of revenue", "verb": "has a", "to": "row label mode header (system)"},
-    {"name": "sector of revenue row label name", "from": "sector of revenue row label", "verb": "has a", "to": "name"},
-    {"name": "sector of revenue hierarchy verb", "description": "is part of", "from": "sector of revenue", "verb": "has a", "to": "verb hierarchy (system)"},
-    {"name": "sector of revenue hierarchy expand", "from": "sector of revenue", "verb": "has a", "to": "expand hierarchy (system)"},
-    {"name": "sector of revenue hierarchy expand expanded", "from": "sector of revenue hierarchy expand", "verb": "has a", "to": "expanded"},
-    {"name": "sector of revenue hierarchy indent", "from": "sector of revenue", "verb": "has a", "to": "indent hierarchy (system)"},
-    {"name": "sector of revenue hierarchy indent indent", "from": "sector of revenue hierarchy indent", "verb": "has a", "to": "indent"},
-    {"name": "sector of revenue hierarchy parent value", "from": "sector of revenue", "verb": "has a", "to": "parent value hierarchy (system)"},
-    {"name": "sector of revenue hierarchy parent value own", "from": "sector of revenue hierarchy parent value", "verb": "has a", "to": "own"},
-    {"name": "sector of revenue hierarchy orphans", "from": "sector of revenue", "verb": "has a", "to": "orphans hierarchy (system)"},
-    {"name": "sector of revenue hierarchy orphans bottom", "from": "sector of revenue hierarchy orphans", "verb": "has a", "to": "bottom"},
-    {"name": "sector of revenue hierarchy sort scope", "from": "sector of revenue", "verb": "has a", "to": "sort scope hierarchy (system)"},
-    {"name": "sector of revenue hierarchy sort scope siblings", "from": "sector of revenue hierarchy sort scope", "verb": "has a", "to": "siblings"},
-    {"name": "sector of revenue value unit", "from": "sector of revenue", "verb": "has a", "to": "unit value (system)"},
-    {"name": "sector of revenue value unit million", "from": "sector of revenue value unit", "verb": "has a", "to": "million"},
-    {"name": "sector of revenue value unit USD", "from": "sector of revenue value unit", "verb": "has a", "to": "USD"},
+    {"name": "sector of revenue columns 2024 major", "from": "sector of revenue columns 2024", "verb": "has a", "to": "major",
+      "translations": {
+        "de": {
+          "name": "Spalte 2024 des Erlössektors (wichtig)"
+        },
+        "it": {
+          "name": "colonna 2024 del settore dei ricavi (importante)"
+        },
+        "fr": {
+          "name": "colonne 2024 du secteur des recettes (important)"
+        },
+        "es": {
+          "name": "columna 2024 del sector de ingresos (importante)"
+        },
+        "zh": {
+          "name": "营收部门的2024年列（重要）"
+        },
+        "ar": {
+          "name": "عمود 2024 لقطاع الإيرادات (مهم)"
+        }
+      }
+    },
+    {"name": "sector of revenue columns 2025 major", "from": "sector of revenue columns 2025", "verb": "has a", "to": "major",
+      "translations": {
+        "de": {
+          "name": "Spalte 2025 des Erlössektors (wichtig)"
+        },
+        "it": {
+          "name": "colonna 2025 del settore dei ricavi (importante)"
+        },
+        "fr": {
+          "name": "colonne 2025 du secteur des recettes (important)"
+        },
+        "es": {
+          "name": "columna 2025 del sector de ingresos (importante)"
+        },
+        "zh": {
+          "name": "营收部门的2025年列（重要）"
+        },
+        "ar": {
+          "name": "عمود 2025 لقطاع الإيرادات (مهم)"
+        }
+      }
+    },
+    {"name": "sector of revenue columns growth main", "from": "sector of revenue columns growth", "verb": "has a", "to": "main",
+      "translations": {
+        "de": {
+          "name": "Spalte Wachstum des Erlössektors (hauptsächlich)"
+        },
+        "it": {
+          "name": "colonna crescita del settore dei ricavi (principale)"
+        },
+        "fr": {
+          "name": "colonne croissance du secteur des recettes (principal)"
+        },
+        "es": {
+          "name": "columna crecimiento del sector de ingresos (principal)"
+        },
+        "zh": {
+          "name": "营收部门的增长列（主要）"
+        },
+        "ar": {
+          "name": "عمود النمو لقطاع الإيرادات (رئيسي)"
+        }
+      }
+    },
+    {"name": "sector of revenue columns share minor", "from": "sector of revenue columns share", "verb": "has a", "to": "minor",
+      "translations": {
+        "de": {
+          "name": "Spalte Anteil des Erlössektors (untergeordnet)"
+        },
+        "it": {
+          "name": "colonna quota del settore dei ricavi (secondario)"
+        },
+        "fr": {
+          "name": "colonne quote-part du secteur des recettes (secondaire)"
+        },
+        "es": {
+          "name": "columna cuota del sector de ingresos (secundario)"
+        },
+        "zh": {
+          "name": "营收部门的份额列（次要）"
+        },
+        "ar": {
+          "name": "عمود الحصة لقطاع الإيرادات (ثانوي)"
+        }
+      }
+    },
+    {"name": "sector of revenue columns source marginal", "from": "sector of revenue columns source", "verb": "has a", "to": "marginal",
+      "translations": {
+        "de": {
+          "name": "Spalte Quelle des Erlössektors (marginal)"
+        },
+        "it": {
+          "name": "colonna fonte del settore dei ricavi (marginale)"
+        },
+        "fr": {
+          "name": "colonne source du secteur des recettes (marginal)"
+        },
+        "es": {
+          "name": "columna fuente del sector de ingresos (marginal)"
+        },
+        "zh": {
+          "name": "营收部门的来源列（边缘）"
+        },
+        "ar": {
+          "name": "عمود المصدر لقطاع الإيرادات (هامشي)"
+        }
+      }
+    },
+    {"name": "sector of revenue columns confidence marginal", "from": "sector of revenue columns confidence", "verb": "has a", "to": "marginal",
+      "translations": {
+        "de": {
+          "name": "Spalte Konfidenz des Erlössektors (marginal)"
+        },
+        "it": {
+          "name": "colonna confidenza del settore dei ricavi (marginale)"
+        },
+        "fr": {
+          "name": "colonne confiance du secteur des recettes (marginal)"
+        },
+        "es": {
+          "name": "columna confianza del sector de ingresos (marginal)"
+        },
+        "zh": {
+          "name": "营收部门的置信度列（边缘）"
+        },
+        "ar": {
+          "name": "عمود الثقة لقطاع الإيرادات (هامشي)"
+        }
+      }
+    },
+    {"name": "sector of revenue column level", "from": "sector of revenue", "verb": "has a", "to": "level table column (system)",
+      "translations": {
+        "de": {
+          "name": "Spaltenebene des Erlössektors"
+        },
+        "it": {
+          "name": "livello delle colonne del settore dei ricavi"
+        },
+        "fr": {
+          "name": "niveau des colonnes du secteur des recettes"
+        },
+        "es": {
+          "name": "nivel de las columnas del sector de ingresos"
+        },
+        "zh": {
+          "name": "营收部门的列级别"
+        },
+        "ar": {
+          "name": "مستوى أعمدة قطاع الإيرادات"
+        }
+      }
+    },
+    {"name": "sector of revenue column level major", "from": "sector of revenue column level", "verb": "has a", "to": "major",
+      "translations": {
+        "de": {
+          "name": "Spaltenebene des Erlössektors (wichtig)"
+        },
+        "it": {
+          "name": "livello delle colonne del settore dei ricavi (importante)"
+        },
+        "fr": {
+          "name": "niveau des colonnes du secteur des recettes (important)"
+        },
+        "es": {
+          "name": "nivel de las columnas del sector de ingresos (importante)"
+        },
+        "zh": {
+          "name": "营收部门的列级别（重要）"
+        },
+        "ar": {
+          "name": "مستوى أعمدة قطاع الإيرادات (مهم)"
+        }
+      }
+    },
+    {"name": "sector of revenue column order rule", "from": "sector of revenue", "verb": "has a", "to": "order rule table column (system)",
+      "translations": {
+        "de": {
+          "name": "Reihenfolgeregel der Spalten des Erlössektors"
+        },
+        "it": {
+          "name": "regola d'ordine delle colonne del settore dei ricavi"
+        },
+        "fr": {
+          "name": "règle d'ordre des colonnes du secteur des recettes"
+        },
+        "es": {
+          "name": "regla de orden de las columnas del sector de ingresos"
+        },
+        "zh": {
+          "name": "营收部门的列顺序规则"
+        },
+        "ar": {
+          "name": "قاعدة ترتيب أعمدة قطاع الإيرادات"
+        }
+      }
+    },
+    {"name": "sector of revenue column order rule listed", "from": "sector of revenue column order rule", "verb": "has a", "to": "listed",
+      "translations": {
+        "de": {
+          "name": "Reihenfolgeregel der Spalten des Erlössektors (aufgelistet)"
+        },
+        "it": {
+          "name": "regola d'ordine delle colonne del settore dei ricavi (elencato)"
+        },
+        "fr": {
+          "name": "règle d'ordre des colonnes du secteur des recettes (listé)"
+        },
+        "es": {
+          "name": "regla de orden de las columnas del sector de ingresos (listado)"
+        },
+        "zh": {
+          "name": "营收部门的列顺序规则（按列表顺序）"
+        },
+        "ar": {
+          "name": "قاعدة ترتيب أعمدة قطاع الإيرادات (حسب القائمة)"
+        }
+      }
+    },
+    {"name": "sector of revenue header label", "from": "sector of revenue", "verb": "has a", "to": "label header (system)",
+      "translations": {
+        "de": {
+          "name": "Bezeichnung der Kopfzeile des Erlössektors"
+        },
+        "it": {
+          "name": "etichetta dell'intestazione del settore dei ricavi"
+        },
+        "fr": {
+          "name": "libellé de l'en-tête du secteur des recettes"
+        },
+        "es": {
+          "name": "etiqueta del encabezado del sector de ingresos"
+        },
+        "zh": {
+          "name": "营收部门的表头标签"
+        },
+        "ar": {
+          "name": "تسمية ترويسة قطاع الإيرادات"
+        }
+      }
+    },
+    {"name": "sector of revenue header label full", "from": "sector of revenue header label", "verb": "has a", "to": "full",
+      "translations": {
+        "de": {
+          "name": "Bezeichnung der Kopfzeile des Erlössektors (voll)"
+        },
+        "it": {
+          "name": "etichetta dell'intestazione del settore dei ricavi (completo)"
+        },
+        "fr": {
+          "name": "libellé de l'en-tête du secteur des recettes (complet)"
+        },
+        "es": {
+          "name": "etiqueta del encabezado del sector de ingresos (completo)"
+        },
+        "zh": {
+          "name": "营收部门的表头标签（完全）"
+        },
+        "ar": {
+          "name": "تسمية ترويسة قطاع الإيرادات (كامل)"
+        }
+      }
+    },
+    {"name": "sector of revenue header unit", "from": "sector of revenue", "verb": "has a", "to": "show unit header (system)",
+      "translations": {
+        "de": {
+          "name": "Einheit in der Kopfzeile des Erlössektors"
+        },
+        "it": {
+          "name": "unità nell'intestazione del settore dei ricavi"
+        },
+        "fr": {
+          "name": "unité dans l'en-tête du secteur des recettes"
+        },
+        "es": {
+          "name": "unidad en el encabezado del sector de ingresos"
+        },
+        "zh": {
+          "name": "营收部门的表头单位"
+        },
+        "ar": {
+          "name": "وحدة ترويسة قطاع الإيرادات"
+        }
+      }
+    },
+    {"name": "sector of revenue column pivot", "from": "sector of revenue", "verb": "has a", "to": "pivot phrase table column (system)",
+      "translations": {
+        "de": {
+          "name": "Pivot der Spalten des Erlössektors"
+        },
+        "it": {
+          "name": "pivot delle colonne del settore dei ricavi"
+        },
+        "fr": {
+          "name": "pivot des colonnes du secteur des recettes"
+        },
+        "es": {
+          "name": "pivote de las columnas del sector de ingresos"
+        },
+        "zh": {
+          "name": "营收部门的列透视"
+        },
+        "ar": {
+          "name": "محور أعمدة قطاع الإيرادات"
+        }
+      }
+    },
+    {"name": "sector of revenue column pivot year", "from": "sector of revenue column pivot", "verb": "has a", "to": "year",
+      "translations": {
+        "de": {
+          "name": "Pivot der Spalten des Erlössektors (Jahr)"
+        },
+        "it": {
+          "name": "pivot delle colonne del settore dei ricavi (anno)"
+        },
+        "fr": {
+          "name": "pivot des colonnes du secteur des recettes (année)"
+        },
+        "es": {
+          "name": "pivote de las columnas del sector de ingresos (año)"
+        },
+        "zh": {
+          "name": "营收部门的列透视（年）"
+        },
+        "ar": {
+          "name": "محور أعمدة قطاع الإيرادات (سنة)"
+        }
+      }
+    },
+    {"name": "sector of revenue row phrase", "from": "sector of revenue", "verb": "has a", "to": "phrase row (system)",
+      "translations": {
+        "de": {
+          "name": "Zeilenphrase des Erlössektors"
+        },
+        "it": {
+          "name": "frase delle righe del settore dei ricavi"
+        },
+        "fr": {
+          "name": "phrase des lignes du secteur des recettes"
+        },
+        "es": {
+          "name": "frase de las filas del sector de ingresos"
+        },
+        "zh": {
+          "name": "营收部门的行短语"
+        },
+        "ar": {
+          "name": "عبارة صفوف قطاع الإيرادات"
+        }
+      }
+    },
+    {"name": "sector of revenue row phrase sector of revenue", "from": "sector of revenue row phrase", "verb": "has a", "to": "sector of revenue",
+      "translations": {
+        "de": {
+          "name": "Zeilenphrase des Erlössektors (Erlössektor)"
+        },
+        "it": {
+          "name": "frase delle righe del settore dei ricavi (settore dei ricavi)"
+        },
+        "fr": {
+          "name": "phrase des lignes du secteur des recettes (secteur des recettes)"
+        },
+        "es": {
+          "name": "frase de las filas del sector de ingresos (sector de ingresos)"
+        },
+        "zh": {
+          "name": "营收部门的行短语（营收部门）"
+        },
+        "ar": {
+          "name": "عبارة صفوف قطاع الإيرادات (قطاع الإيرادات)"
+        }
+      }
+    },
+    {"name": "sector of revenue row verb", "description": "is a", "from": "sector of revenue", "verb": "has a", "to": "verb row (system)",
+      "translations": {
+        "de": {
+          "name": "Zeilenverb des Erlössektors",
+          "description": "is a"
+        },
+        "it": {
+          "name": "verbo delle righe del settore dei ricavi",
+          "description": "is a"
+        },
+        "fr": {
+          "name": "verbe des lignes du secteur des recettes",
+          "description": "is a"
+        },
+        "es": {
+          "name": "verbo de las filas del sector de ingresos",
+          "description": "is a"
+        },
+        "zh": {
+          "name": "营收部门的行动词",
+          "description": "is a"
+        },
+        "ar": {
+          "name": "فعل صفوف قطاع الإيرادات",
+          "description": "is a"
+        }
+      }
+    },
+    {"name": "sector of revenue row direction", "from": "sector of revenue", "verb": "has a", "to": "direction row (system)",
+      "translations": {
+        "de": {
+          "name": "Zeilenrichtung des Erlössektors"
+        },
+        "it": {
+          "name": "direzione delle righe del settore dei ricavi"
+        },
+        "fr": {
+          "name": "direction des lignes du secteur des recettes"
+        },
+        "es": {
+          "name": "dirección de las filas del sector de ingresos"
+        },
+        "zh": {
+          "name": "营收部门的行方向"
+        },
+        "ar": {
+          "name": "اتجاه صفوف قطاع الإيرادات"
+        }
+      }
+    },
+    {"name": "sector of revenue row direction subject", "from": "sector of revenue row direction", "verb": "has a", "to": "subject",
+      "translations": {
+        "de": {
+          "name": "Zeilenrichtung des Erlössektors (Subjekt)"
+        },
+        "it": {
+          "name": "direzione delle righe del settore dei ricavi (soggetto)"
+        },
+        "fr": {
+          "name": "direction des lignes du secteur des recettes (sujet)"
+        },
+        "es": {
+          "name": "dirección de las filas del sector de ingresos (sujeto)"
+        },
+        "zh": {
+          "name": "营收部门的行方向（主语）"
+        },
+        "ar": {
+          "name": "اتجاه صفوف قطاع الإيرادات (موضوع)"
+        }
+      }
+    },
+    {"name": "sector of revenue row empty", "from": "sector of revenue", "verb": "has a", "to": "empty row (system)",
+      "translations": {
+        "de": {
+          "name": "leere Zeilen des Erlössektors"
+        },
+        "it": {
+          "name": "righe vuote del settore dei ricavi"
+        },
+        "fr": {
+          "name": "lignes vides du secteur des recettes"
+        },
+        "es": {
+          "name": "filas vacías del sector de ingresos"
+        },
+        "zh": {
+          "name": "营收部门的空行"
+        },
+        "ar": {
+          "name": "الصفوف الفارغة لقطاع الإيرادات"
+        }
+      }
+    },
+    {"name": "sector of revenue row empty show", "from": "sector of revenue row empty", "verb": "has a", "to": "show",
+      "translations": {
+        "de": {
+          "name": "leere Zeilen des Erlössektors (zeigen)"
+        },
+        "it": {
+          "name": "righe vuote del settore dei ricavi (mostrare)"
+        },
+        "fr": {
+          "name": "lignes vides du secteur des recettes (afficher)"
+        },
+        "es": {
+          "name": "filas vacías del sector de ingresos (mostrar)"
+        },
+        "zh": {
+          "name": "营收部门的空行（展示）"
+        },
+        "ar": {
+          "name": "الصفوف الفارغة لقطاع الإيرادات (إظهار)"
+        }
+      }
+    },
+    {"name": "sector of revenue row label", "from": "sector of revenue", "verb": "has a", "to": "row label mode header (system)",
+      "translations": {
+        "de": {
+          "name": "Zeilenbezeichnung des Erlössektors"
+        },
+        "it": {
+          "name": "etichetta di riga del settore dei ricavi"
+        },
+        "fr": {
+          "name": "libellé de ligne du secteur des recettes"
+        },
+        "es": {
+          "name": "etiqueta de fila del sector de ingresos"
+        },
+        "zh": {
+          "name": "营收部门的行标签"
+        },
+        "ar": {
+          "name": "تسمية صفوف قطاع الإيرادات"
+        }
+      }
+    },
+    {"name": "sector of revenue row label name", "from": "sector of revenue row label", "verb": "has a", "to": "name",
+      "translations": {
+        "de": {
+          "name": "Zeilenbezeichnung des Erlössektors (Name)"
+        },
+        "it": {
+          "name": "etichetta di riga del settore dei ricavi (nome)"
+        },
+        "fr": {
+          "name": "libellé de ligne du secteur des recettes (nom)"
+        },
+        "es": {
+          "name": "etiqueta de fila del sector de ingresos (nombre)"
+        },
+        "zh": {
+          "name": "营收部门的行标签（名称）"
+        },
+        "ar": {
+          "name": "تسمية صفوف قطاع الإيرادات (اسم)"
+        }
+      }
+    },
+    {"name": "sector of revenue hierarchy verb", "description": "is part of", "from": "sector of revenue", "verb": "has a", "to": "verb hierarchy (system)",
+      "translations": {
+        "de": {
+          "name": "Hierarchieverb des Erlössektors",
+          "description": "is part of"
+        },
+        "it": {
+          "name": "verbo della gerarchia del settore dei ricavi",
+          "description": "is part of"
+        },
+        "fr": {
+          "name": "verbe de la hiérarchie du secteur des recettes",
+          "description": "is part of"
+        },
+        "es": {
+          "name": "verbo de la jerarquía del sector de ingresos",
+          "description": "is part of"
+        },
+        "zh": {
+          "name": "营收部门的层级动词",
+          "description": "is part of"
+        },
+        "ar": {
+          "name": "فعل التسلسل الهرمي لقطاع الإيرادات",
+          "description": "is part of"
+        }
+      }
+    },
+    {"name": "sector of revenue hierarchy expand", "from": "sector of revenue", "verb": "has a", "to": "expand hierarchy (system)",
+      "translations": {
+        "de": {
+          "name": "Aufklappen der Hierarchie des Erlössektors"
+        },
+        "it": {
+          "name": "espansione della gerarchia del settore dei ricavi"
+        },
+        "fr": {
+          "name": "développement de la hiérarchie du secteur des recettes"
+        },
+        "es": {
+          "name": "expansión de la jerarquía del sector de ingresos"
+        },
+        "zh": {
+          "name": "营收部门的层级展开"
+        },
+        "ar": {
+          "name": "توسيع فروع التسلسل الهرمي لقطاع الإيرادات"
+        }
+      }
+    },
+    {"name": "sector of revenue hierarchy expand expanded", "from": "sector of revenue hierarchy expand", "verb": "has a", "to": "expanded",
+      "translations": {
+        "de": {
+          "name": "Aufklappen der Hierarchie des Erlössektors (aufgeklappt)"
+        },
+        "it": {
+          "name": "espansione della gerarchia del settore dei ricavi (espanso)"
+        },
+        "fr": {
+          "name": "développement de la hiérarchie du secteur des recettes (développé)"
+        },
+        "es": {
+          "name": "expansión de la jerarquía del sector de ingresos (expandido)"
+        },
+        "zh": {
+          "name": "营收部门的层级展开（已展开）"
+        },
+        "ar": {
+          "name": "توسيع فروع التسلسل الهرمي لقطاع الإيرادات (موسع)"
+        }
+      }
+    },
+    {"name": "sector of revenue hierarchy indent", "from": "sector of revenue", "verb": "has a", "to": "indent hierarchy (system)",
+      "translations": {
+        "de": {
+          "name": "Hierarchieeinzug des Erlössektors"
+        },
+        "it": {
+          "name": "rientro della gerarchia del settore dei ricavi"
+        },
+        "fr": {
+          "name": "retrait de la hiérarchie du secteur des recettes"
+        },
+        "es": {
+          "name": "sangría de la jerarquía del sector de ingresos"
+        },
+        "zh": {
+          "name": "营收部门的层级缩进"
+        },
+        "ar": {
+          "name": "مسافة بادئة للتسلسل الهرمي لقطاع الإيرادات"
+        }
+      }
+    },
+    {"name": "sector of revenue hierarchy indent indent", "from": "sector of revenue hierarchy indent", "verb": "has a", "to": "indent",
+      "translations": {
+        "de": {
+          "name": "Hierarchieeinzug des Erlössektors (Einzug)"
+        },
+        "it": {
+          "name": "rientro della gerarchia del settore dei ricavi (rientro)"
+        },
+        "fr": {
+          "name": "retrait de la hiérarchie du secteur des recettes (retrait)"
+        },
+        "es": {
+          "name": "sangría de la jerarquía del sector de ingresos (sangría)"
+        },
+        "zh": {
+          "name": "营收部门的层级缩进（缩进）"
+        },
+        "ar": {
+          "name": "مسافة بادئة للتسلسل الهرمي لقطاع الإيرادات (مسافة بادئة)"
+        }
+      }
+    },
+    {"name": "sector of revenue hierarchy parent value", "from": "sector of revenue", "verb": "has a", "to": "parent value hierarchy (system)",
+      "translations": {
+        "de": {
+          "name": "Wert des Elternelements der Hierarchie des Erlössektors"
+        },
+        "it": {
+          "name": "valore dell'elemento padre della gerarchia del settore dei ricavi"
+        },
+        "fr": {
+          "name": "valeur du parent de la hiérarchie du secteur des recettes"
+        },
+        "es": {
+          "name": "valor del elemento padre de la jerarquía del sector de ingresos"
+        },
+        "zh": {
+          "name": "营收部门的层级父项数值"
+        },
+        "ar": {
+          "name": "قيمة العنصر الأب في التسلسل الهرمي لقطاع الإيرادات"
+        }
+      }
+    },
+    {"name": "sector of revenue hierarchy parent value own", "from": "sector of revenue hierarchy parent value", "verb": "has a", "to": "own",
+      "translations": {
+        "de": {
+          "name": "Wert des Elternelements der Hierarchie des Erlössektors (eigen)"
+        },
+        "it": {
+          "name": "valore dell'elemento padre della gerarchia del settore dei ricavi (proprio)"
+        },
+        "fr": {
+          "name": "valeur du parent de la hiérarchie du secteur des recettes (en propre)"
+        },
+        "es": {
+          "name": "valor del elemento padre de la jerarquía del sector de ingresos (propio)"
+        },
+        "zh": {
+          "name": "营收部门的层级父项数值（自有）"
+        },
+        "ar": {
+          "name": "قيمة العنصر الأب في التسلسل الهرمي لقطاع الإيرادات (خاص به)"
+        }
+      }
+    },
+    {"name": "sector of revenue hierarchy orphans", "from": "sector of revenue", "verb": "has a", "to": "orphans hierarchy (system)",
+      "translations": {
+        "de": {
+          "name": "Waisen der Hierarchie des Erlössektors"
+        },
+        "it": {
+          "name": "orfani della gerarchia del settore dei ricavi"
+        },
+        "fr": {
+          "name": "orphelins de la hiérarchie du secteur des recettes"
+        },
+        "es": {
+          "name": "huérfanos de la jerarquía del sector de ingresos"
+        },
+        "zh": {
+          "name": "营收部门的层级孤立项"
+        },
+        "ar": {
+          "name": "العناصر اليتيمة في التسلسل الهرمي لقطاع الإيرادات"
+        }
+      }
+    },
+    {"name": "sector of revenue hierarchy orphans bottom", "from": "sector of revenue hierarchy orphans", "verb": "has a", "to": "bottom",
+      "translations": {
+        "de": {
+          "name": "Waisen der Hierarchie des Erlössektors (unten)"
+        },
+        "it": {
+          "name": "orfani della gerarchia del settore dei ricavi (in fondo)"
+        },
+        "fr": {
+          "name": "orphelins de la hiérarchie du secteur des recettes (en bas)"
+        },
+        "es": {
+          "name": "huérfanos de la jerarquía del sector de ingresos (abajo)"
+        },
+        "zh": {
+          "name": "营收部门的层级孤立项（底部）"
+        },
+        "ar": {
+          "name": "العناصر اليتيمة في التسلسل الهرمي لقطاع الإيرادات (في الأسفل)"
+        }
+      }
+    },
+    {"name": "sector of revenue hierarchy sort scope", "from": "sector of revenue", "verb": "has a", "to": "sort scope hierarchy (system)",
+      "translations": {
+        "de": {
+          "name": "Geltungsbereich der Sortierung in der Hierarchie des Erlössektors"
+        },
+        "it": {
+          "name": "ambito di ordinamento della gerarchia del settore dei ricavi"
+        },
+        "fr": {
+          "name": "périmètre du tri de la hiérarchie du secteur des recettes"
+        },
+        "es": {
+          "name": "ámbito de ordenación de la jerarquía del sector de ingresos"
+        },
+        "zh": {
+          "name": "营收部门的层级排序适用范围"
+        },
+        "ar": {
+          "name": "مجال الفرز في التسلسل الهرمي لقطاع الإيرادات"
+        }
+      }
+    },
+    {"name": "sector of revenue hierarchy sort scope siblings", "from": "sector of revenue hierarchy sort scope", "verb": "has a", "to": "siblings",
+      "translations": {
+        "de": {
+          "name": "Geltungsbereich der Sortierung in der Hierarchie des Erlössektors (Geschwister)"
+        },
+        "it": {
+          "name": "ambito di ordinamento della gerarchia del settore dei ricavi (fratelli)"
+        },
+        "fr": {
+          "name": "périmètre du tri de la hiérarchie du secteur des recettes (frères)"
+        },
+        "es": {
+          "name": "ámbito de ordenación de la jerarquía del sector de ingresos (hermanos)"
+        },
+        "zh": {
+          "name": "营收部门的层级排序适用范围（同级项）"
+        },
+        "ar": {
+          "name": "مجال الفرز في التسلسل الهرمي لقطاع الإيرادات (عناصر شقيقة)"
+        }
+      }
+    },
+    {"name": "sector of revenue value unit", "from": "sector of revenue", "verb": "has a", "to": "unit value (system)",
+      "translations": {
+        "de": {
+          "name": "Einheit der Werte des Erlössektors"
+        },
+        "it": {
+          "name": "unità dei valori del settore dei ricavi"
+        },
+        "fr": {
+          "name": "unité des valeurs du secteur des recettes"
+        },
+        "es": {
+          "name": "unidad de los valores del sector de ingresos"
+        },
+        "zh": {
+          "name": "营收部门的数值单位"
+        },
+        "ar": {
+          "name": "وحدة قيم قطاع الإيرادات"
+        }
+      }
+    },
+    {"name": "sector of revenue value unit million", "from": "sector of revenue value unit", "verb": "has a", "to": "million",
+      "translations": {
+        "de": {
+          "name": "Einheit der Werte des Erlössektors (Million)"
+        },
+        "it": {
+          "name": "unità dei valori del settore dei ricavi (milione)"
+        },
+        "fr": {
+          "name": "unité des valeurs du secteur des recettes (million)"
+        },
+        "es": {
+          "name": "unidad de los valores del sector de ingresos (millón)"
+        },
+        "zh": {
+          "name": "营收部门的数值单位（百万）"
+        },
+        "ar": {
+          "name": "وحدة قيم قطاع الإيرادات (مليون)"
+        }
+      }
+    },
+    {"name": "sector of revenue value unit USD", "from": "sector of revenue value unit", "verb": "has a", "to": "USD",
+      "translations": {
+        "de": {
+          "name": "Einheit der Werte des Erlössektors (USD)"
+        },
+        "it": {
+          "name": "unità dei valori del settore dei ricavi (USD)"
+        },
+        "fr": {
+          "name": "unité des valeurs du secteur des recettes (USD)"
+        },
+        "es": {
+          "name": "unidad de los valores del sector de ingresos (USD)"
+        },
+        "zh": {
+          "name": "营收部门的数值单位（USD）"
+        },
+        "ar": {
+          "name": "وحدة قيم قطاع الإيرادات (USD)"
+        }
+      }
+    },
     {"from": "sector of revenue value unit USD", "verb": "is follower of", "to": "sector of revenue value unit million"},
-    {"name": "sector of revenue value format", "description": "#,##0", "from": "sector of revenue", "verb": "has a", "to": "format value (system)"},
-    {"name": "sector of revenue value missing", "from": "sector of revenue", "verb": "has a", "to": "missing value (system)"},
-    {"name": "sector of revenue value missing dash", "from": "sector of revenue value missing", "verb": "has a", "to": "dash"},
-    {"name": "sector of revenue value delta", "from": "sector of revenue", "verb": "has a", "to": "delta value (system)"},
-    {"name": "sector of revenue value delta none", "from": "sector of revenue value delta", "verb": "has a", "to": "none"},
-    {"name": "sector of revenue value source", "from": "sector of revenue", "verb": "has a", "to": "show source value (system)"},
-    {"name": "sector of revenue value source tooltip", "from": "sector of revenue value source", "verb": "has a", "to": "tooltip"},
-    {"name": "sector of revenue value align", "from": "sector of revenue", "verb": "has a", "to": "align value (system)"},
-    {"name": "sector of revenue value align auto", "from": "sector of revenue value align", "verb": "has a", "to": "auto"},
-    {"name": "sector of revenue value time", "from": "sector of revenue", "verb": "has a", "to": "time value (system)"},
-    {"name": "sector of revenue value time latest", "from": "sector of revenue value time", "verb": "has a", "to": "latest"},
-    {"name": "sector of revenue value source mode", "from": "sector of revenue", "verb": "has a", "to": "source mode value (system)"},
-    {"name": "sector of revenue value source mode preferred", "from": "sector of revenue value source mode", "verb": "has a", "to": "preferred"},
-    {"name": "sector of revenue totals row", "from": "sector of revenue", "verb": "has a", "to": "totals row aggregation (system)"},
-    {"name": "sector of revenue totals row sum", "from": "sector of revenue totals row", "verb": "has a", "to": "sum"},
-    {"name": "sector of revenue aggregation scope", "from": "sector of revenue", "verb": "has a", "to": "scope aggregation (system)"},
-    {"name": "sector of revenue aggregation scope all", "from": "sector of revenue aggregation scope", "verb": "has a", "to": "all"},
-    {"name": "sector of revenue title", "description": "Revenue by sector", "from": "sector of revenue", "verb": "has a", "to": "title layout (system)"},
-    {"name": "sector of revenue caption", "description": "ABB Ltd, third-party revenues in million USD, Robotics as a discontinued operation (ABB Financial Report 2025). Click a business area to open its regions.", "from": "sector of revenue", "verb": "has a", "to": "caption layout (system)"},
-    {"name": "sector of revenue density", "from": "sector of revenue", "verb": "has a", "to": "density layout (system)"},
-    {"name": "sector of revenue density normal", "from": "sector of revenue density", "verb": "has a", "to": "normal"},
-    {"name": "sector of revenue striped", "from": "sector of revenue", "verb": "has a", "to": "striped layout (system)"},
-    {"name": "sector of revenue borders", "from": "sector of revenue", "verb": "has a", "to": "borders layout (system)"},
-    {"name": "sector of revenue borders horizontal", "from": "sector of revenue borders", "verb": "has a", "to": "horizontal"},
-    {"name": "sector of revenue max width", "description": "100%", "from": "sector of revenue", "verb": "has a", "to": "max width layout (system)"},
-    {"name": "sector of revenue responsive mode", "from": "sector of revenue", "verb": "has a", "to": "responsive mode layout (system)"},
-    {"name": "sector of revenue responsive mode scroll", "from": "sector of revenue responsive mode", "verb": "has a", "to": "scroll"},
-    {"name": "sector of revenue sortable", "from": "sector of revenue", "verb": "has a", "to": "sortable interaction (system)"},
-    {"name": "sector of revenue searchable", "from": "sector of revenue", "verb": "has a", "to": "searchable interaction (system)"},
-    {"name": "sector of revenue drilldown", "from": "sector of revenue", "verb": "has a", "to": "drilldown interaction (system)"},
-    {"name": "sector of revenue drilldown phrase", "from": "sector of revenue drilldown", "verb": "has a", "to": "phrase"},
-    {"name": "sector of revenue refresh mode", "from": "sector of revenue", "verb": "has a", "to": "refresh mode interaction (system)"},
-    {"name": "sector of revenue refresh mode static", "from": "sector of revenue refresh mode", "verb": "has a", "to": "static"},
-    {"name": "sector of revenue language", "from": "sector of revenue", "verb": "has a", "to": "language context (system)"},
-    {"name": "sector of revenue language English", "from": "sector of revenue language", "verb": "has a", "to": "English"},
-    {"name": "sector of revenue time reference", "from": "sector of revenue", "verb": "has a", "to": "time reference context (system)"},
-    {"name": "sector of revenue time reference 2025", "from": "sector of revenue time reference", "verb": "has a", "to": "2025"},
-    {"name": "sector of revenue profile", "from": "sector of revenue", "verb": "has a", "to": "profile context (system)"},
-    {"name": "sector of revenue profile default", "from": "sector of revenue profile", "verb": "has a", "to": "default"},
-    {"name": "sector of revenue export formats", "from": "sector of revenue", "verb": "has a", "to": "formats export (system)"},
-    {"name": "sector of revenue export formats csv", "from": "sector of revenue export formats", "verb": "has a", "to": "csv"},
-    {"name": "sector of revenue export formats json", "from": "sector of revenue export formats", "verb": "has a", "to": "json"},
+    {"name": "sector of revenue value format", "description": "#,##0", "from": "sector of revenue", "verb": "has a", "to": "format value (system)",
+      "translations": {
+        "de": {
+          "name": "Format der Werte des Erlössektors",
+          "description": "#,##0"
+        },
+        "it": {
+          "name": "formato dei valori del settore dei ricavi",
+          "description": "#,##0"
+        },
+        "fr": {
+          "name": "format des valeurs du secteur des recettes",
+          "description": "#,##0"
+        },
+        "es": {
+          "name": "formato de los valores del sector de ingresos",
+          "description": "#,##0"
+        },
+        "zh": {
+          "name": "营收部门的数值格式",
+          "description": "#,##0"
+        },
+        "ar": {
+          "name": "تنسيق قيم قطاع الإيرادات",
+          "description": "#,##0"
+        }
+      }
+    },
+    {"name": "sector of revenue value missing", "from": "sector of revenue", "verb": "has a", "to": "missing value (system)",
+      "translations": {
+        "de": {
+          "name": "fehlender Wert des Erlössektors"
+        },
+        "it": {
+          "name": "valore mancante del settore dei ricavi"
+        },
+        "fr": {
+          "name": "valeur manquante du secteur des recettes"
+        },
+        "es": {
+          "name": "valor faltante del sector de ingresos"
+        },
+        "zh": {
+          "name": "营收部门的缺失数值"
+        },
+        "ar": {
+          "name": "القيمة المفقودة لقطاع الإيرادات"
+        }
+      }
+    },
+    {"name": "sector of revenue value missing dash", "from": "sector of revenue value missing", "verb": "has a", "to": "dash",
+      "translations": {
+        "de": {
+          "name": "fehlender Wert des Erlössektors (Strich)"
+        },
+        "it": {
+          "name": "valore mancante del settore dei ricavi (trattino)"
+        },
+        "fr": {
+          "name": "valeur manquante du secteur des recettes (tiret)"
+        },
+        "es": {
+          "name": "valor faltante del sector de ingresos (guion)"
+        },
+        "zh": {
+          "name": "营收部门的缺失数值（短横线）"
+        },
+        "ar": {
+          "name": "القيمة المفقودة لقطاع الإيرادات (شرطة)"
+        }
+      }
+    },
+    {"name": "sector of revenue value delta", "from": "sector of revenue", "verb": "has a", "to": "delta value (system)",
+      "translations": {
+        "de": {
+          "name": "Delta der Werte des Erlössektors"
+        },
+        "it": {
+          "name": "delta dei valori del settore dei ricavi"
+        },
+        "fr": {
+          "name": "delta des valeurs du secteur des recettes"
+        },
+        "es": {
+          "name": "delta de los valores del sector de ingresos"
+        },
+        "zh": {
+          "name": "营收部门的数值变化量"
+        },
+        "ar": {
+          "name": "دلتا قيم قطاع الإيرادات"
+        }
+      }
+    },
+    {"name": "sector of revenue value delta none", "from": "sector of revenue value delta", "verb": "has a", "to": "none",
+      "translations": {
+        "de": {
+          "name": "Delta der Werte des Erlössektors (keine)"
+        },
+        "it": {
+          "name": "delta dei valori del settore dei ricavi (niente)"
+        },
+        "fr": {
+          "name": "delta des valeurs du secteur des recettes (rien)"
+        },
+        "es": {
+          "name": "delta de los valores del sector de ingresos (nada)"
+        },
+        "zh": {
+          "name": "营收部门的数值变化量（全无）"
+        },
+        "ar": {
+          "name": "دلتا قيم قطاع الإيرادات (لا شيء)"
+        }
+      }
+    },
+    {"name": "sector of revenue value source", "from": "sector of revenue", "verb": "has a", "to": "show source value (system)",
+      "translations": {
+        "de": {
+          "name": "Quelle der Werte des Erlössektors"
+        },
+        "it": {
+          "name": "fonte dei valori del settore dei ricavi"
+        },
+        "fr": {
+          "name": "source des valeurs du secteur des recettes"
+        },
+        "es": {
+          "name": "fuente de los valores del sector de ingresos"
+        },
+        "zh": {
+          "name": "营收部门的数值来源"
+        },
+        "ar": {
+          "name": "مصدر قيم قطاع الإيرادات"
+        }
+      }
+    },
+    {"name": "sector of revenue value source tooltip", "from": "sector of revenue value source", "verb": "has a", "to": "tooltip",
+      "translations": {
+        "de": {
+          "name": "Quelle der Werte des Erlössektors (Tooltip)"
+        },
+        "it": {
+          "name": "fonte dei valori del settore dei ricavi (tooltip)"
+        },
+        "fr": {
+          "name": "source des valeurs du secteur des recettes (infobulle)"
+        },
+        "es": {
+          "name": "fuente de los valores del sector de ingresos (información emergente)"
+        },
+        "zh": {
+          "name": "营收部门的数值来源（工具提示）"
+        },
+        "ar": {
+          "name": "مصدر قيم قطاع الإيرادات (تلميح الأداة)"
+        }
+      }
+    },
+    {"name": "sector of revenue value align", "from": "sector of revenue", "verb": "has a", "to": "align value (system)",
+      "translations": {
+        "de": {
+          "name": "Ausrichtung der Werte des Erlössektors"
+        },
+        "it": {
+          "name": "allineamento dei valori del settore dei ricavi"
+        },
+        "fr": {
+          "name": "alignement des valeurs du secteur des recettes"
+        },
+        "es": {
+          "name": "alineación de los valores del sector de ingresos"
+        },
+        "zh": {
+          "name": "营收部门的数值对齐方式"
+        },
+        "ar": {
+          "name": "محاذاة قيم قطاع الإيرادات"
+        }
+      }
+    },
+    {"name": "sector of revenue value align auto", "from": "sector of revenue value align", "verb": "has a", "to": "auto",
+      "translations": {
+        "de": {
+          "name": "Ausrichtung der Werte des Erlössektors (automatisch)"
+        },
+        "it": {
+          "name": "allineamento dei valori del settore dei ricavi (automatico)"
+        },
+        "fr": {
+          "name": "alignement des valeurs du secteur des recettes (automatique)"
+        },
+        "es": {
+          "name": "alineación de los valores del sector de ingresos (automático)"
+        },
+        "zh": {
+          "name": "营收部门的数值对齐方式（自动）"
+        },
+        "ar": {
+          "name": "محاذاة قيم قطاع الإيرادات (تلقائي)"
+        }
+      }
+    },
+    {"name": "sector of revenue value time", "from": "sector of revenue", "verb": "has a", "to": "time value (system)",
+      "translations": {
+        "de": {
+          "name": "Zeit der Werte des Erlössektors"
+        },
+        "it": {
+          "name": "tempo dei valori del settore dei ricavi"
+        },
+        "fr": {
+          "name": "temps des valeurs du secteur des recettes"
+        },
+        "es": {
+          "name": "tiempo de los valores del sector de ingresos"
+        },
+        "zh": {
+          "name": "营收部门的数值时间"
+        },
+        "ar": {
+          "name": "وقت قيم قطاع الإيرادات"
+        }
+      }
+    },
+    {"name": "sector of revenue value time latest", "from": "sector of revenue value time", "verb": "has a", "to": "latest",
+      "translations": {
+        "de": {
+          "name": "Zeit der Werte des Erlössektors (neueste)"
+        },
+        "it": {
+          "name": "tempo dei valori del settore dei ricavi (più recente)"
+        },
+        "fr": {
+          "name": "temps des valeurs du secteur des recettes (plus récent)"
+        },
+        "es": {
+          "name": "tiempo de los valores del sector de ingresos (más reciente)"
+        },
+        "zh": {
+          "name": "营收部门的数值时间（最新）"
+        },
+        "ar": {
+          "name": "وقت قيم قطاع الإيرادات (أحدث)"
+        }
+      }
+    },
+    {"name": "sector of revenue value source mode", "from": "sector of revenue", "verb": "has a", "to": "source mode value (system)",
+      "translations": {
+        "de": {
+          "name": "Quellenmodus der Werte des Erlössektors"
+        },
+        "it": {
+          "name": "modalità della fonte dei valori del settore dei ricavi"
+        },
+        "fr": {
+          "name": "mode de source des valeurs du secteur des recettes"
+        },
+        "es": {
+          "name": "modo de fuente de los valores del sector de ingresos"
+        },
+        "zh": {
+          "name": "营收部门的数值来源模式"
+        },
+        "ar": {
+          "name": "وضع مصدر قيم قطاع الإيرادات"
+        }
+      }
+    },
+    {"name": "sector of revenue value source mode preferred", "from": "sector of revenue value source mode", "verb": "has a", "to": "preferred",
+      "translations": {
+        "de": {
+          "name": "Quellenmodus der Werte des Erlössektors (bevorzugt)"
+        },
+        "it": {
+          "name": "modalità della fonte dei valori del settore dei ricavi (preferito)"
+        },
+        "fr": {
+          "name": "mode de source des valeurs du secteur des recettes (préféré)"
+        },
+        "es": {
+          "name": "modo de fuente de los valores del sector de ingresos (preferido)"
+        },
+        "zh": {
+          "name": "营收部门的数值来源模式（首选）"
+        },
+        "ar": {
+          "name": "وضع مصدر قيم قطاع الإيرادات (مفضل)"
+        }
+      }
+    },
+    {"name": "sector of revenue totals row", "from": "sector of revenue", "verb": "has a", "to": "totals row aggregation (system)",
+      "translations": {
+        "de": {
+          "name": "Summenzeile des Erlössektors"
+        },
+        "it": {
+          "name": "riga dei totali del settore dei ricavi"
+        },
+        "fr": {
+          "name": "ligne des totaux du secteur des recettes"
+        },
+        "es": {
+          "name": "fila de totales del sector de ingresos"
+        },
+        "zh": {
+          "name": "营收部门的合计行"
+        },
+        "ar": {
+          "name": "صف مجاميع قطاع الإيرادات"
+        }
+      }
+    },
+    {"name": "sector of revenue totals row sum", "from": "sector of revenue totals row", "verb": "has a", "to": "sum",
+      "translations": {
+        "de": {
+          "name": "Summenzeile des Erlössektors (Summe)"
+        },
+        "it": {
+          "name": "riga dei totali del settore dei ricavi (somma)"
+        },
+        "fr": {
+          "name": "ligne des totaux du secteur des recettes (somme)"
+        },
+        "es": {
+          "name": "fila de totales del sector de ingresos (suma)"
+        },
+        "zh": {
+          "name": "营收部门的合计行（总和）"
+        },
+        "ar": {
+          "name": "صف مجاميع قطاع الإيرادات (مجموع)"
+        }
+      }
+    },
+    {"name": "sector of revenue aggregation scope", "from": "sector of revenue", "verb": "has a", "to": "scope aggregation (system)",
+      "translations": {
+        "de": {
+          "name": "Geltungsbereich der Aggregation des Erlössektors"
+        },
+        "it": {
+          "name": "ambito dell'aggregazione del settore dei ricavi"
+        },
+        "fr": {
+          "name": "périmètre de l'agrégation du secteur des recettes"
+        },
+        "es": {
+          "name": "ámbito de la agregación del sector de ingresos"
+        },
+        "zh": {
+          "name": "营收部门的汇总适用范围"
+        },
+        "ar": {
+          "name": "مجال تجميع قطاع الإيرادات"
+        }
+      }
+    },
+    {"name": "sector of revenue aggregation scope all", "from": "sector of revenue aggregation scope", "verb": "has a", "to": "all",
+      "translations": {
+        "de": {
+          "name": "Geltungsbereich der Aggregation des Erlössektors (alle)"
+        },
+        "it": {
+          "name": "ambito dell'aggregazione del settore dei ricavi (tutte)"
+        },
+        "fr": {
+          "name": "périmètre de l'agrégation du secteur des recettes (toutes)"
+        },
+        "es": {
+          "name": "ámbito de la agregación del sector de ingresos (todas)"
+        },
+        "zh": {
+          "name": "营收部门的汇总适用范围（全部）"
+        },
+        "ar": {
+          "name": "مجال تجميع قطاع الإيرادات (الكل)"
+        }
+      }
+    },
+    {"name": "sector of revenue title", "description": "Revenue by sector", "from": "sector of revenue", "verb": "has a", "to": "title layout (system)",
+      "translations": {
+        "de": {
+          "name": "Titel des Erlössektors",
+          "description": "Erlös nach Sektor"
+        },
+        "it": {
+          "name": "titolo del settore dei ricavi",
+          "description": "Ricavi per settore"
+        },
+        "fr": {
+          "name": "titre du secteur des recettes",
+          "description": "Recettes par secteur"
+        },
+        "es": {
+          "name": "título del sector de ingresos",
+          "description": "Ingresos por sector"
+        },
+        "zh": {
+          "name": "营收部门的标题",
+          "description": "按部门划分的营收"
+        },
+        "ar": {
+          "name": "عنوان قطاع الإيرادات",
+          "description": "الإيرادات حسب القطاع"
+        }
+      }
+    },
+    {"name": "sector of revenue caption", "description": "ABB Ltd, third-party revenues in million USD, Robotics as a discontinued operation (ABB Financial Report 2025). Click a business area to open its regions.", "from": "sector of revenue", "verb": "has a", "to": "caption layout (system)",
+      "translations": {
+        "de": {
+          "name": "Beschriftung des Erlössektors",
+          "description": "ABB Ltd, Erlöse mit Dritten in Millionen USD, Robotik als aufgegebener Geschäftsbereich (ABB Financial Report 2025). Klicken Sie auf einen Geschäftsbereich, um seine Regionen zu öffnen."
+        },
+        "it": {
+          "name": "didascalia del settore dei ricavi",
+          "description": "ABB Ltd, ricavi da terzi in milioni di USD, Robotica come attività cessata (ABB Financial Report 2025). Clicchi su un'area di business per aprirne le regioni."
+        },
+        "fr": {
+          "name": "légende du secteur des recettes",
+          "description": "ABB Ltd, recettes de tiers en millions d'USD, Robotique en tant qu'activité abandonnée (ABB Financial Report 2025). Cliquez sur un domaine d'activité pour ouvrir ses régions."
+        },
+        "es": {
+          "name": "leyenda del sector de ingresos",
+          "description": "ABB Ltd, ingresos de terceros en millones de USD, Robótica como actividad interrumpida (ABB Financial Report 2025). Haga clic en un área de negocio para abrir sus regiones."
+        },
+        "zh": {
+          "name": "营收部门的说明文字",
+          "description": "ABB Ltd，第三方营收，单位为百万美元，机器人业务作为已终止经营业务列示（ABB Financial Report 2025）。请点击某个业务领域以打开其地区。"
+        },
+        "ar": {
+          "name": "التعليق التوضيحي لقطاع الإيرادات",
+          "description": "ABB Ltd، الإيرادات من أطراف ثالثة بملايين الدولارات الأمريكية، والروبوتات كعملية متوقفة (ABB Financial Report 2025). انقر على مجال أعمال لفتح مناطقه."
+        }
+      }
+    },
+    {"name": "sector of revenue density", "from": "sector of revenue", "verb": "has a", "to": "density layout (system)",
+      "translations": {
+        "de": {
+          "name": "Layoutdichte des Erlössektors"
+        },
+        "it": {
+          "name": "densità del layout del settore dei ricavi"
+        },
+        "fr": {
+          "name": "densité de la mise en page du secteur des recettes"
+        },
+        "es": {
+          "name": "densidad de la maquetación del sector de ingresos"
+        },
+        "zh": {
+          "name": "营收部门的布局密度"
+        },
+        "ar": {
+          "name": "كثافة تخطيط قطاع الإيرادات"
+        }
+      }
+    },
+    {"name": "sector of revenue density normal", "from": "sector of revenue density", "verb": "has a", "to": "normal",
+      "translations": {
+        "de": {
+          "name": "Layoutdichte des Erlössektors (normal)"
+        },
+        "it": {
+          "name": "densità del layout del settore dei ricavi (normale)"
+        },
+        "fr": {
+          "name": "densité de la mise en page du secteur des recettes (normale)"
+        },
+        "es": {
+          "name": "densidad de la maquetación del sector de ingresos (normal)"
+        },
+        "zh": {
+          "name": "营收部门的布局密度（正常）"
+        },
+        "ar": {
+          "name": "كثافة تخطيط قطاع الإيرادات (عادية)"
+        }
+      }
+    },
+    {"name": "sector of revenue striped", "from": "sector of revenue", "verb": "has a", "to": "striped layout (system)",
+      "translations": {
+        "de": {
+          "name": "gestreiftes Layout des Erlössektors"
+        },
+        "it": {
+          "name": "layout a righe del settore dei ricavi"
+        },
+        "fr": {
+          "name": "mise en page rayée du secteur des recettes"
+        },
+        "es": {
+          "name": "maquetación rayada del sector de ingresos"
+        },
+        "zh": {
+          "name": "营收部门的条纹布局"
+        },
+        "ar": {
+          "name": "تخطيط مقلم لقطاع الإيرادات"
+        }
+      }
+    },
+    {"name": "sector of revenue borders", "from": "sector of revenue", "verb": "has a", "to": "borders layout (system)",
+      "translations": {
+        "de": {
+          "name": "Rahmenlinien des Erlössektors"
+        },
+        "it": {
+          "name": "bordi del settore dei ricavi"
+        },
+        "fr": {
+          "name": "bordures du secteur des recettes"
+        },
+        "es": {
+          "name": "bordes del sector de ingresos"
+        },
+        "zh": {
+          "name": "营收部门的边框"
+        },
+        "ar": {
+          "name": "حدود خلايا قطاع الإيرادات"
+        }
+      }
+    },
+    {"name": "sector of revenue borders horizontal", "from": "sector of revenue borders", "verb": "has a", "to": "horizontal",
+      "translations": {
+        "de": {
+          "name": "Rahmenlinien des Erlössektors (horizontal)"
+        },
+        "it": {
+          "name": "bordi del settore dei ricavi (orizzontali)"
+        },
+        "fr": {
+          "name": "bordures du secteur des recettes (horizontales)"
+        },
+        "es": {
+          "name": "bordes del sector de ingresos (horizontales)"
+        },
+        "zh": {
+          "name": "营收部门的边框（水平）"
+        },
+        "ar": {
+          "name": "حدود خلايا قطاع الإيرادات (أفقية)"
+        }
+      }
+    },
+    {"name": "sector of revenue max width", "description": "100%", "from": "sector of revenue", "verb": "has a", "to": "max width layout (system)",
+      "translations": {
+        "de": {
+          "name": "maximale Breite des Erlössektors",
+          "description": "100%"
+        },
+        "it": {
+          "name": "larghezza massima del settore dei ricavi",
+          "description": "100%"
+        },
+        "fr": {
+          "name": "largeur maximale du secteur des recettes",
+          "description": "100%"
+        },
+        "es": {
+          "name": "ancho máximo del sector de ingresos",
+          "description": "100%"
+        },
+        "zh": {
+          "name": "营收部门的最大宽度",
+          "description": "100%"
+        },
+        "ar": {
+          "name": "أقصى عرض لقطاع الإيرادات",
+          "description": "100%"
+        }
+      }
+    },
+    {"name": "sector of revenue responsive mode", "from": "sector of revenue", "verb": "has a", "to": "responsive mode layout (system)",
+      "translations": {
+        "de": {
+          "name": "responsiver Modus des Erlössektors"
+        },
+        "it": {
+          "name": "modalità responsive del settore dei ricavi"
+        },
+        "fr": {
+          "name": "mode adaptatif du secteur des recettes"
+        },
+        "es": {
+          "name": "modo adaptable del sector de ingresos"
+        },
+        "zh": {
+          "name": "营收部门的响应式模式"
+        },
+        "ar": {
+          "name": "وضع تجاوب قطاع الإيرادات"
+        }
+      }
+    },
+    {"name": "sector of revenue responsive mode scroll", "from": "sector of revenue responsive mode", "verb": "has a", "to": "scroll",
+      "translations": {
+        "de": {
+          "name": "responsiver Modus des Erlössektors (scrollen)"
+        },
+        "it": {
+          "name": "modalità responsive del settore dei ricavi (scorrere)"
+        },
+        "fr": {
+          "name": "mode adaptatif du secteur des recettes (défiler)"
+        },
+        "es": {
+          "name": "modo adaptable del sector de ingresos (desplazar)"
+        },
+        "zh": {
+          "name": "营收部门的响应式模式（滚动）"
+        },
+        "ar": {
+          "name": "وضع تجاوب قطاع الإيرادات (تمرير)"
+        }
+      }
+    },
+    {"name": "sector of revenue sortable", "from": "sector of revenue", "verb": "has a", "to": "sortable interaction (system)",
+      "translations": {
+        "de": {
+          "name": "Sortierbarkeit des Erlössektors"
+        },
+        "it": {
+          "name": "ordinabilità del settore dei ricavi"
+        },
+        "fr": {
+          "name": "tri du secteur des recettes"
+        },
+        "es": {
+          "name": "ordenación del sector de ingresos"
+        },
+        "zh": {
+          "name": "营收部门可排序"
+        },
+        "ar": {
+          "name": "قابلية فرز قطاع الإيرادات"
+        }
+      }
+    },
+    {"name": "sector of revenue searchable", "from": "sector of revenue", "verb": "has a", "to": "searchable interaction (system)",
+      "translations": {
+        "de": {
+          "name": "Durchsuchbarkeit des Erlössektors"
+        },
+        "it": {
+          "name": "ricercabilità del settore dei ricavi"
+        },
+        "fr": {
+          "name": "recherche dans le secteur des recettes"
+        },
+        "es": {
+          "name": "búsqueda en el sector de ingresos"
+        },
+        "zh": {
+          "name": "营收部门可搜索"
+        },
+        "ar": {
+          "name": "قابلية البحث في قطاع الإيرادات"
+        }
+      }
+    },
+    {"name": "sector of revenue drilldown", "from": "sector of revenue", "verb": "has a", "to": "drilldown interaction (system)",
+      "translations": {
+        "de": {
+          "name": "Drilldown des Erlössektors"
+        },
+        "it": {
+          "name": "drill-down del settore dei ricavi"
+        },
+        "fr": {
+          "name": "exploration descendante du secteur des recettes"
+        },
+        "es": {
+          "name": "desglose del sector de ingresos"
+        },
+        "zh": {
+          "name": "营收部门的钻取"
+        },
+        "ar": {
+          "name": "تعمق قطاع الإيرادات"
+        }
+      }
+    },
+    {"name": "sector of revenue drilldown phrase", "from": "sector of revenue drilldown", "verb": "has a", "to": "phrase",
+      "translations": {
+        "de": {
+          "name": "Drilldown des Erlössektors (Phrase)"
+        },
+        "it": {
+          "name": "drill-down del settore dei ricavi (frase)"
+        },
+        "fr": {
+          "name": "exploration descendante du secteur des recettes (phrase)"
+        },
+        "es": {
+          "name": "desglose del sector de ingresos (frase)"
+        },
+        "zh": {
+          "name": "营收部门的钻取（短语）"
+        },
+        "ar": {
+          "name": "تعمق قطاع الإيرادات (عبارة)"
+        }
+      }
+    },
+    {"name": "sector of revenue refresh mode", "from": "sector of revenue", "verb": "has a", "to": "refresh mode interaction (system)",
+      "translations": {
+        "de": {
+          "name": "Aktualisierungsmodus des Erlössektors"
+        },
+        "it": {
+          "name": "modalità di aggiornamento del settore dei ricavi"
+        },
+        "fr": {
+          "name": "mode d'actualisation du secteur des recettes"
+        },
+        "es": {
+          "name": "modo de actualización del sector de ingresos"
+        },
+        "zh": {
+          "name": "营收部门的刷新模式"
+        },
+        "ar": {
+          "name": "وضع تحديث قطاع الإيرادات"
+        }
+      }
+    },
+    {"name": "sector of revenue refresh mode static", "from": "sector of revenue refresh mode", "verb": "has a", "to": "static",
+      "translations": {
+        "de": {
+          "name": "Aktualisierungsmodus des Erlössektors (statisch)"
+        },
+        "it": {
+          "name": "modalità di aggiornamento del settore dei ricavi (statico)"
+        },
+        "fr": {
+          "name": "mode d'actualisation du secteur des recettes (statique)"
+        },
+        "es": {
+          "name": "modo de actualización del sector de ingresos (estático)"
+        },
+        "zh": {
+          "name": "营收部门的刷新模式（静态）"
+        },
+        "ar": {
+          "name": "وضع تحديث قطاع الإيرادات (ثابت)"
+        }
+      }
+    },
+    {"name": "sector of revenue language", "from": "sector of revenue", "verb": "has a", "to": "language context (system)",
+      "translations": {
+        "de": {
+          "name": "Sprache des Erlössektors"
+        },
+        "it": {
+          "name": "lingua del settore dei ricavi"
+        },
+        "fr": {
+          "name": "langue du secteur des recettes"
+        },
+        "es": {
+          "name": "idioma del sector de ingresos"
+        },
+        "zh": {
+          "name": "营收部门的语言"
+        },
+        "ar": {
+          "name": "لغة قطاع الإيرادات"
+        }
+      }
+    },
+    {"name": "sector of revenue language English", "from": "sector of revenue language", "verb": "has a", "to": "English",
+      "translations": {
+        "de": {
+          "name": "Sprache des Erlössektors (Englisch)"
+        },
+        "it": {
+          "name": "lingua del settore dei ricavi (inglese)"
+        },
+        "fr": {
+          "name": "langue du secteur des recettes (anglais)"
+        },
+        "es": {
+          "name": "idioma del sector de ingresos (inglés)"
+        },
+        "zh": {
+          "name": "营收部门的语言（英语）"
+        },
+        "ar": {
+          "name": "لغة قطاع الإيرادات (الإنجليزية)"
+        }
+      }
+    },
+    {"name": "sector of revenue time reference", "from": "sector of revenue", "verb": "has a", "to": "time reference context (system)",
+      "translations": {
+        "de": {
+          "name": "Zeitbezug des Erlössektors"
+        },
+        "it": {
+          "name": "riferimento temporale del settore dei ricavi"
+        },
+        "fr": {
+          "name": "référence temporelle du secteur des recettes"
+        },
+        "es": {
+          "name": "referencia temporal del sector de ingresos"
+        },
+        "zh": {
+          "name": "营收部门的时间参照"
+        },
+        "ar": {
+          "name": "المرجع الزمني لقطاع الإيرادات"
+        }
+      }
+    },
+    {"name": "sector of revenue time reference 2025", "from": "sector of revenue time reference", "verb": "has a", "to": "2025",
+      "translations": {
+        "de": {
+          "name": "Zeitbezug des Erlössektors (2025)"
+        },
+        "it": {
+          "name": "riferimento temporale del settore dei ricavi (2025)"
+        },
+        "fr": {
+          "name": "référence temporelle du secteur des recettes (2025)"
+        },
+        "es": {
+          "name": "referencia temporal del sector de ingresos (2025)"
+        },
+        "zh": {
+          "name": "营收部门的时间参照（2025）"
+        },
+        "ar": {
+          "name": "المرجع الزمني لقطاع الإيرادات (2025)"
+        }
+      }
+    },
+    {"name": "sector of revenue profile", "from": "sector of revenue", "verb": "has a", "to": "profile context (system)",
+      "translations": {
+        "de": {
+          "name": "Profil des Erlössektors"
+        },
+        "it": {
+          "name": "profilo del settore dei ricavi"
+        },
+        "fr": {
+          "name": "profil du secteur des recettes"
+        },
+        "es": {
+          "name": "perfil del sector de ingresos"
+        },
+        "zh": {
+          "name": "营收部门的档案"
+        },
+        "ar": {
+          "name": "ملف تعريف قطاع الإيرادات"
+        }
+      }
+    },
+    {"name": "sector of revenue profile default", "from": "sector of revenue profile", "verb": "has a", "to": "default",
+      "translations": {
+        "de": {
+          "name": "Profil des Erlössektors (Standard)"
+        },
+        "it": {
+          "name": "profilo del settore dei ricavi (predefinito)"
+        },
+        "fr": {
+          "name": "profil du secteur des recettes (par défaut)"
+        },
+        "es": {
+          "name": "perfil del sector de ingresos (predeterminado)"
+        },
+        "zh": {
+          "name": "营收部门的档案（默认）"
+        },
+        "ar": {
+          "name": "ملف تعريف قطاع الإيرادات (افتراضي)"
+        }
+      }
+    },
+    {"name": "sector of revenue export formats", "from": "sector of revenue", "verb": "has a", "to": "formats export (system)",
+      "translations": {
+        "de": {
+          "name": "Exportformate des Erlössektors"
+        },
+        "it": {
+          "name": "formati di esportazione del settore dei ricavi"
+        },
+        "fr": {
+          "name": "formats d'export du secteur des recettes"
+        },
+        "es": {
+          "name": "formatos de exportación del sector de ingresos"
+        },
+        "zh": {
+          "name": "营收部门的导出格式"
+        },
+        "ar": {
+          "name": "تنسيقات تصدير قطاع الإيرادات"
+        }
+      }
+    },
+    {"name": "sector of revenue export formats csv", "from": "sector of revenue export formats", "verb": "has a", "to": "csv",
+      "translations": {
+        "de": {
+          "name": "Exportformate des Erlössektors (csv)"
+        },
+        "it": {
+          "name": "formati di esportazione del settore dei ricavi (csv)"
+        },
+        "fr": {
+          "name": "formats d'export du secteur des recettes (csv)"
+        },
+        "es": {
+          "name": "formatos de exportación del sector de ingresos (csv)"
+        },
+        "zh": {
+          "name": "营收部门的导出格式（csv）"
+        },
+        "ar": {
+          "name": "تنسيقات تصدير قطاع الإيرادات (csv)"
+        }
+      }
+    },
+    {"name": "sector of revenue export formats json", "from": "sector of revenue export formats", "verb": "has a", "to": "json",
+      "translations": {
+        "de": {
+          "name": "Exportformate des Erlössektors (json)"
+        },
+        "it": {
+          "name": "formati di esportazione del settore dei ricavi (json)"
+        },
+        "fr": {
+          "name": "formats d'export du secteur des recettes (json)"
+        },
+        "es": {
+          "name": "formatos de exportación del sector de ingresos (json)"
+        },
+        "zh": {
+          "name": "营收部门的导出格式（json）"
+        },
+        "ar": {
+          "name": "تنسيقات تصدير قطاع الإيرادات (json)"
+        }
+      }
+    },
     {"from": "sector of revenue export formats json", "verb": "is follower of", "to": "sector of revenue export formats csv"},
-    {"name": "sector of revenue export scope", "from": "sector of revenue", "verb": "has a", "to": "scope export (system)"},
-    {"name": "sector of revenue export scope visible", "from": "sector of revenue export scope", "verb": "has a", "to": "visible"},
-    {"name": "sector of revenue export sources", "from": "sector of revenue", "verb": "has a", "to": "include sources export (system)"},
-    {"name": "sector of revenue persist user changes", "from": "sector of revenue", "verb": "has a", "to": "persist user changes state (system)"}
+    {"name": "sector of revenue export scope", "from": "sector of revenue", "verb": "has a", "to": "scope export (system)",
+      "translations": {
+        "de": {
+          "name": "Geltungsbereich des Exports des Erlössektors"
+        },
+        "it": {
+          "name": "ambito dell'esportazione del settore dei ricavi"
+        },
+        "fr": {
+          "name": "périmètre de l'export du secteur des recettes"
+        },
+        "es": {
+          "name": "ámbito de la exportación del sector de ingresos"
+        },
+        "zh": {
+          "name": "营收部门的导出适用范围"
+        },
+        "ar": {
+          "name": "مجال تصدير قطاع الإيرادات"
+        }
+      }
+    },
+    {"name": "sector of revenue export scope visible", "from": "sector of revenue export scope", "verb": "has a", "to": "visible",
+      "translations": {
+        "de": {
+          "name": "Geltungsbereich des Exports des Erlössektors (sichtbar)"
+        },
+        "it": {
+          "name": "ambito dell'esportazione del settore dei ricavi (visibile)"
+        },
+        "fr": {
+          "name": "périmètre de l'export du secteur des recettes (visible)"
+        },
+        "es": {
+          "name": "ámbito de la exportación del sector de ingresos (visible)"
+        },
+        "zh": {
+          "name": "营收部门的导出适用范围（可见）"
+        },
+        "ar": {
+          "name": "مجال تصدير قطاع الإيرادات (مرئي)"
+        }
+      }
+    },
+    {"name": "sector of revenue export sources", "from": "sector of revenue", "verb": "has a", "to": "include sources export (system)",
+      "translations": {
+        "de": {
+          "name": "Quellen im Export des Erlössektors"
+        },
+        "it": {
+          "name": "fonti nell'esportazione del settore dei ricavi"
+        },
+        "fr": {
+          "name": "sources dans l'export du secteur des recettes"
+        },
+        "es": {
+          "name": "fuentes en la exportación del sector de ingresos"
+        },
+        "zh": {
+          "name": "营收部门导出时包含来源"
+        },
+        "ar": {
+          "name": "مصادر تصدير قطاع الإيرادات"
+        }
+      }
+    },
+    {"name": "sector of revenue persist user changes", "from": "sector of revenue", "verb": "has a", "to": "persist user changes state (system)",
+      "translations": {
+        "de": {
+          "name": "beibehaltene Benutzeränderungen des Erlössektors"
+        },
+        "it": {
+          "name": "modifiche dell'utente conservate del settore dei ricavi"
+        },
+        "fr": {
+          "name": "modifications de l'utilisateur conservées du secteur des recettes"
+        },
+        "es": {
+          "name": "cambios del usuario conservados del sector de ingresos"
+        },
+        "zh": {
+          "name": "营收部门保留用户更改"
+        },
+        "ar": {
+          "name": "حفظ تغييرات المستخدم لقطاع الإيرادات"
+        }
+      }
+    }
   ],
   "formulas": [
     {
@@ -332,19 +3185,125 @@
       "description": "the relative change of the revenue of a sector against the prior year, the column growth of the table",
       "expression": "\"growth\",\"percent\" = ( \"this\" - \"prior\" ) / \"prior\"",
       "latex": "\\text{growth} = \\frac{ \\text{this} - \\text{prior} }{ \\text{prior} }",
-      "assigned_word": "sector of revenue"
+      "assigned_word": "sector of revenue",
+      "translations": {
+        "de": {
+          "name": "Wachstum gegenüber der Vorperiode",
+          "description": "die relative Veränderung des Erlöses eines Sektors gegenüber dem Vorjahr, die Spalte Wachstum der Tabelle"
+        },
+        "it": {
+          "name": "crescita rispetto al periodo precedente",
+          "description": "la variazione relativa dei ricavi di un settore rispetto all'anno precedente, la colonna crescita della tabella"
+        },
+        "fr": {
+          "name": "croissance par rapport à la période précédente",
+          "description": "la variation relative des recettes d'un secteur par rapport à l'année précédente, la colonne croissance du tableau"
+        },
+        "es": {
+          "name": "crecimiento respecto al período anterior",
+          "description": "la variación relativa de los ingresos de un sector respecto al año anterior, la columna crecimiento de la tabla"
+        },
+        "zh": {
+          "name": "相对上期的增长",
+          "description": "某部门营收相对上一年的相对变化，即表格的增长列"
+        },
+        "ar": {
+          "name": "النمو مقارنة بالفترة السابقة",
+          "description": "التغير النسبي في إيرادات قطاع مقارنة بالسنة السابقة، وهو عمود النمو في الجدول"
+        }
+      }
     },
     {
       "name": "share of the total",
       "description": "the part of the revenue of a sector in the total revenue of the company in the same year, the column share of the table",
       "expression": "\"share\",\"percent\" = \"revenue\" / \"total\",\"revenue\"",
       "latex": "\\text{share} = \\frac{ \\text{revenue} }{ \\text{total revenue} }",
-      "assigned_word": "sector of revenue"
+      "assigned_word": "sector of revenue",
+      "translations": {
+        "de": {
+          "name": "Anteil an der Gesamtsumme",
+          "description": "der Anteil des Erlöses eines Sektors am Gesamterlös des Unternehmens im selben Jahr, die Spalte Anteil der Tabelle"
+        },
+        "it": {
+          "name": "quota del totale",
+          "description": "la parte dei ricavi di un settore nei ricavi totali dell'azienda nello stesso anno, la colonna quota della tabella"
+        },
+        "fr": {
+          "name": "quote-part du total",
+          "description": "la part des recettes d'un secteur dans les recettes totales de l'entreprise la même année, la colonne quote-part du tableau"
+        },
+        "es": {
+          "name": "cuota del total",
+          "description": "la parte de los ingresos de un sector en los ingresos totales de la empresa en el mismo año, la columna cuota de la tabla"
+        },
+        "zh": {
+          "name": "占总计的份额",
+          "description": "某部门营收在同年公司总营收中所占的部分，即表格的份额列"
+        },
+        "ar": {
+          "name": "الحصة من الإجمالي",
+          "description": "جزء إيرادات قطاع من إجمالي إيرادات الشركة في السنة نفسها، وهو عمود الحصة في الجدول"
+        }
+      }
     }
   ],
   "sources": [
-    {"name": "ABB Financial Report 2025, note 23", "description": "ABB Ltd (2026): Financial Report 2025, note 23 Operating segment and geographic data, pages 114 and 115: the third-party revenues of 2025 and 2024 in million USD by business area and geographical market, with 2024 recast to the business areas of 2025", "url": "https://library.e.abb.com/public/b32991481e8b4418a5c5261c5ff25440/ABB%20Financial%20Report%202025.pdf"},
-    {"name": "ABB Financial Report 2025, note 3", "description": "ABB Ltd (2026): Financial Report 2025, note 3 Discontinued operations, page 71: the total revenues of the Robotics division, which is sold to SoftBank Group, 2,331 million USD in 2025 and 2,267 million USD in 2024", "url": "https://library.e.abb.com/public/b32991481e8b4418a5c5261c5ff25440/ABB%20Financial%20Report%202025.pdf"}
+    {"name": "ABB Financial Report 2025, note 23", "description": "ABB Ltd (2026): Financial Report 2025, note 23 Operating segment and geographic data, pages 114 and 115: the third-party revenues of 2025 and 2024 in million USD by business area and geographical market, with 2024 recast to the business areas of 2025", "url": "https://library.e.abb.com/public/b32991481e8b4418a5c5261c5ff25440/ABB%20Financial%20Report%202025.pdf",
+      "translations": {
+        "de": {
+          "name": "ABB Financial Report 2025, note 23",
+          "description": "ABB Ltd (2026): Financial Report 2025, Anmerkung 23 Operating segment and geographic data, Seiten 114 und 115: die Erlöse mit Dritten 2025 und 2024 in Millionen USD nach Geschäftsbereich und geografischem Markt, wobei 2024 auf die Geschäftsbereiche von 2025 umgerechnet ist"
+        },
+        "it": {
+          "name": "ABB Financial Report 2025, note 23",
+          "description": "ABB Ltd (2026): Financial Report 2025, nota 23 Operating segment and geographic data, pagine 114 e 115: i ricavi da terzi del 2025 e del 2024 in milioni di USD per area di business e mercato geografico, con il 2024 riesposto secondo le aree di business del 2025"
+        },
+        "fr": {
+          "name": "ABB Financial Report 2025, note 23",
+          "description": "ABB Ltd (2026) : Financial Report 2025, note 23 Operating segment and geographic data, pages 114 et 115 : les recettes de tiers de 2025 et 2024 en millions d'USD par domaine d'activité et par marché géographique, 2024 étant retraité selon les domaines d'activité de 2025"
+        },
+        "es": {
+          "name": "ABB Financial Report 2025, note 23",
+          "description": "ABB Ltd (2026): Financial Report 2025, nota 23 Operating segment and geographic data, páginas 114 y 115: los ingresos de terceros de 2025 y 2024 en millones de USD por área de negocio y mercado geográfico, con 2024 reexpresado según las áreas de negocio de 2025"
+        },
+        "zh": {
+          "name": "ABB Financial Report 2025, note 23",
+          "description": "ABB Ltd（2026）：Financial Report 2025，附注23 Operating segment and geographic data，第114和115页：按业务领域和地理市场划分的2025年和2024年第三方营收，单位为百万美元，其中2024年已按2025年的业务领域重述"
+        },
+        "ar": {
+          "name": "ABB Financial Report 2025, note 23",
+          "description": "ABB Ltd (2026): Financial Report 2025، الإيضاح 23 Operating segment and geographic data، الصفحتان 114 و115: الإيرادات من أطراف ثالثة لعامي 2025 و2024 بملايين الدولارات الأمريكية حسب مجال الأعمال والسوق الجغرافية، مع إعادة عرض 2024 وفق مجالات الأعمال لعام 2025"
+        }
+      }
+    },
+    {"name": "ABB Financial Report 2025, note 3", "description": "ABB Ltd (2026): Financial Report 2025, note 3 Discontinued operations, page 71: the total revenues of the Robotics division, which is sold to SoftBank Group, 2,331 million USD in 2025 and 2,267 million USD in 2024", "url": "https://library.e.abb.com/public/b32991481e8b4418a5c5261c5ff25440/ABB%20Financial%20Report%202025.pdf",
+      "translations": {
+        "de": {
+          "name": "ABB Financial Report 2025, note 3",
+          "description": "ABB Ltd (2026): Financial Report 2025, Anmerkung 3 Discontinued operations, Seite 71: die Gesamterlöse der Division Robotik, die an die SoftBank Group verkauft wird, 2.331 Millionen USD im Jahr 2025 und 2.267 Millionen USD im Jahr 2024"
+        },
+        "it": {
+          "name": "ABB Financial Report 2025, note 3",
+          "description": "ABB Ltd (2026): Financial Report 2025, nota 3 Discontinued operations, pagina 71: i ricavi totali della divisione Robotica, che viene venduta a SoftBank Group, 2.331 milioni di USD nel 2025 e 2.267 milioni di USD nel 2024"
+        },
+        "fr": {
+          "name": "ABB Financial Report 2025, note 3",
+          "description": "ABB Ltd (2026) : Financial Report 2025, note 3 Discontinued operations, page 71 : les recettes totales de la division Robotique, qui est vendue à SoftBank Group, 2 331 millions d'USD en 2025 et 2 267 millions d'USD en 2024"
+        },
+        "es": {
+          "name": "ABB Financial Report 2025, note 3",
+          "description": "ABB Ltd (2026): Financial Report 2025, nota 3 Discontinued operations, página 71: los ingresos totales de la división de Robótica, que se vende a SoftBank Group, 2 331 millones de USD en 2025 y 2 267 millones de USD en 2024"
+        },
+        "zh": {
+          "name": "ABB Financial Report 2025, note 3",
+          "description": "ABB Ltd（2026）：Financial Report 2025，附注3 Discontinued operations，第71页：出售给软银集团的机器人事业部的总营收，2025年为2,331百万美元，2024年为2,267百万美元"
+        },
+        "ar": {
+          "name": "ABB Financial Report 2025, note 3",
+          "description": "ABB Ltd (2026): Financial Report 2025، الإيضاح 3 Discontinued operations، الصفحة 71: إجمالي إيرادات قسم الروبوتات الذي يُباع إلى مجموعة SoftBank، 2,331 مليون دولار أمريكي في 2025 و2,267 مليون دولار أمريكي في 2024"
+        }
+      }
+    }
   ],
   "values": [
     {"words": ["sector of revenue", "frozen table column (system)"], "number": "1"},

@@ -237,7 +237,7 @@ class term_view_tests
         $t->assert_sql_delete($sc, $lnk, [sql_type::EXCLUDE]);
         $t->assert_sql_delete($sc, $lnk, [sql_type::USER, sql_type::EXCLUDE]);
 
-        // the description of a term view in the language of the request (docs/llm/log/2026-12-09_language_L4a.md)
+        // the description of a term view in the language of the request (docs/llm/dev-log/2026-12-09_language_L4a.md)
         $t->subheader($ts . 'term_view sql read in a language');
         $sc_lan = new sql_creator();
         $sc_lan->set_language(languages::TRANSLATE_ID);
@@ -391,7 +391,7 @@ class term_view_tests
         $t->assert_key_not_exists($test_name, json_fields::STYLE, $exp);
         $msg->reset();
 
-        // the translations of the description like the ones of a word (docs/llm/log/2026-12-09_language_L4a.md)
+        // the translations of the description like the ones of a word (docs/llm/dev-log/2026-12-09_language_L4a.md)
         $test_name = 'the import reads the translation of a term view';
         $trm_msk = $t_msk->term_view();
         $dto = new data_object($t->usr1);

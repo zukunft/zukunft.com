@@ -26,3 +26,5 @@ job_type_id, type_name, description, code_id
 25, 'refresh page', 'render the html page of a view-only request again and update the cached page', 'page_refresh'
 26, 'refresh cache', 'proactively invalidate the outdated config and type caches so the next request hits a warm cache', 'cache_refresh'
 27, 'cleanup database', 'remove the old completed jobs to keep the database small', 'db_cleanup'
+28, 'status report', 'check the consistency of the database and send the daily status report to the admin', 'status_report'
+29, 'critical check', 'check the pod for critical events e.g. many failed logins and send a mail to the admin', 'critical_check'

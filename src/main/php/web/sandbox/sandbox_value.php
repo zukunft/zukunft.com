@@ -380,6 +380,40 @@ class sandbox_value extends sandbox
 
 
     /*
+     * load
+     */
+
+    /**
+     * load the names of the phrases that the url gives only by their id e.g. the preset phrase of the add value view,
+     * so that the title and the tooltips of the page name the value like its form (see ui_select::phrases_by_ids)
+     *
+     * @param user_message $msg with the requesting user and to report an id that names no phrase
+     * @return void
+     */
+    function load_missing_phrase_names(user_message $msg): void
+    {
+        $phr_lst = $this->phr_lst();
+        if (!$phr_lst->is_empty() and !$this->has_named_phrases()) {
+            $found = new phrase_list();
+            $found->load_by_ids($phr_lst->id_lst(), $msg);
+            $lst = [];
+            foreach ($phr_lst->lst() as $phr) {
+                $named = $found->cached_phrase($phr);
+                // like the load of a single object, e.g. for a phrase that has been deleted since the url was created
+                if ($named->name() == '') {
+                    $msg->add_finding_with_vars(msg_id::OBJECT_NOT_FOUND, [
+                        msg_id::VAR_CLASS_NAME => library::class_to_name_translated(phrase::class),
+                        msg_id::VAR_ID => $phr->id(),
+                    ]);
+                }
+                $lst[] = $named;
+            }
+            $this->grp->set_lst($lst);
+        }
+    }
+
+
+    /*
      * select
      */
 
@@ -568,7 +602,7 @@ class sandbox_value extends sandbox
         $behind = $mark_html;
         $url = $this->phr_lst()->calculator_url($calc_refines, $url_arr);
         if ($url == '') {
-            $url = $html->url_back($this->default_view_id(), $this->id(), $url_arr);
+            $url = $html->url_back($this->default_view_code_id(), $this->id(), $url_arr);
         } else {
             // the mark is inside the link, so that a click on any part of the number opens the calculator
             $txt .= $mark_html;
@@ -674,11 +708,11 @@ class sandbox_value extends sandbox
      * page; the class to view map of view_list::default_id cannot be used here, because
      * including the view list would close the circle value -> sandbox_value -> view_list -> value
      *
-     * @return int the view id of the default page of a value
+     * @return string the code id of the default page of a value
      */
-    protected function default_view_id(): int
+    protected function default_view_code_id(): string
     {
-        return views::VALUE_DEFAULT_ID;
+        return views::VALUE;
     }
 
     /**

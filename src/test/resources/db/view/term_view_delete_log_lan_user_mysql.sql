@@ -6,7 +6,6 @@ CREATE PROCEDURE term_view_delete_log_lan_user
      _description          text,
      _language_id          smallint,
      _term_view_id         bigint)
-
 BEGIN
 
     INSERT INTO changes ( user_id, change_action_id, change_field_id,      old_value,   row_id,       language_id)
@@ -19,6 +18,9 @@ BEGIN
        AND language_id = _language_id;
 
 END;
+
+PREPARE term_view_delete_log_lan_user_call FROM
+    'SELECT term_view_delete_log_lan_user (?,?,?,?,?,?)';
 
 SELECT term_view_delete_log_lan_user
        (3,

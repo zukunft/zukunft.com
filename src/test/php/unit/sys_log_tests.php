@@ -33,7 +33,10 @@
 namespace Zukunft\ZukunftCom\test\php\unit;
 
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
+use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
+include_once html_paths::SYSTEM . 'system_time_list.php';
 include_once paths::SHARED_TYPES . 'component_types.php';
 include_once paths::SHARED_TYPES . 'system_time_type.php';
 include_once paths::MODEL_CONST . 'def.php';
@@ -42,30 +45,46 @@ include_once paths::MODEL_LOG_TEXT . 'text_log.php';
 include_once paths::MODEL_SYSTEM . 'system_time.php';
 include_once paths::MODEL_SYSTEM . 'system_time_list.php';
 include_once paths::MODEL_SYSTEM . 'system_time_slow_list.php';
+include_once paths::MODEL_SYSTEM . 'sys_log_function.php';
+include_once paths::MODEL_USER . 'user.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED_CONST . 'def.php';
+include_once paths::SHARED_CONST . 'files.php';
+include_once paths::SHARED_CONST . 'triples.php';
+include_once paths::SHARED_CONST . 'words.php';
+include_once paths::SHARED_ENUM . 'sys_log_levels.php';
+include_once test_paths::CREATE . 'test_users.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\const\def;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\shared\const\def as def_shared;
+use Zukunft\ZukunftCom\main\php\shared\const\files as files_shared;
+use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
+use Zukunft\ZukunftCom\main\php\shared\const\words;
+use Zukunft\ZukunftCom\main\php\web\system\system_time_list as system_time_list_ui;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\enum\sys_log_functions;
+use Zukunft\ZukunftCom\main\php\shared\enum\sys_log_levels;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
 use Zukunft\ZukunftCom\main\php\cfg\helper\system_object;
 use Zukunft\ZukunftCom\main\php\cfg\log_text\text_log;
 use Zukunft\ZukunftCom\main\php\cfg\system\sys_log;
+use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_function;
 use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_list;
 use Zukunft\ZukunftCom\main\php\cfg\system\system_time;
 use Zukunft\ZukunftCom\main\php\cfg\system\system_time_list;
 use Zukunft\ZukunftCom\main\php\cfg\system\system_time_slow_list;
+use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
 use Zukunft\ZukunftCom\main\php\shared\types\component_types;
 use Zukunft\ZukunftCom\main\php\shared\types\system_time_type;
 use Zukunft\ZukunftCom\test\php\create\test_sys_log;
+use Zukunft\ZukunftCom\test\php\create\test_users;
 use Zukunft\ZukunftCom\test\php\utils\test_base;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 use DateTime;
@@ -89,6 +108,9 @@ class sys_log_tests
     CONST string T2_LOG_TRACE = 'the technical trace 2 back description for debugging';
     CONST string T2_FUNC_NAME = 'name 2 of the function that has caused the exception';
     CONST string THROTTLE_FILE_PREFIX = 'zukunft_test_sys_log_throttle_';
+    CONST string THROTTLE_LINK_SUFFIX = '_link';
+    // the repeats of the log text for a same start of two texts that is longer than a text cut for a display
+    CONST int LONG_TEXT_REPEAT = 4;
     CONST string T2_SOLVE_ID = 'code id 2 of the suggested solver of the problem';
     // a pause much longer than two following statements, so the step time test never depends on the machine speed
     // in micro seconds, because usleep() takes them
@@ -107,8 +129,30 @@ class sys_log_tests
     CONST float TV_STEP_DB_READ_SEC = self::TV_STEP_DB_READ_MS / system_time_list::MILLISECONDS_PER_SECOND;
     CONST float TV_STEP_LOAD_TYPES_SEC = 0.4;
     CONST string TV_STEP_UNKNOWN = 'step without system time type';
+    // the last data step, its phrase and sql of a slow api call, which its status line names
+    CONST string TV_DATA_STEP = 'walk step 2 of 40 walked, next: 12';
+    CONST string TV_PHRASE_NAME = 'PV capacity';
+    CONST string TV_SQL_NAME = 'triple_list_by_phr_lst_up';
+    // the data of a slow read of the values of a phrase list, of which the status line names the first phrases
+    CONST array TV_READ_NAMES = ['PV capacity', 'Switzerland', 'nuclear power plant', 'construction cost', 'year'];
+    CONST string TV_READ_TEXT = '"PV capacity", "Switzerland", "nuclear power plant" ... and 2 more';
+    // the position of a long loop e.g. of the mapping of the rows of the read above
+    CONST int TV_ROW_POS = 1200;
+    CONST int TV_ROW_TOTAL = 5000;
+    CONST string TV_ROW_TEXT = '1200 of 5000';
+    // the write of a warning that a slow api call does while it reads e.g. the triples of a phrase list
+    CONST string TV_SQL_WRITE = 'sys_log_insert_01151501005';
+    // the parameters of a read, of which the progress line of the test log names the first, and a hash that it hides
+    CONST array TV_SQL_PAR = [12, 'Pi', 3, 'not shown'];
+    CONST string TV_SQL_PAR_TEXT = ' with 12, Pi, 3';
+    CONST string TV_SQL_PAR_HASH = '$2y$10$abcdefghijklmnopqrstuvwxyz0123456789ABCDEFGHIJKLMNOPQ';
     // the start time of a slow request as read from the database
     CONST string TV_TIME_DB = '2023-01-03 20:59:59';
+    // the trace of a warning of log_warning_msg, whose first two frames are the calls within the log functions
+    CONST string TV_TRACE_LOG_FILE = '/var/www/html/src/main/php/cfg/log_text/text_log_functions.php';
+    CONST string TV_TRACE_CALLER = '#2 /var/www/html/src/main/php/cfg/word/word.php(55): log_warning_msg()' . "\n" . '#3 {main}';
+    CONST string TV_TRACE = '#0 ' . self::TV_TRACE_LOG_FILE . '(270): log_msg()' . "\n"
+        . '#1 ' . self::TV_TRACE_LOG_FILE . '(480): log_warning()' . "\n" . self::TV_TRACE_CALLER;
 
     function run(test_cleanup $t): void
     {
@@ -211,6 +255,99 @@ class sys_log_tests
         $t->assert_true($test_name, $written);
         $test_name = 'the test log waits twice the response time target for a progress line';
         $t->assert($test_name, test_base::PROGRESS_FACTOR, 2);
+        // the reset writes the tables dropped within one response time target in one line
+        $test_name = 'the dropped tables are named in one line';
+        $dropped = array_slice(def::DB_TABLE_LIST, 0, 2);
+        $t->assert($test_name, sql_db::drop_line($dropped), 'DROP TABLE config, sys_log_functions');
+        // negative: without a dropped table no line is written
+        $test_name = '... but no line without a dropped table';
+        $t->assert($test_name, sql_db::drop_line([]), '');
+
+        $t->subheader($ts . 'level written to the sys_log');
+
+        $test_name = 'an error is written to the system log';
+        $t->assert_true($test_name, \sys_log_level_written(sys_log_levels::ERROR_ID));
+        // the user of a warning is told that the admin has been informed
+        $test_name = '... and a warning';
+        $t->assert_true($test_name, \sys_log_level_written(sys_log_levels::WARNING_ID));
+        // negative: an info would fill the system log with the normal steps of each request
+        $test_name = 'an info is not written to the system log';
+        $t->assert_false($test_name, \sys_log_level_written(sys_log_levels::INFO_ID));
+        $test_name = '... unless it is forced';
+        $t->assert_true($test_name, \sys_log_level_written(sys_log_levels::INFO_ID, true));
+        // negative: a finding e.g. a slow page or a refused change is told to the user, but the admin cannot act on it
+        $test_name = 'a finding is not written to the system log';
+        $t->assert_false($test_name, \sys_log_level_written(sys_log_levels::FINDING_ID));
+
+        $t->subheader($ts . 'expected warning of a test');
+
+        // a negative test that provokes a warning on purpose leaves no open entry in the system log
+        $test_name = 'the expected warning of a test is kept on its message';
+        $msg->log_test_only = true;
+        $log_lnk = \log_warning_on_msg(self::TV_LOG_TEXT, $msg);
+        $msg->log_test_only = false;
+        $t->assert($test_name, $msg->log_test_txt, self::TV_LOG_TEXT);
+        // negative: a warning kept on the message has no entry in the system log to link to
+        $test_name = '... without a link to the system log';
+        $t->assert($test_name, $log_lnk, '');
+        $msg->reset();
+
+        $t->subheader($ts . 'data finding');
+
+        // a finding in the data e.g. the row limit of a list is shown to the user, who can fix it
+        $test_name = 'a data finding is shown to the user';
+        $fnd_vars = [msg_id::VAR_CLASS_NAME => self::TV_LOG_TEXT, msg_id::VAR_COUNTER => 1];
+        $msg->log_test_only = true;
+        $msg->log_test_txt = '';
+        $msg->add_finding_with_vars(msg_id::LIST_ROW_LIMIT_REACHED, $fnd_vars);
+        $msg->log_test_only = false;
+        $t->assert_text_contains($test_name, $msg->all_message_text(), self::TV_LOG_TEXT);
+        // negative: the admin cannot act on the data of a user, so the finding is not written to the system log
+        $test_name = '... but not written to the system log';
+        $t->assert($test_name, $msg->log_test_txt, '');
+        // the refusal of a user change e.g. a denied protection change is told to the user like a data finding
+        $test_name = '... nor is the refusal of a user change';
+        $msg->reset();
+        $msg->log_test_only = true;
+        $msg->add_finding_with_vars(msg_id::PROTECTION_RAISE_DENIED, [msg_id::VAR_NAME => self::TV_LOG_TEXT]);
+        $msg->log_test_only = false;
+        $t->assert($test_name, $msg->log_test_txt, '');
+        $test_name = '... unlike a warning for the admin';
+        $msg->reset();
+        $msg->log_test_only = true;
+        $msg->add_warning_with_vars(msg_id::LIST_ROW_LIMIT_REACHED, $fnd_vars);
+        $msg->log_test_only = false;
+        $t->assert_text_contains($test_name, $msg->log_test_txt, self::TV_LOG_TEXT);
+        $msg->log_test_txt = '';
+        $msg->reset();
+
+        $t->subheader($ts . 'repeated message');
+
+        // log_msg tries to write a message of a user once per request, which it checks before the database and the trace
+        $lst_before = $sys->log_msg_lst;
+        $test_name = 'a new message is not repeated';
+        $t->assert_false($test_name, \log_msg_repeated(self::TV_LOG_TEXT, $t->usr1->id()));
+        $test_name = '... but the same message of the same user is';
+        $t->assert_true($test_name, \log_msg_repeated(self::TV_LOG_TEXT, $t->usr1->id()));
+        // negative: the same text of another user is written also for this user
+        $test_name = '... but not the same text of another user';
+        $t->assert_false($test_name, \log_msg_repeated(self::TV_LOG_TEXT, $t->usr2->id()));
+        // the complete text is compared, because two texts with a long same start can name two problems
+        $test_name = '... and not a text that differs only at its end';
+        $long_start = str_repeat(self::TV_LOG_TEXT, self::LONG_TEXT_REPEAT);
+        \log_msg_repeated($long_start . self::TV_LOG_TEXT, $t->usr1->id());
+        $repeated = \log_msg_repeated($long_start . self::T2_LOG_TEXT, $t->usr1->id());
+        $sys->log_msg_lst = $lst_before;
+        $t->assert_false($test_name, $repeated);
+
+        $t->subheader($ts . 'caller of the log functions');
+
+        // a warning without function name is named after the first frame of its trace, which must be its caller
+        $test_name = 'the calls within the log functions are removed from the trace';
+        $t->assert($test_name, \log_caller_trace(self::TV_TRACE, self::TV_TRACE_LOG_FILE), self::TV_TRACE_CALLER);
+        // negative: a trace of the caller only stays complete
+        $test_name = '... but a trace without them stays complete';
+        $t->assert($test_name, \log_caller_trace(self::TV_TRACE_CALLER, self::TV_TRACE_LOG_FILE), self::TV_TRACE_CALLER);
 
         $t->subheader($ts . 'sys_log insert throttle');
 
@@ -244,8 +381,79 @@ class sys_log_tests
         $t->assert_false($test_name, \sys_log_insert_allowed($now, $state_file, $note_file));
         $test_name = 'the reset of the throttle starts a new time window';
         $t->assert_true($test_name, \sys_log_throttle_reset($state_file));
+        $test_name = '... but keeps the file, so that it stays writable for the web user after a reset by root';
+        $t->assert_file_exists($test_name, $state_file);
         $test_name = '... so the insert above the limit is allowed again';
         $t->assert_true($test_name, \sys_log_insert_allowed($now, $state_file, $note_file));
+        // a path below a file can never be written, also not by root, because the file is no directory
+        $blocked_file = $note_file . DIRECTORY_SEPARATOR . self::THROTTLE_FILE_PREFIX;
+        // the php warnings of the failed writes are expected, so only the notes of the program are shown
+        $level = error_reporting(E_ALL & ~E_WARNING);
+        $test_name = 'a state file that cannot be written allows the insert to not lose a log entry';
+        $allowed = \sys_log_insert_allowed($now, $blocked_file, $note_file);
+        $t->assert_true($test_name, $allowed);
+        $test_name = '... and is noted in the text error log, because the throttle cannot count';
+        $t->assert_text_contains($test_name, file_get_contents($note_file), $blocked_file);
+        // else each sys_log insert adds the note again and the text error log grows without limit
+        $test_name = '... but only once within the time window';
+        \sys_log_insert_allowed($now, $blocked_file, $note_file);
+        $notes = substr_count(file_get_contents($note_file), $blocked_file);
+        $t->assert($test_name, $notes, 1);
+        $test_name = '... and again in the next time window';
+        \sys_log_insert_allowed($now + text_log::INSERT_WINDOW_SEC, $blocked_file, $note_file);
+        $notes = substr_count(file_get_contents($note_file), $blocked_file);
+        $t->assert($test_name, $notes, 2);
+        $test_name = '... and again after another line in the text error log';
+        \log_text_note(self::TV_LOG_TEXT, $now, $note_file);
+        \sys_log_insert_allowed($now + text_log::INSERT_WINDOW_SEC, $blocked_file, $note_file);
+        $notes = substr_count(file_get_contents($note_file), $blocked_file);
+        $t->assert($test_name, $notes, 3);
+        // root runs e.g. the php scripts of the install, so a link of the web user in the cache must not lead root to
+        // write another file e.g. of /etc
+        $link_target = tempnam(sys_get_temp_dir(), self::THROTTLE_FILE_PREFIX);
+        $link_file = $link_target . self::THROTTLE_LINK_SUFFIX;
+        symlink($link_target, $link_file);
+        $test_name = 'a regular state file is safe to write';
+        $t->assert_true($test_name, \is_safe_cache_file($state_file));
+        $test_name = '... but a link is not';
+        $t->assert_false($test_name, \is_safe_cache_file($link_file));
+        $test_name = 'a state file that is a link allows the insert to not lose a log entry';
+        $t->assert_true($test_name, \sys_log_insert_allowed($now, $link_file, $note_file));
+        $test_name = '... but leaves the file of the link unchanged';
+        $t->assert($test_name, file_get_contents($link_target), '');
+        $test_name = '... and is noted in the text error log';
+        $t->assert_text_contains($test_name, file_get_contents($note_file), $link_file . ' is no regular file');
+        $test_name = 'the reset of the throttle refuses a link';
+        $t->assert_false($test_name, \sys_log_throttle_reset($link_file));
+        unlink($link_file);
+        unlink($link_target);
+
+        $t->subheader($ts . 'note in the text error log');
+
+        // for a problem that cannot go to the sys_log e.g. of its throttle
+        $test_name = 'a note for the admin is added to the text error log';
+        $t->assert_true($test_name, \log_text_note(self::TV_LOG_TEXT, $now, $note_file));
+        $test_name = '... with its text';
+        $t->assert_text_contains($test_name, file_get_contents($note_file), self::TV_LOG_TEXT);
+        // during the database setup the sys_log has e.g. no levels yet, so log_msg keeps the entries there
+        $test_name = 'a log entry of the database setup is added to the text error log';
+        $is_noted = \log_setup_note(self::T2_LOG_TEXT, self::T2_FUNC_NAME, sys_log_levels::WARNING_ID, $now, $note_file);
+        $t->assert_true($test_name, $is_noted);
+        $test_name = '... with the function that has written it';
+        $t->assert_text_contains($test_name, file_get_contents($note_file), self::T2_FUNC_NAME);
+        // negative: outside of the database setup the entries go to the sys_log
+        $test_name = 'a log entry outside of the database setup is written to the sys_log';
+        $t->assert_true($test_name, $sys->sys_log_ready);
+        // negative: a text error log that cannot be written gets no note, which the caller is told
+        $php_log = tempnam(sys_get_temp_dir(), self::THROTTLE_FILE_PREFIX);
+        $php_log_before = ini_set('error_log', $php_log);
+        $test_name = 'a note to a text error log that cannot be written is reported as not written';
+        $t->assert_false($test_name, \log_text_note(self::TV_LOG_TEXT, $now, $blocked_file));
+        $test_name = '... but goes to the log of php instead, so that the admin still gets it';
+        $t->assert_text_contains($test_name, file_get_contents($php_log), self::TV_LOG_TEXT);
+        ini_set('error_log', $php_log_before);
+        error_reporting($level);
+        unlink($php_log);
         unlink($state_file);
         unlink($note_file);
 
@@ -282,6 +490,29 @@ class sys_log_tests
         $test_name = 'delete the failed logins of a typed name (mysql)';
         $t->assert_sql($test_name, $qp->sql,
             "PREPARE sys_log_del_login_fails FROM 'DELETE FROM sys_log WHERE sys_log_text = ? AND sys_log_description = ?';");
+
+        // e.g. zukunft.com, which has no loaded system users, lost an error instead of logging it
+        $t->subheader($ts . 'the function of a log entry');
+        $t_usr = new test_users($t);
+        $fnc_new = new sys_log_function(sys_log_functions::TEST_NAME, sys_log_functions::TEST_NAME);
+        $test_name = 'a new log function can be added by the virtual system user, which needs no loaded system users';
+        $t->assert_true($test_name, $fnc_new->can_be_added_by(new user_message(user::system())));
+        // negative: e.g. a user without login, whom the pod does not permit a change
+        $test_name = '... but not by an ip user';
+        $t->assert_false($test_name, $fnc_new->can_be_added_by(new user_message($t_usr->user_ip_loaded())));
+        // by its code id, so that a failure lists the preloaded functions instead of only the id -1 of a missing one
+        $test_name = 'a log entry whose function cannot be added gets the fallback function, which is preloaded';
+        $fnc_by_code_id = array_flip($sys->typ_lst->sys_log_fnc->code_ids());
+        $t->assert_key_exists($test_name, sys_log_function::UNDEFINED, $fnc_by_code_id);
+        // negative: e.g. the function of the import of the system configuration
+        $test_name = '... but a log entry of a preloaded function keeps it';
+        $slg = new sys_log();
+        $is_fnc_ok = $slg->set_function_by_name(sys_log_functions::IMPORT_BASE_CONFIG_NAME, $msg);
+        $fnc_id = $sys->typ_lst->sys_log_fnc->id(sys_log_functions::IMPORT_BASE_CONFIG);
+        $t->assert($test_name, $slg->function_id, $fnc_id);
+        // negative: only the failed save of a new function is reported, which needs a database (pending_prio_2.md)
+        $test_name = '... and reports no problem';
+        $t->assert_true($test_name, $is_fnc_ok);
 
 
         $t->subheader($ts . 'api');
@@ -523,6 +754,152 @@ class sys_log_tests
         $sys_tim_lst->switch(system_time_type::DB_READ);
         $test_name = '... but without a listener it only counts';
         $t->assert($test_name, $sys_tim_lst->current(), system_time_type::DB_READ);
+        $test_name = 'a sql creation names no step, but the read after it';
+        $sys_tim_lst = new system_time_list();
+        $switched = [];
+        $sys_tim_lst->on_switch = function (string $cat) use (&$switched): void {
+            $switched[] = $cat;
+        };
+        $sys_tim_lst->switch(system_time_type::SQL_CREATE);
+        $sys_tim_lst->switch();
+        $sys_tim_lst->switch(system_time_type::DB_READ);
+        $t->assert($test_name, $switched, [system_time_type::DB_READ]);
+        // a read of seconds has no switch, so the wait for its rows names the step again (sql_db::pg_wait_with_status)
+        $test_name = 'a step that runs names itself again to the listener without a switch';
+        $sys_tim_lst = new system_time_list();
+        $switched = [];
+        $sys_tim_lst->on_switch = function (string $cat) use (&$switched): void {
+            $switched[] = $cat;
+        };
+        $sys_tim_lst->switch(system_time_type::DB_READ);
+        $sys_tim_lst->progress();
+        $t->assert($test_name, $switched, [system_time_type::DB_READ, system_time_type::DB_READ]);
+        $test_name = '... which the read asks for only if a listener is set';
+        $t->assert_true($test_name, $sys_tim_lst->has_listener());
+        // negative: a read of a call without status lines e.g. of a test waits blocking as before
+        $test_name = '... but not without a listener';
+        $sys_tim_lst = new system_time_list();
+        $sys_tim_lst->switch(system_time_type::DB_READ);
+        $sys_tim_lst->progress();
+        $t->assert_false($test_name, $sys_tim_lst->has_listener());
+        $test_name = 'the status line names the phrase and the last data step and in brackets the step with the sql';
+        $sys_tim_lst = new system_time_list();
+        $sys_tim_lst->data_step = self::TV_DATA_STEP;
+        $sys_tim_lst->phrase_name = self::TV_PHRASE_NAME;
+        $sys_tim_lst->sql_name = self::TV_SQL_NAME;
+        $status = $sys_tim_lst->status_step(system_time_type::DB_READ);
+        $expected = self::TV_PHRASE_NAME . ', ' . self::TV_DATA_STEP
+            . ' (' . system_time_type::DB_READ . ' of sql ' . self::TV_SQL_NAME . ')';
+        $t->assert($test_name, $status, $expected);
+        // negative: without a data step, phrase and sql the status line names only the step
+        $test_name = '... but without them only the step';
+        $sys_tim_lst = new system_time_list();
+        $status = $sys_tim_lst->status_step(system_time_type::DB_READ);
+        $t->assert($test_name, $status, system_time_type::DB_READ);
+        // the user sees which data a slow read loads e.g. the values of the phrases of a page
+        $test_name = 'the status line of a read names the first names of its data instead of the data step';
+        $sys_tim_lst = new system_time_list();
+        $sys_tim_lst->data_step = self::TV_DATA_STEP;
+        $sys_tim_lst->sql_name = self::TV_SQL_NAME;
+        $sys_tim_lst->start_read(self::TV_READ_NAMES);
+        $status = $sys_tim_lst->status_step(system_time_type::DB_READ);
+        $expected = self::TV_READ_TEXT . ' (' . system_time_type::DB_READ . ' of sql ' . self::TV_SQL_NAME . ')';
+        $t->assert($test_name, $status, $expected);
+        $test_name = '... and of a short list all names';
+        $sys_tim_lst->start_read([self::TV_PHRASE_NAME]);
+        $status = $sys_tim_lst->status_step(system_time_type::DB_READ);
+        $expected = '"' . self::TV_PHRASE_NAME . '" (' . system_time_type::DB_READ . ' of sql ' . self::TV_SQL_NAME . ')';
+        $t->assert($test_name, $status, $expected);
+        // negative: the data of a read that has ended is not named by the next step, which names the data step again
+        $test_name = '... but not after the read';
+        $sys_tim_lst->end_read();
+        $status = $sys_tim_lst->status_step(system_time_type::DB_MAP);
+        $expected = self::TV_DATA_STEP . ' (' . system_time_type::DB_MAP . ' of sql ' . self::TV_SQL_NAME . ')';
+        $t->assert($test_name, $status, $expected);
+        // negative: e.g. the export of a value whose phrases are not in the phrase data names no empty quotes
+        $test_name = '... and a read without names names no data';
+        $sys_tim_lst->start_read([]);
+        $status = $sys_tim_lst->status_step(system_time_type::DB_MAP);
+        $t->assert($test_name, $status, $expected);
+        // a long php loop has no switch, so it names its position and the step again (e.g. sandbox_list::rows_mapper_obj)
+        $test_name = 'a long loop names its position after the data of the read';
+        $sys_tim_lst = new system_time_list();
+        $switched = [];
+        $sys_tim_lst->on_switch = function (string $cat) use (&$switched): void {
+            $switched[] = $cat;
+        };
+        $sys_tim_lst->sql_name = self::TV_SQL_NAME;
+        $sys_tim_lst->switch(system_time_type::DB_MAP);
+        $sys_tim_lst->start_read(self::TV_READ_NAMES);
+        $sys_tim_lst->progress_rows(self::TV_ROW_POS, self::TV_ROW_TOTAL);
+        $status = $sys_tim_lst->status_step(system_time_type::DB_MAP);
+        $expected = self::TV_READ_TEXT . ', ' . self::TV_ROW_TEXT . ' (' . system_time_type::DB_MAP . ' of sql ' . self::TV_SQL_NAME . ')';
+        $t->assert($test_name, $status, $expected);
+        $test_name = '... and names its step again to the listener';
+        $t->assert($test_name, $switched, [system_time_type::DB_MAP, system_time_type::DB_MAP]);
+        // negative: the step after the loop is not at the last position of the loop
+        $test_name = '... but not after the loop';
+        $sys_tim_lst->end_rows();
+        $status = $sys_tim_lst->status_step(system_time_type::DB_MAP);
+        $expected = self::TV_READ_TEXT . ' (' . system_time_type::DB_MAP . ' of sql ' . self::TV_SQL_NAME . ')';
+        $t->assert($test_name, $status, $expected);
+        // negative: e.g. a triple of the walk of the phrase data loads its item phrase, whose rows are not the triples
+        $test_name = '... and not for a read within the loop';
+        $sys_tim_lst->progress_rows(self::TV_ROW_POS, self::TV_ROW_TOTAL);
+        $sys_tim_lst->start_read(self::TV_READ_NAMES);
+        $status = $sys_tim_lst->status_step(system_time_type::DB_MAP);
+        $t->assert($test_name, $status, $expected);
+        // only the creation of a select names its sql (sql_creator::sql), so a write names its own
+        $test_name = 'the status line of a write names the sql of the write and not of the last select';
+        $sys_tim_lst = new system_time_list();
+        $sys_tim_lst->sql_name = self::TV_SQL_NAME;
+        $sys_tim_lst->switch_write(self::TV_SQL_WRITE);
+        $status = $sys_tim_lst->status_step($sys_tim_lst->current());
+        $t->assert($test_name, $status, system_time_type::DB_WRITE . ' of sql ' . self::TV_SQL_WRITE);
+        $test_name = '... and what the write adds e.g. the warning of a log entry';
+        $sys_tim_lst = new system_time_list();
+        $sys_tim_lst->switch_write(self::TV_SQL_WRITE, self::TV_LOG_TEXT);
+        $status = $sys_tim_lst->status_step($sys_tim_lst->current());
+        $t->assert($test_name, $status, system_time_type::DB_WRITE . ' of sql ' . self::TV_SQL_WRITE . ': ' . self::TV_LOG_TEXT);
+        // a visitor of a slow page sees what its log entry adds: the text of a warning, which names a gap in the data
+        $test_name = 'the status of a warning that is written names its text';
+        $log = $t_sys->sys_log();
+        $log->level_id = $sys->typ_lst->sys_log_lvl->id(sys_log_levels::WARNING);
+        $t->assert($test_name, $log->status_text(), sys_log_levels::WARNING_NAME . ' "' . self::TV_LOG_TEXT . '"');
+        // negative: the text of an error can contain its sql
+        $test_name = '... but of an error only the level and the function';
+        $log = $t_sys->sys_log_two();
+        $fnc_name = $sys->typ_lst->sys_log_fnc->name($log->function_id);
+        $t->assert($test_name, $log->status_text(), sys_log_levels::ERROR_NAME . ' of ' . $fnc_name);
+        $test_name = '... and of an entry without level no text';
+        $log = $t_sys->sys_log();
+        $log->level_id = null;
+        $t->assert_text_not_contains($test_name, $log->status_text(), self::TV_LOG_TEXT);
+        // negative: a write without a name does not take the name of the last select
+        $test_name = '... and of a write without a name no sql';
+        $sys_tim_lst = new system_time_list();
+        $sys_tim_lst->sql_name = self::TV_SQL_NAME;
+        $sys_tim_lst->switch_write('');
+        $status = $sys_tim_lst->status_step($sys_tim_lst->current());
+        $t->assert($test_name, $status, system_time_type::DB_WRITE);
+        // the progress line of the test log names the sql that runs and its first parameters for the developer
+        $test_name = 'the progress line of a read names its sql and its first parameters';
+        $sys_tim_lst = new system_time_list();
+        $sys_tim_lst->set_sql(self::TV_SQL_NAME, self::TV_SQL_PAR);
+        $expected = system_time_type::DB_READ . system_time_list::STATUS_SQL . self::TV_SQL_NAME . self::TV_SQL_PAR_TEXT;
+        $t->assert($test_name, $sys_tim_lst->sql_step(system_time_type::DB_READ), $expected);
+        $test_name = '... but not the status line, which a visitor of the page sees';
+        $t->assert_text_not_contains($test_name, $sys_tim_lst->status_step(system_time_type::DB_READ), self::TV_SQL_PAR_TEXT);
+        // negative: a long parameter e.g. a hash is only named by its length, because the test log is pasted into files
+        $test_name = '... and of a long parameter only its length';
+        $sys_tim_lst->set_sql(self::TV_SQL_NAME, [self::TV_SQL_PAR_HASH]);
+        $t->assert_text_not_contains($test_name, $sys_tim_lst->sql_step(system_time_type::DB_READ), self::TV_SQL_PAR_HASH);
+        // negative: the sql that is created after the read has not the parameters of the read
+        $test_name = '... and a created sql without the parameters of the read before';
+        $sys_tim_lst->set_sql(self::TV_SQL_NAME, self::TV_SQL_PAR);
+        $sys_tim_lst->set_sql(self::TV_SQL_WRITE);
+        $expected = system_time_type::DB_READ . system_time_list::STATUS_SQL . self::TV_SQL_WRITE;
+        $t->assert($test_name, $sys_tim_lst->sql_step(system_time_type::DB_READ), $expected);
         // the includes of an api script are done before the timing starts, so they are added afterwards
         $sys_tim_lst = new system_time_list();
         $sys_tim_lst->add_script_loading(self::TV_FAST_SEC, self::TV_SLOW_SEC);
@@ -612,6 +989,16 @@ class sys_log_tests
         $since = system_time_slow_list::since($now);
         $days_sec = def::FALLBACK_SLOW_REQUEST_DAYS * system_time_slow_list::SECONDS_PER_DAY;
         $t->assert($test_name, $since->getTimestamp(), $now - $days_sec);
+        // a path that is not in config.yaml would always use the fallback
+        $test_name = 'the path of the period is in config.yaml';
+        $period = $this->config_yaml_node(system_time_slow_list::PERIOD_PATH);
+        $t->assert($test_name, $period[words::DAYS] ?? null, def::FALLBACK_SLOW_REQUEST_DAYS);
+        $test_name = '... and the path of the milliseconds of a critical request';
+        $warning = $this->config_yaml_node(system_time_list_ui::WARNING_PATH);
+        $t->assert($test_name, $warning, def_shared::FALLBACK_RESPONSE_TIME_WARNING);
+        $test_name = '... but not a path with a wrong parent';
+        $wrong = $this->config_yaml_node([words::USAGE, words::LIMITS, words::POD]);
+        $t->assert_null($test_name, $wrong);
 
         $t->subheader($ts . 'slow request api');
         $test_name = 'a slow request is sent with its milliseconds';
@@ -659,6 +1046,20 @@ class sys_log_tests
         $upd = new DateTime(self::TV_TIME_ASSIGNED)->format(DateTimeInterface::ATOM);
         $t->assert_text_not_contains($test_name, $dsp, $upd);
 
+    }
+
+    /**
+     * @param array $path the keys of a system setting of config.yaml with the deepest key first
+     * @return mixed the value or the sub settings of the path or null if config.yaml does not have the path
+     */
+    private function config_yaml_node(array $path): mixed
+    {
+        $yaml = yaml_parse_file(files_shared::CONFIG_YAML);
+        $node = $yaml[words::THIS_SYSTEM][triples::SYSTEM_CONFIG][words::SYSTEM];
+        foreach (array_reverse($path) as $key) {
+            $node = $node[$key] ?? null;
+        }
+        return $node;
     }
 
 }

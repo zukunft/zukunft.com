@@ -16,6 +16,7 @@ CREATE TABLE IF NOT EXISTS changes_norm
     new_value        text      DEFAULT NULL,
     old_id           char(112) DEFAULT NULL COMMENT 'old value id',
     new_id           char(112) DEFAULT NULL COMMENT 'new value id',
+    language_id      smallint  DEFAULT NULL COMMENT 'the language of a changed translation; null for the default language',
     PRIMARY KEY (change_id)
 )
     ENGINE = InnoDB

@@ -288,6 +288,10 @@ enum messages: string
     case IMPORT_UPLOAD_EMPTY = 'import_upload_empty';
     case IMPORT_UPLOAD_TOO_BIG = 'import_upload_too_big';
     case IMPORT_UPLOAD_DONE = 'import_upload_done';
+    // the json of api/json PUT is read only up to the import limit (import::body_refused)
+    case IMPORT_BODY_TOO_BIG = 'The json to import is bigger than the import limit of '
+        . self::VAR_START . self::VAR_VALUE_CHK . self::VAR_END
+        . ' MB, so nothing has been imported; please split the file into smaller parts.';
     // a key used twice in one object of an import json (import_file::has_unique_keys)
     case IMPORT_JSON_KEY_DOUBLE = 'import_json_key_double';
     case EXPORT_PHRASE_MISSING = 'export_phrase_missing';
@@ -310,15 +314,15 @@ enum messages: string
     case AND_MORE = '... more';
     // the entries of the edit menu of the navbar that select the column tiers of a table to show
     // and whether each number is shown with its variance
-    case TABLE_COLUMNS_MAYOR = 'table_columns_mayor';
+    case TABLE_COLUMNS_MAJOR = 'table_columns_major';
     case TABLE_COLUMNS_MAIN = 'table_columns_main';
     case TABLE_COLUMNS_MINOR = 'table_columns_minor';
     case TABLE_COLUMNS_ALL = 'table_columns_all';
     // added to the entry above for the same columns with the variance of each number
     case TABLE_COLUMNS_WITH_VARIANCE = 'table_columns_with_variance';
     // the tooltips of the column tier entries, each without and with the variance
-    case TABLE_COLUMNS_MAYOR_TIP = 'table_columns_mayor_tip';
-    case TABLE_COLUMNS_MAYOR_VARIANCE_TIP = 'table_columns_mayor_variance_tip';
+    case TABLE_COLUMNS_MAJOR_TIP = 'table_columns_major_tip';
+    case TABLE_COLUMNS_MAJOR_VARIANCE_TIP = 'table_columns_major_variance_tip';
     case TABLE_COLUMNS_MAIN_TIP = 'table_columns_main_tip';
     case TABLE_COLUMNS_MAIN_VARIANCE_TIP = 'table_columns_main_variance_tip';
     case TABLE_COLUMNS_MINOR_TIP = 'table_columns_minor_tip';
@@ -569,6 +573,15 @@ enum messages: string
     // the setup switches the flag off again, so that it allows one setup only (db_check::switch_setup_off)
     case DB_SETUP_NOT_SWITCHED_OFF = 'The zukunft.com database has been set up, but DB_SETUP could not be switched off '
         . 'in the .env file. Please set DB_SETUP=false by hand, so that an empty database is not set up again.';
+    // a reset deletes all data, so it needs dev in the .env and in the database (db_check::reset_allowed)
+    case DB_RESET_REFUSED = 'The reset of the zukunft.com database has been refused, because it deletes all data. '
+        . 'It is only possible if the environment is dev in the .env file and in the config table of the database.';
+    // the setup drops all tables, so it never runs on a database that has a config table or, outside dev, any table
+    // (sql_db::setup_db)
+    case DB_SETUP_REFUSED = 'The setup of the zukunft.com database has been refused, because the database is not empty. '
+        . 'Please reset the database by hand if it should really be created again.';
+    // only one process sets up the database, e.g. the install and not a page call during the install (sql_db::setup_lock)
+    case DB_SETUP_RUNNING = 'The zukunft.com database is just being set up. Please try again in some minutes.';
 
     case LOAD_FORMULA_ID = 'unexpected formula id '
         . self::VAR_START . self::VAR_FORMULA . self::VAR_END
@@ -912,6 +925,8 @@ enum messages: string
     case FILE_REMOVE_FAILED = 'could not remove the file "'
         . self::VAR_START . self::VAR_FILE_NAME . self::VAR_END
         . '"';
+    // e.g. a config that could not be loaded, so the static start pages are not replaced by pages without pinned views
+    case PINNED_VIEWS_NOT_FOUND = 'no pinned views found in the configuration of the pod below "system view startup"';
     case FORMULA_ID_MISSING = 'formula id is missing in the import message '
         . self::VAR_START . self::VAR_JSON_TEXT . self::VAR_END;
     case FORMULA_JSON_MISSING = 'formula JSON is missing in the import message '
@@ -2108,6 +2123,8 @@ enum messages: string
     case QUALITY_MARK_CONVERTED = 'quality_mark_converted';
     // the last line of the tooltip of a result, because the link leads to the page of the result
     case RESULT_TOOLTIP_DETAILS = 'result_tooltip_details';
+    // the tooltip of the grey "!" behind a result whose input has been deleted (result::outdated_mark)
+    case RESULT_OUTDATED = 'result_outdated';
     // the tag behind the label of an assumption field: a number with a source or an estimate
     case FIELD_TAG_MEASURED = 'field_tag_measured';
     case FIELD_TAG_ASSUMED = 'field_tag_assumed';
@@ -2606,8 +2623,8 @@ enum messages: string
     // the label of a parameter group or field of the table editor is table_editor_<key> and its hint table_editor_<key>_hint
     case TABLE_EDITOR_GROUP_COLUMNS = 'table_editor_group_columns';
     case TABLE_EDITOR_COLUMN_LEVEL = 'table_editor_column_level';
-    case TABLE_EDITOR_COLUMN_MAYOR = 'table_editor_column_mayor';
-    case TABLE_EDITOR_COLUMN_MAYOR_HINT = 'table_editor_column_mayor_hint';
+    case TABLE_EDITOR_COLUMN_MAJOR = 'table_editor_column_major';
+    case TABLE_EDITOR_COLUMN_MAJOR_HINT = 'table_editor_column_major_hint';
     case TABLE_EDITOR_COLUMN_MAIN = 'table_editor_column_main';
     case TABLE_EDITOR_COLUMN_MAIN_HINT = 'table_editor_column_main_hint';
     case TABLE_EDITOR_GROUP_COLUMN_DETAILS = 'table_editor_group_column_details';
@@ -2946,6 +2963,8 @@ enum messages: string
     case FORM_TITLE_SEARCH_RESULT = 'system_title_search_result';
     // the button of a search without a result that suggests to add the pattern as a new word
     case SEARCH_ADD_WORD = 'system_search_add_word';
+    // the hint of the search that is shown instead of a view of a phrase if the url names no phrase
+    case SEARCH_PHRASE_FIRST = 'system_search_phrase_first';
     case FORM_TITLE_SEARCH_FULL = 'system_title_search_full';
     case FORM_TITLE_SANDBOX = 'system_title_sandbox';
     case FORM_TITLE_UNDO = 'system_title_undo';
@@ -3140,6 +3159,35 @@ enum messages: string
     case ADMIN_HEAD_UPDATES = 'admin_head_updates';
     case ADMIN_HEAD_REQUEST_MS = 'admin_head_request_ms';
     case ADMIN_HEAD_UPDATE_MS = 'admin_head_update_ms';
+    // the daily status report and the mail at critical events to the admin (see job_mail)
+    case STATUS_REPORT_SUBJECT = 'status_report_subject';
+    case STATUS_CRITICAL_SUBJECT = 'status_critical_subject';
+    case STATUS_MAIL_TITLE = 'status_mail_title';
+    case STATUS_MAIL_VERSION = 'status_mail_version';
+    case STATUS_MAIL_CHECK = 'status_mail_check';
+    case STATUS_MAIL_NUMBER = 'status_mail_number';
+    case STATUS_MAIL_LIMIT = 'status_mail_limit';
+    case STATUS_MAIL_NOT_SENT = 'status_mail_not_sent';
+    // the numbers of these mails (see pod_numbers)
+    case STATUS_CHECKS_FAILED = 'status_checks_failed';
+    case STATUS_REPAIRED_ROWS = 'status_repaired_rows';
+    case STATUS_NEW_ERRORS = 'status_new_errors';
+    case STATUS_FATAL_ERRORS = 'status_fatal_errors';
+    case STATUS_OPEN_ERRORS = 'status_open_errors';
+    case STATUS_FAILED_JOBS = 'status_failed_jobs';
+    case STATUS_DELAYED_JOBS = 'status_delayed_jobs';
+    case STATUS_WAITING_JOBS = 'status_waiting_jobs';
+    case STATUS_CRITICAL_USERS = 'status_critical_users';
+    case STATUS_SLOW_REQUESTS = 'status_slow_requests';
+    case STATUS_DATABASE_SIZE = 'status_database_size';
+    case STATUS_DISK_USED = 'status_disk_used';
+    case STATUS_MEMORY_USED = 'status_memory_used';
+    case STATUS_HOUR_REQUESTS = 'status_hour_requests';
+    case STATUS_LOG_SUPPRESSED = 'status_log_suppressed';
+    case STATUS_WHITELISTS_ON = 'status_whitelists_on';
+    case STATUS_DB_SETUP_ON = 'status_db_setup_on';
+    case STATUS_DB_CLOSED = 'status_db_closed';
+    case STATUS_ACCESS_LOG_CLOSED = 'status_access_log_closed';
     case INFO_NO_JOBS = 'info_no_jobs';
     case JOB_CHANGE_NOT_PERMITTED = 'job_change_not_permitted';
     case JOB_UPGRADE_ONLY_ADMIN = 'job_upgrade_only_admin';
@@ -3148,6 +3196,8 @@ enum messages: string
     case JOB_LIST_ALL_ONLY_ADMIN = 'job_list_all_only_admin';
     // the value of a value update job e.g. deleted after the request (job::value_of_row)
     case JOB_VALUE_MISSING = 'job_value_missing';
+    // e.g. "../login", because the url name of a pinned view is the name of a file that is written into the docroot
+    case PINNED_URL_NAME_INVALID = 'pinned_url_name_invalid';
     case SYS_LOG_LIST_ONLY_ADMIN = 'sys_log_list_only_admin';
     case SYSTEM_TIME_LIST_ONLY_ADMIN = 'system_time_list_only_admin';
     case USER_LOG_SUM_LIST_ONLY_ADMIN = 'user_log_sum_list_only_admin';
@@ -3484,12 +3534,53 @@ enum messages: string
     case PAGE_LOADING_STEP_PHRASE_DATA = 'page_loading_step_phrase_data';
     case PAGE_LOADING_STEP_VIEW = 'page_loading_step_view';
     case PAGE_LOADING_STEP_FORMULAS = 'page_loading_step_formulas';
+    // the steps of the setup of a page before its view (see frontend::start_cache)
+    case PAGE_LOADING_STEP_USER_DATA = 'page_loading_step_user_data';
+    case PAGE_LOADING_STEP_TYPES = 'page_loading_step_types';
+    case PAGE_LOADING_STEP_CONFIG = 'page_loading_step_config';
+    // the creation of the html after the api calls (see rest_call::send_build_step)
+    case PAGE_LOADING_STEP_BUILD = 'page_loading_step_build';
     // the step of a call for one named object e.g. the phrase data of a calculator page
     case PAGE_LOADING_STEP_DATA_OF = 'page_loading_step_data_of';
     case PAGE_LOADING_STEP_VALUES_OF = 'page_loading_step_values_of';
     case PAGE_LOADING_STEP_RESULTS_OF = 'page_loading_step_results_of';
     case PAGE_LOADING_STEP_FORMULAS_OF = 'page_loading_step_formulas_of';
     case PAGE_LOADING_STEP_PHRASES_OF = 'page_loading_step_phrases_of';
+    // the steps of the creation of the html of a table or a calculator page (ui_list::MESSAGES_BY_STEP)
+    case PAGE_LOADING_STEP_START_PAGE_DATA = 'page_loading_step_start_page_data';
+    case PAGE_LOADING_STEP_TABLE_NUMBERS = 'page_loading_step_table_numbers';
+    case PAGE_LOADING_STEP_TABLE_COLUMNS = 'page_loading_step_table_columns';
+    case PAGE_LOADING_STEP_TABLE_RESULTS = 'page_loading_step_table_results';
+    case PAGE_LOADING_STEP_TABLE_CHECK = 'page_loading_step_table_check';
+    case PAGE_LOADING_STEP_TABLE_SOURCES = 'page_loading_step_table_sources';
+    case PAGE_LOADING_STEP_TABLE_DEFINITIONS = 'page_loading_step_table_definitions';
+    case PAGE_LOADING_STEP_TABLE_HTML = 'page_loading_step_table_html';
+    case PAGE_LOADING_STEP_TABLE_CHARTS = 'page_loading_step_table_charts';
+    case PAGE_LOADING_STEP_CALC_CHECK = 'page_loading_step_calc_check';
+    case PAGE_LOADING_STEP_CALC_COPIES = 'page_loading_step_calc_copies';
+    case PAGE_LOADING_STEP_CHECK_MISSING = 'page_loading_step_check_missing';
+    case PAGE_LOADING_STEP_CHECK_PAGE_LIST = 'page_loading_step_check_page_list';
+    case PAGE_LOADING_STEP_CHECK_CALC = 'page_loading_step_check_calc';
+    case PAGE_LOADING_STEP_CHECK_EXPRESSION = 'page_loading_step_check_expression';
+    case PAGE_LOADING_STEP_RECALCULATE = 'page_loading_step_recalculate';
+    case PAGE_LOADING_STEP_SENSITIVITY_CHANGES = 'page_loading_step_sensitivity_changes';
+    case PAGE_LOADING_STEP_SENSITIVITY_TEXT = 'page_loading_step_sensitivity_text';
+    case PAGE_LOADING_STEP_SENSITIVITY_VERDICT = 'page_loading_step_sensitivity_verdict';
+    case PAGE_LOADING_STEP_CALC_INPUT = 'page_loading_step_calc_input';
+    case PAGE_LOADING_STEP_CALC_NUMBERS = 'page_loading_step_calc_numbers';
+    case PAGE_LOADING_STEP_CALC_TABLE = 'page_loading_step_calc_table';
+    case PAGE_LOADING_STEP_CALC_SENSITIVITY = 'page_loading_step_calc_sensitivity';
+    case PAGE_LOADING_STEP_CALC_VERDICT = 'page_loading_step_calc_verdict';
+    case PAGE_LOADING_STEP_CALC_PAGE_CHECK = 'page_loading_step_calc_page_check';
+    case PAGE_LOADING_STEP_CALC_DIAGRAMS = 'page_loading_step_calc_diagrams';
+    case PAGE_LOADING_STEP_CALC_DETAILS = 'page_loading_step_calc_details';
+    case PAGE_LOADING_STEP_CALC_NOTES = 'page_loading_step_calc_notes';
+    case PAGE_LOADING_STEP_CALC_SOURCES = 'page_loading_step_calc_sources';
+    case PAGE_LOADING_STEP_CALC_SCRIPT = 'page_loading_step_calc_script';
+    case PAGE_LOADING_STEP_PDF_CACHE = 'page_loading_step_pdf_cache';
+    case PAGE_LOADING_STEP_PDF_LEAD = 'page_loading_step_pdf_lead';
+    case PAGE_LOADING_STEP_PDF_HTML = 'page_loading_step_pdf_html';
+    case PAGE_LOADING_STEP_PDF_SETUP = 'page_loading_step_pdf_setup';
     case FOOTER_LICENCE_UNLESS = 'footer_licence_unless';
     case FOOTER_OF_VERSION = 'footer_of_version';
     case FOOTER_UNDER_THE = 'footer_under_the';
@@ -3513,6 +3604,10 @@ enum messages: string
     case NAVBAR_SERVER_ADMIN = 'navbar_server_admin';
     // the sub header of the im- and export entries at the end of the edit menu
     case NAVBAR_IM_EXPORT = 'navbar_im_export';
+    // the sub header of the import of a json file for every user and of the users for an admin (import_items)
+    case NAVBAR_IMPORT = 'navbar_import';
+    case NAVBAR_IMPORT_JSON = 'navbar_import_json';
+    case NAVBAR_IMPORT_USERS = 'navbar_import_users';
     case NAVBAR_LOGIN = 'navbar_login';
     case NAVBAR_SIGNUP = 'navbar_signup';
     // the switch between the dark and the light mode of the user menu (see html_base::theme_switch)
@@ -3521,7 +3616,7 @@ enum messages: string
     case NAVBAR_LIGHT_MODE = 'navbar_light_mode';
     case NAVBAR_LIGHT_MODE_TIP = 'navbar_light_mode_tip';
     case NAVBAR_SETTINGS = 'navbar_settings';
-    // the job dashboard of a logged-in user (views::USER_JOBS_ID, see system_page::user_jobs)
+    // the job dashboard of a logged-in user (views::USER_JOBS, see system_page::user_jobs)
     case NAVBAR_JOBS = 'navbar_jobs';
     case NAVBAR_DASHBOARD = 'navbar_dashboard';
     case NAVBAR_LOGOUT = 'navbar_logout';

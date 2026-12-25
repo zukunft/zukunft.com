@@ -420,7 +420,7 @@ class api_tests
         $test_name = 'the csv of the results of a formula';
         $par = [url_var::WORDS => formula_names::SCALE_TO_SEC, url_var::EXPORT_FORMAT => url_var::EXPORT_FORMAT_CSV];
         $csv = $t->api_call_timed(rest_ctrl::GET, $url, $par);
-        $t->assert_file($test_name, $csv, test_files::EXPORT_CSV_SCALE_TO_SEC, '', '', $t::TIMEOUT_LIMIT_REST);
+        $t->assert_file($test_name, $csv, test_files::EXPORT_CSV_SCALE_TO_SEC, test_files::CSV, '', $t::TIMEOUT_LIMIT_REST);
 
         $test_name = '... but a word is no formula';
         $par = [url_var::WORDS => word_names::PI, url_var::EXPORT_FORMAT => url_var::EXPORT_FORMAT_CSV];
@@ -595,7 +595,7 @@ class api_tests
      * the own frontend calls the api from the ip of the pod without the session of the visitor: such a call reads the
      * configuration and the types as the anonymous user of the ip, also if the pod does not allow the changes of an ip
      * user, and only with the pod secret of the .env it acts for the visitor that it names
-     * (docs/llm/log/2026-12-10_pod_secret.md)
+     * (docs/llm/dev-log/2026-12-10_pod_secret.md)
      *
      * @param test_cleanup $t the test environment
      * @param string $ts the name of the test section
@@ -622,7 +622,8 @@ class api_tests
         $del_url = THIS_URL . url_var::API_PATH . rest_ctrl::WORD . '/' . self::NO_ID;
         // negative: without the pod secret of the .env a call cannot name the visitor
         $test_name = 'a call with another pod secret does not act for the visitor that it names';
-        $headers = rest_call::frontend_headers(self::WRONG_POD_SECRET, users::SYSTEM_TEST_ID);
+        // the headers for the user url are also those of the delete url, because both are on this pod
+        $headers = rest_call::frontend_headers($usr_url, self::WRONG_POD_SECRET, users::SYSTEM_TEST_ID);
         [, $answer] = $t->get_without_session($usr_url, $headers);
         $t->assert_text_not_contains($test_name, $answer, users::SYSTEM_TEST_EMAIL, $t::TIMEOUT_LIMIT_REST);
         $test_name = '... and its change is refused without session';
@@ -634,12 +635,13 @@ class api_tests
             $t->dsp_warning('the api calls of the own frontend as the visitor are not tested, because the .env of this pod has no ' . ENV_POD_SECRET);
         } else {
             $test_name = 'a call with the pod secret acts for the visitor that the own frontend names';
-            $headers = rest_call::frontend_headers(POD_SECRET, users::SYSTEM_TEST_ID);
+            $headers = rest_call::frontend_headers($usr_url, POD_SECRET, users::SYSTEM_TEST_ID);
             [, $answer] = $t->get_without_session($usr_url, $headers);
             $t->assert_text_contains($test_name, $answer, users::SYSTEM_TEST_EMAIL, $t::TIMEOUT_LIMIT_REST);
             $test_name = '... and its change passes the session check, which the frontend has done for the visitor';
             [, $answer] = $t->delete_with_session($del_url, '', false, $headers);
-            $t->assert_text_not_contains($test_name, $answer, msg_id::CHANGE_BLOCKED_SESSION_TOKEN->text());
+            $refused_txt = msg_id::CHANGE_BLOCKED_SESSION_TOKEN->text();
+            $t->assert_text_not_contains($test_name, $answer, $refused_txt, $t::TIMEOUT_LIMIT_REST);
         }
     }
 

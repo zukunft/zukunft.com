@@ -113,6 +113,10 @@ class result_write_tests
         $res_old->save_if_updated($msg, true);
         $res_no_time->load_by_grp($no_time_lst->get_grp_id($msg), $msg);
         $t->assert($test_name, $res_no_time->number(), results::TV_PCT);
+        // the owner of a result is, unlike its number, not calculated again, so its change is logged
+        $t->write_multi_owner($res_no_time, 'the result without year');
+        // the change of a result is logged in the tables of the values by the group
+        $t->cleanup_change_log_value($res_no_time->grp(), $no_time_lst, [formula_names::SYSTEM_TEST_RENAMED]);
 
 
         // test load result without time

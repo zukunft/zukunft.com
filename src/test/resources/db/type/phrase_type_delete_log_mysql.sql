@@ -5,7 +5,6 @@ CREATE PROCEDURE phrase_type_delete_log
      _field_id_type_name smallint,
      _type_name          text,
      _phrase_type_id     bigint)
-
 BEGIN
 
     INSERT INTO changes ( user_id, change_action_id, change_field_id,    old_value, row_id)
@@ -16,6 +15,9 @@ BEGIN
      WHERE phrase_type_id = _phrase_type_id;
 
 END;
+
+PREPARE phrase_type_delete_log_call FROM
+    'SELECT phrase_type_delete_log (?,?,?,?,?)';
 
 SELECT phrase_type_delete_log
        (1,

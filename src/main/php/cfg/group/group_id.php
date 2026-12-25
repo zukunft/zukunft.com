@@ -16,7 +16,7 @@
     base on the three db key types three value tables are used:
     1. values_prime with the 64 bit bigint key
     2. values with the text key of up to 112 chars
-    1. values_big with the text key for many phrases
+    3. values_big with the text key for many phrases
 
     the group id can include the order of the phrases
     and an alpha_num db key can be converted into a sorted array of phrase ids

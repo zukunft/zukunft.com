@@ -16,11 +16,63 @@
           "name": "Fermi_problem",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Fermi",
+          "description": "ein Schätzproblem, das mit vernünftigen Annahmen gelöst wird, um eine Antwort in der richtigen Größenordnung zu erhalten."
+        },
+        "it": {
+          "name": "Fermi",
+          "description": "un problema di stima risolto con ipotesi ragionevoli per giungere a una risposta nell'ordine di grandezza."
+        },
+        "fr": {
+          "name": "Fermi",
+          "description": "un problème d'estimation résolu par des hypothèses raisonnables afin d'obtenir une réponse en ordre de grandeur."
+        },
+        "es": {
+          "name": "Fermi",
+          "description": "un problema de estimación que se resuelve con supuestos razonables para llegar a una respuesta en orden de magnitud."
+        },
+        "zh": {
+          "name": "费米",
+          "description": "通过合理假设求解、以得到数量级答案的估算问题。"
+        },
+        "ar": {
+          "name": "فيرمي",
+          "description": "مسألة تقدير تُحل بافتراضات معقولة للوصول إلى إجابة بمرتبة الحجم الصحيحة."
+        }
+      }
     },
     {
       "name": "outreach",
-      "description": "the activity of an organisation or individual building relationships with people outside it to spread an idea or recruit."
+      "description": "the activity of an organisation or individual building relationships with people outside it to spread an idea or recruit.",
+      "translations": {
+        "de": {
+          "name": "Outreach",
+          "description": "die Tätigkeit einer Organisation oder einer Einzelperson, die Beziehungen zu Menschen außerhalb aufbaut, um eine Idee zu verbreiten oder Mitglieder zu gewinnen."
+        },
+        "it": {
+          "name": "sensibilizzazione",
+          "description": "l'attività di un'organizzazione o di un individuo che costruisce relazioni con persone esterne per diffondere un'idea o reclutare."
+        },
+        "fr": {
+          "name": "sensibilisation",
+          "description": "l'activité d'une organisation ou d'une personne qui noue des relations avec des personnes extérieures afin de diffuser une idée ou de recruter."
+        },
+        "es": {
+          "name": "difusión",
+          "description": "la actividad de una organización o persona que establece relaciones con personas ajenas a ella para difundir una idea o reclutar."
+        },
+        "zh": {
+          "name": "外联",
+          "description": "组织或个人与外部人士建立联系以传播理念或招募人员的活动。"
+        },
+        "ar": {
+          "name": "التواصل الخارجي",
+          "description": "نشاط منظمة أو فرد في بناء علاقات مع أشخاص من خارجها لنشر فكرة أو للتجنيد."
+        }
+      }
     },
     {
       "name": "forum",
@@ -34,30 +86,186 @@
           "name": "Q168210",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Forum",
+          "description": "eine Online-Diskussionsseite, auf der Menschen Unterhaltungen in Form veröffentlichter Nachrichten führen."
+        },
+        "it": {
+          "name": "forum",
+          "description": "un sito di discussione online in cui le persone conversano tramite messaggi pubblicati."
+        },
+        "fr": {
+          "name": "forum",
+          "description": "un site de discussion en ligne où les gens conversent au moyen de messages publiés."
+        },
+        "es": {
+          "name": "foro",
+          "description": "un sitio de debate en línea donde las personas conversan mediante mensajes publicados."
+        },
+        "zh": {
+          "name": "论坛",
+          "description": "人们以发布消息的形式进行交流的在线讨论网站。"
+        },
+        "ar": {
+          "name": "منتدى",
+          "description": "موقع نقاش على الإنترنت يتحاور فيه الناس عبر رسائل منشورة."
+        }
+      }
     },
     {
       "name": "post"
     },
     {
       "name": "reader",
-      "description": "a person who reads a text."
+      "description": "a person who reads a text.",
+      "translations": {
+        "de": {
+          "name": "Leser",
+          "description": "eine Person, die einen Text liest."
+        },
+        "it": {
+          "name": "lettore",
+          "description": "una persona che legge un testo."
+        },
+        "fr": {
+          "name": "lecteur",
+          "description": "une personne qui lit un texte."
+        },
+        "es": {
+          "name": "lector",
+          "description": "una persona que lee un texto."
+        },
+        "zh": {
+          "name": "读者",
+          "description": "阅读文本的人。"
+        },
+        "ar": {
+          "name": "قارئ",
+          "description": "شخص يقرأ نصًا."
+        }
+      }
     },
     {
       "name": "reply",
-      "description": "a message written in answer to an earlier message."
+      "description": "a message written in answer to an earlier message.",
+      "translations": {
+        "de": {
+          "name": "Antwort (Nachricht)",
+          "description": "eine Nachricht, die als Antwort auf eine frühere Nachricht geschrieben wird."
+        },
+        "it": {
+          "name": "risposta (messaggio)",
+          "description": "un messaggio scritto in risposta a un messaggio precedente."
+        },
+        "fr": {
+          "name": "réponse (message)",
+          "description": "un message écrit en réponse à un message antérieur."
+        },
+        "es": {
+          "name": "respuesta (mensaje)",
+          "description": "un mensaje escrito en respuesta a un mensaje anterior."
+        },
+        "zh": {
+          "name": "回复",
+          "description": "为回应先前消息而写的消息。"
+        },
+        "ar": {
+          "name": "رد",
+          "description": "رسالة تُكتب ردًا على رسالة سابقة."
+        }
+      }
     },
     {
       "name": "substantive",
-      "description": "engaging with the content of an argument rather than with its tone or the person."
+      "description": "engaging with the content of an argument rather than with its tone or the person.",
+      "translations": {
+        "de": {
+          "name": "inhaltlich",
+          "description": "sich mit dem Inhalt eines Arguments auseinandersetzend statt mit seinem Ton oder der Person."
+        },
+        "it": {
+          "name": "sostanziale",
+          "description": "che entra nel merito del contenuto di un argomento anziché del suo tono o della persona."
+        },
+        "fr": {
+          "name": "substantiel",
+          "description": "qui porte sur le contenu d'un argument plutôt que sur son ton ou sur la personne."
+        },
+        "es": {
+          "name": "sustantivo",
+          "description": "que aborda el contenido de un argumento en lugar de su tono o de la persona."
+        },
+        "zh": {
+          "name": "实质性",
+          "description": "针对论点的内容，而非其语气或个人。"
+        },
+        "ar": {
+          "name": "جوهري",
+          "description": "يتناول مضمون الحجة لا نبرتها أو الشخص."
+        }
+      }
     },
     {
       "name": "qualified",
-      "description": "meeting the competence bar required for a task."
+      "description": "meeting the competence bar required for a task.",
+      "translations": {
+        "de": {
+          "name": "qualifiziert",
+          "description": "die für eine Aufgabe erforderliche Kompetenzschwelle erfüllend."
+        },
+        "it": {
+          "name": "qualificato",
+          "description": "che soddisfa la soglia di competenza richiesta per un compito."
+        },
+        "fr": {
+          "name": "qualifié",
+          "description": "qui atteint le seuil de compétence requis pour une tâche."
+        },
+        "es": {
+          "name": "cualificado",
+          "description": "que alcanza el nivel de competencia requerido para una tarea."
+        },
+        "zh": {
+          "name": "合格",
+          "description": "达到某项任务所需的能力门槛。"
+        },
+        "ar": {
+          "name": "مؤهل",
+          "description": "يستوفي حد الكفاءة المطلوب لمهمة ما."
+        }
+      }
     },
     {
       "name": "collaborator",
-      "description": "a person who works jointly with another on a shared project."
+      "description": "a person who works jointly with another on a shared project.",
+      "translations": {
+        "de": {
+          "name": "Mitwirkender",
+          "description": "eine Person, die mit einer anderen gemeinsam an einem geteilten Projekt arbeitet."
+        },
+        "it": {
+          "name": "collaboratore",
+          "description": "una persona che lavora insieme a un'altra a un progetto condiviso."
+        },
+        "fr": {
+          "name": "collaborateur",
+          "description": "une personne qui travaille conjointement avec une autre sur un projet commun."
+        },
+        "es": {
+          "name": "colaborador",
+          "description": "una persona que trabaja conjuntamente con otra en un proyecto compartido."
+        },
+        "zh": {
+          "name": "合作者",
+          "description": "与他人在共同项目上协同工作的人。"
+        },
+        "ar": {
+          "name": "متعاون",
+          "description": "شخص يعمل بالاشتراك مع آخر على مشروع مشترك."
+        }
+      }
     },
     {
       "name": "collaboration",
@@ -81,7 +289,33 @@
           "name": "Q5891",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Philosophie",
+          "description": "die Untersuchung allgemeiner und grundlegender Fragen über Existenz, Wissen, Werte, Vernunft und Geist."
+        },
+        "it": {
+          "name": "filosofia",
+          "description": "lo studio delle questioni generali e fondamentali sull'esistenza, la conoscenza, i valori, la ragione e la mente."
+        },
+        "fr": {
+          "name": "philosophie",
+          "description": "l'étude des questions générales et fondamentales sur l'existence, la connaissance, les valeurs, la raison et l'esprit."
+        },
+        "es": {
+          "name": "filosofía",
+          "description": "el estudio de las cuestiones generales y fundamentales sobre la existencia, el conocimiento, los valores, la razón y la mente."
+        },
+        "zh": {
+          "name": "哲学",
+          "description": "研究关于存在、知识、价值、理性和心灵的一般性和根本性问题的学科。"
+        },
+        "ar": {
+          "name": "فلسفة",
+          "description": "دراسة المسائل العامة والأساسية المتعلقة بالوجود والمعرفة والقيم والعقل والذهن."
+        }
+      }
     },
     {
       "name": "informatics",
@@ -91,11 +325,63 @@
           "name": "Informatics",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Informatik",
+          "description": "die Untersuchung von Rechensystemen sowie der strukturierten Darstellung und Verarbeitung von Information."
+        },
+        "it": {
+          "name": "informatica",
+          "description": "lo studio dei sistemi computazionali e della rappresentazione strutturata e dell'elaborazione dell'informazione."
+        },
+        "fr": {
+          "name": "informatique",
+          "description": "l'étude des systèmes informatiques ainsi que de la représentation structurée et du traitement de l'information."
+        },
+        "es": {
+          "name": "informática",
+          "description": "el estudio de los sistemas computacionales y de la representación estructurada y el procesamiento de la información."
+        },
+        "zh": {
+          "name": "信息学",
+          "description": "研究计算系统以及信息的结构化表示与处理的学科。"
+        },
+        "ar": {
+          "name": "المعلوماتية",
+          "description": "دراسة الأنظمة الحاسوبية والتمثيل المنظم للمعلومات ومعالجتها."
+        }
+      }
     },
     {
       "name": "competence",
-      "description": "the ability to do something successfully or efficiently."
+      "description": "the ability to do something successfully or efficiently.",
+      "translations": {
+        "de": {
+          "name": "Kompetenz",
+          "description": "die Fähigkeit, etwas erfolgreich oder effizient zu tun."
+        },
+        "it": {
+          "name": "competenza",
+          "description": "la capacità di fare qualcosa con successo o in modo efficiente."
+        },
+        "fr": {
+          "name": "compétence",
+          "description": "la capacité de faire quelque chose avec succès ou efficacement."
+        },
+        "es": {
+          "name": "competencia (aptitud)",
+          "description": "la capacidad de hacer algo con éxito o de forma eficiente."
+        },
+        "zh": {
+          "name": "能力",
+          "description": "成功或高效地完成某事的能力。"
+        },
+        "ar": {
+          "name": "كفاءة (قدرة)",
+          "description": "القدرة على أداء شيء بنجاح أو بكفاءة."
+        }
+      }
     },
     {
       "name": "hour"
@@ -137,7 +423,33 @@
     },
     {
       "name": "project",
-      "description": "an individual or collaborative undertaking planned to achieve a particular aim."
+      "description": "an individual or collaborative undertaking planned to achieve a particular aim.",
+      "translations": {
+        "de": {
+          "name": "Projekt",
+          "description": "ein individuelles oder gemeinschaftliches Vorhaben, das geplant ist, um ein bestimmtes Ziel zu erreichen."
+        },
+        "it": {
+          "name": "progetto",
+          "description": "un'impresa individuale o collaborativa pianificata per raggiungere un obiettivo particolare."
+        },
+        "fr": {
+          "name": "projet",
+          "description": "une entreprise individuelle ou collective planifiée pour atteindre un objectif particulier."
+        },
+        "es": {
+          "name": "proyecto",
+          "description": "una empresa individual o colaborativa planificada para lograr un objetivo concreto."
+        },
+        "zh": {
+          "name": "项目（计划）",
+          "description": "为实现特定目标而规划的个人或协作性事业。"
+        },
+        "ar": {
+          "name": "مشروع",
+          "description": "مسعى فردي أو تعاوني مخطط لتحقيق هدف معين."
+        }
+      }
     },
     {
       "name": "assumed"
@@ -149,104 +461,494 @@
       "from": "outreach",
       "verb": "of",
       "to": "forum",
-      "description": "outreach carried out by posting in online forums and comment threads."
+      "description": "outreach carried out by posting in online forums and comment threads.",
+      "translations": {
+        "de": {
+          "name": "Outreach in Foren",
+          "description": "Outreach durch Beiträge in Online-Foren und Kommentarthreads."
+        },
+        "it": {
+          "name": "sensibilizzazione nei forum",
+          "description": "sensibilizzazione svolta pubblicando nei forum online e nei thread di commenti."
+        },
+        "fr": {
+          "name": "sensibilisation sur les forums",
+          "description": "sensibilisation menée en publiant sur les forums en ligne et dans les fils de commentaires."
+        },
+        "es": {
+          "name": "difusión en foros",
+          "description": "difusión realizada mediante publicaciones en foros en línea e hilos de comentarios."
+        },
+        "zh": {
+          "name": "论坛外联",
+          "description": "通过在在线论坛和评论串中发帖进行的外联。"
+        },
+        "ar": {
+          "name": "التواصل عبر المنتديات",
+          "description": "تواصل يتم عبر النشر في المنتديات الإلكترونية وسلاسل التعليقات."
+        }
+      }
     },
     {
       "name": "qualified collaborator",
       "from": "collaborator",
       "verb": "kind of",
       "to": "qualified",
-      "description": "a collaborator who meets the competence bar for the project."
+      "description": "a collaborator who meets the competence bar for the project.",
+      "translations": {
+        "de": {
+          "name": "qualifizierter Mitwirkender",
+          "description": "ein Mitwirkender, der die Kompetenzschwelle für das Projekt erfüllt."
+        },
+        "it": {
+          "name": "collaboratore qualificato",
+          "description": "un collaboratore che soddisfa la soglia di competenza per il progetto."
+        },
+        "fr": {
+          "name": "collaborateur qualifié",
+          "description": "un collaborateur qui atteint le seuil de compétence requis pour le projet."
+        },
+        "es": {
+          "name": "colaborador cualificado",
+          "description": "un colaborador que alcanza el nivel de competencia para el proyecto."
+        },
+        "zh": {
+          "name": "合格合作者",
+          "description": "达到项目能力门槛的合作者。"
+        },
+        "ar": {
+          "name": "متعاون مؤهل",
+          "description": "متعاون يستوفي حد الكفاءة المطلوب للمشروع."
+        }
+      }
     },
     {
       "name": "philosophy and informatics",
       "from": "philosophy",
       "verb": "and",
       "to": "informatics",
-      "description": "the joint competence in both philosophy and informatics that the project requires of a single collaborator."
+      "description": "the joint competence in both philosophy and informatics that the project requires of a single collaborator.",
+      "translations": {
+        "de": {
+          "name": "Philosophie und Informatik",
+          "description": "die gemeinsame Kompetenz in Philosophie und Informatik, die das Projekt von einem einzelnen Mitwirkenden verlangt."
+        },
+        "it": {
+          "name": "filosofia e informatica",
+          "description": "la competenza congiunta sia in filosofia sia in informatica che il progetto richiede a un singolo collaboratore."
+        },
+        "fr": {
+          "name": "philosophie et informatique",
+          "description": "la compétence conjointe en philosophie et en informatique que le projet exige d'un seul collaborateur."
+        },
+        "es": {
+          "name": "filosofía e informática",
+          "description": "la competencia conjunta tanto en filosofía como en informática que el proyecto exige a un solo colaborador."
+        },
+        "zh": {
+          "name": "哲学与信息学",
+          "description": "项目要求单个合作者同时具备的哲学与信息学综合能力。"
+        },
+        "ar": {
+          "name": "الفلسفة والمعلوماتية",
+          "description": "الكفاءة المشتركة في الفلسفة والمعلوماتية معًا التي يتطلبها المشروع من متعاون واحد."
+        }
+      }
     },
     {
       "name": "philosophy and informatics competence",
       "from": "competence",
       "verb": "of",
       "to": "philosophy and informatics",
-      "description": "competence spanning both philosophy and informatics."
+      "description": "competence spanning both philosophy and informatics.",
+      "translations": {
+        "de": {
+          "name": "Kompetenz in Philosophie und Informatik",
+          "description": "Kompetenz, die sowohl Philosophie als auch Informatik umfasst."
+        },
+        "it": {
+          "name": "competenza in filosofia e informatica",
+          "description": "competenza che abbraccia sia la filosofia sia l'informatica."
+        },
+        "fr": {
+          "name": "compétence en philosophie et informatique",
+          "description": "compétence couvrant à la fois la philosophie et l'informatique."
+        },
+        "es": {
+          "name": "competencia en filosofía e informática",
+          "description": "competencia que abarca tanto la filosofía como la informática."
+        },
+        "zh": {
+          "name": "哲学与信息学能力",
+          "description": "同时涵盖哲学与信息学的能力。"
+        },
+        "ar": {
+          "name": "الكفاءة في الفلسفة والمعلوماتية",
+          "description": "كفاءة تشمل الفلسفة والمعلوماتية معًا."
+        }
+      }
     },
     {
       "name": "post rate",
       "from": "rate",
       "verb": "of",
       "to": "post",
-      "description": "the number of recycled building-block posts produced per hour of forum work, including time to adapt the block and find a fitting thread; about 5 minutes per post, so 12 per hour."
+      "description": "the number of recycled building-block posts produced per hour of forum work, including time to adapt the block and find a fitting thread; about 5 minutes per post, so 12 per hour.",
+      "translations": {
+        "de": {
+          "name": "Beitragsrate",
+          "description": "die Anzahl wiederverwendeter Baustein-Beiträge pro Stunde Forumsarbeit, einschließlich der Zeit, um den Baustein anzupassen und einen passenden Thread zu finden; etwa 5 Minuten pro Beitrag, also 12 pro Stunde."
+        },
+        "it": {
+          "name": "frequenza dei post",
+          "description": "il numero di post riciclati di blocchi costitutivi prodotti per ora di lavoro sui forum, compreso il tempo per adattare il blocco e trovare un thread adatto; circa 5 minuti per post, quindi 12 all'ora."
+        },
+        "fr": {
+          "name": "taux de publication",
+          "description": "le nombre de messages recyclés à base de briques produits par heure de travail sur les forums, y compris le temps d'adapter la brique et de trouver un fil adapté ; environ 5 minutes par message, soit 12 par heure."
+        },
+        "es": {
+          "name": "tasa de publicación",
+          "description": "el número de publicaciones recicladas de bloques de construcción producidas por hora de trabajo en foros, incluido el tiempo para adaptar el bloque y encontrar un hilo adecuado; unos 5 minutos por publicación, es decir, 12 por hora."
+        },
+        "zh": {
+          "name": "发帖率",
+          "description": "每小时论坛工作产出的回收构件帖子数量，包括改编构件和寻找合适帖子串的时间；每帖约5分钟，因此每小时12帖。"
+        },
+        "ar": {
+          "name": "معدل النشر",
+          "description": "عدد منشورات اللبنات المعاد استخدامها التي تُنتج في كل ساعة من العمل في المنتديات، بما في ذلك وقت تكييف اللبنة والعثور على سلسلة نقاش مناسبة؛ نحو 5 دقائق لكل منشور، أي 12 في الساعة."
+        }
+      }
     },
     {
       "name": "reader per post",
       "from": "reader",
       "verb": "per",
       "to": "post",
-      "description": "how many people realistically read a single post (not the whole thread)."
+      "description": "how many people realistically read a single post (not the whole thread).",
+      "translations": {
+        "de": {
+          "name": "Leser pro Beitrag",
+          "description": "wie viele Menschen einen einzelnen Beitrag realistischerweise lesen (nicht den ganzen Thread)."
+        },
+        "it": {
+          "name": "lettori per post",
+          "description": "quante persone leggono realisticamente un singolo post (non l'intero thread)."
+        },
+        "fr": {
+          "name": "lecteurs par message",
+          "description": "combien de personnes lisent réellement un seul message (et non tout le fil)."
+        },
+        "es": {
+          "name": "lectores por publicación",
+          "description": "cuántas personas leen de forma realista una sola publicación (no todo el hilo)."
+        },
+        "zh": {
+          "name": "每帖读者数",
+          "description": "实际上有多少人阅读单个帖子（而非整个帖子串）。"
+        },
+        "ar": {
+          "name": "القراء لكل منشور",
+          "description": "كم شخصًا يقرأ واقعيًا منشورًا واحدًا (لا سلسلة النقاش كلها)."
+        }
+      }
     },
     {
       "name": "substantive reply",
       "from": "reply",
       "verb": "kind of",
       "to": "substantive",
-      "description": "a reply that engages with the content of the building-block argument."
+      "description": "a reply that engages with the content of the building-block argument.",
+      "translations": {
+        "de": {
+          "name": "inhaltliche Antwort",
+          "description": "eine Antwort, die sich mit dem Inhalt des Baustein-Arguments auseinandersetzt."
+        },
+        "it": {
+          "name": "risposta sostanziale",
+          "description": "una risposta che entra nel merito del contenuto dell'argomento del blocco costitutivo."
+        },
+        "fr": {
+          "name": "réponse substantielle",
+          "description": "une réponse qui porte sur le contenu de l'argument de la brique."
+        },
+        "es": {
+          "name": "respuesta sustantiva",
+          "description": "una respuesta que aborda el contenido del argumento del bloque de construcción."
+        },
+        "zh": {
+          "name": "实质性回复",
+          "description": "针对构件论点内容的回复。"
+        },
+        "ar": {
+          "name": "رد جوهري",
+          "description": "رد يتناول مضمون حجة اللبنة."
+        }
+      }
     },
     {
       "name": "substantive reply rate",
       "from": "rate",
       "verb": "of",
       "to": "substantive reply",
-      "description": "the share of readers of a post who leave a substantive reply."
+      "description": "the share of readers of a post who leave a substantive reply.",
+      "translations": {
+        "de": {
+          "name": "Rate inhaltlicher Antworten",
+          "description": "der Anteil der Leser eines Beitrags, die eine inhaltliche Antwort hinterlassen."
+        },
+        "it": {
+          "name": "tasso di risposte sostanziali",
+          "description": "la quota di lettori di un post che lasciano una risposta sostanziale."
+        },
+        "fr": {
+          "name": "taux de réponses substantielles",
+          "description": "la part des lecteurs d'un message qui laissent une réponse substantielle."
+        },
+        "es": {
+          "name": "tasa de respuestas sustantivas",
+          "description": "la proporción de lectores de una publicación que dejan una respuesta sustantiva."
+        },
+        "zh": {
+          "name": "实质性回复率",
+          "description": "帖子读者中留下实质性回复者所占的份额。"
+        },
+        "ar": {
+          "name": "معدل الردود الجوهرية",
+          "description": "حصة قراء المنشور الذين يتركون ردًا جوهريًا."
+        }
+      }
     },
     {
       "name": "qualified share",
       "from": "share",
       "verb": "of",
       "to": "qualified",
-      "description": "the share of substantive repliers who actually carry the required philosophy-and-informatics competence."
+      "description": "the share of substantive repliers who actually carry the required philosophy-and-informatics competence.",
+      "translations": {
+        "de": {
+          "name": "Anteil Qualifizierter",
+          "description": "der Anteil der inhaltlich Antwortenden, die tatsächlich die erforderliche Kompetenz in Philosophie und Informatik mitbringen."
+        },
+        "it": {
+          "name": "quota di qualificati",
+          "description": "la quota di chi risponde nel merito che possiede davvero la competenza richiesta in filosofia e informatica."
+        },
+        "fr": {
+          "name": "quote-part de qualifiés",
+          "description": "la part des auteurs de réponses substantielles qui possèdent réellement la compétence requise en philosophie et en informatique."
+        },
+        "es": {
+          "name": "cuota de cualificados",
+          "description": "la proporción de quienes dan respuestas sustantivas que realmente poseen la competencia requerida en filosofía e informática."
+        },
+        "zh": {
+          "name": "合格者份额",
+          "description": "给出实质性回复者中真正具备所需哲学与信息学能力者所占的份额。"
+        },
+        "ar": {
+          "name": "حصة المؤهلين",
+          "description": "حصة أصحاب الردود الجوهرية الذين يمتلكون فعلًا الكفاءة المطلوبة في الفلسفة والمعلوماتية."
+        }
+      }
     },
     {
       "name": "collaboration probability",
       "from": "probability",
       "verb": "of",
       "to": "collaboration",
-      "description": "the probability that one qualified contact turns into real collaboration on the project."
+      "description": "the probability that one qualified contact turns into real collaboration on the project.",
+      "translations": {
+        "de": {
+          "name": "Wahrscheinlichkeit der Zusammenarbeit",
+          "description": "die Wahrscheinlichkeit, dass aus einem qualifizierten Kontakt eine echte Zusammenarbeit am Projekt wird."
+        },
+        "it": {
+          "name": "probabilità di collaborazione",
+          "description": "la probabilità che un contatto qualificato si trasformi in una vera collaborazione al progetto."
+        },
+        "fr": {
+          "name": "probabilité de collaboration",
+          "description": "la probabilité qu'un contact qualifié se transforme en véritable collaboration au projet."
+        },
+        "es": {
+          "name": "probabilidad de colaboración",
+          "description": "la probabilidad de que un contacto cualificado se convierta en una colaboración real en el proyecto."
+        },
+        "zh": {
+          "name": "协作概率",
+          "description": "一个合格联系人转变为项目真正协作的概率。"
+        },
+        "ar": {
+          "name": "احتمال التعاون",
+          "description": "احتمال أن يتحول اتصال مؤهل واحد إلى تعاون حقيقي في المشروع."
+        }
+      }
     },
     {
       "name": "substantive reply per post",
       "from": "substantive reply",
       "verb": "per",
       "to": "post",
-      "description": "expected number of substantive replies produced by one post; readers per post times the substantive reply rate."
+      "description": "expected number of substantive replies produced by one post; readers per post times the substantive reply rate.",
+      "translations": {
+        "de": {
+          "name": "inhaltliche Antworten pro Beitrag",
+          "description": "erwartete Anzahl inhaltlicher Antworten, die ein Beitrag hervorbringt; Leser pro Beitrag mal die Rate inhaltlicher Antworten."
+        },
+        "it": {
+          "name": "risposte sostanziali per post",
+          "description": "numero atteso di risposte sostanziali prodotte da un post; lettori per post moltiplicati per il tasso di risposte sostanziali."
+        },
+        "fr": {
+          "name": "réponses substantielles par message",
+          "description": "nombre attendu de réponses substantielles produites par un message ; lecteurs par message multipliés par le taux de réponses substantielles."
+        },
+        "es": {
+          "name": "respuestas sustantivas por publicación",
+          "description": "número esperado de respuestas sustantivas producidas por una publicación; lectores por publicación multiplicados por la tasa de respuestas sustantivas."
+        },
+        "zh": {
+          "name": "每帖实质性回复数",
+          "description": "一个帖子产生的实质性回复的期望数量；每帖读者数乘以实质性回复率。"
+        },
+        "ar": {
+          "name": "الردود الجوهرية لكل منشور",
+          "description": "العدد المتوقع من الردود الجوهرية التي ينتجها منشور واحد؛ القراء لكل منشور مضروبين في معدل الردود الجوهرية."
+        }
+      }
     },
     {
       "name": "qualified collaborator per post",
       "from": "qualified collaborator",
       "verb": "per",
       "to": "post",
-      "description": "expected number of qualified collaborators produced by one post; substantive replies per post times the qualified share times the collaboration probability."
+      "description": "expected number of qualified collaborators produced by one post; substantive replies per post times the qualified share times the collaboration probability.",
+      "translations": {
+        "de": {
+          "name": "qualifizierte Mitwirkende pro Beitrag",
+          "description": "erwartete Anzahl qualifizierter Mitwirkender, die ein Beitrag hervorbringt; inhaltliche Antworten pro Beitrag mal der Anteil Qualifizierter mal die Wahrscheinlichkeit der Zusammenarbeit."
+        },
+        "it": {
+          "name": "collaboratori qualificati per post",
+          "description": "numero atteso di collaboratori qualificati prodotti da un post; risposte sostanziali per post moltiplicate per la quota di qualificati e per la probabilità di collaborazione."
+        },
+        "fr": {
+          "name": "collaborateurs qualifiés par message",
+          "description": "nombre attendu de collaborateurs qualifiés produits par un message ; réponses substantielles par message multipliées par la quote-part de qualifiés et par la probabilité de collaboration."
+        },
+        "es": {
+          "name": "colaboradores cualificados por publicación",
+          "description": "número esperado de colaboradores cualificados producidos por una publicación; respuestas sustantivas por publicación multiplicadas por la cuota de cualificados y por la probabilidad de colaboración."
+        },
+        "zh": {
+          "name": "每帖合格合作者数",
+          "description": "一个帖子带来的合格合作者的期望数量；每帖实质性回复数乘以合格者份额再乘以协作概率。"
+        },
+        "ar": {
+          "name": "المتعاونون المؤهلون لكل منشور",
+          "description": "العدد المتوقع من المتعاونين المؤهلين الذين ينتجهم منشور واحد؛ الردود الجوهرية لكل منشور مضروبة في حصة المؤهلين وفي احتمال التعاون."
+        }
+      }
     },
     {
       "name": "qualified collaborator per hour",
       "from": "qualified collaborator",
       "verb": "per",
       "to": "hour",
-      "description": "expected number of qualified collaborators produced per hour of forum work; collaborators per post times the post rate."
+      "description": "expected number of qualified collaborators produced per hour of forum work; collaborators per post times the post rate.",
+      "translations": {
+        "de": {
+          "name": "qualifizierte Mitwirkende pro Stunde",
+          "description": "erwartete Anzahl qualifizierter Mitwirkender pro Stunde Forumsarbeit; Mitwirkende pro Beitrag mal die Beitragsrate."
+        },
+        "it": {
+          "name": "collaboratori qualificati per ora",
+          "description": "numero atteso di collaboratori qualificati prodotti per ora di lavoro sui forum; collaboratori per post moltiplicati per la frequenza dei post."
+        },
+        "fr": {
+          "name": "collaborateurs qualifiés par heure",
+          "description": "nombre attendu de collaborateurs qualifiés produits par heure de travail sur les forums ; collaborateurs par message multipliés par le taux de publication."
+        },
+        "es": {
+          "name": "colaboradores cualificados por hora",
+          "description": "número esperado de colaboradores cualificados producidos por hora de trabajo en foros; colaboradores por publicación multiplicados por la tasa de publicación."
+        },
+        "zh": {
+          "name": "每小时合格合作者数",
+          "description": "每小时论坛工作带来的合格合作者的期望数量；每帖合作者数乘以发帖率。"
+        },
+        "ar": {
+          "name": "المتعاونون المؤهلون لكل ساعة",
+          "description": "العدد المتوقع من المتعاونين المؤهلين في كل ساعة من العمل في المنتديات؛ المتعاونون لكل منشور مضروبين في معدل النشر."
+        }
+      }
     },
     {
       "name": "hour per qualified collaborator",
       "from": "hour",
       "verb": "per",
       "to": "qualified collaborator",
-      "description": "expected hours of forum work needed to land one qualified collaborator; the inverse of collaborators per hour."
+      "description": "expected hours of forum work needed to land one qualified collaborator; the inverse of collaborators per hour.",
+      "translations": {
+        "de": {
+          "name": "Stunden pro qualifiziertem Mitwirkenden",
+          "description": "erwartete Stunden Forumsarbeit, die nötig sind, um einen qualifizierten Mitwirkenden zu gewinnen; der Kehrwert der Mitwirkenden pro Stunde."
+        },
+        "it": {
+          "name": "ore per collaboratore qualificato",
+          "description": "ore attese di lavoro sui forum necessarie per conquistare un collaboratore qualificato; l'inverso dei collaboratori per ora."
+        },
+        "fr": {
+          "name": "heures par collaborateur qualifié",
+          "description": "heures attendues de travail sur les forums nécessaires pour gagner un collaborateur qualifié ; l'inverse des collaborateurs par heure."
+        },
+        "es": {
+          "name": "horas por colaborador cualificado",
+          "description": "horas esperadas de trabajo en foros necesarias para conseguir un colaborador cualificado; la inversa de los colaboradores por hora."
+        },
+        "zh": {
+          "name": "每名合格合作者所需小时数",
+          "description": "获得一名合格合作者所需的论坛工作期望小时数；即每小时合作者数的倒数。"
+        },
+        "ar": {
+          "name": "الساعات لكل متعاون مؤهل",
+          "description": "الساعات المتوقعة من العمل في المنتديات اللازمة لكسب متعاون مؤهل واحد؛ مقلوب عدد المتعاونين لكل ساعة."
+        }
+      }
     }
   ],
   "sources": [
     {
       "name": "thread engagement observation",
-      "description": "Observation from the comment thread itself: a carefully referenced Fermi post with 15 sources drew essentially no substantive replies, while the thread carries roughly 15'000 comments per day, grounding the low substantive-reply rate and the n=1 framing."
+      "description": "Observation from the comment thread itself: a carefully referenced Fermi post with 15 sources drew essentially no substantive replies, while the thread carries roughly 15'000 comments per day, grounding the low substantive-reply rate and the n=1 framing.",
+      "translations": {
+        "de": {
+          "name": "Beobachtung der Thread-Beteiligung",
+          "description": "Beobachtung aus dem Kommentarthread selbst: Ein sorgfältig belegter Fermi-Beitrag mit 15 Quellen erhielt praktisch keine inhaltlichen Antworten, während der Thread rund 15.000 Kommentare pro Tag trägt; dies begründet die niedrige Rate inhaltlicher Antworten und die Betrachtung mit n=1."
+        },
+        "it": {
+          "name": "osservazione del coinvolgimento nel thread",
+          "description": "Osservazione tratta dal thread di commenti stesso: un post Fermi accuratamente documentato con 15 fonti non ha ricevuto praticamente nessuna risposta sostanziale, mentre il thread conta circa 15.000 commenti al giorno, il che giustifica il basso tasso di risposte sostanziali e l'impostazione n=1."
+        },
+        "fr": {
+          "name": "observation de l'engagement dans le fil",
+          "description": "Observation tirée du fil de commentaires lui-même : un message Fermi soigneusement référencé avec 15 sources n'a suscité pratiquement aucune réponse substantielle, alors que le fil compte environ 15 000 commentaires par jour, ce qui fonde le faible taux de réponses substantielles et le cadrage n=1."
+        },
+        "es": {
+          "name": "observación de la participación en el hilo",
+          "description": "Observación del propio hilo de comentarios: una publicación Fermi cuidadosamente referenciada con 15 fuentes no obtuvo prácticamente ninguna respuesta sustantiva, mientras que el hilo recibe unos 15 000 comentarios al día, lo que fundamenta la baja tasa de respuestas sustantivas y el planteamiento n=1."
+        },
+        "zh": {
+          "name": "帖子互动观察",
+          "description": "来自评论串本身的观察：一篇引用15个来源、论证严谨的费米帖子几乎没有获得任何实质性回复，而该评论串每天约有15,000条评论，这为较低的实质性回复率和n=1的设定提供了依据。"
+        },
+        "ar": {
+          "name": "ملاحظة التفاعل في سلسلة النقاش",
+          "description": "ملاحظة من سلسلة التعليقات نفسها: منشور فيرمي موثق بعناية بـ 15 مصدرًا لم يحظَ تقريبًا بأي ردود جوهرية، في حين تضم السلسلة نحو 15,000 تعليق يوميًا، مما يؤسس لانخفاض معدل الردود الجوهرية ولإطار n=1."
+        }
+      }
     }
   ],
   "formulas": [
@@ -258,7 +960,33 @@
       "assigned": [
         "reader per post",
         "substantive reply rate"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "inhaltliche Antworten pro Beitrag (Formel)",
+          "description": "die erwartete Anzahl von Antworten mit echtem Inhalt, die ein Forumsbeitrag erhält, die Leser pro Beitrag multipliziert mit dem Anteil der Leser, die eine solche Antwort schreiben"
+        },
+        "it": {
+          "name": "risposte sostanziali per post (formula)",
+          "description": "il numero atteso di risposte con contenuto reale che riceve un post nel forum, i lettori per post moltiplicati per la quota di lettori che scrivono una tale risposta"
+        },
+        "fr": {
+          "name": "réponses substantielles par message (formule)",
+          "description": "le nombre attendu de réponses au contenu réel que reçoit un message de forum, les lecteurs par message multipliés par la part des lecteurs qui écrivent une telle réponse"
+        },
+        "es": {
+          "name": "respuestas sustantivas por publicación (fórmula)",
+          "description": "el número esperado de respuestas con contenido real que recibe una publicación en un foro, los lectores por publicación multiplicados por la proporción de lectores que escriben una respuesta así"
+        },
+        "zh": {
+          "name": "每帖实质性回复数（公式）",
+          "description": "一个论坛帖子获得的有实际内容的回复的期望数量，即每帖读者数乘以写此类回复的读者份额"
+        },
+        "ar": {
+          "name": "الردود الجوهرية لكل منشور (صيغة)",
+          "description": "العدد المتوقع من الردود ذات المضمون الحقيقي التي يتلقاها منشور واحد في المنتدى، أي القراء لكل منشور مضروبين في حصة القراء الذين يكتبون مثل هذا الرد"
+        }
+      }
     },
     {
       "name": "qualified collaborator per post (formula)",
@@ -269,7 +997,33 @@
         "substantive reply per post",
         "qualified share",
         "collaboration probability"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "qualifizierte Mitwirkende pro Beitrag (Formel)",
+          "description": "die erwartete Anzahl neuer qualifizierter Mitwirkender, die ein Forumsbeitrag bringt, die inhaltlichen Antworten multipliziert mit dem Anteil qualifizierter Antwortender und dem Anteil von ihnen, der mitmacht"
+        },
+        "it": {
+          "name": "collaboratori qualificati per post (formula)",
+          "description": "il numero atteso di nuovi collaboratori qualificati che porta un post nel forum, le risposte sostanziali moltiplicate per la quota di chi risponde qualificato e per la quota di questi che si unisce"
+        },
+        "fr": {
+          "name": "collaborateurs qualifiés par message (formule)",
+          "description": "le nombre attendu de nouveaux collaborateurs qualifiés qu'apporte un message de forum, les réponses substantielles multipliées par la part des auteurs de réponses qualifiés et par la part d'entre eux qui s'y joignent"
+        },
+        "es": {
+          "name": "colaboradores cualificados por publicación (fórmula)",
+          "description": "el número esperado de nuevos colaboradores cualificados que aporta una publicación en un foro, las respuestas sustantivas multiplicadas por la proporción de quienes responden cualificados y por la proporción de ellos que se une"
+        },
+        "zh": {
+          "name": "每帖合格合作者数（公式）",
+          "description": "一个论坛帖子带来的新合格合作者的期望数量，即实质性回复数乘以合格回复者的份额再乘以其中加入者的份额"
+        },
+        "ar": {
+          "name": "المتعاونون المؤهلون لكل منشور (صيغة)",
+          "description": "العدد المتوقع من المتعاونين المؤهلين الجدد الذين يجلبهم منشور واحد في المنتدى، أي الردود الجوهرية مضروبة في حصة أصحاب الردود المؤهلين وفي حصة من ينضم منهم"
+        }
+      }
     },
     {
       "name": "qualified collaborator per hour (formula)",
@@ -279,14 +1033,66 @@
       "assigned": [
         "qualified collaborator per post",
         "post rate"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "qualifizierte Mitwirkende pro Stunde (Formel)",
+          "description": "die erwartete Anzahl neuer qualifizierter Mitwirkender pro Stunde Outreach in Foren, die Mitwirkenden pro Beitrag multipliziert mit den pro Stunde geschriebenen Beiträgen"
+        },
+        "it": {
+          "name": "collaboratori qualificati per ora (formula)",
+          "description": "il numero atteso di nuovi collaboratori qualificati per ora di sensibilizzazione nei forum, i collaboratori per post moltiplicati per i post scritti all'ora"
+        },
+        "fr": {
+          "name": "collaborateurs qualifiés par heure (formule)",
+          "description": "le nombre attendu de nouveaux collaborateurs qualifiés par heure de sensibilisation sur les forums, les collaborateurs par message multipliés par les messages écrits par heure"
+        },
+        "es": {
+          "name": "colaboradores cualificados por hora (fórmula)",
+          "description": "el número esperado de nuevos colaboradores cualificados por hora de difusión en foros, los colaboradores por publicación multiplicados por las publicaciones escritas por hora"
+        },
+        "zh": {
+          "name": "每小时合格合作者数（公式）",
+          "description": "每小时论坛外联带来的新合格合作者的期望数量，即每帖合作者数乘以每小时所写的帖子数"
+        },
+        "ar": {
+          "name": "المتعاونون المؤهلون لكل ساعة (صيغة)",
+          "description": "العدد المتوقع من المتعاونين المؤهلين الجدد لكل ساعة من التواصل عبر المنتديات، أي المتعاونون لكل منشور مضروبين في عدد المنشورات المكتوبة في الساعة"
+        }
+      }
     },
     {
       "name": "hour per qualified collaborator (formula)",
       "description": "the hours of forum outreach needed on average to win one qualified collaborator, the inverse of the collaborators per hour",
       "expression": "\"hour per qualified collaborator\" = 1 / \"qualified collaborator per hour\"",
       "latex": "h_{collab} = 1 / c_{hour}",
-      "assigned_word": "qualified collaborator per hour"
+      "assigned_word": "qualified collaborator per hour",
+      "translations": {
+        "de": {
+          "name": "Stunden pro qualifiziertem Mitwirkenden (Formel)",
+          "description": "die im Durchschnitt nötigen Stunden Outreach in Foren, um einen qualifizierten Mitwirkenden zu gewinnen, der Kehrwert der Mitwirkenden pro Stunde"
+        },
+        "it": {
+          "name": "ore per collaboratore qualificato (formula)",
+          "description": "le ore di sensibilizzazione nei forum necessarie in media per conquistare un collaboratore qualificato, l'inverso dei collaboratori per ora"
+        },
+        "fr": {
+          "name": "heures par collaborateur qualifié (formule)",
+          "description": "les heures de sensibilisation sur les forums nécessaires en moyenne pour gagner un collaborateur qualifié, l'inverse des collaborateurs par heure"
+        },
+        "es": {
+          "name": "horas por colaborador cualificado (fórmula)",
+          "description": "las horas de difusión en foros necesarias en promedio para conseguir un colaborador cualificado, la inversa de los colaboradores por hora"
+        },
+        "zh": {
+          "name": "每名合格合作者所需小时数（公式）",
+          "description": "平均赢得一名合格合作者所需的论坛外联小时数，即每小时合作者数的倒数"
+        },
+        "ar": {
+          "name": "الساعات لكل متعاون مؤهل (صيغة)",
+          "description": "ساعات التواصل عبر المنتديات اللازمة في المتوسط لكسب متعاون مؤهل واحد، أي مقلوب عدد المتعاونين لكل ساعة"
+        }
+      }
     }
   ],
   "values": [

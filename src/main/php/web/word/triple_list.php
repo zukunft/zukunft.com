@@ -34,6 +34,8 @@ namespace Zukunft\ZukunftCom\main\php\web\word;
 use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 
 include_once html_paths::SANDBOX . 'ListBase.php';
+// only used by instanceof, which needs no loaded class
+//include_once html_paths::HELPER . 'data_object.php';
 include_once html_paths::HTML . 'html_base.php';
 include_once html_paths::HTML . 'styles.php';
 include_once html_paths::PHRASE . 'phrase_list.php';
@@ -47,6 +49,7 @@ include_once html_paths::SHARED_ENUM . 'messages.php';
 include_once html_paths::SHARED_TYPES . 'phrase_types.php';
 include_once html_paths::SHARED_TYPES . 'verbs.php';
 
+use Zukunft\ZukunftCom\main\php\web\helper\data_object;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list as phrase_list_ui;
 use Zukunft\ZukunftCom\main\php\web\sandbox\ListBase;
@@ -62,6 +65,11 @@ use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 
 class triple_list extends ListBase
 {
+
+    // the loops over many triples e.g. of the verb page, which the test log names while they run (step_progress)
+    const string STEP_BY_VERB = 'triples of a verb';
+    const string STEP_NAMES = 'triple names';
+
 
     /*
      * set and get
@@ -92,6 +100,7 @@ class triple_list extends ListBase
         $trp_lst = new triple_list();
         if ($vrb != null) {
             foreach ($this->lst() as $trp) {
+                $this->step_progress(self::STEP_BY_VERB);
                 if ($trp->has_verb($vrb)) {
                     $trp_lst->add($trp, $msg);
                 }
@@ -135,11 +144,26 @@ class triple_list extends ListBase
     {
         $result = array();
         foreach ($this->lst() as $trp) {
+            $this->step_progress(self::STEP_NAMES);
             if (!$trp->is_hidden($msg)) {
                 $result[] = $trp->name_link($url_arr);
             }
         }
         return $result;
+    }
+
+    /**
+     * name the loop that runs, so that the test log gets a line while a long list is looped (data_object::progress)
+     *
+     * @param string $step the name of the loop e.g. self::STEP_NAMES
+     * @return void
+     */
+    private function step_progress(string $step): void
+    {
+        global $ui_sys;
+        if ($ui_sys instanceof data_object) {
+            $ui_sys->progress($step);
+        }
     }
 
     /**

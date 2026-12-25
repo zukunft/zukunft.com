@@ -59,6 +59,7 @@ include_once html_paths::USER . 'user_message.php';
 include_once html_paths::WORD . 'triple.php';
 include_once html_paths::WORD . 'triple_list.php';
 include_once test_paths::CREATE . 'test_const.php';
+include_once test_paths::CREATE . 'test_verbs.php';
 include_once test_paths::CONST . 'triple_names.php';
 include_once test_paths::CONST . 'word_names.php';
 include_once test_paths::UTILS . 'test_cleanup.php';
@@ -107,17 +108,7 @@ class test_triples extends test_objects
         parent::cleanup_objects($ts, triple_names::TEST_TRIPLES, new triple($this->env->usr1));
 
         // cleanup all triples that use a test verb
-        $vrb = new verb();
-        $trp_lst = new triple_list($this->env->usr1);
-        $msg = new user_message();
-        foreach (verbs::TEST_VERBS as $name) {
-            $vrb->reset();
-            $vrb->load_by_name($name, $msg);
-            if ($vrb->has_id()) {
-                $trp_lst->load_by_verb( $vrb, $msg, true );
-                $trp_lst->del($msg);
-            }
-        }
+        new test_verbs($this->env)->cleanup_triples();
 
         // also clean up the words and verbs used for the triples
         $t_wrd = new test_words($this->env);
@@ -225,6 +216,7 @@ class test_triples extends test_objects
         global $sys;
         $trp = $this->triple();
         $trp->name_given = triple_names::MATH_CONST_GIVEN;
+        $trp->plural = triple_names::MATH_CONST_PLURAL;
         $trp->weight = 0.5;
         // the view with its name, because the export names the view
         $t_msk = new test_views($this->env);
@@ -269,6 +261,7 @@ class test_triples extends test_objects
         // overwrite the 'math const' given name of the filled base triple with the reserved test
         // given name so the workflow urls never carry seeded data
         $trp->name_given = triple_names::SYSTEM_TEST_ADD_GIVEN;
+        $trp->plural = triple_names::SYSTEM_TEST_ADD_PLURAL;
         $trp->set_code_id(triple_names::SYSTEM_TEST_ADD_CODE_ID, new user_message($this->env->usr1));
         $trp->set_from($t_wrd->word_filled_add()->phrase());
         $trp->set_to($t_wrd->word_filled_add_to()->phrase());
@@ -1107,7 +1100,7 @@ class test_triples extends test_objects
     }
 
     /**
-     * @return triple "percent htp" (percent of htp) of the start page problem files, the one
+     * @return triple "percent HTP" (percent of HTP) of the start page problem files, the one
      *                percent phrase of a loss share of the happy time points
      */
     function percent_htp(): triple
@@ -1533,13 +1526,13 @@ class test_triples extends test_objects
     }
 
     /**
-     * @return triple "mayor column (system)" - the tier of the columns shown on every screen
+     * @return triple "major column (system)" - the tier of the columns shown on every screen
      */
-    function column_mayor(): triple
+    function column_major(): triple
     {
         $trp = new triple($this->env->usr1);
-        $trp->set(triple_names::SYSTEM_COLUMN_MAYOR_ID, triple_names::SYSTEM_COLUMN_MAYOR);
-        $trp->set_code_id_db(triples::SYSTEM_COLUMN_MAYOR_CODE_ID);
+        $trp->set(triple_names::SYSTEM_COLUMN_MAJOR_ID, triple_names::SYSTEM_COLUMN_MAJOR);
+        $trp->set_code_id_db(triples::SYSTEM_COLUMN_MAJOR_CODE_ID);
         return $trp;
     }
 
@@ -1734,7 +1727,7 @@ class test_triples extends test_objects
         $assumptions = $this->calc_triple($id, 'Zurich assumptions', $zh, $has, $trp_kw);
         return [
             $trp_kw, $assumptions,
-            $this->calc_triple($id, 'Zurich assumption inhabitants', $assumptions->phrase(), $has, $t_wrd->word_inhabitant()->phrase()),
+            $this->calc_triple($id, triple_names::CALC_ZH_ASSUMPTION_INHABITANTS, $assumptions->phrase(), $has, $t_wrd->word_inhabitant()->phrase()),
             $this->calc_triple($id, 'field canton', $t_wrd->word_canton()->phrase(), $t_vrb->verb_can_be(), $this->field_phrase_selector_type()),
             $this->calc_triple($id, 'Zurich (city) uses 2020', $this->zh_city()->phrase(), $t_vrb->verb_uses(), $t_wrd->word_2020()->phrase()),
         ];
@@ -1977,7 +1970,7 @@ class test_triples extends test_objects
     /**
      * the own table of Zurich (city) with columns that name their unit
      *
-     * @param array $columns the own columns as triples or words in their order e.g. potential gain in htp
+     * @param array $columns the own columns as triples or words in their order e.g. potential gain in HTP
      * @return array the page phrase, the keyword, the group, the columns, the items and their follower triples
      */
     function table_definition_units(array $columns): array
@@ -2348,16 +2341,16 @@ class test_triples extends test_objects
     }
 
     /**
-     * @return triple "mayor column (system)" with the "column (system)" it is a sub type of
+     * @return triple "major column (system)" with the "column (system)" it is a sub type of
      */
-    function column_tier_mayor(): triple
+    function column_tier_major(): triple
     {
         $t_wrd = new test_words($this->env);
         $t_vrb = new test_verbs($this->env);
-        $trp = $this->column_mayor();
+        $trp = $this->column_major();
         $trp->set_from($this->column_system()->phrase());
         $trp->set_verb($t_vrb->verb_can_be());
-        $trp->set_to($t_wrd->word_mayor()->phrase());
+        $trp->set_to($t_wrd->word_major()->phrase());
         return $trp;
     }
 
@@ -2917,18 +2910,18 @@ class test_triples extends test_objects
     }
 
     /**
-     * @return triple "mayor chart type (system)" - the tier of the charts of a table with the mayor columns only
+     * @return triple "major chart type (system)" - the tier of the charts of a table with the major columns only
      */
-    function chart_type_mayor(): triple
+    function chart_type_major(): triple
     {
         $t_wrd = new test_words($this->env);
         $t_vrb = new test_verbs($this->env);
         $trp = new triple($this->env->usr1);
-        $trp->set(triple_names::SYSTEM_CHART_TYPE_MAYOR_ID, triple_names::SYSTEM_CHART_TYPE_MAYOR);
-        $trp->set_code_id_db(triples::SYSTEM_CHART_TYPE_MAYOR_CODE_ID);
+        $trp->set(triple_names::SYSTEM_CHART_TYPE_MAJOR_ID, triple_names::SYSTEM_CHART_TYPE_MAJOR);
+        $trp->set_code_id_db(triples::SYSTEM_CHART_TYPE_MAJOR_CODE_ID);
         $trp->set_from($this->chart_type()->phrase());
         $trp->set_verb($t_vrb->verb_can_be());
-        $trp->set_to($t_wrd->word_mayor()->phrase());
+        $trp->set_to($t_wrd->word_major()->phrase());
         return $trp;
     }
 
@@ -2962,7 +2955,7 @@ class test_triples extends test_objects
     }
 
     /**
-     * @return triple that the leverage plot is the chart of the ranking with the mayor columns only
+     * @return triple that the leverage plot is the chart of the ranking with the major columns only
      */
     function chart_leverage_of_gain_and_loss(): triple
     {
@@ -2971,7 +2964,7 @@ class test_triples extends test_objects
         $trp->set(triple_names::CHART_LEVERAGE_OF_GAIN_AND_LOSS_ID, triple_names::CHART_LEVERAGE_OF_GAIN_AND_LOSS);
         $trp->set_from($this->leverage_of_gain_and_loss()->phrase());
         $trp->set_verb($t_vrb->verb_can_be());
-        $trp->set_to($this->chart_type_mayor()->phrase());
+        $trp->set_to($this->chart_type_major()->phrase());
         return $trp;
     }
 
@@ -3052,7 +3045,7 @@ class test_triples extends test_objects
     }
 
     /**
-     * @return triple "column problem (high prio)" that defines "problem" as a mayor table column
+     * @return triple "column problem (high prio)" that defines "problem" as a major table column
      */
     function column_problem(): triple
     {
@@ -3062,7 +3055,7 @@ class test_triples extends test_objects
         $trp->set(triple_names::COLUMN_PROBLEM_ID, triple_names::COLUMN_PROBLEM);
         $trp->set_from($t_wrd->word_problem()->phrase());
         $trp->set_verb($t_vrb->verb_can_be());
-        $trp->set_to($this->column_mayor()->phrase());
+        $trp->set_to($this->column_major()->phrase());
         return $trp;
     }
 
@@ -3155,7 +3148,7 @@ class test_triples extends test_objects
     }
 
     /**
-     * @return triple "column solution (high prio)" that defines "solution" as a mayor table column
+     * @return triple "column solution (high prio)" that defines "solution" as a major table column
      */
     function column_solution(): triple
     {
@@ -3165,7 +3158,7 @@ class test_triples extends test_objects
         $trp->set(triple_names::COLUMN_SOLUTION_ID, triple_names::COLUMN_SOLUTION);
         $trp->set_from($t_wrd->solution()->phrase());
         $trp->set_verb($t_vrb->verb_can_be());
-        $trp->set_to($this->column_mayor()->phrase());
+        $trp->set_to($this->column_major()->phrase());
         return $trp;
     }
 
@@ -3187,7 +3180,7 @@ class test_triples extends test_objects
     }
 
     /**
-     * @return triple "column gain" that defines "gain" as a mayor table column
+     * @return triple "column gain" that defines "gain" as a major table column
      */
     function column_gain(): triple
     {
@@ -3197,12 +3190,12 @@ class test_triples extends test_objects
         $trp->set(triple_names::COLUMN_GAIN_ID, triple_names::COLUMN_GAIN);
         $trp->set_from($t_wrd->word_gain()->phrase());
         $trp->set_verb($t_vrb->verb_can_be());
-        $trp->set_to($this->column_mayor()->phrase());
+        $trp->set_to($this->column_major()->phrase());
         return $trp;
     }
 
     /**
-     * @return triple "column loss" that defines "loss" as a mayor table column
+     * @return triple "column loss" that defines "loss" as a major table column
      */
     function column_loss(): triple
     {
@@ -3212,7 +3205,7 @@ class test_triples extends test_objects
         $trp->set(triple_names::COLUMN_LOSS_ID, triple_names::COLUMN_LOSS);
         $trp->set_from($t_wrd->word_loss()->phrase());
         $trp->set_verb($t_vrb->verb_can_be());
-        $trp->set_to($this->column_mayor()->phrase());
+        $trp->set_to($this->column_major()->phrase());
         return $trp;
     }
 
@@ -3509,7 +3502,7 @@ class test_triples extends test_objects
     }
 
     /**
-     * @return triple "column potential loss" that defines "potential loss" as a mayor table column,
+     * @return triple "column potential loss" that defines "potential loss" as a major table column,
      *                so that the simple start page shows it (see solution_prio.json)
      */
     function column_potential_loss(): triple
@@ -3519,12 +3512,12 @@ class test_triples extends test_objects
         $trp->set(triple_names::COLUMN_POTENTIAL_LOSS_ID, triple_names::COLUMN_POTENTIAL_LOSS);
         $trp->set_from($this->potential_loss()->phrase());
         $trp->set_verb($t_vrb->verb_can_be());
-        $trp->set_to($this->column_mayor()->phrase());
+        $trp->set_to($this->column_major()->phrase());
         return $trp;
     }
 
     /**
-     * @return triple "column potential gain" that defines "potential gain" as a mayor table column
+     * @return triple "column potential gain" that defines "potential gain" as a major table column
      */
     function column_potential_gain(): triple
     {
@@ -3533,7 +3526,7 @@ class test_triples extends test_objects
         $trp->set(triple_names::COLUMN_POTENTIAL_GAIN_ID, triple_names::COLUMN_POTENTIAL_GAIN);
         $trp->set_from($this->potential_gain()->phrase());
         $trp->set_verb($t_vrb->verb_can_be());
-        $trp->set_to($this->column_mayor()->phrase());
+        $trp->set_to($this->column_major()->phrase());
         return $trp;
     }
 
@@ -3553,7 +3546,7 @@ class test_triples extends test_objects
     }
 
     /**
-     * @return triple "potential gain in htp" - the potential gain stated in happy time points
+     * @return triple "potential gain in HTP" - the potential gain stated in happy time points
      */
     function potential_gain_in_htp(): triple
     {
@@ -3568,7 +3561,7 @@ class test_triples extends test_objects
     }
 
     /**
-     * @return triple "column potential gain in EUR" that defines the potential gain in EUR as a mayor column
+     * @return triple "column potential gain in EUR" that defines the potential gain in EUR as a major column
      */
     function column_potential_gain_in_eur(): triple
     {
@@ -3577,12 +3570,12 @@ class test_triples extends test_objects
         $trp->set(triple_names::COLUMN_POTENTIAL_GAIN_IN_EUR_ID, triple_names::COLUMN_POTENTIAL_GAIN_IN_EUR);
         $trp->set_from($this->potential_gain_in_eur()->phrase());
         $trp->set_verb($t_vrb->verb_can_be());
-        $trp->set_to($this->column_mayor()->phrase());
+        $trp->set_to($this->column_major()->phrase());
         return $trp;
     }
 
     /**
-     * @return triple "column potential gain in htp" that defines the potential gain in htp as a minor column
+     * @return triple "column potential gain in HTP" that defines the potential gain in HTP as a minor column
      */
     function column_potential_gain_in_htp(): triple
     {

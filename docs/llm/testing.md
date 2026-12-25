@@ -51,13 +51,19 @@ Pick the tier by what the function does: read-only → `unit_read`; mutating →
 `src/test/php/unit/`. Functions touching both (e.g. a `save()` that first loads
 to merge) belong in `unit_write` because the write side dominates cleanup needs.
 
-## No ad-hoc database access — only the standard interface and the `/test` scripts
+## No ad-hoc database writes — only the standard interface and the `/test` scripts
 
-For testing, never create any temporary script that reads or writes data from
-the database — no one-off `psql`/SQL statements, no throwaway PHP probe files,
-no direct table queries "just to check". The database is accessed **only** via
-the already created standard interface (the model objects' `load_*`, `save`,
-`del` methods) and via the existing scripts in `/test`.
+Reading the local test database is allowed for every table: a `SELECT` to find
+the cause of a failed test, e.g. the trace of a `sys_log` entry, but only while
+no test runs, because a second database client interferes with the run.
+Writing to it is never allowed — no one-off `INSERT`, `UPDATE`, `DELETE` or
+DDL, no throwaway PHP probe that writes. The program code always
+creates and fills the local test database completely, so the database is
+changed **only** via the already created standard interface (the model objects'
+`save` and `del` methods) and via the existing scripts in `/test`. A read for a
+diagnosis does not replace a test: what it has shown is encoded as an assert or
+a self-explaining error message, so that the next run reports it without a
+query.
 
 This holds for every step of a test's life:
 
@@ -70,7 +76,7 @@ This holds for every step of a test's life:
   in the test's cleanup (fix the cleanup if it misses rows) — never by a manual
   `DELETE`.
 
-The reasons: a direct SQL statement bypasses the user sandbox overlays, the
+The reasons: a direct SQL write bypasses the user sandbox overlays, the
 change log and the caches, so it can leave the database in a state the
 application itself can never produce; and whatever the temp script checked or
 fixed is lost — encoded as a proper test or cleanup it keeps working for every
@@ -80,8 +86,8 @@ future run.
   import and removes exactly those via `del()` in its cleanup; a failed cleanup
   is fixed in the test and re-run.
 - **Wrong**: `psql -c "delete from triples where triple_id = 3985"` to remove a
-  row a cleanup missed, or a `/tmp/probe.php` that opens the DB to inspect a
-  table.
+  row a cleanup missed, or a `/tmp/probe.php` that saves a missing row by
+  hand.
 
 ## A deleted test object takes its change log entries with it
 
@@ -791,6 +797,16 @@ ok. The comment above the assert names the most likely cause of a failure.
 - **Right**: `$t->assert($test_name, $loaded_id . ' ' . $wrd->name(), words::CHF_ID . ' ' . words::CHF);`
   fails with e.g. "actual: 460 S$, expected: 460 CHF", which shows at once that
   the pinned id selects another word and needs a re-baseline.
+- **Wrong**: `$t->assert_greater_zero($test_name, $sys->typ_lst->sys_log_fnc->default_id());`
+  fails with "number -1 != 1", which does not tell whether the list is empty or
+  holds other entries; the same holds for any bare number such as a count.
+- **Right**: the searched key and the list go to the assert, which lists the
+  keys it has found:
+
+```php
+$fnc_by_code_id = array_flip($sys->typ_lst->sys_log_fnc->code_ids());
+$t->assert_key_exists($test_name, sys_log_function::UNDEFINED, $fnc_by_code_id);
+```
 - **Right**: the start page selection test compares the sorted problem names
   that a page shows with all problems and appends the message of the rendering,
   so a failure tells whether rows are missing or the table was not drawn.
@@ -861,6 +877,18 @@ edit the file:
 An LLM patching the generated line by hand masks the signal, and the next run
 overwrites the edit anyway.
 
+### `type_lists.json` and `ui_config.json` are for the test run, never a source of a pod
+
+The main use of `src/test/resources/api/type_lists/type_lists.json` is the prepared frontend
+type cache of the tests (`frontend::load_dummy_cache_from_test_resources`,
+`test_lib::ui_test_cache`), so that the unit and ui tests run faster and without api calls.
+`src/test/resources/api/ui_config/ui_config.json` is no cache: it is only the expected answer
+of `api/typeLists`, which `test_db_load::type_list_check` compares like `type_lists.json`.
+The code of a pod reads the types of its database instead, e.g. the rebuild of the pinned
+start pages by `bin/pinned_pages.php`: a script loads them from the tables
+(`application::open_db`), an api script from the `types` row of `db_cache`
+(`type_lists::load_cached`), which a change of the types drops (`db_cache::del_types`).
+
 ### No other database call during a `test/test.php` run
 
 A call that reaches the database while `test/test.php` runs interferes with the run: e.g. a page
@@ -871,6 +899,27 @@ fields from one run to the next. The solution is to make no other call to the da
 run has finished: no page of the local webserver, no api call, no second test script and no
 database client. A long term fix that makes the run independent of parallel page
 calls is a Prio 3 task.
+
+The only exception are the test groups that `test/test.php` starts itself.
+
+### Groups of db read tests run beside the unit tests
+
+`test/test.php` runs the slow db read tests in php processes of their own while the main process runs the unit
+tests (`src/test/php/utils/test_processes.php`, switched off by `PARALLEL_TEST` in `all_tests.php`):
+
+- The group `system` runs first and alone, because it writes the test rows and the types row of `db_cache`. The other
+  groups (`test_processes::PARALLEL`) only read, and the tests that write start after all groups have ended.
+- `php test/test_group.php npp` runs one group alone, with the summary at the end.
+- The output of a group is in the log after all groups have ended, with the times of the main log, so the lines of two
+  groups overlap in time. Until then the log names the groups that are still running.
+- A group that ends without its result, e.g. by a fatal error, is an error of the run, and then no snapshot is removed
+  as unused.
+- A new view test is added to one group of `system_views_read_tests`, which `test_processes_tests` checks. A test that
+  measures the time of a page or writes to the database is never part of a group.
+- The number of timeouts depends on the load, so it is compared only between runs with the same `PARALLEL_TEST`.
+- A process writes each text only once to the system log (`log_msg_repeated`), also if its first use is a unit test
+  without a database. So a warning of a page can be found by `sys_log_read_tests` only if the page is rendered by a
+  group; it is fixed at its cause and not accepted by the check.
 
 ### The test coverage counter stays simple
 
@@ -1063,10 +1112,11 @@ Both flags are in `src/test/php/const/files.php`.
    change is tested upfront with `test/test_part.php`*) and fix any errors, if needed step by
    step in a debug run with a break on the error; a full `test/test.php` takes almost an hour, so
    it is not the run to find the errors of one change.
-6. Once all errors are fixed, set `AUTO_UPDATE_TEST_FILES` to `false` and do the final run with
-   the full `test/test.php`, which must be error free and also shows that no test case is
-   volatile. If it is fine, do a final code review, which an LLM may support, and commit with a
-   matching commit message.
+6. Once all errors are fixed, do the final run with the full `test/test.php`, which must be error
+   free and also shows that no test case is volatile; `AUTO_UPDATE_TEST_FILES` may still be `true`,
+   because each update of an expected file is reported as an error. If it is fine, set
+   `AUTO_UPDATE_TEST_FILES` to `false`, do a final code review, which an LLM may support, and
+   commit with a matching commit message.
 
 Two traps that make the drift look smaller than it is:
 

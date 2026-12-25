@@ -38,6 +38,7 @@ use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
 include_once paths::MODEL_CONST . 'def.php';
 include_once paths::MODEL_WORD . 'triple.php';
+include_once paths::MODEL_WORD . 'word_list.php';
 include_once paths::SHARED . 'library.php';
 include_once paths::SHARED_CONST . 'formulas.php';
 include_once paths::SHARED_ENUM . 'chart_types.php';
@@ -52,6 +53,7 @@ use Zukunft\ZukunftCom\main\php\cfg\const\def;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple_list;
+use Zukunft\ZukunftCom\main\php\cfg\word\word_list;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\test\php\const\files as test_files;
 use Zukunft\ZukunftCom\test\php\create\test_verbs;
@@ -194,16 +196,21 @@ class phrase_list_read_tests
         $phr = new phrase($t->usr1);
         $phr->load_by_name(triple_names::GLOBAL_PROBLEM, $msg);
         $lst = new phrase_list($t->usr1);
+        $empty_before = count($t->open_log_ids(word_list::EMPTY_SEARCH, $msg));
         $lst->load_by_phr($phr, $msg, null, foaf_direction::DOWN);
         $t->assert_contains($test_name, $lst->names(), triple_names::GLOBAL_WARMING_PROBLEM);
         $this->assert_names_file($t, '... and are the saved fixed list',
             $this->names_by_id($lst), 'list_global_problem_children.csv');
+        // negative: the load by phrase does not search the linked words of an empty word list
+        $test_name = '... without an entry about an empty word list in the system log';
+        $t->assert($test_name, count($t->open_log_ids(word_list::EMPTY_SEARCH, $msg)) - $empty_before, 0);
         // read by the verb (the verb page lists the triples that use the verb)
         $test_name = 'the triples with the verb "is a" contain the global warming problem';
         $t_vrb = new test_verbs($t);
         $trp_lst = new triple_list($t->usr1);
         $trp_lst->load_by_verb($t_vrb->verb_is(), $msg, false, sql_db::ROW_MAX);
-        $t->assert_contains($test_name, $trp_lst->names(), triple_names::GLOBAL_WARMING_PROBLEM);
+        // reads all triples of the verb, which are more than thousand
+        $t->assert_contains($test_name, $trp_lst->names(), triple_names::GLOBAL_WARMING_PROBLEM, $t::TIMEOUT_LIMIT_LONG);
         $names_by_id = [];
         foreach ($trp_lst->lst() as $trp) {
             // a triple of a test word is created and deleted by every run, so its id changes
@@ -259,11 +266,11 @@ class phrase_list_read_tests
         // a list load fills the from and to of each link with the id and the name only, so a
         // triple nested as the from of a link carries no from and to of its own; the frontend
         // needs them e.g. to match the parts of the "potential loss" column, so load_linked_sides
-        // adds them with one read; the column definitions of the mayor tier are such links,
+        // adds them with one read; the column definitions of the major tier are such links,
         // because the "column potential loss" definition is built from the triple "potential loss"
         $lst = new phrase_list($t->usr1);
         $tier = new phrase($t->usr1);
-        $tier->set_obj_from_id(triple_names::SYSTEM_COLUMN_MAYOR_ID * -1);
+        $tier->set_obj_from_id(triple_names::SYSTEM_COLUMN_MAJOR_ID * -1);
         $lst->load_by_phr($tier, $msg, null, foaf_direction::DOWN);
         $col_phr = $lst->get_by_name(triple_names::COLUMN_POTENTIAL_LOSS, $msg);
         $test_name = 'the column definitions of a tier are loaded';
@@ -395,9 +402,9 @@ class phrase_list_read_tests
     {
         $from_name = $trp->get_from()?->name();
         $to_name = $trp->get_to()?->name();
-        // Hamburg is no reserved test name, but only the add word workflow writes it with its
-        // "is a" triples e.g. "Hamburg (big city)" (see word_write_url_tests::add_word_with_suggestions)
-        $test_names = array_merge(word_names::TEST_WORDS, [word_names::HAMBURG]);
+        // Bremen is no reserved test name, but only the add word workflow writes it with its
+        // "is a" triples e.g. "Bremen (big city)" (see word_write_url_tests::add_word_with_suggestions)
+        $test_names = array_merge(word_names::TEST_WORDS, [word_names::BREMEN]);
         return (in_array($from_name, $test_names) or in_array($to_name, $test_names));
     }
 
@@ -411,7 +418,7 @@ class phrase_list_read_tests
         $csv_text = implode("\n", $csv_lines) . "\n";
         $csv_file_path = test_paths::UNIT_RES . 'phrase' . DIRECTORY_SEPARATOR . $file_name;
         if (file_exists($csv_file_path)) {
-            $t->assert_file($test_name, $csv_text, $csv_file_path);
+            $t->assert_file($test_name, $csv_text, $csv_file_path, test_files::CSV);
         } else {
             $t->assert_true($test_name . ' and the expected file exists', false);
             if (test_files::AUTO_UPDATE_TEST_FILES) {

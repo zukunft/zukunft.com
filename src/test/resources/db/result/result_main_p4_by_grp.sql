@@ -10,7 +10,8 @@ PREPARE result_main_p4_by_grp (bigint, bigint, bigint, bigint, bigint, bigint, b
                user_id,
                source_group_id,
                numeric_value,
-               last_update
+               last_update,
+               outdated
           FROM results_main
          WHERE phrase_id_1 = $1
            AND phrase_id_2 = $2

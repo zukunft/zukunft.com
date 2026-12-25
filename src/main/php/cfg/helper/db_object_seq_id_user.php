@@ -78,6 +78,9 @@ use Zukunft\ZukunftCom\main\php\shared\library;
 class db_object_seq_id_user extends db_object_seq_id
 {
 
+    // the part of the warning of a row whose user is not the user of the object
+    const string USER_ID_MISMATCH = 'does not match db row user id';
+
     /*
      * object vars
      */
@@ -156,8 +159,10 @@ class db_object_seq_id_user extends db_object_seq_id
             $obj_usr_id = $this->get_user_id();
             $db_usr_id = $db_row[user_db::FLD_ID];
             if ($obj_usr_id != $db_usr_id) {
-                log_warning('object user id ' . $obj_usr_id
-                    . ' does not match db row user id ' . $db_usr_id);
+                // with the class and the id, because the caller that hands the row with its owner is otherwise unknown
+                log_warning_on_msg('object user id ' . $obj_usr_id
+                    . ' ' . self::USER_ID_MISMATCH . ' ' . $db_usr_id
+                    . ' of ' . $this::class . ' ' . $this->id(), $msg);
                 if ($obj_usr_id == 0) {
                     $usr = null;
                     global $sys;
@@ -388,9 +393,6 @@ class db_object_seq_id_user extends db_object_seq_id
     {
         global $sys;
 
-        $sc = new sql_creator();
-        $table_id = $sc->table_id($this::class, $sc_par_lst);
-
         // do not include the id field for insert statements
         $sc_par_lst_id = clone $sc_par_lst;
         if ($sc_par_lst->is_insert()) {
@@ -399,6 +401,9 @@ class db_object_seq_id_user extends db_object_seq_id
         $lst = parent::db_fields_changed($obj, $msg, $sc_par_lst_id);
         if ($sc_par_lst->is_insert()) {
             if ($sc_par_lst->incl_log()) {
+                // only for the log, because e.g. the elements have no table in the change log
+                $sc = new sql_creator();
+                $table_id = $sc->table_id($this::class, $sc_par_lst);
                 $lst->add_field(
                     sql::FLD_LOG_FIELD_PREFIX . user_db::FLD_ID,
                     $sys->typ_lst->cng_fld->id($table_id . user_db::FLD_ID),

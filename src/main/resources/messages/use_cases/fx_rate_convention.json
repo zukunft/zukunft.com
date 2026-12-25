@@ -55,15 +55,93 @@
           "name": "Percentage_in_point",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Pip",
+          "description": "An den Devisenmärkten ist ein Pip (percentage in point) eine Einheit der Veränderung des Wechselkurses eines Währungspaars. Er ist die kleinste ganze Kursbewegung, die ein Wechselkurs nach Marktkonvention machen kann: eine Einheit der vierten Dezimalstelle für die meisten Paare und eine Einheit der zweiten Dezimalstelle für Paare mit dem japanischen Yen als Kurswährung; manche Plattformen notieren eine Dezimalstelle mehr, ein Zehntel eines Pips."
+        },
+        "it": {
+          "name": "pip",
+          "description": "Nei mercati dei cambi un pip (percentage in point) è un'unità di variazione del tasso di cambio di una coppia di valute. È il più piccolo movimento di prezzo intero che un tasso di cambio può compiere per convenzione di mercato: un'unità della quarta cifra decimale per la maggior parte delle coppie e un'unità della seconda cifra decimale per le coppie con lo yen giapponese come valuta quotata; alcune piattaforme quotano una cifra decimale in più, un decimo di pip."
+        },
+        "fr": {
+          "name": "pip",
+          "description": "Sur les marchés des changes, un pip (percentage in point) est une unité de variation du taux de change d'une paire de devises. C'est la plus petite variation de cours entière qu'un taux de change peut faire selon la convention du marché : une unité de la quatrième décimale pour la plupart des paires et une unité de la deuxième décimale pour les paires ayant le yen japonais comme devise de cotation ; certaines plateformes cotent une décimale de plus, un dixième de pip."
+        },
+        "es": {
+          "name": "pip",
+          "description": "En los mercados de divisas, un pip (percentage in point) es una unidad de variación del tipo de cambio de un par de divisas. Es el menor movimiento de precio entero que puede hacer un tipo de cambio según la convención del mercado: una unidad del cuarto decimal para la mayoría de los pares y una unidad del segundo decimal para los pares con el yen japonés como divisa cotizada; algunas plataformas cotizan un decimal más, una décima de pip."
+        },
+        "zh": {
+          "name": "外汇点",
+          "description": "在外汇市场中，外汇点（percentage in point，pip）是货币对汇率的变动单位。它是按市场惯例汇率所能变动的最小整单位价格：对大多数货币对为小数点后第四位的一个单位，对以日元为报价货币的货币对为小数点后第二位的一个单位；有些平台多报一位小数，即十分之一个外汇点。"
+        },
+        "ar": {
+          "name": "بيب",
+          "description": "في أسواق الصرف الأجنبي، البيب (percentage in point) هو وحدة تغيّر في سعر صرف زوج عملات. وهو أصغر حركة سعرية كاملة يمكن أن يقوم بها سعر الصرف وفق اصطلاح السوق: وحدة واحدة من الخانة العشرية الرابعة لمعظم الأزواج ووحدة واحدة من الخانة العشرية الثانية للأزواج التي يكون فيها الين الياباني عملة التسعير؛ وتعرض بعض المنصات خانة عشرية إضافية، أي عُشر بيب."
+        }
+      }
     },
     {
       "name": "pair",
-      "description": "two things of the same kind that are used or quoted together, e.g. the two currencies of an exchange rate"
+      "description": "two things of the same kind that are used or quoted together, e.g. the two currencies of an exchange rate",
+      "translations": {
+        "de": {
+          "name": "Paar (zwei Dinge)",
+          "description": "zwei Dinge derselben Art, die zusammen verwendet oder notiert werden, z. B. die zwei Währungen eines Wechselkurses"
+        },
+        "it": {
+          "name": "paio",
+          "description": "due cose dello stesso tipo che vengono usate o quotate insieme, ad es. le due valute di un tasso di cambio"
+        },
+        "fr": {
+          "name": "paire",
+          "description": "deux choses de même nature qui sont utilisées ou cotées ensemble, p. ex. les deux monnaies d'un taux de change"
+        },
+        "es": {
+          "name": "par (dos cosas)",
+          "description": "dos cosas del mismo tipo que se usan o cotizan juntas, p. ej. las dos monedas de un tipo de cambio"
+        },
+        "zh": {
+          "name": "对",
+          "description": "一起使用或一起报价的两样同类事物，例如汇率的两种货币"
+        },
+        "ar": {
+          "name": "زوج",
+          "description": "شيئان من النوع نفسه يُستخدمان أو يُسعَّران معًا، مثلًا العملتان في سعر الصرف"
+        }
+      }
     },
     {
       "name": "quotation",
-      "description": "the statement of a price, e.g. of an exchange rate as the amount of one currency for one or for a fixed number of units of another currency"
+      "description": "the statement of a price, e.g. of an exchange rate as the amount of one currency for one or for a fixed number of units of another currency",
+      "translations": {
+        "de": {
+          "name": "Quotierung",
+          "description": "die Angabe eines Preises, z. B. eines Wechselkurses als Betrag einer Währung für eine oder für eine feste Anzahl Einheiten einer anderen Währung"
+        },
+        "it": {
+          "name": "quotazione di un prezzo",
+          "description": "l'indicazione di un prezzo, ad es. di un tasso di cambio come importo di una valuta per una o per un numero fisso di unità di un'altra valuta"
+        },
+        "fr": {
+          "name": "cotation d'un prix",
+          "description": "l'indication d'un prix, p. ex. d'un taux de change comme montant d'une monnaie pour une ou pour un nombre fixe d'unités d'une autre monnaie"
+        },
+        "es": {
+          "name": "cotización de un precio",
+          "description": "la indicación de un precio, p. ej. de un tipo de cambio como importe de una moneda por una o por un número fijo de unidades de otra moneda"
+        },
+        "zh": {
+          "name": "标价",
+          "description": "价格的表述，例如将汇率表述为一种货币相对于另一种货币一个或固定数量单位的金额"
+        },
+        "ar": {
+          "name": "تسعيرة",
+          "description": "بيان سعر ما، مثلًا سعر صرف بوصفه مبلغًا من عملة مقابل وحدة واحدة أو عدد ثابت من وحدات عملة أخرى"
+        }
+      }
     },
     {
       "name": "major",
@@ -77,13 +155,59 @@
           "name": "Swiss_National_Bank",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "SNB",
+          "description": "die Schweizerische Nationalbank, die Zentralbank der Schweiz, die für die Geldpolitik des Schweizer Frankens verantwortlich ist und die offiziellen Wechselkurse des Frankens veröffentlicht"
+        },
+        "it": {
+          "name": "BNS",
+          "description": "la Banca nazionale svizzera, la banca centrale della Svizzera, responsabile della politica monetaria del franco svizzero, che pubblica i tassi di cambio ufficiali del franco"
+        },
+        "fr": {
+          "name": "BNS",
+          "description": "la Banque nationale suisse, la banque centrale de la Suisse, qui est responsable de la politique monétaire du franc suisse et publie les cours de change officiels du franc"
+        },
+        "es": {
+          "name": "BNS",
+          "description": "el Banco Nacional Suizo, el banco central de Suiza, que es responsable de la política monetaria del franco suizo y publica los tipos de cambio oficiales del franco"
+        },
+        "zh": {
+          "name": "瑞士国家银行",
+          "description": "瑞士国家银行，即瑞士的中央银行，负责瑞士法郎的货币政策，并公布瑞士法郎的官方汇率"
+        },
+        "ar": {
+          "name": "البنك الوطني السويسري",
+          "description": "البنك الوطني السويسري، وهو البنك المركزي لسويسرا، المسؤول عن السياسة النقدية للفرنك السويسري، وينشر أسعار الصرف الرسمية للفرنك"
+        }
+      }
     },
     {
       "name": "Euro"
     },
     {
-      "name": "Sterling"
+      "name": "Sterling",
+      "translations": {
+        "de": {
+          "name": "britisches Pfund"
+        },
+        "it": {
+          "name": "sterlina britannica"
+        },
+        "fr": {
+          "name": "livre britannique"
+        },
+        "es": {
+          "name": "libra británica"
+        },
+        "zh": {
+          "name": "英国英镑"
+        },
+        "ar": {
+          "name": "الجنيه البريطاني"
+        }
+      }
     },
     {
       "name": "dollar"
@@ -371,7 +495,33 @@
           "name": "Currency_pair",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Währungspaar",
+          "description": "Ein Währungspaar ist die Quotierung des relativen Werts einer Währungseinheit gegenüber der Einheit einer anderen Währung am Devisenmarkt, geschrieben als Basiswährung / Kurswährung, z. B. bedeutet EUR/CHF 0,93, dass ein Euro gegen 0,93 Schweizer Franken getauscht wird."
+        },
+        "it": {
+          "name": "coppia di valute",
+          "description": "Una coppia di valute è la quotazione del valore relativo di un'unità di una valuta rispetto all'unità di un'altra valuta nel mercato dei cambi, scritta come valuta base / valuta quotata, ad es. EUR/CHF 0,93 significa che un euro viene scambiato con 0,93 franchi svizzeri."
+        },
+        "fr": {
+          "name": "paire de devises",
+          "description": "Une paire de devises est la cotation de la valeur relative d'une unité monétaire par rapport à l'unité d'une autre monnaie sur le marché des changes, écrite sous la forme devise de base / devise de cotation, p. ex. EUR/CHF 0,93 signifie qu'un euro s'échange contre 0,93 franc suisse."
+        },
+        "es": {
+          "name": "par de divisas",
+          "description": "Un par de divisas es la cotización del valor relativo de una unidad monetaria frente a la unidad de otra moneda en el mercado de divisas, escrita como divisa base / divisa cotizada, p. ej. EUR/CHF 0,93 significa que un euro se cambia por 0,93 francos suizos."
+        },
+        "zh": {
+          "name": "货币对",
+          "description": "货币对是外汇市场中一种货币单位相对于另一种货币单位的相对价值的标价，写作基础货币/报价货币，例如 EUR/CHF 0.93 表示一欧元可兑换 0.93 瑞士法郎。"
+        },
+        "ar": {
+          "name": "زوج العملات",
+          "description": "زوج العملات هو تسعيرة القيمة النسبية لوحدة عملة مقابل وحدة عملة أخرى في سوق الصرف الأجنبي، ويُكتب على شكل العملة الأساسية / عملة التسعير، مثلًا EUR/CHF 0.93 يعني أن يورو واحدًا يُبادَل بـ 0.93 فرنك سويسري."
+        }
+      }
     },
     {
       "name": "base currency",
@@ -384,7 +534,33 @@
           "name": "Currency_pair",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Basiswährung",
+          "description": "die erste Währung eines Währungspaars, auch Transaktionswährung genannt: die Währung, deren eine Einheit (oder feste Anzahl Einheiten) in der Kurswährung bepreist wird, z. B. EUR in EUR/CHF"
+        },
+        "it": {
+          "name": "valuta base",
+          "description": "la prima valuta di una coppia di valute, detta anche valuta di transazione: la valuta di cui un'unità (o un numero fisso di unità) ha un prezzo espresso nella valuta quotata, ad es. EUR in EUR/CHF"
+        },
+        "fr": {
+          "name": "devise de base",
+          "description": "la première monnaie d'une paire de devises, aussi appelée devise de transaction : la monnaie dont une unité (ou un nombre fixe d'unités) a un prix exprimé dans la devise de cotation, p. ex. EUR dans EUR/CHF"
+        },
+        "es": {
+          "name": "divisa base",
+          "description": "la primera moneda de un par de divisas, también llamada divisa de transacción: la moneda de la que una unidad (o un número fijo de unidades) tiene un precio expresado en la divisa cotizada, p. ej. EUR en EUR/CHF"
+        },
+        "zh": {
+          "name": "基础货币",
+          "description": "货币对中的第一种货币，也称交易货币：其一个单位（或固定数量的单位）以报价货币定价的货币，例如 EUR/CHF 中的 EUR"
+        },
+        "ar": {
+          "name": "العملة الأساسية",
+          "description": "العملة الأولى في زوج العملات، وتُسمى أيضًا عملة المعاملة: العملة التي تُسعَّر وحدة واحدة منها (أو عدد ثابت من وحداتها) بعملة التسعير، مثلًا EUR في EUR/CHF"
+        }
+      }
     },
     {
       "name": "quote currency",
@@ -397,7 +573,33 @@
           "name": "Currency_pair",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kurswährung",
+          "description": "die zweite Währung eines Währungspaars, auch Gegenwährung genannt: die Währung, in der der Preis der Basiswährung angegeben wird, z. B. CHF in EUR/CHF"
+        },
+        "it": {
+          "name": "valuta quotata",
+          "description": "la seconda valuta di una coppia di valute, detta anche controvaluta: la valuta in cui è indicato il prezzo della valuta base, ad es. CHF in EUR/CHF"
+        },
+        "fr": {
+          "name": "devise de cotation",
+          "description": "la deuxième monnaie d'une paire de devises, aussi appelée contre-devise : la monnaie dans laquelle le prix de la devise de base est indiqué, p. ex. CHF dans EUR/CHF"
+        },
+        "es": {
+          "name": "divisa cotizada",
+          "description": "la segunda moneda de un par de divisas, también llamada contradivisa: la moneda en la que se indica el precio de la divisa base, p. ej. CHF en EUR/CHF"
+        },
+        "zh": {
+          "name": "报价货币",
+          "description": "货币对中的第二种货币，也称相对货币：用来表示基础货币价格的货币，例如 EUR/CHF 中的 CHF"
+        },
+        "ar": {
+          "name": "عملة التسعير",
+          "description": "العملة الثانية في زوج العملات، وتُسمى أيضًا العملة المقابلة: العملة التي يُذكر بها سعر العملة الأساسية، مثلًا CHF في EUR/CHF"
+        }
+      }
     },
     {
       "from": "currency pair",
@@ -414,21 +616,99 @@
       "from": "size",
       "verb": "of",
       "to": "pip",
-      "description": "the size of one pip stated in units of the quote currency, e.g. 0.0001 CHF for EUR/CHF or 0.01 JPY for USD/JPY"
+      "description": "the size of one pip stated in units of the quote currency, e.g. 0.0001 CHF for EUR/CHF or 0.01 JPY for USD/JPY",
+      "translations": {
+        "de": {
+          "name": "Pip-Größe",
+          "description": "die Größe eines Pips in Einheiten der Kurswährung, z. B. 0,0001 CHF für EUR/CHF oder 0,01 JPY für USD/JPY"
+        },
+        "it": {
+          "name": "dimensione del pip",
+          "description": "la dimensione di un pip espressa in unità della valuta quotata, ad es. 0,0001 CHF per EUR/CHF o 0,01 JPY per USD/JPY"
+        },
+        "fr": {
+          "name": "taille du pip",
+          "description": "la taille d'un pip exprimée en unités de la devise de cotation, p. ex. 0,0001 CHF pour EUR/CHF ou 0,01 JPY pour USD/JPY"
+        },
+        "es": {
+          "name": "tamaño del pip",
+          "description": "el tamaño de un pip expresado en unidades de la divisa cotizada, p. ej. 0,0001 CHF para EUR/CHF o 0,01 JPY para USD/JPY"
+        },
+        "zh": {
+          "name": "外汇点大小",
+          "description": "以报价货币单位表示的一个外汇点的大小，例如 EUR/CHF 为 0.0001 CHF，USD/JPY 为 0.01 JPY"
+        },
+        "ar": {
+          "name": "حجم البيب",
+          "description": "حجم بيب واحد مُعبَّرًا عنه بوحدات عملة التسعير، مثلًا 0.0001 CHF لـ EUR/CHF أو 0.01 JPY لـ USD/JPY"
+        }
+      }
     },
     {
       "name": "pip size of quote currency",
       "from": "pip size",
       "verb": "of",
       "to": "quote currency",
-      "description": "the pip size that applies to every currency pair with this currency as quote currency; by convention it depends only on the quote currency: 0.01 for the Japanese yen and 0.0001 for most other currencies"
+      "description": "the pip size that applies to every currency pair with this currency as quote currency; by convention it depends only on the quote currency: 0.01 for the Japanese yen and 0.0001 for most other currencies",
+      "translations": {
+        "de": {
+          "name": "Pip-Größe der Kurswährung",
+          "description": "die Pip-Größe, die für jedes Währungspaar mit dieser Währung als Kurswährung gilt; nach Konvention hängt sie nur von der Kurswährung ab: 0,01 für den japanischen Yen und 0,0001 für die meisten anderen Währungen"
+        },
+        "it": {
+          "name": "dimensione del pip della valuta quotata",
+          "description": "la dimensione del pip che si applica a ogni coppia di valute con questa valuta come valuta quotata; per convenzione dipende solo dalla valuta quotata: 0,01 per lo yen giapponese e 0,0001 per la maggior parte delle altre valute"
+        },
+        "fr": {
+          "name": "taille du pip de la devise de cotation",
+          "description": "la taille du pip qui s'applique à chaque paire de devises ayant cette monnaie comme devise de cotation ; par convention, elle ne dépend que de la devise de cotation : 0,01 pour le yen japonais et 0,0001 pour la plupart des autres monnaies"
+        },
+        "es": {
+          "name": "tamaño del pip de la divisa cotizada",
+          "description": "el tamaño del pip que se aplica a cada par de divisas con esta moneda como divisa cotizada; por convención solo depende de la divisa cotizada: 0,01 para el yen japonés y 0,0001 para la mayoría de las demás monedas"
+        },
+        "zh": {
+          "name": "报价货币的外汇点大小",
+          "description": "适用于以该货币为报价货币的每个货币对的外汇点大小；按惯例它只取决于报价货币：日元为 0.01，大多数其他货币为 0.0001"
+        },
+        "ar": {
+          "name": "حجم البيب لعملة التسعير",
+          "description": "حجم البيب الذي ينطبق على كل زوج عملات تكون فيه هذه العملة عملة التسعير؛ ووفق الاصطلاح لا يتوقف إلا على عملة التسعير: 0.01 للين الياباني و0.0001 لمعظم العملات الأخرى"
+        }
+      }
     },
     {
       "name": "quotation unit",
       "from": "unit",
       "verb": "of",
       "to": "quotation",
-      "description": "the number of units of the foreign currency that an exchange rate is stated for, 1 or 100, e.g. the SNB states the Swiss franc price of 100 Japanese yen so that the rate has enough significant digits; not to be confused with the pip, which is the smallest price step of the rate"
+      "description": "the number of units of the foreign currency that an exchange rate is stated for, 1 or 100, e.g. the SNB states the Swiss franc price of 100 Japanese yen so that the rate has enough significant digits; not to be confused with the pip, which is the smallest price step of the rate",
+      "translations": {
+        "de": {
+          "name": "Quotierungseinheit",
+          "description": "die Anzahl Einheiten der Fremdwährung, für die ein Wechselkurs angegeben wird, 1 oder 100, z. B. gibt die SNB den Preis von 100 japanischen Yen in Schweizer Franken an, damit der Kurs genügend signifikante Stellen hat; nicht zu verwechseln mit dem Pip, dem kleinsten Preisschritt des Kurses"
+        },
+        "it": {
+          "name": "unità di quotazione",
+          "description": "il numero di unità della valuta estera per cui è indicato un tasso di cambio, 1 o 100, ad es. la BNS indica il prezzo in franchi svizzeri di 100 yen giapponesi affinché il tasso abbia abbastanza cifre significative; da non confondere con il pip, che è il più piccolo passo di prezzo del tasso"
+        },
+        "fr": {
+          "name": "unité de cotation",
+          "description": "le nombre d'unités de la monnaie étrangère pour lequel un taux de change est indiqué, 1 ou 100, p. ex. la BNS indique le prix en francs suisses de 100 yens japonais afin que le cours ait suffisamment de chiffres significatifs ; à ne pas confondre avec le pip, qui est le plus petit pas de prix du cours"
+        },
+        "es": {
+          "name": "unidad de cotización",
+          "description": "el número de unidades de la moneda extranjera para el que se indica un tipo de cambio, 1 o 100, p. ej. el BNS indica el precio en francos suizos de 100 yenes japoneses para que el tipo tenga suficientes cifras significativas; no debe confundirse con el pip, que es el menor paso de precio del tipo"
+        },
+        "zh": {
+          "name": "标价单位",
+          "description": "汇率所对应的外币单位数，1 或 100，例如瑞士国家银行公布 100 日元的瑞士法郎价格，使汇率有足够的有效数字；不要与外汇点混淆，后者是汇率的最小价格步长"
+        },
+        "ar": {
+          "name": "وحدة التسعيرة",
+          "description": "عدد وحدات العملة الأجنبية الذي يُذكر سعر الصرف مقابله، 1 أو 100، مثلًا يذكر البنك الوطني السويسري سعر 100 ين ياباني بالفرنك السويسري لكي يكون للسعر عدد كافٍ من الأرقام المعنوية؛ ولا ينبغي الخلط بينه وبين البيب، وهو أصغر خطوة سعرية للسعر"
+        }
+      }
     },
     {
       "name": "direct quotation",
@@ -441,7 +721,33 @@
           "name": "Exchange_rate",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Preisnotierung",
+          "description": "eine Quotierung eines Wechselkurses als Preis einer oder von 100 Einheiten einer Fremdwährung in der Inlandswährung, z. B. CHF pro 100 JPY; sie kann von der Marktkonvention der Priorität der Basiswährung abweichen, die CHF/JPY notiert"
+        },
+        "it": {
+          "name": "quotazione diretta",
+          "description": "una quotazione di un tasso di cambio come prezzo di una o di 100 unità di una valuta estera nella valuta nazionale, ad es. CHF per 100 JPY; può differire dalla convenzione di mercato della priorità della valuta base, che quota CHF/JPY"
+        },
+        "fr": {
+          "name": "cotation directe",
+          "description": "une cotation d'un taux de change comme prix d'une ou de 100 unités d'une monnaie étrangère dans la monnaie nationale, p. ex. CHF pour 100 JPY ; elle peut différer de la convention de marché de la priorité de la devise de base, qui cote CHF/JPY"
+        },
+        "es": {
+          "name": "cotización directa",
+          "description": "una cotización de un tipo de cambio como precio de una o de 100 unidades de una moneda extranjera en la moneda nacional, p. ej. CHF por 100 JPY; puede diferir de la convención de mercado de la prioridad de la divisa base, que cotiza CHF/JPY"
+        },
+        "zh": {
+          "name": "直接标价",
+          "description": "以本币表示一个或 100 个外币单位价格的汇率标价，例如每 100 JPY 的 CHF；它可能不同于基础货币优先级的市场惯例，后者报价为 CHF/JPY"
+        },
+        "ar": {
+          "name": "التسعيرة المباشرة",
+          "description": "تسعيرة لسعر الصرف بوصفه سعر وحدة واحدة أو 100 وحدة من عملة أجنبية بالعملة المحلية، مثلًا CHF لكل 100 JPY؛ وقد تختلف عن اصطلاح السوق الخاص بأولوية العملة الأساسية، الذي يسعّر CHF/JPY"
+        }
+      }
     },
     {
       "from": "SNB",
@@ -464,56 +770,248 @@
           "name": "Currency_pair",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Hauptwährung",
+          "description": "eine der meistgehandelten Währungen des Devisenmarkts: der US-Dollar, der Euro, der japanische Yen, das Pfund Sterling, der australische Dollar, der kanadische Dollar und der Schweizer Franken"
+        },
+        "it": {
+          "name": "valuta principale",
+          "description": "una delle valute più scambiate del mercato dei cambi: il dollaro statunitense, l'euro, lo yen giapponese, la sterlina, il dollaro australiano, il dollaro canadese e il franco svizzero"
+        },
+        "fr": {
+          "name": "devise majeure",
+          "description": "l'une des monnaies les plus échangées du marché des changes : le dollar américain, l'euro, le yen japonais, la livre sterling, le dollar australien, le dollar canadien et le franc suisse"
+        },
+        "es": {
+          "name": "divisa principal",
+          "description": "una de las monedas más negociadas del mercado de divisas: el dólar estadounidense, el euro, el yen japonés, la libra esterlina, el dólar australiano, el dólar canadiense y el franco suizo"
+        },
+        "zh": {
+          "name": "主要货币",
+          "description": "外汇市场交易最多的货币之一：美元、欧元、日元、英镑、澳元、加元和瑞士法郎"
+        },
+        "ar": {
+          "name": "العملة الرئيسية",
+          "description": "إحدى أكثر العملات تداولًا في سوق الصرف الأجنبي: الدولار الأمريكي واليورو والين الياباني والجنيه الإسترليني والدولار الأسترالي والدولار الكندي والفرنك السويسري"
+        }
+      }
     },
     {
       "name": "US dollar as major currency",
       "from": "US dollar",
       "verb": "is a",
-      "to": "major currency"
+      "to": "major currency",
+      "translations": {
+        "de": {
+          "name": "US-amerikanischer Dollar als Hauptwährung"
+        },
+        "it": {
+          "name": "dollaro statunitense come valuta principale"
+        },
+        "fr": {
+          "name": "dollar américain comme devise majeure"
+        },
+        "es": {
+          "name": "dólar estadounidense como divisa principal"
+        },
+        "zh": {
+          "name": "美元作为主要货币"
+        },
+        "ar": {
+          "name": "الدولار الأمريكي كعملة رئيسية"
+        }
+      }
     },
     {
       "name": "Euro as major currency",
       "from": "Euro",
       "verb": "is a",
-      "to": "major currency"
+      "to": "major currency",
+      "translations": {
+        "de": {
+          "name": "Euro als Hauptwährung"
+        },
+        "it": {
+          "name": "euro come valuta principale"
+        },
+        "fr": {
+          "name": "euro comme devise majeure"
+        },
+        "es": {
+          "name": "euro como divisa principal"
+        },
+        "zh": {
+          "name": "欧元作为主要货币"
+        },
+        "ar": {
+          "name": "اليورو كعملة رئيسية"
+        }
+      }
     },
     {
       "name": "Japanese yen as major currency",
       "from": "Japanese yen",
       "verb": "is a",
-      "to": "major currency"
+      "to": "major currency",
+      "translations": {
+        "de": {
+          "name": "japanischer Yen als Hauptwährung"
+        },
+        "it": {
+          "name": "yen giapponese come valuta principale"
+        },
+        "fr": {
+          "name": "yen japonais comme devise majeure"
+        },
+        "es": {
+          "name": "yen japonés como divisa principal"
+        },
+        "zh": {
+          "name": "日元作为主要货币"
+        },
+        "ar": {
+          "name": "الين الياباني كعملة رئيسية"
+        }
+      }
     },
     {
       "name": "Sterling as major currency",
       "from": "Sterling",
       "verb": "is a",
-      "to": "major currency"
+      "to": "major currency",
+      "translations": {
+        "de": {
+          "name": "britisches Pfund als Hauptwährung"
+        },
+        "it": {
+          "name": "sterlina britannica come valuta principale"
+        },
+        "fr": {
+          "name": "livre britannique comme devise majeure"
+        },
+        "es": {
+          "name": "libra británica como divisa principal"
+        },
+        "zh": {
+          "name": "英国英镑作为主要货币"
+        },
+        "ar": {
+          "name": "الجنيه البريطاني كعملة رئيسية"
+        }
+      }
     },
     {
       "name": "Australian dollar as major currency",
       "from": "Australian dollar",
       "verb": "is a",
-      "to": "major currency"
+      "to": "major currency",
+      "translations": {
+        "de": {
+          "name": "australischer Dollar als Hauptwährung"
+        },
+        "it": {
+          "name": "dollaro australiano come valuta principale"
+        },
+        "fr": {
+          "name": "dollar australien comme devise majeure"
+        },
+        "es": {
+          "name": "dólar australiano como divisa principal"
+        },
+        "zh": {
+          "name": "澳元作为主要货币"
+        },
+        "ar": {
+          "name": "الدولار الأسترالي كعملة رئيسية"
+        }
+      }
     },
     {
       "name": "Canadian dollar as major currency",
       "from": "Canadian dollar",
       "verb": "is a",
-      "to": "major currency"
+      "to": "major currency",
+      "translations": {
+        "de": {
+          "name": "kanadischer Dollar als Hauptwährung"
+        },
+        "it": {
+          "name": "dollaro canadese come valuta principale"
+        },
+        "fr": {
+          "name": "dollar canadien comme devise majeure"
+        },
+        "es": {
+          "name": "dólar canadiense como divisa principal"
+        },
+        "zh": {
+          "name": "加元作为主要货币"
+        },
+        "ar": {
+          "name": "الدولار الكندي كعملة رئيسية"
+        }
+      }
     },
     {
       "name": "Swiss franc as major currency",
       "from": "Swiss franc",
       "verb": "is a",
-      "to": "major currency"
+      "to": "major currency",
+      "translations": {
+        "de": {
+          "name": "Schweizer Franken als Hauptwährung"
+        },
+        "it": {
+          "name": "franco svizzero come valuta principale"
+        },
+        "fr": {
+          "name": "franc suisse comme devise majeure"
+        },
+        "es": {
+          "name": "franco suizo como divisa principal"
+        },
+        "zh": {
+          "name": "瑞士法郎作为主要货币"
+        },
+        "ar": {
+          "name": "الفرنك السويسري كعملة رئيسية"
+        }
+      }
     },
     {
       "name": "base currency priority",
       "from": "priority",
       "verb": "of",
       "to": "base currency",
-      "description": "the market convention that decides which currency of a pair is the base currency: of two currencies the one with the higher priority, i.e. the lower rank number, is the base currency, e.g. EUR/USD, GBP/USD, AUD/USD, USD/CAD, USD/CHF, USD/JPY, EUR/CHF and CHF/JPY; no standards-setting body defines the order, so it is a convention of the market"
+      "description": "the market convention that decides which currency of a pair is the base currency: of two currencies the one with the higher priority, i.e. the lower rank number, is the base currency, e.g. EUR/USD, GBP/USD, AUD/USD, USD/CAD, USD/CHF, USD/JPY, EUR/CHF and CHF/JPY; no standards-setting body defines the order, so it is a convention of the market",
+      "translations": {
+        "de": {
+          "name": "Priorität der Basiswährung",
+          "description": "die Marktkonvention, die entscheidet, welche Währung eines Paars die Basiswährung ist: Von zwei Währungen ist diejenige mit der höheren Priorität, d. h. der niedrigeren Rangnummer, die Basiswährung, z. B. EUR/USD, GBP/USD, AUD/USD, USD/CAD, USD/CHF, USD/JPY, EUR/CHF und CHF/JPY; kein Normungsgremium legt die Reihenfolge fest, daher ist sie eine Konvention des Marktes"
+        },
+        "it": {
+          "name": "priorità della valuta base",
+          "description": "la convenzione di mercato che decide quale valuta di una coppia è la valuta base: di due valute è valuta base quella con la priorità più alta, cioè con il numero di rango più basso, ad es. EUR/USD, GBP/USD, AUD/USD, USD/CAD, USD/CHF, USD/JPY, EUR/CHF e CHF/JPY; nessun organismo di normazione definisce l'ordine, quindi è una convenzione del mercato"
+        },
+        "fr": {
+          "name": "priorité de la devise de base",
+          "description": "la convention de marché qui décide quelle monnaie d'une paire est la devise de base : de deux monnaies, celle qui a la priorité la plus élevée, c'est-à-dire le numéro de rang le plus bas, est la devise de base, p. ex. EUR/USD, GBP/USD, AUD/USD, USD/CAD, USD/CHF, USD/JPY, EUR/CHF et CHF/JPY ; aucun organisme de normalisation ne définit l'ordre, c'est donc une convention du marché"
+        },
+        "es": {
+          "name": "prioridad de la divisa base",
+          "description": "la convención de mercado que decide qué moneda de un par es la divisa base: de dos monedas, la que tiene la prioridad más alta, es decir, el número de rango más bajo, es la divisa base, p. ej. EUR/USD, GBP/USD, AUD/USD, USD/CAD, USD/CHF, USD/JPY, EUR/CHF y CHF/JPY; ningún organismo de normalización define el orden, por lo que es una convención del mercado"
+        },
+        "zh": {
+          "name": "基础货币优先级",
+          "description": "决定货币对中哪种货币为基础货币的市场惯例：两种货币中优先级较高（即排名数字较小）的为基础货币，例如 EUR/USD、GBP/USD、AUD/USD、USD/CAD、USD/CHF、USD/JPY、EUR/CHF 和 CHF/JPY；没有标准制定机构规定该顺序，因此它是一种市场惯例"
+        },
+        "ar": {
+          "name": "أولوية العملة الأساسية",
+          "description": "اصطلاح السوق الذي يحدد أي عملة في الزوج هي العملة الأساسية: من بين عملتين تكون العملة ذات الأولوية الأعلى، أي ذات رقم الترتيب الأدنى، هي العملة الأساسية، مثلًا EUR/USD وGBP/USD وAUD/USD وUSD/CAD وUSD/CHF وUSD/JPY وEUR/CHF وCHF/JPY؛ ولا تحدد أي هيئة لوضع المعايير هذا الترتيب، لذا فهو اصطلاح خاص بالسوق"
+        }
+      }
     },
     {
       "from": "base currency priority",
@@ -535,27 +1033,157 @@
     {
       "name": "Wikipedia: Percentage in point",
       "description": "Wikipedia article Percentage in point: definition of the pip and its size of 0.0001 for most pairs and 0.01 for pairs quoted in Japanese yen",
-      "url": "https://en.wikipedia.org/wiki/Percentage_in_point"
+      "url": "https://en.wikipedia.org/wiki/Percentage_in_point",
+      "translations": {
+        "de": {
+          "name": "Wikipedia: Percentage in point",
+          "description": "Wikipedia-Artikel Percentage in point: Definition des Pips und seiner Größe von 0,0001 für die meisten Paare und 0,01 für Paare, die in japanischen Yen notiert werden"
+        },
+        "it": {
+          "name": "Wikipedia: Percentage in point",
+          "description": "Articolo di Wikipedia Percentage in point: definizione del pip e della sua dimensione di 0,0001 per la maggior parte delle coppie e di 0,01 per le coppie quotate in yen giapponesi"
+        },
+        "fr": {
+          "name": "Wikipedia: Percentage in point",
+          "description": "Article Wikipedia Percentage in point : définition du pip et de sa taille de 0,0001 pour la plupart des paires et de 0,01 pour les paires cotées en yens japonais"
+        },
+        "es": {
+          "name": "Wikipedia: Percentage in point",
+          "description": "Artículo de Wikipedia Percentage in point: definición del pip y de su tamaño de 0,0001 para la mayoría de los pares y de 0,01 para los pares cotizados en yenes japoneses"
+        },
+        "zh": {
+          "name": "Wikipedia: Percentage in point",
+          "description": "Wikipedia 文章 Percentage in point：外汇点的定义及其大小，大多数货币对为 0.0001，以日元报价的货币对为 0.01"
+        },
+        "ar": {
+          "name": "Wikipedia: Percentage in point",
+          "description": "مقالة Wikipedia بعنوان Percentage in point: تعريف البيب وحجمه البالغ 0.0001 لمعظم الأزواج و0.01 للأزواج المسعّرة بالين الياباني"
+        }
+      }
     },
     {
       "name": "Wikipedia: Currency pair",
       "description": "Wikipedia article Currency pair: base and quote currency, the list of the major currencies and the established priority ranking of the base currency",
-      "url": "https://en.wikipedia.org/wiki/Currency_pair"
+      "url": "https://en.wikipedia.org/wiki/Currency_pair",
+      "translations": {
+        "de": {
+          "name": "Wikipedia: Currency pair",
+          "description": "Wikipedia-Artikel Currency pair: Basis- und Kurswährung, die Liste der Hauptwährungen und die etablierte Prioritätsrangfolge der Basiswährung"
+        },
+        "it": {
+          "name": "Wikipedia: Currency pair",
+          "description": "Articolo di Wikipedia Currency pair: valuta base e valuta quotata, l'elenco delle valute principali e la graduatoria di priorità consolidata della valuta base"
+        },
+        "fr": {
+          "name": "Wikipedia: Currency pair",
+          "description": "Article Wikipedia Currency pair : devise de base et devise de cotation, la liste des devises majeures et le classement de priorité établi de la devise de base"
+        },
+        "es": {
+          "name": "Wikipedia: Currency pair",
+          "description": "Artículo de Wikipedia Currency pair: divisa base y divisa cotizada, la lista de las divisas principales y la clasificación de prioridad establecida de la divisa base"
+        },
+        "zh": {
+          "name": "Wikipedia: Currency pair",
+          "description": "Wikipedia 文章 Currency pair：基础货币和报价货币、主要货币列表以及既定的基础货币优先级排名"
+        },
+        "ar": {
+          "name": "Wikipedia: Currency pair",
+          "description": "مقالة Wikipedia بعنوان Currency pair: العملة الأساسية وعملة التسعير، وقائمة العملات الرئيسية، وترتيب الأولوية المعتمد للعملة الأساسية"
+        }
+      }
     },
     {
       "name": "SNB data portal: exchange rates devkum",
       "description": "Swiss National Bank data portal, cube devkum (foreign exchange rates, monthly): the dimension list states the number of foreign currency units that each Swiss franc rate is quoted for, e.g. JPY 100, SEK 100, DKK 100, EUR 1; retrieved 2026-11-30",
-      "url": "https://data.snb.ch/api/cube/devkum/dimensions/en"
+      "url": "https://data.snb.ch/api/cube/devkum/dimensions/en",
+      "translations": {
+        "de": {
+          "name": "SNB data portal: exchange rates devkum",
+          "description": "Datenportal der Schweizerischen Nationalbank, Cube devkum (Devisenkurse, monatlich): Die Dimensionsliste nennt die Anzahl Fremdwährungseinheiten, für die jeder Frankenkurs notiert wird, z. B. JPY 100, SEK 100, DKK 100, EUR 1; abgerufen am 2026-11-30"
+        },
+        "it": {
+          "name": "SNB data portal: exchange rates devkum",
+          "description": "Portale dati della Banca nazionale svizzera, cubo devkum (tassi di cambio, mensili): l'elenco delle dimensioni indica il numero di unità di valuta estera per cui è quotato ogni tasso in franchi svizzeri, ad es. JPY 100, SEK 100, DKK 100, EUR 1; consultato il 2026-11-30"
+        },
+        "fr": {
+          "name": "SNB data portal: exchange rates devkum",
+          "description": "Portail de données de la Banque nationale suisse, cube devkum (cours de change, mensuels) : la liste des dimensions indique le nombre d'unités de monnaie étrangère pour lequel chaque cours en francs suisses est coté, p. ex. JPY 100, SEK 100, DKK 100, EUR 1 ; consulté le 2026-11-30"
+        },
+        "es": {
+          "name": "SNB data portal: exchange rates devkum",
+          "description": "Portal de datos del Banco Nacional Suizo, cubo devkum (tipos de cambio, mensuales): la lista de dimensiones indica el número de unidades de moneda extranjera para el que se cotiza cada tipo en francos suizos, p. ej. JPY 100, SEK 100, DKK 100, EUR 1; consultado el 2026-11-30"
+        },
+        "zh": {
+          "name": "SNB data portal: exchange rates devkum",
+          "description": "瑞士国家银行数据门户，数据立方 devkum（外汇汇率，月度）：维度列表列出了每个瑞士法郎汇率所对应的外币单位数，例如 JPY 100、SEK 100、DKK 100、EUR 1；检索于 2026-11-30"
+        },
+        "ar": {
+          "name": "SNB data portal: exchange rates devkum",
+          "description": "بوابة بيانات البنك الوطني السويسري، المكعب devkum (أسعار الصرف الأجنبي، شهريًا): تذكر قائمة الأبعاد عدد وحدات العملة الأجنبية التي يُسعَّر مقابلها كل سعر بالفرنك السويسري، مثلًا JPY 100 وSEK 100 وDKK 100 وEUR 1؛ تاريخ الاسترجاع 2026-11-30"
+        }
+      }
     },
     {
       "name": "CMC Markets: Base currency explained",
       "description": "CMC Markets learning page Base currency explained: common market convention of the base currency EUR, GBP, AUD, NZD, USD, then the others; a broker page, so weaker than an official source",
-      "url": "https://www.cmcmarkets.com/en-au/cfd/learn/cfds-explained/base-currency-explained"
+      "url": "https://www.cmcmarkets.com/en-au/cfd/learn/cfds-explained/base-currency-explained",
+      "translations": {
+        "de": {
+          "name": "CMC Markets: Base currency explained",
+          "description": "Lernseite von CMC Markets Base currency explained: verbreitete Marktkonvention der Basiswährung EUR, GBP, AUD, NZD, USD, dann die übrigen; eine Brokerseite, daher schwächer als eine offizielle Quelle"
+        },
+        "it": {
+          "name": "CMC Markets: Base currency explained",
+          "description": "Pagina didattica di CMC Markets Base currency explained: convenzione di mercato comune della valuta base EUR, GBP, AUD, NZD, USD, poi le altre; una pagina di un broker, quindi più debole di una fonte ufficiale"
+        },
+        "fr": {
+          "name": "CMC Markets: Base currency explained",
+          "description": "Page d'apprentissage de CMC Markets Base currency explained : convention de marché courante de la devise de base EUR, GBP, AUD, NZD, USD, puis les autres ; une page de courtier, donc plus faible qu'une source officielle"
+        },
+        "es": {
+          "name": "CMC Markets: Base currency explained",
+          "description": "Página formativa de CMC Markets Base currency explained: convención de mercado habitual de la divisa base EUR, GBP, AUD, NZD, USD y luego las demás; una página de un bróker, por lo que es más débil que una fuente oficial"
+        },
+        "zh": {
+          "name": "CMC Markets: Base currency explained",
+          "description": "CMC Markets 学习页面 Base currency explained：常见的基础货币市场惯例 EUR、GBP、AUD、NZD、USD，然后是其他货币；这是经纪商页面，因此不如官方来源可靠"
+        },
+        "ar": {
+          "name": "CMC Markets: Base currency explained",
+          "description": "صفحة تعليمية لـ CMC Markets بعنوان Base currency explained: اصطلاح السوق الشائع للعملة الأساسية EUR وGBP وAUD وNZD وUSD ثم العملات الأخرى؛ وهي صفحة وسيط، لذا فهي أضعف من مصدر رسمي"
+        }
+      }
     },
     {
       "name": "OpenGamma Strata currency pair conventions 2020",
       "description": "OpenGamma Strata, open-source market risk library, CurrencyPair.ini (last changed 11 May 2020): the currency pairs in standard market convention, for the Scandinavian currencies EUR/DKK, USD/DKK, DKK/NOK, DKK/SEK, EUR/NOK, USD/NOK, NOK/SEK, EUR/SEK and USD/SEK; a software library, so weaker than an official source",
-      "url": "https://github.com/OpenGamma/Strata/blob/main/modules/basics/src/main/resources/META-INF/com/opengamma/strata/config/base/CurrencyPair.ini"
+      "url": "https://github.com/OpenGamma/Strata/blob/main/modules/basics/src/main/resources/META-INF/com/opengamma/strata/config/base/CurrencyPair.ini",
+      "translations": {
+        "de": {
+          "name": "OpenGamma Strata currency pair conventions 2020",
+          "description": "OpenGamma Strata, quelloffene Bibliothek für Marktrisiken, CurrencyPair.ini (zuletzt geändert am 11. Mai 2020): die Währungspaare in der Standard-Marktkonvention, für die skandinavischen Währungen EUR/DKK, USD/DKK, DKK/NOK, DKK/SEK, EUR/NOK, USD/NOK, NOK/SEK, EUR/SEK und USD/SEK; eine Softwarebibliothek, daher schwächer als eine offizielle Quelle"
+        },
+        "it": {
+          "name": "OpenGamma Strata currency pair conventions 2020",
+          "description": "OpenGamma Strata, libreria open source per il rischio di mercato, CurrencyPair.ini (ultima modifica l'11 maggio 2020): le coppie di valute secondo la convenzione di mercato standard, per le valute scandinave EUR/DKK, USD/DKK, DKK/NOK, DKK/SEK, EUR/NOK, USD/NOK, NOK/SEK, EUR/SEK e USD/SEK; una libreria software, quindi più debole di una fonte ufficiale"
+        },
+        "fr": {
+          "name": "OpenGamma Strata currency pair conventions 2020",
+          "description": "OpenGamma Strata, bibliothèque open source de risque de marché, CurrencyPair.ini (dernière modification le 11 mai 2020) : les paires de devises selon la convention de marché standard, pour les monnaies scandinaves EUR/DKK, USD/DKK, DKK/NOK, DKK/SEK, EUR/NOK, USD/NOK, NOK/SEK, EUR/SEK et USD/SEK ; une bibliothèque logicielle, donc plus faible qu'une source officielle"
+        },
+        "es": {
+          "name": "OpenGamma Strata currency pair conventions 2020",
+          "description": "OpenGamma Strata, biblioteca de código abierto de riesgo de mercado, CurrencyPair.ini (última modificación el 11 de mayo de 2020): los pares de divisas según la convención de mercado estándar, para las monedas escandinavas EUR/DKK, USD/DKK, DKK/NOK, DKK/SEK, EUR/NOK, USD/NOK, NOK/SEK, EUR/SEK y USD/SEK; una biblioteca de software, por lo que es más débil que una fuente oficial"
+        },
+        "zh": {
+          "name": "OpenGamma Strata currency pair conventions 2020",
+          "description": "OpenGamma Strata，开源市场风险库，CurrencyPair.ini（最后修改于 2020 年 5 月 11 日）：采用标准市场惯例的货币对，斯堪的纳维亚货币为 EUR/DKK、USD/DKK、DKK/NOK、DKK/SEK、EUR/NOK、USD/NOK、NOK/SEK、EUR/SEK 和 USD/SEK；这是一个软件库，因此不如官方来源可靠"
+        },
+        "ar": {
+          "name": "OpenGamma Strata currency pair conventions 2020",
+          "description": "OpenGamma Strata، مكتبة مفتوحة المصدر لمخاطر السوق، CurrencyPair.ini (آخر تعديل في 11 مايو 2020): أزواج العملات وفق اصطلاح السوق القياسي، وللعملات الإسكندنافية EUR/DKK وUSD/DKK وDKK/NOK وDKK/SEK وEUR/NOK وUSD/NOK وNOK/SEK وEUR/SEK وUSD/SEK؛ وهي مكتبة برمجية، لذا فهي أضعف من مصدر رسمي"
+        }
+      }
     }
   ],
   "values": [
@@ -890,6 +1518,14 @@
       ],
       "number": "1",
       "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. Wikipedia lists the priority ranking euro, pound sterling, Australian dollar, US dollar, Canadian dollar, Swiss franc, Japanese yen, so the number is its position after the New Zealand dollar is inserted.",
+      "translations": {
+        "de": {"description": "Position in der zusammengeführten Reihenfolge aller Währungen dieser Datei; nur die Reihenfolge zählt, eine niedrigere Zahl ist die Basiswährung. Wikipedia nennt die Prioritätsrangfolge Euro, Pfund Sterling, australischer Dollar, US-Dollar, kanadischer Dollar, Schweizer Franken, japanischer Yen, daher ist die Zahl ihre Position nach dem Einfügen des Neuseeland-Dollars."},
+        "it": {"description": "posizione nell'ordine unificato di tutte le valute di questo file; conta solo l'ordine, un numero più basso è la valuta base. Wikipedia riporta la classifica di priorità euro, sterlina, dollaro australiano, dollaro statunitense, dollaro canadese, franco svizzero, yen giapponese, quindi il numero è la sua posizione dopo l'inserimento del dollaro neozelandese."},
+        "fr": {"description": "position dans l'ordre fusionné de toutes les monnaies de ce fichier ; seul l'ordre compte, un numéro plus bas est la devise de base. Wikipedia indique le classement de priorité euro, livre sterling, dollar australien, dollar américain, dollar canadien, franc suisse, yen japonais, le numéro est donc sa position après l'insertion du dollar néo-zélandais."},
+        "es": {"description": "posición en el orden combinado de todas las monedas de este archivo; solo cuenta el orden, un número más bajo es la divisa base. Wikipedia indica la clasificación de prioridad euro, libra esterlina, dólar australiano, dólar estadounidense, dólar canadiense, franco suizo, yen japonés, por lo que el número es su posición tras insertar el dólar neozelandés."},
+        "zh": {"description": "在本文件所有货币的合并顺序中的位置；只有顺序有意义，数字较小的为基础货币。Wikipedia 列出的优先级排名为欧元、英镑、澳元、美元、加元、瑞士法郎、日元，因此该数字是插入新西兰元之后的位置。"},
+        "ar": {"description": "الموضع في الترتيب المدمج لجميع العملات في هذا الملف؛ لا يهم إلا الترتيب، والرقم الأدنى هو العملة الأساسية. تورد Wikipedia ترتيب الأولوية: اليورو والجنيه الإسترليني والدولار الأسترالي والدولار الأمريكي والدولار الكندي والفرنك السويسري والين الياباني، ولذلك فالرقم هو موضعها بعد إدراج الدولار النيوزيلندي."}
+      },
       "source": "Wikipedia: Currency pair"
     },
     {
@@ -899,6 +1535,14 @@
       ],
       "number": "2",
       "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. Wikipedia lists the priority ranking euro, pound sterling, Australian dollar, US dollar, Canadian dollar, Swiss franc, Japanese yen, so the number is its position after the New Zealand dollar is inserted.",
+      "translations": {
+        "de": {"description": "Position in der zusammengeführten Reihenfolge aller Währungen dieser Datei; nur die Reihenfolge zählt, eine niedrigere Zahl ist die Basiswährung. Wikipedia nennt die Prioritätsrangfolge Euro, Pfund Sterling, australischer Dollar, US-Dollar, kanadischer Dollar, Schweizer Franken, japanischer Yen, daher ist die Zahl ihre Position nach dem Einfügen des Neuseeland-Dollars."},
+        "it": {"description": "posizione nell'ordine unificato di tutte le valute di questo file; conta solo l'ordine, un numero più basso è la valuta base. Wikipedia riporta la classifica di priorità euro, sterlina, dollaro australiano, dollaro statunitense, dollaro canadese, franco svizzero, yen giapponese, quindi il numero è la sua posizione dopo l'inserimento del dollaro neozelandese."},
+        "fr": {"description": "position dans l'ordre fusionné de toutes les monnaies de ce fichier ; seul l'ordre compte, un numéro plus bas est la devise de base. Wikipedia indique le classement de priorité euro, livre sterling, dollar australien, dollar américain, dollar canadien, franc suisse, yen japonais, le numéro est donc sa position après l'insertion du dollar néo-zélandais."},
+        "es": {"description": "posición en el orden combinado de todas las monedas de este archivo; solo cuenta el orden, un número más bajo es la divisa base. Wikipedia indica la clasificación de prioridad euro, libra esterlina, dólar australiano, dólar estadounidense, dólar canadiense, franco suizo, yen japonés, por lo que el número es su posición tras insertar el dólar neozelandés."},
+        "zh": {"description": "在本文件所有货币的合并顺序中的位置；只有顺序有意义，数字较小的为基础货币。Wikipedia 列出的优先级排名为欧元、英镑、澳元、美元、加元、瑞士法郎、日元，因此该数字是插入新西兰元之后的位置。"},
+        "ar": {"description": "الموضع في الترتيب المدمج لجميع العملات في هذا الملف؛ لا يهم إلا الترتيب، والرقم الأدنى هو العملة الأساسية. تورد Wikipedia ترتيب الأولوية: اليورو والجنيه الإسترليني والدولار الأسترالي والدولار الأمريكي والدولار الكندي والفرنك السويسري والين الياباني، ولذلك فالرقم هو موضعها بعد إدراج الدولار النيوزيلندي."}
+      },
       "source": "Wikipedia: Currency pair"
     },
     {
@@ -908,6 +1552,14 @@
       ],
       "number": "3",
       "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. Wikipedia lists the priority ranking euro, pound sterling, Australian dollar, US dollar, Canadian dollar, Swiss franc, Japanese yen, so the number is its position after the New Zealand dollar is inserted.",
+      "translations": {
+        "de": {"description": "Position in der zusammengeführten Reihenfolge aller Währungen dieser Datei; nur die Reihenfolge zählt, eine niedrigere Zahl ist die Basiswährung. Wikipedia nennt die Prioritätsrangfolge Euro, Pfund Sterling, australischer Dollar, US-Dollar, kanadischer Dollar, Schweizer Franken, japanischer Yen, daher ist die Zahl ihre Position nach dem Einfügen des Neuseeland-Dollars."},
+        "it": {"description": "posizione nell'ordine unificato di tutte le valute di questo file; conta solo l'ordine, un numero più basso è la valuta base. Wikipedia riporta la classifica di priorità euro, sterlina, dollaro australiano, dollaro statunitense, dollaro canadese, franco svizzero, yen giapponese, quindi il numero è la sua posizione dopo l'inserimento del dollaro neozelandese."},
+        "fr": {"description": "position dans l'ordre fusionné de toutes les monnaies de ce fichier ; seul l'ordre compte, un numéro plus bas est la devise de base. Wikipedia indique le classement de priorité euro, livre sterling, dollar australien, dollar américain, dollar canadien, franc suisse, yen japonais, le numéro est donc sa position après l'insertion du dollar néo-zélandais."},
+        "es": {"description": "posición en el orden combinado de todas las monedas de este archivo; solo cuenta el orden, un número más bajo es la divisa base. Wikipedia indica la clasificación de prioridad euro, libra esterlina, dólar australiano, dólar estadounidense, dólar canadiense, franco suizo, yen japonés, por lo que el número es su posición tras insertar el dólar neozelandés."},
+        "zh": {"description": "在本文件所有货币的合并顺序中的位置；只有顺序有意义，数字较小的为基础货币。Wikipedia 列出的优先级排名为欧元、英镑、澳元、美元、加元、瑞士法郎、日元，因此该数字是插入新西兰元之后的位置。"},
+        "ar": {"description": "الموضع في الترتيب المدمج لجميع العملات في هذا الملف؛ لا يهم إلا الترتيب، والرقم الأدنى هو العملة الأساسية. تورد Wikipedia ترتيب الأولوية: اليورو والجنيه الإسترليني والدولار الأسترالي والدولار الأمريكي والدولار الكندي والفرنك السويسري والين الياباني، ولذلك فالرقم هو موضعها بعد إدراج الدولار النيوزيلندي."}
+      },
       "source": "Wikipedia: Currency pair"
     },
     {
@@ -917,6 +1569,14 @@
       ],
       "number": "4",
       "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. CMC Markets places the New Zealand dollar after the Australian dollar and before the US dollar, e.g. NZD/USD and AUD/NZD",
+      "translations": {
+        "de": {"description": "Position in der zusammengeführten Reihenfolge aller Währungen dieser Datei; nur die Reihenfolge zählt, eine niedrigere Zahl ist die Basiswährung. CMC Markets ordnet den Neuseeland-Dollar nach dem australischen Dollar und vor dem US-Dollar ein, z. B. NZD/USD und AUD/NZD"},
+        "it": {"description": "posizione nell'ordine unificato di tutte le valute di questo file; conta solo l'ordine, un numero più basso è la valuta base. CMC Markets colloca il dollaro neozelandese dopo il dollaro australiano e prima del dollaro statunitense, ad es. NZD/USD e AUD/NZD"},
+        "fr": {"description": "position dans l'ordre fusionné de toutes les monnaies de ce fichier ; seul l'ordre compte, un numéro plus bas est la devise de base. CMC Markets place le dollar néo-zélandais après le dollar australien et avant le dollar américain, p. ex. NZD/USD et AUD/NZD"},
+        "es": {"description": "posición en el orden combinado de todas las monedas de este archivo; solo cuenta el orden, un número más bajo es la divisa base. CMC Markets sitúa el dólar neozelandés después del dólar australiano y antes del dólar estadounidense, p. ej. NZD/USD y AUD/NZD"},
+        "zh": {"description": "在本文件所有货币的合并顺序中的位置；只有顺序有意义，数字较小的为基础货币。CMC Markets 将新西兰元排在澳元之后、美元之前，例如 NZD/USD 和 AUD/NZD"},
+        "ar": {"description": "الموضع في الترتيب المدمج لجميع العملات في هذا الملف؛ لا يهم إلا الترتيب، والرقم الأدنى هو العملة الأساسية. تضع CMC Markets الدولار النيوزيلندي بعد الدولار الأسترالي وقبل الدولار الأمريكي، مثلًا NZD/USD وAUD/NZD"}
+      },
       "source": "CMC Markets: Base currency explained"
     },
     {
@@ -926,6 +1586,14 @@
       ],
       "number": "5",
       "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. Wikipedia lists the priority ranking euro, pound sterling, Australian dollar, US dollar, Canadian dollar, Swiss franc, Japanese yen, so the number is its position after the New Zealand dollar is inserted.",
+      "translations": {
+        "de": {"description": "Position in der zusammengeführten Reihenfolge aller Währungen dieser Datei; nur die Reihenfolge zählt, eine niedrigere Zahl ist die Basiswährung. Wikipedia nennt die Prioritätsrangfolge Euro, Pfund Sterling, australischer Dollar, US-Dollar, kanadischer Dollar, Schweizer Franken, japanischer Yen, daher ist die Zahl ihre Position nach dem Einfügen des Neuseeland-Dollars."},
+        "it": {"description": "posizione nell'ordine unificato di tutte le valute di questo file; conta solo l'ordine, un numero più basso è la valuta base. Wikipedia riporta la classifica di priorità euro, sterlina, dollaro australiano, dollaro statunitense, dollaro canadese, franco svizzero, yen giapponese, quindi il numero è la sua posizione dopo l'inserimento del dollaro neozelandese."},
+        "fr": {"description": "position dans l'ordre fusionné de toutes les monnaies de ce fichier ; seul l'ordre compte, un numéro plus bas est la devise de base. Wikipedia indique le classement de priorité euro, livre sterling, dollar australien, dollar américain, dollar canadien, franc suisse, yen japonais, le numéro est donc sa position après l'insertion du dollar néo-zélandais."},
+        "es": {"description": "posición en el orden combinado de todas las monedas de este archivo; solo cuenta el orden, un número más bajo es la divisa base. Wikipedia indica la clasificación de prioridad euro, libra esterlina, dólar australiano, dólar estadounidense, dólar canadiense, franco suizo, yen japonés, por lo que el número es su posición tras insertar el dólar neozelandés."},
+        "zh": {"description": "在本文件所有货币的合并顺序中的位置；只有顺序有意义，数字较小的为基础货币。Wikipedia 列出的优先级排名为欧元、英镑、澳元、美元、加元、瑞士法郎、日元，因此该数字是插入新西兰元之后的位置。"},
+        "ar": {"description": "الموضع في الترتيب المدمج لجميع العملات في هذا الملف؛ لا يهم إلا الترتيب، والرقم الأدنى هو العملة الأساسية. تورد Wikipedia ترتيب الأولوية: اليورو والجنيه الإسترليني والدولار الأسترالي والدولار الأمريكي والدولار الكندي والفرنك السويسري والين الياباني، ولذلك فالرقم هو موضعها بعد إدراج الدولار النيوزيلندي."}
+      },
       "source": "Wikipedia: Currency pair"
     },
     {
@@ -935,6 +1603,14 @@
       ],
       "number": "6",
       "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. Wikipedia lists the priority ranking euro, pound sterling, Australian dollar, US dollar, Canadian dollar, Swiss franc, Japanese yen, so the number is its position after the New Zealand dollar is inserted.",
+      "translations": {
+        "de": {"description": "Position in der zusammengeführten Reihenfolge aller Währungen dieser Datei; nur die Reihenfolge zählt, eine niedrigere Zahl ist die Basiswährung. Wikipedia nennt die Prioritätsrangfolge Euro, Pfund Sterling, australischer Dollar, US-Dollar, kanadischer Dollar, Schweizer Franken, japanischer Yen, daher ist die Zahl ihre Position nach dem Einfügen des Neuseeland-Dollars."},
+        "it": {"description": "posizione nell'ordine unificato di tutte le valute di questo file; conta solo l'ordine, un numero più basso è la valuta base. Wikipedia riporta la classifica di priorità euro, sterlina, dollaro australiano, dollaro statunitense, dollaro canadese, franco svizzero, yen giapponese, quindi il numero è la sua posizione dopo l'inserimento del dollaro neozelandese."},
+        "fr": {"description": "position dans l'ordre fusionné de toutes les monnaies de ce fichier ; seul l'ordre compte, un numéro plus bas est la devise de base. Wikipedia indique le classement de priorité euro, livre sterling, dollar australien, dollar américain, dollar canadien, franc suisse, yen japonais, le numéro est donc sa position après l'insertion du dollar néo-zélandais."},
+        "es": {"description": "posición en el orden combinado de todas las monedas de este archivo; solo cuenta el orden, un número más bajo es la divisa base. Wikipedia indica la clasificación de prioridad euro, libra esterlina, dólar australiano, dólar estadounidense, dólar canadiense, franco suizo, yen japonés, por lo que el número es su posición tras insertar el dólar neozelandés."},
+        "zh": {"description": "在本文件所有货币的合并顺序中的位置；只有顺序有意义，数字较小的为基础货币。Wikipedia 列出的优先级排名为欧元、英镑、澳元、美元、加元、瑞士法郎、日元，因此该数字是插入新西兰元之后的位置。"},
+        "ar": {"description": "الموضع في الترتيب المدمج لجميع العملات في هذا الملف؛ لا يهم إلا الترتيب، والرقم الأدنى هو العملة الأساسية. تورد Wikipedia ترتيب الأولوية: اليورو والجنيه الإسترليني والدولار الأسترالي والدولار الأمريكي والدولار الكندي والفرنك السويسري والين الياباني، ولذلك فالرقم هو موضعها بعد إدراج الدولار النيوزيلندي."}
+      },
       "source": "Wikipedia: Currency pair"
     },
     {
@@ -944,6 +1620,14 @@
       ],
       "number": "7",
       "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. Wikipedia lists the priority ranking euro, pound sterling, Australian dollar, US dollar, Canadian dollar, Swiss franc, Japanese yen, so the number is its position after the New Zealand dollar is inserted.",
+      "translations": {
+        "de": {"description": "Position in der zusammengeführten Reihenfolge aller Währungen dieser Datei; nur die Reihenfolge zählt, eine niedrigere Zahl ist die Basiswährung. Wikipedia nennt die Prioritätsrangfolge Euro, Pfund Sterling, australischer Dollar, US-Dollar, kanadischer Dollar, Schweizer Franken, japanischer Yen, daher ist die Zahl ihre Position nach dem Einfügen des Neuseeland-Dollars."},
+        "it": {"description": "posizione nell'ordine unificato di tutte le valute di questo file; conta solo l'ordine, un numero più basso è la valuta base. Wikipedia riporta la classifica di priorità euro, sterlina, dollaro australiano, dollaro statunitense, dollaro canadese, franco svizzero, yen giapponese, quindi il numero è la sua posizione dopo l'inserimento del dollaro neozelandese."},
+        "fr": {"description": "position dans l'ordre fusionné de toutes les monnaies de ce fichier ; seul l'ordre compte, un numéro plus bas est la devise de base. Wikipedia indique le classement de priorité euro, livre sterling, dollar australien, dollar américain, dollar canadien, franc suisse, yen japonais, le numéro est donc sa position après l'insertion du dollar néo-zélandais."},
+        "es": {"description": "posición en el orden combinado de todas las monedas de este archivo; solo cuenta el orden, un número más bajo es la divisa base. Wikipedia indica la clasificación de prioridad euro, libra esterlina, dólar australiano, dólar estadounidense, dólar canadiense, franco suizo, yen japonés, por lo que el número es su posición tras insertar el dólar neozelandés."},
+        "zh": {"description": "在本文件所有货币的合并顺序中的位置；只有顺序有意义，数字较小的为基础货币。Wikipedia 列出的优先级排名为欧元、英镑、澳元、美元、加元、瑞士法郎、日元，因此该数字是插入新西兰元之后的位置。"},
+        "ar": {"description": "الموضع في الترتيب المدمج لجميع العملات في هذا الملف؛ لا يهم إلا الترتيب، والرقم الأدنى هو العملة الأساسية. تورد Wikipedia ترتيب الأولوية: اليورو والجنيه الإسترليني والدولار الأسترالي والدولار الأمريكي والدولار الكندي والفرنك السويسري والين الياباني، ولذلك فالرقم هو موضعها بعد إدراج الدولار النيوزيلندي."}
+      },
       "source": "Wikipedia: Currency pair"
     },
     {
@@ -954,7 +1638,15 @@
       ],
       "number": "9",
       "source": "OpenGamma Strata currency pair conventions 2020",
-      "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. assumed: the Scandinavian currencies are quoted against the majors above them, e.g. EUR/NOK, USD/NOK, CHF/NOK, and against each other as DKK/NOK and NOK/SEK"
+      "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. assumed: the Scandinavian currencies are quoted against the majors above them, e.g. EUR/NOK, USD/NOK, CHF/NOK, and against each other as DKK/NOK and NOK/SEK",
+      "translations": {
+        "de": {"description": "Position in der zusammengeführten Reihenfolge aller Währungen dieser Datei; nur die Reihenfolge zählt, eine niedrigere Zahl ist die Basiswährung. angenommen: die skandinavischen Währungen werden gegen die Hauptwährungen über ihnen notiert, z. B. EUR/NOK, USD/NOK, CHF/NOK, und gegeneinander als DKK/NOK und NOK/SEK"},
+        "it": {"description": "posizione nell'ordine unificato di tutte le valute di questo file; conta solo l'ordine, un numero più basso è la valuta base. ipotizzato: le valute scandinave sono quotate contro le valute principali sopra di esse, ad es. EUR/NOK, USD/NOK, CHF/NOK, e tra loro come DKK/NOK e NOK/SEK"},
+        "fr": {"description": "position dans l'ordre fusionné de toutes les monnaies de ce fichier ; seul l'ordre compte, un numéro plus bas est la devise de base. supposé : les monnaies scandinaves sont cotées contre les devises majeures placées au-dessus d'elles, p. ex. EUR/NOK, USD/NOK, CHF/NOK, et entre elles sous la forme DKK/NOK et NOK/SEK"},
+        "es": {"description": "posición en el orden combinado de todas las monedas de este archivo; solo cuenta el orden, un número más bajo es la divisa base. supuesto: las monedas escandinavas se cotizan frente a las divisas principales situadas por encima de ellas, p. ej. EUR/NOK, USD/NOK, CHF/NOK, y entre sí como DKK/NOK y NOK/SEK"},
+        "zh": {"description": "在本文件所有货币的合并顺序中的位置；只有顺序有意义，数字较小的为基础货币。假定：斯堪的纳维亚货币对排在其前面的主要货币报价，例如 EUR/NOK、USD/NOK、CHF/NOK，彼此之间则以 DKK/NOK 和 NOK/SEK 报价"},
+        "ar": {"description": "الموضع في الترتيب المدمج لجميع العملات في هذا الملف؛ لا يهم إلا الترتيب، والرقم الأدنى هو العملة الأساسية. مفترض: تُسعَّر العملات الإسكندنافية مقابل العملات الرئيسية التي تسبقها، مثلًا EUR/NOK وUSD/NOK وCHF/NOK، وفيما بينها بصيغة DKK/NOK وNOK/SEK"}
+      }
     },
     {
       "words": [
@@ -964,7 +1656,15 @@
       ],
       "number": "10",
       "source": "OpenGamma Strata currency pair conventions 2020",
-      "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. assumed: quoted as EUR/SEK, USD/SEK, CHF/SEK, DKK/SEK and NOK/SEK"
+      "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. assumed: quoted as EUR/SEK, USD/SEK, CHF/SEK, DKK/SEK and NOK/SEK",
+      "translations": {
+        "de": {"description": "Position in der zusammengeführten Reihenfolge aller Währungen dieser Datei; nur die Reihenfolge zählt, eine niedrigere Zahl ist die Basiswährung. angenommen: notiert als EUR/SEK, USD/SEK, CHF/SEK, DKK/SEK und NOK/SEK"},
+        "it": {"description": "posizione nell'ordine unificato di tutte le valute di questo file; conta solo l'ordine, un numero più basso è la valuta base. ipotizzato: quotata come EUR/SEK, USD/SEK, CHF/SEK, DKK/SEK e NOK/SEK"},
+        "fr": {"description": "position dans l'ordre fusionné de toutes les monnaies de ce fichier ; seul l'ordre compte, un numéro plus bas est la devise de base. supposé : cotée sous la forme EUR/SEK, USD/SEK, CHF/SEK, DKK/SEK et NOK/SEK"},
+        "es": {"description": "posición en el orden combinado de todas las monedas de este archivo; solo cuenta el orden, un número más bajo es la divisa base. supuesto: cotizada como EUR/SEK, USD/SEK, CHF/SEK, DKK/SEK y NOK/SEK"},
+        "zh": {"description": "在本文件所有货币的合并顺序中的位置；只有顺序有意义，数字较小的为基础货币。假定：以 EUR/SEK、USD/SEK、CHF/SEK、DKK/SEK 和 NOK/SEK 报价"},
+        "ar": {"description": "الموضع في الترتيب المدمج لجميع العملات في هذا الملف؛ لا يهم إلا الترتيب، والرقم الأدنى هو العملة الأساسية. مفترض: تُسعَّر بصيغة EUR/SEK وUSD/SEK وCHF/SEK وDKK/SEK وNOK/SEK"}
+      }
     },
     {
       "words": [
@@ -974,7 +1674,15 @@
       ],
       "number": "8",
       "source": "OpenGamma Strata currency pair conventions 2020",
-      "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. assumed: quoted as EUR/DKK, USD/DKK and CHF/DKK, and as DKK/NOK and DKK/SEK against the other Scandinavian currencies"
+      "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. assumed: quoted as EUR/DKK, USD/DKK and CHF/DKK, and as DKK/NOK and DKK/SEK against the other Scandinavian currencies",
+      "translations": {
+        "de": {"description": "Position in der zusammengeführten Reihenfolge aller Währungen dieser Datei; nur die Reihenfolge zählt, eine niedrigere Zahl ist die Basiswährung. angenommen: notiert als EUR/DKK, USD/DKK und CHF/DKK sowie als DKK/NOK und DKK/SEK gegen die anderen skandinavischen Währungen"},
+        "it": {"description": "posizione nell'ordine unificato di tutte le valute di questo file; conta solo l'ordine, un numero più basso è la valuta base. ipotizzato: quotata come EUR/DKK, USD/DKK e CHF/DKK, e come DKK/NOK e DKK/SEK contro le altre valute scandinave"},
+        "fr": {"description": "position dans l'ordre fusionné de toutes les monnaies de ce fichier ; seul l'ordre compte, un numéro plus bas est la devise de base. supposé : cotée sous la forme EUR/DKK, USD/DKK et CHF/DKK, et sous la forme DKK/NOK et DKK/SEK contre les autres monnaies scandinaves"},
+        "es": {"description": "posición en el orden combinado de todas las monedas de este archivo; solo cuenta el orden, un número más bajo es la divisa base. supuesto: cotizada como EUR/DKK, USD/DKK y CHF/DKK, y como DKK/NOK y DKK/SEK frente a las demás monedas escandinavas"},
+        "zh": {"description": "在本文件所有货币的合并顺序中的位置；只有顺序有意义，数字较小的为基础货币。假定：以 EUR/DKK、USD/DKK 和 CHF/DKK 报价，对其他斯堪的纳维亚货币则以 DKK/NOK 和 DKK/SEK 报价"},
+        "ar": {"description": "الموضع في الترتيب المدمج لجميع العملات في هذا الملف؛ لا يهم إلا الترتيب، والرقم الأدنى هو العملة الأساسية. مفترض: تُسعَّر بصيغة EUR/DKK وUSD/DKK وCHF/DKK، وبصيغة DKK/NOK وDKK/SEK مقابل العملات الإسكندنافية الأخرى"}
+      }
     },
     {
       "words": [
@@ -983,6 +1691,14 @@
       ],
       "number": "11",
       "description": "position in the merged order of all currencies of this file; only the order counts, a lower number is the base currency. Wikipedia lists the priority ranking euro, pound sterling, Australian dollar, US dollar, Canadian dollar, Swiss franc, Japanese yen, so the number is its position after the New Zealand dollar is inserted.",
+      "translations": {
+        "de": {"description": "Position in der zusammengeführten Reihenfolge aller Währungen dieser Datei; nur die Reihenfolge zählt, eine niedrigere Zahl ist die Basiswährung. Wikipedia nennt die Prioritätsrangfolge Euro, Pfund Sterling, australischer Dollar, US-Dollar, kanadischer Dollar, Schweizer Franken, japanischer Yen, daher ist die Zahl ihre Position nach dem Einfügen des Neuseeland-Dollars."},
+        "it": {"description": "posizione nell'ordine unificato di tutte le valute di questo file; conta solo l'ordine, un numero più basso è la valuta base. Wikipedia riporta la classifica di priorità euro, sterlina, dollaro australiano, dollaro statunitense, dollaro canadese, franco svizzero, yen giapponese, quindi il numero è la sua posizione dopo l'inserimento del dollaro neozelandese."},
+        "fr": {"description": "position dans l'ordre fusionné de toutes les monnaies de ce fichier ; seul l'ordre compte, un numéro plus bas est la devise de base. Wikipedia indique le classement de priorité euro, livre sterling, dollar australien, dollar américain, dollar canadien, franc suisse, yen japonais, le numéro est donc sa position après l'insertion du dollar néo-zélandais."},
+        "es": {"description": "posición en el orden combinado de todas las monedas de este archivo; solo cuenta el orden, un número más bajo es la divisa base. Wikipedia indica la clasificación de prioridad euro, libra esterlina, dólar australiano, dólar estadounidense, dólar canadiense, franco suizo, yen japonés, por lo que el número es su posición tras insertar el dólar neozelandés."},
+        "zh": {"description": "在本文件所有货币的合并顺序中的位置；只有顺序有意义，数字较小的为基础货币。Wikipedia 列出的优先级排名为欧元、英镑、澳元、美元、加元、瑞士法郎、日元，因此该数字是插入新西兰元之后的位置。"},
+        "ar": {"description": "الموضع في الترتيب المدمج لجميع العملات في هذا الملف؛ لا يهم إلا الترتيب، والرقم الأدنى هو العملة الأساسية. تورد Wikipedia ترتيب الأولوية: اليورو والجنيه الإسترليني والدولار الأسترالي والدولار الأمريكي والدولار الكندي والفرنك السويسري والين الياباني، ولذلك فالرقم هو موضعها بعد إدراج الدولار النيوزيلندي."}
+      },
       "source": "Wikipedia: Currency pair"
     },
     {
@@ -994,7 +1710,15 @@
         "assumed"
       ],
       "number": "0.6",
-      "description": "own judgement of the probability that the assumed rank of this currency is right relative to its neighbours"
+      "description": "own judgement of the probability that the assumed rank of this currency is right relative to its neighbours",
+      "translations": {
+        "de": {"description": "eigene Einschätzung der Wahrscheinlichkeit, dass der angenommene Rang dieser Währung relativ zu ihren Nachbarn richtig ist"},
+        "it": {"description": "valutazione propria della probabilità che il rango ipotizzato di questa valuta sia corretto rispetto alle valute vicine"},
+        "fr": {"description": "appréciation propre de la probabilité que le rang supposé de cette monnaie soit correct par rapport à ses voisines"},
+        "es": {"description": "valoración propia de la probabilidad de que el rango supuesto de esta moneda sea correcto respecto a sus vecinas"},
+        "zh": {"description": "自行判断该货币的假定排名相对于其相邻货币正确的概率"},
+        "ar": {"description": "تقدير شخصي لاحتمال أن يكون الترتيب المفترض لهذه العملة صحيحًا بالنسبة إلى العملات المجاورة لها"}
+      }
     },
     {
       "words": [
@@ -1005,7 +1729,15 @@
         "assumed"
       ],
       "number": "0.5",
-      "description": "own judgement of the probability that the assumed rank of this currency is right relative to its neighbours"
+      "description": "own judgement of the probability that the assumed rank of this currency is right relative to its neighbours",
+      "translations": {
+        "de": {"description": "eigene Einschätzung der Wahrscheinlichkeit, dass der angenommene Rang dieser Währung relativ zu ihren Nachbarn richtig ist"},
+        "it": {"description": "valutazione propria della probabilità che il rango ipotizzato di questa valuta sia corretto rispetto alle valute vicine"},
+        "fr": {"description": "appréciation propre de la probabilité que le rang supposé de cette monnaie soit correct par rapport à ses voisines"},
+        "es": {"description": "valoración propia de la probabilidad de que el rango supuesto de esta moneda sea correcto respecto a sus vecinas"},
+        "zh": {"description": "自行判断该货币的假定排名相对于其相邻货币正确的概率"},
+        "ar": {"description": "تقدير شخصي لاحتمال أن يكون الترتيب المفترض لهذه العملة صحيحًا بالنسبة إلى العملات المجاورة لها"}
+      }
     },
     {
       "words": [
@@ -1016,7 +1748,15 @@
         "assumed"
       ],
       "number": "0.4",
-      "description": "own judgement of the probability that the assumed rank of this currency is right relative to its neighbours"
+      "description": "own judgement of the probability that the assumed rank of this currency is right relative to its neighbours",
+      "translations": {
+        "de": {"description": "eigene Einschätzung der Wahrscheinlichkeit, dass der angenommene Rang dieser Währung relativ zu ihren Nachbarn richtig ist"},
+        "it": {"description": "valutazione propria della probabilità che il rango ipotizzato di questa valuta sia corretto rispetto alle valute vicine"},
+        "fr": {"description": "appréciation propre de la probabilité que le rang supposé de cette monnaie soit correct par rapport à ses voisines"},
+        "es": {"description": "valoración propia de la probabilidad de que el rango supuesto de esta moneda sea correcto respecto a sus vecinas"},
+        "zh": {"description": "自行判断该货币的假定排名相对于其相邻货币正确的概率"},
+        "ar": {"description": "تقدير شخصي لاحتمال أن يكون الترتيب المفترض لهذه العملة صحيحًا بالنسبة إلى العملات المجاورة لها"}
+      }
     }
   ]
 }

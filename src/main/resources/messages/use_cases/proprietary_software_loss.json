@@ -354,7 +354,33 @@
       "description": "the potential loss of proprietary software, the price premium that the customers pay because they cannot leave the vendor; the base phrase of the loss calculator with its lists and texts",
       "from": "potential loss",
       "verb": "of",
-      "to": "proprietary software"
+      "to": "proprietary software",
+      "translations": {
+        "de": {
+          "name": "Verlust durch proprietäre Software",
+          "description": "der potenzielle Verlust durch proprietäre Software, der Preisaufschlag, den die Kunden zahlen, weil sie den Anbieter nicht verlassen können; die Basisphrase des Verlustrechners mit seinen Listen und Texten"
+        },
+        "it": {
+          "name": "perdita da software proprietario",
+          "description": "la perdita potenziale da software proprietario, il sovrapprezzo che i clienti pagano perché non possono lasciare il fornitore; la frase di base del calcolatore della perdita con i suoi elenchi e testi"
+        },
+        "fr": {
+          "name": "perte due au logiciel propriétaire",
+          "description": "la perte potentielle due au logiciel propriétaire, la prime de prix que les clients paient parce qu'ils ne peuvent pas quitter le fournisseur ; la phrase de base du calculateur de perte avec ses listes et ses textes"
+        },
+        "es": {
+          "name": "pérdida por software propietario",
+          "description": "la pérdida potencial por software propietario, el sobreprecio que pagan los clientes porque no pueden abandonar al proveedor; la frase base de la calculadora de pérdidas con sus listas y textos"
+        },
+        "zh": {
+          "name": "专有软件损失",
+          "description": "专有软件造成的潜在损失，即客户因无法离开供应商而支付的价格溢价；损失计算器的基础短语，包含其列表和文本"
+        },
+        "ar": {
+          "name": "خسارة بسبب البرمجيات المملوكة",
+          "description": "الخسارة المحتملة بسبب البرمجيات المملوكة، أي علاوة السعر التي يدفعها العملاء لأنهم لا يستطيعون ترك المورّد؛ العبارة الأساسية لحاسبة الخسارة بقوائمها ونصوصها"
+        }
+      }
     },
     {
       "name": "proprietary software loss 2026",
@@ -362,407 +388,1857 @@
       "from": "proprietary software loss",
       "verb": "kind of",
       "to": "example",
-      "view": "Calculator"
+      "view": "Calculator",
+      "translations": {
+        "de": {
+          "name": "Verlust durch proprietäre Software 2026",
+          "description": "die Seitenphrase des Verlustrechners der proprietären Software, die die Listen und die Texte der Seite über den Verlust durch proprietäre Software findet"
+        },
+        "it": {
+          "name": "perdita da software proprietario 2026",
+          "description": "la frase della pagina del calcolatore della perdita da software proprietario, che trova gli elenchi e i testi della pagina tramite la perdita da software proprietario"
+        },
+        "fr": {
+          "name": "perte due au logiciel propriétaire 2026",
+          "description": "la phrase de page du calculateur de perte du logiciel propriétaire, qui trouve les listes et les textes de la page par la perte due au logiciel propriétaire"
+        },
+        "es": {
+          "name": "pérdida por software propietario 2026",
+          "description": "la frase de página de la calculadora de pérdidas del software propietario, que encuentra las listas y los textos de la página a través de la pérdida por software propietario"
+        },
+        "zh": {
+          "name": "专有软件损失 2026",
+          "description": "专有软件损失计算器的页面短语，通过专有软件损失找到页面的列表和文本"
+        },
+        "ar": {
+          "name": "خسارة بسبب البرمجيات المملوكة 2026",
+          "description": "عبارة الصفحة لحاسبة خسارة البرمجيات المملوكة، التي تجد قوائم الصفحة ونصوصها عبر الخسارة بسبب البرمجيات المملوكة"
+        }
+      }
     },
     {
       "name": "proprietary software loss calculator",
       "description": "the loss calculator makes the proprietary software row of the start page more precise by the price premium of the vendor lock-in",
       "from": "proprietary software loss 2026",
       "verb": "refines",
-      "to": "proprietary software"
+      "to": "proprietary software",
+      "translations": {
+        "de": {
+          "name": "Rechner für den Verlust durch proprietäre Software",
+          "description": "der Verlustrechner präzisiert die Zeile proprietäre Software der Startseite durch den Preisaufschlag aus dem Anbieter-Lock-in"
+        },
+        "it": {
+          "name": "calcolatore della perdita da software proprietario",
+          "description": "il calcolatore della perdita precisa la riga del software proprietario della pagina iniziale con il sovrapprezzo del lock-in del fornitore"
+        },
+        "fr": {
+          "name": "calculateur de la perte due au logiciel propriétaire",
+          "description": "le calculateur de perte précise la ligne du logiciel propriétaire de la page d'accueil par la prime de prix du verrouillage par le fournisseur"
+        },
+        "es": {
+          "name": "calculadora de la pérdida por software propietario",
+          "description": "la calculadora de pérdidas precisa la fila del software propietario de la página de inicio mediante el sobreprecio de la dependencia del proveedor"
+        },
+        "zh": {
+          "name": "专有软件损失计算器",
+          "description": "损失计算器通过供应商锁定造成的价格溢价，使首页专有软件一行更加精确"
+        },
+        "ar": {
+          "name": "حاسبة الخسارة بسبب البرمجيات المملوكة",
+          "description": "تُدقّق حاسبة الخسارة صف البرمجيات المملوكة في الصفحة الرئيسية من خلال علاوة السعر الناتجة عن الارتباط القسري بالمورّد"
+        }
+      }
     },
     {
       "name": "proprietary software loss calculator measure",
       "description": "the loss calculator explains the potential loss of the proprietary software row of the start page and not its potential gain",
       "from": "proprietary software loss 2026",
       "verb": "refines",
-      "to": "potential loss"
+      "to": "potential loss",
+      "translations": {
+        "de": {
+          "name": "Messgröße des Rechners für den Verlust durch proprietäre Software",
+          "description": "der Verlustrechner erklärt den potenziellen Verlust der Zeile proprietäre Software der Startseite und nicht ihren potenziellen Gewinn"
+        },
+        "it": {
+          "name": "grandezza del calcolatore della perdita da software proprietario",
+          "description": "il calcolatore della perdita spiega la perdita potenziale della riga del software proprietario della pagina iniziale e non il suo guadagno potenziale"
+        },
+        "fr": {
+          "name": "grandeur du calculateur de la perte due au logiciel propriétaire",
+          "description": "le calculateur de perte explique la perte potentielle de la ligne du logiciel propriétaire de la page d'accueil et non son gain potentiel"
+        },
+        "es": {
+          "name": "magnitud de la calculadora de la pérdida por software propietario",
+          "description": "la calculadora de pérdidas explica la pérdida potencial de la fila del software propietario de la página de inicio y no su ganancia potencial"
+        },
+        "zh": {
+          "name": "专有软件损失计算器度量",
+          "description": "损失计算器解释首页专有软件一行的潜在损失，而不是其潜在增益"
+        },
+        "ar": {
+          "name": "مقياس حاسبة الخسارة بسبب البرمجيات المملوكة",
+          "description": "تشرح حاسبة الخسارة الخسارة المحتملة لصف البرمجيات المملوكة في الصفحة الرئيسية وليس كسبها المحتمل"
+        }
+      }
     },
     {
       "name": "proprietary software loss software spending",
       "description": "the money that the companies and the public sector of the world spend on software per year, the licences, the subscriptions and the software as a service",
       "from": "software spending",
       "verb": "of",
-      "to": "proprietary software loss"
+      "to": "proprietary software loss",
+      "translations": {
+        "de": {
+          "name": "Softwareausgaben des Verlusts durch proprietäre Software",
+          "description": "das Geld, das die Unternehmen und der öffentliche Sektor der Welt pro Jahr für Software ausgeben: die Lizenzen, die Abonnements und Software as a Service"
+        },
+        "it": {
+          "name": "esborso per software della perdita da software proprietario",
+          "description": "il denaro che le imprese e il settore pubblico del mondo spendono ogni anno per il software: le licenze, gli abbonamenti e il software as a service"
+        },
+        "fr": {
+          "name": "dépenses logicielles de la perte due au logiciel propriétaire",
+          "description": "l'argent que les entreprises et le secteur public du monde dépensent chaque année en logiciels : les licences, les abonnements et le logiciel en tant que service"
+        },
+        "es": {
+          "name": "desembolso en software de la pérdida por software propietario",
+          "description": "el dinero que las empresas y el sector público del mundo gastan cada año en software: las licencias, las suscripciones y el software como servicio"
+        },
+        "zh": {
+          "name": "专有软件损失软件支出",
+          "description": "全世界企业和公共部门每年在软件上花费的资金，包括许可证、订阅和软件即服务"
+        },
+        "ar": {
+          "name": "الإنفاق على البرمجيات للخسارة بسبب البرمجيات المملوكة",
+          "description": "الأموال التي تنفقها الشركات والقطاع العام في العالم على البرمجيات سنويًا، أي التراخيص والاشتراكات والبرمجيات كخدمة"
+        }
+      }
     },
     {
       "name": "proprietary software loss lock-in share",
       "description": "the share of the world software spending that is paid for proprietary software whose customers cannot switch to another product without a costly migration",
       "from": "share",
       "verb": "of",
-      "to": "proprietary software loss software spending"
+      "to": "proprietary software loss software spending",
+      "translations": {
+        "de": {
+          "name": "Lock-in-Anteil des Verlusts durch proprietäre Software",
+          "description": "der Anteil der weltweiten Softwareausgaben, der für proprietäre Software bezahlt wird, deren Kunden ohne eine kostspielige Migration nicht zu einem anderen Produkt wechseln können"
+        },
+        "it": {
+          "name": "quota di lock-in della perdita da software proprietario",
+          "description": "la quota della spesa mondiale per software pagata per software proprietario i cui clienti non possono passare a un altro prodotto senza una migrazione costosa"
+        },
+        "fr": {
+          "name": "part sous verrouillage de la perte due au logiciel propriétaire",
+          "description": "la part des dépenses logicielles mondiales consacrée à des logiciels propriétaires dont les clients ne peuvent pas passer à un autre produit sans une migration coûteuse"
+        },
+        "es": {
+          "name": "cuota de dependencia de la pérdida por software propietario",
+          "description": "la proporción del gasto mundial en software que se paga por software propietario cuyos clientes no pueden cambiar a otro producto sin una migración costosa"
+        },
+        "zh": {
+          "name": "专有软件损失锁定份额",
+          "description": "全球软件支出中用于专有软件的份额，这些软件的客户若不进行昂贵的迁移就无法转向其他产品"
+        },
+        "ar": {
+          "name": "حصة الارتباط القسري للخسارة بسبب البرمجيات المملوكة",
+          "description": "حصة الإنفاق العالمي على البرمجيات التي تُدفع مقابل برمجيات مملوكة لا يستطيع عملاؤها الانتقال إلى منتج آخر دون ترحيل مكلف"
+        }
+      }
     },
     {
       "name": "proprietary software loss lock-in premium",
       "description": "the share by which the price of software under vendor lock-in is above the price in a market in which the customers could switch to another product at no cost",
       "from": "premium",
       "verb": "of",
-      "to": "proprietary software loss"
+      "to": "proprietary software loss",
+      "translations": {
+        "de": {
+          "name": "Lock-in-Aufschlag des Verlusts durch proprietäre Software",
+          "description": "der Anteil, um den der Preis von Software unter Anbieter-Lock-in über dem Preis in einem Markt liegt, in dem die Kunden ohne Kosten zu einem anderen Produkt wechseln könnten"
+        },
+        "it": {
+          "name": "sovrapprezzo da lock-in della perdita da software proprietario",
+          "description": "la quota di cui il prezzo del software soggetto a lock-in del fornitore supera il prezzo in un mercato in cui i clienti potrebbero passare a un altro prodotto senza costi"
+        },
+        "fr": {
+          "name": "prime de verrouillage de la perte due au logiciel propriétaire",
+          "description": "la part dont le prix des logiciels soumis au verrouillage par le fournisseur dépasse le prix sur un marché où les clients pourraient passer à un autre produit sans frais"
+        },
+        "es": {
+          "name": "sobreprecio por dependencia de la pérdida por software propietario",
+          "description": "la proporción en que el precio del software sujeto a dependencia del proveedor supera el precio en un mercado en el que los clientes podrían cambiar a otro producto sin coste"
+        },
+        "zh": {
+          "name": "专有软件损失锁定溢价",
+          "description": "处于供应商锁定下的软件价格高于客户可以零成本转向其他产品的市场价格的比例"
+        },
+        "ar": {
+          "name": "علاوة الارتباط القسري للخسارة بسبب البرمجيات المملوكة",
+          "description": "النسبة التي يزيد بها سعر البرمجيات الخاضعة للارتباط القسري بالمورّد على السعر في سوق يستطيع فيه العملاء الانتقال إلى منتج آخر دون تكلفة"
+        }
+      }
     },
     {
       "name": "proprietary software loss locked spending",
       "description": "the software spending under vendor lock-in: the world software spending times the lock-in share",
       "from": "proprietary software loss software spending",
       "verb": "kind of",
-      "to": "vendor lock-in"
+      "to": "vendor lock-in",
+      "translations": {
+        "de": {
+          "name": "gebundene Ausgaben des Verlusts durch proprietäre Software",
+          "description": "die Softwareausgaben unter Anbieter-Lock-in: die weltweiten Softwareausgaben mal den Lock-in-Anteil"
+        },
+        "it": {
+          "name": "esborso vincolato della perdita da software proprietario",
+          "description": "la spesa per software soggetta a lock-in del fornitore: la spesa mondiale per software per la quota di lock-in"
+        },
+        "fr": {
+          "name": "dépenses captives de la perte due au logiciel propriétaire",
+          "description": "les dépenses logicielles soumises au verrouillage par le fournisseur : les dépenses logicielles mondiales multipliées par la part sous verrouillage"
+        },
+        "es": {
+          "name": "desembolso cautivo de la pérdida por software propietario",
+          "description": "el gasto en software sujeto a dependencia del proveedor: el gasto mundial en software por la cuota de dependencia"
+        },
+        "zh": {
+          "name": "专有软件损失锁定支出",
+          "description": "处于供应商锁定下的软件支出：全球软件支出乘以锁定份额"
+        },
+        "ar": {
+          "name": "الإنفاق المقيد للخسارة بسبب البرمجيات المملوكة",
+          "description": "الإنفاق على البرمجيات الخاضع للارتباط القسري بالمورّد: الإنفاق العالمي على البرمجيات مضروبًا في حصة الارتباط القسري"
+        }
+      }
     },
     {
       "name": "proprietary software loss per year",
       "description": "the potential loss of proprietary software in one year: the software spending under vendor lock-in times the lock-in premium",
       "from": "proprietary software loss",
       "verb": "kind of",
-      "to": "annual"
+      "to": "annual",
+      "translations": {
+        "de": {
+          "name": "Verlust durch proprietäre Software pro Jahr",
+          "description": "der potenzielle Verlust durch proprietäre Software in einem Jahr: die Softwareausgaben unter Anbieter-Lock-in mal den Lock-in-Aufschlag"
+        },
+        "it": {
+          "name": "perdita da software proprietario all'anno",
+          "description": "la perdita potenziale da software proprietario in un anno: la spesa per software soggetta a lock-in del fornitore per il sovrapprezzo da lock-in"
+        },
+        "fr": {
+          "name": "perte due au logiciel propriétaire par an",
+          "description": "la perte potentielle due au logiciel propriétaire en un an : les dépenses logicielles soumises au verrouillage par le fournisseur multipliées par la prime de verrouillage"
+        },
+        "es": {
+          "name": "pérdida por software propietario al año",
+          "description": "la pérdida potencial por software propietario en un año: el gasto en software sujeto a dependencia del proveedor por el sobreprecio por dependencia"
+        },
+        "zh": {
+          "name": "专有软件年度损失",
+          "description": "专有软件在一年内造成的潜在损失：处于供应商锁定下的软件支出乘以锁定溢价"
+        },
+        "ar": {
+          "name": "خسارة سنوية بسبب البرمجيات المملوكة",
+          "description": "الخسارة المحتملة بسبب البرمجيات المملوكة في سنة واحدة: الإنفاق على البرمجيات الخاضع للارتباط القسري بالمورّد مضروبًا في علاوة الارتباط القسري"
+        }
+      }
     },
     {
       "name": "proprietary software loss share",
       "description": "the potential loss of proprietary software as share of the world GDP",
       "from": "share",
       "verb": "of",
-      "to": "proprietary software loss"
+      "to": "proprietary software loss",
+      "translations": {
+        "de": {
+          "name": "Anteil des Verlusts durch proprietäre Software",
+          "description": "der potenzielle Verlust durch proprietäre Software als Anteil am Welt-BIP"
+        },
+        "it": {
+          "name": "quota della perdita da software proprietario",
+          "description": "la perdita potenziale da software proprietario come quota del PIL mondiale"
+        },
+        "fr": {
+          "name": "quote-part de la perte due au logiciel propriétaire",
+          "description": "la perte potentielle due au logiciel propriétaire en part du PIB mondial"
+        },
+        "es": {
+          "name": "cuota de la pérdida por software propietario",
+          "description": "la pérdida potencial por software propietario como proporción del PIB mundial"
+        },
+        "zh": {
+          "name": "专有软件损失份额",
+          "description": "专有软件造成的潜在损失占世界国内生产总值的份额"
+        },
+        "ar": {
+          "name": "حصة الخسارة بسبب البرمجيات المملوكة",
+          "description": "الخسارة المحتملة بسبب البرمجيات المملوكة كحصة من الناتج المحلي الإجمالي العالمي"
+        }
+      }
     },
     {
       "name": "field proprietary software loss software spending",
       "from": "proprietary software loss software spending",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Softwareausgaben des Verlusts durch proprietäre Software"
+        },
+        "it": {
+          "name": "campo esborso per software della perdita da software proprietario"
+        },
+        "fr": {
+          "name": "champ dépenses logicielles de la perte due au logiciel propriétaire"
+        },
+        "es": {
+          "name": "campo desembolso en software de la pérdida por software propietario"
+        },
+        "zh": {
+          "name": "专有软件损失软件支出字段"
+        },
+        "ar": {
+          "name": "حقل الإنفاق على البرمجيات للخسارة بسبب البرمجيات المملوكة"
+        }
+      }
     },
     {
       "name": "field proprietary software loss lock-in share",
       "from": "proprietary software loss lock-in share",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Lock-in-Anteil des Verlusts durch proprietäre Software"
+        },
+        "it": {
+          "name": "campo quota di lock-in della perdita da software proprietario"
+        },
+        "fr": {
+          "name": "champ part sous verrouillage de la perte due au logiciel propriétaire"
+        },
+        "es": {
+          "name": "campo cuota de dependencia de la pérdida por software propietario"
+        },
+        "zh": {
+          "name": "专有软件损失锁定份额字段"
+        },
+        "ar": {
+          "name": "حقل حصة الارتباط القسري للخسارة بسبب البرمجيات المملوكة"
+        }
+      }
     },
     {
       "name": "field proprietary software loss lock-in premium",
       "from": "proprietary software loss lock-in premium",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Lock-in-Aufschlag des Verlusts durch proprietäre Software"
+        },
+        "it": {
+          "name": "campo sovrapprezzo da lock-in della perdita da software proprietario"
+        },
+        "fr": {
+          "name": "champ prime de verrouillage de la perte due au logiciel propriétaire"
+        },
+        "es": {
+          "name": "campo sobreprecio por dependencia de la pérdida por software propietario"
+        },
+        "zh": {
+          "name": "专有软件损失锁定溢价字段"
+        },
+        "ar": {
+          "name": "حقل علاوة الارتباط القسري للخسارة بسبب البرمجيات المملوكة"
+        }
+      }
     },
     {
       "name": "proprietary software loss label",
       "description": "Potential loss of proprietary software",
       "from": "proprietary software loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung des Verlusts durch proprietäre Software",
+          "description": "Potenzieller Verlust durch proprietäre Software"
+        },
+        "it": {
+          "name": "etichetta della perdita da software proprietario",
+          "description": "Perdita potenziale da software proprietario"
+        },
+        "fr": {
+          "name": "libellé de la perte due au logiciel propriétaire",
+          "description": "Perte potentielle due au logiciel propriétaire"
+        },
+        "es": {
+          "name": "etiqueta de la pérdida por software propietario",
+          "description": "Pérdida potencial por software propietario"
+        },
+        "zh": {
+          "name": "专有软件损失标签",
+          "description": "专有软件造成的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية الخسارة بسبب البرمجيات المملوكة",
+          "description": "الخسارة المحتملة بسبب البرمجيات المملوكة"
+        }
+      }
     },
     {
       "name": "proprietary software loss hint",
       "description": "Proprietary software ties its customers to one vendor: proprietary file formats, interfaces and licence terms make it costly to leave, so the vendor can ask a price above the price of a market in which the customers could switch. The page estimates this price premium on the world software spending. With the default inputs it gives the 0.1 trillion EUR per year of the proprietary software row of the start page: 0.09 % of the world GDP of 110.05 trillion EUR.",
       "from": "proprietary software loss",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis des Verlusts durch proprietäre Software",
+          "description": "Proprietäre Software bindet ihre Kunden an einen Anbieter: Proprietäre Dateiformate, Schnittstellen und Lizenzbedingungen machen einen Wechsel teuer, sodass der Anbieter einen Preis über dem Preis eines Markts verlangen kann, in dem die Kunden wechseln könnten. Die Seite schätzt diesen Preisaufschlag auf die weltweiten Softwareausgaben. Mit den Standardeingaben ergibt er die 0,1 Billionen EUR pro Jahr der Zeile proprietäre Software der Startseite: 0,09 % des Welt-BIP von 110,05 Billionen EUR."
+        },
+        "it": {
+          "name": "suggerimento della perdita da software proprietario",
+          "description": "Il software proprietario lega i suoi clienti a un solo fornitore: formati di file, interfacce e condizioni di licenza proprietari rendono costoso abbandonarlo, così il fornitore può chiedere un prezzo superiore al prezzo di un mercato in cui i clienti potrebbero cambiare. La pagina stima questo sovrapprezzo sulla spesa mondiale per software. Con gli input predefiniti dà 0,1 mila miliardi di EUR all'anno, come la riga del software proprietario della pagina iniziale: lo 0,09 % del PIL mondiale di 110,05 mila miliardi di EUR."
+        },
+        "fr": {
+          "name": "indication de la perte due au logiciel propriétaire",
+          "description": "Le logiciel propriétaire lie ses clients à un seul fournisseur : des formats de fichier, des interfaces et des conditions de licence propriétaires rendent un départ coûteux, si bien que le fournisseur peut demander un prix supérieur au prix d'un marché où les clients pourraient changer. La page estime cette prime de prix sur les dépenses logicielles mondiales. Avec les saisies par défaut, elle donne les 0,1 billion d'EUR par an de la ligne du logiciel propriétaire de la page d'accueil : 0,09 % du PIB mondial de 110,05 billions d'EUR."
+        },
+        "es": {
+          "name": "indicación de la pérdida por software propietario",
+          "description": "El software propietario ata a sus clientes a un solo proveedor: los formatos de archivo, las interfaces y las condiciones de licencia propietarios hacen costoso abandonarlo, de modo que el proveedor puede pedir un precio superior al precio de un mercado en el que los clientes podrían cambiar. La página estima este sobreprecio sobre el gasto mundial en software. Con las entradas predeterminadas da los 0,1 billones de EUR al año de la fila del software propietario de la página de inicio: el 0,09 % del PIB mundial de 110,05 billones de EUR."
+        },
+        "zh": {
+          "name": "专有软件损失提示",
+          "description": "专有软件把客户绑定在一个供应商身上：专有的文件格式、接口和许可条款使离开的代价很高，因此供应商可以要求高于客户可自由更换的市场价格的价格。本页根据全球软件支出估算这一价格溢价。使用默认输入时，它得出首页专有软件一行的每年 0.1 万亿 EUR：即 110.05 万亿 EUR 世界国内生产总值的 0.09 %。"
+        },
+        "ar": {
+          "name": "تلميح الخسارة بسبب البرمجيات المملوكة",
+          "description": "تربط البرمجيات المملوكة عملاءها بمورّد واحد: فصيغ الملفات والواجهات وشروط الترخيص المملوكة تجعل تركه مكلفًا، فيستطيع المورّد أن يطلب سعرًا أعلى من سعر سوق يستطيع فيه العملاء الانتقال إلى غيره. وتقدّر الصفحة علاوة السعر هذه على الإنفاق العالمي على البرمجيات. ومع المدخلات الافتراضية تعطي 0.1 تريليون EUR سنويًا لصف البرمجيات المملوكة في الصفحة الرئيسية: 0.09 % من الناتج المحلي الإجمالي العالمي البالغ 110.05 تريليون EUR."
+        }
+      }
     },
     {
       "name": "proprietary software loss more",
       "description": "The companies and the public sector of the world spend about one trillion EUR per year on software {source:Gartner (2024) Worldwide IT Spending Forecast}. Most of it buys proprietary software, and much of that cannot be left without migrating the data, the formats and the trained staff. The vendor can therefore raise the price above the price of a market with free choice: Microsoft raises the prices of Microsoft 365 by 5 to 25 percent from July 2026 {source:Microsoft (2025) Microsoft 365 packaging and pricing updates 2026}, and a study for the European cloud providers finds licence surcharges of about 28 percent for Office 365 on a third-party cloud {source:Jenny (2023) Unfair Software Licensing Practices}. The page multiplies the software spending by the share of it under vendor lock-in and by the price premium; the loss share is this loss divided by the world GDP {source:IMF World Economic Outlook 2024}. Set the lock-in share or the premium higher to see the range of the studies.",
       "from": "proprietary software loss",
       "verb": "has a",
-      "to": "calculator more"
+      "to": "calculator more",
+      "translations": {
+        "de": {
+          "name": "Mehr zum Verlust durch proprietäre Software",
+          "description": "Die Unternehmen und der öffentliche Sektor der Welt geben pro Jahr rund eine Billion EUR für Software aus {source:Gartner (2024) Worldwide IT Spending Forecast}. Der größte Teil davon kauft proprietäre Software, und vieles davon lässt sich nicht verlassen, ohne die Daten, die Formate und das geschulte Personal umzustellen. Der Anbieter kann den Preis daher über den Preis eines Markts mit freier Wahl anheben: Microsoft erhöht die Preise von Microsoft 365 ab Juli 2026 um 5 bis 25 Prozent {source:Microsoft (2025) Microsoft 365 packaging and pricing updates 2026}, und eine Studie für die europäischen Cloud-Anbieter ermittelt Lizenzaufschläge von rund 28 Prozent für Office 365 in einer Drittanbieter-Cloud {source:Jenny (2023) Unfair Software Licensing Practices}. Die Seite multipliziert die Softwareausgaben mit ihrem Anteil unter Anbieter-Lock-in und mit dem Preisaufschlag; der Verlustanteil ist dieser Verlust geteilt durch das Welt-BIP {source:IWF-Weltwirtschaftsausblick 2024}. Setzen Sie den Lock-in-Anteil oder den Aufschlag höher, um die Bandbreite der Studien zu sehen."
+        },
+        "it": {
+          "name": "approfondimento sulla perdita da software proprietario",
+          "description": "Le imprese e il settore pubblico del mondo spendono circa mille miliardi di EUR all'anno per il software {source:Gartner (2024) Worldwide IT Spending Forecast}. La maggior parte acquista software proprietario, e gran parte di esso non può essere abbandonata senza migrare i dati, i formati e il personale formato. Il fornitore può quindi alzare il prezzo al di sopra del prezzo di un mercato con libera scelta: Microsoft aumenta i prezzi di Microsoft 365 dal 5 al 25 per cento a partire da luglio 2026 {source:Microsoft (2025) Microsoft 365 packaging and pricing updates 2026}, e uno studio per i fornitori europei di servizi cloud rileva sovrapprezzi di licenza di circa il 28 per cento per Office 365 su un cloud di terzi {source:Jenny (2023) Unfair Software Licensing Practices}. La pagina moltiplica la spesa per software per la sua quota soggetta a lock-in del fornitore e per il sovrapprezzo; la quota della perdita è questa perdita divisa per il PIL mondiale {source:FMI Prospettive dell'economia mondiale 2024}. Imposti più alti la quota di lock-in o il sovrapprezzo per vedere l'intervallo degli studi."
+        },
+        "fr": {
+          "name": "en savoir plus sur la perte due au logiciel propriétaire",
+          "description": "Les entreprises et le secteur public du monde dépensent environ un billion d'EUR par an en logiciels {source:Gartner (2024) Worldwide IT Spending Forecast}. La plus grande partie achète des logiciels propriétaires, et une bonne partie de ceux-ci ne peut pas être quittée sans migrer les données, les formats et le personnel formé. Le fournisseur peut donc relever le prix au-dessus du prix d'un marché où le choix est libre : Microsoft augmente les prix de Microsoft 365 de 5 à 25 pour cent à partir de juillet 2026 {source:Microsoft (2025) Microsoft 365 packaging and pricing updates 2026}, et une étude pour les fournisseurs de cloud européens constate des surcoûts de licence d'environ 28 pour cent pour Office 365 sur un cloud tiers {source:Jenny (2023) Unfair Software Licensing Practices}. La page multiplie les dépenses logicielles par leur part soumise au verrouillage par le fournisseur et par la prime de prix ; la part de la perte est cette perte divisée par le PIB mondial {source:FMI Perspectives de l'économie mondiale 2024}. Augmentez la part sous verrouillage ou la prime pour voir la fourchette des études."
+        },
+        "es": {
+          "name": "más sobre la pérdida por software propietario",
+          "description": "Las empresas y el sector público del mundo gastan cerca de un billón de EUR al año en software {source:Gartner (2024) Worldwide IT Spending Forecast}. La mayor parte compra software propietario, y buena parte de él no se puede abandonar sin migrar los datos, los formatos y el personal formado. Por ello el proveedor puede subir el precio por encima del precio de un mercado con libre elección: Microsoft sube los precios de Microsoft 365 entre un 5 y un 25 por ciento a partir de julio de 2026 {source:Microsoft (2025) Microsoft 365 packaging and pricing updates 2026}, y un estudio para los proveedores europeos de servicios en la nube halla recargos de licencia de alrededor del 28 por ciento para Office 365 en una nube de terceros {source:Jenny (2023) Unfair Software Licensing Practices}. La página multiplica el gasto en software por la proporción sujeta a dependencia del proveedor y por el sobreprecio; la proporción de la pérdida es esta pérdida dividida por el PIB mundial {source:FMI Perspectivas de la economía mundial 2024}. Aumente la cuota de dependencia o el sobreprecio para ver el rango de los estudios."
+        },
+        "zh": {
+          "name": "专有软件损失详情",
+          "description": "全世界的企业和公共部门每年在软件上花费约 1 万亿 EUR {source:Gartner (2024) Worldwide IT Spending Forecast}。其中大部分用于购买专有软件，而其中很多软件若不迁移数据、格式和受过培训的员工就无法离开。因此，供应商可以把价格提高到自由选择市场的价格之上：Microsoft 自 2026 年 7 月起将 Microsoft 365 的价格提高 5% 至 25% {source:Microsoft (2025) Microsoft 365 packaging and pricing updates 2026}，一项为欧洲云服务提供商所做的研究发现，在第三方云上使用 Office 365 的许可证附加费约为 28% {source:Jenny (2023) Unfair Software Licensing Practices}。本页将软件支出乘以其中处于供应商锁定下的份额，再乘以价格溢价；损失份额是该损失除以世界国内生产总值 {source:国际货币基金组织《世界经济展望》2024}。把锁定份额或溢价设得更高，即可看到各项研究的范围。"
+        },
+        "ar": {
+          "name": "المزيد عن الخسارة بسبب البرمجيات المملوكة",
+          "description": "تنفق الشركات والقطاع العام في العالم نحو تريليون EUR سنويًا على البرمجيات {source:Gartner (2024) Worldwide IT Spending Forecast}. ويذهب معظم ذلك إلى شراء برمجيات مملوكة، ولا يمكن ترك كثير منها دون ترحيل البيانات والصيغ والموظفين المدرَّبين. ولذلك يستطيع المورّد رفع السعر فوق سعر سوق يسوده الاختيار الحر: إذ ترفع Microsoft أسعار Microsoft 365 بنسبة 5 إلى 25 في المئة اعتبارًا من يوليو 2026 {source:Microsoft (2025) Microsoft 365 packaging and pricing updates 2026}، وتجد دراسة أُعدّت لمزودي الخدمات السحابية الأوروبيين رسوم ترخيص إضافية تبلغ نحو 28 في المئة على Office 365 على سحابة طرف ثالث {source:Jenny (2023) Unfair Software Licensing Practices}. وتضرب الصفحة الإنفاق على البرمجيات في حصته الخاضعة للارتباط القسري بالمورّد وفي علاوة السعر؛ وحصة الخسارة هي هذه الخسارة مقسومة على الناتج المحلي الإجمالي العالمي {source:صندوق النقد الدولي - آفاق الاقتصاد العالمي 2024}. ارفع حصة الارتباط القسري أو العلاوة لترى نطاق الدراسات."
+        }
+      }
     },
     {
       "name": "proprietary software loss inputs",
       "from": "proprietary software loss",
       "verb": "has a",
-      "to": "calculator input"
+      "to": "calculator input",
+      "translations": {
+        "de": {
+          "name": "Eingaben des Verlusts durch proprietäre Software"
+        },
+        "it": {
+          "name": "input della perdita da software proprietario"
+        },
+        "fr": {
+          "name": "saisies de la perte due au logiciel propriétaire"
+        },
+        "es": {
+          "name": "entradas de la pérdida por software propietario"
+        },
+        "zh": {
+          "name": "专有软件损失输入项"
+        },
+        "ar": {
+          "name": "مدخلات الخسارة بسبب البرمجيات المملوكة"
+        }
+      }
     },
     {
       "name": "proprietary software loss input software spending",
       "from": "proprietary software loss inputs",
       "verb": "has a",
-      "to": "proprietary software loss software spending"
+      "to": "proprietary software loss software spending",
+      "translations": {
+        "de": {
+          "name": "Eingabe Softwareausgaben des Verlusts durch proprietäre Software"
+        },
+        "it": {
+          "name": "input esborso per software della perdita da software proprietario"
+        },
+        "fr": {
+          "name": "saisie dépenses logicielles de la perte due au logiciel propriétaire"
+        },
+        "es": {
+          "name": "entrada desembolso en software de la pérdida por software propietario"
+        },
+        "zh": {
+          "name": "专有软件损失软件支出输入项"
+        },
+        "ar": {
+          "name": "مدخل الإنفاق على البرمجيات للخسارة بسبب البرمجيات المملوكة"
+        }
+      }
     },
     {
       "name": "proprietary software loss input software spending label",
       "description": "World software spending per year",
       "from": "proprietary software loss input software spending",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Softwareausgaben des Verlusts durch proprietäre Software",
+          "description": "Weltweite Softwareausgaben pro Jahr"
+        },
+        "it": {
+          "name": "etichetta dell'input esborso per software della perdita da software proprietario",
+          "description": "Spesa mondiale per software all'anno"
+        },
+        "fr": {
+          "name": "libellé de la saisie dépenses logicielles de la perte due au logiciel propriétaire",
+          "description": "Dépenses logicielles mondiales par an"
+        },
+        "es": {
+          "name": "etiqueta de la entrada desembolso en software de la pérdida por software propietario",
+          "description": "Gasto mundial en software al año"
+        },
+        "zh": {
+          "name": "专有软件损失软件支出输入项标签",
+          "description": "每年全球软件支出"
+        },
+        "ar": {
+          "name": "تسمية مدخل الإنفاق على البرمجيات للخسارة بسبب البرمجيات المملوكة",
+          "description": "الإنفاق العالمي على البرمجيات سنويًا"
+        }
+      }
     },
     {
       "name": "proprietary software loss input software spending hint",
       "description": "Trillion EUR: 1'029 billion US dollars forecast for 2024 {source:Gartner (2024) Worldwide IT Spending Forecast}, at 1.0813 US dollars per EUR",
       "from": "proprietary software loss input software spending",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Softwareausgaben des Verlusts durch proprietäre Software",
+          "description": "Billionen EUR: 1.029 Milliarden US-Dollar als Prognose für 2024 {source:Gartner (2024) Worldwide IT Spending Forecast}, zu 1,0813 US-Dollar pro EUR"
+        },
+        "it": {
+          "name": "suggerimento dell'input esborso per software della perdita da software proprietario",
+          "description": "Mila miliardi di EUR: 1.029 miliardi di dollari USA previsti per il 2024 {source:Gartner (2024) Worldwide IT Spending Forecast}, a 1,0813 dollari USA per EUR"
+        },
+        "fr": {
+          "name": "indication de la saisie dépenses logicielles de la perte due au logiciel propriétaire",
+          "description": "Billions d'EUR : 1 029 milliards de dollars américains prévus pour 2024 {source:Gartner (2024) Worldwide IT Spending Forecast}, à 1,0813 dollar américain par EUR"
+        },
+        "es": {
+          "name": "indicación de la entrada desembolso en software de la pérdida por software propietario",
+          "description": "Billones de EUR: 1029 mil millones de dólares estadounidenses previstos para 2024 {source:Gartner (2024) Worldwide IT Spending Forecast}, a 1,0813 dólares estadounidenses por EUR"
+        },
+        "zh": {
+          "name": "专有软件损失软件支出输入项提示",
+          "description": "单位为万亿 EUR：2024 年预测为 10,290 亿美元 {source:Gartner (2024) Worldwide IT Spending Forecast}，按每 EUR 兑 1.0813 美元换算"
+        },
+        "ar": {
+          "name": "تلميح مدخل الإنفاق على البرمجيات للخسارة بسبب البرمجيات المملوكة",
+          "description": "تريليون EUR: 1,029 مليار دولار أمريكي متوقعة لعام 2024 {source:Gartner (2024) Worldwide IT Spending Forecast}، بسعر 1.0813 دولار أمريكي لكل EUR"
+        }
+      }
     },
     {
       "name": "proprietary software loss input software spending slider",
       "from": "proprietary software loss input software spending",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Softwareausgaben des Verlusts durch proprietäre Software"
+        },
+        "it": {
+          "name": "cursore dell'input esborso per software della perdita da software proprietario"
+        },
+        "fr": {
+          "name": "curseur de la saisie dépenses logicielles de la perte due au logiciel propriétaire"
+        },
+        "es": {
+          "name": "control deslizante de la entrada desembolso en software de la pérdida por software propietario"
+        },
+        "zh": {
+          "name": "专有软件损失软件支出输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل الإنفاق على البرمجيات للخسارة بسبب البرمجيات المملوكة"
+        }
+      }
     },
     {
       "name": "proprietary software loss input lock-in share",
       "from": "proprietary software loss inputs",
       "verb": "has a",
-      "to": "proprietary software loss lock-in share"
+      "to": "proprietary software loss lock-in share",
+      "translations": {
+        "de": {
+          "name": "Eingabe Lock-in-Anteil des Verlusts durch proprietäre Software"
+        },
+        "it": {
+          "name": "input quota di lock-in della perdita da software proprietario"
+        },
+        "fr": {
+          "name": "saisie part sous verrouillage de la perte due au logiciel propriétaire"
+        },
+        "es": {
+          "name": "entrada cuota de dependencia de la pérdida por software propietario"
+        },
+        "zh": {
+          "name": "专有软件损失锁定份额输入项"
+        },
+        "ar": {
+          "name": "مدخل حصة الارتباط القسري للخسارة بسبب البرمجيات المملوكة"
+        }
+      }
     },
     {
       "name": "proprietary software loss input lock-in share label",
       "description": "Share of the spending under vendor lock-in",
       "from": "proprietary software loss input lock-in share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Lock-in-Anteil des Verlusts durch proprietäre Software",
+          "description": "Anteil der Ausgaben unter Anbieter-Lock-in"
+        },
+        "it": {
+          "name": "etichetta dell'input quota di lock-in della perdita da software proprietario",
+          "description": "Quota della spesa soggetta a lock-in del fornitore"
+        },
+        "fr": {
+          "name": "libellé de la saisie part sous verrouillage de la perte due au logiciel propriétaire",
+          "description": "Part des dépenses soumise au verrouillage par le fournisseur"
+        },
+        "es": {
+          "name": "etiqueta de la entrada cuota de dependencia de la pérdida por software propietario",
+          "description": "Proporción del gasto sujeta a dependencia del proveedor"
+        },
+        "zh": {
+          "name": "专有软件损失锁定份额输入项标签",
+          "description": "处于供应商锁定下的支出份额"
+        },
+        "ar": {
+          "name": "تسمية مدخل حصة الارتباط القسري للخسارة بسبب البرمجيات المملوكة",
+          "description": "حصة الإنفاق الخاضعة للارتباط القسري بالمورّد"
+        }
+      }
     },
     {
       "name": "proprietary software loss input lock-in share hint",
       "description": "Proprietary software that cannot be left without a costly migration; no source states this share, so it is assumed",
       "from": "proprietary software loss input lock-in share",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Lock-in-Anteil des Verlusts durch proprietäre Software",
+          "description": "Proprietäre Software, die sich ohne eine kostspielige Migration nicht verlassen lässt; keine Quelle nennt diesen Anteil, daher ist er angenommen"
+        },
+        "it": {
+          "name": "suggerimento dell'input quota di lock-in della perdita da software proprietario",
+          "description": "Software proprietario che non può essere abbandonato senza una migrazione costosa; nessuna fonte indica questa quota, quindi è ipotizzata"
+        },
+        "fr": {
+          "name": "indication de la saisie part sous verrouillage de la perte due au logiciel propriétaire",
+          "description": "Logiciels propriétaires qui ne peuvent pas être quittés sans une migration coûteuse ; aucune source n'indique cette part, elle est donc supposée"
+        },
+        "es": {
+          "name": "indicación de la entrada cuota de dependencia de la pérdida por software propietario",
+          "description": "Software propietario que no se puede abandonar sin una migración costosa; ninguna fuente indica esta proporción, por lo que es un supuesto"
+        },
+        "zh": {
+          "name": "专有软件损失锁定份额输入项提示",
+          "description": "若不进行昂贵的迁移就无法离开的专有软件；没有来源给出这一份额，因此为假定值"
+        },
+        "ar": {
+          "name": "تلميح مدخل حصة الارتباط القسري للخسارة بسبب البرمجيات المملوكة",
+          "description": "برمجيات مملوكة لا يمكن تركها دون ترحيل مكلف؛ ولا يذكر أي مصدر هذه الحصة، ولذلك فهي مفترضة"
+        }
+      }
     },
     {
       "name": "proprietary software loss input lock-in share slider",
       "from": "proprietary software loss input lock-in share",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Lock-in-Anteil des Verlusts durch proprietäre Software"
+        },
+        "it": {
+          "name": "cursore dell'input quota di lock-in della perdita da software proprietario"
+        },
+        "fr": {
+          "name": "curseur de la saisie part sous verrouillage de la perte due au logiciel propriétaire"
+        },
+        "es": {
+          "name": "control deslizante de la entrada cuota de dependencia de la pérdida por software propietario"
+        },
+        "zh": {
+          "name": "专有软件损失锁定份额输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل حصة الارتباط القسري للخسارة بسبب البرمجيات المملوكة"
+        }
+      }
     },
     {
       "name": "proprietary software loss input lock-in share order",
       "from": "proprietary software loss input lock-in share",
       "verb": "is follower of",
-      "to": "proprietary software loss input software spending"
+      "to": "proprietary software loss input software spending",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Eingabe Lock-in-Anteil des Verlusts durch proprietäre Software"
+        },
+        "it": {
+          "name": "ordine dell'input quota di lock-in della perdita da software proprietario"
+        },
+        "fr": {
+          "name": "ordre de la saisie part sous verrouillage de la perte due au logiciel propriétaire"
+        },
+        "es": {
+          "name": "orden de la entrada cuota de dependencia de la pérdida por software propietario"
+        },
+        "zh": {
+          "name": "专有软件损失锁定份额输入项顺序"
+        },
+        "ar": {
+          "name": "ترتيب مدخل حصة الارتباط القسري للخسارة بسبب البرمجيات المملوكة"
+        }
+      }
     },
     {
       "name": "proprietary software loss input lock-in premium",
       "from": "proprietary software loss inputs",
       "verb": "has a",
-      "to": "proprietary software loss lock-in premium"
+      "to": "proprietary software loss lock-in premium",
+      "translations": {
+        "de": {
+          "name": "Eingabe Lock-in-Aufschlag des Verlusts durch proprietäre Software"
+        },
+        "it": {
+          "name": "input sovrapprezzo da lock-in della perdita da software proprietario"
+        },
+        "fr": {
+          "name": "saisie prime de verrouillage de la perte due au logiciel propriétaire"
+        },
+        "es": {
+          "name": "entrada sobreprecio por dependencia de la pérdida por software propietario"
+        },
+        "zh": {
+          "name": "专有软件损失锁定溢价输入项"
+        },
+        "ar": {
+          "name": "مدخل علاوة الارتباط القسري للخسارة بسبب البرمجيات المملوكة"
+        }
+      }
     },
     {
       "name": "proprietary software loss input lock-in premium label",
       "description": "Price premium of the vendor lock-in",
       "from": "proprietary software loss input lock-in premium",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Lock-in-Aufschlag des Verlusts durch proprietäre Software",
+          "description": "Preisaufschlag durch den Anbieter-Lock-in"
+        },
+        "it": {
+          "name": "etichetta dell'input sovrapprezzo da lock-in della perdita da software proprietario",
+          "description": "Sovrapprezzo del lock-in del fornitore"
+        },
+        "fr": {
+          "name": "libellé de la saisie prime de verrouillage de la perte due au logiciel propriétaire",
+          "description": "Prime de prix du verrouillage par le fournisseur"
+        },
+        "es": {
+          "name": "etiqueta de la entrada sobreprecio por dependencia de la pérdida por software propietario",
+          "description": "Sobreprecio de la dependencia del proveedor"
+        },
+        "zh": {
+          "name": "专有软件损失锁定溢价输入项标签",
+          "description": "供应商锁定造成的价格溢价"
+        },
+        "ar": {
+          "name": "تسمية مدخل علاوة الارتباط القسري للخسارة بسبب البرمجيات المملوكة",
+          "description": "علاوة السعر الناتجة عن الارتباط القسري بالمورّد"
+        }
+      }
     },
     {
       "name": "proprietary software loss input lock-in premium hint",
       "description": "The share by which the price is above the price with free choice; a study for the European cloud providers finds about 28 % for Office 365 on a third-party cloud {source:Jenny (2023) Unfair Software Licensing Practices}; assumed lower for all software, so that the default gives the 0.1 trillion EUR per year of the start page",
       "from": "proprietary software loss input lock-in premium",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Lock-in-Aufschlag des Verlusts durch proprietäre Software",
+          "description": "Der Anteil, um den der Preis über dem Preis bei freier Wahl liegt; eine Studie für die europäischen Cloud-Anbieter ermittelt rund 28 % für Office 365 in einer Drittanbieter-Cloud {source:Jenny (2023) Unfair Software Licensing Practices}; für alle Software niedriger angenommen, sodass der Standardwert die 0,1 Billionen EUR pro Jahr der Startseite ergibt"
+        },
+        "it": {
+          "name": "suggerimento dell'input sovrapprezzo da lock-in della perdita da software proprietario",
+          "description": "La quota di cui il prezzo supera il prezzo con libera scelta; uno studio per i fornitori europei di servizi cloud rileva circa il 28 % per Office 365 su un cloud di terzi {source:Jenny (2023) Unfair Software Licensing Practices}; ipotizzato più basso per tutto il software, in modo che il valore predefinito dia 0,1 mila miliardi di EUR all'anno come la pagina iniziale"
+        },
+        "fr": {
+          "name": "indication de la saisie prime de verrouillage de la perte due au logiciel propriétaire",
+          "description": "La part dont le prix dépasse le prix en cas de libre choix ; une étude pour les fournisseurs de cloud européens constate environ 28 % pour Office 365 sur un cloud tiers {source:Jenny (2023) Unfair Software Licensing Practices} ; supposée plus faible pour l'ensemble des logiciels, de sorte que la valeur par défaut donne les 0,1 billion d'EUR par an de la page d'accueil"
+        },
+        "es": {
+          "name": "indicación de la entrada sobreprecio por dependencia de la pérdida por software propietario",
+          "description": "La proporción en que el precio supera el precio con libre elección; un estudio para los proveedores europeos de servicios en la nube halla alrededor del 28 % para Office 365 en una nube de terceros {source:Jenny (2023) Unfair Software Licensing Practices}; supuesto más bajo para todo el software, de modo que el valor predeterminado dé los 0,1 billones de EUR al año de la página de inicio"
+        },
+        "zh": {
+          "name": "专有软件损失锁定溢价输入项提示",
+          "description": "价格高于自由选择时价格的比例；一项为欧洲云服务提供商所做的研究发现，在第三方云上使用 Office 365 时约为 28 % {source:Jenny (2023) Unfair Software Licensing Practices}；对所有软件假定一个较低的值，使默认值得出首页的每年 0.1 万亿 EUR"
+        },
+        "ar": {
+          "name": "تلميح مدخل علاوة الارتباط القسري للخسارة بسبب البرمجيات المملوكة",
+          "description": "النسبة التي يزيد بها السعر على السعر في ظل الاختيار الحر؛ وتجد دراسة أُعدّت لمزودي الخدمات السحابية الأوروبيين نحو 28 % لـOffice 365 على سحابة طرف ثالث {source:Jenny (2023) Unfair Software Licensing Practices}؛ وهي مفترضة أدنى لجميع البرمجيات، بحيث تعطي القيمة الافتراضية 0.1 تريليون EUR سنويًا الواردة في الصفحة الرئيسية"
+        }
+      }
     },
     {
       "name": "proprietary software loss input lock-in premium slider",
       "from": "proprietary software loss input lock-in premium",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Lock-in-Aufschlag des Verlusts durch proprietäre Software"
+        },
+        "it": {
+          "name": "cursore dell'input sovrapprezzo da lock-in della perdita da software proprietario"
+        },
+        "fr": {
+          "name": "curseur de la saisie prime de verrouillage de la perte due au logiciel propriétaire"
+        },
+        "es": {
+          "name": "control deslizante de la entrada sobreprecio por dependencia de la pérdida por software propietario"
+        },
+        "zh": {
+          "name": "专有软件损失锁定溢价输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل علاوة الارتباط القسري للخسارة بسبب البرمجيات المملوكة"
+        }
+      }
     },
     {
       "name": "proprietary software loss input lock-in premium order",
       "from": "proprietary software loss input lock-in premium",
       "verb": "is follower of",
-      "to": "proprietary software loss input lock-in share"
+      "to": "proprietary software loss input lock-in share",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Eingabe Lock-in-Aufschlag des Verlusts durch proprietäre Software"
+        },
+        "it": {
+          "name": "ordine dell'input sovrapprezzo da lock-in della perdita da software proprietario"
+        },
+        "fr": {
+          "name": "ordre de la saisie prime de verrouillage de la perte due au logiciel propriétaire"
+        },
+        "es": {
+          "name": "orden de la entrada sobreprecio por dependencia de la pérdida por software propietario"
+        },
+        "zh": {
+          "name": "专有软件损失锁定溢价输入项顺序"
+        },
+        "ar": {
+          "name": "ترتيب مدخل علاوة الارتباط القسري للخسارة بسبب البرمجيات المملوكة"
+        }
+      }
     },
     {
       "name": "proprietary software loss assumptions",
       "from": "proprietary software loss",
       "verb": "has a",
-      "to": "calculator assumption"
+      "to": "calculator assumption",
+      "translations": {
+        "de": {
+          "name": "Annahmen des Verlusts durch proprietäre Software"
+        },
+        "it": {
+          "name": "ipotesi della perdita da software proprietario"
+        },
+        "fr": {
+          "name": "hypothèses de la perte due au logiciel propriétaire"
+        },
+        "es": {
+          "name": "supuestos de la pérdida por software propietario"
+        },
+        "zh": {
+          "name": "专有软件损失假设"
+        },
+        "ar": {
+          "name": "افتراضات الخسارة بسبب البرمجيات المملوكة"
+        }
+      }
     },
     {
       "name": "proprietary software loss assumption world GDP",
       "from": "proprietary software loss assumptions",
       "verb": "has a",
-      "to": "world GDP"
+      "to": "world GDP",
+      "translations": {
+        "de": {
+          "name": "Annahme Welt-BIP des Verlusts durch proprietäre Software"
+        },
+        "it": {
+          "name": "ipotesi PIL mondiale della perdita da software proprietario"
+        },
+        "fr": {
+          "name": "hypothèse PIB mondial de la perte due au logiciel propriétaire"
+        },
+        "es": {
+          "name": "supuesto PIB mundial de la pérdida por software propietario"
+        },
+        "zh": {
+          "name": "专有软件损失世界国内生产总值假设"
+        },
+        "ar": {
+          "name": "افتراض الناتج المحلي الإجمالي العالمي للخسارة بسبب البرمجيات المملوكة"
+        }
+      }
     },
     {
       "name": "proprietary software loss assumption world GDP label",
       "description": "World GDP 2024",
       "from": "proprietary software loss assumption world GDP",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Annahme Welt-BIP des Verlusts durch proprietäre Software",
+          "description": "Welt-BIP 2024"
+        },
+        "it": {
+          "name": "etichetta dell'ipotesi PIL mondiale della perdita da software proprietario",
+          "description": "PIL mondiale 2024"
+        },
+        "fr": {
+          "name": "libellé de l'hypothèse PIB mondial de la perte due au logiciel propriétaire",
+          "description": "PIB mondial 2024"
+        },
+        "es": {
+          "name": "etiqueta del supuesto PIB mundial de la pérdida por software propietario",
+          "description": "PIB mundial 2024"
+        },
+        "zh": {
+          "name": "专有软件损失世界国内生产总值假设标签",
+          "description": "2024 年世界国内生产总值"
+        },
+        "ar": {
+          "name": "تسمية افتراض الناتج المحلي الإجمالي العالمي للخسارة بسبب البرمجيات المملوكة",
+          "description": "الناتج المحلي الإجمالي العالمي 2024"
+        }
+      }
     },
     {
       "name": "proprietary software loss assumption world GDP hint",
       "description": "Trillion EUR as on the start page; the IMF states the 110'047 billion in US dollars {source:IMF World Economic Outlook 2024}",
       "from": "proprietary software loss assumption world GDP",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Annahme Welt-BIP des Verlusts durch proprietäre Software",
+          "description": "Billionen EUR wie auf der Startseite; der IWF gibt die 110.047 Milliarden in US-Dollar an {source:IWF-Weltwirtschaftsausblick 2024}"
+        },
+        "it": {
+          "name": "suggerimento dell'ipotesi PIL mondiale della perdita da software proprietario",
+          "description": "Mila miliardi di EUR come nella pagina iniziale; l'FMI indica i 110.047 miliardi in dollari USA {source:FMI Prospettive dell'economia mondiale 2024}"
+        },
+        "fr": {
+          "name": "indication de l'hypothèse PIB mondial de la perte due au logiciel propriétaire",
+          "description": "Billions d'EUR comme sur la page d'accueil ; le FMI indique les 110 047 milliards en dollars américains {source:FMI Perspectives de l'économie mondiale 2024}"
+        },
+        "es": {
+          "name": "indicación del supuesto PIB mundial de la pérdida por software propietario",
+          "description": "Billones de EUR como en la página de inicio; el FMI indica los 110.047 mil millones en dólares estadounidenses {source:FMI Perspectivas de la economía mundial 2024}"
+        },
+        "zh": {
+          "name": "专有软件损失世界国内生产总值假设提示",
+          "description": "单位为万亿 EUR，与首页相同；国际货币基金组织给出的是以美元计的 110,047 十亿 {source:国际货币基金组织《世界经济展望》2024}"
+        },
+        "ar": {
+          "name": "تلميح افتراض الناتج المحلي الإجمالي العالمي للخسارة بسبب البرمجيات المملوكة",
+          "description": "تريليون EUR كما في الصفحة الرئيسية؛ ويذكر صندوق النقد الدولي مبلغ 110,047 مليار بالدولار الأمريكي {source:صندوق النقد الدولي - آفاق الاقتصاد العالمي 2024}"
+        }
+      }
     },
     {
       "name": "proprietary software loss columns",
       "from": "proprietary software loss",
       "verb": "has a",
-      "to": "calculator result column"
+      "to": "calculator result column",
+      "translations": {
+        "de": {
+          "name": "Spalten des Verlusts durch proprietäre Software"
+        },
+        "it": {
+          "name": "colonne della perdita da software proprietario"
+        },
+        "fr": {
+          "name": "colonnes de la perte due au logiciel propriétaire"
+        },
+        "es": {
+          "name": "columnas de la pérdida por software propietario"
+        },
+        "zh": {
+          "name": "专有软件损失列"
+        },
+        "ar": {
+          "name": "أعمدة الخسارة بسبب البرمجيات المملوكة"
+        }
+      }
     },
     {
       "name": "proprietary software loss columns label",
       "description": "Price premium of the vendor lock-in",
       "from": "proprietary software loss columns",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Spalten des Verlusts durch proprietäre Software",
+          "description": "Preisaufschlag durch den Anbieter-Lock-in"
+        },
+        "it": {
+          "name": "etichetta delle colonne della perdita da software proprietario",
+          "description": "Sovrapprezzo del lock-in del fornitore"
+        },
+        "fr": {
+          "name": "libellé des colonnes de la perte due au logiciel propriétaire",
+          "description": "Prime de prix du verrouillage par le fournisseur"
+        },
+        "es": {
+          "name": "etiqueta de las columnas de la pérdida por software propietario",
+          "description": "Sobreprecio de la dependencia del proveedor"
+        },
+        "zh": {
+          "name": "专有软件损失列标签",
+          "description": "供应商锁定造成的价格溢价"
+        },
+        "ar": {
+          "name": "تسمية أعمدة الخسارة بسبب البرمجيات المملوكة",
+          "description": "علاوة السعر الناتجة عن الارتباط القسري بالمورّد"
+        }
+      }
     },
     {
       "name": "proprietary software loss column world",
       "from": "proprietary software loss columns",
       "verb": "has a",
-      "to": "world"
+      "to": "world",
+      "translations": {
+        "de": {
+          "name": "Spalte Welt des Verlusts durch proprietäre Software"
+        },
+        "it": {
+          "name": "colonna mondo della perdita da software proprietario"
+        },
+        "fr": {
+          "name": "colonne monde de la perte due au logiciel propriétaire"
+        },
+        "es": {
+          "name": "columna mundo de la pérdida por software propietario"
+        },
+        "zh": {
+          "name": "专有软件损失世界列"
+        },
+        "ar": {
+          "name": "عمود العالم للخسارة بسبب البرمجيات المملوكة"
+        }
+      }
     },
     {
       "name": "proprietary software loss column world label",
       "description": "World",
       "from": "proprietary software loss column world",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Spalte Welt des Verlusts durch proprietäre Software",
+          "description": "Welt"
+        },
+        "it": {
+          "name": "etichetta della colonna mondo della perdita da software proprietario",
+          "description": "Mondo"
+        },
+        "fr": {
+          "name": "libellé de la colonne monde de la perte due au logiciel propriétaire",
+          "description": "Monde"
+        },
+        "es": {
+          "name": "etiqueta de la columna mundo de la pérdida por software propietario",
+          "description": "Mundo"
+        },
+        "zh": {
+          "name": "专有软件损失世界列标签",
+          "description": "世界"
+        },
+        "ar": {
+          "name": "تسمية عمود العالم للخسارة بسبب البرمجيات المملوكة",
+          "description": "العالم"
+        }
+      }
     },
     {
       "name": "proprietary software loss row groups",
       "from": "proprietary software loss",
       "verb": "has a",
-      "to": "calculator row group"
+      "to": "calculator row group",
+      "translations": {
+        "de": {
+          "name": "Zeilengruppen des Verlusts durch proprietäre Software"
+        },
+        "it": {
+          "name": "gruppi di righe della perdita da software proprietario"
+        },
+        "fr": {
+          "name": "groupes de lignes de la perte due au logiciel propriétaire"
+        },
+        "es": {
+          "name": "grupos de filas de la pérdida por software propietario"
+        },
+        "zh": {
+          "name": "专有软件损失行组"
+        },
+        "ar": {
+          "name": "مجموعات الصفوف للخسارة بسبب البرمجيات المملوكة"
+        }
+      }
     },
     {
       "name": "proprietary software loss rows vendor lock-in",
       "from": "proprietary software loss row groups",
       "verb": "has a",
-      "to": "vendor lock-in"
+      "to": "vendor lock-in",
+      "translations": {
+        "de": {
+          "name": "Zeilen Anbieter-Lock-in des Verlusts durch proprietäre Software"
+        },
+        "it": {
+          "name": "righe lock-in del fornitore della perdita da software proprietario"
+        },
+        "fr": {
+          "name": "lignes verrouillage par le fournisseur de la perte due au logiciel propriétaire"
+        },
+        "es": {
+          "name": "filas dependencia del proveedor de la pérdida por software propietario"
+        },
+        "zh": {
+          "name": "专有软件损失供应商锁定行"
+        },
+        "ar": {
+          "name": "صفوف الارتباط القسري بالمورّد للخسارة بسبب البرمجيات المملوكة"
+        }
+      }
     },
     {
       "name": "proprietary software loss rows vendor lock-in label",
       "description": "Cost of the vendor lock-in",
       "from": "proprietary software loss rows vendor lock-in",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeilen Anbieter-Lock-in des Verlusts durch proprietäre Software",
+          "description": "Kosten des Anbieter-Lock-ins"
+        },
+        "it": {
+          "name": "etichetta delle righe lock-in del fornitore della perdita da software proprietario",
+          "description": "Costo del lock-in del fornitore"
+        },
+        "fr": {
+          "name": "libellé des lignes verrouillage par le fournisseur de la perte due au logiciel propriétaire",
+          "description": "Coût du verrouillage par le fournisseur"
+        },
+        "es": {
+          "name": "etiqueta de las filas dependencia del proveedor de la pérdida por software propietario",
+          "description": "Coste de la dependencia del proveedor"
+        },
+        "zh": {
+          "name": "专有软件损失供应商锁定行标签",
+          "description": "供应商锁定的成本"
+        },
+        "ar": {
+          "name": "تسمية صفوف الارتباط القسري بالمورّد للخسارة بسبب البرمجيات المملوكة",
+          "description": "تكلفة الارتباط القسري بالمورّد"
+        }
+      }
     },
     {
       "name": "proprietary software loss row locked spending",
       "from": "proprietary software loss rows vendor lock-in",
       "verb": "has a",
-      "to": "proprietary software loss locked spending"
+      "to": "proprietary software loss locked spending",
+      "translations": {
+        "de": {
+          "name": "Zeile gebundene Ausgaben des Verlusts durch proprietäre Software"
+        },
+        "it": {
+          "name": "riga esborso vincolato della perdita da software proprietario"
+        },
+        "fr": {
+          "name": "ligne dépenses captives de la perte due au logiciel propriétaire"
+        },
+        "es": {
+          "name": "fila desembolso cautivo de la pérdida por software propietario"
+        },
+        "zh": {
+          "name": "专有软件损失锁定支出行"
+        },
+        "ar": {
+          "name": "صف الإنفاق المقيد للخسارة بسبب البرمجيات المملوكة"
+        }
+      }
     },
     {
       "name": "proprietary software loss row locked spending label",
       "description": "Software spending under vendor lock-in",
       "from": "proprietary software loss row locked spending",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile gebundene Ausgaben des Verlusts durch proprietäre Software",
+          "description": "Softwareausgaben unter Anbieter-Lock-in"
+        },
+        "it": {
+          "name": "etichetta della riga esborso vincolato della perdita da software proprietario",
+          "description": "Spesa per software soggetta a lock-in del fornitore"
+        },
+        "fr": {
+          "name": "libellé de la ligne dépenses captives de la perte due au logiciel propriétaire",
+          "description": "Dépenses logicielles soumises au verrouillage par le fournisseur"
+        },
+        "es": {
+          "name": "etiqueta de la fila desembolso cautivo de la pérdida por software propietario",
+          "description": "Gasto en software sujeto a dependencia del proveedor"
+        },
+        "zh": {
+          "name": "专有软件损失锁定支出行标签",
+          "description": "处于供应商锁定下的软件支出"
+        },
+        "ar": {
+          "name": "تسمية صف الإنفاق المقيد للخسارة بسبب البرمجيات المملوكة",
+          "description": "الإنفاق على البرمجيات الخاضع للارتباط القسري بالمورّد"
+        }
+      }
     },
     {
       "name": "proprietary software loss row locked spending hint",
       "description": "trillion EUR: the world software spending times the share under vendor lock-in",
       "from": "proprietary software loss row locked spending",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile gebundene Ausgaben des Verlusts durch proprietäre Software",
+          "description": "Billionen EUR: die weltweiten Softwareausgaben mal den Anteil unter Anbieter-Lock-in"
+        },
+        "it": {
+          "name": "suggerimento della riga esborso vincolato della perdita da software proprietario",
+          "description": "mila miliardi di EUR: la spesa mondiale per software per la quota soggetta a lock-in del fornitore"
+        },
+        "fr": {
+          "name": "indication de la ligne dépenses captives de la perte due au logiciel propriétaire",
+          "description": "billions d'EUR : les dépenses logicielles mondiales multipliées par la part soumise au verrouillage par le fournisseur"
+        },
+        "es": {
+          "name": "indicación de la fila desembolso cautivo de la pérdida por software propietario",
+          "description": "billones de EUR: el gasto mundial en software por la proporción sujeta a dependencia del proveedor"
+        },
+        "zh": {
+          "name": "专有软件损失锁定支出行提示",
+          "description": "万亿 EUR：全球软件支出乘以处于供应商锁定下的份额"
+        },
+        "ar": {
+          "name": "تلميح صف الإنفاق المقيد للخسارة بسبب البرمجيات المملوكة",
+          "description": "تريليون EUR: الإنفاق العالمي على البرمجيات مضروبًا في الحصة الخاضعة للارتباط القسري بالمورّد"
+        }
+      }
     },
     {
       "name": "proprietary software loss row per year",
       "from": "proprietary software loss rows vendor lock-in",
       "verb": "has a",
-      "to": "proprietary software loss per year"
+      "to": "proprietary software loss per year",
+      "translations": {
+        "de": {
+          "name": "Zeile Jahreswert des Verlusts durch proprietäre Software"
+        },
+        "it": {
+          "name": "riga valore annuo della perdita da software proprietario"
+        },
+        "fr": {
+          "name": "ligne valeur annuelle de la perte due au logiciel propriétaire"
+        },
+        "es": {
+          "name": "fila valor anual de la pérdida por software propietario"
+        },
+        "zh": {
+          "name": "专有软件损失年度值行"
+        },
+        "ar": {
+          "name": "صف القيمة السنوية للخسارة بسبب البرمجيات المملوكة"
+        }
+      }
     },
     {
       "name": "proprietary software loss row per year label",
       "description": "Potential loss per year",
       "from": "proprietary software loss row per year",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile Jahreswert des Verlusts durch proprietäre Software",
+          "description": "Potenzieller Verlust pro Jahr"
+        },
+        "it": {
+          "name": "etichetta della riga valore annuo della perdita da software proprietario",
+          "description": "Perdita potenziale all'anno"
+        },
+        "fr": {
+          "name": "libellé de la ligne valeur annuelle de la perte due au logiciel propriétaire",
+          "description": "Perte potentielle par an"
+        },
+        "es": {
+          "name": "etiqueta de la fila valor anual de la pérdida por software propietario",
+          "description": "Pérdida potencial al año"
+        },
+        "zh": {
+          "name": "专有软件损失年度值行标签",
+          "description": "每年潜在损失"
+        },
+        "ar": {
+          "name": "تسمية صف القيمة السنوية للخسارة بسبب البرمجيات المملوكة",
+          "description": "الخسارة المحتملة سنويًا"
+        }
+      }
     },
     {
       "name": "proprietary software loss row per year hint",
       "description": "trillion EUR: the locked spending times the price premium; with the default inputs 0.1 = 110.05 times 0.09 %, the number of the proprietary software row of the start page",
       "from": "proprietary software loss row per year",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile Jahreswert des Verlusts durch proprietäre Software",
+          "description": "Billionen EUR: die gebundenen Ausgaben mal den Preisaufschlag; mit den Standardeingaben 0,1 = 110,05 mal 0,09 %, die Zahl der Zeile proprietäre Software der Startseite"
+        },
+        "it": {
+          "name": "suggerimento della riga valore annuo della perdita da software proprietario",
+          "description": "mila miliardi di EUR: l'esborso vincolato per il sovrapprezzo; con gli input predefiniti 0,1 = 110,05 per 0,09 %, il numero della riga del software proprietario della pagina iniziale"
+        },
+        "fr": {
+          "name": "indication de la ligne valeur annuelle de la perte due au logiciel propriétaire",
+          "description": "billions d'EUR : les dépenses captives multipliées par la prime de prix ; avec les saisies par défaut 0,1 = 110,05 fois 0,09 %, le chiffre de la ligne du logiciel propriétaire de la page d'accueil"
+        },
+        "es": {
+          "name": "indicación de la fila valor anual de la pérdida por software propietario",
+          "description": "billones de EUR: el desembolso cautivo por el sobreprecio; con las entradas predeterminadas 0,1 = 110,05 por 0,09 %, la cifra de la fila del software propietario de la página de inicio"
+        },
+        "zh": {
+          "name": "专有软件损失年度值行提示",
+          "description": "万亿 EUR：锁定支出乘以价格溢价；使用默认输入时 0.1 = 110.05 乘以 0.09 %，即首页专有软件一行的数字"
+        },
+        "ar": {
+          "name": "تلميح صف القيمة السنوية للخسارة بسبب البرمجيات المملوكة",
+          "description": "تريليون EUR: الإنفاق المقيد مضروبًا في علاوة السعر؛ ومع المدخلات الافتراضية 0.1 = 110.05 مضروبًا في 0.09 %، وهو رقم صف البرمجيات المملوكة في الصفحة الرئيسية"
+        }
+      }
     },
     {
       "name": "proprietary software loss row per year highlight",
       "from": "proprietary software loss row per year",
       "verb": "has a",
-      "to": "calculator highlight"
+      "to": "calculator highlight",
+      "translations": {
+        "de": {
+          "name": "Hervorhebung der Zeile Jahreswert des Verlusts durch proprietäre Software"
+        },
+        "it": {
+          "name": "evidenziazione della riga valore annuo della perdita da software proprietario"
+        },
+        "fr": {
+          "name": "mise en évidence de la ligne valeur annuelle de la perte due au logiciel propriétaire"
+        },
+        "es": {
+          "name": "resaltado de la fila valor anual de la pérdida por software propietario"
+        },
+        "zh": {
+          "name": "专有软件损失年度值行突出显示"
+        },
+        "ar": {
+          "name": "إبراز صف القيمة السنوية للخسارة بسبب البرمجيات المملوكة"
+        }
+      }
     },
     {
       "name": "proprietary software loss row per year order",
       "from": "proprietary software loss row per year",
       "verb": "is follower of",
-      "to": "proprietary software loss row locked spending"
+      "to": "proprietary software loss row locked spending",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeile Jahreswert des Verlusts durch proprietäre Software"
+        },
+        "it": {
+          "name": "ordine della riga valore annuo della perdita da software proprietario"
+        },
+        "fr": {
+          "name": "ordre de la ligne valeur annuelle de la perte due au logiciel propriétaire"
+        },
+        "es": {
+          "name": "orden de la fila valor anual de la pérdida por software propietario"
+        },
+        "zh": {
+          "name": "专有软件损失年度值行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صف القيمة السنوية للخسارة بسبب البرمجيات المملوكة"
+        }
+      }
     },
     {
       "name": "proprietary software loss row share",
       "from": "proprietary software loss rows vendor lock-in",
       "verb": "has a",
-      "to": "proprietary software loss share"
+      "to": "proprietary software loss share",
+      "translations": {
+        "de": {
+          "name": "Zeile Anteil des Verlusts durch proprietäre Software"
+        },
+        "it": {
+          "name": "riga quota della perdita da software proprietario"
+        },
+        "fr": {
+          "name": "ligne quote-part de la perte due au logiciel propriétaire"
+        },
+        "es": {
+          "name": "fila cuota de la pérdida por software propietario"
+        },
+        "zh": {
+          "name": "专有软件损失份额行"
+        },
+        "ar": {
+          "name": "صف الحصة للخسارة بسبب البرمجيات المملوكة"
+        }
+      }
     },
     {
       "name": "proprietary software loss row share label",
       "description": "Loss in percent of the world GDP",
       "from": "proprietary software loss row share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile Anteil des Verlusts durch proprietäre Software",
+          "description": "Verlust in Prozent des Welt-BIP"
+        },
+        "it": {
+          "name": "etichetta della riga quota della perdita da software proprietario",
+          "description": "Perdita in percentuale del PIL mondiale"
+        },
+        "fr": {
+          "name": "libellé de la ligne quote-part de la perte due au logiciel propriétaire",
+          "description": "Perte en pourcentage du PIB mondial"
+        },
+        "es": {
+          "name": "etiqueta de la fila cuota de la pérdida por software propietario",
+          "description": "Pérdida en porcentaje del PIB mundial"
+        },
+        "zh": {
+          "name": "专有软件损失份额行标签",
+          "description": "损失占世界国内生产总值的百分比"
+        },
+        "ar": {
+          "name": "تسمية صف الحصة للخسارة بسبب البرمجيات المملوكة",
+          "description": "الخسارة بالنسبة المئوية من الناتج المحلي الإجمالي العالمي"
+        }
+      }
     },
     {
       "name": "proprietary software loss row share hint",
       "description": "the potential loss per year divided by the world GDP",
       "from": "proprietary software loss row share",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile Anteil des Verlusts durch proprietäre Software",
+          "description": "der potenzielle Verlust pro Jahr geteilt durch das Welt-BIP"
+        },
+        "it": {
+          "name": "suggerimento della riga quota della perdita da software proprietario",
+          "description": "la perdita potenziale all'anno divisa per il PIL mondiale"
+        },
+        "fr": {
+          "name": "indication de la ligne quote-part de la perte due au logiciel propriétaire",
+          "description": "la perte potentielle par an divisée par le PIB mondial"
+        },
+        "es": {
+          "name": "indicación de la fila cuota de la pérdida por software propietario",
+          "description": "la pérdida potencial al año dividida por el PIB mundial"
+        },
+        "zh": {
+          "name": "专有软件损失份额行提示",
+          "description": "每年潜在损失除以世界国内生产总值"
+        },
+        "ar": {
+          "name": "تلميح صف الحصة للخسارة بسبب البرمجيات المملوكة",
+          "description": "الخسارة المحتملة سنويًا مقسومة على الناتج المحلي الإجمالي العالمي"
+        }
+      }
     },
     {
       "name": "proprietary software loss row share order",
       "from": "proprietary software loss row share",
       "verb": "is follower of",
-      "to": "proprietary software loss row per year"
+      "to": "proprietary software loss row per year",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeile Anteil des Verlusts durch proprietäre Software"
+        },
+        "it": {
+          "name": "ordine della riga quota della perdita da software proprietario"
+        },
+        "fr": {
+          "name": "ordre de la ligne quote-part de la perte due au logiciel propriétaire"
+        },
+        "es": {
+          "name": "orden de la fila cuota de la pérdida por software propietario"
+        },
+        "zh": {
+          "name": "专有软件损失份额行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صف الحصة للخسارة بسبب البرمجيات المملوكة"
+        }
+      }
     },
     {
       "name": "proprietary software loss detail tables",
       "from": "proprietary software loss",
       "verb": "has a",
-      "to": "calculator detail table"
+      "to": "calculator detail table",
+      "translations": {
+        "de": {
+          "name": "Detailtabellen des Verlusts durch proprietäre Software"
+        },
+        "it": {
+          "name": "tabelle di dettaglio della perdita da software proprietario"
+        },
+        "fr": {
+          "name": "tableaux de détail de la perte due au logiciel propriétaire"
+        },
+        "es": {
+          "name": "tablas de detalle de la pérdida por software propietario"
+        },
+        "zh": {
+          "name": "专有软件损失明细表"
+        },
+        "ar": {
+          "name": "جداول التفاصيل للخسارة بسبب البرمجيات المملوكة"
+        }
+      }
     },
     {
       "name": "proprietary software loss detail tables label",
       "description": "Notes and sources",
       "from": "proprietary software loss detail tables",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Detailtabellen des Verlusts durch proprietäre Software",
+          "description": "Anmerkungen und Quellen"
+        },
+        "it": {
+          "name": "etichetta delle tabelle di dettaglio della perdita da software proprietario",
+          "description": "Note e fonti"
+        },
+        "fr": {
+          "name": "libellé des tableaux de détail de la perte due au logiciel propriétaire",
+          "description": "Notes et sources"
+        },
+        "es": {
+          "name": "etiqueta de las tablas de detalle de la pérdida por software propietario",
+          "description": "Notas y fuentes"
+        },
+        "zh": {
+          "name": "专有软件损失明细表标签",
+          "description": "注释和来源"
+        },
+        "ar": {
+          "name": "تسمية جداول التفاصيل للخسارة بسبب البرمجيات المملوكة",
+          "description": "ملاحظات ومصادر"
+        }
+      }
     },
     {
       "name": "proprietary software loss notes",
       "from": "proprietary software loss",
       "verb": "has a",
-      "to": "calculator note"
+      "to": "calculator note",
+      "translations": {
+        "de": {
+          "name": "Anmerkungen des Verlusts durch proprietäre Software"
+        },
+        "it": {
+          "name": "note della perdita da software proprietario"
+        },
+        "fr": {
+          "name": "notes de la perte due au logiciel propriétaire"
+        },
+        "es": {
+          "name": "notas de la pérdida por software propietario"
+        },
+        "zh": {
+          "name": "专有软件损失注释"
+        },
+        "ar": {
+          "name": "ملاحظات الخسارة بسبب البرمجيات المملوكة"
+        }
+      }
     },
     {
       "name": "proprietary software loss notes label",
       "description": "Notes",
       "from": "proprietary software loss notes",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkungen des Verlusts durch proprietäre Software",
+          "description": "Anmerkungen"
+        },
+        "it": {
+          "name": "etichetta delle note della perdita da software proprietario",
+          "description": "Note"
+        },
+        "fr": {
+          "name": "libellé des notes de la perte due au logiciel propriétaire",
+          "description": "Notes"
+        },
+        "es": {
+          "name": "etiqueta de las notas de la pérdida por software propietario",
+          "description": "Notas"
+        },
+        "zh": {
+          "name": "专有软件损失注释标签",
+          "description": "注释"
+        },
+        "ar": {
+          "name": "تسمية ملاحظات الخسارة بسبب البرمجيات المملوكة",
+          "description": "ملاحظات"
+        }
+      }
     },
     {
       "name": "proprietary software loss note premium",
       "description": "No study states the price premium of the vendor lock-in for all software. A study for CISPE, the association of the European cloud providers, finds that the repurchase of the Office 365 licences for a third-party cloud cost the European customers about 560 million EUR in the first year, a surcharge of about 28 percent on the Office 365 revenue, and that the licence surcharges on SQL Server outside of Azure cost the customers in the European Union about 1 billion EUR {source:Jenny (2023) Unfair Software Licensing Practices}; the study is paid by competitors of the vendor. Microsoft raises the list prices of Microsoft 365 by 5 to 25 percent from July 2026 {source:Microsoft (2025) Microsoft 365 packaging and pricing updates 2026}. Schleswig-Holstein expects to save more than 15 million EUR of licence costs per year by open-source software, against 9 million EUR of one-time investments {source:Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich}. The default premium of 15 % is an assumption below the surcharge of the study, because not every licence price is raised to the limit.",
       "from": "proprietary software loss notes",
       "verb": "has a",
-      "to": "proprietary software loss lock-in premium"
+      "to": "proprietary software loss lock-in premium",
+      "translations": {
+        "de": {
+          "name": "Anmerkung Aufschlag des Verlusts durch proprietäre Software",
+          "description": "Keine Studie nennt den Preisaufschlag durch den Anbieter-Lock-in für alle Software. Eine Studie für CISPE, den Verband der europäischen Cloud-Anbieter, stellt fest, dass der Neukauf der Office-365-Lizenzen für eine Drittanbieter-Cloud die europäischen Kunden im ersten Jahr rund 560 Millionen EUR kostete, ein Aufschlag von rund 28 Prozent auf den Office-365-Umsatz, und dass die Lizenzaufschläge auf SQL Server außerhalb von Azure die Kunden in der Europäischen Union rund 1 Milliarde EUR kosten {source:Jenny (2023) Unfair Software Licensing Practices}; die Studie ist von Wettbewerbern des Anbieters bezahlt. Microsoft erhöht die Listenpreise von Microsoft 365 ab Juli 2026 um 5 bis 25 Prozent {source:Microsoft (2025) Microsoft 365 packaging and pricing updates 2026}. Schleswig-Holstein erwartet, durch Open-Source-Software mehr als 15 Millionen EUR Lizenzkosten pro Jahr einzusparen, bei einmaligen Investitionen von 9 Millionen EUR {source:Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich}. Der Standardaufschlag von 15 % ist eine Annahme unter dem Aufschlag der Studie, weil nicht jeder Lizenzpreis bis an die Grenze angehoben wird."
+        },
+        "it": {
+          "name": "nota sovrapprezzo della perdita da software proprietario",
+          "description": "Nessuno studio indica il sovrapprezzo del lock-in del fornitore per tutto il software. Uno studio per CISPE, l'associazione dei fornitori europei di servizi cloud, rileva che il riacquisto delle licenze Office 365 per un cloud di terzi è costato ai clienti europei circa 560 milioni di EUR nel primo anno, un sovrapprezzo di circa il 28 per cento sul fatturato di Office 365, e che i sovrapprezzi di licenza su SQL Server al di fuori di Azure costano ai clienti dell'Unione europea circa 1 miliardo di EUR {source:Jenny (2023) Unfair Software Licensing Practices}; lo studio è pagato da concorrenti del fornitore. Microsoft aumenta i prezzi di listino di Microsoft 365 dal 5 al 25 per cento a partire da luglio 2026 {source:Microsoft (2025) Microsoft 365 packaging and pricing updates 2026}. Lo Schleswig-Holstein prevede di risparmiare più di 15 milioni di EUR all'anno di costi di licenza grazie al software open source, a fronte di 9 milioni di EUR di investimenti una tantum {source:Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich}. Il sovrapprezzo predefinito del 15 % è un'ipotesi inferiore al sovrapprezzo dello studio, perché non tutti i prezzi di licenza vengono alzati fino al limite."
+        },
+        "fr": {
+          "name": "note prime de la perte due au logiciel propriétaire",
+          "description": "Aucune étude n'indique la prime de prix du verrouillage par le fournisseur pour l'ensemble des logiciels. Une étude pour le CISPE, l'association des fournisseurs de cloud européens, constate que le rachat des licences Office 365 pour un cloud tiers a coûté aux clients européens environ 560 millions d'EUR la première année, soit un surcoût d'environ 28 pour cent sur le chiffre d'affaires d'Office 365, et que les surcoûts de licence sur SQL Server en dehors d'Azure coûtent aux clients de l'Union européenne environ 1 milliard d'EUR {source:Jenny (2023) Unfair Software Licensing Practices} ; l'étude est financée par des concurrents du fournisseur. Microsoft augmente les prix catalogue de Microsoft 365 de 5 à 25 pour cent à partir de juillet 2026 {source:Microsoft (2025) Microsoft 365 packaging and pricing updates 2026}. Le Schleswig-Holstein prévoit d'économiser plus de 15 millions d'EUR de coûts de licence par an grâce aux logiciels open source, contre 9 millions d'EUR d'investissements ponctuels {source:Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich}. La prime par défaut de 15 % est une hypothèse inférieure au surcoût de l'étude, car tous les prix de licence ne sont pas relevés jusqu'à la limite."
+        },
+        "es": {
+          "name": "nota sobreprecio de la pérdida por software propietario",
+          "description": "Ningún estudio indica el sobreprecio de la dependencia del proveedor para todo el software. Un estudio para CISPE, la asociación de los proveedores europeos de servicios en la nube, halla que la recompra de las licencias de Office 365 para una nube de terceros costó a los clientes europeos unos 560 millones de EUR el primer año, un recargo de alrededor del 28 por ciento sobre los ingresos de Office 365, y que los recargos de licencia sobre SQL Server fuera de Azure cuestan a los clientes de la Unión Europea unos mil millones de EUR {source:Jenny (2023) Unfair Software Licensing Practices}; el estudio lo pagan competidores del proveedor. Microsoft sube los precios de lista de Microsoft 365 entre un 5 y un 25 por ciento a partir de julio de 2026 {source:Microsoft (2025) Microsoft 365 packaging and pricing updates 2026}. Schleswig-Holstein prevé ahorrar más de 15 millones de EUR de costes de licencias al año gracias al software de código abierto, frente a 9 millones de EUR de inversiones únicas {source:Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich}. El sobreprecio predeterminado del 15 % es un supuesto inferior al recargo del estudio, porque no todos los precios de licencia se suben hasta el límite."
+        },
+        "zh": {
+          "name": "专有软件损失溢价注释",
+          "description": "没有研究给出针对所有软件的供应商锁定价格溢价。一项为欧洲云服务提供商协会 CISPE 所做的研究发现，为在第三方云上使用而重新购买 Office 365 许可证，在第一年使欧洲客户花费约 5.6 亿 EUR，相当于对 Office 365 收入加收约 28% 的费用；而在 Azure 之外使用 SQL Server 的许可证附加费使欧盟客户花费约 10 亿 EUR {source:Jenny (2023) Unfair Software Licensing Practices}；该研究由该供应商的竞争对手资助。Microsoft 自 2026 年 7 月起将 Microsoft 365 的标价提高 5% 至 25% {source:Microsoft (2025) Microsoft 365 packaging and pricing updates 2026}。石勒苏益格-荷尔斯泰因州预计通过开源软件每年节省超过 1,500 万 EUR 的许可证费用，而一次性投资为 900 万 EUR {source:Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich}。默认溢价 15 % 是一个低于该研究附加费的假设，因为并非每个许可证价格都被提高到极限。"
+        },
+        "ar": {
+          "name": "ملاحظة العلاوة للخسارة بسبب البرمجيات المملوكة",
+          "description": "لا تذكر أي دراسة علاوة السعر الناتجة عن الارتباط القسري بالمورّد لجميع البرمجيات. وتجد دراسة أُعدّت لصالح CISPE، رابطة مزودي الخدمات السحابية الأوروبيين، أن إعادة شراء تراخيص Office 365 للاستخدام على سحابة طرف ثالث كلّفت العملاء الأوروبيين نحو 560 مليون EUR في السنة الأولى، أي رسمًا إضافيًا يبلغ نحو 28 في المئة على إيرادات Office 365، وأن رسوم الترخيص الإضافية على SQL Server خارج Azure تكلّف العملاء في الاتحاد الأوروبي نحو 1 مليار EUR {source:Jenny (2023) Unfair Software Licensing Practices}؛ وقد موّل الدراسةَ منافسو المورّد. وترفع Microsoft أسعار القائمة لـMicrosoft 365 بنسبة 5 إلى 25 في المئة اعتبارًا من يوليو 2026 {source:Microsoft (2025) Microsoft 365 packaging and pricing updates 2026}. وتتوقع شليسفيغ هولشتاين توفير أكثر من 15 مليون EUR من تكاليف التراخيص سنويًا بفضل البرمجيات مفتوحة المصدر، مقابل استثمارات لمرة واحدة قدرها 9 ملايين EUR {source:Schleswig-Holstein (2025) Digitale Souveränität ist möglich und wirtschaftlich}. والعلاوة الافتراضية البالغة 15 % افتراض أدنى من الرسم الإضافي الوارد في الدراسة، لأنه لا يُرفع كل سعر ترخيص إلى أقصى حد."
+        }
+      }
     },
     {
       "name": "proprietary software loss note premium label",
       "description": "Why the premium is uncertain",
       "from": "proprietary software loss note premium",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkung Aufschlag des Verlusts durch proprietäre Software",
+          "description": "Warum der Aufschlag unsicher ist"
+        },
+        "it": {
+          "name": "etichetta della nota sovrapprezzo della perdita da software proprietario",
+          "description": "Perché il sovrapprezzo è incerto"
+        },
+        "fr": {
+          "name": "libellé de la note prime de la perte due au logiciel propriétaire",
+          "description": "Pourquoi la prime est incertaine"
+        },
+        "es": {
+          "name": "etiqueta de la nota sobreprecio de la pérdida por software propietario",
+          "description": "Por qué el sobreprecio es incierto"
+        },
+        "zh": {
+          "name": "专有软件损失溢价注释标签",
+          "description": "为什么溢价不确定"
+        },
+        "ar": {
+          "name": "تسمية ملاحظة العلاوة للخسارة بسبب البرمجيات المملوكة",
+          "description": "لماذا العلاوة غير مؤكدة"
+        }
+      }
     },
     {
       "name": "proprietary software loss note model limits",
       "description": "one price premium and one lock-in share for all software of the world; the premium is counted as a loss although most of it is a transfer from the customers to the vendors, because the start page counts what the customers could save; the forced hardware upgrades, the one-time switching costs, the missing verifiability and the security risks of closed code are left out (see the reasons of proprietary software); the software spending is the forecast of 2024 and the world GDP of 2024, which the IMF states in US dollars, is used as EUR like on the start page",
       "from": "proprietary software loss notes",
       "verb": "has a",
-      "to": "model limits"
+      "to": "model limits",
+      "translations": {
+        "de": {
+          "name": "Anmerkung Grenzen des Modells des Verlusts durch proprietäre Software",
+          "description": "ein Preisaufschlag und ein Lock-in-Anteil für alle Software der Welt; der Aufschlag wird als Verlust gezählt, obwohl er größtenteils ein Transfer von den Kunden zu den Anbietern ist, weil die Startseite zählt, was die Kunden sparen könnten; die erzwungenen Hardware-Aufrüstungen, die einmaligen Wechselkosten, die fehlende Überprüfbarkeit und die Sicherheitsrisiken von geschlossenem Code bleiben außen vor (siehe die Ursachen proprietärer Software); die Softwareausgaben sind die Prognose für 2024, und das Welt-BIP von 2024, das der IWF in US-Dollar angibt, wird wie auf der Startseite als EUR verwendet"
+        },
+        "it": {
+          "name": "nota limiti del modello della perdita da software proprietario",
+          "description": "un solo sovrapprezzo e una sola quota di lock-in per tutto il software del mondo; il sovrapprezzo è contato come perdita anche se in gran parte è un trasferimento dai clienti ai fornitori, perché la pagina iniziale conta ciò che i clienti potrebbero risparmiare; gli aggiornamenti hardware forzati, i costi di passaggio una tantum, la mancanza di verificabilità e i rischi per la sicurezza del codice chiuso sono esclusi (vedi i motivi del software proprietario); la spesa per software è la previsione per il 2024 e il PIL mondiale del 2024, che l'FMI indica in dollari USA, è usato come EUR come nella pagina iniziale"
+        },
+        "fr": {
+          "name": "note limites du modèle de la perte due au logiciel propriétaire",
+          "description": "une seule prime de prix et une seule part sous verrouillage pour tous les logiciels du monde ; la prime est comptée comme une perte bien qu'elle soit en majeure partie un transfert des clients vers les fournisseurs, car la page d'accueil compte ce que les clients pourraient économiser ; les mises à niveau matérielles forcées, les coûts de changement ponctuels, l'absence de vérifiabilité et les risques de sécurité du code fermé sont laissés de côté (voir les raisons du logiciel propriétaire) ; les dépenses logicielles sont la prévision pour 2024, et le PIB mondial de 2024, que le FMI indique en dollars américains, est utilisé comme EUR comme sur la page d'accueil"
+        },
+        "es": {
+          "name": "nota límites del modelo de la pérdida por software propietario",
+          "description": "un único sobreprecio y una única cuota de dependencia para todo el software del mundo; el sobreprecio se cuenta como pérdida aunque en su mayor parte es una transferencia de los clientes a los proveedores, porque la página de inicio cuenta lo que los clientes podrían ahorrar; las actualizaciones de hardware forzadas, los costes de cambio únicos, la falta de verificabilidad y los riesgos de seguridad del código cerrado quedan fuera (véanse los motivos del software propietario); el gasto en software es la previsión de 2024, y el PIB mundial de 2024, que el FMI indica en dólares estadounidenses, se usa como EUR como en la página de inicio"
+        },
+        "zh": {
+          "name": "专有软件损失模型局限注释",
+          "description": "对全世界所有软件只用一个价格溢价和一个锁定份额；溢价被计为损失，尽管其中大部分是从客户到供应商的转移，因为首页计算的是客户可以节省的部分；被迫的硬件升级、一次性转换成本、缺乏可验证性以及封闭代码的安全风险均未计入（见专有软件成因）；软件支出为 2024 年的预测值，国际货币基金组织以美元给出的 2024 年世界国内生产总值，与首页一样按 EUR 使用"
+        },
+        "ar": {
+          "name": "ملاحظة حدود النموذج للخسارة بسبب البرمجيات المملوكة",
+          "description": "علاوة سعر واحدة وحصة ارتباط قسري واحدة لجميع برمجيات العالم؛ وتُحتسب العلاوة خسارةً مع أن معظمها تحويل من العملاء إلى المورّدين، لأن الصفحة الرئيسية تحتسب ما يمكن للعملاء توفيره؛ وتُستبعد ترقيات العتاد القسرية، وتكاليف التحويل لمرة واحدة، وانعدام إمكانية التحقق، والمخاطر الأمنية للشيفرة المغلقة (انظر مسببات البرمجيات المملوكة)؛ والإنفاق على البرمجيات هو توقعات عام 2024، ويُستخدم الناتج المحلي الإجمالي العالمي لعام 2024، الذي يذكره صندوق النقد الدولي بالدولار الأمريكي، بوصفه EUR كما في الصفحة الرئيسية"
+        }
+      }
     },
     {
       "name": "proprietary software loss note model limits label",
       "description": "Model limits",
       "from": "proprietary software loss note model limits",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkung Grenzen des Modells des Verlusts durch proprietäre Software",
+          "description": "Grenzen des Modells"
+        },
+        "it": {
+          "name": "etichetta della nota limiti del modello della perdita da software proprietario",
+          "description": "Limiti del modello"
+        },
+        "fr": {
+          "name": "libellé de la note limites du modèle de la perte due au logiciel propriétaire",
+          "description": "Limites du modèle"
+        },
+        "es": {
+          "name": "etiqueta de la nota límites del modelo de la pérdida por software propietario",
+          "description": "Límites del modelo"
+        },
+        "zh": {
+          "name": "专有软件损失模型局限注释标签",
+          "description": "模型局限"
+        },
+        "ar": {
+          "name": "تسمية ملاحظة حدود النموذج للخسارة بسبب البرمجيات المملوكة",
+          "description": "حدود النموذج"
+        }
+      }
     },
     {
       "name": "proprietary software loss note model limits order",
       "from": "proprietary software loss note model limits",
       "verb": "is follower of",
-      "to": "proprietary software loss note premium"
+      "to": "proprietary software loss note premium",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Anmerkung Grenzen des Modells des Verlusts durch proprietäre Software"
+        },
+        "it": {
+          "name": "ordine della nota limiti del modello della perdita da software proprietario"
+        },
+        "fr": {
+          "name": "ordre de la note limites du modèle de la perte due au logiciel propriétaire"
+        },
+        "es": {
+          "name": "orden de la nota límites del modelo de la pérdida por software propietario"
+        },
+        "zh": {
+          "name": "专有软件损失模型局限注释顺序"
+        },
+        "ar": {
+          "name": "ترتيب ملاحظة حدود النموذج للخسارة بسبب البرمجيات المملوكة"
+        }
+      }
     }
   ],
   "formulas": [
@@ -773,32 +2249,162 @@
       "assigned": [
         "proprietary software loss software spending",
         "proprietary software loss lock-in share"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für die gebundenen Ausgaben des Verlusts durch proprietäre Software",
+          "description": "die Softwareausgaben unter Anbieter-Lock-in: die weltweiten Softwareausgaben mal den Anteil davon, der für proprietäre Software bezahlt wird, die sich ohne eine kostspielige Migration nicht verlassen lässt"
+        },
+        "it": {
+          "name": "formula dell'esborso vincolato della perdita da software proprietario",
+          "description": "la spesa per software soggetta a lock-in del fornitore: la spesa mondiale per software per la sua quota pagata per software proprietario che non può essere abbandonato senza una migrazione costosa"
+        },
+        "fr": {
+          "name": "formule des dépenses captives de la perte due au logiciel propriétaire",
+          "description": "les dépenses logicielles soumises au verrouillage par le fournisseur : les dépenses logicielles mondiales multipliées par leur part consacrée à des logiciels propriétaires qui ne peuvent pas être quittés sans une migration coûteuse"
+        },
+        "es": {
+          "name": "fórmula del desembolso cautivo de la pérdida por software propietario",
+          "description": "el gasto en software sujeto a dependencia del proveedor: el gasto mundial en software por la proporción de él que se paga por software propietario que no se puede abandonar sin una migración costosa"
+        },
+        "zh": {
+          "name": "专有软件损失锁定支出公式",
+          "description": "处于供应商锁定下的软件支出：全球软件支出乘以其中用于若不进行昂贵迁移就无法离开的专有软件的份额"
+        },
+        "ar": {
+          "name": "صيغة الإنفاق المقيد للخسارة بسبب البرمجيات المملوكة",
+          "description": "الإنفاق على البرمجيات الخاضع للارتباط القسري بالمورّد: الإنفاق العالمي على البرمجيات مضروبًا في حصته التي تُدفع مقابل برمجيات مملوكة لا يمكن تركها دون ترحيل مكلف"
+        }
+      }
     },
     {
       "name": "proprietary software loss per year formula",
       "description": "the price premium of the vendor lock-in: the software spending under vendor lock-in times the share by which its price is above the price with free choice gives the potential loss of proprietary software per year",
       "expression": "\"proprietary software loss per year\",\"trillion\",\"EUR\" = \"proprietary software loss locked spending\" * \"proprietary software loss lock-in premium\"",
-      "assigned_word": "proprietary software loss lock-in premium"
+      "assigned_word": "proprietary software loss lock-in premium",
+      "translations": {
+        "de": {
+          "name": "Formel für den Verlust durch proprietäre Software pro Jahr",
+          "description": "der Preisaufschlag durch den Anbieter-Lock-in: die Softwareausgaben unter Anbieter-Lock-in mal den Anteil, um den ihr Preis über dem Preis bei freier Wahl liegt, ergibt den potenziellen Verlust durch proprietäre Software pro Jahr"
+        },
+        "it": {
+          "name": "formula della perdita da software proprietario all'anno",
+          "description": "il sovrapprezzo del lock-in del fornitore: la spesa per software soggetta a lock-in del fornitore per la quota di cui il suo prezzo supera il prezzo con libera scelta dà la perdita potenziale da software proprietario all'anno"
+        },
+        "fr": {
+          "name": "formule de la perte due au logiciel propriétaire par an",
+          "description": "la prime de prix du verrouillage par le fournisseur : les dépenses logicielles soumises au verrouillage par le fournisseur multipliées par la part dont leur prix dépasse le prix en cas de libre choix donnent la perte potentielle due au logiciel propriétaire par an"
+        },
+        "es": {
+          "name": "fórmula de la pérdida por software propietario al año",
+          "description": "el sobreprecio de la dependencia del proveedor: el gasto en software sujeto a dependencia del proveedor por la proporción en que su precio supera el precio con libre elección da la pérdida potencial por software propietario al año"
+        },
+        "zh": {
+          "name": "专有软件年度损失公式",
+          "description": "供应商锁定造成的价格溢价：处于供应商锁定下的软件支出乘以其价格高于自由选择时价格的比例，得出专有软件每年造成的潜在损失"
+        },
+        "ar": {
+          "name": "صيغة الخسارة السنوية بسبب البرمجيات المملوكة",
+          "description": "علاوة السعر الناتجة عن الارتباط القسري بالمورّد: الإنفاق على البرمجيات الخاضع للارتباط القسري بالمورّد مضروبًا في النسبة التي يزيد بها سعره على السعر في ظل الاختيار الحر يعطي الخسارة المحتملة بسبب البرمجيات المملوكة سنويًا"
+        }
+      }
     },
     {
       "name": "proprietary software loss share formula",
       "description": "the potential loss per year divided by the world GDP gives the share of the world GDP that proprietary software costs per year",
       "expression": "\"proprietary software loss share\",\"percent\" = \"proprietary software loss per year\" / \"world GDP\"",
-      "assigned_word": "proprietary software loss per year"
+      "assigned_word": "proprietary software loss per year",
+      "translations": {
+        "de": {
+          "name": "Formel für den Anteil des Verlusts durch proprietäre Software",
+          "description": "der potenzielle Verlust pro Jahr geteilt durch das Welt-BIP ergibt den Anteil des Welt-BIP, den proprietäre Software pro Jahr kostet"
+        },
+        "it": {
+          "name": "formula della quota della perdita da software proprietario",
+          "description": "la perdita potenziale all'anno divisa per il PIL mondiale dà la quota del PIL mondiale che il software proprietario costa ogni anno"
+        },
+        "fr": {
+          "name": "formule de la quote-part de la perte due au logiciel propriétaire",
+          "description": "la perte potentielle par an divisée par le PIB mondial donne la part du PIB mondial que le logiciel propriétaire coûte chaque année"
+        },
+        "es": {
+          "name": "fórmula de la cuota de la pérdida por software propietario",
+          "description": "la pérdida potencial al año dividida por el PIB mundial da la proporción del PIB mundial que cuesta cada año el software propietario"
+        },
+        "zh": {
+          "name": "专有软件损失份额公式",
+          "description": "每年潜在损失除以世界国内生产总值，得出专有软件每年耗费的世界国内生产总值份额"
+        },
+        "ar": {
+          "name": "صيغة حصة الخسارة بسبب البرمجيات المملوكة",
+          "description": "الخسارة المحتملة سنويًا مقسومة على الناتج المحلي الإجمالي العالمي تعطي حصة الناتج المحلي الإجمالي العالمي التي تكلّفها البرمجيات المملوكة سنويًا"
+        }
+      }
     }
   ],
   "sources": [
     {
       "name": "Gartner (2024) Worldwide IT Spending Forecast",
       "description": "Gartner (2024): Gartner Forecasts Worldwide IT Spending to Grow 6.8% in 2024. Press release, 17 January 2024. Worldwide IT spending forecast in millions of US dollars: software 913'334 in 2023 and 1'029'421 in 2024, a growth of 12.7 percent; total IT spending 4'997'718 in 2024.",
-      "url": "https://www.gartner.com/en/newsroom/press-releases/01-17-2024-gartner-forecasts-worldwide-it-spending-to-grow-six-point-eight-percent-in-2024"
+      "url": "https://www.gartner.com/en/newsroom/press-releases/01-17-2024-gartner-forecasts-worldwide-it-spending-to-grow-six-point-eight-percent-in-2024",
+      "translations": {
+        "de": {
+          "name": "Gartner (2024) Worldwide IT Spending Forecast",
+          "description": "Gartner (2024): Gartner Forecasts Worldwide IT Spending to Grow 6.8% in 2024. Pressemitteilung, 17. Januar 2024. Prognose der weltweiten IT-Ausgaben in Millionen US-Dollar: Software 913.334 im Jahr 2023 und 1.029.421 im Jahr 2024, ein Wachstum von 12,7 Prozent; gesamte IT-Ausgaben 4.997.718 im Jahr 2024."
+        },
+        "it": {
+          "name": "Gartner (2024) Worldwide IT Spending Forecast",
+          "description": "Gartner (2024): Gartner Forecasts Worldwide IT Spending to Grow 6.8% in 2024. Comunicato stampa, 17 gennaio 2024. Previsione della spesa IT mondiale in milioni di dollari USA: software 913.334 nel 2023 e 1.029.421 nel 2024, una crescita del 12,7 per cento; spesa IT totale 4.997.718 nel 2024."
+        },
+        "fr": {
+          "name": "Gartner (2024) Worldwide IT Spending Forecast",
+          "description": "Gartner (2024) : Gartner Forecasts Worldwide IT Spending to Grow 6.8% in 2024. Communiqué de presse, 17 janvier 2024. Prévision des dépenses informatiques mondiales en millions de dollars américains : logiciels 913 334 en 2023 et 1 029 421 en 2024, soit une croissance de 12,7 pour cent ; dépenses informatiques totales 4 997 718 en 2024."
+        },
+        "es": {
+          "name": "Gartner (2024) Worldwide IT Spending Forecast",
+          "description": "Gartner (2024): Gartner Forecasts Worldwide IT Spending to Grow 6.8% in 2024. Comunicado de prensa, 17 de enero de 2024. Previsión del gasto mundial en TI en millones de dólares estadounidenses: software 913.334 en 2023 y 1.029.421 en 2024, un crecimiento del 12,7 por ciento; gasto total en TI 4.997.718 en 2024."
+        },
+        "zh": {
+          "name": "Gartner (2024) Worldwide IT Spending Forecast",
+          "description": "Gartner（2024）：Gartner Forecasts Worldwide IT Spending to Grow 6.8% in 2024。新闻稿，2024 年 1 月 17 日。全球 IT 支出预测，单位为百万美元：软件 2023 年为 913,334，2024 年为 1,029,421，增长 12.7%；2024 年 IT 总支出为 4,997,718。"
+        },
+        "ar": {
+          "name": "Gartner (2024) Worldwide IT Spending Forecast",
+          "description": "Gartner (2024): Gartner Forecasts Worldwide IT Spending to Grow 6.8% in 2024. بيان صحفي، 17 يناير 2024. توقعات الإنفاق العالمي على تكنولوجيا المعلومات بملايين الدولارات الأمريكية: البرمجيات 913,334 في 2023 و1,029,421 في 2024، بنمو قدره 12.7 في المئة؛ وإجمالي الإنفاق على تكنولوجيا المعلومات 4,997,718 في 2024."
+        }
+      }
     },
     {
       "name": "Jenny (2023) Unfair Software Licensing Practices",
       "description": "Jenny, F. (2023): Unfair Software Licensing Practices: A quantification of the cost for cloud customers. Report for CISPE, the association of the cloud infrastructure service providers in Europe, 21 June 2023; paid by competitors of the vendor and not peer reviewed. The repurchase of the Office 365 licences that Microsoft requires since 2019 for a third-party cloud cost the European customers 100 to 930 million EUR in the first year, 560 million EUR in the baseline, which implies a surcharge of approximately 28 percent on the European Office 365 revenue of about half of the 4 billion EUR office productivity software market of 2019; the overcharge of the SQL Server users on a third-party cloud is 500 to 1'900 million EUR in the European Union, 1 billion EUR in the baseline.",
       "url": "https://cispe.cloud/website_cispe/wp-content/uploads/2023/06/Quantification-of-Cost-of-Unfair-Software-Licensing_Prof-Jenny_-June-2023_web.pdf",
-      "type": "PDF"
+      "type": "PDF",
+      "translations": {
+        "de": {
+          "name": "Jenny (2023) Unfair Software Licensing Practices",
+          "description": "Jenny, F. (2023): Unfair Software Licensing Practices: A quantification of the cost for cloud customers. Bericht für CISPE, den Verband der Anbieter von Cloud-Infrastrukturdiensten in Europa, 21. Juni 2023; von Wettbewerbern des Anbieters bezahlt und ohne Peer-Review. Der Neukauf der Office-365-Lizenzen, den Microsoft seit 2019 für eine Drittanbieter-Cloud verlangt, kostete die europäischen Kunden im ersten Jahr 100 bis 930 Millionen EUR, 560 Millionen EUR im Basisszenario, was einen Aufschlag von rund 28 Prozent auf den europäischen Office-365-Umsatz bedeutet, der etwa die Hälfte des Markts für Office-Produktivitätssoftware von 4 Milliarden EUR im Jahr 2019 ausmacht; die Mehrkosten der SQL-Server-Nutzer in einer Drittanbieter-Cloud betragen in der Europäischen Union 500 bis 1.900 Millionen EUR, 1 Milliarde EUR im Basisszenario."
+        },
+        "it": {
+          "name": "Jenny (2023) Unfair Software Licensing Practices",
+          "description": "Jenny, F. (2023): Unfair Software Licensing Practices: A quantification of the cost for cloud customers. Rapporto per CISPE, l'associazione dei fornitori di servizi di infrastruttura cloud in Europa, 21 giugno 2023; pagato da concorrenti del fornitore e non sottoposto a revisione paritaria. Il riacquisto delle licenze Office 365 che Microsoft richiede dal 2019 per un cloud di terzi è costato ai clienti europei da 100 a 930 milioni di EUR nel primo anno, 560 milioni di EUR nello scenario di base, il che implica un sovrapprezzo di circa il 28 per cento sul fatturato europeo di Office 365, pari a circa la metà del mercato del software di produttività per ufficio da 4 miliardi di EUR del 2019; il sovraccosto a carico degli utenti di SQL Server su un cloud di terzi è compreso tra 500 e 1.900 milioni di EUR nell'Unione europea, 1 miliardo di EUR nello scenario di base."
+        },
+        "fr": {
+          "name": "Jenny (2023) Unfair Software Licensing Practices",
+          "description": "Jenny, F. (2023) : Unfair Software Licensing Practices: A quantification of the cost for cloud customers. Rapport pour le CISPE, l'association des fournisseurs de services d'infrastructure cloud en Europe, 21 juin 2023 ; financé par des concurrents du fournisseur et non évalué par les pairs. Le rachat des licences Office 365 que Microsoft exige depuis 2019 pour un cloud tiers a coûté aux clients européens de 100 à 930 millions d'EUR la première année, 560 millions d'EUR dans le scénario de référence, ce qui implique un surcoût d'environ 28 pour cent sur le chiffre d'affaires européen d'Office 365, soit environ la moitié du marché des logiciels de productivité bureautique de 4 milliards d'EUR en 2019 ; la surfacturation des utilisateurs de SQL Server sur un cloud tiers est de 500 à 1 900 millions d'EUR dans l'Union européenne, 1 milliard d'EUR dans le scénario de référence."
+        },
+        "es": {
+          "name": "Jenny (2023) Unfair Software Licensing Practices",
+          "description": "Jenny, F. (2023): Unfair Software Licensing Practices: A quantification of the cost for cloud customers. Informe para CISPE, la asociación de los proveedores de servicios de infraestructura en la nube de Europa, 21 de junio de 2023; pagado por competidores del proveedor y sin revisión por pares. La recompra de las licencias de Office 365 que Microsoft exige desde 2019 para una nube de terceros costó a los clientes europeos entre 100 y 930 millones de EUR el primer año, 560 millones de EUR en el escenario base, lo que implica un recargo de aproximadamente el 28 por ciento sobre los ingresos europeos de Office 365, que suponen alrededor de la mitad del mercado de software de productividad de oficina de 4000 millones de EUR de 2019; el sobrecoste de los usuarios de SQL Server en una nube de terceros es de 500 a 1900 millones de EUR en la Unión Europea, mil millones de EUR en el escenario base."
+        },
+        "zh": {
+          "name": "Jenny (2023) Unfair Software Licensing Practices",
+          "description": "Jenny, F.（2023）：Unfair Software Licensing Practices: A quantification of the cost for cloud customers。为欧洲云基础设施服务提供商协会 CISPE 撰写的报告，2023 年 6 月 21 日；由该供应商的竞争对手资助，未经同行评审。Microsoft 自 2019 年起要求在第三方云上使用时重新购买 Office 365 许可证，这在第一年使欧洲客户花费 1 亿至 9.3 亿 EUR，基准情形为 5.6 亿 EUR，这意味着对欧洲 Office 365 收入加收约 28% 的费用，该收入约占 2019 年 40 亿 EUR 办公生产力软件市场的一半；在欧盟，第三方云上 SQL Server 用户被多收的费用为 5 亿至 19 亿 EUR，基准情形为 10 亿 EUR。"
+        },
+        "ar": {
+          "name": "Jenny (2023) Unfair Software Licensing Practices",
+          "description": "Jenny, F. (2023): Unfair Software Licensing Practices: A quantification of the cost for cloud customers. تقرير أُعدّ لصالح CISPE، رابطة مزودي خدمات البنية التحتية السحابية في أوروبا، 21 يونيو 2023؛ موّله منافسو المورّد ولم يخضع لمراجعة الأقران. وقد كلّفت إعادة شراء تراخيص Office 365 التي تشترطها Microsoft منذ 2019 للاستخدام على سحابة طرف ثالث العملاءَ الأوروبيين ما بين 100 و930 مليون EUR في السنة الأولى، و560 مليون EUR في السيناريو الأساسي، وهو ما يعني رسمًا إضافيًا يبلغ نحو 28 في المئة على إيرادات Office 365 في أوروبا، التي تعادل نحو نصف سوق برمجيات الإنتاجية المكتبية البالغ 4 مليارات EUR في 2019؛ أما الرسوم الزائدة التي يدفعها مستخدمو SQL Server على سحابة طرف ثالث فتبلغ ما بين 500 و1,900 مليون EUR في الاتحاد الأوروبي، و1 مليار EUR في السيناريو الأساسي."
+        }
+      }
     },
     {
       "name": "Microsoft (2025) Microsoft 365 packaging and pricing updates 2026",
@@ -911,6 +2517,14 @@
       ],
       "source": "Gartner (2024) Worldwide IT Spending Forecast",
       "description": "the worldwide software spending forecast for 2024, 1'029'421 million US dollars, converted with the ECB 2023 annual average of 1.0813 US dollars per EUR (the value of GDP.json) like the reasons of proprietary software",
+      "translations": {
+        "de": {"description": "die Prognose der weltweiten Softwareausgaben für 2024, 1.029.421 Millionen US-Dollar, umgerechnet mit dem EZB-Jahresdurchschnitt 2023 von 1,0813 US-Dollar pro EUR (dem Wert aus GDP.json) wie bei den Gründen für proprietäre Software"},
+        "it": {"description": "la previsione della spesa mondiale per software per il 2024, 1.029.421 milioni di dollari USA, convertita con la media annua BCE 2023 di 1,0813 dollari USA per EUR (il valore di GDP.json) come per le ragioni del software proprietario"},
+        "fr": {"description": "la prévision des dépenses mondiales en logiciels pour 2024, 1 029 421 millions de dollars US, convertie avec la moyenne annuelle 2023 de la BCE de 1,0813 dollar US par EUR (la valeur de GDP.json) comme pour les raisons du logiciel propriétaire"},
+        "es": {"description": "la previsión del gasto mundial en software para 2024, 1.029.421 millones de dólares estadounidenses, convertida con la media anual de 2023 del BCE de 1,0813 dólares estadounidenses por EUR (el valor de GDP.json) como en las razones del software propietario"},
+        "zh": {"description": "2024 年全球软件支出预测，为 1,029,421 百万美元，按欧洲央行 2023 年年平均汇率 1 EUR 兑 1.0813 美元（GDP.json 中的值）换算，与专有软件的原因部分相同"},
+        "ar": {"description": "توقعات الإنفاق العالمي على البرمجيات لعام 2024، وهي 1,029,421 مليون دولار أمريكي، محوّلة بالمتوسط السنوي للبنك المركزي الأوروبي لعام 2023 البالغ 1.0813 دولار أمريكي لكل EUR (القيمة الواردة في GDP.json) كما في أسباب البرمجيات المملوكة"}
+      },
       "number": 0.952022
     },
     {
@@ -921,6 +2535,14 @@
         "proprietary software loss lock-in share"
       ],
       "description": "no source states the share of the software spending that is paid for proprietary software that cannot be left without a costly migration; most of the software spending buys proprietary software, and the share that can be left at a low cost is assumed to be 30 percent",
+      "translations": {
+        "de": {"description": "keine Quelle nennt den Anteil der Softwareausgaben für proprietäre Software, die nicht ohne eine kostspielige Migration verlassen werden kann; mit dem größten Teil der Softwareausgaben wird proprietäre Software gekauft, und der Anteil, der zu geringen Kosten verlassen werden kann, wird mit 30 Prozent angenommen"},
+        "it": {"description": "nessuna fonte indica la quota della spesa per software destinata a software proprietario che non può essere abbandonato senza una migrazione costosa; la maggior parte della spesa per software acquista software proprietario, e la quota che può essere abbandonata a basso costo è ipotizzata al 30 per cento"},
+        "fr": {"description": "aucune source n'indique la part des dépenses en logiciels consacrée à des logiciels propriétaires qui ne peuvent être abandonnés sans une migration coûteuse ; la plupart des dépenses en logiciels servent à acheter des logiciels propriétaires, et la part qui peut être abandonnée à faible coût est supposée être de 30 pour cent"},
+        "es": {"description": "ninguna fuente indica la proporción del gasto en software que se paga por software propietario que no puede abandonarse sin una migración costosa; la mayor parte del gasto en software compra software propietario, y la proporción que puede abandonarse a bajo coste se supone del 30 por ciento"},
+        "zh": {"description": "没有来源给出软件支出中用于无法在不进行昂贵迁移的情况下放弃的专有软件的份额；大部分软件支出用于购买专有软件，而可以低成本放弃的份额假设为 30%"},
+        "ar": {"description": "لا يذكر أي مصدر حصة الإنفاق على البرمجيات التي تُدفع مقابل برمجيات مملوكة لا يمكن التخلي عنها دون انتقال مكلف؛ ومعظم الإنفاق على البرمجيات يذهب إلى شراء برمجيات مملوكة، ويُفترض أن الحصة التي يمكن التخلي عنها بتكلفة منخفضة تبلغ 30 في المئة"}
+      },
       "number": 0.7
     },
     {
@@ -931,6 +2553,14 @@
         "proprietary software loss lock-in premium"
       ],
       "description": "no source states the price premium of the vendor lock-in for all software; assumed below the surcharge of about 28 percent that Jenny (2023) finds for Office 365 on a third-party cloud and chosen so that the default inputs reproduce the 0.1 trillion EUR per year of the proprietary software row of the start page",
+      "translations": {
+        "de": {"description": "keine Quelle nennt den Preisaufschlag des Anbieter-Lock-ins für die gesamte Software; angenommen unter dem Aufpreis von etwa 28 Prozent, den Jenny (2023) für Office 365 in einer Cloud eines Drittanbieters feststellt, und so gewählt, dass die Standardeingaben die 0,1 Billionen EUR pro Jahr der Zeile proprietäre Software der Startseite ergeben"},
+        "it": {"description": "nessuna fonte indica il sovrapprezzo del lock-in del fornitore per tutto il software; ipotizzato inferiore al supplemento di circa il 28 per cento che Jenny (2023) rileva per Office 365 su un cloud di terzi e scelto in modo che gli input predefiniti riproducano gli 0,1 mila miliardi di EUR all'anno della riga software proprietario della pagina iniziale"},
+        "fr": {"description": "aucune source n'indique le surcoût du verrouillage par le fournisseur pour l'ensemble des logiciels ; supposé inférieur au supplément d'environ 28 pour cent que Jenny (2023) constate pour Office 365 sur un cloud tiers et choisi de sorte que les entrées par défaut reproduisent les 0,1 billion d'EUR par an de la ligne logiciel propriétaire de la page d'accueil"},
+        "es": {"description": "ninguna fuente indica el sobreprecio de la dependencia del proveedor para todo el software; se supone inferior al recargo de alrededor del 28 por ciento que Jenny (2023) encuentra para Office 365 en una nube de terceros y se elige de modo que las entradas predeterminadas reproduzcan los 0,1 billones de EUR al año de la fila software propietario de la página de inicio"},
+        "zh": {"description": "没有来源给出供应商锁定对所有软件造成的价格溢价；假设低于 Jenny (2023) 发现的在第三方云上使用 Office 365 约 28% 的附加费，并选择使默认输入重现首页专有软件一行每年 0.1 万亿 EUR 的数值"},
+        "ar": {"description": "لا يذكر أي مصدر العلاوة السعرية للارتباط القسري بالمورّد لجميع البرمجيات؛ وقد افتُرضت أقل من الرسم الإضافي البالغ نحو 28 في المئة الذي وجده Jenny (2023) لـ Office 365 على سحابة طرف ثالث، واختيرت بحيث تعطي المدخلات الافتراضية 0.1 تريليون EUR سنويًا الواردة في صف البرمجيات المملوكة في الصفحة الرئيسية"}
+      },
       "number": 0.15
     },
     {
@@ -943,6 +2573,14 @@
       ],
       "source": "IMF World Economic Outlook 2024",
       "description": "the IMF world GDP 2024 as used by the start page; the IMF states it in US dollars and the EUR label is still open as in solution_prio.json",
+      "translations": {
+        "de": {"description": "das Welt-BIP 2024 des IWF, wie es die Startseite verwendet; der IWF gibt es in US-Dollar an, und die Angabe EUR ist wie in solution_prio.json noch offen"},
+        "it": {"description": "il PIL mondiale 2024 del FMI come lo usa la pagina iniziale; il FMI lo indica in dollari USA e l'indicazione EUR è ancora aperta come in solution_prio.json"},
+        "fr": {"description": "le PIB mondial 2024 du FMI tel que la page d'accueil l'utilise ; le FMI l'indique en dollars US et l'indication EUR est encore ouverte comme dans solution_prio.json"},
+        "es": {"description": "el PIB mundial 2024 del FMI tal como lo usa la página de inicio; el FMI lo indica en dólares estadounidenses y la indicación EUR sigue abierta como en solution_prio.json"},
+        "zh": {"description": "首页所使用的 IMF 2024 年世界 GDP；IMF 以美元给出，EUR 标注与 solution_prio.json 中一样尚未解决"},
+        "ar": {"description": "الناتج المحلي الإجمالي العالمي لعام 2024 لصندوق النقد الدولي كما تستخدمه الصفحة الرئيسية؛ ويذكره الصندوق بالدولار الأمريكي، ولا تزال تسمية EUR مفتوحة كما في solution_prio.json"}
+      },
       "number": 110.047109
     }
   ],

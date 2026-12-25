@@ -770,7 +770,7 @@ class verb_list extends type_list
     /**
      * the name of a verb in a language from the translation file, because a verb has no user rows
      * a verb without text in the translation file shows its default name, which is written to the system log
-     * like a word without translation (docs/llm/log/2026-12-08_language_L3b.md)
+     * like a word without translation (docs/llm/dev-log/2026-12-08_language_L3b.md)
      *
      * @param int $id the id of the verb; negative for the reverse name like the verb id of a triple
      * @param int $lan_id the database id of the language of the name

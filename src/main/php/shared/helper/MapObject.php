@@ -42,11 +42,20 @@ use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
 use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 
 include_once paths::MODEL_HELPER . 'db_object.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once html_paths::SANDBOX . 'db_object.php';
+include_once paths::MODEL_IMPORT . 'update_put.php';
+include_once paths::MODEL_LANGUAGE . 'translation_list.php';
+include_once paths::MODEL_SANDBOX . 'sandbox.php';
+include_once paths::SHARED . 'json_fields.php';
+include_once paths::SHARED . 'url_var.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_object_multi_user;
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_object_seq_id;
+use Zukunft\ZukunftCom\main\php\cfg\import\update_put;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation_list;
+use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\cfg\verb\verb;
@@ -61,7 +70,10 @@ use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_link;
 use Zukunft\ZukunftCom\main\php\cfg\result\result;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\cfg\view\view;
 use Zukunft\ZukunftCom\main\php\cfg\component\component;
 use Zukunft\ZukunftCom\main\php\cfg\component\component_link;
@@ -87,6 +99,14 @@ use Zukunft\ZukunftCom\main\php\web\view\view_relation as view_relation_ui;
 
 class MapObject
 {
+
+    // the translated texts that the api json of a frontend object does not carry if they are empty,
+    // with the url var of the form field
+    const array CLEARED_TEXTS = [
+        json_fields::NAME => url_var::NAME,
+        json_fields::PLURAL => url_var::PLURAL
+    ];
+
     /**
      * get the corresponding backend object to the given frontend object
      *
@@ -207,9 +227,16 @@ class MapObject
      * convert a frontend object to a backend object via api json
      * @param db_object_ui $ui_obj the filled frontend object
      * @param user_message $msg the backend message that carries the requesting user who owns the created backend object
+     * @param user_message $lan_msg the message with the language of the page, which is $msg itself for a page in the
+     *                             default language; in another language the texts of a changed object become the
+     *                             translation of the user
      * @return db_object_seq_id|db_object_multi_user|user the backend object filled with the value from the frontend object
      */
-    function convertToDb(db_object_ui $ui_obj, user_message $msg): db_object_seq_id|db_object_multi_user|user
+    function convertToDb(
+        db_object_ui $ui_obj,
+        user_message $msg,
+        user_message $lan_msg
+    ): db_object_seq_id|db_object_multi_user|user
     {
         // the requesting user of the message becomes the owner of the backend object; without
         // a user only a user object itself can be converted, so report the missing user and
@@ -221,8 +248,54 @@ class MapObject
         }
         $db_obj = $this->dbObject($ui_obj, $usr);
         $msg_ui = new user_message_ui();
-        $db_obj->api_mapper($ui_obj->api_array([], $msg_ui), $msg);
+        $api_json = $ui_obj->api_array([], $msg_ui);
+        if ($lan_msg->lan_id == languages::DEFAULT_ID) {
+            $db_obj->api_mapper($api_json, $msg);
+        } else {
+            $this->map_in_language($db_obj, $ui_obj, $api_json, $msg, $lan_msg);
+        }
         return $db_obj;
+    }
+
+    /**
+     * fill a backend object with the changes of a page in another language than the default: the changed texts become
+     * the translation of the user and the standard row keeps its texts, like in the api put (controller::put_json)
+     * @param db_object_seq_id|db_object_multi_user $db_obj the empty backend object with the user set
+     * @param db_object_ui $ui_obj the changed frontend object with its database id
+     * @param array $api_json the api json of the frontend object with the texts in the language of the page
+     * @param user_message $msg the message of the save in the default language (update_put::in_default_language)
+     * @param user_message $lan_msg the message with the language of the page
+     * @return void
+     */
+    private function map_in_language(
+        db_object_seq_id|db_object_multi_user $db_obj,
+        db_object_ui                          $ui_obj,
+        array                                 $api_json,
+        user_message                          $msg,
+        user_message                          $lan_msg
+    ): void
+    {
+        // an empty name is only a name that the url does not carry ...
+        if (($api_json[json_fields::NAME] ?? null) === '') {
+            unset($api_json[json_fields::NAME]);
+        }
+        // ... unless the user has emptied it to remove the translation
+        if ($db_obj instanceof sandbox and $db_obj->is_translatable()) {
+            foreach (self::CLEARED_TEXTS as $fld => $url_key) {
+                if ($ui_obj->is_cleared($url_key) and in_array($fld, $db_obj->translation_fields(), true)) {
+                    $api_json[$fld] = '';
+                }
+            }
+        }
+        $upd = new update_put();
+        $trl_lst = new translation_list();
+        $std_json = $upd->texts_in_language($db_obj, $ui_obj->id(), $api_json, $trl_lst, $lan_msg);
+        $db_obj->api_mapper($std_json, $msg);
+        // set after the mapper, which starts from an object without translation
+        if ($db_obj instanceof sandbox and !$trl_lst->is_empty()) {
+            $db_obj->trl_lst = $trl_lst;
+        }
+        $upd->expression_in_language($db_obj, $lan_msg);
     }
 
     /**
@@ -252,6 +325,16 @@ class MapObject
         $db_msg = new user_message(); // the converted message IS the return value of this function
         $db_msg->api_mapper($ui_msg->api_array([], $ui_msg));
         return $db_msg;
+    }
+
+    /**
+     * @param user_message $lan_msg the backend message with the user and the language of the page
+     * @return user_message an empty message of the same user in the default language for the save of the standard row,
+     *                      so that the frontend does not use the backend class update_put itself
+     */
+    function msgInDefaultLanguage(user_message $lan_msg): user_message
+    {
+        return new update_put()->in_default_language($lan_msg);
     }
 
     /**

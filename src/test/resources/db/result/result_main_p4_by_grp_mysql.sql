@@ -10,7 +10,8 @@ PREPARE result_main_p4_by_grp FROM
                user_id,
                source_group_id,
                numeric_value,
-               last_update
+               last_update,
+               outdated
           FROM results_main
          WHERE phrase_id_1 = ?
            AND phrase_id_2 = ?

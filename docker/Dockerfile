@@ -17,6 +17,9 @@ RUN apt-get clean && \
 
 # mod_headers is needed by the root .htaccess to send the CORS header of the web fonts
 RUN a2enmod headers
+
+# the archive of the user sessions (paths::USER_LOG_ARCHIVE), which the job runner writes as www-data
+RUN install -d -o www-data -g www-data -m 0750 /var/log/zukunft/user_log
     
 # Expose port 8080 and Start the Apache server
 EXPOSE 8080

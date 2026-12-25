@@ -100,6 +100,7 @@ include_once paths::MODEL_FORMULA . 'formula_link.php';
 include_once paths::MODEL_FORMULA . 'formula_link_type.php';
 include_once paths::MODEL_FORMULA . 'expression.php';
 include_once paths::SHARED_TYPES . 'phrase_types.php';
+include_once paths::SHARED_CONST . 'chars.php';
 include_once paths::SHARED_CONST . 'formulas.php';
 include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
@@ -146,6 +147,7 @@ use Zukunft\ZukunftCom\main\php\cfg\view\view;
 use Zukunft\ZukunftCom\main\php\cfg\view\view_db;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
+use Zukunft\ZukunftCom\main\php\shared\const\chars;
 use Zukunft\ZukunftCom\main\php\shared\const\formulas;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
@@ -192,7 +194,7 @@ class formula_map extends sandbox_code_id
     public ?string $ref_text = null;       // the formula expression with the names replaced by database references
     protected bool $ref_text_dirty;          // true if the human-readable text has been updated and not yet converted
     public ?string $usr_text = null;       // the formula expression in the user format
-    private bool $usr_text_dirty;          // true if the reference text has been updated and not yet converted
+    protected bool $usr_text_dirty;         // true if the reference text has been updated and not yet converted
     // the language of the term names of the user text e.g. German after a conversion of a text typed in German;
     // the save sets the user text again with the names of the default language, which the database keeps
     protected int $usr_text_lan_id = languages::DEFAULT_ID;
@@ -603,10 +605,11 @@ class formula_map extends sandbox_code_id
 
     /**
      * @param term_list|null $trm_lst a list of preloaded terms that should be used for the transformation
-     * @return string the user text as the database keeps it, which is in the default language;
-     *                the text to show in the language of the request is usr_text_in_language
+     * @return string|null the user text as the database keeps it, which is in the default language;
+     *                     the text to show in the language of the request is usr_text_in_language;
+     *                     null if the formula has no expression e.g. after a reset or a load that has found no row
      */
-    function get_usr_text(?term_list $trm_lst = null): string
+    function get_usr_text(?term_list $trm_lst = null): ?string
     {
         if ($this->usr_text_dirty) {
             $this->generate_usr_text($trm_lst);
@@ -617,7 +620,7 @@ class formula_map extends sandbox_code_id
     /**
      * the user text with the names of the terms in the language of the request, built from the reference text,
      * because the database keeps the user text in the default language only: a stored copy per language would be
-     * outdated as soon as a term gets or changes its name in the language (docs/llm/log/2026-12-09_language_L4e.md)
+     * outdated as soon as a term gets or changes its name in the language (docs/llm/dev-log/2026-12-09_language_L4e.md)
      * the user text itself is not changed, so that a save never writes the names of another language
      *
      * @param user_message $msg with the language of the request
@@ -637,7 +640,36 @@ class formula_map extends sandbox_code_id
             $exp->set_ref_text($this->ref_text, $conv_msg, $trm_lst);
             $lan_txt = $exp->user_text($conv_msg, $trm_lst);
             if ($conv_msg->is_ok() and $lan_txt != '') {
-                $result = $lan_txt;
+                $result = $this->with_spaces_of($this->usr_text ?? '', $lan_txt);
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * a user text built from the reference text has no spaces between the terms, because the reference text has none
+     *
+     * @param string $typed_txt the expression with the spaces as typed by the user
+     * @param string $built_txt the same expression with the names of another language built from the reference text
+     * @return string the built text with the spaces of the typed text or unchanged if it is not the same expression
+     */
+    protected function with_spaces_of(string $typed_txt, string $built_txt): string
+    {
+        $result = $built_txt;
+        $typed = explode(chars::TERM_DELIMITER, $typed_txt);
+        $built = explode(chars::TERM_DELIMITER, $built_txt);
+        if (count($typed) == count($built)) {
+            $is_same = true;
+            foreach ($built as $pos => $part) {
+                // every second part is a name and the parts between the names are the operators
+                if ($pos % 2 == 1) {
+                    $typed[$pos] = $part;
+                } elseif (str_replace(' ', '', $typed[$pos]) != str_replace(' ', '', $part)) {
+                    $is_same = false;
+                }
+            }
+            if ($is_same) {
+                $result = implode(chars::TERM_DELIMITER, $typed);
             }
         }
         return $result;
@@ -1846,6 +1878,43 @@ class formula_map extends sandbox_code_id
     }
 
     /**
+     * refresh the elements of the user and delete them if the elements of the owner are used instead e.g. after an
+     * import has removed the row of the user
+     *
+     * @param user_message $msg to collect problems and suggested solutions for the user
+     * @param term_list|null $trm_lst a list of preloaded terms that should be used for the transformation
+     * @return bool true if the update has been fine
+     */
+    function element_refresh_or_delete(user_message $msg, ?term_list $trm_lst = null): bool
+    {
+        $result = $this->element_refresh($msg, $trm_lst);
+        if ($result and $this->owner_has_elements($msg)) {
+            $result = $this->delete_elements($msg);
+        }
+        return $result;
+    }
+
+    /**
+     * the owner can have no or outdated elements, because only an import writes the elements
+     *
+     * @param user_message $msg to report a failed read
+     * @return bool true if the user sees the standard formula of another owner, who has an element for each term
+     */
+    private function owner_has_elements(user_message $msg): bool
+    {
+        $result = false;
+        $db_frm = $this->load_db($msg);
+        $owner = $db_frm->owner($msg);
+        $is_foreign = ($owner != null and $owner->id() != $this->get_user()->id());
+        if ($is_foreign and !$db_frm->has_usr_cfg()) {
+            $own_lst = new element_list($owner);
+            $own_lst->load_by_frm($this->id(), $msg);
+            $result = $own_lst->has_terms_of($this->load_element_list($msg));
+        }
+        return $result;
+    }
+
+    /**
      * delete all elements related to this formula e.g. if the formula is supposed to be deleted
      * @param user_message $msg to collect any error message for the requesting user
      * @return bool true is alle elements related to the formula have been deleted
@@ -2053,19 +2122,13 @@ class formula_map extends sandbox_code_id
             }
         }
 
-        // and the corresponding formula elements
+        // and the corresponding formula elements of every user, because the formula row cannot be deleted while
+        // any element refers to it e.g. the elements that the import of another user has added
         if ($usr_msg_del->is_ok()) {
             $elm_lst = new element_list($this->get_user());
-            $elm_lst->load_by_frm($this->id(), $msg);
+            $elm_lst->load_by_frm_all_users($this->id(), $msg);
             if (!$elm_lst->is_empty()) {
                 $usr_msg_del->merge($elm_lst->del_without_log());
-            }
-            if ($this->get_user()->id() != $msg->usr->id()) {
-                $elm_lst = new element_list($msg->usr);
-                $elm_lst->load_by_frm($this->id(), $msg);
-                if (!$elm_lst->is_empty()) {
-                    $usr_msg_del->merge($elm_lst->del_without_log());
-                }
             }
         }
 

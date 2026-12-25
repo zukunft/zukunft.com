@@ -35,6 +35,11 @@ BEGIN
 END
 $$ LANGUAGE plpgsql;
 
+PREPARE view_relation_delete_log_call
+        (bigint, smallint, smallint, text, text, text, bigint, smallint, bigint, bigint, smallint) AS
+SELECT view_relation_delete_log
+        ($1,$2,$3,$4,$5,$6,$7,$8,$9,$10,$11);
+
 SELECT view_relation_delete_log
        (3::bigint,
         3::smallint,

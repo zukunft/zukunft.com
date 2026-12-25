@@ -46,9 +46,11 @@ use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::MODEL_SYSTEM . 'job.php';
 include_once paths::MODEL_SYSTEM . 'job_cache_refresh.php';
+include_once paths::MODEL_SYSTEM . 'job_critical_check.php';
 include_once paths::MODEL_SYSTEM . 'job_db_cleanup.php';
 include_once paths::MODEL_SYSTEM . 'job_exe.php';
 include_once paths::MODEL_SYSTEM . 'job_list.php';
+include_once paths::MODEL_SYSTEM . 'job_status_report.php';
 include_once paths::MODEL_USER . 'user.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::SHARED_TYPES . 'job_statuum.php';
@@ -231,7 +233,8 @@ class job_runner
     }
 
     /**
-     * run the periodic maintenance sweeps (cache refresh and database cleanup) as a system process
+     * run the periodic maintenance sweeps (cache refresh, database cleanup, status report and check for critical
+     * events) as a system process
      * these sweeps are not queued as jobs but run once on every dispatcher cycle within this run
      * @return bool true if every sweep finished without an error
      */
@@ -242,6 +245,12 @@ class job_runner
             $result = false;
         }
         if (!$this->run_sweep(new job_db_cleanup())) {
+            $result = false;
+        }
+        if (!$this->run_sweep(new job_status_report())) {
+            $result = false;
+        }
+        if (!$this->run_sweep(new job_critical_check())) {
             $result = false;
         }
         return $result;

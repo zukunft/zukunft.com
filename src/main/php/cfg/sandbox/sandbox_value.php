@@ -139,6 +139,7 @@ use Zukunft\ZukunftCom\main\php\shared\helper\TextIdObject;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use DateTime;
+use DateTimeInterface;
 use Exception;
 use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
@@ -640,20 +641,6 @@ class sandbox_value extends sandbox_multi
     }
 
     /**
-     * the group id that selects the table of this value or result: the database id if it is set,
-     * else the id created from the phrase list, so that the table name, its key fields and the
-     * matching change log table are always derived from the same id (see group::id_or_phrase_list_id)
-     * e.g. a result with a phrase list but without a group id is not a prime result with zero
-     * phrases, because the table of its group is selected by the phrase list
-     *
-     * @return int|string the group id used to select the table and the key fields
-     */
-    function grp_key_id(): int|string
-    {
-        return $this->grp()->id_or_phrase_list_id();
-    }
-
-    /**
      * always returns zero, but overwritten by the result object
      * @return int the formula id of the result
      */
@@ -906,12 +893,15 @@ class sandbox_value extends sandbox_multi
             $this::FLD_ALL_OWNER,
             sandbox::FLD_LST_ALL);
         if ($this::class == result::class) {
+            // not in the pure key value tables, whose results are never saved by a job (result::save_outdated)
+            $std_fields = array_merge($std_fields, result_db::FLD_ALL_OUTDATED);
             $std_usr_fields = array_merge(
                 $this::FLD_ALL_CHANGER,
                 $fld_par_usr,
                 $this::FLD_ALL_SOURCE,
                 $this::FLD_ALL_CHANGED,
-                sandbox::FLD_LST_ALL);
+                sandbox::FLD_LST_ALL,
+                result_db::FLD_ALL_OUTDATED);
         } else {
             $std_usr_fields = array_merge(
                 $this::FLD_ALL_CHANGER,
@@ -1108,6 +1098,9 @@ class sandbox_value extends sandbox_multi
         $sc->set_id_field($this->id_field());
         $sc->set_fields(array(user_db::FLD_ID));
         $this->load_sql_where_id($qp, $sc, true);
+        if ($this->owner_id() > 0) {
+            $sc->add_where(user_db::FLD_ID, $this->owner_id(), sql_par_type::INT_NOT);
+        }
         $sc->add_where(fields::FLD_EXCLUDED, 1, sql_par_type::INT_NOT_OR_NULL);
         $qp->sql = $sc->sql();
         $qp->par = $sc->get_par();
@@ -1903,23 +1896,13 @@ class sandbox_value extends sandbox_multi
         $qp = $this->sql_common($sc, $sc_par_lst, $ext, $id_ext);
         // use the query name for the sql creation
         $sc->set_name($qp->name);
-        // the value might have more than one unique db key
-        $id_fields = $this->sql_id_fields();
-        // get the db key values related to the db prime key
-        $id_lst = $this->sql_id_val($id_fields);
-        // add the user id if a user-specific value should be saved
-        if ($sc_par_lst->is_usr_tbl()) {
-            if (!is_array($id_fields)) {
-                $id_fields = [$id_fields];
-            }
-            $id_fields[] = user_db::FLD_ID;
-            if (!is_array($id_lst)) {
-                $id_lst = [$id_lst];
-            }
-            $id_lst[] = $this->get_user()->id;
+        // the key has the user id if a user-specific value should be saved, but not for the rows of all users (USER_TBL)
+        $key_par_lst = new sql_type_list([sql_type::UPDATE]);
+        if ($sc_par_lst->is_usr_tbl_and_select()) {
+            $key_par_lst->add(sql_type::USER);
         }
         // finally actually create the sql
-        $qp->sql = $sc->create_sql_update($id_fields, $id_lst, $fvt_lst);
+        $qp->sql = $sc->create_sql_update_fvt($this->id_fvt_lst($key_par_lst), $fvt_lst);
         // and remember the parameters used
         $qp->par = $sc->par_values();
         return $qp;
@@ -2071,47 +2054,11 @@ class sandbox_value extends sandbox_multi
         // merge all together and create the function
         $qp->sql = $qp_func->sql . ' ' . $sql . ';';
 
-        // create the function call
-        $qp->call_sql = ' ' . sql::SELECT . ' ' . $qp->name . ' (';
+        $qp->par = $par_lst_out->values();
 
-        $call_val_str = $par_lst_out->par_sql($sc);
-
-        $qp->call_sql .= $call_val_str . ');';
-
-        return $qp;
-    }
-
-    /**
-     * @return string|array with the id field name or with the array of id fields
-     */
-    private function sql_id_fields(): string|array
-    {
-        if ($this->grp()->is_prime()) {
-            return $this->grp()->id_names(true);
-        } else {
-            return $this->id_field();
-        }
-    }
-
-    /**
-     * @param string|array $id_fields the id field name or with the array of id fields
-     * @return int|string|array with the unique db key or with the array of keys that in combination are unique
-     */
-    private function sql_id_val(string|array $id_fields): int|string|array
-    {
-        $id = $this->id();
-        if (is_array($id_fields)) {
-            $grp_id = new group_id();
-            $id_lst = $grp_id->get_array($id, true);
-            foreach ($id_lst as $key => $value) {
-                if ($value == null) {
-                    $id_lst[$key] = 0;
-                }
-            }
-        } else {
-            $id_lst = $id;
-        }
-        return $id_lst;
+        // create the prepared function call
+        // the values are given by pg_execute and never become part of the sql (sql injection)
+        return $sc->sql_call($qp, $qp->name, $par_lst_out);
     }
 
 
@@ -2246,7 +2193,7 @@ class sandbox_value extends sandbox_multi
                         value_fields::FLD_VALUE_TIME,
                         $this->get_value(),
                         sql_field_type::TIME,
-                        $sbx->number()
+                        $sbx->get_value()
                     );
                 } else {
                     $lst->add_field(
@@ -2499,12 +2446,20 @@ class sandbox_value extends sandbox_multi
         if ($this->grp()->name() != '') {
             $result .= $this->grp()->name() . ': ';
         }
-        if ($this->number() != null) {
-            $result .= $this->number();
-        } else {
-            $result .= 'null';
-        }
+        $result .= $this->dsp_value();
         return $result;
+    }
+
+    /**
+     * @return string the value for the debug id, also of a time value, whose value is an object and no number
+     */
+    private function dsp_value(): string
+    {
+        $val = $this->get_value();
+        if ($val instanceof DateTime) {
+            $val = $val->format(DateTimeInterface::ATOM);
+        }
+        return $val != null ? (string)$val : 'null';
     }
 
     /**
@@ -2516,11 +2471,7 @@ class sandbox_value extends sandbox_multi
         if ($this->grp()->name() != '') {
             $result .= $this->grp()->name() . ': ';
         }
-        if ($this->number() != null) {
-            $result .= $this->number();
-        } else {
-            $result .= 'null';
-        }
+        $result .= $this->dsp_value();
         if ($this->grp()->id() != '') {
             $result .= ' (db id ' . $this->grp()->id() . ')';
         }

@@ -1,172 +1,246 @@
 # pending - list of planned llm prompts with prio 1
 
-## update pinned pages
+## the installation on zukunft.com
 
-The script exists (2026-12-11, `docs/llm/log/2026-12-11_pinned_pages.md`): `bin/pinned_pages.php` writes the start
-pages and the short url pages of the pinned views, started as root by `script/server_admin.sh update-pinned-pages` and
-at the end of `update-program`. Still to do, each as its own change with its own log, test run and commit:
+- llm: after the installation (`docs/deployment.md`, "new pod") run `bin/pod_check.php https://www.zukunft.com/` and fix
+  what it finds
 
-1. a job type that runs `server_admin.sh update-pinned-pages` as the web user (the job runner runs as the web user,
-   but the docroot belongs to root), with its sudoers entry next to the two of `script/install.sh` and of the ansible
-   role (`program.yml`), and an api that adds the job for an admin only (`api/job` only changes or cancels a job), with
-   a positive test and a negative test of a normal user
-2. the button "update the pinned pages" in the admin configuration view `admin_config` (view 125, which still shows
-   only the placeholder), which adds the job and shows its state like the other jobs
+## security
 
-## the start view in a language: the table and the chart of `view.php?m=1&dla=table_chart&q=de`
+### block attacks with the WAF
 
-implemented (2026-12-10): the start view finds its phrases by code id (log
-`docs/llm/log/2026-12-10_start_view_code_id.md`), the table joins its two api answers by the phrase id, the explanation
-is in the language of the page and the table and its charts show the names of the phrases of the numbers in the
-language of the page (log `docs/llm/log/2026-12-10_table_join_by_id.md` with the open points); the German names of
-`use_cases/start_page_details_de.html` are regenerated (c907dba2c); still to do: a full `test/test.php` and the check
-with the regenerated `list.csv` that a translation moves no id
+- llm: after a week with `zukunft_waf: detect` (`deploy/ansible/README.md`) add the exceptions for the false positives of
+  the log to `modsecurity_zukunft.conf.j2`; expected are names like sql (rule 942100) or with e.g. Chinese signs
+  (941310) and a few formulas (932150)
 
-the open steps:
+the WAF does not replace the limit per ip and user ("denial of service test" of `docs/llm/pending_prio_2.md`)
 
-- the number format: "5.86" follows the separators of the user settings (`config::thousand_sep`, `number_format`),
-  not the page language; the developer decides whether a German page without user setting shows "5,86"
-- check the labels and the title of the charts in German
-- the header of the table and the chart title name "globales Problem" in the singular, because a triple has no plural
-  and the frontend guesses the plural in the default language only
-- later: the about 6400 other names of the `start_page/` files in German, and the data of every file in it, fr, es,
-  zh and ar, e.g. by agents in waves like the ui translations of `docs/llm/log/2026-12-09_four_ui_languages.md`
 
-## static start page in the language of the user
 
-the open points of the log `docs/llm/log/2026-12-09_static_start_page_language.md`:
 
-- the search suggestions of index.html stay English, because the find view searches the names of the default
-  language only (`term_list::load_like`); "raking" in the suggestions and in `start_page_search_placeholder` is
-  probably a typo of "ranking" and finds nothing
-- the intro link of the German welcome text opens the English `idea_and_intro`; `docs.csv` has `idee_und_einstieg`,
-  but `http/docs.php` does not read `q`
-- the check that en.yaml repeats the texts of config.yaml moves from `system_views_read_tests` to `coding_rule_tests`,
-  because it needs no database (`coding.md`: pure → `unit/`), next to `config_yaml_word_triple_tests` and
-  `translation_file_tests`
-- for the developer to decide: the German texts "Unternehmensblatt", "Handelseinheiten", "CO2-Grenzausgleich" and the
-  tooltip of "Globale Probleme" (in `config.yaml` now, below `de` of each pinned view)
+# after release
 
-### open points of the review of the pinned views in config.yaml (2026-12-10)
+## global problem table
 
-- the static search uses a numeric view id (`html_base::start_search`, `html_base.php:531`): the search field of the
-  static pages is written with `views::WORD_FIND_ID` (`m=107`); signup and login use the code id instead, because, as
-  `start_view_button` itself explains, a re-pin can change view ids; after such a re-pin, all seven `index*.html` would
-  open the wrong view until the next run; `m=word_find` would be consistent
-- the single-language short urls open the English view: `akw`, `nucleaire` and `nucleare` contain the same redirect
-  as `nnp`, with no `q=de` / `q=fr` / `q=it`, so zukunft.com/akw shows the NPP vote in English; if a short url that
-  belongs to one language should keep that language, `run_pinned_views` (`system_views_read_tests.php:668`) would add
-  it; for the developer to decide
-- About is not translated from the static pages: the About link on the non-English pages opens in the session
-  language; the test "... but not About" (`base_ui_tests.php:783`) records this as a known gap; the intro link to
-  `docs.php` has the same gap (see the open points of the static start page above)
-- two consts for US English: `system_views_read_tests::LANGUAGE_US_ENGLISH` (`:222`) now duplicates
-  `languages::US_ENGLISH`
-- test block order (`coding.md`): in `base_ui_tests.php:769` `$lan_de` is set before the block's `$test_name`, and in
-  `base_ui_tests.php:1227` and `:2636` `$ui_sys->lan` is restored after the assert
-- outdated comments that still mention message ids for pinned views, which they no longer have:
-  `test_base.php:2248` ("e.g. startup_pinned_views_pv_name") and `system_views_read_tests.php:731` ("so the id of a
-  new pinned view follows from config.yaml")
-- `pending_prio_2.md` "the Arabic pages are written left to right" says `view.php?l=ar`, but the url var is `q`; that
-  section and "the English title of the confirm forms of a change and a delete" also leave out `ar.yaml`
+### review the data
 
-## language
+Review the calculations for:
 
-the translation plan is done: waves 1 to 4 (commits 39766b8d8 to 65117609d, logs
-`docs/llm/log/2026-12-07_language_L1a.md` to `2026-12-09_language_L4e.md`), the import format is in
-`docs/llm/json_structure.md`; its open points follow and stay here or move to `docs/llm/pending_prio_2.md`
+    CBAM: 222.72 million person-years for an estimated benefit of €1.6 trillion.
 
-### open points of the gate 2 fix (2026-12-08, not caused by the translations)
+    Poverty research: 23.07 million person-years for only €20 billion in benefits.
 
-- the five copies of `filter_readable_by` (`sandbox_list_named`, `sandbox_link_list`, `ref_list`,
-  `figure_list`, `sandbox_value_list`) could be one function of `sandbox_list` with a `static` return type
-- `ListBase::set_from_json` and `combine_object::set_from_json` pass an answer that cannot be read as null to
-  `api_mapper(array)`, which is a php fatal instead of a message; `phrase_data::load_from_walk` reports an answer that
-  cannot be read as `API_MESSAGE_EMPTY` ("has not returned any response"); `api/config` with the debug time report
-  echoes the report behind the json answer
-- cause not found: after each `test/test_part.php` run of 2026-12-08 (12:04 and 12:17) the start page lost the
-  ", ..." of the 13 cells of the effect column (e.g. "GDP per capita change" linked to its own page `m=4&id=1312`
-  instead of the row page `m=2&id=-1578` with ", ..."), for every visitor and every url until about 12:23, and was
-  complete again from 12:25 without any change (four renders); a broken render takes another api path: the first
-  `valueList` of the 15 problems in `ui_list::add_start_page_cache` returns its full answer, but the phrase list loaded
-  next (`phraseList?il=406,...`) has only the phrases of the results, so `$dto->val_lst` holds no usable value, the
-  table finds no value in `value_related_list` and falls back to `child_values` (a second `valueList` with 28 ids),
-  whose values set no `phr_cells_more`; ruled out: an unreadable answer (no `API_ANSWER_UNREADABLE`, the fresh answers
-  decode to `phrases` and `values`), the type lists, the url (`dlp`, `nc`, `q`), a new guest user, a job and a new
-  query plan (`pg_stat_user_tables`); the self-healing points to a time limit, e.g. the cache age `CACHE_TIME`;
-  next step: render the start page with a debug level within 15 minutes after a `test_part` run
+    GDP measurement errors: Just 590,000 person-years for an estimated benefit of €280 billion.
 
-### open points of the translations
+    Free software: Just 110,000 person-years for an estimated benefit of €50 billion.
 
-- the change log of `take_ownership` names the new owner instead of the requesting admin, also in `set_owner`; the
-  sql functions use `_user_id` as the row key and the log user, so a separate log user parameter is needed (L4a)
-- a page in German: an empty text does not remove the German text; a new object gets its German texts in the standard
-  row; the editor builds the names of new items with English parts ("option", "side result", ...); the source names in
-  `refs` stay English; the types cache keeps units, symbols and view names in English until `db_cache` has a language
-  column; the page refresh job must take the language from the cache key (L4b, L4c)
-- the formula: the latex and its linked terms stay in the default language; the verb forms (plural, reverse) of a term
-  list stay in the default language; the formula word is not translated with the formula; `resolved_text` loses the
-  spaces between terms after a save in another language; `formula::generate_usr_text` is dead code that converts the
-  wrong way (L4e)
-- the lists: terms added to a list after it was named in a language (`term_list::load_additional_by_id`) are found
-  only by the name in the language; `name_pos_lst_all` does not prefer the name in the language; no production code
-  uses `*_list_by_names_lan`, because `sandbox_list_named::load_by_names` must stay in the default language for
-  `save_block_wise`; an excluded object still hides the default name of another object in the `NOT EXISTS` check; the
-  generated name search of a triple in a language costs up to five reads per candidate split (L4d, L4e)
-- `group` has no translations: a proposal is a translation helper class used by `sandbox` and `sandbox_multi`, then
-  `json_fields::TRANSLATIONS` in the group mappers and `language_id` in `changes_norm` and `changes_big`, which the
-  change log needs too, because the language of a change is read only from `changes` (L4d)
-- found, older than the plan: the mysql parameter order of `triple_list_by_*` (the user of the phrase joins is added
-  after the where parameters) and `sql_db::exe_mysql` binds only one or two parameters; `word::view_sql` binds the
-  user id to `s.word_id`; `source_list::load_sql` never calls `set_usr`; `htp` and `HTP` are one name in the case
-  insensitive mysql collation (L4d); `sandbox_multi::load_sql_of_users_that_changed` selects `excluded`, which the
-  group tables do not have (no caller for a group); `test_verbs::verb_part()` passes the name as its code id
-  (`verbs::PART_NAME` instead of `verbs::PART`)
-- `sys_log::check` rejects nothing, so it has no negative unit test; a check e.g. that an update keeps the text of the
-  entry needs a new message id with its translations; the close of an error by an admin has no write test of its own,
-  only `language_write_tests::close_log` uses the same save (review fixes)
-- five explicit English triple names in `solution_prio.json` repeat their generated name (`EUR per person year`,
-  `range bars of potential loss`, `potential gain and initial effort`, `scatter plot of potential gain and initial
-  effort`, `numeric descending of potential loss`); an explicit name never repeats `<from> <verb> <to>`, so their
-  `name` is removed and the import derives it (L3d); the `name` of their six translations goes with it, because a
-  triple without explicit name gets its name in a language from its translated parts (log
-  `docs/llm/log/2026-12-10_data_translation_T1.md`)
-- the test word "System Test Measure Word e.g. CHF" (id 3575) was left over by one test run of wave 4, which rewrote
-  `type_lists.json` (`system_phrases`) and the phrase selectors of 15 html snapshots; these were not committed and the
-  cause is not found, so a file rewritten with this word is not committed
-- the sql fixtures without log that no test reads since L4a (`assert_sql_delete` builds `*_delete_log` for a
-  translatable object) can be deleted by the developer after the review of a full run: `*_delete.sql` and
-  `*_delete_mysql.sql` of word, triple, formula, source, component, view, ref, formula_link and term_view (all 18
-  files still exist)
+#### CBAM implementation effort is particularly questionable
+Needs verification
 
-#### for the developer to decide
+222.72 million person-years would correspond, for example, to:
 
-- the German verb texts at the end of `de.yaml` (unsure: `can_be`/`can_have`/`can_use`/`can_cause` with
-  "möglicherweise", `has` "hat ein" and `is a` "ist ein" without the gender, `to` "bis", `issue` "emittiert",
-  `must_be_one_of`, `by_parts`, `measure_type`, `term_jump`, `term_needed` and the reverses of `expected_from`,
-  `lowers_barrier`, `on`, `can_be_made_of`, `can_be_packed_in`) (L1d)
-- whether `IMPORT_STEP_SKIPPED` is wanted after the duplicate key message; the language set centrally in
-  `application::start_api` and the `instanceof` guard in `frontend::start` (L1c)
-- ß (L2b, `solution_prio.json`) or the Swiss ss (L1d, `de.yaml`) for all German texts
-- the word `mayor` is probably a misspelling of "major" (`mayor column (system)`); the German word names L2b was unsure
-  about (log `docs/llm/log/2026-12-07_language_L2b.md`)
-- the triples use "Studie" for trial and "Standard-" for default, the words of L2b "Versuch" and "Vorgabe";
-  "zeitgewichtete Punkte" for time points, but the German description of the word `htp` says "glückliche
-  Zeitpunkte" (L3d)
-- whether `db_cache_page::api_key` gets a required language parameter; the names `html_base::form_user` and
-  `url_with_user`, which now also add `q` (L4c)
+    1 million full-time employees working for 223 years.
 
-## add entry to table
+    10 million full-time employees working for 22 years.
+
+This seems extraordinarily high for developing and implementing a public CBAM calculation system.
+
+Possible sources of error:
+
+    The estimate includes not only development costs but also the costs of the entire implementation.
+
+    Units have been confused.
+
+    Economic follow-on costs have been counted instead of actual person-years.
+
+
+#### Populism
+
+
+€5.86 trillion in benefits equals 100% of the estimated damage. Assuming the entire damage can be eliminated is a very strong assumption.
+
+#### Health
+
+
+The proposed solution is assumed to compensate for 10% of the damage. The justification for this assumption would be interesting.
+
+#### Global warming
+
+
+€1.6 trillion in benefits against €2.2 trillion in damage. This implies an assumed reduction in damage of approximately 73%.
+
+#### Poverty
+
+
+23 million person-years of effort for only €20 billion in benefits. This seems highly inefficient.
+
+#### GDP measurement errors
+
+
+€280 billion in benefits with only 590,000 person-years of effort. This implies very high productivity of the proposed measure.
+
+#### Proprietary software
+
+
+€50 billion in benefits with only 110,000 person-years of effort. The transition costs included in the calculation should be checked.
+
+#### GDP percentages
+
+The potentially even bigger problem here.
+
+    Populism: €5.86 trillion corresponds to 85.14% of GDP.
+
+    Global warming: €2.2 trillion corresponds to 32% of GDP.
+
+    Poverty: €2 trillion corresponds to 29.08% of GDP.
+
+#### The priorities are:
+
+    CBAM: 222.72 million person-years – potentially a unit or modelling error.
+
+    GDP reference value: Why is GDP of approximately €6.88 trillion being used?
+
+    Poverty: Unusually high implementation effort relative to the expected benefit.
+
+    Populism: Does the model really assume that the entire estimated damage can be eliminated?
+
+    GDP measurement errors and free software: Are the implementation efforts potentially underestimated?
+
+### add other sources
+
+#### https://thethreatlist.org
+
+get the free data from https://thethreatlist.org
+
+#### https://www.global2030.org/
+
+get the free data from https://www.global2030.org/
+
+#### convert ourworldindata.org
+
+convert the data from ourworldindata.org to the zukunft.com json format
+
+## Calculator editor
+
+### separate load of data for the calculation, language translations and the user overwrites
+
+load the user specific data and the translations separate from the main calculation data, so that the frontend has two additional json. This way the standard data for the calculation can be cached in the backend. 
+
+### portfolio split page compared with its sample
+
+**Prompt:** portfolio split page compared with its sample (size L; re-pin, if a formula or a seed object of
+`portfolio_split_calculator.json` is added). The remaining steps fix
+src/test/resources/web/html/use_cases/portfolio_split_calculator_js.html and the related reports.
+
+The open tasks in the suggested order, each with its own log section and a run before the next one:
+
+#### 3. the rows of the import of a bank report (step 7 (13))
+
+"Import" reads a bank report as csv of the bank or as zukunft.com json into the number fields of the holdings and
+names the positions that are only in the file or only on the page (section 67 of
+`docs/llm/dev-log/2026-11-25_csv_child_shares.md`). Decisions of the developer (2026-12-02): nothing is written until
+"Save"; a position of the file that the page does not have gets a row and a holding that the file does not have is
+removed; a bank csv is converted by the server: the page sends the csv to a read-only api that returns the import
+json of `convert_csv` with the kinds of the asset classes and the assumed lot sizes of `bank_position_csv.json`, and the
+script imports that json, so the csv format stays in one place; a csv of "Download" (its first line is the label of a
+table) is not imported, but named in a message, and "Download" stays as it is.
+
+The open steps, each with its own log section and a run before the next one:
+- the read-only api that converts a bank csv to the import json (`convert_csv`) and its use by the import of the page
+  instead of reading the csv in the script; a "Download" csv refused with a message
+- a row on the page for a new position: its word, its is a and is part of triples, its place in the walk
+  (`is follower of`, ranked by the lot value) and the results of its row, calculated by the script, with the hint
+  that it is added on the page only until the save; the kind and the round lot come from the json
+- the remove of a holding that the file has not, with the hint that it is removed on the page only until the save,
+  like the remove of a child (`removedHint`)
+- the save of an added row with its new word and triples, which needs the new kind of save var of task 5, and of a
+  removed row by the exclude of `gx`
+
+#### 4. the source option of a repeated input in the calculator editor
+
+A number of an added instance gets the source of the first instance only if the input item has the keyword
+`calculator source` (section 30 of `docs/llm/dev-log/2026-11-25_csv_child_shares.md`); the calculator editor has no
+options of a repeated input yet, so the keyword is set in the json only. Also a test page with the keyword, because no
+use case has it yet.
+
+#### 5. save FX rates to the database without a full reload and import FX rates
+
+Decisions of the developer (2026-11-29 and 2026-11-30):
+- "Save FX rates" saves the rates to the database and updates the page without a complete reload, if possible (the
+  save with a reload and "Download FX" are done)
+- "Import FX" reads a csv file in the format of "Download FX",
+  `src/test/resources/export/use_cases/portfolio_split_fx_rates_pip.csv`
+  (`from_ccy,to_ccy,pip,number,timestamp,source`, the number as the rate per pip units of the foreign currency), on
+  the page and sets the rate fields: a new currency gets a field, a missing one is removed and a changed rate is
+  changed; nothing is written until "Save FX rates"
+- `src/main/resources/messages/use_cases/fx_rate_convention.json` is the base of the conversion between the file
+  (`pip`, the rate per 1 or 100 units) and the value of the database
+- the save also creates the word and the unit triple (e.g. `NOK` and `CHF per NOK`) of a currency of the file that
+  the database does not know: the save form gets a new kind of var for a new word and triple
+
+Open before the code:
+- the save without a complete reload needs an answer that the script can read, because today the save answers with
+  the whole page and its messages (`frontend::action_calculator_save`), e.g. the answer of the save as json with the
+  messages and the ids of the new values, so that a second save updates the same values
+- the remove of a rate by the import uses the exclude of `gx` of the save form
+- a write workflow test with an adjusted file `src/test/resources/import/use_cases/portfolio_split_fx_rates.csv` that
+  adds one currency, removes another and changes the rate of a third compared to the export file
+
+### Swiss NPP
+
+**Prompt:** id check, use cases of the calculator editor and the sample compare (size L; re-pin, because the ahv vat
+use case gets new data). One phase, three agents in parallel:
+- agent id check: "ID check", the api fixtures like `phrase_data_pv_install.json` in the re-pin check
+- agent ahv vat: "ahv vat", the other targets, their weights and the combined index rating in the use case json
+- agent samples: "config yaml", "more sample" and "compare" of the calculator section below: the pinned views, one
+  check script that every `*_sample.html` has a generated page and is part of the compare and the generation build
+
+#### include the relevant translations in the PDF 
+
+define de, fr and it as relevant translations for the new_ch_npp and include these in the report PDF 
+
+#### add costs of CO2-eq reduction to the npp
+
+#### add additional price study
+
+add the results of this study (https://energiestiftung.ch/media/pages/publikationen/akw-bleiben-kostenfalle-sicherheit-laesst-sich-nicht-wegsparen/371bc6ea6e-1797268620/studie_der_preis_fuer_sicherheit.pdf) to the new ch npp calculator 
+
+### add calculators
+
+#### Nvidia
+
+similar to ABB add a calculator for Nvidia
+
+#### interest rates
+
+#### AI max usage
+
+#### china contraction sector
+
+### add to the calculator a 'Share assumptions and vote' button
+
+and to the "Calculator Editor" a share Calculator vie Mastodon, email, Nostr, ...button
+
+if done remove this prompt from pending.md
+
+**next prompt**
+
+**full test run with re-pin: first /test/reset_db.php, then at least twice /test/test.php**
+
+## table <-> calculator compare
+
+create a script that checks if the value in a table matches the result of the linked calculator. E.g. in the 'global problems' the potential loss of populism is 4 trillion EUR, which should match with the result of the linked calculator.
+
+## add a new entry to table
 
 ### javascript add view
 
-#### move existing views
-
-the existing add word view should be called if the url contains the 'no_js' parameter
-
-do the same 'no_js' for all other add views
-
-do the same 'no_js' for all other edit and del views
+if not otherwise stated every table should allow to add a new entry using a plus icon with a link at the end. E.g.
+for the table 'global problems' if the plus icon is pressed an add phrase view should be shown that allows the user to
+add a word or a triple that is part of a new global problem triple. Based on the existing global problem triples the
+most often (config.yaml value in percent) used triples, values and formulas are also requested within the same view.
+E.g. for global problem at least the potential loss, a solution and the gain of the solution should be requested in
+the view, so that all changes could be confirmed with one click
 
 ### create js views
 
@@ -211,97 +285,10 @@ if done remove this prompt from pending.md
 
 add a view link type to pin suggested views e.g. if the 'Potential loss of market power' calculator is linked to the 'market power solution' table the other should be shown to the user as a suggested alternative view. This way if the default view is the calculator for the potential gain of the top 'market power reduction' the user can switch easy to the other potential 'market power reduction' solutions.
 
-## table <-> calculator compare
-
-create a script that checks if the value in a table matches the result of the linked calculator. E.g. in the 'global problems' the potential loss of populism is 4 trillion EUR, which should match with the result of the linked calculator.
-
-## Calculator editor
-
-### portfolio split page compared with its sample
-
-**Prompt:** portfolio split page compared with its sample (size L; re-pin, if a formula or a seed object of
-`portfolio_split_calculator.json` is added). The remaining steps fix
-src/test/resources/web/html/use_cases/portfolio_split_calculator_js.html and the related reports.
-
-The open tasks in the suggested order, each with its own log section and a run before the next one:
-
-#### 3. the rows of the import of a bank report (step 7 (13))
-
-"Import" reads a bank report as csv of the bank or as zukunft.com json into the number fields of the holdings and
-names the positions that are only in the file or only on the page (section 67 of
-`docs/llm/log/2026-11-25_csv_child_shares.md`). Decisions of the developer (2026-12-02): nothing is written until
-"Save"; a position of the file that the page does not have gets a row and a holding that the file does not have is
-removed; a bank csv is converted by the server: the page sends the csv to a read-only api that returns the import
-json of `convert_csv` with the kinds of the asset classes and the assumed lot sizes of `bank_position_csv.json`, and the
-script imports that json, so the csv format stays in one place; a csv of "Download" (its first line is the label of a
-table) is not imported, but named in a message, and "Download" stays as it is.
-
-The open steps, each with its own log section and a run before the next one:
-- the read-only api that converts a bank csv to the import json (`convert_csv`) and its use by the import of the page
-  instead of reading the csv in the script; a "Download" csv refused with a message
-- a row on the page for a new position: its word, its is a and is part of triples, its place in the walk
-  (`is follower of`, ranked by the lot value) and the results of its row, calculated by the script, with the hint
-  that it is added on the page only until the save; the kind and the round lot come from the json
-- the remove of a holding that the file has not, with the hint that it is removed on the page only until the save,
-  like the remove of a child (`removedHint`)
-- the save of an added row with its new word and triples, which needs the new kind of save var of task 5, and of a
-  removed row by the exclude of `gx`
-
-#### 4. the source option of a repeated input in the calculator editor
-
-A number of an added instance gets the source of the first instance only if the input item has the keyword
-`calculator source` (section 30 of `docs/llm/log/2026-11-25_csv_child_shares.md`); the calculator editor has no
-options of a repeated input yet, so the keyword is set in the json only. Also a test page with the keyword, because no
-use case has it yet.
-
-#### 5. save FX rates to the database without a full reload and import FX rates
-
-Decisions of the developer (2026-11-29 and 2026-11-30):
-- "Save FX rates" saves the rates to the database and updates the page without a complete reload, if possible (the
-  save with a reload and "Download FX" are done)
-- "Import FX" reads a csv file in the format of "Download FX",
-  `src/test/resources/export/use_cases/portfolio_split_fx_rates_pip.csv`
-  (`from_ccy,to_ccy,pip,number,timestamp,source`, the number as the rate per pip units of the foreign currency), on
-  the page and sets the rate fields: a new currency gets a field, a missing one is removed and a changed rate is
-  changed; nothing is written until "Save FX rates"
-- `src/main/resources/messages/use_cases/fx_rate_convention.json` is the base of the conversion between the file
-  (`pip`, the rate per 1 or 100 units) and the value of the database
-- the save also creates the word and the unit triple (e.g. `NOK` and `CHF per NOK`) of a currency of the file that
-  the database does not know: the save form gets a new kind of var for a new word and triple
-
-Open before the code:
-- the save without a complete reload needs an answer that the script can read, because today the save answers with
-  the whole page and its messages (`frontend::action_calculator_save`), e.g. the answer of the save as json with the
-  messages and the ids of the new values, so that a second save updates the same values
-- the remove of a rate by the import uses the exclude of `gx` of the save form
-- a write workflow test with an adjusted file `src/test/resources/import/use_cases/portfolio_split_fx_rates.csv` that
-  adds one currency, removes another and changes the rate of a third compared to the export file
-
-### Swiss NPP
-
-**Prompt:** id check, use cases of the calculator editor and the sample compare (size L; re-pin, because the ahv vat
-use case gets new data). One phase, three agents in parallel:
-- agent id check: "ID check", the api fixtures like `phrase_data_pv_install.json` in the re-pin check
-- agent ahv vat: "ahv vat", the other targets, their weights and the combined index rating in the use case json
-- agent samples: "config yaml", "more sample" and "compare" of the calculator section below: the pinned views, one
-  check script that every `*_sample.html` has a generated page and is part of the compare and the generation build
-
-#### add costs of CO2-eq reduction to the npp
-
-### add to the calculator a 'Share assumptions and vote' button
-
-and to the "Calculator Editor" a share Calculator vie Mastodon, email, Nostr, ...button
-
-if done remove this prompt from pending.md
-
-**next prompt**
-
-**full test run with re-pin: first /test/reset_db.php, then at least twice /test/test.php**
-
 ## csv import defined by phrases
 
 A csv format e.g. of another bank is a definition json of words, triples and values, which `convert_csv` reads
-(`docs/llm/log/2026-11-26_csv_format_phrases.md`). Still open:
+(`docs/llm/dev-log/2026-11-26_csv_format_phrases.md`). Still open:
 - the message `import_csv_unknown_kind` names the asset class of the bank csv, which a second format needs in
   general words
 - a page or an api that converts an uploaded csv (the "Import" button of step 7)
@@ -517,10 +504,8 @@ places load per object:
 - `with_ids` calls `export_json($msg)` with the default `$do_load = true`, which reloads each value and
   result by its id and loads its phrases; set the phrase lists of the value and result groups (incl. the
   source group of a result, whose names `result::export_json` exports as context) from the completed
-  phrase list and export with `$do_load = false`
-
-`phrase_list::get_by_ids` reads each id from the new empty list instead of `$this`, so it always returns
-an empty list; fix it and add a unit test before it is used to set the group phrase lists
+  phrase list and export with `$do_load = false`; `phrase_list::get_by_ids` returns the phrases of the list
+  selected by their ids
 
 if done remove this prompt from pending.md
 
@@ -555,7 +540,7 @@ add other usual math operators that are missing (e.g. tan, mod, ceil, factorial)
 
 ## calculator page without javascript
 
-From the ABB share page (`docs/llm/log/2026-11-28_share_buy_sell_abb_structure.md` section 5):
+From the ABB share page (`docs/llm/dev-log/2026-11-28_share_buy_sell_abb_structure.md` section 5):
 1. the preset links of the page of the server (`ui_list::calculator_presets`) put the numbers of the preset into the
    url, which fill the number fields, but the results are still calculated from the stored values only
    (`system_page::calculation_result` gets no url and `ui_list::calculator_numbers` ignores it), so a preset changes
@@ -648,15 +633,6 @@ row and row group. Open:
   them if a run stops before the undo
 - scenarios for the sub-items: a row filter, a detail column, a side result, a value phrase and the options of a phrase selector
 
-
-### general
-
-add to /docs/llm/* that no concrete word, triple, formula or any other name should be never part of the code.
-The ONLY link between production code and concrete database rows is the code_id. This is way it is named code id.
-This is a general rules that does not allow ANY exception. 
-
-For testing the name, id and other fields can be used. But ONLY for testing!
-
 ### javascript
 
 add to /docs/llm/* that js files should not have any const that is not takes from a php const to fulfill the "on point of change" rule
@@ -680,7 +656,7 @@ adding or changing a verb is at the moment a code change which requires a full t
 
 a session can only be created either via a proper session start via gui or using a predefined api session login that
 uses e.g. a public / private key pair and other extra security (the refused api change outside of a session is done,
-`docs/llm/log/2026-11-28_api_session_relogin.md`)
+`docs/llm/dev-log/2026-11-28_api_session_relogin.md`)
 
 if done remove this prompt from pending.md
 
@@ -689,8 +665,7 @@ if done remove this prompt from pending.md
 **full test run: /test/test.php**
 
 **Prompt:** system triple ids in production and the view and component editor (size L, three phases like the table
-editor; re-pin, because the editor adds system views). The table editor is the prompt at the top, and the process
-editor is part of the process catch prompt ("process catch views and the process editor") below.
+editor; re-pin, because the editor adds system views). The process editor is part of the process catch prompt ("process catch views and the process editor") below.
 - phase 1, lead: the solution concept of "other editors" for system triples whose id differs in production, as a
   section of `docs/llm/architecture.md`, and a hand made `use_cases/view_editor_sample.html` with its use case json,
   built like `calculator_editor_sample.html`
@@ -750,7 +725,7 @@ even if the server is collection data for another view?
 
 ### id usage
 
-create a code test script that checks that the pinned word, triple, ... id (*_ID) are never used in the real code and only used for testing
+extend `coding_rule_tests::php_no_pinned_id_tests`, which checks the view and verb ids, to the pinned word, triple, ... ids (*_ID), so that they are never used in the real code and only used for testing
 
 if done remove this prompt from pending.md
 
@@ -873,10 +848,8 @@ rules for every step:
 
 1. The new 'assert should use most specific parameters' rule has no coded check. coding.md says every machine-checkable coding rule gets a check in unit/coding_rule_tests.php. "No assert_true / assert_false / assert(…, false) around array_key_exists" is machine-checkable, but there is no such test, so a new wrapped assert would go unnoticed.
 2. The assert-line rule is only partly applied. The new testing.md section says to read keys without ?? and to read nested values on the line before. About 80 asserts in the tests committed in 0dc5b8100 still break it, for example sys_log_tests.php:214 ($vars[json_fields::DESCRIPTION] ?? '') and component_tests.php (($vars[…] ?? null)?->value).
-3. Duplicated logic in the two new helpers. assert_key_exists and assert_key_not_exists in test_base.php share their first three steps (lookup, key list, diff). A small private function returning the key list would remove the copy. This is minor.
-4. The new helpers have no $exe_max_time parameter, unlike assert_text_contains and the other helpers. So they always use the default timeout, which is fine for array lookups but differs from their siblings. Low priority.
-5. Two consts hold the same text: test_const::TERM_VIEW_COM and VIEW_RELATION_COM are both 'add usage and log of a word'. Keeping them separate is right as long as the two fixtures are meant to be independent; just be aware of it.
-6. A second message is created mid-test in user_ui_tests.php ("the api url of the system user…"): $sys_msg = new user_message($sys_ui). This only names what was already inline before. The test needs a message for the system user, but the rule says to create $msg once.
+3. Two consts hold the same text: test_const::TERM_VIEW_COM and VIEW_RELATION_COM are both 'add usage and log of a word'. Keeping them separate is right as long as the two fixtures are meant to be independent; just be aware of it.
+4. A second message is created mid-test in user_ui_tests.php ("the api url of the system user…"): $sys_msg = new user_message($sys_ui). This only names what was already inline before. The test needs a message for the system user, but the rule says to create $msg once.
 
 if done remove this prompt from pending.md
 
@@ -986,8 +959,8 @@ first.
 - phase 1, four agents in parallel:
   - agent save: step 1 of "remaining" and step 4 of "general"
   - agent data: step 6 of "remaining" and the replacement mix and the context load of "open for the calculator page"
-  - agent texts: steps 4 and 5 of "remaining" (the formula sample and the notes)
-  - agent checks: the value ranking and the repeated loads of "open for the calculator page"
+  - agent texts: step 5 of "remaining" (the notes)
+  - agent checks: the value ranking of "open for the calculator page"
   - stop for a run with re-pin
 - phase 2, one agent: step 7 of "remaining" and step 5 of "general", the comparison of the page with the sample
 
@@ -1012,7 +985,7 @@ renderer, never by adapting the sample
 5. notes: only the three notes of the page with their own titles and sources ("How the CO₂
    saving is counted.", "Seasonal Swiss mix. … [3]", "Self-consumption model.") in `strong`,
    instead of the description of every formula (19 notes with the formula name in `b`)
-6. sources - more sources is an excepted difference: the seven sources with their full citation
+6. sources - more sources is an excepted difference: the ten sources with their full citation
    are shown; open is `target="_blank" rel="noopener"` on the source links
 7. the comparison: `system_views_read_tests::run_pv_lifetime_balance_diff` compares the normalised
    page with the sample and writes `pv_lifetime_balance_diff.md`, which has no difference left;
@@ -1056,10 +1029,6 @@ open for the calculator page:
 - value ranking: `ui_list::context_count` has no unit test, only the `run_pv_lifetime_balance`
   snapshot covers it; add a case in `use_case_ui_tests`: a general value against a value with a
   place phrase
-- repeated loads: `view_exe::add_page_cache` runs twice per request (in `frontend::render_url`
-  and in `view_exe::show`); the `is_calculator()` guard stops the second run only if the first
-  has found calculator triples, so for a phrase without them that is opened with the
-  `Calculator` view all api loads run twice
 
 if done remove this prompt from pending.md
 
@@ -1333,8 +1302,8 @@ if done remove this prompt from pending.md
 
 **Prompt:** group id follow ups, email accounts, the value and word edit views and two import and triple details (size
 L; re-pin, because the value line component is split into new system components). "todo from group id change" are
-review notes, whose points 1 to 5 are fixed. One phase, five agents in parallel:
-- agent group id: points 1 to 5 of "todo from group id change"
+review notes, whose points 3 to 5 are to fix. One phase, five agents in parallel:
+- agent group id: points 3 to 5 of "todo from group id change"
 - agent email: "email accounts", the two accounts in `.env.example` and the error mail limit of `config.yaml`
 - agent value line: "add value", the split of `system form phrase value line`
 - agent edit mode: "word default view", the edit mode url vars with their numeric prefix, the inline edit and add of
@@ -1344,8 +1313,6 @@ review notes, whose points 1 to 5 are fixed. One phase, five agents in parallel:
 ## todo from group id change
 
 Things to fix or check
-1. result_id.php docblocks are stale. get_id() and alpha_num_result() still say "512-bit key as 112 chars or list of more than 16 keys with 6 chars" and "the 512 bit db key …", next to the new compact-key line (your on-disk edit kept both). The old lines are now wrong.
-2. group_id.php header typo: the table list numbers values_big as "1." instead of "3.". It's in the comment I edited, but the typo was already there.
 3. The unit majority counts every number. split_by_unit counts low/high range numbers as well, so a unit stored with ranges counts up to three per row against one per row for another unit. That's fine for the start page today; counting distinct rows would be exact.
 4. The MySQL search needs MySQL 8. REGEXP_LIKE(…, 'c') doesn't exist in MariaDB, which docs/todo.md names as a possible target.
 5. pg_unpadded does a little per-row work. It checks the field types of every Postgres row. PHP caches the type names, so it's cheap, but the char columns could be found once per result instead.
@@ -1404,9 +1371,9 @@ the chain of the row, each step an own formula:
 | potential loss in trillion EUR | world GDP * annual damage share |
 | loss reduction in percent | an assumed input: 72.73 percent of the public CBAM calculation, so the gain is 1.6 trillion EUR |
 | potential loss in GDP percent | minus the annual damage share * the long run growth factor |
-| potential loss in htp percent | the GDP share * the htp to GDP damage factor |
+| potential loss in HTP percent | the GDP share * the HTP to GDP damage factor |
 | initial effort in person year | the annual damage in money * the effort per trillion EUR |
-| potential gain in billion htp | minus the htp share * the world htp * the loss reduction |
+| potential gain in billion HTP | minus the HTP share * the world HTP * the loss reduction |
 | each low and high bound | the target * an own probability range factor |
 
 four rules that the pattern depends on:
@@ -1424,12 +1391,12 @@ four rules that the pattern depends on:
 what is still open:
 
 - three inputs are placeholders for a real model, and every problem uses them: the long run growth
-  factor of 16, the htp to GDP damage factor of 1.15625 and the world htp of 1189.19 billion. the
-  growth factor should become a damage function of the expected warming and the world htp the
+  factor of 16, the HTP to GDP damage factor of 1.15625 and the world HTP of 1189.19 billion. the
+  growth factor should become a damage function of the expected warming and the world HTP the
   population times the horizon of the ranking
-- the world htp of 1189.19 billion does not fit the other htp numbers of the pod: the global welfare
+- the world HTP of 1189.19 billion does not fit the other HTP numbers of the pod: the global welfare
   baseline of theses_complex_simple.json is 8 billion people * 0.6 waking welfare fraction = 4.8
-  billion HTP per year, and `htp = htp percent * global human population` of solution_prio.json
+  billion HTP per year, and `HTP = HTP percent * global human population` of solution_prio.json
   gives 8.5 billion, so the tuned number is about 250 times bigger. it is the horizon that is
   missing, and until it is stated the gain column of every problem file carries the same open factor
 - the probability range factor is stated per measure. it is a step function of the confidence in the
@@ -1582,9 +1549,7 @@ Worth a decision
 
 2. end_api() no longer writes a NOK message to sys_log. That is the fix for the corrupted json and the false "end_api error" rows, but a backend rejection that is not an error now leaves no admin trace at all. If you want to keep the trace, a log_warning on the non-error branch would do it without touching the response.
 
-3. The ip guard trusts the name. An anonymous row is recognised by name == ip, so an account that registers under a name that looks like an ip could still be identified by ip. Signup does not forbid such a name today. The alternative — the profile — is not available that early, as the 500 showed.
-
-4. test_mappers::formula_url() still emits the generic url_var::TYPE while the form posts fy. It only builds render urls, and the word does the same, so it is consistent within that file — but it no longer matches the mapper.
+3. test_mappers::formula_url() still emits the generic url_var::TYPE while the form posts fy. It only builds render urls, and the word does the same, so it is consistent within that file — but it no longer matches the mapper.
 
 Nice to have
 
@@ -2056,34 +2021,6 @@ if done remove this prompt from pending.md
 
 **full test run: /test/test.php**
 
-## expected errors of the next test.php run
-
-The write section of `test.php` is not expected to run without errors yet. Open after the last fixes:
-
-1. **Formula write flow not run yet:** the `assert_write_named` call of `formula_write_tests.php` is switched on
-   again after a long time with the included `formula_filled_add`. The flow deletes the formula as `usr2`, then as
-   `usr1`, re-adds it and deletes it again; a formula delete also removes the formula word, its links and
-   elements, so follow-up errors are expected there, e.g. a formula word that survives or a name in use from the
-   word of the previous add.
-2. **View write flow after the include fix:** the exclude check of `view_write_tests.php` should pass with the
-   included `view_filled_add`, but the later steps of `assert_write_named` for views (ownership transfer, all
-   delete, re-add) have never been reached before.
-3. **Cleanups unconfirmed:** `cleanup_without_created` and the remembered rows of `create_test_db_entries` in
-   `check_cleanup` are not confirmed by a full run; the remembered ids also skip a real leftover that existed
-   before the create, so such a leftover is not reported.
-4. **Timeout of 182 seconds:** only made measurable, the cause is unknown.
-5. **Final cleanup order:** words hidden by a cleanup may block the delete of the rows that use them.
-6. **Delete rules not implemented:** see the delete rules of `docs/llm/delete.md` at the end of this file.
-7. **`exclude_exe` guard:** returns ok when the object is already excluded for the user; reasonable, but it
-   also hid the excluded standard row of the view until the log check caught it.
-
-The next step is a `test_part.php` run with the active word, triple, value, formula, job and view write tests
-and to fix what it reports, starting with the formula write flow.
-
-**next prompt**
-
-**full test run with re-pin: first /test/reset_db.php, then at least twice /test/test.php**
-
 **Prompt:** the pinned ids of the production and user acceptance test environment (size L; about 180 files use a
 pinned id const, so split the replacement by class). One agent: "pinned ids per environment".
 
@@ -2121,7 +2058,7 @@ The hits are a rough grep count of `src/main/php` on 2026-11-10, not the result 
 
 | # | rule | check | hits |
 |---|---|---|---|
-| 1 | pre-commit: the auto update switches are off | `AUTO_UPDATE_TEST_FILES`, `AUTO_UPDATE_HTML` and `AUTO_RE_PIN_OBJECT_ID` are `false` in `test/php/const/files.php` | 1 |
+| 1 | pre-commit: the auto update switches are off | `AUTO_UPDATE_TEST_FILES` and `AUTO_RE_PIN_OBJECT_ID` are `false` in `src/test/php/const/files.php` | 1 |
 | 2 | a condition uses `and` / `or` | `&&` or `\|\|` outside a string and a comment | 36 |
 | 3 | a `Throwable` never travels | no `@throws` in a docblock | 4 |
 | 4 | a spread const names its class | no `...self::` | 6 |
@@ -2142,7 +2079,7 @@ These reuse the token helpers of `coding_rule_tests` (`brace_end`, `next_code_id
 | 12 | every parameter has a `@param` line | parameter of the signature without a `@param` with the same name in the docblock | — |
 | 13 | no superglobals in methods | `$_GET`, `$_POST`, `$_SESSION`, `$_REQUEST` only in the entry points and the listed bootstrap classes (`server_guard`, `application`, `frontend`) | 32 |
 | 14 | no `break` / `continue` in loops | `break` or `continue` whose next enclosing block is a `for`, `foreach` or `while`, not a `switch` | — |
-| 15 | an error reported on the message is not sent again with the api answer | a bare `log_err(` followed by an add to a message in the same function must be `log_err_reported` (a review of each hit is needed, because the later add can belong to another error; the reported hits are listed in the `log_err_reported` row of the unexpected changes of `docs/llm/log/2026-11-09_save_fields_multi.md`) | 13 to review |
+| 15 | an error reported on the message is not sent again with the api answer | a bare `log_err(` followed by an add to a message in the same function must be `log_err_reported` (a review of each hit is needed, because the later add can belong to another error; the reported hits are listed in the `log_err_reported` row of the unexpected changes of `docs/llm/dev-log/2026-11-09_save_fields_multi.md`) | 13 to review |
 | 16 | a function with a message reports to the user | a bare `log_err(` in a function with a `user_message $msg` parameter, listed in a generated `docs/code_log_err_exceptions.md` that must shrink | — |
 | 17 | every class declares its suggested var name | the opening docblock of a class file names `$abbr` | — |
 | 18 | one `return` per function | a `return` that is neither the last statement nor in a guard clause at the top of the function | — |
@@ -2207,4 +2144,10 @@ three agents in parallel:
 - agent editor: the share button of the calculator editor in `script/calculator_editor.js`
 - agent npp: "Swiss NPP": the CO2-eq reduction costs in the NPP use case json
 - agent share: the "Share assumptions and vote" button of the calculator page
+
+## the selection of an import file
+
+The `selection` of an import json names the phrases that the file is about, but `import.php` only writes the warning
+"import of selection not yet implemented". The target is that the import result links to the page of the selected phrase
+(size S; no seed data changes).
 

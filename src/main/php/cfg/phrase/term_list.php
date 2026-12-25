@@ -103,8 +103,8 @@ class term_list extends sandbox_list_named
      */
 
     /**
-     * a term is found by the name of its object, a word also by its plural, a triple also by its
-     * generated name and a verb also by its other forms; used by the rebuild and the add of the
+     * a term is found by the name of its object, a word and a triple also by the plural, a triple also by
+     * its generated name and a verb also by its other forms; used by the rebuild and the add of the
      * name hash table
      *
      * @param object $obj a term of this list
@@ -123,6 +123,7 @@ class term_list extends sandbox_list_named
                 $names[] = $trm_obj->plural;
             }
             if ($trm_obj::class == triple::class) {
+                $names[] = $trm_obj->plural;
                 $names[] = $trm_obj->name_generated();
             }
             if ($trm_obj::class == verb::class) {
@@ -196,7 +197,7 @@ class term_list extends sandbox_list_named
      * set the names and descriptions of the terms of this list in the language of the request, because the term
      * view holds the default language only: the words, triples and formulas are read by their list in the
      * language, which also writes a missing translation to the system log, and a verb, which has no user rows,
-     * is named by the translation file (docs/llm/log/2026-12-09_language_L4e.md);
+     * is named by the translation file (docs/llm/dev-log/2026-12-09_language_L4e.md);
      * the default names are kept before, so that get_by_name finds a term also by its default name
      *
      * @param user_message $msg with the language of the request
@@ -397,6 +398,7 @@ class term_list extends sandbox_list_named
         $sc->set_class(term::class);
         $sc->set_name($qp->name);
 
+        $sc->set_usr($this->get_user()->id);
         $sc->set_fields(term::FLD_NAMES);
         $sc->set_usr_fields(term::FLD_NAMES_USR);
         $sc->set_usr_num_fields(term::FLD_NAMES_NUM_USR);
@@ -473,8 +475,10 @@ class term_list extends sandbox_list_named
     {
         $trm_lst = new term_list($this->get_user());
         foreach ($ids->lst as $id) {
-            $trm = $trm_lst->get($id);
-            $trm_lst->add($trm);
+            $trm = $this->get($id);
+            if ($trm != null) {
+                $trm_lst->add($trm);
+            }
         }
         return $trm_lst;
     }

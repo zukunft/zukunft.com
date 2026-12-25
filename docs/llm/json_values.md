@@ -25,7 +25,7 @@ exported only if a user has set one and never repeats the name generated from th
 ### Different numbers for the same value in different files are a feature, not a problem
 
 Two files may state a different number for the same phrase group, e.g. one estimate of the
-world htp in `problem_global_warming.json` and another in a later file, **if the files belong
+world HTP in `problem_global_warming.json` and another in a later file, **if the files belong
 to different users**: the target of zukunft.com is to show transparently which options and
 results are possible, so each user's number is kept as that user's value and the reader sees
 where the estimates differ and why. Do not "correct" a number in one file to match another

@@ -51,6 +51,8 @@ include_once paths::DB . 'sql_par_type.php';
 include_once paths::MODEL_SYSTEM . 'sys_log_db.php';
 // sys_log_status.php extends type_object, which may still be in the include chain here, like language.php
 //include_once paths::MODEL_SYSTEM . 'sys_log_status.php';
+// user.php includes user_profile.php, which extends type_object, so like sys_log_status.php only its class name is used
+//include_once paths::MODEL_USER . 'user.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_ENUM . 'sys_log_levels.php';
@@ -65,6 +67,7 @@ use Zukunft\ZukunftCom\main\php\cfg\db\sql_par_type;
 use Zukunft\ZukunftCom\main\php\cfg\system\sys_log;
 use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_db;
 use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_status;
+use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\enum\sys_log_levels;
@@ -75,7 +78,7 @@ use Zukunft\ZukunftCom\main\php\shared\library;
 class translation
 {
 
-    // the json fields that every named object can translate; a word adds the plural (word::translation_fields)
+    // the json fields that every named object can translate; a word and a triple add the plural (word::translation_fields)
     const array JSON_FIELDS = [json_fields::NAME, json_fields::DESCRIPTION];
     // a warning of the system log with one of these statuses is done, so a new warning of the same text is written
     const array LOG_DONE_STATUS_IDS = [sys_log_statuum::RESOLVED_ID, sys_log_statuum::CLOSED_ID];
@@ -143,10 +146,21 @@ class translation
     }
 
     /**
-     * @param string $fld the json field e.g. json_fields::NAME
-     * @param string $txt the text in the language
+     * remove the text of one field, so that the text in the default language is shown again;
+     * null, because mysql would show an empty text as the text in the language
+     *
+     * @param string $fld the json field e.g. json_fields::DESCRIPTION
      */
-    private function set_text(string $fld, string $txt): void
+    function clear_text(string $fld): void
+    {
+        $this->set_text($fld, null);
+    }
+
+    /**
+     * @param string $fld the json field e.g. json_fields::NAME
+     * @param string|null $txt the text in the language or null if this translation does not set the field
+     */
+    private function set_text(string $fld, ?string $txt): void
     {
         if ($fld == json_fields::NAME) {
             $this->name = $txt;
@@ -188,6 +202,28 @@ class translation
         return $result;
     }
 
+    /**
+     * @param translation|null $std the standard translation, whose text is shown for a field that this one does not set
+     * @return bool true if the user sees the same texts without this translation, so it is not needed
+     */
+    function is_covered_by(?translation $std): bool
+    {
+        $name_covered = $this->is_text_covered($this->name, $std?->name);
+        $plural_covered = $this->is_text_covered($this->plural, $std?->plural);
+        $description_covered = $this->is_text_covered($this->description, $std?->description);
+        return ($name_covered and $plural_covered and $description_covered);
+    }
+
+    /**
+     * @param string|null $own the text of this translation for one field
+     * @param string|null $std the text of the standard translation for the same field
+     * @return bool true if this translation does not set the field or sets the same text as the standard
+     */
+    private function is_text_covered(?string $own, ?string $std): bool
+    {
+        return (($own ?? '') == '' or $own === $std);
+    }
+
 
     /*
      * missing translation
@@ -217,10 +253,11 @@ class translation
         $qp = $this->load_sql_open_log($db_con->sql_creator(), $txt);
         $db_row = $db_con->get1($qp, $msg);
         if ($db_row === null or $db_row === []) {
-            // forced, because a warning is not written to the system log by default (text_log::LOG_LEVEL);
+            // forced, so that the gap in the data is written also if the log level is raised (text_log::LOG_LEVEL);
             // with the system user, because the gap is in the data and not caused by the user of the request, who
             // would be referenced by the log entry, so that e.g. the guest user of an ip could not be removed
-            log_msg($txt, '', sys_log_levels::WARNING_ID, self::LOG_MISSING_FUNCTION, '', $sys->system_user(), true);
+            // the virtual system user, because it needs no database read (log 2026-12-12_log_function_user.md)
+            log_msg($txt, '', sys_log_levels::WARNING_ID, self::LOG_MISSING_FUNCTION, '', user::system(), true);
         }
     }
 

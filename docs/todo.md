@@ -7,8 +7,8 @@ A proper issue ticket should be created for these TODOs notes:
     TODO Release 0.0.3
     TODO target approche to finish frontend: small commits and final solution
 
-    TODO create and use the translation e.g. for new_ch_npp
-    TODO create a converter for the 0.0.2 production database to a json for import
+    TODO test the converter for the 0.0.2 production database to a json for import and add sample
+    TODO test the install script with and without Ansible
 
     ->  launch
 
@@ -53,7 +53,7 @@ A proper issue ticket should be created for these TODOs notes:
     TODO create a phrase order table as a data saving replacement for a triple chain with the verb 'is follower of' and 'is alternative follower of'; the phrase order should have a name, description, share and protection like the other user sandbox objects
     TODO the user settings should have some (config.yaml) quick settings 
     TODO add to concept that people who have done someting bad should be be mentioned by name to reduce the copycat effect and reactance. 
-    TODO create a list of people who have increased the htp or prevented a decrease in htp like Shuji Nakamura or Andreas Freud   
+    TODO create a list of people who have increased the HTP or prevented a decrease in HTP like Shuji Nakamura or Andreas Freud
     TODO add a 'min value quality level' filter for values and results (including or excluding own overwrites)
     TODO make 200 years the standard future outlook period because 100 years is usually used by science for forcasts and it is assumend that wrong decisions can potentially be undone within the double period
 
@@ -113,7 +113,7 @@ A proper issue ticket should be created for these TODOs notes:
     TODO review the base import files:
          in src/test/resources/import/fermi_estimates.json add a description to the words and try to fimd a wikipedia / wikidata ref
          add to src/test/resources/import/fermi_estimates.json some results that should be checked on import
-         add to src/test/resources/import/fermi_estimates.json the calculation for the potentail gain, the risk aand the next test step in currency and htp
+         add to src/test/resources/import/fermi_estimates.json the calculation for the potentail gain, the risk aand the next test step in currency and HTP
     TODO review the import in full test so that each file is only imported once
     TODO add to import the option to create a warning if the user changes a object parameter to make sure that the system user does not import contradicting data
 

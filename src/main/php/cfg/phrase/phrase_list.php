@@ -571,7 +571,7 @@ class phrase_list extends sandbox_list_named
     }
 
     /**
-     * a phrase is found by the name of its word or triple, a word also by its plural and a triple
+     * a phrase is found by the name and the plural of its word or triple, a triple
      * also by its generated name; used by the rebuild and the add of the name hash table
      *
      * @param object $obj a phrase of this list
@@ -590,6 +590,7 @@ class phrase_list extends sandbox_list_named
                 $result[] = $phr_obj->plural;
             }
             if ($phr_obj::class == triple::class) {
+                $result[] = $phr_obj->plural;
                 $result[] = $phr_obj->name_generated();
             }
         }
@@ -2644,9 +2645,11 @@ class phrase_list extends sandbox_list_named
     function get_by_ids(phr_ids $ids): phrase_list
     {
         $phr_lst = new phrase_list($this->get_user());
-        foreach ($ids as $id) {
-            $phr = $phr_lst->get($id);
-            $phr_lst->add($phr);
+        foreach ($ids->lst as $id) {
+            $phr = $this->get($id);
+            if ($phr != null) {
+                $phr_lst->add($phr);
+            }
         }
         return $phr_lst;
     }
@@ -2674,19 +2677,11 @@ class phrase_list extends sandbox_list_named
     {
         $this->reset();
 
-        $wrd_lst = new word_list($this->get_user());
-        $wrd_lst->load_linked_words($vrb, $direction, $msg);
-        $wrd_added = $this->add_wrd_lst($wrd_lst);
-
+        // TODO Prio 2 add the linked words e.g. "canton" for "Zurich" "is a" "UP" (also for the direction both)
+        //      until then only the triples that use the phrase are added
         $trp_lst = new triple_list($this->get_user());
         $trp_lst->load_by_phr($phr, $msg, $vrb, $direction);
-        $trp_added = $this->add_trp_lst($trp_lst);
-
-        if ($wrd_added or $trp_added) {
-            return true;
-        } else {
-            return false;
-        }
+        return $this->add_trp_lst($trp_lst);
     }
 
     /**

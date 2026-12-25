@@ -1241,7 +1241,7 @@ class expression extends shared_expression
      * in a language is the text of the translation file; like the load of a word by name in a language the names
      * in the language are matched first and only then the default names, so "von" and "of" both find the verb "of"
      * in German and a name in the language wins over the same default name of another verb
-     * (docs/llm/log/2026-12-09_language_L4e.md, follow-up)
+     * (docs/llm/dev-log/2026-12-09_language_L4e.md, follow-up)
      * public just for testing
      *
      * @param string $name the name of the verb in the language or in the default language e.g. "von" or "of"

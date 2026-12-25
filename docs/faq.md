@@ -1,15 +1,12 @@
 # frequently asked questions
 
-[auf Deutsch](faq_de.md)
-
 ## What is zukunft.com?
 
 A program to calculate with words. Every number is described by a set of words, e.g.
 "Switzerland, population, 2020" for 8.7 million, and every formula is written with words
 instead of cell references, e.g. "population density = population / area". The result of
 a formula is again a number with its words, so anyone can follow where it comes from.
-The plain-language intro is [The idea behind zukunft.com](idea_and_intro.md)
-([auf Deutsch](idee_und_einstieg.md)).
+The plain-language intro is [The idea behind zukunft.com](idea_and_intro.md).
 
 ## Can this not be done by an LLM AI chatbot?
 

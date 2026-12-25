@@ -5,7 +5,6 @@ CREATE PROCEDURE group_prime_delete_log
      _field_id_group_name smallint,
      _group_name          text,
      _group_id            bigint)
-
 BEGIN
 
     INSERT INTO changes ( user_id, change_action_id, change_field_id,     old_value,  row_id)
@@ -16,6 +15,9 @@ BEGIN
      WHERE group_id = _group_id;
 
 END;
+
+PREPARE group_prime_delete_log_call FROM
+    'SELECT group_prime_delete_log (?,?,?,?,?)';
 
 SELECT group_prime_delete_log
        (3,

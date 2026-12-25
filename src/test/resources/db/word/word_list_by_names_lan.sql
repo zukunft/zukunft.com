@@ -25,8 +25,11 @@ PREPARE word_list_by_names_lan (bigint, bigint, text[]) AS
                              AND lo.user_id = s.user_id
                              AND lo.language_id = $2 WHERE ((lu.word_name = ANY ($3) OR (lu.word_name IS NULL
                              AND lo.word_name = ANY ($3))) OR ((u.word_name = ANY ($3) OR (s.word_name = ANY ($3)
-                             AND u.word_name IS NULL))
+                             AND u.word_name IS NULL)) IS TRUE
                              AND NOT EXISTS (SELECT ns.word_id FROM words ns
+     LEFT JOIN user_words nu  ON ns.word_id = nu.word_id
+                             AND nu.user_id = $1
+                             AND nu.language_id = 1
      LEFT JOIN user_words nlu ON ns.word_id = nlu.word_id
                              AND nlu.user_id = $1
                              AND nlu.language_id = $2
@@ -34,6 +37,7 @@ PREPARE word_list_by_names_lan (bigint, bigint, text[]) AS
                              AND nlo.user_id = ns.user_id
                              AND nlo.language_id = $2
          WHERE (nlu.word_name = COALESCE(u.word_name, s.word_name) OR (nlu.word_name IS NULL
-           AND nlo.word_name = COALESCE(u.word_name, s.word_name))))))
+           AND nlo.word_name = COALESCE(u.word_name, s.word_name)))
+           AND COALESCE(nu.excluded, ns.excluded, 0) = 0)))
       ORDER BY s.usage   DESC,
                word_name;

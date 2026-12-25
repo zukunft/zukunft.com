@@ -101,7 +101,7 @@ class view_tests
         $t->assert_sql_by_code_id($sc, $msk);
         $t->assert_sql_by_term($sc, $msk, $t_trm->term());
 
-        // the texts in the language of the request (docs/llm/log/2026-12-08_language_L3b.md)
+        // the texts in the language of the request (docs/llm/dev-log/2026-12-08_language_L3b.md)
         $t->subheader($ts . 'sql read in a language');
         $sc_lan = new sql_creator();
         $sc_lan->set_language(languages::TRANSLATE_ID);
@@ -126,7 +126,7 @@ class view_tests
         $test_name = '... with the name of today';
         $t->assert($test_name, $qp_def->name, $qp->name);
         // the user that most users follow, which is the next owner, is chosen by the rows of the default language,
-        // because a translation alone does not use the view (docs/llm/log/2026-12-08_language_L3c.md "Open")
+        // because a translation alone does not use the view (docs/llm/dev-log/2026-12-08_language_L3c.md "Open")
         $msk = $t_msk->view_added();
         $t->assert_sql_median_user($sc, $msk);
         $test_name = 'the next owner of a view is chosen by the rows of the default language';
@@ -188,7 +188,7 @@ class view_tests
         $t->assert_sql_delete($sc, $msk, [sql_type::USER, sql_type::EXCLUDE]);
 
         // a translation is the user row of its language with the language in the change log, written by the
-        // code that all translated objects share (docs/llm/log/2026-12-08_language_L3b.md)
+        // code that all translated objects share (docs/llm/dev-log/2026-12-08_language_L3b.md)
         // an own sql creator, because a write sets the language of the creator to the one of the object
         $t->subheader($ts . 'sql write of a translation');
         $sc_trl = new sql_creator();
@@ -215,7 +215,7 @@ class view_tests
         $t->assert_text_contains($test_name, $qp->sql, language::FLD_ID . ' <> ' . languages::DEFAULT_ID);
         $test_name = 'a view has texts to translate';
         $t->assert_true($test_name, $msk->is_translatable());
-        // a view relation has the description as its text to translate (docs/llm/log/2026-12-09_language_L4a.md)
+        // a view relation has the description as its text to translate (docs/llm/dev-log/2026-12-09_language_L4a.md)
         $test_name = 'a view relation has a description to translate';
         $mrl = $t_msk->view_relation();
         $t->assert_true($test_name, $mrl->is_translatable());
@@ -340,9 +340,9 @@ class view_tests
 
         $t->subheader($ts . 'base view of a change mask');
         $test_name = 'the word edit mask shows the word view';
-        $t->assert($test_name, new views()->id_to_base_id(views::WORD_EDIT_ID), views::WORD_ID);
+        $t->assert($test_name, new views()->system_to_base(views::WORD_EDIT), views::WORD);
         $test_name = 'a view that is no change mask has no base view';
-        $t->assert($test_name, new views()->id_to_base_id(views::WORD_ID), 0);
+        $t->assert($test_name, new views()->system_to_base(views::WORD), '');
 
         $t->subheader($ts . 'with components api');
         $msk = $t_msk->view_with_components();
@@ -734,7 +734,7 @@ class view_tests
         $t->assert_key_not_exists($test_name, json_fields::DESCRIPTION, $exp);
         $msg->reset();
 
-        // the translations of the description like the ones of a word (docs/llm/log/2026-12-09_language_L4a.md)
+        // the translations of the description like the ones of a word (docs/llm/dev-log/2026-12-09_language_L4a.md)
         $test_name = 'the import reads the translation of a view relation';
         $dto = new data_object($t->usr1);
         $dto->add_view($mrl->parent(), $msg);

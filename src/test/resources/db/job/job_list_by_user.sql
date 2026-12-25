@@ -9,11 +9,13 @@ PREPARE job_list_by_user (bigint, bigint, bigint) AS
                parameter,
                change_field_id,
                row_id,
+               row_ids,
                source_id,
                ref_id,
                priority
           FROM jobs
          WHERE user_id = $1
-      ORDER BY request_time DESC, job_id DESC
+      ORDER BY request_time DESC,
+               job_id       DESC
          LIMIT $2
         OFFSET $3;

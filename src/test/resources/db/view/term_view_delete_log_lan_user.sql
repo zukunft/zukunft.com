@@ -20,6 +20,11 @@ BEGIN
 END
 $$ LANGUAGE plpgsql;
 
+PREPARE term_view_delete_log_lan_user_call
+        (bigint, smallint, smallint, text, smallint, bigint) AS
+SELECT term_view_delete_log_lan_user
+        ($1,$2,$3,$4,$5,$6);
+
 SELECT term_view_delete_log_lan_user
        (3::bigint,
         3::smallint,

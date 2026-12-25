@@ -9,7 +9,6 @@
   "word-list": [
     "country",
     "year",
-    "Democracy Index",
     "CAN",
     "USA",
     "AUT",
@@ -176,7 +175,9 @@
     "TGO",
     "UGA",
     "ZMB",
-    "ZWE"
+    "ZWE",
+    "Index",
+    "Democracy"
   ],
   "words": [
     {
@@ -244,11 +245,45 @@
       "type": "time"
     }
   ],
+  "triples": [
+    {
+      "name": "Democracy Index",
+      "from": "Index",
+      "verb": "of",
+      "to": "Democracy"
+    }
+  ],
   "sources": [
     {
       "name": "Democracy Index 2006-2023 (Economist Intelligence Unit)",
       "description": "Economist Intelligence Unit (February 2024). Democracy Index 2023: Age of conflict. The overall score of 167 countries of the editions 2006 to 2023, as listed by country in the Wikipedia article The Economist Democracy Index.",
-      "url": "https://www.eiu.com/n/campaigns/democracy-index-2023/"
+      "url": "https://www.eiu.com/n/campaigns/democracy-index-2023/",
+      "translations": {
+        "de": {
+          "name": "Democracy Index 2006-2023 (Economist Intelligence Unit)",
+          "description": "Economist Intelligence Unit (Februar 2024). Democracy Index 2023: Age of conflict. Der Gesamtwert von 167 Ländern der Ausgaben 2006 bis 2023, wie er im Wikipedia-Artikel The Economist Democracy Index nach Land aufgeführt ist."
+        },
+        "it": {
+          "name": "Democracy Index 2006-2023 (Economist Intelligence Unit)",
+          "description": "Economist Intelligence Unit (febbraio 2024). Democracy Index 2023: Age of conflict. Il punteggio complessivo di 167 paesi delle edizioni dal 2006 al 2023, come elencato per paese nell'articolo di Wikipedia The Economist Democracy Index."
+        },
+        "fr": {
+          "name": "Democracy Index 2006-2023 (Economist Intelligence Unit)",
+          "description": "Economist Intelligence Unit (février 2024). Democracy Index 2023: Age of conflict. Le score global de 167 pays des éditions 2006 à 2023, tel qu'il est listé par pays dans l'article de Wikipédia The Economist Democracy Index."
+        },
+        "es": {
+          "name": "Democracy Index 2006-2023 (Economist Intelligence Unit)",
+          "description": "Economist Intelligence Unit (febrero de 2024). Democracy Index 2023: Age of conflict. La puntuación global de 167 países de las ediciones de 2006 a 2023, tal como figura por país en el artículo de Wikipedia The Economist Democracy Index."
+        },
+        "zh": {
+          "name": "Democracy Index 2006-2023 (Economist Intelligence Unit)",
+          "description": "Economist Intelligence Unit（2024年2月）。Democracy Index 2023: Age of conflict。2006年至2023年各版中167个国家的总分，按国家列于维基百科文章 The Economist Democracy Index 中。"
+        },
+        "ar": {
+          "name": "Democracy Index 2006-2023 (Economist Intelligence Unit)",
+          "description": "Economist Intelligence Unit (فبراير 2024). Democracy Index 2023: Age of conflict. النتيجة الإجمالية لـ 167 دولة في إصدارات 2006 إلى 2023، كما هي مدرجة حسب الدولة في مقالة ويكيبيديا The Economist Democracy Index."
+        }
+      }
     }
   ],
   "value-list": [

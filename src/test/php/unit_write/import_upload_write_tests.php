@@ -93,10 +93,11 @@ class import_upload_write_tests
         $t->header($ts);
 
         $t->subheader($ts . 'refused');
-        $test_name = 'a user who may not import gets the message';
+        // a normal user may import a json (import::put_permitted), but not a user without login
+        $test_name = 'a user without login gets the message';
         $vars = [msg_id::VAR_FILE_NAME => $name];
         $target = $lib->msg_var_text([[msg_id::IMPORT_UPLOAD_NOT_PERMITTED, $vars]], $mtr);
-        $this->assert_upload_refused($t, $test_name, $t->usr_normal, $upload, true, $target);
+        $this->assert_upload_refused($t, $test_name, new user(), $upload, true, $target);
 
         $test_name = 'a file that has not been uploaded with the request';
         $target = $lib->msg_var_text([[msg_id::IMPORT_UPLOAD_MISSING, $vars]], $mtr);

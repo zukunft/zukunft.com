@@ -2,7 +2,7 @@
 
 # must be in current project lib external directory
 # e.g. /home/user/PhpProjects/zukunft.com/external_lib/
-# prepare once with: chmod 777 link_external.sh
+# prepare once with: chmod u+x link_external.sh
 CURRENT_DIR=$(pwd)
 
 if [[ "$CURRENT_DIR" == */zukunft.com ]]; then

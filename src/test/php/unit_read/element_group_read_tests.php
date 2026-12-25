@@ -394,6 +394,46 @@ class element_group_read_tests
         $cac_numbers = $this->calculated($frm, $dev_row, $dev_limit, $msg, $frm_cac);
         $t->assert($test_name, $cac_numbers, [self::WALK_DEVIATION_LISN]);
         $msg->reset();
+        $test_name = 'the row of the walk deviation is the same with the cache';
+        $cac_row_names = $this->sorted_names($dev_res->calc_row($msg, $frm_cac)->names());
+        $t->assert($test_name, $cac_row_names, $dev_row_expected);
+        $msg->reset();
+        $test_name = 'the follower triples of the row of LISP have the link to LISN';
+        $lisp_flw = $this->follower_names($frm_cac->followers($t_db->load_phrase_list($lisp_dev_names), $msg));
+        $lisp_lisn = word_names::LISN . ',' . word_names::LISP;
+        $t->assert_contains($test_name, $lisp_flw, [$lisp_lisn]);
+        $msg->reset();
+        $test_name = '... which are the same as read for the row alone';
+        $lisp_flw_once = $this->follower_names(new formula_cache($t->usr1)->followers($t_db->load_phrase_list($lisp_dev_names), $msg));
+        $t->assert($test_name, $this->sorted_names($lisp_flw), $this->sorted_names($lisp_flw_once));
+        $msg->reset();
+        // negative: the unit value and CHF are in no chain of the walk rows
+        $test_name = '... but not the unit value';
+        $unit_flw = $this->follower_names($frm_cac->followers($unit_opr_lst, $msg));
+        $t->assert_contains_not($test_name, $unit_flw, [$lisp_lisn]);
+        $msg->reset();
+        $test_name = 'the phrase of a prior operand is read by its name';
+        $t->assert($test_name, $frm_cac->phrase_by_name(word_names::LISP, $msg)->name(), word_names::LISP);
+        $msg->reset();
+        $price_grp = $t_db->load_phrase_group([word_names::LISP, triple_names::STOCK_PRICE, words::CHF]);
+        $test_name = 'the value of exactly the group is the stock price of LISP';
+        $t->assert($test_name, $frm_cac->value_of_group($price_grp, $msg)?->number(), $price->number());
+        $test_name = '... also if it is read again';
+        $t->assert($test_name, $frm_cac->value_of_group($price_grp, $msg)?->number(), $price->number());
+        $msg->reset();
+        // negative: the stock price is a value and the deviation a result
+        $test_name = '... but the group has no result';
+        $t->assert_true($test_name, $frm_cac->result_of_group($price_grp, $msg) === null);
+        $test_name = '... and the walk deviation is no value';
+        $dev_grp = $t_db->load_phrase_group($dev_names);
+        $t->assert_true($test_name, $frm_cac->value_of_group($dev_grp, $msg) === null);
+        $msg->reset();
+        $test_name = '... but a result with the stored number and user row without the load of its phrases';
+        $dev_num = $frm_cac->result_of_group($dev_grp, $msg);
+        $t->assert($test_name, $dev_num?->number(), $dev_res->number());
+        $test_name = '... of the same group';
+        $t->assert($test_name, $dev_num?->id(), $dev_res->id());
+        $msg->reset();
         // negative: the cache does not widen the selection
         $test_name = '... but without the stored context it has no number also with the cache';
         $cac_exact = $this->calculated($frm, $dev_row, null, $msg, $frm_cac);
@@ -421,6 +461,15 @@ class element_group_read_tests
             $result[] = $this->names_key($num->phr_names());
         }
         return $result;
+    }
+
+    /**
+     * @param array $trp_lst the "is follower of" triples of a row (formula_cache::followers)
+     * @return array per triple the name of the follower and of the phrase before it e.g. "LISN,LISP"
+     */
+    private function follower_names(array $trp_lst): array
+    {
+        return array_values(array_map(fn($trp) => $trp->get_from()->name() . ',' . $trp->get_to()->name(), $trp_lst));
     }
 
     /**

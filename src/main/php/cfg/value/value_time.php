@@ -203,6 +203,10 @@ class value_time extends value_base
      */
     function set_value(float|DateTime|string|null $val): void
     {
+        // the database returns the time as a text
+        if (is_string($val)) {
+            $val = new library()->get_datetime($val);
+        }
         $this->set_time_value($val);
     }
 

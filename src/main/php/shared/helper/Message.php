@@ -54,10 +54,13 @@ class Message
     // at the predefined and language specific place
     // and the severity of the entry e.g. msg_id::ERROR or msg_id::INFO
     public array $msg_var_lst;
-    // true only in a test that expects an internal error (test_base::assert_log_err): log_err_msg keeps the text
-    // of the error here and neither writes nor counts it, because it is the expected result and no error of the run
+    // the position of the first entry of msg_var_lst per text and the number of entries that it covers (var_message_pos)
+    private array $var_pos_lst = [];
+    private int $var_pos_cnt = 0;
+    // true only in a test that expects an internal error (test_base::assert_log_err) or a warning: log_err_on_msg and
+    // log_warning_on_msg keep the text here and neither write nor count it, because it is the expected result of the test
     public bool $log_test_only = false;
-    // the text of the last internal error that log_err_msg has kept while log_test_only is true
+    // the text of the last internal error or warning that is kept while log_test_only is true
     public string $log_test_txt = '';
 
     /**
@@ -84,6 +87,8 @@ class Message
         $this->msg_status = msg_id::OK;
         $this->msg_id_lst = [];
         $this->msg_var_lst = [];
+        $this->var_pos_lst = [];
+        $this->var_pos_cnt = 0;
     }
 
     /*
@@ -149,6 +154,22 @@ class Message
             $severity = msg_id::INFO;
         }
         $this->add_with_severity($msg_id, $var_lst, $severity);
+    }
+
+    /**
+     * add a finding in the data of the user e.g. the row limit of a list or a stored result that differs,
+     * or the refusal of a user change e.g. a protection change that is denied or the delete of a word in use,
+     * as a warning for the user, who can fix the data or the change; unlike add_warning_with_vars it is not
+     * written to the system log, because the admin cannot act on the data or the change of a user
+     *
+     * @param msg_id|null $msg_id the message text to add
+     * @param array $var_lst the vars that should be added to the message text
+     * @return void is never expected to fail
+     */
+    function add_finding_with_vars(?msg_id $msg_id, array $var_lst): void
+    {
+        $this->add_with_severity($msg_id, $var_lst, msg_id::WARNING);
+        log_finding($this->get_last_message_translated());
     }
 
     /**
@@ -338,6 +359,16 @@ class Message
     }
 
     /**
+     * @return bool true if the message has messages with vars and each is an info e.g. the hint to select a phrase
+     *              first, which the user is not asked to fix
+     */
+    function is_hint(): bool
+    {
+        $all_info = array_all($this->msg_var_lst, fn(array $msg_var) => $this->severity($msg_var) == msg_id::INFO);
+        return ($this->msg_var_lst != [] and $all_info);
+    }
+
+    /**
      * @param array $msg_var an entry of msg_var_lst
      * @return int the severity of the entry; an entry without severity e.g. of an api message of an older pod is not ok
      */
@@ -356,13 +387,15 @@ class Message
      */
     private function var_message_pos(string $key): ?int
     {
-        $result = null;
-        foreach ($this->msg_var_lst as $pos => $msg_row) {
-            if ($result === null and $msg_row[0]->name . ':' . implode(",", $msg_row[1]) == $key) {
-                $result = $pos;
-            }
+        // only the entries added since the last call, because e.g. the merge of a long list adds thousands of messages
+        $cnt = count($this->msg_var_lst);
+        while ($this->var_pos_cnt < $cnt) {
+            $msg_row = $this->msg_var_lst[$this->var_pos_cnt];
+            $row_key = $msg_row[0]->name . ':' . implode(",", $msg_row[1]);
+            $this->var_pos_lst[$row_key] ??= $this->var_pos_cnt;
+            $this->var_pos_cnt++;
         }
-        return $result;
+        return $this->var_pos_lst[$key] ?? null;
     }
 
     /**

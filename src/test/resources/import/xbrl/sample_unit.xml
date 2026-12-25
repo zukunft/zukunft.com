@@ -25,7 +25,11 @@
 <xbrli:unit id="Shares">
   <xbrli:measure>xbrli:shares</xbrli:measure>
 </xbrli:unit>
+<xbrli:unit id="Tonne">
+  <xbrli:measure>utr:t</xbrli:measure>
+</xbrli:unit>
 <us-gaap:Dividends decimals="2" contextRef="D2013" unitRef="USDPerShare">0.68</us-gaap:Dividends>
 <us-gaap:Dividends decimals="2" contextRef="D2013" unitRef="CHFPerShareYear">0.68</us-gaap:Dividends>
 <us-gaap:Leverage decimals="2" contextRef="D2013" unitRef="Pure">0.5</us-gaap:Leverage>
 <us-gaap:CommonStockSharesAuthorized decimals="-6" contextRef="D2013" unitRef="Shares">2819000000</us-gaap:CommonStockSharesAuthorized>
+<invest:DerivativeNonmonetaryNotionalAmount decimals="INF" contextRef="D2013" unitRef="Tonne">6000</invest:DerivativeNonmonetaryNotionalAmount>

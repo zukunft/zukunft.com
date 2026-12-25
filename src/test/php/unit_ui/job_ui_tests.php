@@ -206,6 +206,18 @@ class job_ui_tests
         unset($api_json[0][json_fields::ID]);
         $job_lst = new job_list();
         $t->assert_false($test_name, $job_lst->api_mapper($api_json)->is_ok());
+
+        // the user name is a user text, so a tag in it is shown as text on the admin job page (stored xss)
+        $test_name = 'the job row shows a tag of the user name as text';
+        $job = new job();
+        $job->api_mapper(json_decode($t_job->job()->api_json(), true), $msg);
+        $job->user_name = '<svg onload=x>';
+        $job_row = $job->display();
+        $t->assert_text_contains($test_name, $job_row, '&lt;svg onload=x&gt;');
+        // negative: the tag never reaches the browser as html
+        $test_name = '... and never as a tag';
+        $t->assert_text_not_contains($test_name, $job_row, '<svg');
+        $msg->reset();
     }
 
 }

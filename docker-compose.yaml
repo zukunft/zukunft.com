@@ -5,7 +5,7 @@ services:
       dockerfile: Dockerfile
     ports:
       - "${APP_SERVICE_PORT:-8080}:80"
-    volumes:
+    volumes: &app_volumes
       - ./:/var/www/html
       # the env file with the secrets is read from one level above the docroot
       # (see the env file loading in src/main/php/cfg/const/env.php)
@@ -16,7 +16,7 @@ services:
       - ./docker/apache-config.conf:/etc/apache2/sites-enabled/000-default.conf
     depends_on:
       - db
-    environment:
+    environment: &app_environment
       - PGSQL_HOST=${PGSQL_HOST:-db}
       - PGSQL_PORT=${PGSQL_PORT:-5432}
       - PGSQL_DATABASE=${PGSQL_DATABASE:-zukunft}
@@ -26,8 +26,28 @@ services:
     networks:
       - zukunft_network
 
+  # the backend jobs e.g. the cache refresh sweep and the database cleanup at the start of each minute like the systemd
+  # timer deploy/systemd/zukunft-jobs.timer, because the container has no systemd
+  jobs:
+    build:
+      context: ./docker
+      dockerfile: Dockerfile
+    # the user of deploy/systemd/zukunft-jobs.service
+    user: www-data
+    working_dir: /var/www/html
+    # $$ for the $ of the shell, because compose replaces a single $
+    command: ["sh", "-c", "while true; do sleep $$((60 - $$(date +%s) % 60)); php bin/job_runner.php; done"]
+    restart: always
+    volumes: *app_volumes
+    depends_on:
+      - db
+    environment: *app_environment
+    networks:
+      - zukunft_network
+
   db:
-    image: postgres:14
+    # the postgres of Debian 13, like the install of script/install.sh and the ansible role
+    image: postgres:17
     restart: always
     environment:
       POSTGRES_DB: ${PGSQL_DATABASE:-zukunft}

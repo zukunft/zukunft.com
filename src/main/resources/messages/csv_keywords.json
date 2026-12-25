@@ -10,7 +10,33 @@
   "words": [
     {
       "name": "csv",
-      "description": "comma-separated values, a text format with one line per table row"
+      "description": "comma-separated values, a text format with one line per table row",
+      "translations": {
+        "de": {
+          "name": "csv",
+          "description": "kommagetrennte Werte, ein Textformat mit einer Zeile pro Tabellenzeile"
+        },
+        "it": {
+          "name": "csv",
+          "description": "valori separati da virgole, un formato di testo con una riga per ogni riga della tabella"
+        },
+        "fr": {
+          "name": "csv",
+          "description": "valeurs séparées par des virgules, un format texte avec une ligne par ligne de tableau"
+        },
+        "es": {
+          "name": "csv",
+          "description": "valores separados por comas, un formato de texto con una línea por cada fila de la tabla"
+        },
+        "zh": {
+          "name": "csv",
+          "description": "逗号分隔值，一种每个表格行占一行的文本格式"
+        },
+        "ar": {
+          "name": "csv",
+          "description": "قيم مفصولة بفواصل، وهي صيغة نصية بسطر واحد لكل صف من صفوف الجدول"
+        }
+      }
     },
     {
       "name": "header"
@@ -22,7 +48,27 @@
       "name": "column"
     },
     {
-      "name": "required"
+      "name": "required",
+      "translations": {
+        "de": {
+          "name": "required"
+        },
+        "it": {
+          "name": "required"
+        },
+        "fr": {
+          "name": "required"
+        },
+        "es": {
+          "name": "required"
+        },
+        "zh": {
+          "name": "required"
+        },
+        "ar": {
+          "name": "required"
+        }
+      }
     },
     {
       "name": "number"
@@ -31,19 +77,99 @@
       "name": "positive"
     },
     {
-      "name": "fallback"
+      "name": "fallback",
+      "translations": {
+        "de": {
+          "name": "fallback"
+        },
+        "it": {
+          "name": "fallback"
+        },
+        "fr": {
+          "name": "fallback"
+        },
+        "es": {
+          "name": "fallback"
+        },
+        "zh": {
+          "name": "fallback"
+        },
+        "ar": {
+          "name": "fallback"
+        }
+      }
     },
     {
       "name": "row"
     },
     {
-      "name": "name"
+      "name": "name",
+      "translations": {
+        "de": {
+          "name": "name"
+        },
+        "it": {
+          "name": "name"
+        },
+        "fr": {
+          "name": "name"
+        },
+        "es": {
+          "name": "name"
+        },
+        "zh": {
+          "name": "name"
+        },
+        "ar": {
+          "name": "name"
+        }
+      }
     },
     {
-      "name": "description"
+      "name": "description",
+      "translations": {
+        "de": {
+          "name": "description"
+        },
+        "it": {
+          "name": "description"
+        },
+        "fr": {
+          "name": "description"
+        },
+        "es": {
+          "name": "description"
+        },
+        "zh": {
+          "name": "description"
+        },
+        "ar": {
+          "name": "description"
+        }
+      }
     },
     {
-      "name": "kind"
+      "name": "kind",
+      "translations": {
+        "de": {
+          "name": "kind"
+        },
+        "it": {
+          "name": "kind"
+        },
+        "fr": {
+          "name": "kind"
+        },
+        "es": {
+          "name": "kind"
+        },
+        "zh": {
+          "name": "kind"
+        },
+        "ar": {
+          "name": "kind"
+        }
+      }
     },
     {
       "name": "context"
@@ -73,25 +199,111 @@
       "from": "csv",
       "verb": "can be",
       "to": "zukunft.com system",
-      "code_id": "system_csv"
+      "code_id": "system_csv",
+      "translations": {
+        "de": {
+          "name": "csv (system)",
+          "description": "Schlüsselwort der CSV-Formate; eine Phrase ist durch ihre Tripel zu den Schlüsselwörtern unten das Format einer CSV. Ein Wert der Definition eines Formats ist eine Vorlage: pro Zeile ist jedes Spaltenelement der Vorlage die Phrase der Zelle seiner Spalte, die Zelle einer Zahlenspalte mal der Zahl der Vorlage ist die Zahl, z. B. ein Maßstab von 0,01 für einen Preis in Prozent, eine Vorlage ohne Zahlenspalte schreibt ihre eigene Zahl, z. B. eine Standard-Losgröße, eine Art-Phrase beschränkt die Vorlage auf die Zeilen dieser Art und wird nicht geschrieben, und eine Vorlage ohne die Spalte des Zeilennamens wird einmal pro Phrasen mit der Zahl der ersten Zeile geschrieben; ein geschriebener Wert erhält die Quelle der CSV, eine Vorlage mit dem Wort „angenommen“ keine. Ein Tripel der Definition von oder zu einem Spaltenelement, das kein Tripel zu einem CSV-Schlüsselwort ist, ist ebenfalls eine Vorlage: pro Zeile ist jedes Spaltenelement die Phrase seiner Zelle und {<header text>} in seiner Beschreibung ist die Zelle dieser Spalte; der Name eines geschriebenen Tripels ist die Beschreibung des Tripels von der Vorlage zu csv name, die anderen erhalten keinen Namen; eine Vorlage, deren from und to dieselbe Zelle sind, schreibt nichts, und ebenso wenig eine Wertvorlage, die sie verwendet; ein geschriebenes Tripel, dessen from, verb und to die Definition deklariert, wird als diese Deklaration geschrieben"
+        },
+        "it": {
+          "name": "csv (system)",
+          "description": "parola chiave dei formati csv; una frase è il formato di un csv tramite le sue triple verso le parole chiave seguenti. Un valore della definizione di un formato è un modello: per ogni riga ogni elemento di colonna del modello è la frase della cella della sua colonna, la cella di una colonna numerica moltiplicata per il numero del modello è il numero, ad es. una scala di 0,01 per un prezzo in percentuale, un modello senza colonna numerica scrive il proprio numero, ad es. una dimensione del lotto predefinita, una frase di tipo limita il modello alle righe di quel tipo e non viene scritta, e un modello senza la colonna del nome della riga viene scritto una volta per frasi con il numero della prima riga; un valore scritto riceve la fonte del csv, un modello con la parola «ipotizzato» nessuna. Anche una tripla della definizione da o verso un elemento di colonna che non è una tripla verso una parola chiave csv è un modello: per ogni riga ogni elemento di colonna è la frase della sua cella e {<header text>} nella sua descrizione è la cella di quella colonna; il nome di una tripla scritta è la descrizione della tripla dal modello a csv name, le altre non ricevono alcun nome; un modello il cui from e to sono la stessa cella non scrive nulla, e nemmeno un modello di valore che lo usa; una tripla scritta di cui la definizione dichiara from, verb e to viene scritta come tale dichiarazione"
+        },
+        "fr": {
+          "name": "csv (system)",
+          "description": "mot-clé des formats csv ; une phrase est le format d'un csv par ses triplets vers les mots-clés ci-dessous. Une valeur de la définition d'un format est un modèle : par ligne, chaque élément de colonne du modèle est la phrase de la cellule de sa colonne, la cellule d'une colonne numérique multipliée par le nombre du modèle est le nombre, p. ex. une échelle de 0,01 pour un prix en pourcentage, un modèle sans colonne numérique écrit son propre nombre, p. ex. une taille de lot par défaut, une phrase de type limite le modèle aux lignes de ce type et n'est pas écrite, et un modèle sans la colonne du nom de ligne est écrit une fois par phrases avec le nombre de la première ligne ; une valeur écrite reçoit la source du csv, un modèle avec le mot « supposé » aucune. Un triplet de la définition depuis ou vers un élément de colonne qui n'est pas un triplet vers un mot-clé csv est aussi un modèle : par ligne, chaque élément de colonne est la phrase de sa cellule et {<header text>} dans sa description est la cellule de cette colonne ; le nom d'un triplet écrit est la description du triplet du modèle vers csv name, les autres ne reçoivent pas de nom ; un modèle dont from et to sont la même cellule n'écrit rien, pas plus qu'un modèle de valeur qui l'utilise ; un triplet écrit dont la définition déclare from, verb et to est écrit comme cette déclaration"
+        },
+        "es": {
+          "name": "csv (system)",
+          "description": "palabra clave de los formatos csv; una frase es el formato de un csv mediante sus triples hacia las palabras clave siguientes. Un valor de la definición de un formato es una plantilla: por cada fila, cada elemento de columna de la plantilla es la frase de la celda de su columna, la celda de una columna numérica multiplicada por el número de la plantilla es el número, p. ej. una escala de 0,01 para un precio en porcentaje, una plantilla sin columna numérica escribe su propio número, p. ej. un tamaño de lote predeterminado, una frase de tipo limita la plantilla a las filas de ese tipo y no se escribe, y una plantilla sin la columna del nombre de la fila se escribe una vez por frases con el número de la primera fila; un valor escrito recibe la fuente del csv, una plantilla con la palabra «supuesto» ninguna. Un triple de la definición desde o hacia un elemento de columna que no es un triple hacia una palabra clave csv también es una plantilla: por cada fila, cada elemento de columna es la frase de su celda y {<header text>} en su descripción es la celda de esa columna; el nombre de un triple escrito es la descripción del triple desde la plantilla hacia csv name, los demás no reciben nombre; una plantilla cuyo from y to son la misma celda no escribe nada, ni tampoco una plantilla de valor que la utilice; un triple escrito cuyo from, verb y to declara la definición se escribe como esa declaración"
+        },
+        "zh": {
+          "name": "csv (system)",
+          "description": "csv 格式的关键词；一个短语通过其指向下列关键词的三元组成为某个 csv 的格式。格式定义中的数值是一个模板：每一行中，模板的每个列项是其所在列单元格的短语，数字列的单元格乘以模板的数字即为该数字，例如百分比价格的比例为 0.01，没有数字列的模板写入自己的数字，例如默认的交易手数，种类短语将模板限制于该种类的行且不被写入，没有行名称列的模板按每组短语写入一次并使用第一行的数字；写入的数值获得该 csv 的来源，带有词“假定”的模板则不获得来源。定义中来自或指向某个列项、且不是指向 csv 关键词的三元组也是模板：每一行中，每个列项是其单元格的短语，其描述中的 {<header text>} 是该列的单元格；写入的三元组的名称是从该模板指向 csv name 的三元组的描述，其他三元组不获得名称；from 和 to 为同一单元格的模板不写入任何内容，使用它的数值模板也不写入；定义中已声明其 from、verb 和 to 的写入三元组按该声明写入"
+        },
+        "ar": {
+          "name": "csv (system)",
+          "description": "كلمة مفتاحية لصيغ csv؛ تكون العبارة صيغةَ ملف csv من خلال ثلاثياتها المتجهة إلى الكلمات المفتاحية أدناه. القيمة في تعريف الصيغة هي قالب: في كل صف يكون كل عنصر عمود في القالب عبارةَ خلية عموده، وخلية العمود الرقمي مضروبةً في رقم القالب هي الرقم، مثلًا مقياس 0.01 لسعر بالنسبة المئوية، والقالب الذي لا يحتوي على عمود رقمي يكتب رقمه الخاص، مثلًا حجم لوت افتراضي، وعبارة النوع تقصر القالب على صفوف ذلك النوع ولا تُكتب، والقالب الذي لا يحتوي على عمود اسم الصف يُكتب مرة واحدة لكل مجموعة عبارات برقم الصف الأول؛ تحصل القيمة المكتوبة على مصدر ملف csv، أما القالب الذي يحتوي على الكلمة «مفترض» فلا يحصل على مصدر. والثلاثية في التعريف من عنصر عمود أو إليه، التي ليست ثلاثية إلى كلمة مفتاحية من كلمات csv، هي قالب أيضًا: في كل صف يكون كل عنصر عمود عبارةَ خليته، و{<header text>} في وصفها هي خلية ذلك العمود؛ اسم الثلاثية المكتوبة هو وصف الثلاثية من القالب إلى csv name، ولا تحصل الثلاثيات الأخرى على اسم؛ القالب الذي يكون from وto فيه الخلية نفسها لا يكتب شيئًا، وكذلك قالب القيمة الذي يستخدمه؛ والثلاثية المكتوبة التي يصرّح التعريف بـ from وverb وto الخاصة بها تُكتب بحسب ذلك التصريح"
+        }
+      }
     },
     {
       "name": "header start",
       "from": "start",
       "verb": "of",
-      "to": "header"
+      "to": "header",
+      "translations": {
+        "de": {
+          "name": "header start"
+        },
+        "it": {
+          "name": "header start"
+        },
+        "fr": {
+          "name": "header start"
+        },
+        "es": {
+          "name": "header start"
+        },
+        "zh": {
+          "name": "header start"
+        },
+        "ar": {
+          "name": "header start"
+        }
+      }
     },
     {
       "name": "row name",
       "from": "name",
       "verb": "of",
-      "to": "row"
+      "to": "row",
+      "translations": {
+        "de": {
+          "name": "row name"
+        },
+        "it": {
+          "name": "row name"
+        },
+        "fr": {
+          "name": "row name"
+        },
+        "es": {
+          "name": "row name"
+        },
+        "zh": {
+          "name": "row name"
+        },
+        "ar": {
+          "name": "row name"
+        }
+      }
     },
     {
       "name": "row description",
       "from": "description",
       "verb": "of",
-      "to": "row"
+      "to": "row",
+      "translations": {
+        "de": {
+          "name": "row description"
+        },
+        "it": {
+          "name": "row description"
+        },
+        "fr": {
+          "name": "row description"
+        },
+        "es": {
+          "name": "row description"
+        },
+        "zh": {
+          "name": "row description"
+        },
+        "ar": {
+          "name": "row description"
+        }
+      }
     },
     {
       "name": "csv header start",
@@ -99,7 +311,33 @@
       "from": "csv (system)",
       "verb": "has a",
       "to": "header start",
-      "code_id": "system_csv_header_start"
+      "code_id": "system_csv_header_start",
+      "translations": {
+        "de": {
+          "name": "csv header start",
+          "description": "Texteigenschaft: die Beschreibung des Tripels von einem CSV-Format zu diesem Schlüsselwort ist die vollständige erste Zelle seiner Kopfzeile; die Zeilen darunter mit so vielen Zellen wie die Kopfzeile sind die Zeilen der CSV, und eine CSV ohne sie wird gemeldet"
+        },
+        "it": {
+          "name": "csv header start",
+          "description": "proprietà di testo: la descrizione della tripla da un formato csv a questa parola chiave è la prima cella completa della sua riga di intestazione; le righe sottostanti con tante celle quante la riga di intestazione sono le righe del csv, e un csv senza di essa viene segnalato"
+        },
+        "fr": {
+          "name": "csv header start",
+          "description": "propriété de texte : la description du triplet d'un format csv vers ce mot-clé est la première cellule complète de sa ligne d'en-tête ; les lignes en dessous qui ont autant de cellules que la ligne d'en-tête sont les lignes du csv, et un csv sans elle est signalé"
+        },
+        "es": {
+          "name": "csv header start",
+          "description": "propiedad de texto: la descripción del triple desde un formato csv hacia esta palabra clave es la primera celda completa de su fila de encabezado; las líneas debajo de ella con tantas celdas como la fila de encabezado son las filas del csv, y un csv sin ella se notifica"
+        },
+        "zh": {
+          "name": "csv header start",
+          "description": "文本属性：从 csv 格式指向此关键词的三元组的描述是其表头行完整的第一个单元格；其下方与表头行单元格数相同的各行是该 csv 的行，没有该表头行的 csv 会被报告"
+        },
+        "ar": {
+          "name": "csv header start",
+          "description": "خاصية نصية: وصف الثلاثية من صيغة csv إلى هذه الكلمة المفتاحية هو الخلية الأولى الكاملة من صف الترويسة؛ والأسطر التي تحته وفيها عدد من الخلايا يساوي عدد خلايا صف الترويسة هي صفوف ملف csv، ويُبلَّغ عن ملف csv الذي لا يحتوي عليه"
+        }
+      }
     },
     {
       "name": "csv column",
@@ -107,7 +345,33 @@
       "from": "csv (system)",
       "verb": "has a",
       "to": "column",
-      "code_id": "system_csv_column"
+      "code_id": "system_csv_column",
+      "translations": {
+        "de": {
+          "name": "csv column",
+          "description": "Liste: die Elemente des Gruppentripels von einem CSV-Format zu diesem Schlüsselwort sind die Spalten, die das Format liest; die Beschreibung eines Elements ist der vollständige Kopfzeilentext seiner Spalte, also die erste Zelle der Kopfzeile mit diesem Text, und eine Vorlage benennt die Zelle der Spalte durch das Element"
+        },
+        "it": {
+          "name": "csv column",
+          "description": "elenco: gli elementi della tripla di gruppo da un formato csv a questa parola chiave sono le colonne che il formato legge; la descrizione di un elemento è il testo completo dell'intestazione della sua colonna, cioè la prima cella della riga di intestazione con questo testo, e un modello indica la cella della colonna tramite l'elemento"
+        },
+        "fr": {
+          "name": "csv column",
+          "description": "liste : les éléments du triplet de groupe d'un format csv vers ce mot-clé sont les colonnes que le format lit ; la description d'un élément est le texte d'en-tête complet de sa colonne, c'est-à-dire la première cellule de la ligne d'en-tête contenant ce texte, et un modèle désigne la cellule de la colonne par l'élément"
+        },
+        "es": {
+          "name": "csv column",
+          "description": "lista: los elementos del triple de grupo desde un formato csv hacia esta palabra clave son las columnas que lee el formato; la descripción de un elemento es el texto completo del encabezado de su columna, es decir, la primera celda de la fila de encabezado con este texto, y una plantilla nombra la celda de la columna mediante el elemento"
+        },
+        "zh": {
+          "name": "csv column",
+          "description": "列表：从 csv 格式指向此关键词的组三元组的各项是该格式读取的列；某项的描述是其所在列的完整表头文本，即表头行中带有该文本的第一个单元格，模板通过该项指代该列的单元格"
+        },
+        "ar": {
+          "name": "csv column",
+          "description": "قائمة: عناصر الثلاثية الجماعية من صيغة csv إلى هذه الكلمة المفتاحية هي الأعمدة التي تقرؤها الصيغة؛ ووصف العنصر هو نص الترويسة الكامل لعموده، أي الخلية الأولى في صف الترويسة التي تحمل هذا النص، ويسمّي القالب خلية العمود عن طريق العنصر"
+        }
+      }
     },
     {
       "name": "csv required",
@@ -115,7 +379,33 @@
       "from": "csv (system)",
       "verb": "has a",
       "to": "required",
-      "code_id": "system_csv_required"
+      "code_id": "system_csv_required",
+      "translations": {
+        "de": {
+          "name": "csv required",
+          "description": "Kennzeichen: eine Zeile, deren Zelle einer Spalte mit einem Tripel zu diesem Schlüsselwort leer ist, wird ausgelassen und gemeldet"
+        },
+        "it": {
+          "name": "csv required",
+          "description": "flag: una riga la cui cella di una colonna con una tripla verso questa parola chiave è vuota viene tralasciata e segnalata"
+        },
+        "fr": {
+          "name": "csv required",
+          "description": "indicateur : une ligne dont la cellule d'une colonne ayant un triplet vers ce mot-clé est vide est omise et signalée"
+        },
+        "es": {
+          "name": "csv required",
+          "description": "indicador: una fila cuya celda de una columna con un triple hacia esta palabra clave está vacía se omite y se notifica"
+        },
+        "zh": {
+          "name": "csv required",
+          "description": "标志：若某行在带有指向此关键词的三元组的列中的单元格为空，则该行被略去并报告"
+        },
+        "ar": {
+          "name": "csv required",
+          "description": "علامة: الصف الذي تكون خليته في عمود له ثلاثية إلى هذه الكلمة المفتاحية فارغة يُستبعد ويُبلَّغ عنه"
+        }
+      }
     },
     {
       "name": "csv number",
@@ -123,7 +413,33 @@
       "from": "csv (system)",
       "verb": "has a",
       "to": "number",
-      "code_id": "system_csv_number"
+      "code_id": "system_csv_number",
+      "translations": {
+        "de": {
+          "name": "csv number",
+          "description": "Kennzeichen: eine Zeile, deren Zelle einer Spalte mit einem Tripel zu diesem Schlüsselwort nicht leer und keine Zahl ist, wird ausgelassen und gemeldet"
+        },
+        "it": {
+          "name": "csv number",
+          "description": "flag: una riga la cui cella di una colonna con una tripla verso questa parola chiave non è vuota e non è un numero viene tralasciata e segnalata"
+        },
+        "fr": {
+          "name": "csv number",
+          "description": "indicateur : une ligne dont la cellule d'une colonne ayant un triplet vers ce mot-clé n'est pas vide et n'est pas un nombre est omise et signalée"
+        },
+        "es": {
+          "name": "csv number",
+          "description": "indicador: una fila cuya celda de una columna con un triple hacia esta palabra clave no está vacía y no es un número se omite y se notifica"
+        },
+        "zh": {
+          "name": "csv number",
+          "description": "标志：若某行在带有指向此关键词的三元组的列中的单元格不为空且不是数字，则该行被略去并报告"
+        },
+        "ar": {
+          "name": "csv number",
+          "description": "علامة: الصف الذي تكون خليته في عمود له ثلاثية إلى هذه الكلمة المفتاحية غير فارغة وليست رقمًا يُستبعد ويُبلَّغ عنه"
+        }
+      }
     },
     {
       "name": "csv positive",
@@ -131,7 +447,33 @@
       "from": "csv (system)",
       "verb": "has a",
       "to": "positive",
-      "code_id": "system_csv_positive"
+      "code_id": "system_csv_positive",
+      "translations": {
+        "de": {
+          "name": "csv positive",
+          "description": "Kennzeichen: eine Zeile, deren Zahl einer Spalte mit einem Tripel zu diesem Schlüsselwort nicht über null liegt, wird ausgelassen und gemeldet, z. B. ein Wechselkurs"
+        },
+        "it": {
+          "name": "csv positive",
+          "description": "flag: una riga il cui numero di una colonna con una tripla verso questa parola chiave non è superiore a zero viene tralasciata e segnalata, ad es. un tasso di cambio"
+        },
+        "fr": {
+          "name": "csv positive",
+          "description": "indicateur : une ligne dont le nombre d'une colonne ayant un triplet vers ce mot-clé n'est pas supérieur à zéro est omise et signalée, p. ex. un taux de change"
+        },
+        "es": {
+          "name": "csv positive",
+          "description": "indicador: una fila cuyo número de una columna con un triple hacia esta palabra clave no es mayor que cero se omite y se notifica, p. ej. un tipo de cambio"
+        },
+        "zh": {
+          "name": "csv positive",
+          "description": "标志：若某行在带有指向此关键词的三元组的列中的数字不大于零，则该行被略去并报告，例如汇率"
+        },
+        "ar": {
+          "name": "csv positive",
+          "description": "علامة: الصف الذي يكون رقمه في عمود له ثلاثية إلى هذه الكلمة المفتاحية غير أكبر من الصفر يُستبعد ويُبلَّغ عنه، مثلًا سعر الصرف"
+        }
+      }
     },
     {
       "name": "csv fallback",
@@ -139,7 +481,33 @@
       "from": "csv (system)",
       "verb": "has a",
       "to": "fallback",
-      "code_id": "system_csv_fallback"
+      "code_id": "system_csv_fallback",
+      "translations": {
+        "de": {
+          "name": "csv fallback",
+          "description": "Texteigenschaft: die Beschreibung eines Tripels von einer Spalte zu diesem Schlüsselwort ist der Kopfzeilentext der Spalte, deren Zelle genommen wird, solange die Zelle dieser Spalte leer ist, z. B. die Währung einer Position für eine leere Preiswährung"
+        },
+        "it": {
+          "name": "csv fallback",
+          "description": "proprietà di testo: la descrizione di una tripla da una colonna a questa parola chiave è il testo dell'intestazione della colonna la cui cella viene presa finché la cella di questa colonna è vuota, ad es. la valuta di una posizione per una valuta del prezzo vuota"
+        },
+        "fr": {
+          "name": "csv fallback",
+          "description": "propriété de texte : la description d'un triplet d'une colonne vers ce mot-clé est le texte d'en-tête de la colonne dont la cellule est prise tant que la cellule de cette colonne est vide, p. ex. la monnaie d'une position pour une monnaie de prix vide"
+        },
+        "es": {
+          "name": "csv fallback",
+          "description": "propiedad de texto: la descripción de un triple desde una columna hacia esta palabra clave es el texto del encabezado de la columna cuya celda se toma mientras la celda de esta columna está vacía, p. ej. la moneda de una posición para una moneda de precio vacía"
+        },
+        "zh": {
+          "name": "csv fallback",
+          "description": "文本属性：从某列指向此关键词的三元组的描述是另一列的表头文本，当此列的单元格为空时取该列的单元格，例如价格货币为空时取持仓的货币"
+        },
+        "ar": {
+          "name": "csv fallback",
+          "description": "خاصية نصية: وصف الثلاثية من عمود إلى هذه الكلمة المفتاحية هو نص ترويسة العمود الذي تؤخذ خليته ما دامت خلية هذا العمود فارغة، مثلًا عملة المركز عندما تكون عملة السعر فارغة"
+        }
+      }
     },
     {
       "name": "csv row name",
@@ -147,7 +515,33 @@
       "from": "csv (system)",
       "verb": "has a",
       "to": "row name",
-      "code_id": "system_csv_row_name"
+      "code_id": "system_csv_row_name",
+      "translations": {
+        "de": {
+          "name": "csv row name",
+          "description": "Kennzeichen: die Zelle der Spalte mit einem Tripel zu diesem Schlüsselwort ist der Name des Wortes ihrer Zeile, das eine Vorlage durch diese Spalte benennt"
+        },
+        "it": {
+          "name": "csv row name",
+          "description": "flag: la cella della colonna con una tripla verso questa parola chiave è il nome della parola della sua riga, che un modello indica tramite questa colonna"
+        },
+        "fr": {
+          "name": "csv row name",
+          "description": "indicateur : la cellule de la colonne ayant un triplet vers ce mot-clé est le nom du mot de sa ligne, qu'un modèle désigne par cette colonne"
+        },
+        "es": {
+          "name": "csv row name",
+          "description": "indicador: la celda de la columna con un triple hacia esta palabra clave es el nombre de la palabra de su fila, que una plantilla nombra mediante esta columna"
+        },
+        "zh": {
+          "name": "csv row name",
+          "description": "标志：带有指向此关键词的三元组的列的单元格是其所在行的词的名称，模板通过此列指代该词"
+        },
+        "ar": {
+          "name": "csv row name",
+          "description": "علامة: خلية العمود الذي له ثلاثية إلى هذه الكلمة المفتاحية هي اسم كلمة صفها، التي يسمّيها القالب عن طريق هذا العمود"
+        }
+      }
     },
     {
       "name": "csv row description",
@@ -155,7 +549,33 @@
       "from": "csv (system)",
       "verb": "has a",
       "to": "row description",
-      "code_id": "system_csv_row_description"
+      "code_id": "system_csv_row_description",
+      "translations": {
+        "de": {
+          "name": "csv row description",
+          "description": "Kennzeichen: die Zelle der Spalte mit einem Tripel zu diesem Schlüsselwort ist die Beschreibung des Wortes ihrer Zeile"
+        },
+        "it": {
+          "name": "csv row description",
+          "description": "flag: la cella della colonna con una tripla verso questa parola chiave è la descrizione della parola della sua riga"
+        },
+        "fr": {
+          "name": "csv row description",
+          "description": "indicateur : la cellule de la colonne ayant un triplet vers ce mot-clé est la description du mot de sa ligne"
+        },
+        "es": {
+          "name": "csv row description",
+          "description": "indicador: la celda de la columna con un triple hacia esta palabra clave es la descripción de la palabra de su fila"
+        },
+        "zh": {
+          "name": "csv row description",
+          "description": "标志：带有指向此关键词的三元组的列的单元格是其所在行的词的描述"
+        },
+        "ar": {
+          "name": "csv row description",
+          "description": "علامة: خلية العمود الذي له ثلاثية إلى هذه الكلمة المفتاحية هي وصف كلمة صفها"
+        }
+      }
     },
     {
       "name": "csv kind",
@@ -163,7 +583,33 @@
       "from": "csv (system)",
       "verb": "has a",
       "to": "kind",
-      "code_id": "system_csv_kind"
+      "code_id": "system_csv_kind",
+      "translations": {
+        "de": {
+          "name": "csv kind",
+          "description": "Liste: die Elemente des Gruppentripels von einer Spalte zu diesem Schlüsselwort ordnen eine Zelle der Spalte der Art ihrer Zeile zu; die Beschreibung eines Elements ist die vollständige Zelle und das to des Elements ist die Art; das Wort einer Zeile ist (ist ein) die Art seiner Zelle, eine Wertvorlage mit einer Art gilt für die Zeilen, deren Art diese Art ist oder (ist ein) diese Art ist, und eine Zeile, deren Zelle kein Element hat, wird ausgelassen und gemeldet"
+        },
+        "it": {
+          "name": "csv kind",
+          "description": "elenco: gli elementi della tripla di gruppo da una colonna a questa parola chiave associano una cella della colonna al tipo della sua riga; la descrizione di un elemento è la cella completa e il to dell'elemento è il tipo; la parola di una riga è (è un) il tipo della sua cella, un modello di valore con un tipo si applica alle righe il cui tipo è quel tipo o è (è un) quel tipo, e una riga la cui cella non ha alcun elemento viene tralasciata e segnalata"
+        },
+        "fr": {
+          "name": "csv kind",
+          "description": "liste : les éléments du triplet de groupe d'une colonne vers ce mot-clé associent une cellule de la colonne au type de sa ligne ; la description d'un élément est la cellule complète et le to de l'élément est le type ; le mot d'une ligne est (est un) le type de sa cellule, un modèle de valeur avec un type s'applique aux lignes dont le type est ce type ou est (est un) ce type, et une ligne dont la cellule n'a aucun élément est omise et signalée"
+        },
+        "es": {
+          "name": "csv kind",
+          "description": "lista: los elementos del triple de grupo desde una columna hacia esta palabra clave asignan una celda de la columna al tipo de su fila; la descripción de un elemento es la celda completa y el to del elemento es el tipo; la palabra de una fila es (es un) el tipo de su celda, una plantilla de valor con un tipo se aplica a las filas cuyo tipo es ese tipo o es (es un) ese tipo, y una fila cuya celda no tiene ningún elemento se omite y se notifica"
+        },
+        "zh": {
+          "name": "csv kind",
+          "description": "列表：从某列指向此关键词的组三元组的各项将该列的单元格映射到其所在行的种类；某项的描述是完整的单元格，该项的 to 是种类；行的词是（是）其单元格的种类，带有种类的数值模板适用于种类为该种类或是（是）该种类的行，单元格没有对应项的行被略去并报告"
+        },
+        "ar": {
+          "name": "csv kind",
+          "description": "قائمة: عناصر الثلاثية الجماعية من عمود إلى هذه الكلمة المفتاحية تربط خلية العمود بنوع صفها؛ ووصف العنصر هو الخلية الكاملة، وto الخاص بالعنصر هو النوع؛ وكلمة الصف هي (هو) نوع خليتها، وقالب القيمة الذي له نوع ينطبق على الصفوف التي يكون نوعها هذا النوع أو يكون (هو) هذا النوع، والصف الذي لا يوجد لخليته عنصر يُستبعد ويُبلَّغ عنه"
+        }
+      }
     },
     {
       "name": "csv context",
@@ -171,7 +617,33 @@
       "from": "csv (system)",
       "verb": "has a",
       "to": "context",
-      "code_id": "system_csv_context"
+      "code_id": "system_csv_context",
+      "translations": {
+        "de": {
+          "name": "csv context",
+          "description": "Platzhalter: eine Vorlage mit diesem Schlüsselwort erhält stattdessen die erste Phrase des Kontexts der Umwandlung, z. B. das Portfolio der Bestände"
+        },
+        "it": {
+          "name": "csv context",
+          "description": "segnaposto: un modello con questa parola chiave riceve invece la prima frase del contesto della conversione, ad es. il portafoglio delle partecipazioni"
+        },
+        "fr": {
+          "name": "csv context",
+          "description": "espace réservé : un modèle avec ce mot-clé reçoit à la place la première phrase du contexte de la conversion, p. ex. le portefeuille des avoirs"
+        },
+        "es": {
+          "name": "csv context",
+          "description": "marcador de posición: una plantilla con esta palabra clave recibe en su lugar la primera frase del contexto de la conversión, p. ej. la cartera de las posiciones"
+        },
+        "zh": {
+          "name": "csv context",
+          "description": "占位符：带有此关键词的模板改为获得转换上下文中的第一个短语，例如持仓所属的投资组合"
+        },
+        "ar": {
+          "name": "csv context",
+          "description": "عنصر نائب: القالب الذي يحتوي على هذه الكلمة المفتاحية يحصل بدلًا من ذلك على العبارة الأولى من سياق التحويل، مثلًا المحفظة التي تضم الحيازات"
+        }
+      }
     },
     {
       "name": "csv optional",
@@ -179,7 +651,33 @@
       "from": "csv (system)",
       "verb": "has a",
       "to": "optional",
-      "code_id": "system_csv_optional"
+      "code_id": "system_csv_optional",
+      "translations": {
+        "de": {
+          "name": "csv optional",
+          "description": "Kennzeichen einer Wertvorlage: ein Wert, dessen Zelle der Zahlenspalte leer oder null ist, wird nicht geschrieben, z. B. der Marktwert, den die Bank nicht kennt"
+        },
+        "it": {
+          "name": "csv optional",
+          "description": "flag di un modello di valore: un valore la cui cella della colonna numerica è vuota o zero non viene scritto, ad es. il valore di mercato che la banca non conosce"
+        },
+        "fr": {
+          "name": "csv optional",
+          "description": "indicateur d'un modèle de valeur : une valeur dont la cellule de la colonne numérique est vide ou nulle n'est pas écrite, p. ex. la valeur de marché que la banque ne connaît pas"
+        },
+        "es": {
+          "name": "csv optional",
+          "description": "indicador de una plantilla de valor: un valor cuya celda de la columna numérica está vacía o es cero no se escribe, p. ej. el valor de mercado que el banco no conoce"
+        },
+        "zh": {
+          "name": "csv optional",
+          "description": "数值模板的标志：数字列单元格为空或为零的数值不写入，例如银行不知道的市值"
+        },
+        "ar": {
+          "name": "csv optional",
+          "description": "علامة لقالب القيمة: القيمة التي تكون خليتها في العمود الرقمي فارغة أو صفرًا لا تُكتب، مثلًا القيمة السوقية التي لا يعرفها البنك"
+        }
+      }
     },
     {
       "name": "csv name",
@@ -187,7 +685,33 @@
       "from": "csv (system)",
       "verb": "has a",
       "to": "name",
-      "code_id": "system_csv_name"
+      "code_id": "system_csv_name",
+      "translations": {
+        "de": {
+          "name": "csv name",
+          "description": "Texteigenschaft einer Tripelvorlage: die Beschreibung des Tripels von einer Vorlage zu diesem Schlüsselwort ist der Name des Tripels, das die Vorlage pro Zeile schreibt, wobei {<header text>} die Zelle dieser Spalte ist, z. B. {Instrument} hint; eine Vorlage ohne sie schreibt keinen Namen, sodass der Import den Namen erzeugt"
+        },
+        "it": {
+          "name": "csv name",
+          "description": "proprietà di testo di un modello di tripla: la descrizione della tripla da un modello a questa parola chiave è il nome della tripla che il modello scrive per ogni riga, in cui {<header text>} è la cella di quella colonna, ad es. {Instrument} hint; un modello senza di essa non scrive alcun nome, così che l'importazione generi il nome"
+        },
+        "fr": {
+          "name": "csv name",
+          "description": "propriété de texte d'un modèle de triplet : la description du triplet d'un modèle vers ce mot-clé est le nom du triplet que le modèle écrit par ligne, dans lequel {<header text>} est la cellule de cette colonne, p. ex. {Instrument} hint ; un modèle sans elle n'écrit aucun nom, de sorte que l'import génère le nom"
+        },
+        "es": {
+          "name": "csv name",
+          "description": "propiedad de texto de una plantilla de triple: la descripción del triple desde una plantilla hacia esta palabra clave es el nombre del triple que la plantilla escribe por cada fila, en el que {<header text>} es la celda de esa columna, p. ej. {Instrument} hint; una plantilla sin ella no escribe ningún nombre, de modo que la importación genera el nombre"
+        },
+        "zh": {
+          "name": "csv name",
+          "description": "三元组模板的文本属性：从模板指向此关键词的三元组的描述是该模板每行写入的三元组的名称，其中 {<header text>} 是该列的单元格，例如 {Instrument} hint；没有它的模板不写入名称，从而由导入生成名称"
+        },
+        "ar": {
+          "name": "csv name",
+          "description": "خاصية نصية لقالب الثلاثية: وصف الثلاثية من القالب إلى هذه الكلمة المفتاحية هو اسم الثلاثية التي يكتبها القالب لكل صف، وفيه تكون {<header text>} خلية ذلك العمود، مثلًا {Instrument} hint؛ والقالب الذي لا يحتوي عليه لا يكتب اسمًا، لكي يُنشئ الاستيراد الاسم"
+        }
+      }
     }
   ]
 }

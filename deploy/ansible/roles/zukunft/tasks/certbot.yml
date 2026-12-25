@@ -36,7 +36,7 @@
     {% for d in zukunft_certbot_domains %}-d {{ d }} {% endfor %}
     --email {{ zukunft_certbot_email }}
     --no-redirect
-    {% if zukunft_certbot_staging %}--test-cert{% endif %}
+    {% if zukunft_certbot_staging | bool %}--test-cert{% endif %}
   args:
     creates: "/etc/letsencrypt/live/{{ zukunft_certbot_domains[0] }}/fullchain.pem"
 
@@ -47,7 +47,7 @@
   community.general.apache2_module:
     name: rewrite
     state: present
-  when: zukunft_certbot_redirect
+  when: zukunft_certbot_redirect | bool
   notify: Reload apache
 
 - name: Redirect http to https in the default vhost
@@ -59,7 +59,7 @@
           RewriteEngine on
           RewriteCond %{HTTPS} off
           RewriteRule ^ https://{{ zukunft_certbot_domains[0] }}%{REQUEST_URI} [END,NE,R=permanent]
-    state: "{{ 'present' if zukunft_certbot_redirect else 'absent' }}"
+    state: "{{ 'present' if zukunft_certbot_redirect | bool else 'absent' }}"
   notify: Reload apache
 
 # the Debian package renews with a systemd timer; the apache reload is done by the apache plugin

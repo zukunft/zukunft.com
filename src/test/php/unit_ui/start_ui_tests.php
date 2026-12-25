@@ -131,12 +131,21 @@ class start_ui_tests
 
         // the "as" entry of the "..." menu shows the ranking as its default charts: the range
         // bars of the loss and the scatter plot of the gain against the effort beside each other
-        $dto_ui->val_lst = $t_val->value_list_solution_prio_ui();
+        // the scatter plot needs the numbers and the definition of its minor column initial effort
+        $chart_dto = new data_object();
+        $chart_dto->online = false;
+        $chart_dto->add_phrases($t_phr->list_global_problems_columns_ui(), $msg);
+        $chart_dto->val_lst = $t_val->value_list_start_page_ui();
         $chart_url = [url_var::MASK => views::START_ID, url_var::DISPLAY_LIST_AS => table_forms::CHART->value];
-        $chart_html = $list->start_list($dto_ui, $msg, $chart_url);
+        $chart_html = $list->start_list($chart_dto, $msg, $chart_url);
         $test_name = 'the start page shown as a chart draws the two default charts beside each other';
         $t->assert($test_name, substr_count($chart_html, '<svg'), 2);
         $t->assert_text_contains($test_name, $chart_html, 'class="' . styles::CHART_ROW . '"');
+        // negative: without a number of the initial effort the scatter plot has nothing to plot
+        $test_name = '... but only the range bars without a number of the initial effort';
+        $dto_ui->val_lst = $t_val->value_list_solution_prio_ui();
+        $no_effort_html = $list->start_list($dto_ui, new user_message(), $chart_url);
+        $t->assert($test_name, substr_count($no_effort_html, '<svg'), 1);
         $test_name = '... without the table';
         $t->assert_text_not_contains($test_name, $chart_html, '<' . html_base::TABLE);
         // the way back to the table is the edit menu of the navbar, so the charts have no "..." menu
@@ -149,11 +158,11 @@ class start_ui_tests
         $test_name = '... and with the header of the table above the charts';
         $t->assert_text_order($test_name, $chart_html, '<' . html_base::H4 . '>', '<svg');
         $both_url = [url_var::MASK => views::START_ID, url_var::DISPLAY_LIST_AS => table_forms::TABLE_AND_CHART->value];
-        $both_html = $list->start_list($dto_ui, $msg, $both_url);
+        $both_html = $list->start_list($chart_dto, $msg, $both_url);
         $test_name = 'shown as table and chart the table comes first and the charts follow';
         $t->assert_text_order($test_name, $both_html, '<' . html_base::TABLE, '<svg');
         $test_name = 'by default the ranking is a table without a chart';
-        $t->assert_text_not_contains($test_name, $list->start_list($dto_ui, $msg, [url_var::MASK => views::START_ID]), '<svg');
+        $t->assert_text_not_contains($test_name, $list->start_list($chart_dto, $msg, [url_var::MASK => views::START_ID]), '<svg');
 
         // a number of the ranking can be calculated instead of measured, e.g. the happy time
         // points that the loss of a problem costs, and such a result is shown in the same table;
@@ -189,7 +198,7 @@ class start_ui_tests
         $t->assert_text_not_contains($test_name, $list->start_list($dto_ui, $msg, $col_url),
             '>' . triple_names::GLOBAL_WARMING . '</a>');
 
-        // the start page opens with the mayor columns, and the edit menu of the navbar selects
+        // the start page opens with the major columns, and the edit menu of the navbar selects
         // the columns, so every column tier of the ranking is one click away
         $url_array = [url_var::MASK => views::START_ID];
         $start_menu = $t_val->value_list_solution_prio_ui()->columns_menu_items($url_array);
@@ -212,6 +221,22 @@ class start_ui_tests
         $test_name = '... but not in the table, because the edit menu of the navbar offers it';
         $full_html = $list->start_list($dto_ui, $msg, $url_array);
         $t->assert_text_not_contains($test_name, $full_html, '<' . html_base::DETAILS);
+
+        // the live page sorts the rows by the potential loss, so a loss that usr1 has changed via the calculator moves
+        // its problem in the table of usr1, while the api still sends the standard loss to usr2
+        $test_name = 'a loss changed by usr1 moves its problem to the first row of usr1';
+        $dto_sort = new data_object();
+        $dto_sort->online = false;
+        $dto_sort->add_phrases($t_phr->list_global_problems_ui(), $msg);
+        $dto_sort->add_phrases($t_phr->list_sort_definitions_ui(), $msg);
+        $dto_sort->val_lst = $t_val->value_list_solution_prio_changed_loss_ui();
+        $t->assert_text_order($test_name, $list->start_list($dto_sort, $msg),
+            '>' . word_names::POVERTY . '</a>', '>' . triple_names::GLOBAL_WARMING . '</a>');
+        // negative: the table of usr2 keeps the standard loss and with it the old order
+        $test_name = '... but not for usr2';
+        $dto_sort->val_lst = $t_val->value_list_solution_prio_ui();
+        $t->assert_text_order($test_name, $list->start_list($dto_sort, $msg),
+            '>' . triple_names::GLOBAL_WARMING . '</a>', '>' . word_names::POVERTY . '</a>');
 
         // negative: without the values of the global issues the start page shows no table at all
         // instead of an empty header row

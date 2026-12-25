@@ -45,7 +45,9 @@ use Zukunft\ZukunftCom\main\php\web\value\value_list as value_list_ui;
 use Zukunft\ZukunftCom\main\php\web\sandbox\db_object as db_object_ui;
 use Zukunft\ZukunftCom\main\php\web\system\job as job_ui;
 use Zukunft\ZukunftCom\main\php\web\system\sys_log as sys_log_ui;
+use Zukunft\ZukunftCom\main\php\web\system\sys_log_list as sys_log_list_ui;
 use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
+use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
 include_once paths::API_OBJECT . 'controller.php';
 include_once paths::SHARED_HELPER . 'api_status.php';
@@ -59,13 +61,21 @@ include_once html_paths::VALUE . 'value_list.php';
 include_once html_paths::SANDBOX . 'db_object.php';
 include_once html_paths::SYSTEM . 'job.php';
 include_once html_paths::SYSTEM . 'sys_log.php';
+include_once html_paths::SYSTEM . 'sys_log_list.php';
 include_once html_paths::COMPONENT . 'component_exe.php';
 include_once html_paths::EXECUTE . 'ui_list.php';
+include_once html_paths::EXECUTE . 'calculator_report.php';
 include_once html_paths::HTML . 'html_selector.php';
 include_once html_paths::HTML . 'button.php';
+include_once html_paths::HTML . 'pdf_writer.php';
 include_once html_paths::HTML . 'pinned_pages.php';
+include_once html_paths::PHRASE . 'phrase.php';
+include_once html_paths::PHRASE . 'phrase_data.php';
 include_once html_paths::RESULT . 'result_list.php';
 include_once html_paths::VERB . 'verb_list.php';
+include_once html_paths::VIEW . 'view.php';
+include_once test_paths::CREATE . 'test_users.php';
+include_once test_paths::UNIT . 'language_tests.php';
 include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_ENUM . 'table_orders.php';
@@ -90,6 +100,7 @@ use Zukunft\ZukunftCom\main\php\web\ref\source;
 use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
 use Zukunft\ZukunftCom\main\php\web\verb\verb_list as verb_list_ui;
 use Zukunft\ZukunftCom\main\php\web\component\component_exe as component_ui;
+use Zukunft\ZukunftCom\main\php\web\component\execute\calculator_report;
 use Zukunft\ZukunftCom\main\php\web\component\execute\system_form;
 use Zukunft\ZukunftCom\main\php\web\component\execute\system_page;
 use Zukunft\ZukunftCom\main\php\web\component\execute\ui_base;
@@ -98,16 +109,20 @@ use Zukunft\ZukunftCom\main\php\web\const\icons;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
 use Zukunft\ZukunftCom\main\php\web\html\markdown;
 use Zukunft\ZukunftCom\main\php\web\html\pinned_pages;
+use Zukunft\ZukunftCom\main\php\web\html\pdf_writer;
 use Zukunft\ZukunftCom\main\php\web\html\rest_call;
 use Zukunft\ZukunftCom\main\php\web\formula\formula_list as formula_list_ui;
 use Zukunft\ZukunftCom\main\php\web\types\type_lists;
 use Zukunft\ZukunftCom\main\php\web\html\styles;
+use Zukunft\ZukunftCom\main\php\web\phrase\phrase as phrase_ui;
+use Zukunft\ZukunftCom\main\php\web\phrase\phrase_data as phrase_data_ui;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list as phrase_list_ui;
 use Zukunft\ZukunftCom\main\php\web\result\result as result_ui;
 use Zukunft\ZukunftCom\main\php\web\result\result_list as result_list_ui;
 use Zukunft\ZukunftCom\main\php\web\user\user as user_ui;
 use Zukunft\ZukunftCom\main\php\web\value\value as value_ui;
 use Zukunft\ZukunftCom\main\php\web\verb\verb as verb_ui;
+use Zukunft\ZukunftCom\main\php\web\view\view as view_ui;
 use Zukunft\ZukunftCom\main\php\web\word\word;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\const\components;
@@ -138,16 +153,22 @@ use Zukunft\ZukunftCom\test\php\create\test_formulas;
 use Zukunft\ZukunftCom\test\php\create\test_mappers;
 use Zukunft\ZukunftCom\test\php\create\test_phrases;
 use Zukunft\ZukunftCom\test\php\create\test_sources;
+use Zukunft\ZukunftCom\test\php\create\test_users;
 use Zukunft\ZukunftCom\test\php\create\test_values;
 use Zukunft\ZukunftCom\test\php\create\test_views;
 use Zukunft\ZukunftCom\test\php\create\test_words;
+use Zukunft\ZukunftCom\test\php\unit\language_tests;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
-use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
+use ReflectionClass;
 
 class base_ui_tests
 {
     // the German static start page, which the footer link "Deutsch" of index.html opens
     const string START_PAGE_FILE_DE = 'index_de.html';
+    // the start of the name of each step const of the page creation in ui_list e.g. STEP_CALC_PAGE_CHECK
+    const string STEP_CONST_PREFIX = 'STEP_';
+    // the text of the pdf whose output names its progress to the test log
+    const string PROGRESS_PDF_TEXT = 'progress of the pdf output';
     // a pinned view of the English and the German start page with its German name, its tooltip and its description of
     // one language only and its name in Italian, which it does not list
     const string PIN_LANGUAGES = languages::DEFAULT . ', ' . languages::TRANSLATE;
@@ -163,13 +184,30 @@ class base_ui_tests
     const string START_PAGE_SEARCH_DE = 'Suchen';
     const string START_PAGE_LOGIN = 'login';
     const string START_PAGE_LOGIN_DE = 'Anmelden';
+    // the title of the world icon of the start page, which has no text, e.g. title_language_select of de.yaml
+    const string START_PAGE_LANGUAGES = 'Select language';
+    const string START_PAGE_LANGUAGES_DE = 'Sprache auswählen';
     const string START_PAGE_LICENCE = 'Licence unless otherwise stated and the';
     // the home page that the logo links to as config.yaml sets it and a url with a script that must not be linked
     const string LOGO_URL_START_PAGE = '/index.html';
     const string LOGO_URL_SCRIPT = 'javascript:alert(1)';
+    // a script url with a tab or a control char that a browser ignores and the urls that stay links
+    const array LINK_URLS_SCRIPT = ["java\tscript:alert(1)", "\x01javascript:alert(1)", self::LOGO_URL_SCRIPT];
+    // the warning of the system log for the first and the last url of LINK_URLS_SCRIPT
+    const string BLOCKED_LINK_TAB_TEXT = 'link to "java\tscript:alert(1)" is blocked due to the unexpected url scheme';
+    const string BLOCKED_LINK_TEXT = 'link to "javascript:alert(1)" is blocked due to the unexpected url scheme';
+    const array LINK_URLS_ALLOWED = ['https://www.zukunft.com/', '/x?a=b:c', 'mailto:user@example.com'];
+    const string LINK_NAME = 'link name';
+    // a markdown image whose alt text tries to end the alt attribute, direct or by a code span
+    const string IMG_ALT_QUOTE = '![x" onerror="alert(1)](server_structure.svg)';
+    const string IMG_ALT_QUOTE_HTML = 'alt="x&quot; onerror=&quot;alert(1)"';
+    const string IMG_ALT_CODE_QUOTE = '![`x" onerror="alert(1)`](server_structure.svg)';
     // the German translation of the document overview and a document without a translation, for the docs.csv tests
     const string DOC_CONCEPT_DE = 'konzept_de';
     const string DOC_WITHOUT_TRANSLATION = 'install';
+    // the title of faq_de.md and of the document without a translation as the docs page shows them
+    const string DOC_FAQ_HEADING_DE = '<h1 id="häufige-fragen">';
+    const string DOC_WITHOUT_TRANSLATION_HEADING = '<h1 id="installation">';
     const string LANGUAGE_DE = 'de';
     // names of http/docs.php that must not read a file, because they would point outside the files of /docs/
     const string DOC_ABSOLUTE = '/etc/passwd';
@@ -186,6 +224,8 @@ class base_ui_tests
     const string CHEMICAL_NAME = word_names::CO2 . '-eq';
     const string CHEMICAL_HTML = 'CO<sub>2</sub>-eq';
     const string CHEMICAL_JOINED = word_names::CO2 . 'eq';
+    // no real session token
+    const string DUMMY_TOKEN = 'dummy token of the unit test';
 
     function run(test_cleanup $t): void
     {
@@ -410,8 +450,12 @@ class base_ui_tests
         $test_name = 'the login form of the static start page is not cached, so it keeps the return to the start page';
         $url_array = [url_var::MASK => views::LOGIN, url_var::BACK . url_var::START_PAGE => 1];
         $t->assert($test_name, $ui->url_cache_key($url_array), '');
-        $test_name = '... and a view named by its code id is rendered live, because the checks know the views by id';
+        $test_name = '... and without a back part it shares the cached page of the id of the view';
         $url_array = [url_var::MASK => views::LOGIN];
+        $t->assert($test_name, $ui->url_cache_key($url_array), 'm=' . views::LOGIN_ID . '&id=0');
+        // negative: a code id that this pod does not know is rendered live, so that it is reported
+        $test_name = '... but a view with an unknown code id is not cached';
+        $url_array = [url_var::MASK => views::START_NAME];
         $t->assert($test_name, $ui->url_cache_key($url_array), '');
         $test_name = 'a word view with a back part is still cached';
         $url_array = [url_var::MASK => views::WORD_ID, url_var::ID => 2, url_var::BACK . url_var::MASK => views::START_ID];
@@ -467,8 +511,8 @@ class base_ui_tests
             . url_var::DISPLAY_LIST_ORDER_SUB . '=' . $sub_order);
 
         // how much of a list is shown is a render mode, so it is a control var: else the "... more"
-        // link of a page without an object (e.g. view.php?m=1&dls=20) would look like a form submit
-        // and the mapping of the page object would report the missing id (see frontend::url_object_values)
+        // link of an object page (e.g. view.php?m=3&id=1&dls=20) would look like a form submit and
+        // switch the page from the loaded object to the url values (see frontend::render_url)
         $test_name = 'the list size is a control var';
         $t->assert_true($test_name, in_array(url_var::DISPLAY_LIST_SIZE, url_var::CONTROL_VARS));
         $test_name = '... like the list page, the columns and the variance';
@@ -493,6 +537,8 @@ class base_ui_tests
             and in_array(url_var::CONFIG_PART, url_var::CONTROL_VARS));
         $test_name = 'a field of the object is never a control var';
         $t->assert_false($test_name, in_array(url_var::NAME, url_var::CONTROL_VARS));
+
+        $this->public_page_tests($t);
 
         $t->subheader($ts . 'tab box');
 
@@ -540,27 +586,59 @@ class base_ui_tests
         $test_name = '... and not the edit menu without login';
         $t->assert_text_not_contains($test_name, $navbar_anon, api::SERVER_ADMIN_SCRIPT);
 
+        // the edit menu offers the import of a json file to every user and the import of users only to an admin,
+        // both with the file selector of the import view
+        $import_url = $html->view_url(views::IMPORT);
+        $import_json = '>' . $mtr->txt(msg_id::NAVBAR_IMPORT_JSON) . '<';
+        $import_users = '>' . $mtr->txt(msg_id::NAVBAR_IMPORT_USERS) . '<';
+        $test_name = 'the edit menu of a normal user has the sub header import';
+        $import_header = 'class="' . styles::MENU_HEADER . '">' . $mtr->txt(msg_id::NAVBAR_IMPORT) . '<';
+        $t->assert_text_contains($test_name, $navbar_logged, $import_header);
+        $test_name = '... with the import of a json file';
+        $t->assert_text_order($test_name, $navbar_logged, $import_header, $import_json);
+        $test_name = '... that opens the import view';
+        $t->assert($test_name, substr_count($navbar_logged, $import_url), 1);
+        $test_name = 'the edit menu of an admin offers the import of users';
+        $t->assert_text_order($test_name, $navbar_admin, $import_json, $import_users);
+        $test_name = '... that opens the import view too';
+        $t->assert($test_name, substr_count($navbar_admin, $import_url), 2);
+        // negative: only an admin may import users (user::import_permitted)
+        $test_name = '... but not the edit menu of a normal user';
+        $t->assert_text_not_contains($test_name, $navbar_logged, $import_users);
+        $test_name = '... and not the edit menu without login';
+        $t->assert_text_not_contains($test_name, $navbar_anon, $import_users);
+
         // the settings are the read only system configuration, which an ip user without login can see too
         $test_name = 'the settings link of a request without login is the short settings path';
         $t->assert_text_contains($test_name, $navbar_anon, api::SETTINGS_REL . '"');
         $test_name = '... whose forward page opens the system configuration';
-        $t->assert($test_name, api::FORWARD_VIEWS[api::SETTINGS_REL], views::SYSTEM_CONFIG_ID);
+        $t->assert($test_name, api::FORWARD_VIEWS[api::SETTINGS_REL], views::SYSTEM_CONFIG);
         // negative: the link does not name the view id, which changes if the views are re-pinned
         $test_name = '... without the view id in the navbar';
         $t->assert_text_not_contains($test_name, $navbar_anon, url_var::MASK . '=' . views::SYSTEM_CONFIG_ID . '"');
 
-        // the static forward pages in the docroot open the view of api::FORWARD_VIEWS, so a changed
-        // view id is written to the page by the next run with AUTO_UPDATE_TEST_FILES
+        // the static forward pages in the docroot open the view of api::FORWARD_VIEWS by its code id, because
+        // the pages are the same for all pods, but the id of a view can differ between the pods
         $test_name = 'each forward page with a view is listed as a file';
         $t->assert($test_name, array_keys(test_files::FORWARD_PAGES), array_keys(api::FORWARD_VIEWS));
         foreach (test_files::FORWARD_PAGES as $forward => $file) {
-            $msk_id = api::FORWARD_VIEWS[$forward] ?? 0;
-            $test_name = 'the forward page ' . $forward . ' opens the view ' . $msk_id . ' with the url vars of the request';
-            $t->assert_file($test_name, $html->forward_page($msk_id), $file);
+            $code_id = api::FORWARD_VIEWS[$forward] ?? '';
+            $test_name = 'the forward page ' . $forward . ' opens the view ' . $code_id . ' with the url vars of the request';
+            $t->assert_file($test_name, $html->forward_page($code_id), $file);
         }
+        $test_name = 'a forward page opens the view by its code id';
+        $fwd_login = $html->forward_page(views::LOGIN);
+        $t->assert_text_contains($test_name, $fwd_login, api::LOGIN_SCRIPT);
+        // negative: the id of the view on this pod would open another view on a pod with other ids
+        $test_name = '... and not by its id on this pod';
+        $t->assert_text_not_contains($test_name, $fwd_login, url_var::MASK . url_var::EQ . views::LOGIN_ID);
+        $test_name = 'each short script url names its view by the code id';
+        $short_urls = [api::SIGNUP_SCRIPT, api::LOGIN_SCRIPT, api::LOGOUT_SCRIPT, api::LOGIN_ACTIVATE_SCRIPT, api::FIND_SCRIPT];
+        $with_id = array_filter($short_urls, fn($url) => preg_match('/\bm=\d/', $url) === 1);
+        $t->assert($test_name, $with_id, []);
         // negative: the session decides who the user is, so the static page never names a user
         $test_name = 'a forward page names no user';
-        $t->assert_text_not_contains($test_name, $html->forward_page(views::SYSTEM_CONFIG_ID), url_var::USER . url_var::EQ);
+        $t->assert_text_not_contains($test_name, $html->forward_page(views::SYSTEM_CONFIG), url_var::USER . url_var::EQ);
 
         // the pinned views of config.yaml are linked on the static start page and each has a static
         // forward page by its url name, which the db read test writes (system_views_read_tests::run_pinned_views)
@@ -641,7 +719,8 @@ class base_ui_tests
         $markers = $html::PAGE_LANGUAGE_BEGIN . $html::PAGE_LANGUAGE_END . $html::TITLE_BEGIN . $html::TITLE_END
             . $html::THEME_BEGIN . $html::THEME_END . $html::LOGO_BEGIN . $html::LOGO_END . $html::WELCOME_BEGIN . $html::WELCOME_END
             . $html::PINNED_VIEWS_BEGIN . $html::PINNED_VIEWS_END . $html::SEARCH_TEXT_BEGIN . $html::SEARCH_TEXT_END
-            . $html::SEARCH_FIELD_BEGIN . $html::SEARCH_FIELD_END . $html::PINNED_LINKS_BEGIN . $html::PINNED_LINKS_END
+            . $html::SEARCH_FIELD_BEGIN . $html::SEARCH_FIELD_END . $html::SEARCH_HINT_BEGIN . $html::SEARCH_HINT_END
+            . $html::PINNED_LINKS_BEGIN . $html::PINNED_LINKS_END
             . $html::LOGIN_TEXT_BEGIN . $html::LOGIN_TEXT_END . $html::SIGNUP_LOGIN_BEGIN . $html::SIGNUP_LOGIN_END
             . $html::LANGUAGES_BEGIN . $html::LANGUAGES_END . $html::FOOTER_LINKS_BEGIN . $html::FOOTER_LINKS_END;
         $texts = $pin_pag->start_texts();
@@ -671,22 +750,54 @@ class base_ui_tests
         $test_name = '... but without a tooltip only the link';
         $pin_no_tip = [array_key_first($pin) => array_merge($pin_fields, [words::TOOLTIP => ''])];
         $page_no_tip = $html->start_page($markers, $pin_no_tip, $texts, $lan_lst, languages::DEFAULT, $msg_ui);
-        $t->assert_text_not_contains($test_name, $page_no_tip, '</a>' . $html->br());
-        // the search text of config.yaml above the search field
+        // only the pinned views, because the intro link of the welcome text is followed by a line break
+        $after_begin = explode($html::PINNED_VIEWS_BEGIN, $page_no_tip)[1] ?? '';
+        $pinned_no_tip = explode($html::PINNED_VIEWS_END, $after_begin)[0];
+        $t->assert_text_contains($test_name, $pinned_no_tip, '</a></p>');
+        $t->assert_text_not_contains($test_name, $pinned_no_tip, '</a>' . $html->br());
+        // the search text of config.yaml up to the place of the search field above the search field
         $test_name = 'the start page has the search text of config.yaml';
         // e.g. a moved yaml key would else check an empty text
         $t->assert_greater_zero($test_name, strlen($search));
+        $search_parts = explode($html::SEARCH_PLACEHOLDER, $search);
+        $search_above = trim($search_parts[0]);
         $search_html = $html::SEARCH_TEXT_BEGIN
-            . $html->div($html->p($html->esc($search)), $html::CLASS_SEARCH_TEXT_SECTION) . $html::SEARCH_TEXT_END;
+            . $html->div($html->p($html->esc($search_above)), $html::CLASS_SEARCH_TEXT_SECTION) . $html::SEARCH_TEXT_END;
         $t->assert_text_contains($test_name, $page_one, $search_html);
+        // e.g. "Do not yet expect a complete database …" below the search field in a smaller font
+        $test_name = '... and the rest of it below the search field';
+        $search_below = trim($search_parts[1] ?? '');
+        $t->assert_greater_zero($test_name, strlen($search_below));
+        $hint_html = $html::SEARCH_HINT_BEGIN
+            . $html->div($html->p($html->esc($search_below)), $html::CLASS_SEARCH_HINT_SECTION) . $html::SEARCH_HINT_END;
+        $t->assert_text_contains($test_name, $page_one, $hint_html);
+        // negative: the placeholder only names the place of the search field
+        $test_name = '... but no placeholder of the search field';
+        $t->assert_text_not_contains($test_name, $page_one, $html::SEARCH_PLACEHOLDER);
+        // negative: a search text without the placeholder is shown above the search field as before
+        $test_name = '... and without the placeholder no text below the search field';
+        $texts_no_hint = [triples::SEARCH_TEXT => $search_above] + $texts;
+        $page_no_hint = $html->start_page($markers, $pin, $texts_no_hint, $lan_lst, languages::DEFAULT, $msg_ui);
+        $t->assert_text_not_contains($test_name, $page_no_hint, $html::CLASS_SEARCH_HINT_SECTION);
         // negative: without a search text no empty block
         $test_name = '... but without a search text none';
         $page_no_search = $html->start_page($markers, $pin, [triples::SEARCH_TEXT => ''] + $texts, $lan_lst, languages::DEFAULT, $msg_ui);
         $t->assert_text_not_contains($test_name, $page_no_search, $html::CLASS_SEARCH_TEXT_SECTION);
-        // the footer links the major languages by their local name behind the icon of the language menu
+        $test_name = '... and none below the search field';
+        $t->assert_text_not_contains($test_name, $page_no_search, $html::CLASS_SEARCH_HINT_SECTION);
+        // the footer links the major languages by their local name behind the icon of the language menu, which opens
+        // the view of all languages
         $test_name = 'the footer of the start page has the icon of the language menu';
         $t->assert_text_contains($test_name, $page_one, $html::LANGUAGES_BEGIN . '<div class="'
-            . $html::CLASS_LANGUAGE_LINKS . '"><i class="' . icons::GLOBE . '"></i> ');
+            . $html::CLASS_LANGUAGE_LINKS . '"><a href="');
+        // e.g. for a language that the line does not show, and the view returns to the start page like the login
+        $test_name = '... as the link to the view of all languages with its title, because the icon has no text';
+        $start_back = url_var::ADD . url_var::BACK . url_var::START_PAGE . url_var::EQ . url_var::TRUE;
+        $lan_view = url_var::MASK . url_var::EQ . views::LANGUAGE_SELECT . $start_back;
+        $lan_view_url = htmlspecialchars(api::MAIN_SCRIPT . url_var::PAR . $lan_view, ENT_QUOTES);
+        $lan_view_link = '<a href="' . $lan_view_url . '" title="' . self::START_PAGE_LANGUAGES . '">';
+        // the space behind the icon outside the link, so that it is not underlined
+        $t->assert_text_contains($test_name, $page_one, $lan_view_link . '<i class="' . icons::GLOBE . '"></i></a> ');
         $test_name = '... and a link to each language of the list by its local name e.g. US English';
         $no_file_url = api::MAIN_SCRIPT . url_var::PAR . url_var::LANGUAGE . url_var::EQ . languages::US_ENGLISH;
         $t->assert_text_contains($test_name, $page_one,
@@ -707,6 +818,8 @@ class base_ui_tests
         $test_name = '... but without a language no line';
         $page_no_lan = $html->start_page($markers, $pin, $texts, [], languages::DEFAULT, $msg_ui);
         $t->assert_text_not_contains($test_name, $page_no_lan, $html::CLASS_LANGUAGE_LINKS);
+        $test_name = '... and no link to the view of all languages';
+        $t->assert_text_not_contains($test_name, $page_no_lan, url_var::MASK . url_var::EQ . views::LANGUAGE_SELECT);
         // the one place of the naming rule of the static start pages in the docroot
         $test_name = 'the static start page of German is index_de.html';
         $t->assert($test_name, html_base::start_page_file_name(languages::TRANSLATE), self::START_PAGE_FILE_DE);
@@ -725,9 +838,10 @@ class base_ui_tests
         // negative: a language without a translation file opens the start view in the language
         $test_name = '... but the one of US English the start view';
         $t->assert($test_name, html_base::start_page_url(languages::US_ENGLISH), $no_file_url);
-        // the search of the start page like the search of the page header, also on the English page
+        // the search of the start page like the search of the page header, also on the English page;
+        // the view by its code id, because the static page is the same on every pod
         $test_name = 'the search of the start page opens the find view';
-        $t->assert_text_contains($test_name, $page_one, $html->form_hidden(url_var::MASK, (string)views::WORD_FIND_ID));
+        $t->assert_text_contains($test_name, $page_one, $html->form_hidden(url_var::MASK, views::WORD_FIND));
         $test_name = '... with the pattern';
         $t->assert_text_contains($test_name, $page_one, 'name="' . url_var::PATTERN_HUMAN . '"');
         // negative: e.g. a search for "decision" was taken as the unknown language "decision"
@@ -755,8 +869,13 @@ class base_ui_tests
         $test_name = '... and not the one of the template';
         $t->assert_text_not_contains($test_name, $page_de, '<html lang="' . languages::DEFAULT . '"');
         $test_name = '... the German search text';
-        $search_de = $html->div($html->p($html->esc($texts_de[triples::SEARCH_TEXT] ?? '')), $html::CLASS_SEARCH_TEXT_SECTION);
+        $search_de_parts = explode($html::SEARCH_PLACEHOLDER, $texts_de[triples::SEARCH_TEXT] ?? '');
+        $search_de = $html->div($html->p($html->esc(trim($search_de_parts[0]))), $html::CLASS_SEARCH_TEXT_SECTION);
         $t->assert_text_contains($test_name, $page_de, $html::SEARCH_TEXT_BEGIN . $search_de . $html::SEARCH_TEXT_END);
+        // e.g. "Erwarten Sie im Moment noch keine vollständige Datenbank. …", so the translation has the placeholder
+        $test_name = '... and the rest of it below the search field';
+        $hint_de = $html->div($html->p($html->esc(trim($search_de_parts[1] ?? ''))), $html::CLASS_SEARCH_HINT_SECTION);
+        $t->assert_text_contains($test_name, $page_de, $html::SEARCH_HINT_BEGIN . $hint_de . $html::SEARCH_HINT_END);
         // negative: not the English text of config.yaml
         $test_name = '... and not the English one';
         $t->assert_text_not_contains($test_name, $page_de, $search_html);
@@ -775,8 +894,8 @@ class base_ui_tests
         $test_name = '... without a link to itself';
         $t->assert_text_not_contains($test_name, $page_de, '<a href="' . $de_url . '"');
         // the views behind the links of the German start page are shown in German
-        $lan_de = url_var::LANGUAGE . url_var::EQ . languages::TRANSLATE;
         $test_name = 'the German start page opens the pinned views in German';
+        $lan_de = url_var::LANGUAGE . url_var::EQ . languages::TRANSLATE;
         $pin_url_de = htmlspecialchars(($pin_fields[words::URL] ?? '') . url_var::ADD . $lan_de, ENT_QUOTES);
         $t->assert_text_contains($test_name, $page_de, '<a href="' . $pin_url_de . '"');
         $test_name = '... the signup';
@@ -784,22 +903,38 @@ class base_ui_tests
         $t->assert_text_contains($test_name, $page_de, url_var::MASK . url_var::EQ . views::SIGNUP . $start_back_de);
         $test_name = '... the login';
         $t->assert_text_contains($test_name, $page_de, url_var::MASK . url_var::EQ . views::LOGIN . $start_back_de);
+        $test_name = '... and the view of all languages';
+        $lan_view_de = url_var::MASK . url_var::EQ . views::LANGUAGE_SELECT . $start_back_de;
+        $t->assert_text_contains($test_name, $page_de, $lan_view_de);
+        $test_name = '... with the German title of the world icon';
+        $title_de = 'title="' . self::START_PAGE_LANGUAGES_DE . '"><i class="' . icons::GLOBE . '"';
+        $t->assert_text_contains($test_name, $page_de, $title_de);
+        // negative: no English title of the template is left
+        $test_name = '... and not the English one';
+        $t->assert_text_not_contains($test_name, $page_de, 'title="' . self::START_PAGE_LANGUAGES . '"');
         $test_name = '... the start view of the logo';
         $t->assert_text_contains($test_name, $page_de, '<a href="' . api::MAIN_SCRIPT . url_var::PAR . $lan_de . '">');
         $test_name = '... and the search';
         $t->assert_text_contains($test_name, $page_de, $html->form_hidden(url_var::LANGUAGE, languages::TRANSLATE));
-        // negative: about.php reads no language of the url, so About shows the language of the session
-        $test_name = '... but not About';
-        $t->assert_text_contains($test_name, $page_de, '<a href="' . api::ABOUT_SCRIPT . '">');
+        $test_name = '... and About';
+        $about_url_de = api::ABOUT_SCRIPT . url_var::PAR . $lan_de;
+        $t->assert_text_contains($test_name, $page_de, '<a href="' . $about_url_de . '">');
+        $test_name = '... and the idea and introduction';
+        $intro_url_de = new markdown()->doc_url(markdown::DOC_INTRO) . url_var::ADD . $lan_de;
+        $t->assert_text_contains($test_name, $page_de, '<a href="' . htmlspecialchars($intro_url_de, ENT_QUOTES) . '">');
+        // negative: the English start page opens About without a language
+        $test_name = '... but the English start page links About without a language';
+        $t->assert_text_contains($test_name, $page_one, '<a href="' . api::ABOUT_SCRIPT . '">');
         // the order of the hand-written start page: the language and the title in the head, the logo, the welcome
-        // text, the pinned views, the search text, the search, the pinned links of a start page without texts, the
-        // login text above the signup and the login button and in the footer the languages above About
+        // text, the pinned views, the search text, the search, the rest of the search text, the pinned links of a start
+        // page without texts, the login text above the signup and the login button and in the footer the languages
+        // above About
         $test_name = 'the start page has the welcome text, the pinned views and the search text above the search field';
         $index_html = file_get_contents(test_files::START_PAGE);
         $positions = array_map(fn(string $marker) => strpos($index_html, $marker),
             [$html::PAGE_LANGUAGE_BEGIN, $html::TITLE_BEGIN, $html::LOGO_BEGIN, $html::WELCOME_BEGIN,
                 $html::PINNED_VIEWS_BEGIN, $html::SEARCH_TEXT_BEGIN, 'class="' . $html::CLASS_INPUT_SECTION . '"',
-                $html::SEARCH_FIELD_BEGIN, $html::PINNED_LINKS_BEGIN, $html::LOGIN_TEXT_BEGIN,
+                $html::SEARCH_FIELD_BEGIN, $html::SEARCH_HINT_BEGIN, $html::PINNED_LINKS_BEGIN, $html::LOGIN_TEXT_BEGIN,
                 $html::SIGNUP_LOGIN_BEGIN, $html::LANGUAGES_BEGIN, $html::FOOTER_LINKS_BEGIN]);
         $sorted = $positions;
         sort($sorted);
@@ -837,13 +972,14 @@ class base_ui_tests
         $welcome_start = strstr($welcome, $html::INTRO_PLACEHOLDER, true);
         $t->assert_text_contains($test_name, $page_one, $html::WELCOME_BEGIN . '<div class="'
             . $html::CLASS_WELCOME_SECTION . '"><p>' . $html->esc($welcome_start === false ? $welcome : $welcome_start));
-        // e.g. "… based on structured data. Read why numbers need words …" with the link to docs/idea_and_intro.md
-        $test_name = '... with the link to the idea and introduction of zukunft.com';
+        // e.g. "… based on structured data. Click here for more details." with the link to docs/idea_and_intro.md
+        $test_name = '... with the link to the idea and introduction of zukunft.com on a line of its own';
         $intro = $texts[triples::INTRO_LINK];
         $t->assert_greater_zero($test_name, strlen($intro));
         $intro_url = new markdown()->doc_url(markdown::DOC_INTRO);
         $intro_link = '<a href="' . htmlspecialchars($intro_url, ENT_QUOTES) . '">' . $html->esc($intro) . '</a>';
-        $t->assert_text_contains($test_name, $page_one, $html->esc($welcome_start ?: '') . $intro_link);
+        $intro_line = $html->br() . $intro_link . $html->br();
+        $t->assert_text_contains($test_name, $page_one, $html->esc($welcome_start ?: '') . $intro_line);
         // negative: no placeholder of the link is left on the page
         $test_name = '... and no placeholder of the link';
         $t->assert_text_not_contains($test_name, $page_one, $html::INTRO_PLACEHOLDER);
@@ -852,6 +988,8 @@ class base_ui_tests
         $page_no_intro = $html->start_page($markers, $pin, [triples::INTRO_LINK => ''] + $texts, $lan_lst, languages::DEFAULT, $msg_ui);
         $t->assert_text_not_contains($test_name, $page_no_intro, $intro_url);
         $t->assert_text_not_contains($test_name, $page_no_intro, $html::INTRO_PLACEHOLDER);
+        $test_name = '... and no empty line';
+        $t->assert_text_not_contains($test_name, $page_no_intro, $html->esc($welcome_start ?: '') . $html->br());
         // negative: without a welcome text no empty block
         $test_name = '... but without a welcome text none';
         $page_no_welcome = $html->start_page($markers, $pin, [triples::WELCOME_TEXT => ''] + $texts, $lan_lst, languages::DEFAULT, $msg_ui);
@@ -936,12 +1074,12 @@ class base_ui_tests
         ];
         $navbar_logout_page = $html->navbar(views::LOGOUT_ID, $logout_page_url);
         $t->assert_text_contains($test_name, $navbar_logout_page,
-            api::LOGIN_SCRIPT . '&amp;' . url_var::BACK . url_var::MASK . '=' . views::WORD_ID);
+            $html->view_url(views::LOGIN) . '&amp;' . url_var::BACK . url_var::MASK . '=' . views::WORD_ID);
         $t->assert_text_contains($test_name, $navbar_logout_page, url_var::BACK . url_var::ID . '=347');
 
         $test_name = '... and never the logout page as its own back target';
         $t->assert_text_not_contains($test_name, $navbar_logout_page,
-            api::LOGIN_SCRIPT . '&amp;' . url_var::BACK . url_var::MASK . '=' . views::LOGOUT_ID);
+            $html->view_url(views::LOGIN) . '&amp;' . url_var::BACK . url_var::MASK . '=' . views::LOGOUT_ID);
 
         // the back button of the logout page returns to the last normal page and never to a change form
         $test_name = 'the last normal page of a normal page is the page itself';
@@ -963,7 +1101,7 @@ class base_ui_tests
         $test_name = 'the logout link of a confirm page points back to the last normal page';
         $navbar_cfm = $html->navbar(views::CONFIRM_EDIT_ID, $cfm_page, 'test user');
         // only the logout link is checked, because e.g. the settings link returns to the confirm page itself
-        $logout_back = api::LOGOUT_SCRIPT . '&amp;' . url_var::BACK . url_var::MASK . '=';
+        $logout_back = $html->view_url(views::LOGOUT) . '&amp;' . url_var::BACK . url_var::MASK . '=';
         $t->assert_text_contains($test_name, $navbar_cfm, $logout_back . views::VALUE_DEFAULT_ID);
         $t->assert_text_not_contains($test_name, $navbar_cfm, $logout_back . views::CONFIRM_EDIT_ID);
         $test_name = 'the logout page shows a back button to the last normal page';
@@ -984,7 +1122,7 @@ class base_ui_tests
             url_var::ID => '347',
         ]);
         $t->assert_text_contains($test_name, $navbar_normal_page,
-            api::LOGIN_SCRIPT . '&amp;' . url_var::BACK . url_var::MASK . '=' . views::WORD_ID);
+            $html->view_url(views::LOGIN) . '&amp;' . url_var::BACK . url_var::MASK . '=' . views::WORD_ID);
 
         // the edit menu of a view with an editor (a view relation of the editor type) opens the
         // editor with the same object, e.g. the table editor for the table of a phrase
@@ -1046,9 +1184,10 @@ class base_ui_tests
 
         $t->subheader($ts . 'login');
 
+        // by the snapshot assert, so that an expected change of the page e.g. the mailto link of the contact updates it
         $created_html = $html->about_page($msg_ui);
-        $expected_html = $t->file(test_paths::HTML . test_paths::VIEW_FUNCTIONS . 'about.html');
-        $t->assert('about', $lib->trim_html($created_html), $lib->trim_html($expected_html));
+        $test_name = 'about page matches snapshot';
+        $t->assert_html_page($test_name, $created_html, test_paths::HTML . test_paths::VIEW_FUNCTIONS . 'about');
         // the about view shows the about text inside the main element, so only the page closes the body
         $test_name = 'the about text does not close the page';
         $t->assert_text_not_contains($test_name, $html->about_body(), '</' . html_base::BODY . '>');
@@ -1057,6 +1196,42 @@ class base_ui_tests
         $test_name = 'the about page links the faq of /docs/';
         $md = new markdown();
         $t->assert_text_contains($test_name, $created_html, $md->doc_url(markdown::DOC_FAQ));
+        // http/about.php and http/docs.php set the language of the url in the cache like http/view.php
+        $lan_keep = $ui_sys->lan;
+        $ui_sys->lan = languages::TRANSLATE;
+        $about_de = $html->about_page($msg_ui);
+        $footer_de = $html->footer();
+        $docs_de = $html->docs_page(markdown::DOC_FAQ, $msg_ui);
+        $docs_no_translation = $html->docs_page(self::DOC_WITHOUT_TRANSLATION, $msg_ui);
+        $intro_de = $html->docs_page(markdown::DOC_INTRO, $msg_ui);
+        $ui_sys->lan = languages::REVERSE;
+        $docs_ar = $html->docs_page(markdown::DOC_PRIVACY, $msg_ui);
+        $ui_sys->lan = $lan_keep;
+        $test_name = 'the about page in German has the language of the page';
+        $t->assert_text_contains($test_name, $about_de, '<html lang="' . languages::TRANSLATE . '"');
+        $test_name = '... and opens the documents in German';
+        $faq_url_de = htmlspecialchars($md->doc_url(markdown::DOC_FAQ) . url_var::ADD . $lan_de, ENT_QUOTES);
+        $t->assert_text_contains($test_name, $about_de, 'href="' . $faq_url_de . '"');
+        $test_name = 'the footer of a German page opens About in German';
+        $t->assert_text_contains($test_name, $footer_de, 'href="' . $about_url_de . '"');
+        $privacy_url = $md->doc_url(markdown::DOC_PRIVACY);
+        $privacy_url_de = htmlspecialchars($md->doc_url(markdown::DOC_PRIVACY, languages::TRANSLATE), ENT_QUOTES);
+        $test_name = '... and the privacy policy in German';
+        $t->assert_text_contains($test_name, $footer_de, 'href="' . $privacy_url_de . '"');
+        // negative: the page in the default language names no language
+        $test_name = '... but the footer of a page without a language opens the privacy policy without one';
+        $t->assert_text_contains($test_name, $html->footer(), 'href="' . $privacy_url . '"');
+        // the about page without the language menu, which names each language
+        $menu_start = strpos($created_html, '"lang-menu"');
+        $menu_end = strpos($created_html, '</' . html_base::DETAILS . '>', $menu_start);
+        $about_menu = substr($created_html, $menu_start, $menu_end - $menu_start);
+        $test_name = '... but the about page without a language names none';
+        $t->assert_text_not_contains($test_name, str_replace($about_menu, '', $created_html), $lan_de);
+        $test_name = 'the language menu of the about page opens the about page in German';
+        $t->assert_text_contains($test_name, $about_menu, 'href="' . $about_url_de . '"');
+        // negative: not the start view
+        $test_name = '... and no view';
+        $t->assert_text_not_contains($test_name, $about_menu, api::MAIN_SCRIPT . url_var::PAR . url_var::MASK . url_var::EQ . '0');
 
 
         $t->subheader($ts . 'docs');
@@ -1094,6 +1269,60 @@ class base_ui_tests
         // negative: a document that docs.csv does not name has no translation
         $test_name = '... but not of a document without a translation';
         $t->assert_key_not_exists($test_name, self::DOC_WITHOUT_TRANSLATION, $translations);
+        $test_name = 'a document is shown in the language of the page';
+        $doc_de = $md->doc_in_language(markdown::DOC_CONCEPT, languages::TRANSLATE);
+        $t->assert($test_name, $doc_de, self::DOC_CONCEPT_DE);
+        $test_name = '... also by the docs page';
+        $t->assert_text_contains($test_name, $docs_de, self::DOC_FAQ_HEADING_DE);
+        $test_name = '... with the language of the page';
+        $t->assert_text_contains($test_name, $docs_de, '<html lang="' . languages::TRANSLATE . '"');
+        $test_name = '... and in the base language for a regional variant without an own translation';
+        $doc_ch = $md->doc_in_language(markdown::DOC_CONCEPT, languages::SWISS_GERMAN);
+        $t->assert($test_name, $doc_ch, self::DOC_CONCEPT_DE);
+        // negative: the document itself is shown without a translation, in the default and in an unknown language
+        $test_name = '... but the document itself without a translation';
+        $doc_de = $md->doc_in_language(self::DOC_WITHOUT_TRANSLATION, languages::TRANSLATE);
+        $t->assert($test_name, $doc_de, self::DOC_WITHOUT_TRANSLATION);
+        $test_name = '... and the docs page shows its text';
+        $t->assert_text_contains($test_name, $docs_no_translation, self::DOC_WITHOUT_TRANSLATION_HEADING);
+        $test_name = '... and the document itself in the default language';
+        $doc_en = $md->doc_in_language(markdown::DOC_CONCEPT, languages::DEFAULT);
+        $t->assert($test_name, $doc_en, markdown::DOC_CONCEPT);
+        $test_name = '... and in an unknown language';
+        $doc_unknown = $md->doc_in_language(markdown::DOC_CONCEPT, language_tests::LANGUAGE_CODE_UNKNOWN);
+        $t->assert($test_name, $doc_unknown, markdown::DOC_CONCEPT);
+        // negative: the language of the url is never part of the path of a file
+        $test_name = '... and with a path as language';
+        $doc_path_lan = $md->doc_in_language(markdown::DOC_CONCEPT, language_tests::LANGUAGE_CODE_PATH);
+        $t->assert($test_name, $doc_path_lan, markdown::DOC_CONCEPT);
+        // negative: the language does not weaken the check of the document name
+        $test_name = '... and a path as document is still refused';
+        $doc_outside = $md->doc_in_language(self::DOC_ABSOLUTE, languages::TRANSLATE);
+        $t->assert($test_name, $md->doc_path($doc_outside), '');
+        $test_name = 'the name of a translation is the document in another language';
+        $doc_it = $md->doc_in_language(self::DOC_CONCEPT_DE, languages::EMOTIONAL);
+        $t->assert($test_name, $doc_it, $translations[markdown::DOC_CONCEPT][languages::EMOTIONAL]);
+        // negative: an old link to a translation without a language still opens the translation
+        $test_name = '... but without a language the translation itself';
+        $doc_de = $md->doc_in_language(self::DOC_CONCEPT_DE, languages::DEFAULT);
+        $t->assert($test_name, $doc_de, self::DOC_CONCEPT_DE);
+        $test_name = '... and the document of a translation is found by its name';
+        $t->assert($test_name, $md->doc_of_translation(self::DOC_CONCEPT_DE), markdown::DOC_CONCEPT);
+        $test_name = '... but a document is no translation';
+        $t->assert($test_name, $md->doc_of_translation(markdown::DOC_FAQ), markdown::DOC_FAQ);
+        $test_name = 'a link of a German document opens the other document in German';
+        $concept_url_de = htmlspecialchars($md->doc_url(markdown::DOC_CONCEPT, languages::TRANSLATE), ENT_QUOTES);
+        $t->assert_text_contains($test_name, $intro_de, 'href="' . $concept_url_de);
+        $test_name = '... and the language menu of a document opens the document in the other languages';
+        $intro_url_fr = htmlspecialchars($md->doc_url(markdown::DOC_INTRO, languages::NICE), ENT_QUOTES);
+        $t->assert_text_contains($test_name, $intro_de, 'href="' . $intro_url_fr . '"');
+        $test_name = '... also if the url has the name of a translation';
+        $docs_by_name = $html->docs_page(self::DOC_CONCEPT_DE, $msg_ui);
+        $t->assert_text_contains($test_name, $docs_by_name, 'href="' . $concept_url_de . '"');
+        $test_name = 'the browser sets the writing direction of a document by its text e.g. Arabic';
+        $t->assert_text_contains($test_name, $docs_ar, html_base::DIRECTION_AUTO . '>');
+        $test_name = '... which is the translation and not the English text';
+        $t->assert_text_not_contains($test_name, $docs_ar, '<h1 id="privacy-policy">');
         $test_name = 'a link to another document of /docs/ opens it with http/docs.php';
         $t->assert_text_contains($test_name, $md->to_html('see the [FAQ](faq.md#how-can-i-help)'),
             'href="' . api::DOCS_SCRIPT . url_var::PAR . url_var::DOC . url_var::EQ . markdown::DOC_FAQ . '#how-can-i-help"');
@@ -1126,6 +1355,16 @@ class base_ui_tests
         $t->assert_text_not_contains($test_name, $md->to_html('<script>x</script>'), '<script>');
         $test_name = '... and a javascript link is no link';
         $t->assert_text_not_contains($test_name, $md->to_html('[x](javascript:alert(1))'), 'href');
+        $test_name = 'the alt text of an image stays the alt text';
+        $t->assert_text_contains($test_name, $md->to_html('![server structure](server_structure.svg)'),
+            'alt="server structure"');
+        $test_name = '... also with a quote';
+        $t->assert_text_contains($test_name, $md->to_html(self::IMG_ALT_QUOTE), self::IMG_ALT_QUOTE_HTML);
+        // negative: a quote of the alt text, also of a code span in it, must not end the attribute
+        $test_name = '... which never ends the attribute';
+        $t->assert_text_not_contains($test_name, $md->to_html(self::IMG_ALT_QUOTE), '" onerror=');
+        $test_name = '... also in a code span';
+        $t->assert_text_not_contains($test_name, $md->to_html(self::IMG_ALT_CODE_QUOTE), '" onerror=');
         $test_name = 'the docs page has the title of the document';
         $docs_html = $html->docs_page(markdown::DOC_FAQ, $msg_ui);
         $t->assert_text_contains($test_name, $docs_html, '<h1 id="frequently-asked-questions">');
@@ -1225,6 +1464,32 @@ class base_ui_tests
         $ui_sys->cfg = new config_ui($t_val->value_list_config_text(
             [words::LOGO, words::URL], self::LOGO_URL_SCRIPT)->api_json([api_types::INCL_PHRASES]));
         $t->assert_text_not_contains($test_name, $html->logo(), 'href');
+        // the warning of the blocked link is the expected result, so it is no open entry of the system log
+        $test_name = '... and its warning is closed again';
+        $msg_adm = new user_message($t->usr_admin); // the admin who closes the warning
+        $blk_txt = $html->blocked_link_text(self::LOGO_URL_SCRIPT);
+        $t->close_log($blk_txt, $msg_adm);
+        $open_cnt = count($t->open_log_ids($blk_txt, $msg_adm));
+        $t->assert($test_name, $open_cnt, 0, $t::TIMEOUT_LIMIT_DB, $msg_adm->text());
+        // a browser ignores a tab or a leading control char of a url, so they do not hide a script from the check
+        foreach (self::LINK_URLS_SCRIPT as $url) {
+            $test_name = 'a link to ' . json_encode($url) . ' is shown as text';
+            $t->assert($test_name, $html->ref($url, self::LINK_NAME, with_user: false), self::LINK_NAME);
+            $t->close_log($html->blocked_link_text($url), $msg_adm);
+        }
+        // e.g. a line break of a url would else start a fake line in the system log
+        $test_name = 'the warning of a blocked link shows a control char of the url encoded';
+        $blk_txt = $html->blocked_link_text(self::LINK_URLS_SCRIPT[0]);
+        $t->assert($test_name, $blk_txt, self::BLOCKED_LINK_TAB_TEXT);
+        $test_name = '... and an url without one as it is';
+        $blk_txt = $html->blocked_link_text(self::LOGO_URL_SCRIPT);
+        $t->assert($test_name, $blk_txt, self::BLOCKED_LINK_TEXT);
+        // negative: a web, a relative and a mail url stay a link
+        foreach (self::LINK_URLS_ALLOWED as $url) {
+            $test_name = '... but a link to ' . $url . ' stays a link';
+            $link_html = $html->ref($url, self::LINK_NAME, with_user: false);
+            $t->assert_text_contains($test_name, $link_html, 'href="' . htmlspecialchars($url, ENT_QUOTES) . '"');
+        }
         // negative: without a configured home page the logo links to the static start page
         $test_name = 'without a configured home page the logo links to the static start page';
         $ui_sys->cfg = new config_ui();
@@ -1233,8 +1498,9 @@ class base_ui_tests
         $test_name = '... of the language of the page';
         $lan_keep = $ui_sys->lan;
         $ui_sys->lan = languages::TRANSLATE;
-        $t->assert($test_name, $html->logo_url(), api::HOST_SAME . self::START_PAGE_FILE_DE);
+        $logo_url = $html->logo_url();
         $ui_sys->lan = $lan_keep;
+        $t->assert($test_name, $logo_url, api::HOST_SAME . self::START_PAGE_FILE_DE);
 
 
         $t->subheader($ts . 'dark and light mode');
@@ -1508,6 +1774,20 @@ class base_ui_tests
         $test_name = 'the loading text has no count at the count limit';
         $at_limit = $html->loading_start(1.5, html_base::LOADING_COUNT_LIMIT, $msg_ui);
         $t->assert_text_not_contains($test_name, $at_limit, html_base::CLASS_LOADING_SECONDS);
+        // a plain page is started before the setup, so before the config of the user is loaded (frontend::start_cache)
+        $test_name = 'the loading start before the config waits for the fallback delay';
+        $cfg_early = $ui_sys->cfg;
+        $ui_sys->cfg = null;
+        $early = $ui->loading_start($msg_ui, microtime(true));
+        $ui_sys->cfg = $cfg_early;
+        $fallback_delay = html_base::LOADING_ANIMATION . ' 0s ' . def::FALLBACK_RESPONSE_TIME_TARGET . 's forwards';
+        $t->assert_text_contains($test_name, $early, $fallback_delay);
+        // the colours of the user follow the start of the page only if they are not the colours it has been sent with
+        $test_name = 'the colours of the user are sent if they differ from the sent ones';
+        $theme = $html->theme_style($msg_ui);
+        $t->assert($test_name, $ui->theme_update('', $msg_ui), $theme);
+        $test_name = '... but not again if they are the sent ones';
+        $t->assert($test_name, $ui->theme_update($theme, $msg_ui), '');
         $test_name = 'the loading end hides the loading start';
         $t->assert_text_contains($test_name, $html->loading_end(), html_base::CLASS_LOADING . ' {display: none;}');
         $test_name = '... and closes it with the footer';
@@ -1518,9 +1798,16 @@ class base_ui_tests
         $test_name = 'the loading step of a value list call names the values';
         $url = THIS_URL . rest_ctrl::PATH . new library()->class_to_api_route(value_list_ui::class) . '/?' . url_var::ID . '=1';
         $t->assert($test_name, rest_call::loading_step_of($url)->value, msg_id::PAGE_LOADING_STEP_VALUES->value);
+        // the setup of a page before its view names its api calls
+        $test_name = 'the loading step of the type lists call names the types';
+        $typ_url = THIS_URL . rest_ctrl::PATH . new library()->class_to_api_route(type_lists::class) . '/';
+        $t->assert($test_name, rest_call::loading_step_of($typ_url)->value, msg_id::PAGE_LOADING_STEP_TYPES->value);
+        $test_name = '... and the config call names the settings';
+        $cfg_url = THIS_URL . rest_ctrl::PATH . new library()->class_to_api_route(config_ui::class) . '/';
+        $t->assert($test_name, rest_call::loading_step_of($cfg_url)->value, msg_id::PAGE_LOADING_STEP_CONFIG->value);
         // negative: an api call without an own step text shows the general step
         $test_name = 'the loading step of another api call names the data';
-        $url = THIS_URL . rest_ctrl::PATH . new library()->class_to_api_route(type_lists::class) . '/';
+        $url = THIS_URL . rest_ctrl::PATH . new library()->class_to_api_route(user_ui::class) . '/';
         $t->assert($test_name, rest_call::loading_step_of($url)->value, msg_id::PAGE_LOADING_STEP_DATA->value);
         // the call for one named object e.g. the phrase data of a calculator page names the object
         $test_name = 'the loading step of a named object names the object';
@@ -1558,6 +1845,51 @@ class base_ui_tests
         $test_name = '... and not with the data step';
         $phr_data_step = rest_call::loading_step_text($url, triple_names::GLOBAL_PROBLEM, $mtr);
         $t->assert_not($test_name, $phr_step, $phr_data_step);
+        // after the api calls the creation of the html names its steps (rest_call::send_build_step)
+        $test_name = 'the step of the page creation names the creation of the page and the step';
+        $step_txt = ui_list::step_text(ui_list::STEP_CALC_NUMBERS, $mtr);
+        $build_text = $mtr->txt(msg_id::PAGE_LOADING_STEP_BUILD) . rest_call::API_STEP_SEP . $step_txt;
+        $t->assert($test_name, rest_call::build_step_text($step_txt, $mtr), $build_text);
+        $test_name = '... but without a step only the creation of the page';
+        $build_text = $mtr->txt(msg_id::PAGE_LOADING_STEP_BUILD);
+        $t->assert($test_name, rest_call::build_step_text('', $mtr), $build_text);
+        // every visitor sees the step, so it is the translated text and not the name of the step in the time report
+        $test_name = 'a step of the page creation is shown in the language of the user';
+        $step_txt = ui_list::step_text(ui_list::STEP_CALC_PAGE_CHECK, $mtr);
+        $t->assert($test_name, $step_txt, $mtr->txt(msg_id::PAGE_LOADING_STEP_CALC_PAGE_CHECK));
+        $test_name = '... and not by the name of the step in the time report';
+        $t->assert_not($test_name, $step_txt, ui_list::STEP_CALC_PAGE_CHECK);
+        $test_name = 'every step of the page creation has a text';
+        $consts = new ReflectionClass(ui_list::class)->getConstants();
+        $is_step = fn(string $key) => str_starts_with($key, self::STEP_CONST_PREFIX);
+        $steps = array_filter($consts, $is_step, ARRAY_FILTER_USE_KEY);
+        $t->assert_contains($test_name, array_keys(ui_list::MESSAGES_BY_STEP), array_values($steps));
+        // the component type is a code id, which only an admin or a developer may see (rule of user::can_see_code_id)
+        $test_name = 'an admin sees the component type that is created';
+        $t_usr = new test_users($t);
+        $msk = new view_ui($t_msk->view()->api_json());
+        $msg_adm = new user_message_ui();
+        $msg_adm->usr = new user_ui($t_usr->user_sys_admin()->api_json());
+        $step = $msk->build_step_of_type(comp_type_shared::CALCULATION_RESULT, $msg_adm);
+        $t->assert($test_name, $step, comp_type_shared::CALCULATION_RESULT);
+        $test_name = '... but a normal user not';
+        $msg_usr = new user_message_ui();
+        $msg_usr->usr = new user_ui($t_usr->user_sys_normal()->api_json());
+        $step = $msk->build_step_of_type(comp_type_shared::CALCULATION_RESULT, $msg_usr);
+        $t->assert($test_name, $step, '');
+        $test_name = 'a step of the page creation is shown one period after the last line below the loading text';
+        $dto = new data_object();
+        $build_start = microtime(true);
+        $dto->loading_since = $build_start;
+        $dto->loading_period = def::FALLBACK_RESPONSE_TIME_TARGET;
+        $dto->loading_last = $build_start;
+        $t->assert_true($test_name, $dto->build_step_due($build_start + def::FALLBACK_RESPONSE_TIME_TARGET));
+        // negative: a page has many components and each line is part of the page
+        $test_name = '... but not within the period';
+        $t->assert_false($test_name, $dto->build_step_due($build_start + def::FALLBACK_RESPONSE_TIME_TARGET / 2));
+        $test_name = '... and not without the loading text e.g. of a fast page';
+        $dto->loading_since = 0;
+        $t->assert_false($test_name, $dto->build_step_due($build_start + def::FALLBACK_RESPONSE_TIME_TARGET));
         // the snapshot of a slow page replaces the volatile seconds since the request start
         $test_name = 'the loading seconds of a page are replaced by the fixed test seconds';
         $slow = $html->loading_start(1.5, 7, $msg_ui);
@@ -1567,11 +1899,12 @@ class base_ui_tests
         $test_name = '... and a loading start without the count stays unchanged';
         $t->assert($test_name, $t->fix_volatile_loading_seconds($at_limit), $at_limit);
 
-        // a slow page is written to the log, so that the developer can improve the really time critical parts
+        // a slow page is a finding, which the developer can see in the system times, but not written to the system log,
+        // because the admin cannot act on a single slow page
         $t->subheader($ts . 'slow request');
-        $test_name = 'a page slower than the detail limit is a warning';
+        $test_name = 'a page slower than the detail limit is a finding';
         $sec = def::FALLBACK_RESPONSE_TIME_DETAIL * 2;
-        $t->assert($test_name, $ui->slow_request_log_level($sec, $msg_ui), sys_log_levels::WARNING_ID);
+        $t->assert($test_name, $ui->slow_request_log_level($sec, $msg_ui), sys_log_levels::FINDING_ID);
         $test_name = 'a page between the log and the detail limit is a debug line';
         $sec = (def::FALLBACK_RESPONSE_TIME_LOG + def::FALLBACK_RESPONSE_TIME_DETAIL) / 2;
         $t->assert($test_name, $ui->slow_request_log_level($sec, $msg_ui), sys_log_levels::DEBUG_ID);
@@ -1850,9 +2183,9 @@ class base_ui_tests
         $test_name = 'ui_base->phrase_name does not echo the raw script tag';
         $t->assert_text_not_contains($test_name, $base->phrase_name($wrd_xss), $xss);
         $test_name = 'system_form->show_name escapes an injected script tag';
-        $t->assert_text_contains($test_name, $form->show_name($wrd_xss), $xss_esc);
+        $t->assert_text_contains($test_name, $form->show_name($wrd_xss, $msg_ui), $xss_esc);
         $test_name = 'system_form->show_name does not echo the raw script tag';
-        $t->assert_text_not_contains($test_name, $form->show_name($wrd_xss), $xss);
+        $t->assert_text_not_contains($test_name, $form->show_name($wrd_xss, $msg_ui), $xss);
 
         $t->subheader($ts . 'back url');
 
@@ -1920,7 +2253,7 @@ class base_ui_tests
         $url_part = parse_url('?m=3&id=123');
         parse_str($url_part["query"], $url_array);
         $result = $html->url_with_back(api::LOGIN_SCRIPT, $url_array);
-        $t->assert($test_name, $result, rest_ctrl::PATH_FIXED .'view.php?m=' . views::LOGIN_ID . '&9m=3&9id=123');
+        $t->assert($test_name, $result, rest_ctrl::PATH_FIXED .'view.php?m=' . views::LOGIN . '&9m=3&9id=123');
 
         $test_name = 'url from back part while editing word 123';
         $url_part = parse_url('?m=2&9m=3&9id=123');
@@ -2115,7 +2448,7 @@ class base_ui_tests
         $t->assert_text_contains($test_name, $url_human, urlencode($url_key));
         $test_name = 'the short group id of a url is mapped to the database key';
         // a back target names its page by the mask and the id, so the back id is a group id only
-        // if the back mask shows a value or a result (see views::GROUP_ID_MASKS_IDS)
+        // if the back mask shows a value or a result (see views::GROUP_ID_MASKS_CODE_IDS)
         $url = 'http://localhost' . api::MAIN_SCRIPT . '?' . url_var::MASK . '=' . views::VALUE_EDIT_ID
             . '&' . url_var::ID . '=' . rawurlencode($url_key)
             . '&' . url_var::BACK . url_var::MASK . '=' . views::VALUE_DEFAULT_ID
@@ -2236,6 +2569,54 @@ class base_ui_tests
         $test_name = '... but an empty answer is no error';
         rest_call::json_of_answer('', $api_name, $read_msg);
         $t->assert_true($test_name, $read_msg->is_ok());
+        // an object filled by a message that cannot be read tells the user why it stays empty
+        $api_unreadable = $api_json . $status_line;
+        $test_name = 'a list filled by an api message that cannot be read is reported';
+        $phr_lst = new phrase_list_ui();
+        $lst_msg = $phr_lst->set_from_json($api_unreadable);
+        $t->assert_true($test_name, $lst_msg->has_msg_id(msg_id::API_ANSWER_UNREADABLE));
+        $test_name = '... and stays empty';
+        $t->assert_true($test_name, $phr_lst->is_empty());
+        $test_name = '... and a list filled by an empty api message is reported as empty';
+        $lst_msg = $phr_lst->set_from_json('');
+        $t->assert_true($test_name, $lst_msg->has_msg_id(msg_id::API_MESSAGE_EMPTY));
+        $unreadable_objects = [
+            'a word' => new word(),
+            'a phrase' => new phrase_ui(),
+            'a verb list' => new verb_list_ui(),
+            'the system log' => new sys_log_list_ui(),
+            'the type lists' => new type_lists(),
+            'the page cache' => new data_object()
+        ];
+        foreach ($unreadable_objects as $obj_name => $obj) {
+            $test_name = $obj_name . ' filled by an api message that cannot be read is reported';
+            $obj->set_from_json($api_unreadable, $read_msg);
+            $t->assert_true($test_name, $read_msg->has_msg_id(msg_id::API_ANSWER_UNREADABLE));
+            $read_msg->reset();
+        }
+        $test_name = 'a word is filled by an api message that can be read';
+        $wrd = new word();
+        $wrd->set_from_json(json_encode([json_fields::ID => word_names::MATH_ID, json_fields::NAME => word_names::MATH]), $read_msg);
+        $t->assert($test_name, $wrd->name(), word_names::MATH);
+        $test_name = '... without a message for the user';
+        $t->assert_msg($test_name, $read_msg);
+        $read_msg->reset();
+        // the data of a page
+        $phd = new phrase_data_ui();
+        $test_name = 'the phrase data that cannot be read is reported as such';
+        $phd->walk_of_answer($api_unreadable, $api_name, $read_msg);
+        $t->assert_true($test_name, $read_msg->has_msg_id(msg_id::API_ANSWER_UNREADABLE));
+        $test_name = '... and not as an empty message';
+        $t->assert_false($test_name, $read_msg->has_msg_id(msg_id::API_MESSAGE_EMPTY));
+        $read_msg->reset();
+        $test_name = '... which is only reported for an empty answer';
+        $phd->walk_of_answer('', $api_name, $read_msg);
+        $t->assert_true($test_name, $read_msg->has_msg_id(msg_id::API_MESSAGE_EMPTY));
+        $read_msg->reset();
+        $test_name = 'the phrase data of a readable answer is returned';
+        $walk = [json_fields::SELECTION => []];
+        $t->assert($test_name, $phd->walk_of_answer(json_encode($walk), $api_name, $read_msg), $walk);
+        $read_msg->reset();
         // the backend sends the log links of the internal errors of an api request with its answer,
         // which the frontend shows to the user and removes, so that the answer is passed on as created
         $links = ['link of the first error', 'link of the second error'];
@@ -2365,6 +2746,31 @@ class base_ui_tests
         $dto_ui->start_html_step(microtime(true));
         $t->assert($test_name, $ended, []);
         $dto_ui->take_html_steps();
+        // a long php loop within one step names the step again, so that the test log gets a line while it runs
+        $test_name = 'a loop within a step names the step to the listener of the test log';
+        $ended = [];
+        $dto_ui->progress(ui_list::STEP_CALC_COPIES);
+        $t->assert($test_name, $ended, [ui_list::STEP_CALC_COPIES]);
+        // negative: without a listener e.g. outside the tests the loop names nothing and does not fail
+        $test_name = '... but a frontend cache without a listener names nothing';
+        $ended = [];
+        $dto_no_log = new data_object();
+        $dto_no_log->progress(ui_list::STEP_CALC_COPIES);
+        $t->assert($test_name, $ended, []);
+        // a new frontend cache e.g. of a test group gets the listener before its first assert
+        global $ui_sys;
+        $ui_sys_keep = $ui_sys;
+        $ui_sys = new data_object();
+        $test_name = 'a new frontend cache has no listener of the test log';
+        $has_listener = $ui_sys->on_step !== null;
+        $t->assert_false($test_name, $has_listener);
+        $test_name = '... until the test run attaches it';
+        $t->attach_progress();
+        $has_listener = $ui_sys->on_step !== null;
+        $t->assert_true($test_name, $has_listener);
+        $ui_sys = $ui_sys_keep;
+        $t->attach_progress();
+        $this->wait_progress_tests($t);
         // negative: the database key of an old link and an integer id are still accepted
         $test_name = 'the database key of an old link is still accepted';
         $url = 'http://localhost' . api::MAIN_SCRIPT . '?' . url_var::MASK . '=' . views::VALUE_DEFAULT_ID
@@ -2496,6 +2902,7 @@ class base_ui_tests
             url_var::MASK => views::CONFIRM_ADD_ID,
             url_var::STEP => url_var::STEP_CONFIRMED,
             url_var::ORIGIN_MASK => views::FORMULA_ADD_ID,
+            url_var::NAME => formula_names::JOULE_DEF,
             url_var::BACK . url_var::MASK => views::VALUE_ADD_NO_JS_ID
         ], $cfm_msg, $ui->dto, false);
         $t->assert($test_name, $cfm_url[url_var::MASK] ?? 0, views::VALUE_ADD_NO_JS_ID);
@@ -2572,6 +2979,7 @@ class base_ui_tests
             url_var::MASK => views::CONFIRM_ADD_ID,
             url_var::STEP => url_var::STEP_CONFIRMED,
             url_var::ORIGIN_MASK => views::FORMULA_ADD_ID,
+            url_var::NAME => formula_names::JOULE_DEF,
             url_var::LINK . url_var::PHRASE => word_names::MINUTE_ID,
             url_var::BACK . url_var::MASK => views::WORD_ID,
             url_var::BACK . url_var::ID => word_names::MINUTE_ID
@@ -2596,6 +3004,11 @@ class base_ui_tests
         $t->assert($test_name, $redacted[url_var::USER_PASSWORD_HUMAN], url_var::SECRET_MASK);
         $test_name = 'without_secrets keeps a non-secret field unchanged';
         $t->assert($test_name, $redacted[url_var::USERNAME_HUMAN], users::TEST_USER_NAME);
+        // the session token of a form alone allows to send a form in the name of the user
+        $test_name = 'without_secrets masks the session token';
+        $token_post = [url_var::SESSION_TOKEN => 'dummy session token for the redaction unit test'];
+        $redacted = url_var::without_secrets($token_post);
+        $t->assert($test_name, $redacted[url_var::SESSION_TOKEN], url_var::SECRET_MASK);
 
         // session_recovery_url: when the session token is not valid any more a logged-in (non-ip)
         // user is sent to the login page with the requested page kept as the '9'-prefixed back
@@ -2642,17 +3055,18 @@ class base_ui_tests
         $test_name = '... of the language of the page';
         $lan_keep = $ui_sys->lan;
         $ui_sys->lan = languages::TRANSLATE;
-        $t->assert($test_name, html_base::url_from_back($start_back), api::HOST_SAME . self::START_PAGE_FILE_DE);
+        $back_url_de = html_base::url_from_back($start_back);
         $ui_sys->lan = $lan_keep;
+        $t->assert($test_name, $back_url_de, api::HOST_SAME . self::START_PAGE_FILE_DE);
         $test_name = 'the redirect after a login from the start page opens the start page';
         $t->assert($test_name, frontend::redirect_url(html_base::url_par_from_back_part($start_back), $msg), api::START_PAGE);
         // a signup instead of the login from the start page returns to the start page too
         $test_name = 'the signup link of the login from the start page keeps the back target';
         $login_page = new system_page()->login_body($start_back);
-        $signup_href = htmlspecialchars(api::SIGNUP_SCRIPT . url_var::ADD . url_var::BACK . url_var::START_PAGE . url_var::EQ . '1', ENT_QUOTES) . '"';
+        $signup_href = htmlspecialchars($html->view_url(views::SIGNUP) . url_var::ADD . url_var::BACK . url_var::START_PAGE . url_var::EQ . '1', ENT_QUOTES) . '"';
         $t->assert_text_contains($test_name, $login_page, $signup_href);
         $test_name = '... and without a back target it opens the plain signup';
-        $t->assert_text_contains($test_name, new system_page()->login_body(), htmlspecialchars(api::SIGNUP_SCRIPT, ENT_QUOTES) . '"');
+        $t->assert_text_contains($test_name, new system_page()->login_body(), htmlspecialchars($html->view_url(views::SIGNUP), ENT_QUOTES) . '"');
         // negative: another back target still opens its view
         $test_name = '... but another back target opens its view';
         $word_back = [url_var::MASK => views::LOGIN_ID, url_var::BACK . url_var::MASK => views::WORD_ID];
@@ -2690,6 +3104,157 @@ class base_ui_tests
         $url_map->standard_url_to_pod($no_map_url, $pod_msg);
         $t->assert_true($test_name, $pod_msg->has_msg_id(msg_id::URL_MAP_MISSING));
 
+    }
+
+    /**
+     * only a plain view of a visitor without login may be answered with the database user of the cached pages
+     *
+     * @param test_cleanup $t the test harness used for the assertion
+     */
+    private function public_page_tests(test_cleanup $t): void
+    {
+        $word_url = [url_var::MASK => views::WORD_ID, url_var::ID => 2];
+        $visitor = [url_var::SESSION_TOKEN => self::DUMMY_TOKEN];
+        $test_name = 'the view of a word by a visitor can be a public page';
+        $t->assert_true($test_name, frontend::can_be_public_page($word_url, $visitor));
+        $test_name = '... and the bare landing page too';
+        $t->assert_true($test_name, frontend::can_be_public_page([], []));
+
+        // negative: each other request needs a user with more rights
+        $url_vars = [
+            url_var::USER => users::SYSTEM_TEST_NORMAL_ID,
+            url_var::SESSION_TOKEN => self::DUMMY_TOKEN,
+            url_var::POST_SUBMIT => 'Login',
+            url_var::DEBUG => url_var::DEBUG_LEVEL_DB_READ
+        ];
+        foreach ($url_vars as $url_var => $value) {
+            $test_name = '... but not a url with ' . $url_var;
+            $t->assert_false($test_name, frontend::can_be_public_page([...$word_url, $url_var => $value], $visitor));
+        }
+        $session_vars = [
+            url_var::SESSION_LOGGED => true,
+            url_var::SESSION_REDIRECT_MSG => 'word added',
+            url_var::SESSION_REPORT_PDF => '%PDF'
+        ];
+        foreach ($session_vars as $var => $value) {
+            $test_name = '... and not a session with ' . $var;
+            $t->assert_false($test_name, frontend::can_be_public_page($word_url, [...$visitor, $var => $value]));
+        }
+    }
+
+    /**
+     * the progress lines of the test log while an api call waits or a step of the pdf report starts,
+     * which only a test writes, because only a test attaches a listener to the frontend cache
+     *
+     * @param test_cleanup $t the test run with the listener of the test log
+     */
+    private function wait_progress_tests(test_cleanup $t): void
+    {
+        global $ui_sys;
+        $named = [];
+        $dto_log = new data_object();
+        $dto_log->on_step = function (string $step) use (&$named): void {
+            $named[] = $step;
+        };
+        $dto_no_log = new data_object();
+        $url = 'http://localhost/api/valueList/?words=1';
+
+        $test_name = 'a slow api call of a test writes its progress while it waits';
+        $t->assert_true($test_name, rest_call::attach_wait_progress(curl_init(), $dto_log, $url));
+        // negative: a normal page request has no listener of the test log, so curl gets no progress callback
+        $test_name = '... but a request without a listener of the test log gets no progress callback';
+        $t->assert_false($test_name, rest_call::attach_wait_progress(curl_init(), $dto_no_log, $url));
+        $test_name = '... and a request without a frontend cache neither';
+        $t->assert_false($test_name, rest_call::attach_wait_progress(curl_init(), null, $url));
+        $test_name = 'the wait of an api call names the api and its seconds to the test log';
+        rest_call::wait_progress($dto_log, $url, 12.34);
+        $t->assert($test_name, $named, ['api valueList waiting 12.3 sec']);
+        // negative: without a listener the wait names nothing, but curl still continues the call
+        $test_name = '... but a frontend cache without a listener names nothing';
+        $named = [];
+        $continue = rest_call::wait_progress($dto_no_log, $url, 1.0);
+        $t->assert($test_name, $named, []);
+        $test_name = '... and curl continues the call';
+        $t->assert($test_name, $continue, 0);
+        $test_name = 'a url without a path names only the wait';
+        $t->assert($test_name, rest_call::wait_step_text('http://localhost', 2.0), 'api waiting 2 sec');
+        // the requested data and the step of the backend e.g. its sql show which part of a slow call takes the time
+        $test_name = 'the wait names the requested data and the last status line of the backend';
+        $step_txt = rest_call::wait_step_text($url, 12.34, 'example portfolio split', 'db_read of sql word_by_id');
+        $t->assert($test_name, $step_txt,
+            'api valueList of "example portfolio split" waiting 12.3 sec, backend db_read of sql word_by_id');
+        // negative: before the first status line of the backend only the requested data is named
+        $test_name = '... but before the first status line only the requested data';
+        $step_txt = rest_call::wait_step_text($url, 1.0, 'example portfolio split');
+        $t->assert($test_name, $step_txt, 'api valueList of "example portfolio split" waiting 1 sec');
+
+        // a step of the pdf report is shown to the user and named to the test log
+        $ui_sys_keep = $ui_sys;
+        $ui_sys = $dto_log;
+        $shown = [];
+        $show = function (msg_id $id) use (&$shown): void {
+            $shown[] = $id->value;
+        };
+        $test_name = 'a step of the pdf report is shown to the user';
+        new calculator_report()->report_step($show, msg_id::CALCULATOR_REPORT_STEP_TABLES);
+        $t->assert($test_name, $shown, [msg_id::CALCULATOR_REPORT_STEP_TABLES->value]);
+        $test_name = '... and named to the test log';
+        $t->assert($test_name, $named, [msg_id::CALCULATOR_REPORT_STEP_TABLES->value]);
+        // negative: outside the tests the frontend cache has no listener, so only the user sees the step
+        $test_name = '... but a frontend cache without a listener names nothing';
+        $ui_sys = $dto_no_log;
+        $named = [];
+        new calculator_report()->report_step(null, msg_id::CALCULATOR_REPORT_STEP_FILE);
+        $t->assert($test_name, $named, []);
+        $ui_sys = $ui_sys_keep;
+        $t->attach_progress();
+        $this->loop_progress_tests($t);
+    }
+
+    /**
+     * the progress lines of the test log within the loops of the pdf report e.g. per row of a ranked table
+     * and per page of the file, which name nothing outside the tests
+     *
+     * @param test_cleanup $t the test run with the listener of the test log
+     */
+    private function loop_progress_tests(test_cleanup $t): void
+    {
+        global $ui_sys;
+        $msg = new user_message_ui();
+        $named = [];
+        $dto_log = new data_object();
+        $listener = function (string $step) use (&$named): void {
+            $named[] = $step;
+        };
+        $dto_log->on_step = $listener;
+        $ui_sys_keep = $ui_sys;
+
+        $ui_sys = $dto_log;
+        $test_name = 'the rank of a row names the detail tables once to the test log';
+        $rank = new ui_list()->rank_number(new phrase_ui(), new phrase_ui(), new value_list_ui(), $msg);
+        $t->assert($test_name, $named, [ui_list::STEP_CALC_DETAILS]);
+        $test_name = '... and a row without a number is the last row';
+        $t->assert($test_name, $rank, -INF);
+        // negative: outside the tests the frontend cache has no listener
+        $test_name = '... but a frontend cache without a listener names nothing';
+        $ui_sys = new data_object();
+        $named = [];
+        new ui_list()->rank_number(new phrase_ui(), new phrase_ui(), new value_list_ui(), $msg);
+        $t->assert($test_name, $named, []);
+        $ui_sys = $ui_sys_keep;
+        $t->attach_progress();
+
+        $test_name = 'the output of a pdf names only its own step to the test log';
+        $pdf_log = new pdf_writer($msg);
+        $pdf_log->on_step = $listener;
+        $pdf_log->text(self::PROGRESS_PDF_TEXT);
+        $file_log = $pdf_log->output();
+        $t->assert($test_name, array_values(array_unique($named)), [pdf_writer::STEP_OUTPUT]);
+        // negative: the listener changes nothing in the file, which a writer without a listener writes the same
+        $test_name = '... but the file is the same as without a listener';
+        $pdf = new pdf_writer($msg);
+        $pdf->text(self::PROGRESS_PDF_TEXT);
+        $t->assert($test_name, $pdf->output(), $file_log);
     }
 
     /**

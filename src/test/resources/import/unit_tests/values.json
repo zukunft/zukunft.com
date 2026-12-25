@@ -216,7 +216,7 @@
       ]
     },
     {
-      "name": "htp"
+      "name": "HTP"
     },
     {
       "name": "million"
@@ -347,15 +347,15 @@
       "description": "To measure the \"happy points\" ask the person how happy he feels let's say on a scale from 1 (least happy) to 10 (most happy). If you sum the number of happy points over a period, you get the \"happy time points\"."
     },
     {
-      "from": "htp",
+      "from": "HTP",
       "verb": "is symbol for",
       "to": "happy time points"
     },
     {
-      "name": "percent htp",
+      "name": "percent HTP",
       "from": "percent",
       "verb": "of",
-      "to": "htp",
+      "to": "HTP",
       "type": "percent"
     },
     {
@@ -400,6 +400,14 @@
       "to": "global problem"
     }
   ],
+  "sources": [
+    {
+      "name": "UN World Population Prospects 2024"
+    },
+    {
+      "name": "IMF World Economic Outlook 2024"
+    }
+  ],
   "values": [
     {
       "words": [
@@ -408,7 +416,8 @@
         "population",
         "billion"
       ],
-      "number": "8.5"
+      "number": "8.5",
+      "source": "UN World Population Prospects 2024"
     },
     {
       "words": [
@@ -418,14 +427,15 @@
         "USD",
         "2024"
       ],
-      "number": "110047109"
+      "number": "110047109",
+      "source": "IMF World Economic Outlook 2024"
     },
     {
       "words": [
         "global warming",
         "potential",
         "loss",
-        "percent htp",
+        "percent HTP",
         "assumed"
       ],
       "number": "-0.37"

@@ -54,6 +54,7 @@ include_once html_paths::HTML . 'html_base.php';
 include_once html_paths::HTML . 'html_selector.php';
 include_once html_paths::LOG . 'change_log_list.php';
 include_once html_paths::HTML . 'list_sort.php';
+include_once html_paths::HTML . 'rest_call.php';
 include_once html_paths::HTML . 'styles.php';
 include_once html_paths::PHRASE . 'phrase.php';
 include_once html_paths::PHRASE . 'phrase_list.php';
@@ -110,6 +111,7 @@ use Zukunft\ZukunftCom\main\php\web\helper\number_format;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
 use Zukunft\ZukunftCom\main\php\web\html\html_selector;
 use Zukunft\ZukunftCom\main\php\web\html\list_sort;
+use Zukunft\ZukunftCom\main\php\web\html\rest_call;
 use Zukunft\ZukunftCom\main\php\web\html\styles;
 use Zukunft\ZukunftCom\main\php\web\log\change_log_list;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase;
@@ -203,6 +205,43 @@ class ui_list extends ui_base
     const string STEP_PDF_LEAD = 'pdf lead and arguments';
     const string STEP_PDF_HTML = 'pdf html conversion';
     const string STEP_PDF_SETUP = 'pdf setup';
+    // the text of each step above shown to the user below the loading text (step_text)
+    const array MESSAGES_BY_STEP = [
+        self::STEP_START_PAGE_DATA => msg_id::PAGE_LOADING_STEP_START_PAGE_DATA,
+        self::STEP_TABLE_NUMBERS => msg_id::PAGE_LOADING_STEP_TABLE_NUMBERS,
+        self::STEP_TABLE_COLUMNS => msg_id::PAGE_LOADING_STEP_TABLE_COLUMNS,
+        self::STEP_TABLE_RESULTS => msg_id::PAGE_LOADING_STEP_TABLE_RESULTS,
+        self::STEP_TABLE_CHECK => msg_id::PAGE_LOADING_STEP_TABLE_CHECK,
+        self::STEP_TABLE_SOURCES => msg_id::PAGE_LOADING_STEP_TABLE_SOURCES,
+        self::STEP_TABLE_DEFINITIONS => msg_id::PAGE_LOADING_STEP_TABLE_DEFINITIONS,
+        self::STEP_TABLE_HTML => msg_id::PAGE_LOADING_STEP_TABLE_HTML,
+        self::STEP_TABLE_CHARTS => msg_id::PAGE_LOADING_STEP_TABLE_CHARTS,
+        self::STEP_CALC_CHECK => msg_id::PAGE_LOADING_STEP_CALC_CHECK,
+        self::STEP_CALC_COPIES => msg_id::PAGE_LOADING_STEP_CALC_COPIES,
+        self::STEP_CHECK_MISSING => msg_id::PAGE_LOADING_STEP_CHECK_MISSING,
+        self::STEP_CHECK_PAGE_LIST => msg_id::PAGE_LOADING_STEP_CHECK_PAGE_LIST,
+        self::STEP_CHECK_CALC => msg_id::PAGE_LOADING_STEP_CHECK_CALC,
+        self::STEP_CHECK_EXPRESSION => msg_id::PAGE_LOADING_STEP_CHECK_EXPRESSION,
+        self::STEP_RECALCULATE => msg_id::PAGE_LOADING_STEP_RECALCULATE,
+        self::STEP_SENSITIVITY_CHANGES => msg_id::PAGE_LOADING_STEP_SENSITIVITY_CHANGES,
+        self::STEP_SENSITIVITY_TEXT => msg_id::PAGE_LOADING_STEP_SENSITIVITY_TEXT,
+        self::STEP_SENSITIVITY_VERDICT => msg_id::PAGE_LOADING_STEP_SENSITIVITY_VERDICT,
+        self::STEP_CALC_INPUT => msg_id::PAGE_LOADING_STEP_CALC_INPUT,
+        self::STEP_CALC_NUMBERS => msg_id::PAGE_LOADING_STEP_CALC_NUMBERS,
+        self::STEP_CALC_TABLE => msg_id::PAGE_LOADING_STEP_CALC_TABLE,
+        self::STEP_CALC_SENSITIVITY => msg_id::PAGE_LOADING_STEP_CALC_SENSITIVITY,
+        self::STEP_CALC_VERDICT => msg_id::PAGE_LOADING_STEP_CALC_VERDICT,
+        self::STEP_CALC_PAGE_CHECK => msg_id::PAGE_LOADING_STEP_CALC_PAGE_CHECK,
+        self::STEP_CALC_DIAGRAMS => msg_id::PAGE_LOADING_STEP_CALC_DIAGRAMS,
+        self::STEP_CALC_DETAILS => msg_id::PAGE_LOADING_STEP_CALC_DETAILS,
+        self::STEP_CALC_NOTES => msg_id::PAGE_LOADING_STEP_CALC_NOTES,
+        self::STEP_CALC_SOURCES => msg_id::PAGE_LOADING_STEP_CALC_SOURCES,
+        self::STEP_CALC_SCRIPT => msg_id::PAGE_LOADING_STEP_CALC_SCRIPT,
+        self::STEP_PDF_CACHE => msg_id::PAGE_LOADING_STEP_PDF_CACHE,
+        self::STEP_PDF_LEAD => msg_id::PAGE_LOADING_STEP_PDF_LEAD,
+        self::STEP_PDF_HTML => msg_id::PAGE_LOADING_STEP_PDF_HTML,
+        self::STEP_PDF_SETUP => msg_id::PAGE_LOADING_STEP_PDF_SETUP,
+    ];
 
     // put between the html id of a number and the count of a cell that shows the number again,
     // e.g. the year of a detail table, so that every cell id is unique on a page
@@ -598,7 +637,7 @@ class ui_list extends ui_base
             $lib = new library();
             $form_name = views::TRIPLE_ADD_DETAIL;
             $fields = $this->hidden_fields([
-                url_var::MASK => views::TRIPLE_ADD_DETAIL_ID,
+                url_var::MASK => html_base::view_for_url(views::TRIPLE_ADD_DETAIL),
                 url_var::PHRASE_FROM => $phr->id(),
                 url_var::VERB => $is_vrb->id()
             ], $url_arr);
@@ -710,7 +749,7 @@ class ui_list extends ui_base
                 if ($lst->count() > 1) {
                     $msg = $msg_many;
                 }
-                $vrb_lnk = $html->ref($html->url_back(views::VERB_ID, $vrb->id()), $mtr->txt($msg));
+                $vrb_lnk = $html->ref($html->url_back(views::VERB, $vrb->id()), $mtr->txt($msg));
                 $result = $html->span(
                     $mtr->txt(msg_id::PHRASE_HAS) . ' ' . $vrb_lnk . ': ' . $lst->name_link(),
                     styles::TEXT_NOWRAP
@@ -872,7 +911,7 @@ class ui_list extends ui_base
                 foreach ($cmp_lst->sorted_by_position() as $cmp) {
                     $rows .= $html->tr(
                         $html->td((string)$cmp->position)
-                        . $html->td($cmp->name_link([], '', views::COMPONENT_DEFAULT_ID))
+                        . $html->td($cmp->name_link([], '', views::COMPONENT))
                         . $html->td($pos_typ_lst?->name($cmp->pos_type_id) ?? '')
                         . $html->td($this->component_link_icons($cmp, $url_arr)));
                     // a component without a position does not move the end of the list
@@ -906,9 +945,9 @@ class ui_list extends ui_base
         // a component of a view that the api sends without the link id cannot be changed by id
         if ($cmp->link_id != 0) {
             $html = new html_base();
-            $result = $html->change_icon($html->url_back(views::COMPONENT_LINK_EDIT_ID, $cmp->link_id, $url_arr),
+            $result = $html->change_icon($html->url_back(views::COMPONENT_LINK_EDIT, $cmp->link_id, $url_arr),
                     icons::EDIT, $mtr->txt(msg_id::COMPONENT_LINK_EDIT))
-                . $html->icon_link(views::COMPONENT_LINK_DEL_ID, $cmp->link_id,
+                . $html->icon_link(views::COMPONENT_LINK_DEL, $cmp->link_id,
                     icons::DEL, $mtr->txt(msg_id::COMPONENT_UNLINK), $url_arr);
         }
         return $result;
@@ -938,7 +977,7 @@ class ui_list extends ui_base
         if ($msk->id() != 0 and $cmp_names != []) {
             $html = new html_base();
             $form_name = views::COMPONENT_LINK_ADD;
-            $fields = $html->form_hidden(url_var::MASK, (string)views::COMPONENT_LINK_ADD_ID)
+            $fields = $html->form_view_hidden(views::COMPONENT_LINK_ADD)
                 . $html->form_hidden(url_var::STEP, url_var::STEP_CONFIRM)
                 . $html->form_hidden(url_var::VIEW, (string)$msk->id())
                 . $html->form_hidden(url_var::POSITION, (string)$pos);
@@ -1008,7 +1047,7 @@ class ui_list extends ui_base
             foreach ($ui_sys->typ_lst_cache->msk_sys->lst() as $msk) {
                 foreach ($msk->get_component_list()->lst() as $cmp) {
                     if ($cmp->id() == $dbo->id()) {
-                        $names[$msk->name()] = $msk->name_link([], '', views::VIEW_DEFAULT_ID);
+                        $names[$msk->name()] = $msk->name_link([], '', views::VIEW);
                     }
                 }
             }
@@ -1139,7 +1178,7 @@ class ui_list extends ui_base
             } else {
                 $form_name = views::FORMULA_LINK_ADD;
                 $fields = $this->hidden_fields([
-                    url_var::MASK => views::FORMULA_LINK_ADD_ID,
+                    url_var::MASK => html_base::view_for_url(views::FORMULA_LINK_ADD),
                     url_var::STEP => url_var::STEP_CONFIRM,
                     url_var::PHRASE => $phr->id()
                 ], $url_arr);
@@ -1174,7 +1213,7 @@ class ui_list extends ui_base
         if ($phr->id() != 0) {
             $html = new html_base();
             $link_part = html_base::link_url_part([url_var::PHRASE => $phr->id()]);
-            $url = $html->url_back(views::FORMULA_ADD_ID, 0, $url_arr, $link_part);
+            $url = $html->url_back(views::FORMULA_ADD, 0, $url_arr, $link_part);
             $result = $this->change_icon($url, icons::ADD, msg_id::FORMULA_ADD, msg_id::FORMULA_ADD_BLOCKED);
         }
         return $result;
@@ -1302,7 +1341,7 @@ class ui_list extends ui_base
             $phr_lst->load_related($phr, $dir, $msg);
         } else {
             //$vrb = new verb();
-            //$vrb->id = verbs::IS_ID;
+            //$vrb->code_id = verbs::IS;
             if ($dir == foaf_direction::UP) {
                 $phr_lst = $phr_cac->parent_triples($phr, $msg);
             } elseif ($dir == foaf_direction::DOWN) {
@@ -1674,10 +1713,44 @@ class ui_list extends ui_base
     function html_step(string $name, callable $step): mixed
     {
         global $ui_sys;
+        global $mtr;
         if ($ui_sys instanceof data_object) {
+            rest_call::send_build_step(self::step_text($name, $mtr));
             $result = $ui_sys->html_step($name, $step);
         } else {
             $result = $step();
+        }
+        return $result;
+    }
+
+    /**
+     * name the step that runs again within a long loop of one step, so that the test log shows it (data_object::progress)
+     *
+     * @param string $name the name of the step that runs e.g. self::STEP_CALC_COPIES
+     * @param Closure|null $detail returns the data that the step works on e.g. the result that is calculated, called
+     *                             only for a line of the test log; null for none
+     * @return void
+     */
+    private function step_progress(string $name, ?Closure $detail = null): void
+    {
+        global $ui_sys;
+        if ($ui_sys instanceof data_object) {
+            $ui_sys->progress($name, $detail);
+        }
+    }
+
+    /**
+     * @param string $name the name of a step of the creation of a table e.g. self::STEP_CALC_PAGE_CHECK
+     * @param object $mtr the translator of the frontend
+     * @return string the step in the language of the user e.g. "Prüfung der Rechnerseite"
+     */
+    static function step_text(string $name, object $mtr): string
+    {
+        $result = $name;
+        if (array_key_exists($name, self::MESSAGES_BY_STEP)) {
+            $result = $mtr->txt(self::MESSAGES_BY_STEP[$name]);
+        } else {
+            log_err('the step "' . $name . '" of the page creation has no text in ui_list::MESSAGES_BY_STEP');
         }
         return $result;
     }
@@ -1878,7 +1951,7 @@ class ui_list extends ui_base
     /**
      * the default charts of a value table beside each other, e.g. the range bars of the loss
      * and the scatter plot of the gain against the effort of the start page ranking, or the
-     * mayor charts if the table shows the mayor columns only, e.g. the leverage plot of the
+     * major charts if the table shows the major columns only, e.g. the leverage plot of the
      * gain against the loss of the initial start page (phrase_list::chart_definitions)
      *
      * @param value_list $tbl_lst the values of the table
@@ -1907,8 +1980,8 @@ class ui_list extends ui_base
         $html = new html_base();
         $charts = '';
         // the url names the column tiers like for the table (see value_list::table_model)
-        $mayor_only = ((int)($url_array[url_var::DISPLAY_LIST_COLUMNS] ?? $col_tiers) == value_list::COLUMN_TIERS_EX_MAIN);
-        $chart_defs = $rel_lst?->chart_definitions($msg, $mayor_only) ?? [];
+        $major_only = ((int)($url_array[url_var::DISPLAY_LIST_COLUMNS] ?? $col_tiers) == value_list::COLUMN_TIERS_EX_MAIN);
+        $chart_defs = $rel_lst?->chart_definitions($msg, $major_only) ?? [];
         log_debug(count($chart_defs) . ' chart definitions selected', url_var::DEBUG_LEVEL_COMPLEX_FUNCTION);
         // the table model is the same for every chart of the table and the slow part, so it is created once
         $model = null;
@@ -2124,7 +2197,7 @@ class ui_list extends ui_base
                     $num = $this->html_step(self::STEP_CHECK_CALC, fn() => $calc->result($res, $page_lst, $frm_lst));
                 }
                 if ($num !== null and formula_calc::differs($res->number(), $num)) {
-                    $msg->add_warning_with_vars(msg_id::RESULT_DIFFERS_FROM_PAGE, [
+                    $msg->add_finding_with_vars(msg_id::RESULT_DIFFERS_FROM_PAGE, [
                         msg_id::VAR_NAME => $res->name(),
                         msg_id::VAR_VALUE => $res->number(),
                         msg_id::VAR_VALUE_CHK => $num
@@ -2306,7 +2379,7 @@ class ui_list extends ui_base
     {
         $result = [];
         foreach ($dto?->phr_lst?->lst() ?? [] as $phr) {
-            $is_follower = ($phr->is_triple() and $phr->get_verb()?->id() == verbs::FOLLOW_ID);
+            $is_follower = ($phr->is_triple() and $phr->get_verb()?->get_code_id() == verbs::FOLLOW);
             if ($is_follower and $phr->get_from() != null and $phr->get_to() != null) {
                 $result = prior_operand::with_link($result, $phr->get_from()->name(), $phr->get_to()->name());
             }
@@ -2322,7 +2395,7 @@ class ui_list extends ui_base
     {
         $result = [];
         foreach ($dto?->phr_lst?->lst() ?? [] as $phr) {
-            $is_kind = ($phr->is_triple() and $phr->get_verb()?->id() == verbs::IS_ID);
+            $is_kind = ($phr->is_triple() and $phr->get_verb()?->get_code_id() == verbs::IS);
             if ($is_kind and $phr->get_from() != null and $phr->get_to() != null) {
                 $result = phrase_kinds::with_link($result, $phr->get_from()->name(), $phr->get_to()->name());
             }
@@ -2394,6 +2467,7 @@ class ui_list extends ui_base
             $this->add_field_definitions($dto, $msg);
             $field_phr = [];
             $field_val = [];
+            $field_val_phr = [];
             $linked = [];
             foreach ($this->phrase_values($dbo, $msg, $dto) as $val) {
                 foreach ($val->phr_lst()->lst() as $phr) {
@@ -2402,8 +2476,10 @@ class ui_list extends ui_base
                         if (!in_array($name, $linked)) {
                             $this->add_field_links($phr, $dto, $msg);
                             $linked[] = $name;
+                            // after the links, because they add the field value phrases to the cache
+                            $field_val_phr[$name] = $this->field_value_phrases($phr, $dto, $msg);
                         }
-                        if ($this->has_field_value_phrases($phr, $val, $dto, $msg)
+                        if ($this->has_field_value_phrases($val, $field_val_phr[$name], $msg)
                             and (!array_key_exists($name, $field_val)
                                 or count($val->phr_lst()->lst()) < count($field_val[$name]->phr_lst()->lst()))) {
                             $field_phr[$name] = $phr;
@@ -2505,26 +2581,45 @@ class ui_list extends ui_base
     }
 
     /**
-     * true if the value has all field value phrases of the field phrase, so that a field shows
-     * the input value e.g. 4500 kWh annual and not a monthly value of the same field phrase;
-     * a field value phrase is the "to" of a triple of the field phrase that "can be" a field value phrase
+     * the field value phrases of a field phrase, found once for all values of the field, because each search scans
+     * the whole request cache twice; a field value phrase is the "to" of a triple of the field phrase that "can be"
+     * a field value phrase
      *
      * @param phrase $phr the field phrase e.g. "household consumption"
-     * @param sandbox_value $val a value of the page with the field phrase
      * @param data_object $dto the request cache with the field triples
      * @param user_message $msg to report a problem of the cache
-     * @return bool true if the value has every field value phrase or if the field has none
+     * @return phrase[] the phrases that a value of the field must have e.g. "annual", none if the field has none
      */
-    private function has_field_value_phrases(phrase $phr, sandbox_value $val, data_object $dto, user_message $msg): bool
+    function field_value_phrases(phrase $phr, data_object $dto, user_message $msg): array
     {
-        $result = true;
+        $result = [];
         foreach ($dto->phr_lst->children($phr, $msg)->lst() as $trp) {
             foreach ($dto->phr_lst->children($trp, $msg)->lst() as $prop) {
                 $to_name = $prop->obj()?->get_to()?->name() ?? '';
                 $val_phr = $trp->obj()?->get_to();
-                if ($to_name == triples::FIELD_VALUE_PHRASES and $val_phr != null and !$val->has_phrase($val_phr, $msg)) {
-                    $result = false;
+                if ($to_name == triples::FIELD_VALUE_PHRASES and $val_phr != null) {
+                    $result[] = $val_phr;
                 }
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * true if the value has all field value phrases of the field phrase, so that a field shows
+     * the input value e.g. 4500 kWh annual and not a monthly value of the same field phrase
+     *
+     * @param sandbox_value $val a value of the page with the field phrase
+     * @param phrase[] $field_val_phr the field value phrases of the field phrase (field_value_phrases)
+     * @param user_message $msg to report a problem of a phrase type
+     * @return bool true if the value has every field value phrase or if the field has none
+     */
+    private function has_field_value_phrases(sandbox_value $val, array $field_val_phr, user_message $msg): bool
+    {
+        $result = true;
+        foreach ($field_val_phr as $val_phr) {
+            if (!$val->has_phrase($val_phr, $msg)) {
+                $result = false;
             }
         }
         return $result;
@@ -2608,7 +2703,7 @@ class ui_list extends ui_base
         if ($unit != '') {
             $input .= $html->span($unit, styles::INPUT_UNIT);
         }
-        return $html->div($html->label($phr->name(), $name) . $input, styles::INPUT_FIELD);
+        return $html->div($html->label($html->esc($phr->name()), $name) . $input, styles::INPUT_FIELD);
     }
 
     /**
@@ -2689,7 +2784,7 @@ class ui_list extends ui_base
             $sel->with_label = false;
             // the label points to the id that the selector builds from its name and its label message
             $dom_id = $sel->name . '_' . strtolower($sel->label_id->name);
-            $result = $html->div($html->label($phr->name(), $dom_id) . $sel->display(), styles::INPUT_FIELD);
+            $result = $html->div($html->label($html->esc($phr->name()), $dom_id) . $sel->display(), styles::INPUT_FIELD);
         }
         return $result;
     }
@@ -3475,7 +3570,7 @@ class ui_list extends ui_base
     {
         $html = new html_base();
         $grp = $calc->group(triples::CALCULATOR_VERDICT);
-        $states = $grp == null ? [] : $calc->sub_items($grp, verbs::HAS_ID);
+        $states = $grp == null ? [] : $calc->sub_items($grp, verbs::HAS);
         $verdict = $this->calculator_verdict_state($calc, $dbo, $dto, $lst, $msg);
         $result = '';
         if ($verdict != null and count($states) >= 3) {
@@ -3516,7 +3611,7 @@ class ui_list extends ui_base
     private function calculator_verdict_state(calculator $calc, word|triple $dbo, data_object $dto, value_list $lst, user_message $msg): ?array
     {
         $grp = $calc->group(triples::CALCULATOR_VERDICT);
-        $phrases = $grp == null ? [] : $calc->sub_items($grp, verbs::WITH_ID);
+        $phrases = $grp == null ? [] : $calc->sub_items($grp, verbs::WITH);
         $val = count($phrases) < 2 ? null : $this->calculator_hint_value($calc->item_phrase($phrases[0])?->name() ?? '', $dbo, $dto, $lst, $msg);
         $limit = count($phrases) < 2 ? null : $this->calculator_hint_value($calc->item_phrase($phrases[1])?->name() ?? '', $dbo, $dto, $lst, $msg);
         $result = null;
@@ -3556,7 +3651,7 @@ class ui_list extends ui_base
     function calculator_sensitivity_filled(calculator $calc, word|triple $dbo, data_object $dto, value_list $lst, user_message $msg): string
     {
         $grp = $calc->group(triples::CALCULATOR_SENSITIVITY);
-        $axes = $grp == null ? [] : $calc->sub_items($grp, verbs::HAS_ID);
+        $axes = $grp == null ? [] : $calc->sub_items($grp, verbs::HAS);
         $result = '';
         if (count($axes) >= 2) {
             $inputs = [];
@@ -3718,7 +3813,7 @@ class ui_list extends ui_base
     {
         $grp = $calc->group(triples::CALCULATOR_SENSITIVITY);
         $cell_grp = $calc->property($grp, triples::CALCULATOR_CELL);
-        $items = $cell_grp == null ? [] : $calc->sub_items($cell_grp, verbs::HAS_ID);
+        $items = $cell_grp == null ? [] : $calc->sub_items($cell_grp, verbs::HAS);
         $fmt = new number_format();
         $fmt->decimals = 0;
         $result = '';
@@ -3804,16 +3899,16 @@ class ui_list extends ui_base
     {
         $html = new html_base();
         $grp = $calc->group(triples::CALCULATOR_SENSITIVITY);
-        $axes = $grp == null ? [] : $calc->sub_items($grp, verbs::HAS_ID);
+        $axes = $grp == null ? [] : $calc->sub_items($grp, verbs::HAS);
         $result = '';
         if (count($axes) >= 2) {
-            $cols = $calc->sub_items($axes[1], verbs::HAS_ID);
+            $cols = $calc->sub_items($axes[1], verbs::HAS);
             $head = $html->block(html_base::TH, $html->esc($calc->label($axes[0])));
             foreach ($cols as $col) {
                 $head .= $html->block(html_base::TH, $html->esc($calc->label($col)), styles::CALC_NUMBER);
             }
             $rows = '';
-            foreach ($calc->sub_items($axes[0], verbs::HAS_ID) as $row) {
+            foreach ($calc->sub_items($axes[0], verbs::HAS) as $row) {
                 $cells = '';
                 foreach ($cols as $col) {
                     $cells .= $html->block(html_base::TD, $cell($row, $col), styles::CALC_NUMBER);
@@ -3933,10 +4028,12 @@ class ui_list extends ui_base
     ): string
     {
         $html = new html_base();
-        $val = $this->calculator_value($phr, $dbo, $dto, $msg);
-        // a number that the page calculates e.g. the target weight of the parent as what the children leave
+        // a number that the page calculates e.g. the target weight of the parent as what the children leave, before a
+        // value of the phrase, which may belong to another context of the data e.g. the system cost of the BAK chain
+        // on the NPP vote page
+        $val = $this->calculator_read_only_result($phr, $dto, $msg);
         if ($val == null) {
-            $val = $this->calculator_read_only_result($phr, $dto, $msg);
+            $val = $this->calculator_value($phr, $dbo, $dto, $msg);
         }
         $number = $val == null ? '' : $this->calculator_rough_text($val, $msg, 1);
         $text = $html->esc($calc->label($item));
@@ -3975,8 +4072,9 @@ class ui_list extends ui_base
     private function calculator_read_only_result(phrase $phr, data_object $dto, user_message $msg): ?result
     {
         $found = [];
+        $field_val_phr = $this->field_value_phrases($phr, $dto, $msg);
         foreach ($dto->res_lst->lst() as $res) {
-            if ($res->has_phrase($phr, $msg) and $this->has_field_value_phrases($phr, $res, $dto, $msg)) {
+            if ($res->has_phrase($phr, $msg) and $this->has_field_value_phrases($res, $field_val_phr, $msg)) {
                 $found[] = $res;
             }
         }
@@ -4077,7 +4175,7 @@ class ui_list extends ui_base
         user_message $msg
     ): ?sandbox_value
     {
-        $has = $calc->sub_items($phr, verbs::HAS_ID)[0] ?? null;
+        $has = $calc->sub_items($phr, verbs::HAS)[0] ?? null;
         $has_phr = $calc->item_phrase($has) ?? $phr;
         return $this->calculator_option_value($has_phr, $instance, $dbo, $dto, $msg);
     }
@@ -4570,16 +4668,18 @@ class ui_list extends ui_base
         $page_parts = array_filter([$page_phr->get_from(), $page_phr->get_to()]);
         // before the loop, because the operands may add the values of the result context to the cache
         $operands = $this->page_operands($dbo, $dto, $msg);
+        $field_val_phr = $this->field_value_phrases($phr, $dto, $msg);
         $best_vals = [];
         $best = null;
         foreach ($dto->val_lst->lst() as $val) {
-            $names = $val->phr_lst()->names();
-            if ($val->has_phrase($phr, $msg) and array_intersect($names, $properties) == []
-                and $this->has_field_value_phrases($phr, $val, $dto, $msg)) {
+            // the names only of a value of the field, because each field goes through all values of the page
+            $names = $this->value_has_phrase($val, $phr, $msg) ? $val->phr_lst()->names() : [];
+            if ($names != [] and array_intersect($names, $properties) == []
+                and $this->has_field_value_phrases($val, $field_val_phr, $msg)) {
                 $page_rank = 2;
-                if ($val->has_phrase($page_phr, $msg)) {
+                if ($this->value_has_phrase($val, $page_phr, $msg)) {
                     $page_rank = 0;
-                } elseif (array_filter($page_parts, fn($part) => $val->has_phrase($part, $msg)) != []) {
+                } elseif (array_filter($page_parts, fn($part) => $this->value_has_phrase($val, $part, $msg)) != []) {
                     $page_rank = 1;
                 }
                 $operand_rank = 1;
@@ -4794,7 +4894,7 @@ class ui_list extends ui_base
                     . $html->esc($calc->label($grp)) . '</' . html_base::TD . '>';
                 $rows .= $html->block(html_base::TR, $sec, styles::CALC_SECTION);
                 $grp_signed = $calc->has_flag($grp, triples::CALCULATOR_SIGNED);
-                foreach ($calc->sub_items($grp, verbs::HAS_ID) as $r => $row) {
+                foreach ($calc->sub_items($grp, verbs::HAS) as $r => $row) {
                     $ctx = $this->calculation_row_context($calc, $dbo, $row);
                     // a flagged row shows the plus sign like a flagged column, a flagged group only the style of the sign
                     $plus = $calc->has_flag($row, triples::CALCULATOR_SIGNED);
@@ -5102,9 +5202,11 @@ class ui_list extends ui_base
     {
         $result = [];
         foreach ($grps as $g => $grp) {
-            foreach ($calc->sub_items($grp, verbs::HAS_ID) as $r => $row) {
+            foreach ($calc->sub_items($grp, verbs::HAS) as $r => $row) {
                 $ctx = $this->calculation_row_context($calc, $dbo, $row);
                 foreach ($cols as $c => [, $col_phr]) {
+                    $this->step_progress(self::STEP_CALC_TABLE,
+                        fn() => 'of "' . $dbo->name() . '": row "' . $row->name() . '" column ' . ($c + 1));
                     $cell_phr = $calc->cell_phrase($row, $col_phr);
                     if ($cell_phr != null) {
                         $val = $this->calculator_result([$dbo->phrase(), $cell_phr], $lst, $msg);
@@ -5245,6 +5347,8 @@ class ui_list extends ui_base
         $result = '';
         foreach ($calc->items(triples::CALCULATOR_DETAIL_TABLE) as $tbl) {
             $tbl_phr = $calc->item_phrase($tbl);
+            $this->step_progress(self::STEP_CALC_DETAILS,
+                fn() => 'of "' . $dbo->name() . '": table "' . ($tbl_phr?->name() ?? '') . '"');
             if ($tbl_phr != null and $calc->has_flag($tbl, triples::CALCULATOR_SECTION) == $sections) {
                 // the csv and the json only for a table that the user can copy, because they read every cell again
                 $csv = '';
@@ -5296,7 +5400,7 @@ class ui_list extends ui_base
     ): string
     {
         $html = new html_base();
-        $cols = $calc->columns($calc->sub_items($tbl, verbs::HAS_ID));
+        $cols = $calc->columns($calc->sub_items($tbl, verbs::HAS));
         $numbered = $calc->has_flag($tbl, triples::CALCULATOR_ROW_NUMBER);
         $head = $numbered ? $html->block(html_base::TH, self::CALC_ROW_NUMBER_HEAD, styles::CALC_NUMBER) : '';
         $head .= $html->block(html_base::TH, $html->esc($calc->phrase_label($tbl_phr)));
@@ -5428,7 +5532,7 @@ class ui_list extends ui_base
         foreach ($this->ranked_rows($calc, $tbl, $tbl_phr, $lst, $msg) as $row_phr) {
             $result[] = [$calc->phrase_label($row_phr), [$dbo->phrase(), $row_phr], false];
         }
-        foreach ($calc->sub_items($tbl, verbs::WITH_ID) as $extra) {
+        foreach ($calc->sub_items($tbl, verbs::WITH) as $extra) {
             $result[] = [$calc->label($extra), [$dbo->phrase(), $calc->item_phrase($extra)],
                 $calc->has_flag($extra, triples::CALCULATOR_HIGHLIGHT)];
         }
@@ -5456,7 +5560,7 @@ class ui_list extends ui_base
         user_message $msg
     ): string
     {
-        $cols = $calc->columns($calc->sub_items($tbl, verbs::HAS_ID));
+        $cols = $calc->columns($calc->sub_items($tbl, verbs::HAS));
         $numbered = $calc->has_flag($tbl, triples::CALCULATOR_ROW_NUMBER);
         $page_independent = $calc->has_flag($tbl, triples::CALCULATOR_PAGE_INDEPENDENT);
         $head = [$calc->phrase_label($tbl_phr), ...array_column($cols, 0)];
@@ -5496,7 +5600,7 @@ class ui_list extends ui_base
         user_message $msg
     ): string
     {
-        $cols = $calc->columns($calc->sub_items($tbl, verbs::HAS_ID));
+        $cols = $calc->columns($calc->sub_items($tbl, verbs::HAS));
         $page_independent = $calc->has_flag($tbl, triples::CALCULATOR_PAGE_INDEPENDENT);
         $source = $calc->title();
         $values = [];
@@ -5687,7 +5791,7 @@ class ui_list extends ui_base
         $html = new html_base();
         $links = '';
         // the page url keeps only the page vars, so the numbers of each preset are added behind it
-        $page_vars = [url_var::MASK => views::CALCULATOR_ID, url_var::ID => $dbo->phrase()->id()];
+        $page_vars = [url_var::MASK => html_base::view_for_url(views::CALCULATOR), url_var::ID => $dbo->phrase()->id()];
         $page_url = $html->page_url($page_vars);
         foreach ($calc->items(triples::CALCULATOR_PRESET) as $item) {
             $preset = $calc->item_phrase($item);
@@ -5822,7 +5926,8 @@ class ui_list extends ui_base
     function calculator_report_url(int $phr_id): string
     {
         $html = new html_base();
-        $url = [url_var::MASK => views::CALCULATOR_ID, url_var::ID => $phr_id, url_var::REPORT => url_var::TRUE];
+        $msk = html_base::view_for_url(views::CALCULATOR);
+        $url = [url_var::MASK => $msk, url_var::ID => $phr_id, url_var::REPORT => url_var::TRUE];
         return $html->url_with_user($html->page_url($url));
     }
 
@@ -5933,7 +6038,7 @@ class ui_list extends ui_base
     {
         $result = '';
         foreach ($calc->items(triples::CALCULATOR_DETAIL_TABLE) as $tbl) {
-            foreach ($calc->sub_items($tbl, verbs::HAS_ID) as $col) {
+            foreach ($calc->sub_items($tbl, verbs::HAS) as $col) {
                 $title = $calc->diagram_title($col);
                 $tbl_phr = $calc->item_phrase($tbl);
                 if ($title != '' and $tbl_phr != null) {
@@ -6044,8 +6149,13 @@ class ui_list extends ui_base
     function ranked_rows(calculator $calc, phrase $tbl, phrase $tbl_phr, value_list $lst, user_message $msg): array
     {
         $leaves = $calc->row_phrases($tbl_phr);
-        $result = array_values(array_filter($leaves, fn(phrase $row) => $this->has_numbers($row, $lst, $msg)));
-        $rank = $calc->sub_items($tbl, verbs::RANK_ID)[0] ?? null;
+        // each leaf searches all numbers of the page, so a long list of leaves names itself in the test log
+        $result = array_values(array_filter($leaves, function (phrase $row) use ($lst, $msg, $tbl_phr): bool {
+            $this->step_progress(self::STEP_CALC_DETAILS,
+                fn() => 'table "' . $tbl_phr->name() . '": row "' . $row->name() . '"');
+            return $this->has_numbers($row, $lst, $msg);
+        }));
+        $rank = $calc->sub_items($tbl, verbs::RANK)[0] ?? null;
         $rank_phr = $calc->item_phrase($rank);
         if ($rank_phr != null) {
             // usort keeps the order of a tie
@@ -6067,6 +6177,9 @@ class ui_list extends ui_base
      */
     function rank_number(phrase $row, phrase $rank_phr, value_list $lst, user_message $msg): float
     {
+        // called per row and searches all numbers of the page twice, so it names itself in the test log
+        $this->step_progress(self::STEP_CALC_DETAILS,
+            fn() => 'rank of row "' . $row->name() . '" by "' . $rank_phr->name() . '"');
         $val = $this->calculator_general_value([$row, $rank_phr], $lst, $msg);
         $results = array_filter($lst->lst(), fn($res) => $res instanceof result and $this->has_all_phrases($res, [$row, $rank_phr], $msg));
         $result = $val?->number();
@@ -6282,7 +6395,7 @@ class ui_list extends ui_base
         while ($open != [] and count($open) != $count) {
             $count = count($open);
             $rounds++;
-            $open = $this->calculated_in_rows($open, $ops, $calc, $frm_lst, $prior);
+            $open = $this->calculated_in_rows($open, $ops, $calc, $frm_lst, $prior, $rounds);
             $open = $this->with_stored_numbers($open, $stored);
         }
         // the counts that explain the time of the step "calculator copies", e.g. many rounds or many open results
@@ -6290,7 +6403,7 @@ class ui_list extends ui_base
             . ' numbers calculated in ' . $rounds . ' rounds and ' . round(microtime(true) - $start, 3)
             . ' seconds, ' . count($open) . ' copies open', url_var::DEBUG_LEVEL_COMPLEX_FUNCTION);
         if ($open != []) {
-            $msg->add_warning_with_vars(msg_id::CALCULATOR_INSTANCE_RESULTS_MISSING, [
+            $msg->add_finding_with_vars(msg_id::CALCULATOR_INSTANCE_RESULTS_MISSING, [
                 msg_id::VAR_NAME_LIST => implode(', ', array_map(fn(result $res) => $res->name(), $open))
             ]);
         }
@@ -6336,20 +6449,28 @@ class ui_list extends ui_base
      * @param formula_calc $calc the calculation of the page
      * @param formula_list $frm_lst the formulas of the page with their user text
      * @param array $prior per phrase name the name of the phrase before it (prior_names)
+     * @param int $round the number of the calculation over all copies, for the progress line of the test log
      * @return result[] the results that are still open, because one of their operands has no number yet
      */
-    private function calculated_in_rows(array $open, value_list $ops, formula_calc $calc, formula_list $frm_lst, array $prior): array
+    private function calculated_in_rows(
+        array        $open,
+        value_list   $ops,
+        formula_calc $calc,
+        formula_list $frm_lst,
+        array        $prior,
+        int          $round
+    ): array
     {
         $by_row = [];
         foreach ($open as $res) {
             $by_row[$this->chain_depth($res, $prior)][] = $res;
         }
         // the results without a row first, so that a row never waits for one that does not use the rows
-        $result = $this->calculated_open($by_row[PHP_INT_MAX] ?? [], $ops, $calc, $frm_lst);
+        $result = $this->calculated_open($by_row[PHP_INT_MAX] ?? [], $ops, $calc, $frm_lst, $round);
         unset($by_row[PHP_INT_MAX]);
         ksort($by_row);
         foreach ($by_row as $row_results) {
-            $result = $this->calculated_open([...$result, ...$row_results], $ops, $calc, $frm_lst);
+            $result = $this->calculated_open([...$result, ...$row_results], $ops, $calc, $frm_lst, $round);
         }
         return $result;
     }
@@ -6382,14 +6503,22 @@ class ui_list extends ui_base
      * @param value_list $lst the values and the results of the page with the copies
      * @param formula_calc $calc the calculation of the page, for which a copy without a number is a missing operand
      * @param formula_list $frm_lst the formulas of the page with their user text
+     * @param int $round the number of the calculation over all copies, for the progress line of the test log
      * @return result[] the copies that are still open, because one of their operands has no number yet
      */
-    private function calculated_open(array $open, value_list $lst, formula_calc $calc, formula_list $frm_lst): array
+    private function calculated_open(
+        array        $open,
+        value_list   $lst,
+        formula_calc $calc,
+        formula_list $frm_lst,
+        int          $round
+    ): array
     {
         $added = true;
         while ($open != [] and $added) {
             $added = false;
             foreach ($open as $key => $res) {
+                $this->step_progress(self::STEP_CALC_COPIES, fn() => self::copies_progress($round, $res, count($open)));
                 $num = $calc->result($res, $lst, $frm_lst);
                 if ($num !== null) {
                     $res->number = $num;
@@ -6399,6 +6528,17 @@ class ui_list extends ui_base
             }
         }
         return array_values($open);
+    }
+
+    /**
+     * @param int $round the number of the calculation over all copies
+     * @param result $res the copy that is calculated
+     * @param int $open the number of copies that are still open in this pass
+     * @return string the detail of the progress line of the step "calculator copies" e.g. 'round 2: "x" (14 open)'
+     */
+    static function copies_progress(int $round, result $res, int $open): string
+    {
+        return 'round ' . $round . ': "' . $res->name() . '" (' . $open . ' open)';
     }
 
     /**
@@ -6464,7 +6604,7 @@ class ui_list extends ui_base
         }
         $result = $best[0] ?? null;
         if ($result != null and !$this->is_one_number($best)) {
-            $msg->add_warning_with_vars(msg_id::CALCULATOR_CELL_AMBIGUOUS, [
+            $msg->add_finding_with_vars(msg_id::CALCULATOR_CELL_AMBIGUOUS, [
                 msg_id::VAR_NAME_LIST => implode(', ', array_map(fn($phr) => $phr->name(), $phrases)),
                 msg_id::VAR_VALUE_LIST => implode(', ', array_map(fn($val) => $val->number(), $best))]);
             $result = null;
@@ -7053,7 +7193,7 @@ class ui_list extends ui_base
     /**
      * the number and the format of each input and assumption field, so that a page that the script
      * builds shows and saves each field like the page of the server (see calculator_number and
-     * calculator_selector)
+     * calculator_selector); none of a read only field, which shows a number but sets none
      *
      * @param calculator $calc the calculator reader of the page
      * @param word|triple $dbo the phrase of the page
@@ -7068,7 +7208,8 @@ class ui_list extends ui_base
             $phr = $calc->item_phrase($item);
             $val = null;
             $unit_vals = [];
-            if ($phr != null) {
+            // a read only field sets no number and saves none (see calculator_read_only)
+            if ($phr != null and !$calc->has_flag($item, triples::CALCULATOR_READ_ONLY)) {
                 $val = $this->calculator_field_value($calc, $phr, $dbo, $dto, $msg);
                 $unit_vals = $this->calculator_unit_values($phr, $dbo, $dto, $msg);
             }
@@ -7455,7 +7596,8 @@ class ui_list extends ui_base
         ksort($src_lst);
         $items = '';
         foreach ($src_lst as $src) {
-            $link = $src->url() == null ? $src->name() : $html->ref($src->url(), $src->name());
+            // ref escapes the name itself, so only the name without url is escaped here
+            $link = $src->url() == null ? $html->esc($src->name()) : $html->ref($src->url(), $src->name());
             $items .= $html->list_item($link);
         }
         $result = '';
@@ -8011,7 +8153,7 @@ class ui_list extends ui_base
 
     /**
      * the triples that point to the given type, one column per sub type of the type below its name,
-     * e.g. for "column (system)" the triple "column problem (high prio)" below "mayor column (system)";
+     * e.g. for "column (system)" the triple "column problem (high prio)" below "major column (system)";
      * the sub types are shown side by side in up to four columns, which wrap on a narrow screen
      *
      * TODO Prio 2 list only the triples related to the phrase of the page again
@@ -8058,7 +8200,7 @@ class ui_list extends ui_base
      * the name of the type followed by its triples separated by a comma, each with a delete icon,
      * and in the next line the add icon of a new triple that points to the type
      *
-     * @param phrase $typ the type phrase that the listed triples point to e.g. "mayor column (system)"
+     * @param phrase $typ the type phrase that the listed triples point to e.g. "major column (system)"
      * @param phrase_list $phr_lst the request cache with the triples
      * @param user_message $msg to report a problem of reading a triple of the cache
      * @param array $url_arr the url vars of the shown page as back target of the delete and the add icons
@@ -8076,16 +8218,16 @@ class ui_list extends ui_base
         foreach ($trp_lst->lst() as $phr) {
             // the list has phrases, so the delete view gets the triple id and not the negative phrase id
             $items[] = $phr->name_link()
-                . $html->icon_link(views::TRIPLE_DEL_ID, $phr->obj_id(), icons::DEL, $mtr->txt(triple::MSG_DEL), $url_arr);
+                . $html->icon_link(views::TRIPLE_DEL, $phr->obj_id(), icons::DEL, $mtr->txt(triple::MSG_DEL), $url_arr);
         }
         // the new triple is preset with the type and the verb of the listed triples
-        // e.g. "can be" "mayor column (system)", so that the user only selects the from phrase
+        // e.g. "can be" "major column (system)", so that the user only selects the from phrase
         $preset = [url_var::PHRASE_TO => $typ->id()];
         $vrb = $ui_sys?->typ_lst_cache?->vrb?->get_by_code_id(verbs::CAN_BE);
         if ($vrb != null) {
             $preset[url_var::VERB] = $vrb->id();
         }
-        $url = $html->url_back(views::TRIPLE_ADD_ID, 0, $url_arr, http_build_query($preset));
+        $url = $html->url_back(views::TRIPLE_ADD, 0, $url_arr, http_build_query($preset));
         $add = $html->change_icon($url, icons::ADD, $mtr->txt(msg_id::TRIPLE_ADD));
         return $html->text_h4($typ->name_link()) . $html->div(implode(', ', $items)) . $html->div($add);
     }
@@ -8171,7 +8313,7 @@ class ui_list extends ui_base
         // the page already says what the table is about, so it is shown without the border; the
         // ranking is a grid of the defined columns, so a measured figure of a problem that fits
         // no column stays on the page of the problem instead of adding a row here; by default
-        // only the mayor columns with the numbers are shown and the edit menu leads to the
+        // only the major columns with the numbers are shown and the edit menu leads to the
         // full table with every column and the variance of each number; a row whose numbers are
         // all in a column left out is no part of the ranking either, e.g. the reward ratio row
         // of a problem, so the ranking shows the rows with a number only
@@ -8286,7 +8428,7 @@ class ui_list extends ui_base
         if ($result == null) {
             // no problem is linked to the page phrase, so the table has no row, but the page
             // phrase itself is still needed to head the empty table; by name, because the phrase
-            // api has no code id parameter (docs/llm/log/2026-12-10_start_view_code_id.md)
+            // api has no code id parameter (docs/llm/dev-log/2026-12-10_start_view_code_id.md)
             $result = new phrase();
             $result->load_by_name(triples::GLOBAL_PROBLEM, $msg);
         }

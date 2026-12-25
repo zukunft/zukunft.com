@@ -149,21 +149,21 @@ class value_list extends ListBase
     const int COLUMN_TIERS_EX_MAIN = 3;
     // the name of each column tier selection for the edit menu, the narrowest table first
     const array COLUMN_TIER_NAMES = [
-        self::COLUMN_TIERS_EX_MAIN => msg_id::TABLE_COLUMNS_MAYOR,
+        self::COLUMN_TIERS_EX_MAIN => msg_id::TABLE_COLUMNS_MAJOR,
         self::COLUMN_TIERS_EX_MINOR => msg_id::TABLE_COLUMNS_MAIN,
         self::COLUMN_TIERS_EX_MARGINAL => msg_id::TABLE_COLUMNS_MINOR,
         self::COLUMN_TIERS_ALL => msg_id::TABLE_COLUMNS_ALL,
     ];
     // the tooltip of each column tier selection
     const array COLUMN_TIER_TIPS = [
-        self::COLUMN_TIERS_EX_MAIN => msg_id::TABLE_COLUMNS_MAYOR_TIP,
+        self::COLUMN_TIERS_EX_MAIN => msg_id::TABLE_COLUMNS_MAJOR_TIP,
         self::COLUMN_TIERS_EX_MINOR => msg_id::TABLE_COLUMNS_MAIN_TIP,
         self::COLUMN_TIERS_EX_MARGINAL => msg_id::TABLE_COLUMNS_MINOR_TIP,
         self::COLUMN_TIERS_ALL => msg_id::TABLE_COLUMNS_ALL_TIP,
     ];
     // the tooltip of each column tier selection with the variance of each number
     const array COLUMN_TIER_VARIANCE_TIPS = [
-        self::COLUMN_TIERS_EX_MAIN => msg_id::TABLE_COLUMNS_MAYOR_VARIANCE_TIP,
+        self::COLUMN_TIERS_EX_MAIN => msg_id::TABLE_COLUMNS_MAJOR_VARIANCE_TIP,
         self::COLUMN_TIERS_EX_MINOR => msg_id::TABLE_COLUMNS_MAIN_VARIANCE_TIP,
         self::COLUMN_TIERS_EX_MARGINAL => msg_id::TABLE_COLUMNS_MINOR_VARIANCE_TIP,
         self::COLUMN_TIERS_ALL => msg_id::TABLE_COLUMNS_ALL_VARIANCE_TIP,
@@ -413,7 +413,7 @@ class value_list extends ListBase
         $val_num = $val->number();
         $res_num = $res->number();
         if ($val_num !== null and $res_num !== null and formula_calc::differs($val_num, $res_num)) {
-            $msg->add_warning_with_vars(msg_id::RESULT_DIFFERS_FROM_VALUE, [
+            $msg->add_finding_with_vars(msg_id::RESULT_DIFFERS_FROM_VALUE, [
                 msg_id::VAR_NAME => $res->name(),
                 msg_id::VAR_VALUE => $val_num,
                 msg_id::VAR_VALUE_CHK => $res_num
@@ -1103,7 +1103,7 @@ class value_list extends ListBase
         $col_order = $this->columns_without_unit($col_order, $own_cols);
         // the phrase that names the rows, e.g. "reason" on the reasons page, heads the row column,
         // so it is no column of the values and a column of it with another phrase, e.g. "potential
-        // loss of reason", is the column of the other phrase, e.g. the mayor column "potential loss"
+        // loss of reason", is the column of the other phrase, e.g. the major column "potential loss"
         $row_col = $this->row_column($context_phr_lst, $col_order);
         $tbl_cols = $this->without_row_column($col_order, $row_col, $rel_lst);
         // a value that names the phrases of two phrase columns, e.g. the gain of the solution of a
@@ -1272,7 +1272,7 @@ class value_list extends ListBase
         $col_ids = $this->column_id_order($col_order, $col_phr, $phr_col);
         $other_ids = $hide_unmatched ? [] : array_diff($col_ids, array_keys($own_ids));
         $col_ids = [...array_keys($own_ids), ...$other_ids];
-        // a simple table shows the first tiers only, and the table of the mayor tier alone
+        // a simple table shows the first tiers only, and the table of the major tier alone
         // one unit per column; the columns left out are still reachable via the edit menu of
         // the navbar
         // the unit describes the number of a whole column, so its own header names it and a
@@ -1285,7 +1285,7 @@ class value_list extends ListBase
         }
         $col_ids = $this->columns_of_tiers($col_ids, $col_phr, $phr_col, $col_unit, $rel_lst, $col_tiers, $cells, $msg);
         // a row whose numbers are all in columns that this table does not show says nothing
-        // to the reader, e.g. the reward ratio of a problem in a table of the mayor tiers,
+        // to the reader, e.g. the reward ratio of a problem in a table of the major tiers,
         // so such a row is dropped before the cut and uses up none of the shown rows
         if ($value_rows_only) {
             $row_label = array_filter($row_label,
@@ -1386,7 +1386,7 @@ class value_list extends ListBase
             if ($cond != null and $model->has_column($phr_id)) {
                 $result[] = [$phr_id, $cond];
             } else {
-                $msg->add_warning_with_vars(msg_id::TABLE_ORDER_UNKNOWN, [msg_id::VAR_VALUE => $value]);
+                $msg->add_finding_with_vars(msg_id::TABLE_ORDER_UNKNOWN, [msg_id::VAR_VALUE => $value]);
             }
         }
         return $result;
@@ -1799,7 +1799,7 @@ class value_list extends ListBase
             $url = $row_phr->phrase_page_url($url_array);
             if ($lst_phr != null) {
                 // the table is a phrase page, so it is called with the phrase id, which is negative for a triple
-                $url = $html->url_back(views::TABLE_ID, $lst_phr->id(), $url_array);
+                $url = $html->url_back(views::TABLE, $lst_phr->id(), $url_array);
             }
             $result = $cell_phr?->name_link_to($url) ?? '';
             $result .= ', ' . $html->ref($url, msg_id::THREE_POINTS->text(), msg_id::TABLE_MORE_PHRASES_TIP->text());
@@ -1832,7 +1832,7 @@ class value_list extends ListBase
      * true if the phrase describes the number instead of the row or the column
      *
      * the scaling, the measure, the percent format and the factor all belong to the value, e.g.
-     * "35.2 billion htp", "10 percent" or "13.2 x", so such a phrase is shown once in the column
+     * "35.2 billion HTP", "10 percent" or "13.2 x", so such a phrase is shown once in the column
      * header behind the phrase that names the column and never heads a column of its own; the
      * same holds for what is measured e.g. the "GDP" of "0.3 percent GDP", which is no unit but
      * describes the number as well (phrase type "measure non unit")
@@ -1863,7 +1863,7 @@ class value_list extends ListBase
     /**
      * the phrases that a table neither names a row nor a column by
      *
-     * a unit describes the number and is shown with it (e.g. "35.2 billion htp"), so like the
+     * a unit describes the number and is shown with it (e.g. "35.2 billion HTP"), so like the
      * phrase of the page it says nothing about the row; the target layout in the view-validation
      * of solution_prio.json names the unit in the column header instead
      *
@@ -2525,12 +2525,12 @@ class value_list extends ListBase
 
     /**
      * split the values of one column phrase into the values of each unit, e.g. the potential
-     * loss in trillion EUR and the potential loss in percent htp, because a column shows one
-     * measure; the table with the mayor tier only shows the leading unit (see columns_of_tiers),
+     * loss in trillion EUR and the potential loss in percent HTP, because a column shows one
+     * measure; the table with the major tier only shows the leading unit (see columns_of_tiers),
      * so the unit that a column definition puts in the higher tier leads, e.g. the potential
-     * gain in EUR before the gain in htp; among units of the same tier the unit with the most
+     * gain in EUR before the gain in HTP; among units of the same tier the unit with the most
      * values leads, e.g. the potential loss in trillion EUR of every problem and not the one
-     * potential loss in htp of a single problem, which has the bigger number; units with the
+     * potential loss in HTP of a single problem, which has the bigger number; units with the
      * same tier and number of values keep the order of the impact
      *
      * a confidence value is a share whatever the unit of the value it qualifies, so it follows
@@ -3420,7 +3420,7 @@ class value_list extends ListBase
     /**
      * a further unit column states the measure of its phrase a second way, which a reduced table
      * shows only if it does so for every row, e.g. the potential loss in percent of the GDP of
-     * every problem, but not the potential loss in htp of a single problem, which is left to the
+     * every problem, but not the potential loss in HTP of a single problem, which is left to the
      * full table
      *
      * @param string $col_id the id of the further unit column e.g. "125|1"
@@ -3462,8 +3462,8 @@ class value_list extends ListBase
     }
 
     /**
-     * @param string $tier the code id of the tier of a column e.g. "system_column_mayor" or '' if not defined
-     * @return int the tier level of the column, 1 for a mayor column; a column that the data
+     * @param string $tier the code id of the tier of a column e.g. "system_column_major" or '' if not defined
+     * @return int the tier level of the column, 1 for a major column; a column that the data
      *             suggests has no definition and counts as a main column
      */
     private function tier_level(string $tier): int
@@ -3742,7 +3742,7 @@ class value_list extends ListBase
         if ($more_url != '') {
             $result = $html->ref($more_url, $txt);
         } elseif ($phr != null) {
-            $result = $html->ref($html->url_back(views::PHRASE_VALUES_ID, $phr->id(), [], $variance_par), $txt);
+            $result = $html->ref($html->url_back(views::PHRASE_VALUES, $phr->id(), [], $variance_par), $txt);
         } else {
             $result = $txt;
         }

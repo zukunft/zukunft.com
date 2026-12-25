@@ -16,6 +16,7 @@ CREATE TABLE IF NOT EXISTS jobs
     parameter       bigint    DEFAULT NULL,
     change_field_id smallint  DEFAULT NULL,
     row_id          text      DEFAULT NULL,
+    row_ids         text      DEFAULT NULL,
     source_id       bigint    DEFAULT NULL,
     ref_id          bigint    DEFAULT NULL,
     priority        smallint  DEFAULT NULL
@@ -32,6 +33,7 @@ COMMENT ON COLUMN jobs.end_time        IS 'timestamp when the job has been compl
 COMMENT ON COLUMN jobs.parameter       IS 'id of the phrase with the snapped parameter set for this job start';
 COMMENT ON COLUMN jobs.change_field_id IS 'e.g. for undo jobs the id of the field that should be changed';
 COMMENT ON COLUMN jobs.row_id          IS 'e.g. for undo jobs the id of the row that should be changed';
+COMMENT ON COLUMN jobs.row_ids         IS 'the ids of the rows of a job for several rows as a json list e.g. the values of an import';
 COMMENT ON COLUMN jobs.source_id       IS 'used for import to link the source';
 COMMENT ON COLUMN jobs.ref_id          IS 'used for import to link the reference';
 COMMENT ON COLUMN jobs.priority        IS 'the base priority of the job';

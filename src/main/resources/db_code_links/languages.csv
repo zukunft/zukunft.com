@@ -7,3 +7,144 @@ language_id, language_name, code_id, wikimedia_code, description, local_name, us
 6, 'Spanish', 'es', 'es', 'El español o castellano es una lengua romance procedente del latín hablado, perteneciente a la familia de lenguas indoeuropeas', 'Español', 500000000
 7, 'Chinese', 'zh', 'zh', '漢語又稱中文 是源自东亚的一类分析语，为汉民族的母语', '漢語', 1300000000
 8, 'Arabic', 'ar', 'ar', 'ٱللُّغَةُ ٱلْعَرَبِيَّة هي أكثر اللغات السامية تحدثًا، وإحدى أكثر اللغات انتشاراً في العالم، يتحدثها أكثر من 467 مليون نسمة.', 'العربية', 380000000
+9, 'Hindi', 'hi', 'hi', '', 'हिन्दी', 611000000
+10, 'Bengali', 'bn', 'bn', '', 'বাংলা', 274000000
+11, 'Portuguese', 'pt', 'pt', '', 'Português', 269000000
+12, 'Indonesian', 'id', 'id', '', 'Bahasa Indonesia', 255000000
+13, 'Urdu', 'ur', 'ur', '', 'اردو', 246000000
+14, 'Russian', 'ru', 'ru', '', 'Русский', 210000000
+15, 'Japanese', 'ja', 'ja', '', '日本語', 126000000
+16, 'Nigerian Pidgin', 'pcm', 'pcm', '', 'Naijá', 121000000
+17, 'Egyptian Arabic', 'arz', 'arz', '', 'مصرى', 118000000
+18, 'Marathi', 'mr', 'mr', '', 'मराठी', 99000000
+19, 'Vietnamese', 'vi', 'vi', '', 'Tiếng Việt', 97000000
+20, 'Telugu', 'te', 'te', '', 'తెలుగు', 96000000
+21, 'Swahili', 'sw', 'sw', '', 'Kiswahili', 95000000
+22, 'Hausa', 'ha', 'ha', '', 'Hausa', 94000000
+23, 'Turkish', 'tr', 'tr', '', 'Türkçe', 94000000
+24, 'Western Punjabi', 'pnb', 'pnb', '', 'پنجابی', 90000000
+25, 'Tagalog', 'tl', 'tl', '', 'Tagalog', 87000000
+26, 'Tamil', 'ta', 'ta', '', 'தமிழ்', 86000000
+27, 'Yue Chinese', 'yue', 'zh-yue', '', '粵語', 86000000
+28, 'Wu Chinese', 'wuu', 'wuu', '', '吴语', 83000000
+29, 'Persian', 'fa', 'fa', '', 'فارسی', 82000000
+30, 'Korean', 'ko', 'ko', '', '한국어', 82000000
+31, 'Amharic', 'am', 'am', '', 'አማርኛ', 78000000
+32, 'Thai', 'th', 'th', '', 'ไทย', 71000000
+33, 'Javanese', 'jv', 'jv', '', 'Jawa', 69000000
+34, 'Gujarati', 'gu', 'gu', '', 'ગુજરાતી', 62000000
+35, 'Kannada', 'kn', 'kn', '', 'ಕನ್ನಡ', 59000000
+36, 'Yoruba', 'yo', 'yo', '', 'Yorùbá', 53000000
+37, 'Bhojpuri', 'bho', 'bh', '', 'भोजपुरी', 53000000
+38, 'Polish', 'pl', 'pl', '', 'Polski', 39700000
+39, 'Ukrainian', 'uk', 'uk', '', 'Українська', 32600000
+40, 'Romanian', 'ro', 'ro', '', 'Română', 28000000
+41, 'Dutch', 'nl', 'nl', '', 'Nederlands', 24000000
+42, 'Azerbaijani', 'az', 'az', '', 'Azərbaycanca', 23000000
+43, 'Kurdish', 'ku', 'ku', '', 'Kurdî', 21000000
+44, 'Greek', 'el', 'el', '', 'Ελληνικά', 15000000
+45, 'Bavarian', 'bar', 'bar', '', 'Boarisch', 14100000
+46, 'Swedish', 'sv', 'sv', '', 'Svenska', 13280000
+47, 'Hungarian', 'hu', 'hu', '', 'Magyar', 13000000
+48, 'Kazakh', 'kk', 'kk', '', 'Қазақша', 12900000
+49, 'Czech', 'cs', 'cs', '', 'Čeština', 10700000
+50, 'Catalan', 'ca', 'ca', '', 'Català', 10000000
+51, 'Swiss German', 'gsw', 'als', '', 'Alemannisch', 10000000
+52, 'Bulgarian', 'bg', 'bg', '', 'Български', 9000000
+53, 'Serbian', 'sr', 'sr', '', 'Српски / srpski', 9000000
+54, 'Belarusian', 'be', 'be', '', 'Беларуская', 7600000
+55, 'Neapolitan', 'nap', 'nap', '', 'Napulitano', 7500000
+56, 'Croatian', 'hr', 'hr', '', 'Hrvatski', 7000000
+57, 'Albanian', 'sq', 'sq', '', 'Shqip', 6200000
+58, 'Slovak', 'sk', 'sk', '', 'Slovenčina', 6000000
+59, 'Danish', 'da', 'da', '', 'Dansk', 5621380
+60, 'Finnish', 'fi', 'fi', '', 'Suomi', 5413380
+61, 'Norwegian', 'no', 'no', '', 'Norsk', 5200000
+62, 'Tatar', 'tt', 'tt', '', 'Татарча / tatarça', 5200000
+63, 'Low German', 'nds', 'nds', '', 'Plattdüütsch', 5000000
+64, 'Sicilian', 'scn', 'scn', '', 'Sicilianu', 4700000
+65, 'Lithuanian', 'lt', 'lt', '', 'Lietuvių', 4000000
+66, 'Lombard', 'lmo', 'lmo', '', 'Lombard', 3900000
+67, 'Venetian', 'vec', 'vec', '', 'Vèneto', 3800000
+68, 'Georgian', 'ka', 'ka', '', 'ქართული', 3700000
+69, 'Bosnian', 'bs', 'bs', '', 'Bosanski', 3500000
+70, 'Zazaki', 'zza', 'diq', '', 'Zazaki', 3500000
+71, 'Armenian', 'hy', 'hy', '', 'Հայերեն', 3406668
+72, 'Galician', 'gl', 'gl', '', 'Galego', 2400000
+73, 'Slovenian', 'sl', 'sl', '', 'Slovenščina', 2400000
+74, 'Irish', 'ga', 'ga', '', 'Gaeilge', 2000000
+75, 'Macedonian', 'mk', 'mk', '', 'Македонски', 2000000
+76, 'Piedmontese', 'pms', 'pms', '', 'Piemontèis', 2000000
+77, 'Latvian', 'lv', 'lv', '', 'Latviešu', 1750000
+78, 'Kabardian', 'kbd', 'kbd', '', 'Адыгэбзэ', 1600000
+79, 'Limburgan', 'li', 'li', '', 'Limburgs', 1600000
+80, 'Chechen', 'ce', 'ce', '', 'Нохчийн', 1400000
+81, 'Sardinian', 'sc', 'sc', '', 'Sardu', 1350000
+82, 'Estonian', 'et', 'et', '', 'Eesti', 1251770
+83, 'Bashkir', 'ba', 'ba', '', 'Башҡортса', 1221000
+84, 'Chuvash', 'cv', 'cv', '', 'Чӑвашла', 1100000
+85, 'Palatinate German', 'pfl', 'pfl', '', 'Pälzisch', 1000000
+86, 'Yiddish', 'yi', 'yi', '', 'ייִדיש', 1000000
+87, 'Ripuarian', 'ksh', 'ksh', '', 'Ripoarisch', 900000
+88, 'Western Frisian', 'fy', 'fy', '', 'Frysk', 845100
+89, 'Pontic Greek', 'pnt', 'pnt', '', 'Ποντιακά', 778000
+90, 'Avaric', 'av', 'av', '', 'Авар', 766500
+91, 'Basque', 'eu', 'eu', '', 'Euskara', 750000
+92, 'Welsh', 'cy', 'cy', '', 'Cymraeg', 750000
+93, 'Picard', 'pcd', 'pcd', '', 'Picard', 700000
+94, 'Asturian', 'ast', 'ast', '', 'Asturianu', 641502
+95, 'Lezgin', 'lez', 'lez', '', 'Лезги', 633610
+96, 'Rusyn', 'rue', 'rue', '', 'Русиньскый', 610000
+97, 'Friulan', 'fur', 'fur', '', 'Furlan', 600000
+98, 'Walloon', 'wa', 'wa', '', 'Walon', 600000
+99, 'Crimean Tatar', 'crh', 'crh', '', 'Qırımtatarca', 580000
+100, 'Adyghe', 'ady', 'ady', '', 'Адыгабзэ', 575900
+101, 'Maltese', 'mt', 'mt', '', 'Malti', 570000
+102, 'Occitan', 'oc', 'oc', '', 'Occitan', 542000
+103, 'Silesian', 'szl', 'szl', '', 'Ślůnski', 522000
+104, 'Ligurian', 'lij', 'lij', '', 'Ligure', 500000
+105, 'Eastern Mari', 'mhr', 'mhr', '', 'Олык марий', 482000
+106, 'Ossetian', 'os', 'os', '', 'Ирон', 450000
+107, 'Kalmyk', 'xal', 'xal', '', 'Хальмг', 431800
+108, 'Luxembourgish', 'lb', 'lb', '', 'Lëtzebuergesch', 391200
+109, 'Mingrelian', 'xmf', 'xmf', '', 'მარგალური', 345530
+110, 'Udmurt', 'udm', 'udm', '', 'Удмурт', 340000
+111, 'Icelandic', 'is', 'is', '', 'Íslenska', 330000
+112, 'Ingush', 'inh', 'inh', '', 'ГӀалгӀай', 322900
+113, 'Judaeo-Spanish', 'lad', 'lad', '', 'Ladino', 320000
+114, 'Karachay-Balkar', 'krc', 'krc', '', 'Къарачай-малкъар', 310400
+115, 'Montenegrin', 'cnr', '', '', 'Crnogorski / црногорски', 240700
+116, 'Abkhazian', 'ab', 'ab', '', 'Аԥсшәа', 235000
+117, 'Franco-Provençal', 'frp', 'frp', '', 'Arpetan', 227000
+118, 'Komi', 'kv', 'kv', '', 'Коми', 220000
+119, 'Zeelandic', 'zea', 'zea', '', 'Zeêuws', 220000
+120, 'Breton', 'br', 'br', '', 'Brezhoneg', 206000
+121, 'Extremaduran', 'ext', 'ext', '', 'Estremeñu', 200000
+122, 'Lak', 'lbe', 'lbe', '', 'Лакку', 154820
+123, 'Corsican', 'co', 'co', '', 'Corsu', 151000
+124, 'Gagauz', 'gag', 'gag', '', 'Gagauz', 148720
+125, 'Erzya', 'myv', 'myv', '', 'Эрзянь', 120000
+126, 'Aromanian', 'rup', 'roa-rup', '', 'Armãneashti', 114000
+127, 'Scots', 'sco', 'sco', '', 'Scots', 110000
+128, 'Kashubian', 'csb', 'csb', '', 'Kaszëbsczi', 108000
+129, 'Romansh', 'rm', 'rm', '', 'Rumantsch', 104000
+130, 'Norman', 'nrf', 'nrm', '', 'Nouormand', 100000
+131, 'Võro', 'vro', 'fiu-vro', '', 'Võro', 87000
+132, 'Faroese', 'fo', 'fo', '', 'Føroyskt', 69150
+133, 'Scottish Gaelic', 'gd', 'gd', '', 'Gàidhlig', 60130
+134, 'Aragonese', 'an', 'an', '', 'Aragonés', 55000
+135, 'Ladin', 'lld', 'lld', '', 'Ladin', 41129
+136, 'Western Mari', 'mrj', 'mrj', '', 'Кырык мары', 30000
+137, 'Northern Sami', 'se', 'se', '', 'Davvisámegiella', 25700
+138, 'Mirandese', 'mwl', 'mwl', '', 'Mirandés', 15000
+139, 'Upper Sorbian', 'hsb', 'hsb', '', 'Hornjoserbsce', 13300
+140, 'Northern Frisian', 'frr', 'frr', '', 'Nordfriisk', 10000
+141, 'Lower Sorbian', 'dsb', 'dsb', '', 'Dolnoserbski', 6670
+142, 'Manx', 'gv', 'gv', '', 'Gaelg', 2300
+143, 'Moksha', 'mdf', 'mdf', '', 'Мокшень', 2025
+144, 'Saterland Frisian', 'stq', 'stq', '', 'Seeltersk', 2000
+145, 'Vepsian', 'vep', 'vep', '', 'Vepsän kel’', 1640
+146, 'Cornish', 'kw', 'kw', '', 'Kernowek', 563
+147, 'Livonian', 'liv', '', '', 'Līvõ kēļ', 210
+148, 'Latin', 'la', 'la', '', 'Latina', 100
+149, 'Swiss Standard German', 'de_ch', 'de', 'the standard German of Switzerland, which writes ss for ß and shows the German text if it has none of its own', 'Deutsch (Schweiz)', 5000000

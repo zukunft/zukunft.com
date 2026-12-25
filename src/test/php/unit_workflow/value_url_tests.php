@@ -152,6 +152,7 @@ class value_url_tests extends url_test_base
     {
         $this->wf_start($wf_nbr, workflows::WF_ADD_VALUE_WITH_PHRASE, $this->t->usr1, 0, $do_it);
         $this->set_phrase_norm_ids();
+        $this->add_base_words_to_cache();
 
         $city = word_names::CITY_ID;
         $one = $this->phrase_id(word_names::TEST_ADD, word_names::TEST_ADD_ID);
@@ -193,6 +194,7 @@ class value_url_tests extends url_test_base
     {
         $this->wf_start($wf_nbr, workflows::WF_ADD_VALUE_REMOVE_PHRASE, $this->t->usr1, 0, $do_it);
         $this->set_phrase_norm_ids();
+        $this->add_base_words_to_cache();
 
         $city = word_names::CITY_ID;
         $canton = word_names::CANTON_ID;
@@ -245,6 +247,7 @@ class value_url_tests extends url_test_base
     {
         $this->wf_start($wf_nbr, workflows::WF_ADD_VALUE_DETAILS, $this->t->usr1, 0, $do_it);
         $this->set_phrase_norm_ids();
+        $this->add_base_words_to_cache();
 
         $city = word_names::CITY_ID;
         $one = $this->phrase_id(word_names::TEST_ADD, word_names::TEST_ADD_ID);
@@ -460,6 +463,27 @@ class value_url_tests extends url_test_base
             => word_names::TEST_ADD_TO_ID,
         ];
         $this->add_test_words_to_cache();
+    }
+
+    /**
+     * the base words that the add value workflows preset or select in the request cache of a read run,
+     * which takes the phrases of the add form and the names of the saved value only from the cache
+     * (see ui_select::phrases_by_ids), so it would else drop the preset city from the form and link it
+     * without a name on the page of the saved value; a write run renders like a pod, which loads the
+     * names from the backend (see sandbox_value::load_missing_phrase_names), so its snapshots show what a user sees
+     */
+    private function add_base_words_to_cache(): void
+    {
+        if ($this->req->test_mode) {
+            $t_wrd = new test_words($this->t);
+            $lst = new phrase_list($this->t->usr1);
+            foreach ([$t_wrd->word_city(), $t_wrd->word_canton()] as $wrd) {
+                if ($this->req->dto->phr_lst->get($wrd->id()) == null) {
+                    $lst->add($wrd->phrase());
+                }
+            }
+            $this->add_phrases_to_cache($lst);
+        }
     }
 
     /**

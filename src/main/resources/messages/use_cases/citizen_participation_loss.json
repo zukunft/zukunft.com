@@ -397,7 +397,33 @@
       "description": "the world GDP lost per year because the citizens have no direct say in how the public money is spent; the base phrase of the loss calculator of citizen participation with its lists and texts",
       "from": "loss",
       "verb": "of",
-      "to": "citizen participation"
+      "to": "citizen participation",
+      "translations": {
+        "de": {
+          "name": "Verlust durch fehlende Bürgerbeteiligung",
+          "description": "das pro Jahr verlorene Welt-BIP, weil die Bürger keine direkte Mitsprache darüber haben, wie das öffentliche Geld ausgegeben wird; die Basisphrase des Rechners für den Verlust durch fehlende Bürgerbeteiligung mit seinen Listen und Texten"
+        },
+        "it": {
+          "name": "perdita da mancata partecipazione dei cittadini",
+          "description": "il PIL mondiale perso ogni anno perché i cittadini non hanno voce diretta su come viene speso il denaro pubblico; la frase base del calcolatore della perdita da mancata partecipazione dei cittadini con le sue liste e i suoi testi"
+        },
+        "fr": {
+          "name": "perte due au manque de participation citoyenne",
+          "description": "le PIB mondial perdu chaque année parce que les citoyens n'ont pas directement leur mot à dire sur la manière dont l'argent public est dépensé ; la phrase de base du calculateur de la perte due au manque de participation citoyenne avec ses listes et ses textes"
+        },
+        "es": {
+          "name": "pérdida por falta de participación ciudadana",
+          "description": "el PIB mundial perdido cada año porque los ciudadanos no tienen voz directa sobre cómo se gasta el dinero público; la frase base de la calculadora de la pérdida por falta de participación ciudadana con sus listas y textos"
+        },
+        "zh": {
+          "name": "公民参与不足损失",
+          "description": "由于公民对公共资金如何支出没有直接发言权而每年损失的世界国内生产总值；公民参与不足损失计算器的基础短语，包含其列表和文本"
+        },
+        "ar": {
+          "name": "خسارة بسبب غياب مشاركة المواطنين",
+          "description": "الناتج المحلي الإجمالي العالمي المفقود سنويًا لأن المواطنين ليس لهم رأي مباشر في كيفية إنفاق المال العام؛ العبارة الأساسية لحاسبة الخسارة بسبب غياب مشاركة المواطنين بقوائمها ونصوصها"
+        }
+      }
     },
     {
       "name": "citizen participation loss 2026",
@@ -405,572 +431,2612 @@
       "from": "citizen participation loss",
       "verb": "kind of",
       "to": "example",
-      "view": "Calculator"
+      "view": "Calculator",
+      "translations": {
+        "de": {
+          "name": "Verlust durch fehlende Bürgerbeteiligung 2026",
+          "description": "die Seitenphrase des Rechners für den Verlust durch fehlende Bürgerbeteiligung, die die Listen und die Texte der Seite über den Verlust durch fehlende Bürgerbeteiligung findet"
+        },
+        "it": {
+          "name": "perdita da mancata partecipazione dei cittadini 2026",
+          "description": "la frase della pagina del calcolatore della perdita da mancata partecipazione dei cittadini, che trova le liste e i testi della pagina tramite la perdita da mancata partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "perte due au manque de participation citoyenne 2026",
+          "description": "la phrase de page du calculateur de la perte due au manque de participation citoyenne, qui trouve les listes et les textes de la page par la perte due au manque de participation citoyenne"
+        },
+        "es": {
+          "name": "pérdida por falta de participación ciudadana 2026",
+          "description": "la frase de página de la calculadora de la pérdida por falta de participación ciudadana, que encuentra las listas y los textos de la página a través de la pérdida por falta de participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与不足损失 2026",
+          "description": "公民参与不足损失计算器的页面短语，通过公民参与不足损失找到页面的列表和文本"
+        },
+        "ar": {
+          "name": "خسارة بسبب غياب مشاركة المواطنين 2026",
+          "description": "عبارة الصفحة لحاسبة الخسارة بسبب غياب مشاركة المواطنين، التي تجد قوائم الصفحة ونصوصها عبر الخسارة بسبب غياب مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "citizen participation loss calculator",
       "description": "the loss calculator makes the citizen participation row of the start page more precise by the potential loss of citizen participation",
       "from": "citizen participation loss 2026",
       "verb": "refines",
-      "to": "citizen participation"
+      "to": "citizen participation",
+      "translations": {
+        "de": {
+          "name": "Rechner für den Verlust durch fehlende Bürgerbeteiligung",
+          "description": "der Verlustrechner präzisiert die Zeile Bürgerbeteiligung der Startseite durch den potenziellen Verlust durch fehlende Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "calcolatore della perdita da mancata partecipazione dei cittadini",
+          "description": "il calcolatore della perdita precisa la riga partecipazione dei cittadini della pagina iniziale con la perdita potenziale da mancata partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "calculateur de la perte due au manque de participation citoyenne",
+          "description": "le calculateur de perte précise la ligne participation citoyenne de la page d'accueil par la perte potentielle due au manque de participation citoyenne"
+        },
+        "es": {
+          "name": "calculadora de la pérdida por falta de participación ciudadana",
+          "description": "la calculadora de pérdidas precisa la fila de participación ciudadana de la página de inicio mediante la pérdida potencial por falta de participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与不足损失计算器",
+          "description": "损失计算器通过公民参与不足的潜在损失使首页的公民参与行更加精确"
+        },
+        "ar": {
+          "name": "حاسبة الخسارة بسبب غياب مشاركة المواطنين",
+          "description": "تجعل حاسبة الخسارة صف مشاركة المواطنين في الصفحة الرئيسية أكثر دقة من خلال الخسارة المحتملة بسبب غياب مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "citizen participation loss calculator measure",
       "description": "the loss calculator explains the potential loss of the citizen participation row of the start page and not its potential gain",
       "from": "citizen participation loss 2026",
       "verb": "refines",
-      "to": "potential loss"
+      "to": "potential loss",
+      "translations": {
+        "de": {
+          "name": "Messgröße des Rechners für den Verlust durch fehlende Bürgerbeteiligung",
+          "description": "der Verlustrechner erklärt den potenziellen Verlust der Zeile Bürgerbeteiligung der Startseite und nicht ihren potenziellen Gewinn"
+        },
+        "it": {
+          "name": "grandezza del calcolatore della perdita da mancata partecipazione dei cittadini",
+          "description": "il calcolatore della perdita spiega la perdita potenziale della riga partecipazione dei cittadini della pagina iniziale e non il suo guadagno potenziale"
+        },
+        "fr": {
+          "name": "grandeur du calculateur de la perte due au manque de participation citoyenne",
+          "description": "le calculateur de perte explique la perte potentielle de la ligne participation citoyenne de la page d'accueil et non son gain potentiel"
+        },
+        "es": {
+          "name": "magnitud de la calculadora de la pérdida por falta de participación ciudadana",
+          "description": "la calculadora de pérdidas explica la pérdida potencial de la fila de participación ciudadana de la página de inicio y no su ganancia potencial"
+        },
+        "zh": {
+          "name": "公民参与不足损失计算器度量",
+          "description": "损失计算器解释首页公民参与行的潜在损失，而不是其潜在增益"
+        },
+        "ar": {
+          "name": "مقياس حاسبة الخسارة بسبب غياب مشاركة المواطنين",
+          "description": "تشرح حاسبة الخسارة الخسارة المحتملة لصف مشاركة المواطنين في الصفحة الرئيسية لا كسبه المحتمل"
+        }
+      }
     },
     {
       "name": "citizen participation loss spending share",
       "description": "the general government spending as share of the world GDP",
       "from": "government spending",
       "verb": "scaled by",
-      "to": "world GDP"
+      "to": "world GDP",
+      "translations": {
+        "de": {
+          "name": "Ausgabenanteil des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "die Ausgaben des Gesamtstaats als Anteil am Welt-BIP"
+        },
+        "it": {
+          "name": "quota di spesa della perdita da mancata partecipazione dei cittadini",
+          "description": "la spesa delle amministrazioni pubbliche come quota del PIL mondiale"
+        },
+        "fr": {
+          "name": "part des dépenses de la perte due au manque de participation citoyenne",
+          "description": "les dépenses des administrations publiques en part du PIB mondial"
+        },
+        "es": {
+          "name": "cuota del gasto de la pérdida por falta de participación ciudadana",
+          "description": "el gasto de las administraciones públicas como cuota del PIB mundial"
+        },
+        "zh": {
+          "name": "公民参与不足损失支出份额",
+          "description": "广义政府支出占世界国内生产总值的份额"
+        },
+        "ar": {
+          "name": "حصة الإنفاق للخسارة بسبب غياب مشاركة المواطنين",
+          "description": "إنفاق الحكومة العامة كحصة من الناتج المحلي الإجمالي العالمي"
+        }
+      }
     },
     {
       "name": "citizen participation loss misallocated share",
       "description": "the share of a public budget that is spent on other purposes than the citizens would choose if they had a direct say in it",
       "from": "share",
       "verb": "of",
-      "to": "budget misallocation"
+      "to": "budget misallocation",
+      "translations": {
+        "de": {
+          "name": "fehlallokierter Anteil des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "der Anteil eines öffentlichen Budgets, der für andere Zwecke ausgegeben wird, als die Bürger wählen würden, wenn sie direkt darüber mitbestimmen könnten"
+        },
+        "it": {
+          "name": "quota mal allocata della perdita da mancata partecipazione dei cittadini",
+          "description": "la quota di un bilancio pubblico spesa per scopi diversi da quelli che sceglierebbero i cittadini se avessero voce diretta in merito"
+        },
+        "fr": {
+          "name": "part mal allouée de la perte due au manque de participation citoyenne",
+          "description": "la part d'un budget public dépensée à d'autres fins que celles que les citoyens choisiraient s'ils avaient directement leur mot à dire"
+        },
+        "es": {
+          "name": "cuota mal asignada de la pérdida por falta de participación ciudadana",
+          "description": "la cuota de un presupuesto público que se gasta en otros fines distintos de los que elegirían los ciudadanos si tuvieran voz directa en él"
+        },
+        "zh": {
+          "name": "公民参与不足损失错配份额",
+          "description": "公共预算中被用于其他用途的份额，而公民若对其拥有直接发言权则不会选择这些用途"
+        },
+        "ar": {
+          "name": "الحصة المخصصة خطأً للخسارة بسبب غياب مشاركة المواطنين",
+          "description": "حصة الميزانية العامة التي تُنفق على أغراض غير تلك التي كان المواطنون سيختارونها لو كان لهم رأي مباشر فيها"
+        }
+      }
     },
     {
       "name": "citizen participation loss lost value share",
       "description": "the share of the value of a misallocated euro that is lost, because the money buys something that the citizens need less than what they would have chosen",
       "from": "loss",
       "verb": "per",
-      "to": "budget misallocation"
+      "to": "budget misallocation",
+      "translations": {
+        "de": {
+          "name": "Wertverlustanteil des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "der Anteil des Werts eines fehlallokierten Euro, der verloren geht, weil das Geld etwas kauft, das die Bürger weniger brauchen als das, was sie gewählt hätten"
+        },
+        "it": {
+          "name": "quota di valore perso della perdita da mancata partecipazione dei cittadini",
+          "description": "la quota del valore di un euro mal allocato che va persa, perché il denaro compra qualcosa di cui i cittadini hanno meno bisogno di ciò che avrebbero scelto"
+        },
+        "fr": {
+          "name": "part de valeur perdue de la perte due au manque de participation citoyenne",
+          "description": "la part de la valeur d'un euro mal alloué qui est perdue, parce que l'argent achète quelque chose dont les citoyens ont moins besoin que de ce qu'ils auraient choisi"
+        },
+        "es": {
+          "name": "cuota de valor perdido de la pérdida por falta de participación ciudadana",
+          "description": "la cuota del valor de un euro mal asignado que se pierde, porque el dinero compra algo que los ciudadanos necesitan menos que lo que habrían elegido"
+        },
+        "zh": {
+          "name": "公民参与不足损失价值流失份额",
+          "description": "错配的一欧元中损失的价值份额，因为这笔钱买到的东西，公民对其需要程度低于他们本会选择的东西"
+        },
+        "ar": {
+          "name": "حصة القيمة المفقودة للخسارة بسبب غياب مشاركة المواطنين",
+          "description": "حصة قيمة اليورو المخصص خطأً التي تُفقد، لأن المال يشتري شيئًا يحتاجه المواطنون أقل مما كانوا سيختارونه"
+        }
+      }
     },
     {
       "name": "citizen participation loss misallocated spending",
       "description": "the public spending that goes to other purposes than the citizens would choose, as share of the world GDP: the government spending share times the misallocated share",
       "from": "budget misallocation",
       "verb": "per",
-      "to": "world GDP"
+      "to": "world GDP",
+      "translations": {
+        "de": {
+          "name": "fehlallokierte Ausgaben des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "die öffentlichen Ausgaben, die für andere Zwecke verwendet werden, als die Bürger wählen würden, als Anteil am Welt-BIP: der Anteil der Staatsausgaben mal der fehlallokierte Anteil"
+        },
+        "it": {
+          "name": "spesa mal allocata della perdita da mancata partecipazione dei cittadini",
+          "description": "la spesa pubblica destinata a scopi diversi da quelli che sceglierebbero i cittadini, come quota del PIL mondiale: la quota della spesa pubblica per la quota mal allocata"
+        },
+        "fr": {
+          "name": "dépenses mal allouées de la perte due au manque de participation citoyenne",
+          "description": "les dépenses publiques affectées à d'autres fins que celles que les citoyens choisiraient, en part du PIB mondial : la part des dépenses publiques multipliée par la part mal allouée"
+        },
+        "es": {
+          "name": "gasto mal asignado de la pérdida por falta de participación ciudadana",
+          "description": "el gasto público que se destina a otros fines distintos de los que elegirían los ciudadanos, como cuota del PIB mundial: la cuota del gasto público por la cuota mal asignada"
+        },
+        "zh": {
+          "name": "公民参与不足损失错配支出",
+          "description": "用于公民不会选择的其他用途的公共支出占世界国内生产总值的份额：政府支出份额乘以错配份额"
+        },
+        "ar": {
+          "name": "الإنفاق المخصص خطأً للخسارة بسبب غياب مشاركة المواطنين",
+          "description": "الإنفاق العام الذي يذهب إلى أغراض غير تلك التي كان المواطنون سيختارونها، كحصة من الناتج المحلي الإجمالي العالمي: حصة الإنفاق الحكومي مضروبةً في الحصة المخصصة خطأً"
+        }
+      }
     },
     {
       "name": "citizen participation loss GDP share",
       "description": "the citizen participation loss as share of the world GDP: the misallocated spending times the share of its value that is lost",
       "from": "citizen participation loss",
       "verb": "per",
-      "to": "world GDP"
+      "to": "world GDP",
+      "translations": {
+        "de": {
+          "name": "BIP-Anteil des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "der Verlust durch fehlende Bürgerbeteiligung als Anteil am Welt-BIP: die fehlallokierten Ausgaben mal der Anteil ihres Werts, der verloren geht"
+        },
+        "it": {
+          "name": "quota di PIL della perdita da mancata partecipazione dei cittadini",
+          "description": "la perdita da mancata partecipazione dei cittadini come quota del PIL mondiale: la spesa mal allocata per la quota del suo valore che va persa"
+        },
+        "fr": {
+          "name": "part du PIB de la perte due au manque de participation citoyenne",
+          "description": "la perte due au manque de participation citoyenne en part du PIB mondial : les dépenses mal allouées multipliées par la part de leur valeur qui est perdue"
+        },
+        "es": {
+          "name": "cuota del PIB de la pérdida por falta de participación ciudadana",
+          "description": "la pérdida por falta de participación ciudadana como cuota del PIB mundial: el gasto mal asignado por la cuota de su valor que se pierde"
+        },
+        "zh": {
+          "name": "公民参与不足损失国内生产总值份额",
+          "description": "公民参与不足损失占世界国内生产总值的份额：错配支出乘以其价值中损失的份额"
+        },
+        "ar": {
+          "name": "حصة الناتج المحلي الإجمالي للخسارة بسبب غياب مشاركة المواطنين",
+          "description": "الخسارة بسبب غياب مشاركة المواطنين كحصة من الناتج المحلي الإجمالي العالمي: الإنفاق المخصص خطأً مضروبًا في حصة قيمته التي تُفقد"
+        }
+      }
     },
     {
       "name": "citizen participation loss per year",
       "description": "the potential loss of citizen participation in trillion EUR per year: the share of the world GDP lost times the world GDP",
       "from": "citizen participation loss",
       "verb": "kind of",
-      "to": "annual"
+      "to": "annual",
+      "translations": {
+        "de": {
+          "name": "Verlust durch fehlende Bürgerbeteiligung pro Jahr",
+          "description": "der potenzielle Verlust durch fehlende Bürgerbeteiligung in Billionen EUR pro Jahr: der verlorene Anteil des Welt-BIP mal das Welt-BIP"
+        },
+        "it": {
+          "name": "perdita da mancata partecipazione dei cittadini all'anno",
+          "description": "la perdita potenziale da mancata partecipazione dei cittadini in mila miliardi di EUR all'anno: la quota del PIL mondiale persa per il PIL mondiale"
+        },
+        "fr": {
+          "name": "perte due au manque de participation citoyenne par an",
+          "description": "la perte potentielle due au manque de participation citoyenne en billions d'EUR par an : la part du PIB mondial perdue multipliée par le PIB mondial"
+        },
+        "es": {
+          "name": "pérdida por falta de participación ciudadana al año",
+          "description": "la pérdida potencial por falta de participación ciudadana en billones de EUR al año: la cuota del PIB mundial perdida por el PIB mundial"
+        },
+        "zh": {
+          "name": "公民参与不足年度损失",
+          "description": "以每年万亿 EUR 计的公民参与不足潜在损失：损失的世界国内生产总值份额乘以世界国内生产总值"
+        },
+        "ar": {
+          "name": "خسارة سنوية بسبب غياب مشاركة المواطنين",
+          "description": "الخسارة المحتملة بسبب غياب مشاركة المواطنين بتريليون EUR سنويًا: حصة الناتج المحلي الإجمالي العالمي المفقودة مضروبةً في الناتج المحلي الإجمالي العالمي"
+        }
+      }
     },
     {
       "name": "field citizen participation loss spending share",
       "from": "citizen participation loss spending share",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Ausgabenanteil des Verlusts durch fehlende Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "campo quota di spesa della perdita da mancata partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "champ part des dépenses de la perte due au manque de participation citoyenne"
+        },
+        "es": {
+          "name": "campo cuota del gasto de la pérdida por falta de participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与不足损失支出份额字段"
+        },
+        "ar": {
+          "name": "حقل حصة الإنفاق للخسارة بسبب غياب مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "field citizen participation loss misallocated share",
       "from": "citizen participation loss misallocated share",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld fehlallokierter Anteil des Verlusts durch fehlende Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "campo quota mal allocata della perdita da mancata partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "champ part mal allouée de la perte due au manque de participation citoyenne"
+        },
+        "es": {
+          "name": "campo cuota mal asignada de la pérdida por falta de participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与不足损失错配份额字段"
+        },
+        "ar": {
+          "name": "حقل الحصة المخصصة خطأً للخسارة بسبب غياب مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "field citizen participation loss lost value share",
       "from": "citizen participation loss lost value share",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Wertverlustanteil des Verlusts durch fehlende Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "campo quota di valore perso della perdita da mancata partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "champ part de valeur perdue de la perte due au manque de participation citoyenne"
+        },
+        "es": {
+          "name": "campo cuota de valor perdido de la pérdida por falta de participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与不足损失价值流失份额字段"
+        },
+        "ar": {
+          "name": "حقل حصة القيمة المفقودة للخسارة بسبب غياب مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "citizen participation loss label",
       "description": "Potential loss of missing citizen participation",
       "from": "citizen participation loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "Potenzieller Verlust durch fehlende Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "etichetta della perdita da mancata partecipazione dei cittadini",
+          "description": "Perdita potenziale da mancata partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "libellé de la perte due au manque de participation citoyenne",
+          "description": "Perte potentielle due au manque de participation citoyenne"
+        },
+        "es": {
+          "name": "etiqueta de la pérdida por falta de participación ciudadana",
+          "description": "Pérdida potencial por falta de participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与不足损失标签",
+          "description": "公民参与缺失造成的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية الخسارة بسبب غياب مشاركة المواطنين",
+          "description": "الخسارة المحتملة بسبب غياب مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "citizen participation loss hint",
       "description": "The citizen participation row of the start page shows a potential loss of 0.24 trillion EUR per year: the world GDP of 110.05 trillion EUR times the 0.22 % that the lack of citizen participation costs. This page shows how the 0.22 % are built from the public money that is spent otherwise than the citizens would choose and lets you change the drivers.",
       "from": "citizen participation loss",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "Die Zeile Bürgerbeteiligung der Startseite zeigt einen potenziellen Verlust von 0,24 Billionen EUR pro Jahr: das Welt-BIP von 110,05 Billionen EUR mal die 0,22 %, die die fehlende Bürgerbeteiligung kostet. Diese Seite zeigt, wie sich die 0,22 % aus dem öffentlichen Geld zusammensetzen, das anders ausgegeben wird, als die Bürger wählen würden, und lässt Sie die Treiber ändern."
+        },
+        "it": {
+          "name": "suggerimento della perdita da mancata partecipazione dei cittadini",
+          "description": "La riga partecipazione dei cittadini della pagina iniziale mostra una perdita potenziale di 0,24 mila miliardi di EUR all'anno: il PIL mondiale di 110,05 mila miliardi di EUR moltiplicato per lo 0,22 % che costa la mancata partecipazione dei cittadini. Questa pagina mostra come lo 0,22 % si compone del denaro pubblico speso diversamente da come sceglierebbero i cittadini e Le permette di modificarne i fattori determinanti."
+        },
+        "fr": {
+          "name": "indication de la perte due au manque de participation citoyenne",
+          "description": "La ligne participation citoyenne de la page d'accueil indique une perte potentielle de 0,24 billion d'EUR par an : le PIB mondial de 110,05 billions d'EUR multiplié par les 0,22 % que coûte le manque de participation citoyenne. Cette page montre comment les 0,22 % se composent de l'argent public dépensé autrement que les citoyens ne le choisiraient et vous permet d'en modifier les facteurs."
+        },
+        "es": {
+          "name": "indicación de la pérdida por falta de participación ciudadana",
+          "description": "La fila de la participación ciudadana de la página de inicio muestra una pérdida potencial de 0,24 billones de EUR al año: el PIB mundial de 110,05 billones de EUR por el 0,22 % que cuesta la falta de participación ciudadana. Esta página muestra cómo se compone el 0,22 % a partir del dinero público que se gasta de forma distinta a como elegirían los ciudadanos y le permite cambiar los factores."
+        },
+        "zh": {
+          "name": "公民参与不足损失提示",
+          "description": "首页的公民参与一行显示每年 0.24 万亿 EUR 的潜在损失：110.05 万亿 EUR 的世界国内生产总值乘以公民参与缺失所造成的 0.22%。本页展示这 0.22% 如何由未按公民意愿支出的公共资金构成，并让您更改其驱动因素。"
+        },
+        "ar": {
+          "name": "تلميح الخسارة بسبب غياب مشاركة المواطنين",
+          "description": "يُظهر صف مشاركة المواطنين في الصفحة الرئيسية خسارة محتملة قدرها 0.24 تريليون EUR سنويًا: الناتج المحلي الإجمالي العالمي البالغ 110.05 تريليون EUR مضروبًا في نسبة 0.22 % التي يكلّفها غياب مشاركة المواطنين. تبيّن هذه الصفحة كيف تتكوّن نسبة 0.22 % من المال العام الذي يُنفق بخلاف ما كان المواطنون سيختارونه، وتتيح لك تغيير العوامل المحرّكة."
+        }
+      }
     },
     {
       "name": "citizen participation loss more",
       "description": "What does it cost that the citizens have no direct say in how the public money is spent? Gonçalves compares the Brazilian municipalities with and without participatory budgeting from 1990 to 2004: where the citizens decide on a part of the budget, the municipality spends 2 to 3 percentage points more of its budget on health and sanitation, and 1 to 2 fewer infants die for every 1000 births {source:Gonçalves (2014)}. The calculator reads this shift as the share of a public budget that is spent otherwise than the citizens would choose and applies it to the government spending of the world, which is about 37 % of the world GDP {source:IMF Fiscal Monitor October 2025}. A misallocated euro still buys something; only the part of its value that the citizens would have gained by their own choice is lost, for which the 24 % of the road money that went missing in Indonesian village projects is the proxy {source:Olken (2007)}. Times the world GDP of 2024 {source:IMF World Economic Outlook 2024} this gives the potential loss of citizen participation in trillion EUR per year, the number of the start page table. Change the three shares with the sliders.",
       "from": "citizen participation loss",
       "verb": "has a",
-      "to": "calculator more"
+      "to": "calculator more",
+      "translations": {
+        "de": {
+          "name": "Mehr zum Verlust durch fehlende Bürgerbeteiligung",
+          "description": "Was kostet es, dass die Bürger keine direkte Mitsprache darüber haben, wie das öffentliche Geld ausgegeben wird? Gonçalves vergleicht die brasilianischen Gemeinden mit und ohne Bürgerhaushalt von 1990 bis 2004: Wo die Bürger über einen Teil des Budgets entscheiden, gibt die Gemeinde 2 bis 3 Prozentpunkte mehr ihres Budgets für Gesundheit und Sanitärversorgung aus, und je 1000 Geburten sterben 1 bis 2 Säuglinge weniger {source:Gonçalves (2014)}. Der Rechner liest diese Verschiebung als den Anteil eines öffentlichen Budgets, der anders ausgegeben wird, als die Bürger wählen würden, und wendet ihn auf die Staatsausgaben der Welt an, die etwa 37 % des Welt-BIP betragen {source:IMF Fiscal Monitor October 2025}. Ein fehlallokierter Euro kauft immer noch etwas; verloren geht nur der Teil seines Werts, den die Bürger durch ihre eigene Wahl gewonnen hätten, wofür die 24 % der Straßengelder, die in indonesischen Dorfprojekten verschwanden, als Näherungswert dienen {source:Olken (2007)}. Mal das Welt-BIP von 2024 {source:IWF-Weltwirtschaftsausblick 2024} ergibt dies den potenziellen Verlust durch fehlende Bürgerbeteiligung in Billionen EUR pro Jahr, die Zahl der Tabelle der Startseite. Ändern Sie die drei Anteile mit den Schiebereglern."
+        },
+        "it": {
+          "name": "approfondimento sulla perdita da mancata partecipazione dei cittadini",
+          "description": "Quanto costa che i cittadini non abbiano voce diretta su come viene speso il denaro pubblico? Gonçalves confronta i comuni brasiliani con e senza bilancio partecipativo dal 1990 al 2004: dove i cittadini decidono su una parte del bilancio, il comune spende per la salute e i servizi igienico-sanitari da 2 a 3 punti percentuali in più del suo bilancio e muoiono da 1 a 2 neonati in meno ogni 1000 nascite {source:Gonçalves (2014)}. Il calcolatore interpreta questo spostamento come la quota di un bilancio pubblico spesa diversamente da come sceglierebbero i cittadini e la applica alla spesa pubblica del mondo, che è circa il 37 % del PIL mondiale {source:IMF Fiscal Monitor October 2025}. Un euro mal allocato compra comunque qualcosa; si perde solo la parte del suo valore che i cittadini avrebbero guadagnato con la propria scelta, per la quale si usa come approssimazione il 24 % dei fondi stradali scomparsi nei progetti dei villaggi indonesiani {source:Olken (2007)}. Moltiplicato per il PIL mondiale del 2024 {source:FMI Prospettive dell'economia mondiale 2024}, ciò dà la perdita potenziale da mancata partecipazione dei cittadini in mila miliardi di EUR all'anno, il numero della tabella della pagina iniziale. Modifichi le tre quote con i cursori."
+        },
+        "fr": {
+          "name": "en savoir plus sur la perte due au manque de participation citoyenne",
+          "description": "Combien coûte le fait que les citoyens n'aient pas directement leur mot à dire sur la manière dont l'argent public est dépensé ? Gonçalves compare les communes brésiliennes avec et sans budget participatif de 1990 à 2004 : là où les citoyens décident d'une partie du budget, la commune consacre 2 à 3 points de pourcentage de plus de son budget à la santé et à l'assainissement, et 1 à 2 nourrissons de moins meurent pour 1000 naissances {source:Gonçalves (2014)}. Le calculateur interprète ce déplacement comme la part d'un budget public dépensée autrement que les citoyens ne le choisiraient et l'applique aux dépenses publiques du monde, qui représentent environ 37 % du PIB mondial {source:IMF Fiscal Monitor October 2025}. Un euro mal alloué achète encore quelque chose ; seule est perdue la partie de sa valeur que les citoyens auraient gagnée par leur propre choix, pour laquelle les 24 % de l'argent des routes qui ont disparu dans des projets villageois indonésiens servent d'approximation {source:Olken (2007)}. Multiplié par le PIB mondial de 2024 {source:FMI Perspectives de l'économie mondiale 2024}, cela donne la perte potentielle due au manque de participation citoyenne en billions d'EUR par an, le chiffre du tableau de la page d'accueil. Modifiez les trois parts avec les curseurs."
+        },
+        "es": {
+          "name": "más sobre la pérdida por falta de participación ciudadana",
+          "description": "¿Cuánto cuesta que los ciudadanos no tengan voz directa sobre cómo se gasta el dinero público? Gonçalves compara los municipios brasileños con y sin presupuesto participativo de 1990 a 2004: donde los ciudadanos deciden sobre una parte del presupuesto, el municipio destina entre 2 y 3 puntos porcentuales más de su presupuesto a salud y saneamiento, y mueren entre 1 y 2 lactantes menos por cada 1000 nacimientos {source:Gonçalves (2014)}. La calculadora interpreta este desplazamiento como la cuota de un presupuesto público que se gasta de forma distinta a como elegirían los ciudadanos y la aplica al gasto público del mundo, que es de alrededor del 37 % del PIB mundial {source:IMF Fiscal Monitor October 2025}. Un euro mal asignado sigue comprando algo; solo se pierde la parte de su valor que los ciudadanos habrían ganado con su propia elección, para la cual se toma como aproximación el 24 % del dinero para carreteras que desapareció en proyectos de aldeas indonesias {source:Olken (2007)}. Multiplicado por el PIB mundial de 2024 {source:FMI Perspectivas de la economía mundial 2024}, esto da la pérdida potencial por falta de participación ciudadana en billones de EUR al año, la cifra de la tabla de la página de inicio. Cambie las tres cuotas con los controles deslizantes."
+        },
+        "zh": {
+          "name": "公民参与不足损失详情",
+          "description": "公民对公共资金如何支出没有直接发言权，这会造成多大代价？Gonçalves 比较了 1990 年至 2004 年间实行和未实行参与式预算的巴西各市：在公民对部分预算作出决定的地方，市政府将其预算中多 2 至 3 个百分点用于卫生和环境卫生设施，每 1000 名新生儿中死亡的婴儿减少 1 至 2 人 {source:Gonçalves (2014)}。计算器将这一转移解读为未按公民意愿支出的公共预算份额，并将其应用于全世界的政府支出，后者约占世界国内生产总值的 37% {source:IMF Fiscal Monitor October 2025}。错配的一欧元仍能买到东西；损失的只是公民本可通过自己的选择获得的那部分价值，以印度尼西亚村庄项目中下落不明的 24% 道路资金作为替代指标 {source:Olken (2007)}。乘以 2024 年世界国内生产总值 {source:国际货币基金组织《世界经济展望》2024}，即得到以每年万亿 EUR 计的公民参与不足潜在损失，也就是首页表格中的数字。请用滑块更改这三个份额。"
+        },
+        "ar": {
+          "name": "المزيد عن الخسارة بسبب غياب مشاركة المواطنين",
+          "description": "كم يكلّف ألّا يكون للمواطنين رأي مباشر في كيفية إنفاق المال العام؟ يقارن Gonçalves البلديات البرازيلية التي تعتمد الموازنة التشاركية بتلك التي لا تعتمدها من 1990 إلى 2004: فحيث يقرر المواطنون بشأن جزء من الميزانية، تنفق البلدية على الصحة والصرف الصحي حصة من ميزانيتها أعلى بمقدار 2 إلى 3 نقاط مئوية، ويموت عدد أقل من الرضع بمقدار 1 إلى 2 لكل 1000 ولادة {source:Gonçalves (2014)}. وتقرأ الحاسبة هذا التحول على أنه حصة الميزانية العامة التي تُنفق بخلاف ما كان المواطنون سيختارونه، وتطبّقها على الإنفاق الحكومي في العالم، الذي يبلغ نحو 37 % من الناتج المحلي الإجمالي العالمي {source:IMF Fiscal Monitor October 2025}. ولا يزال اليورو المخصص خطأً يشتري شيئًا؛ ولا يُفقد إلا جزء قيمته الذي كان المواطنون سيكسبونه باختيارهم، وتُتخذ نسبة 24 % من أموال الطرق التي اختفت في مشاريع القرى الإندونيسية مؤشرًا تقريبيًا له {source:Olken (2007)}. وبضرب ذلك في الناتج المحلي الإجمالي العالمي لعام 2024 {source:صندوق النقد الدولي - آفاق الاقتصاد العالمي 2024} نحصل على الخسارة المحتملة بسبب غياب مشاركة المواطنين بتريليون EUR سنويًا، وهي رقم جدول الصفحة الرئيسية. غيّر الحصص الثلاث باستخدام المنزلقات."
+        }
+      }
     },
     {
       "name": "citizen participation loss sources",
       "description": "{source:Gonçalves (2014)}{source:IMF Fiscal Monitor October 2025}{source:Olken (2007)}{source:IMF World Economic Outlook 2024}{source:Feld & Matsusaka (2003)}{source:Frey & Stutzer (2000)}",
       "from": "citizen participation loss",
       "verb": "has a",
-      "to": "calculator sources"
+      "to": "calculator sources",
+      "translations": {
+        "de": {
+          "name": "Quellen des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "{source:Gonçalves (2014)}{source:IMF Fiscal Monitor October 2025}{source:Olken (2007)}{source:IWF-Weltwirtschaftsausblick 2024}{source:Feld & Matsusaka (2003)}{source:Frey & Stutzer (2000)}"
+        },
+        "it": {
+          "name": "fonti della perdita da mancata partecipazione dei cittadini",
+          "description": "{source:Gonçalves (2014)}{source:IMF Fiscal Monitor October 2025}{source:Olken (2007)}{source:FMI Prospettive dell'economia mondiale 2024}{source:Feld & Matsusaka (2003)}{source:Frey & Stutzer (2000)}"
+        },
+        "fr": {
+          "name": "sources de la perte due au manque de participation citoyenne",
+          "description": "{source:Gonçalves (2014)}{source:IMF Fiscal Monitor October 2025}{source:Olken (2007)}{source:FMI Perspectives de l'économie mondiale 2024}{source:Feld & Matsusaka (2003)}{source:Frey & Stutzer (2000)}"
+        },
+        "es": {
+          "name": "fuentes de la pérdida por falta de participación ciudadana",
+          "description": "{source:Gonçalves (2014)}{source:IMF Fiscal Monitor October 2025}{source:Olken (2007)}{source:FMI Perspectivas de la economía mundial 2024}{source:Feld & Matsusaka (2003)}{source:Frey & Stutzer (2000)}"
+        },
+        "zh": {
+          "name": "公民参与不足损失来源",
+          "description": "{source:Gonçalves (2014)}{source:IMF Fiscal Monitor October 2025}{source:Olken (2007)}{source:国际货币基金组织《世界经济展望》2024}{source:Feld & Matsusaka (2003)}{source:Frey & Stutzer (2000)}"
+        },
+        "ar": {
+          "name": "مصادر الخسارة بسبب غياب مشاركة المواطنين",
+          "description": "{source:Gonçalves (2014)}{source:IMF Fiscal Monitor October 2025}{source:Olken (2007)}{source:صندوق النقد الدولي - آفاق الاقتصاد العالمي 2024}{source:Feld & Matsusaka (2003)}{source:Frey & Stutzer (2000)}"
+        }
+      }
     },
     {
       "name": "citizen participation loss inputs",
       "from": "citizen participation loss",
       "verb": "has a",
-      "to": "calculator input"
+      "to": "calculator input",
+      "translations": {
+        "de": {
+          "name": "Eingaben des Verlusts durch fehlende Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "input della perdita da mancata partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "saisies de la perte due au manque de participation citoyenne"
+        },
+        "es": {
+          "name": "entradas de la pérdida por falta de participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与不足损失输入项"
+        },
+        "ar": {
+          "name": "مدخلات الخسارة بسبب غياب مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "citizen participation loss inputs label",
       "description": "Your assumptions",
       "from": "citizen participation loss inputs",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingaben des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "Ihre Annahmen"
+        },
+        "it": {
+          "name": "etichetta degli input della perdita da mancata partecipazione dei cittadini",
+          "description": "Le Sue ipotesi"
+        },
+        "fr": {
+          "name": "libellé des saisies de la perte due au manque de participation citoyenne",
+          "description": "Vos hypothèses"
+        },
+        "es": {
+          "name": "etiqueta de las entradas de la pérdida por falta de participación ciudadana",
+          "description": "Sus supuestos"
+        },
+        "zh": {
+          "name": "公民参与不足损失输入项标签",
+          "description": "您的假设"
+        },
+        "ar": {
+          "name": "تسمية مدخلات الخسارة بسبب غياب مشاركة المواطنين",
+          "description": "افتراضاتك"
+        }
+      }
     },
     {
       "name": "citizen participation loss input spending share",
       "from": "citizen participation loss inputs",
       "verb": "has a",
-      "to": "citizen participation loss spending share"
+      "to": "citizen participation loss spending share",
+      "translations": {
+        "de": {
+          "name": "Eingabe Ausgabenanteil des Verlusts durch fehlende Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "input quota di spesa della perdita da mancata partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "saisie part des dépenses de la perte due au manque de participation citoyenne"
+        },
+        "es": {
+          "name": "entrada cuota del gasto de la pérdida por falta de participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与不足损失支出份额输入项"
+        },
+        "ar": {
+          "name": "مدخل حصة الإنفاق للخسارة بسبب غياب مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "citizen participation loss input spending share label",
       "description": "Government spending as share of the world GDP",
       "from": "citizen participation loss input spending share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Ausgabenanteil des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "Staatsausgaben als Anteil am Welt-BIP"
+        },
+        "it": {
+          "name": "etichetta dell'input quota di spesa della perdita da mancata partecipazione dei cittadini",
+          "description": "Spesa pubblica come quota del PIL mondiale"
+        },
+        "fr": {
+          "name": "libellé de la saisie part des dépenses de la perte due au manque de participation citoyenne",
+          "description": "Dépenses publiques en part du PIB mondial"
+        },
+        "es": {
+          "name": "etiqueta de la entrada cuota del gasto de la pérdida por falta de participación ciudadana",
+          "description": "Gasto público como cuota del PIB mundial"
+        },
+        "zh": {
+          "name": "公民参与不足损失支出份额输入项标签",
+          "description": "政府支出占世界国内生产总值的份额"
+        },
+        "ar": {
+          "name": "تسمية مدخل حصة الإنفاق للخسارة بسبب غياب مشاركة المواطنين",
+          "description": "الإنفاق الحكومي كحصة من الناتج المحلي الإجمالي العالمي"
+        }
+      }
     },
     {
       "name": "citizen participation loss input spending share hint",
       "description": "General government expenditure 2024 in percent of GDP: 40.8 in the advanced economies, 32.0 in the emerging market and middle-income economies and 17.9 in the low-income developing countries {source:IMF Fiscal Monitor October 2025}; weighted by their assumed share of the world GDP about 37 %",
       "from": "citizen participation loss input spending share",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Ausgabenanteil des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "Ausgaben des Gesamtstaats 2024 in Prozent des BIP: 40,8 in den fortgeschrittenen Volkswirtschaften, 32,0 in den Schwellenländern und Volkswirtschaften mit mittlerem Einkommen und 17,9 in den Entwicklungsländern mit niedrigem Einkommen {source:IMF Fiscal Monitor October 2025}; gewichtet mit ihrem angenommenen Anteil am Welt-BIP etwa 37 %"
+        },
+        "it": {
+          "name": "suggerimento dell'input quota di spesa della perdita da mancata partecipazione dei cittadini",
+          "description": "Spesa delle amministrazioni pubbliche 2024 in percentuale del PIL: 40,8 nelle economie avanzate, 32,0 nelle economie dei mercati emergenti e a reddito medio e 17,9 nei paesi in via di sviluppo a basso reddito {source:IMF Fiscal Monitor October 2025}; ponderata con la loro quota ipotizzata del PIL mondiale, circa il 37 %"
+        },
+        "fr": {
+          "name": "indication de la saisie part des dépenses de la perte due au manque de participation citoyenne",
+          "description": "Dépenses des administrations publiques 2024 en pourcentage du PIB : 40,8 dans les économies avancées, 32,0 dans les pays émergents et à revenu intermédiaire et 17,9 dans les pays en développement à faible revenu {source:IMF Fiscal Monitor October 2025} ; pondérées par leur part supposée du PIB mondial, environ 37 %"
+        },
+        "es": {
+          "name": "indicación de la entrada cuota del gasto de la pérdida por falta de participación ciudadana",
+          "description": "Gasto de las administraciones públicas 2024 en porcentaje del PIB: 40,8 en las economías avanzadas, 32,0 en las economías de mercados emergentes y de ingreso mediano y 17,9 en los países en desarrollo de ingreso bajo {source:IMF Fiscal Monitor October 2025}; ponderado por su cuota supuesta del PIB mundial, alrededor del 37 %"
+        },
+        "zh": {
+          "name": "公民参与不足损失支出份额输入项提示",
+          "description": "2024 年广义政府支出占国内生产总值的百分比：发达经济体为 40.8，新兴市场和中等收入经济体为 32.0，低收入发展中国家为 17.9 {source:IMF Fiscal Monitor October 2025}；按其假设的世界国内生产总值份额加权约为 37%"
+        },
+        "ar": {
+          "name": "تلميح مدخل حصة الإنفاق للخسارة بسبب غياب مشاركة المواطنين",
+          "description": "إنفاق الحكومة العامة في 2024 كنسبة مئوية من الناتج المحلي الإجمالي: 40.8 في الاقتصادات المتقدمة، و32.0 في اقتصادات الأسواق الصاعدة والاقتصادات متوسطة الدخل، و17.9 في البلدان النامية منخفضة الدخل {source:IMF Fiscal Monitor October 2025}؛ ومرجّحًا بحصتها المفترضة من الناتج المحلي الإجمالي العالمي يبلغ نحو 37 %"
+        }
+      }
     },
     {
       "name": "citizen participation loss input spending share slider",
       "from": "citizen participation loss input spending share",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Ausgabenanteil des Verlusts durch fehlende Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "cursore dell'input quota di spesa della perdita da mancata partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "curseur de la saisie part des dépenses de la perte due au manque de participation citoyenne"
+        },
+        "es": {
+          "name": "control deslizante de la entrada cuota del gasto de la pérdida por falta de participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与不足损失支出份额输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل حصة الإنفاق للخسارة بسبب غياب مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "citizen participation loss input spending share tag",
       "description": "IMF 17.9-40.8 % by group",
       "from": "citizen participation loss input spending share",
       "verb": "has a",
-      "to": "calculator tag"
+      "to": "calculator tag",
+      "translations": {
+        "de": {
+          "name": "Markierung der Eingabe Ausgabenanteil des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "IWF 17,9-40,8 % nach Gruppe"
+        },
+        "it": {
+          "name": "contrassegno dell'input quota di spesa della perdita da mancata partecipazione dei cittadini",
+          "description": "FMI 17,9-40,8 % per gruppo"
+        },
+        "fr": {
+          "name": "étiquette de la saisie part des dépenses de la perte due au manque de participation citoyenne",
+          "description": "FMI 17,9-40,8 % selon le groupe"
+        },
+        "es": {
+          "name": "marca de la entrada cuota del gasto de la pérdida por falta de participación ciudadana",
+          "description": "FMI 17,9-40,8 % según el grupo"
+        },
+        "zh": {
+          "name": "公民参与不足损失支出份额输入项标记",
+          "description": "国际货币基金组织 17.9-40.8%，按国家组"
+        },
+        "ar": {
+          "name": "وسم مدخل حصة الإنفاق للخسارة بسبب غياب مشاركة المواطنين",
+          "description": "صندوق النقد الدولي 17.9-40.8 % حسب المجموعة"
+        }
+      }
     },
     {
       "name": "citizen participation loss input misallocated share",
       "from": "citizen participation loss inputs",
       "verb": "has a",
-      "to": "citizen participation loss misallocated share"
+      "to": "citizen participation loss misallocated share",
+      "translations": {
+        "de": {
+          "name": "Eingabe fehlallokierter Anteil des Verlusts durch fehlende Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "input quota mal allocata della perdita da mancata partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "saisie part mal allouée de la perte due au manque de participation citoyenne"
+        },
+        "es": {
+          "name": "entrada cuota mal asignada de la pérdida por falta de participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与不足损失错配份额输入项"
+        },
+        "ar": {
+          "name": "مدخل الحصة المخصصة خطأً للخسارة بسبب غياب مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "citizen participation loss input misallocated share label",
       "description": "Share of the public budget spent otherwise than the citizens would choose",
       "from": "citizen participation loss input misallocated share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe fehlallokierter Anteil des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "Anteil des öffentlichen Budgets, der anders ausgegeben wird, als die Bürger wählen würden"
+        },
+        "it": {
+          "name": "etichetta dell'input quota mal allocata della perdita da mancata partecipazione dei cittadini",
+          "description": "Quota del bilancio pubblico spesa diversamente da come sceglierebbero i cittadini"
+        },
+        "fr": {
+          "name": "libellé de la saisie part mal allouée de la perte due au manque de participation citoyenne",
+          "description": "Part du budget public dépensée autrement que les citoyens ne le choisiraient"
+        },
+        "es": {
+          "name": "etiqueta de la entrada cuota mal asignada de la pérdida por falta de participación ciudadana",
+          "description": "Cuota del presupuesto público gastada de forma distinta a como elegirían los ciudadanos"
+        },
+        "zh": {
+          "name": "公民参与不足损失错配份额输入项标签",
+          "description": "未按公民意愿支出的公共预算份额"
+        },
+        "ar": {
+          "name": "تسمية مدخل الحصة المخصصة خطأً للخسارة بسبب غياب مشاركة المواطنين",
+          "description": "حصة الميزانية العامة التي تُنفق بخلاف ما كان المواطنون سيختارونه"
+        }
+      }
     },
     {
       "name": "citizen participation loss input misallocated share hint",
       "description": "Participatory budgeting raises the share of the municipal budget spent on health and sanitation by 2 to 3 percentage points, 20 to 30 % of this budget share in 1990 {source:Gonçalves (2014)}; only the one shift that the study measures is counted",
       "from": "citizen participation loss input misallocated share",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe fehlallokierter Anteil des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "Der Bürgerhaushalt erhöht den Anteil des Gemeindebudgets für Gesundheit und Sanitärversorgung um 2 bis 3 Prozentpunkte, 20 bis 30 % dieses Budgetanteils im Jahr 1990 {source:Gonçalves (2014)}; nur die eine Verschiebung, die die Studie misst, wird gezählt"
+        },
+        "it": {
+          "name": "suggerimento dell'input quota mal allocata della perdita da mancata partecipazione dei cittadini",
+          "description": "Il bilancio partecipativo aumenta di 2-3 punti percentuali la quota del bilancio comunale spesa per la salute e i servizi igienico-sanitari, il 20-30 % di questa quota di bilancio nel 1990 {source:Gonçalves (2014)}; viene contato solo l'unico spostamento che lo studio misura"
+        },
+        "fr": {
+          "name": "indication de la saisie part mal allouée de la perte due au manque de participation citoyenne",
+          "description": "Le budget participatif augmente de 2 à 3 points de pourcentage la part du budget municipal consacrée à la santé et à l'assainissement, soit 20 à 30 % de cette part du budget en 1990 {source:Gonçalves (2014)} ; seul le déplacement que l'étude mesure est compté"
+        },
+        "es": {
+          "name": "indicación de la entrada cuota mal asignada de la pérdida por falta de participación ciudadana",
+          "description": "El presupuesto participativo aumenta entre 2 y 3 puntos porcentuales la proporción del presupuesto municipal destinada a salud y saneamiento, entre el 20 y el 30 % de esta cuota del presupuesto en 1990 {source:Gonçalves (2014)}; solo se cuenta el único desplazamiento que mide el estudio"
+        },
+        "zh": {
+          "name": "公民参与不足损失错配份额输入项提示",
+          "description": "参与式预算使市级预算中用于卫生和环境卫生设施的份额提高 2 至 3 个百分点，相当于 1990 年该预算份额的 20% 至 30% {source:Gonçalves (2014)}；只计入该研究所测量的这一种转移"
+        },
+        "ar": {
+          "name": "تلميح مدخل الحصة المخصصة خطأً للخسارة بسبب غياب مشاركة المواطنين",
+          "description": "ترفع الموازنة التشاركية حصة ميزانية البلدية المنفقة على الصحة والصرف الصحي بمقدار 2 إلى 3 نقاط مئوية، أي 20 إلى 30 % من حصة الميزانية هذه في 1990 {source:Gonçalves (2014)}؛ ولا يُحتسب إلا التحول الوحيد الذي تقيسه الدراسة"
+        }
+      }
     },
     {
       "name": "citizen participation loss input misallocated share slider",
       "from": "citizen participation loss input misallocated share",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe fehlallokierter Anteil des Verlusts durch fehlende Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "cursore dell'input quota mal allocata della perdita da mancata partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "curseur de la saisie part mal allouée de la perte due au manque de participation citoyenne"
+        },
+        "es": {
+          "name": "control deslizante de la entrada cuota mal asignada de la pérdida por falta de participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与不足损失错配份额输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل الحصة المخصصة خطأً للخسارة بسبب غياب مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "citizen participation loss input misallocated share tag",
       "description": "measured 2-3 %",
       "from": "citizen participation loss input misallocated share",
       "verb": "has a",
-      "to": "calculator tag"
+      "to": "calculator tag",
+      "translations": {
+        "de": {
+          "name": "Markierung der Eingabe fehlallokierter Anteil des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "gemessen 2-3 %"
+        },
+        "it": {
+          "name": "contrassegno dell'input quota mal allocata della perdita da mancata partecipazione dei cittadini",
+          "description": "misurato 2-3 %"
+        },
+        "fr": {
+          "name": "étiquette de la saisie part mal allouée de la perte due au manque de participation citoyenne",
+          "description": "mesuré 2-3 %"
+        },
+        "es": {
+          "name": "marca de la entrada cuota mal asignada de la pérdida por falta de participación ciudadana",
+          "description": "medido 2-3 %"
+        },
+        "zh": {
+          "name": "公民参与不足损失错配份额输入项标记",
+          "description": "实测 2-3%"
+        },
+        "ar": {
+          "name": "وسم مدخل الحصة المخصصة خطأً للخسارة بسبب غياب مشاركة المواطنين",
+          "description": "مقيس 2-3 %"
+        }
+      }
     },
     {
       "name": "citizen participation loss input misallocated share order",
       "from": "citizen participation loss input misallocated share",
       "verb": "is follower of",
-      "to": "citizen participation loss input spending share"
+      "to": "citizen participation loss input spending share",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Eingabe fehlallokierter Anteil des Verlusts durch fehlende Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "ordine dell'input quota mal allocata della perdita da mancata partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "ordre de la saisie part mal allouée de la perte due au manque de participation citoyenne"
+        },
+        "es": {
+          "name": "orden de la entrada cuota mal asignada de la pérdida por falta de participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与不足损失错配份额输入项顺序"
+        },
+        "ar": {
+          "name": "ترتيب مدخل الحصة المخصصة خطأً للخسارة بسبب غياب مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "citizen participation loss input lost value share",
       "from": "citizen participation loss inputs",
       "verb": "has a",
-      "to": "citizen participation loss lost value share"
+      "to": "citizen participation loss lost value share",
+      "translations": {
+        "de": {
+          "name": "Eingabe Wertverlustanteil des Verlusts durch fehlende Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "input quota di valore perso della perdita da mancata partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "saisie part de valeur perdue de la perte due au manque de participation citoyenne"
+        },
+        "es": {
+          "name": "entrada cuota de valor perdido de la pérdida por falta de participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与不足损失价值流失份额输入项"
+        },
+        "ar": {
+          "name": "مدخل حصة القيمة المفقودة للخسارة بسبب غياب مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "citizen participation loss input lost value share label",
       "description": "Share of the value of a misallocated euro that is lost",
       "from": "citizen participation loss input lost value share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Wertverlustanteil des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "Anteil des Werts eines fehlallokierten Euro, der verloren geht"
+        },
+        "it": {
+          "name": "etichetta dell'input quota di valore perso della perdita da mancata partecipazione dei cittadini",
+          "description": "Quota del valore di un euro mal allocato che va persa"
+        },
+        "fr": {
+          "name": "libellé de la saisie part de valeur perdue de la perte due au manque de participation citoyenne",
+          "description": "Part de la valeur d'un euro mal alloué qui est perdue"
+        },
+        "es": {
+          "name": "etiqueta de la entrada cuota de valor perdido de la pérdida por falta de participación ciudadana",
+          "description": "Cuota del valor de un euro mal asignado que se pierde"
+        },
+        "zh": {
+          "name": "公民参与不足损失价值流失份额输入项标签",
+          "description": "错配的一欧元中损失的价值份额"
+        },
+        "ar": {
+          "name": "تسمية مدخل حصة القيمة المفقودة للخسارة بسبب غياب مشاركة المواطنين",
+          "description": "حصة قيمة اليورو المخصص خطأً التي تُفقد"
+        }
+      }
     },
     {
       "name": "citizen participation loss input lost value share hint",
       "description": "A misallocated euro still buys something, but less of what the citizens need; no study states the lost part, so the 24 % of the road money that went missing in Indonesian village projects is the proxy {source:Olken (2007)}",
       "from": "citizen participation loss input lost value share",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Wertverlustanteil des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "Ein fehlallokierter Euro kauft immer noch etwas, aber weniger von dem, was die Bürger brauchen; keine Studie nennt den verlorenen Teil, deshalb dienen die 24 % der Straßengelder, die in indonesischen Dorfprojekten verschwanden, als Näherungswert {source:Olken (2007)}"
+        },
+        "it": {
+          "name": "suggerimento dell'input quota di valore perso della perdita da mancata partecipazione dei cittadini",
+          "description": "Un euro mal allocato compra comunque qualcosa, ma meno di ciò di cui i cittadini hanno bisogno; nessuno studio indica la parte persa, quindi si usa come approssimazione il 24 % dei fondi stradali scomparsi nei progetti dei villaggi indonesiani {source:Olken (2007)}"
+        },
+        "fr": {
+          "name": "indication de la saisie part de valeur perdue de la perte due au manque de participation citoyenne",
+          "description": "Un euro mal alloué achète encore quelque chose, mais moins de ce dont les citoyens ont besoin ; aucune étude n'indique la partie perdue, c'est pourquoi les 24 % de l'argent des routes qui ont disparu dans des projets villageois indonésiens servent d'approximation {source:Olken (2007)}"
+        },
+        "es": {
+          "name": "indicación de la entrada cuota de valor perdido de la pérdida por falta de participación ciudadana",
+          "description": "Un euro mal asignado sigue comprando algo, pero menos de lo que necesitan los ciudadanos; ningún estudio indica la parte perdida, por lo que se toma como aproximación el 24 % del dinero para carreteras que desapareció en proyectos de aldeas indonesias {source:Olken (2007)}"
+        },
+        "zh": {
+          "name": "公民参与不足损失价值流失份额输入项提示",
+          "description": "错配的一欧元仍能买到东西，但买到的公民所需之物更少；没有研究给出损失的部分，因此以印度尼西亚村庄项目中下落不明的 24% 道路资金作为替代指标 {source:Olken (2007)}"
+        },
+        "ar": {
+          "name": "تلميح مدخل حصة القيمة المفقودة للخسارة بسبب غياب مشاركة المواطنين",
+          "description": "لا يزال اليورو المخصص خطأً يشتري شيئًا، لكنه يشتري أقل مما يحتاجه المواطنون؛ ولا تذكر أي دراسة الجزء المفقود، لذا تُتخذ نسبة 24 % من أموال الطرق التي اختفت في مشاريع القرى الإندونيسية مؤشرًا تقريبيًا {source:Olken (2007)}"
+        }
+      }
     },
     {
       "name": "citizen participation loss input lost value share slider",
       "from": "citizen participation loss input lost value share",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Wertverlustanteil des Verlusts durch fehlende Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "cursore dell'input quota di valore perso della perdita da mancata partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "curseur de la saisie part de valeur perdue de la perte due au manque de participation citoyenne"
+        },
+        "es": {
+          "name": "control deslizante de la entrada cuota de valor perdido de la pérdida por falta de participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与不足损失价值流失份额输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل حصة القيمة المفقودة للخسارة بسبب غياب مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "citizen participation loss input lost value share order",
       "from": "citizen participation loss input lost value share",
       "verb": "is follower of",
-      "to": "citizen participation loss input misallocated share"
+      "to": "citizen participation loss input misallocated share",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Eingabe Wertverlustanteil des Verlusts durch fehlende Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "ordine dell'input quota di valore perso della perdita da mancata partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "ordre de la saisie part de valeur perdue de la perte due au manque de participation citoyenne"
+        },
+        "es": {
+          "name": "orden de la entrada cuota de valor perdido de la pérdida por falta de participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与不足损失价值流失份额输入项顺序"
+        },
+        "ar": {
+          "name": "ترتيب مدخل حصة القيمة المفقودة للخسارة بسبب غياب مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "citizen participation loss assumptions",
       "from": "citizen participation loss",
       "verb": "has a",
-      "to": "calculator assumption"
+      "to": "calculator assumption",
+      "translations": {
+        "de": {
+          "name": "Annahmen des Verlusts durch fehlende Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "ipotesi della perdita da mancata partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "hypothèses de la perte due au manque de participation citoyenne"
+        },
+        "es": {
+          "name": "supuestos de la pérdida por falta de participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与不足损失假设"
+        },
+        "ar": {
+          "name": "افتراضات الخسارة بسبب غياب مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "citizen participation loss assumptions label",
       "description": "Assumptions",
       "from": "citizen participation loss assumptions",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Annahmen des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "Annahmen"
+        },
+        "it": {
+          "name": "etichetta delle ipotesi della perdita da mancata partecipazione dei cittadini",
+          "description": "Ipotesi"
+        },
+        "fr": {
+          "name": "libellé des hypothèses de la perte due au manque de participation citoyenne",
+          "description": "Hypothèses"
+        },
+        "es": {
+          "name": "etiqueta de los supuestos de la pérdida por falta de participación ciudadana",
+          "description": "Supuestos"
+        },
+        "zh": {
+          "name": "公民参与不足损失假设标签",
+          "description": "假设"
+        },
+        "ar": {
+          "name": "تسمية افتراضات الخسارة بسبب غياب مشاركة المواطنين",
+          "description": "الافتراضات"
+        }
+      }
     },
     {
       "name": "citizen participation loss assumption world GDP",
       "from": "citizen participation loss assumptions",
       "verb": "has a",
-      "to": "world GDP"
+      "to": "world GDP",
+      "translations": {
+        "de": {
+          "name": "Annahme Welt-BIP des Verlusts durch fehlende Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "ipotesi PIL mondiale della perdita da mancata partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "hypothèse PIB mondial de la perte due au manque de participation citoyenne"
+        },
+        "es": {
+          "name": "supuesto PIB mundial de la pérdida por falta de participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与不足损失世界国内生产总值假设"
+        },
+        "ar": {
+          "name": "افتراض الناتج المحلي الإجمالي العالمي للخسارة بسبب غياب مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "citizen participation loss assumption world GDP label",
       "description": "World GDP 2024",
       "from": "citizen participation loss assumption world GDP",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Annahme Welt-BIP des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "Welt-BIP 2024"
+        },
+        "it": {
+          "name": "etichetta dell'ipotesi PIL mondiale della perdita da mancata partecipazione dei cittadini",
+          "description": "PIL mondiale 2024"
+        },
+        "fr": {
+          "name": "libellé de l'hypothèse PIB mondial de la perte due au manque de participation citoyenne",
+          "description": "PIB mondial 2024"
+        },
+        "es": {
+          "name": "etiqueta del supuesto PIB mundial de la pérdida por falta de participación ciudadana",
+          "description": "PIB mundial 2024"
+        },
+        "zh": {
+          "name": "公民参与不足损失世界国内生产总值假设标签",
+          "description": "2024 年世界国内生产总值"
+        },
+        "ar": {
+          "name": "تسمية افتراض الناتج المحلي الإجمالي العالمي للخسارة بسبب غياب مشاركة المواطنين",
+          "description": "الناتج المحلي الإجمالي العالمي 2024"
+        }
+      }
     },
     {
       "name": "citizen participation loss assumption world GDP hint",
       "description": "Trillion EUR; the IMF value of 2024 that the start page uses for every problem, which the IMF states in US dollars {source:IMF World Economic Outlook 2024}",
       "from": "citizen participation loss assumption world GDP",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Annahme Welt-BIP des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "Billionen EUR; der IWF-Wert von 2024, den die Startseite für jedes Problem verwendet und den der IWF in US-Dollar angibt {source:IWF-Weltwirtschaftsausblick 2024}"
+        },
+        "it": {
+          "name": "suggerimento dell'ipotesi PIL mondiale della perdita da mancata partecipazione dei cittadini",
+          "description": "Mila miliardi di EUR; il valore del FMI del 2024 che la pagina iniziale usa per ogni problema e che il FMI indica in dollari USA {source:FMI Prospettive dell'economia mondiale 2024}"
+        },
+        "fr": {
+          "name": "indication de l'hypothèse PIB mondial de la perte due au manque de participation citoyenne",
+          "description": "Billions d'EUR ; la valeur du FMI de 2024 que la page d'accueil utilise pour chaque problème et que le FMI indique en dollars américains {source:FMI Perspectives de l'économie mondiale 2024}"
+        },
+        "es": {
+          "name": "indicación del supuesto PIB mundial de la pérdida por falta de participación ciudadana",
+          "description": "Billones de EUR; el valor del FMI de 2024 que la página de inicio usa para cada problema y que el FMI expresa en dólares estadounidenses {source:FMI Perspectivas de la economía mundial 2024}"
+        },
+        "zh": {
+          "name": "公民参与不足损失世界国内生产总值假设提示",
+          "description": "万亿 EUR；首页对每个问题都使用的国际货币基金组织 2024 年数值，国际货币基金组织以美元公布该数值 {source:国际货币基金组织《世界经济展望》2024}"
+        },
+        "ar": {
+          "name": "تلميح افتراض الناتج المحلي الإجمالي العالمي للخسارة بسبب غياب مشاركة المواطنين",
+          "description": "تريليون EUR؛ قيمة صندوق النقد الدولي لعام 2024 التي تستخدمها الصفحة الرئيسية لكل مشكلة، والتي يذكرها صندوق النقد الدولي بالدولار الأمريكي {source:صندوق النقد الدولي - آفاق الاقتصاد العالمي 2024}"
+        }
+      }
     },
     {
       "name": "citizen participation loss headline",
       "from": "citizen participation loss",
       "verb": "has a",
-      "to": "calculator headline"
+      "to": "calculator headline",
+      "translations": {
+        "de": {
+          "name": "Überschrift des Verlusts durch fehlende Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "titolo della perdita da mancata partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "titre de la perte due au manque de participation citoyenne"
+        },
+        "es": {
+          "name": "titular de la pérdida por falta de participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与不足损失标题"
+        },
+        "ar": {
+          "name": "العنوان الرئيسي للخسارة بسبب غياب مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "citizen participation loss headline label",
       "description": "Potential loss of missing citizen participation per year",
       "from": "citizen participation loss headline",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "Potenzieller Verlust durch fehlende Bürgerbeteiligung pro Jahr"
+        },
+        "it": {
+          "name": "etichetta del titolo della perdita da mancata partecipazione dei cittadini",
+          "description": "Perdita potenziale da mancata partecipazione dei cittadini all'anno"
+        },
+        "fr": {
+          "name": "libellé du titre de la perte due au manque de participation citoyenne",
+          "description": "Perte potentielle due au manque de participation citoyenne par an"
+        },
+        "es": {
+          "name": "etiqueta del titular de la pérdida por falta de participación ciudadana",
+          "description": "Pérdida potencial por falta de participación ciudadana al año"
+        },
+        "zh": {
+          "name": "公民参与不足损失标题标签",
+          "description": "每年公民参与缺失造成的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية العنوان الرئيسي للخسارة بسبب غياب مشاركة المواطنين",
+          "description": "الخسارة المحتملة بسبب غياب مشاركة المواطنين سنويًا"
+        }
+      }
     },
     {
       "name": "citizen participation loss headline hint",
       "description": "The governments spend {result:citizen participation loss spending share:0} % of the world GDP. If {result:citizen participation loss misallocated share:1} % of it goes to other purposes than the citizens would choose, {result:citizen participation loss misallocated spending:2} % of the world GDP is misallocated. With {result:citizen participation loss lost value share:1} % of its value lost the world loses {result:citizen participation loss GDP share:2} % of its GDP or {result:citizen participation loss per year:2} trillion EUR per year. The start page table shows 0.24 trillion EUR per year, the world GDP of 110.05 trillion EUR times 0.22 %.",
       "from": "citizen participation loss headline",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Überschrift des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "Die Staaten geben {result:Ausgabenanteil des Verlusts durch fehlende Bürgerbeteiligung:0} % des Welt-BIP aus. Wenn {result:fehlallokierter Anteil des Verlusts durch fehlende Bürgerbeteiligung:1} % davon für andere Zwecke verwendet werden, als die Bürger wählen würden, sind {result:fehlallokierte Ausgaben des Verlusts durch fehlende Bürgerbeteiligung:2} % des Welt-BIP fehlallokiert. Bei {result:Wertverlustanteil des Verlusts durch fehlende Bürgerbeteiligung:1} % verlorenem Wert verliert die Welt {result:BIP-Anteil des Verlusts durch fehlende Bürgerbeteiligung:2} % ihres BIP oder {result:Verlust durch fehlende Bürgerbeteiligung pro Jahr:2} Billionen EUR pro Jahr. Die Tabelle der Startseite zeigt 0,24 Billionen EUR pro Jahr, das Welt-BIP von 110,05 Billionen EUR mal 0,22 %."
+        },
+        "it": {
+          "name": "suggerimento del titolo della perdita da mancata partecipazione dei cittadini",
+          "description": "I governi spendono il {result:quota di spesa della perdita da mancata partecipazione dei cittadini:0} % del PIL mondiale. Se il {result:quota mal allocata della perdita da mancata partecipazione dei cittadini:1} % di questa spesa va a scopi diversi da quelli che sceglierebbero i cittadini, il {result:spesa mal allocata della perdita da mancata partecipazione dei cittadini:2} % del PIL mondiale è mal allocato. Con il {result:quota di valore perso della perdita da mancata partecipazione dei cittadini:1} % del suo valore perso, il mondo perde il {result:quota di PIL della perdita da mancata partecipazione dei cittadini:2} % del suo PIL ovvero {result:perdita da mancata partecipazione dei cittadini all'anno:2} mila miliardi di EUR all'anno. La tabella della pagina iniziale mostra 0,24 mila miliardi di EUR all'anno, il PIL mondiale di 110,05 mila miliardi di EUR moltiplicato per lo 0,22 %."
+        },
+        "fr": {
+          "name": "indication du titre de la perte due au manque de participation citoyenne",
+          "description": "Les gouvernements dépensent {result:part des dépenses de la perte due au manque de participation citoyenne:0} % du PIB mondial. Si {result:part mal allouée de la perte due au manque de participation citoyenne:1} % de ces dépenses vont à d'autres fins que celles que les citoyens choisiraient, {result:dépenses mal allouées de la perte due au manque de participation citoyenne:2} % du PIB mondial sont mal alloués. Avec {result:part de valeur perdue de la perte due au manque de participation citoyenne:1} % de leur valeur perdus, le monde perd {result:part du PIB de la perte due au manque de participation citoyenne:2} % de son PIB, soit {result:perte due au manque de participation citoyenne par an:2} billions d'EUR par an. Le tableau de la page d'accueil indique 0,24 billion d'EUR par an, le PIB mondial de 110,05 billions d'EUR multiplié par 0,22 %."
+        },
+        "es": {
+          "name": "indicación del titular de la pérdida por falta de participación ciudadana",
+          "description": "Los gobiernos gastan el {result:cuota del gasto de la pérdida por falta de participación ciudadana:0} % del PIB mundial. Si el {result:cuota mal asignada de la pérdida por falta de participación ciudadana:1} % de ese gasto se destina a otros fines distintos de los que elegirían los ciudadanos, el {result:gasto mal asignado de la pérdida por falta de participación ciudadana:2} % del PIB mundial está mal asignado. Con el {result:cuota de valor perdido de la pérdida por falta de participación ciudadana:1} % de su valor perdido, el mundo pierde el {result:cuota del PIB de la pérdida por falta de participación ciudadana:2} % de su PIB o {result:pérdida por falta de participación ciudadana al año:2} billones de EUR al año. La tabla de la página de inicio muestra 0,24 billones de EUR al año, el PIB mundial de 110,05 billones de EUR por el 0,22 %."
+        },
+        "zh": {
+          "name": "公民参与不足损失标题提示",
+          "description": "各国政府的支出占世界国内生产总值的 {result:公民参与不足损失支出份额:0} %。如果其中 {result:公民参与不足损失错配份额:1} % 被用于公民不会选择的其他用途，则世界国内生产总值的 {result:公民参与不足损失错配支出:2} % 被错配。在其价值损失 {result:公民参与不足损失价值流失份额:1} % 的情况下，世界损失其国内生产总值的 {result:公民参与不足损失国内生产总值份额:2} %，即每年 {result:公民参与不足年度损失:2} 万亿 EUR。首页表格显示每年 0.24 万亿 EUR，即 110.05 万亿 EUR 的世界国内生产总值乘以 0.22 %。"
+        },
+        "ar": {
+          "name": "تلميح العنوان الرئيسي للخسارة بسبب غياب مشاركة المواطنين",
+          "description": "تنفق الحكومات {result:حصة الإنفاق للخسارة بسبب غياب مشاركة المواطنين:0} % من الناتج المحلي الإجمالي العالمي. فإذا ذهب {result:الحصة المخصصة خطأً للخسارة بسبب غياب مشاركة المواطنين:1} % منه إلى أغراض غير تلك التي كان المواطنون سيختارونها، يكون {result:الإنفاق المخصص خطأً للخسارة بسبب غياب مشاركة المواطنين:2} % من الناتج المحلي الإجمالي العالمي مخصصًا خطأً. ومع فقدان {result:حصة القيمة المفقودة للخسارة بسبب غياب مشاركة المواطنين:1} % من قيمته يخسر العالم {result:حصة الناتج المحلي الإجمالي للخسارة بسبب غياب مشاركة المواطنين:2} % من ناتجه المحلي الإجمالي أو {result:خسارة سنوية بسبب غياب مشاركة المواطنين:2} تريليون EUR سنويًا. ويُظهر جدول الصفحة الرئيسية 0.24 تريليون EUR سنويًا، أي الناتج المحلي الإجمالي العالمي البالغ 110.05 تريليون EUR مضروبًا في 0.22 %."
+        }
+      }
     },
     {
       "name": "citizen participation loss headline per year",
       "from": "citizen participation loss headline",
       "verb": "with",
-      "to": "citizen participation loss per year"
+      "to": "citizen participation loss per year",
+      "translations": {
+        "de": {
+          "name": "Überschrift Jahreswert des Verlusts durch fehlende Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "titolo valore annuo della perdita da mancata partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "titre valeur annuelle de la perte due au manque de participation citoyenne"
+        },
+        "es": {
+          "name": "titular valor anual de la pérdida por falta de participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与不足损失标题年度值"
+        },
+        "ar": {
+          "name": "العنوان الرئيسي للقيمة السنوية للخسارة بسبب غياب مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "citizen participation loss headline per year label",
       "description": "Trillion EUR per year",
       "from": "citizen participation loss headline per year",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift Jahreswert des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "Billionen EUR pro Jahr"
+        },
+        "it": {
+          "name": "etichetta del titolo valore annuo della perdita da mancata partecipazione dei cittadini",
+          "description": "Mila miliardi di EUR all'anno"
+        },
+        "fr": {
+          "name": "libellé du titre valeur annuelle de la perte due au manque de participation citoyenne",
+          "description": "Billions d'EUR par an"
+        },
+        "es": {
+          "name": "etiqueta del titular valor anual de la pérdida por falta de participación ciudadana",
+          "description": "Billones de EUR al año"
+        },
+        "zh": {
+          "name": "公民参与不足损失标题年度值标签",
+          "description": "每年万亿 EUR"
+        },
+        "ar": {
+          "name": "تسمية العنوان الرئيسي للقيمة السنوية للخسارة بسبب غياب مشاركة المواطنين",
+          "description": "تريليون EUR سنويًا"
+        }
+      }
     },
     {
       "name": "citizen participation loss headline GDP share",
       "from": "citizen participation loss headline",
       "verb": "with",
-      "to": "citizen participation loss GDP share"
+      "to": "citizen participation loss GDP share",
+      "translations": {
+        "de": {
+          "name": "Überschrift BIP-Anteil des Verlusts durch fehlende Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "titolo quota di PIL della perdita da mancata partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "titre part du PIB de la perte due au manque de participation citoyenne"
+        },
+        "es": {
+          "name": "titular cuota del PIB de la pérdida por falta de participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与不足损失标题国内生产总值份额"
+        },
+        "ar": {
+          "name": "العنوان الرئيسي لحصة الناتج المحلي الإجمالي للخسارة بسبب غياب مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "citizen participation loss headline GDP share label",
       "description": "Share of the world GDP",
       "from": "citizen participation loss headline GDP share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift BIP-Anteil des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "Anteil am Welt-BIP"
+        },
+        "it": {
+          "name": "etichetta del titolo quota di PIL della perdita da mancata partecipazione dei cittadini",
+          "description": "Quota del PIL mondiale"
+        },
+        "fr": {
+          "name": "libellé du titre part du PIB de la perte due au manque de participation citoyenne",
+          "description": "Part du PIB mondial"
+        },
+        "es": {
+          "name": "etiqueta del titular cuota del PIB de la pérdida por falta de participación ciudadana",
+          "description": "Cuota del PIB mundial"
+        },
+        "zh": {
+          "name": "公民参与不足损失标题国内生产总值份额标签",
+          "description": "占世界国内生产总值的比例"
+        },
+        "ar": {
+          "name": "تسمية العنوان الرئيسي لحصة الناتج المحلي الإجمالي للخسارة بسبب غياب مشاركة المواطنين",
+          "description": "الحصة من الناتج المحلي الإجمالي العالمي"
+        }
+      }
     },
     {
       "name": "citizen participation loss headline GDP share order",
       "from": "citizen participation loss headline GDP share",
       "verb": "is follower of",
-      "to": "citizen participation loss headline per year"
+      "to": "citizen participation loss headline per year",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Überschrift BIP-Anteil des Verlusts durch fehlende Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "ordine del titolo quota di PIL della perdita da mancata partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "ordre du titre part du PIB de la perte due au manque de participation citoyenne"
+        },
+        "es": {
+          "name": "orden del titular cuota del PIB de la pérdida por falta de participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与不足损失标题国内生产总值份额顺序"
+        },
+        "ar": {
+          "name": "ترتيب العنوان الرئيسي لحصة الناتج المحلي الإجمالي للخسارة بسبب غياب مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "citizen participation loss headline misallocated spending",
       "from": "citizen participation loss headline",
       "verb": "with",
-      "to": "citizen participation loss misallocated spending"
+      "to": "citizen participation loss misallocated spending",
+      "translations": {
+        "de": {
+          "name": "Überschrift fehlallokierte Ausgaben des Verlusts durch fehlende Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "titolo spesa mal allocata della perdita da mancata partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "titre dépenses mal allouées de la perte due au manque de participation citoyenne"
+        },
+        "es": {
+          "name": "titular gasto mal asignado de la pérdida por falta de participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与不足损失标题错配支出"
+        },
+        "ar": {
+          "name": "العنوان الرئيسي للإنفاق المخصص خطأً للخسارة بسبب غياب مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "citizen participation loss headline misallocated spending label",
       "description": "Misallocated public spending in % of the world GDP",
       "from": "citizen participation loss headline misallocated spending",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift fehlallokierte Ausgaben des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "Fehlallokierte öffentliche Ausgaben in % des Welt-BIP"
+        },
+        "it": {
+          "name": "etichetta del titolo spesa mal allocata della perdita da mancata partecipazione dei cittadini",
+          "description": "Spesa pubblica mal allocata in % del PIL mondiale"
+        },
+        "fr": {
+          "name": "libellé du titre dépenses mal allouées de la perte due au manque de participation citoyenne",
+          "description": "Dépenses publiques mal allouées en % du PIB mondial"
+        },
+        "es": {
+          "name": "etiqueta del titular gasto mal asignado de la pérdida por falta de participación ciudadana",
+          "description": "Gasto público mal asignado en % del PIB mundial"
+        },
+        "zh": {
+          "name": "公民参与不足损失标题错配支出标签",
+          "description": "错配的公共支出占世界国内生产总值的 %"
+        },
+        "ar": {
+          "name": "تسمية العنوان الرئيسي للإنفاق المخصص خطأً للخسارة بسبب غياب مشاركة المواطنين",
+          "description": "الإنفاق العام المخصص خطأً بنسبة % من الناتج المحلي الإجمالي العالمي"
+        }
+      }
     },
     {
       "name": "citizen participation loss headline misallocated spending order",
       "from": "citizen participation loss headline misallocated spending",
       "verb": "is follower of",
-      "to": "citizen participation loss headline GDP share"
+      "to": "citizen participation loss headline GDP share",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Überschrift fehlallokierte Ausgaben des Verlusts durch fehlende Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "ordine del titolo spesa mal allocata della perdita da mancata partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "ordre du titre dépenses mal allouées de la perte due au manque de participation citoyenne"
+        },
+        "es": {
+          "name": "orden del titular gasto mal asignado de la pérdida por falta de participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与不足损失标题错配支出顺序"
+        },
+        "ar": {
+          "name": "ترتيب العنوان الرئيسي للإنفاق المخصص خطأً للخسارة بسبب غياب مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "citizen participation loss columns",
       "from": "citizen participation loss",
       "verb": "has a",
-      "to": "calculator result column"
+      "to": "calculator result column",
+      "translations": {
+        "de": {
+          "name": "Spalten des Verlusts durch fehlende Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "colonne della perdita da mancata partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "colonnes de la perte due au manque de participation citoyenne"
+        },
+        "es": {
+          "name": "columnas de la pérdida por falta de participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与不足损失列"
+        },
+        "ar": {
+          "name": "أعمدة الخسارة بسبب غياب مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "citizen participation loss columns label",
       "description": "How the loss is built",
       "from": "citizen participation loss columns",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Spalten des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "Wie sich der Verlust zusammensetzt"
+        },
+        "it": {
+          "name": "etichetta delle colonne della perdita da mancata partecipazione dei cittadini",
+          "description": "Come si compone la perdita"
+        },
+        "fr": {
+          "name": "libellé des colonnes de la perte due au manque de participation citoyenne",
+          "description": "Comment la perte se construit"
+        },
+        "es": {
+          "name": "etiqueta de las columnas de la pérdida por falta de participación ciudadana",
+          "description": "Cómo se compone la pérdida"
+        },
+        "zh": {
+          "name": "公民参与不足损失列标签",
+          "description": "损失的构成"
+        },
+        "ar": {
+          "name": "تسمية أعمدة الخسارة بسبب غياب مشاركة المواطنين",
+          "description": "كيف تتكوّن الخسارة"
+        }
+      }
     },
     {
       "name": "citizen participation loss column value",
       "from": "citizen participation loss columns",
       "verb": "has a",
-      "to": "value"
+      "to": "value",
+      "translations": {
+        "de": {
+          "name": "Spalte Wert des Verlusts durch fehlende Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "colonna valore della perdita da mancata partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "colonne valeur de la perte due au manque de participation citoyenne"
+        },
+        "es": {
+          "name": "columna valor de la pérdida por falta de participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与不足损失数值列"
+        },
+        "ar": {
+          "name": "عمود القيمة للخسارة بسبب غياب مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "citizen participation loss column value label",
       "description": "Your case",
       "from": "citizen participation loss column value",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Spalte Wert des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "Ihr Fall"
+        },
+        "it": {
+          "name": "etichetta della colonna valore della perdita da mancata partecipazione dei cittadini",
+          "description": "Il Suo caso"
+        },
+        "fr": {
+          "name": "libellé de la colonne valeur de la perte due au manque de participation citoyenne",
+          "description": "Votre cas"
+        },
+        "es": {
+          "name": "etiqueta de la columna valor de la pérdida por falta de participación ciudadana",
+          "description": "Su caso"
+        },
+        "zh": {
+          "name": "公民参与不足损失数值列标签",
+          "description": "您的情况"
+        },
+        "ar": {
+          "name": "تسمية عمود القيمة للخسارة بسبب غياب مشاركة المواطنين",
+          "description": "حالتك"
+        }
+      }
     },
     {
       "name": "citizen participation loss row groups",
       "from": "citizen participation loss",
       "verb": "has a",
-      "to": "calculator row group"
+      "to": "calculator row group",
+      "translations": {
+        "de": {
+          "name": "Zeilengruppen des Verlusts durch fehlende Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "gruppi di righe della perdita da mancata partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "groupes de lignes de la perte due au manque de participation citoyenne"
+        },
+        "es": {
+          "name": "grupos de filas de la pérdida por falta de participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与不足损失行组"
+        },
+        "ar": {
+          "name": "مجموعات الصفوف للخسارة بسبب غياب مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "citizen participation loss rows share",
       "from": "citizen participation loss row groups",
       "verb": "has a",
-      "to": "share"
+      "to": "share",
+      "translations": {
+        "de": {
+          "name": "Zeilen Anteil des Verlusts durch fehlende Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "righe quota della perdita da mancata partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "lignes part de la perte due au manque de participation citoyenne"
+        },
+        "es": {
+          "name": "filas cuota de la pérdida por falta de participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与不足损失份额行"
+        },
+        "ar": {
+          "name": "صفوف الحصة للخسارة بسبب غياب مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "citizen participation loss rows share label",
       "description": "Share of the GDP lost",
       "from": "citizen participation loss rows share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeilen Anteil des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "Verlorener Anteil des BIP"
+        },
+        "it": {
+          "name": "etichetta delle righe quota della perdita da mancata partecipazione dei cittadini",
+          "description": "Quota del PIL persa"
+        },
+        "fr": {
+          "name": "libellé des lignes part de la perte due au manque de participation citoyenne",
+          "description": "Part du PIB perdue"
+        },
+        "es": {
+          "name": "etiqueta de las filas cuota de la pérdida por falta de participación ciudadana",
+          "description": "Cuota del PIB perdida"
+        },
+        "zh": {
+          "name": "公民参与不足损失份额行标签",
+          "description": "损失的国内生产总值份额"
+        },
+        "ar": {
+          "name": "تسمية صفوف الحصة للخسارة بسبب غياب مشاركة المواطنين",
+          "description": "حصة الناتج المحلي الإجمالي المفقودة"
+        }
+      }
     },
     {
       "name": "citizen participation loss row misallocated spending",
       "from": "citizen participation loss rows share",
       "verb": "has a",
-      "to": "citizen participation loss misallocated spending"
+      "to": "citizen participation loss misallocated spending",
+      "translations": {
+        "de": {
+          "name": "Zeile fehlallokierte Ausgaben des Verlusts durch fehlende Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "riga spesa mal allocata della perdita da mancata partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "ligne dépenses mal allouées de la perte due au manque de participation citoyenne"
+        },
+        "es": {
+          "name": "fila gasto mal asignado de la pérdida por falta de participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与不足损失错配支出行"
+        },
+        "ar": {
+          "name": "صف الإنفاق المخصص خطأً للخسارة بسبب غياب مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "citizen participation loss row misallocated spending label",
       "description": "Misallocated public spending",
       "from": "citizen participation loss row misallocated spending",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile fehlallokierte Ausgaben des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "Fehlallokierte öffentliche Ausgaben"
+        },
+        "it": {
+          "name": "etichetta della riga spesa mal allocata della perdita da mancata partecipazione dei cittadini",
+          "description": "Spesa pubblica mal allocata"
+        },
+        "fr": {
+          "name": "libellé de la ligne dépenses mal allouées de la perte due au manque de participation citoyenne",
+          "description": "Dépenses publiques mal allouées"
+        },
+        "es": {
+          "name": "etiqueta de la fila gasto mal asignado de la pérdida por falta de participación ciudadana",
+          "description": "Gasto público mal asignado"
+        },
+        "zh": {
+          "name": "公民参与不足损失错配支出行标签",
+          "description": "错配的公共支出"
+        },
+        "ar": {
+          "name": "تسمية صف الإنفاق المخصص خطأً للخسارة بسبب غياب مشاركة المواطنين",
+          "description": "الإنفاق العام المخصص خطأً"
+        }
+      }
     },
     {
       "name": "citizen participation loss row misallocated spending hint",
       "description": "% of the world GDP: the government spending share times the share spent otherwise than the citizens would choose",
       "from": "citizen participation loss row misallocated spending",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile fehlallokierte Ausgaben des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "% des Welt-BIP: der Anteil der Staatsausgaben mal der Anteil, der anders ausgegeben wird, als die Bürger wählen würden"
+        },
+        "it": {
+          "name": "suggerimento della riga spesa mal allocata della perdita da mancata partecipazione dei cittadini",
+          "description": "% del PIL mondiale: la quota della spesa pubblica per la quota spesa diversamente da come sceglierebbero i cittadini"
+        },
+        "fr": {
+          "name": "indication de la ligne dépenses mal allouées de la perte due au manque de participation citoyenne",
+          "description": "% du PIB mondial : la part des dépenses publiques multipliée par la part dépensée autrement que les citoyens ne le choisiraient"
+        },
+        "es": {
+          "name": "indicación de la fila gasto mal asignado de la pérdida por falta de participación ciudadana",
+          "description": "% del PIB mundial: la cuota del gasto público por la cuota gastada de forma distinta a como elegirían los ciudadanos"
+        },
+        "zh": {
+          "name": "公民参与不足损失错配支出行提示",
+          "description": "占世界国内生产总值的 %：政府支出份额乘以未按公民意愿支出的份额"
+        },
+        "ar": {
+          "name": "تلميح صف الإنفاق المخصص خطأً للخسارة بسبب غياب مشاركة المواطنين",
+          "description": "% من الناتج المحلي الإجمالي العالمي: حصة الإنفاق الحكومي مضروبةً في الحصة التي تُنفق بخلاف ما كان المواطنون سيختارونه"
+        }
+      }
     },
     {
       "name": "citizen participation loss row GDP share",
       "from": "citizen participation loss rows share",
       "verb": "has a",
-      "to": "citizen participation loss GDP share"
+      "to": "citizen participation loss GDP share",
+      "translations": {
+        "de": {
+          "name": "Zeile BIP-Anteil des Verlusts durch fehlende Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "riga quota di PIL della perdita da mancata partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "ligne part du PIB de la perte due au manque de participation citoyenne"
+        },
+        "es": {
+          "name": "fila cuota del PIB de la pérdida por falta de participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与不足损失国内生产总值份额行"
+        },
+        "ar": {
+          "name": "صف حصة الناتج المحلي الإجمالي للخسارة بسبب غياب مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "citizen participation loss row GDP share label",
       "description": "Share of the world GDP lost per year",
       "from": "citizen participation loss row GDP share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile BIP-Anteil des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "Pro Jahr verlorener Anteil am Welt-BIP"
+        },
+        "it": {
+          "name": "etichetta della riga quota di PIL della perdita da mancata partecipazione dei cittadini",
+          "description": "Quota del PIL mondiale persa all'anno"
+        },
+        "fr": {
+          "name": "libellé de la ligne part du PIB de la perte due au manque de participation citoyenne",
+          "description": "Part du PIB mondial perdue par an"
+        },
+        "es": {
+          "name": "etiqueta de la fila cuota del PIB de la pérdida por falta de participación ciudadana",
+          "description": "Cuota del PIB mundial perdida al año"
+        },
+        "zh": {
+          "name": "公民参与不足损失国内生产总值份额行标签",
+          "description": "每年损失的世界国内生产总值份额"
+        },
+        "ar": {
+          "name": "تسمية صف حصة الناتج المحلي الإجمالي للخسارة بسبب غياب مشاركة المواطنين",
+          "description": "حصة الناتج المحلي الإجمالي العالمي المفقودة سنويًا"
+        }
+      }
     },
     {
       "name": "citizen participation loss row GDP share hint",
       "description": "the misallocated spending times the share of its value that is lost",
       "from": "citizen participation loss row GDP share",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile BIP-Anteil des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "die fehlallokierten Ausgaben mal der Anteil ihres Werts, der verloren geht"
+        },
+        "it": {
+          "name": "suggerimento della riga quota di PIL della perdita da mancata partecipazione dei cittadini",
+          "description": "la spesa mal allocata per la quota del suo valore che va persa"
+        },
+        "fr": {
+          "name": "indication de la ligne part du PIB de la perte due au manque de participation citoyenne",
+          "description": "les dépenses mal allouées multipliées par la part de leur valeur qui est perdue"
+        },
+        "es": {
+          "name": "indicación de la fila cuota del PIB de la pérdida por falta de participación ciudadana",
+          "description": "el gasto mal asignado por la cuota de su valor que se pierde"
+        },
+        "zh": {
+          "name": "公民参与不足损失国内生产总值份额行提示",
+          "description": "错配支出乘以其价值中损失的份额"
+        },
+        "ar": {
+          "name": "تلميح صف حصة الناتج المحلي الإجمالي للخسارة بسبب غياب مشاركة المواطنين",
+          "description": "الإنفاق المخصص خطأً مضروبًا في حصة قيمته التي تُفقد"
+        }
+      }
     },
     {
       "name": "citizen participation loss row GDP share order",
       "from": "citizen participation loss row GDP share",
       "verb": "is follower of",
-      "to": "citizen participation loss row misallocated spending"
+      "to": "citizen participation loss row misallocated spending",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeile BIP-Anteil des Verlusts durch fehlende Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "ordine della riga quota di PIL della perdita da mancata partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "ordre de la ligne part du PIB de la perte due au manque de participation citoyenne"
+        },
+        "es": {
+          "name": "orden de la fila cuota del PIB de la pérdida por falta de participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与不足损失国内生产总值份额行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صف حصة الناتج المحلي الإجمالي للخسارة بسبب غياب مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "citizen participation loss rows loss",
       "from": "citizen participation loss row groups",
       "verb": "has a",
-      "to": "loss"
+      "to": "loss",
+      "translations": {
+        "de": {
+          "name": "Zeilen Verlust des Verlusts durch fehlende Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "righe perdita della perdita da mancata partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "lignes perte de la perte due au manque de participation citoyenne"
+        },
+        "es": {
+          "name": "filas pérdida de la pérdida por falta de participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与不足损失的损失行"
+        },
+        "ar": {
+          "name": "صفوف الخسارة للخسارة بسبب غياب مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "citizen participation loss rows loss label",
       "description": "Loss in money",
       "from": "citizen participation loss rows loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeilen Verlust des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "Verlust in Geld"
+        },
+        "it": {
+          "name": "etichetta delle righe perdita della perdita da mancata partecipazione dei cittadini",
+          "description": "Perdita in denaro"
+        },
+        "fr": {
+          "name": "libellé des lignes perte de la perte due au manque de participation citoyenne",
+          "description": "Perte en argent"
+        },
+        "es": {
+          "name": "etiqueta de las filas pérdida de la pérdida por falta de participación ciudadana",
+          "description": "Pérdida en dinero"
+        },
+        "zh": {
+          "name": "公民参与不足损失的损失行标签",
+          "description": "以货币计的损失"
+        },
+        "ar": {
+          "name": "تسمية صفوف الخسارة للخسارة بسبب غياب مشاركة المواطنين",
+          "description": "الخسارة نقدًا"
+        }
+      }
     },
     {
       "name": "citizen participation loss rows loss order",
       "from": "citizen participation loss rows loss",
       "verb": "is follower of",
-      "to": "citizen participation loss rows share"
+      "to": "citizen participation loss rows share",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeilen Verlust des Verlusts durch fehlende Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "ordine delle righe perdita della perdita da mancata partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "ordre des lignes perte de la perte due au manque de participation citoyenne"
+        },
+        "es": {
+          "name": "orden de las filas pérdida de la pérdida por falta de participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与不足损失的损失行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صفوف الخسارة للخسارة بسبب غياب مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "citizen participation loss row world GDP",
       "from": "citizen participation loss rows loss",
       "verb": "has a",
-      "to": "world GDP"
+      "to": "world GDP",
+      "translations": {
+        "de": {
+          "name": "Zeile Welt-BIP des Verlusts durch fehlende Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "riga PIL mondiale della perdita da mancata partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "ligne PIB mondial de la perte due au manque de participation citoyenne"
+        },
+        "es": {
+          "name": "fila PIB mundial de la pérdida por falta de participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与不足损失世界国内生产总值行"
+        },
+        "ar": {
+          "name": "صف الناتج المحلي الإجمالي العالمي للخسارة بسبب غياب مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "citizen participation loss row world GDP label",
       "description": "World GDP 2024",
       "from": "citizen participation loss row world GDP",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile Welt-BIP des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "Welt-BIP 2024"
+        },
+        "it": {
+          "name": "etichetta della riga PIL mondiale della perdita da mancata partecipazione dei cittadini",
+          "description": "PIL mondiale 2024"
+        },
+        "fr": {
+          "name": "libellé de la ligne PIB mondial de la perte due au manque de participation citoyenne",
+          "description": "PIB mondial 2024"
+        },
+        "es": {
+          "name": "etiqueta de la fila PIB mundial de la pérdida por falta de participación ciudadana",
+          "description": "PIB mundial 2024"
+        },
+        "zh": {
+          "name": "公民参与不足损失世界国内生产总值行标签",
+          "description": "2024 年世界国内生产总值"
+        },
+        "ar": {
+          "name": "تسمية صف الناتج المحلي الإجمالي العالمي للخسارة بسبب غياب مشاركة المواطنين",
+          "description": "الناتج المحلي الإجمالي العالمي 2024"
+        }
+      }
     },
     {
       "name": "citizen participation loss row world GDP hint",
       "description": "trillion EUR",
       "from": "citizen participation loss row world GDP",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile Welt-BIP des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "Billionen EUR"
+        },
+        "it": {
+          "name": "suggerimento della riga PIL mondiale della perdita da mancata partecipazione dei cittadini",
+          "description": "mila miliardi di EUR"
+        },
+        "fr": {
+          "name": "indication de la ligne PIB mondial de la perte due au manque de participation citoyenne",
+          "description": "billions d'EUR"
+        },
+        "es": {
+          "name": "indicación de la fila PIB mundial de la pérdida por falta de participación ciudadana",
+          "description": "billones de EUR"
+        },
+        "zh": {
+          "name": "公民参与不足损失世界国内生产总值行提示",
+          "description": "万亿 EUR"
+        },
+        "ar": {
+          "name": "تلميح صف الناتج المحلي الإجمالي العالمي للخسارة بسبب غياب مشاركة المواطنين",
+          "description": "تريليون EUR"
+        }
+      }
     },
     {
       "name": "citizen participation loss row per year",
       "from": "citizen participation loss rows loss",
       "verb": "has a",
-      "to": "citizen participation loss per year"
+      "to": "citizen participation loss per year",
+      "translations": {
+        "de": {
+          "name": "Zeile Jahreswert des Verlusts durch fehlende Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "riga valore annuo della perdita da mancata partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "ligne valeur annuelle de la perte due au manque de participation citoyenne"
+        },
+        "es": {
+          "name": "fila valor anual de la pérdida por falta de participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与不足损失年度值行"
+        },
+        "ar": {
+          "name": "صف القيمة السنوية للخسارة بسبب غياب مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "citizen participation loss row per year label",
       "description": "Potential loss of missing citizen participation",
       "from": "citizen participation loss row per year",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile Jahreswert des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "Potenzieller Verlust durch fehlende Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "etichetta della riga valore annuo della perdita da mancata partecipazione dei cittadini",
+          "description": "Perdita potenziale da mancata partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "libellé de la ligne valeur annuelle de la perte due au manque de participation citoyenne",
+          "description": "Perte potentielle due au manque de participation citoyenne"
+        },
+        "es": {
+          "name": "etiqueta de la fila valor anual de la pérdida por falta de participación ciudadana",
+          "description": "Pérdida potencial por falta de participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与不足损失年度值行标签",
+          "description": "公民参与缺失造成的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية صف القيمة السنوية للخسارة بسبب غياب مشاركة المواطنين",
+          "description": "الخسارة المحتملة بسبب غياب مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "citizen participation loss row per year hint",
       "description": "trillion EUR per year; the start page table shows 0.24, the world GDP of 110.05 trillion EUR times 0.22 %",
       "from": "citizen participation loss row per year",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile Jahreswert des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "Billionen EUR pro Jahr; die Tabelle der Startseite zeigt 0,24, das Welt-BIP von 110,05 Billionen EUR mal 0,22 %"
+        },
+        "it": {
+          "name": "suggerimento della riga valore annuo della perdita da mancata partecipazione dei cittadini",
+          "description": "mila miliardi di EUR all'anno; la tabella della pagina iniziale mostra 0,24, il PIL mondiale di 110,05 mila miliardi di EUR moltiplicato per lo 0,22 %"
+        },
+        "fr": {
+          "name": "indication de la ligne valeur annuelle de la perte due au manque de participation citoyenne",
+          "description": "billions d'EUR par an ; le tableau de la page d'accueil affiche 0,24, le PIB mondial de 110,05 billions d'EUR multiplié par 0,22 %"
+        },
+        "es": {
+          "name": "indicación de la fila valor anual de la pérdida por falta de participación ciudadana",
+          "description": "billones de EUR al año; la tabla de la página de inicio muestra 0,24, el PIB mundial de 110,05 billones de EUR por el 0,22 %"
+        },
+        "zh": {
+          "name": "公民参与不足损失年度值行提示",
+          "description": "每年万亿 EUR；首页表格显示 0.24，即 110.05 万亿 EUR 的世界国内生产总值乘以 0.22%"
+        },
+        "ar": {
+          "name": "تلميح صف القيمة السنوية للخسارة بسبب غياب مشاركة المواطنين",
+          "description": "تريليون EUR سنويًا؛ ويعرض جدول الصفحة الرئيسية 0.24، أي الناتج المحلي الإجمالي العالمي البالغ 110.05 تريليون EUR مضروبًا في 0.22 %"
+        }
+      }
     },
     {
       "name": "citizen participation loss row per year highlight",
       "from": "citizen participation loss row per year",
       "verb": "has a",
-      "to": "calculator highlight"
+      "to": "calculator highlight",
+      "translations": {
+        "de": {
+          "name": "Hervorhebung der Zeile Jahreswert des Verlusts durch fehlende Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "evidenziazione della riga valore annuo della perdita da mancata partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "mise en évidence de la ligne valeur annuelle de la perte due au manque de participation citoyenne"
+        },
+        "es": {
+          "name": "resaltado de la fila valor anual de la pérdida por falta de participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与不足损失年度值行突出显示"
+        },
+        "ar": {
+          "name": "إبراز صف القيمة السنوية للخسارة بسبب غياب مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "citizen participation loss row per year order",
       "from": "citizen participation loss row per year",
       "verb": "is follower of",
-      "to": "citizen participation loss row world GDP"
+      "to": "citizen participation loss row world GDP",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeile Jahreswert des Verlusts durch fehlende Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "ordine della riga valore annuo della perdita da mancata partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "ordre de la ligne valeur annuelle de la perte due au manque de participation citoyenne"
+        },
+        "es": {
+          "name": "orden de la fila valor anual de la pérdida por falta de participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与不足损失年度值行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صف القيمة السنوية للخسارة بسبب غياب مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "citizen participation loss detail tables",
       "from": "citizen participation loss",
       "verb": "has a",
-      "to": "calculator detail table"
+      "to": "calculator detail table",
+      "translations": {
+        "de": {
+          "name": "Detailtabellen des Verlusts durch fehlende Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "tabelle di dettaglio della perdita da mancata partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "tableaux de détail de la perte due au manque de participation citoyenne"
+        },
+        "es": {
+          "name": "tablas de detalle de la pérdida por falta de participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与不足损失明细表"
+        },
+        "ar": {
+          "name": "جداول التفاصيل للخسارة بسبب غياب مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "citizen participation loss detail tables label",
       "description": "Formulas and sources",
       "from": "citizen participation loss detail tables",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Detailtabellen des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "Formeln und Quellen"
+        },
+        "it": {
+          "name": "etichetta delle tabelle di dettaglio della perdita da mancata partecipazione dei cittadini",
+          "description": "Formule e fonti"
+        },
+        "fr": {
+          "name": "libellé des tableaux de détail de la perte due au manque de participation citoyenne",
+          "description": "Formules et sources"
+        },
+        "es": {
+          "name": "etiqueta de las tablas de detalle de la pérdida por falta de participación ciudadana",
+          "description": "Fórmulas y fuentes"
+        },
+        "zh": {
+          "name": "公民参与不足损失明细表标签",
+          "description": "公式与来源"
+        },
+        "ar": {
+          "name": "تسمية جداول التفاصيل للخسارة بسبب غياب مشاركة المواطنين",
+          "description": "الصيغ والمصادر"
+        }
+      }
     },
     {
       "name": "citizen participation loss notes",
       "from": "citizen participation loss",
       "verb": "has a",
-      "to": "calculator note"
+      "to": "calculator note",
+      "translations": {
+        "de": {
+          "name": "Anmerkungen des Verlusts durch fehlende Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "note della perdita da mancata partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "notes de la perte due au manque de participation citoyenne"
+        },
+        "es": {
+          "name": "notas de la pérdida por falta de participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与不足损失注释"
+        },
+        "ar": {
+          "name": "ملاحظات الخسارة بسبب غياب مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "citizen participation loss notes label",
       "description": "Notes",
       "from": "citizen participation loss notes",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkungen des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "Anmerkungen"
+        },
+        "it": {
+          "name": "etichetta delle note della perdita da mancata partecipazione dei cittadini",
+          "description": "Note"
+        },
+        "fr": {
+          "name": "libellé des notes de la perte due au manque de participation citoyenne",
+          "description": "Notes"
+        },
+        "es": {
+          "name": "etiqueta de las notas de la pérdida por falta de participación ciudadana",
+          "description": "Notas"
+        },
+        "zh": {
+          "name": "公民参与不足损失注释标签",
+          "description": "注释"
+        },
+        "ar": {
+          "name": "تسمية ملاحظات الخسارة بسبب غياب مشاركة المواطنين",
+          "description": "ملاحظات"
+        }
+      }
     },
     {
       "name": "citizen participation loss note misallocated share",
       "description": "Gonçalves follows the Brazilian municipalities from 1990 to 2004. Those that adopted participatory budgeting, where the citizens decide in open assemblies on a part of the investment budget, raised the share of their budget spent on health and sanitation by 2 to 3 percentage points, which is 20 to 30 % of the average of this share in 1990, and registered 1 to 2 fewer infant deaths for every 1000 births, about 5 to 10 % of the infant mortality of 1990 {source:Gonçalves (2014)}. The calculator takes the measured shift as the share of a public budget that the citizens would spend otherwise; other shifts that the study does not measure are not counted, so the share is rather a lower bound.",
       "from": "citizen participation loss notes",
       "verb": "has a",
-      "to": "citizen participation loss misallocated share"
+      "to": "citizen participation loss misallocated share",
+      "translations": {
+        "de": {
+          "name": "Anmerkung fehlallokierter Anteil des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "Gonçalves verfolgt die brasilianischen Gemeinden von 1990 bis 2004. Diejenigen, die einen Bürgerhaushalt einführten, bei dem die Bürger in offenen Versammlungen über einen Teil des Investitionsbudgets entscheiden, erhöhten den Anteil ihres Budgets für Gesundheit und Sanitärversorgung um 2 bis 3 Prozentpunkte, was 20 bis 30 % des Durchschnitts dieses Anteils im Jahr 1990 entspricht, und verzeichneten 1 bis 2 Todesfälle von Säuglingen weniger je 1000 Geburten, etwa 5 bis 10 % der Säuglingssterblichkeit von 1990 {source:Gonçalves (2014)}. Der Rechner nimmt die gemessene Verschiebung als den Anteil eines öffentlichen Budgets, den die Bürger anders ausgeben würden; andere Verschiebungen, die die Studie nicht misst, werden nicht gezählt, sodass der Anteil eher eine Untergrenze ist."
+        },
+        "it": {
+          "name": "nota quota mal allocata della perdita da mancata partecipazione dei cittadini",
+          "description": "Gonçalves segue i comuni brasiliani dal 1990 al 2004. Quelli che hanno adottato il bilancio partecipativo, in cui i cittadini decidono in assemblee aperte su una parte del bilancio degli investimenti, hanno aumentato di 2-3 punti percentuali la quota del loro bilancio spesa per la salute e i servizi igienico-sanitari, pari al 20-30 % della media di questa quota nel 1990, e hanno registrato da 1 a 2 decessi infantili in meno ogni 1000 nascite, circa il 5-10 % della mortalità infantile del 1990 {source:Gonçalves (2014)}. Il calcolatore considera lo spostamento misurato come la quota di un bilancio pubblico che i cittadini spenderebbero diversamente; altri spostamenti che lo studio non misura non vengono contati, quindi la quota è piuttosto un limite inferiore."
+        },
+        "fr": {
+          "name": "note part mal allouée de la perte due au manque de participation citoyenne",
+          "description": "Gonçalves suit les communes brésiliennes de 1990 à 2004. Celles qui ont adopté le budget participatif, où les citoyens décident en assemblées ouvertes d'une partie du budget d'investissement, ont augmenté de 2 à 3 points de pourcentage la part de leur budget consacrée à la santé et à l'assainissement, soit 20 à 30 % de la moyenne de cette part en 1990, et ont enregistré 1 à 2 décès de nourrissons de moins pour 1000 naissances, soit environ 5 à 10 % de la mortalité infantile de 1990 {source:Gonçalves (2014)}. Le calculateur prend le déplacement mesuré comme la part d'un budget public que les citoyens dépenseraient autrement ; les autres déplacements que l'étude ne mesure pas ne sont pas comptés, de sorte que la part est plutôt une borne inférieure."
+        },
+        "es": {
+          "name": "nota cuota mal asignada de la pérdida por falta de participación ciudadana",
+          "description": "Gonçalves sigue los municipios brasileños de 1990 a 2004. Los que adoptaron el presupuesto participativo, en el que los ciudadanos deciden en asambleas abiertas sobre una parte del presupuesto de inversión, aumentaron entre 2 y 3 puntos porcentuales la proporción de su presupuesto destinada a salud y saneamiento, lo que equivale a entre el 20 y el 30 % de la media de esta proporción en 1990, y registraron de 1 a 2 muertes de lactantes menos por cada 1000 nacimientos, alrededor del 5 al 10 % de la mortalidad infantil de 1990 {source:Gonçalves (2014)}. La calculadora toma el desplazamiento medido como la cuota de un presupuesto público que los ciudadanos gastarían de otro modo; otros desplazamientos que el estudio no mide no se cuentan, por lo que la cuota es más bien un límite inferior."
+        },
+        "zh": {
+          "name": "公民参与不足损失错配份额注释",
+          "description": "Gonçalves 跟踪了 1990 年至 2004 年的巴西各市。采用参与式预算（公民在公开会议上对部分投资预算作出决定）的城市，将其预算中用于卫生和环境卫生设施的份额提高了 2 至 3 个百分点，相当于 1990 年该份额平均值的 20% 至 30%，并且每 1000 名新生儿中婴儿死亡人数减少 1 至 2 人，约为 1990 年婴儿死亡率的 5% 至 10% {source:Gonçalves (2014)}。计算器将测得的转移视为公民会以其他方式支出的公共预算份额；研究未测量的其他转移不计入，因此该份额更像是一个下限。"
+        },
+        "ar": {
+          "name": "ملاحظة الحصة المخصصة خطأً للخسارة بسبب غياب مشاركة المواطنين",
+          "description": "يتتبع Gonçalves البلديات البرازيلية من 1990 إلى 2004. فالبلديات التي اعتمدت الموازنة التشاركية، حيث يقرر المواطنون في جمعيات مفتوحة بشأن جزء من ميزانية الاستثمار، رفعت حصة ميزانيتها المنفقة على الصحة والصرف الصحي بمقدار 2 إلى 3 نقاط مئوية، أي 20 إلى 30 % من متوسط هذه الحصة في 1990، وسجلت انخفاضًا في وفيات الرضع بمقدار 1 إلى 2 لكل 1000 ولادة، أي نحو 5 إلى 10 % من معدل وفيات الرضع في 1990 {source:Gonçalves (2014)}. وتأخذ الحاسبة التحول المقيس على أنه حصة الميزانية العامة التي كان المواطنون سينفقونها بشكل مختلف؛ ولا تُحتسب التحولات الأخرى التي لا تقيسها الدراسة، لذا فالحصة أقرب إلى حد أدنى."
+        }
+      }
     },
     {
       "name": "citizen participation loss note misallocated share label",
       "description": "What the study measures",
       "from": "citizen participation loss note misallocated share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkung fehlallokierter Anteil des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "Was die Studie misst"
+        },
+        "it": {
+          "name": "etichetta della nota quota mal allocata della perdita da mancata partecipazione dei cittadini",
+          "description": "Che cosa misura lo studio"
+        },
+        "fr": {
+          "name": "libellé de la note part mal allouée de la perte due au manque de participation citoyenne",
+          "description": "Ce que mesure l'étude"
+        },
+        "es": {
+          "name": "etiqueta de la nota cuota mal asignada de la pérdida por falta de participación ciudadana",
+          "description": "Lo que mide el estudio"
+        },
+        "zh": {
+          "name": "公民参与不足损失错配份额注释标签",
+          "description": "该研究测量的内容"
+        },
+        "ar": {
+          "name": "تسمية ملاحظة الحصة المخصصة خطأً للخسارة بسبب غياب مشاركة المواطنين",
+          "description": "ما تقيسه الدراسة"
+        }
+      }
     },
     {
       "name": "citizen participation loss note public overspending",
       "description": "Two other effects of a direct say of the citizens are not counted. A mandatory referendum on new spending reduced the government spending of the median Swiss canton by 19 % from 1980 to 1998 {source:Feld & Matsusaka (2003)}; a lower spending is not a gain by itself, so it is left out. One point more on the index of the direct democratic rights of a Swiss canton raises the share of the people who are very satisfied with their life by 2.8 percentage points {source:Frey & Stutzer (2000)}; this welfare is not part of the GDP. Both would raise the loss above the number of the start page.",
       "from": "citizen participation loss notes",
       "verb": "has a",
-      "to": "public overspending"
+      "to": "public overspending",
+      "translations": {
+        "de": {
+          "name": "Anmerkung öffentliche Mehrausgaben des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "Zwei weitere Wirkungen einer direkten Mitsprache der Bürger werden nicht gezählt. Ein obligatorisches Referendum über neue Ausgaben senkte die Staatsausgaben des Schweizer Kantons im Median von 1980 bis 1998 um 19 % {source:Feld & Matsusaka (2003)}; geringere Ausgaben sind für sich allein kein Gewinn, deshalb werden sie weggelassen. Ein Punkt mehr auf dem Index der direktdemokratischen Rechte eines Schweizer Kantons erhöht den Anteil der Menschen, die mit ihrem Leben sehr zufrieden sind, um 2,8 Prozentpunkte {source:Frey & Stutzer (2000)}; dieses Wohlergehen ist nicht Teil des BIP. Beides würde den Verlust über die Zahl der Startseite heben."
+        },
+        "it": {
+          "name": "nota spesa pubblica eccessiva della perdita da mancata partecipazione dei cittadini",
+          "description": "Altri due effetti di una voce diretta dei cittadini non vengono contati. Un referendum obbligatorio sulle nuove spese ha ridotto la spesa pubblica del cantone svizzero mediano del 19 % dal 1980 al 1998 {source:Feld & Matsusaka (2003)}; una spesa più bassa non è di per sé un guadagno, quindi viene tralasciata. Un punto in più nell'indice dei diritti di democrazia diretta di un cantone svizzero aumenta di 2,8 punti percentuali la quota delle persone molto soddisfatte della propria vita {source:Frey & Stutzer (2000)}; questo benessere non fa parte del PIL. Entrambi porterebbero la perdita al di sopra del numero della pagina iniziale."
+        },
+        "fr": {
+          "name": "note dépenses publiques excessives de la perte due au manque de participation citoyenne",
+          "description": "Deux autres effets d'une participation directe des citoyens ne sont pas comptés. Un référendum obligatoire sur les nouvelles dépenses a réduit les dépenses publiques du canton suisse médian de 19 % de 1980 à 1998 {source:Feld & Matsusaka (2003)} ; des dépenses plus faibles ne sont pas un gain en soi, elles sont donc laissées de côté. Un point de plus sur l'indice des droits de démocratie directe d'un canton suisse augmente de 2,8 points de pourcentage la part des personnes très satisfaites de leur vie {source:Frey & Stutzer (2000)} ; ce bien-être ne fait pas partie du PIB. Les deux porteraient la perte au-dessus du chiffre de la page d'accueil."
+        },
+        "es": {
+          "name": "nota gasto público excesivo de la pérdida por falta de participación ciudadana",
+          "description": "Otros dos efectos de una voz directa de los ciudadanos no se cuentan. Un referéndum obligatorio sobre el nuevo gasto redujo el gasto público del cantón suizo mediano en un 19 % de 1980 a 1998 {source:Feld & Matsusaka (2003)}; un gasto menor no es una ganancia por sí mismo, por lo que se deja fuera. Un punto más en el índice de los derechos de democracia directa de un cantón suizo aumenta en 2,8 puntos porcentuales la proporción de las personas muy satisfechas con su vida {source:Frey & Stutzer (2000)}; este bienestar no forma parte del PIB. Ambos elevarían la pérdida por encima de la cifra de la página de inicio."
+        },
+        "zh": {
+          "name": "公民参与不足损失公共超支注释",
+          "description": "公民直接发言权的另外两种效应未被计入。1980 年至 1998 年间，对新增支出的强制性公投使处于中位数的瑞士州的政府支出减少了 19% {source:Feld & Matsusaka (2003)}；较低的支出本身并不是收益，因此不予计入。瑞士某州的直接民主权利指数每提高一个点，对生活非常满意的人所占的份额就提高 2.8 个百分点 {source:Frey & Stutzer (2000)}；这种福祉不属于国内生产总值。两者都会使损失高于首页的数字。"
+        },
+        "ar": {
+          "name": "ملاحظة الإنفاق العام المفرط للخسارة بسبب غياب مشاركة المواطنين",
+          "description": "لا يُحتسب أثران آخران لوجود رأي مباشر للمواطنين. فقد خفّض الاستفتاء الإلزامي على الإنفاق الجديد الإنفاق الحكومي للكانتون السويسري الوسيط بنسبة 19 % من 1980 إلى 1998 {source:Feld & Matsusaka (2003)}؛ والإنفاق الأقل ليس مكسبًا في حد ذاته، لذا يُستبعد. وتؤدي نقطة إضافية على مؤشر الحقوق الديمقراطية المباشرة لكانتون سويسري إلى رفع حصة الأشخاص الراضين جدًا عن حياتهم بمقدار 2.8 نقطة مئوية {source:Frey & Stutzer (2000)}؛ وهذا الرفاه ليس جزءًا من الناتج المحلي الإجمالي. وكلاهما سيرفع الخسارة فوق رقم الصفحة الرئيسية."
+        }
+      }
     },
     {
       "name": "citizen participation loss note public overspending label",
       "description": "What the loss leaves out",
       "from": "citizen participation loss note public overspending",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkung öffentliche Mehrausgaben des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "Was der Verlust auslässt"
+        },
+        "it": {
+          "name": "etichetta della nota spesa pubblica eccessiva della perdita da mancata partecipazione dei cittadini",
+          "description": "Che cosa la perdita tralascia"
+        },
+        "fr": {
+          "name": "libellé de la note dépenses publiques excessives de la perte due au manque de participation citoyenne",
+          "description": "Ce que la perte laisse de côté"
+        },
+        "es": {
+          "name": "etiqueta de la nota gasto público excesivo de la pérdida por falta de participación ciudadana",
+          "description": "Lo que la pérdida deja fuera"
+        },
+        "zh": {
+          "name": "公民参与不足损失公共超支注释标签",
+          "description": "损失未计入的内容"
+        },
+        "ar": {
+          "name": "تسمية ملاحظة الإنفاق العام المفرط للخسارة بسبب غياب مشاركة المواطنين",
+          "description": "ما تُغفله الخسارة"
+        }
+      }
     },
     {
       "name": "citizen participation loss note public overspending order",
       "from": "citizen participation loss note public overspending",
       "verb": "is follower of",
-      "to": "citizen participation loss note misallocated share"
+      "to": "citizen participation loss note misallocated share",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Anmerkung öffentliche Mehrausgaben des Verlusts durch fehlende Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "ordine della nota spesa pubblica eccessiva della perdita da mancata partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "ordre de la note dépenses publiques excessives de la perte due au manque de participation citoyenne"
+        },
+        "es": {
+          "name": "orden de la nota gasto público excesivo de la pérdida por falta de participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与不足损失公共超支注释顺序"
+        },
+        "ar": {
+          "name": "ترتيب ملاحظة الإنفاق العام المفرط للخسارة بسبب غياب مشاركة المواطنين"
+        }
+      }
     },
     {
       "name": "citizen participation loss note model limits",
       "description": "the shift measured in the municipal budgets of Brazil is applied to the whole government spending of the world, although the national budgets, the pensions and the interest are less open to a direct say of the citizens; the share is applied to all countries, although some of them already have participatory budgeting or direct democracy; the government spending share of the world is the average of the three IMF country groups weighted by an assumed share of the world GDP; the share of the value of a misallocated euro that is lost has no source and is assumed so that the default reproduces the start page number",
       "from": "citizen participation loss notes",
       "verb": "has a",
-      "to": "model limits"
+      "to": "model limits",
+      "translations": {
+        "de": {
+          "name": "Anmerkung Grenzen des Modells des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "die in den Gemeindebudgets Brasiliens gemessene Verschiebung wird auf die gesamten Staatsausgaben der Welt angewendet, obwohl die nationalen Budgets, die Renten und die Zinsen einer direkten Mitsprache der Bürger weniger offenstehen; der Anteil wird auf alle Länder angewendet, obwohl einige von ihnen bereits einen Bürgerhaushalt oder die direkte Demokratie haben; der Anteil der Staatsausgaben der Welt ist der Durchschnitt der drei IWF-Ländergruppen, gewichtet mit einem angenommenen Anteil am Welt-BIP; der Anteil des Werts eines fehlallokierten Euro, der verloren geht, hat keine Quelle und ist so angenommen, dass der Standardwert die Zahl der Startseite reproduziert"
+        },
+        "it": {
+          "name": "nota limiti del modello della perdita da mancata partecipazione dei cittadini",
+          "description": "lo spostamento misurato nei bilanci comunali del Brasile viene applicato all'intera spesa pubblica del mondo, sebbene i bilanci nazionali, le pensioni e gli interessi siano meno aperti a una voce diretta dei cittadini; la quota viene applicata a tutti i paesi, sebbene alcuni di essi abbiano già il bilancio partecipativo o la democrazia diretta; la quota della spesa pubblica del mondo è la media dei tre gruppi di paesi del FMI ponderata con una quota ipotizzata del PIL mondiale; la quota del valore di un euro mal allocato che va persa non ha una fonte ed è ipotizzata in modo che il valore predefinito riproduca il numero della pagina iniziale"
+        },
+        "fr": {
+          "name": "note limites du modèle de la perte due au manque de participation citoyenne",
+          "description": "le déplacement mesuré dans les budgets municipaux du Brésil est appliqué à l'ensemble des dépenses publiques du monde, bien que les budgets nationaux, les retraites et les intérêts soient moins ouverts à une participation directe des citoyens ; la part est appliquée à tous les pays, bien que certains d'entre eux aient déjà un budget participatif ou la démocratie directe ; la part des dépenses publiques du monde est la moyenne des trois groupes de pays du FMI pondérée par une part supposée du PIB mondial ; la part de la valeur d'un euro mal alloué qui est perdue n'a pas de source et est supposée de sorte que la valeur par défaut reproduise le chiffre de la page d'accueil"
+        },
+        "es": {
+          "name": "nota límites del modelo de la pérdida por falta de participación ciudadana",
+          "description": "el desplazamiento medido en los presupuestos municipales de Brasil se aplica a todo el gasto público del mundo, aunque los presupuestos nacionales, las pensiones y los intereses están menos abiertos a una voz directa de los ciudadanos; la cuota se aplica a todos los países, aunque algunos de ellos ya tienen presupuestos participativos o democracia directa; la cuota del gasto público del mundo es la media de los tres grupos de países del FMI ponderada por una cuota supuesta del PIB mundial; la cuota del valor de un euro mal asignado que se pierde no tiene fuente y se supone de modo que el valor por defecto reproduzca la cifra de la página de inicio"
+        },
+        "zh": {
+          "name": "公民参与不足损失模型局限注释",
+          "description": "在巴西市级预算中测得的转移被应用于全世界的全部政府支出，尽管国家预算、养老金和利息较少向公民的直接发言权开放；该份额被应用于所有国家，尽管其中一些国家已经实行参与式预算或直接民主；世界政府支出份额是国际货币基金组织三个国家组的平均值，按假设的世界国内生产总值份额加权；错配的一欧元中损失的价值份额没有来源，其假设使默认值重现首页的数字"
+        },
+        "ar": {
+          "name": "ملاحظة حدود النموذج للخسارة بسبب غياب مشاركة المواطنين",
+          "description": "يُطبَّق التحول المقيس في ميزانيات البلديات في البرازيل على مجمل الإنفاق الحكومي في العالم، مع أن الميزانيات الوطنية والمعاشات التقاعدية والفوائد أقل انفتاحًا على رأي مباشر للمواطنين؛ وتُطبَّق الحصة على جميع البلدان، مع أن بعضها لديه بالفعل موازنة تشاركية أو ديمقراطية مباشرة؛ وحصة الإنفاق الحكومي في العالم هي متوسط مجموعات البلدان الثلاث لصندوق النقد الدولي مرجّحًا بحصة مفترضة من الناتج المحلي الإجمالي العالمي؛ وليس لحصة قيمة اليورو المخصص خطأً التي تُفقد أي مصدر، وهي مفترضة بحيث تعيد القيمة الافتراضية إنتاج رقم الصفحة الرئيسية"
+        }
+      }
     },
     {
       "name": "citizen participation loss note model limits label",
       "description": "Model limits",
       "from": "citizen participation loss note model limits",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkung Grenzen des Modells des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "Grenzen des Modells"
+        },
+        "it": {
+          "name": "etichetta della nota limiti del modello della perdita da mancata partecipazione dei cittadini",
+          "description": "Limiti del modello"
+        },
+        "fr": {
+          "name": "libellé de la note limites du modèle de la perte due au manque de participation citoyenne",
+          "description": "Limites du modèle"
+        },
+        "es": {
+          "name": "etiqueta de la nota límites del modelo de la pérdida por falta de participación ciudadana",
+          "description": "Límites del modelo"
+        },
+        "zh": {
+          "name": "公民参与不足损失模型局限注释标签",
+          "description": "模型局限"
+        },
+        "ar": {
+          "name": "تسمية ملاحظة حدود النموذج للخسارة بسبب غياب مشاركة المواطنين",
+          "description": "حدود النموذج"
+        }
+      }
     },
     {
       "name": "citizen participation loss note model limits order",
       "from": "citizen participation loss note model limits",
       "verb": "is follower of",
-      "to": "citizen participation loss note public overspending"
+      "to": "citizen participation loss note public overspending",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Anmerkung Grenzen des Modells des Verlusts durch fehlende Bürgerbeteiligung"
+        },
+        "it": {
+          "name": "ordine della nota limiti del modello della perdita da mancata partecipazione dei cittadini"
+        },
+        "fr": {
+          "name": "ordre de la note limites du modèle de la perte due au manque de participation citoyenne"
+        },
+        "es": {
+          "name": "orden de la nota límites del modelo de la pérdida por falta de participación ciudadana"
+        },
+        "zh": {
+          "name": "公民参与不足损失模型局限注释顺序"
+        },
+        "ar": {
+          "name": "ترتيب ملاحظة حدود النموذج للخسارة بسبب غياب مشاركة المواطنين"
+        }
+      }
     }
   ],
   "formulas": [
@@ -982,7 +3048,33 @@
       "assigned": [
         "citizen participation loss misallocated share",
         "citizen participation loss spending share"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für die fehlallokierten Ausgaben des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "die öffentlichen Ausgaben, die für andere Zwecke verwendet werden, als die Bürger wählen würden, als Anteil am Welt-BIP: der Anteil der Staatsausgaben mal der Anteil des Budgets, der fehlallokiert wird"
+        },
+        "it": {
+          "name": "formula della spesa mal allocata della perdita da mancata partecipazione dei cittadini",
+          "description": "la spesa pubblica destinata a scopi diversi da quelli che sceglierebbero i cittadini, come quota del PIL mondiale: la quota della spesa pubblica per la quota del bilancio che è mal allocata"
+        },
+        "fr": {
+          "name": "formule des dépenses mal allouées de la perte due au manque de participation citoyenne",
+          "description": "les dépenses publiques affectées à d'autres fins que celles que les citoyens choisiraient, en part du PIB mondial : la part des dépenses publiques multipliée par la part du budget qui est mal allouée"
+        },
+        "es": {
+          "name": "fórmula del gasto mal asignado de la pérdida por falta de participación ciudadana",
+          "description": "el gasto público que se destina a otros fines distintos de los que elegirían los ciudadanos, como cuota del PIB mundial: la cuota del gasto público por la cuota del presupuesto que está mal asignada"
+        },
+        "zh": {
+          "name": "公民参与不足损失错配支出公式",
+          "description": "用于公民不会选择的其他用途的公共支出占世界国内生产总值的份额：政府支出份额乘以预算中被错配的份额"
+        },
+        "ar": {
+          "name": "صيغة الإنفاق المخصص خطأً للخسارة بسبب غياب مشاركة المواطنين",
+          "description": "الإنفاق العام الذي يذهب إلى أغراض غير تلك التي كان المواطنون سيختارونها، كحصة من الناتج المحلي الإجمالي العالمي: حصة الإنفاق الحكومي مضروبةً في حصة الميزانية المخصصة خطأً"
+        }
+      }
     },
     {
       "name": "citizen participation loss GDP share formula",
@@ -992,21 +3084,99 @@
       "assigned": [
         "citizen participation loss lost value share",
         "citizen participation loss misallocated spending"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für den BIP-Anteil des Verlusts durch fehlende Bürgerbeteiligung",
+          "description": "der Anteil des Welt-BIP, der pro Jahr verloren geht: die fehlallokierten Ausgaben mal der Anteil ihres Werts, der verloren geht"
+        },
+        "it": {
+          "name": "formula della quota di PIL della perdita da mancata partecipazione dei cittadini",
+          "description": "la quota del PIL mondiale persa ogni anno: la spesa mal allocata per la quota del suo valore che va persa"
+        },
+        "fr": {
+          "name": "formule de la part du PIB de la perte due au manque de participation citoyenne",
+          "description": "la part du PIB mondial perdue chaque année : les dépenses mal allouées multipliées par la part de leur valeur qui est perdue"
+        },
+        "es": {
+          "name": "fórmula de la cuota del PIB de la pérdida por falta de participación ciudadana",
+          "description": "la cuota del PIB mundial perdida cada año: el gasto mal asignado por la cuota de su valor que se pierde"
+        },
+        "zh": {
+          "name": "公民参与不足损失国内生产总值份额公式",
+          "description": "每年损失的世界国内生产总值份额：错配支出乘以其价值中损失的份额"
+        },
+        "ar": {
+          "name": "صيغة حصة الناتج المحلي الإجمالي للخسارة بسبب غياب مشاركة المواطنين",
+          "description": "حصة الناتج المحلي الإجمالي العالمي المفقودة سنويًا: الإنفاق المخصص خطأً مضروبًا في حصة قيمته التي تُفقد"
+        }
+      }
     },
     {
       "name": "citizen participation loss per year formula",
       "description": "the potential loss of citizen participation in trillion EUR per year: the share of the world GDP lost times the world GDP",
       "expression": "\"citizen participation loss per year\",\"trillion\",\"EUR\" = \"citizen participation loss GDP share\" * \"world GDP\"",
       "latex": "\\text{citizen participation loss per year} = \\text{citizen participation loss GDP share} \\cdot \\text{world GDP}",
-      "assigned_word": "citizen participation loss GDP share"
+      "assigned_word": "citizen participation loss GDP share",
+      "translations": {
+        "de": {
+          "name": "Formel für den Verlust durch fehlende Bürgerbeteiligung pro Jahr",
+          "description": "der potenzielle Verlust durch fehlende Bürgerbeteiligung in Billionen EUR pro Jahr: der verlorene Anteil des Welt-BIP mal das Welt-BIP"
+        },
+        "it": {
+          "name": "formula della perdita da mancata partecipazione dei cittadini all'anno",
+          "description": "la perdita potenziale da mancata partecipazione dei cittadini in mila miliardi di EUR all'anno: la quota del PIL mondiale persa per il PIL mondiale"
+        },
+        "fr": {
+          "name": "formule de la perte due au manque de participation citoyenne par an",
+          "description": "la perte potentielle due au manque de participation citoyenne en billions d'EUR par an : la part du PIB mondial perdue multipliée par le PIB mondial"
+        },
+        "es": {
+          "name": "fórmula de la pérdida por falta de participación ciudadana al año",
+          "description": "la pérdida potencial por falta de participación ciudadana en billones de EUR al año: la cuota del PIB mundial perdida por el PIB mundial"
+        },
+        "zh": {
+          "name": "公民参与不足年度损失公式",
+          "description": "以每年万亿 EUR 计的公民参与不足潜在损失：损失的世界国内生产总值份额乘以世界国内生产总值"
+        },
+        "ar": {
+          "name": "صيغة الخسارة السنوية بسبب غياب مشاركة المواطنين",
+          "description": "الخسارة المحتملة بسبب غياب مشاركة المواطنين بتريليون EUR سنويًا: حصة الناتج المحلي الإجمالي العالمي المفقودة مضروبةً في الناتج المحلي الإجمالي العالمي"
+        }
+      }
     }
   ],
   "sources": [
     {
       "name": "Olken (2007)",
       "description": "Olken, B. A. (2007): Monitoring Corruption: Evidence from a Field Experiment in Indonesia. Journal of Political Economy 115(2), 200-249. In 608 Indonesian village road projects engineers estimated the cost of the built roads independently: on average about 24 percent of the reported road expenditure was missing; announcing a central government audit reduced the missing expenditure by about 8 percentage points.",
-      "doi": "10.1086/517935"
+      "doi": "10.1086/517935",
+      "translations": {
+        "de": {
+          "name": "Olken (2007)",
+          "description": "Olken, B. A. (2007): Monitoring Corruption: Evidence from a Field Experiment in Indonesia. Journal of Political Economy 115(2), 200-249. In 608 indonesischen Straßenbauprojekten von Dörfern schätzten Ingenieure die Kosten der gebauten Straßen unabhängig: Im Durchschnitt fehlten etwa 24 Prozent der gemeldeten Straßenausgaben; die Ankündigung einer Prüfung durch die Zentralregierung verringerte die fehlenden Ausgaben um etwa 8 Prozentpunkte."
+        },
+        "it": {
+          "name": "Olken (2007)",
+          "description": "Olken, B. A. (2007): Monitoring Corruption: Evidence from a Field Experiment in Indonesia. Journal of Political Economy 115(2), 200-249. In 608 progetti stradali di villaggi indonesiani degli ingegneri hanno stimato in modo indipendente il costo delle strade costruite: in media mancava circa il 24 percento della spesa stradale dichiarata; l'annuncio di un audit del governo centrale ha ridotto la spesa mancante di circa 8 punti percentuali."
+        },
+        "fr": {
+          "name": "Olken (2007)",
+          "description": "Olken, B. A. (2007): Monitoring Corruption: Evidence from a Field Experiment in Indonesia. Journal of Political Economy 115(2), 200-249. Dans 608 projets routiers de villages indonésiens, des ingénieurs ont estimé de façon indépendante le coût des routes construites : en moyenne, environ 24 pour cent des dépenses routières déclarées manquaient ; l'annonce d'un audit du gouvernement central a réduit les dépenses manquantes d'environ 8 points de pourcentage."
+        },
+        "es": {
+          "name": "Olken (2007)",
+          "description": "Olken, B. A. (2007): Monitoring Corruption: Evidence from a Field Experiment in Indonesia. Journal of Political Economy 115(2), 200-249. En 608 proyectos de carreteras de aldeas indonesias, unos ingenieros estimaron de forma independiente el coste de las carreteras construidas: en promedio faltaba alrededor del 24 por ciento del gasto declarado en carreteras; el anuncio de una auditoría del gobierno central redujo el gasto faltante en unos 8 puntos porcentuales."
+        },
+        "zh": {
+          "name": "Olken (2007)",
+          "description": "Olken, B. A. (2007): Monitoring Corruption: Evidence from a Field Experiment in Indonesia. Journal of Political Economy 115(2), 200-249。在印度尼西亚 608 个村庄道路项目中，工程师独立估算了所建道路的成本：平均约有 24% 的申报道路支出下落不明；宣布由中央政府进行审计使下落不明的支出减少了约 8 个百分点。"
+        },
+        "ar": {
+          "name": "Olken (2007)",
+          "description": "Olken, B. A. (2007): Monitoring Corruption: Evidence from a Field Experiment in Indonesia. Journal of Political Economy 115(2), 200-249. في 608 مشروعًا لطرق القرى في إندونيسيا قدّر مهندسون تكلفة الطرق المنفذة بشكل مستقل: ففي المتوسط كان نحو 24 في المئة من الإنفاق المُبلغ عنه على الطرق مفقودًا؛ وأدى الإعلان عن تدقيق من الحكومة المركزية إلى خفض الإنفاق المفقود بنحو 8 نقاط مئوية."
+        }
+      }
     },
     {
       "name": "Gonçalves (2014)",
@@ -1131,6 +3301,14 @@
       ],
       "source": "IMF Fiscal Monitor October 2025",
       "description": "the general government expenditure 2024 of the advanced economies (40.8 percent of GDP), the emerging market and middle-income economies (32.0 percent) and the low-income developing countries (17.9 percent), weighted by an assumed 60, 38 and 2 percent of the world GDP; the IMF states no world average, so the weighted 37 percent is assumed",
+      "translations": {
+        "de": {"description": "die gesamtstaatlichen Ausgaben 2024 der fortgeschrittenen Volkswirtschaften (40,8 Prozent des BIP), der Schwellenländer und Länder mit mittlerem Einkommen (32,0 Prozent) und der Entwicklungsländer mit niedrigem Einkommen (17,9 Prozent), gewichtet mit angenommenen 60, 38 und 2 Prozent des Welt-BIP; der IWF gibt keinen Weltdurchschnitt an, daher sind die gewichteten 37 Prozent angenommen"},
+        "it": {"description": "la spesa delle amministrazioni pubbliche 2024 delle economie avanzate (40,8 per cento del PIL), delle economie emergenti e a medio reddito (32,0 per cento) e dei paesi in via di sviluppo a basso reddito (17,9 per cento), ponderata con quote ipotizzate del 60, 38 e 2 per cento del PIL mondiale; il FMI non indica una media mondiale, quindi il 37 per cento ponderato è ipotizzato"},
+        "fr": {"description": "les dépenses des administrations publiques 2024 des économies avancées (40,8 pour cent du PIB), des économies émergentes et à revenu intermédiaire (32,0 pour cent) et des pays en développement à faible revenu (17,9 pour cent), pondérées par des parts supposées de 60, 38 et 2 pour cent du PIB mondial ; le FMI n'indique pas de moyenne mondiale, les 37 pour cent pondérés sont donc supposés"},
+        "es": {"description": "el gasto de las administraciones públicas en 2024 de las economías avanzadas (40,8 por ciento del PIB), de las economías emergentes y de ingreso mediano (32,0 por ciento) y de los países en desarrollo de bajo ingreso (17,9 por ciento), ponderado con unas proporciones supuestas del 60, 38 y 2 por ciento del PIB mundial; el FMI no indica un promedio mundial, por lo que el 37 por ciento ponderado es un supuesto"},
+        "zh": {"description": "2024 年发达经济体（占 GDP 的 40.8%）、新兴市场和中等收入经济体（32.0%）以及低收入发展中国家（17.9%）的广义政府支出，按假设的占世界 GDP 60%、38% 和 2% 的比重加权；IMF 未给出世界平均值，因此加权得出的 37% 是假设值"},
+        "ar": {"description": "نفقات الحكومة العامة لعام 2024 في الاقتصادات المتقدمة (40.8 في المئة من الناتج المحلي الإجمالي) واقتصادات الأسواق الصاعدة والاقتصادات متوسطة الدخل (32.0 في المئة) والبلدان النامية منخفضة الدخل (17.9 في المئة)، مرجّحة بحصص مفترضة قدرها 60 و38 و2 في المئة من الناتج المحلي الإجمالي العالمي؛ ولا يذكر صندوق النقد الدولي متوسطًا عالميًا، ولذلك فإن النسبة المرجّحة البالغة 37 في المئة مفترضة"}
+      },
       "number": 0.37
     },
     {
@@ -1141,6 +3319,14 @@
       ],
       "source": "Gonçalves (2014)",
       "description": "the middle of the 2 to 3 percentage points of the municipal budget that participatory budgeting shifts to health and sanitation in Brazil 1990-2004, taken as the share of a public budget that is spent otherwise than the citizens would choose",
+      "translations": {
+        "de": {"description": "die Mitte der 2 bis 3 Prozentpunkte des Gemeindehaushalts, die der Bürgerhaushalt in Brasilien 1990-2004 zu Gesundheit und Sanitärversorgung verschiebt, verwendet als der Anteil eines öffentlichen Haushalts, der anders ausgegeben wird, als die Bürger es wählen würden"},
+        "it": {"description": "il punto medio dei 2-3 punti percentuali del bilancio comunale che il bilancio partecipativo sposta verso sanità e servizi igienico-sanitari in Brasile 1990-2004, preso come la quota di un bilancio pubblico che viene spesa diversamente da come sceglierebbero i cittadini"},
+        "fr": {"description": "le milieu des 2 à 3 points de pourcentage du budget municipal que le budget participatif déplace vers la santé et l'assainissement au Brésil 1990-2004, pris comme la part d'un budget public dépensée autrement que les citoyens ne le choisiraient"},
+        "es": {"description": "el punto medio de los 2 a 3 puntos porcentuales del presupuesto municipal que el presupuesto participativo desplaza hacia la salud y el saneamiento en Brasil 1990-2004, tomado como la proporción de un presupuesto público que se gasta de forma distinta a como elegirían los ciudadanos"},
+        "zh": {"description": "巴西 1990-2004 年参与式预算将市政预算的 2 至 3 个百分点转向卫生保健和卫生设施，此处取其中间值，作为公共预算中未按公民选择支出的份额"},
+        "ar": {"description": "منتصف النطاق من 2 إلى 3 نقاط مئوية من الميزانية البلدية التي تحولها الموازنة التشاركية إلى الصحة والصرف الصحي في البرازيل 1990-2004، مأخوذًا على أنه حصة الميزانية العامة التي تُنفق على غير ما يختاره المواطنون"}
+      },
       "number": 0.025
     },
     {
@@ -1151,6 +3337,14 @@
         "citizen participation loss lost value share"
       ],
       "description": "the share of the value of a misallocated euro that is lost; no source states it, so the 24 percent of the road expenditure that went missing in Indonesian village projects (Olken 2007) are taken as the proxy",
+      "translations": {
+        "de": {"description": "der Anteil des Werts eines fehlallokierten Euros, der verloren geht; keine Quelle gibt ihn an, daher werden die 24 Prozent der Straßenausgaben, die in indonesischen Dorfprojekten verschwanden (Olken 2007), als Näherungswert verwendet"},
+        "it": {"description": "la quota del valore di un euro mal allocato che va persa; nessuna fonte la indica, quindi il 24 per cento della spesa stradale scomparso nei progetti dei villaggi indonesiani (Olken 2007) è preso come approssimazione"},
+        "fr": {"description": "la part de la valeur d'un euro mal alloué qui est perdue ; aucune source ne l'indique, les 24 pour cent des dépenses routières qui ont disparu dans des projets villageois indonésiens (Olken 2007) sont donc pris comme approximation"},
+        "es": {"description": "la proporción del valor de un euro mal asignado que se pierde; ninguna fuente la indica, por lo que se toma como aproximación el 24 por ciento del gasto en caminos que desapareció en proyectos de aldeas indonesias (Olken 2007)"},
+        "zh": {"description": "错配的一欧元所损失的价值份额；没有来源给出该数值，因此以印度尼西亚村庄项目中不知去向的 24% 道路支出（Olken 2007）作为替代指标"},
+        "ar": {"description": "الحصة المفقودة من قيمة اليورو الذي أسيء تخصيصه؛ لا يذكرها أي مصدر، ولذلك تؤخذ نسبة 24 في المئة من نفقات الطرق التي اختفت في مشاريع قرى إندونيسية (Olken 2007) مؤشرًا تقريبيًا"}
+      },
       "number": 0.24
     },
     {
@@ -1163,6 +3357,14 @@
       ],
       "source": "IMF World Economic Outlook 2024",
       "description": "the IMF world GDP 2024 of solution_prio.json in trillion EUR, as the start page uses it for every problem; the IMF states it in US dollars, the EUR label is still open (see docs/llm/pending_prio_2.md)",
+      "translations": {
+        "de": {"description": "das Welt-BIP 2024 des IWF aus solution_prio.json in Billionen EUR, wie es die Startseite für jedes Problem verwendet; der IWF gibt es in US-Dollar an, die Angabe EUR ist noch offen (siehe docs/llm/pending_prio_2.md)"},
+        "it": {"description": "il PIL mondiale 2024 del FMI di solution_prio.json in migliaia di miliardi di EUR, come lo usa la pagina iniziale per ogni problema; il FMI lo indica in dollari USA, l'indicazione EUR è ancora aperta (vedi docs/llm/pending_prio_2.md)"},
+        "fr": {"description": "le PIB mondial 2024 du FMI de solution_prio.json en billions d'EUR, tel que la page d'accueil l'utilise pour chaque problème ; le FMI l'indique en dollars US, l'indication EUR est encore ouverte (voir docs/llm/pending_prio_2.md)"},
+        "es": {"description": "el PIB mundial 2024 del FMI de solution_prio.json en billones de EUR, tal como lo usa la página de inicio para cada problema; el FMI lo indica en dólares estadounidenses, la indicación EUR sigue abierta (véase docs/llm/pending_prio_2.md)"},
+        "zh": {"description": "solution_prio.json 中 IMF 的 2024 年世界 GDP，单位为万亿 EUR，首页对每个问题都使用它；IMF 以美元给出，EUR 标注尚未解决（见 docs/llm/pending_prio_2.md）"},
+        "ar": {"description": "الناتج المحلي الإجمالي العالمي لعام 2024 لصندوق النقد الدولي من solution_prio.json بتريليونات EUR، كما تستخدمه الصفحة الرئيسية لكل مشكلة؛ ويذكره الصندوق بالدولار الأمريكي، ولا تزال تسمية EUR مفتوحة (انظر docs/llm/pending_prio_2.md)"}
+      },
       "number": 110.047109
     }
   ],

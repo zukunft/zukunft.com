@@ -35,6 +35,7 @@ namespace Zukunft\ZukunftCom\main\php\cfg\sandbox;
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::MODEL_SANDBOX . 'sandbox_list.php';
+include_once paths::MODEL_SANDBOX . 'sandbox_translation.php';
 include_once paths::MODEL_CONST . 'def.php';
 include_once paths::DB . 'sql_creator.php';
 include_once paths::DB . 'sql_db.php';
@@ -184,23 +185,34 @@ class sandbox_list_named extends sandbox_list
     {
         $result = array();
         if ($this->is_name_list_dirty()) {
-            // the names that an object has got by the language of the request, which win over the same default name
-            // of another object like the load by name in a language (sql_creator::where_language)
-            $lan_names = [];
-            foreach ($this->lst() as $key => $obj) {
-                foreach ($this->name_index_keys($obj) as $name) {
-                    $is_lan_name = $this->is_name_of_language($name, $obj);
-                    if ($is_lan_name or !array_key_exists($name ?? '', $lan_names)) {
-                        $result[$name] = $key;
-                    }
-                    if ($is_lan_name) {
-                        $lan_names[$name] = true;
-                    }
-                }
-            }
+            $result = $this->name_index(fn(object $obj) => $this->name_index_keys($obj));
             $this->set_name_pos_list($result);
         } else {
             $result = $this->name_pos_lst;
+        }
+        return $result;
+    }
+
+    /**
+     * @param callable $names_of gives the names by which one entry is found e.g. ["Zurich"]
+     * @return array the keys within this list by the names of the entries
+     */
+    private function name_index(callable $names_of): array
+    {
+        $result = [];
+        // the names that an object has got by the language of the request, which win over the same default name
+        // of another object like the load by name in a language (sql_creator::where_language)
+        $lan_names = [];
+        foreach ($this->lst() as $key => $obj) {
+            foreach ($names_of($obj) as $name) {
+                $is_lan_name = $this->is_name_of_language($name, $obj);
+                if ($is_lan_name or !array_key_exists($name ?? '', $lan_names)) {
+                    $result[$name] = $key;
+                }
+                if ($is_lan_name) {
+                    $lan_names[$name] = true;
+                }
+            }
         }
         return $result;
     }
@@ -222,7 +234,7 @@ class sandbox_list_named extends sandbox_list
      * keep the objects of this list by their names, which are the names of the default language, before the names
      * are set in the language of the request e.g. by term_list::translate, so that get_by_name finds an object
      * also by its default name, but only if no object has the name in the language
-     * (docs/llm/log/2026-12-09_language_L4e.md, follow-up 2)
+     * (docs/llm/dev-log/2026-12-09_language_L4e.md, follow-up 2)
      * only the first call keeps the names, because a later call would keep names of the language
      */
     protected function keep_default_names(): void
@@ -246,7 +258,13 @@ class sandbox_list_named extends sandbox_list
      */
     private function is_name_of_language(?string $name, object $obj): bool
     {
-        return $this->dft_name_lst != [] and ($name ?? '') != '' and ($this->dft_name_lst[$name] ?? null) !== $obj;
+        $result = false;
+        if ($this->dft_name_lst != [] and ($name ?? '') != '') {
+            // an excluded object shows no name, so its default name has not been kept (keep_default_names)
+            $is_shown = ($obj->name() ?? '') != '';
+            $result = ($is_shown and ($this->dft_name_lst[$name] ?? null) !== $obj);
+        }
+        return $result;
     }
 
     /**
@@ -272,9 +290,7 @@ class sandbox_list_named extends sandbox_list
     {
         $result = array();
         if ($this->is_all_name_list_dirty()) {
-            foreach ($this->lst() as $key => $obj) {
-                $result[$obj->name(true)] = $key;
-            }
+            $result = $this->name_index(fn(object $obj) => [$obj->name(true)]);
             $this->name_pos_lst_all = $result;
             $this->lst_name_dirty_all = false;
         } else {
@@ -784,8 +800,18 @@ class sandbox_list_named extends sandbox_list
     function merge(sandbox_list_named $lst_to_add): sandbox_list_named
     {
         if (!$lst_to_add->is_empty()) {
+            $is_in_language = ($lst_to_add->dft_name_lst != []);
+            if ($is_in_language) {
+                // the names of this list before the objects with a name in the language are added
+                $this->keep_default_names();
+            }
             foreach ($lst_to_add->lst() as $obj_to_add) {
                 $this->add($obj_to_add);
+            }
+            if ($is_in_language) {
+                // so that get_by_name finds also the added objects by their default name
+                $this->dft_name_lst += $lst_to_add->dft_name_lst;
+                $this->set_hash_dirty();
             }
         }
         return $this;
@@ -1096,7 +1122,7 @@ class sandbox_list_named extends sandbox_list
 
             // the sql calls above write no translation, so the translations are saved here once for every list that
             // is saved block-wise e.g. the words, sources and views of an import, after the objects themselves,
-            // because a translation needs the id of its object (docs/llm/log/2026-12-09_language_L4d.md)
+            // because a translation needs the id of its object (docs/llm/dev-log/2026-12-09_language_L4d.md)
             $this->save_translations($msg);
         }
 
@@ -1113,11 +1139,23 @@ class sandbox_list_named extends sandbox_list
      */
     function save_translations(user_message $msg): bool
     {
-        foreach ($this->lst() as $sbx) {
-            // the translations of each object are independent of the other objects, see docs/llm/dependent-errors.md
-            $sbx_msg = $msg->clone_reset(); // merged below
-            $sbx->save_translations($sbx_msg);
-            $msg->merge($sbx_msg);
+        global $cfg;
+        global $db_con;
+
+        // the translations and the translated names of a block are read with a few queries instead of some per object
+        // and written in one transaction instead of one per row
+        $block_size = $cfg->get_by([words::DATABASE, triples::BLOCK_SIZE, words::UPDATE], def::FALLBACK_DB_BLOCK_UPDATE);
+        foreach (array_chunk($this->lst(), max(1, (int)$block_size)) as $block) {
+            // a new reader per block, because the database has the names of the blocks before
+            new sandbox_translation()->load_for_save($block, $msg);
+            $db_con->exe_block(function () use ($block, $msg) {
+                foreach ($block as $sbx) {
+                    // the translations of each object are independent of the other objects, see docs/llm/dependent-errors.md
+                    $sbx_msg = $msg->clone_reset(); // merged below
+                    $sbx->save_translations($sbx_msg);
+                    $msg->merge($sbx_msg);
+                }
+            }, $msg);
         }
         return $msg->is_ok();
     }
@@ -1160,7 +1198,10 @@ class sandbox_list_named extends sandbox_list
         $db_names = $db_lst->names();
         $imp->step_start(msg_id::CHECK, $class, count($db_names));
         $add_lst = clone $this;
-        $add_lst = $add_lst->filter_by_name($db_names);
+        // e.g. at the first import none of the objects is in the database yet, so all are added
+        if (count($db_names) > 0) {
+            $add_lst = $add_lst->filter_by_name($db_names);
+        }
         // make sure that only an admin user sets the admin protection also on new objects,
         // because this mass insert does not use the single object save
         // TODO Prio 1 review and check where the message is dropped and if and how the object is inserted and create some test cases
@@ -1181,27 +1222,16 @@ class sandbox_list_named extends sandbox_list
             $db_func_lst = $this->db_functions($msg, $imp, $class);
             if ($db_func_lst !== null) {
 
-                // get the sql functions that have not yet been created
-                $func_to_create = $ins_calls->sql_functions_missing($db_func_lst);
+                // the first object of a missing sql function creates it at its own place, so that the database
+                // ids do not depend on the functions that the database already has (log 2026-12-12_insert_order.md)
+                $ins_lst = $add_lst->sql_insert_in_order($sc, $ins_calls, $db_func_lst, $msg);
+                $imp->step_end($ins_lst->count());
 
-                // get the first object that have requested the missing function
-                $func_create_obj = clone $this;
-                $func_create_obj_names = $func_to_create->object_names();
-                $func_create_obj = $func_create_obj->select_by_name($func_create_obj_names, $msg);
-
-                // create the missing sql functions and add the first missing word
-                // the sql_message returned by exe carries the name to database id map of the inserted objects
-                $func_to_create = $func_create_obj->sql_insert($sc);
-                $sql_msg = $func_to_create->exe($msg, $class);
-                $imp->step_end($func_to_create->count());
-
-                // add the remaining missing words or triples
+                // add the missing words or triples
                 $step_time = $this->count() / $save_per_sec;
                 $imp->step_start(msg_id::ADD, $class, $add_lst->count(), $step_time);
-                $add_lst = $add_lst->filter_by_name($func_create_obj_names);
-                $ins_calls = $add_lst->sql_insert_call_with_par($sc, $msg);
-                // collect the database ids of the remaining inserted objects from the sql_message
-                $sql_msg->merge($ins_calls->exe($msg, $class));
+                // the sql_message returned by exe carries the name to database id map of the inserted objects
+                $sql_msg = $ins_lst->exe($msg, $class);
 
                 // TODO Prio 1 create a loop to add depending triples
                 // set the just added database id in this list by the object name
@@ -1276,40 +1306,57 @@ class sandbox_list_named extends sandbox_list
         $upd_lst = $this->update_list($db_lst, $msg);
         $imp->step_end($db_lst->count());
 
+        // e.g. the change of a word of the base data by the import of a user is only for this user
+        $upd_lst = $upd_lst->save_for_user_only($db_lst, $msg);
+
         if (!$upd_lst->is_empty()) {
 
-            // get the sql call to add the missing objects
-            $upd_calls = $upd_lst->sql_update($sc, $db_lst, $msg);
-            $imp->step_start(msg_id::PREPARE, $class, $upd_calls->count());
+            // one statement per sql function for the progress of the preparation and to report an object that
+            // cannot be updated
+            $upd_funcs = $upd_lst->sql_update($sc, $db_lst, $msg);
+            $imp->step_start(msg_id::PREPARE, $class, $upd_funcs->count());
+            // unlike the insert, each update call creates its sql function if it is missing, so no object is updated
+            // before its call and none twice (log 2026-12-12_insert_order.md)
+            $upd_calls = $upd_lst->sql_update_call_with_par($sc, $db_lst, $imp->usr);
+            $imp->step_end($upd_funcs->count());
 
-            // get the functions that are already in the database
-            $db_func_lst = $this->db_functions($msg, $imp, $class);
-            if ($db_func_lst !== null) {
+            // update the words or triples
+            $step_time = $db_lst->count() / $upd_per_sec;
+            $imp->step_start(msg_id::SAVE, $class, $db_lst->count(), $step_time);
+            $upd_calls->exe_update($msg, $class);
 
-                // get the sql functions that have not yet been created
-                $func_to_create = $upd_calls->sql_functions_missing($db_func_lst);
-
-                // get the first object that have requested the missing function
-                $func_create_obj = clone $upd_lst;
-                $func_create_obj_names = $func_to_create->object_names();
-                $func_create_obj = $func_create_obj->select_by_name($func_create_obj_names, $msg);
-
-                // create the missing sql functions and add the first missing object
-                $func_to_create = $func_create_obj->sql_update($sc, $db_lst, $msg);
-                $func_to_create->exe_update($msg, $class);
-                $imp->step_end($func_to_create->count());
-
-                // add the remaining missing words or triples
-                $step_time = $db_lst->count() / $upd_per_sec;
-                $imp->step_start(msg_id::SAVE, $class, $db_lst->count(), $step_time);
-                $upd_calls = $upd_lst->sql_update_call_with_par($sc, $db_lst, $imp->usr);
-                $upd_calls->exe_update($msg, $class);
-
-                $imp->step_end($db_lst->count(), $upd_per_sec);
-            }
+            $imp->step_end($db_lst->count(), $upd_per_sec);
         }
 
         return $msg->is_ok();
+    }
+
+    /**
+     * save each object of this list whose standard row the user may not change e.g. a word of the base data by the
+     * normal save, which writes the change to the row of the user, so that the other users keep the standard;
+     * this list is the result of update_list, so each object is in the database list
+     *
+     * @param sandbox_list_named $db_lst the objects as loaded from the database with their id and owner
+     * @param user_message $msg to collect the problems of all objects
+     * @return sandbox_list_named the objects whose standard row the user may change e.g. because the user is the owner
+     */
+    private function save_for_user_only(sandbox_list_named $db_lst, user_message $msg): sandbox_list_named
+    {
+        $std_lst = clone $this;
+        $std_lst->reset();
+        foreach ($this->lst() as $sbx) {
+            $db_sbx = $db_lst->get_by_name($sbx->name(), $msg);
+            if ($db_sbx->can_change($msg)) {
+                $std_lst->add($sbx);
+            } else {
+                $sbx_msg = $msg->clone_reset(); // merged below, so that the problem of one object does not stop the next
+                // e.g. the id, which the save needs to find the row of the user
+                $sbx_msg->merge($sbx->fill($db_sbx, $this->get_user()));
+                $sbx->save($sbx_msg);
+                $msg->merge($sbx_msg);
+            }
+        }
+        return $std_lst;
     }
 
     /**
@@ -1409,6 +1456,34 @@ class sandbox_list_named extends sandbox_list
             }
         }
         return $sql_list;
+    }
+
+    /**
+     * the statements to insert the objects of this list in its order, so that the database ids follow the order of
+     * the list also in a new database, which has no sql function yet: the call of each object, but for the first
+     * object of a function that the database does not have the statement that creates the function and inserts it
+     *
+     * @param sql_creator $sc with the target db_type set
+     * @param sql_par_list $ins_calls the calls with the parameters that insert the objects of this list
+     * @param array $db_func_lst the names of the sql functions that the database has
+     * @param user_message $msg to collect the problems of the selection of the objects that create a function
+     * @return sql_par_list the statements in the order of the objects of this list
+     */
+    function sql_insert_in_order(
+        sql_creator  $sc,
+        sql_par_list $ins_calls,
+        array        $db_func_lst,
+        user_message $msg
+    ): sql_par_list
+    {
+        $result = $ins_calls;
+        $func_to_create = $ins_calls->sql_functions_missing($db_func_lst);
+        if (!$func_to_create->is_empty()) {
+            // the statements that create the missing functions, each with the insert of its first object
+            $func_create_obj = $this->select_by_name($func_to_create->object_names(), $msg);
+            $result = $ins_calls->with_functions_created($func_create_obj->sql_insert($sc));
+        }
+        return $result;
     }
 
     /**

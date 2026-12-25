@@ -96,6 +96,9 @@ class calc_internal
     const string EXPONENT_MARKER = 'E';
     // the text of a part that cannot be calculated and is already reported, so the calling parts give no number too
     const string NO_NUMBER = 'NaN';
+    // the significant digits of a number that is written back into the expression: the digits that a float always
+    // keeps, so that e.g. 2200996257831.56 stays exact, but 0.29 * 100 is still 29 and not 28.999999999999996
+    const int NUMBER_DIGITS = 15;
     // a name directly before a bracket, but not the exponent of a number e.g. the "E3" of "5E3 (2)"
     const string FUNCTION_NAME_PATTERN = '/(?<![\p{L}\d_.])\p{L}[\p{L}\d_.]*(?=\s*\()/u';
 
@@ -733,7 +736,7 @@ class calc_internal
                 if ($pos == 0) {
                     $part_r = $lib->str_right($result, $pos * -1);
                     $part_r = $this->parse($part_r, $msg);
-                    $result = $operator . $part_r;
+                    $result = $operator . $this->number_text($part_r ?? self::NO_NUMBER);
                     if ($part_r === null) {
                         $result = self::NO_NUMBER;
                     }
@@ -741,6 +744,20 @@ class calc_internal
             }
         }
 
+        return $this->number_text($result);
+    }
+
+    /**
+     * @param float|string $num a calculated number, the text of a number or NO_NUMBER
+     * @return string the number with NUMBER_DIGITS significant digits e.g. "2200996257831.56", because the text of a
+     *                float has only 14 (the php setting precision) and would be "2200996257831.6"
+     */
+    static function number_text(float|string $num): string
+    {
+        $result = (string)$num;
+        if (is_float($num) and is_finite($num)) {
+            $result = sprintf('%.' . self::NUMBER_DIGITS . 'G', $num);
+        }
         return $result;
     }
 
@@ -858,7 +875,7 @@ class calc_internal
                 log_debug("inner_part result " . $inner_part);
 
                 // combine the result
-                $result = $left_part . $inner_part . $right_part;
+                $result = $left_part . $this->number_text($inner_part ?? self::NO_NUMBER) . $right_part;
                 if ($inner_part === null) {
                     $result = self::NO_NUMBER;
                 }
@@ -955,7 +972,7 @@ class calc_internal
      */
     private function number_or_report(float $num, string $name, string $formula, user_message $msg): string
     {
-        $result = (string)$num;
+        $result = $this->number_text($num);
         if (!is_finite($num)) {
             $msg->add(msg_id::FORMULA_FUNCTION_NO_NUMBER, [
                 msg_id::VAR_NAME => $name,
@@ -1005,7 +1022,7 @@ class calc_internal
                 // an argument that is no number is never replaced by a wrong number
                 $num_txt = self::NO_NUMBER;
                 if (!in_array(null, $nums, true)) {
-                    $num_txt = (string)$pick($nums);
+                    $num_txt = $this->number_text($pick($nums));
                 }
                 $result = self::NO_NUMBER;
                 if ($num_txt != self::NO_NUMBER) {
@@ -1133,7 +1150,7 @@ class calc_internal
         $is_true = $this->condition_is_true($condition, $msg);
         $chosen = $is_true ? $then : $else;
         if ($is_true !== null and $chosen !== null) {
-            $result = (string)($this->parse($chosen, $msg) ?? self::NO_NUMBER);
+            $result = $this->number_text($this->parse($chosen, $msg) ?? self::NO_NUMBER);
         }
         return $result;
     }

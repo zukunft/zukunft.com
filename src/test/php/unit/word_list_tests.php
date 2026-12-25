@@ -37,18 +37,22 @@ use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
+include_once paths::DB . 'sql_par_list.php';
 include_once paths::MODEL_WORD . 'word_list.php';
 include_once html_paths::WORD . 'word_list.php';
 include_once paths::SHARED_TYPES . 'phrase_types.php';
 include_once paths::SHARED_TYPES . 'verbs.php';
+include_once paths::SHARED_CONST . 'users.php';
 include_once paths::SHARED_CONST . 'words.php';
 include_once paths::SHARED_ENUM . 'languages.php';
 include_once test_paths::CONST . 'word_names.php';
 include_once test_paths::CONST . 'files.php';
+include_once test_paths::CREATE . 'test_users.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\db\sql;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_par_list;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\word_fields;
 use Zukunft\ZukunftCom\main\php\cfg\verb\verb;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
@@ -60,7 +64,9 @@ use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\phrase_types as phrase_type_shared;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
+use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\test\php\const\word_names;
+use Zukunft\ZukunftCom\test\php\create\test_users;
 use Zukunft\ZukunftCom\test\php\create\test_words;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 use Zukunft\ZukunftCom\test\php\const\files as test_files;
@@ -77,6 +83,7 @@ class word_list_tests
         $db_con = new sql_db();
         $sc = new sql_creator();
         $t_wrd = new test_words($t);
+        $t_usr = new test_users();
         $msg = new user_message();
         $t->name = 'word_list->';
         $t->resource_path = 'db/word/';
@@ -110,7 +117,7 @@ class word_list_tests
         $t->assert_sql_by_ids($test_name, $sc_lan, $wrd_lst, array(3, 2, 4));
         $wrd_lst = new word_list($t->usr1);
         $t->assert_sql_by_names($sc_lan, $wrd_lst, $wrd_names);
-        // the names in the language first like a word by name (docs/llm/log/2026-12-09_language_L4d.md)
+        // the names in the language first like a word by name (docs/llm/dev-log/2026-12-09_language_L4d.md)
         $test_name = 'the names of a list in a language are searched in the language';
         $lan_match = sql_creator::LAN_USR_TBL . '.' . word_fields::FLD_NAME . ' ' . sql::ANY;
         $sc_lan->reset(sql_db::POSTGRES);
@@ -120,7 +127,7 @@ class word_list_tests
         $own_match = sql_creator::LAN_OWN_TBL . '.' . word_fields::FLD_NAME . ' ' . sql::ANY;
         $t->assert_text_contains($test_name, $qp->sql, $own_match);
         // each name selects the word with a translation of this name and only if there is none the word with this
-        // name in the default language (docs/llm/log/2026-12-09_language_L4d.md, follow-up)
+        // name in the default language (docs/llm/dev-log/2026-12-09_language_L4d.md, follow-up)
         $test_name = '... and per name in the default language if no word has a translation with this name';
         $default_name = sql::COALESCE . '(' . sql_db::USR_TBL . '.' . word_fields::FLD_NAME . ', '
             . sql_db::STD_TBL . '.' . word_fields::FLD_NAME . ')';
@@ -406,6 +413,39 @@ class word_list_tests
         $t->assert_false($test_name, $added);
         $msg->reset();
 
+        // a load creates its own object of the same user, so the user of an entry is compared by the database id
+        $test_name = 'a word of the list user as another object has the same user';
+        $wrd_lst = new word_list($t->usr1);
+        $wrd = $t_wrd->word();
+        $wrd->set_user(test_users::user_sys_test());
+        $same = $wrd_lst->same_user($wrd);
+        $t->assert_true($test_name, $same);
+
+        $test_name = '... but a word of another user not';
+        $wrd->set_user($t->usr2);
+        $same = $wrd_lst->same_user($wrd);
+        $t->assert_false($test_name, $same);
+
+        $test_name = '... and two users without a database id are not the same';
+        $wrd_lst = new word_list($t_usr->user_ip());
+        $wrd->set_user($t_usr->user_ip());
+        $same = $wrd_lst->same_user($wrd);
+        $t->assert_false($test_name, $same);
+
+        $test_name = 'add reports no other user for the list user as another object';
+        $wrd_lst = new word_list($t->usr1);
+        $wrd->set_user(test_users::user_sys_test());
+        $wrd_lst->add_obj($wrd, false, $msg);
+        $t->assert_msg($test_name, $msg);
+        $msg->reset();
+
+        $test_name = '... but reports a word of another user';
+        $wrd_lst = new word_list($t->usr1);
+        $wrd->set_user($t->usr2);
+        $wrd_lst->add_obj($wrd, false, $msg);
+        $t->assert_msg_false($test_name, $msg, users::SYSTEM_TEST_PARTNER_NAME);
+        $msg->reset();
+
         $t->subheader($ts . 'update of the database');
         $test_name = 'an update due to another field keeps the description that the import does not name';
         $wrd_db = $t_wrd->word();
@@ -426,6 +466,37 @@ class word_list_tests
         $new_lst->add($wrd_new);
         $new_lst->sql_update($sc, $db_lst, $msg);
         $t->assert($test_name, $wrd_new->description, word_names::TEST_RENAMED);
+
+        // e.g. a new pod updated the first object of a new sql function twice and logged the change twice, because the
+        // update executed the statement that creates the function before the calls of all words
+        $test_name = 'each changed word of an update is written once by its call in the order of the list';
+        $db_lst = new word_list($t->usr1);
+        $db_lst->add($t_wrd->word_cf());
+        $db_lst->add($t_wrd->word_diameter());
+        // the same changed field, so that both words use the same sql function
+        $upd_lst = new word_list($t->usr1);
+        $wrd_cf = $t_wrd->word_cf();
+        $wrd_cf->description = word_names::TEST_RENAMED;
+        $upd_lst->add($wrd_cf);
+        $wrd_dia = $t_wrd->word_diameter();
+        $wrd_dia->description = word_names::TEST_RENAMED;
+        $upd_lst->add($wrd_dia);
+        $upd_names = [word_names::CIRCUMFERENCE, word_names::DIAMETER];
+        $sc->reset(sql_db::POSTGRES);
+        $upd_calls = $upd_lst->sql_update_call_with_par($sc, $db_lst, $t->usr1);
+        $t->assert($test_name, $this->obj_names($upd_calls), $upd_names);
+        // so the update needs no separate create step, unlike the insert, whose call only calls its function
+        // (view_list_tests "... and the Calculator only calls its function")
+        $test_name = '... and the call of the first word creates the missing sql function';
+        $upd_sql = $upd_calls->lst[0]->sql;
+        $t->assert_text_contains($test_name, $upd_sql, sql::CREATE);
+        // negative: e.g. a word that another import file only repeats
+        $test_name = '... but a word without a change gets no call';
+        $upd_lst = new word_list($t->usr1);
+        $upd_lst->add($wrd_cf);
+        $upd_lst->add($t_wrd->word_diameter());
+        $upd_calls = $upd_lst->sql_update_call_with_par($sc, $db_lst, $t->usr1);
+        $t->assert($test_name, $this->obj_names($upd_calls), [word_names::CIRCUMFERENCE]);
 
         $t->subheader($ts . 'im- and export');
         $json_file = 'unit/word/word_list.json';
@@ -452,6 +523,19 @@ class word_list_tests
         $wrd_lst = $t_wrd->word_list();
         $t->assert_api_to_ui($wrd_lst, new word_list_ui());
 
+    }
+
+    /**
+     * @param sql_par_list $lst the statements e.g. of an update in the order of the list
+     * @return array the object name of each statement, also twice for an object written twice, which object_names hides
+     */
+    private function obj_names(sql_par_list $lst): array
+    {
+        $result = [];
+        foreach ($lst->lst as $qp) {
+            $result[] = $qp->obj_name;
+        }
+        return $result;
     }
 
     /**

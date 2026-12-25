@@ -288,6 +288,9 @@ class def
     const float FALLBACK_TEST_TOLERANCE = 1.0; // the share of objects that an api answer may have more than its expected sample
     const int FALLBACK_RECURSIVE_MAX = 99; // the maximal number of recursive calls of a function
     const int FALLBACK_DB_PAGE_ROWS = 20; // the number of database rows that should be loaded at once
+    const int FALLBACK_DB_BLOCK_INSERT = 200; // the number of rows that are inserted in one transaction
+    const int FALLBACK_DB_BLOCK_UPDATE = 100; // the number of objects whose database rows are read or updated together
+    const int FALLBACK_DB_BLOCK_DELETE = 500; // the number of rows that are deleted in one transaction
     const float FALLBACK_RESPONSE_TIME = 1.0; // the response time to update the frontend in seconds
     const float FALLBACK_RESPONSE_TIME_API = 0.5; // seconds above which an api answer names the time of each step in its json
     const int FALLBACK_SLOW_REQUEST_DAYS = 10; // the number of last days of which the admin dashboard shows the slow requests
@@ -295,6 +298,15 @@ class def
     const int FALLBACK_USER_LOG_MAX_AGE_DAYS = 365; // the days a session is kept in the user log before it is archived
     const int FALLBACK_USER_LOG_DASHBOARD_DAYS = 1; // the last days whose sessions are summed per user for the admin dashboard
     const int FALLBACK_USER_LOG_DASHBOARD_TOP = 10; // the number of users with the most server time sent to the admin dashboard
+    const int FALLBACK_REPORT_HOUR = 6; // the hour of the day from which the daily status report is sent
+    const int FALLBACK_WARNING_HOURS = 6; // the last hours whose critical events are sent and until the same event is sent again
+    const int FALLBACK_WARNING_LOGINS = 100; // the failed logins within these hours from which a mail is sent
+    const int FALLBACK_WARNING_REQUESTS = 100000; // the web server requests per hour from which a mail is sent
+    const int FALLBACK_WARNING_REQUESTS_FACTOR = 5; // the multiple of the average of the same hour from which a mail is sent
+    const int FALLBACK_WARNING_REQUESTS_DAYS = 7; // the last days used for the average of the same hour
+    const int FALLBACK_WARNING_REQUESTS_MIN = 1000; // fewer web server requests per hour are never unusual
+    const string FALLBACK_ACCESS_LOG = '/var/log/apache2/access.log'; // the access log of the web server in which the requests are counted
+    const int FALLBACK_USAGE_WARNING = 80; // the percent of the used disk space or memory from which a mail is sent
 
 
     /*
@@ -622,6 +634,7 @@ class def
     // e.g. if the source_id of an value is changed the related source name should be included in the log
     const array NAMED_ID_FIELDS = [
         source_fields::FLD_ID,
+        user_db::FLD_ID, // the owner, whose name does not fit into the number, time or geo change log tables
     ];
 
     // TODO Prio 1 review and combine with CLASSES_NO_CHANGE_LOG
@@ -649,6 +662,7 @@ class def
         session::class,
         job::class,
         db_cache::class,
+        'db_cache_pages_public', // the database view of db_grants_cache.sql
         element::class,
         'phrase*',
         'user_phrase*',

@@ -85,14 +85,11 @@ include_once paths::MODEL_USER . 'user_db.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::MODEL_VALUE . 'value_base.php';
 include_once paths::MODEL_VALUE . 'value_list.php';
-include_once paths::MODEL_WORD . 'triple_list.php';
 include_once paths::SHARED_CONST . 'chars.php';
-include_once paths::SHARED_ENUM . 'foaf_direction.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_TYPES . 'api_type_list.php';
 include_once paths::SHARED_TYPES . 'api_types.php';
 include_once paths::SHARED_TYPES . 'element_types.php';
-include_once paths::SHARED_TYPES . 'verbs.php';
 //include_once paths::SHARED_TYPES . 'system_time_type.php';
 include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED . 'library.php';
@@ -132,13 +129,10 @@ use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\value\value_list;
-use Zukunft\ZukunftCom\main\php\cfg\word\triple_list;
-use Zukunft\ZukunftCom\main\php\shared\enum\foaf_direction;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
 use Zukunft\ZukunftCom\main\php\shared\types\element_types;
-use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\main\php\shared\types\system_time_type;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
@@ -214,6 +208,7 @@ class result extends sandbox_value
     public formula $frm;                // the formula object used to calculate this result
     // TODO Prio 2 use the is_std of the sandbox_value object
     public ?bool $is_std = True;        // true as long as no user-specific value, formula or assignment is used for this result
+    public bool $outdated = false;      // true if the number is from before an input has been deleted (save_outdated)
 
     // database related variables
     private ?float $number = null;
@@ -246,6 +241,9 @@ class result extends sandbox_value
     // the phrases that select the numbers used and if any of them is enough, decided once per
     // result, because each used list of the page asks for it (see used_phrase_selection)
     private ?array $used_selection = null;
+    // the phrase ids of the source group as the keys of a set and the group id that they are decoded of
+    private ?array $src_ids = null;
+    private int|string|null $src_ids_of = null;
     // the bigger table in which the fallback load looks for a result that its source group has
     // moved there (see load_moved), null if the result is in the table of its source group
     private ?sql_type $moved_table_type = null;
@@ -269,6 +267,7 @@ class result extends sandbox_value
         $this->set_grp(new group($this->get_user()));
         $this->src_grp = new group($this->get_user());
         $this->add_info = null;
+        $this->outdated = false;
         $this->moved_table_type = null;
         $this->used_selection = null;
         $this->set_id(0);
@@ -318,6 +317,8 @@ class result extends sandbox_value
             if (isset($db_row[sandbox::FLD_CHANGE_USER])) {
                 $this->usr_cfg_id = (int)$db_row[sandbox::FLD_CHANGE_USER];
             }
+            // only a list joins the user row with the flag (result_db::FLD_NAMES_USR_ONLY)
+            $this->outdated = !empty($db_row[result_fields::FLD_OUTDATED] ?? null);
             $this->set_last_update($lib->get_datetime($db_row[fields::FLD_LAST_UPDATE]));
             $this->last_val_update = $lib->get_datetime($db_row[fields::FLD_LAST_UPDATE]);
             // the groups of the row may differ from a previous load of this object
@@ -334,12 +335,21 @@ class result extends sandbox_value
      * @param array|null $db_row with the data directly from the database
      * @param user_message $msg to collect the mapping and loading problems
      * @param string $ext the table type e.g. to indicate if the id is int
+     * @param phrase_list|null $phr_lst the known phrases of the result, so that no phrase is loaded, also not the
+     *                                  source phrases, null to load both
      * @return bool true if the result has been mapped without problems
      */
-    private function row_mapper_with_phrases(?array $db_row, user_message $msg, string $ext): bool
+    private function row_mapper_with_phrases(
+        ?array       $db_row,
+        user_message $msg,
+        string       $ext,
+        ?phrase_list $phr_lst = null
+    ): bool
     {
         $result = $this->row_mapper_multi($db_row, $msg, $ext);
-        if ($result) {
+        if ($result and $phr_lst !== null) {
+            $this->grp()->set_phrase_list(clone $phr_lst);
+        } elseif ($result) {
             // the mapper has just set the groups, so the phrases are reloaded for them
             $this->load_phrases($msg, true);
         }
@@ -532,6 +542,10 @@ class result extends sandbox_value
 
         // add the numeric string itself
         $vars[json_fields::NUMBER] = $this->get_value();
+        // only if set, so that the message of a current result stays as short as before
+        if ($this->outdated) {
+            $vars[json_fields::OUTDATED] = true;
+        }
 
         // the result default page shows the result phrases, a link to the formula that
         // calculated the result and the time of the last calculation
@@ -929,7 +943,8 @@ class result extends sandbox_value
         $sc->set_id_field($this->id_field($sc_par_lst));
         $sc->set_name($qp->name);
         $sc->set_usr($this->get_user()->id);
-        $sc->set_fields(result_db::FLD_NAMES);
+        // with the mark of the standard result, which a single result shows like a list (load_by_id)
+        $sc->set_fields(array_merge(result_db::FLD_NAMES, [result_fields::FLD_OUTDATED]));
 
         return $qp;
     }
@@ -1063,7 +1078,29 @@ class result extends sandbox_value
                 $result = $this->id();
             }
         }
+        // only the outdated mark of the user row, because the save compares the standard number (save)
+        if ($result !== 0) {
+            $this->load_user_row($msg, false);
+        }
 
+        return $result;
+    }
+
+    /**
+     * the row also from the table that the source group has moved the result to
+     * @param user_message $msg to report that the row is missing or of another formula, which must not be changed
+     * @return result the standard row of this result as it is in the database
+     */
+    protected function standard_row(user_message $msg): result
+    {
+        $result = $this->clone_reset(true);
+        $row_id = $result->load_by_id($this->id(), $msg);
+        if ($row_id === 0 or $result->formula_id() != $this->formula_id()) {
+            $msg->add(msg_id::LOAD_STANDARD_MAPPING_FAILED, [
+                msg_id::VAR_CLASS_NAME => new library()->class_to_name($this::class),
+                msg_id::VAR_NAME => $this->dsp_id()
+            ]);
+        }
         return $result;
     }
 
@@ -1104,9 +1141,10 @@ class result extends sandbox_value
      *
      * @param callable $load_sql creates the query for the given sql creator and table type
      * @param user_message $msg to collect the problems of the load
+     * @param phrase_list|null $phr_lst the known phrases of the result, null to load them (row_mapper_with_phrases)
      * @return bool true if the result has been found in one of the bigger tables
      */
-    private function load_moved(callable $load_sql, user_message $msg): bool
+    private function load_moved(callable $load_sql, user_message $msg, ?phrase_list $phr_lst = null): bool
     {
         global $db_con;
         $loaded = false;
@@ -1115,7 +1153,7 @@ class result extends sandbox_value
                 $qp = $load_sql($db_con->sql_creator(), $tbl_typ);
                 $db_row = $db_con->get1($qp, $msg);
                 if ($db_row !== false and $db_row !== null and $db_row !== []) {
-                    $this->row_mapper_with_phrases($db_row, $msg, $qp->ext);
+                    $this->row_mapper_with_phrases($db_row, $msg, $qp->ext, $phr_lst);
                     $loaded = true;
                 }
             }
@@ -1132,12 +1170,15 @@ class result extends sandbox_value
      *
      * @param group $grp to select the result
      * @param bool $by_source set to true to force the selection e.g. by source phrase group id
+     * @param bool $with_phrases false to take the phrases of the given group and leave out the source phrases, if
+     *                           only the number is needed e.g. of an operand of a value update job
      * @return bool true if result has been loaded
      */
-    function load_by_grp(group $grp, user_message $msg, bool $by_source = false): bool
+    function load_by_grp(group $grp, user_message $msg, bool $by_source = false, bool $with_phrases = true): bool
     {
         global $db_con;
         $result = false;
+        $phr_lst = $with_phrases ? null : $grp->phrase_list();
 
         if (!$grp->is_id_set()) {
             log_err('The result phrase group id and the user must be set ' .
@@ -1148,14 +1189,14 @@ class result extends sandbox_value
             if ($qp->name != '') {
                 $db_row = $db_con->get1($qp, $msg);
                 if ($db_row !== false and $db_row !== null and $db_row !== []) {
-                    $this->row_mapper_with_phrases($db_row, $msg, $qp->ext);
+                    $this->row_mapper_with_phrases($db_row, $msg, $qp->ext, $phr_lst);
                     $result = true;
                 }
             }
             // a result that its source group has moved to a bigger table has no row in its own table
             if (!$result) {
                 $load_sql = fn(sql_creator $sc, sql_type $typ) => $this->load_sql_by_grp_moved($sc, $grp, $typ);
-                $result = $this->load_moved($load_sql, $msg);
+                $result = $this->load_moved($load_sql, $msg, $phr_lst);
             }
             // e.g. an operand of the formula of the user reads the result of the user (element_group::add_figure)
             if ($result) {
@@ -2047,9 +2088,12 @@ class result extends sandbox_value
         } else {
             $this->load_phrases($msg);
             $this->frm = $frm_cac->formula($this->frm->id(), $msg);
+            $was_outdated = $this->outdated;
             $calc = $this->calculated($frm_cac, $msg);
             if ($calc !== null) {
                 $this->save_calculated($calc, $std_changed, $msg);
+            } elseif ($this->outdated and !$was_outdated) {
+                $this->save_outdated($std_changed, $msg);
             }
         }
     }
@@ -2073,11 +2117,92 @@ class result extends sandbox_value
             if ($user_row_obsolete) {
                 $this->del_user_row($msg);
             }
-        } elseif ($user_row_obsolete or $this->differs_from_stored($calc->number())) {
+        } elseif ($user_row_obsolete or $this->outdated or $this->differs_from_stored($calc->number())) {
+            // the number is calculated again, so the outdated mark of the user row is cleared
+            $this->outdated = false;
             $this->set_number($calc->number());
             $this->is_std = $is_std;
             $this->save($msg);
+            // also if the job user has not seen the mark, because the own row of the user has been current
+            if (self::mark_of_all(true, $is_std, $std_changed) === false) {
+                $this->save_mark_of_all(false, $msg);
+            }
         }
+    }
+
+    /**
+     * public and static, because the decision is unit tested without a database
+     *
+     * @param bool $has_number true if the recalculation has given a number, false if its input is lost
+     * @param bool $is_std true if the number is the standard result
+     * @param bool $std_changed true if the job may change the standard result
+     * @return bool|null true to mark the result of all users as outdated, false to clear the mark of all and null to
+     *                   change only the row of the user
+     */
+    static function mark_of_all(bool $has_number, bool $is_std, bool $std_changed): ?bool
+    {
+        $result = null;
+        if (!$has_number and $std_changed) {
+            $result = true;
+        } elseif ($has_number and $is_std) {
+            $result = false;
+        }
+        return $result;
+    }
+
+    /**
+     * keep the number of this result, which cannot be calculated any more because an input has been deleted, marked as
+     * outdated: for a deleted standard value the standard result and the rows of all users, else the row of the user
+     *
+     * @param bool $std_changed true if the standard result has lost its input, false if only the result of the user
+     * @param user_message $msg to report a problem of the save
+     * @return void
+     */
+    private function save_outdated(bool $std_changed, user_message $msg): void
+    {
+        if (self::mark_of_all(false, false, $std_changed) === true) {
+            $this->save_mark_of_all(true, $msg);
+        } else {
+            $this->is_std = false;
+            $this->save_user_row($msg);
+        }
+    }
+
+    /**
+     * set or clear the outdated mark of the standard result, which a user without an own row reads, and of the rows
+     * of all users with one update each; not logged, because a result can be calculated again
+     *
+     * @param bool $outdated true to mark the result as outdated, false to clear the mark
+     * @param user_message $msg to report a problem of the update
+     * @return void
+     */
+    private function save_mark_of_all(bool $outdated, user_message $msg): void
+    {
+        global $db_con;
+        $db_con->set_class(result::class);
+        foreach ([false, true] as $usr_rows) {
+            $qp = $this->sql_mark_of_all($db_con->sql_creator(), $outdated, $usr_rows);
+            $db_con->update($qp, 'mark result ' . $this->dsp_id() . ' as outdated ' . ($outdated ? 'yes' : 'no'), $msg);
+        }
+    }
+
+    /**
+     * public, because the statement must match its fixture, so it is unit tested
+     *
+     * @param sql_creator $sc with the target db_type set
+     * @param bool $outdated true to mark the result as outdated, false to clear the mark
+     * @param bool $usr_rows true for the rows of all users, false for the standard result
+     * @return sql_par the update of the outdated mark without a user selection
+     */
+    function sql_mark_of_all(sql_creator $sc, bool $outdated, bool $usr_rows): sql_par
+    {
+        $fvt_lst = new sql_par_field_list();
+        $fvt_lst->add_field(result_fields::FLD_OUTDATED, $outdated ? 1 : null, sql_field_type::INT_SMALL);
+        $sc_par_lst = new sql_type_list();
+        if ($usr_rows) {
+            $sc_par_lst->add(sql_type::USER_TBL);
+        }
+        return $this->sql_update_fields($sc, $fvt_lst, $sc_par_lst);
     }
 
     /**
@@ -2112,7 +2237,7 @@ class result extends sandbox_value
     {
         $res_lst = new result_list($this->get_user());
         $res_lst->load_depending($this->phr_lst(), false, $frm_cac, $msg);
-        foreach ($this->follower_rows($msg) as $row_lst) {
+        foreach ($this->follower_rows($frm_cac, $msg) as $row_lst) {
             $res_lst->load_depending($row_lst, true, $frm_cac, $msg);
         }
         return $res_lst;
@@ -2126,27 +2251,29 @@ class result extends sandbox_value
     {
         $result = false;
         if ($this->src_grp->is_id_set()) {
-            $grp_id = new group_id();
-            $src_ids = $grp_id->get_array($this->src_grp->id());
-            $result = (array_diff($phr_ids, $src_ids) == []);
+            // decoded once per source group, because a value update job asks each result of a formula many times
+            $src_id = $this->src_grp->id();
+            if ($this->src_ids === null or $this->src_ids_of !== $src_id) {
+                $this->src_ids = array_flip(new group_id()->get_array($src_id));
+                $this->src_ids_of = $src_id;
+            }
+            $result = (array_diff_key(array_flip($phr_ids), $this->src_ids) == []);
         }
         return $result;
     }
 
     /**
+     * @param formula_cache $frm_cac the "is follower of" triples read once per value update job
      * @param user_message $msg to report a problem of the load
      * @return array per phrase of this result that has a follower in its "is follower of" chain the phrases of this
      *               result with the follower instead, e.g. LISN, cumulative deviation, first child portfolio and CHF
      *               for the deviation of LISP
      */
-    private function follower_rows(user_message $msg): array
+    private function follower_rows(formula_cache $frm_cac, user_message $msg): array
     {
-        global $sys;
         $phr_lst = $this->phr_lst();
-        $trp_lst = new triple_list($this->get_user());
-        $trp_lst->load_by_phr_lst($phr_lst, $msg, $sys->verb(verbs::FOLLOW), foaf_direction::BOTH);
         $result = [];
-        foreach ($trp_lst->lst() as $trp) {
+        foreach ($frm_cac->followers($phr_lst, $msg) as $trp) {
             $before = $trp->get_to();
             $follower = $trp->get_from();
             if ($phr_lst->does_contain($before) and !$phr_lst->does_contain($follower)) {
@@ -2179,7 +2306,7 @@ class result extends sandbox_value
         }
         $res_add_phr_lst = null;
         $has_result_phrases = false;
-        $row = $this->calc_row($msg);
+        $row = $this->calc_row($msg, $frm_cac);
         $res_lst = $this->frm->build_result_list($row, $msg, $res_add_phr_lst, $has_result_phrases, $limit, $frm_cac);
         $with_number = [];
         foreach ($res_lst->lst() as $res) {
@@ -2187,9 +2314,12 @@ class result extends sandbox_value
                 $with_number[] = $res;
             }
         }
+        // a result whose input has been deleted ends without a number and without an error (job::value_removed)
         $result = null;
         if (count($with_number) == 1) {
             $result = $with_number[0];
+        } elseif (self::lost_input($res_lst->lst())) {
+            $this->outdated = true;
         } else {
             $msg->add(msg_id::RESULT_RECALC_NOT_ONE_NUMBER, [
                 msg_id::VAR_NAME => $this->name(),
@@ -2200,30 +2330,31 @@ class result extends sandbox_value
     }
 
     /**
+     * public and static, because the decision is unit tested without a calculation
+     *
+     * @param result[] $res_lst the results that a recalculation has built for the row of a stored result
+     * @return bool true if every result misses a needed value e.g. because the value has been deleted
+     */
+    static function lost_input(array $res_lst): bool
+    {
+        $missing = array_filter($res_lst, fn(result $res) => $res->val_missing);
+        return ($res_lst != [] and count($missing) == count($res_lst));
+    }
+
+    /**
      * the context of a recalculation of this result: its phrases without those that the formula adds to a result,
      * which are the phrases left of the equation sign and the name word of the formula (formula::save_calc_result),
      * e.g. LISN, first child portfolio and CHF for the cumulative deviation of LISN
      *
      * @param user_message $msg to report a problem of the load
+     * @param formula_cache|null $frm_cac the added phrases read once per value update job, null to read them here
      * @return phrase_list the phrases of the row of this result
      */
-    function calc_row(user_message $msg): phrase_list
+    function calc_row(user_message $msg, ?formula_cache $frm_cac = null): phrase_list
     {
-        $added = new phrase_list($this->get_user());
-        $exp = new expression($this->frm);
-        $exp->set_ref_text($this->frm->ref_text, $msg);
-        if ($exp->is_valid($msg)) {
-            foreach ($exp->load_result_phrases($msg)->lst() as $phr) {
-                $added->add($phr);
-            }
-        }
-        // without the automatic fix, because the row is only read
-        $this->frm->reload_wrd($msg, false);
-        if ($this->frm->name_phr != null) {
-            $added->add($this->frm->name_phr);
-        }
+        $frm_cac = $frm_cac ?? new formula_cache($this->get_user());
         $result = clone $this->phr_lst();
-        $result->remove($added);
+        $result->remove($frm_cac->added_phrases($this->frm, $msg));
         return $result;
     }
 
@@ -2496,6 +2627,8 @@ class result extends sandbox_value
             // compared with the same result without a number, so that only the number and its time are updated
             $db_row = clone $this;
             $db_row->set_number(null);
+            // and the other mark, because the save does not load the stored mark, so it is set or cleared every time
+            $db_row->outdated = !$this->outdated;
             $qp = $this->sql_update($sc, $db_row, $msg, $sc_par_lst);
             $db_con->update($qp, 'update user result ' . $this->dsp_id(), $msg);
         } else {
@@ -2545,20 +2678,38 @@ class result extends sandbox_value
      * the user (save_user_row)
      *
      * @param user_message $msg to report a problem of the load
+     * @param bool $with_number false to take only the outdated mark of the user row and keep the number of this result
      * @return void
      */
-    private function load_user_row(user_message $msg): void
+    private function load_user_row(user_message $msg, bool $with_number = true): void
     {
         global $db_con;
         $qp = $this->load_sql_user_changes($db_con->sql_creator());
         $db_row = $db_con->get1($qp, $msg);
         if ($db_row !== false and $db_row !== null and $db_row !== []) {
             $usr_number = $db_row[sandbox_multi::FLD_VALUE] ?? null;
-            if ($usr_number !== null) {
+            if ($usr_number !== null and $with_number) {
                 $this->set_number((float)$usr_number);
                 $this->usr_cfg_id = $this->get_user()->id;
             }
+            $this->outdated = self::outdated_of_rows($this->outdated, $db_row[result_fields::FLD_OUTDATED] ?? null);
         }
+    }
+
+    /**
+     * public and static, because the decision is unit tested without a database
+     *
+     * @param bool $std_outdated the mark of the standard result
+     * @param int|string|null $usr_mark the mark of the row of the user: 1 outdated, 0 current, null not set
+     * @return bool true if the user sees the result as outdated: by the own mark or else by the standard mark
+     */
+    static function outdated_of_rows(bool $std_outdated, int|string|null $usr_mark): bool
+    {
+        $result = $std_outdated;
+        if ($usr_mark !== null) {
+            $result = ((int)$usr_mark == 1);
+        }
+        return $result;
     }
 
     /**
@@ -2566,7 +2717,7 @@ class result extends sandbox_value
      */
     protected function all_sandbox_fields(): array
     {
-        return [sandbox_multi::FLD_VALUE, ...parent::all_sandbox_fields()];
+        return [sandbox_multi::FLD_VALUE, ...parent::all_sandbox_fields(), result_fields::FLD_OUTDATED];
     }
 
     /**
@@ -2668,6 +2819,19 @@ class result extends sandbox_value
                     formula_fields::FLD_ID,
                     $this->formula_id(),
                     formula_db::FLD_ID_SQL_TYP
+                );
+            }
+            // a user row says 0 for current, so that it does not get the mark of the standard result, which is null
+            // for current (result_db::FLD_ALL_OUTDATED); also for a new user row, which is current by its calculation
+            $usr_tbl = $sc_par_lst->is_usr_tbl();
+            $current = $usr_tbl ? 0 : null;
+            if ($sbx instanceof result
+                and ($sbx->outdated !== $this->outdated or ($usr_tbl and $sc_par_lst->is_insert()))) {
+                $lst->add_field(
+                    result_fields::FLD_OUTDATED,
+                    $this->outdated ? 1 : $current,
+                    sql_field_type::INT_SMALL,
+                    $sbx->outdated ? 1 : $current
                 );
             }
             // if any field has been updated, update the last_update field also

@@ -278,20 +278,20 @@ class start_page_ui_tests
             $test_name = $file_name . ' shows the short list only';
             $t->assert_false($test_name, str_contains($page_html, triple_names::PROPRIETARY_SOFTWARE));
         }
-        // the chart of the mayor columns only is the leverage plot of the gain against the loss,
+        // the chart of the major columns only is the leverage plot of the gain against the loss,
         // every other column selection keeps the default charts; the chart found and the chart
         // expected are compared as text, so that a failure names both
         if ($form != null) {
-            $test_name = $file_name . ' shows the leverage plot only with the mayor columns';
-            $mayor_only = (($tiers ?? value_list_ui::COLUMN_TIERS_EX_MAIN) == value_list_ui::COLUMN_TIERS_EX_MAIN);
+            $test_name = $file_name . ' shows the leverage plot only with the major columns';
+            $major_only = (($tiers ?? value_list_ui::COLUMN_TIERS_EX_MAIN) == value_list_ui::COLUMN_TIERS_EX_MAIN);
             $found = str_contains($page_html, 'class="ratio"') ? 'leverage plot' : 'default charts';
-            $t->assert($test_name, $found, $mayor_only ? 'leverage plot' : 'default charts');
+            $t->assert($test_name, $found, $major_only ? 'leverage plot' : 'default charts');
         }
         // the ranges are shown in the table only, the range bars of a chart show them always
         if ($form == null) {
             $test_name = $file_name . ' shows the variance only if selected';
             $t->assert($test_name, str_contains($page_html, value_list_ui::VARIANCE_SEP), $variance == url_var::TRUE);
-            // the reason columns are the main columns, which only the mayor table leaves out
+            // the reason columns are the main columns, which only the major table leaves out
             $test_name = $file_name . ' shows the main columns only if selected';
             $t->assert($test_name, str_contains($page_html, styles::COL_MAIN),
                 $tiers !== null and $tiers <= value_list_ui::COLUMN_TIERS_EX_MINOR);

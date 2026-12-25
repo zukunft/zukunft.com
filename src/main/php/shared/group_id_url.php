@@ -71,6 +71,8 @@ class group_id_url
     // marks the text key of a result in a figure list like the minus of an integer result id,
     // because a sign char only ends a phrase id and never starts a group id
     const string FIGURE_RESULT_PREFIX = '-';
+    // separates the keys of several phrase ids of one pattern (phrase_pattern), because it is neither a key nor a sign char
+    const string KEY_OR = '|';
 
     /**
      * the group id for a url, e.g. "0U_0X_" for "0U+0X+";
@@ -117,12 +119,17 @@ class group_id_url
      * the regular expression that finds a phrase within a text group id: the phrase key must
      * start the group id or follow a sign char, because e.g. "0U+" is also the end of "10U+"
      *
-     * @param string $phr_key the key of one phrase id incl. its sign char e.g. "0U+"
-     * @return string the pattern for php, postgres and mysql e.g. "(^|[-=()+<>_])0U\+"
+     * @param string $phr_key the key of one phrase id incl. its sign char e.g. "0U+" or the keys of several phrase
+     *                        ids separated by KEY_OR to match any of them with one pattern e.g. "0U+|1A-"
+     * @return string the pattern for php, postgres and mysql e.g. "(^|[-=()+<>_])0U\+" or "(^|[-=()+<>_])(0U\+|1A-)"
      */
     static function phrase_pattern(string $phr_key): string
     {
-        return '(^|' . self::SIGN_PATTERN . ')' . preg_replace('~[.+()]~', '\\\\$0', $phr_key);
+        $keys = preg_replace('~[.+()]~', '\\\\$0', $phr_key);
+        if (str_contains($phr_key, self::KEY_OR)) {
+            $keys = '(' . $keys . ')';
+        }
+        return '(^|' . self::SIGN_PATTERN . ')' . $keys;
     }
 
     /**

@@ -92,7 +92,7 @@ class formula_list_tests
             $frm_lst->load_sql_all($db_con, 10, 2)->sql,
             sql_db::USR_TBL . '.' . language::FLD_ID . ' = ' . languages::DEFAULT_ID);
 
-        // the formulas of a term list in the language of the request (docs/llm/log/2026-12-09_language_L4e.md)
+        // the formulas of a term list in the language of the request (docs/llm/dev-log/2026-12-09_language_L4e.md)
         $sc_lan = new sql_creator();
         $sc_lan->set_language(languages::TRANSLATE_ID);
         $test_name = 'load formulas by ids in a language';

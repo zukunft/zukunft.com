@@ -172,7 +172,7 @@ The definition of a table is data: a triple from the phrase of the table to each
 keyword, a flag the triple itself and a choice the triples from the parameter triple to the selected phrases (several
 choices ordered by `is follower of`); a flag that is off and an empty parameter have no triple. The own columns are
 the items of the `table column` triple of the phrase, ordered by `is follower of`, each with its tier as a choice
-triple to `mayor`, `main`, `minor` or `marginal`. The rows are the phrases linked to the row phrase by the row verb
+triple to `major`, `main`, `minor` or `marginal`. The rows are the phrases linked to the row phrase by the row verb
 (subject or object side) and the sub-rows those linked by the hierarchy verb; a top row without sub-rows is an orphan.
 The row of a triple of the owner (e.g. `ABB Electrification`) shows its to side, the acronym of a row is its
 `is an acronym for` triple, and an `assumed` value with a `confidence` value gives the confidence of the row.
@@ -345,22 +345,23 @@ an id that the phrase list of the answer does not contain (`msg_id::API_PHRASE_I
 object is mapped to one phrase object that every value resp. result of the answer uses, because a copy per item
 does not fit in the memory of the pod for a large answer, e.g. the results of the initial effort.
 
-The views that change data (`views::CHANGE_MASKS_IDS`, the add, change and delete
+The views that change data (`views::CHANGE_MASKS_CODE_IDS`, the add, change and delete
 views, and e.g. the undo or the paste table view) have the view type `mask_default`
 ("edit"); the import views have the view type `import`; the editors
-(`views::EDITOR_MASKS_IDS`, the calculator and the table editor) change other views
+(`views::EDITOR_MASKS_CODE_IDS`, the calculator and the table editor) change other views
 and have the view type `editor`. These and the `sub` views are system types
 (`view_types::SYSTEM_TYPES`), so a user cannot assign them to a word or triple. A view
 for a word or a triple, e.g. the calculator or the table, has the view type `phrase`,
 so that a view without a fixed view id gets the word or triple of the url
-(`frontend::dbo_ui_by_view_type`). The detail views of an object have the type of
+(`frontend::dbo_ui_by_view_type`); if the url names no phrase, the search is shown with the hint to
+select one (`frontend::is_phrase_missing`), and this page is not cached. The detail views of an object have the type of
 the object, e.g. `word` or `value`; the view type `detail_view` says nothing about
 the object, so a view of this type is not offered for a word or triple (`view_types::NON_PHRASE_TYPES`). The editors show the phrase of the
-url like the page they edit (`views::PHRASE_MASKS_IDS`). A user
+url like the page they edit (`views::PHRASE_MASKS_CODE_IDS`). A user
 who may not change the database (`user::is_blocked`) is answered like on every
-other change view (`views::IP_BLOCKED_MASKS_IDS`, `http/view.php`): the message
+other change view (`views::IP_BLOCKED_MASKS_CODE_IDS`, `http/view.php`): the message
 `CHANGE_BLOCKED_FOR_IP_USER` on the back page or, without one, on the page the
-editor edits (`views::change_to_show_id`), e.g. the calculator of the phrase.
+editor edits (`views::change_to_show`), e.g. the calculator of the phrase.
 
 ### The save of a calculator page
 
@@ -480,7 +481,10 @@ change it. The start page shows from the top the smaller logo, the
 `welcome text` of `startup`, one paragraph per pinned view with its link and
 its `tooltip` in the line below (e.g. "Global problems" above "the global
 issues …"), the
-`search text` of `startup`, the search field and the `login text` of `startup`
+`search text` of `startup` up to `{search}` (`html_base::SEARCH_PLACEHOLDER`),
+the search field, the rest of the `search text` in a smaller font
+(`html_base::CLASS_SEARCH_HINT_SECTION`; a `search text` without `{search}` is
+shown above the field only) and the `login text` of `startup`
 above the signup and the login button. Without the `welcome text`, the
 `intro link` and the `search text` (`html_base::START_PINNED_LINE_TEXTS`) the
 pinned views are linked in one row below the search field with the `tooltip`
@@ -489,8 +493,11 @@ only as the title of the link. In these texts `{version}`
 (`SYSTEM_MINOR_VERSION`), so neither `config.yaml` nor `index.html` names a
 version, and `{intro}` (`html_base::INTRO_PLACEHOLDER`) is the link to
 `docs/idea_and_intro.md` (`markdown::DOC_INTRO`) with the `intro link` of
-`startup` as its text. The footer has above About and Privacy Policy the icon
-of the language menu and a link per major language by its local name e.g.
+`startup` as its text, on a line of its own. The footer has above About and Privacy Policy the icon
+of the language menu, which opens the view "Language selection" (`views::LANGUAGE_SELECT`) in the language of the
+page; its list of all languages of the database (`web/types/language_list::start_page_links`), also of a regional
+variant, links each language by its local name to its start page (`html_base::start_page_url`). Behind the icon
+follows a link per major language by its local name e.g.
 "العربية", which opens the main script with the language; the major languages
 are those of the database without a regional variant e.g. US English
 (`language_list::major_languages`), and the page loads the icon font for the icon.
@@ -501,16 +508,34 @@ e.g. the view `Calculator` with the triple `example PV installation`,
 whose negative phrase id names the triple, because the ids differ by pod.
 A pinned view with an empty `url` and an empty `view name` is inactive: it has
 no link on the start page, no short url page and no entry in the `.htaccess`.
-`pinned_pages` (`web/html/pinned_pages.php`) reads the pinned views of
-`config.yaml`, loads these ids via the api and builds the pages; on a pod
+`pinned_pages` (`web/html/pinned_pages.php`) builds the pages with the
+languages of the type lists of the database, never with the test files
+`type_lists.json` or `ui_config.json` (`docs/llm/testing.md`); on a pod
 `bin/pinned_pages.php` writes them, started as root by
 `script/server_admin.sh update-pinned-pages` and at the end of its
-`update-program`, because the docroot belongs to root and the pages of the
-repository have the ids of the developer pod. It writes only if every page
-could be built, so no page links a view with the id 0, and reports a view or
-phrase that the api cannot find (`VIEW_NAME_NOT_FOUND`,
-`PHRASE_NAME_NOT_FOUND`), a missing template (`FILE_READ_FAILED`) and a page
-that cannot be written or removed (`FILE_WRITE_FAILED`, `FILE_REMOVE_FAILED`).
+`update-program` and `upgrade-database`, because the docroot belongs to root
+and the pages of the repository have the ids of the developer pod. The script
+reads the pinned views, the ids of their views and phrases and the English
+texts with the backend class `startup_config`
+(`cfg/helper/startup_config.php`) and passes them to `pinned_pages`; a caller
+without a database e.g. a unit test passes nothing, so `pinned_pages` takes
+`config.yaml` and the ids of the api. It writes only if every page could be
+built, so no page links a view with the id 0, and reports a configuration
+without pinned views (`PINNED_VIEWS_NOT_FOUND`), a view or phrase that a visitor cannot find
+(`VIEW_NAME_NOT_FOUND`, `PHRASE_NAME_NOT_FOUND`), a missing template
+(`FILE_READ_FAILED`) and a page that cannot be written or removed
+(`FILE_WRITE_FAILED`, `FILE_REMOVE_FAILED`).
+Decision of the developer (2026-12-11): the pinned views of the pages are taken
+primarily from the configuration of the pod in the database, which the setup
+imports from `config.yaml` and which an admin can change; `config.yaml` is only
+the default, used for the initial setup only (2026-12-13). A change of a
+standard value below `startup` is shown after the button "Update the pinned
+pages" of the server admin page (`http/server_admin.php`) or the next
+`update-program`. The script reads the database directly, without the api and
+the config cache, because the update is rare and may take longer (2026-12-13);
+the read is backend code, because `web/` never reads the database. The button
+starts the script as root by the sudoers entry of `script/install.sh` and of
+the ansible role, which allows exactly this sub-command.
 `system_views_read_tests::run_pinned_views` compares the same pages with the
 files of the repository, which `AUTO_UPDATE_TEST_FILES` writes;
 `base_ui_tests` writes the other static pages like the forward pages of
@@ -703,8 +728,11 @@ therefore split in two, and each side uses only its own:
   `html_base::docs_page`); only a file name of `/docs/` without a path is accepted and a link
   to another document of `/docs/` opens it with `http/docs.php` again; an image of `/docs/`
   without a path e.g. `server_structure.svg` is shown from `/docs/` of the own server
-  (`markdown::DOC_IMAGE`). The page has the standard
-  navbar; for a user who is no admin its edit icon is grey, opens no menu and has the tooltip
+  (`markdown::DOC_IMAGE`). With a known language in the url e.g. `&q=de` the translation named in
+  `docs.csv` is shown (`markdown::doc_in_language`), else the document itself, and the links to
+  other documents keep the language; `http/about.php` reads the language the same way. The privacy
+  policy is a document too (`markdown::DOC_PRIVACY`). Both pages have the standard navbar, whose
+  language menu opens the same page (`html_base::navbar` with `$page_url`); for a user who is no admin its edit icon is grey, opens no menu and has the tooltip
   `msg_id::DOC_CHANGE_ADMIN_ONLY` (`html_base::navbar` with `$edit_lock_tip`).
 - `cfg/application.php` — the **backend**, i.e. the api calls: the `api/**`
   scripts call `application::start_api()` / `start_api_core()` / `end_api()`.
@@ -956,7 +984,7 @@ on how often the user has asked for more:
 today; the *max frontend list size* key for the 2'000 bound is still missing and
 has to be added together with the paged version.
 
-The settings tree of the system configuration (`views::SYSTEM_CONFIG_ID`, the
+The settings tree of the system configuration (`views::SYSTEM_CONFIG`, the
 navbar "settings" link, `web/helper/config_tree`) is the one exception: it is
 the read only `config.yaml` itself, which the backend sends in its key order
 (`api/config?1=tree`, `cfg/helper/config_tree`) with the current database value
@@ -1026,7 +1054,7 @@ to see it.
   not known falls back to the `phrase_values` view of the page phrase
   (`value_list::more_tail`).
 - The related-phrases "…" in a page title links to the `word_related` view
-  (`phrase_list.php`, `views::WORD_RELATED_ID`) — the same pattern.
+  (`phrase_list.php`, `views::WORD_RELATED`) — the same pattern.
 - Build the tail text from the message ids (`msg_id::THREE_POINTS`,
   `msg_id::AND_MORE_BEFORE`, `msg_id::MORE`), never from an inline
   `' ... and ' . $n . ' more'` literal, so the text is translated.
@@ -1059,15 +1087,16 @@ labels of the charts (`table_model::row_name` for a row key). The checks of a ph
 default language (the assumed mark, the confidence, the variance bounds, the scaling) keep the phrases of
 `api/valueList`. A unit of a column header is named without its qualifier in brackets, e.g. "Billion" for the scaling
 "Billion (Skalierung)", because the column names a number (`phrase::name_link_short`); the full name is the tooltip.
-The plural of a header and of a chart title is guessed for the default language only.
+A header and a chart title use the `plural` of the word or triple in the language of the page; without one the plural
+is guessed for the default language only (`db_object::plural_name`).
 
 ## The simple table and its versions in the edit menu
 
 A value table has a simple and a full version, like a list has a short and a
-more version. The simple version shows the columns of the mayor tier only, one
+more version. The simple version shows the columns of the major tier only, one
 unit per column — the unit that a column definition per unit puts in the
-highest tier, e.g. `potential gain in EUR can be mayor column (system)` and
-`potential gain in htp can be minor column (system)` (`phrase_list::column_tier`),
+highest tier, e.g. `potential gain in EUR can be major column (system)` and
+`potential gain in HTP can be minor column (system)` (`phrase_list::column_tier`),
 and among units of the same tier the unit that most numbers of the column have,
 so that one bigger number in another unit cannot hide the unit of every other row
 (`value_list::split_by_unit`) — and each cell the number without its variance; the
@@ -1076,7 +1105,7 @@ further unit of a column states the same measure a second way, so it is a minor
 column at most (`value_list::column_tier`), and it is shown only if it has a
 number in every row of its first unit, e.g. the potential loss of a problem in
 trillion EUR, in percent of the GDP and in percent of the happy time points; a
-unit that only some rows have, e.g. the potential loss in htp of global warming
+unit that only some rows have, e.g. the potential loss in HTP of global warming
 alone, is left to the full version (`value_list::unit_column_complete`).
 A scaling is no unit of its own: the numbers of one measure share a column whatever
 their scaling, and a number of another scaling is shown in the scaling of most
@@ -1100,9 +1129,9 @@ the full table back to the fewer columns.
 
 The menu sets `url_var::DISPLAY_LIST_COLUMNS` (`dlc`, human
 `display_list_columns`). That number says how many tiers of
-`triples::SYSTEM_COLUMN_TIER_CODE_IDS` (mayor, main, minor, marginal) the table leaves
+`triples::SYSTEM_COLUMN_TIER_CODE_IDS` (major, main, minor, marginal) the table leaves
 out from the bottom, so it names one entry per tier
-(`value_list::COLUMN_TIER_NAMES`): `COLUMN_TIERS_EX_MAIN` (3, "mayor") →
+(`value_list::COLUMN_TIER_NAMES`): `COLUMN_TIERS_EX_MAIN` (3, "major") →
 `COLUMN_TIERS_EX_MINOR` (2, "main") → `COLUMN_TIERS_EX_MARGINAL` (1, "minor")
 → `COLUMN_TIERS_ALL` (0, "all"). The entry is named by the tier alone, because
 the menu header says what is selected. Each entry exists twice, once with
@@ -1136,12 +1165,12 @@ reason and `potential loss`, so `value_list::column_parts` takes them before the
 cell. The reason is the next main column after the problem and the solution
 follows the reason, so both reason columns stand between the loss and the
 solution of the problem. The main tier holds only these two columns; every
-other defined column below the mayor tier of the start page is minor or marginal.
+other defined column below the major tier of the start page is minor or marginal.
 
 A phrase cell names one phrase: if the values of a row name more than one
 phrase for the column, e.g. several reasons of global warming, the cell shows
 the phrase of the value with the biggest number (`value_list::shown_phrases`),
-followed by `, ...`. The `, ...` links to the table page (`views::TABLE_ID`) of the triple
+followed by `, ...`. The `, ...` links to the table page (`views::TABLE`) of the triple
 `<column phrase> of <row phrase>` if the definitions name one, e.g. `global
 warming reason` with `<reason> is a global warming reason` for each reason,
 else to the page of the row phrase (`value_list::phrase_cell`). The `, ...` is
@@ -1182,10 +1211,10 @@ reasons: its phrase has no value of its own, so the table component loads the
 values of the linked phrases like the start page (`ui_list::child_values`), and
 the phrase that names the rows, e.g. `reason`, heads the row column and is no
 phrase column of that table. A defined column built from it, e.g. `potential
-loss of reason`, is the column of its other part there, e.g. the mayor column
+loss of reason`, is the column of its other part there, e.g. the major column
 `potential loss`, because the row already names the reason
 (`value_list::without_row_column`). The table page is a phrase page like the
-calculator (`views::PHRASE_MASKS_IDS`), so it is called with the phrase id,
+calculator (`views::PHRASE_MASKS_CODE_IDS`), so it is called with the phrase id,
 e.g. `-1631` for the triple `global warming reason`.
 
 A row of the simple table whose numbers are all in a column of the full version
@@ -1234,13 +1263,13 @@ assigned to a chart type tier with `<chart> can be <tier>`: the charts of
 `triples::SYSTEM_CHART_TYPE_DEFAULT` are shown beside each other when the
 reader asks to see the table as a chart, the charts of
 `SYSTEM_CHART_TYPE_ALTERNATIVE` can be selected instead (not wired yet).
-A table that shows the mayor columns only, e.g. the initial start page, shows
-the charts of `SYSTEM_CHART_TYPE_MAYOR` instead of the default ones, because a
+A table that shows the major columns only, e.g. the initial start page, shows
+the charts of `SYSTEM_CHART_TYPE_MAJOR` instead of the default ones, because a
 default chart may plot a column that this table does not show: the start page
 shows the leverage plot (`leverage plot` → `leverage_plot`) of the potential
 gain against the potential loss, one labelled point per problem with the
 quadrants of the big and small numbers and the dashed lines of an equal gain
-per loss, like `global-problems-top4_scatter.svg`; without a mayor chart the
+per loss, like `global-problems-top4_scatter.svg`; without a major chart the
 default charts are shown. These definitions are in `start_page_charts.json`,
 which `files::SYSTEM_DATA_APPENDED_FILES` imports as the last step of the db
 setup, so that no pinned database id moves.

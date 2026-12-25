@@ -47,7 +47,7 @@ class arithmetic
 
     // round and floor take their argument rounded to these decimals, the same as an operand of calculator_json.js
     // (toFixed(12)), so that a tie with float noise e.g. 100.49999999999999 is a tie in all evaluators, but a number
-    // that is more than the noise below a tie e.g. 420.49999999999926 is not (docs/llm/log/2026-11-25_noise_cell_timing.md)
+    // that is more than the noise below a tie e.g. 420.49999999999926 is not (docs/llm/dev-log/2026-11-25_noise_cell_timing.md)
     const int ROUND_NOISE_DECIMALS = 12;
 
     // the text to calculate and the position of the next char to read

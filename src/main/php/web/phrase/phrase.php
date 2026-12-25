@@ -126,7 +126,7 @@ class phrase extends combine_named
         } elseif ($obj instanceof word) {
             $obj->url_mapper($url_array, $msg, $dto);
         } else {
-            $msg->add_error_text('Phrase class missing in url ' . json_encode($url_array));
+            $msg->add_error_text('Phrase class missing in url ' . json_encode(url_var::without_secrets($url_array)));
         }
         return $msg;
     }
@@ -196,17 +196,6 @@ class phrase extends combine_named
             $vars[json_fields::PROTECTION] = $this->obj()?->protection_id();
         }
         return array_filter($vars, fn($value) => !is_null($value) && $value !== '');
-    }
-
-    /**
-     * set the vars of this phrase html display object bases on the api message
-     * @param string $json_api_msg an api json message as a string
-     * @param user_message $msg ok or a warning e.g. if the server version does not match
-     * @return bool true if the mapping has been completed successfully
-     */
-    function set_from_json(string $json_api_msg, user_message $msg): bool
-    {
-        return $this->api_mapper(json_decode($json_api_msg, true), $msg);
     }
 
 
@@ -741,7 +730,7 @@ class phrase extends combine_named
         // e.g. for "Swiss franc is a currency" collect all currencies: Swiss franc, Euro and US Dollar
         foreach ($phr_lst->children($this, $msg)->lst() as $is_a_trp) {
             $vrb = $is_a_trp->get_verb();
-            if ($vrb?->id() == verbs::IS_ID) {
+            if ($vrb?->get_code_id() == verbs::IS) {
                 foreach ($phr_lst->parents($is_a_trp->get_to(), $msg, $vrb)->lst() as $sibling) {
                     $result->add_phrase($sibling);
                 }
@@ -908,7 +897,7 @@ class phrase extends combine_named
     function own_view_id(): int
     {
         $msk_id = $this->obj()?->view_id() ?? 0;
-        return in_array($msk_id, views::PHRASE_MASKS_IDS) ? $msk_id : 0;
+        return in_array(url_var::view_code_id($msk_id), views::PHRASE_MASKS_CODE_IDS, true) ? $msk_id : 0;
     }
 
     /**
@@ -920,31 +909,25 @@ class phrase extends combine_named
     {
         $refines = ($this->get_verb()?->get_code_id() == verbs::REFINES);
         $refines_phrase = ($refines and $this->get_to() != null);
-        return ($refines_phrase and $this->get_from()?->own_view_id() == views::CALCULATOR_ID);
+        $from_view_id = $refines_phrase ? ($this->get_from()?->own_view_id() ?? 0) : 0;
+        return url_var::view_code_id($from_view_id) === views::CALCULATOR;
     }
 
     /**
-     * @return int the view id that name_link uses for this phrase class, also the back target of a page that the phrase opens
+     * @return int|string the view that name_link uses for this phrase class as html_base::view_for_url names it, also the
+     *                    back target of a page that the phrase opens
      */
-    function view_id(): int
+    function view_id(): int|string
     {
-        if ($this->is_triple()) {
-            return views::TRIPLE_ID;
-        } else {
-            return views::WORD_ID;
-        }
+        return html_base::view_for_url($this->is_triple() ? views::TRIPLE : views::WORD);
     }
 
     /**
-     * @return int the edit view of the word or the triple e.g. to change the description
+     * @return int|string the edit view of the word or the triple as html_base::view_for_url names it e.g. to change the description
      */
-    function edit_view_id(): int
+    function edit_view_id(): int|string
     {
-        $result = views::WORD_EDIT_ID;
-        if ($this->is_triple()) {
-            $result = views::TRIPLE_EDIT_ID;
-        }
-        return $result;
+        return html_base::view_for_url($this->is_triple() ? views::TRIPLE_EDIT : views::WORD_EDIT);
     }
 
     /**
@@ -1177,7 +1160,7 @@ class phrase extends combine_named
     {
         $new_key = $this->wikidata_id($new);
         if ($new_key == '') {
-            $msg->add_warning_with_vars(msg_id::WIKIPEDIA_NO_WIKIDATA, [msg_id::VAR_NAME => $old->name()]);
+            $msg->add_finding_with_vars(msg_id::WIKIPEDIA_NO_WIKIDATA, [msg_id::VAR_NAME => $old->name()]);
             $result = $this->url_of_page($url_array);
         } elseif ($this->is_in_line_with_wikipedia($old, $new)) {
             $this->add_in_line_message($old, $new, $msg);
@@ -1269,7 +1252,7 @@ class phrase extends combine_named
         $result = array_merge($back_url, $old_url, html_base::pre_url_array($old_url));
         // like the confirm view of a form submit (see frontend::url_to_action)
         $result[url_var::ORIGIN_MASK] = $url_array[url_var::MASK] ?? $this->edit_view_id();
-        $result[url_var::MASK] = views::CONFIRM_EDIT_ID;
+        $result[url_var::MASK] = html_base::view_for_url(views::CONFIRM_EDIT);
         $result[url_var::STEP] = url_var::STEP_CONFIRMED;
         $result[url_var::DESCRIPTION] = $new->get_description();
         return $result;

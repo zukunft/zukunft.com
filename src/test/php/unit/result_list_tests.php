@@ -172,6 +172,12 @@ class result_list_tests
         $uses = ['lisn' => ['lisp' => 'lisp'], 'lisp' => ['lisn' => 'lisn'], 'unit' => []];
         $order = result_list::dependency_order($uses);
         $t->assert($test_name, $order, ['unit']);
+        // a variance bound is found as a user of itself, because its formula reads "assumed", which is one of its own
+        // phrases, and its context has all its phrases, e.g. the low potential loss of poverty
+        $test_name = 'a result that seems to use itself is not left out';
+        $uses = ['low' => ['low' => 'low', 'loss' => 'loss'], 'loss' => []];
+        $order = result_list::dependency_order($uses);
+        $t->assert($test_name, $order, ['loss', 'low']);
 
 
         $t->subheader($ts . 'im- and export');
