@@ -9,6 +9,19 @@ To fix a bug or add a feature to this project follow these steps
 5. request a review and if it is fine create a pull request to the development branch
 6. once the change is in the development branch the [build process](build_process.md) will start the automatic full test and the deployment process towards production
 
+## new pod
+
+Test a change of the install on a Debian 13 vm, with `script/install.sh`, with `script/install.sh ansible` and with the
+playbook `test.yml`:
+
+- once with an empty database
+- once with an existing database, which must stay unchanged with `ENV=test` and `ENV=prod`
+
+Then install the test pod and after it the prod pod ([ansible](../deploy/ansible/README.md)) and check on each:
+
+1. sign up, activate the account and reset the password once in a browser
+2. the first daily report ([mails to the admin](#mails-to-the-admin))
+
 ## user acceptance test
 
 Before the user acceptance test the database of the test pod is replaced by a copy of the related prod database:
@@ -188,6 +201,13 @@ zukunft.com runs periodic backend jobs (a proactive cache refresh sweep, a datab
 
 On a debian install `install.sh` sets up a systemd service and timer automatically (the unit files live in `deploy/systemd/`, the timer fires the dispatcher every minute). Reactive cache updates triggered by a single user request are handled in the request itself and are intentionally not part of the scheduler.
 
+A program update does not change the installed units. After a change in `deploy/systemd/` run the ansible role with `--tags zukunft_jobs` or, for a pod with the default `WWW_ROOT` and `WEB_USER`, as root:
+
+```bash
+cp /var/www/html/deploy/systemd/zukunft-jobs.{service,timer} /etc/systemd/system/
+systemctl daemon-reload
+```
+
 ### check the job status
 
 ```bash
@@ -212,7 +232,7 @@ The jobs send two mails to the `ADMIN_MAIL` of the `.env` with the mail account 
 
 A mail that cannot be sent is written to the `sys_log` and tried again after an hour.
 
-The requests per hour are counted in the access log of the web server (`pod > email > warning > requests > path`). If the user of the job runner has no right to read it, the daily report names the log as not readable and high traffic is not reported.
+The requests per hour are counted in the access log of the web server (`pod > email > warning > requests > path`). The right to read it comes from `SupplementaryGroups=adm` in `zukunft-jobs.service`, so a run by hand as the web user does not have it. Without this right the daily report names the log as not readable and high traffic is not reported, so check this in the first report after `ADMIN_MAIL` is set.
 
 If the daily report is missing, the job runner or the server is down. Let an external service check the url, because the server cannot report this itself.
 

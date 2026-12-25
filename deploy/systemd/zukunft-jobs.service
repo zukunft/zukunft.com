@@ -21,6 +21,8 @@ Wants=network-online.target
 Type=oneshot
 User=www-data
 Group=www-data
+# to count the requests in the access log of apache; only for this unit, because a page request must not read the logs
+SupplementaryGroups=adm
 WorkingDirectory=/var/www/html
 ExecStart=/usr/bin/php /var/www/html/bin/job_runner.php
 

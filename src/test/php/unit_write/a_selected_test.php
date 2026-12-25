@@ -472,7 +472,8 @@ class a_selected_test extends all_unit_tests
         //new permission_tests()->run($this);
         // the explanation of the start view by the description of its pinned view; the closed warning of a blocked link (task 9)
         // and the view of a url by its code id for the block of an ip user
-        //new system_view_ui_tests()->run($this);
+        // and the button of the signup, activation and password reset
+        new system_view_ui_tests()->run($this);
         // the sql of a name in a language with IS TRUE before the sub-select of the translations (L4d follow-up 3)
         //new word_tests()->run($this, $ui_unit->dto->typ_lst_cache);
         // each word of an update written once, also without any sql function in the database;

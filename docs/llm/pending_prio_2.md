@@ -4905,3 +4905,9 @@ Added on 2026-12-25:
 - `db/setup/mysql/db_create_database.sql` changes the table `config` instead of creating the database
 - the trigger on `users` protects only the profile, so the user of the pod can change the password and the email of an
   admin
+
+## a switch for the user row of a new ip
+
+Added on 2026-12-25: the first request of a new ip adds a row to `users`, because the limits, the user log and the
+critical users are counted per ip; maybe later a switch on the server admin page (`http/server_admin.php`) turns this
+off, which needs an own counter per ip for the limits.

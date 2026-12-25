@@ -449,6 +449,10 @@ class install_steps_tests
     // the archive folder of the user sessions (paths::USER_LOG_ARCHIVE) for the web user, its parent for root
     const string ARCHIVE_STEP = 'install -d -o "$WEB_USER" -g "$WEB_USER" -m 0750 ';
     const string ARCHIVE_PARENT_MODE = '0755';
+    // the group that may read all logs of the server, which only the job runner gets
+    const string JOB_LOG_RIGHT = "\nSupplementaryGroups=adm\n";
+    const string LOG_GROUP_PATTERN = '/\badm\b/';
+    const string SAMPLE_WEB_USER_LOG_RIGHT = 'usermod -aG adm "$WEB_USER"';
     // all rights for every user of the server, which no doc or script of an admin may suggest
     const string ALL_RIGHTS_PATTERN = '/\bchmod\s+(?:-R\s+)?0?777\b/';
     const string SAMPLE_ALL_RIGHTS = 'chmod -R 777 cache';
@@ -1115,6 +1119,13 @@ class install_steps_tests
         $test_name = '... but not a composer install with them';
         $lines = $this->root_composer_lines(self::ROLE_COMMAND_COMPOSER);
         $t->assert($test_name, $lines, [self::ROLE_COMMAND_COMPOSER]);
+        $test_name = 'the job runner can read the access log of the web server';
+        $unit_text = (string)file_get_contents(test_files::JOB_SERVICE);
+        $t->assert($test_name, $this->missing_texts($unit_text, [self::JOB_LOG_RIGHT]), []);
+        $test_name = '... but install.sh and the role do not give the web user this right';
+        $t->assert($test_name, preg_match(self::LOG_GROUP_PATTERN, $install_text . $role_text), 0);
+        $test_name = '... which would be found';
+        $t->assert($test_name, preg_match(self::LOG_GROUP_PATTERN, self::SAMPLE_WEB_USER_LOG_RIGHT), 1);
     }
 
     /**

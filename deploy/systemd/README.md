@@ -4,7 +4,8 @@ These units run `bin/job_runner.php` once a minute to execute the periodic backe
 jobs (the proactive cache refresh sweep, the database cleanup, the daily status report
 and the check for critical events).
 
-- `zukunft-jobs.service` — `Type=oneshot`; runs the dispatcher as the web user.
+- `zukunft-jobs.service` — `Type=oneshot`; runs the dispatcher as the web user, with the group `adm` to read
+  the access log of the web server.
 - `zukunft-jobs.timer` — `OnCalendar=minutely`; triggers the service.
 
 `install.sh` copies these to `/etc/systemd/system/` (substituting the pod's

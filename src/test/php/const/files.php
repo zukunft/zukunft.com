@@ -426,6 +426,9 @@ class files
     // the rules of the web application firewall of the role
     CONST string ANSIBLE_WAF_TEMPLATE = test_paths::ANSIBLE_TASKS . '..' . DIRECTORY_SEPARATOR . 'templates'
         . DIRECTORY_SEPARATOR . 'modsecurity_zukunft.conf.j2';
+    // the unit of the job runner, which install.sh and the role copy to systemd
+    CONST string JOB_SERVICE = test_paths::DOCROOT . DIRECTORY_SEPARATOR . 'deploy' . DIRECTORY_SEPARATOR
+        . 'systemd' . DIRECTORY_SEPARATOR . 'zukunft-jobs.service';
     CONST string DOCKER_COMPOSE = test_paths::DOCROOT . DIRECTORY_SEPARATOR . 'docker-compose.yaml';
     CONST string DOCKERFILE = test_paths::DOCROOT . DIRECTORY_SEPARATOR . 'docker' . DIRECTORY_SEPARATOR . 'Dockerfile';
 

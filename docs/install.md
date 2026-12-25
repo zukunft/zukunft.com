@@ -116,6 +116,13 @@ and with mariadb.
 A page request never upgrades the database. This is done by `script/server_admin.sh upgrade-database` and at the end of
 `script/server_admin.sh update-program`, on a dev pod by `php server_admin/db_upgrade.php`.
 
+Change an existing pod first in test, then in prod. A database without the user of the cached pages needs this column
+before all other steps, as root:
+
+```bash
+runuser -u postgres -- psql -d zukunft -c "ALTER TABLE db_cache_pages ADD COLUMN IF NOT EXISTS user_id bigint DEFAULT NULL"
+```
+
 To add the setup user to an existing pod, as root after a backup of the database:
 
 ```bash
@@ -127,6 +134,7 @@ runuser -u postgres -- psql -d zukunft -v ON_ERROR_STOP=1 --single-transaction <
 CREATE USER zukunft_setup WITH PASSWORD '$pw';
 ALTER DATABASE zukunft OWNER TO zukunft_setup;
 REASSIGN OWNED BY zukunft TO zukunft_setup;
+ALTER ROLE zukunft NOCREATEDB;
 EOF
 /var/www/html/script/server_admin.sh upgrade-database
 ```
@@ -152,6 +160,9 @@ The cached pages without login are in the view `db_cache_pages_public`. It is em
 (`config.yaml`, pod > permissions > database change > ip user > allowed). A page that is read by `zukunft_cache` is part
 of the access log of the web server, but not of the user log and the system times.
 
+A visitor cannot change data, with one exception: the first request of a new ip that is not answered by `zukunft_cache`
+adds a row to `users` with its change log, because the limits and the user log are counted per ip.
+
 `script/install.sh` and the ansible role (`vault_db_cache_password`, `vault_db_read_password`,
 `vault_db_pod_admin_password`) create the users that have a password. To add them to an existing pod with a setup user,
 as root:
@@ -172,6 +183,15 @@ printf 'PGSQL_POD_ADMIN_PASSWORD=%s\n' "$admin_pw"
 Set the three lines in the `.env` of the pod and run at once `script/server_admin.sh upgrade-database`, because the users
 have no rights before. A changed `POD_NAME` is saved by the next run of the job runner, because a page request cannot
 change `config`.
+
+To check the users of a pod:
+
+1. on a test pod run `test/test.php`: "rights of the database users" must name no missing user
+2. open some pages without login, as a normal user and as an admin
+3. check that the `sys_log` has no "permission denied"
+
+A change of these rights is tested with `test/test_unit.php` and `test/test.php`, once without and once with the three
+passwords.
 
 A missing right is written to the system log with the database user and the table. The way back is to empty the three
 passwords in the `.env` and to run `script/server_admin.sh upgrade-database`.

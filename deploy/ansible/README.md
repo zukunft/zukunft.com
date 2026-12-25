@@ -76,8 +76,8 @@ The apache rules go to `conf-available/zukunft.conf`, so they apply to every vho
 - `'off'` with the quotes, because yaml reads `off` as `false`
 
 Use a pod with `detect` for a week and add an exception for each false positive of the log, one field and one rule each,
-to `templates/modsecurity_zukunft.conf.j2` before the switch to `block`. `--tags zukunft_waf` changes only the firewall.
-With `zukunft_manage_apache: false` the role does not touch it.
+to `templates/modsecurity_zukunft.conf.j2` before the switch to `block`, first in test, then in prod.
+`--tags zukunft_waf` changes only the firewall. With `zukunft_manage_apache: false` the role does not touch it.
 
 ## https certificate with certbot
 

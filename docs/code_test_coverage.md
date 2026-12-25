@@ -2037,7 +2037,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- code_id_to_id - 0 unit test calls
 ```
 
-## 884 functions of frontend have no test at all
+## 883 functions of frontend have no test at all
 
 ```
 \-- ListBase
@@ -2899,7 +2899,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
 \-- user
     \-- can_set_type_id - 0 unit test calls shared by 2 classes
     \-- can_use_admin_masks - 0 unit test calls
-    \-- form_activate - 0 unit test calls
     \-- form_login - 0 unit test calls
     \-- form_reset - 0 unit test calls
     \-- form_signup - 0 unit test calls
@@ -4538,7 +4537,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- table_extension - 5 unit test calls shared by 7 classes
 ```
 
-## 575 functions of frontend have incomplete tests
+## 576 functions of frontend have incomplete tests
 
 ```
 \-- ListBase
@@ -5092,6 +5091,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- api_array - 22 unit test calls shared by 37 classes
     \-- can_set_code_id - 2 unit test calls shared by 2 classes
     \-- display - 10 unit test calls shared by 24 classes
+    \-- form_activate - 1 unit test calls
     \-- form_edit - 1 unit test calls shared by 2 classes
     \-- is_admin - 1 unit test calls shared by 2 classes
     \-- is_developer - 2 unit test calls shared by 2 classes

@@ -1,68 +1,19 @@
 # pending - list of planned llm prompts with prio 1
 
-## Questions to the developer
-
-the open decisions of the sections below; the answer e.g. "-> A" is applied by the next prompt
-
-1. "mails to the admin": the job runner runs as `www-data` and cannot read the access log of apache, so the daily report
-   names the log as not readable and high traffic causes no mail; which right should be added?
-   - A) the group `adm` only for the job runner with `SupplementaryGroups=adm` in `deploy/systemd/zukunft-jobs.service`
-     (recommended)
-   - B) an own log file of the vhost that `www-data` can read
-   - C) the group `adm` for `www-data`, so that also a page request can read all logs
-2. "separate the db users": a visitor cannot change data (`config.yaml`, `ip user > allowed`), but the first request of
-   a new ip still adds one row to `users` with its log; should this stay?
-   - A) yes, because the limits, the user log and the critical users are counted per ip (recommended)
-   - B) no, all visitors share one user, and the limits per ip need an own counter
-
 ## the installation on zukunft.com
 
-- llm: the forms of the signup, the activation and the password reset do nothing in a browser, because their button has
-  no name (`html_base::button_submit`, used by `web/user/user.php`) and `frontend::request_triggers_action` needs
-  `url_var::POST_SUBMIT`; use the named button like `system_form.php` (`button_bs`), with a test that each of these
-  forms has a field with this name; the html snapshots of these pages change
-- developer: test `install.sh` and the ansible role on a vm, once with an empty and once with an existing database, which
-  must stay unchanged with `ENV=prod` and `ENV=test`
-- developer: sync `/var/www/html` and run `test/test.php`
-- developer: if possible, test `test.yml` and `install.sh ansible` on a local Debian 13 vm
-- developer: the new installation of zukunft.com (`deploy/ansible/README.md`)
-- llm: after the installation run `bin/pod_check.php https://www.zukunft.com/` and fix what it finds
+- llm: after the installation (`docs/deployment.md`, "new pod") run `bin/pod_check.php https://www.zukunft.com/` and fix
+  what it finds
 
 ## security
 
-the suggested order is the order of the sections
-
-### db copy in test
-
-- developer: set up the ssh key and run `script/copy_prod_db.sh` once on the test server (`docs/deployment.md`)
-
-### separate the db users
-
-- developer: run `test/test_unit.php` and `test/test.php` without the new passwords
-- developer: create the database of the test pod again or run
-  `ALTER TABLE db_cache_pages ADD COLUMN user_id bigint DEFAULT NULL` as its owner
-- developer: add the setup user to the test pod and later to the prod pod (`docs/install.md`, "Database users") and run
-  `ALTER ROLE zukunft NOCREATEDB` on both
-- developer: add the cache, read and admin user to the test pod (`docs/install.md`, "Cache, read and admin user"), run
-  `test/test.php`, where "rights of the database users" must name no missing user, open pages as anonymous, normal and
-  admin user and check the `sys_log` for "permission denied"; then the same on the prod pod
-- developer: add `--exclude-schema=zukunft_admin` to the `authorized_keys` of the copy user on prod
-  (`docs/deployment.md`)
-
 ### block attacks with the WAF
 
-- developer: use the pod for a week with `zukunft_waf: detect` (`deploy/ansible/README.md`)
-- llm: add the exceptions for the false positives of the log to `modsecurity_zukunft.conf.j2`; expected are names like
-  sql (rule 942100) or with e.g. Chinese signs (941310) and a few formulas (932150)
-- developer: `zukunft_waf: block` first in test, then in prod
+- llm: after a week with `zukunft_waf: detect` (`deploy/ansible/README.md`) add the exceptions for the false positives of
+  the log to `modsecurity_zukunft.conf.j2`; expected are names like sql (rule 942100) or with e.g. Chinese signs
+  (941310) and a few formulas (932150)
 
 the WAF does not replace the limit per ip and user ("denial of service test" of `docs/llm/pending_prio_2.md`)
-
-### mails to the admin
-
-- developer: set `ADMIN_MAIL` in the `.env` of the test pod and check the first daily report (`docs/deployment.md`,
-  "mails to the admin")
-- developer: let an external service check the url of the prod pod
 
 
 
