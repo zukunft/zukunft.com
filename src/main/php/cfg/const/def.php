@@ -298,6 +298,15 @@ class def
     const int FALLBACK_USER_LOG_MAX_AGE_DAYS = 365; // the days a session is kept in the user log before it is archived
     const int FALLBACK_USER_LOG_DASHBOARD_DAYS = 1; // the last days whose sessions are summed per user for the admin dashboard
     const int FALLBACK_USER_LOG_DASHBOARD_TOP = 10; // the number of users with the most server time sent to the admin dashboard
+    const int FALLBACK_REPORT_HOUR = 6; // the hour of the day from which the daily status report is sent
+    const int FALLBACK_WARNING_HOURS = 6; // the last hours whose critical events are sent and until the same event is sent again
+    const int FALLBACK_WARNING_LOGINS = 100; // the failed logins within these hours from which a mail is sent
+    const int FALLBACK_WARNING_REQUESTS = 100000; // the web server requests per hour from which a mail is sent
+    const int FALLBACK_WARNING_REQUESTS_FACTOR = 5; // the multiple of the average of the same hour from which a mail is sent
+    const int FALLBACK_WARNING_REQUESTS_DAYS = 7; // the last days used for the average of the same hour
+    const int FALLBACK_WARNING_REQUESTS_MIN = 1000; // fewer web server requests per hour are never unusual
+    const string FALLBACK_ACCESS_LOG = '/var/log/apache2/access.log'; // the access log of the web server in which the requests are counted
+    const int FALLBACK_USAGE_WARNING = 80; // the percent of the used disk space or memory from which a mail is sent
 
 
     /*
@@ -653,6 +662,7 @@ class def
         session::class,
         job::class,
         db_cache::class,
+        'db_cache_pages_public', // the database view of db_grants_cache.sql
         element::class,
         'phrase*',
         'user_phrase*',

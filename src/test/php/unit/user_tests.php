@@ -266,6 +266,18 @@ class user_tests
         $this->assert_sql_by_name_or_email($t, $db_con, $usr_test);
         $this->assert_sql_by_ip($t, $db_con, $usr_test);
         $this->assert_sql_by_profile($t, $db_con, $usr_test);
+        // the user of a request as long as the connection may only read
+        foreach (sql_db::DB_LIST as $db_type) {
+            $sc->reset($db_type);
+            $qp = $usr_test->load_sql_without_critical($sc, users::SYSTEM_TEST_ID);
+            $t->assert_qp($qp, $db_type);
+        }
+        $qp = $usr_test->load_sql_ids_by_ip(users::TEST_USER_IP);
+        $t->assert_qp($qp, sql_db::POSTGRES);
+        $test_name = 'a user row without the critical fields can be mapped';
+        $db_row = $t_usr->to_db_row($t_usr->sandbox_user());
+        unset($db_row[user_db::FLD_IP_ADDR], $db_row[user_db::FLD_EMAIL]);
+        $t->assert_true($test_name, new user()->row_mapper($db_row, new user_message($t->usr1)));
 
         $t->subheader($ts . 'sql write insert');
         $usr_ip = $t_usr->user_filled($t);

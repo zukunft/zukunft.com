@@ -58,5 +58,9 @@ class job_types
     const int CACHE_REFRESH_ID = 26;
     const string DB_CLEANUP = "db_cleanup"; // remove the old completed jobs to keep the database small
     const int DB_CLEANUP_ID = 27;
+    const string STATUS_REPORT = "status_report"; // check the consistency of the database and send the daily status report to the admin
+    const int STATUS_REPORT_ID = 28;
+    const string CRITICAL_CHECK = "critical_check"; // check the pod for critical events and send a mail to the admin
+    const int CRITICAL_CHECK_ID = 29;
 
 }

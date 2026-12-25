@@ -60,6 +60,7 @@ enum user_profiles: string
     const string LOG = "log";            // reserved for the system log user
     const string SYSTEM = "system";      // reserved for the system user which is executing cleanup tasks
     const int SYSTEM_ID = 19;            // only used for the initial setup
+    const int ADMIN_ID = 12;             // to select the database user before the types are loaded
 
     // the profiles whose pages show the standard data without user overwrites, so their urls carry no
     // user id (see web user::id_for_url): an ip user is not unique, so it must not use the user sandbox,

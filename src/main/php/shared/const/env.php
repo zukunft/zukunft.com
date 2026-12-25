@@ -60,6 +60,10 @@ const ENV_PGSQL_SSLMODE = 'PGSQL_SSLMODE';
 // .env, which the web user can read (docs/install.md)
 const ENV_PGSQL_SETUP_USERNAME = 'PGSQL_SETUP_USERNAME';
 const ENV_PGSQL_SETUP_PASSWORD = 'PGSQL_SETUP_PASSWORD';
+// the passwords of the cache, read and admin user of the pod; empty uses the user of the pod instead (docs/install.md)
+const ENV_PGSQL_CACHE_PASSWORD = 'PGSQL_CACHE_PASSWORD';
+const ENV_PGSQL_READ_PASSWORD = 'PGSQL_READ_PASSWORD';
+const ENV_PGSQL_POD_ADMIN_PASSWORD = 'PGSQL_POD_ADMIN_PASSWORD';
 const ENV_MYSQL_DATABASE = 'MYSQL_DATABASE';
 const ENV_MYSQL_USERNAME = 'MYSQL_USERNAME';
 const ENV_MYSQL_PASSWORD = 'MYSQL_PASSWORD';
@@ -103,7 +107,7 @@ const ENV_CACHE_MAX_AGE = 'CACHE_TIME';
 const ENV_CACHE_MAX_AGE_FALLBACK = '-1 day';
 const ENV_ADMIN_USER = 'ADMIN_USER';  // can be set for a ui free setup
 const ENV_ADMIN_PW = 'ADMIN_PW'; // can be set for a ui free setup; in test and prod should be taken from the secret store
-const ENV_ADMIN_MAIL = 'ADMIN_MAIL';
+const ENV_ADMIN_MAIL = 'ADMIN_MAIL'; // also the receiver of the status report and the mails at critical events
 // public admin contact email shown to rejected visitors (whitelist reject pages); defaults to ADMIN_MAIL
 const ENV_SERVER_ADMIN_MAIL = 'SERVER_ADMIN_MAIL';
 const ENV_CO_ADMIN_USER = 'CO_ADMIN_USER'; // the suggestion is to have always a deputy admin as fallback
@@ -116,7 +120,7 @@ const ENV_CO_USER_NAME = 'CO_USER_NAME'; // the suggestion is to have always a d
 const ENV_CO_USER_PW = 'CO_USER_PW'; // if empty requested on initial startup
 const ENV_CO_USER_MAIL = 'CO_USER_MAIL';
 // the email account that sends the signup confirmation and the password reset mails via smtp;
-// without a host the mails are sent via the local sendmail of php mail() (see web/helper/mail_sender)
+// without a host the mails are sent via the local sendmail of php mail() (see shared/helper/mail_sender)
 const ENV_SIGNUP_MAIL = 'SIGNUP_MAIL'; // the sender address of the mails
 const ENV_SIGNUP_MAIL_HOST = 'SIGNUP_MAIL_HOST'; // the smtp server e.g. smtp.example.com
 const ENV_SIGNUP_MAIL_PORT = 'SIGNUP_MAIL_PORT'; // 587 for starttls or 465 for implicit tls
@@ -155,6 +159,9 @@ const ENV_VARS = [
     ENV_PGSQL_DATABASE,
     ENV_PGSQL_USERNAME,
     ENV_PGSQL_PASSWORD,
+    ENV_PGSQL_CACHE_PASSWORD,
+    ENV_PGSQL_READ_PASSWORD,
+    ENV_PGSQL_POD_ADMIN_PASSWORD,
     ENV_PGSQL_ADMIN_DATABASE,
     ENV_PGSQL_ADMIN_USERNAME,
     ENV_PGSQL_ADMIN_PASSWORD,
@@ -210,6 +217,9 @@ const ENV_VARS = [
 const ENV_SECRETS = [
     ENV_SIGNUP_MAIL_PW,
     ENV_PGSQL_PASSWORD,
+    ENV_PGSQL_CACHE_PASSWORD,
+    ENV_PGSQL_READ_PASSWORD,
+    ENV_PGSQL_POD_ADMIN_PASSWORD,
     ENV_PGSQL_ADMIN_PASSWORD,
     ENV_MYSQL_PASSWORD,
     ENV_MYSQL_ADMIN_PASSWORD,
@@ -260,6 +270,10 @@ const SQL_DB_PORT_DEFAULT = 5432;
 const SQL_DB_PORT_MYSQL_DEFAULT = 3306;
 const SQL_DB_USER_DEFAULT = 'zukunft';
 const SQL_DB_PASSWD_FALLBACK = 'change_me';
+// added to the name of the user of the pod e.g. zukunft_read
+const SQL_DB_CACHE_EXT = '_cache';
+const SQL_DB_READ_EXT = '_read';
+const SQL_DB_POD_ADMIN_EXT = '_admin';
 // a database on the same host is reached without ssl, because ssl protects nothing on the loopback
 // and libpq and curl sharing openssl in one php process can break the ssl stream with
 // "SSL error: decryption failed or bad record mac"; any other host keeps the libpq default
@@ -402,6 +416,13 @@ define('SQL_DB_APP_USER', getenv(ENV_PGSQL_USERNAME) ?: SQL_DB_USER_DEFAULT);
 define('SQL_DB_USER', getenv(ENV_PGSQL_SETUP_USERNAME) ?: SQL_DB_APP_USER);
 $sql_db_passwd = getenv(ENV_PGSQL_SETUP_USERNAME) ? getenv(ENV_PGSQL_SETUP_PASSWORD) : getenv(ENV_PGSQL_PASSWORD);
 define('SQL_DB_PASSWD', $sql_db_passwd ?: SQL_DB_PASSWD_FALLBACK);
+// the users of the pod with less and with more rights, which are used only if they have a password
+define('SQL_DB_CACHE_USER', SQL_DB_APP_USER . SQL_DB_CACHE_EXT);
+define('SQL_DB_CACHE_PASSWD', getenv(ENV_PGSQL_CACHE_PASSWORD) ?: '');
+define('SQL_DB_READ_USER', SQL_DB_APP_USER . SQL_DB_READ_EXT);
+define('SQL_DB_READ_PASSWD', getenv(ENV_PGSQL_READ_PASSWORD) ?: '');
+define('SQL_DB_POD_ADMIN_USER', SQL_DB_APP_USER . SQL_DB_POD_ADMIN_EXT);
+define('SQL_DB_POD_ADMIN_PASSWD', getenv(ENV_PGSQL_POD_ADMIN_PASSWORD) ?: '');
 // the default database for the general postgres server admin user
 define('SQL_DB_ADMIN_DB', getenv(ENV_PGSQL_ADMIN_DATABASE) ?: 'postgres');
 // the postgres admin user e.g. if several databases are running on the server to recreate the zukunft database and user

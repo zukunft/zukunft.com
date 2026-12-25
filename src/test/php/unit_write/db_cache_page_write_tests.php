@@ -74,6 +74,7 @@ class db_cache_page_write_tests
     const string TV_URL = 'http://zukunft.com/test_cache_page';
     const string TV_URL_UNKNOWN = 'http://zukunft.com/test_cache_page_unknown';
     const string TV_URL_IP_USER = 'http://zukunft.com/test_cache_page_ip_user';
+    const string TV_URL_USER = 'http://zukunft.com/test_cache_page_user';
     const string TV_HTML = '<html lang="en"><body>cache test</body></html>';
     const string TV_HTML_RENEWED = '<html lang="en"><body>cache test renewed</body></html>';
     const string TV_API_JSON = '{"cache_test":[1]}';
@@ -123,9 +124,20 @@ class db_cache_page_write_tests
         // the requesting user, so the cache row must be written even during the request of a
         // user that is not allowed to change any data
         $ui = new frontend('db_cache_page_write_tests');
-        $ui->save_html_page(new db_cache_page(), self::TV_URL_IP_USER, self::TV_HTML);
+        $ui->save_html_page(new db_cache_page(), self::TV_URL_IP_USER, self::TV_HTML, db_cache_page::NO_LOGIN);
         $test_name = 'the html page cache is filled even if the requesting user cannot change data';
         $t->assert($test_name, $cac_check->html_by_url(self::TV_URL_IP_USER, $msg), self::TV_HTML);
+
+        // the cache user of the database reads only the pages without login (see db_grants_cache.sql)
+        $test_name = '... and is saved as a page without login';
+        $t->assert($test_name, $cac_check->usr_id, db_cache_page::NO_LOGIN);
+        $test_name = 'the cached page of a user is saved with the user';
+        $ui->save_html_page(new db_cache_page(), self::TV_URL_USER, self::TV_HTML, $t->usr1->id());
+        $cac_check->load_by_url(self::TV_URL_USER, $msg);
+        $t->assert($test_name, $cac_check->usr_id, $t->usr1->id());
+        $test_name = '... but a page of an unknown user is not saved as a page without login';
+        $cac_check->load_by_url(self::TV_URL, $msg);
+        $t->assert_null($test_name, $cac_check->usr_id);
 
         // an api message is cached in the same url keyed table, keyed by the api, its parameters and the user
         $test_name = 'an api message that has not been cached returns null';

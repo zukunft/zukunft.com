@@ -176,6 +176,14 @@ class view_list_tests
         $sc->db_type = sql_db::MYSQL;
         $qp = $lst->load_sql_list($sc);
         $t->assert_qp($qp, $sc->db_type);
+
+        // ... and only the ids, which the cache user of the database can read
+        $sc->db_type = sql_db::POSTGRES;
+        $qp = $lst->load_sql_code_ids($sc);
+        $t->assert_qp($qp, $sc->db_type);
+        $sc->db_type = sql_db::MYSQL;
+        $qp = $lst->load_sql_code_ids($sc);
+        $t->assert_qp($qp, $sc->db_type);
     }
 
     /**

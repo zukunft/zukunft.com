@@ -2201,8 +2201,9 @@ class sandbox_multi extends db_object_multi_user
         $sc->set_name($qp->name);
         $sc->set_usr($this->get_user()->id);
         $sc->set_id_field($id_flds);
+        // not e.g. the email of the user, which the read user of the database cannot read (db_grants_read.sql)
         $sc->set_join_fields(
-            array_merge(array(user_db::FLD_ID, user_db::FLD_NAME), user_db::FLD_NAMES_LIST),
+            array(user_db::FLD_ID, user_db::FLD_NAME),
             user::class,
             user_db::FLD_ID,
             user_db::FLD_ID);

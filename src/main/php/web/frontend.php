@@ -65,7 +65,6 @@ include_once html_paths::EXECUTE . 'calculator_report.php';
 include_once html_paths::GROUP . 'group.php';
 include_once html_paths::HELPER . 'config.php';
 include_once html_paths::HELPER . 'data_object.php';
-include_once html_paths::HELPER . 'mail_sender.php';
 include_once html_paths::HELPER . 'url_mapper.php';
 include_once html_paths::HELPER . 'user_request.php';
 include_once html_paths::HTML . 'html_base.php';
@@ -138,6 +137,7 @@ include_once html_paths::SHARED_ENUM . 'language_codes.php';
 include_once html_paths::SHARED_ENUM . 'sys_log_levels.php';
 include_once html_paths::SHARED_ENUM . 'table_orders.php';
 include_once html_paths::SHARED_ENUM . 'user_profiles.php';
+include_once html_paths::SHARED_HELPER . 'mail_sender.php';
 include_once html_paths::SHARED_HELPER . 'MapObject.php';
 include_once html_paths::SHARED_HELPER . 'Message.php';
 include_once html_paths::SHARED_HELPER . 'Translator.php';
@@ -190,7 +190,6 @@ use Zukunft\ZukunftCom\main\php\web\formula\formula as formula_ui;
 use Zukunft\ZukunftCom\main\php\web\formula\formula_link as formula_link_ui;
 use Zukunft\ZukunftCom\main\php\web\group\group as group_ui;
 use Zukunft\ZukunftCom\main\php\web\helper\data_object;
-use Zukunft\ZukunftCom\main\php\web\helper\mail_sender;
 use Zukunft\ZukunftCom\main\php\web\helper\url_mapper;
 use Zukunft\ZukunftCom\main\php\web\helper\user_request;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
@@ -244,6 +243,7 @@ use Zukunft\ZukunftCom\main\php\shared\enum\table_orders;
 use Zukunft\ZukunftCom\main\php\shared\enum\user_profiles;
 use Zukunft\ZukunftCom\main\php\shared\group_id_url;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Zukunft\ZukunftCom\main\php\shared\helper\mail_sender;
 use Zukunft\ZukunftCom\main\php\shared\helper\MapObject;
 use Zukunft\ZukunftCom\main\php\shared\helper\Message;
 use Zukunft\ZukunftCom\main\php\shared\helper\Translator;
@@ -309,6 +309,19 @@ class frontend
         view_relation_ui::class,
         component_ui::class,
         component_link_ui::class,
+    ];
+    // with one of these url or session vars a request is no plain view of a visitor (see can_be_public_page), because
+    // e.g. the user of a shared link gets a notice and the message of an action is shown once and then dropped
+    const array URL_VARS_NOT_PUBLIC = [
+        url_var::USER,
+        url_var::SESSION_TOKEN,
+        url_var::POST_SUBMIT,
+        url_var::DEBUG,
+    ];
+    const array SESSION_VARS_NOT_PUBLIC = [
+        url_var::SESSION_LOGGED,
+        url_var::SESSION_REDIRECT_MSG,
+        url_var::SESSION_REPORT_PDF,
     ];
 
 
@@ -394,23 +407,7 @@ class frontend
 
         // TODO Prio 2 check if cookies are actually needed
         // resume session (based on cookies)
-        // in prod/test upgrade a plain-http request to https first, then harden the session cookie
-        // (httponly/secure/samesite, use_strict_mode and hsts on tls) before the session starts
-        server_guard::enforce_tls();
-        server_guard::harden_session();
-        session_start();
-        if (empty($_SESSION[url_var::SESSION_TOKEN])) {
-            // no (or an expired) session: create a new token so the page can be shown again
-            try {
-                $_SESSION[url_var::SESSION_TOKEN] = bin2hex(random_bytes(32));
-            } catch (RandomException $e) {
-                log_err('RandomException ' . $e->getMessage());
-            }
-        }
-
-        // enforce the file based IP / user whitelist activated on the server admin page;
-        // done before opening the database so an IP reject also works while the db is offline
-        server_guard::enforce();
+        $this->start_session();
 
         /*
         require __DIR__ . '/vendor/autoload.php';
@@ -466,6 +463,34 @@ class frontend
             $msg->lan = self::known_language($url_lan, $sys->typ_lst->lan, $msg);
         }
         return $db_con;
+    }
+
+    /**
+     * start the session once per request, because the cached page of a visitor needs it before the start (see
+     * public_page_or_null), and check in any case if the request is allowed
+     * @return void only if no active whitelist rejects the request
+     */
+    private function start_session(): void
+    {
+        // in prod/test upgrade a plain-http request to https first, then harden the session cookie
+        // (httponly/secure/samesite, use_strict_mode and hsts on tls) before the session starts
+        server_guard::enforce_tls();
+        if (session_status() != PHP_SESSION_ACTIVE) {
+            server_guard::harden_session();
+            session_start();
+        }
+        if (empty($_SESSION[url_var::SESSION_TOKEN])) {
+            // no (or an expired) session: create a new token so the page can be shown again
+            try {
+                $_SESSION[url_var::SESSION_TOKEN] = bin2hex(random_bytes(32));
+            } catch (RandomException $e) {
+                log_err('RandomException ' . $e->getMessage());
+            }
+        }
+
+        // enforce the file based IP / user whitelist activated on the server admin page;
+        // done before opening the database so an IP reject also works while the db is offline
+        server_guard::enforce();
     }
 
     /**
@@ -1967,6 +1992,51 @@ class frontend
      */
 
     /**
+     * the cached page of a visitor without login, read with the database user that can only read these pages, so that
+     * such a request has no connection that can read e.g. the data of a user
+     *
+     * @param array $url_array the parsed url as an array
+     * @param string $ip_addr the ip address of the request, which can be blocked
+     * @return string|null the html page or null if the request needs the normal way (see start), which tells the reason
+     */
+    function public_page_or_null(array $url_array, string $ip_addr): ?string
+    {
+        global $db_con;
+        global $sys;
+
+        $result = null;
+        $this->start_session();
+        $db_con = new sql_db();
+        $db_con->db_type = SQL_DB_TYPE;
+        if (self::can_be_public_page($url_array, $_SESSION) and $db_con->open_as_cache_user()) {
+            $msg = new backend_user_message(user_backend::system()); // not reported: a problem leads to the normal way
+            $msg_ui = new user_message_ui(); // not reported: a problem leads to the normal way
+            // an unknown language has no cached page
+            $msg_ui->lan = self::url_language($url_array);
+            $sys->typ_lst->load_view_code_ids($db_con, $msg);
+            new user_backend()->ip_check($ip_addr, $msg);
+            if ($msg->is_ok()) {
+                $result = $this->cached_page_or_null($url_array, $msg_ui);
+            }
+            $db_con->close();
+        }
+        return $result;
+    }
+
+    /**
+     * public, because it decides about the rights, so it is unit tested
+     * @param array $url_array the parsed url as an array
+     * @param array $session the vars of the php session
+     * @return bool true if the request can be answered with the cached page that all visitors without login get
+     */
+    static function can_be_public_page(array $url_array, array $session): bool
+    {
+        $url_vars = array_intersect(array_keys($url_array), self::URL_VARS_NOT_PUBLIC);
+        $session_vars = array_intersect(array_keys($session), self::SESSION_VARS_NOT_PUBLIC);
+        return ($url_vars == [] and $session_vars == []);
+    }
+
+    /**
      * the fast path of the request routing that serves an already cached html page
      * before the heavy frontend setup (loading the user views, the type cache and the
      * frontend config) so that a user without own data changes gets a view-only page
@@ -2131,7 +2201,7 @@ class frontend
                 $result = $this->url_to_html($url_array, $msg_ui, $dto);
                 // the time of this message is the rendering, so that the next one is only the cache write
                 log_debug('page rendered for ' . $url_key, url_var::DEBUG_LEVEL_MAIN_STEP);
-                $this->save_html_page($cac_page, $url_key, $result);
+                $this->save_html_page($cac_page, $url_key, $result, $usr_id);
             }
         } else {
             if ($cached_html !== null) {
@@ -2456,12 +2526,14 @@ class frontend
      * @param db_cache_page $cac_page the cache page object used to check the cache
      * @param string $url_key the canonical cache key of the request
      * @param string $html the rendered html page that should be cached
+     * @param int $usr_id the id of the logged-in user of this request, 0 for a request without login
      * @return void
      */
     function save_html_page(
         db_cache_page $cac_page,
         string        $url_key,
-        string        $html
+        string        $html,
+        int           $usr_id
     ): void
     {
         // store the page with the session token replaced by a placeholder so the shared cache does
@@ -2471,7 +2543,7 @@ class frontend
         // and must never be repeated to another user (see add_user_msg)
         $html = db_cache_page::strip_user_msg($html);
         $save_msg = new backend_user_message(user_backend::system());
-        $cac_page->save_html($url_key, $html, $save_msg);
+        $cac_page->save_html($url_key, $html, $save_msg, usr_id: $usr_id);
         if (!$save_msg->is_ok()) {
             log_warning('caching the html page for ' . $url_key
                 . ' failed because ' . $save_msg->get_message());

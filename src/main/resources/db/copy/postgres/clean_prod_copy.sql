@@ -23,7 +23,8 @@ UPDATE users u
        ip_address        = CASE WHEN u.ip_address <> '' THEN c.test_ip END,
        email             = CASE WHEN u.email <> '' THEN c.test_email END,
        email_alternative = NULL,
-       mobile_number     = NULL
+       mobile_number     = NULL,
+       official_id       = NULL
   FROM clean_users c
  WHERE c.user_id = u.user_id;
 
@@ -46,7 +47,7 @@ UPDATE changes c
  WHERE c.change_field_id = f.change_field_id
    AND t.change_table_name = 'users'
    AND f.change_field_name IN ('user_name', 'ip_address', 'password', 'email', 'email_alternative', 'mobile_number',
-                               'activation_key');
+                               'activation_key', 'official_id');
 
 -- the system log has e.g. the name typed at a failed login; the pages of the caches are created again
 TRUNCATE sessions, sys_log, db_caches, db_cache_pages;

@@ -224,6 +224,8 @@ class base_ui_tests
     const string CHEMICAL_NAME = word_names::CO2 . '-eq';
     const string CHEMICAL_HTML = 'CO<sub>2</sub>-eq';
     const string CHEMICAL_JOINED = word_names::CO2 . 'eq';
+    // no real session token
+    const string DUMMY_TOKEN = 'dummy token of the unit test';
 
     function run(test_cleanup $t): void
     {
@@ -535,6 +537,8 @@ class base_ui_tests
             and in_array(url_var::CONFIG_PART, url_var::CONTROL_VARS));
         $test_name = 'a field of the object is never a control var';
         $t->assert_false($test_name, in_array(url_var::NAME, url_var::CONTROL_VARS));
+
+        $this->public_page_tests($t);
 
         $t->subheader($ts . 'tab box');
 
@@ -3100,6 +3104,42 @@ class base_ui_tests
         $url_map->standard_url_to_pod($no_map_url, $pod_msg);
         $t->assert_true($test_name, $pod_msg->has_msg_id(msg_id::URL_MAP_MISSING));
 
+    }
+
+    /**
+     * only a plain view of a visitor without login may be answered with the database user of the cached pages
+     *
+     * @param test_cleanup $t the test harness used for the assertion
+     */
+    private function public_page_tests(test_cleanup $t): void
+    {
+        $word_url = [url_var::MASK => views::WORD_ID, url_var::ID => 2];
+        $visitor = [url_var::SESSION_TOKEN => self::DUMMY_TOKEN];
+        $test_name = 'the view of a word by a visitor can be a public page';
+        $t->assert_true($test_name, frontend::can_be_public_page($word_url, $visitor));
+        $test_name = '... and the bare landing page too';
+        $t->assert_true($test_name, frontend::can_be_public_page([], []));
+
+        // negative: each other request needs a user with more rights
+        $url_vars = [
+            url_var::USER => users::SYSTEM_TEST_NORMAL_ID,
+            url_var::SESSION_TOKEN => self::DUMMY_TOKEN,
+            url_var::POST_SUBMIT => 'Login',
+            url_var::DEBUG => url_var::DEBUG_LEVEL_DB_READ
+        ];
+        foreach ($url_vars as $url_var => $value) {
+            $test_name = '... but not a url with ' . $url_var;
+            $t->assert_false($test_name, frontend::can_be_public_page([...$word_url, $url_var => $value], $visitor));
+        }
+        $session_vars = [
+            url_var::SESSION_LOGGED => true,
+            url_var::SESSION_REDIRECT_MSG => 'word added',
+            url_var::SESSION_REPORT_PDF => '%PDF'
+        ];
+        foreach ($session_vars as $var => $value) {
+            $test_name = '... and not a session with ' . $var;
+            $t->assert_false($test_name, frontend::can_be_public_page($word_url, [...$visitor, $var => $value]));
+        }
     }
 
     /**

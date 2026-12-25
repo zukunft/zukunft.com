@@ -134,6 +134,50 @@ EOF
 Until the upgrade is done, the pod cannot read its database. The way back is `REASSIGN OWNED BY zukunft_setup TO zukunft`
 and the removal of `/etc/zukunft/db_setup.env`.
 
+### Cache, read and admin user
+
+A pod with a setup user can have three more database users. Each is used only if the `.env` has a password for it:
+
+| database user | password in the `.env` | rights | used by |
+|---|---|---|---|
+| `zukunft_cache` | `PGSQL_CACHE_PASSWORD` | read the cached pages without login, the ids of the views and `ip_ranges` | each page request without login, if the page is cached |
+| `zukunft_read` | `PGSQL_READ_PASSWORD` | read without the sessions and the ip, email, mobile number, official id and logon fields of the users | each page and api request until its first write |
+| `zukunft_admin` | `PGSQL_POD_ADMIN_PASSWORD` | as `zukunft`, plus the types, `config`, `ip_ranges` and the user profiles admin and system | requests of an admin, scripts and the job runner |
+
+A statement that is not only reading connects again as `zukunft`. A user is found by the ip with the sql function
+`user_ids_by_ip`, which has the rights of the owner. A trigger on `users` refuses the profiles admin and system for all
+other database users. The rights are in `db_grants_cache.sql`, `db_grants_read.sql` and `db_grants_admin.sql`.
+
+The cached pages without login are in the view `db_cache_pages_public`. It is empty as long as visitors may change data
+(`config.yaml`, pod > permissions > database change > ip user > allowed). A page that is read by `zukunft_cache` is part
+of the access log of the web server, but not of the user log and the system times.
+
+`script/install.sh` and the ansible role (`vault_db_cache_password`, `vault_db_read_password`,
+`vault_db_pod_admin_password`) create the users that have a password. To add them to an existing pod with a setup user,
+as root:
+
+```bash
+cache_pw=$(openssl rand -hex 32)
+read_pw=$(openssl rand -hex 32)
+admin_pw=$(openssl rand -hex 32)
+runuser -u postgres -- psql -v ON_ERROR_STOP=1 --single-transaction <<EOF
+CREATE USER zukunft_cache WITH PASSWORD '$cache_pw';
+CREATE USER zukunft_read WITH PASSWORD '$read_pw';
+CREATE USER zukunft_admin WITH PASSWORD '$admin_pw';
+EOF
+printf 'PGSQL_CACHE_PASSWORD=%s\nPGSQL_READ_PASSWORD=%s\n' "$cache_pw" "$read_pw"
+printf 'PGSQL_POD_ADMIN_PASSWORD=%s\n' "$admin_pw"
+```
+
+Set the three lines in the `.env` of the pod and run at once `script/server_admin.sh upgrade-database`, because the users
+have no rights before. A changed `POD_NAME` is saved by the next run of the job runner, because a page request cannot
+change `config`.
+
+A missing right is written to the system log with the database user and the table. The way back is to empty the three
+passwords in the `.env` and to run `script/server_admin.sh upgrade-database`.
+
+The change log and the system log can contain an email or an ip and are readable for `zukunft_read`.
+
 ## Docker Installation
 
 Recommended only for dedicated pod servers due to potential security issues ( https://wiki.debian.org/Docker )

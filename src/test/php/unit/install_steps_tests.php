@@ -197,7 +197,8 @@ class install_steps_tests
     // the only command for the prod server
     const string COPY_SSH_PATTERN = '/^ssh .*$/m';
     const string COPY_SSH_CALL = 'ssh -T -o BatchMode=yes -- ' . self::SAMPLE_PROD_SSH
-        . ' pg_dump --format=custom --no-owner --no-acl --exclude-schema=zukunft zukunft';
+        . ' pg_dump --format=custom --no-owner --no-acl'
+        . ' --exclude-schema=zukunft --exclude-schema=zukunft_admin zukunft';
     const string COPY_CLEAN = 'clean_prod_copy.sql';
     const string COPY_SWITCH = 'RENAME TO zukunft_old';
     const string COPY_SWITCH_BACK = 'ALTER DATABASE zukunft_old RENAME TO zukunft;';
@@ -206,6 +207,7 @@ class install_steps_tests
     const string CHECK_STOPPED = 'The system admin is missing';
     // what the clean-up of the copy has to change
     const array COPY_CLEAN_PARTS = ['email ', 'email_alternative ', 'ip_address ', 'password ', 'activation_key ',
+        'official_id ', "'official_id'",
         'UPDATE changes', 'sessions', 'sys_log', 'db_caches', 'db_cache_pages', 'DELETE FROM jobs',
         "SET value = '" . ENV_UA . "' WHERE code_id = '" . config::ENVIRONMENT . "'"];
     const string SAMPLE_CLEAN_NO_JOBS = "UPDATE users SET email = NULL;\n";

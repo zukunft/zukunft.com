@@ -2,8 +2,8 @@
 
 /*
 
-    web/helper/mail_sender.php - send the mails of the pod e.g. the signup confirmation
-    --------------------------
+    shared/helper/mail_sender.php - send the mails of the pod e.g. the signup confirmation or the daily status report
+    -----------------------------
 
     sends a plain text mail via the smtp email account of the .env (SIGNUP_MAIL_*) with tls
     required, or via the local sendmail of php mail() if no smtp host is set; curl is used for
@@ -35,15 +35,14 @@
 
 */
 
-namespace Zukunft\ZukunftCom\main\php\web\helper;
+namespace Zukunft\ZukunftCom\main\php\shared\helper;
 
-use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
-include_once html_paths::SHARED_CONST . 'users.php';
-include_once html_paths::USER . 'user_message.php';
+include_once paths::SHARED_CONST . 'users.php';
+include_once paths::SHARED_HELPER . 'Message.php';
 
 use Zukunft\ZukunftCom\main\php\shared\const\users;
-use Zukunft\ZukunftCom\main\php\web\user\user_message;
 
 class mail_sender
 {
@@ -64,18 +63,21 @@ class mail_sender
      * @param string $to the email address of the receiver e.g. the email of a new account
      * @param string $subject the subject in utf-8, which is encoded for the mail header here
      * @param string $body the plain text of the mail in utf-8
-     * @param user_message $msg to report why the mail could not be sent, which the user cannot fix
+     * @param Message $msg to report why the mail could not be sent, which the user cannot fix
      * @return bool true if the mail server has accepted the mail
      */
-    function send(string $to, string $subject, string $body, user_message $msg): bool
+    function send(string $to, string $subject, string $body, Message $msg): bool
     {
         if (!self::header_safe($to . $subject)) {
-            log_err_msg_ui('mail refused because the address or the subject contains a line break', $msg);
+            log_err_msg('mail refused because the address or the subject contains a line break', $msg);
             return false;
         }
         $subject_enc = mb_encode_mimeheader($subject, 'UTF-8', 'Q');
         if (SIGNUP_MAIL_HOST == '') {
             $result = mail($to, $subject_enc, $body, users::mail_header());
+            if (!$result) {
+                log_err_msg('the mail could not be sent via php mail(), please check the sendmail of the server', $msg);
+            }
         } else {
             $result = $this->send_smtp($to, $subject_enc, $body, $msg);
         }
@@ -86,16 +88,16 @@ class mail_sender
      * @param string $to the email address of the receiver
      * @param string $subject_enc the subject already encoded for the mail header
      * @param string $body the plain text of the mail
-     * @param user_message $msg to report why the smtp server has not accepted the mail
+     * @param Message $msg to report why the smtp server has not accepted the mail
      * @return bool true if the smtp server has accepted the mail
      */
-    private function send_smtp(string $to, string $subject_enc, string $body, user_message $msg): bool
+    private function send_smtp(string $to, string $subject_enc, string $body, Message $msg): bool
     {
         $from = self::sender(SIGNUP_MAIL);
         // a mail without a stream to read it from would let curl upload nothing
         $stream = fopen('php://temp', 'r+');
         if ($stream === false) {
-            log_err_msg_ui('the mail cannot be created, because no temporary stream is available', $msg);
+            log_err_msg('the mail cannot be created, because no temporary stream is available', $msg);
             $result = false;
         } else {
             fwrite($stream, self::smtp_message($from, $to, $subject_enc, $body));
@@ -116,7 +118,7 @@ class mail_sender
             $result = curl_exec($curl) !== false;
             if (!$result) {
                 // the receiver is not logged, because the log is shown to the admins
-                log_err_msg_ui('the mail could not be sent via ' . SIGNUP_MAIL_HOST . ': ' . curl_error($curl), $msg);
+                log_err_msg('the mail could not be sent via ' . SIGNUP_MAIL_HOST . ': ' . curl_error($curl), $msg);
             }
             curl_close($curl);
             fclose($stream);

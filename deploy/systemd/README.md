@@ -1,7 +1,8 @@
 # systemd units for the zukunft.com backend job scheduler
 
 These units run `bin/job_runner.php` once a minute to execute the periodic backend
-jobs (the proactive cache refresh sweep and the database cleanup).
+jobs (the proactive cache refresh sweep, the database cleanup, the daily status report
+and the check for critical events).
 
 - `zukunft-jobs.service` — `Type=oneshot`; runs the dispatcher as the web user.
 - `zukunft-jobs.timer` — `OnCalendar=minutely`; triggers the service.

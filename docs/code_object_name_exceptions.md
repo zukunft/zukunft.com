@@ -37,6 +37,8 @@ frontend: $app, $ui_unit
 group: $chk, $db_grp, $db_rec, $dbo, $dbo_ui, $grp1, $grp2, $grp_2019, $grp_add, $grp_adm, $grp_big, $grp_canton, $grp_canton_pct, $grp_ch, $grp_check, $grp_chk, $grp_city, $grp_city_pct, $grp_de, $grp_en, $grp_in, $grp_lst, $grp_map, $grp_no_names, $grp_used, $grp_zh, $obj, $other, $phr_grp, $phr_grp_reload, $result, $unnamed_grp, $val_grp
 import: $csv_imp, $imp_cnt
 job: $calc_request, $dbo, $dbo_ui, $job_closed, $job_db, $job_done, $job_ended_first, $job_ended_last, $job_future, $job_high, $job_low, $job_new, $job_newer, $job_older, $job_oldest, $job_started_first, $job_started_later, $job_upd, $job_waiting
+job_critical_check: $job, $job_off
+job_status_report: $job
 known_phrases: $knw_cac, $knw_files, $knw_txt, $main
 language: $dbo, $dbo_ui, $lan_by_id, $lan_de, $lan_no_name, $obj, $src
 phrase: $billion, $country, $dbo, $dbo_ui, $debug_phr, $e_sym, $from, $iso_code, $max_phr, $million, $new_phrase, $phr2, $phr_abb, $phr_add, $phr_by_id, $phr_canton_ui, $phr_ch_ui, $phr_city_ui, $phr_dsp, $phr_fmt, $phr_lan, $phr_loaded, $phr_map, $phr_min, $phr_msk, $phr_no_name, $phr_other, $phr_split, $phr_sym, $phr_sys_cfg, $phr_tbl, $phr_to, $phr_to_add, $phr_ui, $phr_unsaved, $phr_zh, $pi, $qu_phr, $result, $same_trp, $switzerland, $tier, $to, $to_add, $trp, $val_phr, $val_time_phr, $wrd, $zurich
@@ -48,7 +50,7 @@ sql_message: $msg, $msg_sql
 sys_log: $dbo, $dbo_ui, $err, $err_entry, $log, $log_ui, $new, $slg_ui, $sys_log
 system_time: $long_tim, $new, $short_tim, $sys_exe, $sys_tim_ui
 system_time_list: $answer_times, $lst, $refused_times, $result, $tim_lst, $times
-system_time_type_list: $sys_tim_typ_csv
+system_time_type_list: $sys_tim_typ_csv, $typ_lst
 term: $db_trm, $frm, $msk, $result, $term, $trm_by_obj_id, $trm_case, $trm_dsp, $trm_map, $trm_other, $trm_start, $trm_wrd, $trm_zero, $trp, $vrb, $wrd
 translation: $own, $result, $std, $trl_com, $trl_desc, $trl_mrl
 translation_list: $seen_lst
@@ -129,7 +131,7 @@ component_link_type: $cmp_lnk_typ, $lnk_typ_ui
 component_list: $add_lst, $cmp_lst, $cmp_lst_empty, $db_lst, $db_lst_all, $lst, $phr_lst, $wrd_lst
 component_type: $cmp_typ
 component_type_list: $cmp_lst
-config: $cfg, $cfg_all, $cfg_db, $cfg_digits, $cfg_high, $cfg_none, $cfg_sys, $start_cfg, $sys_cfg
+config: $cfg, $cfg_all, $cfg_db, $cfg_digits, $cfg_high, $cfg_none, $cfg_sys, $conf, $start_cfg, $sys_cfg
 controller: $ctrl
 convert_v002_sample: $smp
 csv_table_diff: $ctd
@@ -180,6 +182,7 @@ language_form: $lan_for, $lan_typ
 language_list: $lst, $ui_lst
 list_sort: $lst
 log: $log_ui
+mail_sender: $mail
 markdown: $md
 math_function_report: $mth
 message: $ui_msg
@@ -217,7 +220,7 @@ source_list: $lan_src_lst, $lst, $src_lst
 source_type: $src_typ, $type_obj
 source_type_list: $lst, $source_type_list
 sql_creator: $sc, $sc_def, $sc_lan, $sc_log, $sc_my, $sc_my_def, $sc_tbl, $sc_trl
-sql_db: $db, $db_con, $db_lost, $qp, $used_db_con
+sql_db: $con, $db, $db_con, $db_lost, $qp, $used_db_con
 sql_field: $fld, $fvt, $sql_fld
 sql_field_list: $fld_lst, $lst
 sql_par: $qp, $qp_all, $qp_branch, $qp_log, $qp_tbl, $qp_union, $result
@@ -259,6 +262,7 @@ test_languages: $t_lan, $t_lng
 test_lib: $tl
 test_links: $t_lnk
 test_log: $t_log
+test_mail_sender: $snd
 test_mappers: $t_map, $url_test
 test_object_overview: $ovw
 test_objects: $t_obj

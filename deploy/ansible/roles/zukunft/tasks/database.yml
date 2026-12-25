@@ -77,6 +77,21 @@
   no_log: true
   when: zukunft_db == 'postgres' and zukunft_db_setup_file.stat.exists
 
+# the setup and the upgrade give them their rights (db_grants_cache.sql, db_grants_read.sql and db_grants_admin.sql)
+- name: Ensure the postgres users with less and with more rights exist if the vault has a password for them
+  become: true
+  become_user: postgres
+  community.postgresql.postgresql_user:
+    name: "{{ zukunft_db_user }}_{{ item.ext }}"
+    password: "{{ item.password }}"
+    role_attr_flags: LOGIN
+  loop:
+    - {ext: cache, password: "{{ vault_db_cache_password | default('') }}"}
+    - {ext: read, password: "{{ vault_db_read_password | default('') }}"}
+    - {ext: admin, password: "{{ vault_db_pod_admin_password | default('') }}"}
+  no_log: true
+  when: zukunft_db == 'postgres' and zukunft_db_setup_file.stat.exists and item.password != ''
+
 - name: Ensure the zukunft postgres database exists
   become: true
   become_user: postgres

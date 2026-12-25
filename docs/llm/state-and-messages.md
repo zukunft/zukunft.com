@@ -724,6 +724,12 @@ workflow test or a page refresh job) has no key of its own, so a page that shows
 a user is rendered live there instead of becoming the standard page of everybody
 (`frontend::shows_personal_page`).
 
+On a pod with a cache user (docs/install.md) a visitor gets a cached standard page
+from a connection that can read only these pages (`frontend::public_page_or_null`).
+A new url or session var that changes the page of a visitor without being part of
+the page cache key must be added to `frontend::URL_VARS_NOT_PUBLIC` or
+`frontend::SESSION_VARS_NOT_PUBLIC`.
+
 ## Back-navigation parameter convention
 
 Back navigation (where to redirect after an action) is encoded as

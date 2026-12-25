@@ -67,6 +67,9 @@ class server_guard
     // the loopback addresses that mark a server-to-server call on the same host (see from_own_pod)
     private const array LOOPBACK_ADDRESSES = ['127.0.0.1', '::1'];
 
+    // the switches of the whitelists, which only the server admin page changes
+    private const string STATE_FILE = ROOT_PATH . 'server_admin' . DIRECTORY_SEPARATOR . 'state.json';
+
     /**
      * reject the current request if it violates an active whitelist.
      * safe to call on every request: it does nothing unless a whitelist is on.
@@ -77,7 +80,7 @@ class server_guard
         if (!defined('ROOT_PATH')) {
             return;
         }
-        $state = self::read_state(ROOT_PATH . 'server_admin' . DIRECTORY_SEPARATOR . 'state.json');
+        $state = self::read_state(self::STATE_FILE);
 
         // IP whitelist works for every request, even anonymous ones
         if ($state['ip_whitelist_active'] ?? false) {
@@ -122,7 +125,7 @@ class server_guard
         if (!defined('ROOT_PATH')) {
             return false;
         }
-        $state = self::read_state(ROOT_PATH . 'server_admin' . DIRECTORY_SEPARATOR . 'state.json');
+        $state = self::read_state(self::STATE_FILE);
         if (!($state['user_whitelist_active'] ?? false)) {
             return false;
         }
@@ -423,6 +426,21 @@ class server_guard
                 'server_guard'
             );
         }
+    }
+
+    /**
+     * the whitelists that have been switched on, e.g. to inform the admin once (see job_critical_check)
+     * @param int $since the unix time from which a change of the switches is relevant
+     * @param string $file the file with the switches, given for the unit test
+     * @return int the number of the active whitelists or zero if the switches have not been changed since the time
+     */
+    public static function whitelists_switched_on(int $since, string $file = self::STATE_FILE): int
+    {
+        $result = 0;
+        if (is_readable($file) and filemtime($file) >= $since) {
+            $result = count(array_filter(self::read_state($file)));
+        }
+        return $result;
     }
 
     /** @return array{user_whitelist_active:bool,ip_whitelist_active:bool} */

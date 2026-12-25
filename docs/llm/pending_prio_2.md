@@ -4335,11 +4335,12 @@ calculated it (`formula::calc`) and printed the progress every response time. To
 - the jobs run in `bin/job_runner.php` (`cfg/system/job_runner.php`), started once per minute by systemd: it takes
   the new jobs in the order of priority and request time and runs one after the other within a time budget
   (`run`, `:109`), but each job runs to its end (`run_job`, `:197`)
-- `job::exe` (`cfg/system/job.php:675-698`) runs only `VALUE_UPDATE`, `CACHE_REFRESH` and `DB_CLEANUP`; a job of
-  any other type, e.g. `BASE_IMPORT` (`job_types::BASE_IMPORT_ID` 11) or `FORMULA_UPDATE`, ends with
-  `msg_id::JOB_TYPE_INVALID`
-- the setup creates a `BASE_IMPORT` job and then imports the system data itself (`cfg/db/sql_db.php:1251-1260`),
-  so this job stays new; as soon as `job::exe` can run it, the runner would import the system data a second time
+- `job::exe` (`cfg/system/job.php`) runs only `VALUE_UPDATE`, `CACHE_REFRESH`, `DB_CLEANUP`, `STATUS_REPORT` and
+  `CRITICAL_CHECK`; a job of any other type, e.g. `BASE_IMPORT` (`job_types::BASE_IMPORT_ID` 11) or
+  `FORMULA_UPDATE`, ends with `msg_id::JOB_TYPE_INVALID`
+- the setup creates a `BASE_IMPORT` job and then imports the system data itself (`cfg/db/sql_db.php:1569-1576`), so
+  the first run of the job runner ends this job as failed and the first daily report of a new pod names one failed job
+  and three new errors; as soon as `job::exe` can run it, the runner would import the system data a second time
 - a job has no field for its progress (`job.php:171-190`: status, request, start and end time, parameter, row id)
 - `api/job` changes the priority of a job or cancels it (PUT), but creates none
 - the job control view (`views::JOB_CONTROL_ID`, 142) shows only the placeholder `process_list`, the async view
@@ -4825,3 +4826,82 @@ has passed the full run.
 
 `msg_id::PINNED_VIEWS_NOT_FOUND` names the config key "system view startup" but not the file. Check whether the
 admin finds the pinned views by the key alone or whether the message should also name config.yaml.
+
+## the events that cause no mail to the admin
+
+Added on 2026-12-25 (`docs/deployment.md`, "mails to the admin"):
+
+- an uncaught error of an api call is only in `error.log` (`log_php_exception_to_error_log`), but the critical check
+  counts the fatal errors of the `sys_log` (`pod_numbers`). To close it: count also the new entries of `error.log`
+- the disk use is the one of the program (`pod_numbers::load_server`), so a database on another disk is not checked
+- without a writable cache folder the job runner writes an error and sends no mail (`job_critical_check::inform`),
+  because it could not save the time of the mail and would send one every minute
+
+## the settings with "days" that are never found
+
+Added on 2026-12-25: the import saves the name "days" of `config.yaml` as the plural of the word "day", so
+`user_log::MAX_AGE_NAMES` and `user_log_sum_list::DAYS_NAMES`, which contain `words::DAYS`, find no value in the
+database. The program uses the fallback of `def.php`, so a change by the admin has no effect, and the job runner writes
+the warning for the max age once per minute. To close it: the names of the max age without `words::DAYS`, and for the
+dashboard one more name in `config.yaml` like `period` of `access_log::DAYS_NAMES`, because the other names also match
+`top` and `threshold`; with a test that reads both settings from the database like the one of `system_read_tests` for
+`status_mail_tests::SETTINGS`.
+
+## the warning of the cache refresh job for the cache of a user
+
+Added on 2026-12-25: `job_cache_refresh::invalidate_if_outdated` loads the newest cache row of a type, which can be the
+one of any user, with the system user, so the job runner writes the warning "object user id 1 does not match db row
+user id ..." once per minute, and the older rows of the other users are kept until the newest one is outdated. To close
+it: delete the outdated rows of all users with one statement like `db_cache::del_by_types`.
+
+## the warning for each request of a visitor with the ip of a user with login
+
+Added on 2026-12-25: a visitor whose ip is the last ip of a user with login, e.g. after the logout, causes the warning
+"ip based access to ... blocked" with each page and api request (`user::get`), and each time one more row with the same
+name in `sys_log_functions`, because `sys_log::set_function_by_name` searches only the loaded types, which are not yet
+loaded at this moment. To close it: no warning for this normal case, and a search in the database if the types are not
+loaded, with a positive and a negative test.
+
+## two requests that create the same sql function
+
+Added on 2026-12-25: if two requests create the same sql function at the same time, postgres refuses the second one
+with "tuple concurrently updated" or a duplicate key of `pg_proc_proname_args_nsp_index`, so the row of this request is
+not written, e.g. an entry of the `sys_log`, or the page shows an internal error. To close it: a lock around the
+creation (`pg_advisory_xact_lock`) or one repeat of the refused statement.
+
+## the change of a word by the api without an id
+
+Added on 2026-12-25: `PUT` and `DELETE` of `api/word/` without an id end with an uncaught TypeError, because
+`api/word/index.php` passes the last part of the url as the id to `controller::put_json` and `controller::delete`. The
+answer is empty with the status 200. To close it: the status 400 with a message like `api/source` and `api/view`.
+
+## the views that ask for an api that does not exist
+
+Added on 2026-12-25: with an id the views `error_log`, `sys_log_detail` and `system_log` ask for `api/sysLog` and the
+views `about` and `setup` for `api/dbObject`. Both do not exist, so the page shows "the answer of the pod to sysLog
+cannot be read (Syntax error), so this page misses its data".
+
+## the change log of a link
+
+Added on 2026-12-25: `change_log_list::table_field_to_query_name` writes the error "table name ... not expected" for
+`component_link`, `formula_link`, `term_view` and `view_relation`, which `sandbox_related` asks for, so the page misses
+these changes and the daily report counts the errors. Related to "component page tabs" of `pending.md`.
+
+## the api urls that are too long for the cached answers
+
+Added on 2026-12-25: `db_cache_pages_url_idx` is an index on the complete url, but an index row of postgres has at most
+8191 bytes, so the answer of e.g. `valueList` for many phrase ids is not cached and each of these requests writes an
+error. To close it: an index on the hash of the url, and the comparison of the complete url as now.
+
+## small gaps of the database classes
+
+Added on 2026-12-25:
+
+- `sql_db::set_default_owner`: the catch block replaces the parameter `$msg` by a text, so the caller gets no reason
+- `sql_db::db_check_missing_owner` returns only the result of the last repaired class
+- `db_check::check_version` runs the consistency check also for a database that is newer than the program, and the check
+  writes the version of the program to `config` (`sql_db::db_fill_code_links`), so the warning comes only once
+- `sql_db::close` keeps `prepared_sql_names`, so after the next `open` of the same object the statements are missing
+- `db/setup/mysql/db_create_database.sql` changes the table `config` instead of creating the database
+- the trigger on `users` protects only the profile, so the user of the pod can change the password and the email of an
+  admin

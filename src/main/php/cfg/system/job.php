@@ -854,6 +854,12 @@ class job extends db_object_seq_id_user
         } elseif ($code_id == job_types::DB_CLEANUP) {
             include_once paths::MODEL_SYSTEM . 'job_db_cleanup.php';
             new job_db_cleanup()->execute($msg);
+        } elseif ($code_id == job_types::STATUS_REPORT) {
+            include_once paths::MODEL_SYSTEM . 'job_status_report.php';
+            new job_status_report()->execute($msg);
+        } elseif ($code_id == job_types::CRITICAL_CHECK) {
+            include_once paths::MODEL_SYSTEM . 'job_critical_check.php';
+            new job_critical_check()->execute($msg);
         } else {
             $msg->add_err(msg_id::JOB_TYPE_INVALID, [msg_id::VAR_NAME => $this->dsp_id()]);
             log_err('Job type "' . $code_id . '" not defined.', 'job->exe');

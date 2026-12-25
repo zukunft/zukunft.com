@@ -108,6 +108,9 @@ class db_check
 
     // the start of the name of the new environment file before it replaces the old one (see switch_setup_off)
     const string ENV_TMP_PREFIX = '.env_setup_';
+    // the age from which a script start repeats the consistency check: more than a day, because the daily check is part
+    // of the status report (job_status_report), which names the repaired rows
+    const string CHECK_MAX_AGE = '-25 hours';
 
     /*
      * upgrade
@@ -566,10 +569,7 @@ class db_check
             $sys->log_txt->echo_text_log('zukunft.com: empty database detected');
             $db_con->setup_db($sys_msg);
             if ($sys_msg->is_ok()) {
-                $db_con->db_fill_code_links($sys_msg);
-                $db_con->db_check_missing_owner($sys_msg);
-                $cfg = new config();
-                $cfg->set(config::LAST_CONSISTENCY_CHECK, gmdate(DATE_ATOM), $db_con, $msg);
+                $this->consistency_check($db_con, $sys_msg);
             }
             // the flag allows one setup only, so that a later empty database e.g. of a wrong connection is not filled
             if ($sys_msg->is_ok() and $setup_flag == ENV_DB_SETUP_ON) {
@@ -620,9 +620,9 @@ class db_check
             }
         } else {
             $last_consistency_check = $cfg->get_db(config::LAST_CONSISTENCY_CHECK, $db_con, $msg, 'get last consistency check');
-            // run a database consistency check once every 24h if the database is the least busy
+            // run a database consistency check if the status report has not done it e.g. on a pod without job runner
             $last_check = strtotime($last_consistency_check);
-            $check_limit = strtotime("now -1 day");
+            $check_limit = strtotime(self::CHECK_MAX_AGE);
             // by a script e.g. the job runner and never by a page request, which would wait for it
             if ($last_check < $check_limit and PHP_SAPI == sql_db::SAPI_CLI) {
                 // TODO Prio 2 open a simple db connection just to write the log entry
@@ -642,13 +642,7 @@ class db_check
         if ($do_consistency_check) {
             // if tbe database needs to be check it is a system task independent of the calling user
             $sys_msg = new user_message(user::system());
-            $db_con->db_fill_code_links($sys_msg);
-            $db_con->db_check_missing_owner($sys_msg);
-            // only a complete check is remembered, so that a failed one is repeated at the next start
-            // instead of leaving e.g. the missing phrase types of a failed code link fill for a day
-            if ($sys_msg->is_ok()) {
-                $cfg->set(config::LAST_CONSISTENCY_CHECK, gmdate(DATE_ATOM), $db_con, $sys_msg);
-            }
+            $this->consistency_check($db_con, $sys_msg);
             $msg->merge($sys_msg);
         }
 
@@ -656,6 +650,26 @@ class db_check
         if ($this->upgrade_allowed((string)getenv(ENV_DB_UPGRADE))) {
             $db_con->grant_app_user($msg);
         }
+    }
+
+    /**
+     * add or correct the rows of the code links and set the missing owners
+     * only for a database of the program version, because it writes the code links and the version of the program
+     * @param sql_db $db_con the database connection object to the database with its tables
+     * @param user_message $msg with the virtual system user to report a failed repair
+     * @return int the number of rows that the consistency checks of this connection have repaired
+     */
+    function consistency_check(sql_db $db_con, user_message $msg): int
+    {
+        $db_con->db_fill_code_links($msg);
+        $db_con->db_check_missing_owner($msg);
+        // only a complete check is remembered, so that a failed one is repeated at the next start
+        // instead of leaving e.g. the missing phrase types of a failed code link fill for a day
+        if ($msg->is_ok()) {
+            $cfg = new config();
+            $cfg->set(config::LAST_CONSISTENCY_CHECK, gmdate(DATE_ATOM), $db_con, $msg);
+        }
+        return $db_con->repaired_rows;
     }
 
     /**

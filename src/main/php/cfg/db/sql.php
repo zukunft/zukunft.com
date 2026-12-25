@@ -46,8 +46,8 @@ class sql
 
     // setup roles
     const string ROLE_CREATE = 'CREATE ROLE';
-    const string ROLE_WITH = 'WITH LOGIN CREATEDB NOSUPERUSER NOCREATEROLE INHERIT NOREPLICATION CONNECTION LIMIT -1';
-    const string ROLE_WITH_MYSQL = 'WITH LOGIN CREATEDB NOSUPERUSER NOCREATEROLE INHERIT NOREPLICATION CONNECTION LIMIT -1';
+    const string ROLE_WITH = 'WITH LOGIN NOCREATEDB NOSUPERUSER NOCREATEROLE INHERIT NOREPLICATION CONNECTION LIMIT -1';
+    const string ROLE_WITH_MYSQL = 'WITH LOGIN NOCREATEDB NOSUPERUSER NOCREATEROLE INHERIT NOREPLICATION CONNECTION LIMIT -1';
     const string PASSWORD = "PASSWORD '";
     const string PASSWORD_END = "'";
 
@@ -68,6 +68,7 @@ class sql
 
     // grouping
     const string GROUP_BY = 'GROUP BY';
+    const string HAVING = 'HAVING';
 
     // sorting
     const string ORDER_BY = 'ORDER BY';
@@ -96,6 +97,10 @@ class sql
     const string FUNCTION_COUNT = 'COUNT';
     const string FUNCTION_SUM = 'SUM';
     const string FUNCTION_NO_RETURN_MYSQL = '';
+    // the statement to get the size of the open database in bytes
+    const string DATABASE_SIZE = 'SELECT pg_database_size(current_database())';
+    const string DATABASE_SIZE_MYSQL = 'SELECT SUM(data_length + index_length) FROM information_schema.tables'
+        . ' WHERE table_schema = DATABASE()';
     const string RETURNING = 'RETURNING';
     const string RETURN = 'RETURN';
     const string VIEW = 'VIEW';

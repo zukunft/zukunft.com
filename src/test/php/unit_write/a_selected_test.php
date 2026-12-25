@@ -60,6 +60,7 @@ include_once test_paths::UNIT . 'coding_rule_tests.php';
 include_once test_paths::UNIT . 'formula_tests.php';
 include_once test_paths::UNIT . 'formula_list_tests.php';
 include_once test_paths::UNIT . 'pod_check_tests.php';
+include_once test_paths::UNIT . 'status_mail_tests.php';
 include_once test_paths::UNIT . 'test_processes_tests.php';
 include_once test_paths::UNIT . 'result_list_tests.php';
 include_once test_paths::UNIT . 'triple_tests.php';
@@ -174,6 +175,7 @@ use Zukunft\ZukunftCom\test\php\unit\result_tests;
 use Zukunft\ZukunftCom\test\php\unit\source_list_tests;
 use Zukunft\ZukunftCom\test\php\unit\source_tests;
 use Zukunft\ZukunftCom\test\php\unit\sql_tests;
+use Zukunft\ZukunftCom\test\php\unit\status_mail_tests;
 use Zukunft\ZukunftCom\test\php\unit\sys_log_tests;
 use Zukunft\ZukunftCom\test\php\unit\system_tests;
 use Zukunft\ZukunftCom\test\php\unit\pinned_pages_tests;
@@ -449,6 +451,8 @@ class a_selected_test extends all_unit_tests
         // the row_id of a job as text
         // and the normal test user with the email profile of users.json (log 2026-12-22_import_menu.md)
         new job_tests()->run($this);
+        // the daily status report and the mail at critical events without sending a mail
+        new status_mail_tests()->run($this);
         //new pod_tests()->run($this);
         // the delete of a user by can_change, the activation key of an import and the critical fields of an edit
         // and the data user of the api only by the pod secret (security findings 3, 7, 12 and 15)
@@ -1077,6 +1081,8 @@ class a_selected_test extends all_unit_tests
             //new job_write_tests()->run_list($this);
             // the value update job of a user value as the job runner executes it, with the user results
             //new job_write_tests()->run_value_chain($this);
+            // the daily status report with the consistency check, but without sending a mail
+            //new job_write_tests()->run_status_report($this);
             //new view_write_tests()->run($this);
             //new view_relation_write_tests()->run($this);
             //new view_link_write_tests()->run($this);

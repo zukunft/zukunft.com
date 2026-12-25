@@ -1364,6 +1364,8 @@
     \-- setup_allowed - section for function setup_allowed is expected to be set and get in /db/db_check.php
     \-- reset_allowed - section for function reset_allowed not yet defined that it should be upgrade in /db/db_check.php
     \-- check_reset - section for function check_reset not yet defined that it should be upgrade in /db/db_check.php
+    \-- consistency_check - section for function consistency_check not yet defined that it should be upgrade in /db/db_c
+            heck.php
     \-- upgrade_allowed - section for function upgrade_allowed not yet defined that it should be upgrade in /db/db_check
             .php
 \-- sql_creator
@@ -1529,9 +1531,20 @@
     \-- retry_delay - section for function retry_delay not yet defined that it should be set and get in /db/sql_db.php
     \-- open - section for function open not yet defined that it should be open/close the connection to MySQL in /db/sql
             _db.php
+    \-- open_as_cache_user - section for function open_as_cache_user not yet defined that it should be open/close the co
+            nnection to MySQL in /db/sql_db.php
     \-- open_via_db_admin - section for function open_via_db_admin not yet defined that it should be open/close the conn
             ection to MySQL in /db/sql_db.php
     \-- is_open - section for function is_open is expected to be info in /db/sql_db.php
+    \-- role_at_start - section for function role_at_start not yet defined that it should be open/close the connection t
+            o MySQL in /db/sql_db.php
+    \-- role_user - section for function role_user not yet defined that it should be open/close the connection to MySQL 
+            in /db/sql_db.php
+    \-- is_cache_user - section for function is_cache_user is expected to be info in /db/sql_db.php
+    \-- is_read_user - section for function is_read_user is expected to be info in /db/sql_db.php
+    \-- use_role - section for function use_role not yet defined that it should be open/close the connection to MySQL in
+             /db/sql_db.php
+    \-- is_read_sql - section for function is_read_sql is expected to be info in /db/sql_db.php
     \-- open_with_retry - section for function open_with_retry not yet defined that it should be open/close the connecti
             on to MySQL in /db/sql_db.php
     \-- close - section for function close not yet defined that it should be open/close the connection to MySQL in /db/s
@@ -1774,6 +1787,7 @@
     \-- csv_from_class - section for function csv_from_class not yet defined that it should be private supporting functi
             ons in /db/sql_db.php
     \-- sql_grants - section for function sql_grants not yet defined that it should be db type const in /db/sql_db.php
+    \-- grant_files - section for function grant_files not yet defined that it should be db type const in /db/sql_db.php
     \-- grant_app_user - section for function grant_app_user not yet defined that it should be db type const in /db/sql_
             db.php
     \-- order error - order of section basic interface function for the private class parameter has difference at set_na
@@ -1909,65 +1923,9 @@
              /db/sql_par_list.php
     \-- order error - order of section  has difference at names should be before add_by_name
 \-- 
-    \-- echo_timestamped - section for function echo_timestamped missing in /log_text/text_log_functions.php
-    \-- php_error_label - section for function php_error_label missing in /log_text/text_log_functions.php
-    \-- log_php_error_timestamped - section for function log_php_error_timestamped is expected to be log in /log_text/te
-            xt_log_functions.php
-    \-- log_php_exception_timestamped - section for function log_php_exception_timestamped is expected to be log in /log
-            _text/text_log_functions.php
-    \-- log_php_exception_to_error_log - section for function log_php_exception_to_error_log is expected to be log in /l
-            og_text/text_log_functions.php
-    \-- log_debug - section for function log_debug is expected to be log in /log_text/text_log_functions.php
-    \-- log_info - section for function log_info is expected to be log in /log_text/text_log_functions.php
-    \-- log_finding - section for function log_finding is expected to be log in /log_text/text_log_functions.php
-    \-- log_warning - section for function log_warning is expected to be log in /log_text/text_log_functions.php
-    \-- log_err - section for function log_err is expected to be log in /log_text/text_log_functions.php
-    \-- log_err_on_msg - section for function log_err_on_msg is expected to be log in /log_text/text_log_functions.php
-    \-- log_warning_on_msg - section for function log_warning_on_msg is expected to be log in /log_text/text_log_functio
-            ns.php
-    \-- log_keep_error - section for function log_keep_error is expected to be log in /log_text/text_log_functions.php
-    \-- log_echo_errors - section for function log_echo_errors is expected to be log in /log_text/text_log_functions.php
-    \-- internal_error_line - section for function internal_error_line missing in /log_text/text_log_functions.php
-    \-- log_in_api_answer - section for function log_in_api_answer is expected to be log in /log_text/text_log_functions
-            .php
-    \-- log_err_reported - section for function log_err_reported is expected to be log in /log_text/text_log_functions.p
-            hp
-    \-- log_fatal_reported - section for function log_fatal_reported is expected to be log in /log_text/text_log_functio
-            ns.php
-    \-- log_link_count - section for function log_link_count is expected to be log in /log_text/text_log_functions.php
-    \-- log_take_reported - section for function log_take_reported is expected to be log in /log_text/text_log_functions
-            .php
-    \-- log_err_msg - section for function log_err_msg is expected to be log in /log_text/text_log_functions.php
-    \-- log_err_msg_ui - section for function log_err_msg_ui is expected to be log in /log_text/text_log_functions.php
-    \-- log_warning_msg - section for function log_warning_msg is expected to be log in /log_text/text_log_functions.php
-    \-- log_missing_overwrite - section for function log_missing_overwrite is expected to be log in /log_text/text_log_f
-            unctions.php
-    \-- log_missing_overwrite_warning - section for function log_missing_overwrite_warning is expected to be log in /log
-            _text/text_log_functions.php
-    \-- missing_overwrite_text - section for function missing_overwrite_text missing in /log_text/text_log_functions.php
-    \-- log_warning_msg_ui - section for function log_warning_msg_ui is expected to be log in /log_text/text_log_functio
-            ns.php
-    \-- log_fatal_db - section for function log_fatal_db is expected to be log in /log_text/text_log_functions.php
-    \-- log_fatal - section for function log_fatal is expected to be log in /log_text/text_log_functions.php
-    \-- critical_error_html - section for function critical_error_html missing in /log_text/text_log_functions.php
-    \-- admin_informed_text - section for function admin_informed_text missing in /log_text/text_log_functions.php
-    \-- sys_log_level_written - section for function sys_log_level_written missing in /log_text/text_log_functions.php
-    \-- sys_log_insert_allowed - section for function sys_log_insert_allowed missing in /log_text/text_log_functions.php
-    \-- sys_log_throttle_reset - section for function sys_log_throttle_reset missing in /log_text/text_log_functions.php
-    \-- is_safe_cache_file - section for function is_safe_cache_file is expected to be info in /log_text/text_log_functi
-            ons.php
-    \-- log_text_note - section for function log_text_note is expected to be log in /log_text/text_log_functions.php
-    \-- log_text_note_per_window - section for function log_text_note_per_window is expected to be log in /log_text/text
-            _log_functions.php
-    \-- log_text_last_note_time - section for function log_text_last_note_time is expected to be log in /log_text/text_l
-            og_functions.php
-    \-- log_setup_note - section for function log_setup_note is expected to be log in /log_text/text_log_functions.php
-    \-- log_msg - section for function log_msg is expected to be log in /log_text/text_log_functions.php
-    \-- log_msg_repeated - section for function log_msg_repeated is expected to be log in /log_text/text_log_functions.p
-            hp
-    \-- log_msg_key - section for function log_msg_key is expected to be log in /log_text/text_log_functions.php
-    \-- log_caller_trace - section for function log_caller_trace is expected to be log in /log_text/text_log_functions.p
-            hp
+    \-- __construct - section for function __construct is expected to be construct and map in /system/job_mail.php
+    \-- subject - section for function subject not yet defined that it should be send in /system/job_mail.php
+    \-- body - section for function body not yet defined that it should be send in /system/job_mail.php
 \-- sql_type_list
     \-- __construct - section for function __construct is expected to be construct and map in /db/sql_type_list.php
     \-- add - section for function add not yet defined that it should be modify in /db/sql_type_list.php
@@ -2299,6 +2257,8 @@
             /config_numbers.php
     \-- ip_user_log_allowed - section for function ip_user_log_allowed not yet defined that it should be predefined in /
             helper/config_numbers.php
+    \-- report_hour - section for function report_hour not yet defined that it should be predefined in /helper/config_nu
+            mbers.php
 \-- config_tree
     \-- api_json - section for function api_json not yet defined that it should be api in /helper/config_tree.php
     \-- nodes - section for function nodes not yet defined that it should be convert in /helper/config_tree.php
@@ -2442,6 +2402,7 @@
             hp
     \-- json_by_key - section for function json_by_key not yet defined that it should be load in /helper/db_cache_page.p
             hp
+    \-- page_user - section for function page_user not yet defined that it should be save in /helper/db_cache_page.php
     \-- del_by_user - section for function del_by_user is expected to be del in /helper/db_cache_page.php
     \-- del_all - section for function del_all is expected to be del in /helper/db_cache_page.php
     \-- del_html - section for function del_html is expected to be del in /helper/db_cache_page.php
@@ -4304,6 +4265,10 @@
     \-- add - section for function add not yet defined that it should be modify in /sandbox/sandbox_value_list.php
     \-- filter_readable_by - section for function filter_readable_by not yet defined that it should be modify in /sandbo
             x/sandbox_value_list.php
+\-- access_log
+    \-- __construct - section for function __construct is expected to be construct and map in /system/access_log.php
+    \-- limit - section for function limit not yet defined that it should be info in /system/access_log.php
+    \-- count_new - section for function count_new not yet defined that it should be count in /system/access_log.php
 \-- ip_range
     \-- row_mapper - section for function row_mapper not yet defined that it should be construct and map in /system/ip_r
             ange.php
@@ -4341,6 +4306,17 @@
     \-- type_code_id - section for function type_code_id is expected to be preloaded in /system/job_cache_refresh.php
     \-- execute - section for function execute not yet defined that it should be interface in /system/job_cache_refresh.
             php
+\-- job_critical_check
+    \-- __construct - section for function __construct is expected to be construct and map in /system/job_critical_check
+            .php
+    \-- type_code_id - section for function type_code_id is expected to be preloaded in /system/job_critical_check.php
+    \-- execute - section for function execute not yet defined that it should be interface in /system/job_critical_check
+            .php
+    \-- execute_without_db - section for function execute_without_db not yet defined that it should be interface in /sys
+            tem/job_critical_check.php
+    \-- add_requests - section for function add_requests not yet defined that it should be check in /system/job_critical
+            _check.php
+    \-- inform - section for function inform not yet defined that it should be send in /system/job_critical_check.php
 \-- job_db_cleanup implements job_exe
     \-- type_code_id - section for function type_code_id is expected to be preloaded in /system/job_db_cleanup.php
     \-- execute - section for function execute not yet defined that it should be interface in /system/job_db_cleanup.php
@@ -4365,6 +4341,10 @@
              in /system/job_status.php
     \-- order error - order of section construct and map has difference at api_mapper should be before row_mapper_typ_ob
             j
+\-- job_status_report
+    \-- type_code_id - section for function type_code_id is expected to be preloaded in /system/job_status_report.php
+    \-- execute - section for function execute not yet defined that it should be interface in /system/job_status_report.
+            php
 \-- list_db_read
     \-- api_lst - section for function api_lst not yet defined that it should be set and get in /system/list_db_read.php
     \-- offset - section for function offset not yet defined that it should be set and get in /system/list_db_read.php
@@ -4386,6 +4366,19 @@
     \-- select_by_name - section for function select_by_name not yet defined that it should be db helper in /system/list
             _db_write.php
     \-- diff - section for function diff not yet defined that it should be filter in /system/list_db_write.php
+\-- pod_numbers
+    \-- __construct - section for function __construct is expected to be construct and map in /system/pod_numbers.php
+    \-- add - section for function add not yet defined that it should be set and get in /system/pod_numbers.php
+    \-- add_with_limit - section for function add_with_limit not yet defined that it should be set and get in /system/po
+            d_numbers.php
+    \-- findings - section for function findings not yet defined that it should be set and get in /system/pod_numbers.ph
+            p
+    \-- load - section for function load not yet defined that it should be load in /system/pod_numbers.php
+    \-- load_sql - section for function load_sql is expected to be load sql in /system/pod_numbers.php
+    \-- add_used - section for function add_used not yet defined that it should be load in /system/pod_numbers.php
+    \-- text - section for function text not yet defined that it should be display in /system/pod_numbers.php
+    \-- summary - section for function summary not yet defined that it should be display in /system/pod_numbers.php
+    \-- order error - order of section load has difference at load_sql should be before load
 \-- sys_log
     \-- row_mapper - section for function row_mapper not yet defined that it should be construct and map in /system/sys_
             log.php
@@ -4790,6 +4783,7 @@
 \-- view_sys_list
     \-- __construct - section for function __construct is expected to be construct and map in /view/view_sys_list.php
     \-- load_sql_list - section for function load_sql_list is expected to be load sql in /view/view_sys_list.php
+    \-- load_sql_code_ids - section for function load_sql_code_ids is expected to be load sql in /view/view_sys_list.php
     \-- load - section for function load not yet defined that it should be load in /view/view_sys_list.php
     \-- default_id - section for function default_id not yet defined that it should be load in /view/view_sys_list.php
 \-- triple_list
@@ -5227,9 +5221,15 @@
     \-- sys_log_throttle_reset
         \--  - start a new time window of the sys_log throttle, because a new sys_log table holds no entry,
                  so the inserts counted
+    \-- sys_log_suppressed
+        \--  - @param int $since the unix time from which a time window is relevant
     \-- is_safe_cache_file
         \--  - the cache belongs to the web user, but a php script of the install may write it as root,
                  who would follow a link
+    \-- cache_state
+        \--  - @param string $path the path of a json state file in the cache folder e.g. files::CRITICAL_MAILS
+    \-- save_cache_state
+        \--  - @param string $path the path of a json state file in the cache folder e.g. files::CRITICAL_MAILS
     \-- log_text_note
         \--  - add a line for the admin to the text error log,
                  for a problem that cannot go to the sys_log e.g. of its throttle;
@@ -5290,6 +5290,7 @@
         \-- component_link_list - load the components of this list
     \-- 3
         \-- figure_list - create an SQL statement to retrieve a list of phrase objects by the id from the database
+        \-- view_sys_list - set the SQL query parameters to load only the id and the code id of the system views,
     \-- 4
         \-- db_cache - create an SQL statement to retrieve a batch db_cache by id from the database
         \-- sandbox_value_list - set the SQL query parameters to load a list of values or results
@@ -5387,9 +5388,6 @@
         \-- db_object_no_id - create an SQL statement to retrieve a user sandbox object by id from the database
     \-- 7
         \-- type_lists - fill all type lists from the api json of the cached types message
-    \-- 2
-        \-- view_sys_list - read only the code ids of the system views,
-                 i.e. without the components that load_list adds to each view
     \-- load
         \-- startup_config - @param user_message $msg to report a view or a phrase of a pinned view that a visitor canno
                 t open
@@ -5782,6 +5780,10 @@
         \-- sandbox_translation - @param sandbox|sandbox_multi $sbx the object that is checked
     \-- id_lst
         \-- sandbox_value_list - @return array with the sorted value ids
+    \-- is_readable
+        \-- access_log - @return bool true if the user of this process has the right to read the log
+    \-- limit
+        \-- access_log - the limit for high traffic or the lower limit for unusual traffic
     \-- term_lst_of_names
         \-- verb_list - convert this verb list object into a term list object
 \-- save
@@ -5799,6 +5801,9 @@
         \-- verb_list - simple loop to save all verbs of the list
     \-- save_html
         \-- db_cache_page - add or replace the cached html page for the given url
+    \-- page_user
+        \-- db_cache_page - a page without login is public only if no visitor can have own changes,
+                 because the cache user of the database
     \-- save_json
         \-- db_cache_page - remember the json of an api get request for the next request with the same key
     \-- del_by_user
@@ -5861,6 +5866,8 @@
         \-- db_check - upgrade the database from any version prior of 0.0.3
     \-- db_upgrade_0_0_4
         \-- db_check - upgrade the database from any version prior of 0.0.4
+    \-- consistency_check
+        \-- db_check - add or correct the rows of the code links and set the missing owners
     \-- upgrade_allowed
         \-- db_check - public, because it protects the tables, so it is unit tested
 \-- construct and map
@@ -6911,6 +6918,8 @@
     \-- ip_user_log_allowed
         \-- config_numbers - the pod setting that decides if the sessions of the users without login are written to the 
                 user log
+    \-- report_hour
+        \-- config_numbers - not by get_by, because midnight is the number zero, for which get_by returns the fallback
 \-- convert
     \-- nodes
         \-- config_tree - the nodes of the given part of config.yaml in the order of the file, without the keys
@@ -7022,12 +7031,19 @@
         \-- system_object - get a preloaded admin user
     \-- type_code_id
         \-- job_cache_refresh implements job_exe - @return string the code id of the job type this handler executes
+        \-- job_critical_check - @return string the code id of the job type this handler executes
         \-- job_db_cleanup implements job_exe - @return string the code id of the job type this handler executes
+        \-- job_status_report - @return string the code id of the job type this handler executes
     \-- execute
         \-- job_cache_refresh implements job_exe - invalidate every outdated system cache so the next request regenerate
                 s a fresh, warm entry
+        \-- job_critical_check - check the pod and send a mail if there is an event without a mail in this period
         \-- job_db_cleanup implements job_exe - remove the completed jobs whose end time is older than the retention per
                 iod
+        \-- job_status_report - send the status report if it is due
+    \-- execute_without_db
+        \-- job_critical_check - send the mail that the program cannot use the database,
+                 so without the numbers of the database
     \-- status_step
         \-- system_time_list - @param string $step the category counted now e.g. "db_read"
     \-- set_sql
@@ -7264,6 +7280,8 @@
         \-- ip_range - check if an ip address is within this range
     \-- can_save
         \-- ip_range - public, because it decides who may block requests, so it is unit tested
+    \-- add_requests
+        \-- job_critical_check - add the requests of the hour with the highest traffic compared to its limit
 \-- sql_type_list
     \-- table_extension
         \-- sandbox_list - @param array $tbl_types list of sql table types that specifies the current case
@@ -7284,6 +7302,15 @@
 \-- object vars
     \-- __construct
         \-- user_service - set the user that has requested service process
+\-- construct
+    \-- __construct
+        \-- access_log - @param string $path the access log of the web server
+        \-- job_critical_check - @param mail_sender $mail to send the mail, given so that no test sends a mail
+        \--  - @param mail_sender $mail to send the mail, given so that no test sends a mail
+        \-- job_runner - @param user $usr the system user that runs the jobs (see user::system)
+\-- count
+    \-- count_new
+        \-- access_log - count the requests that have been written to the log since the last call;
 \-- sql helper
     \-- diff_msg
         \-- ip_range - create human-readable messages of the differences between the ip range objects
@@ -7305,6 +7332,13 @@
 \-- using ip range list
     \-- includes
         \-- ip_range_list - checks if the given ip range is within any of the ip range of this list
+\-- send
+    \-- inform
+        \-- job_critical_check - send all findings, if at least one of them has not been sent within the period
+    \-- subject
+        \--  - public, because it is unit tested
+    \-- body
+        \--  - public, because it is unit tested
 \-- load interface
     \-- load_by_type
         \-- job_list - load a list of batch jobs of the given type
@@ -7314,9 +7348,6 @@
         \-- job_list - load the batch jobs that the user of this list has requested
     \-- load_all
         \-- job_list - load the batch jobs of all users e.g. for the job overview of an admin;
-\-- construct
-    \-- __construct
-        \-- job_runner - @param user $usr the system user that runs the jobs (see user::system)
 \-- run
     \-- run
         \-- job_runner - load the pending jobs and execute the due ones in priority order until the time budget is spent
@@ -8311,6 +8342,8 @@
             frontend.php
     \-- export_file - section for function export_file not yet defined that it should be view in /frontend.php
     \-- loading_start - section for function loading_start not yet defined that it should be view in /frontend.php
+    \-- public_page_or_null - section for function public_page_or_null not yet defined that it should be cached page in 
+            /frontend.php
     \-- cached_page_or_null - section for function cached_page_or_null not yet defined that it should be cached page in 
             /frontend.php
     \-- url_to_html_cached - section for function url_to_html_cached not yet defined that it should be cached page in /f
@@ -8505,8 +8538,6 @@
             ject.php
     \-- add_components_to_views - section for function add_components_to_views not yet defined that it should be fill in
              /helper/data_object.php
-\-- mail_sender
-    \-- send - section for function send missing in /helper/mail_sender.php
 \-- number_format
     \-- __construct - section for function __construct is expected to be construct and map in /helper/number_format.php
     \-- group - section for function group missing in /helper/number_format.php
@@ -11541,9 +11572,6 @@
         \-- formula_calc - the context phrases of each operand of a result that has no number on the page, one list per
     \-- operands
         \-- formula_calc - the values and results that the calculation of a result uses, found the same way as the
-    \-- send
-        \-- mail_sender - send a plain text mail via the smtp account of the .env or, without a smtp host,
-                 via php mail()
     \-- group
         \-- number_format - decide the unit, the factor and the decimals of a group of numbers
     \-- text
@@ -12492,6 +12520,9 @@
     \-- loading_start
         \-- frontend - the html start of the page with the logo, the loading text and the footer
 \-- cached page
+    \-- public_page_or_null
+        \-- frontend - the cached page of a visitor without login,
+                 read with the database user that can only read these pages, so that
     \-- cached_page_or_null
         \-- frontend - the fast path of the request routing that serves an already cached html page
     \-- url_to_html_cached

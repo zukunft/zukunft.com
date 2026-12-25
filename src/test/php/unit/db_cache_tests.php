@@ -40,6 +40,7 @@ include_once paths::DB . 'sql_db.php';
 include_once paths::MODEL_HELPER . 'db_cache_db.php';
 include_once paths::MODEL_PHRASE . 'phrase_list.php';
 include_once paths::MODEL_RESULT . 'result_list.php';
+include_once paths::MODEL_USER . 'user_db.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::MODEL_VALUE . 'value_list.php';
 include_once paths::SHARED_TYPES . 'db_cache_statuum.php';
@@ -67,6 +68,7 @@ use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache_db;
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache_page;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\cfg\result\result_list;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\value\value_list;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple;
@@ -152,6 +154,19 @@ class db_cache_tests
         $cac_page = new db_cache_page();
         $t->assert_sql_by_id($sc, $cac_page);
 
+        // sql to load one cached html page by the url
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $cac_page->load_sql_by_url($sc, test_db_caches::PAGE_URL);
+        $t->assert_qp($qp, $sc->db_type);
+        $sc->reset(sql_db::MYSQL);
+        $qp = $cac_page->load_sql_by_url($sc, test_db_caches::PAGE_URL);
+        $t->assert_qp($qp, $sc->db_type);
+
+        // ... and by the cache user of the database, which only postgres has
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $cac_page->load_sql_by_url($sc, test_db_caches::PAGE_URL, db_cache_page::EXT_PUBLIC);
+        $t->assert_qp($qp, $sc->db_type);
+
         // sql to load the cache of one type e.g. the system types that are the same for all users
         $cac = new db_cache($t->usr1);
         $sc->reset(sql_db::POSTGRES);
@@ -205,6 +220,17 @@ class db_cache_tests
         $db_cache_db = $cac->clone_reset();
         $t->assert_sql_update($sc, $cac, $db_cache_db);
         $t->assert_sql_delete($sc, $cac);
+        $test_name = 'the user of a cache row is saved by the id and not by the name';
+        $cac_usr = clone $cac;
+        $cac_usr->usr = $t->usr1;
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $cac_usr->sql_update($sc, $cac, $msg);
+        $t->assert($test_name, json_encode($qp->par), json_encode([$cac->id(), $t->usr1->id(), $cac->id()]));
+        $test_name = '... but a cache row that is used for all users has no user';
+        $cac_usr->usr = null;
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $cac_usr->sql_update($sc, $cac, $msg);
+        $t->assert($test_name, json_encode($qp->par), json_encode([$cac->id(), null, $cac->id()]));
 
         $t->subheader($ts . 'pages sql write');
         $cac_page = $t_db_cache->db_cache_page();
@@ -292,6 +318,8 @@ class db_cache_tests
         $fvt_lst = $cac->db_fields_changed($cac_db, $msg);
         $test_name = 'an unchanged api message is not written again';
         $t->assert_null($test_name, $fvt_lst->get(db_cache_db::FLD_DATA, $msg, true)?->name);
+
+        $this->page_user_tests($t);
 
         $t->subheader($ts . 'age');
 
@@ -564,6 +592,44 @@ class db_cache_tests
         $dsp = $cac_page->dsp_id();
         $t->assert_text_not_contains($test_name, $dsp, test_db_caches::PAGE_URL);
 
+    }
+
+    /**
+     * the cache user of the database reads only the pages without login, so each other page must not look like one
+     *
+     * @param test_cleanup $t the test harness used for the assertion
+     */
+    private function page_user_tests(test_cleanup $t): void
+    {
+        $t->subheader('unit db_cache user of a page');
+        $msg = new user_message($t->usr1);
+        $t_db_cache = new test_db_caches($t);
+        $cac_page = new db_cache_page();
+
+        $test_name = 'a page without login is public';
+        $t->assert($test_name, $cac_page->page_user(db_cache_page::NO_LOGIN, false), db_cache_page::NO_LOGIN);
+        // negative: a visitor with own changes must not get the page of the others
+        $test_name = '... but not if a visitor without login can have own changes';
+        $t->assert_null($test_name, $cac_page->page_user(db_cache_page::NO_LOGIN, true));
+        $test_name = 'the page of a user keeps its user';
+        $t->assert($test_name, $cac_page->page_user($t->usr1->id(), false), $t->usr1->id());
+        $test_name = 'the page of an unknown user is not public';
+        $t->assert_null($test_name, $cac_page->page_user(null, false));
+
+        $test_name = 'the zero of a page without login is written to the database';
+        $fvt_lst = $t_db_cache->db_cache_page_filled()->db_fields_changed($t_db_cache->db_cache_page(), $msg);
+        $t->assert($test_name, $fvt_lst->get(user_db::FLD_ID, $msg)?->value, db_cache_page::NO_LOGIN);
+        $test_name = '... but nothing for a page of an unknown user';
+        $fvt_lst = $t_db_cache->db_cache_page()->db_fields_changed($cac_page, $msg);
+        $t->assert_null($test_name, $fvt_lst->get(user_db::FLD_ID, $msg, true)?->name);
+
+        $test_name = 'the zero is read from the database as a number';
+        $cac_page->row_mapper([db_cache_page::FLD_ID => '1', user_db::FLD_ID => '0'], $msg);
+        $t->assert($test_name, $cac_page->usr_id, db_cache_page::NO_LOGIN);
+        $test_name = '... and an unknown user is not read as zero';
+        $cac_page->row_mapper([db_cache_page::FLD_ID => '1', user_db::FLD_ID => null], $msg);
+        $t->assert_null($test_name, $cac_page->usr_id);
+        $t->assert_msg('the user of a page causes no problem', $msg);
     }
 
 }

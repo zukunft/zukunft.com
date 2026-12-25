@@ -63,6 +63,10 @@ class files
     // the json state file of the sys_log insert throttle, a file because the throttle must work even if the database
     // is broken; in the cache folder, because the web user may write there and nowhere else in the docroot
     const string SYS_LOG_THROTTLE = paths::CACHE . 'sys_log_throttle' . self::JSON;
+    // the state files of job_critical_check for the same reason: the time of the last mail per event
+    // and the requests per hour counted in the access log of the web server
+    const string CRITICAL_MAILS = paths::CACHE . 'critical_mails' . self::JSON;
+    const string ACCESS_LOG_COUNTS = paths::CACHE . 'access_log_counts' . self::JSON;
     // the start of the name of an archived user log file, followed by the archive time and the first session id
     const string USER_LOG_ARCHIVE = 'user_log' . self::SEP;
 
@@ -125,6 +129,9 @@ class files
     const string DB_CREATE_FILE = 'db_create_database' . self::SQL;
     const string DB_STRUCTURE_FILE = 'zukunft_structure' . self::SQL;
     const string DB_GRANTS_FILE = 'db_grants' . self::SQL;
+    const string DB_GRANTS_CACHE_FILE = 'db_grants_cache' . self::SQL;
+    const string DB_GRANTS_READ_FILE = 'db_grants_read' . self::SQL;
+    const string DB_GRANTS_ADMIN_FILE = 'db_grants_admin' . self::SQL;
     const string DB_UPGRADE_POSTGRES = 'upgrade_postgres' . self::SQL;
     const string DB_UPGRADE_MYSQL = 'upgrade_mysql' . self::SQL;
     // the sql functions of the program, which the setup drops with the tables (sql_db::drop_functions)

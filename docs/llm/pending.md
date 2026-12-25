@@ -4,23 +4,23 @@
 
 the open decisions of the sections below; the answer e.g. "-> A" is applied by the next prompt
 
-1. "separate the db users", admin user: a signup and an own login also write `users.user_profile_id`, so a column right
-   cannot be limited to the admin user; how should a wrong profile be refused?
-   - A) a trigger on `users` that allows the profiles admin and system only for the admin db user (recommended)
-   - B) no protection in the database, only in the code as now, so the admin user protects only the types, `config` and
-     `ip_ranges`
-2. "separate the db users", read user: each request without login finds its user by `ip_address`, and each load of a user
-   reads ip, email and password, so a read user without these columns would switch to the write user in nearly every
-   request; what should be done first?
-   - A) first only the cache user, which has the same aim for the requests without login, and the read user later
+1. "mails to the admin": the job runner runs as `www-data` and cannot read the access log of apache, so the daily report
+   names the log as not readable and high traffic causes no mail; which right should be added?
+   - A) the group `adm` only for the job runner with `SupplementaryGroups=adm` in `deploy/systemd/zukunft-jobs.service`
      (recommended)
-   - B) the read user now, with the ip user found by a sql function with the rights of its owner and
-     `user_db::FLD_NAMES` split
+   - B) an own log file of the vhost that `www-data` can read
+   - C) the group `adm` for `www-data`, so that also a page request can read all logs
+2. "separate the db users": a visitor cannot change data (`config.yaml`, `ip user > allowed`), but the first request of
+   a new ip still adds one row to `users` with its log; should this stay?
+   - A) yes, because the limits, the user log and the critical users are counted per ip (recommended)
+   - B) no, all visitors share one user, and the limits per ip need an own counter
 
 ## the installation on zukunft.com
 
-no code change is open; the next steps:
-
+- llm: the forms of the signup, the activation and the password reset do nothing in a browser, because their button has
+  no name (`html_base::button_submit`, used by `web/user/user.php`) and `frontend::request_triggers_action` needs
+  `url_var::POST_SUBMIT`; use the named button like `system_form.php` (`button_bs`), with a test that each of these
+  forms has a field with this name; the html snapshots of these pages change
 - developer: test `install.sh` and the ansible role on a vm, once with an empty and once with an existing database, which
   must stay unchanged with `ENV=prod` and `ENV=test`
 - developer: sync `/var/www/html` and run `test/test.php`
@@ -38,68 +38,16 @@ the suggested order is the order of the sections
 
 ### separate the db users
 
-create a cache only db user that can only read the page cache
-
-create a read only db user that can only read non critical data from the database
-
-create a user write db user that can only do the changes that a normal user can do
-
-create a admin db user that has the additional rights needed for an admin
-
-- developer: add the setup user to the test pod and later to the prod pod (`docs/install.md`, "Database users")
-
-the target in addition to the owner of the tables `zukunft_setup` and the user of the pod `zukunft`:
-
-| db user | rights | used by |
-|---|---|---|
-| `zukunft_admin` | as write, plus the types, `config`, `ip_ranges` and the profile and right level of `users` | requests of an admin and the job runner |
-| `zukunft_write` | read, insert, update and delete of the user data, no `DROP`, `TRUNCATE` or `ALTER` | requests that change data, login and signup |
-| `zukunft_read` | read without `password`, `activation_key`, email, mobile and ip of `users` and without `sessions` | all other requests |
-| `zukunft_cache` | read of the cached pages without user | the first step of a request without login |
-
-what has to be solved first:
-- each insert or update creates its sql function on first use (`sql_db::exe_postgres`), so each db user that writes needs
-  an own schema like the user of the pod (`db_grants.sql`)
-- a page that only reads also writes: `user_log`, `sys_log`, `system_times`, the caches and the ip user
-- the page cache holds personal pages, whose key names the user only within the `url` text
-- a table right cannot limit a user to the own rows; this stays the task of `can_change` in the code
-
-**Prompt:** separate the admin, read and cache db user (size XL; after the answers to the questions at the top)
-
-the worst case: a missing right or a wrong user stops many pages, the login or the writes at the same time; no data is
-lost, because no db user gets more rights than today and the reset is refused outside dev. So that this stays a short
-outage:
-- the `.env` can still name the owner for all users, which is the way back without a change of the database
-- a missing right is written to the `sys_log` with the db user and the table
-- first on dev and test with the full test, then on prod
-
-#### rest of the setup user
-
-- `db_create_user.sql` without `CREATEDB`, which only the setup by the program of a missing database needs
-  (`sql_db::setup`)
-- a db test that `DROP TABLE` and `TRUNCATE` of the user of the pod are refused, which needs a test pod with a setup user
-
-#### 1. admin user
-
-`sql_db::open` gets the db user as a parameter; the request starts with the application user and connects again as admin
-after the user is loaded and is an admin; the prepared names are reset with the connection (`prepared_sql_names`).
-`SET ROLE` on one connection is not used, because injected sql could switch back
-
-#### 2. read user
-
-a request starts with the read user and opens the write user only for a write; the password is read only by the login,
-so `user_db::FLD_NAMES` is split; the writes of a page that only reads (see above) use the write user at the end of the
-request
-
-#### 3. cache user
-
-- a view `db_cache_pages_public` with the pages without user, based on a new field `user_id` of `db_cache_pages` and not
-  on the text of the url
-- `http/view.php` asks with the cache user before `frontend::start`, if the request has no login and changes nothing;
-  the whitelist check (`server_guard::enforce`) stays before it
-
-mariadb has the same table and column rights, but no schema per user, so there the application user keeps the right to
-create functions
+- developer: run `test/test_unit.php` and `test/test.php` without the new passwords
+- developer: create the database of the test pod again or run
+  `ALTER TABLE db_cache_pages ADD COLUMN user_id bigint DEFAULT NULL` as its owner
+- developer: add the setup user to the test pod and later to the prod pod (`docs/install.md`, "Database users") and run
+  `ALTER ROLE zukunft NOCREATEDB` on both
+- developer: add the cache, read and admin user to the test pod (`docs/install.md`, "Cache, read and admin user"), run
+  `test/test.php`, where "rights of the database users" must name no missing user, open pages as anonymous, normal and
+  admin user and check the `sys_log` for "permission denied"; then the same on the prod pod
+- developer: add `--exclude-schema=zukunft_admin` to the `authorized_keys` of the copy user on prod
+  (`docs/deployment.md`)
 
 ### block attacks with the WAF
 
@@ -110,72 +58,12 @@ create functions
 
 the WAF does not replace the limit per ip and user ("denial of service test" of `docs/llm/pending_prio_2.md`)
 
-### daily status report via email
+### mails to the admin
 
-based on the job scheduler the system should send out a daily status report via email that includes a consistency check
+- developer: set `ADMIN_MAIL` in the `.env` of the test pod and check the first daily report (`docs/deployment.md`,
+  "mails to the admin")
+- developer: let an external service check the url of the prod pod
 
-**Prompt:** daily status report (size M; re-pin, because of the new job type)
-
-suggested code changes:
-1. `mail_sender` moves from `web/helper` to `shared/helper` and takes the parent `Message`, so that a job can use it; the
-   receiver of this mail and of the mails at critical events is `ADMIN_MAIL` of the `.env` (decided)
-2. a new job type `status_report` and the class `job_status_report` (interface `job_exe`), called by
-   `job_runner::run_maintenance`; it runs once per day after the hour of `config.yaml`, and the time of the last report
-   is a `config` row like `LAST_CONSISTENCY_CHECK`
-3. the consistency check of `db_check::check_version` becomes a public function that the job calls; it covers the code
-   links and the missing owners and returns the number of the repaired rows
-4. the content, each part from the list that the admin dashboard uses:
-   - pod, environment, program and database version
-   - result of the consistency check
-   - new and open errors of the `sys_log`
-   - failed and waiting jobs
-   - api requests, changes and the critical users of the `user_log`, and the slow requests
-   - failed logins
-   - database size and free disk space compared with `hardware > usage` of `config.yaml`
-5. only numbers and the link to the dashboard, no user name, email or ip address
-6. a mail that could not be sent is written to the `sys_log` and tried again at the next run, at most once per hour
-7. all texts by `msg_id` with translations
-
-tests first: the text of the report with and without findings; due after 24 hours and not before; a failed mail does not
-set the time of the last report; no test sends a mail
-
-known gap: no report is the only sign that the job runner or the server is down, so an external check of the url is
-suggested
-
-### email at critical events
-
-In case of critical events, such as high or unusual traffic the system should send an email warning
-
-**Prompt:** mail at critical events (size M; after "daily status report via email"; re-pin, because of the new job type)
-
-suggested code changes:
-1. a new job type `critical_check` and the class `job_critical_check`, called every minute by
-   `job_runner::run_maintenance`
-2. a count of all page and api requests per hour, because the `user_log` counts only api calls and sums them per
-   session, so a page of the cache is not counted; the job reads the new lines of the apache access log, which also has
-   the requests refused by apache and the WAF; the web user needs the right to read this log (developer decides)
-3. the events, with the limits in `config.yaml`:
-
-| event | source |
-|---|---|
-| high traffic: more requests per hour than the limit | count per hour |
-| unusual traffic: more than a factor above the average of the same hour of the last days, and above a minimum | count per hour |
-| one user or ip above the limits of the dashboard | `user_log_sum_list`, `user_log > dashboard > threshold` |
-| many failed logins | `sys_log_functions::USER_LOGIN_FAILED` |
-| a fatal error or the limit of the `sys_log` inserts reached | `sys_log`, `sys_log_insert_allowed` |
-| disk or memory above the warning level | `hardware > usage` |
-| the whitelist or the db setup switched on | `server_admin/state.json`, `.env` |
-
-4. one mail per event type and period of `config.yaml` e.g. 6 hours, with the number of the events since the last mail,
-   so that an attack does not cause a flood of mails; the last time per event is kept in a file of the cache folder,
-   so that it also works without the database
-5. a database that cannot be opened: `bin/job_runner.php` sends the mail itself with the texts of the program, because
-   no job can be loaded
-
-tests first: each event with a value just below and at the limit; the second event within the period sends no mail; an
-average of zero of a new pod is no unusual traffic
-
-known gap: a flood that already blocks the server or its network is not reported by the server itself
 
 
 

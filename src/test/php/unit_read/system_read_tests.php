@@ -40,18 +40,22 @@ include_once paths::API_OBJECT . 'ui_config.php';
 include_once paths::MODEL_HELPER . 'config_numbers.php';
 include_once paths::MODEL_HELPER . 'data_object.php';
 include_once paths::MODEL_HELPER . 'type_lists.php';
+include_once paths::MODEL_SYSTEM . 'job_status_report.php';
+include_once paths::MODEL_SYSTEM . 'pod_numbers.php';
 include_once paths::MODEL_SYSTEM . 'sys_log.php';
 include_once paths::MODEL_SYSTEM . 'system_time_slow_list.php';
 include_once paths::MODEL_SYSTEM . 'system_time_type_list.php';
 include_once paths::DB . 'db_check.php';
 include_once paths::MODEL_PHRASE . 'phrase_list.php';
 include_once paths::MODEL_FORMULA . 'formula_list.php';
+include_once paths::SHARED_CONST . 'words.php';
 include_once paths::SHARED_TYPES . 'api_types.php';
 include_once paths::SHARED_TYPES . 'job_types.php';
 include_once paths::SHARED_TYPES . 'phrase_types.php';
 include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED_TYPES . 'system_time_type.php';
 include_once paths::SHARED_ENUM . 'sys_log_statuum.php';
+include_once test_paths::UNIT . 'status_mail_tests.php';
 include_once test_paths::UNIT . 'sys_log_tests.php';
 
 use Zukunft\ZukunftCom\main\php\api\ui_config;
@@ -62,10 +66,13 @@ use Zukunft\ZukunftCom\main\php\cfg\helper\config_numbers;
 use Zukunft\ZukunftCom\main\php\cfg\helper\data_object;
 use Zukunft\ZukunftCom\main\php\cfg\helper\type_list;
 use Zukunft\ZukunftCom\main\php\cfg\helper\type_lists;
+use Zukunft\ZukunftCom\main\php\cfg\system\job_status_report;
 use Zukunft\ZukunftCom\main\php\cfg\system\job_type_list;
+use Zukunft\ZukunftCom\main\php\cfg\system\pod_numbers;
 use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_status_list;
 use Zukunft\ZukunftCom\main\php\cfg\system\system_time_slow_list;
 use Zukunft\ZukunftCom\main\php\cfg\system\system_time_type_list;
+use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\sys_log_statuum;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
@@ -75,6 +82,7 @@ use Zukunft\ZukunftCom\main\php\shared\types\phrase_types;
 use Zukunft\ZukunftCom\main\php\shared\types\system_time_type;
 use Zukunft\ZukunftCom\test\php\const\formula_names;
 use Zukunft\ZukunftCom\test\php\const\word_names;
+use Zukunft\ZukunftCom\test\php\unit\status_mail_tests;
 use Zukunft\ZukunftCom\test\php\unit\sys_log_tests;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
@@ -136,6 +144,27 @@ class system_read_tests
         $slw_lst = new system_time_slow_list();
         $slw_lst->load($msg);
         $t->assert_true($test_name, $msg->is_ok());
+
+        // the numbers of the daily status report and of the mail at critical events
+        $now = time();
+        foreach ([pod_numbers::REPORT, pod_numbers::CRITICAL] as $selection) {
+            $test_name = 'the pod numbers of ' . $selection . ' load from the database';
+            $pod_num = new pod_numbers($now - job_status_report::FIRST_PERIOD_SEC, $now);
+            $t->assert_true($test_name, $pod_num->load($selection, $msg), $t::TIMEOUT_LIMIT_DB);
+            $test_name = '... without a problem';
+            $t->assert_msg($test_name, $msg);
+            $msg->reset();
+        }
+        $test_name = '... but not without a query';
+        $pod_num = new pod_numbers($now - job_status_report::FIRST_PERIOD_SEC, $now);
+        $t->assert($test_name, $pod_num->text(true) . $pod_num->text(false), '');
+        // the import saves the plural of a word e.g. "days" as the word "day", so that the setting is not found
+        foreach (status_mail_tests::SETTINGS as [$names, $fallback]) {
+            $test_name = 'the setting ' . implode(' ', $names) . ' is found in the database';
+            $t->assert_true($test_name, pod_numbers::setting($names, 0) > 0);
+        }
+        $test_name = '... but not a name that is no setting';
+        $t->assert_false($test_name, pod_numbers::setting([words::SYS_CONF_VALUE], 0) > 0);
 
         // a config load within a request ends its sections, so that the rest of the request is
         // not counted as reading the config cache in the report of a slow request

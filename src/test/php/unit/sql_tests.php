@@ -49,6 +49,10 @@ include_once paths::SHARED_CONST . 'users.php';
 include_once paths::SHARED_CONST . 'words.php';
 include_once paths::MODEL_COMPONENT . 'component_link_list.php';
 include_once paths::MODEL_LANGUAGE . 'language.php';
+include_once paths::MODEL_LOG . 'change_field.php';
+include_once paths::MODEL_LOG . 'change_table.php';
+include_once paths::MODEL_SYSTEM . 'ip_range.php';
+include_once paths::MODEL_SYSTEM . 'sys_log_function.php';
 include_once paths::MODEL_REF . 'source.php';
 include_once paths::MODEL_REF . 'source_list.php';
 include_once paths::MODEL_VIEW . 'view.php';
@@ -78,6 +82,10 @@ use Zukunft\ZukunftCom\main\php\cfg\component\component_link;
 use Zukunft\ZukunftCom\main\php\cfg\const\def;
 use Zukunft\ZukunftCom\main\php\cfg\const\files;
 use Zukunft\ZukunftCom\main\php\cfg\language\language;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_field;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_table;
+use Zukunft\ZukunftCom\main\php\cfg\system\ip_range;
+use Zukunft\ZukunftCom\main\php\cfg\system\sys_log_function;
 use Zukunft\ZukunftCom\main\php\cfg\ref\source_list;
 use Zukunft\ZukunftCom\main\php\cfg\view\view;
 use Zukunft\ZukunftCom\main\php\cfg\view\view_relation_list;
@@ -153,6 +161,41 @@ class sql_tests
     const string SQL_GRANT_ROWS
         = 'GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO "' . self::APP_USER . '";';
     const array SQL_NO_GRANT = ['TRUNCATE', 'GRANT ALL', 'OWNER', 'CREATE ON SCHEMA public'];
+    // all rights of the cache user of the database
+    const string SQL_CACHE_GRANT = '/GRANT ([^;]*) TO "' . self::APP_USER . SQL_DB_CACHE_EXT . '";/';
+    const array CACHE_RIGHTS = [
+        'USAGE ON SCHEMA public',
+        'SELECT ON db_cache_pages_public, ip_ranges',
+        'SELECT (view_id, code_id) ON views'
+    ];
+    // the fields of a user that the read user of the database may read
+    const string SQL_READ_FIELDS = '/GRANT SELECT \(([^)]*)\)\s+ON users/';
+    const array FIELDS_NOT_READ = [
+        ...user_db::FLD_NAMES_CRITICAL,
+        user_db::FLD_EMAIL_ALT,
+        user_db::FLD_TWO_FACTOR_ID,
+        user_db::FLD_OFFICIAL_ID
+    ];
+    const string SQL_ADMIN_ONLY = '/REVOKE INSERT, UPDATE, DELETE ON ([^;]*) FROM/';
+    // each request may add a row to these type tables
+    const array TYPES_OF_REQUESTS = [sys_log_function::class, change_table::class, change_field::class];
+    // no real password
+    const string DUMMY_PW = 'dummy password of the unit test';
+    const string OTHER_DB_USER = 'dummy_setup_user';
+    const array SQL_READ = [
+        'SELECT 1;',
+        ' select user_id FROM users',
+        'PREPARE user_by_id (bigint) AS     SELECT user_id FROM users WHERE user_id = $1;',
+        'PREPARE word_all AS SELECT word_id FROM words;'
+    ];
+    const array SQL_WRITE = [
+        'PREPARE db_cache_page_delete_all AS DELETE FROM db_cache_pages;',
+        'PREPARE word_update (text) AS UPDATE words SET word_name = $1;',
+        'CREATE OR REPLACE FUNCTION word_insert() RETURNS bigint AS $$ BEGIN SELECT 1; END $$',
+        'INSERT INTO words SELECT 1',
+        'BEGIN',
+        ''
+    ];
 
     function run(test_cleanup $t): void
     {
@@ -172,6 +215,8 @@ class sql_tests
         $created = $sc->create_db_role(SQL_DB_USER_DEFAULT, SQL_DB_PASSWD_FALLBACK);
         $expected = file_get_contents(files::DB_SETUP_PG_PATH . files::DB_ROLE_FILE);
         $t->assert_sql($test_name, $created, $expected);
+        $test_name = '... which may not create a database';
+        $t->assert_text_contains($test_name, $created, 'NOCREATEDB');
         //$test_name = ' user role mysql';
 
         $t->subheader($ts . 'count');
@@ -735,6 +780,9 @@ class sql_tests
         $t->assert_false($test_name, $db_chk->setup_allowed('', ''));
         $this->reset_allowed_tests($t);
         $this->app_user_tests($t);
+        $this->db_role_tests($t);
+        $this->db_cache_user_grant_tests($t);
+        $this->db_role_grant_tests($t);
         // the setup switches the flag off in the environment file, so that the flag allows one setup only
         $test_name = 'the setup switches the flag of the environment file off';
         $flag_on = ENV_DB_SETUP . '=' . ENV_DB_SETUP_ON . PHP_EOL;
@@ -1056,6 +1104,126 @@ class sql_tests
         $refused = array_filter(test_app::PROD_SCRIPTS,
             fn(string $script) => !test_app::is_allowed($script, ENV_PROD));
         $t->assert($test_name, $refused, []);
+    }
+
+    /**
+     * a request starts with the read user, a script with the admin user and a write uses the user of the pod
+     *
+     * @param test_cleanup $t the test harness used for the assertion
+     */
+    private function db_role_tests(test_cleanup $t): void
+    {
+        $t->subheader('unit sql users with less and with more rights');
+        $con = new sql_db();
+        $test_name = 'a page request starts with the right to read';
+        $t->assert($test_name, $con->role_at_start(self::SAPI_APACHE), sql_db::ROLE_READ);
+        $test_name = '... and a script e.g. the job runner with the rights of an admin';
+        $t->assert($test_name, $con->role_at_start(sql_db::SAPI_CLI), sql_db::ROLE_ADMIN);
+
+        $test_name = 'the read user is used if it has a password';
+        $usr = $con->role_user(sql_db::ROLE_READ, SQL_DB_APP_USER, self::DUMMY_PW, '');
+        $t->assert($test_name, $usr, SQL_DB_READ_USER);
+        $test_name = '... and the admin user too';
+        $usr = $con->role_user(sql_db::ROLE_ADMIN, SQL_DB_APP_USER, '', self::DUMMY_PW);
+        $t->assert($test_name, $usr, SQL_DB_POD_ADMIN_USER);
+        $test_name = '... and the cache user';
+        $usr = $con->role_user(sql_db::ROLE_CACHE, SQL_DB_APP_USER, '', '', self::DUMMY_PW);
+        $t->assert($test_name, $usr, SQL_DB_CACHE_USER);
+        $test_name = '... but a write uses the user of the pod';
+        $usr = $con->role_user(sql_db::ROLE_WRITE, SQL_DB_APP_USER, self::DUMMY_PW, self::DUMMY_PW, self::DUMMY_PW);
+        $t->assert($test_name, $usr, SQL_DB_APP_USER);
+        // negative: without passwords or as the setup user there is only one user
+        foreach (sql_db::ROLE_ORDER as $role) {
+            $test_name = 'without password the role ' . $role . ' uses the user of the pod';
+            $t->assert($test_name, $con->role_user($role, SQL_DB_APP_USER, '', '', ''), SQL_DB_APP_USER);
+            $test_name = '... and the setup user is kept';
+            $usr = $con->role_user($role, self::OTHER_DB_USER, self::DUMMY_PW, self::DUMMY_PW, self::DUMMY_PW);
+            $t->assert($test_name, $usr, self::OTHER_DB_USER);
+        }
+        $test_name = 'a connection with the rights to write is not the cache user';
+        $t->assert_false($test_name, $con->is_cache_user());
+
+        foreach (self::SQL_READ as $sql) {
+            $test_name = 'the read user can execute ' . $sql;
+            $t->assert_true($test_name, $con->is_read_sql($sql));
+        }
+        // negative: each other statement needs the write user
+        foreach (self::SQL_WRITE as $sql) {
+            $test_name = 'the write user is needed for "' . $sql . '"';
+            $t->assert_false($test_name, $con->is_read_sql($sql));
+        }
+    }
+
+    /**
+     * the rights of the cache user of the pod
+     *
+     * @param test_cleanup $t the test harness used for the assertion
+     */
+    private function db_cache_user_grant_tests(test_cleanup $t): void
+    {
+        $t->subheader('unit sql rights of the cache user');
+        $sql = new sql_db()->sql_grants(self::APP_USER, self::APP_DB, files::DB_GRANTS_CACHE_FILE);
+        $test_name = 'the cache user has only the rights that a cached page without login needs';
+        preg_match_all(self::SQL_CACHE_GRANT, $sql, $matches);
+        $t->assert($test_name, $matches[1], self::CACHE_RIGHTS);
+        $test_name = '... and reads all fields of these pages, but never the page of a user or of an unknown user';
+        $sql_view = 'AS SELECT ' . implode(', ', [db_cache_page::FLD_ID, ...db_cache_page::FLD_NAMES])
+            . ' FROM public.db_cache_pages WHERE ' . user_db::FLD_ID . ' = ' . db_cache_page::NO_LOGIN . ';';
+        $t->assert_text_contains($test_name, preg_replace('/\s+/', ' ', $sql), $sql_view);
+        $test_name = '... also not with a function in the where condition';
+        $t->assert_text_contains($test_name, $sql, 'security_barrier');
+        $test_name = '... and all names are replaced';
+        $t->assert_text_not_contains($test_name, $sql, '{');
+    }
+
+    /**
+     * the rights of the read and the admin user of the pod
+     *
+     * @param test_cleanup $t the test harness used for the assertion
+     */
+    private function db_role_grant_tests(test_cleanup $t): void
+    {
+        $t->subheader('unit sql rights of the users with less and with more rights');
+        $con = new sql_db();
+        $test_name = 'the rights are only set for the users with a password';
+        $t->assert($test_name, $con->grant_files('', '', ''), [files::DB_GRANTS_FILE]);
+        $all_files = [files::DB_GRANTS_FILE, files::DB_GRANTS_CACHE_FILE, files::DB_GRANTS_READ_FILE,
+            files::DB_GRANTS_ADMIN_FILE];
+        $t->assert($test_name, $con->grant_files(self::DUMMY_PW, self::DUMMY_PW, self::DUMMY_PW), $all_files);
+
+        // e.g. a new field of a user is either readable or listed as critical
+        $test_name = 'the read user can read all but the critical fields of a user';
+        $sql = $con->sql_grants(self::APP_USER, self::APP_DB, files::DB_GRANTS_READ_FILE);
+        preg_match(self::SQL_READ_FIELDS, $sql, $matches);
+        $read_fields = preg_split('/,\s*/', $matches[1] ?? '');
+        $all_fields = [user_db::FLD_ID, ...array_column(user_db::FLD_LST_ALL, 0)];
+        $target = array_diff($all_fields, self::FIELDS_NOT_READ);
+        sort($read_fields);
+        sort($target);
+        $t->assert($test_name, $read_fields, $target);
+        $test_name = '... and never writes';
+        $t->assert_text_not_contains($test_name, $sql, 'INSERT');
+        $test_name = '... and all names are replaced';
+        $t->assert_text_not_contains($test_name, $sql, '{');
+
+        $test_name = 'only the admin user can change the configuration and the types';
+        $sql = $con->sql_grants(self::APP_USER, self::APP_DB, files::DB_GRANTS_ADMIN_FILE);
+        preg_match(self::SQL_ADMIN_ONLY, $sql, $matches);
+        $admin_tables = preg_split('/,\s*/', $matches[1] ?? '');
+        $lib = new library();
+        $classes = array_diff(def::BASE_CODE_LINK_FILES, self::TYPES_OF_REQUESTS);
+        $classes = [...$classes, config::class, ip_range::class];
+        $target = array_map(fn(string $class) => $lib->class_to_table($class), $classes);
+        sort($admin_tables);
+        sort($target);
+        $t->assert($test_name, $admin_tables, $target);
+        $test_name = '... and set the profile of an admin';
+        $t->assert_text_contains($test_name, $sql, "session_user <> '" . self::APP_USER . SQL_DB_POD_ADMIN_EXT . "'");
+        $test_name = '... and all names are replaced';
+        $t->assert_text_not_contains($test_name, $sql, '{');
+        $test_name = 'without admin user the profile is not checked any more';
+        $sql = $con->sql_grants(self::APP_USER, self::APP_DB);
+        $t->assert_text_contains($test_name, $sql, 'DROP TRIGGER IF EXISTS users_profile_check');
     }
 
     /**

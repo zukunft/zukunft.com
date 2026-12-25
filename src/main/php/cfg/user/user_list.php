@@ -329,6 +329,8 @@ class user_list
     {
         $result = false;
 
+        // the list has the ip and the email, which the read user cannot read
+        $db_con->use_role(sql_db::ROLE_WRITE);
         $db_rows = $db_con->get($qp, $msg, 'user list');
         if ($db_rows != null) {
             foreach ($db_rows as $db_row) {

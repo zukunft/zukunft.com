@@ -335,6 +335,16 @@ installAndConfigurePostgresql() {
         db_owner="${PGSQL_USERNAME}_setup"
         writeDbSetupEnv "$db_owner"
         sed -n 's/^PGSQL_SETUP_PASSWORD=//p' "$DB_SETUP_ENV" | setPostgresUser "$db_owner"
+        # the users with less and with more rights are only used if the .env has a password for them
+        if [[ -n "${PGSQL_CACHE_PASSWORD:-}" ]]; then
+            setPostgresUser "${PGSQL_USERNAME}_cache" <<< "$PGSQL_CACHE_PASSWORD"
+        fi
+        if [[ -n "${PGSQL_READ_PASSWORD:-}" ]]; then
+            setPostgresUser "${PGSQL_USERNAME}_read" <<< "$PGSQL_READ_PASSWORD"
+        fi
+        if [[ -n "${PGSQL_POD_ADMIN_PASSWORD:-}" ]]; then
+            setPostgresUser "${PGSQL_USERNAME}_admin" <<< "$PGSQL_POD_ADMIN_PASSWORD"
+        fi
     fi
     # drop any old database with the same name; if exists, because a new server has none, which is no error
     if [[ "$ENV" == "dev" ]]; then

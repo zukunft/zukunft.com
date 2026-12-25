@@ -200,7 +200,9 @@ writeVault() {
     # created anew with the mode 0600, because it has the secrets of the .env
     install -m 0600 /dev/null "$vault_file"
     echo "# created by script/set_env.sh from the .env, which has the same passwords" >> "$vault_file"
-    appendYamlVars "$env_file" "$vault_file" "!unsafe " "$prefix" vault_db_password=PASSWORD
+    appendYamlVars "$env_file" "$vault_file" "!unsafe " "$prefix" vault_db_password=PASSWORD \
+        vault_db_cache_password=CACHE_PASSWORD vault_db_read_password=READ_PASSWORD \
+        vault_db_pod_admin_password=POD_ADMIN_PASSWORD
     appendYamlVars "$env_file" "$vault_file" "!unsafe " "" "${VAULT_KEYS[@]}"
 }
 

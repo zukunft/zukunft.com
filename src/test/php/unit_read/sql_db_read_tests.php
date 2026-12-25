@@ -40,6 +40,8 @@ use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\value\value_list;
+use Zukunft\ZukunftCom\main\php\shared\const\users;
+use Zukunft\ZukunftCom\main\php\shared\enum\user_profiles;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\system_time_type;
 use Zukunft\ZukunftCom\test\php\create\test_phrases;
@@ -60,6 +62,43 @@ class sql_db_read_tests
     // a prepared statement that fails when it is executed with a zero
     const string SQL_PREPARE_FAILS = 'SELECT 1 / $1';
     const string SQL_PREPARE_FAILS_NAME = 'zu_test_block_prepared';
+
+    // the sql state of a statement for which the database user has no right
+    const string STATE_REFUSED = '42501';
+    const string SQL_ROLLBACK = 'ROLLBACK';
+    // the setup user owns the tables, so the user of the pod can neither drop nor truncate them
+    const string SETUP_USER = 'setup';
+    const string SQL_OWNER = "SELECT tableowner FROM pg_tables WHERE schemaname = 'public' AND tablename = 'sessions'";
+    const string SQL_SET_CONFIG = 'UPDATE config SET code_id = code_id WHERE config_id = 1';
+    const string SQL_SET_ADMIN = 'UPDATE users SET user_profile_id = ' . user_profiles::ADMIN_ID
+        . ' WHERE user_id = ' . users::SYSTEM_TEST_NORMAL_ID;
+    // the role of the connection, the user that the pod needs for the test and the sql state per statement, which is
+    // empty if the database executes the statement
+    const array RIGHTS = [
+        [sql_db::ROLE_CACHE, sql_db::ROLE_CACHE, [
+            'SELECT html_page FROM db_cache_pages_public LIMIT 1' => '',
+            'SELECT html_page FROM db_cache_pages LIMIT 1' => self::STATE_REFUSED,
+            'SELECT user_name FROM users LIMIT 1' => self::STATE_REFUSED,
+        ]],
+        [sql_db::ROLE_READ, sql_db::ROLE_READ, [
+            'SELECT user_name FROM users LIMIT 1' => '',
+            'SELECT password FROM users LIMIT 1' => self::STATE_REFUSED,
+            'UPDATE sessions SET uid = uid' => self::STATE_REFUSED,
+        ]],
+        [sql_db::ROLE_WRITE, self::SETUP_USER, [
+            'UPDATE sessions SET uid = uid' => '',
+            'TRUNCATE sessions' => self::STATE_REFUSED,
+            'DROP TABLE sessions' => self::STATE_REFUSED,
+        ]],
+        [sql_db::ROLE_WRITE, sql_db::ROLE_ADMIN, [
+            self::SQL_SET_CONFIG => self::STATE_REFUSED,
+            self::SQL_SET_ADMIN => self::STATE_REFUSED,
+        ]],
+        [sql_db::ROLE_ADMIN, sql_db::ROLE_ADMIN, [
+            self::SQL_SET_CONFIG => '',
+            self::SQL_SET_ADMIN => '',
+        ]],
+    ];
 
     function run(test_cleanup $t): void
     {
@@ -130,6 +169,83 @@ class sql_db_read_tests
         $t->subheader($ts . 'write block');
         $this->block_tests($t, $db_con, $msg);
 
+        $t->subheader($ts . 'rights of the database users');
+        $this->right_tests($t, $db_con);
+
+    }
+
+    /**
+     * the database executes only the statements for which a user of the pod has the right
+     *
+     * @param test_cleanup $t the test harness used for the assertion
+     * @param sql_db $db_con the database connection of the test
+     */
+    private function right_tests(test_cleanup $t, sql_db $db_con): void
+    {
+        $missing = [];
+        foreach (self::RIGHTS as [$role, $needed, $sql_states]) {
+            if ($this->has_own_user($db_con, $needed)) {
+                $this->assert_rights($t, $role, $needed, $sql_states);
+            } else {
+                $missing[$needed] = $needed;
+            }
+        }
+        if ($missing != []) {
+            $t->dsp_warning('the pod has no own database user for ' . implode(', ', $missing)
+                . ', so these rights are not tested');
+        }
+    }
+
+    /**
+     * @param sql_db $db_con the database connection of the test
+     * @param string $needed the role or SETUP_USER
+     * @return bool false if the user of the pod is also used for this, so that the database cannot refuse it
+     */
+    private function has_own_user(sql_db $db_con, string $needed): bool
+    {
+        $user = SQL_DB_USER;
+        if ($db_con->db_type == sql_db::POSTGRES) {
+            if ($needed == self::SETUP_USER) {
+                $user = pg_fetch_result(pg_query($db_con->postgres_link, self::SQL_OWNER), 0, 0);
+            } else {
+                $user = $db_con->role_user($needed);
+            }
+        }
+        return $user != SQL_DB_USER;
+    }
+
+    /**
+     * @param test_cleanup $t the test harness used for the assertion
+     * @param string $role the role of the connection
+     * @param string $needed the user that takes a right from the role, which makes the name of the test unique
+     * @param array $sql_states the expected sql state per statement
+     */
+    private function assert_rights(test_cleanup $t, string $role, string $needed, array $sql_states): void
+    {
+        $con = new sql_db();
+        $test_name = 'a pod with a database user for ' . $needed . ' can connect with the role ' . $role;
+        if ($t->assert_true($test_name, $con->open(SQL_DB_NAME, $role))) {
+            foreach ($sql_states as $sql => $state) {
+                $test_name = '... which ' . (($state == '') ? 'may' : 'may not') . ' execute "' . $sql . '"';
+                $t->assert($test_name, $this->sql_state($con, $sql), $state);
+            }
+        }
+        // without close, because php uses the open connection of the tests again if the user is the same
+    }
+
+    /**
+     * @param sql_db $con the open connection of the user whose right is tested
+     * @param string $sql the statement, which is rolled back, so that a right that is granted by mistake does no harm
+     * @return string the sql state of a refused statement and empty for an executed one
+     */
+    private function sql_state(sql_db $con, string $sql): string
+    {
+        pg_query($con->postgres_link, sql_db::BLOCK_BEGIN);
+        // not pg_query, because it shows a warning for a refused statement
+        pg_send_query($con->postgres_link, $sql);
+        $state = pg_result_error_field(pg_get_result($con->postgres_link), PGSQL_DIAG_SQLSTATE);
+        pg_query($con->postgres_link, self::SQL_ROLLBACK);
+        return (string)$state;
     }
 
     /**

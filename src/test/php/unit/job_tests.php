@@ -134,6 +134,20 @@ class job_tests
         $job = $t_job->job_filled();
         $job_db = $job->clone_reset();
         $t->assert_sql_update($sc, $job, $job_db);
+        // the job runner closes a job by its status and the table has only the id of the status
+        $test_name = 'the status of a job is saved by its id';
+        $job_db = $t_job->job();
+        $job = clone $job_db;
+        $job->status_id = $sys->typ_lst->job_sta->id(job_statuum::STATUS_DONE);
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $job->sql_update($sc, $job_db, new user_message($t->usr1));
+        $t->assert($test_name, $qp->par, [$job->id(), $job->status_id, $job->id()]);
+        $test_name = '... but a field without a type by its value';
+        $job = clone $job_db;
+        $job->parameter = '1';
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $job->sql_update($sc, $job_db, new user_message($t->usr1));
+        $t->assert($test_name, $qp->par, [$job->id(), $job->parameter, $job->id()]);
 
         $t->subheader($ts . 'api');
 

@@ -7,3 +7,5 @@ GRANT USAGE, SELECT, UPDATE ON ALL SEQUENCES IN SCHEMA public TO {app_user};
 CREATE SCHEMA IF NOT EXISTS {app_user};
 GRANT USAGE, CREATE ON SCHEMA {app_user} TO {app_user};
 ALTER DATABASE {db_name} SET search_path TO "$user", public;
+/* created again by db_grants_admin.sql if the pod has an admin user */
+DROP TRIGGER IF EXISTS users_profile_check ON public.users;

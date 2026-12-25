@@ -92,6 +92,8 @@ class config extends db_object_seq_id
     const string VERSION_DB_NAME = 'Database version';
     const string VERSION_DB_COM = 'version that the database has now; after the upgrade the new version number is written to the database';
     const string LAST_CONSISTENCY_CHECK = 'last_consistency_check'; // datetime of the last database consistency check
+    const string LAST_STATUS_REPORT = 'last_status_report';         // datetime of the last status report that has been sent
+    const string LAST_REPORT_TRY = 'last_status_report_try';        // datetime of the last try to send the status report
     const string ENVIRONMENT = 'environment';                       // the ENV of the setup; a reset needs dev (db_check)
     const string AVG_CALC_TIME = 'average_calculation_time';        // the average time to calculate and update all results of one formula in milliseconds
     const string TEST_YEARS = 'test_years';                         // the number of years around the current year created automatically

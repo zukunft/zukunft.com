@@ -90,9 +90,10 @@ hasDatabase() {
 loadCopy() {
     DUMP_FILE=$(mktemp /var/tmp/zukunft_prod_db.XXXXXX)
     log "reading the database of $PROD_DB_SSH ..."
-    # without the schema with the sql functions of the user of the pod, who creates them again
+    # without the schemas with the sql functions of the users of the pod, who create them again
+    local without="--exclude-schema=$DB_USER --exclude-schema=${DB_USER}_admin"
     ssh -T -o BatchMode=yes -- "$PROD_DB_SSH" \
-        "pg_dump --format=custom --no-owner --no-acl --exclude-schema=$DB_USER $DB_NAME" < /dev/null > "$DUMP_FILE"
+        "pg_dump --format=custom --no-owner --no-acl $without $DB_NAME" < /dev/null > "$DUMP_FILE"
     STEP="load"
     # e.g. of a copy that has been killed
     adminSql "DROP DATABASE IF EXISTS $DB_NEW WITH (FORCE)"
