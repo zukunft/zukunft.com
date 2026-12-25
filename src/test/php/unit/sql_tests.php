@@ -58,6 +58,7 @@ include_once paths::MODEL_WORD . 'word.php';
 include_once paths::MODEL_WORD . 'word_list.php';
 include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
+include_once paths::SHARED_ENUM . 'sys_log_levels.php';
 include_once test_paths::CONST . 'files.php';
 include_once test_paths::CREATE . 'test_components.php';
 include_once test_paths::CREATE . 'test_groups.php';
@@ -67,8 +68,10 @@ include_once test_paths::CREATE . 'test_triples.php';
 include_once test_paths::CREATE . 'test_views.php';
 include_once test_paths::CREATE . 'test_words.php';
 include_once paths::MODEL_USER . 'user_db.php';
+include_once paths::SERVICE . 'config.php';
 include_once TEST_PHP_PATH . 'test_app.php';
 
+use mysqli_result;
 use RuntimeException;
 use Zukunft\ZukunftCom\main\php\cfg\component\component_link_list;
 use Zukunft\ZukunftCom\main\php\cfg\component\component_link;
@@ -82,6 +85,7 @@ use Zukunft\ZukunftCom\main\php\cfg\view\view_relation;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\enum\sys_log_levels;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\test\php\create\test_components;
 use Zukunft\ZukunftCom\test\php\create\test_groups;
@@ -113,6 +117,7 @@ use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple_list;
 use Zukunft\ZukunftCom\main\php\cfg\word\word_list;
+use Zukunft\ZukunftCom\main\php\service\config;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\triple_fields;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\word_fields;
@@ -136,6 +141,18 @@ class sql_tests
     // an environment that the program does not know and the start name of test/test.php, which writes test rows
     const string ENV_UNKNOWN = 'staging';
     const string SCRIPT_WRITE_TESTS = 'unit and integration testing';
+    const string SQL_ANY_ROW = 'SELECT TRUE;';
+    // the message of a simulated failed read and the statements that check if a database has any table
+    const string READ_FAILED = 'read failed';
+    const string SQL_ANY_TABLE = "SELECT TRUE FROM pg_tables WHERE schemaname = 'public';";
+    const string SQL_ANY_TABLE_MYSQL = 'SELECT TRUE FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA = ';
+    // the names for the rights of the user of the pod and the rights that it has and that it never gets
+    const string APP_USER = 'pod_user';
+    const string APP_DB = 'pod_db';
+    const string APP_TABLE = 'config';
+    const string SQL_GRANT_ROWS
+        = 'GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA public TO "' . self::APP_USER . '";';
+    const array SQL_NO_GRANT = ['TRUNCATE', 'GRANT ALL', 'OWNER', 'CREATE ON SCHEMA public'];
 
     function run(test_cleanup $t): void
     {
@@ -700,6 +717,7 @@ class sql_tests
         $test_name = '... and the user is told';
         $t->assert_false($test_name, $msg->is_ok());
         $msg->reset();
+        $this->mysql_row_tests($t);
 
         // an empty database is filled by db_check only where it is allowed
         $t->subheader($ts . 'setup of an empty database');
@@ -716,6 +734,7 @@ class sql_tests
         $test_name = '... nor if no environment is set';
         $t->assert_false($test_name, $db_chk->setup_allowed('', ''));
         $this->reset_allowed_tests($t);
+        $this->app_user_tests($t);
         // the setup switches the flag off in the environment file, so that the flag allows one setup only
         $test_name = 'the setup switches the flag of the environment file off';
         $flag_on = ENV_DB_SETUP . '=' . ENV_DB_SETUP_ON . PHP_EOL;
@@ -841,6 +860,69 @@ class sql_tests
     }
 
     /**
+     * a mariadb read without a row has the same result as with postgres, e.g. the check for the config table of an
+     * empty database, with which each setup starts
+     *
+     * @param test_cleanup $t the test harness used for the assertion
+     */
+    private function mysql_row_tests(test_cleanup $t): void
+    {
+        $msg = new user_message($t->usr1);
+        $test_name = 'a mariadb read returns the row';
+        $row = $this->mysql_stub([true])->get1_internal(self::SQL_ANY_ROW, $msg);
+        $t->assert($test_name, $row, [true]);
+        $test_name = '... an empty array if no row is found';
+        $row = $this->mysql_stub(null)->get1_internal(self::SQL_ANY_ROW, $msg);
+        $t->assert($test_name, $row, []);
+        $test_name = '... which is no error';
+        $t->assert_true($test_name, $msg->is_ok());
+        // negative: a failed read must not look like a read without a row
+        $test_name = '... but false if the read has failed';
+        $row = $this->mysql_stub(false)->get1_internal(self::SQL_ANY_ROW, $msg);
+        $t->assert_false($test_name, $row);
+    }
+
+    /**
+     * @param array|false|null $row the answer of the mysqli driver: null for no row and false for a failed read
+     * @return sql_db a mariadb connection without database
+     */
+    private function mysql_stub(array|false|null $row): sql_db
+    {
+        $con = new class($row) extends sql_db {
+            function __construct(private readonly array|false|null $row)
+            {
+                parent::__construct();
+            }
+
+            function exe(
+                string $sql,
+                string $sql_name = '',
+                array  $sql_array = array(),
+                string $sql_call = '',
+                string $sql_call_name = '',
+                int    $log_level = sys_log_levels::ERROR_ID,
+                string $debug_txt = ''
+            ): mysqli_result
+            {
+                return new class($this->row) extends mysqli_result {
+                    // without the parent, which needs a database connection
+                    function __construct(private readonly array|false|null $row)
+                    {
+                    }
+
+                    function fetch_array(int $mode = MYSQLI_BOTH): array|false|null
+                    {
+                        return $this->row;
+                    }
+                };
+            }
+        };
+        $con->db_type = sql_db::MYSQL;
+        $con->mysql = true; // any value but null is an open connection
+        return $con;
+    }
+
+    /**
      * a failed open of a web request never creates the database, and the setup, which starts with dropping all tables,
      * is refused for a database with a config table, so that e.g. a postgres restart never deletes the user data
      *
@@ -924,6 +1006,45 @@ class sql_tests
             fn(string $env) => $db_chk->reset_allowed($env, $env));
         $t->assert($test_name, $allowed, []);
 
+        $test_name = 'the check before a reset reads the environment of the database';
+        $msg = new user_message($t->usr1);
+        $t->assert_true($test_name, $this->check_reset_stubbed(ENV_DEV, ENV_DEV, $msg));
+        $test_name = '... and reports nothing if the reset is allowed';
+        $t->assert_true($test_name, $msg->is_ok());
+        $test_name = '... but refuses the reset of a test database';
+        $t->assert_false($test_name, $this->check_reset_stubbed(ENV_DEV, ENV_UA, $msg));
+        $test_name = '... which the user is told';
+        $t->assert_text_contains($test_name, $msg->all_message_text(), msg_id::DB_RESET_REFUSED->value);
+        $msg->reset();
+        $test_name = '... and of a dev database with the .env of prod';
+        $t->assert_false($test_name, $this->check_reset_stubbed(ENV_PROD, ENV_DEV, $msg));
+        $msg->reset();
+        // negative: after a failed read the environment of the database is only assumed
+        $test_name = '... and after a failed read';
+        $t->assert_false($test_name, $this->check_reset_stubbed(ENV_DEV, ENV_DEV, $msg, self::READ_FAILED));
+        $test_name = '... with the reason of the failed read';
+        $t->assert_text_contains($test_name, $msg->all_message_text(), self::READ_FAILED);
+        $msg->reset();
+
+        $test_name = 'a postgres database with a table is not empty';
+        $con = $this->any_table_stub(sql_db::POSTGRES, [true]);
+        $t->assert_true($test_name, $con->has_any_table($msg));
+        $test_name = '... which is read from the catalog, that also lists the tables without rights';
+        $t->assert($test_name, $con->sql, self::SQL_ANY_TABLE);
+        $test_name = '... and without a table it is empty';
+        $t->assert_false($test_name, $this->any_table_stub(sql_db::POSTGRES, [])->has_any_table($msg));
+        // negative: a failed read must not look like an empty database
+        $test_name = '... but not after a failed read';
+        $t->assert_true($test_name, $this->any_table_stub(sql_db::POSTGRES, false)->has_any_table($msg));
+        $test_name = 'a mariadb database with a table is not empty';
+        $con = $this->any_table_stub(sql_db::MYSQL, [true]);
+        $t->assert_true($test_name, $con->has_any_table($msg));
+        $test_name = '... which is read only for the database of the pod';
+        $sql_mysql = self::SQL_ANY_TABLE_MYSQL . "'" . SQL_DB_NAME_MYSQL . "';";
+        $t->assert($test_name, $con->sql, $sql_mysql);
+        $test_name = '... and without a table it is empty';
+        $t->assert_false($test_name, $this->any_table_stub(sql_db::MYSQL, [])->has_any_table($msg));
+
         $test_name = 'the test scripts run in dev';
         $t->assert_true($test_name, test_app::is_allowed(self::SCRIPT_WRITE_TESTS, ENV_DEV));
         $test_name = '... and in test';
@@ -935,6 +1056,137 @@ class sql_tests
         $refused = array_filter(test_app::PROD_SCRIPTS,
             fn(string $script) => !test_app::is_allowed($script, ENV_PROD));
         $t->assert($test_name, $refused, []);
+    }
+
+    /**
+     * the user of the pod changes rows, but only the setup user, who is used by the setup and the upgrade, the tables
+     *
+     * @param test_cleanup $t the test harness used for the assertion
+     */
+    private function app_user_tests(test_cleanup $t): void
+    {
+        $t->subheader('unit sql rights of the user of the pod');
+        $sql = new sql_db()->sql_grants(self::APP_USER, self::APP_DB);
+        $test_name = 'the user of the pod may read and change the rows of all tables';
+        $t->assert_text_contains($test_name, $sql, self::SQL_GRANT_ROWS);
+        $test_name = '... of the database of the pod';
+        $t->assert_text_contains($test_name, $sql, 'ALTER DATABASE "' . self::APP_DB . '" SET search_path');
+        // negative: the names are always replaced
+        $test_name = '... without a name that is not replaced';
+        $t->assert_text_not_contains($test_name, $sql, '{');
+        // negative: a right on the tables that would allow to lose the data
+        foreach (self::SQL_NO_GRANT as $right) {
+            $test_name = '... but has no right with ' . $right;
+            $t->assert_text_not_contains($test_name, $sql, $right);
+        }
+        // negative: a name never ends the statement
+        $test_name = 'a quote in the name of the user is escaped';
+        $sql = new sql_db()->sql_grants('a"b', self::APP_DB);
+        $t->assert_text_contains($test_name, $sql, 'TO "a""b";');
+        // the tests run as the owner of the tables or without setup user, so there is no other user
+        $test_name = 'no rights are given if the user of the pod is the owner of the tables';
+        $con = $this->any_table_stub(sql_db::POSTGRES, []);
+        $msg = new user_message($t->usr1);
+        $con->grant_app_user($msg);
+        $t->assert($test_name, $con->exe_sql, '');
+
+        $test_name = 'a table is searched in the catalog, that also lists the tables without rights';
+        $con = $this->any_table_stub(sql_db::POSTGRES, [true]);
+        $t->assert_true($test_name, $con->has_table(self::APP_TABLE, $msg));
+        $t->assert_text_contains($test_name, $con->sql, "pg_tables WHERE schemaname = 'public' AND tablename = '");
+        $test_name = '... where a missing table is not found';
+        $con = $this->any_table_stub(sql_db::POSTGRES, []);
+        $t->assert_false($test_name, $con->has_table(self::APP_TABLE, $msg));
+
+        $test_name = 'only the process of the database upgrade may change the tables';
+        $db_chk = new db_check();
+        $t->assert_true($test_name, $db_chk->upgrade_allowed(ENV_DB_UPGRADE_ON));
+        // negative: e.g. a page request
+        $test_name = '... but no other process';
+        $t->assert_false($test_name, $db_chk->upgrade_allowed(''));
+    }
+
+    /**
+     * @param string $env the environment of the .env
+     * @param string $db_env the environment in the config table of the database
+     * @param user_message $msg to collect the reason of a refused reset
+     * @param string $read_error the message of a failed read or empty if the read is fine
+     * @return bool the result of the check before a reset, but without database
+     */
+    private function check_reset_stubbed(
+        string       $env,
+        string       $db_env,
+        user_message $msg,
+        string       $read_error = ''
+    ): bool
+    {
+        $con = new class($db_env, $read_error) extends sql_db {
+            function __construct(private readonly string $db_env, private readonly string $read_error)
+            {
+                parent::__construct();
+            }
+
+            function get1(sql_par $qp, user_message $msg, string $debug_txt = ''): array
+            {
+                if ($this->read_error != '') {
+                    $msg->add_message_text($this->read_error);
+                }
+                return [
+                    fields::FLD_CODE_ID => config::ENVIRONMENT,
+                    fields::FLD_VALUE => $this->db_env,
+                    fields::FLD_DESCRIPTION => ''
+                ];
+            }
+        };
+        $pod_env = (string)getenv(ENVIRONMENT);
+        putenv(ENVIRONMENT . '=' . $env);
+        try {
+            $result = new db_check()->check_reset($con, $msg);
+        } finally {
+            // also after an unexpected error, because the next reset check reads it
+            putenv(ENVIRONMENT . '=' . $pod_env);
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $db_type the database type e.g. sql_db::POSTGRES
+     * @param array|false $row the answer of the database: false for a failed read and [] for no row
+     * @return sql_db a database connection without database, that keeps the last sql statement
+     */
+    private function any_table_stub(string $db_type, array|false $row): sql_db
+    {
+        $con = new class($row) extends sql_db {
+            public string $sql = '';
+            public string $exe_sql = '';
+
+            function __construct(private readonly array|false $row)
+            {
+                parent::__construct();
+            }
+
+            function exe(
+                string $sql,
+                string $sql_name = '',
+                array  $sql_array = array(),
+                string $sql_call = '',
+                string $sql_call_name = '',
+                int    $log_level = 0,
+                string $debug_txt = ''
+            ): null
+            {
+                $this->exe_sql = $sql;
+                return null;
+            }
+
+            function get1_internal(string $sql, user_message $msg, string $debug_txt = ''): array|false
+            {
+                $this->sql = $sql;
+                return $this->row;
+            }
+        };
+        $con->db_type = $db_type;
+        return $con;
     }
 
     /**

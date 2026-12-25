@@ -43,6 +43,12 @@
       ansible.builtin.import_tasks: program.yml
       tags: [zukunft, zukunft_program]
 
+    # before the apache rules, whose last task reloads apache
+    - name: Add the web application firewall to apache
+      ansible.builtin.import_tasks: waf.yml
+      when: zukunft_manage_apache | bool
+      tags: [zukunft, zukunft_apache, zukunft_waf]
+
     - name: Add the zukunft.com rules to apache
       ansible.builtin.import_tasks: apache.yml
       when: zukunft_manage_apache | bool
@@ -111,7 +117,7 @@
     # by http GET without a form: the views, the start pages and the short urls of the pinned views; after the check
     # of the database, because a page call may write e.g. the page cache; its errors are counted in the result
     - name: Check the pages of the pod by http without a form
-      ansible.builtin.command: runuser -u {{ zukunft_web_user }} -- php {{ zukunft_www_root }}/bin/pod_check.php {{ zukunft_this_url }}
+      ansible.builtin.command: runuser -u {{ zukunft_web_user }} -- php {{ zukunft_www_root }}/bin/pod_check.php {{ zukunft_this_url }} {{ zukunft_waf if zukunft_manage_apache | bool else '' }}
       register: zukunft_pod_check_run
       changed_when: false
       tags: [zukunft, zukunft_check]

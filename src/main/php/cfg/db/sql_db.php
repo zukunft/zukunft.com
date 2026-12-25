@@ -328,6 +328,9 @@ class sql_db
     const string MYSQL = "MySQL";
     // the server api of php for a script e.g. an install or a test (PHP_SAPI), the only one that may set up the database
     const string SAPI_CLI = "cli";
+    // the names in db_grants.sql that are replaced by those of the pod
+    const string GRANTS_APP_USER = '{app_user}';
+    const string GRANTS_DB_NAME = '{db_name}';
     // the text that the user sees if the database cannot be connected, without the connection details
     const string MSG_NO_CONNECTION = "Cannot connect to the database";
     // the lock of the database that allows only one setup at a time: the id for postgres, the name for mysql and the
@@ -1252,6 +1255,7 @@ class sql_db
                 $msg->add(msg_id::DB_SETUP_REFUSED, []);
             } else {
                 $result = $this->setup_db_empty($msg);
+                $this->grant_app_user($msg);
             }
             $this->setup_unlock($msg);
         }
@@ -3963,7 +3967,8 @@ class sql_db
                                 $result[] = $sql_row;
                             }
                         } else {
-                            $result = mysqli_fetch_array($exe_result, MYSQLI_BOTH);
+                            // null if no row is found, which is an empty array like with postgres
+                            $result = $exe_result->fetch_array(MYSQLI_BOTH) ?? [];
                         }
                     } catch (Exception $e) {
                         $msg = 'Select';
@@ -5560,7 +5565,8 @@ class sql_db
                 $sql = '';
                 if ($this->db_type == sql_db::POSTGRES) {
                     $seq_name = $this->table . '_' . $this->id_field . '_seq';
-                    $sql = 'ALTER SEQUENCE ' . $seq_name . ' RESTART ' . $next_id . ';';
+                    // not by ALTER SEQUENCE, which only the owner may do and not the user of the pod (db_grants.sql)
+                    $sql = sql::SELECT . " setval('" . $seq_name . "', " . $next_id . ', false);';
                 } elseif ($this->db_type == sql_db::MYSQL) {
                     $sql = 'ALTER TABLE ' . $this->name_sql_esc($this->table) . ' auto_increment = ' . $next_id . ';';
                 } else {
@@ -5584,11 +5590,14 @@ class sql_db
     function has_table(string $table_name, user_message $msg, string $debug_txt = ''): bool
     {
         $result = false;
-        $sql_check = 'SELECT' . ' TRUE FROM INFORMATION_SCHEMA.COLUMNS WHERE ';
+        $sql_check = '';
         if ($this->db_type == sql_db::POSTGRES) {
-            $sql_check .= "TABLE_NAME = '" . $table_name . "';";
+            // not the information_schema, which hides a table without rights, so that it looks like a missing one
+            $sql_check = 'SELECT' . " TRUE FROM pg_tables WHERE schemaname = 'public' AND tablename = '"
+                . $table_name . "';";
         } elseif ($this->db_type == sql_db::MYSQL) {
-            $sql_check .= "TABLE_SCHEMA = '" . SQL_DB_NAME_MYSQL . "' AND TABLE_NAME = '" . $table_name . "';";
+            $sql_check = 'SELECT' . " TRUE FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = '"
+                . SQL_DB_NAME_MYSQL . "' AND TABLE_NAME = '" . $table_name . "';";
         } else {
             $msg = 'Unknown database type "' . $this->db_type . '"';
             log_err($msg, 'sql_db->has_column');
@@ -5604,9 +5613,10 @@ class sql_db
     }
 
     /**
-     * check if the database has any table, also one that the db user may not read
+     * check if the database has any table, with postgres also one that the db user may not read;
+     * mariadb hides the tables without any right of the db user, so there they are not found
      * @param user_message $msg to report a failed read
-     * @return bool false only if the database has no table for sure, so true also if the read has failed
+     * @return bool false only if no table is found, so true also if the read has failed
      */
     function has_any_table(user_message $msg): bool
     {
@@ -5616,8 +5626,8 @@ class sql_db
             $sql = 'SELECT' . " TRUE FROM pg_tables WHERE schemaname = 'public';";
         }
         $row = $this->get1_internal($sql, $msg, 'check if the database has any table');
-        // postgres returns an empty array and mysql null if no row is found, but both false if the read has failed
-        return ($row !== [] and $row !== null);
+        // an empty array if no row is found, but false if the read has failed
+        return ($row !== []);
     }
 
     /**
@@ -6794,6 +6804,36 @@ class sql_db
     public function sql_to_create_database_structure(): string
     {
         return $this->sql_setup_file(files::DB_STRUCTURE_FILE);
+    }
+
+    /**
+     * the sql with the rights of the user of the pod; public, because it decides about the rights, so it is unit tested
+     * @param string $app_user the name of the user of the pod
+     * @param string $db_name the name of the database
+     * @return string the sql statements to be executed by the setup user
+     */
+    function sql_grants(string $app_user, string $db_name): string
+    {
+        $names = [self::GRANTS_APP_USER => $app_user, self::GRANTS_DB_NAME => $db_name];
+        $names = array_map(fn(string $name) => '"' . str_replace('"', '""', $name) . '"', $names);
+        return strtr($this->sql_setup_file(files::DB_GRANTS_FILE), $names);
+    }
+
+    /**
+     * give the user of the pod its rights on the tables, if the tables belong to an own setup user
+     * @param user_message $msg to report that the rights cannot be set
+     * @return void
+     */
+    function grant_app_user(user_message $msg): void
+    {
+        if ($this->db_type == sql_db::POSTGRES and SQL_DB_USER != SQL_DB_APP_USER) {
+            try {
+                $this->exe($this->sql_grants(SQL_DB_APP_USER, SQL_DB_NAME));
+            } catch (Exception $e) {
+                log_err_msg('Cannot set the rights of the database user ' . SQL_DB_APP_USER
+                    . ' because: ' . $e->getMessage(), $msg);
+            }
+        }
     }
 
     /**

@@ -45,7 +45,7 @@ ROLE_VAR_KEYS=(zukunft_env=ENV zukunft_branch=BRANCH zukunft_www_root=WWW_ROOT z
     zukunft_co_admin_user=CO_ADMIN_USER zukunft_co_admin_mail=CO_ADMIN_MAIL zukunft_user_name=USER_NAME
     zukunft_user_mail=USER_MAIL zukunft_co_user_name=CO_USER_NAME zukunft_co_user_mail=CO_USER_MAIL
     zukunft_signup_mail=SIGNUP_MAIL zukunft_signup_mail_host=SIGNUP_MAIL_HOST zukunft_signup_mail_port=SIGNUP_MAIL_PORT
-    zukunft_signup_mail_user=SIGNUP_MAIL_USER)
+    zukunft_signup_mail_user=SIGNUP_MAIL_USER zukunft_prod_db_ssh=PROD_DB_SSH)
 # the database vars of the role and the key of the .env of each without its prefix PGSQL_ or MYSQL_
 ROLE_DB_KEYS=(zukunft_db_name=DATABASE zukunft_db_user=USERNAME zukunft_db_host=HOST zukunft_db_port=PORT)
 # the secrets of the vault (deploy/ansible/group_vars/vault.yml.example) and the key of the .env of each, without the

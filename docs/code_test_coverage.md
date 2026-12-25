@@ -13,9 +13,9 @@ src/main/php, api, http or src/test/php calls, for the developer to decide per
 function whether it is removed or kept; a function whose name appears as a quoted
 text may be called by name e.g. as a callable or a property hook and is marked
 
-2190 of 7000 public functions have at least 2 unit test calls; the 4588 functions below do not; the 222 functions of the last section are called nowhere
+2194 of 7003 public functions have at least 2 unit test calls; the 4587 functions below do not; the 222 functions of the last section are called nowhere
 
-## 1760 functions of main backend have no test at all
+## 1757 functions of main backend have no test at all
 
 ```
 \-- application
@@ -1227,7 +1227,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- exe_try - 0 unit test calls
     \-- get1 - 0 unit test calls
     \-- get1_int - 0 unit test calls
-    \-- get1_internal - 0 unit test calls
     \-- get_class - 0 unit test calls
     \-- get_column_names - 0 unit test calls
     \-- get_fields - 0 unit test calls shared by 2 classes
@@ -1239,11 +1238,9 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- get_tables - 0 unit test calls
     \-- get_usr_field - 0 unit test calls shared by 2 classes
     \-- get_value_2key - 0 unit test calls
-    \-- has_any_table - 0 unit test calls
     \-- has_column - 0 unit test calls shared by 2 classes
     \-- has_key - 0 unit test calls
     \-- has_query - 0 unit test calls
-    \-- has_table - 0 unit test calls
     \-- import_system_users - 0 unit test calls
     \-- import_verbs - 0 unit test calls
     \-- insert - 0 unit test calls shared by 5 classes
@@ -3021,7 +3018,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- time_lst - 0 unit test calls shared by 3 classes
 ```
 
-## 1259 functions of main backend have incomplete tests
+## 1261 functions of main backend have incomplete tests
 
 ```
 \-- change
@@ -3954,9 +3951,11 @@ text may be called by name e.g. as a callable or a property hook and is marked
 \-- sql_db
     \-- get_id_field_name - 3 unit test calls shared by 2 classes
     \-- get_table_name - 2 unit test calls shared by 2 classes
+    \-- grant_app_user - 1 unit test calls
     \-- set_from - 5 unit test calls shared by 3 classes
     \-- set_join_usr_count_fields - 1 unit test calls
     \-- set_usr_fields - 3 unit test calls shared by 2 classes
+    \-- sql_grants - 1 unit test calls
     \-- update - 6 unit test calls shared by 6 classes
 \-- sql_field_list
     \-- add_field - 2 unit test calls shared by 2 classes

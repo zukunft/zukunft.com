@@ -80,6 +80,8 @@ Found while the mysql parameters were fixed (2026-12-20, no test on a mysql serv
 - `exe_prepare_mysql` and `exe_direct_mysql` of the prepared block writes send the sql text `PREPARE x FROM '…'` to
   `mysqli_prepare`, which cannot take it; the reads use `sql_db::mysql_prepared_par`
 - `exe_mysql` treats the `false` of a successful write as an error
+- `sql_db::insert` passes the complete row of `mysqli_fetch_array` instead of the id to `set_db_row_id`, which is a fatal
+  error
 - `load_sql_by_phr_lst`, `_multi`, `by_frm`, `by_src` and `by_source` of the value and result lists pass another number of
   parameters than placeholders, which is now reported as an error; `group::load_sql_median_user` passes a parameter
   without placeholder

@@ -57,8 +57,7 @@ To install this version 0.0.3 use a LAPP or (LAMP for MySQL) server (https://wik
 4) create a user "zukunft_db_root" in Postgres (or MySQL) and remember the password
 5) change the password "xxx" in .env with the password used in 2)
 6) run the script "src/test/reset_db.php" local on the server and if the result is 0 test errors 0 internal errors delete the script
-7) test if the installation is running fine by calling http://yourserver.com/test/test.php
-   (until this version 0.0.3 is finished try to run test.php in a terminal in case of errors)
+7) test if the installation is running fine by running "test/test_installation.php" in a terminal on the server
 
 ## Environment file (.env) location
 
@@ -97,6 +96,43 @@ The program-update script `script/update.sh` (run by the server-admin page to pu
 `SOURCE_REPO_URL` and `BRANCH` from the `.env` using the **same** parent-first, docroot-fallback
 lookup, so it keeps working after `.env` has moved above the web root. Any other reader of `.env`
 must use the same order; do not hard-code `<web root>/.env`.
+
+## Database users
+
+On a test or prod pod with postgres the tables belong to an own database user:
+
+| database user | rights | used by |
+|---|---|---|
+| `zukunft_setup` | owner of the database and of all tables | the setup and the database upgrade |
+| `zukunft` (`PGSQL_USERNAME`) | read, insert, update and delete of rows | everything else |
+
+So a bug of the program can never drop, empty or change a table. `script/install.sh` and the ansible role create both
+users. The login of `zukunft_setup` is only in `/etc/zukunft/db_setup.env`, which only root can read, and never in the
+`.env`. The rights are in `src/main/resources/db/setup/postgres/db_grants.sql` and set by each setup and upgrade.
+
+Without `/etc/zukunft/db_setup.env` the user of the `.env` is the owner of the tables, e.g. on a dev pod, with docker
+and with mariadb.
+
+A page request never upgrades the database. This is done by `script/server_admin.sh upgrade-database` and at the end of
+`script/server_admin.sh update-program`, on a dev pod by `php server_admin/db_upgrade.php`.
+
+To add the setup user to an existing pod, as root after a backup of the database:
+
+```bash
+install -d -m 0755 /etc/zukunft
+install -m 0600 /dev/null /etc/zukunft/db_setup.env
+pw=$(openssl rand -hex 32)
+printf 'PGSQL_SETUP_USERNAME=zukunft_setup\nPGSQL_SETUP_PASSWORD=%s\n' "$pw" > /etc/zukunft/db_setup.env
+runuser -u postgres -- psql -d zukunft -v ON_ERROR_STOP=1 --single-transaction <<EOF
+CREATE USER zukunft_setup WITH PASSWORD '$pw';
+ALTER DATABASE zukunft OWNER TO zukunft_setup;
+REASSIGN OWNED BY zukunft TO zukunft_setup;
+EOF
+/var/www/html/script/server_admin.sh upgrade-database
+```
+
+Until the upgrade is done, the pod cannot read its database. The way back is `REASSIGN OWNED BY zukunft_setup TO zukunft`
+and the removal of `/etc/zukunft/db_setup.env`.
 
 ## Docker Installation
 

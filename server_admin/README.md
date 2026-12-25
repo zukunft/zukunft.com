@@ -11,7 +11,7 @@ the maintenance backup and the password-hash helper.
 | File                    | Committed | Purpose                                                     |
 |-------------------------|-----------|-------------------------------------------------------------|
 | `hashpw.php`            | yes       | CLI: turn a password into the bcrypt hash for `.env`        |
-| `db_upgrade.php`        | yes       | CLI run by `script/server_admin.sh upgrade-database` (mirrors setup.php) |
+| `db_upgrade.php`        | yes       | CLI run by `script/server_admin.sh`, the only script that upgrades the database |
 | `state.json`            | no        | runtime toggle state, written by the admin page             |
 | `user_whitelist.txt`    | no        | one allowed user (name or id) per line                      |
 | `ip_whitelist.txt`      | no        | one allowed IP / CIDR per line                              |

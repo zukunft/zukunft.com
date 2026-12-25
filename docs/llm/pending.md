@@ -4,7 +4,18 @@
 
 the open decisions of the sections below; the answer e.g. "-> A" is applied by the next prompt
 
-- none
+1. "separate the db users", admin user: a signup and an own login also write `users.user_profile_id`, so a column right
+   cannot be limited to the admin user; how should a wrong profile be refused?
+   - A) a trigger on `users` that allows the profiles admin and system only for the admin db user (recommended)
+   - B) no protection in the database, only in the code as now, so the admin user protects only the types, `config` and
+     `ip_ranges`
+2. "separate the db users", read user: each request without login finds its user by `ip_address`, and each load of a user
+   reads ip, email and password, so a read user without these columns would switch to the write user in nearly every
+   request; what should be done first?
+   - A) first only the cache user, which has the same aim for the requests without login, and the read user later
+     (recommended)
+   - B) the read user now, with the ip user found by a sql function with the rights of its owner and
+     `user_db::FLD_NAMES` split
 
 ## the installation on zukunft.com
 
@@ -23,31 +34,7 @@ the suggested order is the order of the sections
 
 ### db copy in test
 
-the database of test can be copied from the related prod server; a reset in test is already refused
-(`db_check::reset_allowed`)
-
-**Prompt:** copy the prod database to test (size M)
-
-suggested code changes:
-1. `script/copy_prod_db.sh`, started by root on the test server; it stops unless the `.env` has `ENV=test`, and it
-   only reads from prod: `pg_dump` via ssh with a key that prod limits to this one command
-2. new `.env` key for the ssh target of the related prod server, empty in `.env.example`
-3. the steps, so that a failed copy never leaves test without a database:
-   - load the dump into a new database next to the current one
-   - clean the new database: replace the emails and ip addresses and remove the passwords and keys of all users except
-     the admins (decided), and remove `sessions`, `db_caches`, `db_cache_pages` and the open `jobs`, so that test never
-     sends a mail to a user of prod
-   - set the row `environment` of the `config` table to `test`, because `test_app::start` stops on a database of prod
-   - stop the job timer and show the maintenance page
-   - rename the current database to `<name>_old` and the new one to `<name>`
-   - `server_admin.sh upgrade-database`, because the release branch can be newer than prod, which also writes the
-     pinned pages
-   - `test/test_installation.php`; if it fails, rename back
-4. only postgres; with mariadb the script stops with a message
-5. `docs/deployment.md`: the copy as a step before the user acceptance test
-
-tests first: `install_steps_tests` checks the stop for prod, dev and an empty `ENV`, that no command writes to the prod
-server and that the clean-up is before the rename
+- developer: set up the ssh key and run `script/copy_prod_db.sh` once on the test server (`docs/deployment.md`)
 
 ### separate the db users
 
@@ -59,65 +46,52 @@ create a user write db user that can only do the changes that a normal user can 
 
 create a admin db user that has the additional rights needed for an admin
 
-create a setup user that can do anything, but use this user only on the initial db setup
+- developer: add the setup user to the test pod and later to the prod pod (`docs/install.md`, "Database users")
 
-the target:
+the target in addition to the owner of the tables `zukunft_setup` and the user of the pod `zukunft`:
 
 | db user | rights | used by |
 |---|---|---|
-| `zukunft_setup` | owner of the database and all tables | `reset_db.php` on an empty database and `db_upgrade.php` |
 | `zukunft_admin` | as write, plus the types, `config`, `ip_ranges` and the profile and right level of `users` | requests of an admin and the job runner |
 | `zukunft_write` | read, insert, update and delete of the user data, no `DROP`, `TRUNCATE` or `ALTER` | requests that change data, login and signup |
 | `zukunft_read` | read without `password`, `activation_key`, email, mobile and ip of `users` and without `sessions` | all other requests |
 | `zukunft_cache` | read of the cached pages without user | the first step of a request without login |
 
 what has to be solved first:
-- `db_check::check_version` runs the upgrade and the daily check in a page request, which needs the rights of the setup
-- each insert or update creates its sql function on first use (`sql_db::exe_postgres`), which needs the right to create
-  functions, and only the owner may replace one
-- `has_table` reads `information_schema`, which hides a table without rights, so a wrong db user looks like an empty
-  database
+- each insert or update creates its sql function on first use (`sql_db::exe_postgres`), so each db user that writes needs
+  an own schema like the user of the pod (`db_grants.sql`)
 - a page that only reads also writes: `user_log`, `sys_log`, `system_times`, the caches and the ip user
 - the page cache holds personal pages, whose key names the user only within the `url` text
 - a table right cannot limit a user to the own rows; this stays the task of `can_change` in the code
 
-**Prompt:** separate the db users (size XL; the parts 1 to 4 at once with one full test, decided)
+**Prompt:** separate the admin, read and cache db user (size XL; after the answers to the questions at the top)
 
-the worst case of all at once: a missing right or a wrong user stops many pages, the login or the writes at the same
-time, and the cause is harder to find among four parts; no data is lost, because no db user gets more rights than today
-and the reset is refused outside dev. So that this stays a short outage:
+the worst case: a missing right or a wrong user stops many pages, the login or the writes at the same time; no data is
+lost, because no db user gets more rights than today and the reset is refused outside dev. So that this stays a short
+outage:
 - the `.env` can still name the owner for all users, which is the way back without a change of the database
 - a missing right is written to the `sys_log` with the db user and the table
 - first on dev and test with the full test, then on prod
 
-#### 1. setup and application user
+#### rest of the setup user
 
-1. a page request only compares the version and tells the admin to upgrade; the upgrade runs only by `db_upgrade.php`,
-   the daily check by the job runner (see "daily status report via email")
-2. the setup password is in a file that only root can read and is given only to the process of `reset_db.php` and
-   `db_upgrade.php`; the `.env` of the web user has only the application user
-3. a schema per db user for its sql functions: the default search path of postgres (`"$user", public`) creates them
-   there without a change of the statements; `functions_to_drop.sql` includes these schemas
-4. `src/main/resources/db/setup/postgres/db_grants.sql` with all rights, executed at the end of each setup and upgrade
-5. `db_create_user.sql`: without `CREATEDB` for the application user
-6. `install.sh` and ansible `database.yml` create both users
+- `db_create_user.sql` without `CREATEDB`, which only the setup by the program of a missing database needs
+  (`sql_db::setup`)
+- a db test that `DROP TABLE` and `TRUNCATE` of the user of the pod are refused, which needs a test pod with a setup user
 
-tests first: a unit test that each table of `def::DB_TABLE_LIST` has a line in `db_grants.sql`, so that a new table is
-not forgotten; a db test that `DROP TABLE` and `TRUNCATE` of the application user are refused by the database
-
-#### 2. admin user
+#### 1. admin user
 
 `sql_db::open` gets the db user as a parameter; the request starts with the application user and connects again as admin
 after the user is loaded and is an admin; the prepared names are reset with the connection (`prepared_sql_names`).
 `SET ROLE` on one connection is not used, because injected sql could switch back
 
-#### 3. read user
+#### 2. read user
 
 a request starts with the read user and opens the write user only for a write; the password is read only by the login,
 so `user_db::FLD_NAMES` is split; the writes of a page that only reads (see above) use the write user at the end of the
 request
 
-#### 4. cache user
+#### 3. cache user
 
 - a view `db_cache_pages_public` with the pages without user, based on a new field `user_id` of `db_cache_pages` and not
   on the text of the url
@@ -127,25 +101,14 @@ request
 mariadb has the same table and column rights, but no schema per user, so there the application user keeps the right to
 create functions
 
-### add a WAF
+### block attacks with the WAF
 
-**Prompt:** add ModSecurity to apache (size S for the detection, M for the blocking; as an apache module, decided)
-
-1. ansible: the packages `libapache2-mod-security2` and `modsecurity-crs`, and `zukunft_waf` with `off`, `detect` or
-   `block`; the default is `detect`, which only writes to the log
-2. `apache_zukunft.conf.j2`: the exceptions of the program
-   - the size limit of the request body for the import of a json
-   - no check of the own api calls from the loopback address without forward header (as `server_guard::from_own_pod`)
-   - the formula and description fields, whose signs look like an attack; each exception names one field and one rule
-3. developer: use the pod for a week with `detect`; llm: add the exceptions for the false positives of the log
-4. `block` first in test, then in prod
+- developer: use the pod for a week with `zukunft_waf: detect` (`deploy/ansible/README.md`)
+- llm: add the exceptions for the false positives of the log to `modsecurity_zukunft.conf.j2`; expected are names like
+  sql (rule 942100) or with e.g. Chinese signs (941310) and a few formulas (932150)
+- developer: `zukunft_waf: block` first in test, then in prod
 
 the WAF does not replace the limit per ip and user ("denial of service test" of `docs/llm/pending_prio_2.md`)
-
-tests first: `install_steps_tests` checks the default `detect` and the exceptions; `bin/pod_check.php` gets a request
-with a harmless attack pattern, which must be refused if the pod uses `block`
-
-`install.sh` and docker are not changed, because the developer decides if they get the WAF too
 
 ### daily status report via email
 
@@ -303,6 +266,20 @@ The potentially even bigger problem here.
     Populism: Does the model really assume that the entire estimated damage can be eliminated?
 
     GDP measurement errors and free software: Are the implementation efforts potentially underestimated?
+
+### add other sources
+
+#### https://thethreatlist.org
+
+get the free data from https://thethreatlist.org
+
+#### https://www.global2030.org/
+
+get the free data from https://www.global2030.org/
+
+#### convert ourworldindata.org
+
+convert the data from ourworldindata.org to the zukunft.com json format
 
 ## Calculator editor
 

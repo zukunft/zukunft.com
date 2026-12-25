@@ -54,6 +54,7 @@ use Zukunft\ZukunftCom\main\php\shared\types\job_types;
 use Zukunft\ZukunftCom\test\php\const\files as test_files;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 use Zukunft\ZukunftCom\test\php\create\test_db_load;
+use Zukunft\ZukunftCom\test\php\test_app;
 use Zukunft\ZukunftCom\test\php\unit\lib_tests;
 use Zukunft\ZukunftCom\test\php\unit_read\all_unit_read_tests;
 use Zukunft\ZukunftCom\test\php\utils\all_tests;
@@ -73,6 +74,7 @@ include_once paths::SHARED_ENUM . 'user_profiles.php';
 include_once paths::SHARED . 'library.php';
 include_once test_paths::CONST . 'files.php';
 include_once test_paths::CREATE . 'test_db_load.php';
+include_once TEST_PHP_PATH . 'test_app.php';
 //include_once test_paths::UTILS . 'all_tests.php';
 include_once test_paths::UNIT . 'lib_tests.php';
 include_once test_paths::UNIT_READ . 'all_unit_read_tests.php';
@@ -241,7 +243,7 @@ class all_unit_write_tests extends all_unit_read_tests
     }
 
     /**
-     * recreate the database to test the database setup script, but only if the database may be reset
+     * recreate the database to test the database setup script or end the script if the database may not be reset
      *
      * @param user_message $msg to collect the messages that should be shown to the user immediately
      * @return void
@@ -252,6 +254,8 @@ class all_unit_write_tests extends all_unit_read_tests
 
         if (new db_check()->check_reset($db_con, $msg)) {
             $this->db_recreate($msg);
+        } else {
+            test_app::stop_refused_reset($msg);
         }
     }
 

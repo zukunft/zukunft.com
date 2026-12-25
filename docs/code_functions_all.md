@@ -1364,6 +1364,8 @@
     \-- setup_allowed - section for function setup_allowed is expected to be set and get in /db/db_check.php
     \-- reset_allowed - section for function reset_allowed not yet defined that it should be upgrade in /db/db_check.php
     \-- check_reset - section for function check_reset not yet defined that it should be upgrade in /db/db_check.php
+    \-- upgrade_allowed - section for function upgrade_allowed not yet defined that it should be upgrade in /db/db_check
+            .php
 \-- sql_creator
     \-- db_type - section for function db_type not yet defined that it should be set and get in /db/sql_creator.php
     \-- par_list - section for function par_list not yet defined that it should be set and get in /db/sql_creator.php
@@ -1771,6 +1773,9 @@
             ing functions in /db/sql_db.php
     \-- csv_from_class - section for function csv_from_class not yet defined that it should be private supporting functi
             ons in /db/sql_db.php
+    \-- sql_grants - section for function sql_grants not yet defined that it should be db type const in /db/sql_db.php
+    \-- grant_app_user - section for function grant_app_user not yet defined that it should be db type const in /db/sql_
+            db.php
     \-- order error - order of section basic interface function for the private class parameter has difference at set_na
             me should be before set_usr
 \-- sql_field_list
@@ -5856,6 +5861,8 @@
         \-- db_check - upgrade the database from any version prior of 0.0.3
     \-- db_upgrade_0_0_4
         \-- db_check - upgrade the database from any version prior of 0.0.4
+    \-- upgrade_allowed
+        \-- db_check - public, because it protects the tables, so it is unit tested
 \-- construct and map
     \-- __construct
         \-- sql_creator - set the default sql_creator configuration

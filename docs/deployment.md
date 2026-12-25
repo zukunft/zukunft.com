@@ -9,6 +9,33 @@ To fix a bug or add a feature to this project follow these steps
 5. request a review and if it is fine create a pull request to the development branch
 6. once the change is in the development branch the [build process](build_process.md) will start the automatic full test and the deployment process towards production
 
+## user acceptance test
+
+Before the user acceptance test the database of the test pod is replaced by a copy of the related prod database:
+
+```bash
+sudo /var/www/html/script/copy_prod_db.sh
+```
+
+The script only reads from prod. It replaces the emails and ip addresses and removes the passwords, keys, phone numbers,
+sessions, system log and open jobs of prod; only the admins keep their login and contact data. The user names, first and
+last names and the data of the users stay, so the test pod needs the same access protection as prod. If a step fails,
+the database of before is used again, else it is kept as `<name>_old` until the next copy. It works only with
+`ENV=test`, postgres and the database on the test server.
+
+Once per test pod:
+
+1. on prod create a user only for the copy e.g. `zukunft_copy` and a postgres role of the same name that can only read:
+   `CREATE ROLE zukunft_copy LOGIN; GRANT pg_read_all_data TO zukunft_copy;`
+2. on test create a key without password for root with `ssh-keygen -t ed25519` and connect once by hand to confirm the
+   host key of prod
+3. on prod add the public key to the `authorized_keys` of `zukunft_copy`, limited to the dump (`zukunft` is the name of
+   the database user of the pod and of the database):
+   `restrict,command="pg_dump --format=custom --no-owner --no-acl --exclude-schema=zukunft zukunft" ssh-ed25519 ...`
+4. on test set `PROD_DB_SSH=zukunft_copy@www.example.org` in the `.env` (`zukunft_prod_db_ssh` of the ansible role)
+
+The postgres version of test must not be older than the one of prod.
+
 ## testing
 
 The recommended steps to test any code changes are

@@ -1,0 +1,54 @@
+# created by the zukunft.com ansible role (deploy/ansible): the web application firewall in front of the pod
+# apache reads this file before the rules of the package modsecurity-crs, so an exception is known when they run
+Include /etc/modsecurity/modsecurity.conf-recommended
+
+SecRuleEngine {{ {'detect': 'DetectionOnly', 'block': 'On'}[zukunft_waf] }}
+SecDataDir /var/cache/modsecurity
+
+# the error log of apache names the rule, the field and the page of each hit; the audit log would also have the
+# passwords, the session cookies and the pod secret of the request
+SecAuditEngine Off
+# the check of the answer would hold back the loading text of a slow page
+SecResponseBodyAccess Off
+
+# in detect also a bigger request reaches the program; only a form without file of more than 128 KB, which the program
+# does not have, is refused by the module in each mode
+SecRequestBodyLimitAction {{ {'detect': 'ProcessPartial', 'block': 'Reject'}[zukunft_waf] }}
+# the json of an import by the api is, like an uploaded import file, bigger than the limit of a request without file and
+# not checked, because the check of 1 MB json with its many fields takes many seconds
+SecRule REQUEST_FILENAME "@rx ^/api/json(?:/|$)" "id:1005,phase:1,pass,nolog,\
+    t:none,t:urlDecodeUni,t:normalizePath,ctl:requestBodyAccess=Off"
+
+# the methods of the api
+SecAction "id:1000,phase:1,pass,nolog,setvar:'tx.allowed_methods=GET HEAD POST OPTIONS PUT DELETE'"
+
+# no check of the api calls of the own frontend, which are the ones of server_guard::from_own_pod
+SecRule REMOTE_ADDR "@ipMatch 127.0.0.1,::1" "id:1001,phase:1,pass,nolog,chain"
+    SecRule &REQUEST_HEADERS:X-Forwarded-For "@eq 0" "chain"
+        SecRule &REQUEST_HEADERS:X-Real-IP "@eq 0" "ctl:ruleEngine=Off"
+
+# a password can have any sign and must never be written to the log
+SecAction "id:1002,phase:1,pass,nolog,\
+    ctl:ruleRemoveTargetByTag=OWASP_CRS;ARGS:uw,\
+    ctl:ruleRemoveTargetByTag=OWASP_CRS;ARGS:uwr,\
+    ctl:ruleRemoveTargetByTag=OWASP_CRS;ARGS:password,\
+    ctl:ruleRemoveTargetByTag=OWASP_CRS;ARGS:re_password"
+
+# the exceptions of the fields whose signs look like an attack, each for one field and one rule; the fields are
+# url_var::USER_EXPRESSION and DESCRIPTION, with 8 in front for the value before the change
+# a formula e.g. "A" = "principal" * "e"^("rate" * "time") looks like sql (942100) or like a php call (933210)
+SecAction "id:1003,phase:1,pass,nolog,\
+    ctl:ruleRemoveTargetById=942100;ARGS:fe,\
+    ctl:ruleRemoveTargetById=942100;ARGS:8fe,\
+    ctl:ruleRemoveTargetById=942100;ARGS:formula_text,\
+    ctl:ruleRemoveTargetById=933210;ARGS:fe,\
+    ctl:ruleRemoveTargetById=933210;ARGS:8fe,\
+    ctl:ruleRemoveTargetById=933210;ARGS:formula_text"
+# a description with quotes looks like sql (942100) and one with e.g. umlauts like a wrong encoding (941310)
+SecAction "id:1004,phase:1,pass,nolog,\
+    ctl:ruleRemoveTargetById=942100;ARGS:o,\
+    ctl:ruleRemoveTargetById=942100;ARGS:8o,\
+    ctl:ruleRemoveTargetById=942100;ARGS:description,\
+    ctl:ruleRemoveTargetById=941310;ARGS:o,\
+    ctl:ruleRemoveTargetById=941310;ARGS:8o,\
+    ctl:ruleRemoveTargetById=941310;ARGS:description"

@@ -104,6 +104,17 @@ class test_app
     }
 
     /**
+     * end the script after a refused reset, so that no test runs on the old database and the install counts an error
+     * @param user_message $msg with the reason from db_check::check_reset
+     * @return never
+     */
+    static function stop_refused_reset(user_message $msg): never
+    {
+        echo 'ERROR ' . $msg->all_message_text() . "\n";
+        exit(self::EXIT_REFUSED);
+    }
+
+    /**
      * start a test run, but on a prod pod only the scripts that write no test row
      * return null if the db connection fails or the db is not compatible
      * TODO Prio 2 create a separate class for starting the backend and frontend

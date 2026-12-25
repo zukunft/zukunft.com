@@ -603,11 +603,15 @@ class db_check
         if ($db_version == '') {
             $cfg->set(config::VERSION_DB, def::FIRST_VERSION, $db_con, $msg);
         } elseif ($db_version != def::PRG_VERSION) {
-            $do_consistency_check = true;
             if ($lib->prg_version_is_newer($db_version)) {
+                $do_consistency_check = true;
                 // tell the admin to upgrade (and log it) without aborting the startup check
                 $msg->add_warning_with_vars(msg_id::BACKEND_OLDER_THAN_DB, []);
+            } elseif (!$this->upgrade_allowed((string)getenv(ENV_DB_UPGRADE))) {
+                log_err('The database version ' . $db_version . ' is older than the program version '
+                    . def::PRG_VERSION . ', please run as root: script/server_admin.sh upgrade-database');
             } else {
+                $do_consistency_check = true;
                 $diff_txt = match ($db_version) {
                     def::NEXT_VERSION => $this->db_upgrade_0_0_4($db_con, $msg),
                     def::FIRST_VERSION => $this->db_upgrade_0_0_3($db_con, $msg),
@@ -619,7 +623,8 @@ class db_check
             // run a database consistency check once every 24h if the database is the least busy
             $last_check = strtotime($last_consistency_check);
             $check_limit = strtotime("now -1 day");
-            if ($last_check < $check_limit) {
+            // by a script e.g. the job runner and never by a page request, which would wait for it
+            if ($last_check < $check_limit and PHP_SAPI == sql_db::SAPI_CLI) {
                 // TODO Prio 2 open a simple db connection just to write the log entry
                 /*
                 log_info('Last database consistency check has been at ' . date('Y-m-d H:i:s', $last_check)
@@ -646,6 +651,22 @@ class db_check
             }
             $msg->merge($sys_msg);
         }
+
+        // also without a new version, because e.g. the copy of a database has no rights
+        if ($this->upgrade_allowed((string)getenv(ENV_DB_UPGRADE))) {
+            $db_con->grant_app_user($msg);
+        }
+    }
+
+    /**
+     * public, because it protects the tables, so it is unit tested
+     * @param string $flag the DB_UPGRADE flag of the process
+     * @return bool true only in the process of server_admin/db_upgrade.php, because the user of the pod may not change
+     *              a table
+     */
+    function upgrade_allowed(string $flag): bool
+    {
+        return $flag == ENV_DB_UPGRADE_ON;
     }
 
     /**

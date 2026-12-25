@@ -56,6 +56,10 @@ const ENV_PGSQL_HOST = 'PGSQL_HOST';
 const ENV_PGSQL_PORT = 'PGSQL_PORT';
 // the libpq sslmode e.g. "require" for a database on another server (see SQL_DB_SSLMODE)
 const ENV_PGSQL_SSLMODE = 'PGSQL_SSLMODE';
+// the owner of the tables, given only to the process of a setup or an upgrade by a script of root and never by the
+// .env, which the web user can read (docs/install.md)
+const ENV_PGSQL_SETUP_USERNAME = 'PGSQL_SETUP_USERNAME';
+const ENV_PGSQL_SETUP_PASSWORD = 'PGSQL_SETUP_PASSWORD';
 const ENV_MYSQL_DATABASE = 'MYSQL_DATABASE';
 const ENV_MYSQL_USERNAME = 'MYSQL_USERNAME';
 const ENV_MYSQL_PASSWORD = 'MYSQL_PASSWORD';
@@ -124,9 +128,14 @@ const ENV_DB_SETUP = 'DB_SETUP';
 const ENV_DB_SETUP_ON = 'true';
 const ENV_DB_SETUP_OFF = 'false';
 const ENV_DB_SETUP_VALUES = [ENV_DB_SETUP_ON, ENV_DB_SETUP_OFF];
+// set only by the process of server_admin/db_upgrade.php, so that a page request never changes a table
+const ENV_DB_UPGRADE = 'DB_UPGRADE';
+const ENV_DB_UPGRADE_ON = 'true';
 // the secret with which the own html frontend names the visitor of its api calls (see server_guard::from_own_frontend);
 // created by the install per pod; empty switches these calls off
 const ENV_POD_SECRET = 'POD_SECRET';
+// only for a test pod: the ssh target of the prod server whose database script/copy_prod_db.sh copies
+const ENV_PROD_DB_SSH = 'PROD_DB_SSH';
 const SIGNUP_MAIL_PORT_FALLBACK = 587;
 const POD_NAME_FALLBACK = 'zukunft.com';  // the default pod name if not defined
 const THIS_URL_FALLBACK = 'http://localhost/';  // the default pod url if not defined
@@ -195,6 +204,7 @@ const ENV_VARS = [
     ENV_SIGNUP_MAIL_PW,
     ENV_DB_SETUP,
     ENV_POD_SECRET,
+    ENV_PROD_DB_SSH,
 ];
 
 const ENV_SECRETS = [
@@ -386,9 +396,12 @@ define('SQL_DB_HOST', getenv(ENV_PGSQL_HOST) ?: SQL_DB_HOST_DEFAULT);
 define('SQL_DB_PORT', (int)(getenv(ENV_PGSQL_PORT) ?: SQL_DB_PORT_DEFAULT));
 $sql_db_is_local = in_array(SQL_DB_HOST, SQL_DB_LOCAL_HOSTS, true);
 define('SQL_DB_SSLMODE', getenv(ENV_PGSQL_SSLMODE) ?: ($sql_db_is_local ? SQL_DB_SSLMODE_LOCAL : SQL_DB_SSLMODE_DEFAULT));
-// the technical postgres user that is owner of the zukunft database
-define('SQL_DB_USER', getenv(ENV_PGSQL_USERNAME) ?: SQL_DB_USER_DEFAULT);
-define('SQL_DB_PASSWD', getenv(ENV_PGSQL_PASSWORD) ?: SQL_DB_PASSWD_FALLBACK);
+// the technical postgres user of the pod, which is also the owner of the tables if the pod has no setup user
+define('SQL_DB_APP_USER', getenv(ENV_PGSQL_USERNAME) ?: SQL_DB_USER_DEFAULT);
+// the user of this process: the setup user during a setup or an upgrade, else the user of the pod
+define('SQL_DB_USER', getenv(ENV_PGSQL_SETUP_USERNAME) ?: SQL_DB_APP_USER);
+$sql_db_passwd = getenv(ENV_PGSQL_SETUP_USERNAME) ? getenv(ENV_PGSQL_SETUP_PASSWORD) : getenv(ENV_PGSQL_PASSWORD);
+define('SQL_DB_PASSWD', $sql_db_passwd ?: SQL_DB_PASSWD_FALLBACK);
 // the default database for the general postgres server admin user
 define('SQL_DB_ADMIN_DB', getenv(ENV_PGSQL_ADMIN_DATABASE) ?: 'postgres');
 // the postgres admin user e.g. if several databases are running on the server to recreate the zukunft database and user

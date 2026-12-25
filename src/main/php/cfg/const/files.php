@@ -124,6 +124,7 @@ class files
     const string DB_ROLE_FILE = 'db_create_user' . self::SQL;
     const string DB_CREATE_FILE = 'db_create_database' . self::SQL;
     const string DB_STRUCTURE_FILE = 'zukunft_structure' . self::SQL;
+    const string DB_GRANTS_FILE = 'db_grants' . self::SQL;
     const string DB_UPGRADE_POSTGRES = 'upgrade_postgres' . self::SQL;
     const string DB_UPGRADE_MYSQL = 'upgrade_mysql' . self::SQL;
     // the sql functions of the program, which the setup drops with the tables (sql_db::drop_functions)

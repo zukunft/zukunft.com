@@ -48,6 +48,9 @@ zukunft_www_root: /var/www/html
 # the git repository outside the docroot, so that /.git cannot be downloaded
 zukunft_git_dir: /var/lib/zukunft.git
 zukunft_web_user: www-data
+# the web application firewall (tasks/waf.yml): detect only writes to the error log of apache, block refuses an attack
+# with the http status 403 and 'off', with quotes, switches it off
+zukunft_waf: detect
 zukunft_pod_name: zukunft.com
 zukunft_this_url: "http://{{ inventory_hostname }}/"
 zukunft_sys_log_url: ""
@@ -55,10 +58,14 @@ zukunft_sys_log_url: ""
 # the database of the pod (the password is in the vault)
 zukunft_db_name: zukunft
 zukunft_db_user: zukunft
+# the login of the owner of the tables <zukunft_db_user>_setup, the same file as in script/server_admin.sh
+zukunft_db_setup_env: /etc/zukunft/db_setup.env
 zukunft_db_host: localhost
 zukunft_db_port: "{{ {'postgres': 5432, 'mariadb': 3306}[zukunft_db] }}"
 # the socket that the role uses to create the mariadb user as the mariadb root of Debian
 zukunft_mariadb_socket: /run/mysqld/mysqld.sock
+# only for a test pod: user@host of the prod server whose database script/copy_prod_db.sh copies (docs/deployment.md)
+zukunft_prod_db_ssh: ""
 
 # use the database as cache and the max age of a data cache, as in .env.example
 zukunft_cache: database

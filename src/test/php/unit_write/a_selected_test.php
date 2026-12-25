@@ -432,12 +432,13 @@ class a_selected_test extends all_unit_tests
         //new pinned_pages_tests()->run($this);
         // the ansible role and install.sh run the same scripts, ending with the check of the installed pod and its pages
         // and the role writes the pages of the pinned views in every initial install
+        // and the copy of the prod database to test and the rules of the web application firewall
         new install_steps_tests()->run($this);
         // the server admin page and its script, which refuses the write of the pinned pages during a maintenance
         //new server_admin_tests()->run($this);
         // the check of one answer of a page and the pages that bin/pod_check.php calls, the admin views with the
-        // title of the start view
-        //new pod_check_tests()->run($this);
+        // title of the start view, and the request that the web application firewall must refuse
+        new pod_check_tests()->run($this);
         // the results of the test groups that run beside the unit tests and the view tests of each group
         // and the timeout limit times the parallel groups
         // and the detail of a calculator step in the progress line, built only if the line is written
