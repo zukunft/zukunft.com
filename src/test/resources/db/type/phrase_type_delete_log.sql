@@ -17,6 +17,11 @@ BEGIN
 END
 $$ LANGUAGE plpgsql;
 
+PREPARE phrase_type_delete_log_call
+        (bigint, smallint, smallint, text, bigint) AS
+SELECT phrase_type_delete_log
+        ($1,$2,$3,$4,$5);
+
 SELECT phrase_type_delete_log
        (1::bigint,
         3::smallint,

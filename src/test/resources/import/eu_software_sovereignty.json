@@ -1,12 +1,12 @@
 {
   "version": "0.0.3",
-  "data_version": "0.0.1",
-  "time": "2026-06-30 12:00:00",
+  "data_version": "0.0.2",
+  "time": "2026-12-22 12:00:00",
   "user": "Timon",
   "selection": [
     "EU software sovereignty"
   ],
-  "description": "Quantifies how independent the EU/EFTA could become from US-controlled software, per application sector, if digital-sovereignty policy is taken seriously after Trump v. Slaughter (2026). Independence is modelled on two separate axes: license sovereignty (is the code/model freely licensed and forkable, hence not US-switchable) and governance sovereignty (do stewardship, roadmap and funding sit in EU/EFTA hands). Current shares carry a source; 3- and 5-year min/likely/max projections and per-year market sizes carry 'assumed' with a numeric confidence (0-1) so weak assumptions surface later. All content in English per project convention. Sector share = realistically-expectable share of non-US-controlled solutions (actual substitution reading, not mere technical replaceability).",
+  "description": "Quantifies how independent the EU/EFTA could become from US-controlled software, per application sector, if digital-sovereignty policy is taken seriously after Trump v. Slaughter (2026). Independence is modelled on two separate axes: license sovereignty (is the code/model freely licensed and forkable, hence not US-switchable) and governance sovereignty (do stewardship, roadmap and funding sit in EU/EFTA hands). Current shares carry a source; 3- and 5-year min/likely/max projections and per-year market sizes carry 'assumed' with a numeric confidence (0-1) so weak assumptions surface later. All content in English per project convention. Sector share = realistically-expectable share of non-US-controlled solutions (actual substitution reading, not mere technical replaceability). The economic value of open-source software is stated as the supply-side cost to recreate it once and the demand-side cost if every firm had to rebuild it, and as the GDP effect of 10 percent more contributions in the EU. The exposure of a provider to the US CLOUD Act is stated as triples based on the report of the Swiss Federal Office of Justice; the claims of the author's forum comments on closed source are triples that name the author's comments as their origin.",
   "words": [
     {
       "name": "software",
@@ -976,6 +976,136 @@
           "type": "wikipedia"
         }
       ]
+    },
+    {
+      "name": "union"
+    },
+    {
+      "name": "political"
+    },
+    {
+      "name": "Europe"
+    },
+    {
+      "name": "world"
+    },
+    {
+      "name": "value"
+    },
+    {
+      "name": "supply"
+    },
+    {
+      "name": "demand"
+    },
+    {
+      "name": "investment"
+    },
+    {
+      "name": "contribution"
+    },
+    {
+      "name": "change"
+    },
+    {
+      "name": "GDP"
+    },
+    {
+      "name": "annual"
+    },
+    {
+      "name": "variance"
+    },
+    {
+      "name": "low"
+    },
+    {
+      "name": "high"
+    },
+    {
+      "name": "trillion"
+    },
+    {
+      "name": "EUR"
+    },
+    {
+      "name": "USD"
+    },
+    {
+      "name": "2018"
+    },
+    {
+      "name": "provider"
+    },
+    {
+      "name": "foreign"
+    },
+    {
+      "name": "contact"
+    },
+    {
+      "name": "jurisdiction"
+    },
+    {
+      "name": "act",
+      "description": "a law passed by a parliament."
+    },
+    {
+      "name": "CLOUD",
+      "description": "acronym of Clarifying Lawful Overseas Use of Data, the title of a US federal law of 2018; not the cloud of cloud computing."
+    },
+    {
+      "name": "GDPR",
+      "description": "the General Data Protection Regulation, the regulation of the European Union on information privacy.",
+      "refs": [
+        {
+          "name": "General_Data_Protection_Regulation",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q1172506",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
+      "name": "data"
+    },
+    {
+      "name": "disclosure"
+    },
+    {
+      "name": "customer"
+    },
+    {
+      "name": "encryption",
+      "description": "the process of transforming information in a way that, ideally, only authorized parties can decode.",
+      "refs": [
+        {
+          "name": "Encryption",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "backdoor",
+      "description": "a typically covert method of bypassing normal authentication or encryption in a computer system or a product.",
+      "refs": [
+        {
+          "name": "Backdoor_(computing)",
+          "type": "wikipedia"
+        }
+      ]
+    },
+    {
+      "name": "closed",
+      "description": "not accessible to the public, e.g. the source code of a program."
+    },
+    {
+      "name": "trust"
+    },
+    {
+      "name": "audit"
     }
   ],
   "triples": [
@@ -1274,6 +1404,208 @@
       "verb": "influences",
       "to": "community",
       "description": "thesis: once a format/program reaches a stable fixed point needing only maintenance, developer-community size stops being a moat, so a small EU steward can sustain it (cf. PostgreSQL, LaTeX). Subject-predicate-object triple structure is itself the candidate fixed point."
+    },
+    {
+      "name": "union (political)",
+      "from": "union",
+      "verb": "must be one of",
+      "to": "political"
+    },
+    {
+      "name": "European Union",
+      "from": "union (political)",
+      "verb": "of",
+      "to": "Europe"
+    },
+    {
+      "name": "variance low (system)",
+      "from": "variance",
+      "verb": "can be",
+      "to": "low"
+    },
+    {
+      "name": "variance high (system)",
+      "from": "variance",
+      "verb": "can be",
+      "to": "high"
+    },
+    {
+      "name": "GDP change",
+      "from": "change",
+      "verb": "of",
+      "to": "GDP"
+    },
+    {
+      "name": "software investment",
+      "from": "investment",
+      "verb": "of",
+      "to": "software"
+    },
+    {
+      "name": "open-source software",
+      "from": "software",
+      "verb": "can be",
+      "to": "open-source",
+      "description": "software whose source code is published under a licence that allows everybody to use, study, change and share it"
+    },
+    {
+      "name": "open-source software value",
+      "from": "value",
+      "verb": "of",
+      "to": "open-source software"
+    },
+    {
+      "name": "cloud provider",
+      "from": "provider",
+      "verb": "of",
+      "to": "cloud",
+      "description": "a company that stores or processes the data of its customers on its own servers."
+    },
+    {
+      "name": "US provider",
+      "from": "cloud provider",
+      "verb": "of",
+      "to": "US",
+      "description": "a cloud provider that is a company under US law."
+    },
+    {
+      "name": "foreign provider",
+      "from": "cloud provider",
+      "verb": "kind of",
+      "to": "foreign",
+      "description": "a cloud provider that is not a company under US law."
+    },
+    {
+      "name": "minimum contact",
+      "from": "contact",
+      "verb": "kind of",
+      "to": "minimum",
+      "description": "the connection to the US that a US court needs for its jurisdiction over a foreign company, e.g. a US holding, subsidiary or branch, and possibly already the advertising of the services in the US; the interpretation is up to the US courts."
+    },
+    {
+      "name": "foreign provider with US contact",
+      "from": "foreign provider",
+      "verb": "with",
+      "to": "minimum contact"
+    },
+    {
+      "name": "US jurisdiction",
+      "from": "jurisdiction",
+      "verb": "of",
+      "to": "US"
+    },
+    {
+      "name": "CLOUD Act",
+      "from": "act",
+      "verb": "of",
+      "to": "CLOUD",
+      "description": "a United States federal law enacted in 2018 that regulates the access of the US law enforcement to electronic data held by a provider under US jurisdiction.",
+      "refs": [
+        {
+          "name": "CLOUD_Act",
+          "type": "wikipedia"
+        },
+        {
+          "name": "Q50978284",
+          "type": "wikidata"
+        }
+      ]
+    },
+    {
+      "name": "data disclosure",
+      "from": "disclosure",
+      "verb": "of",
+      "to": "data",
+      "description": "the handing over of stored data to a law enforcement authority."
+    },
+    {
+      "name": "customer encryption",
+      "from": "encryption",
+      "verb": "of",
+      "to": "customer",
+      "description": "the data is encrypted on the computer of the customer before it is sent to the provider, so the provider has no key."
+    },
+    {
+      "name": "closed-source",
+      "from": "source",
+      "verb": "kind of",
+      "to": "closed",
+      "description": "the source code of a program is not published."
+    },
+    {
+      "name": "closed-source software",
+      "from": "software",
+      "verb": "can be",
+      "to": "closed-source"
+    },
+    {
+      "name": "software audit",
+      "from": "audit",
+      "verb": "of",
+      "to": "software",
+      "description": "the check of what a program really does, e.g. by reading its source code and compiling it."
+    },
+    {
+      "name": "US provider is subject to US jurisdiction",
+      "from": "US provider",
+      "verb": "is part of",
+      "to": "US jurisdiction",
+      "description": "the CLOUD Act applies to companies under US law; they must preserve the data on their servers and hand it over on request of the responsible US law enforcement authority, no matter if it is stored in the US or abroad (Federal Office of Justice 2021, chapter 3.2.1)."
+    },
+    {
+      "name": "foreign provider with US contact can be subject to US jurisdiction",
+      "from": "foreign provider with US contact",
+      "verb": "can be part of",
+      "to": "US jurisdiction",
+      "description": "a company with a holding, a subsidiary or a branch in the US can be affected, under circumstances even a foreign cloud provider that advertises its services in the US; only a foreign provider without such a minimum contact gets no new duty (Federal Office of Justice 2021, chapter 3.2.1)."
+    },
+    {
+      "name": "CLOUD Act applies to US jurisdiction",
+      "from": "CLOUD Act",
+      "verb": "is part of",
+      "to": "US jurisdiction"
+    },
+    {
+      "name": "CLOUD Act enables data disclosure",
+      "from": "CLOUD Act",
+      "verb": "enables",
+      "to": "data disclosure",
+      "description": "the disclosure does not depend on the place where the data is stored, and only the provider, neither the affected person nor the foreign state, can challenge the order (Federal Office of Justice 2021, chapter 3.2.1)."
+    },
+    {
+      "name": "CLOUD Act conflicts with the GDPR",
+      "from": "CLOUD Act",
+      "verb": "competes with",
+      "to": "GDPR",
+      "description": "a disclosure based on the CLOUD Act is compatible with the Swiss and the European data protection law only in specific exceptional cases (Federal Office of Justice 2021, chapter 7); this supports the statement of the author's forum comments that a US provider in Europe has to break either the US or the European law."
+    },
+    {
+      "name": "customer encryption limits data disclosure",
+      "from": "customer encryption",
+      "verb": "limits",
+      "to": "data disclosure",
+      "description": "the CLOUD Act contains no duty to decrypt, so a provider cannot be forced to decrypt data that the customer has encrypted; if the provider holds the key, an access of the US authorities cannot be excluded (Federal Office of Justice 2021, chapter 6.2)."
+    },
+    {
+      "name": "CLOUD Act backdoor claim",
+      "from": "CLOUD Act",
+      "verb": "can cause",
+      "to": "backdoor",
+      "description": "the author's forum comments argue that because of the CLOUD Act all US closed-source software should contain a backdoor; the report that the comments cite does not support this: it describes a duty to hand over stored data and finds no duty to decrypt (Federal Office of Justice 2021, chapters 3.2.1 and 6.2)."
+    },
+    {
+      "name": "closed source cannot be trusted",
+      "from": "closed-source software",
+      "verb": "limits",
+      "to": "trust",
+      "description": "the author's forum comments argue that without the source code nobody can know whether a product is really free and safe, so open source is a necessary base of trust; a qualitative claim without a number."
+    },
+    {
+      "name": "open source allows a software audit",
+      "from": "open-source software",
+      "verb": "enables",
+      "to": "software audit",
+      "description": "the author's forum comments argue that with the source code everybody, or somebody trusted, can check and compile what a program does."
     }
   ],
   "sources": [
@@ -1306,6 +1638,22 @@
       "name": "ETH Apertus 2025",
       "description": "ETH Zurich, 2 Sep 2025: Apertus, Switzerland's first large-scale open multilingual LLM by EPFL/ETH Zurich/CSCS; architecture, weights, training data and methods fully open; 8B and 70B; Apache 2.0; trained on 15T tokens, 1000+ languages.",
       "url": "https://ethz.ch/en/news-and-events/eth-news/news/2025/09/press-release-apertus-a-fully-open-transparent-multilingual-language-model.html"
+    },
+    {
+      "name": "Blind et al. (2021) The impact of Open Source Software and Hardware on the EU economy",
+      "description": "Blind, K., Böhm, M., Grzegorzewska, P., Katz, A., Muto, S., Pätsch, S., Schubert, T. (2021): The impact of Open Source Software and Hardware on technological independence, competitiveness and innovation in the EU economy. Final study report for the European Commission, DG CONNECT. Companies located in the EU invested around 1 billion EUR in open-source software in 2018, which resulted in an impact on the European economy of between 65 and 95 billion EUR; the cost-benefit ratio is above 1:4; an increase of 10 percent of the open-source contributions would annually generate an additional 0.4 to 0.6 percent GDP and more than 600 additional ICT start-ups; by procuring open-source instead of proprietary software the public sector could reduce the total cost of ownership and avoid vendor lock-in.",
+      "doi": "10.2759/430161",
+      "url": "https://digital-strategy.ec.europa.eu/en/library/study-about-impact-open-source-software-and-hardware-technological-independence-competitiveness-and"
+    },
+    {
+      "name": "Hoffmann, Nagle & Zhou (2024) The Value of Open Source Software",
+      "description": "Hoffmann, M., Nagle, F., Zhou, Y. (2024): The Value of Open Source Software. Harvard Business School Strategy Unit Working Paper 24-038, not peer reviewed. Based on the Census II of free and open source software and BuiltWith: the supply-side value, the cost to recreate the most widely used open-source software once, is 4.15 billion USD, while the demand-side value, the cost if every firm had to rebuild the open-source software it uses, is 8.8 trillion USD; firms would need to spend 3.5 times more on software than they currently do if open-source software did not exist.",
+      "url": "https://papers.ssrn.com/abstract=4693148"
+    },
+    {
+      "name": "Federal Office of Justice (2021) report on the US CLOUD Act",
+      "description": "Swiss Federal Office of Justice (Bundesamt für Justiz), 17 September 2021: Bericht zum US CLOUD Act, BJ-D-443E3401/32, 51 pages, in German. The CLOUD Act obliges providers with a minimum contact to the US to hand over stored data independent of the storage place; a disclosure is compatible with the Swiss and European data protection law only in specific exceptional cases; the act contains no duty to decrypt. Retrieved 2026-12-22.",
+      "url": "https://www.newsd.admin.ch/newsd/message/attachments/92795.pdf"
     }
   ],
   "values": [
@@ -2663,6 +3011,149 @@
         "assumed"
       ],
       "number": "0.15"
+    },
+    {
+      "words": [
+        "open-source software value",
+        "supply",
+        "world",
+        "billion",
+        "USD"
+      ],
+      "number": "4.15",
+      "source": "Hoffmann, Nagle & Zhou (2024) The Value of Open Source Software",
+      "description": "the supply-side value: the cost to recreate the widely used open-source software once, at the global average wage of the developers"
+    },
+    {
+      "words": [
+        "open-source software value",
+        "supply",
+        "world",
+        "billion",
+        "USD",
+        "variance low (system)"
+      ],
+      "number": "1.22",
+      "source": "Hoffmann, Nagle & Zhou (2024) The Value of Open Source Software",
+      "description": "the supply-side value at the average wage of a developer in India"
+    },
+    {
+      "words": [
+        "open-source software value",
+        "supply",
+        "world",
+        "billion",
+        "USD",
+        "variance high (system)"
+      ],
+      "number": "6.22",
+      "source": "Hoffmann, Nagle & Zhou (2024) The Value of Open Source Software",
+      "description": "the supply-side value at the average wage of a developer in the United States"
+    },
+    {
+      "words": [
+        "open-source software value",
+        "demand",
+        "world",
+        "trillion",
+        "USD"
+      ],
+      "number": "8.8",
+      "source": "Hoffmann, Nagle & Zhou (2024) The Value of Open Source Software",
+      "description": "the demand-side value: the cost if each firm had to rebuild the open-source software it uses, at the global average wage of the developers; a hypothetical replacement cost and not a measured benefit"
+    },
+    {
+      "words": [
+        "open-source software value",
+        "demand",
+        "world",
+        "trillion",
+        "USD",
+        "variance low (system)"
+      ],
+      "number": "2.59",
+      "source": "Hoffmann, Nagle & Zhou (2024) The Value of Open Source Software",
+      "description": "the demand-side value at the average wage of a developer in India"
+    },
+    {
+      "words": [
+        "open-source software value",
+        "demand",
+        "world",
+        "trillion",
+        "USD",
+        "variance high (system)"
+      ],
+      "number": "13.18",
+      "source": "Hoffmann, Nagle & Zhou (2024) The Value of Open Source Software",
+      "description": "the demand-side value at the average wage of a developer in the United States"
+    },
+    {
+      "words": [
+        "open-source software value",
+        "European Union",
+        "2018",
+        "billion",
+        "EUR",
+        "variance low (system)"
+      ],
+      "number": "65",
+      "source": "Blind et al. (2021) The impact of Open Source Software and Hardware on the EU economy",
+      "description": "the impact of open-source software on the economy of all EU member states; a benefit of open-source software, i.e. a value that proprietary software would not create, not a cost of proprietary software"
+    },
+    {
+      "words": [
+        "open-source software value",
+        "European Union",
+        "2018",
+        "billion",
+        "EUR",
+        "variance high (system)"
+      ],
+      "number": "95",
+      "source": "Blind et al. (2021) The impact of Open Source Software and Hardware on the EU economy",
+      "description": "the impact of open-source software on the economy of all EU member states; a benefit of open-source software, not a cost of proprietary software"
+    },
+    {
+      "words": [
+        "open-source software",
+        "software investment",
+        "European Union",
+        "2018",
+        "billion",
+        "EUR"
+      ],
+      "number": "1",
+      "source": "Blind et al. (2021) The impact of Open Source Software and Hardware on the EU economy",
+      "description": "around 1 billion EUR invested in open-source software by the companies located in the EU, the input that created the impact of 65 to 95 billion EUR"
+    },
+    {
+      "words": [
+        "open-source software",
+        "contribution",
+        "GDP change",
+        "European Union",
+        "annual",
+        "percent",
+        "variance low (system)"
+      ],
+      "number": "0.004",
+      "source": "Blind et al. (2021) The impact of Open Source Software and Hardware on the EU economy",
+      "description": "the additional GDP per year if the open-source contributions increase by 10 percent; a benefit of open-source software, not a cost of proprietary software"
+    },
+    {
+      "words": [
+        "open-source software",
+        "contribution",
+        "GDP change",
+        "European Union",
+        "annual",
+        "percent",
+        "variance high (system)"
+      ],
+      "number": "0.006",
+      "source": "Blind et al. (2021) The impact of Open Source Software and Hardware on the EU economy",
+      "description": "the additional GDP per year if the open-source contributions increase by 10 percent; a benefit of open-source software, not a cost of proprietary software"
     }
   ]
 }

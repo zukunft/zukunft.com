@@ -38,6 +38,7 @@ use Zukunft\ZukunftCom\main\php\cfg\application;
 use Zukunft\ZukunftCom\main\php\cfg\const\def;
 use Zukunft\ZukunftCom\main\php\cfg\const\files;
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\db\db_check;
 use Zukunft\ZukunftCom\main\php\cfg\import\import_file;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox;
 use Zukunft\ZukunftCom\main\php\cfg\system\ip_range;
@@ -53,12 +54,14 @@ use Zukunft\ZukunftCom\main\php\shared\types\job_types;
 use Zukunft\ZukunftCom\test\php\const\files as test_files;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 use Zukunft\ZukunftCom\test\php\create\test_db_load;
+use Zukunft\ZukunftCom\test\php\test_app;
 use Zukunft\ZukunftCom\test\php\unit\lib_tests;
 use Zukunft\ZukunftCom\test\php\unit_read\all_unit_read_tests;
 use Zukunft\ZukunftCom\test\php\utils\all_tests;
 use const Zukunft\ZukunftCom\test\php\utils\ERROR_LIMIT;
 use const Zukunft\ZukunftCom\test\php\utils\INTEGRATION_TEST;
 
+include_once paths::DB . 'db_check.php';
 include_once paths::MODEL_CONST . 'def.php';
 include_once paths::MODEL_IMPORT . 'import_file.php';
 include_once paths::MODEL_SYSTEM . 'ip_range.php';
@@ -71,6 +74,7 @@ include_once paths::SHARED_ENUM . 'user_profiles.php';
 include_once paths::SHARED . 'library.php';
 include_once test_paths::CONST . 'files.php';
 include_once test_paths::CREATE . 'test_db_load.php';
+include_once TEST_PHP_PATH . 'test_app.php';
 //include_once test_paths::UTILS . 'all_tests.php';
 include_once test_paths::UNIT . 'lib_tests.php';
 include_once test_paths::UNIT_READ . 'all_unit_read_tests.php';
@@ -185,6 +189,7 @@ class all_unit_write_tests extends all_unit_read_tests
                 new job_write_tests()->run($t);
                 new job_write_tests()->run_list($t);
                 new job_write_tests()->run_value_chain($t);
+                new job_write_tests()->run_status_report($t);
                 new view_write_tests()->run($t);
                 new view_relation_write_tests()->run($this);
                 new view_link_write_tests()->run($this);
@@ -239,8 +244,7 @@ class all_unit_write_tests extends all_unit_read_tests
     }
 
     /**
-     * recreate the database to test the database setup script
-     * TODO Prio 1 make sure that this can never be called in PROD
+     * recreate the database to test the database setup script or end the script if the database may not be reset
      *
      * @param user_message $msg to collect the messages that should be shown to the user immediately
      * @return void
@@ -249,6 +253,24 @@ class all_unit_write_tests extends all_unit_read_tests
     {
         global $db_con;
 
+        if (new db_check()->check_reset($db_con, $msg)) {
+            $this->db_recreate($msg);
+        } else {
+            test_app::stop_refused_reset($msg);
+        }
+    }
+
+    /**
+     * recreate the database without a check, so called only by run_db_recreate
+     *
+     * @param user_message $msg to collect the messages that should be shown to the user immediately
+     * @return void
+     */
+    private function db_recreate(user_message $msg): void
+    {
+        global $db_con;
+        global $sys;
+
         // start the test section (ts)
         $ts = 'db write database recreation ';
         $this->header($ts);
@@ -256,10 +278,10 @@ class all_unit_write_tests extends all_unit_read_tests
         // create the testing users (needed for the reset db only run)
         $this->set_users();
 
-        // drop all old database tables (the least dependent tables first)
-        foreach (def::DB_TABLE_LIST as $table_name) {
-            $db_con->drop_table($table_name, $msg);
-        }
+        // drop all old database tables (the least dependent tables first), also of the sys_log, whose entries go to
+        // the text error log until setup_db has filled it again
+        $sys->sys_log_ready = false;
+        $db_con->drop_table_list(def::DB_TABLE_LIST, $msg);
         // recreate the database as the virtual system user,
         // because this is a system call
         $setup_msg = new user_message(user::system());
@@ -268,6 +290,10 @@ class all_unit_write_tests extends all_unit_read_tests
         // the converted XBRL fileset of ABB 2013 is imported by setup_db itself as its last import
         // (import_file::import_xbrl_data), so a pod and every development reset have the same data
         // and the workflow tests do not depend on whether reset_db.php or test.php has run before
+
+        // the 0.0.2 sample is part of every reset, so that the tests before and after the reset of the next run
+        // e.g. the pages with all phrases of the unit tests read the same data
+        new import_write_tests()->run_v002_sample($this);
 
         // the complete database recreation above is a known one-time heavy operation, so reset the
         // section timer to avoid charging its duration to the next test section as a false timeout

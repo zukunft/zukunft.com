@@ -6,7 +6,6 @@ CREATE PROCEDURE component_delete_log
      _component_name               text,
      _component_id                 bigint,
      _field_id_component_name_user smallint)
-
 BEGIN
 
     INSERT INTO changes ( user_id, change_action_id, change_field_id,              old_value,                   row_id)
@@ -29,6 +28,9 @@ BEGIN
      WHERE component_id = _component_id;
 
 END;
+
+PREPARE component_delete_log_call FROM
+    'SELECT component_delete_log (?,?,?,?,?,?)';
 
 SELECT component_delete_log
        (3,

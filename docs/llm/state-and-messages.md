@@ -671,7 +671,7 @@ Keep this removal: a page that passes the foreign `u` on shows the notice again
 on every following page. A user
 that is shown or changed is therefore never named by `u`, but by `ue`
 (`url_var::USER_TO_EDIT`, human `user_to_edit`). The views of
-`views::USER_TO_EDIT_MASKS_IDS` (the user page, the admin user add, edit
+`views::USER_TO_EDIT_MASKS_CODE_IDS` (the user page, the admin user add, edit
 and delete and the activation page of the mail link) select their user by `ue`; the other views of a user (config, jobs,
 quarantine, own changes) show the logged-in user and select no user
 (`url_var::id_var`). The url builders keep writing `url_var::ID`,
@@ -701,9 +701,10 @@ secret; such a call needs no anti csrf token, because the frontend has checked t
 token of the form of the visitor before. Without the secret, e.g. on a pod whose
 `.env` has none, a call of the pod is answered for the anonymous user of the ip of
 the pod, which over the web is never the local admin of the same ip
-(`user::reset_to_anonymous`). The secret is sent only to `THIS_URL`, which must
+(`user::reset_to_anonymous`). The secret is sent only to the server of `THIS_URL`,
+the same scheme, host and port (`rest_call::frontend_headers`), which must
 therefore be the pod itself and never a proxy of another host
-(docs/llm/log/2026-12-10_pod_secret.md).
+(docs/llm/dev-log/2026-12-10_pod_secret.md).
 
 The back part (`9`-prefixed params) only names the page to return to, so it is
 no part of the page cache key (`url_var::without_back`): a page called e.g. from
@@ -722,6 +723,12 @@ never from the url, like everywhere else. A render without a php session (a
 workflow test or a page refresh job) has no key of its own, so a page that shows
 a user is rendered live there instead of becoming the standard page of everybody
 (`frontend::shows_personal_page`).
+
+On a pod with a cache user (docs/install.md) a visitor gets a cached standard page
+from a connection that can read only these pages (`frontend::public_page_or_null`).
+A new url or session var that changes the page of a visitor without being part of
+the page cache key must be added to `frontend::URL_VARS_NOT_PUBLIC` or
+`frontend::SESSION_VARS_NOT_PUBLIC`.
 
 ## Back-navigation parameter convention
 

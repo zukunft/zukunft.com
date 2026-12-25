@@ -364,7 +364,33 @@
       "description": "the output that the world loses each year because people are ill; the base phrase of the health loss calculator with its lists and texts",
       "from": "loss",
       "verb": "of",
-      "to": "health"
+      "to": "health",
+      "translations": {
+        "de": {
+          "name": "Verlust durch Krankheit",
+          "description": "die Wirtschaftsleistung, die der Welt jedes Jahr verloren geht, weil Menschen krank sind; die Basisphrase des Rechners für den Verlust durch Krankheit mit seinen Listen und Texten"
+        },
+        "it": {
+          "name": "perdita da malattia",
+          "description": "la produzione che il mondo perde ogni anno perché le persone sono malate; la frase base del calcolatore della perdita da malattia con le sue liste e i suoi testi"
+        },
+        "fr": {
+          "name": "perte due à la maladie",
+          "description": "la production que le monde perd chaque année parce que des personnes sont malades ; la phrase de base du calculateur de la perte due à la maladie avec ses listes et ses textes"
+        },
+        "es": {
+          "name": "pérdida por enfermedad",
+          "description": "la producción que el mundo pierde cada año porque las personas están enfermas; la frase base de la calculadora de la pérdida por enfermedad con sus listas y textos"
+        },
+        "zh": {
+          "name": "疾病损失",
+          "description": "世界每年因人们患病而损失的产出；疾病损失计算器的基础短语，包含其列表和文本"
+        },
+        "ar": {
+          "name": "خسارة بسبب المرض",
+          "description": "الناتج الذي يخسره العالم كل عام لأن الناس مرضى؛ العبارة الأساسية لحاسبة الخسارة بسبب المرض مع قوائمها ونصوصها"
+        }
+      }
     },
     {
       "name": "health loss 2026",
@@ -372,586 +398,2662 @@
       "from": "health loss",
       "verb": "kind of",
       "to": "example",
-      "view": "Calculator"
+      "view": "Calculator",
+      "translations": {
+        "de": {
+          "name": "Verlust durch Krankheit 2026",
+          "description": "die Seitenphrase des Rechners für den Verlust durch Krankheit, die die Listen und die Texte der Seite über Verlust durch Krankheit findet"
+        },
+        "it": {
+          "name": "perdita da malattia 2026",
+          "description": "la frase della pagina del calcolatore della perdita da malattia, che trova le liste e i testi della pagina tramite perdita da malattia"
+        },
+        "fr": {
+          "name": "perte due à la maladie 2026",
+          "description": "la phrase de page du calculateur de la perte due à la maladie, qui trouve les listes et les textes de la page par perte due à la maladie"
+        },
+        "es": {
+          "name": "pérdida por enfermedad 2026",
+          "description": "la frase de página de la calculadora de la pérdida por enfermedad, que encuentra las listas y los textos de la página a través de pérdida por enfermedad"
+        },
+        "zh": {
+          "name": "疾病损失 2026",
+          "description": "疾病损失计算器的页面短语，通过疾病损失查找页面的列表和文本"
+        },
+        "ar": {
+          "name": "خسارة بسبب المرض 2026",
+          "description": "عبارة صفحة حاسبة الخسارة بسبب المرض، التي تجد قوائم الصفحة ونصوصها عبر خسارة بسبب المرض"
+        }
+      }
     },
     {
       "name": "health loss calculator",
       "description": "the loss calculator makes the health row of the start page more precise by the output that ill health costs",
       "from": "health loss 2026",
       "verb": "refines",
-      "to": "health"
+      "to": "health",
+      "translations": {
+        "de": {
+          "name": "Rechner für den Verlust durch Krankheit",
+          "description": "der Verlustrechner präzisiert die Zeile Gesundheit der Startseite durch die Wirtschaftsleistung, die Krankheit kostet"
+        },
+        "it": {
+          "name": "calcolatore della perdita da malattia",
+          "description": "il calcolatore della perdita precisa la riga salute della pagina iniziale con la produzione che la cattiva salute costa"
+        },
+        "fr": {
+          "name": "calculateur de la perte due à la maladie",
+          "description": "le calculateur de perte précise la ligne santé de la page d'accueil par la production que coûte la mauvaise santé"
+        },
+        "es": {
+          "name": "calculadora de la pérdida por enfermedad",
+          "description": "la calculadora de pérdida precisa la fila salud de la página de inicio mediante la producción que cuesta la mala salud"
+        },
+        "zh": {
+          "name": "疾病损失计算器",
+          "description": "损失计算器通过健康不佳造成的产出损失使首页健康行更加精确"
+        },
+        "ar": {
+          "name": "حاسبة الخسارة بسبب المرض",
+          "description": "تجعل حاسبة الخسارة صف الصحة في الصفحة الرئيسية أكثر دقة من خلال الناتج الذي يكلّفه اعتلال الصحة"
+        }
+      }
     },
     {
       "name": "health loss calculator measure",
       "description": "the loss calculator explains the potential loss of the health row of the start page and not its potential gain",
       "from": "health loss 2026",
       "verb": "refines",
-      "to": "potential loss"
+      "to": "potential loss",
+      "translations": {
+        "de": {
+          "name": "Messgröße des Rechners für den Verlust durch Krankheit",
+          "description": "der Verlustrechner erklärt den potenziellen Verlust der Zeile Gesundheit der Startseite und nicht ihren potenziellen Gewinn"
+        },
+        "it": {
+          "name": "grandezza del calcolatore della perdita da malattia",
+          "description": "il calcolatore della perdita spiega la perdita potenziale della riga salute della pagina iniziale e non il suo guadagno potenziale"
+        },
+        "fr": {
+          "name": "grandeur du calculateur de la perte due à la maladie",
+          "description": "le calculateur de perte explique la perte potentielle de la ligne santé de la page d'accueil et non son gain potentiel"
+        },
+        "es": {
+          "name": "magnitud de la calculadora de la pérdida por enfermedad",
+          "description": "la calculadora de pérdida explica la pérdida potencial de la fila salud de la página de inicio y no su ganancia potencial"
+        },
+        "zh": {
+          "name": "疾病损失计算器度量",
+          "description": "损失计算器解释首页健康行的潜在损失，而非其潜在增益"
+        },
+        "ar": {
+          "name": "مقياس حاسبة الخسارة بسبب المرض",
+          "description": "تشرح حاسبة الخسارة الخسارة المحتملة لصف الصحة في الصفحة الرئيسية وليس مكسبها المحتمل"
+        }
+      }
     },
     {
       "name": "health loss lost labour",
       "description": "the share of the potential working time of the world that ill health takes away by sick days, by a reduced productivity at work and by workers who die early",
       "from": "labour",
       "verb": "of",
-      "to": "health loss"
+      "to": "health loss",
+      "translations": {
+        "de": {
+          "name": "verlorene Arbeitszeit des Verlusts durch Krankheit",
+          "description": "der Anteil der potenziellen Arbeitszeit der Welt, den Krankheit durch Krankheitstage, durch eine verminderte Produktivität bei der Arbeit und durch früh sterbende Erwerbstätige wegnimmt"
+        },
+        "it": {
+          "name": "tempo di lavoro perso della perdita da malattia",
+          "description": "la quota del tempo di lavoro potenziale del mondo che la cattiva salute sottrae con i giorni di malattia, con una produttività ridotta al lavoro e con i lavoratori che muoiono precocemente"
+        },
+        "fr": {
+          "name": "temps de travail perdu de la perte due à la maladie",
+          "description": "la part du temps de travail potentiel du monde que la mauvaise santé enlève par les jours de maladie, par une productivité réduite au travail et par les travailleurs qui meurent prématurément"
+        },
+        "es": {
+          "name": "tiempo de trabajo perdido de la pérdida por enfermedad",
+          "description": "la proporción del tiempo de trabajo potencial del mundo que la mala salud quita por los días de baja por enfermedad, por una productividad reducida en el trabajo y por los trabajadores que mueren prematuramente"
+        },
+        "zh": {
+          "name": "疾病损失丧失工时",
+          "description": "健康不佳因病假、工作效率下降以及劳动者过早死亡而夺走的世界潜在工作时间份额"
+        },
+        "ar": {
+          "name": "وقت العمل المفقود للخسارة بسبب المرض",
+          "description": "حصة وقت العمل المحتمل في العالم التي ينتزعها اعتلال الصحة بأيام المرض وبانخفاض الإنتاجية في العمل وبالعاملين الذين يموتون مبكرًا"
+        }
+      }
     },
     {
       "name": "health loss spending",
       "description": "the spending on health as share of the world GDP",
       "from": "health spending",
       "verb": "of",
-      "to": "health loss"
+      "to": "health loss",
+      "translations": {
+        "de": {
+          "name": "Gesundheitsausgaben des Verlusts durch Krankheit",
+          "description": "die Ausgaben für Gesundheit als Anteil am Welt-BIP"
+        },
+        "it": {
+          "name": "spesa sanitaria della perdita da malattia",
+          "description": "la spesa per la salute come quota del PIL mondiale"
+        },
+        "fr": {
+          "name": "dépenses de santé de la perte due à la maladie",
+          "description": "les dépenses de santé en part du PIB mondial"
+        },
+        "es": {
+          "name": "gasto sanitario de la pérdida por enfermedad",
+          "description": "el gasto en salud como proporción del PIB mundial"
+        },
+        "zh": {
+          "name": "疾病损失卫生支出",
+          "description": "卫生支出占世界国内生产总值的份额"
+        },
+        "ar": {
+          "name": "الإنفاق الصحي للخسارة بسبب المرض",
+          "description": "الإنفاق على الصحة كحصة من الناتج المحلي الإجمالي العالمي"
+        }
+      }
     },
     {
       "name": "health loss avoidable share",
       "description": "the share of the health spending that brings no or minimal health gain and could be avoided",
       "from": "share",
       "verb": "of",
-      "to": "health loss spending"
+      "to": "health loss spending",
+      "translations": {
+        "de": {
+          "name": "vermeidbarer Anteil des Verlusts durch Krankheit",
+          "description": "der Anteil der Gesundheitsausgaben, der keinen oder nur minimalen Gesundheitsgewinn bringt und vermieden werden könnte"
+        },
+        "it": {
+          "name": "quota evitabile della perdita da malattia",
+          "description": "la quota della spesa sanitaria che non porta alcun beneficio per la salute o solo un beneficio minimo e che potrebbe essere evitata"
+        },
+        "fr": {
+          "name": "part évitable de la perte due à la maladie",
+          "description": "la part des dépenses de santé qui n'apporte aucun gain de santé ou un gain minime et pourrait être évitée"
+        },
+        "es": {
+          "name": "cuota evitable de la pérdida por enfermedad",
+          "description": "la proporción del gasto sanitario que no aporta ninguna ganancia de salud o solo una mínima y que podría evitarse"
+        },
+        "zh": {
+          "name": "疾病损失可避免份额",
+          "description": "卫生支出中没有带来或只带来极少健康收益、本可避免的份额"
+        },
+        "ar": {
+          "name": "الحصة القابلة للتجنب للخسارة بسبب المرض",
+          "description": "الحصة من الإنفاق الصحي التي لا تحقق مكسبًا صحيًا أو تحقق مكسبًا ضئيلًا وكان يمكن تجنبها"
+        }
+      }
     },
     {
       "name": "health loss labour cost",
       "description": "the output that the world loses each year by the labour input that ill health takes away, in trillion EUR",
       "from": "cost",
       "verb": "of",
-      "to": "health loss lost labour"
+      "to": "health loss lost labour",
+      "translations": {
+        "de": {
+          "name": "Arbeitskosten des Verlusts durch Krankheit",
+          "description": "die Wirtschaftsleistung, die der Welt jedes Jahr durch den Arbeitseinsatz verloren geht, den Krankheit wegnimmt, in Billionen EUR"
+        },
+        "it": {
+          "name": "costo del lavoro della perdita da malattia",
+          "description": "la produzione che il mondo perde ogni anno a causa dell'input di lavoro che la cattiva salute sottrae, in mila miliardi di EUR"
+        },
+        "fr": {
+          "name": "coût du travail de la perte due à la maladie",
+          "description": "la production que le monde perd chaque année du fait de l'apport de travail que la mauvaise santé enlève, en billions d'EUR"
+        },
+        "es": {
+          "name": "coste laboral de la pérdida por enfermedad",
+          "description": "la producción que el mundo pierde cada año por el aporte de trabajo que la mala salud quita, en billones de EUR"
+        },
+        "zh": {
+          "name": "疾病损失劳动成本",
+          "description": "世界每年因健康不佳夺走劳动投入而损失的产出，单位为万亿 EUR"
+        },
+        "ar": {
+          "name": "تكلفة العمل للخسارة بسبب المرض",
+          "description": "الناتج الذي يخسره العالم كل عام بسبب مدخلات العمل التي ينتزعها اعتلال الصحة، بتريليونات EUR"
+        }
+      }
     },
     {
       "name": "health loss treatment cost",
       "description": "the avoidable treatment cost of the world in one year: the health spending that brings no or minimal health gain, in trillion EUR",
       "from": "cost",
       "verb": "of",
-      "to": "health loss avoidable share"
+      "to": "health loss avoidable share",
+      "translations": {
+        "de": {
+          "name": "Behandlungskosten des Verlusts durch Krankheit",
+          "description": "die vermeidbaren Behandlungskosten der Welt in einem Jahr: die Gesundheitsausgaben, die keinen oder nur minimalen Gesundheitsgewinn bringen, in Billionen EUR"
+        },
+        "it": {
+          "name": "costo delle cure della perdita da malattia",
+          "description": "il costo evitabile delle cure del mondo in un anno: la spesa sanitaria che non porta alcun beneficio per la salute o solo un beneficio minimo, in mila miliardi di EUR"
+        },
+        "fr": {
+          "name": "coût des traitements de la perte due à la maladie",
+          "description": "le coût évitable des traitements du monde en un an : les dépenses de santé qui n'apportent aucun gain de santé ou un gain minime, en billions d'EUR"
+        },
+        "es": {
+          "name": "coste de tratamiento de la pérdida por enfermedad",
+          "description": "el coste de tratamiento evitable del mundo en un año: el gasto sanitario que no aporta ninguna ganancia de salud o solo una mínima, en billones de EUR"
+        },
+        "zh": {
+          "name": "疾病损失治疗成本",
+          "description": "世界一年内可避免的治疗成本：没有带来或只带来极少健康收益的卫生支出，单位为万亿 EUR"
+        },
+        "ar": {
+          "name": "تكلفة العلاج للخسارة بسبب المرض",
+          "description": "تكلفة العلاج القابلة للتجنب في العالم خلال عام واحد: الإنفاق الصحي الذي لا يحقق مكسبًا صحيًا أو يحقق مكسبًا ضئيلًا، بتريليونات EUR"
+        }
+      }
     },
     {
       "name": "health loss labour cost share",
       "description": "the lost labour input as share of the world GDP: the lost share of the working time times the labour income share",
       "from": "share",
       "verb": "of",
-      "to": "health loss labour cost"
+      "to": "health loss labour cost",
+      "translations": {
+        "de": {
+          "name": "Anteil der Arbeitskosten des Verlusts durch Krankheit",
+          "description": "der verlorene Arbeitseinsatz als Anteil am Welt-BIP: der verlorene Anteil der Arbeitszeit mal die Lohnquote"
+        },
+        "it": {
+          "name": "quota del costo del lavoro della perdita da malattia",
+          "description": "l'input di lavoro perso come quota del PIL mondiale: la quota persa del tempo di lavoro per la quota del reddito da lavoro"
+        },
+        "fr": {
+          "name": "part du coût du travail de la perte due à la maladie",
+          "description": "l'apport de travail perdu en part du PIB mondial : la part perdue du temps de travail multipliée par la part du revenu du travail"
+        },
+        "es": {
+          "name": "cuota del coste laboral de la pérdida por enfermedad",
+          "description": "el aporte de trabajo perdido como proporción del PIB mundial: la proporción perdida del tiempo de trabajo multiplicada por la participación de las rentas del trabajo"
+        },
+        "zh": {
+          "name": "疾病损失劳动成本份额",
+          "description": "损失的劳动投入占世界国内生产总值的份额：损失的工作时间份额乘以劳动收入份额"
+        },
+        "ar": {
+          "name": "حصة تكلفة العمل للخسارة بسبب المرض",
+          "description": "مدخلات العمل المفقودة كحصة من الناتج المحلي الإجمالي العالمي: الحصة المفقودة من وقت العمل مضروبة في حصة دخل العمل"
+        }
+      }
     },
     {
       "name": "health loss treatment cost share",
       "description": "the avoidable treatment cost as share of the world GDP: the health spending share times its avoidable share",
       "from": "share",
       "verb": "of",
-      "to": "health loss treatment cost"
+      "to": "health loss treatment cost",
+      "translations": {
+        "de": {
+          "name": "Anteil der Behandlungskosten des Verlusts durch Krankheit",
+          "description": "die vermeidbaren Behandlungskosten als Anteil am Welt-BIP: der Anteil der Gesundheitsausgaben mal ihr vermeidbarer Anteil"
+        },
+        "it": {
+          "name": "quota del costo delle cure della perdita da malattia",
+          "description": "il costo evitabile delle cure come quota del PIL mondiale: la quota della spesa sanitaria per la sua quota evitabile"
+        },
+        "fr": {
+          "name": "part du coût des traitements de la perte due à la maladie",
+          "description": "le coût évitable des traitements en part du PIB mondial : la part des dépenses de santé multipliée par leur part évitable"
+        },
+        "es": {
+          "name": "cuota del coste de tratamiento de la pérdida por enfermedad",
+          "description": "el coste de tratamiento evitable como proporción del PIB mundial: la proporción del gasto sanitario multiplicada por su proporción evitable"
+        },
+        "zh": {
+          "name": "疾病损失治疗成本份额",
+          "description": "可避免的治疗成本占世界国内生产总值的份额：卫生支出份额乘以其可避免份额"
+        },
+        "ar": {
+          "name": "حصة تكلفة العلاج للخسارة بسبب المرض",
+          "description": "تكلفة العلاج القابلة للتجنب كحصة من الناتج المحلي الإجمالي العالمي: حصة الإنفاق الصحي مضروبة في حصته القابلة للتجنب"
+        }
+      }
     },
     {
       "name": "health loss share",
       "description": "the share of the world GDP that ill health costs each year: the lost labour input plus the avoidable treatment cost",
       "from": "share",
       "verb": "of",
-      "to": "health loss"
+      "to": "health loss",
+      "translations": {
+        "de": {
+          "name": "Anteil des Verlusts durch Krankheit",
+          "description": "der Anteil des Welt-BIP, den Krankheit jedes Jahr kostet: der verlorene Arbeitseinsatz plus die vermeidbaren Behandlungskosten"
+        },
+        "it": {
+          "name": "quota della perdita da malattia",
+          "description": "la quota del PIL mondiale che la cattiva salute costa ogni anno: l'input di lavoro perso più il costo evitabile delle cure"
+        },
+        "fr": {
+          "name": "part de la perte due à la maladie",
+          "description": "la part du PIB mondial que la mauvaise santé coûte chaque année : l'apport de travail perdu plus le coût évitable des traitements"
+        },
+        "es": {
+          "name": "cuota de la pérdida por enfermedad",
+          "description": "la proporción del PIB mundial que la mala salud cuesta cada año: el aporte de trabajo perdido más el coste de tratamiento evitable"
+        },
+        "zh": {
+          "name": "疾病损失份额",
+          "description": "健康不佳每年造成的损失占世界国内生产总值的份额：损失的劳动投入加上可避免的治疗成本"
+        },
+        "ar": {
+          "name": "حصة الخسارة بسبب المرض",
+          "description": "حصة الناتج المحلي الإجمالي العالمي التي يكلّفها اعتلال الصحة كل عام: مدخلات العمل المفقودة مضافًا إليها تكلفة العلاج القابلة للتجنب"
+        }
+      }
     },
     {
       "name": "field health loss lost labour",
       "from": "health loss lost labour",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld verlorene Arbeitszeit des Verlusts durch Krankheit"
+        },
+        "it": {
+          "name": "campo tempo di lavoro perso della perdita da malattia"
+        },
+        "fr": {
+          "name": "champ temps de travail perdu de la perte due à la maladie"
+        },
+        "es": {
+          "name": "campo tiempo de trabajo perdido de la pérdida por enfermedad"
+        },
+        "zh": {
+          "name": "疾病损失丧失工时字段"
+        },
+        "ar": {
+          "name": "حقل وقت العمل المفقود للخسارة بسبب المرض"
+        }
+      }
     },
     {
       "name": "field health loss spending",
       "from": "health loss spending",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Gesundheitsausgaben des Verlusts durch Krankheit"
+        },
+        "it": {
+          "name": "campo spesa sanitaria della perdita da malattia"
+        },
+        "fr": {
+          "name": "champ dépenses de santé de la perte due à la maladie"
+        },
+        "es": {
+          "name": "campo gasto sanitario de la pérdida por enfermedad"
+        },
+        "zh": {
+          "name": "疾病损失卫生支出字段"
+        },
+        "ar": {
+          "name": "حقل الإنفاق الصحي للخسارة بسبب المرض"
+        }
+      }
     },
     {
       "name": "field health loss avoidable share",
       "from": "health loss avoidable share",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld vermeidbarer Anteil des Verlusts durch Krankheit"
+        },
+        "it": {
+          "name": "campo quota evitabile della perdita da malattia"
+        },
+        "fr": {
+          "name": "champ part évitable de la perte due à la maladie"
+        },
+        "es": {
+          "name": "campo cuota evitable de la pérdida por enfermedad"
+        },
+        "zh": {
+          "name": "疾病损失可避免份额字段"
+        },
+        "ar": {
+          "name": "حقل الحصة القابلة للتجنب للخسارة بسبب المرض"
+        }
+      }
     },
     {
       "name": "health loss label",
       "description": "Global cost of ill health",
       "from": "health loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung des Verlusts durch Krankheit",
+          "description": "Weltweite Kosten von Krankheit"
+        },
+        "it": {
+          "name": "etichetta della perdita da malattia",
+          "description": "Costo globale della cattiva salute"
+        },
+        "fr": {
+          "name": "libellé de la perte due à la maladie",
+          "description": "Coût mondial de la mauvaise santé"
+        },
+        "es": {
+          "name": "etiqueta de la pérdida por enfermedad",
+          "description": "Coste mundial de la mala salud"
+        },
+        "zh": {
+          "name": "疾病损失标签",
+          "description": "健康不佳的全球成本"
+        },
+        "ar": {
+          "name": "تسمية الخسارة بسبب المرض",
+          "description": "التكلفة العالمية لاعتلال الصحة"
+        }
+      }
     },
     {
       "name": "health loss more",
       "description": "How much output does the world lose each year because people are ill? The calculator adds two parts. The first is the labour input that ill health takes away by sick days, by a reduced productivity at work and by workers who die early, valued at the labour income share of the GDP, which was 52.3 % in 2024 {source:ILO (2024) World Employment and Social Outlook: September 2024 Update}. The second is the avoidable treatment cost: the world spends 10.3 % of its GDP on health {source:WHO (2023) Global spending on health}, and around one fifth of it brings no or minimal health gain {source:OECD (2017) Tackling Wasteful Spending on Health}. The sum is the share of the world GDP that ill health costs each year, applied to the world GDP of 2024 {source:IMF World Economic Outlook 2024}. With the default inputs the result is the 5.5 trillion EUR per year of the health row of the start page. Set the drivers with the sliders; the result is in trillion EUR per year at the prices of 2024.",
       "from": "health loss",
       "verb": "has a",
-      "to": "calculator more"
+      "to": "calculator more",
+      "translations": {
+        "de": {
+          "name": "Mehr zum Verlust durch Krankheit",
+          "description": "Wie viel Wirtschaftsleistung verliert die Welt jedes Jahr, weil Menschen krank sind? Der Rechner addiert zwei Teile. Der erste ist der Arbeitseinsatz, den Krankheit durch Krankheitstage, durch eine verminderte Produktivität bei der Arbeit und durch früh sterbende Erwerbstätige wegnimmt, bewertet mit der Lohnquote des BIP, die 2024 bei 52,3 % lag {source:ILO (2024) World Employment and Social Outlook: September 2024 Update}. Der zweite sind die vermeidbaren Behandlungskosten: Die Welt gibt 10,3 % ihres BIP für Gesundheit aus {source:WHO (2023) Global spending on health}, und rund ein Fünftel davon bringt keinen oder nur minimalen Gesundheitsgewinn {source:OECD (2017) Tackling Wasteful Spending on Health}. Die Summe ist der Anteil des Welt-BIP, den Krankheit jedes Jahr kostet, angewendet auf das Welt-BIP von 2024 {source:IWF-Weltwirtschaftsausblick 2024}. Mit den Standardeingaben ergeben sich die 5,5 Billionen EUR pro Jahr der Zeile Gesundheit der Startseite. Stellen Sie die Treiber mit den Schiebereglern ein; das Ergebnis ist in Billionen EUR pro Jahr zu Preisen von 2024."
+        },
+        "it": {
+          "name": "approfondimento sulla perdita da malattia",
+          "description": "Quanta produzione perde il mondo ogni anno perché le persone sono malate? Il calcolatore somma due parti. La prima è l'input di lavoro che la cattiva salute sottrae con i giorni di malattia, con una produttività ridotta al lavoro e con i lavoratori che muoiono precocemente, valutato alla quota del reddito da lavoro del PIL, che nel 2024 era del 52,3 % {source:ILO (2024) World Employment and Social Outlook: September 2024 Update}. La seconda è il costo evitabile delle cure: il mondo spende il 10,3 % del suo PIL per la salute {source:WHO (2023) Global spending on health}, e circa un quinto di questa spesa non porta alcun beneficio per la salute o solo un beneficio minimo {source:OECD (2017) Tackling Wasteful Spending on Health}. La somma è la quota del PIL mondiale che la cattiva salute costa ogni anno, applicata al PIL mondiale del 2024 {source:FMI Prospettive dell'economia mondiale 2024}. Con gli input predefiniti il risultato sono i 5,5 mila miliardi di EUR all'anno della riga salute della pagina iniziale. Imposti i fattori con i cursori; il risultato è in mila miliardi di EUR all'anno ai prezzi del 2024."
+        },
+        "fr": {
+          "name": "en savoir plus sur la perte due à la maladie",
+          "description": "Quelle production le monde perd-il chaque année parce que des personnes sont malades ? Le calculateur additionne deux parties. La première est l'apport de travail que la mauvaise santé enlève par les jours de maladie, par une productivité réduite au travail et par les travailleurs qui meurent prématurément, valorisé à la part du revenu du travail dans le PIB, qui était de 52,3 % en 2024 {source:ILO (2024) World Employment and Social Outlook: September 2024 Update}. La seconde est le coût évitable des traitements : le monde consacre 10,3 % de son PIB à la santé {source:WHO (2023) Global spending on health}, et environ un cinquième de ces dépenses n'apporte aucun gain de santé ou un gain minime {source:OECD (2017) Tackling Wasteful Spending on Health}. La somme est la part du PIB mondial que la mauvaise santé coûte chaque année, appliquée au PIB mondial de 2024 {source:FMI Perspectives de l'économie mondiale 2024}. Avec les saisies par défaut, le résultat est de 5,5 billions d'EUR par an, comme dans la ligne santé de la page d'accueil. Réglez les facteurs avec les curseurs ; le résultat est en billions d'EUR par an aux prix de 2024."
+        },
+        "es": {
+          "name": "más sobre la pérdida por enfermedad",
+          "description": "¿Cuánta producción pierde el mundo cada año porque las personas están enfermas? La calculadora suma dos partes. La primera es el aporte de trabajo que la mala salud quita por los días de baja por enfermedad, por una productividad reducida en el trabajo y por los trabajadores que mueren prematuramente, valorado a la participación de las rentas del trabajo en el PIB, que fue del 52,3 % en 2024 {source:ILO (2024) World Employment and Social Outlook: September 2024 Update}. La segunda es el coste de tratamiento evitable: el mundo gasta el 10,3 % de su PIB en salud {source:WHO (2023) Global spending on health}, y alrededor de una quinta parte de ese gasto no aporta ninguna ganancia de salud o solo una mínima {source:OECD (2017) Tackling Wasteful Spending on Health}. La suma es la proporción del PIB mundial que la mala salud cuesta cada año, aplicada al PIB mundial de 2024 {source:FMI Perspectivas de la economía mundial 2024}. Con las entradas predeterminadas, el resultado son los 5,5 billones de EUR al año de la fila salud de la página de inicio. Ajuste los factores con los controles deslizantes; el resultado está en billones de EUR al año a precios de 2024."
+        },
+        "zh": {
+          "name": "疾病损失详情",
+          "description": "世界每年因人们患病而损失多少产出？本计算器将两个部分相加。第一部分是健康不佳因病假、工作效率下降以及劳动者过早死亡而夺走的劳动投入，按国内生产总值中的劳动收入份额估值，该份额 2024 年为 52.3% {source:ILO (2024) World Employment and Social Outlook: September 2024 Update}。第二部分是可避免的治疗成本：世界将其国内生产总值的 10.3% 用于卫生 {source:WHO (2023) Global spending on health}，其中约五分之一没有带来或只带来极少的健康收益 {source:OECD (2017) Tackling Wasteful Spending on Health}。两者之和即健康不佳每年造成的损失占世界国内生产总值的份额，并应用于 2024 年的世界国内生产总值 {source:国际货币基金组织《世界经济展望》2024}。采用默认输入时，结果为首页健康行的每年 5.5 万亿 EUR。请您用滑块设置各驱动因素；结果以 2024 年价格计，单位为每年万亿 EUR。"
+        },
+        "ar": {
+          "name": "المزيد عن الخسارة بسبب المرض",
+          "description": "كم من الناتج يخسر العالم كل عام لأن الناس مرضى؟ تجمع الحاسبة جزأين. الأول هو مدخلات العمل التي ينتزعها اعتلال الصحة بأيام المرض وبانخفاض الإنتاجية في العمل وبالعاملين الذين يموتون مبكرًا، مقيّمةً بحصة دخل العمل من الناتج المحلي الإجمالي، التي بلغت 52.3 % في 2024 {source:ILO (2024) World Employment and Social Outlook: September 2024 Update}. والثاني هو تكلفة العلاج القابلة للتجنب: ينفق العالم 10.3 % من ناتجه المحلي الإجمالي على الصحة {source:WHO (2023) Global spending on health}، ونحو خُمس ذلك لا يحقق مكسبًا صحيًا أو يحقق مكسبًا ضئيلًا {source:OECD (2017) Tackling Wasteful Spending on Health}. والمجموع هو حصة الناتج المحلي الإجمالي العالمي التي يكلّفها اعتلال الصحة كل عام، مطبّقةً على الناتج المحلي الإجمالي العالمي لعام 2024 {source:صندوق النقد الدولي - آفاق الاقتصاد العالمي 2024}. ومع المدخلات الافتراضية تبلغ النتيجة 5.5 تريليون EUR سنويًا كما في صف الصحة في الصفحة الرئيسية. اضبط المحركات بالمنزلقات؛ والنتيجة بتريليونات EUR سنويًا بأسعار 2024."
+        }
+      }
     },
     {
       "name": "health loss inputs",
       "from": "health loss",
       "verb": "has a",
-      "to": "calculator input"
+      "to": "calculator input",
+      "translations": {
+        "de": {
+          "name": "Eingaben des Verlusts durch Krankheit"
+        },
+        "it": {
+          "name": "input della perdita da malattia"
+        },
+        "fr": {
+          "name": "saisies de la perte due à la maladie"
+        },
+        "es": {
+          "name": "entradas de la pérdida por enfermedad"
+        },
+        "zh": {
+          "name": "疾病损失输入项"
+        },
+        "ar": {
+          "name": "مدخلات الخسارة بسبب المرض"
+        }
+      }
     },
     {
       "name": "health loss inputs label",
       "description": "Drivers of the loss",
       "from": "health loss inputs",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingaben des Verlusts durch Krankheit",
+          "description": "Treiber des Verlusts"
+        },
+        "it": {
+          "name": "etichetta degli input della perdita da malattia",
+          "description": "Fattori della perdita"
+        },
+        "fr": {
+          "name": "libellé des saisies de la perte due à la maladie",
+          "description": "Facteurs de la perte"
+        },
+        "es": {
+          "name": "etiqueta de las entradas de la pérdida por enfermedad",
+          "description": "Factores de la pérdida"
+        },
+        "zh": {
+          "name": "疾病损失输入项标签",
+          "description": "损失的驱动因素"
+        },
+        "ar": {
+          "name": "تسمية مدخلات الخسارة بسبب المرض",
+          "description": "محركات الخسارة"
+        }
+      }
     },
     {
       "name": "health loss input lost labour",
       "from": "health loss inputs",
       "verb": "has a",
-      "to": "health loss lost labour"
+      "to": "health loss lost labour",
+      "translations": {
+        "de": {
+          "name": "Eingabe verlorene Arbeitszeit des Verlusts durch Krankheit"
+        },
+        "it": {
+          "name": "input tempo di lavoro perso della perdita da malattia"
+        },
+        "fr": {
+          "name": "saisie temps de travail perdu de la perte due à la maladie"
+        },
+        "es": {
+          "name": "entrada tiempo de trabajo perdido de la pérdida por enfermedad"
+        },
+        "zh": {
+          "name": "疾病损失丧失工时输入项"
+        },
+        "ar": {
+          "name": "مدخل وقت العمل المفقود للخسارة بسبب المرض"
+        }
+      }
     },
     {
       "name": "health loss input lost labour label",
       "description": "Working time lost to ill health",
       "from": "health loss input lost labour",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe verlorene Arbeitszeit des Verlusts durch Krankheit",
+          "description": "Durch Krankheit verlorene Arbeitszeit"
+        },
+        "it": {
+          "name": "etichetta dell'input tempo di lavoro perso della perdita da malattia",
+          "description": "Tempo di lavoro perso per cattiva salute"
+        },
+        "fr": {
+          "name": "libellé de la saisie temps de travail perdu de la perte due à la maladie",
+          "description": "Temps de travail perdu pour cause de mauvaise santé"
+        },
+        "es": {
+          "name": "etiqueta de la entrada tiempo de trabajo perdido de la pérdida por enfermedad",
+          "description": "Tiempo de trabajo perdido por mala salud"
+        },
+        "zh": {
+          "name": "疾病损失丧失工时输入项标签",
+          "description": "因健康不佳损失的工作时间"
+        },
+        "ar": {
+          "name": "تسمية مدخل وقت العمل المفقود للخسارة بسبب المرض",
+          "description": "وقت العمل المفقود بسبب اعتلال الصحة"
+        }
+      }
     },
     {
       "name": "health loss input lost labour hint",
       "description": "Share of the potential working time of the world that ill health takes away by sick days, a reduced productivity at work and workers who die early. Assumed, because no global measurement has been found: in Germany the sick days certified by a doctor alone are 20.8 days per employee or 5.7 % of the year {source:BAuA (2025) Volkswirtschaftliche Kosten durch Arbeitsunfähigkeit 2024}, and in the world depression and anxiety alone cost 12 billion working days per year {source:WHO Mental health at work fact sheet}",
       "from": "health loss input lost labour",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe verlorene Arbeitszeit des Verlusts durch Krankheit",
+          "description": "Anteil der potenziellen Arbeitszeit der Welt, den Krankheit durch Krankheitstage, eine verminderte Produktivität bei der Arbeit und früh sterbende Erwerbstätige wegnimmt. Angenommen, weil keine globale Messung gefunden wurde: in Deutschland betragen allein die ärztlich bescheinigten Krankheitstage 20,8 Tage je Beschäftigten oder 5,7 % des Jahres {source:BAuA (2025) Volkswirtschaftliche Kosten durch Arbeitsunfähigkeit 2024}, und weltweit kosten allein Depressionen und Angststörungen 12 Milliarden Arbeitstage pro Jahr {source:WHO Mental health at work fact sheet}"
+        },
+        "it": {
+          "name": "suggerimento dell'input tempo di lavoro perso della perdita da malattia",
+          "description": "Quota del tempo di lavoro potenziale del mondo che la cattiva salute sottrae con i giorni di malattia, una produttività ridotta al lavoro e i lavoratori che muoiono precocemente. Ipotizzata, perché non è stata trovata alcuna misurazione globale: in Germania i soli giorni di malattia certificati da un medico sono 20,8 giorni per dipendente, ovvero il 5,7 % dell'anno {source:BAuA (2025) Volkswirtschaftliche Kosten durch Arbeitsunfähigkeit 2024}, e nel mondo la depressione e l'ansia da sole costano 12 miliardi di giornate lavorative all'anno {source:WHO Mental health at work fact sheet}"
+        },
+        "fr": {
+          "name": "indication de la saisie temps de travail perdu de la perte due à la maladie",
+          "description": "Part du temps de travail potentiel du monde que la mauvaise santé enlève par les jours de maladie, une productivité réduite au travail et les travailleurs qui meurent prématurément. Supposée, car aucune mesure mondiale n'a été trouvée : en Allemagne, les seuls jours de maladie certifiés par un médecin représentent 20,8 jours par salarié, soit 5,7 % de l'année {source:BAuA (2025) Volkswirtschaftliche Kosten durch Arbeitsunfähigkeit 2024}, et dans le monde, la dépression et l'anxiété à elles seules coûtent 12 milliards de journées de travail par an {source:WHO Mental health at work fact sheet}"
+        },
+        "es": {
+          "name": "indicación de la entrada tiempo de trabajo perdido de la pérdida por enfermedad",
+          "description": "Proporción del tiempo de trabajo potencial del mundo que la mala salud quita por los días de baja por enfermedad, una productividad reducida en el trabajo y los trabajadores que mueren prematuramente. Supuesta, porque no se ha encontrado ninguna medición mundial: en Alemania, solo los días de baja certificados por un médico son 20,8 días por empleado o el 5,7 % del año {source:BAuA (2025) Volkswirtschaftliche Kosten durch Arbeitsunfähigkeit 2024}, y en el mundo la depresión y la ansiedad por sí solas cuestan 12 mil millones de días de trabajo al año {source:WHO Mental health at work fact sheet}"
+        },
+        "zh": {
+          "name": "疾病损失丧失工时输入项提示",
+          "description": "健康不佳因病假、工作效率下降以及劳动者过早死亡而夺走的世界潜在工作时间份额。由于尚未找到全球性的测量数据，此为假设值：在德国，仅经医生证明的病假就达每名雇员 20.8 天，即全年的 5.7% {source:BAuA (2025) Volkswirtschaftliche Kosten durch Arbeitsunfähigkeit 2024}；在全世界，仅抑郁症和焦虑症每年就造成 120 亿个工作日的损失 {source:WHO Mental health at work fact sheet}"
+        },
+        "ar": {
+          "name": "تلميح مدخل وقت العمل المفقود للخسارة بسبب المرض",
+          "description": "حصة وقت العمل المحتمل في العالم التي ينتزعها اعتلال الصحة بأيام المرض وانخفاض الإنتاجية في العمل والعاملين الذين يموتون مبكرًا. مفترضة، لأنه لم يُعثر على قياس عالمي: في ألمانيا تبلغ أيام المرض المثبتة بشهادة طبية وحدها 20.8 يومًا لكل موظف أو 5.7 % من السنة {source:BAuA (2025) Volkswirtschaftliche Kosten durch Arbeitsunfähigkeit 2024}، وفي العالم يكلّف الاكتئاب والقلق وحدهما 12 مليار يوم عمل سنويًا {source:WHO Mental health at work fact sheet}"
+        }
+      }
     },
     {
       "name": "health loss input lost labour slider",
       "from": "health loss input lost labour",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe verlorene Arbeitszeit des Verlusts durch Krankheit"
+        },
+        "it": {
+          "name": "cursore dell'input tempo di lavoro perso della perdita da malattia"
+        },
+        "fr": {
+          "name": "curseur de la saisie temps de travail perdu de la perte due à la maladie"
+        },
+        "es": {
+          "name": "control deslizante de la entrada tiempo de trabajo perdido de la pérdida por enfermedad"
+        },
+        "zh": {
+          "name": "疾病损失丧失工时输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل وقت العمل المفقود للخسارة بسبب المرض"
+        }
+      }
     },
     {
       "name": "health loss input spending",
       "from": "health loss inputs",
       "verb": "has a",
-      "to": "health loss spending"
+      "to": "health loss spending",
+      "translations": {
+        "de": {
+          "name": "Eingabe Gesundheitsausgaben des Verlusts durch Krankheit"
+        },
+        "it": {
+          "name": "input spesa sanitaria della perdita da malattia"
+        },
+        "fr": {
+          "name": "saisie dépenses de santé de la perte due à la maladie"
+        },
+        "es": {
+          "name": "entrada gasto sanitario de la pérdida por enfermedad"
+        },
+        "zh": {
+          "name": "疾病损失卫生支出输入项"
+        },
+        "ar": {
+          "name": "مدخل الإنفاق الصحي للخسارة بسبب المرض"
+        }
+      }
     },
     {
       "name": "health loss input spending label",
       "description": "Health spending",
       "from": "health loss input spending",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Gesundheitsausgaben des Verlusts durch Krankheit",
+          "description": "Gesundheitsausgaben"
+        },
+        "it": {
+          "name": "etichetta dell'input spesa sanitaria della perdita da malattia",
+          "description": "Spesa sanitaria"
+        },
+        "fr": {
+          "name": "libellé de la saisie dépenses de santé de la perte due à la maladie",
+          "description": "Dépenses de santé"
+        },
+        "es": {
+          "name": "etiqueta de la entrada gasto sanitario de la pérdida por enfermedad",
+          "description": "Gasto sanitario"
+        },
+        "zh": {
+          "name": "疾病损失卫生支出输入项标签",
+          "description": "卫生支出"
+        },
+        "ar": {
+          "name": "تسمية مدخل الإنفاق الصحي للخسارة بسبب المرض",
+          "description": "الإنفاق الصحي"
+        }
+      }
     },
     {
       "name": "health loss input spending hint",
       "description": "Share of the world GDP spent on health: 10.3 % or USD 9.8 trillion in 2021 {source:WHO (2023) Global spending on health}",
       "from": "health loss input spending",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Gesundheitsausgaben des Verlusts durch Krankheit",
+          "description": "Anteil des Welt-BIP, der für Gesundheit ausgegeben wird: 10,3 % oder 9,8 Billionen USD im Jahr 2021 {source:WHO (2023) Global spending on health}"
+        },
+        "it": {
+          "name": "suggerimento dell'input spesa sanitaria della perdita da malattia",
+          "description": "Quota del PIL mondiale spesa per la salute: il 10,3 % ovvero 9,8 mila miliardi di USD nel 2021 {source:WHO (2023) Global spending on health}"
+        },
+        "fr": {
+          "name": "indication de la saisie dépenses de santé de la perte due à la maladie",
+          "description": "Part du PIB mondial consacrée à la santé : 10,3 % ou 9,8 billions d'USD en 2021 {source:WHO (2023) Global spending on health}"
+        },
+        "es": {
+          "name": "indicación de la entrada gasto sanitario de la pérdida por enfermedad",
+          "description": "Proporción del PIB mundial destinada a la salud: el 10,3 % o 9,8 billones de USD en 2021 {source:WHO (2023) Global spending on health}"
+        },
+        "zh": {
+          "name": "疾病损失卫生支出输入项提示",
+          "description": "世界国内生产总值中用于卫生的份额：2021 年为 10.3%，即 9.8 万亿 USD {source:WHO (2023) Global spending on health}"
+        },
+        "ar": {
+          "name": "تلميح مدخل الإنفاق الصحي للخسارة بسبب المرض",
+          "description": "حصة الناتج المحلي الإجمالي العالمي التي تُنفق على الصحة: 10.3 % أو 9.8 تريليون USD في 2021 {source:WHO (2023) Global spending on health}"
+        }
+      }
     },
     {
       "name": "health loss input spending slider",
       "from": "health loss input spending",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Gesundheitsausgaben des Verlusts durch Krankheit"
+        },
+        "it": {
+          "name": "cursore dell'input spesa sanitaria della perdita da malattia"
+        },
+        "fr": {
+          "name": "curseur de la saisie dépenses de santé de la perte due à la maladie"
+        },
+        "es": {
+          "name": "control deslizante de la entrada gasto sanitario de la pérdida por enfermedad"
+        },
+        "zh": {
+          "name": "疾病损失卫生支出输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل الإنفاق الصحي للخسارة بسبب المرض"
+        }
+      }
     },
     {
       "name": "health loss input spending order",
       "from": "health loss input spending",
       "verb": "is follower of",
-      "to": "health loss input lost labour"
+      "to": "health loss input lost labour",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Eingabe Gesundheitsausgaben des Verlusts durch Krankheit"
+        },
+        "it": {
+          "name": "ordine dell'input spesa sanitaria della perdita da malattia"
+        },
+        "fr": {
+          "name": "ordre de la saisie dépenses de santé de la perte due à la maladie"
+        },
+        "es": {
+          "name": "orden de la entrada gasto sanitario de la pérdida por enfermedad"
+        },
+        "zh": {
+          "name": "疾病损失卫生支出输入项顺序"
+        },
+        "ar": {
+          "name": "ترتيب مدخل الإنفاق الصحي للخسارة بسبب المرض"
+        }
+      }
     },
     {
       "name": "health loss input avoidable share",
       "from": "health loss inputs",
       "verb": "has a",
-      "to": "health loss avoidable share"
+      "to": "health loss avoidable share",
+      "translations": {
+        "de": {
+          "name": "Eingabe vermeidbarer Anteil des Verlusts durch Krankheit"
+        },
+        "it": {
+          "name": "input quota evitabile della perdita da malattia"
+        },
+        "fr": {
+          "name": "saisie part évitable de la perte due à la maladie"
+        },
+        "es": {
+          "name": "entrada cuota evitable de la pérdida por enfermedad"
+        },
+        "zh": {
+          "name": "疾病损失可避免份额输入项"
+        },
+        "ar": {
+          "name": "مدخل الحصة القابلة للتجنب للخسارة بسبب المرض"
+        }
+      }
     },
     {
       "name": "health loss input avoidable share label",
       "description": "Avoidable share of the health spending",
       "from": "health loss input avoidable share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe vermeidbarer Anteil des Verlusts durch Krankheit",
+          "description": "Vermeidbarer Anteil der Gesundheitsausgaben"
+        },
+        "it": {
+          "name": "etichetta dell'input quota evitabile della perdita da malattia",
+          "description": "Quota evitabile della spesa sanitaria"
+        },
+        "fr": {
+          "name": "libellé de la saisie part évitable de la perte due à la maladie",
+          "description": "Part évitable des dépenses de santé"
+        },
+        "es": {
+          "name": "etiqueta de la entrada cuota evitable de la pérdida por enfermedad",
+          "description": "Proporción evitable del gasto sanitario"
+        },
+        "zh": {
+          "name": "疾病损失可避免份额输入项标签",
+          "description": "卫生支出中可避免的份额"
+        },
+        "ar": {
+          "name": "تسمية مدخل الحصة القابلة للتجنب للخسارة بسبب المرض",
+          "description": "الحصة القابلة للتجنب من الإنفاق الصحي"
+        }
+      }
     },
     {
       "name": "health loss input avoidable share hint",
       "description": "The part of the health spending that brings no or minimal health gain: around one fifth in the OECD countries {source:OECD (2017) Tackling Wasteful Spending on Health}; the WHO estimates that 20 to 40 % of all health spending is wasted through inefficiency {source:WHO (2010) World health report: health systems financing}",
       "from": "health loss input avoidable share",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe vermeidbarer Anteil des Verlusts durch Krankheit",
+          "description": "Der Teil der Gesundheitsausgaben, der keinen oder nur minimalen Gesundheitsgewinn bringt: rund ein Fünftel in den OECD-Ländern {source:OECD (2017) Tackling Wasteful Spending on Health}; die WHO schätzt, dass 20 bis 40 % aller Gesundheitsausgaben durch Ineffizienz verschwendet werden {source:WHO (2010) World health report: health systems financing}"
+        },
+        "it": {
+          "name": "suggerimento dell'input quota evitabile della perdita da malattia",
+          "description": "La parte della spesa sanitaria che non porta alcun beneficio per la salute o solo un beneficio minimo: circa un quinto nei paesi OCSE {source:OECD (2017) Tackling Wasteful Spending on Health}; l'OMS stima che dal 20 al 40 % di tutta la spesa sanitaria vada sprecato per inefficienza {source:WHO (2010) World health report: health systems financing}"
+        },
+        "fr": {
+          "name": "indication de la saisie part évitable de la perte due à la maladie",
+          "description": "La part des dépenses de santé qui n'apporte aucun gain de santé ou un gain minime : environ un cinquième dans les pays de l'OCDE {source:OECD (2017) Tackling Wasteful Spending on Health} ; l'OMS estime que 20 à 40 % de toutes les dépenses de santé sont gaspillés par inefficacité {source:WHO (2010) World health report: health systems financing}"
+        },
+        "es": {
+          "name": "indicación de la entrada cuota evitable de la pérdida por enfermedad",
+          "description": "La parte del gasto sanitario que no aporta ninguna ganancia de salud o solo una mínima: alrededor de una quinta parte en los países de la OCDE {source:OECD (2017) Tackling Wasteful Spending on Health}; la OMS estima que entre el 20 y el 40 % de todo el gasto sanitario se desperdicia por ineficiencia {source:WHO (2010) World health report: health systems financing}"
+        },
+        "zh": {
+          "name": "疾病损失可避免份额输入项提示",
+          "description": "卫生支出中没有带来或只带来极少健康收益的部分：在经合组织国家约为五分之一 {source:OECD (2017) Tackling Wasteful Spending on Health}；世卫组织估计，所有卫生支出中有 20% 至 40% 因效率低下而被浪费 {source:WHO (2010) World health report: health systems financing}"
+        },
+        "ar": {
+          "name": "تلميح مدخل الحصة القابلة للتجنب للخسارة بسبب المرض",
+          "description": "الجزء من الإنفاق الصحي الذي لا يحقق مكسبًا صحيًا أو يحقق مكسبًا ضئيلًا: نحو الخُمس في دول منظمة التعاون الاقتصادي والتنمية {source:OECD (2017) Tackling Wasteful Spending on Health}؛ وتقدّر منظمة الصحة العالمية أن 20 إلى 40 % من مجمل الإنفاق الصحي يُهدر بسبب عدم الكفاءة {source:WHO (2010) World health report: health systems financing}"
+        }
+      }
     },
     {
       "name": "health loss input avoidable share slider",
       "from": "health loss input avoidable share",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe vermeidbarer Anteil des Verlusts durch Krankheit"
+        },
+        "it": {
+          "name": "cursore dell'input quota evitabile della perdita da malattia"
+        },
+        "fr": {
+          "name": "curseur de la saisie part évitable de la perte due à la maladie"
+        },
+        "es": {
+          "name": "control deslizante de la entrada cuota evitable de la pérdida por enfermedad"
+        },
+        "zh": {
+          "name": "疾病损失可避免份额输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل الحصة القابلة للتجنب للخسارة بسبب المرض"
+        }
+      }
     },
     {
       "name": "health loss input avoidable share tag",
       "description": "measured 20-40 %",
       "from": "health loss input avoidable share",
       "verb": "has a",
-      "to": "calculator tag"
+      "to": "calculator tag",
+      "translations": {
+        "de": {
+          "name": "Markierung der Eingabe vermeidbarer Anteil des Verlusts durch Krankheit",
+          "description": "gemessen 20-40 %"
+        },
+        "it": {
+          "name": "contrassegno dell'input quota evitabile della perdita da malattia",
+          "description": "misurato 20-40 %"
+        },
+        "fr": {
+          "name": "étiquette de la saisie part évitable de la perte due à la maladie",
+          "description": "mesuré 20-40 %"
+        },
+        "es": {
+          "name": "marca de la entrada cuota evitable de la pérdida por enfermedad",
+          "description": "medido 20-40 %"
+        },
+        "zh": {
+          "name": "疾病损失可避免份额输入项标记",
+          "description": "实测 20-40%"
+        },
+        "ar": {
+          "name": "وسم مدخل الحصة القابلة للتجنب للخسارة بسبب المرض",
+          "description": "مقيس 20-40 %"
+        }
+      }
     },
     {
       "name": "health loss input avoidable share order",
       "from": "health loss input avoidable share",
       "verb": "is follower of",
-      "to": "health loss input spending"
+      "to": "health loss input spending",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Eingabe vermeidbarer Anteil des Verlusts durch Krankheit"
+        },
+        "it": {
+          "name": "ordine dell'input quota evitabile della perdita da malattia"
+        },
+        "fr": {
+          "name": "ordre de la saisie part évitable de la perte due à la maladie"
+        },
+        "es": {
+          "name": "orden de la entrada cuota evitable de la pérdida por enfermedad"
+        },
+        "zh": {
+          "name": "疾病损失可避免份额输入项顺序"
+        },
+        "ar": {
+          "name": "ترتيب مدخل الحصة القابلة للتجنب للخسارة بسبب المرض"
+        }
+      }
     },
     {
       "name": "health loss assumptions",
       "from": "health loss",
       "verb": "has a",
-      "to": "calculator assumption"
+      "to": "calculator assumption",
+      "translations": {
+        "de": {
+          "name": "Annahmen des Verlusts durch Krankheit"
+        },
+        "it": {
+          "name": "ipotesi della perdita da malattia"
+        },
+        "fr": {
+          "name": "hypothèses de la perte due à la maladie"
+        },
+        "es": {
+          "name": "supuestos de la pérdida por enfermedad"
+        },
+        "zh": {
+          "name": "疾病损失假设"
+        },
+        "ar": {
+          "name": "افتراضات الخسارة بسبب المرض"
+        }
+      }
     },
     {
       "name": "health loss assumptions label",
       "description": "Assumptions",
       "from": "health loss assumptions",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Annahmen des Verlusts durch Krankheit",
+          "description": "Annahmen"
+        },
+        "it": {
+          "name": "etichetta delle ipotesi della perdita da malattia",
+          "description": "Ipotesi"
+        },
+        "fr": {
+          "name": "libellé des hypothèses de la perte due à la maladie",
+          "description": "Hypothèses"
+        },
+        "es": {
+          "name": "etiqueta de los supuestos de la pérdida por enfermedad",
+          "description": "Supuestos"
+        },
+        "zh": {
+          "name": "疾病损失假设标签",
+          "description": "假设"
+        },
+        "ar": {
+          "name": "تسمية افتراضات الخسارة بسبب المرض",
+          "description": "الافتراضات"
+        }
+      }
     },
     {
       "name": "health loss assumption labour share",
       "from": "health loss assumptions",
       "verb": "has a",
-      "to": "labour share"
+      "to": "labour share",
+      "translations": {
+        "de": {
+          "name": "Annahme Lohnquote des Verlusts durch Krankheit"
+        },
+        "it": {
+          "name": "ipotesi quota del lavoro della perdita da malattia"
+        },
+        "fr": {
+          "name": "hypothèse part du travail de la perte due à la maladie"
+        },
+        "es": {
+          "name": "supuesto participación del trabajo de la pérdida por enfermedad"
+        },
+        "zh": {
+          "name": "疾病损失劳动份额假设"
+        },
+        "ar": {
+          "name": "افتراض حصة العمل للخسارة بسبب المرض"
+        }
+      }
     },
     {
       "name": "health loss assumption labour share label",
       "description": "Labour income share",
       "from": "health loss assumption labour share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Annahme Lohnquote des Verlusts durch Krankheit",
+          "description": "Lohnquote"
+        },
+        "it": {
+          "name": "etichetta dell'ipotesi quota del lavoro della perdita da malattia",
+          "description": "Quota del reddito da lavoro"
+        },
+        "fr": {
+          "name": "libellé de l'hypothèse part du travail de la perte due à la maladie",
+          "description": "Part du revenu du travail"
+        },
+        "es": {
+          "name": "etiqueta del supuesto participación del trabajo de la pérdida por enfermedad",
+          "description": "Participación de las rentas del trabajo"
+        },
+        "zh": {
+          "name": "疾病损失劳动份额假设标签",
+          "description": "劳动收入份额"
+        },
+        "ar": {
+          "name": "تسمية افتراض حصة العمل للخسارة بسبب المرض",
+          "description": "حصة دخل العمل"
+        }
+      }
     },
     {
       "name": "health loss assumption labour share hint",
       "description": "Values the lost working time at its labour cost: the employed earn 52.3 % of the income of the world in 2024 {source:ILO (2024) World Employment and Social Outlook: September 2024 Update}; 100 % would value it at the full value added per worker, like the lost gross value added of the BAuA",
       "from": "health loss assumption labour share",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Annahme Lohnquote des Verlusts durch Krankheit",
+          "description": "Bewertet die verlorene Arbeitszeit mit ihren Arbeitskosten: die Erwerbstätigen verdienen 2024 52,3 % des Einkommens der Welt {source:ILO (2024) World Employment and Social Outlook: September 2024 Update}; 100 % würden sie mit der vollen Wertschöpfung je Erwerbstätigen bewerten, wie die verlorene Bruttowertschöpfung der BAuA"
+        },
+        "it": {
+          "name": "suggerimento dell'ipotesi quota del lavoro della perdita da malattia",
+          "description": "Valuta il tempo di lavoro perso al suo costo del lavoro: gli occupati guadagnano il 52,3 % del reddito mondiale nel 2024 {source:ILO (2024) World Employment and Social Outlook: September 2024 Update}; il 100 % lo valuterebbe all'intero valore aggiunto per lavoratore, come il valore aggiunto lordo perso della BAuA"
+        },
+        "fr": {
+          "name": "indication de l'hypothèse part du travail de la perte due à la maladie",
+          "description": "Valorise le temps de travail perdu à son coût du travail : les personnes occupées gagnent 52,3 % du revenu mondial en 2024 {source:ILO (2024) World Employment and Social Outlook: September 2024 Update} ; 100 % le valoriserait à la valeur ajoutée totale par travailleur, comme la valeur ajoutée brute perdue de la BAuA"
+        },
+        "es": {
+          "name": "indicación del supuesto participación del trabajo de la pérdida por enfermedad",
+          "description": "Valora el tiempo de trabajo perdido a su coste laboral: las personas ocupadas obtienen el 52,3 % del ingreso mundial en 2024 {source:ILO (2024) World Employment and Social Outlook: September 2024 Update}; el 100 % lo valoraría al valor añadido total por trabajador, como el valor añadido bruto perdido de la BAuA"
+        },
+        "zh": {
+          "name": "疾病损失劳动份额假设提示",
+          "description": "按劳动成本对损失的工作时间进行估值：2024 年就业者获得世界收入的 52.3% {source:ILO (2024) World Employment and Social Outlook: September 2024 Update}；若取 100%，则按每名劳动者的全部增加值估值，如 BAuA 的损失总增加值"
+        },
+        "ar": {
+          "name": "تلميح افتراض حصة العمل للخسارة بسبب المرض",
+          "description": "يقيّم وقت العمل المفقود بتكلفة عمله: يكسب العاملون 52.3 % من دخل العالم في 2024 {source:ILO (2024) World Employment and Social Outlook: September 2024 Update}؛ وقيمة 100 % تقيّمه بكامل القيمة المضافة لكل عامل، مثل القيمة المضافة الإجمالية المفقودة لدى BAuA"
+        }
+      }
     },
     {
       "name": "health loss assumption world GDP",
       "from": "health loss assumptions",
       "verb": "has a",
-      "to": "world GDP"
+      "to": "world GDP",
+      "translations": {
+        "de": {
+          "name": "Annahme Welt-BIP des Verlusts durch Krankheit"
+        },
+        "it": {
+          "name": "ipotesi PIL mondiale della perdita da malattia"
+        },
+        "fr": {
+          "name": "hypothèse PIB mondial de la perte due à la maladie"
+        },
+        "es": {
+          "name": "supuesto PIB mundial de la pérdida por enfermedad"
+        },
+        "zh": {
+          "name": "疾病损失世界国内生产总值假设"
+        },
+        "ar": {
+          "name": "افتراض الناتج المحلي الإجمالي العالمي للخسارة بسبب المرض"
+        }
+      }
     },
     {
       "name": "health loss assumption world GDP label",
       "description": "World GDP 2024",
       "from": "health loss assumption world GDP",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Annahme Welt-BIP des Verlusts durch Krankheit",
+          "description": "Welt-BIP 2024"
+        },
+        "it": {
+          "name": "etichetta dell'ipotesi PIL mondiale della perdita da malattia",
+          "description": "PIL mondiale 2024"
+        },
+        "fr": {
+          "name": "libellé de l'hypothèse PIB mondial de la perte due à la maladie",
+          "description": "PIB mondial 2024"
+        },
+        "es": {
+          "name": "etiqueta del supuesto PIB mundial de la pérdida por enfermedad",
+          "description": "PIB mundial 2024"
+        },
+        "zh": {
+          "name": "疾病损失世界国内生产总值假设标签",
+          "description": "2024 年世界国内生产总值"
+        },
+        "ar": {
+          "name": "تسمية افتراض الناتج المحلي الإجمالي العالمي للخسارة بسبب المرض",
+          "description": "الناتج المحلي الإجمالي العالمي 2024"
+        }
+      }
     },
     {
       "name": "health loss assumption world GDP hint",
       "description": "Trillion EUR at current prices, the number of the start page {source:IMF World Economic Outlook 2024}; the IMF states it in US dollars, so the start page has not converted it to euro yet",
       "from": "health loss assumption world GDP",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Annahme Welt-BIP des Verlusts durch Krankheit",
+          "description": "Billionen EUR zu laufenden Preisen, die Zahl der Startseite {source:IWF-Weltwirtschaftsausblick 2024}; der IWF gibt sie in US-Dollar an, die Startseite hat sie also noch nicht in Euro umgerechnet"
+        },
+        "it": {
+          "name": "suggerimento dell'ipotesi PIL mondiale della perdita da malattia",
+          "description": "Mila miliardi di EUR a prezzi correnti, il dato della pagina iniziale {source:FMI Prospettive dell'economia mondiale 2024}; il FMI lo esprime in dollari USA, quindi la pagina iniziale non lo ha ancora convertito in euro"
+        },
+        "fr": {
+          "name": "indication de l'hypothèse PIB mondial de la perte due à la maladie",
+          "description": "Billions d'EUR aux prix courants, le chiffre de la page d'accueil {source:FMI Perspectives de l'économie mondiale 2024} ; le FMI l'exprime en dollars américains, la page d'accueil ne l'a donc pas encore converti en euros"
+        },
+        "es": {
+          "name": "indicación del supuesto PIB mundial de la pérdida por enfermedad",
+          "description": "Billones de EUR a precios corrientes, la cifra de la página de inicio {source:FMI Perspectivas de la economía mundial 2024}; el FMI la expresa en dólares estadounidenses, así que la página de inicio aún no la ha convertido a euros"
+        },
+        "zh": {
+          "name": "疾病损失世界国内生产总值假设提示",
+          "description": "按现价计的万亿 EUR，即首页的数字 {source:国际货币基金组织《世界经济展望》2024}；国际货币基金组织以美元表示该数字，因此首页尚未将其换算为欧元"
+        },
+        "ar": {
+          "name": "تلميح افتراض الناتج المحلي الإجمالي العالمي للخسارة بسبب المرض",
+          "description": "تريليون EUR بالأسعار الجارية، وهو رقم الصفحة الرئيسية {source:صندوق النقد الدولي - آفاق الاقتصاد العالمي 2024}؛ يذكره صندوق النقد الدولي بالدولار الأمريكي، لذا لم تحوّله الصفحة الرئيسية إلى اليورو بعد"
+        }
+      }
     },
     {
       "name": "health loss assumption world GDP order",
       "from": "health loss assumption world GDP",
       "verb": "is follower of",
-      "to": "health loss assumption labour share"
+      "to": "health loss assumption labour share",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Annahme Welt-BIP des Verlusts durch Krankheit"
+        },
+        "it": {
+          "name": "ordine dell'ipotesi PIL mondiale della perdita da malattia"
+        },
+        "fr": {
+          "name": "ordre de l'hypothèse PIB mondial de la perte due à la maladie"
+        },
+        "es": {
+          "name": "orden del supuesto PIB mundial de la pérdida por enfermedad"
+        },
+        "zh": {
+          "name": "疾病损失世界国内生产总值假设顺序"
+        },
+        "ar": {
+          "name": "ترتيب افتراض الناتج المحلي الإجمالي العالمي للخسارة بسبب المرض"
+        }
+      }
     },
     {
       "name": "health loss headline",
       "from": "health loss",
       "verb": "has a",
-      "to": "calculator headline"
+      "to": "calculator headline",
+      "translations": {
+        "de": {
+          "name": "Überschrift des Verlusts durch Krankheit"
+        },
+        "it": {
+          "name": "titolo della perdita da malattia"
+        },
+        "fr": {
+          "name": "titre de la perte due à la maladie"
+        },
+        "es": {
+          "name": "titular de la pérdida por enfermedad"
+        },
+        "zh": {
+          "name": "疾病损失标题"
+        },
+        "ar": {
+          "name": "العنوان الرئيسي للخسارة بسبب المرض"
+        }
+      }
     },
     {
       "name": "health loss headline label",
       "description": "Potential loss of ill health per year",
       "from": "health loss headline",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift des Verlusts durch Krankheit",
+          "description": "Potenzieller Verlust durch Krankheit pro Jahr"
+        },
+        "it": {
+          "name": "etichetta del titolo della perdita da malattia",
+          "description": "Perdita potenziale dovuta alla cattiva salute all'anno"
+        },
+        "fr": {
+          "name": "libellé du titre de la perte due à la maladie",
+          "description": "Perte potentielle due à la mauvaise santé par an"
+        },
+        "es": {
+          "name": "etiqueta del titular de la pérdida por enfermedad",
+          "description": "Pérdida potencial por mala salud al año"
+        },
+        "zh": {
+          "name": "疾病损失标题标签",
+          "description": "每年因健康不佳造成的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية العنوان الرئيسي للخسارة بسبب المرض",
+          "description": "الخسارة المحتملة بسبب اعتلال الصحة سنويًا"
+        }
+      }
     },
     {
       "name": "health loss headline hint",
       "description": "Ill health costs the world about {result:potential loss:1} trillion EUR per year or {result:health loss share:1} % of the world GDP: {result:health loss labour cost:1} trillion EUR of lost labour input and {result:health loss treatment cost:1} trillion EUR of avoidable treatment cost. With the default inputs this is the potential loss of 5.5 trillion EUR per year of the health row of the start page.",
       "from": "health loss headline",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Überschrift des Verlusts durch Krankheit",
+          "description": "Krankheit kostet die Welt etwa {result:potenzieller Verlust:1} Billionen EUR pro Jahr oder {result:Anteil des Verlusts durch Krankheit:1} % des Welt-BIP: {result:Arbeitskosten des Verlusts durch Krankheit:1} Billionen EUR an verlorenem Arbeitseinsatz und {result:Behandlungskosten des Verlusts durch Krankheit:1} Billionen EUR an vermeidbaren Behandlungskosten. Mit den Standardeingaben ist dies der potenzielle Verlust von 5,5 Billionen EUR pro Jahr der Zeile Gesundheit der Startseite."
+        },
+        "it": {
+          "name": "suggerimento del titolo della perdita da malattia",
+          "description": "La cattiva salute costa al mondo circa {result:perdita potenziale:1} mila miliardi di EUR all'anno, ovvero il {result:quota della perdita da malattia:1} % del PIL mondiale: {result:costo del lavoro della perdita da malattia:1} mila miliardi di EUR di input di lavoro perso e {result:costo delle cure della perdita da malattia:1} mila miliardi di EUR di costo evitabile delle cure. Con gli input predefiniti questa è la perdita potenziale di 5,5 mila miliardi di EUR all'anno della riga salute della pagina iniziale."
+        },
+        "fr": {
+          "name": "indication du titre de la perte due à la maladie",
+          "description": "La mauvaise santé coûte au monde environ {result:perte potentielle:1} billions d'EUR par an, soit {result:part de la perte due à la maladie:1} % du PIB mondial : {result:coût du travail de la perte due à la maladie:1} billions d'EUR d'apport de travail perdu et {result:coût des traitements de la perte due à la maladie:1} billions d'EUR de coût évitable des traitements. Avec les saisies par défaut, c'est la perte potentielle de 5,5 billions d'EUR par an de la ligne santé de la page d'accueil."
+        },
+        "es": {
+          "name": "indicación del titular de la pérdida por enfermedad",
+          "description": "La mala salud le cuesta al mundo unos {result:pérdida potencial:1} billones de EUR al año, o el {result:cuota de la pérdida por enfermedad:1} % del PIB mundial: {result:coste laboral de la pérdida por enfermedad:1} billones de EUR de aporte de trabajo perdido y {result:coste de tratamiento de la pérdida por enfermedad:1} billones de EUR de coste de tratamiento evitable. Con las entradas predeterminadas, esta es la pérdida potencial de 5,5 billones de EUR al año de la fila salud de la página de inicio."
+        },
+        "zh": {
+          "name": "疾病损失标题提示",
+          "description": "健康不佳每年使世界损失约 {result:潜在损失:1} 万亿 EUR，即世界国内生产总值的 {result:疾病损失份额:1}%：其中 {result:疾病损失劳动成本:1} 万亿 EUR 为损失的劳动投入，{result:疾病损失治疗成本:1} 万亿 EUR 为可避免的治疗成本。采用默认输入时，这就是首页健康行每年 5.5 万亿 EUR 的潜在损失。"
+        },
+        "ar": {
+          "name": "تلميح العنوان الرئيسي للخسارة بسبب المرض",
+          "description": "يكلّف اعتلال الصحة العالم نحو {result:خسارة محتملة:1} تريليون EUR سنويًا أو {result:حصة الخسارة بسبب المرض:1} % من الناتج المحلي الإجمالي العالمي: {result:تكلفة العمل للخسارة بسبب المرض:1} تريليون EUR من مدخلات العمل المفقودة و{result:تكلفة العلاج للخسارة بسبب المرض:1} تريليون EUR من تكلفة العلاج القابلة للتجنب. ومع المدخلات الافتراضية تمثل هذه الخسارة المحتملة البالغة 5.5 تريليون EUR سنويًا في صف الصحة في الصفحة الرئيسية."
+        }
+      }
     },
     {
       "name": "health loss headline loss",
       "from": "health loss headline",
       "verb": "with",
-      "to": "potential loss"
+      "to": "potential loss",
+      "translations": {
+        "de": {
+          "name": "Überschrift Verlust des Verlusts durch Krankheit"
+        },
+        "it": {
+          "name": "titolo perdita della perdita da malattia"
+        },
+        "fr": {
+          "name": "titre perte de la perte due à la maladie"
+        },
+        "es": {
+          "name": "titular pérdida de la pérdida por enfermedad"
+        },
+        "zh": {
+          "name": "疾病损失标题损失"
+        },
+        "ar": {
+          "name": "خسارة العنوان الرئيسي للخسارة بسبب المرض"
+        }
+      }
     },
     {
       "name": "health loss headline loss label",
       "description": "Trillion EUR per year",
       "from": "health loss headline loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift Verlust des Verlusts durch Krankheit",
+          "description": "Billionen EUR pro Jahr"
+        },
+        "it": {
+          "name": "etichetta del titolo perdita della perdita da malattia",
+          "description": "Mila miliardi di EUR all'anno"
+        },
+        "fr": {
+          "name": "libellé du titre perte de la perte due à la maladie",
+          "description": "Billions d'EUR par an"
+        },
+        "es": {
+          "name": "etiqueta del titular pérdida de la pérdida por enfermedad",
+          "description": "Billones de EUR al año"
+        },
+        "zh": {
+          "name": "疾病损失标题损失标签",
+          "description": "每年万亿 EUR"
+        },
+        "ar": {
+          "name": "تسمية خسارة العنوان الرئيسي للخسارة بسبب المرض",
+          "description": "تريليون EUR سنويًا"
+        }
+      }
     },
     {
       "name": "health loss headline share",
       "from": "health loss headline",
       "verb": "with",
-      "to": "health loss share"
+      "to": "health loss share",
+      "translations": {
+        "de": {
+          "name": "Überschrift Anteil des Verlusts durch Krankheit"
+        },
+        "it": {
+          "name": "titolo quota della perdita da malattia"
+        },
+        "fr": {
+          "name": "titre part de la perte due à la maladie"
+        },
+        "es": {
+          "name": "titular cuota de la pérdida por enfermedad"
+        },
+        "zh": {
+          "name": "疾病损失标题份额"
+        },
+        "ar": {
+          "name": "حصة العنوان الرئيسي للخسارة بسبب المرض"
+        }
+      }
     },
     {
       "name": "health loss headline share label",
       "description": "Share of the world GDP",
       "from": "health loss headline share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift Anteil des Verlusts durch Krankheit",
+          "description": "Anteil am Welt-BIP"
+        },
+        "it": {
+          "name": "etichetta del titolo quota della perdita da malattia",
+          "description": "Quota del PIL mondiale"
+        },
+        "fr": {
+          "name": "libellé du titre part de la perte due à la maladie",
+          "description": "Part du PIB mondial"
+        },
+        "es": {
+          "name": "etiqueta del titular cuota de la pérdida por enfermedad",
+          "description": "Proporción del PIB mundial"
+        },
+        "zh": {
+          "name": "疾病损失标题份额标签",
+          "description": "占世界国内生产总值的份额"
+        },
+        "ar": {
+          "name": "تسمية حصة العنوان الرئيسي للخسارة بسبب المرض",
+          "description": "الحصة من الناتج المحلي الإجمالي العالمي"
+        }
+      }
     },
     {
       "name": "health loss headline share order",
       "from": "health loss headline share",
       "verb": "is follower of",
-      "to": "health loss headline loss"
+      "to": "health loss headline loss",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Überschrift Anteil des Verlusts durch Krankheit"
+        },
+        "it": {
+          "name": "ordine del titolo quota della perdita da malattia"
+        },
+        "fr": {
+          "name": "ordre du titre part de la perte due à la maladie"
+        },
+        "es": {
+          "name": "orden del titular cuota de la pérdida por enfermedad"
+        },
+        "zh": {
+          "name": "疾病损失标题份额顺序"
+        },
+        "ar": {
+          "name": "ترتيب حصة العنوان الرئيسي للخسارة بسبب المرض"
+        }
+      }
     },
     {
       "name": "health loss columns",
       "from": "health loss",
       "verb": "has a",
-      "to": "calculator result column"
+      "to": "calculator result column",
+      "translations": {
+        "de": {
+          "name": "Spalten des Verlusts durch Krankheit"
+        },
+        "it": {
+          "name": "colonne della perdita da malattia"
+        },
+        "fr": {
+          "name": "colonnes de la perte due à la maladie"
+        },
+        "es": {
+          "name": "columnas de la pérdida por enfermedad"
+        },
+        "zh": {
+          "name": "疾病损失列"
+        },
+        "ar": {
+          "name": "أعمدة الخسارة بسبب المرض"
+        }
+      }
     },
     {
       "name": "health loss columns label",
       "description": "How the loss is built",
       "from": "health loss columns",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Spalten des Verlusts durch Krankheit",
+          "description": "Wie sich der Verlust zusammensetzt"
+        },
+        "it": {
+          "name": "etichetta delle colonne della perdita da malattia",
+          "description": "Come si compone la perdita"
+        },
+        "fr": {
+          "name": "libellé des colonnes de la perte due à la maladie",
+          "description": "Comment se compose la perte"
+        },
+        "es": {
+          "name": "etiqueta de las columnas de la pérdida por enfermedad",
+          "description": "Cómo se compone la pérdida"
+        },
+        "zh": {
+          "name": "疾病损失列标签",
+          "description": "损失的构成"
+        },
+        "ar": {
+          "name": "تسمية أعمدة الخسارة بسبب المرض",
+          "description": "كيف تتكوّن الخسارة"
+        }
+      }
     },
     {
       "name": "health loss column share",
       "from": "health loss columns",
       "verb": "has a",
-      "to": "share"
+      "to": "share",
+      "translations": {
+        "de": {
+          "name": "Spalte Anteil des Verlusts durch Krankheit"
+        },
+        "it": {
+          "name": "colonna quota della perdita da malattia"
+        },
+        "fr": {
+          "name": "colonne part de la perte due à la maladie"
+        },
+        "es": {
+          "name": "columna cuota de la pérdida por enfermedad"
+        },
+        "zh": {
+          "name": "疾病损失份额列"
+        },
+        "ar": {
+          "name": "عمود الحصة للخسارة بسبب المرض"
+        }
+      }
     },
     {
       "name": "health loss column share label",
       "description": "Share of the world GDP",
       "from": "health loss column share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Spalte Anteil des Verlusts durch Krankheit",
+          "description": "Anteil am Welt-BIP"
+        },
+        "it": {
+          "name": "etichetta della colonna quota della perdita da malattia",
+          "description": "Quota del PIL mondiale"
+        },
+        "fr": {
+          "name": "libellé de la colonne part de la perte due à la maladie",
+          "description": "Part du PIB mondial"
+        },
+        "es": {
+          "name": "etiqueta de la columna cuota de la pérdida por enfermedad",
+          "description": "Proporción del PIB mundial"
+        },
+        "zh": {
+          "name": "疾病损失份额列标签",
+          "description": "占世界国内生产总值的份额"
+        },
+        "ar": {
+          "name": "تسمية عمود الحصة للخسارة بسبب المرض",
+          "description": "الحصة من الناتج المحلي الإجمالي العالمي"
+        }
+      }
     },
     {
       "name": "health loss column amount",
       "from": "health loss columns",
       "verb": "has a",
-      "to": "trillion EUR"
+      "to": "trillion EUR",
+      "translations": {
+        "de": {
+          "name": "Spalte Betrag des Verlusts durch Krankheit"
+        },
+        "it": {
+          "name": "colonna importo della perdita da malattia"
+        },
+        "fr": {
+          "name": "colonne montant de la perte due à la maladie"
+        },
+        "es": {
+          "name": "columna importe de la pérdida por enfermedad"
+        },
+        "zh": {
+          "name": "疾病损失金额列"
+        },
+        "ar": {
+          "name": "عمود المبلغ للخسارة بسبب المرض"
+        }
+      }
     },
     {
       "name": "health loss column amount label",
       "description": "Trillion EUR per year",
       "from": "health loss column amount",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Spalte Betrag des Verlusts durch Krankheit",
+          "description": "Billionen EUR pro Jahr"
+        },
+        "it": {
+          "name": "etichetta della colonna importo della perdita da malattia",
+          "description": "Mila miliardi di EUR all'anno"
+        },
+        "fr": {
+          "name": "libellé de la colonne montant de la perte due à la maladie",
+          "description": "Billions d'EUR par an"
+        },
+        "es": {
+          "name": "etiqueta de la columna importe de la pérdida por enfermedad",
+          "description": "Billones de EUR al año"
+        },
+        "zh": {
+          "name": "疾病损失金额列标签",
+          "description": "每年万亿 EUR"
+        },
+        "ar": {
+          "name": "تسمية عمود المبلغ للخسارة بسبب المرض",
+          "description": "تريليون EUR سنويًا"
+        }
+      }
     },
     {
       "name": "health loss column amount order",
       "from": "health loss column amount",
       "verb": "is follower of",
-      "to": "health loss column share"
+      "to": "health loss column share",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Spalte Betrag des Verlusts durch Krankheit"
+        },
+        "it": {
+          "name": "ordine della colonna importo della perdita da malattia"
+        },
+        "fr": {
+          "name": "ordre de la colonne montant de la perte due à la maladie"
+        },
+        "es": {
+          "name": "orden de la columna importe de la pérdida por enfermedad"
+        },
+        "zh": {
+          "name": "疾病损失金额列顺序"
+        },
+        "ar": {
+          "name": "ترتيب عمود المبلغ للخسارة بسبب المرض"
+        }
+      }
     },
     {
       "name": "health loss row groups",
       "from": "health loss",
       "verb": "has a",
-      "to": "calculator row group"
+      "to": "calculator row group",
+      "translations": {
+        "de": {
+          "name": "Zeilengruppen des Verlusts durch Krankheit"
+        },
+        "it": {
+          "name": "gruppi di righe della perdita da malattia"
+        },
+        "fr": {
+          "name": "groupes de lignes de la perte due à la maladie"
+        },
+        "es": {
+          "name": "grupos de filas de la pérdida por enfermedad"
+        },
+        "zh": {
+          "name": "疾病损失行组"
+        },
+        "ar": {
+          "name": "مجموعات الصفوف للخسارة بسبب المرض"
+        }
+      }
     },
     {
       "name": "health loss rows loss",
       "from": "health loss row groups",
       "verb": "has a",
-      "to": "loss"
+      "to": "loss",
+      "translations": {
+        "de": {
+          "name": "Zeilen Verlust des Verlusts durch Krankheit"
+        },
+        "it": {
+          "name": "righe perdita della perdita da malattia"
+        },
+        "fr": {
+          "name": "lignes perte de la perte due à la maladie"
+        },
+        "es": {
+          "name": "filas pérdida de la pérdida por enfermedad"
+        },
+        "zh": {
+          "name": "疾病损失损失行"
+        },
+        "ar": {
+          "name": "صفوف الخسارة للخسارة بسبب المرض"
+        }
+      }
     },
     {
       "name": "health loss rows loss label",
       "description": "Output lost to ill health",
       "from": "health loss rows loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeilen Verlust des Verlusts durch Krankheit",
+          "description": "Durch Krankheit verlorene Wirtschaftsleistung"
+        },
+        "it": {
+          "name": "etichetta delle righe perdita della perdita da malattia",
+          "description": "Produzione persa per cattiva salute"
+        },
+        "fr": {
+          "name": "libellé des lignes perte de la perte due à la maladie",
+          "description": "Production perdue pour cause de mauvaise santé"
+        },
+        "es": {
+          "name": "etiqueta de las filas pérdida de la pérdida por enfermedad",
+          "description": "Producción perdida por mala salud"
+        },
+        "zh": {
+          "name": "疾病损失损失行标签",
+          "description": "因健康不佳损失的产出"
+        },
+        "ar": {
+          "name": "تسمية صفوف الخسارة للخسارة بسبب المرض",
+          "description": "الناتج المفقود بسبب اعتلال الصحة"
+        }
+      }
     },
     {
       "name": "health loss row labour",
       "from": "health loss rows loss",
       "verb": "has a",
-      "to": "health loss labour cost share"
+      "to": "health loss labour cost share",
+      "translations": {
+        "de": {
+          "name": "Zeile Arbeitskraft des Verlusts durch Krankheit"
+        },
+        "it": {
+          "name": "riga manodopera della perdita da malattia"
+        },
+        "fr": {
+          "name": "ligne main-d'œuvre de la perte due à la maladie"
+        },
+        "es": {
+          "name": "fila mano de obra de la pérdida por enfermedad"
+        },
+        "zh": {
+          "name": "疾病损失劳动力行"
+        },
+        "ar": {
+          "name": "صف اليد العاملة للخسارة بسبب المرض"
+        }
+      }
     },
     {
       "name": "health loss row labour label",
       "description": "Lost labour input",
       "from": "health loss row labour",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile Arbeitskraft des Verlusts durch Krankheit",
+          "description": "Verlorener Arbeitseinsatz"
+        },
+        "it": {
+          "name": "etichetta della riga manodopera della perdita da malattia",
+          "description": "Input di lavoro perso"
+        },
+        "fr": {
+          "name": "libellé de la ligne main-d'œuvre de la perte due à la maladie",
+          "description": "Apport de travail perdu"
+        },
+        "es": {
+          "name": "etiqueta de la fila mano de obra de la pérdida por enfermedad",
+          "description": "Aporte de trabajo perdido"
+        },
+        "zh": {
+          "name": "疾病损失劳动力行标签",
+          "description": "损失的劳动投入"
+        },
+        "ar": {
+          "name": "تسمية صف اليد العاملة للخسارة بسبب المرض",
+          "description": "مدخلات العمل المفقودة"
+        }
+      }
     },
     {
       "name": "health loss row labour hint",
       "description": "the working time lost to ill health times the labour income share",
       "from": "health loss row labour",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile Arbeitskraft des Verlusts durch Krankheit",
+          "description": "die durch Krankheit verlorene Arbeitszeit mal die Lohnquote"
+        },
+        "it": {
+          "name": "suggerimento della riga manodopera della perdita da malattia",
+          "description": "il tempo di lavoro perso per cattiva salute per la quota del reddito da lavoro"
+        },
+        "fr": {
+          "name": "indication de la ligne main-d'œuvre de la perte due à la maladie",
+          "description": "le temps de travail perdu pour cause de mauvaise santé multiplié par la part du revenu du travail"
+        },
+        "es": {
+          "name": "indicación de la fila mano de obra de la pérdida por enfermedad",
+          "description": "el tiempo de trabajo perdido por mala salud multiplicado por la participación de las rentas del trabajo"
+        },
+        "zh": {
+          "name": "疾病损失劳动力行提示",
+          "description": "因健康不佳损失的工作时间乘以劳动收入份额"
+        },
+        "ar": {
+          "name": "تلميح صف اليد العاملة للخسارة بسبب المرض",
+          "description": "وقت العمل المفقود بسبب اعتلال الصحة مضروبًا في حصة دخل العمل"
+        }
+      }
     },
     {
       "name": "health loss row labour cells",
       "from": "health loss row labour",
       "verb": "has a",
-      "to": "calculator cell"
+      "to": "calculator cell",
+      "translations": {
+        "de": {
+          "name": "Zellen der Zeile Arbeitskraft des Verlusts durch Krankheit"
+        },
+        "it": {
+          "name": "celle della riga manodopera della perdita da malattia"
+        },
+        "fr": {
+          "name": "cellules de la ligne main-d'œuvre de la perte due à la maladie"
+        },
+        "es": {
+          "name": "celdas de la fila mano de obra de la pérdida por enfermedad"
+        },
+        "zh": {
+          "name": "疾病损失劳动力行单元格"
+        },
+        "ar": {
+          "name": "خلايا صف اليد العاملة للخسارة بسبب المرض"
+        }
+      }
     },
     {
       "name": "health loss row labour cell amount",
       "from": "health loss row labour cells",
       "verb": "has a",
-      "to": "health loss labour cost"
+      "to": "health loss labour cost",
+      "translations": {
+        "de": {
+          "name": "Zelle Betrag der Zeile Arbeitskraft des Verlusts durch Krankheit"
+        },
+        "it": {
+          "name": "cella importo della riga manodopera della perdita da malattia"
+        },
+        "fr": {
+          "name": "cellule montant de la ligne main-d'œuvre de la perte due à la maladie"
+        },
+        "es": {
+          "name": "celda importe de la fila mano de obra de la pérdida por enfermedad"
+        },
+        "zh": {
+          "name": "疾病损失劳动力行金额单元格"
+        },
+        "ar": {
+          "name": "خلية المبلغ لصف اليد العاملة للخسارة بسبب المرض"
+        }
+      }
     },
     {
       "name": "health loss row labour cell amount column",
       "from": "health loss row labour cell amount",
       "verb": "with",
-      "to": "trillion EUR"
+      "to": "trillion EUR",
+      "translations": {
+        "de": {
+          "name": "Spalte der Zelle Betrag der Zeile Arbeitskraft des Verlusts durch Krankheit"
+        },
+        "it": {
+          "name": "colonna della cella importo della riga manodopera della perdita da malattia"
+        },
+        "fr": {
+          "name": "colonne de la cellule montant de la ligne main-d'œuvre de la perte due à la maladie"
+        },
+        "es": {
+          "name": "columna de la celda importe de la fila mano de obra de la pérdida por enfermedad"
+        },
+        "zh": {
+          "name": "疾病损失劳动力行金额单元格列"
+        },
+        "ar": {
+          "name": "عمود خلية المبلغ لصف اليد العاملة للخسارة بسبب المرض"
+        }
+      }
     },
     {
       "name": "health loss row treatment",
       "from": "health loss rows loss",
       "verb": "has a",
-      "to": "health loss treatment cost share"
+      "to": "health loss treatment cost share",
+      "translations": {
+        "de": {
+          "name": "Zeile Behandlung des Verlusts durch Krankheit"
+        },
+        "it": {
+          "name": "riga cure della perdita da malattia"
+        },
+        "fr": {
+          "name": "ligne traitements de la perte due à la maladie"
+        },
+        "es": {
+          "name": "fila tratamiento de la pérdida por enfermedad"
+        },
+        "zh": {
+          "name": "疾病损失治疗行"
+        },
+        "ar": {
+          "name": "صف العلاج للخسارة بسبب المرض"
+        }
+      }
     },
     {
       "name": "health loss row treatment label",
       "description": "Avoidable treatment cost",
       "from": "health loss row treatment",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile Behandlung des Verlusts durch Krankheit",
+          "description": "Vermeidbare Behandlungskosten"
+        },
+        "it": {
+          "name": "etichetta della riga cure della perdita da malattia",
+          "description": "Costo evitabile delle cure"
+        },
+        "fr": {
+          "name": "libellé de la ligne traitements de la perte due à la maladie",
+          "description": "Coût évitable des traitements"
+        },
+        "es": {
+          "name": "etiqueta de la fila tratamiento de la pérdida por enfermedad",
+          "description": "Coste de tratamiento evitable"
+        },
+        "zh": {
+          "name": "疾病损失治疗行标签",
+          "description": "可避免的治疗成本"
+        },
+        "ar": {
+          "name": "تسمية صف العلاج للخسارة بسبب المرض",
+          "description": "تكلفة العلاج القابلة للتجنب"
+        }
+      }
     },
     {
       "name": "health loss row treatment hint",
       "description": "the health spending times its avoidable share",
       "from": "health loss row treatment",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile Behandlung des Verlusts durch Krankheit",
+          "description": "die Gesundheitsausgaben mal ihr vermeidbarer Anteil"
+        },
+        "it": {
+          "name": "suggerimento della riga cure della perdita da malattia",
+          "description": "la spesa sanitaria per la sua quota evitabile"
+        },
+        "fr": {
+          "name": "indication de la ligne traitements de la perte due à la maladie",
+          "description": "les dépenses de santé multipliées par leur part évitable"
+        },
+        "es": {
+          "name": "indicación de la fila tratamiento de la pérdida por enfermedad",
+          "description": "el gasto sanitario multiplicado por su proporción evitable"
+        },
+        "zh": {
+          "name": "疾病损失治疗行提示",
+          "description": "卫生支出乘以其可避免份额"
+        },
+        "ar": {
+          "name": "تلميح صف العلاج للخسارة بسبب المرض",
+          "description": "الإنفاق الصحي مضروبًا في حصته القابلة للتجنب"
+        }
+      }
     },
     {
       "name": "health loss row treatment order",
       "from": "health loss row treatment",
       "verb": "is follower of",
-      "to": "health loss row labour"
+      "to": "health loss row labour",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeile Behandlung des Verlusts durch Krankheit"
+        },
+        "it": {
+          "name": "ordine della riga cure della perdita da malattia"
+        },
+        "fr": {
+          "name": "ordre de la ligne traitements de la perte due à la maladie"
+        },
+        "es": {
+          "name": "orden de la fila tratamiento de la pérdida por enfermedad"
+        },
+        "zh": {
+          "name": "疾病损失治疗行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صف العلاج للخسارة بسبب المرض"
+        }
+      }
     },
     {
       "name": "health loss row treatment cells",
       "from": "health loss row treatment",
       "verb": "has a",
-      "to": "calculator cell"
+      "to": "calculator cell",
+      "translations": {
+        "de": {
+          "name": "Zellen der Zeile Behandlung des Verlusts durch Krankheit"
+        },
+        "it": {
+          "name": "celle della riga cure della perdita da malattia"
+        },
+        "fr": {
+          "name": "cellules de la ligne traitements de la perte due à la maladie"
+        },
+        "es": {
+          "name": "celdas de la fila tratamiento de la pérdida por enfermedad"
+        },
+        "zh": {
+          "name": "疾病损失治疗行单元格"
+        },
+        "ar": {
+          "name": "خلايا صف العلاج للخسارة بسبب المرض"
+        }
+      }
     },
     {
       "name": "health loss row treatment cell amount",
       "from": "health loss row treatment cells",
       "verb": "has a",
-      "to": "health loss treatment cost"
+      "to": "health loss treatment cost",
+      "translations": {
+        "de": {
+          "name": "Zelle Betrag der Zeile Behandlung des Verlusts durch Krankheit"
+        },
+        "it": {
+          "name": "cella importo della riga cure della perdita da malattia"
+        },
+        "fr": {
+          "name": "cellule montant de la ligne traitements de la perte due à la maladie"
+        },
+        "es": {
+          "name": "celda importe de la fila tratamiento de la pérdida por enfermedad"
+        },
+        "zh": {
+          "name": "疾病损失治疗行金额单元格"
+        },
+        "ar": {
+          "name": "خلية المبلغ لصف العلاج للخسارة بسبب المرض"
+        }
+      }
     },
     {
       "name": "health loss row treatment cell amount column",
       "from": "health loss row treatment cell amount",
       "verb": "with",
-      "to": "trillion EUR"
+      "to": "trillion EUR",
+      "translations": {
+        "de": {
+          "name": "Spalte der Zelle Betrag der Zeile Behandlung des Verlusts durch Krankheit"
+        },
+        "it": {
+          "name": "colonna della cella importo della riga cure della perdita da malattia"
+        },
+        "fr": {
+          "name": "colonne de la cellule montant de la ligne traitements de la perte due à la maladie"
+        },
+        "es": {
+          "name": "columna de la celda importe de la fila tratamiento de la pérdida por enfermedad"
+        },
+        "zh": {
+          "name": "疾病损失治疗行金额单元格列"
+        },
+        "ar": {
+          "name": "عمود خلية المبلغ لصف العلاج للخسارة بسبب المرض"
+        }
+      }
     },
     {
       "name": "health loss row total",
       "from": "health loss rows loss",
       "verb": "has a",
-      "to": "health loss share"
+      "to": "health loss share",
+      "translations": {
+        "de": {
+          "name": "Zeile Summe des Verlusts durch Krankheit"
+        },
+        "it": {
+          "name": "riga totale della perdita da malattia"
+        },
+        "fr": {
+          "name": "ligne total de la perte due à la maladie"
+        },
+        "es": {
+          "name": "fila total de la pérdida por enfermedad"
+        },
+        "zh": {
+          "name": "疾病损失合计行"
+        },
+        "ar": {
+          "name": "صف المجموع للخسارة بسبب المرض"
+        }
+      }
     },
     {
       "name": "health loss row total label",
       "description": "Potential loss",
       "from": "health loss row total",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile Summe des Verlusts durch Krankheit",
+          "description": "Potenzieller Verlust"
+        },
+        "it": {
+          "name": "etichetta della riga totale della perdita da malattia",
+          "description": "Perdita potenziale"
+        },
+        "fr": {
+          "name": "libellé de la ligne total de la perte due à la maladie",
+          "description": "Perte potentielle"
+        },
+        "es": {
+          "name": "etiqueta de la fila total de la pérdida por enfermedad",
+          "description": "Pérdida potencial"
+        },
+        "zh": {
+          "name": "疾病损失合计行标签",
+          "description": "潜在损失"
+        },
+        "ar": {
+          "name": "تسمية صف المجموع للخسارة بسبب المرض",
+          "description": "الخسارة المحتملة"
+        }
+      }
     },
     {
       "name": "health loss row total hint",
       "description": "both parts together times the world GDP; with the default inputs the 5.5 trillion EUR per year of the health row of the start page",
       "from": "health loss row total",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile Summe des Verlusts durch Krankheit",
+          "description": "beide Teile zusammen mal das Welt-BIP; mit den Standardeingaben die 5,5 Billionen EUR pro Jahr der Zeile Gesundheit der Startseite"
+        },
+        "it": {
+          "name": "suggerimento della riga totale della perdita da malattia",
+          "description": "le due parti insieme per il PIL mondiale; con gli input predefiniti i 5,5 mila miliardi di EUR all'anno della riga salute della pagina iniziale"
+        },
+        "fr": {
+          "name": "indication de la ligne total de la perte due à la maladie",
+          "description": "les deux parties ensemble multipliées par le PIB mondial ; avec les saisies par défaut, les 5,5 billions d'EUR par an de la ligne santé de la page d'accueil"
+        },
+        "es": {
+          "name": "indicación de la fila total de la pérdida por enfermedad",
+          "description": "ambas partes juntas multiplicadas por el PIB mundial; con las entradas predeterminadas, los 5,5 billones de EUR al año de la fila salud de la página de inicio"
+        },
+        "zh": {
+          "name": "疾病损失合计行提示",
+          "description": "两个部分之和乘以世界国内生产总值；采用默认输入时，即首页健康行的每年 5.5 万亿 EUR"
+        },
+        "ar": {
+          "name": "تلميح صف المجموع للخسارة بسبب المرض",
+          "description": "الجزءان معًا مضروبين في الناتج المحلي الإجمالي العالمي؛ ومع المدخلات الافتراضية تبلغ 5.5 تريليون EUR سنويًا كما في صف الصحة في الصفحة الرئيسية"
+        }
+      }
     },
     {
       "name": "health loss row total highlight",
       "from": "health loss row total",
       "verb": "has a",
-      "to": "calculator highlight"
+      "to": "calculator highlight",
+      "translations": {
+        "de": {
+          "name": "Hervorhebung der Zeile Summe des Verlusts durch Krankheit"
+        },
+        "it": {
+          "name": "evidenziazione della riga totale della perdita da malattia"
+        },
+        "fr": {
+          "name": "mise en évidence de la ligne total de la perte due à la maladie"
+        },
+        "es": {
+          "name": "resaltado de la fila total de la pérdida por enfermedad"
+        },
+        "zh": {
+          "name": "疾病损失合计行突出显示"
+        },
+        "ar": {
+          "name": "إبراز صف المجموع للخسارة بسبب المرض"
+        }
+      }
     },
     {
       "name": "health loss row total order",
       "from": "health loss row total",
       "verb": "is follower of",
-      "to": "health loss row treatment"
+      "to": "health loss row treatment",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeile Summe des Verlusts durch Krankheit"
+        },
+        "it": {
+          "name": "ordine della riga totale della perdita da malattia"
+        },
+        "fr": {
+          "name": "ordre de la ligne total de la perte due à la maladie"
+        },
+        "es": {
+          "name": "orden de la fila total de la pérdida por enfermedad"
+        },
+        "zh": {
+          "name": "疾病损失合计行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صف المجموع للخسارة بسبب المرض"
+        }
+      }
     },
     {
       "name": "health loss row total cells",
       "from": "health loss row total",
       "verb": "has a",
-      "to": "calculator cell"
+      "to": "calculator cell",
+      "translations": {
+        "de": {
+          "name": "Zellen der Zeile Summe des Verlusts durch Krankheit"
+        },
+        "it": {
+          "name": "celle della riga totale della perdita da malattia"
+        },
+        "fr": {
+          "name": "cellules de la ligne total de la perte due à la maladie"
+        },
+        "es": {
+          "name": "celdas de la fila total de la pérdida por enfermedad"
+        },
+        "zh": {
+          "name": "疾病损失合计行单元格"
+        },
+        "ar": {
+          "name": "خلايا صف المجموع للخسارة بسبب المرض"
+        }
+      }
     },
     {
       "name": "health loss row total cell amount",
       "from": "health loss row total cells",
       "verb": "has a",
-      "to": "potential loss"
+      "to": "potential loss",
+      "translations": {
+        "de": {
+          "name": "Zelle Betrag der Zeile Summe des Verlusts durch Krankheit"
+        },
+        "it": {
+          "name": "cella importo della riga totale della perdita da malattia"
+        },
+        "fr": {
+          "name": "cellule montant de la ligne total de la perte due à la maladie"
+        },
+        "es": {
+          "name": "celda importe de la fila total de la pérdida por enfermedad"
+        },
+        "zh": {
+          "name": "疾病损失合计行金额单元格"
+        },
+        "ar": {
+          "name": "خلية المبلغ لصف المجموع للخسارة بسبب المرض"
+        }
+      }
     },
     {
       "name": "health loss row total cell amount column",
       "from": "health loss row total cell amount",
       "verb": "with",
-      "to": "trillion EUR"
+      "to": "trillion EUR",
+      "translations": {
+        "de": {
+          "name": "Spalte der Zelle Betrag der Zeile Summe des Verlusts durch Krankheit"
+        },
+        "it": {
+          "name": "colonna della cella importo della riga totale della perdita da malattia"
+        },
+        "fr": {
+          "name": "colonne de la cellule montant de la ligne total de la perte due à la maladie"
+        },
+        "es": {
+          "name": "columna de la celda importe de la fila total de la pérdida por enfermedad"
+        },
+        "zh": {
+          "name": "疾病损失合计行金额单元格列"
+        },
+        "ar": {
+          "name": "عمود خلية المبلغ لصف المجموع للخسارة بسبب المرض"
+        }
+      }
     },
     {
       "name": "health loss detail tables",
       "from": "health loss",
       "verb": "has a",
-      "to": "calculator detail table"
+      "to": "calculator detail table",
+      "translations": {
+        "de": {
+          "name": "Detailtabellen des Verlusts durch Krankheit"
+        },
+        "it": {
+          "name": "tabelle di dettaglio della perdita da malattia"
+        },
+        "fr": {
+          "name": "tableaux de détail de la perte due à la maladie"
+        },
+        "es": {
+          "name": "tablas de detalle de la pérdida por enfermedad"
+        },
+        "zh": {
+          "name": "疾病损失明细表"
+        },
+        "ar": {
+          "name": "جداول التفاصيل للخسارة بسبب المرض"
+        }
+      }
     },
     {
       "name": "health loss detail tables label",
       "description": "Formulas and sources",
       "from": "health loss detail tables",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Detailtabellen des Verlusts durch Krankheit",
+          "description": "Formeln und Quellen"
+        },
+        "it": {
+          "name": "etichetta delle tabelle di dettaglio della perdita da malattia",
+          "description": "Formule e fonti"
+        },
+        "fr": {
+          "name": "libellé des tableaux de détail de la perte due à la maladie",
+          "description": "Formules et sources"
+        },
+        "es": {
+          "name": "etiqueta de las tablas de detalle de la pérdida por enfermedad",
+          "description": "Fórmulas y fuentes"
+        },
+        "zh": {
+          "name": "疾病损失明细表标签",
+          "description": "公式和来源"
+        },
+        "ar": {
+          "name": "تسمية جداول التفاصيل للخسارة بسبب المرض",
+          "description": "الصيغ والمصادر"
+        }
+      }
     },
     {
       "name": "health loss notes",
       "from": "health loss",
       "verb": "has a",
-      "to": "calculator note"
+      "to": "calculator note",
+      "translations": {
+        "de": {
+          "name": "Anmerkungen des Verlusts durch Krankheit"
+        },
+        "it": {
+          "name": "note della perdita da malattia"
+        },
+        "fr": {
+          "name": "notes de la perte due à la maladie"
+        },
+        "es": {
+          "name": "notas de la pérdida por enfermedad"
+        },
+        "zh": {
+          "name": "疾病损失注释"
+        },
+        "ar": {
+          "name": "ملاحظات الخسارة بسبب المرض"
+        }
+      }
     },
     {
       "name": "health loss notes label",
       "description": "Notes",
       "from": "health loss notes",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkungen des Verlusts durch Krankheit",
+          "description": "Anmerkungen"
+        },
+        "it": {
+          "name": "etichetta delle note della perdita da malattia",
+          "description": "Note"
+        },
+        "fr": {
+          "name": "libellé des notes de la perte due à la maladie",
+          "description": "Notes"
+        },
+        "es": {
+          "name": "etiqueta de las notas de la pérdida por enfermedad",
+          "description": "Notas"
+        },
+        "zh": {
+          "name": "疾病损失注释标签",
+          "description": "注释"
+        },
+        "ar": {
+          "name": "تسمية ملاحظات الخسارة بسبب المرض",
+          "description": "ملاحظات"
+        }
+      }
     },
     {
       "name": "health loss note estimate",
       "description": "The 5 % of the world GDP of the start page counts only the lost labour input and the avoidable treatment cost. McKinsey Global Institute finds that poor health reduces the global GDP by 15 % each year, mostly by early deaths and by people who cannot fully take part in work {source:McKinsey Global Institute (2020) Prioritizing health}; at the world GDP of this page that would be about 16.5 trillion EUR per year. The macroeconomic model of Bloom et al. puts the output loss of the cardiovascular diseases, the chronic respiratory diseases, the cancers, diabetes and the mental disorders at USD 46.7 trillion over 2011-2030 {source:Bloom et al. (2011) Global Economic Burden of Non-communicable Diseases}, and the cancers alone cost 0.55 % of the global GDP per year {source:Chen et al. (2023)}. In Germany the certified sick days alone cost 3.0 % of the gross national income valued at the labour cost and 5.1 % as lost gross value added {source:BAuA (2025) Volkswirtschaftliche Kosten durch Arbeitsunfähigkeit 2024}.",
       "from": "health loss notes",
       "verb": "has a",
-      "to": "estimate"
+      "to": "estimate",
+      "translations": {
+        "de": {
+          "name": "Anmerkung Schätzung des Verlusts durch Krankheit",
+          "description": "Die 5 % des Welt-BIP der Startseite zählen nur den verlorenen Arbeitseinsatz und die vermeidbaren Behandlungskosten. Das McKinsey Global Institute kommt zu dem Ergebnis, dass schlechte Gesundheit das globale BIP jedes Jahr um 15 % verringert, vor allem durch frühe Todesfälle und durch Menschen, die nicht voll am Arbeitsleben teilnehmen können {source:McKinsey Global Institute (2020) Prioritizing health}; beim Welt-BIP dieser Seite wären das etwa 16,5 Billionen EUR pro Jahr. Das makroökonomische Modell von Bloom et al. beziffert den Produktionsverlust durch die Herz-Kreislauf-Erkrankungen, die chronischen Atemwegserkrankungen, die Krebserkrankungen, Diabetes und die psychischen Störungen für 2011-2030 auf 46,7 Billionen USD {source:Bloom et al. (2011) Global Economic Burden of Non-communicable Diseases}, und die Krebserkrankungen allein kosten 0,55 % des globalen BIP pro Jahr {source:Chen et al. (2023)}. In Deutschland kosten allein die ärztlich bescheinigten Krankheitstage 3,0 % des Bruttonationaleinkommens, bewertet mit den Arbeitskosten, und 5,1 % als verlorene Bruttowertschöpfung {source:BAuA (2025) Volkswirtschaftliche Kosten durch Arbeitsunfähigkeit 2024}."
+        },
+        "it": {
+          "name": "nota stima della perdita da malattia",
+          "description": "Il 5 % del PIL mondiale della pagina iniziale conta solo l'input di lavoro perso e il costo evitabile delle cure. Il McKinsey Global Institute rileva che la cattiva salute riduce il PIL mondiale del 15 % ogni anno, soprattutto a causa di morti precoci e di persone che non possono partecipare pienamente al lavoro {source:McKinsey Global Institute (2020) Prioritizing health}; al PIL mondiale di questa pagina sarebbero circa 16,5 mila miliardi di EUR all'anno. Il modello macroeconomico di Bloom et al. stima la perdita di produzione delle malattie cardiovascolari, delle malattie respiratorie croniche, dei tumori, del diabete e dei disturbi mentali in 46,7 mila miliardi di USD nel periodo 2011-2030 {source:Bloom et al. (2011) Global Economic Burden of Non-communicable Diseases}, e i tumori da soli costano lo 0,55 % del PIL mondiale all'anno {source:Chen et al. (2023)}. In Germania i soli giorni di malattia certificati costano il 3,0 % del reddito nazionale lordo valutati al costo del lavoro e il 5,1 % come valore aggiunto lordo perso {source:BAuA (2025) Volkswirtschaftliche Kosten durch Arbeitsunfähigkeit 2024}."
+        },
+        "fr": {
+          "name": "note estimation de la perte due à la maladie",
+          "description": "Les 5 % du PIB mondial de la page d'accueil ne comptent que l'apport de travail perdu et le coût évitable des traitements. Le McKinsey Global Institute constate que la mauvaise santé réduit le PIB mondial de 15 % chaque année, surtout par des décès précoces et par des personnes qui ne peuvent pas participer pleinement au travail {source:McKinsey Global Institute (2020) Prioritizing health} ; au PIB mondial de cette page, cela représenterait environ 16,5 billions d'EUR par an. Le modèle macroéconomique de Bloom et al. chiffre la perte de production des maladies cardiovasculaires, des maladies respiratoires chroniques, des cancers, du diabète et des troubles mentaux à 46,7 billions d'USD sur 2011-2030 {source:Bloom et al. (2011) Global Economic Burden of Non-communicable Diseases}, et les cancers à eux seuls coûtent 0,55 % du PIB mondial par an {source:Chen et al. (2023)}. En Allemagne, les seuls jours d'arrêt maladie certifiés coûtent 3,0 % du revenu national brut valorisés au coût du travail et 5,1 % en valeur ajoutée brute perdue {source:BAuA (2025) Volkswirtschaftliche Kosten durch Arbeitsunfähigkeit 2024}."
+        },
+        "es": {
+          "name": "nota estimación de la pérdida por enfermedad",
+          "description": "El 5 % del PIB mundial de la página de inicio solo cuenta el aporte de trabajo perdido y el coste de tratamiento evitable. El McKinsey Global Institute concluye que la mala salud reduce el PIB mundial un 15 % cada año, sobre todo por muertes prematuras y por personas que no pueden participar plenamente en el trabajo {source:McKinsey Global Institute (2020) Prioritizing health}; con el PIB mundial de esta página serían unos 16,5 billones de EUR al año. El modelo macroeconómico de Bloom et al. cifra la pérdida de producción de las enfermedades cardiovasculares, las enfermedades respiratorias crónicas, los cánceres, la diabetes y los trastornos mentales en 46,7 billones de USD en 2011-2030 {source:Bloom et al. (2011) Global Economic Burden of Non-communicable Diseases}, y los cánceres por sí solos cuestan el 0,55 % del PIB mundial al año {source:Chen et al. (2023)}. En Alemania, solo los días de baja por enfermedad certificados cuestan el 3,0 % de la renta nacional bruta valorados al coste laboral y el 5,1 % como valor añadido bruto perdido {source:BAuA (2025) Volkswirtschaftliche Kosten durch Arbeitsunfähigkeit 2024}."
+        },
+        "zh": {
+          "name": "疾病损失估计注释",
+          "description": "首页上占世界国内生产总值 5% 的数字只计入损失的劳动投入和可避免的治疗成本。麦肯锡全球研究院发现，健康不佳每年使全球国内生产总值减少 15%，主要原因是过早死亡和无法充分参与工作的人 {source:McKinsey Global Institute (2020) Prioritizing health}；按本页的世界国内生产总值计算，每年约为 16.5 万亿 EUR。Bloom 等人的宏观经济模型估计，心血管疾病、慢性呼吸系统疾病、癌症、糖尿病和精神障碍在 2011-2030 年间造成的产出损失为 46.7 万亿 USD {source:Bloom et al. (2011) Global Economic Burden of Non-communicable Diseases}，仅癌症每年就造成全球国内生产总值 0.55% 的损失 {source:Chen et al. (2023)}。在德国，仅经医生证明的病假天数按劳动成本估值就造成国民总收入 3.0% 的损失，按损失的总增加值计算则为 5.1% {source:BAuA (2025) Volkswirtschaftliche Kosten durch Arbeitsunfähigkeit 2024}。"
+        },
+        "ar": {
+          "name": "ملاحظة التقدير للخسارة بسبب المرض",
+          "description": "لا تحتسب نسبة 5 % من الناتج المحلي الإجمالي العالمي في الصفحة الرئيسية إلا مدخلات العمل المفقودة وتكلفة العلاج القابلة للتجنب. ويخلص معهد ماكنزي العالمي إلى أن اعتلال الصحة يخفّض الناتج المحلي الإجمالي العالمي بنسبة 15 % كل عام، ويرجع ذلك أساسًا إلى الوفيات المبكرة وإلى أشخاص لا يستطيعون المشاركة الكاملة في العمل {source:McKinsey Global Institute (2020) Prioritizing health}؛ وبالناتج المحلي الإجمالي العالمي لهذه الصفحة يبلغ ذلك نحو 16.5 تريليون EUR سنويًا. ويقدّر النموذج الاقتصادي الكلي لـ Bloom وآخرين خسارة الإنتاج الناجمة عن أمراض القلب والأوعية الدموية والأمراض التنفسية المزمنة والسرطانات والسكري والاضطرابات النفسية بـ 46.7 تريليون USD خلال الفترة 2011-2030 {source:Bloom et al. (2011) Global Economic Burden of Non-communicable Diseases}، وتكلّف السرطانات وحدها 0.55 % من الناتج المحلي الإجمالي العالمي سنويًا {source:Chen et al. (2023)}. وفي ألمانيا تكلّف أيام المرض المثبتة بشهادة طبية وحدها 3.0 % من الدخل القومي الإجمالي مقيّمةً بتكلفة العمل و5.1 % كقيمة مضافة إجمالية مفقودة {source:BAuA (2025) Volkswirtschaftliche Kosten durch Arbeitsunfähigkeit 2024}."
+        }
+      }
     },
     {
       "name": "health loss note estimate label",
       "description": "Why the estimates differ",
       "from": "health loss note estimate",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkung Schätzung des Verlusts durch Krankheit",
+          "description": "Warum die Schätzungen voneinander abweichen"
+        },
+        "it": {
+          "name": "etichetta della nota stima della perdita da malattia",
+          "description": "Perché le stime divergono"
+        },
+        "fr": {
+          "name": "libellé de la note estimation de la perte due à la maladie",
+          "description": "Pourquoi les estimations divergent"
+        },
+        "es": {
+          "name": "etiqueta de la nota estimación de la pérdida por enfermedad",
+          "description": "Por qué difieren las estimaciones"
+        },
+        "zh": {
+          "name": "疾病损失估计注释标签",
+          "description": "为何各项估计不同"
+        },
+        "ar": {
+          "name": "تسمية ملاحظة التقدير للخسارة بسبب المرض",
+          "description": "لماذا تختلف التقديرات"
+        }
+      }
     },
     {
       "name": "health loss note model limits",
       "description": "two parts of the loss only: the value of the lost healthy life years themselves, the pain and the unpaid care by relatives are not counted; the lost working time is valued at the labour income share, the marginal product of labour of a production function with constant shares, which is lower than the value added per worker; the share of the lost working time is assumed for the world, because no global measurement has been found; the avoidable share of the health spending is measured in the OECD countries and applied to the world; the two parts can overlap where the treatment of an avoidable disease is also counted as waste; the world GDP is the IMF number of 2024 that the IMF states in US dollars and the start page uses as euro",
       "from": "health loss notes",
       "verb": "has a",
-      "to": "model limits"
+      "to": "model limits",
+      "translations": {
+        "de": {
+          "name": "Anmerkung Grenzen des Modells des Verlusts durch Krankheit",
+          "description": "nur zwei Teile des Verlusts: der Wert der verlorenen gesunden Lebensjahre selbst, die Schmerzen und die unbezahlte Pflege durch Angehörige werden nicht gezählt; die verlorene Arbeitszeit wird mit der Lohnquote bewertet, dem Grenzprodukt der Arbeit einer Produktionsfunktion mit konstanten Anteilen, das niedriger ist als die Wertschöpfung je Erwerbstätigen; der Anteil der verlorenen Arbeitszeit ist für die Welt angenommen, weil keine globale Messung gefunden wurde; der vermeidbare Anteil der Gesundheitsausgaben ist in den OECD-Ländern gemessen und auf die Welt übertragen; die beiden Teile können sich überschneiden, wo die Behandlung einer vermeidbaren Krankheit auch als Verschwendung gezählt wird; das Welt-BIP ist die Zahl des IWF für 2024, die der IWF in US-Dollar angibt und die Startseite als Euro verwendet"
+        },
+        "it": {
+          "name": "nota limiti del modello della perdita da malattia",
+          "description": "solo due parti della perdita: il valore degli anni di vita in salute persi in sé, il dolore e l'assistenza non retribuita dei familiari non sono conteggiati; il tempo di lavoro perso è valutato alla quota del reddito da lavoro, il prodotto marginale del lavoro di una funzione di produzione a quote costanti, che è inferiore al valore aggiunto per lavoratore; la quota del tempo di lavoro perso è ipotizzata per il mondo, perché non è stata trovata alcuna misurazione globale; la quota evitabile della spesa sanitaria è misurata nei paesi OCSE e applicata al mondo; le due parti possono sovrapporsi dove la cura di una malattia evitabile è conteggiata anche come spreco; il PIL mondiale è il dato del FMI per il 2024, che il FMI esprime in dollari USA e la pagina iniziale usa come euro"
+        },
+        "fr": {
+          "name": "note limites du modèle de la perte due à la maladie",
+          "description": "deux parties de la perte seulement : la valeur des années de vie en bonne santé perdues elles-mêmes, la douleur et les soins non rémunérés des proches ne sont pas comptés ; le temps de travail perdu est valorisé à la part du revenu du travail, le produit marginal du travail d'une fonction de production à parts constantes, qui est inférieur à la valeur ajoutée par travailleur ; la part du temps de travail perdu est supposée pour le monde, car aucune mesure mondiale n'a été trouvée ; la part évitable des dépenses de santé est mesurée dans les pays de l'OCDE et appliquée au monde ; les deux parties peuvent se recouper lorsque le traitement d'une maladie évitable est aussi compté comme gaspillage ; le PIB mondial est le chiffre du FMI pour 2024, que le FMI exprime en dollars américains et que la page d'accueil utilise comme euros"
+        },
+        "es": {
+          "name": "nota límites del modelo de la pérdida por enfermedad",
+          "description": "solo dos partes de la pérdida: no se cuentan el valor de los años de vida sana perdidos en sí, el dolor ni los cuidados no remunerados de los familiares; el tiempo de trabajo perdido se valora a la participación de las rentas del trabajo, el producto marginal del trabajo de una función de producción con participaciones constantes, que es inferior al valor añadido por trabajador; la proporción del tiempo de trabajo perdido es un supuesto para el mundo, porque no se ha encontrado ninguna medición mundial; la proporción evitable del gasto sanitario está medida en los países de la OCDE y se aplica al mundo; las dos partes pueden solaparse cuando el tratamiento de una enfermedad evitable también se cuenta como despilfarro; el PIB mundial es la cifra del FMI de 2024, que el FMI expresa en dólares estadounidenses y la página de inicio usa como euros"
+        },
+        "zh": {
+          "name": "疾病损失模型局限注释",
+          "description": "仅计入损失的两个部分：损失的健康生命年本身的价值、病痛以及亲属提供的无偿照护均未计入；损失的工作时间按劳动收入份额估值，即份额不变的生产函数中的劳动边际产出，它低于每名劳动者的增加值；损失工作时间的份额是对全世界的假设，因为尚未找到全球性的测量数据；卫生支出的可避免份额是在经合组织国家测得并应用于全世界；当可避免疾病的治疗也被计为浪费时，两个部分可能重叠；世界国内生产总值是国际货币基金组织 2024 年的数字，该组织以美元表示，而首页将其用作欧元"
+        },
+        "ar": {
+          "name": "ملاحظة حدود النموذج للخسارة بسبب المرض",
+          "description": "جزءان فقط من الخسارة: لا تُحتسب قيمة سنوات الحياة الصحية المفقودة ذاتها ولا الألم ولا الرعاية غير المدفوعة من الأقارب؛ يُقيَّم وقت العمل المفقود بحصة دخل العمل، أي الناتج الحدي للعمل في دالة إنتاج ذات حصص ثابتة، وهو أقل من القيمة المضافة لكل عامل؛ حصة وقت العمل المفقود مفترضة للعالم، لأنه لم يُعثر على قياس عالمي؛ الحصة القابلة للتجنب من الإنفاق الصحي مقيسة في دول منظمة التعاون الاقتصادي والتنمية ومطبّقة على العالم؛ قد يتداخل الجزءان حيث يُحتسب علاج مرض يمكن تجنبه هدرًا أيضًا؛ الناتج المحلي الإجمالي العالمي هو رقم صندوق النقد الدولي لعام 2024 الذي يذكره الصندوق بالدولار الأمريكي وتستخدمه الصفحة الرئيسية باليورو"
+        }
+      }
     },
     {
       "name": "health loss note model limits label",
       "description": "Model limits",
       "from": "health loss note model limits",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkung Grenzen des Modells des Verlusts durch Krankheit",
+          "description": "Grenzen des Modells"
+        },
+        "it": {
+          "name": "etichetta della nota limiti del modello della perdita da malattia",
+          "description": "Limiti del modello"
+        },
+        "fr": {
+          "name": "libellé de la note limites du modèle de la perte due à la maladie",
+          "description": "Limites du modèle"
+        },
+        "es": {
+          "name": "etiqueta de la nota límites del modelo de la pérdida por enfermedad",
+          "description": "Límites del modelo"
+        },
+        "zh": {
+          "name": "疾病损失模型局限注释标签",
+          "description": "模型局限"
+        },
+        "ar": {
+          "name": "تسمية ملاحظة حدود النموذج للخسارة بسبب المرض",
+          "description": "حدود النموذج"
+        }
+      }
     },
     {
       "name": "health loss note model limits order",
       "from": "health loss note model limits",
       "verb": "is follower of",
-      "to": "health loss note estimate"
+      "to": "health loss note estimate",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Anmerkung Grenzen des Modells des Verlusts durch Krankheit"
+        },
+        "it": {
+          "name": "ordine della nota limiti del modello della perdita da malattia"
+        },
+        "fr": {
+          "name": "ordre de la note limites du modèle de la perte due à la maladie"
+        },
+        "es": {
+          "name": "orden de la nota límites del modelo de la pérdida por enfermedad"
+        },
+        "zh": {
+          "name": "疾病损失模型局限注释顺序"
+        },
+        "ar": {
+          "name": "ترتيب ملاحظة حدود النموذج للخسارة بسبب المرض"
+        }
+      }
     }
   ],
   "formulas": [
@@ -959,7 +3061,33 @@
       "name": "health loss labour cost share formula",
       "description": "the share of the potential working time that ill health takes away times the labour income share, which values each lost hour at its labour cost",
       "expression": "\"health loss labour cost share\",\"percent\" = \"health loss lost labour\" * \"labour share\"",
-      "assigned_word": "health loss lost labour"
+      "assigned_word": "health loss lost labour",
+      "translations": {
+        "de": {
+          "name": "Formel für den Anteil der Arbeitskosten des Verlusts durch Krankheit",
+          "description": "der Anteil der potenziellen Arbeitszeit, den Krankheit wegnimmt, mal die Lohnquote, die jede verlorene Stunde mit ihren Arbeitskosten bewertet"
+        },
+        "it": {
+          "name": "formula della quota del costo del lavoro della perdita da malattia",
+          "description": "la quota del tempo di lavoro potenziale che la cattiva salute sottrae per la quota del reddito da lavoro, che valuta ogni ora persa al suo costo del lavoro"
+        },
+        "fr": {
+          "name": "formule de la part du coût du travail de la perte due à la maladie",
+          "description": "la part du temps de travail potentiel que la mauvaise santé enlève multipliée par la part du revenu du travail, qui valorise chaque heure perdue à son coût du travail"
+        },
+        "es": {
+          "name": "fórmula de la cuota del coste laboral de la pérdida por enfermedad",
+          "description": "la proporción del tiempo de trabajo potencial que la mala salud quita multiplicada por la participación de las rentas del trabajo, que valora cada hora perdida a su coste laboral"
+        },
+        "zh": {
+          "name": "疾病损失劳动成本份额公式",
+          "description": "健康不佳夺走的潜在工作时间份额乘以劳动收入份额，后者按劳动成本对每一损失工时进行估值"
+        },
+        "ar": {
+          "name": "صيغة حصة تكلفة العمل للخسارة بسبب المرض",
+          "description": "حصة وقت العمل المحتمل التي ينتزعها اعتلال الصحة مضروبةً في حصة دخل العمل، التي تقيّم كل ساعة مفقودة بتكلفة عملها"
+        }
+      }
     },
     {
       "name": "health loss treatment cost share formula",
@@ -968,7 +3096,33 @@
       "assigned": [
         "health loss avoidable share",
         "health loss spending"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für den Anteil der Behandlungskosten des Verlusts durch Krankheit",
+          "description": "die Gesundheitsausgaben als Anteil am Welt-BIP mal der Anteil davon, der keinen oder nur minimalen Gesundheitsgewinn bringt"
+        },
+        "it": {
+          "name": "formula della quota del costo delle cure della perdita da malattia",
+          "description": "la spesa sanitaria come quota del PIL mondiale per la quota di essa che non porta alcun beneficio per la salute o solo un beneficio minimo"
+        },
+        "fr": {
+          "name": "formule de la part du coût des traitements de la perte due à la maladie",
+          "description": "les dépenses de santé en part du PIB mondial multipliées par la part de celles-ci qui n'apporte aucun gain de santé ou un gain minime"
+        },
+        "es": {
+          "name": "fórmula de la cuota del coste de tratamiento de la pérdida por enfermedad",
+          "description": "el gasto sanitario como proporción del PIB mundial multiplicado por la proporción de este que no aporta ninguna ganancia de salud o solo una mínima"
+        },
+        "zh": {
+          "name": "疾病损失治疗成本份额公式",
+          "description": "卫生支出占世界国内生产总值的份额乘以其中没有带来或只带来极少健康收益的份额"
+        },
+        "ar": {
+          "name": "صيغة حصة تكلفة العلاج للخسارة بسبب المرض",
+          "description": "الإنفاق الصحي كحصة من الناتج المحلي الإجمالي العالمي مضروبًا في الحصة منه التي لا تحقق مكسبًا صحيًا أو تحقق مكسبًا ضئيلًا"
+        }
+      }
     },
     {
       "name": "health loss share formula",
@@ -977,25 +3131,129 @@
       "assigned": [
         "health loss labour cost share",
         "health loss treatment cost share"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für den Anteil des Verlusts durch Krankheit",
+          "description": "der Anteil des Welt-BIP, den Krankheit jedes Jahr kostet: der verlorene Arbeitseinsatz plus die vermeidbaren Behandlungskosten"
+        },
+        "it": {
+          "name": "formula della quota della perdita da malattia",
+          "description": "la quota del PIL mondiale che la cattiva salute costa ogni anno: l'input di lavoro perso più il costo evitabile delle cure"
+        },
+        "fr": {
+          "name": "formule de la part de la perte due à la maladie",
+          "description": "la part du PIB mondial que la mauvaise santé coûte chaque année : l'apport de travail perdu plus le coût évitable des traitements"
+        },
+        "es": {
+          "name": "fórmula de la cuota de la pérdida por enfermedad",
+          "description": "la proporción del PIB mundial que la mala salud cuesta cada año: el aporte de trabajo perdido más el coste de tratamiento evitable"
+        },
+        "zh": {
+          "name": "疾病损失份额公式",
+          "description": "健康不佳每年造成的损失占世界国内生产总值的份额：损失的劳动投入加上可避免的治疗成本"
+        },
+        "ar": {
+          "name": "صيغة حصة الخسارة بسبب المرض",
+          "description": "حصة الناتج المحلي الإجمالي العالمي التي يكلّفها اعتلال الصحة كل عام: مدخلات العمل المفقودة مضافًا إليها تكلفة العلاج القابلة للتجنب"
+        }
+      }
     },
     {
       "name": "health loss labour cost formula",
       "description": "the lost labour input in money: its share of the world GDP times the world GDP",
       "expression": "\"health loss labour cost\",\"trillion\",\"EUR\" = \"world GDP\" * \"health loss labour cost share\"",
-      "assigned_word": "health loss labour cost share"
+      "assigned_word": "health loss labour cost share",
+      "translations": {
+        "de": {
+          "name": "Formel für die Arbeitskosten des Verlusts durch Krankheit",
+          "description": "der verlorene Arbeitseinsatz in Geld: sein Anteil am Welt-BIP mal das Welt-BIP"
+        },
+        "it": {
+          "name": "formula del costo del lavoro della perdita da malattia",
+          "description": "l'input di lavoro perso in denaro: la sua quota del PIL mondiale per il PIL mondiale"
+        },
+        "fr": {
+          "name": "formule du coût du travail de la perte due à la maladie",
+          "description": "l'apport de travail perdu en argent : sa part du PIB mondial multipliée par le PIB mondial"
+        },
+        "es": {
+          "name": "fórmula del coste laboral de la pérdida por enfermedad",
+          "description": "el aporte de trabajo perdido en dinero: su proporción del PIB mundial multiplicada por el PIB mundial"
+        },
+        "zh": {
+          "name": "疾病损失劳动成本公式",
+          "description": "以货币计的损失劳动投入：其占世界国内生产总值的份额乘以世界国内生产总值"
+        },
+        "ar": {
+          "name": "صيغة تكلفة العمل للخسارة بسبب المرض",
+          "description": "مدخلات العمل المفقودة بالمال: حصتها من الناتج المحلي الإجمالي العالمي مضروبة في الناتج المحلي الإجمالي العالمي"
+        }
+      }
     },
     {
       "name": "health loss treatment cost formula",
       "description": "the avoidable treatment cost in money: its share of the world GDP times the world GDP",
       "expression": "\"health loss treatment cost\",\"trillion\",\"EUR\" = \"world GDP\" * \"health loss treatment cost share\"",
-      "assigned_word": "health loss treatment cost share"
+      "assigned_word": "health loss treatment cost share",
+      "translations": {
+        "de": {
+          "name": "Formel für die Behandlungskosten des Verlusts durch Krankheit",
+          "description": "die vermeidbaren Behandlungskosten in Geld: ihr Anteil am Welt-BIP mal das Welt-BIP"
+        },
+        "it": {
+          "name": "formula del costo delle cure della perdita da malattia",
+          "description": "il costo evitabile delle cure in denaro: la sua quota del PIL mondiale per il PIL mondiale"
+        },
+        "fr": {
+          "name": "formule du coût des traitements de la perte due à la maladie",
+          "description": "le coût évitable des traitements en argent : sa part du PIB mondial multipliée par le PIB mondial"
+        },
+        "es": {
+          "name": "fórmula del coste de tratamiento de la pérdida por enfermedad",
+          "description": "el coste de tratamiento evitable en dinero: su proporción del PIB mundial multiplicada por el PIB mundial"
+        },
+        "zh": {
+          "name": "疾病损失治疗成本公式",
+          "description": "以货币计的可避免治疗成本：其占世界国内生产总值的份额乘以世界国内生产总值"
+        },
+        "ar": {
+          "name": "صيغة تكلفة العلاج للخسارة بسبب المرض",
+          "description": "تكلفة العلاج القابلة للتجنب بالمال: حصتها من الناتج المحلي الإجمالي العالمي مضروبة في الناتج المحلي الإجمالي العالمي"
+        }
+      }
     },
     {
       "name": "health loss potential loss formula",
       "description": "the potential loss of ill health: the world GDP times the share of it that ill health costs each year, as in the health row of the start page",
       "expression": "\"potential loss\",\"trillion\",\"EUR\" = \"world GDP\" * \"health loss share\"",
-      "assigned_word": "health loss share"
+      "assigned_word": "health loss share",
+      "translations": {
+        "de": {
+          "name": "Formel für den potenziellen Verlust durch Krankheit",
+          "description": "der potenzielle Verlust durch Krankheit: das Welt-BIP mal der Anteil davon, den Krankheit jedes Jahr kostet, wie in der Zeile Gesundheit der Startseite"
+        },
+        "it": {
+          "name": "formula della perdita potenziale da malattia",
+          "description": "la perdita potenziale dovuta alla cattiva salute: il PIL mondiale per la quota di esso che la cattiva salute costa ogni anno, come nella riga salute della pagina iniziale"
+        },
+        "fr": {
+          "name": "formule de la perte potentielle due à la maladie",
+          "description": "la perte potentielle due à la mauvaise santé : le PIB mondial multiplié par la part de celui-ci que la mauvaise santé coûte chaque année, comme dans la ligne santé de la page d'accueil"
+        },
+        "es": {
+          "name": "fórmula de la pérdida potencial por enfermedad",
+          "description": "la pérdida potencial por mala salud: el PIB mundial multiplicado por la proporción de este que la mala salud cuesta cada año, como en la fila salud de la página de inicio"
+        },
+        "zh": {
+          "name": "疾病损失潜在损失公式",
+          "description": "健康不佳造成的潜在损失：世界国内生产总值乘以健康不佳每年造成的损失所占份额，与首页的健康行一致"
+        },
+        "ar": {
+          "name": "صيغة الخسارة المحتملة بسبب المرض",
+          "description": "الخسارة المحتملة بسبب اعتلال الصحة: الناتج المحلي الإجمالي العالمي مضروبًا في الحصة منه التي يكلّفها اعتلال الصحة كل عام، كما في صف الصحة في الصفحة الرئيسية"
+        }
+      }
     }
   ],
   "sources": [
@@ -1007,7 +3265,33 @@
     {
       "name": "ILO (2024) World Employment and Social Outlook: September 2024 Update",
       "description": "International Labour Organization (4 September 2024): World Employment and Social Outlook: September 2024 Update. Geneva. The labour income share, the proportion of the total income in an economy that employed people earn by working, stood globally at 52.9 percent in 2019, declined to 52.3 percent in 2022 and is estimated to remain at that level in 2023 and 2024.",
-      "url": "https://www.ilo.org/publications/flagship-reports/world-employment-and-social-outlook-september-2024-update"
+      "url": "https://www.ilo.org/publications/flagship-reports/world-employment-and-social-outlook-september-2024-update",
+      "translations": {
+        "de": {
+          "name": "ILO (2024) World Employment and Social Outlook: September 2024 Update",
+          "description": "Internationale Arbeitsorganisation (4. September 2024): World Employment and Social Outlook: September 2024 Update. Genf. Die Lohnquote, der Anteil des Gesamteinkommens einer Volkswirtschaft, den die Erwerbstätigen durch ihre Arbeit verdienen, lag 2019 weltweit bei 52,9 Prozent, sank 2022 auf 52,3 Prozent und bleibt Schätzungen zufolge 2023 und 2024 auf diesem Niveau."
+        },
+        "it": {
+          "name": "ILO (2024) World Employment and Social Outlook: September 2024 Update",
+          "description": "Organizzazione internazionale del lavoro (4 settembre 2024): World Employment and Social Outlook: September 2024 Update. Ginevra. La quota del reddito da lavoro, la parte del reddito totale di un'economia che gli occupati guadagnano lavorando, era a livello mondiale del 52,9 per cento nel 2019, è scesa al 52,3 per cento nel 2022 e si stima che rimanga a tale livello nel 2023 e nel 2024."
+        },
+        "fr": {
+          "name": "ILO (2024) World Employment and Social Outlook: September 2024 Update",
+          "description": "Organisation internationale du travail (4 septembre 2024) : World Employment and Social Outlook: September 2024 Update. Genève. La part du revenu du travail, la proportion du revenu total d'une économie que les personnes occupées gagnent en travaillant, s'élevait au niveau mondial à 52,9 pour cent en 2019, est tombée à 52,3 pour cent en 2022 et devrait rester à ce niveau en 2023 et 2024."
+        },
+        "es": {
+          "name": "ILO (2024) World Employment and Social Outlook: September 2024 Update",
+          "description": "Organización Internacional del Trabajo (4 de septiembre de 2024): World Employment and Social Outlook: September 2024 Update. Ginebra. La participación de las rentas del trabajo, la proporción del ingreso total de una economía que las personas ocupadas obtienen trabajando, se situaba a nivel mundial en el 52,9 por ciento en 2019, bajó al 52,3 por ciento en 2022 y se estima que se mantendrá en ese nivel en 2023 y 2024."
+        },
+        "zh": {
+          "name": "ILO (2024) World Employment and Social Outlook: September 2024 Update",
+          "description": "国际劳工组织 (2024 年 9 月 4 日)：World Employment and Social Outlook: September 2024 Update。日内瓦。劳动收入份额，即一个经济体的总收入中就业者通过工作获得的比例，2019 年全球为 52.9%，2022 年降至 52.3%，预计 2023 年和 2024 年将保持在这一水平。"
+        },
+        "ar": {
+          "name": "ILO (2024) World Employment and Social Outlook: September 2024 Update",
+          "description": "منظمة العمل الدولية (4 سبتمبر 2024): World Employment and Social Outlook: September 2024 Update. جنيف. بلغت حصة دخل العمل، أي نسبة الدخل الإجمالي في الاقتصاد التي يكسبها العاملون من عملهم، 52.9 في المئة عالميًا في 2019، وانخفضت إلى 52.3 في المئة في 2022، ويُقدَّر أن تبقى عند هذا المستوى في 2023 و2024."
+        }
+      }
     },
     {
       "name": "WHO (2023) Global spending on health",
@@ -1018,12 +3302,64 @@
       "name": "OECD (2017) Tackling Wasteful Spending on Health",
       "description": "OECD (2017): Tackling Wasteful Spending on Health. OECD Publishing, Paris. Around one-fifth of the health expenditure of the OECD countries makes no or minimal contribution to good health outcomes, so governments could spend significantly less on health care and still improve the health of the patients.",
       "url": "https://www.oecd.org/en/publications/tackling-wasteful-spending-on-health_9789264266414-en.html",
-      "doi": "10.1787/9789264266414-en"
+      "doi": "10.1787/9789264266414-en",
+      "translations": {
+        "de": {
+          "name": "OECD (2017) Tackling Wasteful Spending on Health",
+          "description": "OECD (2017): Tackling Wasteful Spending on Health. OECD Publishing, Paris. Rund ein Fünftel der Gesundheitsausgaben der OECD-Länder trägt nicht oder nur minimal zu guten Gesundheitsergebnissen bei, sodass die Regierungen deutlich weniger für die Gesundheitsversorgung ausgeben und dennoch die Gesundheit der Patienten verbessern könnten."
+        },
+        "it": {
+          "name": "OECD (2017) Tackling Wasteful Spending on Health",
+          "description": "OECD (2017): Tackling Wasteful Spending on Health. OECD Publishing, Parigi. Circa un quinto della spesa sanitaria dei paesi OCSE non contribuisce o contribuisce solo in minima parte a buoni risultati di salute, quindi i governi potrebbero spendere molto meno per l'assistenza sanitaria e migliorare comunque la salute dei pazienti."
+        },
+        "fr": {
+          "name": "OECD (2017) Tackling Wasteful Spending on Health",
+          "description": "OECD (2017) : Tackling Wasteful Spending on Health. OECD Publishing, Paris. Environ un cinquième des dépenses de santé des pays de l'OCDE ne contribue pas ou très peu à de bons résultats de santé, de sorte que les gouvernements pourraient dépenser nettement moins pour les soins de santé tout en améliorant la santé des patients."
+        },
+        "es": {
+          "name": "OECD (2017) Tackling Wasteful Spending on Health",
+          "description": "OECD (2017): Tackling Wasteful Spending on Health. OECD Publishing, París. Alrededor de una quinta parte del gasto sanitario de los países de la OCDE no contribuye o contribuye mínimamente a buenos resultados de salud, por lo que los gobiernos podrían gastar bastante menos en atención sanitaria y aun así mejorar la salud de los pacientes."
+        },
+        "zh": {
+          "name": "OECD (2017) Tackling Wasteful Spending on Health",
+          "description": "OECD (2017)：Tackling Wasteful Spending on Health。OECD Publishing，巴黎。经合组织国家约五分之一的卫生支出对良好的健康结果没有贡献或贡献甚微，因此各国政府可以大幅减少医疗保健支出，同时仍能改善患者的健康。"
+        },
+        "ar": {
+          "name": "OECD (2017) Tackling Wasteful Spending on Health",
+          "description": "OECD (2017): Tackling Wasteful Spending on Health. OECD Publishing، باريس. نحو خُمس الإنفاق الصحي في دول منظمة التعاون الاقتصادي والتنمية لا يسهم أو يسهم إسهامًا ضئيلًا في تحقيق نتائج صحية جيدة، لذا يمكن للحكومات أن تنفق أقل بكثير على الرعاية الصحية وتحسّن مع ذلك صحة المرضى."
+        }
+      }
     },
     {
       "name": "WHO (2010) World health report: health systems financing",
       "description": "World Health Organization (2010): The world health report: health systems financing: the path to universal coverage. Geneva. The report estimates that 20 to 40 percent of all health spending is wasted through inefficiency.",
-      "url": "https://www.who.int/publications/i/item/9789241564021"
+      "url": "https://www.who.int/publications/i/item/9789241564021",
+      "translations": {
+        "de": {
+          "name": "WHO (2010) World health report: health systems financing",
+          "description": "Weltgesundheitsorganisation (2010): The world health report: health systems financing: the path to universal coverage. Genf. Der Bericht schätzt, dass 20 bis 40 Prozent aller Gesundheitsausgaben durch Ineffizienz verschwendet werden."
+        },
+        "it": {
+          "name": "WHO (2010) World health report: health systems financing",
+          "description": "Organizzazione mondiale della sanità (2010): The world health report: health systems financing: the path to universal coverage. Ginevra. Il rapporto stima che dal 20 al 40 per cento di tutta la spesa sanitaria vada sprecato per inefficienza."
+        },
+        "fr": {
+          "name": "WHO (2010) World health report: health systems financing",
+          "description": "Organisation mondiale de la santé (2010) : The world health report: health systems financing: the path to universal coverage. Genève. Le rapport estime que 20 à 40 pour cent de toutes les dépenses de santé sont gaspillés par inefficacité."
+        },
+        "es": {
+          "name": "WHO (2010) World health report: health systems financing",
+          "description": "Organización Mundial de la Salud (2010): The world health report: health systems financing: the path to universal coverage. Ginebra. El informe estima que entre el 20 y el 40 por ciento de todo el gasto sanitario se desperdicia por ineficiencia."
+        },
+        "zh": {
+          "name": "WHO (2010) World health report: health systems financing",
+          "description": "世界卫生组织 (2010)：The world health report: health systems financing: the path to universal coverage。日内瓦。该报告估计，所有卫生支出中有 20% 至 40% 因效率低下而被浪费。"
+        },
+        "ar": {
+          "name": "WHO (2010) World health report: health systems financing",
+          "description": "منظمة الصحة العالمية (2010): The world health report: health systems financing: the path to universal coverage. جنيف. يقدّر التقرير أن 20 إلى 40 في المئة من مجمل الإنفاق الصحي يُهدر بسبب عدم الكفاءة."
+        }
+      }
     },
     {
       "name": "BAuA (2025) Volkswirtschaftliche Kosten durch Arbeitsunfähigkeit 2024",
@@ -1145,6 +3481,14 @@
         "health loss 2026"
       ],
       "description": "the share of the potential working time of the world lost to ill health; no global measurement has been found, so it is tuned that the loss share is about 5 percent of the world GDP as on the start page; slightly below the 5.7 percent of the year that the certified sick days alone take in Germany (20.8 of 365 days in 2024, BAuA 2025)",
+      "translations": {
+        "de": {"description": "der Anteil der potenziellen Arbeitszeit der Welt, der durch schlechte Gesundheit verloren geht; es wurde keine weltweite Messung gefunden, daher ist er so abgestimmt, dass der Verlustanteil wie auf der Startseite etwa 5 Prozent des Welt-BIP beträgt; etwas unter den 5,7 Prozent des Jahres, die allein die bescheinigten Krankheitstage in Deutschland ausmachen (20,8 von 365 Tagen im Jahr 2024, BAuA 2025)"},
+        "it": {"description": "la quota del tempo di lavoro potenziale del mondo persa a causa della cattiva salute; non è stata trovata alcuna misurazione mondiale, quindi è calibrata in modo che la quota della perdita sia circa il 5 per cento del PIL mondiale come sulla pagina iniziale; leggermente inferiore al 5,7 per cento dell'anno che i soli giorni di malattia certificati rappresentano in Germania (20,8 di 365 giorni nel 2024, BAuA 2025)"},
+        "fr": {"description": "la part du temps de travail potentiel du monde perdue en raison de la mauvaise santé ; aucune mesure mondiale n'a été trouvée, elle est donc ajustée pour que la part de la perte soit d'environ 5 pour cent du PIB mondial comme sur la page d'accueil ; légèrement inférieure aux 5,7 pour cent de l'année que représentent à eux seuls les jours de maladie certifiés en Allemagne (20,8 jours sur 365 en 2024, BAuA 2025)"},
+        "es": {"description": "la parte del tiempo de trabajo potencial del mundo que se pierde por mala salud; no se ha encontrado ninguna medición mundial, por lo que está ajustada para que la proporción de la pérdida sea de alrededor del 5 por ciento del PIB mundial como en la página de inicio; ligeramente inferior al 5,7 por ciento del año que suponen por sí solos los días de enfermedad certificados en Alemania (20,8 de 365 días en 2024, BAuA 2025)"},
+        "zh": {"description": "世界潜在工作时间中因健康不佳而损失的份额；未找到全球性的测量数据，因此将其调整为使损失份额与首页一样约占世界 GDP 的 5%；略低于德国仅经证明的病假天数就占全年的 5.7%（2024 年 365 天中的 20.8 天，BAuA 2025）"},
+        "ar": {"description": "حصة وقت العمل المحتمل في العالم المفقودة بسبب اعتلال الصحة؛ لم يُعثر على أي قياس عالمي، ولذلك ضُبطت بحيث تبلغ حصة الخسارة نحو 5 في المئة من الناتج المحلي الإجمالي العالمي كما في الصفحة الرئيسية؛ وهي أقل بقليل من 5.7 في المئة من السنة التي تستغرقها وحدها أيام المرض الموثقة بشهادة طبية في ألمانيا (20.8 من 365 يومًا في 2024، BAuA 2025)"}
+      },
       "number": 0.0562
     },
     {
@@ -1155,6 +3499,14 @@
       ],
       "source": "WHO (2023) Global spending on health",
       "description": "the global spending on health in 2021, USD 9.8 trillion",
+      "translations": {
+        "de": {"description": "die weltweiten Gesundheitsausgaben im Jahr 2021, 9,8 Billionen USD"},
+        "it": {"description": "la spesa sanitaria mondiale nel 2021, 9,8 migliaia di miliardi di USD"},
+        "fr": {"description": "les dépenses mondiales de santé en 2021, 9,8 billions d'USD"},
+        "es": {"description": "el gasto sanitario mundial en 2021, 9,8 billones de USD"},
+        "zh": {"description": "2021 年全球卫生支出，9.8 万亿 USD"},
+        "ar": {"description": "الإنفاق الصحي العالمي في 2021، البالغ 9.8 تريليون USD"}
+      },
       "number": 0.103
     },
     {
@@ -1165,6 +3517,14 @@
       ],
       "source": "OECD (2017) Tackling Wasteful Spending on Health",
       "description": "around one fifth of the health spending of the OECD countries makes no or minimal contribution to good health outcomes; applied to the world",
+      "translations": {
+        "de": {"description": "rund ein Fünftel der Gesundheitsausgaben der OECD-Länder leistet keinen oder nur einen minimalen Beitrag zu guten Gesundheitsergebnissen; auf die Welt übertragen"},
+        "it": {"description": "circa un quinto della spesa sanitaria dei paesi OCSE non dà alcun contributo, o ne dà uno minimo, a buoni risultati di salute; applicato al mondo"},
+        "fr": {"description": "environ un cinquième des dépenses de santé des pays de l'OCDE n'apporte aucune contribution, ou une contribution minime, à de bons résultats de santé ; appliqué au monde"},
+        "es": {"description": "alrededor de una quinta parte del gasto sanitario de los países de la OCDE no contribuye, o contribuye mínimamente, a buenos resultados de salud; aplicado al mundo"},
+        "zh": {"description": "经合组织国家约五分之一的卫生支出对良好的健康结果没有贡献或贡献极小；此处应用于全世界"},
+        "ar": {"description": "نحو خُمس الإنفاق الصحي لبلدان منظمة التعاون الاقتصادي والتنمية لا يسهم أو يسهم إسهامًا ضئيلًا في تحقيق نتائج صحية جيدة؛ مع تطبيق ذلك على العالم"}
+      },
       "number": 0.2
     },
     {
@@ -1175,6 +3535,14 @@
       ],
       "source": "ILO (2024) World Employment and Social Outlook: September 2024 Update",
       "description": "the global labour income share of 2022, estimated to remain at that level in 2023 and 2024",
+      "translations": {
+        "de": {"description": "die weltweite Lohnquote (Anteil der Arbeitseinkommen) von 2022, die nach Schätzung 2023 und 2024 auf diesem Niveau bleibt"},
+        "it": {"description": "la quota mondiale dei redditi da lavoro del 2022, che secondo le stime rimane a quel livello nel 2023 e nel 2024"},
+        "fr": {"description": "la part mondiale des revenus du travail de 2022, qui devrait selon les estimations rester à ce niveau en 2023 et 2024"},
+        "es": {"description": "la participación mundial de los ingresos del trabajo de 2022, que según las estimaciones se mantiene en ese nivel en 2023 y 2024"},
+        "zh": {"description": "2022 年全球劳动收入份额，估计在 2023 年和 2024 年保持在该水平"},
+        "ar": {"description": "حصة دخل العمل العالمية لعام 2022، التي يُقدَّر أنها تبقى عند هذا المستوى في 2023 و2024"}
+      },
       "number": 0.523
     },
     {
@@ -1187,6 +3555,14 @@
       ],
       "source": "IMF World Economic Outlook 2024",
       "description": "the world GDP 2024 of the start page (solution_prio.json and problem_health.json), which the IMF states in US dollars; the EUR label is still open",
+      "translations": {
+        "de": {"description": "das Welt-BIP 2024 der Startseite (solution_prio.json und problem_health.json), das der IWF in US-Dollar angibt; die Angabe EUR ist noch offen"},
+        "it": {"description": "il PIL mondiale 2024 della pagina iniziale (solution_prio.json e problem_health.json), che il FMI indica in dollari USA; l'indicazione EUR è ancora aperta"},
+        "fr": {"description": "le PIB mondial 2024 de la page d'accueil (solution_prio.json et problem_health.json), que le FMI indique en dollars US ; l'indication EUR est encore ouverte"},
+        "es": {"description": "el PIB mundial 2024 de la página de inicio (solution_prio.json y problem_health.json), que el FMI indica en dólares estadounidenses; la indicación EUR sigue abierta"},
+        "zh": {"description": "首页的 2024 年世界 GDP（solution_prio.json 和 problem_health.json），IMF 以美元给出；EUR 标注尚未解决"},
+        "ar": {"description": "الناتج المحلي الإجمالي العالمي لعام 2024 في الصفحة الرئيسية (solution_prio.json وproblem_health.json)، الذي يذكره صندوق النقد الدولي بالدولار الأمريكي؛ ولا تزال تسمية EUR مفتوحة"}
+      },
       "number": 110.047109
     }
   ],

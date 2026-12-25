@@ -11,7 +11,8 @@
     first lets reset_db.php start with the built-in config defaults and recreate the
     config table from scratch together with all other tables.
 
-    TODO Prio 1 FOR DEVELOPMENT ONLY! Remove completely before production.
+    Only for a development pod, also for an admin (db_check::check_reset). If the config table is already missing,
+    reset_db.php is enough.
 
 
     This file is part of zukunft.com - calc with words
@@ -46,10 +47,17 @@ if (PHP_SAPI !== 'cli') {
 // bootstrap the const, paths and the global $sys (incl. $sys->times and $sys->log_txt used by drop_table)
 include_once 'test_const.php';
 
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
+
+include_once paths::DB . 'db_check.php';
+include_once TEST_PHP_PATH . 'test_app.php';
+
+use Zukunft\ZukunftCom\main\php\cfg\db\db_check;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
+use Zukunft\ZukunftCom\test\php\test_app;
 
 // open a minimal database connection without loading the (possibly incompatible) config
 $db_con = new sql_db();
@@ -64,9 +72,11 @@ if ($db_con->is_open()) {
 
     // check if the user is permitted (e.g. to exclude crawlers from doing stupid stuff)
     if ($start_usr->id() > 0) {
-        if ($start_usr->is_admin() or getenv(ENVIRONMENT) == ENV_DEV) {
+        // only in dev, because the drop of the config table is the start of a reset
+        if (new db_check()->check_reset($db_con, $msg)) {
             echo 'forced reset: dropping the ' . words::CONFIG . ' table before the database reset' . "\n";
-            $db_con->drop_table(words::CONFIG, $msg);
+            // without its own log line, because the line above names the drop already
+            $db_con->drop_table(words::CONFIG, $msg, false);
             $db_con->close();
 
             // delegate to reset_db.php so that the forced reset loads exactly the same
@@ -74,6 +84,8 @@ if ($db_con->is_open()) {
             // starts with the built-in config defaults and recreates the config table
             // from scratch together with all other tables and the unit test base data
             include __DIR__ . DIRECTORY_SEPARATOR . 'reset_db.php';
+        } else {
+            test_app::stop_refused_reset($msg);
         }
     }
 } else {

@@ -45,8 +45,11 @@ include_once html_paths::EXECUTE . 'system_form.php';
 include_once html_paths::EXECUTE . 'ui_preview.php';
 include_once html_paths::SYSTEM . 'language.php';
 include_once html_paths::VALUE . 'value_list.php';
+include_once html_paths::WORD . 'word.php';
+include_once paths::SHARED_CONST_FIELDS . 'word_fields.php';
 include_once paths::MODEL_HELPER . 'data_object.php';
 include_once paths::MODEL_HELPER . 'db_cache_page.php';
+include_once paths::MODEL_PHRASE . 'phrase.php';
 include_once paths::MODEL_PHRASE . 'phrase_list.php';
 include_once paths::SHARED_CONST . 'rest_ctrl.php';
 include_once paths::SHARED . 'api.php';
@@ -59,6 +62,7 @@ include_once test_paths::UTILS . 'test_base.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\helper\data_object as data_object_backend;
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache_page;
+use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\api;
@@ -73,11 +77,17 @@ use Zukunft\ZukunftCom\main\php\web\system\language;
 use Zukunft\ZukunftCom\main\php\web\user\user as user_ui;
 use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
 use Zukunft\ZukunftCom\main\php\web\value\value_list;
+use Zukunft\ZukunftCom\main\php\web\word\word;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\word_fields;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
+use Zukunft\ZukunftCom\test\php\const\files as test_files;
+use Zukunft\ZukunftCom\test\php\const\triple_names;
 use Zukunft\ZukunftCom\test\php\const\word_names;
+use Zukunft\ZukunftCom\test\php\create\test_const;
 use Zukunft\ZukunftCom\test\php\create\test_languages;
 use Zukunft\ZukunftCom\test\php\unit\language_tests;
 use Zukunft\ZukunftCom\test\php\utils\test_base;
@@ -93,6 +103,15 @@ class language_ui_tests
     const string START_PAGE_DETAILS_DE_FILE = test_paths::HTML . test_paths::USE_CASES
         . system_view_ui_tests::START_PAGE_FILE_NAME . system_view_ui_tests::DETAILS_LIST_FILE_POSTFIX
         . '_' . languages::TRANSLATE;
+    // the Swiss NPP vote page in German without javascript, next to the English snapshot of
+    // system_views_read_tests::run_npp_ch_vote
+    const string NPP_CH_VOTE_DE_FILE = test_paths::HTML . test_paths::USE_CASES
+        . test_files::NPP_CH_VOTE_NO_JS . '_' . languages::TRANSLATE;
+    // the label of the NPP vote page in English and in German (use_cases/npp_ch_vote.json)
+    const string NPP_LABEL = 'New nuclear power plants in Switzerland: the vote of 28 February 2027';
+    const string NPP_LABEL_DE = 'Neue Kernkraftwerke in der Schweiz: die Abstimmung vom 28. Februar 2027';
+    // an exception for the slow NPP page until task 6 of docs/llm/pending.md (the NPP page within the 30 s of php) is done
+    const float NPP_POD_TIMEOUT = 120;
 
     function run(test_cleanup $t): void
     {
@@ -186,6 +205,7 @@ class language_ui_tests
 
         $this->run_page_language($t);
         $this->run_page_language_pod($t);
+        $this->run_npp_ch_vote_pod($t);
     }
 
     /**
@@ -272,6 +292,18 @@ class language_ui_tests
         $msg_ui->lan = null;
         $t->assert_text_not_contains($test_name, frontend::redirect_url($page_url, $msg_ui), url_var::LANGUAGE . url_var::EQ);
 
+        $t->subheader($ts . 'cache key');
+
+        // the back page of a blocked change names no language (see http/view.php), but it is shown in the language
+        // of the request, so its cache key takes the language of the page and not the one of the url
+        $test_name = 'the url of the cache key gets the language of the page';
+        $msg_ui->lan = languages::TRANSLATE;
+        $t->assert($test_name, frontend::url_with_page_language($page_url, $msg_ui), $de_url);
+        // negative: a page without language is cached without it, also if its url names one
+        $test_name = 'the url of the cache key of a page without language names none';
+        $msg_ui->lan = null;
+        $t->assert($test_name, frontend::url_with_page_language($de_url, $msg_ui), $page_url);
+
         $t->subheader($ts . 'links and forms');
 
         // the url builders get no message, so they read the language of the page from the request cache like the user
@@ -293,10 +325,23 @@ class language_ui_tests
         $t->assert_text_not_contains($test_name, $static_link, $lan_par);
         $test_name = 'a link to the static start page carries no language';
         $t->assert_text_not_contains($test_name, $html->ref(api::START_PAGE, languages::TRANSLATE_NAME), $lan_par);
+        // the values of the overwrite tables are in the default language, so they are never saved as a translation
+        $undo_wrd = new word();
+        $undo_wrd->set_id(word_names::MATH_ID);
+        $undo_par = [url_var::LANGUAGE => languages::TRANSLATE];
+        $undo_en = url_var::LANGUAGE . url_var::EQ . languages::DEFAULT;
+        $test_name = 'the undo link of a page in German opens the confirm page in the default language';
+        $undo_url = $undo_wrd->field_change_confirm_url(word_fields::FLD_NAME, word_names::MATH, '', $undo_par);
+        $t->assert_text_contains($test_name, $undo_url, $undo_en);
+        $test_name = '... and not in German';
+        $t->assert_text_not_contains($test_name, $undo_url, $lan_par);
         // negative: a page in the default language or without language links and sends without it
         $ui_sys->lan = languages::DEFAULT;
         $test_name = 'a link of a page in the default language carries no language';
         $t->assert_text_not_contains($test_name, $html->ref($link_url, languages::DEFAULT_NAME), url_var::LANGUAGE . url_var::EQ);
+        $test_name = 'the undo link of a page in the default language carries no language';
+        $undo_url = $undo_wrd->field_change_confirm_url(word_fields::FLD_NAME, word_names::MATH, '');
+        $t->assert_text_not_contains($test_name, $undo_url, url_var::ADD . url_var::LANGUAGE . url_var::EQ);
         $test_name = 'a form of a page in the default language sends no language';
         $t->assert_text_not_contains($test_name, $html->form_user(), html_base::NAME . '="' . url_var::LANGUAGE . '"');
         $ui_sys->lan = null;
@@ -324,7 +369,7 @@ class language_ui_tests
         // the api answer names the objects in the language of the request, so its cache is keyed by the language
         $usr_id = $t->usr1->id();
         $par = [url_var::NAME => word_names::MATH];
-        $en_key = db_cache_page::api_key(phrase_list::class, $par, $usr_id);
+        $en_key = db_cache_page::api_key(phrase_list::class, $par, $usr_id, languages::DEFAULT_ID);
         $de_key = db_cache_page::api_key(phrase_list::class, $par, $usr_id, languages::TRANSLATE_ID);
         $test_name = 'the cached api answer of a request in German has its own key';
         $t->assert_text_contains($test_name, $de_key, rest_ctrl::LANGUAGE . url_var::EQ . languages::TRANSLATE);
@@ -419,6 +464,65 @@ class language_ui_tests
         $t->close_missing_since($log_id_before, $msg_adm);
         $open_cnt = count($t->open_missing_since($log_id_before, $msg_adm));
         $t->assert($test_name, $open_cnt, 0, $t::TIMEOUT_LIMIT_DB, $msg_adm->text());
+        $msg_adm->reset();
+    }
+
+    /**
+     * the Swiss NPP vote page in German without javascript fetched from the pod, which writes a warning for each
+     * name of the page without German translation (translation::log_missing), so the page is fully translated if
+     * it has written none; after run_page_language_pod, which has closed the warnings of the start page, because
+     * an open warning of the same name would hide the new one
+     *
+     * @param test_cleanup $t the test environment
+     */
+    function run_npp_ch_vote_pod(test_cleanup $t): void
+    {
+        // start the test section (ts)
+        $ts = 'unit ui NPP vote page in German ';
+        $t->header($ts);
+        $msg_adm = new user_message($t->usr_admin); // the admin who reads and closes the warnings
+        $log_id_before = $t->newest_open_log_id($msg_adm);
+        // the phrase id of the triple, which is negative, like the short urls of the NPP vote (config.yaml)
+        $phr = new phrase($t->usr1);
+        $phr->load_by_name(triple_names::NEW_NPP_VOTE, new user_message($t->usr1));
+        // without javascript like the English snapshot of system_views_read_tests::run_npp_ch_vote
+        $url = api::URL_DEV . views::CALCULATOR_ID
+            . url_var::ADD . url_var::ID . url_var::EQ . $phr->id()
+            . url_var::ADD . url_var::JAVASCRIPT . url_var::EQ . url_var::FALSE
+            . url_var::ADD . url_var::LANGUAGE . url_var::EQ . languages::TRANSLATE;
+        // a light page in the same language fills the types and the config cache, so that the NPP page starts with
+        // them; after the log id, because the warm-up writes the missing translations of the setup instead of the page
+        $cac_url = api::URL_DEV . views::ABOUT_ID
+            . url_var::ADD . url_var::LANGUAGE . url_var::EQ . languages::TRANSLATE
+            . url_var::ADD . url_var::NO_CACHE . url_var::EQ . url_var::NO_CACHE_ON;
+        $t->step('pod cache warm-up from ' . $cac_url);
+        $t->pod_page($cac_url);
+        $t->step('NPP vote page in German fetch from ' . $url);
+        $page = $t->link_to_pod($t->pod_page($url), THIS_URL);
+        // the token of the form, the time and the guest of the phrase data differ with each call of the pod
+        $page = new library()->fix_volatile_in_html($page, test_const::DUMMY_SESSION_TOKEN);
+        $page = $t->fix_volatile_phrase_data_time($page);
+        $page = $t->fix_volatile_phrase_data_user($page);
+        $test_name = 'the NPP vote page in German is complete';
+        $is_complete = $t->assert_page_complete($test_name, $page, self::NPP_POD_TIMEOUT);
+        // the checks of a cut page would only repeat its error or pass because of the cut (docs/llm/dependent-errors.md)
+        if ($is_complete) {
+            $test_name = 'the NPP vote page in German matches the snapshot';
+            $t->assert_html_page($test_name, $page, self::NPP_CH_VOTE_DE_FILE, test_base::TIMEOUT_LIMIT_IMPORT);
+            $test_name = '... and shows the label in German';
+            $t->assert_text_contains($test_name, $page, self::NPP_LABEL_DE);
+            // negative: the English label is replaced, also in the json data of the page
+            $test_name = '... but not the label in English';
+            $t->assert_text_not_contains($test_name, $page, self::NPP_LABEL);
+            $test_name = '... and every name of the page has a German translation';
+            $missing = $t->open_missing_since($log_id_before, $msg_adm);
+            $log_texts = implode(', ', array_column($missing, 'log_text'));
+            $t->assert($test_name, count($missing), 0, $t::TIMEOUT_LIMIT_DB, $log_texts);
+        } else {
+            $t->step('the snapshot, the labels and the translations of the cut NPP vote page in German are not checked');
+        }
+        // the read tests of the next run would find the open warnings as leftovers (sys_log_read_tests)
+        $t->close_missing_since($log_id_before, $msg_adm);
         $msg_adm->reset();
     }
 

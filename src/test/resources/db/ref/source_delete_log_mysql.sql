@@ -6,7 +6,6 @@ CREATE PROCEDURE source_delete_log
      _source_name               text,
      _source_id                 bigint,
      _field_id_source_name_user smallint)
-
 BEGIN
 
     INSERT INTO changes ( user_id, change_action_id, change_field_id,           old_value,             row_id)
@@ -29,6 +28,9 @@ BEGIN
      WHERE source_id = _source_id;
 
 END;
+
+PREPARE source_delete_log_call FROM
+    'SELECT source_delete_log (?,?,?,?,?,?)';
 
 SELECT source_delete_log
        (3,

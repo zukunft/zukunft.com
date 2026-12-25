@@ -32,11 +32,22 @@
 
 namespace Zukunft\ZukunftCom\test\php\unit;
 
+use Zukunft\ZukunftCom\main\php\cfg\const\paths;
+
+include_once paths::DB . 'sql.php';
+include_once paths::MODEL_IMPORT . 'import.php';
+include_once paths::MODEL_USER . 'user_message.php';
+include_once paths::SHARED_CONST . 'files.php';
+
+use Zukunft\ZukunftCom\main\php\cfg\db\sql;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
+use Zukunft\ZukunftCom\main\php\cfg\import\import;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\view\view;
 use Zukunft\ZukunftCom\main\php\cfg\view\view_list;
 use Zukunft\ZukunftCom\main\php\cfg\view\view_sys_list;
+use Zukunft\ZukunftCom\main\php\shared\const\files as files_shared;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
@@ -88,7 +99,7 @@ class view_list_tests
         $sc->reset(sql_db::POSTGRES);
         $t->assert($test_name, $msk_lst->load_sql_by_ids($sc, [])->name, '');
 
-        // the views of a page in the language of the request (docs/llm/log/2026-12-08_language_L3b.md)
+        // the views of a page in the language of the request (docs/llm/dev-log/2026-12-08_language_L3b.md)
         $sc_lan = new sql_creator();
         $sc_lan->set_language(languages::TRANSLATE_ID);
         $lan_ext = sql_creator::SEP . sql_creator::LAN;
@@ -108,6 +119,35 @@ class view_list_tests
         $test_name = '... also the one of a name pattern';
         $qp = $msk_lst->load_sql_by_pattern($sc, views::START_NAME);
         $t->assert($test_name, $qp->name, 'view_list_by_pattern_like');
+
+        // e.g. a new pod, which has no sql function yet, gave the Calculator, the first view with a style, the id 3
+        $t->subheader($ts . 'insert in the order of the list');
+        $test_name = 'without any sql function the views are inserted in the order of system_views.json';
+        // the dev user, because the system views have code ids, which a normal user cannot set
+        $imp = new import(files_shared::SYSTEM_VIEWS);
+        $imp->usr = $t->usr_dev;
+        $msg = new user_message($t->usr_dev);
+        $json_arr = json_decode(file_get_contents(files_shared::SYSTEM_VIEWS), true);
+        $sys_lst = $imp->get_data_object($json_arr, $msg)->view_list();
+        $msk_names = $sys_lst->names();
+        $sc->reset(sql_db::POSTGRES);
+        $ins_calls = $sys_lst->sql_insert_call_with_par($sc, $msg);
+        $ins_lst = $sys_lst->sql_insert_in_order($sc, $ins_calls, [], $msg);
+        $ins_names = $ins_lst->object_names();
+        // reading the file with the components of all views and creating their statements takes longer than a file
+        $t->assert($test_name, $ins_names, $msk_names, $t::TIMEOUT_LIMIT_LONG);
+        $test_name = '... and the Calculator, the 16th view, creates its function at its own place';
+        $calc_pos = array_search(views::CALCULATOR_NAME, $msk_names);
+        $calc_sql = $ins_lst->lst[$calc_pos]->sql;
+        $t->assert_text_contains($test_name, $calc_sql, sql::CREATE);
+        // negative: e.g. the development pod, which has every function
+        $test_name = 'with all sql functions no view moves';
+        $ins_lst = $sys_lst->sql_insert_in_order($sc, $ins_calls, $ins_calls->names(), $msg);
+        $ins_names = $ins_lst->object_names();
+        $t->assert($test_name, $ins_names, $msk_names);
+        $test_name = '... and the Calculator only calls its function';
+        $calc_sql = $ins_lst->lst[$calc_pos]->sql;
+        $t->assert_text_not_contains($test_name, $calc_sql, sql::CREATE);
 
 
         $t->subheader($ts . 'im- and export');
@@ -135,6 +175,14 @@ class view_list_tests
         // check the MySQL query syntax
         $sc->db_type = sql_db::MYSQL;
         $qp = $lst->load_sql_list($sc);
+        $t->assert_qp($qp, $sc->db_type);
+
+        // ... and only the ids, which the cache user of the database can read
+        $sc->db_type = sql_db::POSTGRES;
+        $qp = $lst->load_sql_code_ids($sc);
+        $t->assert_qp($qp, $sc->db_type);
+        $sc->db_type = sql_db::MYSQL;
+        $qp = $lst->load_sql_code_ids($sc);
         $t->assert_qp($qp, $sc->db_type);
     }
 

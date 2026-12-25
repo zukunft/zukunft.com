@@ -117,15 +117,14 @@ class phrase_list_write_tests
         $wrd_lst->load_by_names(array(word_names::ABB), $msg);
         $phr_lst = $wrd_lst->phrase_list();
         $lst_parents = $phr_lst->foaf_parents($msg, $sys->verb(verbs::IS));
-        $result = $lib->dsp_array($lst_parents->names());
-        $target = word_names::COMPANY; // order adjusted based on the number of usage
-        $t->assert('phrase_list->foaf_parents for ' . $phr_lst->dsp_name() . ' up', $result, $target);
+        // contains, because e.g. the 0.0.2 sample adds "ABB" is a "Company", which is another word than "company"
+        $target = word_names::COMPANY;
+        $t->assert_contains('phrase_list->foaf_parents for ' . $phr_lst->dsp_name() . ' up', $lst_parents->names(), $target);
 
         // ... same using is
         $phr_lst = $wrd_lst->phrase_list();
         $lst_is = $phr_lst->is($msg);
-        $result = $lib->dsp_array($lst_is->names());
-        $t->assert('phrase_list->is for ' . $phr_lst->dsp_name() . ' up', $result, $target);
+        $t->assert_contains('phrase_list->is for ' . $phr_lst->dsp_name() . ' up', $lst_is->names(), $target);
 
         // ... same with Vestas
         $wrd_lst = new word_list($t->usr1);

@@ -88,6 +88,10 @@ include_once paths::MODEL_HELPER . 'data_object.php';
 include_once paths::MODEL_HELPER . 'db_object_seq_id.php';
 include_once paths::MODEL_HELPER . 'db_object_multi.php';
 include_once paths::MODEL_HELPER . 'type_object.php';
+// loaded via word_db.php; language.php extends type_object, which may still be in the include chain here
+//include_once paths::MODEL_LANGUAGE . 'language.php';
+include_once paths::MODEL_LANGUAGE . 'translation.php';
+include_once paths::MODEL_LANGUAGE . 'translation_list.php';
 include_once paths::MODEL_LOG . 'change.php';
 include_once paths::MODEL_LOG . 'change_action.php';
 //include_once paths::MODEL_LOG . 'change_link.php';
@@ -113,6 +117,7 @@ include_once paths::MODEL_LOG . 'changes_norm.php';
 include_once paths::MODEL_REF . 'source.php';
 include_once paths::MODEL_REF . 'source_db.php';
 include_once paths::MODEL_SANDBOX . 'sandbox_related.php';
+include_once paths::MODEL_SANDBOX . 'sandbox_translation.php';
 include_once paths::MODEL_USER . 'user.php';
 include_once paths::MODEL_USER . 'user_db.php';
 include_once paths::MODEL_USER . 'user_list.php';
@@ -125,6 +130,7 @@ include_once paths::MODEL_VERB . 'verb.php';
 //include_once paths::MODEL_WORD . 'word.php';
 //include_once paths::MODEL_WORD . 'triple.php';
 include_once paths::SHARED_ENUM . 'change_actions.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_HELPER . 'Message.php';
 include_once paths::SHARED_TYPES . 'api_type_list.php';
@@ -166,6 +172,9 @@ use Zukunft\ZukunftCom\main\php\cfg\group\group;
 use Zukunft\ZukunftCom\main\php\cfg\group\group_id;
 use Zukunft\ZukunftCom\main\php\cfg\group\result_id;
 use Zukunft\ZukunftCom\main\php\cfg\helper\type_object;
+use Zukunft\ZukunftCom\main\php\cfg\language\language;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation;
+use Zukunft\ZukunftCom\main\php\cfg\language\translation_list;
 use Zukunft\ZukunftCom\main\php\cfg\log\change;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_action;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_link;
@@ -202,6 +211,7 @@ use Zukunft\ZukunftCom\main\php\cfg\view\view;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\shared\enum\change_actions;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\helper\Message;
 use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
@@ -310,6 +320,17 @@ class sandbox_multi extends db_object_multi_user
     // the recent changes for the changes tab, filled by load_changes_related()
     public ?change_log_list $changes_related = null;
 
+    // the language of the user row that this object writes, which is not the default only for a translation
+    // e.g. of the name of a group (translation_object)
+    public int $lan_id = languages::DEFAULT_ID;
+    // the texts in other languages e.g. of an import (sandbox_translation), null if the import has none
+    public ?translation_list $trl_lst = null;
+    // the translations in the database by the user id and the language id if read in one block for the save of a list
+    // (sandbox_translation::load_for_save), null if the save has to read them
+    public ?array $db_trl_lst = null;
+    // ... with the translated names of all objects of this list, null if the save has to read who has the names
+    public ?sandbox_translation $sbx_trl = null;
+
 
     /*
      * construct and map
@@ -339,6 +360,10 @@ class sandbox_multi extends db_object_multi_user
         $this->set_share_id(null);
         $this->set_protection_id(null);
         $this->excluded = null;
+        $this->lan_id = languages::DEFAULT_ID;
+        $this->trl_lst = null;
+        $this->db_trl_lst = null;
+        $this->sbx_trl = null;
     }
 
     /**
@@ -654,6 +679,20 @@ class sandbox_multi extends db_object_multi_user
         return new group($this->get_user());
     }
 
+    /**
+     * the group id that selects the table of this value, result or group: the database id if it is set,
+     * else the id created from the phrase list, so that the table name, its key fields and the
+     * matching change log table are always derived from the same id (see group::id_or_phrase_list_id)
+     * e.g. a result with a phrase list but without a group id is not a prime result with zero
+     * phrases, because the table of its group is selected by the phrase list
+     *
+     * @return int|string the group id used to select the table and the key fields
+     */
+    function grp_key_id(): int|string
+    {
+        return $this->grp()->id_or_phrase_list_id();
+    }
+
     function set_owner_id(?int $id): void
     {
         $this->owner_id = $id;
@@ -889,7 +928,27 @@ class sandbox_multi extends db_object_multi_user
 
         // the excluded flag is selected and not used as a where condition, because one parameter
         // per sub-query for the same value is not what the sql creator builds for a union
-        return $this->load_sql_by_ids_union($sc, $qp, $sc_par_lst, $ids, [fields::FLD_EXCLUDED], true);
+        $fld_lst = [];
+        if ($this->has_excluded_field()) {
+            $fld_lst[] = fields::FLD_EXCLUDED;
+        }
+        return $this->load_sql_by_ids_union($sc, $qp, $sc_par_lst, $ids, $fld_lst, true);
+    }
+
+    /**
+     * @return bool false if the user tables of this object have no excluded field e.g. of a group
+     */
+    private function has_excluded_field(): bool
+    {
+        return in_array(fields::FLD_EXCLUDED, $this->all_sandbox_fields());
+    }
+
+    /**
+     * @return bool true if the table has one key field per phrase e.g. values_prime, but not groups_prime
+     */
+    private function has_phrase_id_key(): bool
+    {
+        return is_array($this->id_field());
     }
 
     /**
@@ -918,8 +977,10 @@ class sandbox_multi extends db_object_multi_user
         $par_types = array();
         // a prime row is selected by its phrase id fields, so each id needs an own sub-query,
         // whereas all other rows of one table are selected by one group id list
-        $prime = ($this->is_prime() or $this->is_main());
+        $prime = $this->has_phrase_id_key();
         $sub_id_lst = $prime ? $ids : [$ids];
+        // the key of a prime group is a number and the one of a bigger group a text
+        $ids_typ = is_int(reset($ids)) ? sql_par_type::INT_LIST : sql_par_type::TEXT_LIST;
         foreach ($sub_id_lst as $sub_ids) {
             $sc->set_class($this::class, $sc_par_lst);
             $sc->set_name($qp->name);
@@ -939,7 +1000,7 @@ class sandbox_multi extends db_object_multi_user
                 $this->add_where_prime_id($sc, $grp_id, $sub_ids, $par_offset);
             } else {
                 $sc->add_where(group_fields::FLD_ID, $sub_ids,
-                    sql_par_type::TEXT_LIST, null, '', $par_offset);
+                    $ids_typ, null, '', $par_offset);
             }
             if ($with_user) {
                 // the users that have changed the rows count the row of the default language only
@@ -1044,7 +1105,7 @@ class sandbox_multi extends db_object_multi_user
             return $result;
         }
         $grp_id = new group_id();
-        $prime = ($this->is_prime() or $this->is_main());
+        $prime = $this->has_phrase_id_key();
         // the phrase id signature of each requested id, so that a row is matched without a lookup
         $id_by_signature = [];
         if ($prime) {
@@ -1278,7 +1339,7 @@ class sandbox_multi extends db_object_multi_user
                 }
             } else {
                 // take the ownership if it is not yet done. The ownership is probably missing due to an error in an older program version.
-                $this->set_owner($this->get_user()->id, $msg);
+                $result = $this->set_owner($this->get_user()->id, $msg);
             }
         }
         return $result;
@@ -1563,7 +1624,7 @@ class sandbox_multi extends db_object_multi_user
                         // for a new object fall back to the highest level a normal user may set
                         $this->set_protection_id($sys->typ_lst->ptc_typ->id(protect_type_shared::USER));
                     }
-                    $msg->add_warning_with_vars(msg_id::PROTECTION_RAISE_DENIED, [
+                    $msg->add_finding_with_vars(msg_id::PROTECTION_RAISE_DENIED, [
                         msg_id::VAR_NAME => $this->name(),
                         msg_id::VAR_PROTECT => $this->protection_type_name(),
                         msg_id::VAR_PROTECT_CHK => $requested_name
@@ -1572,7 +1633,7 @@ class sandbox_multi extends db_object_multi_user
 
                 // only an admin or system user may reduce the protection level
                 if ($db_protect_id != null and $this->protection_id < $db_protect_id) {
-                    $msg->add_warning_with_vars(msg_id::PROTECTION_REDUCE_DENIED, [
+                    $msg->add_finding_with_vars(msg_id::PROTECTION_REDUCE_DENIED, [
                         msg_id::VAR_NAME => $this->name(),
                         msg_id::VAR_PROTECT => $db_obj->protection_type_name(),
                         msg_id::VAR_PROTECT_CHK => $this->protection_type_name()
@@ -1697,6 +1758,32 @@ class sandbox_multi extends db_object_multi_user
         }
 
         return $vars;
+    }
+
+    /**
+     * set the translations of this object from the json of an import like sandbox::import_translations
+     * @param mixed $trl_json the json of json_fields::TRANSLATIONS with the texts by the language code
+     * @param user_message $msg to report an unknown language or a translation to the default language
+     */
+    protected function import_translations(mixed $trl_json, user_message $msg): void
+    {
+        new sandbox_translation()->import($this, $trl_json, $msg);
+    }
+
+    /**
+     * the translations of the export like sandbox::export_translation_list
+     * @param user_message $msg to report a failed read
+     * @param export_type_list|array $exp_typ with export_type::EXCL_TRANSLATIONS for an export without translations
+     * @param bool $do_load false to export the translations in memory e.g. in a unit test without database
+     * @return translation_list the translations to export, empty if the object has none
+     */
+    protected function export_translation_list(
+        user_message           $msg,
+        export_type_list|array $exp_typ,
+        bool                   $do_load
+    ): translation_list
+    {
+        return new sandbox_translation()->export_list($this, $msg, $exp_typ, $do_load);
     }
 
     private function common_json(): array
@@ -1833,8 +1920,17 @@ class sandbox_multi extends db_object_multi_user
         log_debug($this->dsp_id());
 
         if ($this->get_user()->is_admin()) {
+            // the standard translations are the rows of the owner, so the old owner is read before the change
+            $old_owner_id = 0;
+            if ($this->is_translatable()) {
+                $old_owner_id = new sandbox_translation()->owner_id_loaded($this, $msg);
+            }
+            $new_owner = $this->get_user();
             // TODO Prio 3 activate $result .= $this->usr_cfg_create_all();
-            $result = $this->set_owner($this->get_user()->id, $msg); // TODO Prio 2 remove double getting of the user object
+            $result = $this->set_owner($new_owner->id, $msg); // TODO Prio 2 remove double getting of the user object
+            if ($result and $old_owner_id != 0 and $old_owner_id != $new_owner->id) {
+                $result = new sandbox_translation()->move($this, $old_owner_id, $new_owner, $msg);
+            }
             // TODO Prio 3 activate $result .= $this->usr_cfg_cleanup();
         }
 
@@ -1847,13 +1943,19 @@ class sandbox_multi extends db_object_multi_user
      * any calling function should make sure that taking setting the owner is allowed
      * and that all user values
      * TODO Prio 2 review sql and object field compare of user and standard
+     * @param int $new_owner_id the id of the user who gets the object
+     * @param user_message $msg with the user who has requested the change and to report a failed write
      * @param bool $must_exist if false no error message is created if the value or result does not exist
+     * @param bool $with_content true to write this object as the new owner sees it to the standard row too
      * @return bool true if the owner is succesful set
      */
-    function set_owner(int $new_owner_id, user_message $msg, bool $must_exist = true): bool
+    function set_owner(
+        int          $new_owner_id,
+        user_message $msg,
+        bool         $must_exist = true,
+        bool         $with_content = false
+    ): bool
     {
-        global $db_con;
-
         log_debug($this->dsp_id() . ' to ' . $new_owner_id);
 
         $result = false;
@@ -1862,9 +1964,8 @@ class sandbox_multi extends db_object_multi_user
         $own_msg = new user_message($msg->usr);
         if ($this->has_id() > 0 and $new_owner_id > 0) {
             // load the standard db row
-            $db_std = $this->clone_reset();
             $get_msg = new user_message($msg->usr); // the verdict of the load, not reported if the row may be missing
-            $db_std->load_standard($this->id(), $get_msg);
+            $db_std = $this->standard_row($get_msg);
 
             // a standard row that cannot be loaded cannot get a new owner, and the load problem
             // is only an error for the caller if the row is expected to exist (see must_exist)
@@ -1874,33 +1975,22 @@ class sandbox_multi extends db_object_multi_user
                 }
             } else {
                 $new_owner = new user();
-                $new_owner->load_by_id($new_owner_id, $own_msg);
-                // the owner is the user of the standard row, so the change is written like a
-                // change of the user (see db_fields_changed) and not via save, which compares
-                // with a db row of the same user and would never detect the owner change;
-                // a missing owner is compared as an empty user, so that the new owner is written
-                $db_std->set_user($db_std->owner($own_msg) ?? new user());
-                $std = clone $db_std;
-                $std->set_user($new_owner);
-                if ($own_msg->is_ok()) {
-                    $sc = $db_con->sql_creator();
-                    $sc_par_lst = new sql_type_list([sql_type::LOG]);
-                    $fvt_lst = $std->db_fields_changed($db_std, $own_msg, $sc_par_lst);
-                    if (!$fvt_lst->is_empty_except_internal_fields()) {
-                        $sc_par_lst->add(sql_type::UPDATE);
-                        $qp = $std->sql_write($sc, $db_std, $std->db_fields_all(), $own_msg, $sc_par_lst);
-                        // no statement if only the key fields differ, like in save_standard_row
-                        if ($qp != null) {
-                            $db_con->update($qp, 'set owner of ' . $this->dsp_id(), $own_msg);
-                        } else {
-                            $this->report_empty_write('owner change', $own_msg);
-                        }
-                    }
+                $is_written = false;
+                if ($new_owner->load_by_id($new_owner_id, $own_msg) == 0) {
+                    $own_msg->add(msg_id::OBJECT_NOT_FOUND, [
+                        msg_id::VAR_CLASS_NAME => new library()->class_to_name(user::class),
+                        msg_id::VAR_ID => (string)$new_owner_id
+                    ]);
+                } elseif ($db_std->owner_id() == $new_owner_id) {
+                    // the standard row has already this owner, so there is nothing to write
+                    $is_written = true;
+                } else {
+                    $is_written = $this->write_owner($new_owner, $db_std, $with_content, $own_msg);
                 }
 
                 // update the current object and continue as the new owner like sandbox::set_owner,
                 // so that e.g. del removes the user row of the new owner and not of the requester
-                if ($own_msg->is_ok()) {
+                if ($is_written and $own_msg->is_ok()) {
                     $this->owner_id = $new_owner_id;
                     if ($this->get_user()->id() != $new_owner_id) {
                         $this->set_user($new_owner);
@@ -1911,6 +2001,75 @@ class sandbox_multi extends db_object_multi_user
 
         }
         $msg->merge($own_msg);
+        return $result;
+    }
+
+    /**
+     * write the new owner to the standard row with the change log entry
+     *
+     * @param user $new_owner the user who gets the object
+     * @param sandbox_multi $db_std the standard row before the change, which gets the old owner as the user
+     * @param bool $with_content true to write this object as the new owner sees it to the standard row too
+     * @param user_message $msg with the user who has requested the change and to report a failed write
+     * @return bool true if the new owner has been written
+     */
+    private function write_owner(
+        user          $new_owner,
+        sandbox_multi $db_std,
+        bool          $with_content,
+        user_message  $msg
+    ): bool
+    {
+        global $db_con;
+
+        $result = false;
+        // the owner is the user of the standard row, so the change is written like a
+        // change of the user (see db_fields_changed) and not via save, which compares
+        // with a db row of the same user and would never detect the owner change;
+        // a missing owner is compared as an empty user, so that the new owner is written
+        $db_std->set_user($db_std->owner($msg) ?? new user());
+        $std = $with_content ? clone $this : clone $db_std;
+        $std->set_user($new_owner);
+        $qp = $std->sql_update_owner($db_con->sql_creator(), $db_std, $msg);
+        if ($qp != null) {
+            $result = $db_con->update($qp, 'set owner of ' . $this->dsp_id(), $msg);
+        } elseif ($msg->is_ok()) {
+            $this->report_empty_write('owner change', $msg);
+        }
+        return $result;
+    }
+
+    /**
+     * overwritten by a result, whose row is selected by the formula and the phrases
+     * @param user_message $msg to report that the row cannot be loaded
+     * @return sandbox_multi the standard row of this object as it is in the database
+     */
+    protected function standard_row(user_message $msg): sandbox_multi
+    {
+        $result = $this->clone_reset();
+        $result->load_standard($this->id(), $msg);
+        return $result;
+    }
+
+    /**
+     * create the sql function that writes the user of this object as the new owner of the standard row;
+     * the change log names the requesting user of the message, e.g. the admin, and not the new owner
+     *
+     * @param sql_creator $sc with the target db_type set
+     * @param sandbox_multi $db_std the standard row before the change, whose user is the old owner
+     * @param user_message $msg with the requesting user and to report that this user is missing
+     * @return sql_par|null the sql function and its call or null if only the key fields differ or the user is missing
+     */
+    function sql_update_owner(sql_creator $sc, sandbox_multi $db_std, user_message $msg): sql_par|null
+    {
+        $result = null;
+        if ($msg->has_user_for($this->dsp_id())) {
+            $sc_par_lst = new sql_type_list([sql_type::LOG, sql_type::UPDATE, sql_type::REQUESTING_USER]);
+            // the owner is written to the standard row, so a user row of e.g. the changer must not drop the owner field
+            $std = clone $this;
+            $std->usr_cfg_id = null;
+            $result = $std->sql_write($sc, $db_std, $std->db_fields_all(), $msg, $sc_par_lst);
+        }
         return $result;
     }
 
@@ -1980,8 +2139,7 @@ class sandbox_multi extends db_object_multi_user
         if ($this->owner_id() > 0) {
             $sc->add_where(user_db::FLD_ID, $this->owner_id(), sql_par_type::INT_NOT);
         }
-        // the user tables of a group have no excluded field
-        if (in_array(fields::FLD_EXCLUDED, $this->all_sandbox_fields())) {
+        if ($this->has_excluded_field()) {
             $sc->add_where(fields::FLD_EXCLUDED, 1, sql_par_type::INT_NOT_OR_NULL);
         }
         // a translation e.g. of a group name is no change, so only the row of the default language counts
@@ -2043,8 +2201,9 @@ class sandbox_multi extends db_object_multi_user
         $sc->set_name($qp->name);
         $sc->set_usr($this->get_user()->id);
         $sc->set_id_field($id_flds);
+        // not e.g. the email of the user, which the read user of the database cannot read (db_grants_read.sql)
         $sc->set_join_fields(
-            array_merge(array(user_db::FLD_ID, user_db::FLD_NAME), user_db::FLD_NAMES_LIST),
+            array(user_db::FLD_ID, user_db::FLD_NAME),
             user::class,
             user_db::FLD_ID,
             user_db::FLD_ID);
@@ -2053,7 +2212,9 @@ class sandbox_multi extends db_object_multi_user
         } else {
             $sc->add_where($id_flds, $this->id());
         }
-        $sc->add_where(fields::FLD_EXCLUDED, 1, sql_par_type::INT_NOT_OR_NULL);
+        if ($this->has_excluded_field()) {
+            $sc->add_where(fields::FLD_EXCLUDED, 1, sql_par_type::INT_NOT_OR_NULL);
+        }
         // a translation is no change of the object e.g. of a group name, so like sandbox::load_sql_of_users_that_changed
         // only the row of the default language counts (no condition for values and results without a language key)
         $sc->add_where_default_language();
@@ -2778,6 +2939,12 @@ class sandbox_multi extends db_object_multi_user
         $sc_par_lst_used->add(sql_type::DELETE);
         // set the query name
         $qp = $this->sql_common($sc, $sc_par_lst_used);
+        // the removal of a translation without name is logged with the description, which is another function
+        $is_trl_log = ($sc_par_lst_used->incl_log() and $this->is_translation());
+        if ($is_trl_log and $this->translation_log_field() != $this->name_field()) {
+            $qp->name .= sql::NAME_SEP . $this->translation_log_field();
+            $sc->set_name($qp->name);
+        }
         // delete the user overwrite
         // but if the excluded user overwrites should be deleted the overwrites for all users should be deleted
         if ($sc_par_lst_used->incl_log()) {
@@ -2801,6 +2968,10 @@ class sandbox_multi extends db_object_multi_user
                 $qp->par = $id_lst;
             } else {
                 $qp->par = [$id_lst];
+            }
+            // the language of a translation is the last parameter (sql_creator::and_language)
+            if ($this->is_translation() and $sc_par_lst_used->is_usr_tbl()) {
+                $qp->par[] = $this->lan_id;
             }
         }
         return $qp;
@@ -2827,7 +2998,9 @@ class sandbox_multi extends db_object_multi_user
         $ext = sql::NAME_SEP . sql_creator::FILE_DELETE;
         $id_fld = $sc->id_field_name();
         $id_val = '_' . $id_fld;
-        $name_fld = $this->name_field();
+        // the removal of a translation is logged with its name or, without name, with its description
+        $name_fld = $this->translation_log_field();
+        $log_txt = $this->translation_log_text();
 
         // list of parameters actually used in order of the function usage
         $fvt_lst_out = new sql_par_field_list();
@@ -2853,12 +3026,22 @@ class sandbox_multi extends db_object_multi_user
         // create the queries for the log entries
         $func_body_change = '';
 
+        // the user who has requested the delete of the row of another user e.g. the admin who sets a new owner
+        $log_usr = $msg->log_user($sc_par_lst, $this->get_user());
+        if ($sc_par_lst->has_requesting_user()) {
+            $fvt_lst_out->add_field(sql::FLD_LOG_REQ_USER, $log_usr->id(), sql_par_type::INT);
+        }
+
         // create the insert log statement for the field of the loop
-        $log = new change($this->get_user());
+        $log = new change($log_usr);
         $log->set_class($this::class, $msg);
+        // the language of a translation, which a value never has (sql_creator::log_language)
+        if ($this->is_translation()) {
+            $log->language_id = $sc->log_language();
+        }
         if ($this->is_named_obj()) {
             $log->set_field($name_fld, $msg);
-            $log->old_value = $this->name();
+            $log->old_value = $log_txt;
             $log->new_value = null;
         }
 
@@ -2897,8 +3080,13 @@ class sandbox_multi extends db_object_multi_user
             // add the db field value of the field actually changed if needed
             $fvt_lst_out->add_field(
                 $name_fld,
-                $this->name(),
+                $log_txt,
                 sql_par_type::TEXT);
+        }
+
+        // the language of a translation selects the user row to delete and is part of the change log entry
+        if ($this->is_translation()) {
+            $fvt_lst_out->add_field(language::FLD_ID, $this->lan_id, sql_par_type::INT_SMALL);
         }
 
         // add the row id of the standard table for user overwrites
@@ -2946,14 +3134,12 @@ class sandbox_multi extends db_object_multi_user
         // merge all together and create the function
         $qp->sql = $qp_func->sql . ' ' . $sql . ';';
 
-        // create the function call
-        $qp->call_sql = ' ' . sql::SELECT . ' ' . $qp_func->name . ' (';
+        $qp->par = $fvt_lst_out->values();
 
-        $call_val_str = $fvt_lst_out->par_sql($sc);
-
-        $qp->call_sql .= $call_val_str . ');';
-
-        return $qp;
+        // create the prepared function call with the name of the function, which can have the field of the log as suffix
+        // e.g. for the removal of a translation without name (sql_delete)
+        // the values e.g. the stored name are given by pg_execute and never become part of the sql (sql injection)
+        return $sc->sql_call($qp, $qp->name, $fvt_lst_out);
     }
 
     /**
@@ -2976,6 +3162,130 @@ class sandbox_multi extends db_object_multi_user
         return $qp;
     }
 
+
+    /*
+     * translation
+     */
+
+    // the load, save and ownership change of the translations are in sandbox_translation like for sandbox,
+    // which uses the texts of a child object given here e.g. the name and description of a group;
+    // the sql_common of the child object adds the language to the statement e.g. group::sql_common
+
+    /**
+     * @return bool true if this object writes the user row of another language than the default
+     *              e.g. the German name of a group (translation_object)
+     */
+    function is_translation(): bool
+    {
+        return $this->lan_id != languages::DEFAULT_ID;
+    }
+
+    /**
+     * @return array the json fields of the texts that can be translated; empty for an object without texts
+     *               e.g. a value, so the code of the translations does nothing for it; overwritten e.g. by group
+     */
+    function translation_fields(): array
+    {
+        return [];
+    }
+
+    /**
+     * @return bool true if this object has texts to translate and its user table has a row per language
+     */
+    function is_translatable(): bool
+    {
+        return new sandbox_translation()->is_translatable($this);
+    }
+
+    /**
+     * @return bool true if this object has texts in another language to save e.g. of an import
+     */
+    function has_translations(): bool
+    {
+        return ($this->trl_lst != null and !$this->trl_lst->is_empty());
+    }
+
+    /**
+     * create the sql statement to load the translations of this object of all users,
+     * which are the rows of the user table of its table type in another language than the default
+     *
+     * @param sql_creator $sc with the target db_type set
+     * @param array $ids the ids of many objects of the same table to load them with one query, empty for this object only
+     * @return sql_par the SQL statement, the name of the SQL statement, and the parameter list
+     */
+    function load_sql_translations(sql_creator $sc, array $ids = []): sql_par
+    {
+        return new sandbox_translation()->load_sql($this, $sc, new sql_type_list([$this->table_type()]), $ids);
+    }
+
+    /**
+     * save the translations of this object e.g. of the import like sandbox::save_translations
+     * @param user_message $msg to report a failed write
+     * @return bool true if all translations have been saved
+     */
+    function save_translations(user_message $msg): bool
+    {
+        // used only once, because the save changes the rows
+        $db_trl_lst = $this->db_trl_lst;
+        $sbx_trl = $this->sbx_trl ?? new sandbox_translation();
+        $this->db_trl_lst = null;
+        $this->sbx_trl = null;
+        return $sbx_trl->save($this, $msg, $db_trl_lst);
+    }
+
+    /**
+     * @param translation $trl the texts of one language
+     * @return sandbox_multi a copy of this object with only the id, the user, the language and the texts set,
+     *                       which writes the user row of the language (is_translation)
+     */
+    function translation_object(translation $trl): sandbox_multi
+    {
+        return new sandbox_translation()->translation_object($this, $trl);
+    }
+
+    /**
+     * set the texts of this object from a translation
+     * overwritten by an object with texts e.g. group; nothing for an object without texts
+     * @param translation $trl the texts of one language
+     */
+    function set_translation(translation $trl): void
+    {
+    }
+
+    /**
+     * @param array $db_row a row of load_sql_translations
+     * @return translation the texts of the row; only the language for an object without texts
+     */
+    function translation_from_row(array $db_row): translation
+    {
+        return new translation($db_row[language::FLD_ID]);
+    }
+
+    /**
+     * @return array the database fields of the texts that can be translated, which a child object sets
+     */
+    function translation_db_fields(): array
+    {
+        return [];
+    }
+
+    /**
+     * @return string the field whose change log entry names a removed row, which a child object with a
+     *                translation without name overwrites e.g. group
+     */
+    function translation_log_field(): string
+    {
+        return $this->name_field();
+    }
+
+    /**
+     * @return string|null the text that the change log entry of a removed row shows
+     */
+    function translation_log_text(): ?string
+    {
+        return $this->name();
+    }
+
     /*
      * dummy sql related function that are overwritten by the child objects
      */
@@ -2987,6 +3297,14 @@ class sandbox_multi extends db_object_multi_user
     function name_field(): string
     {
         return log_missing_overwrite('name_field', $this::class);
+    }
+
+    /**
+     * @return string the name given by a user, '' for an object without such a name; overwritten by a group
+     */
+    function name_given(): string
+    {
+        return '';
     }
 
     /**
@@ -3370,6 +3688,11 @@ class sandbox_multi extends db_object_multi_user
             }
         }
 
+        // the rows of the other languages after the row of the default language like sandbox::save
+        if ($msg->is_ok()) {
+            $this->save_translations($msg);
+        }
+
         return $msg->is_ok();
     }
 
@@ -3415,6 +3738,48 @@ class sandbox_multi extends db_object_multi_user
     }
 
     /**
+     * the owner removes an object that another user has changed, so the other user gets it: the object as this user
+     * sees it becomes the standard and the user row with the changes is removed, like sandbox::hand_over
+     *
+     * @param user_message $msg with the old owner as the requesting user and to report a failed write
+     * @param bool $must_exist if false no error message is created if the object does not exist
+     * @return bool true if the new owner is written or if no other user has changed the object
+     */
+    private function hand_over(user_message $msg, bool $must_exist): bool
+    {
+        global $db_con;
+
+        $result = true;
+        $new_owner_id = $this->changer($msg);
+        if ($new_owner_id > 0) {
+            $class_name = new library()->class_to_name($this::class);
+            $old_owner_id = $this->owner_id();
+            $new_owner = new user();
+            $obj = $this->clone_reset();
+            $result = ($new_owner->load_by_id($new_owner_id, $msg) != 0);
+            $obj->set_user($new_owner);
+            $result = ($result and $obj->load_by_id($this->id(), $msg) != 0);
+            $result = ($result and $obj->set_owner($new_owner_id, $msg, $must_exist, true));
+            if ($result and $obj->is_translatable()) {
+                $result = new sandbox_translation()->move($obj, $old_owner_id, $new_owner, $msg);
+            }
+            if (!$result) {
+                $msg_txt = 'Setting of owner while deleting ' . $class_name . ' failed';
+                $msg->add_message_text($msg_txt);
+                log_err_reported($msg_txt, $this::class . '->del');
+            } elseif (!$obj->del_usr_cfg_exe($db_con)) {
+                // with the change log entry of the removed user row
+                $result = false;
+                $msg->add_message_text('Deleting of ' . $class_name . ' failed');
+            } else {
+                // the standard row has changed, so that the caller compares with the new one
+                $this->load_by_id($this->id(), $msg);
+            }
+        }
+        return $result;
+    }
+
+    /**
      * exclude or delete an object
      * similar to the sandbox del function but for more than one table
      *
@@ -3427,7 +3792,6 @@ class sandbox_multi extends db_object_multi_user
      *                                  with a phrase of its group (see word::del_links)
      * @return bool true if the value has been deleted without issues
      *
-     * TODO Prio 2 if the owner deletes it, change the owner to the new median user
      * TODO Prio 2 check if all have deleted the object
      *      does not remove the user excluding if no one else is using it
      */
@@ -3494,42 +3858,13 @@ class sandbox_multi extends db_object_multi_user
                         . ', changed by user id ' . $this->changer($msg) . ')',
                         $msg);
                 } else {
-                    // if the owner deletes the object find a new owner or delete the object completely
+                    // the object of an owner goes to the user who has changed it
+                    $is_free = true;
                     if ($this->owner_id() == $this->get_user()->id) {
-                        log_debug('owner has requested the deletion');
-                        // get median user
-                        $new_owner_id = $this->median_user($msg);
-                        if ($new_owner_id == 0) {
-                            log_err('Delete failed', $this::class . '->del', 'Delete failed, because no median user found for ' . $class_name . ' ' . $this->dsp_id() . ' but change is nevertheless not allowed.', (new Exception)->getTraceAsString(), $this->get_user());
-                        } else {
-                            log_debug('set owner for ' . $this->dsp_id() . ' to user id "' . $new_owner_id . '"');
-
-                            // TODO Prio 2 change the original object, so that it uses the configuration of the new owner
-
-                            // set owner
-                            if (!$this->set_owner($new_owner_id, $msg, $must_exist)) {
-                                $msg_txt .= 'Setting of owner while deleting ' . $class_name . ' failed';
-                                // reported with $msg_txt at the end of del
-                                log_err_reported($msg_txt, $this::class . '->del');
-
-                            }
-
-                            // delete all user records of the new owner
-                            // with the change log entry of the removed user row (del_usr_cfg_exe)
-                            if ($msg_txt == '') {
-                                if (!$this->del_usr_cfg_exe($db_con)) {
-                                    $msg_txt .= 'Deleting of ' . $class_name . ' failed';
-                                }
-                            }
-
-                        }
+                        $is_free = $this->hand_over($msg, $must_exist);
                     }
-                    // check again after the owner change if the object simply can be deleted, because it has never been used
-                    // TODO Prio 2 check if "if ($this->can_change() AND $this->not_used()) {" would be correct
-                    if (!$this->used_by_someone_else($msg)) {
-                        log_debug('can delete ' . $this->dsp_id() . ' after owner change');
-                        $this->del_exe($msg);
-                    } else {
+                    // the other users keep the object, so it is excluded only for the user who deletes it
+                    if ($is_free) {
                         log_debug('exclude ' . $this->dsp_id());
                         // the exclude save below can only work with the reloaded id, so report
                         // an id lost e.g. by the owner change as internal inconsistency
@@ -3575,6 +3910,8 @@ class sandbox_multi extends db_object_multi_user
                                 $qp = $this->sql_insert_user($sc, $db_rec, $msg);
                                 if ($qp != null) {
                                     $db_con->insert($qp, 'exclude ' . $this->dsp_id(), $msg, new sql_message(), true, true);
+                                    // like sandbox::exclude_exe, because the standard page cache still shows the value
+                                    $this->get_user()->set_uses_sandbox($msg);
                                 }
                             }
                         }
@@ -3691,13 +4028,15 @@ class sandbox_multi extends db_object_multi_user
             }
         } elseif (!$this->no_diff($std_rec, $msg)) {
             // compared with the database row as the user sees it like the branch before the split, which has
-            // no user row here; if the standard row is the right one is open (docs/llm/log/2026-11-09_save_fields_multi.md)
+            // no user row here; if the standard row is the right one is open (docs/llm/dev-log/2026-11-09_save_fields_multi.md)
             $qp = $this->sql_insert_user($sc, $db_rec, $msg, $log_lst);
             // no statement if only the key fields differ e.g. the placeholder source of the user row
             if ($qp != null) {
                 $db_con->insert($qp, 'add user ' . $obj_name, $msg, new sql_message(), true, true);
             } else {
-                $this->report_empty_write('user overwrite', $msg);
+                // the fields of the compare with the standard row show why the save expected a change
+                $std_diff = $this->diff_fields($std_rec, $msg);
+                $this->report_empty_write('user overwrite', $msg, $std_diff->names());
             }
         }
     }
@@ -3882,12 +4221,17 @@ class sandbox_multi extends db_object_multi_user
      *
      * @param string $write the name of the skipped write e.g. 'update'
      * @param user_message $msg to show the link to the system log entry
+     * @param array $found_names the fields in which the caller has found the change e.g. ['source_id']
      * @return void
      */
-    private function report_empty_write(string $write, user_message $msg): void
+    private function report_empty_write(string $write, user_message $msg, array $found_names = []): void
     {
+        $found_txt = '';
+        if ($found_names != []) {
+            $found_txt = ', although the compare with the standard row names ' . implode(', ', $found_names);
+        }
         log_warning_msg('the ' . $write . ' of ' . $this->dsp_id()
-            . ' is not saved, because sql_write finds no changed field', $msg);
+            . ' is not saved, because sql_write finds no changed field' . $found_txt, $msg);
     }
 
     /**
@@ -3919,7 +4263,8 @@ class sandbox_multi extends db_object_multi_user
         $sc_par_lst_sub = $sc_par_lst->remove(sql_type::LOG);
         $sc_par_lst_sub->add(sql_type::SUB);
         $sc_par_lst_sub->add(sql_type::SELECT_FOR_INSERT);
-        $sc_par_lst_log = $sc_par_lst_sub->remove(sql_type::STANDARD);
+        // the log has no main table, so the change of a main result is in the same log table as of a normal value
+        $sc_par_lst_log = $sc_par_lst_sub->remove(sql_type::STANDARD)->remove(sql_type::MAIN);
 
         // add the change action field to the field list for the log entries
         global $sys;
@@ -3933,13 +4278,14 @@ class sandbox_multi extends db_object_multi_user
         // TODO Prio 2 review check why a different list for the log is needed; instead use the field names like in sandbox
         $fvt_lst_log = clone $fvt_lst;
         // the change log names the row by the same group id as the key fields of the data table
-        // (see sandbox_value::id_fvt_lst and group::id_or_phrase_list_id)
-        $fvt_lst_log->add_field(group_fields::FLD_ID, $this->grp()->id_or_phrase_list_id());
+        // (see sandbox_value::id_fvt_lst and grp_key_id), e.g. the text key of a result moved by its source group
+        $fvt_lst_log->add_field(group_fields::FLD_ID, $this->grp_key_id());
         $fvt_lst_log->add_field(user_db::FLD_ID, $this->get_user_id(), sql_par_type::INT);
 
         // create the log entry for the value
+        $log_usr = $msg->log_user($sc_par_lst_log, $this->get_user());
         if ($fvt_lst_log->has_name($this::FLD_VALUE)) {
-            $qp_log = $sc->sql_func_log_value($this, $this->get_user(), $fvt_lst_log, $sc_par_lst_log, $msg);
+            $qp_log = $sc->sql_func_log_value($this, $log_usr, $fvt_lst_log, $sc_par_lst_log, $msg);
             $sql .= ' ' . $qp_log->sql;
         } else {
             // TODO Prio 2 review
@@ -3971,7 +4317,7 @@ class sandbox_multi extends db_object_multi_user
 
         // ... and log the value parameter changes if needed
         if (count($fld_lst_ex_id_and_val) > 0) {
-            $qp_log = $sc->sql_func_log($this::class, $this->get_user(), $fld_lst_ex_id_and_val, $fvt_lst_log, $msg, $sc_par_lst_log, $this);
+            $qp_log = $sc->sql_func_log($this::class, $log_usr, $fld_lst_ex_id_and_val, $fvt_lst_log, $msg, $sc_par_lst_log, $this);
             $sql .= ' ' . $qp_log->sql;
             $par_lst_out->add_list($qp_log->par_fld_lst);
 
@@ -3979,12 +4325,12 @@ class sandbox_multi extends db_object_multi_user
             if ($this->is_prime()) {
                 $par_lst_out->add_field(
                     group_fields::FLD_ID,
-                    $this->grp()->id(),
+                    $this->grp_key_id(),
                     sql_par_type::INT);
             } else {
                 $par_lst_out->add_field(
                     group_fields::FLD_ID,
-                    $this->grp()->id(),
+                    $this->grp_key_id(),
                     sql_par_type::TEXT);
             }
         }
@@ -4064,6 +4410,11 @@ class sandbox_multi extends db_object_multi_user
             $fvt_lst_write->add($fvt_lst_all->get(fields::FLD_LAST_UPDATE, $msg, true));
         }
 
+        // the language of a translation is part of the key of its new user row
+        if ($this->is_translation() and $sc_par_lst->is_insert()) {
+            $fvt_lst_write->add_field(language::FLD_ID, $this->lan_id, sql_par_type::INT_SMALL);
+        }
+
         if ($sc_par_lst->is_insert()) {
             // create the sql to actually add the value to the database
             $qp_write->sql = $sc_write->create_sql_insert($fvt_lst_write, $sc_par_lst_sub);
@@ -4078,6 +4429,10 @@ class sandbox_multi extends db_object_multi_user
         $par_lst_out->add_list($fvt_lst_write);
         if ($sc_par_lst->is_update()) {
             $par_lst_out->add_list($fvt_lst_id);
+            // the language of a translation selects the user row to update (sql_creator::and_language)
+            if ($this->is_translation()) {
+                $par_lst_out->add_field(language::FLD_ID, $this->lan_id, sql_par_type::INT_SMALL);
+            }
         }
 
         // close the sql function statement
@@ -4119,6 +4474,24 @@ class sandbox_multi extends db_object_multi_user
         user_message  $msg
     ): bool
     {
+        $fvt_lst = $this->diff_fields($db_obj, $msg);
+        $result = $fvt_lst->is_empty_except_internal_fields();
+        return $result;
+    }
+
+    /**
+     * the fields that differ from the given object in the compare of no_diff, which names e.g. the fields
+     * that made the save expect a change of the user row
+     *
+     * @param sandbox_multi $db_obj the user database or standard record for compare
+     * @param user_message $msg collect the messages of the compare
+     * @return sql_par_field_list the changed fields including the internal fields e.g. the last update
+     */
+    function diff_fields(
+        sandbox_multi $db_obj,
+        user_message  $msg
+    ): sql_par_field_list
+    {
         // for the check it is not relevant if only the user differs
         $chk_obj = clone $this;
         $chk_obj->set_user($db_obj->get_user());
@@ -4132,7 +4505,7 @@ class sandbox_multi extends db_object_multi_user
             $chk_obj->set_source(null);
         }
         $fvt_lst = $chk_obj->db_fields_changed($db_obj, $msg);
-        return $fvt_lst->is_empty_except_internal_fields();
+        return $fvt_lst;
     }
 
     /**

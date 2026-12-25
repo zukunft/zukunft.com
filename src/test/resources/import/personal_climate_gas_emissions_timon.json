@@ -83,6 +83,10 @@
     {
       "name": "Photovoltaik (AWEL 2020)",
       "url": "https://awel.zh.ch/internet/baudirektion/awel/de/energie_radioaktive_abfaelle/veroeffentlichungen/_jcr_content/contentPar/publication/publicationitems/titel_wird_aus_dam_e_0/download.spooler.download.1581412474812.pdf/PV_AWEL_Broschur+Photovoltaik_2019+-+WEB.pdf"
+    },
+    {
+      "name": "own electricity meter reading 2019",
+      "description": "the reading of the own electricity meters for the year 2019 by the user who shares the values"
     }
   ],
   "values": [
@@ -93,7 +97,8 @@
         "2019"
       ],
       "number": "7305",
-      "share": "personal"
+      "share": "personal",
+      "source": "own electricity meter reading 2019"
     },
     {
       "words": [
@@ -103,7 +108,8 @@
         "2019"
       ],
       "number": "5740",
-      "share": "personal"
+      "share": "personal",
+      "source": "own electricity meter reading 2019"
     },
     {
       "words": [
@@ -113,7 +119,8 @@
         "2019"
       ],
       "number": "2305",
-      "share": "personal"
+      "share": "personal",
+      "source": "own electricity meter reading 2019"
     },
     {
       "words": [

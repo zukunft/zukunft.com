@@ -137,7 +137,7 @@ class sandbox_code_id extends sandbox_typed
             if ($new != $old) {
                 $usr = $msg->usr;
                 if ($usr == null or !$usr->can_set_type_id()) {
-                    $msg->add_warning_with_vars(msg_id::TYPE_CHANGE_NOT_ALLOWED, [
+                    $msg->add_finding_with_vars(msg_id::TYPE_CHANGE_NOT_ALLOWED, [
                         msg_id::VAR_CLASS_NAME => library::class_to_name_translated($this::class)
                     ]);
                     $result = false;
@@ -150,7 +150,7 @@ class sandbox_code_id extends sandbox_typed
             if ($new != $old) {
                 $usr = $msg->usr;
                 if ($usr == null or !$usr->can_set_code_id()) {
-                    $msg->add_warning_with_vars(msg_id::CODE_ID_CHANGE_NOT_ALLOWED, [
+                    $msg->add_finding_with_vars(msg_id::CODE_ID_CHANGE_NOT_ALLOWED, [
                         msg_id::VAR_CLASS_NAME => library::class_to_name_translated($this::class)
                     ]);
                     $result = false;

@@ -25,7 +25,34 @@
     {"name": "electricity"},
     {"name": "price"},
     {"name": "household"},
-    {"name": "H4", "description": "the ElCom consumption profile of a household with 4500 kWh per year: a five room flat with electric cooker and tumble dryer but without electric boiler"},
+    {"name": "H4", "description": "the ElCom consumption profile of a household with 4500 kWh per year: a five room flat with electric cooker and tumble dryer but without electric boiler",
+      "translations": {
+        "de": {
+          "name": "H4",
+          "description": "das ElCom-Verbrauchsprofil eines Haushalts mit 4.500 kWh pro Jahr: eine Fünfzimmerwohnung mit Elektroherd und Wäschetrockner, aber ohne Elektroboiler"
+        },
+        "it": {
+          "name": "H4",
+          "description": "il profilo di consumo ElCom di un'economia domestica con 4.500 kWh all'anno: un appartamento di cinque locali con cucina elettrica e asciugatrice, ma senza boiler elettrico"
+        },
+        "fr": {
+          "name": "H4",
+          "description": "le profil de consommation ElCom d'un ménage de 4 500 kWh par an : un appartement de cinq pièces avec cuisinière électrique et sèche-linge, mais sans chauffe-eau électrique"
+        },
+        "es": {
+          "name": "H4",
+          "description": "el perfil de consumo de ElCom de un hogar con 4 500 kWh al año: un piso de cinco habitaciones con cocina eléctrica y secadora, pero sin calentador de agua eléctrico"
+        },
+        "zh": {
+          "name": "H4",
+          "description": "ElCom 为每年用电 4,500 kWh 的住户设定的用电档案：一套五居室公寓，有电灶和滚筒烘干机，但没有电热水器"
+        },
+        "ar": {
+          "name": "H4",
+          "description": "ملف الاستهلاك لدى ElCom لأسرة معيشية تستهلك 4,500 kWh سنويًا: شقة من خمس غرف بموقد كهربائي ومجفف ملابس ولكن من دون سخان ماء كهربائي"
+        }
+      }
+    },
     {"name": "feed"},
     {"name": "in"},
     {"name": "remuneration"},
@@ -34,30 +61,612 @@
     {"name": "Zurich"},
     {"name": "Bern"},
     {"name": "Geneva"},
-    {"name": "Basel", "description": "a city in the north-west of Switzerland on the Rhine at the border to France and Germany", "refs": [{"name": "Basel", "type": "wikipedia"}]},
-    {"name": "Lausanne", "description": "a city in the west of Switzerland on Lake Geneva, the capital of the canton of Vaud", "refs": [{"name": "Lausanne", "type": "wikipedia"}]},
-    {"name": "Lugano", "description": "a city in the south of Switzerland on Lake Lugano in the canton of Ticino", "refs": [{"name": "Lugano", "type": "wikipedia"}]},
-    {"name": "Chur", "description": "a city in the east of Switzerland in the Rhine valley, the capital of the canton of Grisons", "refs": [{"name": "Chur", "type": "wikipedia"}]},
-    {"name": "Sion", "description": "a city in the Rhone valley in the south-west of Switzerland, the capital of the canton of Valais", "refs": [{"name": "Sion,_Switzerland", "type": "wikipedia"}]},
-    {"name": "Sankt", "description": "German for saint, part of many place names"},
-    {"name": "St.", "description": "the short form of Sankt in place names"},
-    {"name": "Gallen", "description": "Saint Gall, the monk after whom the abbey and the city of St. Gallen are named"},
-    {"name": "Lucerne", "description": "a city in central Switzerland on Lake Lucerne, the capital of the canton of Lucerne", "refs": [{"name": "Lucerne", "type": "wikipedia"}]},
-    {"name": "Zermatt", "description": "a mountain village in the canton of Valais at the foot of the Matterhorn", "refs": [{"name": "Zermatt", "type": "wikipedia"}]},
-    {"name": "Moritz", "description": "Saint Maurice, the martyr after whom the church and the village of St. Moritz are named"},
-    {"name": "CH", "description": "the two-letter country code of Switzerland (ISO 3166-1 alpha-2), from Confoederatio Helvetica, used as the prefix of the Swiss postal codes"},
-    {"name": "8001"},
-    {"name": "3011"},
-    {"name": "4051"},
-    {"name": "1204"},
-    {"name": "1003"},
-    {"name": "6900"},
-    {"name": "7000"},
-    {"name": "1950", "description": "the number used both as a year and as the Swiss postal code of Sion; reference the qualifier triple, e.g. 1950 (postal code), not this word"},
-    {"name": "9000"},
-    {"name": "6003"},
-    {"name": "3920"},
-    {"name": "7500"}
+    {"name": "Basel", "description": "a city in the north-west of Switzerland on the Rhine at the border to France and Germany", "refs": [{"name": "Basel", "type": "wikipedia"}],
+      "translations": {
+        "de": {
+          "name": "Basel",
+          "description": "eine Stadt im Nordwesten der Schweiz am Rhein an der Grenze zu Frankreich und Deutschland"
+        },
+        "it": {
+          "name": "Basilea",
+          "description": "una città nella Svizzera nord-occidentale sul Reno, al confine con la Francia e la Germania"
+        },
+        "fr": {
+          "name": "Bâle",
+          "description": "une ville du nord-ouest de la Suisse sur le Rhin, à la frontière avec la France et l'Allemagne"
+        },
+        "es": {
+          "name": "Basilea",
+          "description": "una ciudad del noroeste de Suiza a orillas del Rin, en la frontera con Francia y Alemania"
+        },
+        "zh": {
+          "name": "巴塞尔",
+          "description": "瑞士西北部莱茵河畔的城市，位于与法国和德国交界处"
+        },
+        "ar": {
+          "name": "بازل",
+          "description": "مدينة في شمال غرب سويسرا على نهر الراين عند الحدود مع فرنسا وألمانيا"
+        }
+      }
+    },
+    {"name": "Lausanne", "description": "a city in the west of Switzerland on Lake Geneva, the capital of the canton of Vaud", "refs": [{"name": "Lausanne", "type": "wikipedia"}],
+      "translations": {
+        "de": {
+          "name": "Lausanne",
+          "description": "eine Stadt im Westen der Schweiz am Genfersee, die Hauptstadt des Kantons Waadt"
+        },
+        "it": {
+          "name": "Losanna",
+          "description": "una città nella Svizzera occidentale sul lago Lemano, il capoluogo del cantone di Vaud"
+        },
+        "fr": {
+          "name": "Lausanne",
+          "description": "une ville de l'ouest de la Suisse au bord du lac Léman, le chef-lieu du canton de Vaud"
+        },
+        "es": {
+          "name": "Lausana",
+          "description": "una ciudad del oeste de Suiza a orillas del lago Lemán, la capital del cantón de Vaud"
+        },
+        "zh": {
+          "name": "洛桑",
+          "description": "瑞士西部日内瓦湖畔的城市，沃州首府"
+        },
+        "ar": {
+          "name": "لوزان",
+          "description": "مدينة في غرب سويسرا على بحيرة جنيف، عاصمة كانتون فو"
+        }
+      }
+    },
+    {"name": "Lugano", "description": "a city in the south of Switzerland on Lake Lugano in the canton of Ticino", "refs": [{"name": "Lugano", "type": "wikipedia"}],
+      "translations": {
+        "de": {
+          "name": "Lugano",
+          "description": "eine Stadt im Süden der Schweiz am Luganersee im Kanton Tessin"
+        },
+        "it": {
+          "name": "Lugano",
+          "description": "una città nella Svizzera meridionale sul lago di Lugano nel cantone Ticino"
+        },
+        "fr": {
+          "name": "Lugano",
+          "description": "une ville du sud de la Suisse au bord du lac de Lugano, dans le canton du Tessin"
+        },
+        "es": {
+          "name": "Lugano",
+          "description": "una ciudad del sur de Suiza a orillas del lago de Lugano, en el cantón del Tesino"
+        },
+        "zh": {
+          "name": "卢加诺",
+          "description": "瑞士南部提契诺州卢加诺湖畔的城市"
+        },
+        "ar": {
+          "name": "لوغانو",
+          "description": "مدينة في جنوب سويسرا على بحيرة لوغانو في كانتون تيتشينو"
+        }
+      }
+    },
+    {"name": "Chur", "description": "a city in the east of Switzerland in the Rhine valley, the capital of the canton of Grisons", "refs": [{"name": "Chur", "type": "wikipedia"}],
+      "translations": {
+        "de": {
+          "name": "Chur",
+          "description": "eine Stadt im Osten der Schweiz im Rheintal, die Hauptstadt des Kantons Graubünden"
+        },
+        "it": {
+          "name": "Coira",
+          "description": "una città nella Svizzera orientale nella valle del Reno, il capoluogo del cantone dei Grigioni"
+        },
+        "fr": {
+          "name": "Coire",
+          "description": "une ville de l'est de la Suisse dans la vallée du Rhin, le chef-lieu du canton des Grisons"
+        },
+        "es": {
+          "name": "Coira",
+          "description": "una ciudad del este de Suiza en el valle del Rin, la capital del cantón de los Grisones"
+        },
+        "zh": {
+          "name": "库尔",
+          "description": "瑞士东部莱茵河谷的城市，格劳宾登州首府"
+        },
+        "ar": {
+          "name": "خور",
+          "description": "مدينة في شرق سويسرا في وادي الراين، عاصمة كانتون غراوبوندن"
+        }
+      }
+    },
+    {"name": "Sion", "description": "a city in the Rhone valley in the south-west of Switzerland, the capital of the canton of Valais", "refs": [{"name": "Sion,_Switzerland", "type": "wikipedia"}],
+      "translations": {
+        "de": {
+          "name": "Sitten",
+          "description": "eine Stadt im Rhonetal im Südwesten der Schweiz, die Hauptstadt des Kantons Wallis"
+        },
+        "it": {
+          "name": "Sion",
+          "description": "una città nella valle del Rodano nella Svizzera sud-occidentale, il capoluogo del cantone Vallese"
+        },
+        "fr": {
+          "name": "Sion",
+          "description": "une ville de la vallée du Rhône dans le sud-ouest de la Suisse, le chef-lieu du canton du Valais"
+        },
+        "es": {
+          "name": "Sion",
+          "description": "una ciudad del valle del Ródano en el suroeste de Suiza, la capital del cantón del Valais"
+        },
+        "zh": {
+          "name": "锡永",
+          "description": "瑞士西南部罗讷河谷的城市，瓦莱州首府"
+        },
+        "ar": {
+          "name": "سيون",
+          "description": "مدينة في وادي الرون في جنوب غرب سويسرا، عاصمة كانتون فاليه"
+        }
+      }
+    },
+    {"name": "Sankt", "description": "German for saint, part of many place names",
+      "translations": {
+        "de": {
+          "name": "Sankt",
+          "description": "deutsch für „Heiliger“, Teil vieler Ortsnamen"
+        },
+        "it": {
+          "name": "Sankt",
+          "description": "in tedesco «santo», parte di molti toponimi"
+        },
+        "fr": {
+          "name": "Sankt",
+          "description": "« saint » en allemand, élément de nombreux noms de lieux"
+        },
+        "es": {
+          "name": "Sankt",
+          "description": "«santo» en alemán, parte de muchos topónimos"
+        },
+        "zh": {
+          "name": "Sankt",
+          "description": "德语中的“圣”，是许多地名的组成部分"
+        },
+        "ar": {
+          "name": "Sankt",
+          "description": "كلمة ألمانية تعني «قديس»، وهي جزء من كثير من أسماء الأماكن"
+        }
+      }
+    },
+    {"name": "St.", "description": "the short form of Sankt in place names",
+      "translations": {
+        "de": {
+          "name": "St.",
+          "description": "die Kurzform von Sankt in Ortsnamen"
+        },
+        "it": {
+          "name": "St.",
+          "description": "la forma abbreviata di Sankt nei toponimi"
+        },
+        "fr": {
+          "name": "St.",
+          "description": "la forme abrégée de Sankt dans les noms de lieux"
+        },
+        "es": {
+          "name": "St.",
+          "description": "la forma abreviada de Sankt en los topónimos"
+        },
+        "zh": {
+          "name": "St.",
+          "description": "地名中 Sankt 的缩写形式"
+        },
+        "ar": {
+          "name": "St.",
+          "description": "الصيغة المختصرة لـ Sankt في أسماء الأماكن"
+        }
+      }
+    },
+    {"name": "Gallen", "description": "Saint Gall, the monk after whom the abbey and the city of St. Gallen are named",
+      "translations": {
+        "de": {
+          "name": "Gallen",
+          "description": "der heilige Gallus, der Mönch, nach dem das Kloster und die Stadt St. Gallen benannt sind"
+        },
+        "it": {
+          "name": "Gallo",
+          "description": "san Gallo, il monaco da cui prendono il nome l'abbazia e la città di San Gallo"
+        },
+        "fr": {
+          "name": "Gall",
+          "description": "saint Gall, le moine qui a donné son nom à l'abbaye et à la ville de Saint-Gall"
+        },
+        "es": {
+          "name": "Galo",
+          "description": "san Galo, el monje que da nombre a la abadía y a la ciudad de San Galo"
+        },
+        "zh": {
+          "name": "加仑",
+          "description": "圣加尔，修道院和圣加仑市即以这位修士命名"
+        },
+        "ar": {
+          "name": "غالن",
+          "description": "القديس غال، الراهب الذي سُمّي باسمه الدير ومدينة سانت غالن"
+        }
+      }
+    },
+    {"name": "Lucerne", "description": "a city in central Switzerland on Lake Lucerne, the capital of the canton of Lucerne", "refs": [{"name": "Lucerne", "type": "wikipedia"}],
+      "translations": {
+        "de": {
+          "name": "Luzern",
+          "description": "eine Stadt in der Zentralschweiz am Vierwaldstättersee, die Hauptstadt des Kantons Luzern"
+        },
+        "it": {
+          "name": "Lucerna",
+          "description": "una città nella Svizzera centrale sul lago dei Quattro Cantoni, il capoluogo del cantone di Lucerna"
+        },
+        "fr": {
+          "name": "Lucerne",
+          "description": "une ville de Suisse centrale au bord du lac des Quatre-Cantons, le chef-lieu du canton de Lucerne"
+        },
+        "es": {
+          "name": "Lucerna",
+          "description": "una ciudad del centro de Suiza a orillas del lago de los Cuatro Cantones, la capital del cantón de Lucerna"
+        },
+        "zh": {
+          "name": "卢塞恩",
+          "description": "瑞士中部卢塞恩湖畔的城市，卢塞恩州首府"
+        },
+        "ar": {
+          "name": "لوسيرن",
+          "description": "مدينة في وسط سويسرا على بحيرة لوسيرن، عاصمة كانتون لوسيرن"
+        }
+      }
+    },
+    {"name": "Zermatt", "description": "a mountain village in the canton of Valais at the foot of the Matterhorn", "refs": [{"name": "Zermatt", "type": "wikipedia"}],
+      "translations": {
+        "de": {
+          "name": "Zermatt",
+          "description": "ein Bergdorf im Kanton Wallis am Fuß des Matterhorns"
+        },
+        "it": {
+          "name": "Zermatt",
+          "description": "un villaggio di montagna nel cantone Vallese ai piedi del Cervino"
+        },
+        "fr": {
+          "name": "Zermatt",
+          "description": "un village de montagne du canton du Valais au pied du Cervin"
+        },
+        "es": {
+          "name": "Zermatt",
+          "description": "un pueblo de montaña del cantón del Valais al pie del Cervino"
+        },
+        "zh": {
+          "name": "采尔马特",
+          "description": "瓦莱州马特洪峰脚下的山村"
+        },
+        "ar": {
+          "name": "زيرمات",
+          "description": "قرية جبلية في كانتون فاليه عند سفح جبل ماترهورن"
+        }
+      }
+    },
+    {"name": "Moritz", "description": "Saint Maurice, the martyr after whom the church and the village of St. Moritz are named",
+      "translations": {
+        "de": {
+          "name": "Moritz",
+          "description": "der heilige Mauritius, der Märtyrer, nach dem die Kirche und das Dorf St. Moritz benannt sind"
+        },
+        "it": {
+          "name": "Moritz",
+          "description": "san Maurizio, il martire da cui prendono il nome la chiesa e il villaggio di Sankt Moritz"
+        },
+        "fr": {
+          "name": "Moritz",
+          "description": "saint Maurice, le martyr qui a donné son nom à l'église et au village de Saint-Moritz"
+        },
+        "es": {
+          "name": "Moritz",
+          "description": "san Mauricio, el mártir que da nombre a la iglesia y al pueblo de Saint Moritz"
+        },
+        "zh": {
+          "name": "莫里茨",
+          "description": "圣莫里斯，教堂和圣莫里茨村即以这位殉道者命名"
+        },
+        "ar": {
+          "name": "موريتز",
+          "description": "القديس موريس، الشهيد الذي سُمّيت باسمه الكنيسة وقرية سانت موريتز"
+        }
+      }
+    },
+    {"name": "CH", "description": "the two-letter country code of Switzerland (ISO 3166-1 alpha-2), from Confoederatio Helvetica, used as the prefix of the Swiss postal codes",
+      "translations": {
+        "de": {
+          "name": "CH",
+          "description": "der zweistellige Ländercode der Schweiz (ISO 3166-1 alpha-2), von Confoederatio Helvetica, der als Präfix der Schweizer Postleitzahlen dient"
+        },
+        "it": {
+          "name": "CH",
+          "description": "il codice del paese di due lettere della Svizzera (ISO 3166-1 alpha-2), da Confoederatio Helvetica, usato come prefisso dei codici postali svizzeri"
+        },
+        "fr": {
+          "name": "CH",
+          "description": "le code pays à deux lettres de la Suisse (ISO 3166-1 alpha-2), de Confoederatio Helvetica, utilisé comme préfixe des codes postaux suisses"
+        },
+        "es": {
+          "name": "CH",
+          "description": "el código de país de dos letras de Suiza (ISO 3166-1 alpha-2), de Confoederatio Helvetica, usado como prefijo de los códigos postales suizos"
+        },
+        "zh": {
+          "name": "CH",
+          "description": "瑞士的两字母国家代码（ISO 3166-1 alpha-2），源自 Confoederatio Helvetica，用作瑞士邮政编码的前缀"
+        },
+        "ar": {
+          "name": "CH",
+          "description": "رمز البلد المكوَّن من حرفين لسويسرا (ISO 3166-1 alpha-2)، من Confoederatio Helvetica، ويُستخدم بادئةً للرموز البريدية السويسرية"
+        }
+      }
+    },
+    {"name": "8001",
+      "translations": {
+        "de": {
+          "name": "8001"
+        },
+        "it": {
+          "name": "8001"
+        },
+        "fr": {
+          "name": "8001"
+        },
+        "es": {
+          "name": "8001"
+        },
+        "zh": {
+          "name": "8001"
+        },
+        "ar": {
+          "name": "8001"
+        }
+      }
+    },
+    {"name": "3011",
+      "translations": {
+        "de": {
+          "name": "3011"
+        },
+        "it": {
+          "name": "3011"
+        },
+        "fr": {
+          "name": "3011"
+        },
+        "es": {
+          "name": "3011"
+        },
+        "zh": {
+          "name": "3011"
+        },
+        "ar": {
+          "name": "3011"
+        }
+      }
+    },
+    {"name": "4051",
+      "translations": {
+        "de": {
+          "name": "4051"
+        },
+        "it": {
+          "name": "4051"
+        },
+        "fr": {
+          "name": "4051"
+        },
+        "es": {
+          "name": "4051"
+        },
+        "zh": {
+          "name": "4051"
+        },
+        "ar": {
+          "name": "4051"
+        }
+      }
+    },
+    {"name": "1204",
+      "translations": {
+        "de": {
+          "name": "1204"
+        },
+        "it": {
+          "name": "1204"
+        },
+        "fr": {
+          "name": "1204"
+        },
+        "es": {
+          "name": "1204"
+        },
+        "zh": {
+          "name": "1204"
+        },
+        "ar": {
+          "name": "1204"
+        }
+      }
+    },
+    {"name": "1003",
+      "translations": {
+        "de": {
+          "name": "1003"
+        },
+        "it": {
+          "name": "1003"
+        },
+        "fr": {
+          "name": "1003"
+        },
+        "es": {
+          "name": "1003"
+        },
+        "zh": {
+          "name": "1003"
+        },
+        "ar": {
+          "name": "1003"
+        }
+      }
+    },
+    {"name": "6900",
+      "translations": {
+        "de": {
+          "name": "6900"
+        },
+        "it": {
+          "name": "6900"
+        },
+        "fr": {
+          "name": "6900"
+        },
+        "es": {
+          "name": "6900"
+        },
+        "zh": {
+          "name": "6900"
+        },
+        "ar": {
+          "name": "6900"
+        }
+      }
+    },
+    {"name": "7000",
+      "translations": {
+        "de": {
+          "name": "7000"
+        },
+        "it": {
+          "name": "7000"
+        },
+        "fr": {
+          "name": "7000"
+        },
+        "es": {
+          "name": "7000"
+        },
+        "zh": {
+          "name": "7000"
+        },
+        "ar": {
+          "name": "7000"
+        }
+      }
+    },
+    {"name": "1950", "description": "the number used both as a year and as the Swiss postal code of Sion; reference the qualifier triple, e.g. 1950 (postal code), not this word",
+      "translations": {
+        "de": {
+          "name": "1950",
+          "description": "die Zahl, die sowohl als Jahreszahl als auch als Schweizer Postleitzahl von Sitten verwendet wird; verweisen Sie auf das qualifizierende Tripel, z. B. 1950 (Postleitzahl), nicht auf dieses Wort"
+        },
+        "it": {
+          "name": "1950",
+          "description": "il numero usato sia come anno sia come codice postale svizzero di Sion; faccia riferimento alla tripla qualificante, ad es. 1950 (codice postale), non a questa parola"
+        },
+        "fr": {
+          "name": "1950",
+          "description": "le nombre utilisé à la fois comme année et comme code postal suisse de Sion ; référencez le triplet qualificatif, p. ex. 1950 (code postal), et non ce mot"
+        },
+        "es": {
+          "name": "1950",
+          "description": "el número usado tanto como año como código postal suizo de Sion; haga referencia al triple calificador, p. ej. 1950 (código postal), no a esta palabra"
+        },
+        "zh": {
+          "name": "1950",
+          "description": "既用作年份又用作锡永的瑞士邮政编码的数字；请引用限定三元组，例如 1950（邮政编码），而不是这个词"
+        },
+        "ar": {
+          "name": "1950",
+          "description": "الرقم المستخدم سنةً ورمزًا بريديًا سويسريًا لمدينة سيون في آن واحد؛ يُرجى الإشارة إلى الثلاثية المقيِّدة، مثل 1950 (رمز بريدي)، لا إلى هذه الكلمة"
+        }
+      }
+    },
+    {"name": "9000",
+      "translations": {
+        "de": {
+          "name": "9000"
+        },
+        "it": {
+          "name": "9000"
+        },
+        "fr": {
+          "name": "9000"
+        },
+        "es": {
+          "name": "9000"
+        },
+        "zh": {
+          "name": "9000"
+        },
+        "ar": {
+          "name": "9000"
+        }
+      }
+    },
+    {"name": "6003",
+      "translations": {
+        "de": {
+          "name": "6003"
+        },
+        "it": {
+          "name": "6003"
+        },
+        "fr": {
+          "name": "6003"
+        },
+        "es": {
+          "name": "6003"
+        },
+        "zh": {
+          "name": "6003"
+        },
+        "ar": {
+          "name": "6003"
+        }
+      }
+    },
+    {"name": "3920",
+      "translations": {
+        "de": {
+          "name": "3920"
+        },
+        "it": {
+          "name": "3920"
+        },
+        "fr": {
+          "name": "3920"
+        },
+        "es": {
+          "name": "3920"
+        },
+        "zh": {
+          "name": "3920"
+        },
+        "ar": {
+          "name": "3920"
+        }
+      }
+    },
+    {"name": "7500",
+      "translations": {
+        "de": {
+          "name": "7500"
+        },
+        "it": {
+          "name": "7500"
+        },
+        "fr": {
+          "name": "7500"
+        },
+        "es": {
+          "name": "7500"
+        },
+        "zh": {
+          "name": "7500"
+        },
+        "ar": {
+          "name": "7500"
+        }
+      }
+    }
   ],
   "triples": [
     {"name": "postal code", "from": "code", "verb": "kind of", "to": "postal"},
@@ -75,30 +684,606 @@
     {"name": "household electricity price", "from": "electricity price", "verb": "kind of", "to": "household"},
     {"name": "feed-in", "from": "feed", "verb": "kind of", "to": "in"},
     {"name": "feed-in remuneration", "from": "remuneration", "verb": "kind of", "to": "feed-in"},
-    {"name": "8001 (postal code)", "from": "8001", "verb": "must be one of", "to": "postal code"},
-    {"name": "3011 (postal code)", "from": "3011", "verb": "must be one of", "to": "postal code"},
-    {"name": "4051 (postal code)", "from": "4051", "verb": "must be one of", "to": "postal code"},
-    {"name": "1204 (postal code)", "from": "1204", "verb": "must be one of", "to": "postal code"},
-    {"name": "1003 (postal code)", "from": "1003", "verb": "must be one of", "to": "postal code"},
-    {"name": "6900 (postal code)", "from": "6900", "verb": "must be one of", "to": "postal code"},
-    {"name": "7000 (postal code)", "from": "7000", "verb": "must be one of", "to": "postal code"},
-    {"name": "1950 (postal code)", "from": "1950", "verb": "must be one of", "to": "postal code"},
-    {"name": "9000 (postal code)", "from": "9000", "verb": "must be one of", "to": "postal code"},
-    {"name": "6003 (postal code)", "from": "6003", "verb": "must be one of", "to": "postal code"},
-    {"name": "3920 (postal code)", "from": "3920", "verb": "must be one of", "to": "postal code"},
-    {"name": "7500 (postal code)", "from": "7500", "verb": "must be one of", "to": "postal code"},
-    {"name": "CH-8001", "from": "8001 (postal code)", "verb": "in", "to": "CH", "description": "the Swiss postal code of the old town of Zurich"},
-    {"name": "CH-3011", "from": "3011 (postal code)", "verb": "in", "to": "CH", "description": "the Swiss postal code of the old town of Bern"},
-    {"name": "CH-4051", "from": "4051 (postal code)", "verb": "in", "to": "CH", "description": "the Swiss postal code of the centre of Basel"},
-    {"name": "CH-1204", "from": "1204 (postal code)", "verb": "in", "to": "CH", "description": "the Swiss postal code of the old town of Geneva"},
-    {"name": "CH-1003", "from": "1003 (postal code)", "verb": "in", "to": "CH", "description": "the Swiss postal code of the centre of Lausanne"},
-    {"name": "CH-6900", "from": "6900 (postal code)", "verb": "in", "to": "CH", "description": "the Swiss postal code of Lugano"},
-    {"name": "CH-7000", "from": "7000 (postal code)", "verb": "in", "to": "CH", "description": "the Swiss postal code of Chur"},
-    {"name": "CH-1950", "from": "1950 (postal code)", "verb": "in", "to": "CH", "description": "the Swiss postal code of Sion"},
-    {"name": "CH-9000", "from": "9000 (postal code)", "verb": "in", "to": "CH", "description": "the Swiss postal code of St. Gallen"},
-    {"name": "CH-6003", "from": "6003 (postal code)", "verb": "in", "to": "CH", "description": "the Swiss postal code of the centre of Lucerne"},
-    {"name": "CH-3920", "from": "3920 (postal code)", "verb": "in", "to": "CH", "description": "the Swiss postal code of Zermatt"},
-    {"name": "CH-7500", "from": "7500 (postal code)", "verb": "in", "to": "CH", "description": "the Swiss postal code of St. Moritz"},
+    {"name": "8001 (postal code)", "from": "8001", "verb": "must be one of", "to": "postal code",
+      "translations": {
+        "de": {
+          "name": "8001 (Postleitzahl)"
+        },
+        "it": {
+          "name": "8001 (codice postale)"
+        },
+        "fr": {
+          "name": "8001 (code postal)"
+        },
+        "es": {
+          "name": "8001 (código postal)"
+        },
+        "zh": {
+          "name": "8001（邮政编码）"
+        },
+        "ar": {
+          "name": "8001 (رمز بريدي)"
+        }
+      }
+    },
+    {"name": "3011 (postal code)", "from": "3011", "verb": "must be one of", "to": "postal code",
+      "translations": {
+        "de": {
+          "name": "3011 (Postleitzahl)"
+        },
+        "it": {
+          "name": "3011 (codice postale)"
+        },
+        "fr": {
+          "name": "3011 (code postal)"
+        },
+        "es": {
+          "name": "3011 (código postal)"
+        },
+        "zh": {
+          "name": "3011（邮政编码）"
+        },
+        "ar": {
+          "name": "3011 (رمز بريدي)"
+        }
+      }
+    },
+    {"name": "4051 (postal code)", "from": "4051", "verb": "must be one of", "to": "postal code",
+      "translations": {
+        "de": {
+          "name": "4051 (Postleitzahl)"
+        },
+        "it": {
+          "name": "4051 (codice postale)"
+        },
+        "fr": {
+          "name": "4051 (code postal)"
+        },
+        "es": {
+          "name": "4051 (código postal)"
+        },
+        "zh": {
+          "name": "4051（邮政编码）"
+        },
+        "ar": {
+          "name": "4051 (رمز بريدي)"
+        }
+      }
+    },
+    {"name": "1204 (postal code)", "from": "1204", "verb": "must be one of", "to": "postal code",
+      "translations": {
+        "de": {
+          "name": "1204 (Postleitzahl)"
+        },
+        "it": {
+          "name": "1204 (codice postale)"
+        },
+        "fr": {
+          "name": "1204 (code postal)"
+        },
+        "es": {
+          "name": "1204 (código postal)"
+        },
+        "zh": {
+          "name": "1204（邮政编码）"
+        },
+        "ar": {
+          "name": "1204 (رمز بريدي)"
+        }
+      }
+    },
+    {"name": "1003 (postal code)", "from": "1003", "verb": "must be one of", "to": "postal code",
+      "translations": {
+        "de": {
+          "name": "1003 (Postleitzahl)"
+        },
+        "it": {
+          "name": "1003 (codice postale)"
+        },
+        "fr": {
+          "name": "1003 (code postal)"
+        },
+        "es": {
+          "name": "1003 (código postal)"
+        },
+        "zh": {
+          "name": "1003（邮政编码）"
+        },
+        "ar": {
+          "name": "1003 (رمز بريدي)"
+        }
+      }
+    },
+    {"name": "6900 (postal code)", "from": "6900", "verb": "must be one of", "to": "postal code",
+      "translations": {
+        "de": {
+          "name": "6900 (Postleitzahl)"
+        },
+        "it": {
+          "name": "6900 (codice postale)"
+        },
+        "fr": {
+          "name": "6900 (code postal)"
+        },
+        "es": {
+          "name": "6900 (código postal)"
+        },
+        "zh": {
+          "name": "6900（邮政编码）"
+        },
+        "ar": {
+          "name": "6900 (رمز بريدي)"
+        }
+      }
+    },
+    {"name": "7000 (postal code)", "from": "7000", "verb": "must be one of", "to": "postal code",
+      "translations": {
+        "de": {
+          "name": "7000 (Postleitzahl)"
+        },
+        "it": {
+          "name": "7000 (codice postale)"
+        },
+        "fr": {
+          "name": "7000 (code postal)"
+        },
+        "es": {
+          "name": "7000 (código postal)"
+        },
+        "zh": {
+          "name": "7000（邮政编码）"
+        },
+        "ar": {
+          "name": "7000 (رمز بريدي)"
+        }
+      }
+    },
+    {"name": "1950 (postal code)", "from": "1950", "verb": "must be one of", "to": "postal code",
+      "translations": {
+        "de": {
+          "name": "1950 (Postleitzahl)"
+        },
+        "it": {
+          "name": "1950 (codice postale)"
+        },
+        "fr": {
+          "name": "1950 (code postal)"
+        },
+        "es": {
+          "name": "1950 (código postal)"
+        },
+        "zh": {
+          "name": "1950（邮政编码）"
+        },
+        "ar": {
+          "name": "1950 (رمز بريدي)"
+        }
+      }
+    },
+    {"name": "9000 (postal code)", "from": "9000", "verb": "must be one of", "to": "postal code",
+      "translations": {
+        "de": {
+          "name": "9000 (Postleitzahl)"
+        },
+        "it": {
+          "name": "9000 (codice postale)"
+        },
+        "fr": {
+          "name": "9000 (code postal)"
+        },
+        "es": {
+          "name": "9000 (código postal)"
+        },
+        "zh": {
+          "name": "9000（邮政编码）"
+        },
+        "ar": {
+          "name": "9000 (رمز بريدي)"
+        }
+      }
+    },
+    {"name": "6003 (postal code)", "from": "6003", "verb": "must be one of", "to": "postal code",
+      "translations": {
+        "de": {
+          "name": "6003 (Postleitzahl)"
+        },
+        "it": {
+          "name": "6003 (codice postale)"
+        },
+        "fr": {
+          "name": "6003 (code postal)"
+        },
+        "es": {
+          "name": "6003 (código postal)"
+        },
+        "zh": {
+          "name": "6003（邮政编码）"
+        },
+        "ar": {
+          "name": "6003 (رمز بريدي)"
+        }
+      }
+    },
+    {"name": "3920 (postal code)", "from": "3920", "verb": "must be one of", "to": "postal code",
+      "translations": {
+        "de": {
+          "name": "3920 (Postleitzahl)"
+        },
+        "it": {
+          "name": "3920 (codice postale)"
+        },
+        "fr": {
+          "name": "3920 (code postal)"
+        },
+        "es": {
+          "name": "3920 (código postal)"
+        },
+        "zh": {
+          "name": "3920（邮政编码）"
+        },
+        "ar": {
+          "name": "3920 (رمز بريدي)"
+        }
+      }
+    },
+    {"name": "7500 (postal code)", "from": "7500", "verb": "must be one of", "to": "postal code",
+      "translations": {
+        "de": {
+          "name": "7500 (Postleitzahl)"
+        },
+        "it": {
+          "name": "7500 (codice postale)"
+        },
+        "fr": {
+          "name": "7500 (code postal)"
+        },
+        "es": {
+          "name": "7500 (código postal)"
+        },
+        "zh": {
+          "name": "7500（邮政编码）"
+        },
+        "ar": {
+          "name": "7500 (رمز بريدي)"
+        }
+      }
+    },
+    {"name": "CH-8001", "from": "8001 (postal code)", "verb": "in", "to": "CH", "description": "the Swiss postal code of the old town of Zurich",
+      "translations": {
+        "de": {
+          "name": "CH-8001",
+          "description": "die Schweizer Postleitzahl der Altstadt von Zürich"
+        },
+        "it": {
+          "name": "CH-8001",
+          "description": "il codice postale svizzero del centro storico di Zurigo"
+        },
+        "fr": {
+          "name": "CH-8001",
+          "description": "le code postal suisse de la vieille ville de Zurich"
+        },
+        "es": {
+          "name": "CH-8001",
+          "description": "el código postal suizo del casco antiguo de Zúrich"
+        },
+        "zh": {
+          "name": "CH-8001",
+          "description": "苏黎世老城区的瑞士邮政编码"
+        },
+        "ar": {
+          "name": "CH-8001",
+          "description": "الرمز البريدي السويسري للبلدة القديمة في زيورخ"
+        }
+      }
+    },
+    {"name": "CH-3011", "from": "3011 (postal code)", "verb": "in", "to": "CH", "description": "the Swiss postal code of the old town of Bern",
+      "translations": {
+        "de": {
+          "name": "CH-3011",
+          "description": "die Schweizer Postleitzahl der Altstadt von Bern"
+        },
+        "it": {
+          "name": "CH-3011",
+          "description": "il codice postale svizzero del centro storico di Berna"
+        },
+        "fr": {
+          "name": "CH-3011",
+          "description": "le code postal suisse de la vieille ville de Berne"
+        },
+        "es": {
+          "name": "CH-3011",
+          "description": "el código postal suizo del casco antiguo de Berna"
+        },
+        "zh": {
+          "name": "CH-3011",
+          "description": "伯尔尼老城区的瑞士邮政编码"
+        },
+        "ar": {
+          "name": "CH-3011",
+          "description": "الرمز البريدي السويسري للبلدة القديمة في برن"
+        }
+      }
+    },
+    {"name": "CH-4051", "from": "4051 (postal code)", "verb": "in", "to": "CH", "description": "the Swiss postal code of the centre of Basel",
+      "translations": {
+        "de": {
+          "name": "CH-4051",
+          "description": "die Schweizer Postleitzahl des Zentrums von Basel"
+        },
+        "it": {
+          "name": "CH-4051",
+          "description": "il codice postale svizzero del centro di Basilea"
+        },
+        "fr": {
+          "name": "CH-4051",
+          "description": "le code postal suisse du centre de Bâle"
+        },
+        "es": {
+          "name": "CH-4051",
+          "description": "el código postal suizo del centro de Basilea"
+        },
+        "zh": {
+          "name": "CH-4051",
+          "description": "巴塞尔市中心的瑞士邮政编码"
+        },
+        "ar": {
+          "name": "CH-4051",
+          "description": "الرمز البريدي السويسري لوسط بازل"
+        }
+      }
+    },
+    {"name": "CH-1204", "from": "1204 (postal code)", "verb": "in", "to": "CH", "description": "the Swiss postal code of the old town of Geneva",
+      "translations": {
+        "de": {
+          "name": "CH-1204",
+          "description": "die Schweizer Postleitzahl der Altstadt von Genf"
+        },
+        "it": {
+          "name": "CH-1204",
+          "description": "il codice postale svizzero del centro storico di Ginevra"
+        },
+        "fr": {
+          "name": "CH-1204",
+          "description": "le code postal suisse de la vieille ville de Genève"
+        },
+        "es": {
+          "name": "CH-1204",
+          "description": "el código postal suizo del casco antiguo de Ginebra"
+        },
+        "zh": {
+          "name": "CH-1204",
+          "description": "日内瓦老城区的瑞士邮政编码"
+        },
+        "ar": {
+          "name": "CH-1204",
+          "description": "الرمز البريدي السويسري للبلدة القديمة في جنيف"
+        }
+      }
+    },
+    {"name": "CH-1003", "from": "1003 (postal code)", "verb": "in", "to": "CH", "description": "the Swiss postal code of the centre of Lausanne",
+      "translations": {
+        "de": {
+          "name": "CH-1003",
+          "description": "die Schweizer Postleitzahl des Zentrums von Lausanne"
+        },
+        "it": {
+          "name": "CH-1003",
+          "description": "il codice postale svizzero del centro di Losanna"
+        },
+        "fr": {
+          "name": "CH-1003",
+          "description": "le code postal suisse du centre de Lausanne"
+        },
+        "es": {
+          "name": "CH-1003",
+          "description": "el código postal suizo del centro de Lausana"
+        },
+        "zh": {
+          "name": "CH-1003",
+          "description": "洛桑市中心的瑞士邮政编码"
+        },
+        "ar": {
+          "name": "CH-1003",
+          "description": "الرمز البريدي السويسري لوسط لوزان"
+        }
+      }
+    },
+    {"name": "CH-6900", "from": "6900 (postal code)", "verb": "in", "to": "CH", "description": "the Swiss postal code of Lugano",
+      "translations": {
+        "de": {
+          "name": "CH-6900",
+          "description": "die Schweizer Postleitzahl von Lugano"
+        },
+        "it": {
+          "name": "CH-6900",
+          "description": "il codice postale svizzero di Lugano"
+        },
+        "fr": {
+          "name": "CH-6900",
+          "description": "le code postal suisse de Lugano"
+        },
+        "es": {
+          "name": "CH-6900",
+          "description": "el código postal suizo de Lugano"
+        },
+        "zh": {
+          "name": "CH-6900",
+          "description": "卢加诺的瑞士邮政编码"
+        },
+        "ar": {
+          "name": "CH-6900",
+          "description": "الرمز البريدي السويسري للوغانو"
+        }
+      }
+    },
+    {"name": "CH-7000", "from": "7000 (postal code)", "verb": "in", "to": "CH", "description": "the Swiss postal code of Chur",
+      "translations": {
+        "de": {
+          "name": "CH-7000",
+          "description": "die Schweizer Postleitzahl von Chur"
+        },
+        "it": {
+          "name": "CH-7000",
+          "description": "il codice postale svizzero di Coira"
+        },
+        "fr": {
+          "name": "CH-7000",
+          "description": "le code postal suisse de Coire"
+        },
+        "es": {
+          "name": "CH-7000",
+          "description": "el código postal suizo de Coira"
+        },
+        "zh": {
+          "name": "CH-7000",
+          "description": "库尔的瑞士邮政编码"
+        },
+        "ar": {
+          "name": "CH-7000",
+          "description": "الرمز البريدي السويسري لخور"
+        }
+      }
+    },
+    {"name": "CH-1950", "from": "1950 (postal code)", "verb": "in", "to": "CH", "description": "the Swiss postal code of Sion",
+      "translations": {
+        "de": {
+          "name": "CH-1950",
+          "description": "die Schweizer Postleitzahl von Sitten"
+        },
+        "it": {
+          "name": "CH-1950",
+          "description": "il codice postale svizzero di Sion"
+        },
+        "fr": {
+          "name": "CH-1950",
+          "description": "le code postal suisse de Sion"
+        },
+        "es": {
+          "name": "CH-1950",
+          "description": "el código postal suizo de Sion"
+        },
+        "zh": {
+          "name": "CH-1950",
+          "description": "锡永的瑞士邮政编码"
+        },
+        "ar": {
+          "name": "CH-1950",
+          "description": "الرمز البريدي السويسري لسيون"
+        }
+      }
+    },
+    {"name": "CH-9000", "from": "9000 (postal code)", "verb": "in", "to": "CH", "description": "the Swiss postal code of St. Gallen",
+      "translations": {
+        "de": {
+          "name": "CH-9000",
+          "description": "die Schweizer Postleitzahl von St. Gallen"
+        },
+        "it": {
+          "name": "CH-9000",
+          "description": "il codice postale svizzero di San Gallo"
+        },
+        "fr": {
+          "name": "CH-9000",
+          "description": "le code postal suisse de Saint-Gall"
+        },
+        "es": {
+          "name": "CH-9000",
+          "description": "el código postal suizo de San Galo"
+        },
+        "zh": {
+          "name": "CH-9000",
+          "description": "圣加仑的瑞士邮政编码"
+        },
+        "ar": {
+          "name": "CH-9000",
+          "description": "الرمز البريدي السويسري لسانت غالن"
+        }
+      }
+    },
+    {"name": "CH-6003", "from": "6003 (postal code)", "verb": "in", "to": "CH", "description": "the Swiss postal code of the centre of Lucerne",
+      "translations": {
+        "de": {
+          "name": "CH-6003",
+          "description": "die Schweizer Postleitzahl des Zentrums von Luzern"
+        },
+        "it": {
+          "name": "CH-6003",
+          "description": "il codice postale svizzero del centro di Lucerna"
+        },
+        "fr": {
+          "name": "CH-6003",
+          "description": "le code postal suisse du centre de Lucerne"
+        },
+        "es": {
+          "name": "CH-6003",
+          "description": "el código postal suizo del centro de Lucerna"
+        },
+        "zh": {
+          "name": "CH-6003",
+          "description": "卢塞恩市中心的瑞士邮政编码"
+        },
+        "ar": {
+          "name": "CH-6003",
+          "description": "الرمز البريدي السويسري لوسط لوسيرن"
+        }
+      }
+    },
+    {"name": "CH-3920", "from": "3920 (postal code)", "verb": "in", "to": "CH", "description": "the Swiss postal code of Zermatt",
+      "translations": {
+        "de": {
+          "name": "CH-3920",
+          "description": "die Schweizer Postleitzahl von Zermatt"
+        },
+        "it": {
+          "name": "CH-3920",
+          "description": "il codice postale svizzero di Zermatt"
+        },
+        "fr": {
+          "name": "CH-3920",
+          "description": "le code postal suisse de Zermatt"
+        },
+        "es": {
+          "name": "CH-3920",
+          "description": "el código postal suizo de Zermatt"
+        },
+        "zh": {
+          "name": "CH-3920",
+          "description": "采尔马特的瑞士邮政编码"
+        },
+        "ar": {
+          "name": "CH-3920",
+          "description": "الرمز البريدي السويسري لزيرمات"
+        }
+      }
+    },
+    {"name": "CH-7500", "from": "7500 (postal code)", "verb": "in", "to": "CH", "description": "the Swiss postal code of St. Moritz",
+      "translations": {
+        "de": {
+          "name": "CH-7500",
+          "description": "die Schweizer Postleitzahl von St. Moritz"
+        },
+        "it": {
+          "name": "CH-7500",
+          "description": "il codice postale svizzero di Sankt Moritz"
+        },
+        "fr": {
+          "name": "CH-7500",
+          "description": "le code postal suisse de Saint-Moritz"
+        },
+        "es": {
+          "name": "CH-7500",
+          "description": "el código postal suizo de Saint Moritz"
+        },
+        "zh": {
+          "name": "CH-7500",
+          "description": "圣莫里茨的瑞士邮政编码"
+        },
+        "ar": {
+          "name": "CH-7500",
+          "description": "الرمز البريدي السويسري لسانت موريتز"
+        }
+      }
+    },
     {"from": "CH-8001", "verb": "is a", "to": "postal code"},
     {"from": "CH-3011", "verb": "is a", "to": "postal code"},
     {"from": "CH-4051", "verb": "is a", "to": "postal code"},
@@ -112,8 +1297,62 @@
     {"from": "CH-3920", "verb": "is a", "to": "postal code"},
     {"from": "CH-7500", "verb": "is a", "to": "postal code"},
     {"from": "St.", "verb": "is an acronym for", "to": "Sankt"},
-    {"name": "St. Gallen", "from": "Gallen", "verb": "is a", "to": "Sankt", "description": "a city in the north-east of Switzerland, the capital of the canton of St. Gallen", "refs": [{"name": "St._Gallen", "type": "wikipedia"}]},
-    {"name": "St. Moritz", "from": "Moritz", "verb": "is a", "to": "Sankt", "description": "a mountain resort in the Engadine valley in the canton of Grisons", "refs": [{"name": "St._Moritz", "type": "wikipedia"}]},
+    {"name": "St. Gallen", "from": "Gallen", "verb": "is a", "to": "Sankt", "description": "a city in the north-east of Switzerland, the capital of the canton of St. Gallen", "refs": [{"name": "St._Gallen", "type": "wikipedia"}],
+      "translations": {
+        "de": {
+          "name": "St. Gallen",
+          "description": "eine Stadt im Nordosten der Schweiz, die Hauptstadt des Kantons St. Gallen"
+        },
+        "it": {
+          "name": "San Gallo",
+          "description": "una città nella Svizzera nord-orientale, il capoluogo del cantone di San Gallo"
+        },
+        "fr": {
+          "name": "Saint-Gall",
+          "description": "une ville du nord-est de la Suisse, le chef-lieu du canton de Saint-Gall"
+        },
+        "es": {
+          "name": "San Galo",
+          "description": "una ciudad del noreste de Suiza, la capital del cantón de San Galo"
+        },
+        "zh": {
+          "name": "圣加仑",
+          "description": "瑞士东北部的城市，圣加仑州首府"
+        },
+        "ar": {
+          "name": "سانت غالن",
+          "description": "مدينة في شمال شرق سويسرا، عاصمة كانتون سانت غالن"
+        }
+      }
+    },
+    {"name": "St. Moritz", "from": "Moritz", "verb": "is a", "to": "Sankt", "description": "a mountain resort in the Engadine valley in the canton of Grisons", "refs": [{"name": "St._Moritz", "type": "wikipedia"}],
+      "translations": {
+        "de": {
+          "name": "St. Moritz",
+          "description": "ein Bergkurort im Engadin im Kanton Graubünden"
+        },
+        "it": {
+          "name": "Sankt Moritz",
+          "description": "una località di montagna in Engadina nel cantone dei Grigioni"
+        },
+        "fr": {
+          "name": "Saint-Moritz",
+          "description": "une station de montagne dans la vallée de l'Engadine, dans le canton des Grisons"
+        },
+        "es": {
+          "name": "Saint Moritz",
+          "description": "una estación de montaña en el valle de la Engadina, en el cantón de los Grisones"
+        },
+        "zh": {
+          "name": "圣莫里茨",
+          "description": "格劳宾登州恩加丁山谷中的山区度假胜地"
+        },
+        "ar": {
+          "name": "سانت موريتز",
+          "description": "منتجع جبلي في وادي إنغادين في كانتون غراوبوندن"
+        }
+      }
+    },
     {"from": "CH-8001", "verb": "is part of", "to": "Zurich"},
     {"from": "CH-3011", "verb": "is part of", "to": "Bern"},
     {"from": "CH-4051", "verb": "is part of", "to": "Basel"},
@@ -138,58 +1377,112 @@
   ],
   "sources": [
     {"name": "PVGIS 5.3", "description": "Photovoltaic Geographical Information System version 5.3 of the European Commission Joint Research Centre, tool PVcalc queried on 8 October 2026 with the default settings: radiation database PVGIS-SARAH3 with the years 2005 to 2023, meteorological data ERA5, horizon shading calculated from the elevation model, crystalline silicon panels with a peak power of 1 kWp and 14 percent system loss, free-standing at the optimal slope and azimuth for the yield and at slope 0 for the global horizontal irradiation.", "url": "https://re.jrc.ec.europa.eu/pvg_tools/en/"},
-    {"name": "ElCom electricity prices 2026", "description": "Swiss Federal Electricity Commission ElCom, electricity prices of the basic supply 2026 per municipality, queried on 8 October 2026 for the consumption profile H4 and the standard product of the grid operator: the total price in Rp per kWh as published by ElCom; stored in CHF per kWh, i.e. divided by 100. For the municipality of Lucerne, where two grid operators supply, the value of ewl, which supplies the city centre of CH-6003, is used.", "url": "https://www.strompreis.elcom.admin.ch"},
-    {"name": "Energieverordnung minimum feed-in remuneration 2026", "description": "Swiss Energy Ordinance (EnV, SR 730.01) Art. 12 para. 1bis, in force since 1 January 2026: the grid operator pays at least 6 Rp per kWh for the electricity of photovoltaic installations of less than 30 kW; above the minimum the remuneration follows the quarterly reference market price of the Swiss Federal Office of Energy; the guarantee of origin may be paid in addition. The 6 Rp are also stated in the 2026 tariff sheets of EKZ and Repower.", "url": "https://www.fedlex.admin.ch/eli/cc/2017/763/de"}
+    {"name": "ElCom electricity prices 2026", "description": "Swiss Federal Electricity Commission ElCom, electricity prices of the basic supply 2026 per municipality, queried on 8 October 2026 for the consumption profile H4 and the standard product of the grid operator: the total price in Rp per kWh as published by ElCom; stored in CHF per kWh, i.e. divided by 100. For the municipality of Lucerne, where two grid operators supply, the value of ewl, which supplies the city centre of CH-6003, is used.", "url": "https://www.strompreis.elcom.admin.ch",
+      "translations": {
+        "de": {
+          "name": "ElCom electricity prices 2026",
+          "description": "Eidgenössische Elektrizitätskommission ElCom, Strompreise der Grundversorgung 2026 pro Gemeinde, abgefragt am 8. Oktober 2026 für das Verbrauchsprofil H4 und das Standardprodukt des Netzbetreibers: der Gesamtpreis in Rp pro kWh, wie von der ElCom veröffentlicht; gespeichert in CHF pro kWh, d. h. durch 100 geteilt. Für die Gemeinde Luzern, die von zwei Netzbetreibern versorgt wird, wird der Wert von ewl verwendet, die das Stadtzentrum von CH-6003 versorgt."
+        },
+        "it": {
+          "name": "ElCom electricity prices 2026",
+          "description": "Commissione federale dell'energia elettrica ElCom, prezzi dell'elettricità del servizio universale 2026 per comune, interrogati l'8 ottobre 2026 per il profilo di consumo H4 e il prodotto standard del gestore di rete: il prezzo totale in Rp per kWh come pubblicato dalla ElCom; memorizzato in CHF per kWh, cioè diviso per 100. Per il comune di Lucerna, servito da due gestori di rete, si usa il valore di ewl, che rifornisce il centro città di CH-6003."
+        },
+        "fr": {
+          "name": "ElCom electricity prices 2026",
+          "description": "Commission fédérale de l'électricité ElCom, prix de l'électricité de l'approvisionnement de base 2026 par commune, interrogés le 8 octobre 2026 pour le profil de consommation H4 et le produit standard du gestionnaire de réseau : le prix total en Rp par kWh tel que publié par l'ElCom ; enregistré en CHF par kWh, c.-à-d. divisé par 100. Pour la commune de Lucerne, desservie par deux gestionnaires de réseau, la valeur d'ewl, qui approvisionne le centre-ville de CH-6003, est utilisée."
+        },
+        "es": {
+          "name": "ElCom electricity prices 2026",
+          "description": "Comisión Federal de Electricidad ElCom, precios de la electricidad del suministro básico 2026 por municipio, consultados el 8 de octubre de 2026 para el perfil de consumo H4 y el producto estándar del operador de la red: el precio total en Rp por kWh tal como lo publica ElCom; almacenado en CHF por kWh, es decir, dividido por 100. Para el municipio de Lucerna, abastecido por dos operadores de red, se usa el valor de ewl, que abastece el centro de la ciudad de CH-6003."
+        },
+        "zh": {
+          "name": "ElCom electricity prices 2026",
+          "description": "瑞士联邦电力委员会 ElCom，2026年各市镇基本供电电价，于2026年10月8日按用电档案 H4 和电网运营商的标准产品查询：ElCom 公布的以 Rp 每 kWh 计的总价格；以 CHF 每 kWh 存储，即除以 100。卢塞恩市镇由两家电网运营商供电，采用为 CH-6003 市中心供电的 ewl 的数值。"
+        },
+        "ar": {
+          "name": "ElCom electricity prices 2026",
+          "description": "اللجنة الاتحادية السويسرية للكهرباء ElCom، أسعار الكهرباء للإمداد الأساسي لعام 2026 لكل بلدية، استُعلم عنها في 8 أكتوبر 2026 لملف الاستهلاك H4 والمنتج القياسي لمشغّل الشبكة: السعر الإجمالي بوحدة Rp لكل kWh كما تنشره ElCom؛ ومخزَّن بوحدة CHF لكل kWh، أي مقسومًا على 100. وبالنسبة لبلدية لوسيرن التي يزوّدها مشغّلا شبكة، تُستخدم قيمة ewl التي تزوّد وسط مدينة CH-6003."
+        }
+      }
+    },
+    {"name": "Energieverordnung minimum feed-in remuneration 2026", "description": "Swiss Energy Ordinance (EnV, SR 730.01) Art. 12 para. 1bis, in force since 1 January 2026: the grid operator pays at least 6 Rp per kWh for the electricity of photovoltaic installations of less than 30 kW; above the minimum the remuneration follows the quarterly reference market price of the Swiss Federal Office of Energy; the guarantee of origin may be paid in addition. The 6 Rp are also stated in the 2026 tariff sheets of EKZ and Repower.", "url": "https://www.fedlex.admin.ch/eli/cc/2017/763/de",
+      "translations": {
+        "de": {
+          "name": "Energieverordnung minimum feed-in remuneration 2026",
+          "description": "Schweizer Energieverordnung (EnV, SR 730.01) Art. 12 Abs. 1bis, in Kraft seit 1. Januar 2026: Der Netzbetreiber bezahlt mindestens 6 Rp pro kWh für die Elektrizität von Photovoltaikanlagen mit weniger als 30 kW; über dem Minimum richtet sich die Vergütung nach dem vierteljährlichen Referenz-Marktpreis des Bundesamts für Energie; der Herkunftsnachweis kann zusätzlich vergütet werden. Die 6 Rp stehen auch in den Tarifblättern 2026 von EKZ und Repower."
+        },
+        "it": {
+          "name": "Energieverordnung minimum feed-in remuneration 2026",
+          "description": "Ordinanza svizzera sull'energia (EnV, SR 730.01) art. 12 cpv. 1bis, in vigore dal 1° gennaio 2026: il gestore di rete paga almeno 6 Rp per kWh per l'elettricità degli impianti fotovoltaici di meno di 30 kW; al di sopra del minimo la remunerazione segue il prezzo di mercato di riferimento trimestrale dell'Ufficio federale dell'energia; la garanzia di origine può essere pagata in aggiunta. I 6 Rp sono indicati anche nei fogli tariffari 2026 di EKZ e Repower."
+        },
+        "fr": {
+          "name": "Energieverordnung minimum feed-in remuneration 2026",
+          "description": "Ordonnance suisse sur l'énergie (EnV, SR 730.01) art. 12, al. 1bis, en vigueur depuis le 1er janvier 2026 : le gestionnaire de réseau paie au moins 6 Rp par kWh pour l'électricité des installations photovoltaïques de moins de 30 kW ; au-dessus du minimum, la rétribution suit le prix de marché de référence trimestriel de l'Office fédéral de l'énergie ; la garantie d'origine peut être payée en plus. Les 6 Rp figurent aussi dans les fiches tarifaires 2026 d'EKZ et de Repower."
+        },
+        "es": {
+          "name": "Energieverordnung minimum feed-in remuneration 2026",
+          "description": "Ordenanza suiza sobre la energía (EnV, SR 730.01) art. 12, apdo. 1bis, en vigor desde el 1 de enero de 2026: el operador de la red paga al menos 6 Rp por kWh por la electricidad de las instalaciones fotovoltaicas de menos de 30 kW; por encima del mínimo, la retribución sigue el precio de mercado de referencia trimestral de la Oficina Federal de Energía; la garantía de origen puede pagarse adicionalmente. Los 6 Rp figuran también en las hojas de tarifas de 2026 de EKZ y Repower."
+        },
+        "zh": {
+          "name": "Energieverordnung minimum feed-in remuneration 2026",
+          "description": "瑞士《能源条例》（EnV，SR 730.01）第12条第1bis款，自2026年1月1日起生效：电网运营商为功率小于 30 kW 的光伏装置的电力支付每 kWh 至少 6 Rp；高于该最低值时，报酬按瑞士联邦能源办公室的季度参考市场价格确定；来源担保可另行支付。EKZ 和 Repower 的2026年电价表中也载明了这 6 Rp。"
+        },
+        "ar": {
+          "name": "Energieverordnung minimum feed-in remuneration 2026",
+          "description": "اللائحة السويسرية للطاقة (EnV، SR 730.01) المادة 12 الفقرة 1bis، السارية منذ 1 يناير 2026: يدفع مشغّل الشبكة 6 Rp على الأقل لكل kWh مقابل كهرباء المنشآت الكهروضوئية التي تقل قدرتها عن 30 kW؛ وفوق الحد الأدنى يتبع المقابل المالي سعر السوق المرجعي الفصلي للمكتب الاتحادي السويسري للطاقة؛ ويجوز دفع ضمان المنشأ إضافةً إلى ذلك. وترد الـ 6 Rp أيضًا في جداول تعرفة 2026 لدى EKZ وRepower."
+        }
+      }
+    }
   ],
   "values": [
-    {"words": ["CH-8001", "global horizontal irradiation", "annual", "kWh per m2"], "number": "1247.77", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 47.3717 N 8.5423 E, 414 m"},
-    {"words": ["CH-8001", "irradiation on optimal slope", "annual", "kWh per m2"], "number": "1461.17", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 47.3717 N 8.5423 E, 414 m, slope 38 degree, azimuth 2 degree from south"},
-    {"words": ["CH-8001", "PV yield", "annual", "kWh per kWp"], "number": "1152.22", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 47.3717 N 8.5423 E, 414 m, crystalline silicon, 14 percent system loss, free-standing at the optimal slope of 38 degree and azimuth 2 degree from south"},
-    {"words": ["CH-3011", "global horizontal irradiation", "annual", "kWh per m2"], "number": "1310.83", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.948 N 7.4474 E, 547 m"},
-    {"words": ["CH-3011", "irradiation on optimal slope", "annual", "kWh per m2"], "number": "1562.49", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.948 N 7.4474 E, 547 m, slope 39 degree, azimuth -1 degree from south"},
-    {"words": ["CH-3011", "PV yield", "annual", "kWh per kWp"], "number": "1244.4", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.948 N 7.4474 E, 547 m, crystalline silicon, 14 percent system loss, free-standing at the optimal slope of 39 degree and azimuth -1 degree from south"},
-    {"words": ["CH-4051", "global horizontal irradiation", "annual", "kWh per m2"], "number": "1254.13", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 47.5596 N 7.5886 E, 265 m"},
-    {"words": ["CH-4051", "irradiation on optimal slope", "annual", "kWh per m2"], "number": "1481.02", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 47.5596 N 7.5886 E, 265 m, slope 38 degree, azimuth -1 degree from south"},
-    {"words": ["CH-4051", "PV yield", "annual", "kWh per kWp"], "number": "1170.57", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 47.5596 N 7.5886 E, 265 m, crystalline silicon, 14 percent system loss, free-standing at the optimal slope of 38 degree and azimuth -1 degree from south"},
-    {"words": ["CH-1204", "global horizontal irradiation", "annual", "kWh per m2"], "number": "1368.68", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.2044 N 6.1432 E, 393 m"},
-    {"words": ["CH-1204", "irradiation on optimal slope", "annual", "kWh per m2"], "number": "1618.96", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.2044 N 6.1432 E, 393 m, slope 38 degree, azimuth 2 degree from south"},
-    {"words": ["CH-1204", "PV yield", "annual", "kWh per kWp"], "number": "1275.14", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.2044 N 6.1432 E, 393 m, crystalline silicon, 14 percent system loss, free-standing at the optimal slope of 38 degree and azimuth 2 degree from south"},
-    {"words": ["CH-1003", "global horizontal irradiation", "annual", "kWh per m2"], "number": "1366.58", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.5197 N 6.6323 E, 499 m"},
-    {"words": ["CH-1003", "irradiation on optimal slope", "annual", "kWh per m2"], "number": "1626.5", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.5197 N 6.6323 E, 499 m, slope 39 degree, azimuth 0 degree from south"},
-    {"words": ["CH-1003", "PV yield", "annual", "kWh per kWp"], "number": "1287.13", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.5197 N 6.6323 E, 499 m, crystalline silicon, 14 percent system loss, free-standing at the optimal slope of 39 degree and azimuth 0 degree from south"},
-    {"words": ["CH-6900", "global horizontal irradiation", "annual", "kWh per m2"], "number": "1382.25", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.0037 N 8.9511 E, 272 m"},
-    {"words": ["CH-6900", "irradiation on optimal slope", "annual", "kWh per m2"], "number": "1679.3", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.0037 N 8.9511 E, 272 m, slope 40 degree, azimuth -3 degree from south"},
-    {"words": ["CH-6900", "PV yield", "annual", "kWh per kWp"], "number": "1322.58", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.0037 N 8.9511 E, 272 m, crystalline silicon, 14 percent system loss, free-standing at the optimal slope of 40 degree and azimuth -3 degree from south"},
-    {"words": ["CH-7000", "global horizontal irradiation", "annual", "kWh per m2"], "number": "1292.02", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.8508 N 9.532 E, 602 m"},
-    {"words": ["CH-7000", "irradiation on optimal slope", "annual", "kWh per m2"], "number": "1539.48", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.8508 N 9.532 E, 602 m, slope 38 degree, azimuth 3 degree from south"},
-    {"words": ["CH-7000", "PV yield", "annual", "kWh per kWp"], "number": "1244.78", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.8508 N 9.532 E, 602 m, crystalline silicon, 14 percent system loss, free-standing at the optimal slope of 38 degree and azimuth 3 degree from south"},
-    {"words": ["CH-1950", "global horizontal irradiation", "annual", "kWh per m2"], "number": "1419.67", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.2331 N 7.3606 E, 520 m"},
-    {"words": ["CH-1950", "irradiation on optimal slope", "annual", "kWh per m2"], "number": "1757.91", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.2331 N 7.3606 E, 520 m, slope 42 degree, azimuth -2 degree from south"},
-    {"words": ["CH-1950", "PV yield", "annual", "kWh per kWp"], "number": "1435.39", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.2331 N 7.3606 E, 520 m, crystalline silicon, 14 percent system loss, free-standing at the optimal slope of 42 degree and azimuth -2 degree from south"},
-    {"words": ["CH-9000", "global horizontal irradiation", "annual", "kWh per m2"], "number": "1199.85", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 47.4245 N 9.3767 E, 685 m"},
-    {"words": ["CH-9000", "irradiation on optimal slope", "annual", "kWh per m2"], "number": "1418.46", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 47.4245 N 9.3767 E, 685 m, slope 39 degree, azimuth 2 degree from south"},
-    {"words": ["CH-9000", "PV yield", "annual", "kWh per kWp"], "number": "1130.94", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 47.4245 N 9.3767 E, 685 m, crystalline silicon, 14 percent system loss, free-standing at the optimal slope of 39 degree and azimuth 2 degree from south"},
-    {"words": ["CH-6003", "global horizontal irradiation", "annual", "kWh per m2"], "number": "1240.08", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 47.0502 N 8.3093 E, 445 m"},
-    {"words": ["CH-6003", "irradiation on optimal slope", "annual", "kWh per m2"], "number": "1461.87", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 47.0502 N 8.3093 E, 445 m, slope 38 degree, azimuth -1 degree from south"},
-    {"words": ["CH-6003", "PV yield", "annual", "kWh per kWp"], "number": "1158.71", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 47.0502 N 8.3093 E, 445 m, crystalline silicon, 14 percent system loss, free-standing at the optimal slope of 38 degree and azimuth -1 degree from south"},
-    {"words": ["CH-3920", "global horizontal irradiation", "annual", "kWh per m2"], "number": "1320.07", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.0207 N 7.7491 E, 1610 m; the mountains shade the valley in the morning and evening"},
-    {"words": ["CH-3920", "irradiation on optimal slope", "annual", "kWh per m2"], "number": "1543.62", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.0207 N 7.7491 E, 1610 m, slope 36 degree, azimuth -3 degree from south"},
-    {"words": ["CH-3920", "PV yield", "annual", "kWh per kWp"], "number": "1281.81", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.0207 N 7.7491 E, 1610 m, crystalline silicon, 14 percent system loss, free-standing at the optimal slope of 36 degree and azimuth -3 degree from south; the cold air raises the efficiency of the panels"},
-    {"words": ["CH-7500", "global horizontal irradiation", "annual", "kWh per m2"], "number": "1301.68", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.4908 N 9.8355 E, 1774 m; the mountains shade the valley in the morning and evening"},
-    {"words": ["CH-7500", "irradiation on optimal slope", "annual", "kWh per m2"], "number": "1536.12", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.4908 N 9.8355 E, 1774 m, slope 37 degree, azimuth -17 degree from south"},
-    {"words": ["CH-7500", "PV yield", "annual", "kWh per kWp"], "number": "1275.81", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.4908 N 9.8355 E, 1774 m, crystalline silicon, 14 percent system loss, free-standing at the optimal slope of 37 degree and azimuth -17 degree from south; the cold air raises the efficiency of the panels"},
-    {"words": ["CH-8001", "household electricity price", "H4", "2026", "CHF per kWh"], "number": "0.24758", "source": "ElCom electricity prices 2026", "description": "24.758 Rp per kWh of the standard product of Elektrizitätswerk der Stadt Zürich in Zürich"},
-    {"words": ["CH-3011", "household electricity price", "H4", "2026", "CHF per kWh"], "number": "0.3326", "source": "ElCom electricity prices 2026", "description": "33.26 Rp per kWh of the standard product of Energie Wasser Bern in Bern"},
-    {"words": ["CH-4051", "household electricity price", "H4", "2026", "CHF per kWh"], "number": "0.3325", "source": "ElCom electricity prices 2026", "description": "33.25 Rp per kWh of the standard product of IWB Industrielle Werke Basel in Basel"},
-    {"words": ["CH-1204", "household electricity price", "H4", "2026", "CHF per kWh"], "number": "0.2488", "source": "ElCom electricity prices 2026", "description": "24.88 Rp per kWh of the standard product of Services industriels de Genève in Genève"},
-    {"words": ["CH-1003", "household electricity price", "H4", "2026", "CHF per kWh"], "number": "0.30503", "source": "ElCom electricity prices 2026", "description": "30.503 Rp per kWh of the standard product of Services Industriels de Lausanne in Lausanne"},
-    {"words": ["CH-6900", "household electricity price", "H4", "2026", "CHF per kWh"], "number": "0.25133", "source": "ElCom electricity prices 2026", "description": "25.133 Rp per kWh of the standard product of Aziende Industriali di Lugano (AIL) SA in Lugano"},
-    {"words": ["CH-7000", "household electricity price", "H4", "2026", "CHF per kWh"], "number": "0.29917", "source": "ElCom electricity prices 2026", "description": "29.917 Rp per kWh of the standard product of IBC Energie Wasser Chur (IBC) in Chur"},
-    {"words": ["CH-1950", "household electricity price", "H4", "2026", "CHF per kWh"], "number": "0.26867", "source": "ElCom electricity prices 2026", "description": "26.867 Rp per kWh of the standard product of OIKEN SA in Sion"},
-    {"words": ["CH-9000", "household electricity price", "H4", "2026", "CHF per kWh"], "number": "0.3059", "source": "ElCom electricity prices 2026", "description": "30.59 Rp per kWh of the standard product of St.Galler Stadtwerke in St. Gallen"},
-    {"words": ["CH-6003", "household electricity price", "H4", "2026", "CHF per kWh"], "number": "0.27197", "source": "ElCom electricity prices 2026", "description": "27.197 Rp per kWh of the standard product of ewl Kabelnetz AG in Luzern"},
-    {"words": ["CH-3920", "household electricity price", "H4", "2026", "CHF per kWh"], "number": "0.2232", "source": "ElCom electricity prices 2026", "description": "22.32 Rp per kWh of the standard product of EWZ Elektrizitätswerk Zermatt AG in Zermatt"},
-    {"words": ["CH-7500", "household electricity price", "H4", "2026", "CHF per kWh"], "number": "0.26977", "source": "ElCom electricity prices 2026", "description": "26.977 Rp per kWh of the standard product of St. Moritz Energie in St. Moritz"},
-    {"words": ["Switzerland", "feed-in remuneration", "minimum", "2026", "CHF per kWh"], "number": "0.06", "source": "Energieverordnung minimum feed-in remuneration 2026", "description": "6 Rp per kWh for photovoltaic installations of less than 30 kW"}
+    {"words": ["CH-8001", "global horizontal irradiation", "annual", "kWh per m2"], "number": "1247.77", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 47.3717 N 8.5423 E, 414 m", "translations": {"de": {"description": "PVGIS 5.3 mit PVGIS-SARAH3 2005-2023 bei 47,3717 N 8,5423 E, 414 m"}, "it": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 a 47,3717 N 8,5423 E, 414 m"}, "fr": {"description": "PVGIS 5.3 avec PVGIS-SARAH3 2005-2023 à 47,3717 N 8,5423 E, 414 m"}, "es": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 en 47,3717 N 8,5423 E, 414 m"}, "zh": {"description": "PVGIS 5.3，使用 PVGIS-SARAH3 2005-2023，位于 47.3717 N 8.5423 E，414 m"}, "ar": {"description": "PVGIS 5.3 مع PVGIS-SARAH3 2005-2023 عند 47.3717 N 8.5423 E، 414 m"}}},
+    {"words": ["CH-8001", "irradiation on optimal slope", "annual", "kWh per m2"], "number": "1461.17", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 47.3717 N 8.5423 E, 414 m, slope 38 degree, azimuth 2 degree from south", "translations": {"de": {"description": "PVGIS 5.3 mit PVGIS-SARAH3 2005-2023 bei 47,3717 N 8,5423 E, 414 m, Neigung 38° und Azimut gegenüber Süden 2°"}, "it": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 a 47,3717 N 8,5423 E, 414 m, inclinazione 38° e azimut rispetto a sud 2°"}, "fr": {"description": "PVGIS 5.3 avec PVGIS-SARAH3 2005-2023 à 47,3717 N 8,5423 E, 414 m, inclinaison 38° et azimut par rapport au sud 2°"}, "es": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 en 47,3717 N 8,5423 E, 414 m, inclinación 38° y azimut respecto al sur 2°"}, "zh": {"description": "PVGIS 5.3，使用 PVGIS-SARAH3 2005-2023，位于 47.3717 N 8.5423 E，414 m，倾角 38°，相对正南的方位角 2°"}, "ar": {"description": "PVGIS 5.3 مع PVGIS-SARAH3 2005-2023 عند 47.3717 N 8.5423 E، 414 m، الميل 38° والسمت بالنسبة إلى الجنوب 2°"}}},
+    {"words": ["CH-8001", "PV yield", "annual", "kWh per kWp"], "number": "1152.22", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 47.3717 N 8.5423 E, 414 m, crystalline silicon, 14 percent system loss, free-standing at the optimal slope of 38 degree and azimuth 2 degree from south", "translations": {"de": {"description": "PVGIS 5.3 mit PVGIS-SARAH3 2005-2023 bei 47,3717 N 8,5423 E, 414 m, kristallines Silizium, 14 Prozent Systemverlust, freistehend mit der optimalen Neigung von 38° und Azimut gegenüber Süden 2°"}, "it": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 a 47,3717 N 8,5423 E, 414 m, silicio cristallino, 14 per cento di perdite di sistema, a montaggio libero con inclinazione ottimale di 38° e azimut rispetto a sud 2°"}, "fr": {"description": "PVGIS 5.3 avec PVGIS-SARAH3 2005-2023 à 47,3717 N 8,5423 E, 414 m, silicium cristallin, 14 pour cent de pertes du système, en pose libre avec une inclinaison optimale de 38° et azimut par rapport au sud 2°"}, "es": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 en 47,3717 N 8,5423 E, 414 m, silicio cristalino, 14 por ciento de pérdidas del sistema, en montaje libre con la inclinación óptima de 38° y azimut respecto al sur 2°"}, "zh": {"description": "PVGIS 5.3，使用 PVGIS-SARAH3 2005-2023，位于 47.3717 N 8.5423 E，414 m，晶体硅，系统损耗 14%，独立支架安装，最佳倾角 38°，相对正南的方位角 2°"}, "ar": {"description": "PVGIS 5.3 مع PVGIS-SARAH3 2005-2023 عند 47.3717 N 8.5423 E، 414 m، سيليكون بلوري، فاقد النظام 14 في المئة، تركيب قائم بذاته عند الميل الأمثل 38° والسمت بالنسبة إلى الجنوب 2°"}}},
+    {"words": ["CH-3011", "global horizontal irradiation", "annual", "kWh per m2"], "number": "1310.83", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.948 N 7.4474 E, 547 m", "translations": {"de": {"description": "PVGIS 5.3 mit PVGIS-SARAH3 2005-2023 bei 46,948 N 7,4474 E, 547 m"}, "it": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 a 46,948 N 7,4474 E, 547 m"}, "fr": {"description": "PVGIS 5.3 avec PVGIS-SARAH3 2005-2023 à 46,948 N 7,4474 E, 547 m"}, "es": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 en 46,948 N 7,4474 E, 547 m"}, "zh": {"description": "PVGIS 5.3，使用 PVGIS-SARAH3 2005-2023，位于 46.948 N 7.4474 E，547 m"}, "ar": {"description": "PVGIS 5.3 مع PVGIS-SARAH3 2005-2023 عند 46.948 N 7.4474 E، 547 m"}}},
+    {"words": ["CH-3011", "irradiation on optimal slope", "annual", "kWh per m2"], "number": "1562.49", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.948 N 7.4474 E, 547 m, slope 39 degree, azimuth -1 degree from south", "translations": {"de": {"description": "PVGIS 5.3 mit PVGIS-SARAH3 2005-2023 bei 46,948 N 7,4474 E, 547 m, Neigung 39° und Azimut gegenüber Süden -1°"}, "it": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 a 46,948 N 7,4474 E, 547 m, inclinazione 39° e azimut rispetto a sud -1°"}, "fr": {"description": "PVGIS 5.3 avec PVGIS-SARAH3 2005-2023 à 46,948 N 7,4474 E, 547 m, inclinaison 39° et azimut par rapport au sud -1°"}, "es": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 en 46,948 N 7,4474 E, 547 m, inclinación 39° y azimut respecto al sur -1°"}, "zh": {"description": "PVGIS 5.3，使用 PVGIS-SARAH3 2005-2023，位于 46.948 N 7.4474 E，547 m，倾角 39°，相对正南的方位角 -1°"}, "ar": {"description": "PVGIS 5.3 مع PVGIS-SARAH3 2005-2023 عند 46.948 N 7.4474 E، 547 m، الميل 39° والسمت بالنسبة إلى الجنوب -1°"}}},
+    {"words": ["CH-3011", "PV yield", "annual", "kWh per kWp"], "number": "1244.4", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.948 N 7.4474 E, 547 m, crystalline silicon, 14 percent system loss, free-standing at the optimal slope of 39 degree and azimuth -1 degree from south", "translations": {"de": {"description": "PVGIS 5.3 mit PVGIS-SARAH3 2005-2023 bei 46,948 N 7,4474 E, 547 m, kristallines Silizium, 14 Prozent Systemverlust, freistehend mit der optimalen Neigung von 39° und Azimut gegenüber Süden -1°"}, "it": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 a 46,948 N 7,4474 E, 547 m, silicio cristallino, 14 per cento di perdite di sistema, a montaggio libero con inclinazione ottimale di 39° e azimut rispetto a sud -1°"}, "fr": {"description": "PVGIS 5.3 avec PVGIS-SARAH3 2005-2023 à 46,948 N 7,4474 E, 547 m, silicium cristallin, 14 pour cent de pertes du système, en pose libre avec une inclinaison optimale de 39° et azimut par rapport au sud -1°"}, "es": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 en 46,948 N 7,4474 E, 547 m, silicio cristalino, 14 por ciento de pérdidas del sistema, en montaje libre con la inclinación óptima de 39° y azimut respecto al sur -1°"}, "zh": {"description": "PVGIS 5.3，使用 PVGIS-SARAH3 2005-2023，位于 46.948 N 7.4474 E，547 m，晶体硅，系统损耗 14%，独立支架安装，最佳倾角 39°，相对正南的方位角 -1°"}, "ar": {"description": "PVGIS 5.3 مع PVGIS-SARAH3 2005-2023 عند 46.948 N 7.4474 E، 547 m، سيليكون بلوري، فاقد النظام 14 في المئة، تركيب قائم بذاته عند الميل الأمثل 39° والسمت بالنسبة إلى الجنوب -1°"}}},
+    {"words": ["CH-4051", "global horizontal irradiation", "annual", "kWh per m2"], "number": "1254.13", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 47.5596 N 7.5886 E, 265 m", "translations": {"de": {"description": "PVGIS 5.3 mit PVGIS-SARAH3 2005-2023 bei 47,5596 N 7,5886 E, 265 m"}, "it": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 a 47,5596 N 7,5886 E, 265 m"}, "fr": {"description": "PVGIS 5.3 avec PVGIS-SARAH3 2005-2023 à 47,5596 N 7,5886 E, 265 m"}, "es": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 en 47,5596 N 7,5886 E, 265 m"}, "zh": {"description": "PVGIS 5.3，使用 PVGIS-SARAH3 2005-2023，位于 47.5596 N 7.5886 E，265 m"}, "ar": {"description": "PVGIS 5.3 مع PVGIS-SARAH3 2005-2023 عند 47.5596 N 7.5886 E، 265 m"}}},
+    {"words": ["CH-4051", "irradiation on optimal slope", "annual", "kWh per m2"], "number": "1481.02", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 47.5596 N 7.5886 E, 265 m, slope 38 degree, azimuth -1 degree from south", "translations": {"de": {"description": "PVGIS 5.3 mit PVGIS-SARAH3 2005-2023 bei 47,5596 N 7,5886 E, 265 m, Neigung 38° und Azimut gegenüber Süden -1°"}, "it": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 a 47,5596 N 7,5886 E, 265 m, inclinazione 38° e azimut rispetto a sud -1°"}, "fr": {"description": "PVGIS 5.3 avec PVGIS-SARAH3 2005-2023 à 47,5596 N 7,5886 E, 265 m, inclinaison 38° et azimut par rapport au sud -1°"}, "es": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 en 47,5596 N 7,5886 E, 265 m, inclinación 38° y azimut respecto al sur -1°"}, "zh": {"description": "PVGIS 5.3，使用 PVGIS-SARAH3 2005-2023，位于 47.5596 N 7.5886 E，265 m，倾角 38°，相对正南的方位角 -1°"}, "ar": {"description": "PVGIS 5.3 مع PVGIS-SARAH3 2005-2023 عند 47.5596 N 7.5886 E، 265 m، الميل 38° والسمت بالنسبة إلى الجنوب -1°"}}},
+    {"words": ["CH-4051", "PV yield", "annual", "kWh per kWp"], "number": "1170.57", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 47.5596 N 7.5886 E, 265 m, crystalline silicon, 14 percent system loss, free-standing at the optimal slope of 38 degree and azimuth -1 degree from south", "translations": {"de": {"description": "PVGIS 5.3 mit PVGIS-SARAH3 2005-2023 bei 47,5596 N 7,5886 E, 265 m, kristallines Silizium, 14 Prozent Systemverlust, freistehend mit der optimalen Neigung von 38° und Azimut gegenüber Süden -1°"}, "it": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 a 47,5596 N 7,5886 E, 265 m, silicio cristallino, 14 per cento di perdite di sistema, a montaggio libero con inclinazione ottimale di 38° e azimut rispetto a sud -1°"}, "fr": {"description": "PVGIS 5.3 avec PVGIS-SARAH3 2005-2023 à 47,5596 N 7,5886 E, 265 m, silicium cristallin, 14 pour cent de pertes du système, en pose libre avec une inclinaison optimale de 38° et azimut par rapport au sud -1°"}, "es": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 en 47,5596 N 7,5886 E, 265 m, silicio cristalino, 14 por ciento de pérdidas del sistema, en montaje libre con la inclinación óptima de 38° y azimut respecto al sur -1°"}, "zh": {"description": "PVGIS 5.3，使用 PVGIS-SARAH3 2005-2023，位于 47.5596 N 7.5886 E，265 m，晶体硅，系统损耗 14%，独立支架安装，最佳倾角 38°，相对正南的方位角 -1°"}, "ar": {"description": "PVGIS 5.3 مع PVGIS-SARAH3 2005-2023 عند 47.5596 N 7.5886 E، 265 m، سيليكون بلوري، فاقد النظام 14 في المئة، تركيب قائم بذاته عند الميل الأمثل 38° والسمت بالنسبة إلى الجنوب -1°"}}},
+    {"words": ["CH-1204", "global horizontal irradiation", "annual", "kWh per m2"], "number": "1368.68", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.2044 N 6.1432 E, 393 m", "translations": {"de": {"description": "PVGIS 5.3 mit PVGIS-SARAH3 2005-2023 bei 46,2044 N 6,1432 E, 393 m"}, "it": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 a 46,2044 N 6,1432 E, 393 m"}, "fr": {"description": "PVGIS 5.3 avec PVGIS-SARAH3 2005-2023 à 46,2044 N 6,1432 E, 393 m"}, "es": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 en 46,2044 N 6,1432 E, 393 m"}, "zh": {"description": "PVGIS 5.3，使用 PVGIS-SARAH3 2005-2023，位于 46.2044 N 6.1432 E，393 m"}, "ar": {"description": "PVGIS 5.3 مع PVGIS-SARAH3 2005-2023 عند 46.2044 N 6.1432 E، 393 m"}}},
+    {"words": ["CH-1204", "irradiation on optimal slope", "annual", "kWh per m2"], "number": "1618.96", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.2044 N 6.1432 E, 393 m, slope 38 degree, azimuth 2 degree from south", "translations": {"de": {"description": "PVGIS 5.3 mit PVGIS-SARAH3 2005-2023 bei 46,2044 N 6,1432 E, 393 m, Neigung 38° und Azimut gegenüber Süden 2°"}, "it": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 a 46,2044 N 6,1432 E, 393 m, inclinazione 38° e azimut rispetto a sud 2°"}, "fr": {"description": "PVGIS 5.3 avec PVGIS-SARAH3 2005-2023 à 46,2044 N 6,1432 E, 393 m, inclinaison 38° et azimut par rapport au sud 2°"}, "es": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 en 46,2044 N 6,1432 E, 393 m, inclinación 38° y azimut respecto al sur 2°"}, "zh": {"description": "PVGIS 5.3，使用 PVGIS-SARAH3 2005-2023，位于 46.2044 N 6.1432 E，393 m，倾角 38°，相对正南的方位角 2°"}, "ar": {"description": "PVGIS 5.3 مع PVGIS-SARAH3 2005-2023 عند 46.2044 N 6.1432 E، 393 m، الميل 38° والسمت بالنسبة إلى الجنوب 2°"}}},
+    {"words": ["CH-1204", "PV yield", "annual", "kWh per kWp"], "number": "1275.14", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.2044 N 6.1432 E, 393 m, crystalline silicon, 14 percent system loss, free-standing at the optimal slope of 38 degree and azimuth 2 degree from south", "translations": {"de": {"description": "PVGIS 5.3 mit PVGIS-SARAH3 2005-2023 bei 46,2044 N 6,1432 E, 393 m, kristallines Silizium, 14 Prozent Systemverlust, freistehend mit der optimalen Neigung von 38° und Azimut gegenüber Süden 2°"}, "it": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 a 46,2044 N 6,1432 E, 393 m, silicio cristallino, 14 per cento di perdite di sistema, a montaggio libero con inclinazione ottimale di 38° e azimut rispetto a sud 2°"}, "fr": {"description": "PVGIS 5.3 avec PVGIS-SARAH3 2005-2023 à 46,2044 N 6,1432 E, 393 m, silicium cristallin, 14 pour cent de pertes du système, en pose libre avec une inclinaison optimale de 38° et azimut par rapport au sud 2°"}, "es": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 en 46,2044 N 6,1432 E, 393 m, silicio cristalino, 14 por ciento de pérdidas del sistema, en montaje libre con la inclinación óptima de 38° y azimut respecto al sur 2°"}, "zh": {"description": "PVGIS 5.3，使用 PVGIS-SARAH3 2005-2023，位于 46.2044 N 6.1432 E，393 m，晶体硅，系统损耗 14%，独立支架安装，最佳倾角 38°，相对正南的方位角 2°"}, "ar": {"description": "PVGIS 5.3 مع PVGIS-SARAH3 2005-2023 عند 46.2044 N 6.1432 E، 393 m، سيليكون بلوري، فاقد النظام 14 في المئة، تركيب قائم بذاته عند الميل الأمثل 38° والسمت بالنسبة إلى الجنوب 2°"}}},
+    {"words": ["CH-1003", "global horizontal irradiation", "annual", "kWh per m2"], "number": "1366.58", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.5197 N 6.6323 E, 499 m", "translations": {"de": {"description": "PVGIS 5.3 mit PVGIS-SARAH3 2005-2023 bei 46,5197 N 6,6323 E, 499 m"}, "it": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 a 46,5197 N 6,6323 E, 499 m"}, "fr": {"description": "PVGIS 5.3 avec PVGIS-SARAH3 2005-2023 à 46,5197 N 6,6323 E, 499 m"}, "es": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 en 46,5197 N 6,6323 E, 499 m"}, "zh": {"description": "PVGIS 5.3，使用 PVGIS-SARAH3 2005-2023，位于 46.5197 N 6.6323 E，499 m"}, "ar": {"description": "PVGIS 5.3 مع PVGIS-SARAH3 2005-2023 عند 46.5197 N 6.6323 E، 499 m"}}},
+    {"words": ["CH-1003", "irradiation on optimal slope", "annual", "kWh per m2"], "number": "1626.5", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.5197 N 6.6323 E, 499 m, slope 39 degree, azimuth 0 degree from south", "translations": {"de": {"description": "PVGIS 5.3 mit PVGIS-SARAH3 2005-2023 bei 46,5197 N 6,6323 E, 499 m, Neigung 39° und Azimut gegenüber Süden 0°"}, "it": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 a 46,5197 N 6,6323 E, 499 m, inclinazione 39° e azimut rispetto a sud 0°"}, "fr": {"description": "PVGIS 5.3 avec PVGIS-SARAH3 2005-2023 à 46,5197 N 6,6323 E, 499 m, inclinaison 39° et azimut par rapport au sud 0°"}, "es": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 en 46,5197 N 6,6323 E, 499 m, inclinación 39° y azimut respecto al sur 0°"}, "zh": {"description": "PVGIS 5.3，使用 PVGIS-SARAH3 2005-2023，位于 46.5197 N 6.6323 E，499 m，倾角 39°，相对正南的方位角 0°"}, "ar": {"description": "PVGIS 5.3 مع PVGIS-SARAH3 2005-2023 عند 46.5197 N 6.6323 E، 499 m، الميل 39° والسمت بالنسبة إلى الجنوب 0°"}}},
+    {"words": ["CH-1003", "PV yield", "annual", "kWh per kWp"], "number": "1287.13", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.5197 N 6.6323 E, 499 m, crystalline silicon, 14 percent system loss, free-standing at the optimal slope of 39 degree and azimuth 0 degree from south", "translations": {"de": {"description": "PVGIS 5.3 mit PVGIS-SARAH3 2005-2023 bei 46,5197 N 6,6323 E, 499 m, kristallines Silizium, 14 Prozent Systemverlust, freistehend mit der optimalen Neigung von 39° und Azimut gegenüber Süden 0°"}, "it": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 a 46,5197 N 6,6323 E, 499 m, silicio cristallino, 14 per cento di perdite di sistema, a montaggio libero con inclinazione ottimale di 39° e azimut rispetto a sud 0°"}, "fr": {"description": "PVGIS 5.3 avec PVGIS-SARAH3 2005-2023 à 46,5197 N 6,6323 E, 499 m, silicium cristallin, 14 pour cent de pertes du système, en pose libre avec une inclinaison optimale de 39° et azimut par rapport au sud 0°"}, "es": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 en 46,5197 N 6,6323 E, 499 m, silicio cristalino, 14 por ciento de pérdidas del sistema, en montaje libre con la inclinación óptima de 39° y azimut respecto al sur 0°"}, "zh": {"description": "PVGIS 5.3，使用 PVGIS-SARAH3 2005-2023，位于 46.5197 N 6.6323 E，499 m，晶体硅，系统损耗 14%，独立支架安装，最佳倾角 39°，相对正南的方位角 0°"}, "ar": {"description": "PVGIS 5.3 مع PVGIS-SARAH3 2005-2023 عند 46.5197 N 6.6323 E، 499 m، سيليكون بلوري، فاقد النظام 14 في المئة، تركيب قائم بذاته عند الميل الأمثل 39° والسمت بالنسبة إلى الجنوب 0°"}}},
+    {"words": ["CH-6900", "global horizontal irradiation", "annual", "kWh per m2"], "number": "1382.25", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.0037 N 8.9511 E, 272 m", "translations": {"de": {"description": "PVGIS 5.3 mit PVGIS-SARAH3 2005-2023 bei 46,0037 N 8,9511 E, 272 m"}, "it": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 a 46,0037 N 8,9511 E, 272 m"}, "fr": {"description": "PVGIS 5.3 avec PVGIS-SARAH3 2005-2023 à 46,0037 N 8,9511 E, 272 m"}, "es": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 en 46,0037 N 8,9511 E, 272 m"}, "zh": {"description": "PVGIS 5.3，使用 PVGIS-SARAH3 2005-2023，位于 46.0037 N 8.9511 E，272 m"}, "ar": {"description": "PVGIS 5.3 مع PVGIS-SARAH3 2005-2023 عند 46.0037 N 8.9511 E، 272 m"}}},
+    {"words": ["CH-6900", "irradiation on optimal slope", "annual", "kWh per m2"], "number": "1679.3", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.0037 N 8.9511 E, 272 m, slope 40 degree, azimuth -3 degree from south", "translations": {"de": {"description": "PVGIS 5.3 mit PVGIS-SARAH3 2005-2023 bei 46,0037 N 8,9511 E, 272 m, Neigung 40° und Azimut gegenüber Süden -3°"}, "it": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 a 46,0037 N 8,9511 E, 272 m, inclinazione 40° e azimut rispetto a sud -3°"}, "fr": {"description": "PVGIS 5.3 avec PVGIS-SARAH3 2005-2023 à 46,0037 N 8,9511 E, 272 m, inclinaison 40° et azimut par rapport au sud -3°"}, "es": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 en 46,0037 N 8,9511 E, 272 m, inclinación 40° y azimut respecto al sur -3°"}, "zh": {"description": "PVGIS 5.3，使用 PVGIS-SARAH3 2005-2023，位于 46.0037 N 8.9511 E，272 m，倾角 40°，相对正南的方位角 -3°"}, "ar": {"description": "PVGIS 5.3 مع PVGIS-SARAH3 2005-2023 عند 46.0037 N 8.9511 E، 272 m، الميل 40° والسمت بالنسبة إلى الجنوب -3°"}}},
+    {"words": ["CH-6900", "PV yield", "annual", "kWh per kWp"], "number": "1322.58", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.0037 N 8.9511 E, 272 m, crystalline silicon, 14 percent system loss, free-standing at the optimal slope of 40 degree and azimuth -3 degree from south", "translations": {"de": {"description": "PVGIS 5.3 mit PVGIS-SARAH3 2005-2023 bei 46,0037 N 8,9511 E, 272 m, kristallines Silizium, 14 Prozent Systemverlust, freistehend mit der optimalen Neigung von 40° und Azimut gegenüber Süden -3°"}, "it": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 a 46,0037 N 8,9511 E, 272 m, silicio cristallino, 14 per cento di perdite di sistema, a montaggio libero con inclinazione ottimale di 40° e azimut rispetto a sud -3°"}, "fr": {"description": "PVGIS 5.3 avec PVGIS-SARAH3 2005-2023 à 46,0037 N 8,9511 E, 272 m, silicium cristallin, 14 pour cent de pertes du système, en pose libre avec une inclinaison optimale de 40° et azimut par rapport au sud -3°"}, "es": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 en 46,0037 N 8,9511 E, 272 m, silicio cristalino, 14 por ciento de pérdidas del sistema, en montaje libre con la inclinación óptima de 40° y azimut respecto al sur -3°"}, "zh": {"description": "PVGIS 5.3，使用 PVGIS-SARAH3 2005-2023，位于 46.0037 N 8.9511 E，272 m，晶体硅，系统损耗 14%，独立支架安装，最佳倾角 40°，相对正南的方位角 -3°"}, "ar": {"description": "PVGIS 5.3 مع PVGIS-SARAH3 2005-2023 عند 46.0037 N 8.9511 E، 272 m، سيليكون بلوري، فاقد النظام 14 في المئة، تركيب قائم بذاته عند الميل الأمثل 40° والسمت بالنسبة إلى الجنوب -3°"}}},
+    {"words": ["CH-7000", "global horizontal irradiation", "annual", "kWh per m2"], "number": "1292.02", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.8508 N 9.532 E, 602 m", "translations": {"de": {"description": "PVGIS 5.3 mit PVGIS-SARAH3 2005-2023 bei 46,8508 N 9,532 E, 602 m"}, "it": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 a 46,8508 N 9,532 E, 602 m"}, "fr": {"description": "PVGIS 5.3 avec PVGIS-SARAH3 2005-2023 à 46,8508 N 9,532 E, 602 m"}, "es": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 en 46,8508 N 9,532 E, 602 m"}, "zh": {"description": "PVGIS 5.3，使用 PVGIS-SARAH3 2005-2023，位于 46.8508 N 9.532 E，602 m"}, "ar": {"description": "PVGIS 5.3 مع PVGIS-SARAH3 2005-2023 عند 46.8508 N 9.532 E، 602 m"}}},
+    {"words": ["CH-7000", "irradiation on optimal slope", "annual", "kWh per m2"], "number": "1539.48", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.8508 N 9.532 E, 602 m, slope 38 degree, azimuth 3 degree from south", "translations": {"de": {"description": "PVGIS 5.3 mit PVGIS-SARAH3 2005-2023 bei 46,8508 N 9,532 E, 602 m, Neigung 38° und Azimut gegenüber Süden 3°"}, "it": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 a 46,8508 N 9,532 E, 602 m, inclinazione 38° e azimut rispetto a sud 3°"}, "fr": {"description": "PVGIS 5.3 avec PVGIS-SARAH3 2005-2023 à 46,8508 N 9,532 E, 602 m, inclinaison 38° et azimut par rapport au sud 3°"}, "es": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 en 46,8508 N 9,532 E, 602 m, inclinación 38° y azimut respecto al sur 3°"}, "zh": {"description": "PVGIS 5.3，使用 PVGIS-SARAH3 2005-2023，位于 46.8508 N 9.532 E，602 m，倾角 38°，相对正南的方位角 3°"}, "ar": {"description": "PVGIS 5.3 مع PVGIS-SARAH3 2005-2023 عند 46.8508 N 9.532 E، 602 m، الميل 38° والسمت بالنسبة إلى الجنوب 3°"}}},
+    {"words": ["CH-7000", "PV yield", "annual", "kWh per kWp"], "number": "1244.78", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.8508 N 9.532 E, 602 m, crystalline silicon, 14 percent system loss, free-standing at the optimal slope of 38 degree and azimuth 3 degree from south", "translations": {"de": {"description": "PVGIS 5.3 mit PVGIS-SARAH3 2005-2023 bei 46,8508 N 9,532 E, 602 m, kristallines Silizium, 14 Prozent Systemverlust, freistehend mit der optimalen Neigung von 38° und Azimut gegenüber Süden 3°"}, "it": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 a 46,8508 N 9,532 E, 602 m, silicio cristallino, 14 per cento di perdite di sistema, a montaggio libero con inclinazione ottimale di 38° e azimut rispetto a sud 3°"}, "fr": {"description": "PVGIS 5.3 avec PVGIS-SARAH3 2005-2023 à 46,8508 N 9,532 E, 602 m, silicium cristallin, 14 pour cent de pertes du système, en pose libre avec une inclinaison optimale de 38° et azimut par rapport au sud 3°"}, "es": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 en 46,8508 N 9,532 E, 602 m, silicio cristalino, 14 por ciento de pérdidas del sistema, en montaje libre con la inclinación óptima de 38° y azimut respecto al sur 3°"}, "zh": {"description": "PVGIS 5.3，使用 PVGIS-SARAH3 2005-2023，位于 46.8508 N 9.532 E，602 m，晶体硅，系统损耗 14%，独立支架安装，最佳倾角 38°，相对正南的方位角 3°"}, "ar": {"description": "PVGIS 5.3 مع PVGIS-SARAH3 2005-2023 عند 46.8508 N 9.532 E، 602 m، سيليكون بلوري، فاقد النظام 14 في المئة، تركيب قائم بذاته عند الميل الأمثل 38° والسمت بالنسبة إلى الجنوب 3°"}}},
+    {"words": ["CH-1950", "global horizontal irradiation", "annual", "kWh per m2"], "number": "1419.67", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.2331 N 7.3606 E, 520 m", "translations": {"de": {"description": "PVGIS 5.3 mit PVGIS-SARAH3 2005-2023 bei 46,2331 N 7,3606 E, 520 m"}, "it": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 a 46,2331 N 7,3606 E, 520 m"}, "fr": {"description": "PVGIS 5.3 avec PVGIS-SARAH3 2005-2023 à 46,2331 N 7,3606 E, 520 m"}, "es": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 en 46,2331 N 7,3606 E, 520 m"}, "zh": {"description": "PVGIS 5.3，使用 PVGIS-SARAH3 2005-2023，位于 46.2331 N 7.3606 E，520 m"}, "ar": {"description": "PVGIS 5.3 مع PVGIS-SARAH3 2005-2023 عند 46.2331 N 7.3606 E، 520 m"}}},
+    {"words": ["CH-1950", "irradiation on optimal slope", "annual", "kWh per m2"], "number": "1757.91", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.2331 N 7.3606 E, 520 m, slope 42 degree, azimuth -2 degree from south", "translations": {"de": {"description": "PVGIS 5.3 mit PVGIS-SARAH3 2005-2023 bei 46,2331 N 7,3606 E, 520 m, Neigung 42° und Azimut gegenüber Süden -2°"}, "it": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 a 46,2331 N 7,3606 E, 520 m, inclinazione 42° e azimut rispetto a sud -2°"}, "fr": {"description": "PVGIS 5.3 avec PVGIS-SARAH3 2005-2023 à 46,2331 N 7,3606 E, 520 m, inclinaison 42° et azimut par rapport au sud -2°"}, "es": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 en 46,2331 N 7,3606 E, 520 m, inclinación 42° y azimut respecto al sur -2°"}, "zh": {"description": "PVGIS 5.3，使用 PVGIS-SARAH3 2005-2023，位于 46.2331 N 7.3606 E，520 m，倾角 42°，相对正南的方位角 -2°"}, "ar": {"description": "PVGIS 5.3 مع PVGIS-SARAH3 2005-2023 عند 46.2331 N 7.3606 E، 520 m، الميل 42° والسمت بالنسبة إلى الجنوب -2°"}}},
+    {"words": ["CH-1950", "PV yield", "annual", "kWh per kWp"], "number": "1435.39", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.2331 N 7.3606 E, 520 m, crystalline silicon, 14 percent system loss, free-standing at the optimal slope of 42 degree and azimuth -2 degree from south", "translations": {"de": {"description": "PVGIS 5.3 mit PVGIS-SARAH3 2005-2023 bei 46,2331 N 7,3606 E, 520 m, kristallines Silizium, 14 Prozent Systemverlust, freistehend mit der optimalen Neigung von 42° und Azimut gegenüber Süden -2°"}, "it": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 a 46,2331 N 7,3606 E, 520 m, silicio cristallino, 14 per cento di perdite di sistema, a montaggio libero con inclinazione ottimale di 42° e azimut rispetto a sud -2°"}, "fr": {"description": "PVGIS 5.3 avec PVGIS-SARAH3 2005-2023 à 46,2331 N 7,3606 E, 520 m, silicium cristallin, 14 pour cent de pertes du système, en pose libre avec une inclinaison optimale de 42° et azimut par rapport au sud -2°"}, "es": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 en 46,2331 N 7,3606 E, 520 m, silicio cristalino, 14 por ciento de pérdidas del sistema, en montaje libre con la inclinación óptima de 42° y azimut respecto al sur -2°"}, "zh": {"description": "PVGIS 5.3，使用 PVGIS-SARAH3 2005-2023，位于 46.2331 N 7.3606 E，520 m，晶体硅，系统损耗 14%，独立支架安装，最佳倾角 42°，相对正南的方位角 -2°"}, "ar": {"description": "PVGIS 5.3 مع PVGIS-SARAH3 2005-2023 عند 46.2331 N 7.3606 E، 520 m، سيليكون بلوري، فاقد النظام 14 في المئة، تركيب قائم بذاته عند الميل الأمثل 42° والسمت بالنسبة إلى الجنوب -2°"}}},
+    {"words": ["CH-9000", "global horizontal irradiation", "annual", "kWh per m2"], "number": "1199.85", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 47.4245 N 9.3767 E, 685 m", "translations": {"de": {"description": "PVGIS 5.3 mit PVGIS-SARAH3 2005-2023 bei 47,4245 N 9,3767 E, 685 m"}, "it": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 a 47,4245 N 9,3767 E, 685 m"}, "fr": {"description": "PVGIS 5.3 avec PVGIS-SARAH3 2005-2023 à 47,4245 N 9,3767 E, 685 m"}, "es": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 en 47,4245 N 9,3767 E, 685 m"}, "zh": {"description": "PVGIS 5.3，使用 PVGIS-SARAH3 2005-2023，位于 47.4245 N 9.3767 E，685 m"}, "ar": {"description": "PVGIS 5.3 مع PVGIS-SARAH3 2005-2023 عند 47.4245 N 9.3767 E، 685 m"}}},
+    {"words": ["CH-9000", "irradiation on optimal slope", "annual", "kWh per m2"], "number": "1418.46", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 47.4245 N 9.3767 E, 685 m, slope 39 degree, azimuth 2 degree from south", "translations": {"de": {"description": "PVGIS 5.3 mit PVGIS-SARAH3 2005-2023 bei 47,4245 N 9,3767 E, 685 m, Neigung 39° und Azimut gegenüber Süden 2°"}, "it": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 a 47,4245 N 9,3767 E, 685 m, inclinazione 39° e azimut rispetto a sud 2°"}, "fr": {"description": "PVGIS 5.3 avec PVGIS-SARAH3 2005-2023 à 47,4245 N 9,3767 E, 685 m, inclinaison 39° et azimut par rapport au sud 2°"}, "es": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 en 47,4245 N 9,3767 E, 685 m, inclinación 39° y azimut respecto al sur 2°"}, "zh": {"description": "PVGIS 5.3，使用 PVGIS-SARAH3 2005-2023，位于 47.4245 N 9.3767 E，685 m，倾角 39°，相对正南的方位角 2°"}, "ar": {"description": "PVGIS 5.3 مع PVGIS-SARAH3 2005-2023 عند 47.4245 N 9.3767 E، 685 m، الميل 39° والسمت بالنسبة إلى الجنوب 2°"}}},
+    {"words": ["CH-9000", "PV yield", "annual", "kWh per kWp"], "number": "1130.94", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 47.4245 N 9.3767 E, 685 m, crystalline silicon, 14 percent system loss, free-standing at the optimal slope of 39 degree and azimuth 2 degree from south", "translations": {"de": {"description": "PVGIS 5.3 mit PVGIS-SARAH3 2005-2023 bei 47,4245 N 9,3767 E, 685 m, kristallines Silizium, 14 Prozent Systemverlust, freistehend mit der optimalen Neigung von 39° und Azimut gegenüber Süden 2°"}, "it": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 a 47,4245 N 9,3767 E, 685 m, silicio cristallino, 14 per cento di perdite di sistema, a montaggio libero con inclinazione ottimale di 39° e azimut rispetto a sud 2°"}, "fr": {"description": "PVGIS 5.3 avec PVGIS-SARAH3 2005-2023 à 47,4245 N 9,3767 E, 685 m, silicium cristallin, 14 pour cent de pertes du système, en pose libre avec une inclinaison optimale de 39° et azimut par rapport au sud 2°"}, "es": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 en 47,4245 N 9,3767 E, 685 m, silicio cristalino, 14 por ciento de pérdidas del sistema, en montaje libre con la inclinación óptima de 39° y azimut respecto al sur 2°"}, "zh": {"description": "PVGIS 5.3，使用 PVGIS-SARAH3 2005-2023，位于 47.4245 N 9.3767 E，685 m，晶体硅，系统损耗 14%，独立支架安装，最佳倾角 39°，相对正南的方位角 2°"}, "ar": {"description": "PVGIS 5.3 مع PVGIS-SARAH3 2005-2023 عند 47.4245 N 9.3767 E، 685 m، سيليكون بلوري، فاقد النظام 14 في المئة، تركيب قائم بذاته عند الميل الأمثل 39° والسمت بالنسبة إلى الجنوب 2°"}}},
+    {"words": ["CH-6003", "global horizontal irradiation", "annual", "kWh per m2"], "number": "1240.08", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 47.0502 N 8.3093 E, 445 m", "translations": {"de": {"description": "PVGIS 5.3 mit PVGIS-SARAH3 2005-2023 bei 47,0502 N 8,3093 E, 445 m"}, "it": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 a 47,0502 N 8,3093 E, 445 m"}, "fr": {"description": "PVGIS 5.3 avec PVGIS-SARAH3 2005-2023 à 47,0502 N 8,3093 E, 445 m"}, "es": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 en 47,0502 N 8,3093 E, 445 m"}, "zh": {"description": "PVGIS 5.3，使用 PVGIS-SARAH3 2005-2023，位于 47.0502 N 8.3093 E，445 m"}, "ar": {"description": "PVGIS 5.3 مع PVGIS-SARAH3 2005-2023 عند 47.0502 N 8.3093 E، 445 m"}}},
+    {"words": ["CH-6003", "irradiation on optimal slope", "annual", "kWh per m2"], "number": "1461.87", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 47.0502 N 8.3093 E, 445 m, slope 38 degree, azimuth -1 degree from south", "translations": {"de": {"description": "PVGIS 5.3 mit PVGIS-SARAH3 2005-2023 bei 47,0502 N 8,3093 E, 445 m, Neigung 38° und Azimut gegenüber Süden -1°"}, "it": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 a 47,0502 N 8,3093 E, 445 m, inclinazione 38° e azimut rispetto a sud -1°"}, "fr": {"description": "PVGIS 5.3 avec PVGIS-SARAH3 2005-2023 à 47,0502 N 8,3093 E, 445 m, inclinaison 38° et azimut par rapport au sud -1°"}, "es": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 en 47,0502 N 8,3093 E, 445 m, inclinación 38° y azimut respecto al sur -1°"}, "zh": {"description": "PVGIS 5.3，使用 PVGIS-SARAH3 2005-2023，位于 47.0502 N 8.3093 E，445 m，倾角 38°，相对正南的方位角 -1°"}, "ar": {"description": "PVGIS 5.3 مع PVGIS-SARAH3 2005-2023 عند 47.0502 N 8.3093 E، 445 m، الميل 38° والسمت بالنسبة إلى الجنوب -1°"}}},
+    {"words": ["CH-6003", "PV yield", "annual", "kWh per kWp"], "number": "1158.71", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 47.0502 N 8.3093 E, 445 m, crystalline silicon, 14 percent system loss, free-standing at the optimal slope of 38 degree and azimuth -1 degree from south", "translations": {"de": {"description": "PVGIS 5.3 mit PVGIS-SARAH3 2005-2023 bei 47,0502 N 8,3093 E, 445 m, kristallines Silizium, 14 Prozent Systemverlust, freistehend mit der optimalen Neigung von 38° und Azimut gegenüber Süden -1°"}, "it": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 a 47,0502 N 8,3093 E, 445 m, silicio cristallino, 14 per cento di perdite di sistema, a montaggio libero con inclinazione ottimale di 38° e azimut rispetto a sud -1°"}, "fr": {"description": "PVGIS 5.3 avec PVGIS-SARAH3 2005-2023 à 47,0502 N 8,3093 E, 445 m, silicium cristallin, 14 pour cent de pertes du système, en pose libre avec une inclinaison optimale de 38° et azimut par rapport au sud -1°"}, "es": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 en 47,0502 N 8,3093 E, 445 m, silicio cristalino, 14 por ciento de pérdidas del sistema, en montaje libre con la inclinación óptima de 38° y azimut respecto al sur -1°"}, "zh": {"description": "PVGIS 5.3，使用 PVGIS-SARAH3 2005-2023，位于 47.0502 N 8.3093 E，445 m，晶体硅，系统损耗 14%，独立支架安装，最佳倾角 38°，相对正南的方位角 -1°"}, "ar": {"description": "PVGIS 5.3 مع PVGIS-SARAH3 2005-2023 عند 47.0502 N 8.3093 E، 445 m، سيليكون بلوري، فاقد النظام 14 في المئة، تركيب قائم بذاته عند الميل الأمثل 38° والسمت بالنسبة إلى الجنوب -1°"}}},
+    {"words": ["CH-3920", "global horizontal irradiation", "annual", "kWh per m2"], "number": "1320.07", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.0207 N 7.7491 E, 1610 m; the mountains shade the valley in the morning and evening", "translations": {"de": {"description": "PVGIS 5.3 mit PVGIS-SARAH3 2005-2023 bei 46,0207 N 7,7491 E, 1610 m; die Berge verschatten das Tal am Morgen und am Abend"}, "it": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 a 46,0207 N 7,7491 E, 1610 m; le montagne ombreggiano la valle al mattino e alla sera"}, "fr": {"description": "PVGIS 5.3 avec PVGIS-SARAH3 2005-2023 à 46,0207 N 7,7491 E, 1610 m ; les montagnes ombragent la vallée le matin et le soir"}, "es": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 en 46,0207 N 7,7491 E, 1610 m; las montañas dan sombra al valle por la mañana y por la tarde"}, "zh": {"description": "PVGIS 5.3，使用 PVGIS-SARAH3 2005-2023，位于 46.0207 N 7.7491 E，1610 m；山脉在早晨和傍晚遮挡山谷的阳光"}, "ar": {"description": "PVGIS 5.3 مع PVGIS-SARAH3 2005-2023 عند 46.0207 N 7.7491 E، 1610 m؛ تحجب الجبال الشمس عن الوادي صباحًا ومساءً"}}},
+    {"words": ["CH-3920", "irradiation on optimal slope", "annual", "kWh per m2"], "number": "1543.62", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.0207 N 7.7491 E, 1610 m, slope 36 degree, azimuth -3 degree from south", "translations": {"de": {"description": "PVGIS 5.3 mit PVGIS-SARAH3 2005-2023 bei 46,0207 N 7,7491 E, 1610 m, Neigung 36° und Azimut gegenüber Süden -3°"}, "it": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 a 46,0207 N 7,7491 E, 1610 m, inclinazione 36° e azimut rispetto a sud -3°"}, "fr": {"description": "PVGIS 5.3 avec PVGIS-SARAH3 2005-2023 à 46,0207 N 7,7491 E, 1610 m, inclinaison 36° et azimut par rapport au sud -3°"}, "es": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 en 46,0207 N 7,7491 E, 1610 m, inclinación 36° y azimut respecto al sur -3°"}, "zh": {"description": "PVGIS 5.3，使用 PVGIS-SARAH3 2005-2023，位于 46.0207 N 7.7491 E，1610 m，倾角 36°，相对正南的方位角 -3°"}, "ar": {"description": "PVGIS 5.3 مع PVGIS-SARAH3 2005-2023 عند 46.0207 N 7.7491 E، 1610 m، الميل 36° والسمت بالنسبة إلى الجنوب -3°"}}},
+    {"words": ["CH-3920", "PV yield", "annual", "kWh per kWp"], "number": "1281.81", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.0207 N 7.7491 E, 1610 m, crystalline silicon, 14 percent system loss, free-standing at the optimal slope of 36 degree and azimuth -3 degree from south; the cold air raises the efficiency of the panels", "translations": {"de": {"description": "PVGIS 5.3 mit PVGIS-SARAH3 2005-2023 bei 46,0207 N 7,7491 E, 1610 m, kristallines Silizium, 14 Prozent Systemverlust, freistehend mit der optimalen Neigung von 36° und Azimut gegenüber Süden -3°; die kalte Luft erhöht den Wirkungsgrad der Module"}, "it": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 a 46,0207 N 7,7491 E, 1610 m, silicio cristallino, 14 per cento di perdite di sistema, a montaggio libero con inclinazione ottimale di 36° e azimut rispetto a sud -3°; l'aria fredda aumenta l'efficienza dei pannelli"}, "fr": {"description": "PVGIS 5.3 avec PVGIS-SARAH3 2005-2023 à 46,0207 N 7,7491 E, 1610 m, silicium cristallin, 14 pour cent de pertes du système, en pose libre avec une inclinaison optimale de 36° et azimut par rapport au sud -3° ; l'air froid augmente le rendement des panneaux"}, "es": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 en 46,0207 N 7,7491 E, 1610 m, silicio cristalino, 14 por ciento de pérdidas del sistema, en montaje libre con la inclinación óptima de 36° y azimut respecto al sur -3°; el aire frío aumenta la eficiencia de los paneles"}, "zh": {"description": "PVGIS 5.3，使用 PVGIS-SARAH3 2005-2023，位于 46.0207 N 7.7491 E，1610 m，晶体硅，系统损耗 14%，独立支架安装，最佳倾角 36°，相对正南的方位角 -3°；冷空气提高光伏板的效率"}, "ar": {"description": "PVGIS 5.3 مع PVGIS-SARAH3 2005-2023 عند 46.0207 N 7.7491 E، 1610 m، سيليكون بلوري، فاقد النظام 14 في المئة، تركيب قائم بذاته عند الميل الأمثل 36° والسمت بالنسبة إلى الجنوب -3°؛ يرفع الهواء البارد كفاءة الألواح"}}},
+    {"words": ["CH-7500", "global horizontal irradiation", "annual", "kWh per m2"], "number": "1301.68", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.4908 N 9.8355 E, 1774 m; the mountains shade the valley in the morning and evening", "translations": {"de": {"description": "PVGIS 5.3 mit PVGIS-SARAH3 2005-2023 bei 46,4908 N 9,8355 E, 1774 m; die Berge verschatten das Tal am Morgen und am Abend"}, "it": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 a 46,4908 N 9,8355 E, 1774 m; le montagne ombreggiano la valle al mattino e alla sera"}, "fr": {"description": "PVGIS 5.3 avec PVGIS-SARAH3 2005-2023 à 46,4908 N 9,8355 E, 1774 m ; les montagnes ombragent la vallée le matin et le soir"}, "es": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 en 46,4908 N 9,8355 E, 1774 m; las montañas dan sombra al valle por la mañana y por la tarde"}, "zh": {"description": "PVGIS 5.3，使用 PVGIS-SARAH3 2005-2023，位于 46.4908 N 9.8355 E，1774 m；山脉在早晨和傍晚遮挡山谷的阳光"}, "ar": {"description": "PVGIS 5.3 مع PVGIS-SARAH3 2005-2023 عند 46.4908 N 9.8355 E، 1774 m؛ تحجب الجبال الشمس عن الوادي صباحًا ومساءً"}}},
+    {"words": ["CH-7500", "irradiation on optimal slope", "annual", "kWh per m2"], "number": "1536.12", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.4908 N 9.8355 E, 1774 m, slope 37 degree, azimuth -17 degree from south", "translations": {"de": {"description": "PVGIS 5.3 mit PVGIS-SARAH3 2005-2023 bei 46,4908 N 9,8355 E, 1774 m, Neigung 37° und Azimut gegenüber Süden -17°"}, "it": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 a 46,4908 N 9,8355 E, 1774 m, inclinazione 37° e azimut rispetto a sud -17°"}, "fr": {"description": "PVGIS 5.3 avec PVGIS-SARAH3 2005-2023 à 46,4908 N 9,8355 E, 1774 m, inclinaison 37° et azimut par rapport au sud -17°"}, "es": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 en 46,4908 N 9,8355 E, 1774 m, inclinación 37° y azimut respecto al sur -17°"}, "zh": {"description": "PVGIS 5.3，使用 PVGIS-SARAH3 2005-2023，位于 46.4908 N 9.8355 E，1774 m，倾角 37°，相对正南的方位角 -17°"}, "ar": {"description": "PVGIS 5.3 مع PVGIS-SARAH3 2005-2023 عند 46.4908 N 9.8355 E، 1774 m، الميل 37° والسمت بالنسبة إلى الجنوب -17°"}}},
+    {"words": ["CH-7500", "PV yield", "annual", "kWh per kWp"], "number": "1275.81", "source": "PVGIS 5.3", "description": "PVGIS 5.3 with PVGIS-SARAH3 2005-2023 at 46.4908 N 9.8355 E, 1774 m, crystalline silicon, 14 percent system loss, free-standing at the optimal slope of 37 degree and azimuth -17 degree from south; the cold air raises the efficiency of the panels", "translations": {"de": {"description": "PVGIS 5.3 mit PVGIS-SARAH3 2005-2023 bei 46,4908 N 9,8355 E, 1774 m, kristallines Silizium, 14 Prozent Systemverlust, freistehend mit der optimalen Neigung von 37° und Azimut gegenüber Süden -17°; die kalte Luft erhöht den Wirkungsgrad der Module"}, "it": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 a 46,4908 N 9,8355 E, 1774 m, silicio cristallino, 14 per cento di perdite di sistema, a montaggio libero con inclinazione ottimale di 37° e azimut rispetto a sud -17°; l'aria fredda aumenta l'efficienza dei pannelli"}, "fr": {"description": "PVGIS 5.3 avec PVGIS-SARAH3 2005-2023 à 46,4908 N 9,8355 E, 1774 m, silicium cristallin, 14 pour cent de pertes du système, en pose libre avec une inclinaison optimale de 37° et azimut par rapport au sud -17° ; l'air froid augmente le rendement des panneaux"}, "es": {"description": "PVGIS 5.3 con PVGIS-SARAH3 2005-2023 en 46,4908 N 9,8355 E, 1774 m, silicio cristalino, 14 por ciento de pérdidas del sistema, en montaje libre con la inclinación óptima de 37° y azimut respecto al sur -17°; el aire frío aumenta la eficiencia de los paneles"}, "zh": {"description": "PVGIS 5.3，使用 PVGIS-SARAH3 2005-2023，位于 46.4908 N 9.8355 E，1774 m，晶体硅，系统损耗 14%，独立支架安装，最佳倾角 37°，相对正南的方位角 -17°；冷空气提高光伏板的效率"}, "ar": {"description": "PVGIS 5.3 مع PVGIS-SARAH3 2005-2023 عند 46.4908 N 9.8355 E، 1774 m، سيليكون بلوري، فاقد النظام 14 في المئة، تركيب قائم بذاته عند الميل الأمثل 37° والسمت بالنسبة إلى الجنوب -17°؛ يرفع الهواء البارد كفاءة الألواح"}}},
+    {"words": ["CH-8001", "household electricity price", "H4", "2026", "CHF per kWh"], "number": "0.24758", "source": "ElCom electricity prices 2026", "description": "24.758 Rp per kWh of the standard product of Elektrizitätswerk der Stadt Zürich in Zürich", "translations": {"de": {"description": "24,758 Rp pro kWh für das Standardprodukt von Elektrizitätswerk der Stadt Zürich in Zürich"}, "it": {"description": "24,758 Rp per kWh per il prodotto standard di Elektrizitätswerk der Stadt Zürich a Zurigo"}, "fr": {"description": "24,758 Rp par kWh pour le produit standard d'Elektrizitätswerk der Stadt Zürich à Zurich"}, "es": {"description": "24,758 Rp por kWh para el producto estándar de Elektrizitätswerk der Stadt Zürich en Zúrich"}, "zh": {"description": "苏黎世 Elektrizitätswerk der Stadt Zürich 标准产品每 kWh 24.758 Rp"}, "ar": {"description": "24.758 Rp لكل kWh للمنتج القياسي لشركة Elektrizitätswerk der Stadt Zürich في زيورخ"}}},
+    {"words": ["CH-3011", "household electricity price", "H4", "2026", "CHF per kWh"], "number": "0.3326", "source": "ElCom electricity prices 2026", "description": "33.26 Rp per kWh of the standard product of Energie Wasser Bern in Bern", "translations": {"de": {"description": "33,26 Rp pro kWh für das Standardprodukt von Energie Wasser Bern in Bern"}, "it": {"description": "33,26 Rp per kWh per il prodotto standard di Energie Wasser Bern a Berna"}, "fr": {"description": "33,26 Rp par kWh pour le produit standard d'Energie Wasser Bern à Berne"}, "es": {"description": "33,26 Rp por kWh para el producto estándar de Energie Wasser Bern en Berna"}, "zh": {"description": "伯尔尼 Energie Wasser Bern 标准产品每 kWh 33.26 Rp"}, "ar": {"description": "33.26 Rp لكل kWh للمنتج القياسي لشركة Energie Wasser Bern في برن"}}},
+    {"words": ["CH-4051", "household electricity price", "H4", "2026", "CHF per kWh"], "number": "0.3325", "source": "ElCom electricity prices 2026", "description": "33.25 Rp per kWh of the standard product of IWB Industrielle Werke Basel in Basel", "translations": {"de": {"description": "33,25 Rp pro kWh für das Standardprodukt von IWB Industrielle Werke Basel in Basel"}, "it": {"description": "33,25 Rp per kWh per il prodotto standard di IWB Industrielle Werke Basel a Basilea"}, "fr": {"description": "33,25 Rp par kWh pour le produit standard d'IWB Industrielle Werke Basel à Bâle"}, "es": {"description": "33,25 Rp por kWh para el producto estándar de IWB Industrielle Werke Basel en Basilea"}, "zh": {"description": "巴塞尔 IWB Industrielle Werke Basel 标准产品每 kWh 33.25 Rp"}, "ar": {"description": "33.25 Rp لكل kWh للمنتج القياسي لشركة IWB Industrielle Werke Basel في بازل"}}},
+    {"words": ["CH-1204", "household electricity price", "H4", "2026", "CHF per kWh"], "number": "0.2488", "source": "ElCom electricity prices 2026", "description": "24.88 Rp per kWh of the standard product of Services industriels de Genève in Genève", "translations": {"de": {"description": "24,88 Rp pro kWh für das Standardprodukt von Services industriels de Genève in Genf"}, "it": {"description": "24,88 Rp per kWh per il prodotto standard di Services industriels de Genève a Ginevra"}, "fr": {"description": "24,88 Rp par kWh pour le produit standard des Services industriels de Genève à Genève"}, "es": {"description": "24,88 Rp por kWh para el producto estándar de Services industriels de Genève en Ginebra"}, "zh": {"description": "日内瓦 Services industriels de Genève 标准产品每 kWh 24.88 Rp"}, "ar": {"description": "24.88 Rp لكل kWh للمنتج القياسي لشركة Services industriels de Genève في جنيف"}}},
+    {"words": ["CH-1003", "household electricity price", "H4", "2026", "CHF per kWh"], "number": "0.30503", "source": "ElCom electricity prices 2026", "description": "30.503 Rp per kWh of the standard product of Services Industriels de Lausanne in Lausanne", "translations": {"de": {"description": "30,503 Rp pro kWh für das Standardprodukt von Services Industriels de Lausanne in Lausanne"}, "it": {"description": "30,503 Rp per kWh per il prodotto standard di Services Industriels de Lausanne a Losanna"}, "fr": {"description": "30,503 Rp par kWh pour le produit standard des Services Industriels de Lausanne à Lausanne"}, "es": {"description": "30,503 Rp por kWh para el producto estándar de Services Industriels de Lausanne en Lausana"}, "zh": {"description": "洛桑 Services Industriels de Lausanne 标准产品每 kWh 30.503 Rp"}, "ar": {"description": "30.503 Rp لكل kWh للمنتج القياسي لشركة Services Industriels de Lausanne في لوزان"}}},
+    {"words": ["CH-6900", "household electricity price", "H4", "2026", "CHF per kWh"], "number": "0.25133", "source": "ElCom electricity prices 2026", "description": "25.133 Rp per kWh of the standard product of Aziende Industriali di Lugano (AIL) SA in Lugano", "translations": {"de": {"description": "25,133 Rp pro kWh für das Standardprodukt von Aziende Industriali di Lugano (AIL) SA in Lugano"}, "it": {"description": "25,133 Rp per kWh per il prodotto standard di Aziende Industriali di Lugano (AIL) SA a Lugano"}, "fr": {"description": "25,133 Rp par kWh pour le produit standard d'Aziende Industriali di Lugano (AIL) SA à Lugano"}, "es": {"description": "25,133 Rp por kWh para el producto estándar de Aziende Industriali di Lugano (AIL) SA en Lugano"}, "zh": {"description": "卢加诺 Aziende Industriali di Lugano (AIL) SA 标准产品每 kWh 25.133 Rp"}, "ar": {"description": "25.133 Rp لكل kWh للمنتج القياسي لشركة Aziende Industriali di Lugano (AIL) SA في لوغانو"}}},
+    {"words": ["CH-7000", "household electricity price", "H4", "2026", "CHF per kWh"], "number": "0.29917", "source": "ElCom electricity prices 2026", "description": "29.917 Rp per kWh of the standard product of IBC Energie Wasser Chur (IBC) in Chur", "translations": {"de": {"description": "29,917 Rp pro kWh für das Standardprodukt von IBC Energie Wasser Chur (IBC) in Chur"}, "it": {"description": "29,917 Rp per kWh per il prodotto standard di IBC Energie Wasser Chur (IBC) a Coira"}, "fr": {"description": "29,917 Rp par kWh pour le produit standard d'IBC Energie Wasser Chur (IBC) à Coire"}, "es": {"description": "29,917 Rp por kWh para el producto estándar de IBC Energie Wasser Chur (IBC) en Coira"}, "zh": {"description": "库尔 IBC Energie Wasser Chur (IBC) 标准产品每 kWh 29.917 Rp"}, "ar": {"description": "29.917 Rp لكل kWh للمنتج القياسي لشركة IBC Energie Wasser Chur (IBC) في خور"}}},
+    {"words": ["CH-1950", "household electricity price", "H4", "2026", "CHF per kWh"], "number": "0.26867", "source": "ElCom electricity prices 2026", "description": "26.867 Rp per kWh of the standard product of OIKEN SA in Sion", "translations": {"de": {"description": "26,867 Rp pro kWh für das Standardprodukt von OIKEN SA in Sitten"}, "it": {"description": "26,867 Rp per kWh per il prodotto standard di OIKEN SA a Sion"}, "fr": {"description": "26,867 Rp par kWh pour le produit standard d'OIKEN SA à Sion"}, "es": {"description": "26,867 Rp por kWh para el producto estándar de OIKEN SA en Sion"}, "zh": {"description": "锡永 OIKEN SA 标准产品每 kWh 26.867 Rp"}, "ar": {"description": "26.867 Rp لكل kWh للمنتج القياسي لشركة OIKEN SA في سيون"}}},
+    {"words": ["CH-9000", "household electricity price", "H4", "2026", "CHF per kWh"], "number": "0.3059", "source": "ElCom electricity prices 2026", "description": "30.59 Rp per kWh of the standard product of St.Galler Stadtwerke in St. Gallen", "translations": {"de": {"description": "30,59 Rp pro kWh für das Standardprodukt von St.Galler Stadtwerke in St. Gallen"}, "it": {"description": "30,59 Rp per kWh per il prodotto standard di St.Galler Stadtwerke a San Gallo"}, "fr": {"description": "30,59 Rp par kWh pour le produit standard de St.Galler Stadtwerke à Saint-Gall"}, "es": {"description": "30,59 Rp por kWh para el producto estándar de St.Galler Stadtwerke en San Galo"}, "zh": {"description": "圣加仑 St.Galler Stadtwerke 标准产品每 kWh 30.59 Rp"}, "ar": {"description": "30.59 Rp لكل kWh للمنتج القياسي لشركة St.Galler Stadtwerke في سانت غالن"}}},
+    {"words": ["CH-6003", "household electricity price", "H4", "2026", "CHF per kWh"], "number": "0.27197", "source": "ElCom electricity prices 2026", "description": "27.197 Rp per kWh of the standard product of ewl Kabelnetz AG in Luzern", "translations": {"de": {"description": "27,197 Rp pro kWh für das Standardprodukt von ewl Kabelnetz AG in Luzern"}, "it": {"description": "27,197 Rp per kWh per il prodotto standard di ewl Kabelnetz AG a Lucerna"}, "fr": {"description": "27,197 Rp par kWh pour le produit standard d'ewl Kabelnetz AG à Lucerne"}, "es": {"description": "27,197 Rp por kWh para el producto estándar de ewl Kabelnetz AG en Lucerna"}, "zh": {"description": "卢塞恩 ewl Kabelnetz AG 标准产品每 kWh 27.197 Rp"}, "ar": {"description": "27.197 Rp لكل kWh للمنتج القياسي لشركة ewl Kabelnetz AG في لوسيرن"}}},
+    {"words": ["CH-3920", "household electricity price", "H4", "2026", "CHF per kWh"], "number": "0.2232", "source": "ElCom electricity prices 2026", "description": "22.32 Rp per kWh of the standard product of EWZ Elektrizitätswerk Zermatt AG in Zermatt", "translations": {"de": {"description": "22,32 Rp pro kWh für das Standardprodukt von EWZ Elektrizitätswerk Zermatt AG in Zermatt"}, "it": {"description": "22,32 Rp per kWh per il prodotto standard di EWZ Elektrizitätswerk Zermatt AG a Zermatt"}, "fr": {"description": "22,32 Rp par kWh pour le produit standard d'EWZ Elektrizitätswerk Zermatt AG à Zermatt"}, "es": {"description": "22,32 Rp por kWh para el producto estándar de EWZ Elektrizitätswerk Zermatt AG en Zermatt"}, "zh": {"description": "采尔马特 EWZ Elektrizitätswerk Zermatt AG 标准产品每 kWh 22.32 Rp"}, "ar": {"description": "22.32 Rp لكل kWh للمنتج القياسي لشركة EWZ Elektrizitätswerk Zermatt AG في زيرمات"}}},
+    {"words": ["CH-7500", "household electricity price", "H4", "2026", "CHF per kWh"], "number": "0.26977", "source": "ElCom electricity prices 2026", "description": "26.977 Rp per kWh of the standard product of St. Moritz Energie in St. Moritz", "translations": {"de": {"description": "26,977 Rp pro kWh für das Standardprodukt von St. Moritz Energie in St. Moritz"}, "it": {"description": "26,977 Rp per kWh per il prodotto standard di St. Moritz Energie a Sankt Moritz"}, "fr": {"description": "26,977 Rp par kWh pour le produit standard de St. Moritz Energie à Saint-Moritz"}, "es": {"description": "26,977 Rp por kWh para el producto estándar de St. Moritz Energie en Saint Moritz"}, "zh": {"description": "圣莫里茨 St. Moritz Energie 标准产品每 kWh 26.977 Rp"}, "ar": {"description": "26.977 Rp لكل kWh للمنتج القياسي لشركة St. Moritz Energie في سانت موريتز"}}},
+    {"words": ["Switzerland", "feed-in remuneration", "minimum", "2026", "CHF per kWh"], "number": "0.06", "source": "Energieverordnung minimum feed-in remuneration 2026", "description": "6 Rp per kWh for photovoltaic installations of less than 30 kW", "translations": {"de": {"description": "6 Rp pro kWh für Photovoltaikanlagen mit weniger als 30 kW"}, "it": {"description": "6 Rp per kWh per gli impianti fotovoltaici di meno di 30 kW"}, "fr": {"description": "6 Rp par kWh pour les installations photovoltaïques de moins de 30 kW"}, "es": {"description": "6 Rp por kWh para instalaciones fotovoltaicas de menos de 30 kW"}, "zh": {"description": "小于 30 kW 的光伏设备每 kWh 6 Rp"}, "ar": {"description": "6 Rp لكل kWh للمنشآت الكهروضوئية التي تقل عن 30 kW"}}}
   ]
 }

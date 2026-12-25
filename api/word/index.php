@@ -108,7 +108,7 @@ if ($db_con->is_open()) {
         // session it has validated itself; the data user is included in the request in
         // url_var::USER and honored for a server-to-server call of this pod, so that e.g.
         // a description changed by the browsing user is shown in the word and edit views
-        $load_usr = $usr->data_user($_GET[url_var::USER] ?? 0, $msg, server_guard::from_own_pod());
+        $load_usr = $usr->data_user($_GET[url_var::USER] ?? 0, $msg, server_guard::from_own_frontend());
 
         $wrd = new word($load_usr);
 

@@ -113,13 +113,13 @@ class sys_log_read_tests
     }
 
     /**
-     * name the functions that have written the open entries of this run,
-     * so that a failed check shows which test leaves its entries open
+     * name the functions that have written the open entries of this run with the text of the newest entry,
+     * so that a failed check shows which test leaves its entries open and which problem they report
      *
      * @param sys_log_list $err_lst the newest open entries of the system log
      * @param int $log_id_start the newest open entry before this run (test_cleanup::set_log_start); 0 counts every entry
      * @param user_message $msg for the load of the names of the functions
-     * @return string e.g. "user_login_failed: 1, ..." or an empty string if this run has left no open entry
+     * @return string e.g. 'user_login_failed: 1 e.g. "login failed", ...' or empty if this run has left no open entry
      */
     private function log_functions(sys_log_list $err_lst, int $log_id_start, user_message $msg): string
     {
@@ -128,16 +128,19 @@ class sys_log_read_tests
         $log_fnc_lst = new sys_log_function_list();
         $log_fnc_lst->load($db_con, $msg);
         $cnt_by_fnc = [];
+        $txt_by_fnc = [];
         foreach ($err_lst->lst() as $log) {
             if ($log->id() > $log_id_start) {
                 $fnc_name = $log_fnc_lst->name($log->function_id);
                 $cnt_by_fnc[$fnc_name] = ($cnt_by_fnc[$fnc_name] ?? 0) + 1;
+                // the list is newest first, so the first text of a function is its newest
+                $txt_by_fnc[$fnc_name] ??= $log->log_text;
             }
         }
         arsort($cnt_by_fnc);
         $fnc_txt_lst = [];
         foreach ($cnt_by_fnc as $fnc_name => $cnt) {
-            $fnc_txt_lst[] = $fnc_name . ': ' . $cnt;
+            $fnc_txt_lst[] = $fnc_name . ': ' . $cnt . ' e.g. "' . $txt_by_fnc[$fnc_name] . '"';
         }
         return implode(', ', $fnc_txt_lst);
     }

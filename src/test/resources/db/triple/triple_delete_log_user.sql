@@ -19,6 +19,11 @@ BEGIN
 END
 $$ LANGUAGE plpgsql;
 
+PREPARE triple_delete_log_user_call
+        (bigint, smallint, smallint, text, bigint) AS
+SELECT triple_delete_log_user
+        ($1,$2,$3,$4,$5);
+
 SELECT triple_delete_log_user
        (3::bigint,
         3::smallint,

@@ -1,6 +1,8 @@
 ---
 # the settings of a zukunft.com pod; test.yml and prod.yml set the environment and the branch,
 # the inventory sets the host specific values e.g. zukunft_this_url and the vault the secrets
+# the tasks use each true or false with "| bool", because a value of the command line e.g. -e zukunft_run_tests=false
+# is a text
 
 # prod, test or dev and the branch that matches it: master, release or develop
 zukunft_env: test
@@ -17,6 +19,8 @@ zukunft_manage_certbot: false
 # the php extensions of composer.json and the tools of the install
 zukunft_packages:
   - git
+  # needed for become_user postgres, a minimal Debian container has no sudo
+  - sudo
   - unzip
   - composer
   - libapache2-mod-php
@@ -44,6 +48,9 @@ zukunft_www_root: /var/www/html
 # the git repository outside the docroot, so that /.git cannot be downloaded
 zukunft_git_dir: /var/lib/zukunft.git
 zukunft_web_user: www-data
+# the web application firewall (tasks/waf.yml): detect only writes to the error log of apache, block refuses an attack
+# with the http status 403 and 'off', with quotes, switches it off
+zukunft_waf: detect
 zukunft_pod_name: zukunft.com
 zukunft_this_url: "http://{{ inventory_hostname }}/"
 zukunft_sys_log_url: ""
@@ -51,10 +58,14 @@ zukunft_sys_log_url: ""
 # the database of the pod (the password is in the vault)
 zukunft_db_name: zukunft
 zukunft_db_user: zukunft
+# the login of the owner of the tables <zukunft_db_user>_setup, the same file as in script/server_admin.sh
+zukunft_db_setup_env: /etc/zukunft/db_setup.env
 zukunft_db_host: localhost
 zukunft_db_port: "{{ {'postgres': 5432, 'mariadb': 3306}[zukunft_db] }}"
 # the socket that the role uses to create the mariadb user as the mariadb root of Debian
 zukunft_mariadb_socket: /run/mysqld/mysqld.sock
+# only for a test pod: user@host of the prod server whose database script/copy_prod_db.sh copies (docs/deployment.md)
+zukunft_prod_db_ssh: ""
 
 # use the database as cache and the max age of a data cache, as in .env.example
 zukunft_cache: database
@@ -62,9 +73,10 @@ zukunft_cache_time: "'-1 day'"
 
 # true only for the first run: writes the .env and creates the tables and the initial users
 zukunft_initial_install: false
-# true to allow the initial install on a database that already has tables, which reset_db.php recreates
+# true to allow the initial install on a database that already has tables, which are removed and created again;
+# only in dev, the role stops for prod and test
 zukunft_reset_existing_db: false
-# true to run test/test.php, which recreates the database and takes about an hour; never on prod
+# true to run test/test.php, which in dev recreates the database and takes about an hour; never on prod
 zukunft_run_tests: false
 
 # the server admin page: the allowed ips and the logins (the passwords are in the vault)

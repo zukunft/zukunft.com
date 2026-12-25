@@ -68,6 +68,7 @@ include_once paths::MODEL_VIEW . 'view_relation.php';
 include_once paths::MODEL_HELPER . 'data_object.php';
 include_once paths::MODEL_HELPER . 'db_cache.php';
 include_once paths::MODEL_HELPER . 'db_cache_page.php';
+include_once paths::SHARED_CONST . 'def.php';
 include_once paths::SHARED_CONST . 'files.php';
 include_once paths::SHARED_CONST . 'rest_ctrl.php';
 include_once paths::SHARED_CONST . 'triples.php';
@@ -80,6 +81,7 @@ include_once paths::SHARED . 'json_fields.php';
 include_once paths::SHARED . 'library.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\const\def;
+use Zukunft\ZukunftCom\main\php\shared\const\def as def_shared;
 use Zukunft\ZukunftCom\main\php\cfg\component\component;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_list;
@@ -219,6 +221,8 @@ class import
 
     // timestamp of the last message shown to the user
     public float $last_display_time;
+    // the seconds between two messages, read once per import because display_due is called for each object
+    private int|float|string|null $response_time = null;
     // the last step note that the throttle has skipped, shown by the note timer if the step is still
     // running after a second, so that the throttle never hides a step that hangs
     private string $pending_note = '';
@@ -335,7 +339,7 @@ class import
      * @param int $processed the number of processed objects until now
      * @param float $per_sec the expected number of words that can be analysed per second
      * @param string $sample a sample text what is imported at the moment
-     * @param bool $show if true the message should be preferred shown to the user
+     * @param bool $show if true the message of a long import is shown without the throttle
      * @param bool $stat if true the statistic of the import should be shown
      * @return void
      */
@@ -353,12 +357,14 @@ class import
 
         // fix the time
         $check_time = microtime(true);
-        $due = $this->display_due($check_time);
+        // a forced line only for a long import, so that the many short imports of a test run write at most one line
+        // per response time target
+        $due = $this->display_due($check_time, ($show and $this->is_long()));
 
         // calc the time statistics
         $total_time = 0;
         $processed_per_sec = 0;
-        if ($stat or $show or $due) {
+        if ($stat or $due) {
             $total_time = $check_time - $this->start_time;
             $step_time = $check_time - $this->start_time_step;
             if ($step_time > 0) {
@@ -378,7 +384,7 @@ class import
         $times = '';
         $part = '';
         $speed = '';
-        if ($stat or $show or $due) {
+        if ($stat or $due) {
             $name = $mtr->txt($this->msg_id) . ' ' . basename($this->file_name);
             if (!is_string($this->step)) {
                 $step = ' ' . $this->step->text();
@@ -414,7 +420,7 @@ class import
 
         if ($stat) {
             echo $this->time_stamp() . $name . $final_time . $step . $speed . "\n";
-        } elseif ($show or $due) {
+        } elseif ($due) {
             //echo '<br><br>import' . $progress . ' done<br>';
             echo $this->time_stamp() . $name . $progress . $times . $part . $speed . $sample . $this->gc_note() . "\n";
             $this->last_display_time = microtime(true);
@@ -422,7 +428,7 @@ class import
         if ($stat) {
             // the statistic is the end of the import, so the timer has nothing to repeat anymore
             $this->end_notes();
-        } elseif ($show or $due) {
+        } elseif ($due) {
             // a shown line tells where the import is, so a skipped note before it is no longer needed,
             // but the step is still running, so the timer repeats its note if no newer line follows
             $this->pending_note = '';
@@ -432,16 +438,29 @@ class import
 
     /**
      * the throttle of the progress messages: a message is due only if the last message has been
-     * shown longer ago than the configured frontend response time e.g. one second
+     * shown longer ago than the response time target of config.yaml e.g. one second
      *
      * @param float $check_time the timestamp of the check e.g. microtime(true)
+     * @param bool $forced true to show the message without the throttle e.g. the real speed of a section of a long import
      * @return bool true if the next progress message should be shown
      */
-    private function display_due(float $check_time): bool
+    private function display_due(float $check_time, bool $forced = false): bool
     {
         global $cfg;
-        $ui_response_time = $cfg->get_by([triples::RESPONSE_TIME, words::MIN, words::FRONTEND, words::BEHAVIOUR]);
-        return ($check_time - $this->last_display_time) > $ui_response_time;
+        $this->response_time ??= $cfg->get_by([triples::RESPONSE_TIME, words::TARGET, words::FRONTEND, words::BEHAVIOUR],
+            def_shared::FALLBACK_RESPONSE_TIME_TARGET);
+        return self::progress_due($check_time - $this->last_display_time, (float)$this->response_time, $forced);
+    }
+
+    /**
+     * @param float $since_last the seconds since the last message of the import
+     * @param float $after_sec the response time target of config.yaml
+     * @param bool $forced true to show the message without the throttle
+     * @return bool true if the next progress message should be shown
+     */
+    static function progress_due(float $since_last, float $after_sec, bool $forced): bool
+    {
+        return ($forced or $since_last > $after_sec);
     }
 
     /**
@@ -587,7 +606,8 @@ class import
 
     /**
      * import the json file that a user has uploaded on the import view as the requesting user, like the put of
-     * api/json, but only for a user who may import and only a json file of this request within the size limit
+     * api/json, but only for a user who may import (put_permitted) and only a json file of this request within the
+     * size limit
      *
      * @param array $upload the entry of the uploaded file as php gives it in $_FILES e.g. with the name, the size and the tmp name
      * @param bool $is_uploaded true if php has received the file with this request (is_uploaded_file of the entry point)
@@ -616,6 +636,18 @@ class import
     }
 
     /**
+     * public, because it decides who may import a json by the api (api/json PUT), so it is unit tested
+     * @param user_message $msg with the requesting user
+     * @return bool true if the requesting user may import, which is the same right as for the upload of a file:
+     *              every user who may change data, because the save refuses the users, the ip ranges and the verbs
+     *              of a user who is no admin (user::import_permitted, ip_range::save, verb::save)
+     */
+    function put_permitted(user_message $msg): bool
+    {
+        return ($msg->usr !== null and $msg->usr->id() > 0 and !$msg->usr->is_blocked());
+    }
+
+    /**
      * @param array $upload the entry of the uploaded file as php gives it in $_FILES
      * @param bool $is_uploaded true if php has received the file with this request
      * @param user_message $msg with the requesting user and to report why the file is refused
@@ -623,15 +655,13 @@ class import
      */
     private function upload_refused(array $upload, bool $is_uploaded, user_message $msg): bool
     {
-        global $cfg;
-
         $file_name = $upload[rest_ctrl::UPLOAD_NAME] ?? '';
         $size = (int)($upload[rest_ctrl::UPLOAD_SIZE] ?? 0);
-        $limit_mb = $cfg->get_by([triples::FILE_SIZE, words::LIMIT, words::IMPORT], def::FALLBACK_IMPORT_FILE_MB);
+        $limit_mb = $this->limit_mb();
         $is_json = str_ends_with(strtolower($file_name), files::JSON);
         $vars = [msg_id::VAR_FILE_NAME => $file_name];
         $refused = true;
-        if ($msg->usr == null or !$msg->usr->can_import()) {
+        if (!$this->put_permitted($msg)) {
             $msg->add(msg_id::IMPORT_UPLOAD_NOT_PERMITTED, $vars);
         } elseif (!$is_uploaded) {
             $msg->add(msg_id::IMPORT_UPLOAD_MISSING, $vars);
@@ -639,12 +669,47 @@ class import
             $msg->add(msg_id::IMPORT_UPLOAD_NO_JSON, $vars);
         } elseif ($size <= 0) {
             $msg->add(msg_id::IMPORT_UPLOAD_EMPTY, $vars);
-        } elseif ($size > $limit_mb * self::BYTES_PER_MB) {
+        } elseif ($size > $this->limit_bytes($limit_mb)) {
             $vars[msg_id::VAR_VALUE] = $size;
             $vars[msg_id::VAR_VALUE_CHK] = $limit_mb;
             $msg->add(msg_id::IMPORT_UPLOAD_TOO_BIG, $vars);
         } else {
             $refused = false;
+        }
+        return $refused;
+    }
+
+    /**
+     * @return float the import limit of this pod in MB, the same for an uploaded file and the json of api/json PUT
+     */
+    function limit_mb(): float
+    {
+        global $cfg;
+        return (float)$cfg->get_by([triples::FILE_SIZE, words::LIMIT, words::IMPORT], def::FALLBACK_IMPORT_FILE_MB);
+    }
+
+    /**
+     * @param float $limit_mb the import limit e.g. of limit_mb()
+     * @return int the import limit in bytes e.g. to read not more of a request body than needed to refuse it
+     */
+    function limit_bytes(float $limit_mb): int
+    {
+        // round, because e.g. 0.3 * 1000000 is 299999.99999999994 as a float
+        return (int)round($limit_mb * self::BYTES_PER_MB);
+    }
+
+    /**
+     * public, because it decides if the json of api/json PUT is imported, so it is unit tested
+     * @param string $json_str the json of the request body, read up to one byte more than the limit
+     * @param float $limit_mb the import limit e.g. of limit_mb()
+     * @param user_message $msg to report why the json is refused
+     * @return bool true if the json must not be imported, which $msg explains
+     */
+    function body_refused(string $json_str, float $limit_mb, user_message $msg): bool
+    {
+        $refused = strlen($json_str) > $this->limit_bytes($limit_mb);
+        if ($refused) {
+            $msg->add(msg_id::IMPORT_BODY_TOO_BIG, [msg_id::VAR_VALUE_CHK => $limit_mb]);
         }
         return $refused;
     }
@@ -785,14 +850,14 @@ class import
                 // program version; it is accepted here, so that it is not an unknown element
             } elseif ($key == json_fields::POD) {
                 // TODO Prio 2 set the source pod
-                // a standard export carries these metadata sections; not importing them yet is a known
-                // limitation, so only log it for the admin - do not warn the user on every import
+                // the envelope of every import file (docs/llm/json_structure.md) is accepted like in message_check;
+                // the gap is in docs/llm/pending_prio_2.md
                 log_warning('import of pod details not yet implemented');
             } elseif ($key == json_fields::TIME) {
                 // TODO Prio 2 set the time of the export
                 log_warning('import of time not yet implemented');
             } elseif ($key == json_fields::SELECTION) {
-                // TODO Prio 2 set the selection as context
+                // TODO Prio 1 set the selection as context, because the warning is an open entry of the system log
                 log_warning('import of selection not yet implemented');
             } elseif ($key == json_fields::DESCRIPTION) {
                 // TODO Prio 2 remember the description for the log
@@ -832,7 +897,8 @@ class import
                 }
                 // a unit or scaling word is part of the system phrases of the cached types api message
                 if ($has_preload_type) {
-                    new db_cache($this->usr)->del_types($msg);
+                    // TODO Prio 2 is the system user actually needed here
+                    new db_cache(user::system())->del_types($msg);
                 }
             } elseif ($key == json_fields::WORD_LIST) {
                 $this->step_start(msg_id::SAVE_LIST, word::class, $sec_cnt, $sec_est);
@@ -867,7 +933,8 @@ class import
                 }
                 // a symbol triple is part of the system phrases of the cached types api message
                 if ($has_preload_verb) {
-                    new db_cache($this->usr)->del_types($msg);
+                    // TODO Prio 2 is the system user actually needed here
+                    new db_cache(user::system())->del_types($msg);
                 }
             } elseif ($key == json_fields::FORMULAS) {
                 $this->step_start(msg_id::SAVE_SINGLE, formula::class, $sec_cnt, $sec_est);
@@ -1016,7 +1083,7 @@ class import
             } else {
                 $msg->add(msg_id::IMPORT_UNKNOWN_ELEMENT, [msg_id::VAR_NAME => $key]);
             }
-            // the real speed of each stored section is always shown next to the expected speed,
+            // the real speed of each stored section of a long import is shown next to the expected speed,
             // because it is the base to adjust the store speeds of config.yaml
             if ($sec_per_sec > 0) {
                 $this->step_end($sec_cnt, $sec_per_sec, true);

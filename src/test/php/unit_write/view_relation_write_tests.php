@@ -67,7 +67,7 @@ class view_relation_write_tests
         $t->subheader($ts . 'for ' . views::TEST_ADD_NAME);
         $t->assert_write_link($t_msk->view_relation_test_views_add());
 
-        // the description in another language (docs/llm/log/2026-12-09_language_L4a.md)
+        // the description in another language (docs/llm/dev-log/2026-12-09_language_L4a.md)
         $t->subheader($ts . 'translation');
         $msk_rel = $t_msk->view_relation_test_views_add();
         $msk_rel->set_parent($t_db->test_view(views::TEST_ADD_NAME, $t->usr1, $msg));

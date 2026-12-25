@@ -95,7 +95,7 @@ if ($db_con->is_open()) {
             $permitted = $ctrl->change_permitted($msg);
             if ($permitted) {
                 // the own html frontend changes the job for the browsing user whose session it has validated
-                $chg_usr = $usr->data_user($chg_usr_id, $msg, server_guard::from_own_pod());
+                $chg_usr = $usr->data_user($chg_usr_id, $msg, server_guard::from_own_frontend());
                 $job = new job($chg_usr);
                 $job->load_by_id($job_id, $msg);
                 $job->change_by_user($action, $chg_usr, $msg);

@@ -30,6 +30,11 @@ BEGIN
 END
 $$ LANGUAGE plpgsql;
 
+PREPARE component_delete_log_call
+        (bigint, smallint, smallint, text, bigint, smallint) AS
+SELECT component_delete_log
+        ($1,$2,$3,$4,$5,$6);
+
 SELECT component_delete_log
        (3::bigint,
         3::smallint,

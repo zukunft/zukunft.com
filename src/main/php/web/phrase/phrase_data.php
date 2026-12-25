@@ -104,14 +104,28 @@ class phrase_data
         ];
         // the loading text of the page names the phrase, e.g. "Loading the data of Portfolio Split Calculator"
         $answer = $api->api_call(rest_ctrl::GET, $url, $api->data_with_user($data, $msg), $msg, step_name: $phr->name());
-        $json = json_decode($answer, true) ?? [];
+        return $this->walk_of_answer($answer, $url, $msg);
+    }
+
+    /**
+     * @param string $answer the answer of the phraseData api
+     * @param string $url the url of the api, which the message to the user names if the answer is empty
+     * @param user_message $msg to report why the answer does not contain the data of the phrase
+     * @return array the answer as an array or an empty array if it does not contain the data of the phrase
+     */
+    function walk_of_answer(string $answer, string $url, user_message $msg): array
+    {
+        $json = rest_call::json_of_answer($answer, new library()->class_to_api_route(self::class), $msg);
+        // an answer that cannot be read is not empty and already reported
+        $is_unreadable = ($json === null and $answer != '');
+        $json = $json ?? [];
         $result = [];
         if (array_key_exists(json_fields::SELECTION, $json)) {
             $result = $json;
         } elseif (array_key_exists(json_fields::MSG, $json)) {
             // the reason of the api e.g. an unknown phrase
             $msg->add(msg_id::API_MESSAGE, [msg_id::VAR_JSON_TEXT => $json[json_fields::MSG]]);
-        } else {
+        } elseif (!$is_unreadable) {
             $msg->add(msg_id::API_MESSAGE_EMPTY, [msg_id::VAR_REQUEST => $url]);
         }
         return $result;

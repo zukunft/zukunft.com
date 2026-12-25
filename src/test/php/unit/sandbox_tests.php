@@ -38,7 +38,10 @@ use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 include_once paths::SERVICE . 'config.php';
 include_once paths::DB . 'sql.php';
 include_once paths::DB . 'sql_par_field_list.php';
+include_once paths::MODEL_ELEMENT . 'element.php';
+include_once paths::MODEL_ELEMENT . 'element_db.php';
 include_once paths::MODEL_FORMULA . 'formula_db.php';
+include_once paths::MODEL_HELPER . 'db_object_seq_id_user.php';
 include_once paths::MODEL_GROUP . 'group.php';
 include_once paths::MODEL_REF . 'source.php';
 include_once paths::MODEL_REF . 'source_db.php';
@@ -63,7 +66,10 @@ use Zukunft\ZukunftCom\main\php\cfg\db\sql;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_par_field_list;
+use Zukunft\ZukunftCom\main\php\cfg\element\element;
+use Zukunft\ZukunftCom\main\php\cfg\element\element_db;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
+use Zukunft\ZukunftCom\main\php\cfg\helper\db_object_seq_id_user;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_db;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_link;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula_link_type;
@@ -992,6 +998,35 @@ class sandbox_tests
 
         $test_name = 'the missing overwrite text has no unresolved message variable left';
         $t->assert_text_not_contains($test_name, $miss_txt, msg_id::VAR_START);
+
+        // the user id of a sandbox row is its owner, which can differ from the user who sees the object
+        $test_name = 'a sandbox row of another owner is mapped without a warning that the user ids do not match';
+        $own_row = [
+            word_fields::FLD_ID => word_names::MATH_ID,
+            word_fields::FLD_NAME => word_names::MATH,
+            user_db::FLD_ID => $t->usr2->id()];
+        $wrd = new word($t->usr1);
+        $msg->log_test_only = true;
+        $msg->log_test_txt = '';
+        $wrd->row_mapper_sandbox($own_row, $msg);
+        $msg->log_test_only = false;
+        $t->assert($test_name, $msg->log_test_txt, '');
+        $test_name = '... with the owner of the row';
+        $t->assert($test_name, $wrd->owner_id(), $t->usr2->id());
+        $test_name = '... but still for the user who sees it';
+        $t->assert($test_name, $wrd->get_user_id(), $t->usr1->id());
+        $msg->reset();
+        // negative: e.g. the row of an element names the user of the object, so another user is still reported
+        $test_name = 'the row of another user of an element is reported';
+        $elm_row = [element_db::FLD_ID => 1, user_db::FLD_ID => $t->usr2->id()];
+        $elm = new element($t->usr1);
+        $msg->log_test_only = true;
+        $msg->log_test_txt = '';
+        $elm->row_mapper_sandbox($elm_row, $msg);
+        $msg->log_test_only = false;
+        $t->assert_text_contains($test_name, $msg->log_test_txt, db_object_seq_id_user::USER_ID_MISMATCH);
+        $msg->log_test_txt = '';
+        $msg->reset();
 
         // test if two sources are supposed to be the same
         $src1 = new source($t->usr1);
@@ -1955,14 +1990,35 @@ class sandbox_tests
         $wrd = $t_wrd->word();
         $wrd_owned = clone $wrd;
         $wrd_owned->set_user($t->usr2);
+        $msg_adm = new user_message($t->usr_admin);
         foreach ([sql_db::POSTGRES, sql_db::MYSQL] as $db_type) {
             $sc->reset($db_type);
-            $qp = $wrd_owned->sql_update_standard($sc, $wrd, $msg);
+            $qp = $wrd_owned->sql_update_standard($sc, $wrd, $msg_adm);
             if ($t->assert_true($test_name, $qp != null)) {
                 $t->assert_qp($qp, $sc->db_type);
             }
         }
-        $msg->reset();
+        $test_name = 'the log of the new owner names the admin who has requested the change';
+        $log_usr_id = $qp?->par[0] ?? null;
+        $t->assert($test_name, $log_usr_id, $t->usr_admin->id());
+        // negative: a normal change is still logged with the user of the changed object
+        $test_name = '... but the log of another change has no separate requesting user';
+        $wrd_chg = clone $wrd;
+        $wrd_chg->set_description(word_names::PI_COM);
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $wrd_chg->sql_update_standard($sc, $wrd, $msg_adm);
+        $qp_sql = $qp?->sql ?? '';
+        $t->assert_text_contains($test_name, $qp_sql, sql::PAR_PREFIX . user_db::FLD_ID);
+        $t->assert_text_not_contains($test_name, $qp_sql, sql::FLD_LOG_REQ_USER);
+        // negative: the audit trail is never written without the requesting user
+        $test_name = 'without a requesting user the owner is not changed';
+        $msg_no_usr = new user_message(); // without user to check the refusal
+        $qp = $wrd_owned->sql_update_standard($sc, $wrd, $msg_no_usr);
+        $qp_sql = $qp?->sql;
+        $t->assert_null($test_name, $qp_sql);
+        $test_name = '... which is reported to the user';
+        $is_ok = $msg_no_usr->is_ok();
+        $t->assert_false($test_name, $is_ok);
         $test_name = 'the standard row of an unchanged word is not updated';
         $qp = $wrd->sql_update_standard($sc, clone $wrd, $msg);
         $qp_sql = $qp?->sql;

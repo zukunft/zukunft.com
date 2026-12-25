@@ -39,6 +39,9 @@
     },
     {
       "name": "conversion"
+    },
+    {
+      "name": "country"
     }
   ],
   "triples": [
@@ -104,6 +107,20 @@
       "description": "show the formulas related to a currency",
       "type": "phrases_related",
       "row": "currency conversion"
+    }
+  ],
+  "views": [
+    {
+      "name": "Ranking",
+      "assigned": [
+        "country"
+      ]
+    },
+    {
+      "name": "Currency",
+      "assigned": [
+        "currency"
+      ]
     }
   ]
 }

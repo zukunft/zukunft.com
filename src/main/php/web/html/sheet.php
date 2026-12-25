@@ -83,7 +83,7 @@ class sheet
         $result .= ' ';
         // temp code
         $wrd = new word();
-        $wrd->load_by_name('htp', $msg);
+        $wrd->load_by_name('HTP', $msg);
         $result .= $wrd->name_link();
         $result .= '</th>
     </tr>

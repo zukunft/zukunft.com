@@ -284,6 +284,8 @@ class test_lib
 
         // set the global cache var
         $ui_sys = $dto_ui;
+        // so that the first page of a test group e.g. a calculator of 100 sec writes its steps before its first assert
+        $t->attach_progress();
 
         return $dto_ui;
     }

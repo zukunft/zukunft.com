@@ -52,11 +52,13 @@ include_once paths::MODEL_RESULT . 'result_list.php';
 include_once paths::MODEL_USER . 'user_db.php';
 include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::MODEL_VALUE . 'value_list.php';
+include_once paths::MODEL_VALUE . 'value_text.php';
 include_once paths::MODEL_VERB . 'verb.php';
 include_once paths::MODEL_WORD . 'triple.php';
 include_once paths::MODEL_WORD . 'triple_list.php';
 include_once paths::SHARED_CONST . 'words.php';
 include_once paths::SHARED_CONST . 'triples.php';
+include_once paths::SHARED_CONST . 'values.php';
 include_once paths::SHARED_ENUM . 'change_tables.php';
 include_once paths::SHARED_ENUM . 'change_fields.php';
 include_once paths::SHARED_TYPES . 'phrase_types.php';
@@ -83,6 +85,7 @@ use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\cfg\value\value_list;
+use Zukunft\ZukunftCom\main\php\cfg\value\value_text;
 use Zukunft\ZukunftCom\main\php\cfg\verb\verb;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple_list;
@@ -99,6 +102,7 @@ use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\protection_types;
+use Zukunft\ZukunftCom\main\php\shared\const\values;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\types\phrase_types as phrase_type_shared;
@@ -482,6 +486,10 @@ class word_write_tests
         $t->assert($test_name, $wrd_db->protection_id(), $sys->typ_lst->ptc_typ->id(protection_types::ADMIN), $t::TIMEOUT_LIMIT_DB);
         $test_name = '... and the denied reduction is reported to the user';
         $t->assert_text_contains($test_name, $msg->all_message_text(), word_names::TEST_ADD);
+        // negative: the refused change writes nothing, so the user does not use the word afterwards
+        $test_name = '... and leaves no user row';
+        $wrd_normal = $t_db->load_word($msg, word_names::TEST_ADD, $t->usr_normal);
+        $t->assert_false($test_name, $wrd_normal->has_usr_cfg());
 
         // the word name cannot be used for a verb, triple or formula any more; the message depends on the class,
         // so each save is checked to be refused with the word name, and a wrongly saved object is removed again
@@ -703,10 +711,13 @@ class word_write_tests
 
         $test_name = 'delete the word also for user 1';
         $del_id = $wrd_usr1_reloaded->id();
-        $wrd_usr1_reloaded->del($msg);
+        $del_msg = new user_message($t->usr1);
+        // the owner and the other user who still uses the word decide if the word is deleted or only excluded
+        $del_users = 'owner ' . $wrd_usr1_reloaded->owner_id() . ', changer ' . $wrd_usr1_reloaded->changer($del_msg) . ': ';
+        $wrd_usr1_reloaded->del($del_msg);
         $wrd_usr1_deleted = new word($t->usr1);
         $wrd_usr1_deleted->load_by_name(word_names::TEST_RENAMED, $msg);
-        $t->assert($test_name, $wrd_usr1_deleted->id(), 0);
+        $t->assert($test_name, $wrd_usr1_deleted->id(), 0, $t::TIMEOUT_LIMIT_DB, $del_users . $del_msg->all_message_text());
 
         // the frontend load of the deleted word reports a clean not-found message to the user
         // instead of mapping the backend error json (e.g. for a stale link to a deleted object)
@@ -800,6 +811,9 @@ class word_write_tests
         $del_txt = $del_msg->text();
         $t->assert_text_not_contains($test_name, $del_txt, $this->excluded_notice($t, word_names::TEST_SHARE));
 
+        $this->assert_delete_quoted_name($t, $ts);
+        $this->assert_delete_usage($t, $ts);
+
         // cleanup - fallback delete
         $t_wrd->cleanup_without_created($ts);
         // cleanup - including related formulas
@@ -819,7 +833,7 @@ class word_write_tests
     /**
      * the translation of a word: the owner writes the standard, another user an own row only if it differs,
      * the load in a language reads the translation of the user before the standard and the default language
-     * stays unchanged (docs/llm/log/2026-12-07_language_L2a.md)
+     * stays unchanged (docs/llm/dev-log/2026-12-07_language_L2a.md)
      *
      * @param test_cleanup $t the test environment
      * @param string $ts the name of the test section
@@ -893,12 +907,25 @@ class word_write_tests
 
         $test_name = 'a new owner takes over the standard translation';
         $wrd_adm = $t_db->load_word(new user_message($t->usr_admin), word_names::TEST_ADD);
-        $wrd_adm->take_ownership($t->usr2, $msg);
+        $msg_adm = new user_message($t->usr_admin);
+        $wrd_adm->take_ownership($t->usr2, $msg_adm);
         $rows = $this->translation_users($wrd, $msg);
-        $t->assert($test_name, $rows, [$t->usr2->id()]);
+        $t->assert($test_name, $rows, [$t->usr2->id()], $t::TIMEOUT_LIMIT_DB, $msg_adm->text());
+        $test_name = '... and the change log names the admin who has requested the new owner';
+        $log_ui = $t->log_last_ui_by_field($wrd, change_fields::FLD_USER_ID, $wrd_id, $msg);
+        $log_usr_id = $log_ui->usr?->id();
+        $t->assert($test_name, $log_usr_id, $t->usr_admin->id());
+        // negative: the new owner has not requested the change, so it is the changed value and not the user of the entry
+        $test_name = '... and the new owner only as the changed value';
+        $new_owner_id = (string)$t->usr2->id();
+        $t->assert($test_name, $log_ui->new_value, $new_owner_id);
+        $test_name = '... also for the translation that is moved to the new owner';
+        $log_ui = $t->log_last_ui_by_field($wrd, change_fields::FLD_WORD_NAME, $wrd_id, $msg);
+        $log_usr_id = $log_ui->usr?->id();
+        $t->assert($test_name, $log_usr_id, $t->usr_admin->id());
         // the first user is the owner again for the following tests
         $wrd_adm = $t_db->load_word(new user_message($t->usr_admin), word_names::TEST_ADD);
-        $wrd_adm->take_ownership($t->usr1, $msg);
+        $wrd_adm->take_ownership($t->usr1, $msg_adm);
 
         $test_name = 'the owner removes the standard translation';
         $wrd = $t_db->load_word($msg, word_names::TEST_ADD);
@@ -954,6 +981,105 @@ class word_write_tests
 
         // the change log of the deleted test word is found by its reserved name in the logged values
         $t->cleanup_change_log(new word($t->usr1), [word_names::TEST_ADD_GROUP_PRIME]);
+    }
+
+    /**
+     * the name of a deleted word is a parameter of the prepared delete call, so a quote is logged unchanged and
+     * never ends the text of the sql (security finding 2)
+     *
+     * @param test_cleanup $t the test environment
+     * @param string $ts the name of the test section
+     * @return void
+     */
+    private function assert_delete_quoted_name(test_cleanup $t, string $ts): void
+    {
+        $t_db = new test_db_load($t);
+        $t->subheader($ts . 'delete of a name with a quote');
+        $msg = new user_message($t->usr1);
+
+        $test_name = 'the delete of a word with a quote logs the name with the quote';
+        $old_value = $this->deleted_name_logged($t, word_names::TEST_QUOTED, $msg);
+        $t->assert($test_name, $old_value, word_names::TEST_QUOTED, $t::TIMEOUT_LIMIT_DB, $msg->text());
+        // negative: the doubled quote of the sample call never reaches the database
+        $test_name = '... and not with a doubled quote';
+        $t->assert_text_not_contains($test_name, $old_value ?? '', "O''Brien");
+        $test_name = '... and the word is deleted';
+        $t->assert($test_name, $t_db->load_word($msg, word_names::TEST_QUOTED)->id(), 0);
+        // the control: a name without a quote is logged the same way
+        $test_name = 'the delete of a word without a quote logs the name';
+        $old_value = $this->deleted_name_logged($t, word_names::TEST_UNQUOTED, $msg);
+        $t->assert($test_name, $old_value, word_names::TEST_UNQUOTED, $t::TIMEOUT_LIMIT_DB, $msg->text());
+
+        $t->cleanup_change_log(new word($t->usr1), [word_names::TEST_QUOTED, word_names::TEST_UNQUOTED]);
+    }
+
+    /**
+     * @param test_cleanup $t the test environment
+     * @param string $name the reserved test name of the word that is added and deleted
+     * @param user_message $msg with the user who adds and deletes the word and to collect the problems
+     * @return string|null the old value of the name in the change log row of the delete
+     */
+    private function deleted_name_logged(test_cleanup $t, string $name, user_message $msg): ?string
+    {
+        $t_db = new test_db_load($t);
+        $wrd = $t_db->test_word($msg, $name);
+        $wrd_id = $wrd->id();
+        $wrd->del($msg);
+        $log_ui = $t->log_last_ui_by_field($wrd, change_fields::FLD_WORD_NAME, $wrd_id, $msg);
+        return $log_ui->old_value;
+    }
+
+    /**
+     * the usage check of a word delete counts also a triple that the deleting user has excluded and a text value,
+     * so a used word is only excluded and not deleted for everybody (security finding 16)
+     *
+     * @param test_cleanup $t the test environment
+     * @param string $ts the name of the test section
+     * @return void
+     */
+    private function assert_delete_usage(test_cleanup $t, string $ts): void
+    {
+        $t_db = new test_db_load($t);
+        $t->subheader($ts . 'usage check of a delete');
+        $msg = new user_message($t->usr1);
+        $msg2 = new user_message($t->usr2);
+
+        $trp = $t_db->test_triple($msg, word_names::TEST_USED_BY_EXCLUDED, verbs::IS, word_names::TEST_PARENT);
+        $trp2 = $t_db->load_triple($msg2, word_names::TEST_USED_BY_EXCLUDED, verbs::IS, word_names::TEST_PARENT);
+        $trp2->del($msg2);
+        $wrd2 = $t_db->load_word($msg2, word_names::TEST_USED_BY_EXCLUDED);
+        $test_name = 'a triple that the deleting user has excluded is hidden for the user';
+        $trp_lst = new triple_list($t->usr2);
+        $trp_lst->load_by_phr($wrd2->phrase(), $msg2);
+        $t->assert_true($test_name, $trp_lst->is_empty());
+        $test_name = '... but still uses the word';
+        $t->assert_true($test_name, $wrd2->used_by_data($msg2));
+        // negative: without the triple nothing uses the word
+        $test_name = 'without the triple the word is not used';
+        $trp->del($msg);
+        $wrd = $t_db->load_word($msg, word_names::TEST_USED_BY_EXCLUDED);
+        $t->assert_false($test_name, $wrd->used_by_data($msg));
+        $wrd->del($msg);
+
+        $wrd_txt = $t_db->test_word($msg, word_names::TEST_USED_BY_TEXT);
+        $grp = $t_db->load_phrase_list([word_names::TEST_USED_BY_TEXT])->get_grp_id($msg);
+        $val_txt = new value_text($t->usr1, values::TEXT, $grp);
+        $val_txt->save($msg);
+        $test_name = 'a word used only by a text value is used by data';
+        $t->assert_true($test_name, $wrd_txt->used_by_data($msg));
+        // negative: without the text value nothing uses the word
+        $test_name = '... but not any more without the text value';
+        $val_txt->del($msg);
+        $t->assert_false($test_name, $wrd_txt->used_by_data($msg));
+        $wrd_txt->del($msg);
+        $test_name = '... and the words are deleted';
+        $wrd_ids = [
+            $t_db->load_word($msg, word_names::TEST_USED_BY_EXCLUDED)->id(),
+            $t_db->load_word($msg, word_names::TEST_USED_BY_TEXT)->id()
+        ];
+        $t->assert($test_name, $wrd_ids, [0, 0], $t::TIMEOUT_LIMIT_DB, $msg->text());
+
+        $t->cleanup_change_log_of_deleted([$trp, $val_txt, $wrd, $wrd_txt]);
     }
 
     /**

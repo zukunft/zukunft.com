@@ -153,7 +153,27 @@
       "name": "model"
     },
     {
-      "name": "frontier"
+      "name": "frontier",
+      "translations": {
+        "de": {
+          "name": "Grenzlinie"
+        },
+        "it": {
+          "name": "linea di confine"
+        },
+        "fr": {
+          "name": "ligne de démarcation"
+        },
+        "es": {
+          "name": "línea divisoria"
+        },
+        "zh": {
+          "name": "分界线"
+        },
+        "ar": {
+          "name": "خط فاصل"
+        }
+      }
     }
   ],
   "triples": [
@@ -402,14 +422,66 @@
       "description": "the jagged border between the tasks that AI does well and the tasks that look alike but that AI does badly, where its output looks right but is wrong",
       "from": "frontier",
       "verb": "of",
-      "to": "artificial intelligence"
+      "to": "artificial intelligence",
+      "translations": {
+        "de": {
+          "name": "Leistungsgrenze der KI",
+          "description": "die gezackte Grenze zwischen den Aufgaben, die KI gut erledigt, und den ähnlich aussehenden Aufgaben, die KI schlecht erledigt und bei denen ihre Ausgabe richtig aussieht, aber falsch ist"
+        },
+        "it": {
+          "name": "frontiera dell'IA",
+          "description": "il confine frastagliato tra i compiti che l'IA svolge bene e i compiti dall'aspetto simile che l'IA svolge male, dove il suo output sembra giusto ma è sbagliato"
+        },
+        "fr": {
+          "name": "frontière de l'IA",
+          "description": "la limite irrégulière entre les tâches que l'IA accomplit bien et les tâches d'apparence semblable qu'elle accomplit mal, où sa sortie semble juste mais est fausse"
+        },
+        "es": {
+          "name": "frontera de la IA",
+          "description": "el límite irregular entre las tareas que la IA hace bien y las tareas de aspecto similar que hace mal, donde su salida parece correcta pero es errónea"
+        },
+        "zh": {
+          "name": "人工智能能力边界",
+          "description": "人工智能擅长的任务与看似相似但人工智能做得不好的任务之间参差不齐的边界，在这些任务上其输出看似正确实则错误"
+        },
+        "ar": {
+          "name": "حدود قدرات الذكاء الاصطناعي",
+          "description": "الحد المتعرج بين المهام التي يؤديها الذكاء الاصطناعي جيدًا والمهام التي تبدو مشابهة لكنه يؤديها بشكل سيئ، حيث تبدو مخرجاته صحيحة لكنها خاطئة"
+        }
+      }
     },
     {
       "name": "black-box AI loss",
       "description": "the world GDP lost per year because employees take over the errors of AI output that they cannot check; the base phrase of the loss calculator of black-box AI with its lists and texts",
       "from": "loss",
       "verb": "of",
-      "to": "black-box AI"
+      "to": "black-box AI",
+      "translations": {
+        "de": {
+          "name": "Verlust durch Blackbox-KI",
+          "description": "das Welt-BIP, das jedes Jahr verloren geht, weil Beschäftigte die Fehler von KI-Ausgaben übernehmen, die sie nicht prüfen können; die Basisphrase des Rechners für den Verlust durch Blackbox-KI mit seinen Listen und Texten"
+        },
+        "it": {
+          "name": "perdita da IA a scatola nera",
+          "description": "il PIL mondiale perso ogni anno perché i dipendenti riprendono gli errori dell'output dell'IA che non possono verificare; la frase base del calcolatore della perdita da IA a scatola nera con le sue liste e i suoi testi"
+        },
+        "fr": {
+          "name": "perte due à l'IA boîte noire",
+          "description": "le PIB mondial perdu chaque année parce que des employés reprennent les erreurs de sorties de l'IA qu'ils ne peuvent pas vérifier ; la phrase de base du calculateur de la perte due à l'IA boîte noire avec ses listes et ses textes"
+        },
+        "es": {
+          "name": "pérdida por IA de caja negra",
+          "description": "el PIB mundial perdido cada año porque los empleados asumen los errores de salidas de la IA que no pueden comprobar; la frase base de la calculadora de la pérdida por IA de caja negra con sus listas y textos"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失",
+          "description": "因员工照搬其无法核查的人工智能输出中的错误而每年损失的世界国内生产总值；黑箱人工智能损失计算器的基础短语，包含其列表和文本"
+        },
+        "ar": {
+          "name": "خسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "الناتج المحلي الإجمالي العالمي المفقود كل عام لأن الموظفين يتبنّون أخطاء مخرجات الذكاء الاصطناعي التي لا يستطيعون التحقق منها؛ العبارة الأساسية لحاسبة الخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود مع قوائمها ونصوصها"
+        }
+      }
     },
     {
       "name": "black-box AI loss 2026",
@@ -417,623 +489,2841 @@
       "from": "black-box AI loss",
       "verb": "kind of",
       "to": "example",
-      "view": "Calculator"
+      "view": "Calculator",
+      "translations": {
+        "de": {
+          "name": "Verlust durch Blackbox-KI 2026",
+          "description": "die Seitenphrase des Rechners für den Verlust durch Blackbox-KI, die die Listen und die Texte der Seite über den Verlust durch Blackbox-KI findet"
+        },
+        "it": {
+          "name": "perdita da IA a scatola nera 2026",
+          "description": "la frase della pagina del calcolatore della perdita da IA a scatola nera, che trova le liste e i testi della pagina tramite la perdita da IA a scatola nera"
+        },
+        "fr": {
+          "name": "perte due à l'IA boîte noire 2026",
+          "description": "la phrase de page du calculateur de la perte due à l'IA boîte noire, qui trouve les listes et les textes de la page par la perte due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "pérdida por IA de caja negra 2026",
+          "description": "la frase de página de la calculadora de la pérdida por IA de caja negra, que encuentra las listas y los textos de la página a través de la pérdida por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失 2026",
+          "description": "黑箱人工智能损失计算器的页面短语，通过黑箱人工智能损失查找页面的列表和文本"
+        },
+        "ar": {
+          "name": "خسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود 2026",
+          "description": "عبارة صفحة حاسبة الخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود، التي تجد قوائم الصفحة ونصوصها عبر الخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI loss calculator",
       "description": "the loss calculator makes the black-box AI row of the start page more precise by the potential loss of black-box AI",
       "from": "black-box AI loss 2026",
       "verb": "refines",
-      "to": "black-box AI"
+      "to": "black-box AI",
+      "translations": {
+        "de": {
+          "name": "Rechner für den Verlust durch Blackbox-KI",
+          "description": "der Verlustrechner präzisiert die Zeile Blackbox-KI der Startseite durch den potenziellen Verlust durch Blackbox-KI"
+        },
+        "it": {
+          "name": "calcolatore della perdita da IA a scatola nera",
+          "description": "il calcolatore della perdita precisa la riga dell'IA a scatola nera della pagina iniziale con la perdita potenziale da IA a scatola nera"
+        },
+        "fr": {
+          "name": "calculateur de la perte due à l'IA boîte noire",
+          "description": "le calculateur de perte précise la ligne de l'IA boîte noire de la page d'accueil par la perte potentielle due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "calculadora de la pérdida por IA de caja negra",
+          "description": "la calculadora de pérdidas precisa la fila de la IA de caja negra de la página de inicio mediante la pérdida potencial por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失计算器",
+          "description": "损失计算器通过黑箱人工智能造成的潜在损失，使首页黑箱人工智能行更加精确"
+        },
+        "ar": {
+          "name": "حاسبة الخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "تُدقّق حاسبة الخسارة صف الذكاء الاصطناعي ذي الصندوق الأسود في الصفحة الرئيسية من خلال الخسارة المحتملة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI loss calculator measure",
       "description": "the loss calculator explains the potential loss of the black-box AI row of the start page and not its potential gain",
       "from": "black-box AI loss 2026",
       "verb": "refines",
-      "to": "potential loss"
+      "to": "potential loss",
+      "translations": {
+        "de": {
+          "name": "Messgröße des Rechners für den Verlust durch Blackbox-KI",
+          "description": "der Verlustrechner erklärt den potenziellen Verlust der Zeile Blackbox-KI der Startseite und nicht ihren potenziellen Gewinn"
+        },
+        "it": {
+          "name": "grandezza del calcolatore della perdita da IA a scatola nera",
+          "description": "il calcolatore della perdita spiega la perdita potenziale della riga dell'IA a scatola nera della pagina iniziale e non il suo guadagno potenziale"
+        },
+        "fr": {
+          "name": "grandeur du calculateur de la perte due à l'IA boîte noire",
+          "description": "le calculateur de perte explique la perte potentielle de la ligne de l'IA boîte noire de la page d'accueil et non son gain potentiel"
+        },
+        "es": {
+          "name": "magnitud de la calculadora de la pérdida por IA de caja negra",
+          "description": "la calculadora de pérdidas explica la pérdida potencial de la fila de la IA de caja negra de la página de inicio y no su ganancia potencial"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失计算器度量",
+          "description": "损失计算器解释首页黑箱人工智能行的潜在损失，而非其潜在增益"
+        },
+        "ar": {
+          "name": "مقياس حاسبة الخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "تشرح حاسبة الخسارة الخسارة المحتملة لصف الذكاء الاصطناعي ذي الصندوق الأسود في الصفحة الرئيسية وليس مكسبها المحتمل"
+        }
+      }
     },
     {
       "name": "black-box AI loss user share",
       "description": "the share of the employees who intentionally use AI tools in their work, regularly or now and then",
       "from": "employee",
       "verb": "uses",
-      "to": "artificial intelligence"
+      "to": "artificial intelligence",
+      "translations": {
+        "de": {
+          "name": "Nutzeranteil des Verlusts durch Blackbox-KI",
+          "description": "der Anteil der Beschäftigten, die bei ihrer Arbeit bewusst KI-Werkzeuge nutzen, regelmäßig oder ab und zu"
+        },
+        "it": {
+          "name": "quota di utenti della perdita da IA a scatola nera",
+          "description": "la quota dei dipendenti che usano intenzionalmente strumenti di IA nel proprio lavoro, regolarmente o di tanto in tanto"
+        },
+        "fr": {
+          "name": "part d'utilisateurs de la perte due à l'IA boîte noire",
+          "description": "la part des employés qui utilisent intentionnellement des outils d'IA dans leur travail, régulièrement ou de temps en temps"
+        },
+        "es": {
+          "name": "cuota de usuarios de la pérdida por IA de caja negra",
+          "description": "la cuota de los empleados que usan intencionadamente herramientas de IA en su trabajo, de forma habitual o de vez en cuando"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失用户份额",
+          "description": "在工作中有意使用人工智能工具的员工份额，无论是经常使用还是偶尔使用"
+        },
+        "ar": {
+          "name": "حصة المستخدمين للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "حصة الموظفين الذين يستخدمون أدوات الذكاء الاصطناعي عمدًا في عملهم، بانتظام أو من حين لآخر"
+        }
+      }
     },
     {
       "name": "black-box AI loss mistake share",
       "description": "the share of the employees who use AI at work and report that they have made mistakes in their work due to AI",
       "from": "share",
       "verb": "of",
-      "to": "mistake due to black-box AI"
+      "to": "mistake due to black-box AI",
+      "translations": {
+        "de": {
+          "name": "Fehleranteil des Verlusts durch Blackbox-KI",
+          "description": "der Anteil der Beschäftigten, die KI bei der Arbeit nutzen und angeben, dass sie bei ihrer Arbeit KI-bedingte Fehler gemacht haben"
+        },
+        "it": {
+          "name": "quota di errori della perdita da IA a scatola nera",
+          "description": "la quota dei dipendenti che usano l'IA al lavoro e riferiscono di aver commesso errori nel proprio lavoro a causa dell'IA"
+        },
+        "fr": {
+          "name": "part d'erreurs de la perte due à l'IA boîte noire",
+          "description": "la part des employés qui utilisent l'IA au travail et déclarent avoir commis des erreurs dans leur travail à cause de l'IA"
+        },
+        "es": {
+          "name": "cuota de errores de la pérdida por IA de caja negra",
+          "description": "la cuota de los empleados que usan la IA en el trabajo y declaran haber cometido errores en su trabajo debido a la IA"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失失误份额",
+          "description": "在工作中使用人工智能并表示曾因人工智能而在工作中犯错的员工份额"
+        },
+        "ar": {
+          "name": "حصة الأخطاء للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "حصة الموظفين الذين يستخدمون الذكاء الاصطناعي في العمل ويُفيدون بأنهم ارتكبوا أخطاء في عملهم بسبب الذكاء الاصطناعي"
+        }
+      }
     },
     {
       "name": "black-box AI loss mistake damage",
       "description": "the share of the value of the work on a task outside the frontier of the AI that the mistakes due to AI destroy, e.g. by rework, wrong decisions and their consequences",
       "from": "mistake due to black-box AI",
       "verb": "can cause",
-      "to": "loss"
+      "to": "loss",
+      "translations": {
+        "de": {
+          "name": "Fehlerschaden des Verlusts durch Blackbox-KI",
+          "description": "der Anteil des Werts der Arbeit an einer Aufgabe außerhalb der Leistungsgrenze der KI, den die KI-bedingten Fehler zerstören, z. B. durch Nacharbeit, falsche Entscheidungen und deren Folgen"
+        },
+        "it": {
+          "name": "danno da errori della perdita da IA a scatola nera",
+          "description": "la quota del valore del lavoro su un compito al di fuori della frontiera dell'IA che gli errori dovuti all'IA distruggono, ad es. con rilavorazioni, decisioni sbagliate e le loro conseguenze"
+        },
+        "fr": {
+          "name": "dommage des erreurs de la perte due à l'IA boîte noire",
+          "description": "la part de la valeur du travail sur une tâche hors de la frontière de l'IA que les erreurs dues à l'IA détruisent, p. ex. par des reprises, des décisions erronées et leurs conséquences"
+        },
+        "es": {
+          "name": "daño por errores de la pérdida por IA de caja negra",
+          "description": "la cuota del valor del trabajo en una tarea fuera de la frontera de la IA que destruyen los errores debidos a la IA, p. ej. por repetición del trabajo, decisiones equivocadas y sus consecuencias"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失失误损害",
+          "description": "人工智能导致的失误所破坏的、在人工智能能力边界之外的任务上的工作价值份额，例如因返工、错误决定及其后果"
+        },
+        "ar": {
+          "name": "ضرر الأخطاء للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "حصة قيمة العمل في مهمة خارج حدود قدرات الذكاء الاصطناعي التي تدمرها الأخطاء الناجمة عن الذكاء الاصطناعي، مثلًا بإعادة العمل والقرارات الخاطئة وعواقبها"
+        }
+      }
     },
     {
       "name": "black-box AI loss outside frontier share",
       "description": "the share of the work of the employees with mistakes due to AI that is done on tasks outside the frontier of the AI",
       "from": "share",
       "verb": "of",
-      "to": "AI frontier"
+      "to": "AI frontier",
+      "translations": {
+        "de": {
+          "name": "Anteil außerhalb der Leistungsgrenze des Verlusts durch Blackbox-KI",
+          "description": "der Anteil der Arbeit der Beschäftigten mit KI-bedingten Fehlern, der auf Aufgaben außerhalb der Leistungsgrenze der KI entfällt"
+        },
+        "it": {
+          "name": "quota fuori dalla frontiera della perdita da IA a scatola nera",
+          "description": "la quota del lavoro dei dipendenti con errori dovuti all'IA che è svolta su compiti al di fuori della frontiera dell'IA"
+        },
+        "fr": {
+          "name": "part hors frontière de la perte due à l'IA boîte noire",
+          "description": "la part du travail des employés ayant commis des erreurs dues à l'IA qui est effectuée sur des tâches hors de la frontière de l'IA"
+        },
+        "es": {
+          "name": "cuota fuera de la frontera de la pérdida por IA de caja negra",
+          "description": "la cuota del trabajo de los empleados con errores debidos a la IA que se realiza en tareas fuera de la frontera de la IA"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失边界外份额",
+          "description": "因人工智能犯错的员工在人工智能能力边界之外的任务上完成的工作份额"
+        },
+        "ar": {
+          "name": "الحصة خارج الحدود للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "حصة عمل الموظفين الذين ارتكبوا أخطاء بسبب الذكاء الاصطناعي التي تُنجز في مهام خارج حدود قدرات الذكاء الاصطناعي"
+        }
+      }
     },
     {
       "name": "black-box AI loss exposed share",
       "description": "the share of the world GDP paid as labour income to the employees who make mistakes in their work due to AI: the labour share times the share of the employees who use AI times the share of them with mistakes",
       "from": "labour share",
       "verb": "of",
-      "to": "mistake due to black-box AI"
+      "to": "mistake due to black-box AI",
+      "translations": {
+        "de": {
+          "name": "exponierter Anteil des Verlusts durch Blackbox-KI",
+          "description": "der Anteil des Welt-BIP, der als Arbeitseinkommen an die Beschäftigten gezahlt wird, die bei ihrer Arbeit KI-bedingte Fehler machen: die Lohnquote mal der Anteil der Beschäftigten, die KI nutzen, mal der Anteil von ihnen mit Fehlern"
+        },
+        "it": {
+          "name": "quota esposta della perdita da IA a scatola nera",
+          "description": "la quota del PIL mondiale pagata come reddito da lavoro ai dipendenti che commettono errori nel proprio lavoro a causa dell'IA: la quota del lavoro per la quota dei dipendenti che usano l'IA per la quota di loro con errori"
+        },
+        "fr": {
+          "name": "part exposée de la perte due à l'IA boîte noire",
+          "description": "la part du PIB mondial versée comme revenu du travail aux employés qui commettent des erreurs dans leur travail à cause de l'IA : la part du travail multipliée par la part des employés qui utilisent l'IA, multipliée par la part d'entre eux ayant commis des erreurs"
+        },
+        "es": {
+          "name": "cuota expuesta de la pérdida por IA de caja negra",
+          "description": "la cuota del PIB mundial pagada como renta del trabajo a los empleados que cometen errores en su trabajo debido a la IA: la participación del trabajo multiplicada por la cuota de los empleados que usan la IA, multiplicada por la cuota de ellos con errores"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失暴露份额",
+          "description": "以劳动收入形式支付给因人工智能而在工作中犯错的员工的世界国内生产总值份额：劳动份额乘以使用人工智能的员工份额，再乘以其中犯错的份额"
+        },
+        "ar": {
+          "name": "الحصة المعرضة للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "حصة الناتج المحلي الإجمالي العالمي المدفوعة كدخل عمل للموظفين الذين يرتكبون أخطاء في عملهم بسبب الذكاء الاصطناعي: حصة العمل مضروبة في حصة الموظفين الذين يستخدمون الذكاء الاصطناعي، مضروبة في حصة من ارتكبوا منهم أخطاء"
+        }
+      }
     },
     {
       "name": "black-box AI loss GDP share",
       "description": "the black-box AI loss as share of the world GDP: the labour income of the employees with mistakes due to AI times the share of their work value that the mistakes destroy outside the AI frontier times the share of their work outside it",
       "from": "black-box AI loss",
       "verb": "per",
-      "to": "world GDP"
+      "to": "world GDP",
+      "translations": {
+        "de": {
+          "name": "BIP-Anteil des Verlusts durch Blackbox-KI",
+          "description": "der Verlust durch Blackbox-KI als Anteil am Welt-BIP: das Arbeitseinkommen der Beschäftigten mit KI-bedingten Fehlern mal der Anteil ihres Arbeitswerts, den die Fehler außerhalb der Leistungsgrenze der KI zerstören, mal der Anteil ihrer Arbeit außerhalb dieser Grenze"
+        },
+        "it": {
+          "name": "quota di PIL della perdita da IA a scatola nera",
+          "description": "la perdita da IA a scatola nera come quota del PIL mondiale: il reddito da lavoro dei dipendenti con errori dovuti all'IA per la quota del valore del loro lavoro che gli errori distruggono al di fuori della frontiera dell'IA per la quota del loro lavoro al di fuori di essa"
+        },
+        "fr": {
+          "name": "part du PIB de la perte due à l'IA boîte noire",
+          "description": "la perte due à l'IA boîte noire en part du PIB mondial : le revenu du travail des employés ayant commis des erreurs dues à l'IA, multiplié par la part de la valeur de leur travail que les erreurs détruisent hors de la frontière de l'IA, multipliée par la part de leur travail hors de celle-ci"
+        },
+        "es": {
+          "name": "cuota del PIB de la pérdida por IA de caja negra",
+          "description": "la pérdida por IA de caja negra como cuota del PIB mundial: la renta del trabajo de los empleados con errores debidos a la IA, multiplicada por la cuota del valor de su trabajo que los errores destruyen fuera de la frontera de la IA, multiplicada por la cuota de su trabajo fuera de ella"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失国内生产总值份额",
+          "description": "黑箱人工智能损失占世界国内生产总值的份额：因人工智能犯错的员工的劳动收入，乘以失误在人工智能能力边界之外所破坏的其工作价值份额，再乘以其在该边界之外的工作份额"
+        },
+        "ar": {
+          "name": "حصة الناتج المحلي الإجمالي للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "الخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود كحصة من الناتج المحلي الإجمالي العالمي: دخل العمل للموظفين الذين ارتكبوا أخطاء بسبب الذكاء الاصطناعي، مضروبًا في حصة قيمة عملهم التي تدمرها الأخطاء خارج حدود قدرات الذكاء الاصطناعي، مضروبًا في حصة عملهم خارج هذه الحدود"
+        }
+      }
     },
     {
       "name": "black-box AI loss per year",
       "description": "the potential loss of black-box AI in trillion EUR per year: the share of the world GDP lost times the world GDP",
       "from": "black-box AI loss",
       "verb": "kind of",
-      "to": "annual"
+      "to": "annual",
+      "translations": {
+        "de": {
+          "name": "Verlust durch Blackbox-KI pro Jahr",
+          "description": "der potenzielle Verlust durch Blackbox-KI in Billionen EUR pro Jahr: der verlorene Anteil des Welt-BIP mal das Welt-BIP"
+        },
+        "it": {
+          "name": "perdita da IA a scatola nera all'anno",
+          "description": "la perdita potenziale da IA a scatola nera in mila miliardi di EUR all'anno: la quota del PIL mondiale persa per il PIL mondiale"
+        },
+        "fr": {
+          "name": "perte due à l'IA boîte noire par an",
+          "description": "la perte potentielle due à l'IA boîte noire en billions d'EUR par an : la part du PIB mondial perdue multipliée par le PIB mondial"
+        },
+        "es": {
+          "name": "pérdida por IA de caja negra al año",
+          "description": "la pérdida potencial por IA de caja negra en billones de EUR al año: la cuota del PIB mundial perdida multiplicada por el PIB mundial"
+        },
+        "zh": {
+          "name": "黑箱人工智能年度损失",
+          "description": "黑箱人工智能每年造成的潜在损失，单位为万亿 EUR：损失的世界国内生产总值份额乘以世界国内生产总值"
+        },
+        "ar": {
+          "name": "خسارة سنوية بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "الخسارة المحتملة بسبب الذكاء الاصطناعي ذي الصندوق الأسود بتريليونات EUR سنويًا: حصة الناتج المحلي الإجمالي العالمي المفقودة مضروبة في الناتج المحلي الإجمالي العالمي"
+        }
+      }
     },
     {
       "name": "field black-box AI loss user share",
       "from": "black-box AI loss user share",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Nutzeranteil des Verlusts durch Blackbox-KI"
+        },
+        "it": {
+          "name": "campo quota di utenti della perdita da IA a scatola nera"
+        },
+        "fr": {
+          "name": "champ part d'utilisateurs de la perte due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "campo cuota de usuarios de la pérdida por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失用户份额字段"
+        },
+        "ar": {
+          "name": "حقل حصة المستخدمين للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "field black-box AI loss mistake share",
       "from": "black-box AI loss mistake share",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Fehleranteil des Verlusts durch Blackbox-KI"
+        },
+        "it": {
+          "name": "campo quota di errori della perdita da IA a scatola nera"
+        },
+        "fr": {
+          "name": "champ part d'erreurs de la perte due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "campo cuota de errores de la pérdida por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失失误份额字段"
+        },
+        "ar": {
+          "name": "حقل حصة الأخطاء للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "field black-box AI loss mistake damage",
       "from": "black-box AI loss mistake damage",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Fehlerschaden des Verlusts durch Blackbox-KI"
+        },
+        "it": {
+          "name": "campo danno da errori della perdita da IA a scatola nera"
+        },
+        "fr": {
+          "name": "champ dommage des erreurs de la perte due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "campo daño por errores de la pérdida por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失失误损害字段"
+        },
+        "ar": {
+          "name": "حقل ضرر الأخطاء للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "field black-box AI loss outside frontier share",
       "from": "black-box AI loss outside frontier share",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Anteil außerhalb der Leistungsgrenze des Verlusts durch Blackbox-KI"
+        },
+        "it": {
+          "name": "campo quota fuori dalla frontiera della perdita da IA a scatola nera"
+        },
+        "fr": {
+          "name": "champ part hors frontière de la perte due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "campo cuota fuera de la frontera de la pérdida por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失边界外份额字段"
+        },
+        "ar": {
+          "name": "حقل الحصة خارج الحدود للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI loss label",
       "description": "Potential loss of black-box AI",
       "from": "black-box AI loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung des Verlusts durch Blackbox-KI",
+          "description": "Potenzieller Verlust durch Blackbox-KI"
+        },
+        "it": {
+          "name": "etichetta della perdita da IA a scatola nera",
+          "description": "Perdita potenziale da IA a scatola nera"
+        },
+        "fr": {
+          "name": "libellé de la perte due à l'IA boîte noire",
+          "description": "Perte potentielle due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "etiqueta de la pérdida por IA de caja negra",
+          "description": "Pérdida potencial por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失标签",
+          "description": "黑箱人工智能造成的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية الخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "الخسارة المحتملة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI loss hint",
       "description": "The black-box AI row of the start page shows a potential loss of 0.45 trillion EUR per year: the world GDP of 110.05 trillion EUR times the 0.41 % that black-box AI costs. This page shows how the 0.41 % are built and lets you change the drivers.",
       "from": "black-box AI loss",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis des Verlusts durch Blackbox-KI",
+          "description": "Die Zeile Blackbox-KI der Startseite zeigt einen potenziellen Verlust von 0,45 Billionen EUR pro Jahr: das Welt-BIP von 110,05 Billionen EUR mal die 0,41 %, die Blackbox-KI kostet. Diese Seite zeigt, wie sich die 0,41 % zusammensetzen, und lässt Sie die Treiber ändern."
+        },
+        "it": {
+          "name": "suggerimento della perdita da IA a scatola nera",
+          "description": "La riga dell'IA a scatola nera della pagina iniziale mostra una perdita potenziale di 0,45 mila miliardi di EUR all'anno: il PIL mondiale di 110,05 mila miliardi di EUR per lo 0,41 % che costa l'IA a scatola nera. Questa pagina mostra come si compone lo 0,41 % e Le permette di modificarne i fattori."
+        },
+        "fr": {
+          "name": "indication de la perte due à l'IA boîte noire",
+          "description": "La ligne de l'IA boîte noire de la page d'accueil affiche une perte potentielle de 0,45 billion d'EUR par an : le PIB mondial de 110,05 billions d'EUR multiplié par les 0,41 % que coûte l'IA boîte noire. Cette page montre comment se composent les 0,41 % et vous permet d'en modifier les facteurs."
+        },
+        "es": {
+          "name": "indicación de la pérdida por IA de caja negra",
+          "description": "La fila de la IA de caja negra de la página de inicio muestra una pérdida potencial de 0,45 billones de EUR al año: el PIB mundial de 110,05 billones de EUR multiplicado por el 0,41 % que cuesta la IA de caja negra. Esta página muestra cómo se compone el 0,41 % y le permite cambiar los factores."
+        },
+        "zh": {
+          "name": "黑箱人工智能损失提示",
+          "description": "首页的黑箱人工智能行显示每年 0.45 万亿 EUR 的潜在损失：110.05 万亿 EUR 的世界国内生产总值乘以黑箱人工智能造成的 0.41%。本页展示这 0.41% 是如何构成的，并让您调整各驱动因素。"
+        },
+        "ar": {
+          "name": "تلميح الخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "يعرض صف الذكاء الاصطناعي ذي الصندوق الأسود في الصفحة الرئيسية خسارة محتملة قدرها 0.45 تريليون EUR سنويًا: الناتج المحلي الإجمالي العالمي البالغ 110.05 تريليون EUR مضروبًا في نسبة 0.41 % التي يكلّفها الذكاء الاصطناعي ذو الصندوق الأسود. تبيّن هذه الصفحة كيف تتكوّن نسبة 0.41 % وتتيح لك تغيير محركاتها."
+        }
+      }
     },
     {
       "name": "black-box AI loss more",
       "description": "How much do the errors of AI output that nobody can check cost the world economy each year? The loss arises where people take over AI output into their work: the largest global survey on AI at work finds that 73 % of the employees use AI tools in their work, 58 % on a regular basis, and that 56 % of them have made mistakes in their work due to AI, while 66 % have relied on AI output without evaluating it {source:Gillespie et al. (2025) Trust, attitudes and use of AI}. Their work is paid from the labour share of 52.3 % of the world income {source:ILO (2024) World Employment and Social Outlook September 2024 Update}. In a field experiment with 758 consultants, those with AI solved a task outside the frontier of the AI 19 percentage points less often correctly than those without AI {source:Dell'Acqua et al. (2023)}; the calculator takes this as the share of the work value that the mistakes destroy outside the frontier and assumes that 10 % of the work of these employees lies outside it. Times the world GDP of 2024 {source:IMF World Economic Outlook 2024} this gives the potential loss of black-box AI in trillion EUR per year, the number of the start page table. No study measures the share of the work outside the frontier yet; change it and the other drivers with the sliders.",
       "from": "black-box AI loss",
       "verb": "has a",
-      "to": "calculator more"
+      "to": "calculator more",
+      "translations": {
+        "de": {
+          "name": "Mehr zum Verlust durch Blackbox-KI",
+          "description": "Wie viel kosten die Fehler von KI-Ausgaben, die niemand prüfen kann, die Weltwirtschaft jedes Jahr? Der Verlust entsteht dort, wo Menschen KI-Ausgaben in ihre Arbeit übernehmen: Die größte globale Erhebung zu KI bei der Arbeit stellt fest, dass 73 % der Beschäftigten bei ihrer Arbeit KI-Werkzeuge nutzen, 58 % regelmäßig, und dass 56 % von ihnen bei ihrer Arbeit KI-bedingte Fehler gemacht haben, während sich 66 % auf KI-Ausgaben verlassen haben, ohne sie zu bewerten {source:Gillespie et al. (2025) Trust, attitudes and use of AI}. Ihre Arbeit wird aus der Lohnquote von 52,3 % des Welteinkommens bezahlt {source:ILO (2024) World Employment and Social Outlook September 2024 Update}. In einem Feldexperiment mit 758 Beratern lösten diejenigen mit KI eine Aufgabe außerhalb der Leistungsgrenze der KI um 19 Prozentpunkte seltener richtig als diejenigen ohne KI {source:Dell'Acqua et al. (2023)}; der Rechner nimmt dies als den Anteil des Arbeitswerts, den die Fehler außerhalb der Grenze zerstören, und nimmt an, dass 10 % der Arbeit dieser Beschäftigten außerhalb der Grenze liegen. Mal das Welt-BIP von 2024 {source:IWF-Weltwirtschaftsausblick 2024} ergibt dies den potenziellen Verlust durch Blackbox-KI in Billionen EUR pro Jahr, die Zahl der Tabelle der Startseite. Noch misst keine Studie den Anteil der Arbeit außerhalb der Grenze; ändern Sie ihn und die anderen Treiber mit den Schiebereglern."
+        },
+        "it": {
+          "name": "approfondimento sulla perdita da IA a scatola nera",
+          "description": "Quanto costano ogni anno all'economia mondiale gli errori dell'output dell'IA che nessuno può verificare? La perdita nasce dove le persone riprendono l'output dell'IA nel proprio lavoro: la più ampia indagine globale sull'IA al lavoro rileva che il 73 % dei dipendenti usa strumenti di IA nel proprio lavoro, il 58 % regolarmente, e che il 56 % di loro ha commesso errori nel proprio lavoro a causa dell'IA, mentre il 66 % si è affidato all'output dell'IA senza valutarlo {source:Gillespie et al. (2025) Trust, attitudes and use of AI}. Il loro lavoro è pagato con la quota del lavoro del 52,3 % del reddito mondiale {source:ILO (2024) World Employment and Social Outlook September 2024 Update}. In un esperimento sul campo con 758 consulenti, quelli con l'IA hanno risolto correttamente un compito al di fuori della frontiera dell'IA 19 punti percentuali meno spesso di quelli senza IA {source:Dell'Acqua et al. (2023)}; il calcolatore prende questo valore come la quota del valore del lavoro che gli errori distruggono al di fuori della frontiera e ipotizza che il 10 % del lavoro di questi dipendenti si trovi al di fuori di essa. Moltiplicato per il PIL mondiale del 2024 {source:FMI Prospettive dell'economia mondiale 2024} ciò dà la perdita potenziale da IA a scatola nera in mila miliardi di EUR all'anno, il numero della tabella della pagina iniziale. Nessuno studio misura ancora la quota del lavoro al di fuori della frontiera; la modifichi, insieme agli altri fattori, con i cursori."
+        },
+        "fr": {
+          "name": "en savoir plus sur la perte due à l'IA boîte noire",
+          "description": "Combien les erreurs des sorties de l'IA que personne ne peut vérifier coûtent-elles chaque année à l'économie mondiale ? La perte apparaît là où des personnes reprennent des sorties de l'IA dans leur travail : la plus grande enquête mondiale sur l'IA au travail constate que 73 % des employés utilisent des outils d'IA dans leur travail, 58 % de manière régulière, et que 56 % d'entre eux ont commis des erreurs dans leur travail à cause de l'IA, tandis que 66 % se sont fiés à des sorties de l'IA sans les évaluer {source:Gillespie et al. (2025) Trust, attitudes and use of AI}. Leur travail est rémunéré par la part du travail de 52,3 % du revenu mondial {source:ILO (2024) World Employment and Social Outlook September 2024 Update}. Dans une expérience de terrain avec 758 consultants, ceux qui disposaient de l'IA ont résolu correctement une tâche hors de la frontière de l'IA 19 points de pourcentage moins souvent que ceux sans IA {source:Dell'Acqua et al. (2023)} ; le calculateur retient ce chiffre comme la part de la valeur du travail que les erreurs détruisent hors de la frontière et suppose que 10 % du travail de ces employés se situe hors de celle-ci. Multiplié par le PIB mondial de 2024 {source:FMI Perspectives de l'économie mondiale 2024}, cela donne la perte potentielle due à l'IA boîte noire en billions d'EUR par an, le chiffre du tableau de la page d'accueil. Aucune étude ne mesure encore la part du travail hors de la frontière ; modifiez-la, ainsi que les autres facteurs, avec les curseurs."
+        },
+        "es": {
+          "name": "más sobre la pérdida por IA de caja negra",
+          "description": "¿Cuánto le cuestan cada año a la economía mundial los errores de las salidas de la IA que nadie puede comprobar? La pérdida surge donde las personas incorporan salidas de la IA a su trabajo: la mayor encuesta mundial sobre la IA en el trabajo constata que el 73 % de los empleados usa herramientas de IA en su trabajo, el 58 % de forma habitual, y que el 56 % de ellos ha cometido errores en su trabajo debido a la IA, mientras que el 66 % ha confiado en salidas de la IA sin evaluarlas {source:Gillespie et al. (2025) Trust, attitudes and use of AI}. Su trabajo se paga con la participación del trabajo del 52,3 % del ingreso mundial {source:ILO (2024) World Employment and Social Outlook September 2024 Update}. En un experimento de campo con 758 consultores, los que tenían IA resolvieron correctamente una tarea fuera de la frontera de la IA 19 puntos porcentuales menos a menudo que los que no la tenían {source:Dell'Acqua et al. (2023)}; la calculadora toma esto como la cuota del valor del trabajo que los errores destruyen fuera de la frontera y supone que el 10 % del trabajo de estos empleados se sitúa fuera de ella. Multiplicado por el PIB mundial de 2024 {source:FMI Perspectivas de la economía mundial 2024}, esto da la pérdida potencial por IA de caja negra en billones de EUR al año, la cifra de la tabla de la página de inicio. Ningún estudio mide todavía la cuota del trabajo fuera de la frontera; modifíquela, junto con los demás factores, con los controles deslizantes."
+        },
+        "zh": {
+          "name": "黑箱人工智能损失详情",
+          "description": "无人能够核查的人工智能输出中的错误每年给世界经济造成多少损失？损失产生于人们把人工智能输出纳入自己工作的地方：关于工作中人工智能的规模最大的全球调查发现，73% 的员工在工作中使用人工智能工具，58% 经常使用，其中 56% 曾因人工智能而在工作中犯错，而 66% 曾在未加评估的情况下依赖人工智能输出 {source:Gillespie et al. (2025) Trust, attitudes and use of AI}。他们的工作报酬来自占世界收入 52.3% 的劳动份额 {source:ILO (2024) World Employment and Social Outlook September 2024 Update}。在一项有 758 名顾问参与的实地实验中，使用人工智能的顾问正确完成一项人工智能能力边界之外任务的比例比不使用人工智能的顾问低 19 个百分点 {source:Dell'Acqua et al. (2023)}；本计算器将此作为失误在边界之外所破坏的工作价值份额，并假设这些员工 10% 的工作位于边界之外。乘以 2024 年世界国内生产总值 {source:国际货币基金组织《世界经济展望》2024}，即得出黑箱人工智能每年造成的潜在损失（单位为万亿 EUR），也就是首页表格中的数字。目前尚无研究测量边界之外的工作份额；您可以用滑块调整它和其他驱动因素。"
+        },
+        "ar": {
+          "name": "المزيد عن الخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "كم تكلّف أخطاء مخرجات الذكاء الاصطناعي التي لا يستطيع أحد التحقق منها الاقتصاد العالمي كل عام؟ تنشأ الخسارة حيث ينقل الناس مخرجات الذكاء الاصطناعي إلى عملهم: يجد أكبر مسح عالمي حول الذكاء الاصطناعي في العمل أن 73 % من الموظفين يستخدمون أدوات الذكاء الاصطناعي في عملهم، 58 % بانتظام، وأن 56 % منهم ارتكبوا أخطاء في عملهم بسبب الذكاء الاصطناعي، بينما اعتمد 66 % على مخرجات الذكاء الاصطناعي دون تقييمها {source:Gillespie et al. (2025) Trust, attitudes and use of AI}. ويُدفع أجر عملهم من حصة العمل البالغة 52.3 % من دخل العالم {source:ILO (2024) World Employment and Social Outlook September 2024 Update}. وفي تجربة ميدانية شملت 758 مستشارًا، حلّ المستشارون الذين يستخدمون الذكاء الاصطناعي مهمة خارج حدود قدرات الذكاء الاصطناعي حلًا صحيحًا بنسبة أقل بـ19 نقطة مئوية من الذين لا يستخدمونه {source:Dell'Acqua et al. (2023)}؛ وتعتبر الحاسبة ذلك حصة قيمة العمل التي تدمرها الأخطاء خارج هذه الحدود، وتفترض أن 10 % من عمل هؤلاء الموظفين يقع خارجها. وبضرب ذلك في الناتج المحلي الإجمالي العالمي لعام 2024 {source:صندوق النقد الدولي - آفاق الاقتصاد العالمي 2024} نحصل على الخسارة المحتملة بسبب الذكاء الاصطناعي ذي الصندوق الأسود بتريليونات EUR سنويًا، وهو رقم جدول الصفحة الرئيسية. ولا تقيس أي دراسة بعد حصة العمل خارج هذه الحدود؛ غيّرها وغيّر المحركات الأخرى باستخدام المنزلقات."
+        }
+      }
     },
     {
       "name": "black-box AI loss sources",
       "description": "{source:Gillespie et al. (2025) Trust, attitudes and use of AI}{source:Dell'Acqua et al. (2023)}{source:ILO (2024) World Employment and Social Outlook September 2024 Update}{source:IMF World Economic Outlook 2024}",
       "from": "black-box AI loss",
       "verb": "has a",
-      "to": "calculator sources"
+      "to": "calculator sources",
+      "translations": {
+        "de": {
+          "name": "Quellen des Verlusts durch Blackbox-KI",
+          "description": "{source:Gillespie et al. (2025) Trust, attitudes and use of AI}{source:Dell'Acqua et al. (2023)}{source:ILO (2024) World Employment and Social Outlook September 2024 Update}{source:IWF-Weltwirtschaftsausblick 2024}"
+        },
+        "it": {
+          "name": "fonti della perdita da IA a scatola nera",
+          "description": "{source:Gillespie et al. (2025) Trust, attitudes and use of AI}{source:Dell'Acqua et al. (2023)}{source:ILO (2024) World Employment and Social Outlook September 2024 Update}{source:FMI Prospettive dell'economia mondiale 2024}"
+        },
+        "fr": {
+          "name": "sources de la perte due à l'IA boîte noire",
+          "description": "{source:Gillespie et al. (2025) Trust, attitudes and use of AI}{source:Dell'Acqua et al. (2023)}{source:ILO (2024) World Employment and Social Outlook September 2024 Update}{source:FMI Perspectives de l'économie mondiale 2024}"
+        },
+        "es": {
+          "name": "fuentes de la pérdida por IA de caja negra",
+          "description": "{source:Gillespie et al. (2025) Trust, attitudes and use of AI}{source:Dell'Acqua et al. (2023)}{source:ILO (2024) World Employment and Social Outlook September 2024 Update}{source:FMI Perspectivas de la economía mundial 2024}"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失来源",
+          "description": "{source:Gillespie et al. (2025) Trust, attitudes and use of AI}{source:Dell'Acqua et al. (2023)}{source:ILO (2024) World Employment and Social Outlook September 2024 Update}{source:国际货币基金组织《世界经济展望》2024}"
+        },
+        "ar": {
+          "name": "مصادر الخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "{source:Gillespie et al. (2025) Trust, attitudes and use of AI}{source:Dell'Acqua et al. (2023)}{source:ILO (2024) World Employment and Social Outlook September 2024 Update}{source:صندوق النقد الدولي - آفاق الاقتصاد العالمي 2024}"
+        }
+      }
     },
     {
       "name": "black-box AI loss inputs",
       "from": "black-box AI loss",
       "verb": "has a",
-      "to": "calculator input"
+      "to": "calculator input",
+      "translations": {
+        "de": {
+          "name": "Eingaben des Verlusts durch Blackbox-KI"
+        },
+        "it": {
+          "name": "input della perdita da IA a scatola nera"
+        },
+        "fr": {
+          "name": "saisies de la perte due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "entradas de la pérdida por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失输入项"
+        },
+        "ar": {
+          "name": "مدخلات الخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI loss inputs label",
       "description": "Your assumptions",
       "from": "black-box AI loss inputs",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingaben des Verlusts durch Blackbox-KI",
+          "description": "Ihre Annahmen"
+        },
+        "it": {
+          "name": "etichetta degli input della perdita da IA a scatola nera",
+          "description": "Le Sue ipotesi"
+        },
+        "fr": {
+          "name": "libellé des saisies de la perte due à l'IA boîte noire",
+          "description": "Vos hypothèses"
+        },
+        "es": {
+          "name": "etiqueta de las entradas de la pérdida por IA de caja negra",
+          "description": "Sus supuestos"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失输入项标签",
+          "description": "您的假设"
+        },
+        "ar": {
+          "name": "تسمية مدخلات الخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "افتراضاتك"
+        }
+      }
     },
     {
       "name": "black-box AI loss input user share",
       "from": "black-box AI loss inputs",
       "verb": "has a",
-      "to": "black-box AI loss user share"
+      "to": "black-box AI loss user share",
+      "translations": {
+        "de": {
+          "name": "Eingabe Nutzeranteil des Verlusts durch Blackbox-KI"
+        },
+        "it": {
+          "name": "input quota di utenti della perdita da IA a scatola nera"
+        },
+        "fr": {
+          "name": "saisie part d'utilisateurs de la perte due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "entrada cuota de usuarios de la pérdida por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失用户份额输入项"
+        },
+        "ar": {
+          "name": "مدخل حصة المستخدمين للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI loss input user share label",
       "description": "Employees who use AI at work",
       "from": "black-box AI loss input user share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Nutzeranteil des Verlusts durch Blackbox-KI",
+          "description": "Beschäftigte, die KI bei der Arbeit nutzen"
+        },
+        "it": {
+          "name": "etichetta dell'input quota di utenti della perdita da IA a scatola nera",
+          "description": "Dipendenti che usano l'IA al lavoro"
+        },
+        "fr": {
+          "name": "libellé de la saisie part d'utilisateurs de la perte due à l'IA boîte noire",
+          "description": "Employés qui utilisent l'IA au travail"
+        },
+        "es": {
+          "name": "etiqueta de la entrada cuota de usuarios de la pérdida por IA de caja negra",
+          "description": "Empleados que usan la IA en el trabajo"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失用户份额输入项标签",
+          "description": "在工作中使用人工智能的员工"
+        },
+        "ar": {
+          "name": "تسمية مدخل حصة المستخدمين للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "الموظفون الذين يستخدمون الذكاء الاصطناعي في العمل"
+        }
+      }
     },
     {
       "name": "black-box AI loss input user share hint",
       "description": "73 % of the employees in 47 countries intentionally use AI tools in their work, 58 % on a regular basis and 31 % weekly or daily {source:Gillespie et al. (2025) Trust, attitudes and use of AI}",
       "from": "black-box AI loss input user share",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Nutzeranteil des Verlusts durch Blackbox-KI",
+          "description": "73 % der Beschäftigten in 47 Ländern nutzen bei ihrer Arbeit bewusst KI-Werkzeuge, 58 % regelmäßig und 31 % wöchentlich oder täglich {source:Gillespie et al. (2025) Trust, attitudes and use of AI}"
+        },
+        "it": {
+          "name": "suggerimento dell'input quota di utenti della perdita da IA a scatola nera",
+          "description": "Il 73 % dei dipendenti in 47 paesi usa intenzionalmente strumenti di IA nel proprio lavoro, il 58 % regolarmente e il 31 % settimanalmente o quotidianamente {source:Gillespie et al. (2025) Trust, attitudes and use of AI}"
+        },
+        "fr": {
+          "name": "indication de la saisie part d'utilisateurs de la perte due à l'IA boîte noire",
+          "description": "73 % des employés de 47 pays utilisent intentionnellement des outils d'IA dans leur travail, 58 % de manière régulière et 31 % chaque semaine ou chaque jour {source:Gillespie et al. (2025) Trust, attitudes and use of AI}"
+        },
+        "es": {
+          "name": "indicación de la entrada cuota de usuarios de la pérdida por IA de caja negra",
+          "description": "El 73 % de los empleados de 47 países usa intencionadamente herramientas de IA en su trabajo, el 58 % de forma habitual y el 31 % semanal o diariamente {source:Gillespie et al. (2025) Trust, attitudes and use of AI}"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失用户份额输入项提示",
+          "description": "47 个国家中 73% 的员工在工作中有意使用人工智能工具，58% 经常使用，31% 每周或每天使用 {source:Gillespie et al. (2025) Trust, attitudes and use of AI}"
+        },
+        "ar": {
+          "name": "تلميح مدخل حصة المستخدمين للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "يستخدم 73 % من الموظفين في 47 دولة أدوات الذكاء الاصطناعي عمدًا في عملهم، 58 % بانتظام و31 % أسبوعيًا أو يوميًا {source:Gillespie et al. (2025) Trust, attitudes and use of AI}"
+        }
+      }
     },
     {
       "name": "black-box AI loss input user share slider",
       "from": "black-box AI loss input user share",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Nutzeranteil des Verlusts durch Blackbox-KI"
+        },
+        "it": {
+          "name": "cursore dell'input quota di utenti della perdita da IA a scatola nera"
+        },
+        "fr": {
+          "name": "curseur de la saisie part d'utilisateurs de la perte due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "control deslizante de la entrada cuota de usuarios de la pérdida por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失用户份额输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل حصة المستخدمين للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI loss input user share tag",
       "description": "measured 58-73 %",
       "from": "black-box AI loss input user share",
       "verb": "has a",
-      "to": "calculator tag"
+      "to": "calculator tag",
+      "translations": {
+        "de": {
+          "name": "Markierung der Eingabe Nutzeranteil des Verlusts durch Blackbox-KI",
+          "description": "gemessen 58-73 %"
+        },
+        "it": {
+          "name": "contrassegno dell'input quota di utenti della perdita da IA a scatola nera",
+          "description": "misurato 58-73 %"
+        },
+        "fr": {
+          "name": "étiquette de la saisie part d'utilisateurs de la perte due à l'IA boîte noire",
+          "description": "mesuré 58-73 %"
+        },
+        "es": {
+          "name": "marca de la entrada cuota de usuarios de la pérdida por IA de caja negra",
+          "description": "medido 58-73 %"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失用户份额输入项标记",
+          "description": "实测 58-73%"
+        },
+        "ar": {
+          "name": "وسم مدخل حصة المستخدمين للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "مقيس 58-73 %"
+        }
+      }
     },
     {
       "name": "black-box AI loss input mistake share",
       "from": "black-box AI loss inputs",
       "verb": "has a",
-      "to": "black-box AI loss mistake share"
+      "to": "black-box AI loss mistake share",
+      "translations": {
+        "de": {
+          "name": "Eingabe Fehleranteil des Verlusts durch Blackbox-KI"
+        },
+        "it": {
+          "name": "input quota di errori della perdita da IA a scatola nera"
+        },
+        "fr": {
+          "name": "saisie part d'erreurs de la perte due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "entrada cuota de errores de la pérdida por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失失误份额输入项"
+        },
+        "ar": {
+          "name": "مدخل حصة الأخطاء للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI loss input mistake share label",
       "description": "AI users who made mistakes due to AI",
       "from": "black-box AI loss input mistake share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Fehleranteil des Verlusts durch Blackbox-KI",
+          "description": "KI-Nutzer mit KI-bedingten Fehlern"
+        },
+        "it": {
+          "name": "etichetta dell'input quota di errori della perdita da IA a scatola nera",
+          "description": "Utenti dell'IA che hanno commesso errori a causa dell'IA"
+        },
+        "fr": {
+          "name": "libellé de la saisie part d'erreurs de la perte due à l'IA boîte noire",
+          "description": "Utilisateurs de l'IA ayant commis des erreurs à cause de l'IA"
+        },
+        "es": {
+          "name": "etiqueta de la entrada cuota de errores de la pérdida por IA de caja negra",
+          "description": "Usuarios de IA que cometieron errores debido a la IA"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失失误份额输入项标签",
+          "description": "曾因人工智能犯错的人工智能用户"
+        },
+        "ar": {
+          "name": "تسمية مدخل حصة الأخطاء للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "مستخدمو الذكاء الاصطناعي الذين ارتكبوا أخطاء بسببه"
+        }
+      }
     },
     {
       "name": "black-box AI loss input mistake share hint",
       "description": "56 % of the employees who use AI report that they have made mistakes in their work due to AI, 31 % sometimes to very often and 25 % rarely {source:Gillespie et al. (2025) Trust, attitudes and use of AI}",
       "from": "black-box AI loss input mistake share",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Fehleranteil des Verlusts durch Blackbox-KI",
+          "description": "56 % der Beschäftigten, die KI nutzen, geben an, dass sie bei ihrer Arbeit KI-bedingte Fehler gemacht haben, 31 % manchmal bis sehr oft und 25 % selten {source:Gillespie et al. (2025) Trust, attitudes and use of AI}"
+        },
+        "it": {
+          "name": "suggerimento dell'input quota di errori della perdita da IA a scatola nera",
+          "description": "Il 56 % dei dipendenti che usano l'IA riferisce di aver commesso errori nel proprio lavoro a causa dell'IA, il 31 % da talvolta a molto spesso e il 25 % raramente {source:Gillespie et al. (2025) Trust, attitudes and use of AI}"
+        },
+        "fr": {
+          "name": "indication de la saisie part d'erreurs de la perte due à l'IA boîte noire",
+          "description": "56 % des employés qui utilisent l'IA déclarent avoir commis des erreurs dans leur travail à cause de l'IA, 31 % de parfois à très souvent et 25 % rarement {source:Gillespie et al. (2025) Trust, attitudes and use of AI}"
+        },
+        "es": {
+          "name": "indicación de la entrada cuota de errores de la pérdida por IA de caja negra",
+          "description": "El 56 % de los empleados que usan la IA declara haber cometido errores en su trabajo debido a la IA, el 31 % de a veces a muy a menudo y el 25 % rara vez {source:Gillespie et al. (2025) Trust, attitudes and use of AI}"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失失误份额输入项提示",
+          "description": "使用人工智能的员工中有 56% 表示曾因人工智能而在工作中犯错，其中 31% 有时到非常频繁，25% 很少 {source:Gillespie et al. (2025) Trust, attitudes and use of AI}"
+        },
+        "ar": {
+          "name": "تلميح مدخل حصة الأخطاء للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "أفاد 56 % من الموظفين الذين يستخدمون الذكاء الاصطناعي بأنهم ارتكبوا أخطاء في عملهم بسبب الذكاء الاصطناعي، 31 % أحيانًا إلى كثيرًا جدًا و25 % نادرًا {source:Gillespie et al. (2025) Trust, attitudes and use of AI}"
+        }
+      }
     },
     {
       "name": "black-box AI loss input mistake share slider",
       "from": "black-box AI loss input mistake share",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Fehleranteil des Verlusts durch Blackbox-KI"
+        },
+        "it": {
+          "name": "cursore dell'input quota di errori della perdita da IA a scatola nera"
+        },
+        "fr": {
+          "name": "curseur de la saisie part d'erreurs de la perte due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "control deslizante de la entrada cuota de errores de la pérdida por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失失误份额输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل حصة الأخطاء للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI loss input mistake share tag",
       "description": "measured 31-56 %",
       "from": "black-box AI loss input mistake share",
       "verb": "has a",
-      "to": "calculator tag"
+      "to": "calculator tag",
+      "translations": {
+        "de": {
+          "name": "Markierung der Eingabe Fehleranteil des Verlusts durch Blackbox-KI",
+          "description": "gemessen 31-56 %"
+        },
+        "it": {
+          "name": "contrassegno dell'input quota di errori della perdita da IA a scatola nera",
+          "description": "misurato 31-56 %"
+        },
+        "fr": {
+          "name": "étiquette de la saisie part d'erreurs de la perte due à l'IA boîte noire",
+          "description": "mesuré 31-56 %"
+        },
+        "es": {
+          "name": "marca de la entrada cuota de errores de la pérdida por IA de caja negra",
+          "description": "medido 31-56 %"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失失误份额输入项标记",
+          "description": "实测 31-56%"
+        },
+        "ar": {
+          "name": "وسم مدخل حصة الأخطاء للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "مقيس 31-56 %"
+        }
+      }
     },
     {
       "name": "black-box AI loss input mistake share order",
       "from": "black-box AI loss input mistake share",
       "verb": "is follower of",
-      "to": "black-box AI loss input user share"
+      "to": "black-box AI loss input user share",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Eingabe Fehleranteil des Verlusts durch Blackbox-KI"
+        },
+        "it": {
+          "name": "ordine dell'input quota di errori della perdita da IA a scatola nera"
+        },
+        "fr": {
+          "name": "ordre de la saisie part d'erreurs de la perte due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "orden de la entrada cuota de errores de la pérdida por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失失误份额输入项顺序"
+        },
+        "ar": {
+          "name": "ترتيب مدخل حصة الأخطاء للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI loss input mistake damage",
       "from": "black-box AI loss inputs",
       "verb": "has a",
-      "to": "black-box AI loss mistake damage"
+      "to": "black-box AI loss mistake damage",
+      "translations": {
+        "de": {
+          "name": "Eingabe Fehlerschaden des Verlusts durch Blackbox-KI"
+        },
+        "it": {
+          "name": "input danno da errori della perdita da IA a scatola nera"
+        },
+        "fr": {
+          "name": "saisie dommage des erreurs de la perte due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "entrada daño por errores de la pérdida por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失失误损害输入项"
+        },
+        "ar": {
+          "name": "مدخل ضرر الأخطاء للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI loss input mistake damage label",
       "description": "Work value destroyed by the mistakes",
       "from": "black-box AI loss input mistake damage",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Fehlerschaden des Verlusts durch Blackbox-KI",
+          "description": "Durch die Fehler zerstörter Arbeitswert"
+        },
+        "it": {
+          "name": "etichetta dell'input danno da errori della perdita da IA a scatola nera",
+          "description": "Valore del lavoro distrutto dagli errori"
+        },
+        "fr": {
+          "name": "libellé de la saisie dommage des erreurs de la perte due à l'IA boîte noire",
+          "description": "Valeur du travail détruite par les erreurs"
+        },
+        "es": {
+          "name": "etiqueta de la entrada daño por errores de la pérdida por IA de caja negra",
+          "description": "Valor del trabajo destruido por los errores"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失失误损害输入项标签",
+          "description": "失误所破坏的工作价值"
+        },
+        "ar": {
+          "name": "تسمية مدخل ضرر الأخطاء للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "قيمة العمل التي تدمرها الأخطاء"
+        }
+      }
     },
     {
       "name": "black-box AI loss input mistake damage hint",
       "description": "Share of the value of the work on a task outside the frontier of the AI that the mistakes destroy: consultants with AI solved such a task 19 percentage points less often correctly than consultants without AI {source:Dell'Acqua et al. (2023)}",
       "from": "black-box AI loss input mistake damage",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Fehlerschaden des Verlusts durch Blackbox-KI",
+          "description": "Anteil des Werts der Arbeit an einer Aufgabe außerhalb der Leistungsgrenze der KI, den die Fehler zerstören: Berater mit KI lösten eine solche Aufgabe um 19 Prozentpunkte seltener richtig als Berater ohne KI {source:Dell'Acqua et al. (2023)}"
+        },
+        "it": {
+          "name": "suggerimento dell'input danno da errori della perdita da IA a scatola nera",
+          "description": "Quota del valore del lavoro su un compito al di fuori della frontiera dell'IA che gli errori distruggono: i consulenti con l'IA hanno risolto correttamente un tale compito 19 punti percentuali meno spesso dei consulenti senza IA {source:Dell'Acqua et al. (2023)}"
+        },
+        "fr": {
+          "name": "indication de la saisie dommage des erreurs de la perte due à l'IA boîte noire",
+          "description": "Part de la valeur du travail sur une tâche hors de la frontière de l'IA que les erreurs détruisent : les consultants avec IA ont résolu correctement une telle tâche 19 points de pourcentage moins souvent que les consultants sans IA {source:Dell'Acqua et al. (2023)}"
+        },
+        "es": {
+          "name": "indicación de la entrada daño por errores de la pérdida por IA de caja negra",
+          "description": "Cuota del valor del trabajo en una tarea fuera de la frontera de la IA que destruyen los errores: los consultores con IA resolvieron correctamente una tarea así 19 puntos porcentuales menos a menudo que los consultores sin IA {source:Dell'Acqua et al. (2023)}"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失失误损害输入项提示",
+          "description": "失误所破坏的、在人工智能能力边界之外的任务上的工作价值份额：使用人工智能的顾问正确完成此类任务的比例比不使用人工智能的顾问低 19 个百分点 {source:Dell'Acqua et al. (2023)}"
+        },
+        "ar": {
+          "name": "تلميح مدخل ضرر الأخطاء للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "حصة قيمة العمل في مهمة خارج حدود قدرات الذكاء الاصطناعي التي تدمرها الأخطاء: حلّ المستشارون الذين يستخدمون الذكاء الاصطناعي مثل هذه المهمة حلًا صحيحًا بنسبة أقل بـ19 نقطة مئوية من المستشارين الذين لا يستخدمونه {source:Dell'Acqua et al. (2023)}"
+        }
+      }
     },
     {
       "name": "black-box AI loss input mistake damage slider",
       "from": "black-box AI loss input mistake damage",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Fehlerschaden des Verlusts durch Blackbox-KI"
+        },
+        "it": {
+          "name": "cursore dell'input danno da errori della perdita da IA a scatola nera"
+        },
+        "fr": {
+          "name": "curseur de la saisie dommage des erreurs de la perte due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "control deslizante de la entrada daño por errores de la pérdida por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失失误损害输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل ضرر الأخطاء للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI loss input mistake damage order",
       "from": "black-box AI loss input mistake damage",
       "verb": "is follower of",
-      "to": "black-box AI loss input mistake share"
+      "to": "black-box AI loss input mistake share",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Eingabe Fehlerschaden des Verlusts durch Blackbox-KI"
+        },
+        "it": {
+          "name": "ordine dell'input danno da errori della perdita da IA a scatola nera"
+        },
+        "fr": {
+          "name": "ordre de la saisie dommage des erreurs de la perte due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "orden de la entrada daño por errores de la pérdida por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失失误损害输入项顺序"
+        },
+        "ar": {
+          "name": "ترتيب مدخل ضرر الأخطاء للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI loss input outside frontier share",
       "from": "black-box AI loss inputs",
       "verb": "has a",
-      "to": "black-box AI loss outside frontier share"
+      "to": "black-box AI loss outside frontier share",
+      "translations": {
+        "de": {
+          "name": "Eingabe Anteil außerhalb der Leistungsgrenze des Verlusts durch Blackbox-KI"
+        },
+        "it": {
+          "name": "input quota fuori dalla frontiera della perdita da IA a scatola nera"
+        },
+        "fr": {
+          "name": "saisie part hors frontière de la perte due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "entrada cuota fuera de la frontera de la pérdida por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失边界外份额输入项"
+        },
+        "ar": {
+          "name": "مدخل الحصة خارج الحدود للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI loss input outside frontier share label",
       "description": "Work outside the AI frontier",
       "from": "black-box AI loss input outside frontier share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Anteil außerhalb der Leistungsgrenze des Verlusts durch Blackbox-KI",
+          "description": "Arbeit außerhalb der Leistungsgrenze der KI"
+        },
+        "it": {
+          "name": "etichetta dell'input quota fuori dalla frontiera della perdita da IA a scatola nera",
+          "description": "Lavoro al di fuori della frontiera dell'IA"
+        },
+        "fr": {
+          "name": "libellé de la saisie part hors frontière de la perte due à l'IA boîte noire",
+          "description": "Travail hors de la frontière de l'IA"
+        },
+        "es": {
+          "name": "etiqueta de la entrada cuota fuera de la frontera de la pérdida por IA de caja negra",
+          "description": "Trabajo fuera de la frontera de la IA"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失边界外份额输入项标签",
+          "description": "人工智能能力边界之外的工作"
+        },
+        "ar": {
+          "name": "تسمية مدخل الحصة خارج الحدود للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "العمل خارج حدود قدرات الذكاء الاصطناعي"
+        }
+      }
     },
     {
       "name": "black-box AI loss input outside frontier share hint",
       "description": "Share of the work of the employees with AI mistakes that is done on tasks outside the frontier of the AI, where the AI output looks right but is wrong; no study measures it, so 10 % is assumed",
       "from": "black-box AI loss input outside frontier share",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Anteil außerhalb der Leistungsgrenze des Verlusts durch Blackbox-KI",
+          "description": "Anteil der Arbeit der Beschäftigten mit KI-bedingten Fehlern, der auf Aufgaben außerhalb der Leistungsgrenze der KI entfällt, wo die KI-Ausgabe richtig aussieht, aber falsch ist; keine Studie misst ihn, daher werden 10 % angenommen"
+        },
+        "it": {
+          "name": "suggerimento dell'input quota fuori dalla frontiera della perdita da IA a scatola nera",
+          "description": "Quota del lavoro dei dipendenti con errori dovuti all'IA svolta su compiti al di fuori della frontiera dell'IA, dove l'output dell'IA sembra giusto ma è sbagliato; nessuno studio la misura, quindi si ipotizza il 10 %"
+        },
+        "fr": {
+          "name": "indication de la saisie part hors frontière de la perte due à l'IA boîte noire",
+          "description": "Part du travail des employés ayant commis des erreurs dues à l'IA qui est effectuée sur des tâches hors de la frontière de l'IA, où la sortie de l'IA semble juste mais est fausse ; aucune étude ne la mesure, on suppose donc 10 %"
+        },
+        "es": {
+          "name": "indicación de la entrada cuota fuera de la frontera de la pérdida por IA de caja negra",
+          "description": "Cuota del trabajo de los empleados con errores debidos a la IA que se realiza en tareas fuera de la frontera de la IA, donde la salida de la IA parece correcta pero es errónea; ningún estudio la mide, por lo que se supone un 10 %"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失边界外份额输入项提示",
+          "description": "因人工智能犯错的员工在人工智能能力边界之外的任务上完成的工作份额，在这些任务上人工智能的输出看似正确实则错误；由于没有研究对此进行测量，因此假设为 10%"
+        },
+        "ar": {
+          "name": "تلميح مدخل الحصة خارج الحدود للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "حصة عمل الموظفين الذين ارتكبوا أخطاء بسبب الذكاء الاصطناعي التي تُنجز في مهام خارج حدود قدرات الذكاء الاصطناعي، حيث تبدو مخرجات الذكاء الاصطناعي صحيحة لكنها خاطئة؛ لا تقيسها أي دراسة، لذا يُفترض أنها 10 %"
+        }
+      }
     },
     {
       "name": "black-box AI loss input outside frontier share slider",
       "from": "black-box AI loss input outside frontier share",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Anteil außerhalb der Leistungsgrenze des Verlusts durch Blackbox-KI"
+        },
+        "it": {
+          "name": "cursore dell'input quota fuori dalla frontiera della perdita da IA a scatola nera"
+        },
+        "fr": {
+          "name": "curseur de la saisie part hors frontière de la perte due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "control deslizante de la entrada cuota fuera de la frontera de la pérdida por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失边界外份额输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل الحصة خارج الحدود للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI loss input outside frontier share order",
       "from": "black-box AI loss input outside frontier share",
       "verb": "is follower of",
-      "to": "black-box AI loss input mistake damage"
+      "to": "black-box AI loss input mistake damage",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Eingabe Anteil außerhalb der Leistungsgrenze des Verlusts durch Blackbox-KI"
+        },
+        "it": {
+          "name": "ordine dell'input quota fuori dalla frontiera della perdita da IA a scatola nera"
+        },
+        "fr": {
+          "name": "ordre de la saisie part hors frontière de la perte due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "orden de la entrada cuota fuera de la frontera de la pérdida por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失边界外份额输入项顺序"
+        },
+        "ar": {
+          "name": "ترتيب مدخل الحصة خارج الحدود للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI loss assumptions",
       "from": "black-box AI loss",
       "verb": "has a",
-      "to": "calculator assumption"
+      "to": "calculator assumption",
+      "translations": {
+        "de": {
+          "name": "Annahmen des Verlusts durch Blackbox-KI"
+        },
+        "it": {
+          "name": "ipotesi della perdita da IA a scatola nera"
+        },
+        "fr": {
+          "name": "hypothèses de la perte due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "supuestos de la pérdida por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失假设"
+        },
+        "ar": {
+          "name": "افتراضات الخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI loss assumptions label",
       "description": "Assumptions",
       "from": "black-box AI loss assumptions",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Annahmen des Verlusts durch Blackbox-KI",
+          "description": "Annahmen"
+        },
+        "it": {
+          "name": "etichetta delle ipotesi della perdita da IA a scatola nera",
+          "description": "Ipotesi"
+        },
+        "fr": {
+          "name": "libellé des hypothèses de la perte due à l'IA boîte noire",
+          "description": "Hypothèses"
+        },
+        "es": {
+          "name": "etiqueta de los supuestos de la pérdida por IA de caja negra",
+          "description": "Supuestos"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失假设标签",
+          "description": "假设"
+        },
+        "ar": {
+          "name": "تسمية افتراضات الخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "الافتراضات"
+        }
+      }
     },
     {
       "name": "black-box AI loss assumption labour share",
       "from": "black-box AI loss assumptions",
       "verb": "has a",
-      "to": "labour share"
+      "to": "labour share",
+      "translations": {
+        "de": {
+          "name": "Annahme Lohnquote des Verlusts durch Blackbox-KI"
+        },
+        "it": {
+          "name": "ipotesi quota del lavoro della perdita da IA a scatola nera"
+        },
+        "fr": {
+          "name": "hypothèse part du travail de la perte due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "supuesto participación del trabajo de la pérdida por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失劳动份额假设"
+        },
+        "ar": {
+          "name": "افتراض حصة العمل للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI loss assumption labour share label",
       "description": "Labour income share of the world 2024",
       "from": "black-box AI loss assumption labour share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Annahme Lohnquote des Verlusts durch Blackbox-KI",
+          "description": "Lohnquote der Welt 2024"
+        },
+        "it": {
+          "name": "etichetta dell'ipotesi quota del lavoro della perdita da IA a scatola nera",
+          "description": "Quota mondiale del reddito da lavoro 2024"
+        },
+        "fr": {
+          "name": "libellé de l'hypothèse part du travail de la perte due à l'IA boîte noire",
+          "description": "Part mondiale du revenu du travail 2024"
+        },
+        "es": {
+          "name": "etiqueta del supuesto participación del trabajo de la pérdida por IA de caja negra",
+          "description": "Participación mundial de las rentas del trabajo 2024"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失劳动份额假设标签",
+          "description": "2024 年世界劳动收入份额"
+        },
+        "ar": {
+          "name": "تسمية افتراض حصة العمل للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "حصة دخل العمل في العالم 2024"
+        }
+      }
     },
     {
       "name": "black-box AI loss assumption labour share hint",
       "description": "The share of the world income that employed persons earn by their work, 52.9 % in 2019 and 52.3 % since 2022 {source:ILO (2024) World Employment and Social Outlook September 2024 Update}",
       "from": "black-box AI loss assumption labour share",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Annahme Lohnquote des Verlusts durch Blackbox-KI",
+          "description": "Der Anteil am Welteinkommen, den Erwerbstätige durch ihre Arbeit verdienen, 52,9 % im Jahr 2019 und 52,3 % seit 2022 {source:ILO (2024) World Employment and Social Outlook September 2024 Update}"
+        },
+        "it": {
+          "name": "suggerimento dell'ipotesi quota del lavoro della perdita da IA a scatola nera",
+          "description": "La quota del reddito mondiale che gli occupati guadagnano con il proprio lavoro, il 52,9 % nel 2019 e il 52,3 % dal 2022 {source:ILO (2024) World Employment and Social Outlook September 2024 Update}"
+        },
+        "fr": {
+          "name": "indication de l'hypothèse part du travail de la perte due à l'IA boîte noire",
+          "description": "La part du revenu mondial que les personnes occupées gagnent par leur travail, 52,9 % en 2019 et 52,3 % depuis 2022 {source:ILO (2024) World Employment and Social Outlook September 2024 Update}"
+        },
+        "es": {
+          "name": "indicación del supuesto participación del trabajo de la pérdida por IA de caja negra",
+          "description": "La parte del ingreso mundial que las personas ocupadas obtienen con su trabajo, el 52,9 % en 2019 y el 52,3 % desde 2022 {source:ILO (2024) World Employment and Social Outlook September 2024 Update}"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失劳动份额假设提示",
+          "description": "就业者通过工作获得的世界收入份额，2019 年为 52.9%，自 2022 年起为 52.3% {source:ILO (2024) World Employment and Social Outlook September 2024 Update}"
+        },
+        "ar": {
+          "name": "تلميح افتراض حصة العمل للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "حصة دخل العالم التي يكسبها العاملون من عملهم، 52.9 % في 2019 و52.3 % منذ 2022 {source:ILO (2024) World Employment and Social Outlook September 2024 Update}"
+        }
+      }
     },
     {
       "name": "black-box AI loss assumption world GDP",
       "from": "black-box AI loss assumptions",
       "verb": "has a",
-      "to": "world GDP"
+      "to": "world GDP",
+      "translations": {
+        "de": {
+          "name": "Annahme Welt-BIP des Verlusts durch Blackbox-KI"
+        },
+        "it": {
+          "name": "ipotesi PIL mondiale della perdita da IA a scatola nera"
+        },
+        "fr": {
+          "name": "hypothèse PIB mondial de la perte due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "supuesto PIB mundial de la pérdida por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失世界国内生产总值假设"
+        },
+        "ar": {
+          "name": "افتراض الناتج المحلي الإجمالي العالمي للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI loss assumption world GDP label",
       "description": "World GDP 2024",
       "from": "black-box AI loss assumption world GDP",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Annahme Welt-BIP des Verlusts durch Blackbox-KI",
+          "description": "Welt-BIP 2024"
+        },
+        "it": {
+          "name": "etichetta dell'ipotesi PIL mondiale della perdita da IA a scatola nera",
+          "description": "PIL mondiale 2024"
+        },
+        "fr": {
+          "name": "libellé de l'hypothèse PIB mondial de la perte due à l'IA boîte noire",
+          "description": "PIB mondial 2024"
+        },
+        "es": {
+          "name": "etiqueta del supuesto PIB mundial de la pérdida por IA de caja negra",
+          "description": "PIB mundial 2024"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失世界国内生产总值假设标签",
+          "description": "2024 年世界国内生产总值"
+        },
+        "ar": {
+          "name": "تسمية افتراض الناتج المحلي الإجمالي العالمي للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "الناتج المحلي الإجمالي العالمي 2024"
+        }
+      }
     },
     {
       "name": "black-box AI loss assumption world GDP hint",
       "description": "Trillion EUR; the IMF value of 2024 that the start page uses for every problem, which the IMF states in US dollars {source:IMF World Economic Outlook 2024}",
       "from": "black-box AI loss assumption world GDP",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Annahme Welt-BIP des Verlusts durch Blackbox-KI",
+          "description": "Billionen EUR; der IWF-Wert von 2024, den die Startseite für jedes Problem verwendet und den der IWF in US-Dollar angibt {source:IWF-Weltwirtschaftsausblick 2024}"
+        },
+        "it": {
+          "name": "suggerimento dell'ipotesi PIL mondiale della perdita da IA a scatola nera",
+          "description": "Mila miliardi di EUR; il valore dell'FMI del 2024 che la pagina iniziale usa per ogni problema e che l'FMI esprime in dollari USA {source:FMI Prospettive dell'economia mondiale 2024}"
+        },
+        "fr": {
+          "name": "indication de l'hypothèse PIB mondial de la perte due à l'IA boîte noire",
+          "description": "Billions d'EUR ; la valeur du FMI de 2024 que la page d'accueil utilise pour chaque problème et que le FMI exprime en dollars américains {source:FMI Perspectives de l'économie mondiale 2024}"
+        },
+        "es": {
+          "name": "indicación del supuesto PIB mundial de la pérdida por IA de caja negra",
+          "description": "Billones de EUR; el valor del FMI de 2024 que la página de inicio usa para cada problema y que el FMI expresa en dólares estadounidenses {source:FMI Perspectivas de la economía mundial 2024}"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失世界国内生产总值假设提示",
+          "description": "万亿 EUR；首页对每个问题都使用的国际货币基金组织 2024 年数值，国际货币基金组织以美元表示该数值 {source:国际货币基金组织《世界经济展望》2024}"
+        },
+        "ar": {
+          "name": "تلميح افتراض الناتج المحلي الإجمالي العالمي للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "تريليون EUR؛ قيمة صندوق النقد الدولي لعام 2024 التي تستخدمها الصفحة الرئيسية لكل مشكلة، والتي يذكرها صندوق النقد الدولي بالدولار الأمريكي {source:صندوق النقد الدولي - آفاق الاقتصاد العالمي 2024}"
+        }
+      }
     },
     {
       "name": "black-box AI loss assumption world GDP order",
       "from": "black-box AI loss assumption world GDP",
       "verb": "is follower of",
-      "to": "black-box AI loss assumption labour share"
+      "to": "black-box AI loss assumption labour share",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Annahme Welt-BIP des Verlusts durch Blackbox-KI"
+        },
+        "it": {
+          "name": "ordine dell'ipotesi PIL mondiale della perdita da IA a scatola nera"
+        },
+        "fr": {
+          "name": "ordre de l'hypothèse PIB mondial de la perte due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "orden del supuesto PIB mundial de la pérdida por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失世界国内生产总值假设顺序"
+        },
+        "ar": {
+          "name": "ترتيب افتراض الناتج المحلي الإجمالي العالمي للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI loss headline",
       "from": "black-box AI loss",
       "verb": "has a",
-      "to": "calculator headline"
+      "to": "calculator headline",
+      "translations": {
+        "de": {
+          "name": "Überschrift des Verlusts durch Blackbox-KI"
+        },
+        "it": {
+          "name": "titolo della perdita da IA a scatola nera"
+        },
+        "fr": {
+          "name": "titre de la perte due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "titular de la pérdida por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失标题"
+        },
+        "ar": {
+          "name": "العنوان الرئيسي للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI loss headline label",
       "description": "Potential loss of black-box AI per year",
       "from": "black-box AI loss headline",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift des Verlusts durch Blackbox-KI",
+          "description": "Potenzieller Verlust durch Blackbox-KI pro Jahr"
+        },
+        "it": {
+          "name": "etichetta del titolo della perdita da IA a scatola nera",
+          "description": "Perdita potenziale da IA a scatola nera all'anno"
+        },
+        "fr": {
+          "name": "libellé du titre de la perte due à l'IA boîte noire",
+          "description": "Perte potentielle due à l'IA boîte noire par an"
+        },
+        "es": {
+          "name": "etiqueta del titular de la pérdida por IA de caja negra",
+          "description": "Pérdida potencial por IA de caja negra al año"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失标题标签",
+          "description": "黑箱人工智能每年造成的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية العنوان الرئيسي للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "الخسارة المحتملة بسبب الذكاء الاصطناعي ذي الصندوق الأسود سنويًا"
+        }
+      }
     },
     {
       "name": "black-box AI loss headline hint",
       "description": "{result:black-box AI loss user share:0} % of the employees use AI at work and {result:black-box AI loss mistake share:0} % of them have made mistakes in their work due to AI; with the labour share of {result:labour share:1} % these employees earn {result:black-box AI loss exposed share:1} % of the world GDP. If the mistakes destroy {result:black-box AI loss mistake damage:0} % of the value of their work outside the AI frontier and {result:black-box AI loss outside frontier share:0} % of their work lies outside it, the world loses {result:black-box AI loss GDP share:2} % of its GDP or {result:black-box AI loss per year:2} trillion EUR per year. The start page table shows 0.45 trillion EUR per year, the world GDP of 110.05 trillion EUR times 0.41 %.",
       "from": "black-box AI loss headline",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Überschrift des Verlusts durch Blackbox-KI",
+          "description": "{result:Nutzeranteil des Verlusts durch Blackbox-KI:0} % der Beschäftigten nutzen KI bei der Arbeit, und {result:Fehleranteil des Verlusts durch Blackbox-KI:0} % von ihnen haben bei ihrer Arbeit KI-bedingte Fehler gemacht; bei einer Lohnquote von {result:Lohnquote:1} % verdienen diese Beschäftigten {result:exponierter Anteil des Verlusts durch Blackbox-KI:1} % des Welt-BIP. Wenn die Fehler {result:Fehlerschaden des Verlusts durch Blackbox-KI:0} % des Werts ihrer Arbeit außerhalb der Leistungsgrenze der KI zerstören und {result:Anteil außerhalb der Leistungsgrenze des Verlusts durch Blackbox-KI:0} % ihrer Arbeit außerhalb dieser Grenze liegen, verliert die Welt {result:BIP-Anteil des Verlusts durch Blackbox-KI:2} % ihres BIP oder {result:Verlust durch Blackbox-KI pro Jahr:2} Billionen EUR pro Jahr. Die Tabelle der Startseite zeigt 0,45 Billionen EUR pro Jahr, das Welt-BIP von 110,05 Billionen EUR mal 0,41 %."
+        },
+        "it": {
+          "name": "suggerimento del titolo della perdita da IA a scatola nera",
+          "description": "Il {result:quota di utenti della perdita da IA a scatola nera:0} % dei dipendenti usa l'IA al lavoro e il {result:quota di errori della perdita da IA a scatola nera:0} % di loro ha commesso errori nel proprio lavoro a causa dell'IA; con una quota del lavoro del {result:quota del lavoro:1} % questi dipendenti guadagnano il {result:quota esposta della perdita da IA a scatola nera:1} % del PIL mondiale. Se gli errori distruggono il {result:danno da errori della perdita da IA a scatola nera:0} % del valore del loro lavoro al di fuori della frontiera dell'IA e il {result:quota fuori dalla frontiera della perdita da IA a scatola nera:0} % del loro lavoro si trova al di fuori di essa, il mondo perde il {result:quota di PIL della perdita da IA a scatola nera:2} % del suo PIL ovvero {result:perdita da IA a scatola nera all'anno:2} mila miliardi di EUR all'anno. La tabella della pagina iniziale mostra 0,45 mila miliardi di EUR all'anno, il PIL mondiale di 110,05 mila miliardi di EUR per lo 0,41 %."
+        },
+        "fr": {
+          "name": "indication du titre de la perte due à l'IA boîte noire",
+          "description": "{result:part d'utilisateurs de la perte due à l'IA boîte noire:0} % des employés utilisent l'IA au travail et {result:part d'erreurs de la perte due à l'IA boîte noire:0} % d'entre eux ont commis des erreurs dans leur travail à cause de l'IA ; avec une part du travail de {result:part du travail:1} %, ces employés gagnent {result:part exposée de la perte due à l'IA boîte noire:1} % du PIB mondial. Si les erreurs détruisent {result:dommage des erreurs de la perte due à l'IA boîte noire:0} % de la valeur de leur travail hors de la frontière de l'IA et que {result:part hors frontière de la perte due à l'IA boîte noire:0} % de leur travail se situe hors de celle-ci, le monde perd {result:part du PIB de la perte due à l'IA boîte noire:2} % de son PIB, soit {result:perte due à l'IA boîte noire par an:2} billions d'EUR par an. Le tableau de la page d'accueil affiche 0,45 billion d'EUR par an, le PIB mondial de 110,05 billions d'EUR multiplié par 0,41 %."
+        },
+        "es": {
+          "name": "indicación del titular de la pérdida por IA de caja negra",
+          "description": "El {result:cuota de usuarios de la pérdida por IA de caja negra:0} % de los empleados usa la IA en el trabajo y el {result:cuota de errores de la pérdida por IA de caja negra:0} % de ellos ha cometido errores en su trabajo debido a la IA; con una participación del trabajo del {result:participación del trabajo:1} %, estos empleados ganan el {result:cuota expuesta de la pérdida por IA de caja negra:1} % del PIB mundial. Si los errores destruyen el {result:daño por errores de la pérdida por IA de caja negra:0} % del valor de su trabajo fuera de la frontera de la IA y el {result:cuota fuera de la frontera de la pérdida por IA de caja negra:0} % de su trabajo se sitúa fuera de ella, el mundo pierde el {result:cuota del PIB de la pérdida por IA de caja negra:2} % de su PIB, o {result:pérdida por IA de caja negra al año:2} billones de EUR al año. La tabla de la página de inicio muestra 0,45 billones de EUR al año, el PIB mundial de 110,05 billones de EUR multiplicado por el 0,41 %."
+        },
+        "zh": {
+          "name": "黑箱人工智能损失标题提示",
+          "description": "{result:黑箱人工智能损失用户份额:0}% 的员工在工作中使用人工智能，其中 {result:黑箱人工智能损失失误份额:0}% 曾因人工智能而在工作中犯错；按 {result:劳动份额:1}% 的劳动份额计算，这些员工获得世界国内生产总值的 {result:黑箱人工智能损失暴露份额:1}%。如果这些失误破坏了他们在人工智能能力边界之外的工作价值的 {result:黑箱人工智能损失失误损害:0}%，且他们 {result:黑箱人工智能损失边界外份额:0}% 的工作位于该边界之外，世界就会损失其国内生产总值的 {result:黑箱人工智能损失国内生产总值份额:2}%，即每年 {result:黑箱人工智能年度损失:2} 万亿 EUR。首页表格显示每年 0.45 万亿 EUR，即 110.05 万亿 EUR 的世界国内生产总值乘以 0.41%。"
+        },
+        "ar": {
+          "name": "تلميح العنوان الرئيسي للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "يستخدم {result:حصة المستخدمين للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود:0} % من الموظفين الذكاء الاصطناعي في العمل، وارتكب {result:حصة الأخطاء للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود:0} % منهم أخطاء في عملهم بسبب الذكاء الاصطناعي؛ ومع حصة عمل تبلغ {result:حصة العمل:1} % يكسب هؤلاء الموظفون {result:الحصة المعرضة للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود:1} % من الناتج المحلي الإجمالي العالمي. وإذا دمرت الأخطاء {result:ضرر الأخطاء للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود:0} % من قيمة عملهم خارج حدود قدرات الذكاء الاصطناعي وكان {result:الحصة خارج الحدود للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود:0} % من عملهم يقع خارجها، يخسر العالم {result:حصة الناتج المحلي الإجمالي للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود:2} % من ناتجه المحلي الإجمالي أو {result:خسارة سنوية بسبب الذكاء الاصطناعي ذي الصندوق الأسود:2} تريليون EUR سنويًا. ويعرض جدول الصفحة الرئيسية 0.45 تريليون EUR سنويًا، أي الناتج المحلي الإجمالي العالمي البالغ 110.05 تريليون EUR مضروبًا في 0.41 %."
+        }
+      }
     },
     {
       "name": "black-box AI loss headline per year",
       "from": "black-box AI loss headline",
       "verb": "with",
-      "to": "black-box AI loss per year"
+      "to": "black-box AI loss per year",
+      "translations": {
+        "de": {
+          "name": "Überschrift Jahreswert des Verlusts durch Blackbox-KI"
+        },
+        "it": {
+          "name": "titolo valore annuo della perdita da IA a scatola nera"
+        },
+        "fr": {
+          "name": "titre valeur annuelle de la perte due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "titular valor anual de la pérdida por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失标题年度值"
+        },
+        "ar": {
+          "name": "العنوان الرئيسي للقيمة السنوية للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI loss headline per year label",
       "description": "Trillion EUR per year",
       "from": "black-box AI loss headline per year",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift Jahreswert des Verlusts durch Blackbox-KI",
+          "description": "Billionen EUR pro Jahr"
+        },
+        "it": {
+          "name": "etichetta del titolo valore annuo della perdita da IA a scatola nera",
+          "description": "Mila miliardi di EUR all'anno"
+        },
+        "fr": {
+          "name": "libellé du titre valeur annuelle de la perte due à l'IA boîte noire",
+          "description": "Billions d'EUR par an"
+        },
+        "es": {
+          "name": "etiqueta del titular valor anual de la pérdida por IA de caja negra",
+          "description": "Billones de EUR al año"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失标题年度值标签",
+          "description": "每年万亿 EUR"
+        },
+        "ar": {
+          "name": "تسمية العنوان الرئيسي للقيمة السنوية للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "تريليون EUR سنويًا"
+        }
+      }
     },
     {
       "name": "black-box AI loss headline GDP share",
       "from": "black-box AI loss headline",
       "verb": "with",
-      "to": "black-box AI loss GDP share"
+      "to": "black-box AI loss GDP share",
+      "translations": {
+        "de": {
+          "name": "Überschrift BIP-Anteil des Verlusts durch Blackbox-KI"
+        },
+        "it": {
+          "name": "titolo quota di PIL della perdita da IA a scatola nera"
+        },
+        "fr": {
+          "name": "titre part du PIB de la perte due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "titular cuota del PIB de la pérdida por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失标题国内生产总值份额"
+        },
+        "ar": {
+          "name": "العنوان الرئيسي لحصة الناتج المحلي الإجمالي للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI loss headline GDP share label",
       "description": "Share of the world GDP",
       "from": "black-box AI loss headline GDP share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift BIP-Anteil des Verlusts durch Blackbox-KI",
+          "description": "Anteil am Welt-BIP"
+        },
+        "it": {
+          "name": "etichetta del titolo quota di PIL della perdita da IA a scatola nera",
+          "description": "Quota del PIL mondiale"
+        },
+        "fr": {
+          "name": "libellé du titre part du PIB de la perte due à l'IA boîte noire",
+          "description": "Part du PIB mondial"
+        },
+        "es": {
+          "name": "etiqueta del titular cuota del PIB de la pérdida por IA de caja negra",
+          "description": "Cuota del PIB mundial"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失标题国内生产总值份额标签",
+          "description": "占世界国内生产总值的份额"
+        },
+        "ar": {
+          "name": "تسمية العنوان الرئيسي لحصة الناتج المحلي الإجمالي للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "الحصة من الناتج المحلي الإجمالي العالمي"
+        }
+      }
     },
     {
       "name": "black-box AI loss headline GDP share order",
       "from": "black-box AI loss headline GDP share",
       "verb": "is follower of",
-      "to": "black-box AI loss headline per year"
+      "to": "black-box AI loss headline per year",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Überschrift BIP-Anteil des Verlusts durch Blackbox-KI"
+        },
+        "it": {
+          "name": "ordine del titolo quota di PIL della perdita da IA a scatola nera"
+        },
+        "fr": {
+          "name": "ordre du titre part du PIB de la perte due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "orden del titular cuota del PIB de la pérdida por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失标题国内生产总值份额顺序"
+        },
+        "ar": {
+          "name": "ترتيب العنوان الرئيسي لحصة الناتج المحلي الإجمالي للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI loss headline exposed share",
       "from": "black-box AI loss headline",
       "verb": "with",
-      "to": "black-box AI loss exposed share"
+      "to": "black-box AI loss exposed share",
+      "translations": {
+        "de": {
+          "name": "Überschrift exponierter Anteil des Verlusts durch Blackbox-KI"
+        },
+        "it": {
+          "name": "titolo quota esposta della perdita da IA a scatola nera"
+        },
+        "fr": {
+          "name": "titre part exposée de la perte due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "titular cuota expuesta de la pérdida por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失标题暴露份额"
+        },
+        "ar": {
+          "name": "العنوان الرئيسي للحصة المعرضة للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI loss headline exposed share label",
       "description": "World GDP earned by employees with AI mistakes",
       "from": "black-box AI loss headline exposed share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift exponierter Anteil des Verlusts durch Blackbox-KI",
+          "description": "Welt-BIP, das Beschäftigte mit KI-bedingten Fehlern verdienen"
+        },
+        "it": {
+          "name": "etichetta del titolo quota esposta della perdita da IA a scatola nera",
+          "description": "PIL mondiale guadagnato dai dipendenti con errori dovuti all'IA"
+        },
+        "fr": {
+          "name": "libellé du titre part exposée de la perte due à l'IA boîte noire",
+          "description": "PIB mondial gagné par les employés ayant commis des erreurs dues à l'IA"
+        },
+        "es": {
+          "name": "etiqueta del titular cuota expuesta de la pérdida por IA de caja negra",
+          "description": "PIB mundial ganado por los empleados con errores debidos a la IA"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失标题暴露份额标签",
+          "description": "因人工智能犯错的员工所获得的世界国内生产总值"
+        },
+        "ar": {
+          "name": "تسمية العنوان الرئيسي للحصة المعرضة للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "الناتج المحلي الإجمالي العالمي الذي يكسبه الموظفون الذين ارتكبوا أخطاء بسبب الذكاء الاصطناعي"
+        }
+      }
     },
     {
       "name": "black-box AI loss headline exposed share order",
       "from": "black-box AI loss headline exposed share",
       "verb": "is follower of",
-      "to": "black-box AI loss headline GDP share"
+      "to": "black-box AI loss headline GDP share",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Überschrift exponierter Anteil des Verlusts durch Blackbox-KI"
+        },
+        "it": {
+          "name": "ordine del titolo quota esposta della perdita da IA a scatola nera"
+        },
+        "fr": {
+          "name": "ordre du titre part exposée de la perte due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "orden del titular cuota expuesta de la pérdida por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失标题暴露份额顺序"
+        },
+        "ar": {
+          "name": "ترتيب العنوان الرئيسي للحصة المعرضة للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI loss columns",
       "from": "black-box AI loss",
       "verb": "has a",
-      "to": "calculator result column"
+      "to": "calculator result column",
+      "translations": {
+        "de": {
+          "name": "Spalten des Verlusts durch Blackbox-KI"
+        },
+        "it": {
+          "name": "colonne della perdita da IA a scatola nera"
+        },
+        "fr": {
+          "name": "colonnes de la perte due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "columnas de la pérdida por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失列"
+        },
+        "ar": {
+          "name": "أعمدة الخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI loss columns label",
       "description": "How the loss is built",
       "from": "black-box AI loss columns",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Spalten des Verlusts durch Blackbox-KI",
+          "description": "Wie sich der Verlust zusammensetzt"
+        },
+        "it": {
+          "name": "etichetta delle colonne della perdita da IA a scatola nera",
+          "description": "Come si compone la perdita"
+        },
+        "fr": {
+          "name": "libellé des colonnes de la perte due à l'IA boîte noire",
+          "description": "Comment se compose la perte"
+        },
+        "es": {
+          "name": "etiqueta de las columnas de la pérdida por IA de caja negra",
+          "description": "Cómo se compone la pérdida"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失列标签",
+          "description": "损失的构成"
+        },
+        "ar": {
+          "name": "تسمية أعمدة الخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "كيف تتكوّن الخسارة"
+        }
+      }
     },
     {
       "name": "black-box AI loss column value",
       "from": "black-box AI loss columns",
       "verb": "has a",
-      "to": "value"
+      "to": "value",
+      "translations": {
+        "de": {
+          "name": "Spalte Wert des Verlusts durch Blackbox-KI"
+        },
+        "it": {
+          "name": "colonna valore della perdita da IA a scatola nera"
+        },
+        "fr": {
+          "name": "colonne valeur de la perte due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "columna valor de la pérdida por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失数值列"
+        },
+        "ar": {
+          "name": "عمود القيمة للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI loss column value label",
       "description": "Your case",
       "from": "black-box AI loss column value",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Spalte Wert des Verlusts durch Blackbox-KI",
+          "description": "Ihr Fall"
+        },
+        "it": {
+          "name": "etichetta della colonna valore della perdita da IA a scatola nera",
+          "description": "Il Suo caso"
+        },
+        "fr": {
+          "name": "libellé de la colonne valeur de la perte due à l'IA boîte noire",
+          "description": "Votre cas"
+        },
+        "es": {
+          "name": "etiqueta de la columna valor de la pérdida por IA de caja negra",
+          "description": "Su caso"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失数值列标签",
+          "description": "您的情况"
+        },
+        "ar": {
+          "name": "تسمية عمود القيمة للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "حالتك"
+        }
+      }
     },
     {
       "name": "black-box AI loss row groups",
       "from": "black-box AI loss",
       "verb": "has a",
-      "to": "calculator row group"
+      "to": "calculator row group",
+      "translations": {
+        "de": {
+          "name": "Zeilengruppen des Verlusts durch Blackbox-KI"
+        },
+        "it": {
+          "name": "gruppi di righe della perdita da IA a scatola nera"
+        },
+        "fr": {
+          "name": "groupes de lignes de la perte due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "grupos de filas de la pérdida por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失行组"
+        },
+        "ar": {
+          "name": "مجموعات الصفوف للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI loss rows share",
       "from": "black-box AI loss row groups",
       "verb": "has a",
-      "to": "share"
+      "to": "share",
+      "translations": {
+        "de": {
+          "name": "Zeilen Anteil des Verlusts durch Blackbox-KI"
+        },
+        "it": {
+          "name": "righe quota della perdita da IA a scatola nera"
+        },
+        "fr": {
+          "name": "lignes part de la perte due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "filas cuota de la pérdida por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失份额行"
+        },
+        "ar": {
+          "name": "صفوف الحصة للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI loss rows share label",
       "description": "Share of the GDP lost",
       "from": "black-box AI loss rows share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeilen Anteil des Verlusts durch Blackbox-KI",
+          "description": "Verlorener Anteil des BIP"
+        },
+        "it": {
+          "name": "etichetta delle righe quota della perdita da IA a scatola nera",
+          "description": "Quota del PIL persa"
+        },
+        "fr": {
+          "name": "libellé des lignes part de la perte due à l'IA boîte noire",
+          "description": "Part du PIB perdue"
+        },
+        "es": {
+          "name": "etiqueta de las filas cuota de la pérdida por IA de caja negra",
+          "description": "Cuota del PIB perdida"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失份额行标签",
+          "description": "损失的国内生产总值份额"
+        },
+        "ar": {
+          "name": "تسمية صفوف الحصة للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "حصة الناتج المحلي الإجمالي المفقودة"
+        }
+      }
     },
     {
       "name": "black-box AI loss row exposed share",
       "from": "black-box AI loss rows share",
       "verb": "has a",
-      "to": "black-box AI loss exposed share"
+      "to": "black-box AI loss exposed share",
+      "translations": {
+        "de": {
+          "name": "Zeile exponierter Anteil des Verlusts durch Blackbox-KI"
+        },
+        "it": {
+          "name": "riga quota esposta della perdita da IA a scatola nera"
+        },
+        "fr": {
+          "name": "ligne part exposée de la perte due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "fila cuota expuesta de la pérdida por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失暴露份额行"
+        },
+        "ar": {
+          "name": "صف الحصة المعرضة للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI loss row exposed share label",
       "description": "World GDP earned by employees with AI mistakes",
       "from": "black-box AI loss row exposed share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile exponierter Anteil des Verlusts durch Blackbox-KI",
+          "description": "Welt-BIP, das Beschäftigte mit KI-bedingten Fehlern verdienen"
+        },
+        "it": {
+          "name": "etichetta della riga quota esposta della perdita da IA a scatola nera",
+          "description": "PIL mondiale guadagnato dai dipendenti con errori dovuti all'IA"
+        },
+        "fr": {
+          "name": "libellé de la ligne part exposée de la perte due à l'IA boîte noire",
+          "description": "PIB mondial gagné par les employés ayant commis des erreurs dues à l'IA"
+        },
+        "es": {
+          "name": "etiqueta de la fila cuota expuesta de la pérdida por IA de caja negra",
+          "description": "PIB mundial ganado por los empleados con errores debidos a la IA"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失暴露份额行标签",
+          "description": "因人工智能犯错的员工所获得的世界国内生产总值"
+        },
+        "ar": {
+          "name": "تسمية صف الحصة المعرضة للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "الناتج المحلي الإجمالي العالمي الذي يكسبه الموظفون الذين ارتكبوا أخطاء بسبب الذكاء الاصطناعي"
+        }
+      }
     },
     {
       "name": "black-box AI loss row exposed share hint",
       "description": "the labour share times the employees who use AI times the share of them with mistakes due to AI",
       "from": "black-box AI loss row exposed share",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile exponierter Anteil des Verlusts durch Blackbox-KI",
+          "description": "die Lohnquote mal die Beschäftigten, die KI nutzen, mal der Anteil von ihnen mit KI-bedingten Fehlern"
+        },
+        "it": {
+          "name": "suggerimento della riga quota esposta della perdita da IA a scatola nera",
+          "description": "la quota del lavoro per i dipendenti che usano l'IA per la quota di loro con errori dovuti all'IA"
+        },
+        "fr": {
+          "name": "indication de la ligne part exposée de la perte due à l'IA boîte noire",
+          "description": "la part du travail multipliée par les employés qui utilisent l'IA, multipliée par la part d'entre eux ayant commis des erreurs dues à l'IA"
+        },
+        "es": {
+          "name": "indicación de la fila cuota expuesta de la pérdida por IA de caja negra",
+          "description": "la participación del trabajo multiplicada por los empleados que usan la IA, multiplicada por la cuota de ellos con errores debidos a la IA"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失暴露份额行提示",
+          "description": "劳动份额乘以使用人工智能的员工，再乘以其中因人工智能而犯错的份额"
+        },
+        "ar": {
+          "name": "تلميح صف الحصة المعرضة للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "حصة العمل مضروبة في الموظفين الذين يستخدمون الذكاء الاصطناعي، مضروبة في حصة من ارتكبوا منهم أخطاء بسبب الذكاء الاصطناعي"
+        }
+      }
     },
     {
       "name": "black-box AI loss row GDP share",
       "from": "black-box AI loss rows share",
       "verb": "has a",
-      "to": "black-box AI loss GDP share"
+      "to": "black-box AI loss GDP share",
+      "translations": {
+        "de": {
+          "name": "Zeile BIP-Anteil des Verlusts durch Blackbox-KI"
+        },
+        "it": {
+          "name": "riga quota di PIL della perdita da IA a scatola nera"
+        },
+        "fr": {
+          "name": "ligne part du PIB de la perte due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "fila cuota del PIB de la pérdida por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失国内生产总值份额行"
+        },
+        "ar": {
+          "name": "صف حصة الناتج المحلي الإجمالي للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI loss row GDP share label",
       "description": "Share of the world GDP lost per year",
       "from": "black-box AI loss row GDP share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile BIP-Anteil des Verlusts durch Blackbox-KI",
+          "description": "Pro Jahr verlorener Anteil am Welt-BIP"
+        },
+        "it": {
+          "name": "etichetta della riga quota di PIL della perdita da IA a scatola nera",
+          "description": "Quota del PIL mondiale persa all'anno"
+        },
+        "fr": {
+          "name": "libellé de la ligne part du PIB de la perte due à l'IA boîte noire",
+          "description": "Part du PIB mondial perdue par an"
+        },
+        "es": {
+          "name": "etiqueta de la fila cuota del PIB de la pérdida por IA de caja negra",
+          "description": "Cuota del PIB mundial perdida al año"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失国内生产总值份额行标签",
+          "description": "每年损失的世界国内生产总值份额"
+        },
+        "ar": {
+          "name": "تسمية صف حصة الناتج المحلي الإجمالي للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "حصة الناتج المحلي الإجمالي العالمي المفقودة سنويًا"
+        }
+      }
     },
     {
       "name": "black-box AI loss row GDP share hint",
       "description": "the exposed share of the world GDP times the work value destroyed by the mistakes outside the AI frontier times the share of the work outside it",
       "from": "black-box AI loss row GDP share",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile BIP-Anteil des Verlusts durch Blackbox-KI",
+          "description": "der exponierte Anteil des Welt-BIP mal der durch die Fehler zerstörte Arbeitswert außerhalb der Leistungsgrenze der KI mal der Anteil der Arbeit außerhalb dieser Grenze"
+        },
+        "it": {
+          "name": "suggerimento della riga quota di PIL della perdita da IA a scatola nera",
+          "description": "la quota esposta del PIL mondiale per il valore del lavoro distrutto dagli errori al di fuori della frontiera dell'IA per la quota del lavoro al di fuori di essa"
+        },
+        "fr": {
+          "name": "indication de la ligne part du PIB de la perte due à l'IA boîte noire",
+          "description": "la part exposée du PIB mondial multipliée par la valeur du travail détruite par les erreurs hors de la frontière de l'IA, multipliée par la part du travail hors de celle-ci"
+        },
+        "es": {
+          "name": "indicación de la fila cuota del PIB de la pérdida por IA de caja negra",
+          "description": "la cuota expuesta del PIB mundial multiplicada por el valor del trabajo destruido por los errores fuera de la frontera de la IA, multiplicada por la cuota del trabajo fuera de ella"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失国内生产总值份额行提示",
+          "description": "世界国内生产总值的暴露份额乘以失误在人工智能能力边界之外所破坏的工作价值，再乘以在该边界之外的工作份额"
+        },
+        "ar": {
+          "name": "تلميح صف حصة الناتج المحلي الإجمالي للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "الحصة المعرضة من الناتج المحلي الإجمالي العالمي مضروبة في قيمة العمل التي تدمرها الأخطاء خارج حدود قدرات الذكاء الاصطناعي، مضروبة في حصة العمل خارج هذه الحدود"
+        }
+      }
     },
     {
       "name": "black-box AI loss row GDP share order",
       "from": "black-box AI loss row GDP share",
       "verb": "is follower of",
-      "to": "black-box AI loss row exposed share"
+      "to": "black-box AI loss row exposed share",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeile BIP-Anteil des Verlusts durch Blackbox-KI"
+        },
+        "it": {
+          "name": "ordine della riga quota di PIL della perdita da IA a scatola nera"
+        },
+        "fr": {
+          "name": "ordre de la ligne part du PIB de la perte due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "orden de la fila cuota del PIB de la pérdida por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失国内生产总值份额行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صف حصة الناتج المحلي الإجمالي للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI loss rows loss",
       "from": "black-box AI loss row groups",
       "verb": "has a",
-      "to": "loss"
+      "to": "loss",
+      "translations": {
+        "de": {
+          "name": "Zeilen Verlust des Verlusts durch Blackbox-KI"
+        },
+        "it": {
+          "name": "righe perdita della perdita da IA a scatola nera"
+        },
+        "fr": {
+          "name": "lignes perte de la perte due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "filas pérdida de la pérdida por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失的损失行"
+        },
+        "ar": {
+          "name": "صفوف الخسارة للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI loss rows loss label",
       "description": "Loss in money",
       "from": "black-box AI loss rows loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeilen Verlust des Verlusts durch Blackbox-KI",
+          "description": "Verlust in Geld"
+        },
+        "it": {
+          "name": "etichetta delle righe perdita della perdita da IA a scatola nera",
+          "description": "Perdita in denaro"
+        },
+        "fr": {
+          "name": "libellé des lignes perte de la perte due à l'IA boîte noire",
+          "description": "Perte en argent"
+        },
+        "es": {
+          "name": "etiqueta de las filas pérdida de la pérdida por IA de caja negra",
+          "description": "Pérdida en dinero"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失的损失行标签",
+          "description": "以货币计的损失"
+        },
+        "ar": {
+          "name": "تسمية صفوف الخسارة للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "الخسارة نقدًا"
+        }
+      }
     },
     {
       "name": "black-box AI loss rows loss order",
       "from": "black-box AI loss rows loss",
       "verb": "is follower of",
-      "to": "black-box AI loss rows share"
+      "to": "black-box AI loss rows share",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeilen Verlust des Verlusts durch Blackbox-KI"
+        },
+        "it": {
+          "name": "ordine delle righe perdita della perdita da IA a scatola nera"
+        },
+        "fr": {
+          "name": "ordre des lignes perte de la perte due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "orden de las filas pérdida de la pérdida por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失的损失行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صفوف الخسارة للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI loss row world GDP",
       "from": "black-box AI loss rows loss",
       "verb": "has a",
-      "to": "world GDP"
+      "to": "world GDP",
+      "translations": {
+        "de": {
+          "name": "Zeile Welt-BIP des Verlusts durch Blackbox-KI"
+        },
+        "it": {
+          "name": "riga PIL mondiale della perdita da IA a scatola nera"
+        },
+        "fr": {
+          "name": "ligne PIB mondial de la perte due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "fila PIB mundial de la pérdida por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失世界国内生产总值行"
+        },
+        "ar": {
+          "name": "صف الناتج المحلي الإجمالي العالمي للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI loss row world GDP label",
       "description": "World GDP 2024",
       "from": "black-box AI loss row world GDP",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile Welt-BIP des Verlusts durch Blackbox-KI",
+          "description": "Welt-BIP 2024"
+        },
+        "it": {
+          "name": "etichetta della riga PIL mondiale della perdita da IA a scatola nera",
+          "description": "PIL mondiale 2024"
+        },
+        "fr": {
+          "name": "libellé de la ligne PIB mondial de la perte due à l'IA boîte noire",
+          "description": "PIB mondial 2024"
+        },
+        "es": {
+          "name": "etiqueta de la fila PIB mundial de la pérdida por IA de caja negra",
+          "description": "PIB mundial 2024"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失世界国内生产总值行标签",
+          "description": "2024 年世界国内生产总值"
+        },
+        "ar": {
+          "name": "تسمية صف الناتج المحلي الإجمالي العالمي للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "الناتج المحلي الإجمالي العالمي 2024"
+        }
+      }
     },
     {
       "name": "black-box AI loss row world GDP hint",
       "description": "trillion EUR",
       "from": "black-box AI loss row world GDP",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile Welt-BIP des Verlusts durch Blackbox-KI",
+          "description": "Billionen EUR"
+        },
+        "it": {
+          "name": "suggerimento della riga PIL mondiale della perdita da IA a scatola nera",
+          "description": "mila miliardi di EUR"
+        },
+        "fr": {
+          "name": "indication de la ligne PIB mondial de la perte due à l'IA boîte noire",
+          "description": "billions d'EUR"
+        },
+        "es": {
+          "name": "indicación de la fila PIB mundial de la pérdida por IA de caja negra",
+          "description": "billones de EUR"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失世界国内生产总值行提示",
+          "description": "万亿 EUR"
+        },
+        "ar": {
+          "name": "تلميح صف الناتج المحلي الإجمالي العالمي للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "تريليون EUR"
+        }
+      }
     },
     {
       "name": "black-box AI loss row per year",
       "from": "black-box AI loss rows loss",
       "verb": "has a",
-      "to": "black-box AI loss per year"
+      "to": "black-box AI loss per year",
+      "translations": {
+        "de": {
+          "name": "Zeile Jahreswert des Verlusts durch Blackbox-KI"
+        },
+        "it": {
+          "name": "riga valore annuo della perdita da IA a scatola nera"
+        },
+        "fr": {
+          "name": "ligne valeur annuelle de la perte due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "fila valor anual de la pérdida por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失年度值行"
+        },
+        "ar": {
+          "name": "صف القيمة السنوية للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI loss row per year label",
       "description": "Potential loss of black-box AI",
       "from": "black-box AI loss row per year",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile Jahreswert des Verlusts durch Blackbox-KI",
+          "description": "Potenzieller Verlust durch Blackbox-KI"
+        },
+        "it": {
+          "name": "etichetta della riga valore annuo della perdita da IA a scatola nera",
+          "description": "Perdita potenziale da IA a scatola nera"
+        },
+        "fr": {
+          "name": "libellé de la ligne valeur annuelle de la perte due à l'IA boîte noire",
+          "description": "Perte potentielle due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "etiqueta de la fila valor anual de la pérdida por IA de caja negra",
+          "description": "Pérdida potencial por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失年度值行标签",
+          "description": "黑箱人工智能造成的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية صف القيمة السنوية للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "الخسارة المحتملة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI loss row per year hint",
       "description": "trillion EUR per year; the start page table shows 0.45, the world GDP of 110.05 trillion EUR times 0.41 %",
       "from": "black-box AI loss row per year",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile Jahreswert des Verlusts durch Blackbox-KI",
+          "description": "Billionen EUR pro Jahr; die Tabelle der Startseite zeigt 0,45, das Welt-BIP von 110,05 Billionen EUR mal 0,41 %"
+        },
+        "it": {
+          "name": "suggerimento della riga valore annuo della perdita da IA a scatola nera",
+          "description": "mila miliardi di EUR all'anno; la tabella della pagina iniziale mostra 0,45, il PIL mondiale di 110,05 mila miliardi di EUR per lo 0,41 %"
+        },
+        "fr": {
+          "name": "indication de la ligne valeur annuelle de la perte due à l'IA boîte noire",
+          "description": "billions d'EUR par an ; le tableau de la page d'accueil affiche 0,45, le PIB mondial de 110,05 billions d'EUR multiplié par 0,41 %"
+        },
+        "es": {
+          "name": "indicación de la fila valor anual de la pérdida por IA de caja negra",
+          "description": "billones de EUR al año; la tabla de la página de inicio muestra 0,45, el PIB mundial de 110,05 billones de EUR multiplicado por el 0,41 %"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失年度值行提示",
+          "description": "每年万亿 EUR；首页表格显示 0.45，即 110.05 万亿 EUR 的世界国内生产总值乘以 0.41%"
+        },
+        "ar": {
+          "name": "تلميح صف القيمة السنوية للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "تريليون EUR سنويًا؛ يعرض جدول الصفحة الرئيسية 0.45، أي الناتج المحلي الإجمالي العالمي البالغ 110.05 تريليون EUR مضروبًا في 0.41 %"
+        }
+      }
     },
     {
       "name": "black-box AI loss row per year highlight",
       "from": "black-box AI loss row per year",
       "verb": "has a",
-      "to": "calculator highlight"
+      "to": "calculator highlight",
+      "translations": {
+        "de": {
+          "name": "Hervorhebung der Zeile Jahreswert des Verlusts durch Blackbox-KI"
+        },
+        "it": {
+          "name": "evidenziazione della riga valore annuo della perdita da IA a scatola nera"
+        },
+        "fr": {
+          "name": "mise en évidence de la ligne valeur annuelle de la perte due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "resaltado de la fila valor anual de la pérdida por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失年度值行突出显示"
+        },
+        "ar": {
+          "name": "إبراز صف القيمة السنوية للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI loss row per year order",
       "from": "black-box AI loss row per year",
       "verb": "is follower of",
-      "to": "black-box AI loss row world GDP"
+      "to": "black-box AI loss row world GDP",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeile Jahreswert des Verlusts durch Blackbox-KI"
+        },
+        "it": {
+          "name": "ordine della riga valore annuo della perdita da IA a scatola nera"
+        },
+        "fr": {
+          "name": "ordre de la ligne valeur annuelle de la perte due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "orden de la fila valor anual de la pérdida por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失年度值行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صف القيمة السنوية للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI loss detail tables",
       "from": "black-box AI loss",
       "verb": "has a",
-      "to": "calculator detail table"
+      "to": "calculator detail table",
+      "translations": {
+        "de": {
+          "name": "Detailtabellen des Verlusts durch Blackbox-KI"
+        },
+        "it": {
+          "name": "tabelle di dettaglio della perdita da IA a scatola nera"
+        },
+        "fr": {
+          "name": "tableaux de détail de la perte due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "tablas de detalle de la pérdida por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失明细表"
+        },
+        "ar": {
+          "name": "جداول التفاصيل للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI loss detail tables label",
       "description": "Formulas and sources",
       "from": "black-box AI loss detail tables",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Detailtabellen des Verlusts durch Blackbox-KI",
+          "description": "Formeln und Quellen"
+        },
+        "it": {
+          "name": "etichetta delle tabelle di dettaglio della perdita da IA a scatola nera",
+          "description": "Formule e fonti"
+        },
+        "fr": {
+          "name": "libellé des tableaux de détail de la perte due à l'IA boîte noire",
+          "description": "Formules et sources"
+        },
+        "es": {
+          "name": "etiqueta de las tablas de detalle de la pérdida por IA de caja negra",
+          "description": "Fórmulas y fuentes"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失明细表标签",
+          "description": "公式和来源"
+        },
+        "ar": {
+          "name": "تسمية جداول التفاصيل للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "الصيغ والمصادر"
+        }
+      }
     },
     {
       "name": "black-box AI loss notes",
       "from": "black-box AI loss",
       "verb": "has a",
-      "to": "calculator note"
+      "to": "calculator note",
+      "translations": {
+        "de": {
+          "name": "Anmerkungen des Verlusts durch Blackbox-KI"
+        },
+        "it": {
+          "name": "note della perdita da IA a scatola nera"
+        },
+        "fr": {
+          "name": "notes de la perte due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "notas de la pérdida por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失注释"
+        },
+        "ar": {
+          "name": "ملاحظات الخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     },
     {
       "name": "black-box AI loss notes label",
       "description": "Notes",
       "from": "black-box AI loss notes",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkungen des Verlusts durch Blackbox-KI",
+          "description": "Anmerkungen"
+        },
+        "it": {
+          "name": "etichetta delle note della perdita da IA a scatola nera",
+          "description": "Note"
+        },
+        "fr": {
+          "name": "libellé des notes de la perte due à l'IA boîte noire",
+          "description": "Notes"
+        },
+        "es": {
+          "name": "etiqueta de las notas de la pérdida por IA de caja negra",
+          "description": "Notas"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失注释标签",
+          "description": "注释"
+        },
+        "ar": {
+          "name": "تسمية ملاحظات الخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "ملاحظات"
+        }
+      }
     },
     {
       "name": "black-box AI loss note mistake share",
       "description": "Gillespie et al. surveyed 48340 people in 47 countries from November 2024 to January 2025. 27 % of the employees never intentionally use AI at work, 42 % rarely or never and 31 % weekly or daily. Of the employees who use AI, 56 % report that they have made mistakes in their work due to AI, 31 % sometimes to very often and 25 % rarely; 66 % have relied on AI output without evaluating the information it provides and only 56 % verify the accuracy of AI output most of the time before using it {source:Gillespie et al. (2025) Trust, attitudes and use of AI}. Counting only the 31 % with mistakes at least sometimes would give a loss of about 0.25 trillion EUR per year with the other inputs unchanged; counting only the 58 % regular AI users about 0.36 trillion EUR.",
       "from": "black-box AI loss notes",
       "verb": "has a",
-      "to": "black-box AI loss mistake share"
+      "to": "black-box AI loss mistake share",
+      "translations": {
+        "de": {
+          "name": "Anmerkung Fehleranteil des Verlusts durch Blackbox-KI",
+          "description": "Gillespie et al. befragten von November 2024 bis Januar 2025 48.340 Personen in 47 Ländern. 27 % der Beschäftigten nutzen KI bei der Arbeit nie bewusst, 42 % selten oder nie und 31 % wöchentlich oder täglich. Von den Beschäftigten, die KI nutzen, geben 56 % an, dass sie bei ihrer Arbeit KI-bedingte Fehler gemacht haben, 31 % manchmal bis sehr oft und 25 % selten; 66 % haben sich auf KI-Ausgaben verlassen, ohne die gelieferten Informationen zu bewerten, und nur 56 % prüfen die Richtigkeit von KI-Ausgaben meistens, bevor sie sie verwenden {source:Gillespie et al. (2025) Trust, attitudes and use of AI}. Würden nur die 31 % mit Fehlern mindestens manchmal gezählt, ergäbe sich bei sonst unveränderten Eingaben ein Verlust von etwa 0,25 Billionen EUR pro Jahr; würden nur die 58 % regelmäßigen KI-Nutzer gezählt, etwa 0,36 Billionen EUR."
+        },
+        "it": {
+          "name": "nota quota di errori della perdita da IA a scatola nera",
+          "description": "Gillespie et al. hanno intervistato 48.340 persone in 47 paesi da novembre 2024 a gennaio 2025. Il 27 % dei dipendenti non usa mai intenzionalmente l'IA al lavoro, il 42 % raramente o mai e il 31 % settimanalmente o quotidianamente. Dei dipendenti che usano l'IA, il 56 % riferisce di aver commesso errori nel proprio lavoro a causa dell'IA, il 31 % da talvolta a molto spesso e il 25 % raramente; il 66 % si è affidato all'output dell'IA senza valutare le informazioni che fornisce e solo il 56 % verifica la maggior parte delle volte l'accuratezza dell'output dell'IA prima di usarlo {source:Gillespie et al. (2025) Trust, attitudes and use of AI}. Contando solo il 31 % con errori almeno talvolta si otterrebbe una perdita di circa 0,25 mila miliardi di EUR all'anno a parità degli altri input; contando solo il 58 % di utenti regolari dell'IA circa 0,36 mila miliardi di EUR."
+        },
+        "fr": {
+          "name": "note part d'erreurs de la perte due à l'IA boîte noire",
+          "description": "Gillespie et al. ont interrogé 48 340 personnes dans 47 pays de novembre 2024 à janvier 2025. 27 % des employés n'utilisent jamais intentionnellement l'IA au travail, 42 % rarement ou jamais et 31 % chaque semaine ou chaque jour. Parmi les employés qui utilisent l'IA, 56 % déclarent avoir commis des erreurs dans leur travail à cause de l'IA, 31 % de parfois à très souvent et 25 % rarement ; 66 % se sont fiés à des sorties de l'IA sans évaluer les informations qu'elles fournissent et seuls 56 % vérifient la plupart du temps l'exactitude des sorties de l'IA avant de les utiliser {source:Gillespie et al. (2025) Trust, attitudes and use of AI}. En ne comptant que les 31 % ayant commis des erreurs au moins parfois, on obtiendrait une perte d'environ 0,25 billion d'EUR par an, les autres saisies restant inchangées ; en ne comptant que les 58 % d'utilisateurs réguliers de l'IA, environ 0,36 billion d'EUR."
+        },
+        "es": {
+          "name": "nota cuota de errores de la pérdida por IA de caja negra",
+          "description": "Gillespie et al. encuestaron a 48 340 personas en 47 países de noviembre de 2024 a enero de 2025. El 27 % de los empleados nunca usa intencionadamente la IA en el trabajo, el 42 % rara vez o nunca y el 31 % semanal o diariamente. De los empleados que usan la IA, el 56 % declara haber cometido errores en su trabajo debido a la IA, el 31 % de a veces a muy a menudo y el 25 % rara vez; el 66 % ha confiado en salidas de la IA sin evaluar la información que proporcionan y solo el 56 % verifica la mayoría de las veces la exactitud de las salidas de la IA antes de usarlas {source:Gillespie et al. (2025) Trust, attitudes and use of AI}. Contando solo el 31 % con errores al menos a veces, se obtendría una pérdida de unos 0,25 billones de EUR al año con las demás entradas sin cambios; contando solo el 58 % de usuarios habituales de la IA, unos 0,36 billones de EUR."
+        },
+        "zh": {
+          "name": "黑箱人工智能损失失误份额注释",
+          "description": "Gillespie 等人于 2024 年 11 月至 2025 年 1 月对 47 个国家的 48,340 人进行了调查。27% 的员工从不在工作中有意使用人工智能，42% 很少或从不使用，31% 每周或每天使用。在使用人工智能的员工中，56% 表示曾因人工智能而在工作中犯错，其中 31% 有时到非常频繁，25% 很少；66% 曾在未评估人工智能输出所提供信息的情况下依赖该输出，只有 56% 在使用前大多数时候会核实人工智能输出的准确性 {source:Gillespie et al. (2025) Trust, attitudes and use of AI}。若只计入至少有时犯错的 31%，在其他输入不变的情况下，损失约为每年 0.25 万亿 EUR；若只计入 58% 的经常使用人工智能者，约为 0.36 万亿 EUR。"
+        },
+        "ar": {
+          "name": "ملاحظة حصة الأخطاء للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "استطلع Gillespie وزملاؤه آراء 48,340 شخصًا في 47 دولة من نوفمبر 2024 إلى يناير 2025. لا يستخدم 27 % من الموظفين الذكاء الاصطناعي عمدًا في العمل أبدًا، و42 % نادرًا أو أبدًا، و31 % أسبوعيًا أو يوميًا. ومن الموظفين الذين يستخدمون الذكاء الاصطناعي، أفاد 56 % بأنهم ارتكبوا أخطاء في عملهم بسبب الذكاء الاصطناعي، 31 % أحيانًا إلى كثيرًا جدًا و25 % نادرًا؛ واعتمد 66 % على مخرجات الذكاء الاصطناعي دون تقييم المعلومات التي تقدمها، ولا يتحقق سوى 56 % من دقة مخرجات الذكاء الاصطناعي في معظم الأحيان قبل استخدامها {source:Gillespie et al. (2025) Trust, attitudes and use of AI}. ولو احتُسب فقط الـ31 % الذين يخطئون أحيانًا على الأقل، لبلغت الخسارة نحو 0.25 تريليون EUR سنويًا مع بقاء المدخلات الأخرى دون تغيير؛ ولو احتُسب فقط الـ58 % من المستخدمين المنتظمين للذكاء الاصطناعي، لبلغت نحو 0.36 تريليون EUR."
+        }
+      }
     },
     {
       "name": "black-box AI loss note mistake share label",
       "description": "What the survey measures",
       "from": "black-box AI loss note mistake share",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkung Fehleranteil des Verlusts durch Blackbox-KI",
+          "description": "Was die Erhebung misst"
+        },
+        "it": {
+          "name": "etichetta della nota quota di errori della perdita da IA a scatola nera",
+          "description": "Che cosa misura l'indagine"
+        },
+        "fr": {
+          "name": "libellé de la note part d'erreurs de la perte due à l'IA boîte noire",
+          "description": "Ce que mesure l'enquête"
+        },
+        "es": {
+          "name": "etiqueta de la nota cuota de errores de la pérdida por IA de caja negra",
+          "description": "Qué mide la encuesta"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失失误份额注释标签",
+          "description": "该调查测量的内容"
+        },
+        "ar": {
+          "name": "تسمية ملاحظة حصة الأخطاء للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "ما الذي يقيسه المسح"
+        }
+      }
     },
     {
       "name": "black-box AI loss note model limits",
       "description": "the survey asks whether an employee has ever made a mistake due to AI, not how often and how costly, so the destroyed share of the work value comes from one field experiment with consultants on a single task, the share of the work outside the AI frontier is an assumption, and the mistakes of the AI used in the open are counted as well as those of the black-box AI in a narrow sense; the survey shares of 47 countries are applied to the whole world, although AI use is higher in the emerging economies; the employees with mistakes are assumed to earn the average labour income; the self-employed are counted with the labour share; losses outside the work, e.g. of consumers, patients or voters who rely on AI output, and the damage of single wrong decisions of a public authority, e.g. the Dutch childcare benefits scandal, are not counted",
       "from": "black-box AI loss notes",
       "verb": "has a",
-      "to": "model limits"
+      "to": "model limits",
+      "translations": {
+        "de": {
+          "name": "Anmerkung Grenzen des Modells des Verlusts durch Blackbox-KI",
+          "description": "die Erhebung fragt, ob ein Beschäftigter jemals einen KI-bedingten Fehler gemacht hat, nicht wie oft und wie kostspielig, daher stammt der zerstörte Anteil des Arbeitswerts aus einem einzigen Feldexperiment mit Beratern zu einer einzigen Aufgabe, der Anteil der Arbeit außerhalb der Leistungsgrenze der KI ist eine Annahme, und die Fehler offen eingesetzter KI werden ebenso gezählt wie die der Blackbox-KI im engeren Sinn; die Erhebungsanteile aus 47 Ländern werden auf die ganze Welt übertragen, obwohl die KI-Nutzung in den Schwellenländern höher ist; für die Beschäftigten mit Fehlern wird das durchschnittliche Arbeitseinkommen angenommen; die Selbstständigen werden mit der Lohnquote gezählt; Verluste außerhalb der Arbeit, z. B. von Verbrauchern, Patienten oder Wählern, die sich auf KI-Ausgaben verlassen, und der Schaden einzelner Fehlentscheidungen einer Behörde, z. B. des niederländischen Skandals um Kinderbetreuungszuschüsse, werden nicht gezählt"
+        },
+        "it": {
+          "name": "nota limiti del modello della perdita da IA a scatola nera",
+          "description": "l'indagine chiede se un dipendente abbia mai commesso un errore a causa dell'IA, non con quale frequenza né con quale costo, perciò la quota distrutta del valore del lavoro proviene da un unico esperimento sul campo con consulenti su un solo compito, la quota del lavoro al di fuori della frontiera dell'IA è un'ipotesi, e gli errori dell'IA usata apertamente sono conteggiati al pari di quelli dell'IA a scatola nera in senso stretto; le quote dell'indagine di 47 paesi sono applicate al mondo intero, sebbene l'uso dell'IA sia più elevato nelle economie emergenti; si ipotizza che i dipendenti con errori guadagnino il reddito da lavoro medio; i lavoratori autonomi sono conteggiati con la quota del lavoro; le perdite al di fuori del lavoro, ad es. di consumatori, pazienti o elettori che si affidano all'output dell'IA, e il danno di singole decisioni errate di un'autorità pubblica, ad es. lo scandalo olandese dei sussidi per l'assistenza all'infanzia, non sono conteggiati"
+        },
+        "fr": {
+          "name": "note limites du modèle de la perte due à l'IA boîte noire",
+          "description": "l'enquête demande si un employé a déjà commis une erreur à cause de l'IA, et non à quelle fréquence ni à quel coût, de sorte que la part détruite de la valeur du travail provient d'une seule expérience de terrain avec des consultants sur une seule tâche, que la part du travail hors de la frontière de l'IA est une hypothèse, et que les erreurs de l'IA utilisée ouvertement sont comptées au même titre que celles de l'IA boîte noire au sens strict ; les parts de l'enquête de 47 pays sont appliquées au monde entier, bien que l'utilisation de l'IA soit plus élevée dans les économies émergentes ; les employés ayant commis des erreurs sont supposés gagner le revenu du travail moyen ; les travailleurs indépendants sont comptés avec la part du travail ; les pertes hors du travail, p. ex. celles de consommateurs, de patients ou d'électeurs qui se fient aux sorties de l'IA, et le dommage de décisions erronées isolées d'une autorité publique, p. ex. le scandale néerlandais des allocations de garde d'enfants, ne sont pas comptés"
+        },
+        "es": {
+          "name": "nota límites del modelo de la pérdida por IA de caja negra",
+          "description": "la encuesta pregunta si un empleado ha cometido alguna vez un error debido a la IA, no con qué frecuencia ni con qué coste, por lo que la cuota destruida del valor del trabajo procede de un único experimento de campo con consultores sobre una sola tarea, la cuota del trabajo fuera de la frontera de la IA es un supuesto, y los errores de la IA usada abiertamente se cuentan igual que los de la IA de caja negra en sentido estricto; las cuotas de la encuesta de 47 países se aplican a todo el mundo, aunque el uso de la IA es mayor en las economías emergentes; se supone que los empleados con errores ganan la renta del trabajo media; los trabajadores por cuenta propia se cuentan con la participación del trabajo; no se cuentan las pérdidas fuera del trabajo, p. ej. de consumidores, pacientes o votantes que confían en las salidas de la IA, ni el daño de decisiones erróneas aisladas de una autoridad pública, p. ej. el escándalo neerlandés de los subsidios para el cuidado infantil"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失模型局限注释",
+          "description": "该调查询问员工是否曾因人工智能而犯错，而不询问频率和代价，因此被破坏的工作价值份额来自一项以顾问为对象、针对单一任务的实地实验，人工智能能力边界之外的工作份额是一个假设，而且公开使用的人工智能的失误与狭义的黑箱人工智能的失误一并计入；47 个国家的调查份额被应用于全世界，尽管新兴经济体的人工智能使用率更高；假设犯错的员工获得平均劳动收入；自雇者按劳动份额计入；工作之外的损失，例如依赖人工智能输出的消费者、患者或选民的损失，以及公共机构个别错误决定造成的损害，例如荷兰托儿补贴丑闻，均未计入"
+        },
+        "ar": {
+          "name": "ملاحظة حدود النموذج للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "يسأل المسح عمّا إذا كان الموظف قد ارتكب يومًا خطأً بسبب الذكاء الاصطناعي، لا عن عدد المرات ولا عن التكلفة، لذا تأتي الحصة المدمَّرة من قيمة العمل من تجربة ميدانية واحدة مع مستشارين على مهمة واحدة، وحصة العمل خارج حدود قدرات الذكاء الاصطناعي افتراض، وتُحتسب أخطاء الذكاء الاصطناعي المستخدم علنًا كما تُحتسب أخطاء الذكاء الاصطناعي ذي الصندوق الأسود بالمعنى الضيق؛ وتُطبَّق حصص المسح في 47 دولة على العالم كله، مع أن استخدام الذكاء الاصطناعي أعلى في الاقتصادات الناشئة؛ ويُفترض أن الموظفين الذين ارتكبوا أخطاء يكسبون متوسط دخل العمل؛ ويُحتسب العاملون لحسابهم الخاص ضمن حصة العمل؛ ولا تُحتسب الخسائر خارج العمل، مثل خسائر المستهلكين أو المرضى أو الناخبين الذين يعتمدون على مخرجات الذكاء الاصطناعي، ولا ضرر القرارات الخاطئة المنفردة لسلطة عامة، مثل فضيحة إعانات رعاية الأطفال الهولندية"
+        }
+      }
     },
     {
       "name": "black-box AI loss note model limits label",
       "description": "Model limits",
       "from": "black-box AI loss note model limits",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkung Grenzen des Modells des Verlusts durch Blackbox-KI",
+          "description": "Grenzen des Modells"
+        },
+        "it": {
+          "name": "etichetta della nota limiti del modello della perdita da IA a scatola nera",
+          "description": "Limiti del modello"
+        },
+        "fr": {
+          "name": "libellé de la note limites du modèle de la perte due à l'IA boîte noire",
+          "description": "Limites du modèle"
+        },
+        "es": {
+          "name": "etiqueta de la nota límites del modelo de la pérdida por IA de caja negra",
+          "description": "Límites del modelo"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失模型局限注释标签",
+          "description": "模型局限"
+        },
+        "ar": {
+          "name": "تسمية ملاحظة حدود النموذج للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "حدود النموذج"
+        }
+      }
     },
     {
       "name": "black-box AI loss note model limits order",
       "from": "black-box AI loss note model limits",
       "verb": "is follower of",
-      "to": "black-box AI loss note mistake share"
+      "to": "black-box AI loss note mistake share",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Anmerkung Grenzen des Modells des Verlusts durch Blackbox-KI"
+        },
+        "it": {
+          "name": "ordine della nota limiti del modello della perdita da IA a scatola nera"
+        },
+        "fr": {
+          "name": "ordre de la note limites du modèle de la perte due à l'IA boîte noire"
+        },
+        "es": {
+          "name": "orden de la nota límites del modelo de la pérdida por IA de caja negra"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失模型局限注释顺序"
+        },
+        "ar": {
+          "name": "ترتيب ملاحظة حدود النموذج للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود"
+        }
+      }
     }
   ],
   "formulas": [
@@ -1045,7 +3335,33 @@
       "assigned": [
         "black-box AI loss user share",
         "black-box AI loss mistake share"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für den exponierten Anteil des Verlusts durch Blackbox-KI",
+          "description": "der Anteil des Welt-BIP, den die Beschäftigten verdienen, die bei ihrer Arbeit KI-bedingte Fehler machen: die Lohnquote mal der Anteil der Beschäftigten, die KI bei der Arbeit nutzen, mal der Anteil von ihnen, die KI-bedingte Fehler angeben"
+        },
+        "it": {
+          "name": "formula della quota esposta della perdita da IA a scatola nera",
+          "description": "la quota del PIL mondiale guadagnata dai dipendenti che commettono errori nel proprio lavoro a causa dell'IA: la quota del lavoro per la quota dei dipendenti che usano l'IA al lavoro per la quota di loro che riferisce errori dovuti all'IA"
+        },
+        "fr": {
+          "name": "formule de la part exposée de la perte due à l'IA boîte noire",
+          "description": "la part du PIB mondial gagnée par les employés qui commettent des erreurs dans leur travail à cause de l'IA : la part du travail multipliée par la part des employés qui utilisent l'IA au travail, multipliée par la part d'entre eux qui déclarent des erreurs dues à l'IA"
+        },
+        "es": {
+          "name": "fórmula de la cuota expuesta de la pérdida por IA de caja negra",
+          "description": "la cuota del PIB mundial que ganan los empleados que cometen errores en su trabajo debido a la IA: la participación del trabajo multiplicada por la cuota de los empleados que usan la IA en el trabajo, multiplicada por la cuota de ellos que declaran errores debidos a la IA"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失暴露份额公式",
+          "description": "因人工智能而在工作中犯错的员工所获得的世界国内生产总值份额：劳动份额乘以在工作中使用人工智能的员工份额，再乘以其中报告曾因人工智能犯错的员工份额"
+        },
+        "ar": {
+          "name": "صيغة الحصة المعرضة للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "حصة الناتج المحلي الإجمالي العالمي التي يكسبها الموظفون الذين يرتكبون أخطاء في عملهم بسبب الذكاء الاصطناعي: حصة العمل مضروبة في حصة الموظفين الذين يستخدمون الذكاء الاصطناعي في العمل، مضروبة في حصة من يُبلغون منهم عن أخطاء بسبب الذكاء الاصطناعي"
+        }
+      }
     },
     {
       "name": "black-box AI loss GDP share formula",
@@ -1056,14 +3372,66 @@
         "black-box AI loss mistake damage",
         "black-box AI loss exposed share",
         "black-box AI loss outside frontier share"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für den BIP-Anteil des Verlusts durch Blackbox-KI",
+          "description": "der pro Jahr verlorene Anteil des Welt-BIP: der Anteil des Welt-BIP, den die Beschäftigten mit KI-bedingten Fehlern verdienen, mal der Anteil des Werts ihrer Arbeit, den die Fehler außerhalb der Leistungsgrenze der KI zerstören, mal der Anteil ihrer Arbeit außerhalb dieser Grenze"
+        },
+        "it": {
+          "name": "formula della quota di PIL della perdita da IA a scatola nera",
+          "description": "la quota del PIL mondiale persa all'anno: la quota del PIL mondiale guadagnata dai dipendenti con errori dovuti all'IA per la quota del valore del loro lavoro che gli errori distruggono al di fuori della frontiera dell'IA per la quota del loro lavoro al di fuori di essa"
+        },
+        "fr": {
+          "name": "formule de la part du PIB de la perte due à l'IA boîte noire",
+          "description": "la part du PIB mondial perdue par an : la part du PIB mondial gagnée par les employés ayant commis des erreurs dues à l'IA, multipliée par la part de la valeur de leur travail que les erreurs détruisent hors de la frontière de l'IA, multipliée par la part de leur travail hors de celle-ci"
+        },
+        "es": {
+          "name": "fórmula de la cuota del PIB de la pérdida por IA de caja negra",
+          "description": "la cuota del PIB mundial perdida al año: la cuota del PIB mundial que ganan los empleados con errores debidos a la IA, multiplicada por la cuota del valor de su trabajo que los errores destruyen fuera de la frontera de la IA, multiplicada por la cuota de su trabajo fuera de ella"
+        },
+        "zh": {
+          "name": "黑箱人工智能损失国内生产总值份额公式",
+          "description": "每年损失的世界国内生产总值份额：因人工智能犯错的员工所获得的世界国内生产总值份额，乘以这些失误在人工智能能力边界之外所破坏的其工作价值份额，再乘以其在该边界之外的工作份额"
+        },
+        "ar": {
+          "name": "صيغة حصة الناتج المحلي الإجمالي للخسارة بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "حصة الناتج المحلي الإجمالي العالمي المفقودة سنويًا: حصة الناتج المحلي الإجمالي العالمي التي يكسبها الموظفون الذين ارتكبوا أخطاء بسبب الذكاء الاصطناعي، مضروبة في حصة قيمة عملهم التي تدمرها الأخطاء خارج حدود قدرات الذكاء الاصطناعي، مضروبة في حصة عملهم خارج هذه الحدود"
+        }
+      }
     },
     {
       "name": "black-box AI loss per year formula",
       "description": "the potential loss of black-box AI in trillion EUR per year: the share of the world GDP lost times the world GDP",
       "expression": "\"black-box AI loss per year\",\"trillion\",\"EUR\" = \"black-box AI loss GDP share\" * \"world GDP\"",
       "latex": "\\text{black-box AI loss per year} = \\text{black-box AI loss GDP share} \\cdot \\text{world GDP}",
-      "assigned_word": "black-box AI loss GDP share"
+      "assigned_word": "black-box AI loss GDP share",
+      "translations": {
+        "de": {
+          "name": "Formel für den Verlust durch Blackbox-KI pro Jahr",
+          "description": "der potenzielle Verlust durch Blackbox-KI in Billionen EUR pro Jahr: der verlorene Anteil des Welt-BIP mal das Welt-BIP"
+        },
+        "it": {
+          "name": "formula della perdita da IA a scatola nera all'anno",
+          "description": "la perdita potenziale da IA a scatola nera in mila miliardi di EUR all'anno: la quota del PIL mondiale persa per il PIL mondiale"
+        },
+        "fr": {
+          "name": "formule de la perte due à l'IA boîte noire par an",
+          "description": "la perte potentielle due à l'IA boîte noire en billions d'EUR par an : la part du PIB mondial perdue multipliée par le PIB mondial"
+        },
+        "es": {
+          "name": "fórmula de la pérdida por IA de caja negra al año",
+          "description": "la pérdida potencial por IA de caja negra en billones de EUR al año: la cuota del PIB mundial perdida multiplicada por el PIB mundial"
+        },
+        "zh": {
+          "name": "黑箱人工智能年度损失公式",
+          "description": "黑箱人工智能每年造成的潜在损失，单位为万亿 EUR：损失的世界国内生产总值份额乘以世界国内生产总值"
+        },
+        "ar": {
+          "name": "صيغة الخسارة السنوية بسبب الذكاء الاصطناعي ذي الصندوق الأسود",
+          "description": "الخسارة المحتملة بسبب الذكاء الاصطناعي ذي الصندوق الأسود بتريليونات EUR سنويًا: حصة الناتج المحلي الإجمالي العالمي المفقودة مضروبة في الناتج المحلي الإجمالي العالمي"
+        }
+      }
     }
   ],
   "sources": [
@@ -1077,12 +3445,64 @@
       "name": "Dell'Acqua et al. (2023)",
       "description": "Dell'Acqua, F., McFowland III, E., Mollick, E., Lifshitz-Assaf, H., Kellogg, K. C., Rajendran, S., Krayer, L., Candelon, F., Lakhani, K. R. (2023): Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of AI on Knowledge Worker Productivity and Quality. Harvard Business School Working Paper 24-013. Field experiment with 758 consultants of the Boston Consulting Group: on tasks inside the frontier of GPT-4 the consultants with AI were faster and better; on a task outside the frontier they were 19 percentage points less likely to produce a correct solution than the consultants without AI.",
       "doi": "10.2139/ssrn.4573321",
-      "url": "https://www.hbs.edu/faculty/Pages/item.aspx?num=64700"
+      "url": "https://www.hbs.edu/faculty/Pages/item.aspx?num=64700",
+      "translations": {
+        "de": {
+          "name": "Dell'Acqua et al. (2023)",
+          "description": "Dell'Acqua, F., McFowland III, E., Mollick, E., Lifshitz-Assaf, H., Kellogg, K. C., Rajendran, S., Krayer, L., Candelon, F., Lakhani, K. R. (2023): Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of AI on Knowledge Worker Productivity and Quality. Harvard Business School Working Paper 24-013. Feldexperiment mit 758 Beratern der Boston Consulting Group: Bei Aufgaben innerhalb der Leistungsgrenze von GPT-4 waren die Berater mit KI schneller und besser; bei einer Aufgabe außerhalb dieser Grenze war die Wahrscheinlichkeit einer richtigen Lösung um 19 Prozentpunkte geringer als bei den Beratern ohne KI."
+        },
+        "it": {
+          "name": "Dell'Acqua et al. (2023)",
+          "description": "Dell'Acqua, F., McFowland III, E., Mollick, E., Lifshitz-Assaf, H., Kellogg, K. C., Rajendran, S., Krayer, L., Candelon, F., Lakhani, K. R. (2023): Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of AI on Knowledge Worker Productivity and Quality. Harvard Business School Working Paper 24-013. Esperimento sul campo con 758 consulenti del Boston Consulting Group: nei compiti all'interno della frontiera di GPT-4 i consulenti con l'IA sono stati più veloci e migliori; in un compito al di fuori della frontiera la loro probabilità di produrre una soluzione corretta è stata inferiore di 19 punti percentuali rispetto ai consulenti senza IA."
+        },
+        "fr": {
+          "name": "Dell'Acqua et al. (2023)",
+          "description": "Dell'Acqua, F., McFowland III, E., Mollick, E., Lifshitz-Assaf, H., Kellogg, K. C., Rajendran, S., Krayer, L., Candelon, F., Lakhani, K. R. (2023) : Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of AI on Knowledge Worker Productivity and Quality. Harvard Business School Working Paper 24-013. Expérience de terrain avec 758 consultants du Boston Consulting Group : pour les tâches à l'intérieur de la frontière de GPT-4, les consultants avec IA ont été plus rapides et meilleurs ; pour une tâche hors de la frontière, leur probabilité de produire une solution correcte était inférieure de 19 points de pourcentage à celle des consultants sans IA."
+        },
+        "es": {
+          "name": "Dell'Acqua et al. (2023)",
+          "description": "Dell'Acqua, F., McFowland III, E., Mollick, E., Lifshitz-Assaf, H., Kellogg, K. C., Rajendran, S., Krayer, L., Candelon, F., Lakhani, K. R. (2023): Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of AI on Knowledge Worker Productivity and Quality. Harvard Business School Working Paper 24-013. Experimento de campo con 758 consultores del Boston Consulting Group: en las tareas dentro de la frontera de GPT-4, los consultores con IA fueron más rápidos y mejores; en una tarea fuera de la frontera, su probabilidad de producir una solución correcta fue 19 puntos porcentuales menor que la de los consultores sin IA."
+        },
+        "zh": {
+          "name": "Dell'Acqua et al. (2023)",
+          "description": "Dell'Acqua, F., McFowland III, E., Mollick, E., Lifshitz-Assaf, H., Kellogg, K. C., Rajendran, S., Krayer, L., Candelon, F., Lakhani, K. R. (2023)：Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of AI on Knowledge Worker Productivity and Quality。Harvard Business School Working Paper 24-013。对波士顿咨询公司 758 名顾问进行的实地实验：在 GPT-4 能力边界以内的任务上，使用人工智能的顾问更快、更好；在一项边界以外的任务上，他们得出正确解答的可能性比不使用人工智能的顾问低 19 个百分点。"
+        },
+        "ar": {
+          "name": "Dell'Acqua et al. (2023)",
+          "description": "Dell'Acqua, F., McFowland III, E., Mollick, E., Lifshitz-Assaf, H., Kellogg, K. C., Rajendran, S., Krayer, L., Candelon, F., Lakhani, K. R. (2023): Navigating the Jagged Technological Frontier: Field Experimental Evidence of the Effects of AI on Knowledge Worker Productivity and Quality. Harvard Business School Working Paper 24-013. تجربة ميدانية شملت 758 مستشارًا من مجموعة بوسطن الاستشارية: في المهام الواقعة داخل حدود قدرات GPT-4 كان المستشارون الذين يستخدمون الذكاء الاصطناعي أسرع وأفضل؛ وفي مهمة خارج هذه الحدود كان احتمال توصلهم إلى حل صحيح أقل بمقدار 19 نقطة مئوية مقارنةً بالمستشارين الذين لا يستخدمونه."
+        }
+      }
     },
     {
       "name": "ILO (2024) World Employment and Social Outlook September 2024 Update",
       "description": "International Labour Organization (2024): World Employment and Social Outlook: September 2024 Update. Geneva, ILO. The global labour income share, the share of the total income that employed persons earn by their work, stood at 52.9 percent in 2019, declined to 52.3 percent in 2022 and remains at that level in 2023 and 2024 according to the latest estimates.",
-      "url": "https://www.ilo.org/sites/default/files/2024-10/WESO%20September%202024%20Update%20-%20Final.pdf"
+      "url": "https://www.ilo.org/sites/default/files/2024-10/WESO%20September%202024%20Update%20-%20Final.pdf",
+      "translations": {
+        "de": {
+          "name": "ILO (2024) World Employment and Social Outlook September 2024 Update",
+          "description": "Internationale Arbeitsorganisation (2024): World Employment and Social Outlook: September 2024 Update. Genf, ILO. Die globale Lohnquote, der Anteil am Gesamteinkommen, den die Erwerbstätigen durch ihre Arbeit verdienen, lag 2019 bei 52,9 Prozent, sank 2022 auf 52,3 Prozent und bleibt nach den neuesten Schätzungen 2023 und 2024 auf diesem Niveau."
+        },
+        "it": {
+          "name": "ILO (2024) World Employment and Social Outlook September 2024 Update",
+          "description": "Organizzazione internazionale del lavoro (2024): World Employment and Social Outlook: September 2024 Update. Ginevra, ILO. La quota globale del reddito da lavoro, la parte del reddito totale che gli occupati guadagnano con il proprio lavoro, era del 52,9 per cento nel 2019, è scesa al 52,3 per cento nel 2022 e secondo le stime più recenti rimane a quel livello nel 2023 e nel 2024."
+        },
+        "fr": {
+          "name": "ILO (2024) World Employment and Social Outlook September 2024 Update",
+          "description": "Organisation internationale du travail (2024) : World Employment and Social Outlook: September 2024 Update. Genève, ILO. La part mondiale du revenu du travail, la part du revenu total que les personnes occupées gagnent par leur travail, s'élevait à 52,9 pour cent en 2019, a baissé à 52,3 pour cent en 2022 et reste à ce niveau en 2023 et 2024 selon les dernières estimations."
+        },
+        "es": {
+          "name": "ILO (2024) World Employment and Social Outlook September 2024 Update",
+          "description": "Organización Internacional del Trabajo (2024): World Employment and Social Outlook: September 2024 Update. Ginebra, ILO. La participación mundial de las rentas del trabajo, la parte del ingreso total que las personas ocupadas obtienen con su trabajo, se situaba en el 52,9 por ciento en 2019, bajó al 52,3 por ciento en 2022 y, según las estimaciones más recientes, se mantiene en ese nivel en 2023 y 2024."
+        },
+        "zh": {
+          "name": "ILO (2024) World Employment and Social Outlook September 2024 Update",
+          "description": "国际劳工组织 (2024)：World Employment and Social Outlook: September 2024 Update。日内瓦，ILO。全球劳动收入份额，即就业者通过工作获得的收入占总收入的份额，2019 年为 52.9%，2022 年降至 52.3%，根据最新估计，2023 年和 2024 年仍保持在这一水平。"
+        },
+        "ar": {
+          "name": "ILO (2024) World Employment and Social Outlook September 2024 Update",
+          "description": "منظمة العمل الدولية (2024): World Employment and Social Outlook: September 2024 Update. جنيف، ILO. بلغت الحصة العالمية لدخل العمل، أي حصة الدخل الإجمالي التي يكسبها العاملون من عملهم، 52.9 في المئة في 2019، وانخفضت إلى 52.3 في المئة في 2022، وتبقى عند هذا المستوى في 2023 و2024 وفقًا لأحدث التقديرات."
+        }
+      }
     },
     {
       "name": "IMF World Economic Outlook 2024",
@@ -1204,6 +3624,14 @@
       ],
       "source": "Gillespie et al. (2025) Trust, attitudes and use of AI",
       "description": "100 % minus the 27 % of the employees who never intentionally use AI tools in their work (Figure 37); 58 % use them on a regular basis",
+      "translations": {
+        "de": {"description": "100 % minus die 27 % der Beschäftigten, die bei ihrer Arbeit nie bewusst KI-Werkzeuge nutzen (Abbildung 37); 58 % nutzen sie regelmäßig"},
+        "it": {"description": "100 % meno il 27 % dei dipendenti che non usano mai intenzionalmente strumenti di IA nel proprio lavoro (figura 37); il 58 % li usa regolarmente"},
+        "fr": {"description": "100 % moins les 27 % des employés qui n'utilisent jamais intentionnellement des outils d'IA dans leur travail (figure 37) ; 58 % les utilisent régulièrement"},
+        "es": {"description": "100 % menos el 27 % de los empleados que nunca usan intencionadamente herramientas de IA en su trabajo (figura 37); el 58 % las usa de forma habitual"},
+        "zh": {"description": "100% 减去从不在工作中有意使用人工智能工具的 27% 的员工（图 37）；58% 经常使用"},
+        "ar": {"description": "100 % ناقص 27 % من الموظفين الذين لا يستخدمون أدوات الذكاء الاصطناعي عمدًا في عملهم أبدًا (الشكل 37)؛ و58 % يستخدمونها بانتظام"}
+      },
       "number": 0.73
     },
     {
@@ -1214,6 +3642,14 @@
       ],
       "source": "Gillespie et al. (2025) Trust, attitudes and use of AI",
       "description": "the employees who use AI and report that they have made mistakes in their work due to AI rarely, sometimes, often or very often (Figure 44)",
+      "translations": {
+        "de": {"description": "die Beschäftigten, die KI nutzen und angeben, dass sie bei ihrer Arbeit selten, manchmal, oft oder sehr oft KI-bedingte Fehler gemacht haben (Abbildung 44)"},
+        "it": {"description": "i dipendenti che usano l'IA e riferiscono di aver commesso raramente, a volte, spesso o molto spesso errori nel proprio lavoro a causa dell'IA (figura 44)"},
+        "fr": {"description": "les employés qui utilisent l'IA et déclarent avoir commis rarement, parfois, souvent ou très souvent des erreurs dans leur travail à cause de l'IA (figure 44)"},
+        "es": {"description": "los empleados que usan la IA y declaran haber cometido rara vez, a veces, a menudo o muy a menudo errores en su trabajo debido a la IA (figura 44)"},
+        "zh": {"description": "使用人工智能并表示曾很少、有时、经常或非常频繁地因人工智能而在工作中犯错的员工（图 44）"},
+        "ar": {"description": "الموظفون الذين يستخدمون الذكاء الاصطناعي ويُفيدون بأنهم ارتكبوا أخطاء في عملهم بسبب الذكاء الاصطناعي نادرًا أو أحيانًا أو غالبًا أو في كثير جدًا من الأحيان (الشكل 44)"}
+      },
       "number": 0.56
     },
     {
@@ -1224,6 +3660,14 @@
       ],
       "source": "Dell'Acqua et al. (2023)",
       "description": "the 19 percentage points by which the consultants with AI produced a correct solution less often than the consultants without AI on the task outside the frontier of the AI, taken as the share of the work value that the mistakes destroy there",
+      "translations": {
+        "de": {"description": "die 19 Prozentpunkte, um die die Berater mit KI bei der Aufgabe außerhalb der Leistungsgrenze der KI seltener eine richtige Lösung lieferten als die Berater ohne KI, verwendet als Anteil des Arbeitswerts, den die Fehler dort zerstören"},
+        "it": {"description": "i 19 punti percentuali di cui i consulenti con l'IA hanno prodotto una soluzione corretta meno spesso dei consulenti senza IA nel compito al di fuori della frontiera dell'IA, presi come quota del valore del lavoro che gli errori vi distruggono"},
+        "fr": {"description": "les 19 points de pourcentage dont les consultants avec IA ont produit une solution correcte moins souvent que les consultants sans IA pour la tâche hors de la frontière de l'IA, pris comme la part de la valeur du travail que les erreurs y détruisent"},
+        "es": {"description": "los 19 puntos porcentuales en que los consultores con IA dieron una solución correcta con menos frecuencia que los consultores sin IA en la tarea fuera de la frontera de la IA, tomados como la proporción del valor del trabajo que los errores destruyen allí"},
+        "zh": {"description": "在人工智能能力边界之外的任务上，使用人工智能的顾问得出正确答案的比例比不使用人工智能的顾问低 19 个百分点，在此用作失误在该处所破坏的工作价值份额"},
+        "ar": {"description": "النقاط المئوية الـ 19 التي قلّ بها تقديم المستشارين المستخدمين للذكاء الاصطناعي حلًا صحيحًا مقارنة بالمستشارين الذين لا يستخدمونه في المهمة الواقعة خارج حدود قدرات الذكاء الاصطناعي، وقد أُخذت بوصفها حصة قيمة العمل التي تدمرها الأخطاء هناك"}
+      },
       "number": 0.19
     },
     {
@@ -1234,6 +3678,14 @@
         "black-box AI loss outside frontier share"
       ],
       "description": "no study measures the share of the work done on tasks outside the frontier of the AI, so a tenth is assumed",
+      "translations": {
+        "de": {"description": "keine Studie misst den Anteil der Arbeit an Aufgaben außerhalb der Leistungsgrenze der KI, daher wird ein Zehntel angenommen"},
+        "it": {"description": "nessuno studio misura la quota del lavoro svolto su compiti al di fuori della frontiera dell'IA, quindi si ipotizza un decimo"},
+        "fr": {"description": "aucune étude ne mesure la part du travail effectué sur des tâches hors de la frontière de l'IA, un dixième est donc supposé"},
+        "es": {"description": "ningún estudio mide la proporción del trabajo realizado en tareas fuera de la frontera de la IA, por lo que se supone una décima parte"},
+        "zh": {"description": "没有研究测量在人工智能能力边界之外的任务上完成的工作份额，因此假定为十分之一"},
+        "ar": {"description": "لا توجد دراسة تقيس حصة العمل المنجز في مهام خارج حدود قدرات الذكاء الاصطناعي، ولذلك يُفترض العُشر"}
+      },
       "number": 0.1
     },
     {
@@ -1245,6 +3697,14 @@
       ],
       "source": "ILO (2024) World Employment and Social Outlook September 2024 Update",
       "description": "the global labour income share, 52.3 percent since 2022",
+      "translations": {
+        "de": {"description": "die weltweite Lohnquote, 52,3 Prozent seit 2022"},
+        "it": {"description": "la quota globale del reddito da lavoro, il 52,3 per cento dal 2022"},
+        "fr": {"description": "la part mondiale des revenus du travail, 52,3 pour cent depuis 2022"},
+        "es": {"description": "la participación mundial de los ingresos del trabajo, el 52,3 por ciento desde 2022"},
+        "zh": {"description": "全球劳动收入份额，自 2022 年以来为 52.3%"},
+        "ar": {"description": "الحصة العالمية لدخل العمل، 52.3 في المئة منذ 2022"}
+      },
       "number": 0.523
     },
     {
@@ -1257,6 +3717,14 @@
       ],
       "source": "IMF World Economic Outlook 2024",
       "description": "the IMF world GDP 2024 of solution_prio.json in trillion EUR, as the start page uses it for every problem; the IMF states it in US dollars, the EUR label is still open (see docs/llm/pending_prio_2.md)",
+      "translations": {
+        "de": {"description": "das Welt-BIP 2024 des IWF aus solution_prio.json in Billionen EUR, wie es die Startseite für jedes Problem verwendet; der IWF gibt es in US-Dollar an, die Angabe EUR ist noch offen (siehe docs/llm/pending_prio_2.md)"},
+        "it": {"description": "il PIL mondiale 2024 del FMI di solution_prio.json in migliaia di miliardi di EUR, come lo usa la pagina iniziale per ogni problema; il FMI lo indica in dollari USA, l'indicazione EUR è ancora aperta (vedi docs/llm/pending_prio_2.md)"},
+        "fr": {"description": "le PIB mondial 2024 du FMI de solution_prio.json en billions d'EUR, tel que la page d'accueil l'utilise pour chaque problème ; le FMI l'indique en dollars US, l'indication EUR est encore ouverte (voir docs/llm/pending_prio_2.md)"},
+        "es": {"description": "el PIB mundial 2024 del FMI de solution_prio.json en billones de EUR, tal como lo usa la página de inicio para cada problema; el FMI lo indica en dólares estadounidenses, la indicación EUR sigue abierta (véase docs/llm/pending_prio_2.md)"},
+        "zh": {"description": "solution_prio.json 中 IMF 的 2024 年世界 GDP，单位为万亿 EUR，首页对每个问题都使用它；IMF 以美元给出，EUR 标注尚未解决（见 docs/llm/pending_prio_2.md）"},
+        "ar": {"description": "الناتج المحلي الإجمالي العالمي لعام 2024 لصندوق النقد الدولي من solution_prio.json بتريليونات EUR، كما تستخدمه الصفحة الرئيسية لكل مشكلة؛ ويذكره الصندوق بالدولار الأمريكي، ولا تزال تسمية EUR مفتوحة (انظر docs/llm/pending_prio_2.md)"}
+      },
       "number": 110.047109
     }
   ],

@@ -1,2 +1,6 @@
 vaultpw.txt
 group_vars/all
+# written by script/install.sh ansible from the .env (see script/set_env.sh)
+install_inventory.ini
+install_vars.yml
+install_vault.yml

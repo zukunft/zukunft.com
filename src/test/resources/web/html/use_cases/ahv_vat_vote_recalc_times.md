@@ -2,17 +2,17 @@
 
 How long a page takes until it shows its results again after a changed field, measured in a headless browser with a precise timer (utils/recalc_times.php and recalc_times.js): each of the first number fields and selections of a page gets the next step or option and then its number again, each with an input and a change event like a user who types and leaves the field, and the time of a field is the mean of its edits until the browser has laid out the page with the new results. The parts are measured in a page load of their own with the edits of the slowest field: the steps that the page measures itself, which include the parts that they call, and by their own time the functions of the page scripts, also the inner ones, and the html that the page sets, whose time is the time that the browser needs to build the elements; the profiler makes each call of a function slower, so a function with many short calls looks slower than it is. The times change from run to run, so the test writes the report again by each run and never compares it.
 
-browser: firefox, timer resolution: 0.02 ms
+browser: librewolf, timer resolution: 0.02 ms
 
 ## Page load
 
 | | sample | generated page |
 |---|---:|---:|
-| html size (kB) | 130 | 99 |
-| load until the test script (ms) | 27.52 | 26.06 |
-| test call of the page load (ms) | 47.28 | 40.33 |
-| test call of the edits (ms) | 345.65 | 346.14 |
-| test call of the parts of an edit (ms) | 81.63 | 63.49 |
+| html size (kB) | 131 | 99 |
+| load until the test script (ms) | 58.72 | 50.58 |
+| test call of the page load (ms) | 88.73 | 76.66 |
+| test call of the edits (ms) | 424.87 | 370.57 |
+| test call of the parts of an edit (ms) | 111.33 | 90.25 |
 | fields measured | 10 | 10 |
 | fields not measured | 26 | 13 |
 
@@ -20,30 +20,30 @@ browser: firefox, timer resolution: 0.02 ms
 
 | field | sample (ms) | generated page (ms) | generated / sample |
 |---|---:|---:|---:|
-| Household spending at the normal VAT rate | 1.13 | 0.81 | 0.7 |
-| Pass-through of the VAT increase to prices | 1.05 | 0.80 | 0.8 |
-| Household wage income subject to AHV contributions | 1.08 | 0.78 | 0.7 |
-| After a no: share replaced from the federal budget | 1.07 | 0.78 | 0.7 |
-| Weight of the unfunded part | 1.15 | 0.78 | 0.7 |
-| VAT increase of the normal rate | 1.10 | 0.77 | 0.7 |
-| After a no: share replaced by payroll contributions | 1.04 | 0.76 | 0.7 |
-| mean | 1.09 | 0.78 | 0.7 |
+| After a no: share replaced from the federal budget | 2.54 | 1.87 | 0.7 |
+| Household spending at the normal VAT rate | 4.01 | 1.83 | 0.5 |
+| Household wage income subject to AHV contributions | 3.25 | 1.78 | 0.5 |
+| VAT increase of the normal rate | 2.58 | 1.73 | 0.7 |
+| Weight of the unfunded part | 2.28 | 1.73 | 0.8 |
+| Pass-through of the VAT increase to prices | 2.32 | 1.69 | 0.7 |
+| After a no: share replaced by payroll contributions | 2.39 | 1.69 | 0.7 |
+| mean | 2.77 | 1.76 | 0.6 |
 
-## Most time consuming parts of the generated page by an edit of Share of the payroll contribution borne by the employee
-
-The functions and the html by their own time without the functions that they call (1 of 1):
-
-| part | kind | calls per edit | ms per edit |
-|---|---|---:|---:|
-| set innerHTML | html | 38.00 | 0.11 |
-
-## Most time consuming parts of the sample by an edit of Weight: money from the old to the young
+## Most time consuming parts of the generated page by an edit of After a no: share replaced from the federal budget
 
 The functions and the html by their own time without the functions that they call (1 of 1):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| set innerHTML | html | 63.00 | 0.15 |
+| set innerHTML | html | 38.00 | 0.26 |
+
+## Most time consuming parts of the sample by an edit of Household spending at the normal VAT rate
+
+The functions and the html by their own time without the functions that they call (1 of 1):
+
+| part | kind | calls per edit | ms per edit |
+|---|---|---:|---:|
+| set innerHTML | html | 63.00 | 0.37 |
 
 ## Measured fields of only one page (6)
 

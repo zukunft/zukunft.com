@@ -20,7 +20,33 @@
           "name": "Q8134",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Volkswirtschaftslehre",
+          "description": "Sozialwissenschaft, die die Produktion, die Verteilung und den Konsum von Waren und Dienstleistungen untersucht"
+        },
+        "it": {
+          "name": "scienze economiche",
+          "description": "scienza sociale che studia la produzione, la distribuzione e il consumo di beni e servizi"
+        },
+        "fr": {
+          "name": "sciences économiques",
+          "description": "science sociale qui étudie la production, la distribution et la consommation des biens et services"
+        },
+        "es": {
+          "name": "ciencias económicas",
+          "description": "ciencia social que estudia la producción, la distribución y el consumo de bienes y servicios"
+        },
+        "zh": {
+          "name": "经济学",
+          "description": "研究商品和服务的生产、分配和消费的社会科学"
+        },
+        "ar": {
+          "name": "علم الاقتصاد",
+          "description": "علم اجتماعي يدرس إنتاج السلع والخدمات وتوزيعها واستهلاكها"
+        }
+      }
     },
     {
       "name": "science"
@@ -37,7 +63,33 @@
           "name": "Q39072",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Mikroökonomie",
+          "description": "Teilgebiet der Volkswirtschaftslehre, das das Verhalten einzelner Haushalte und Unternehmen bei Entscheidungen über die Verteilung knapper Ressourcen untersucht"
+        },
+        "it": {
+          "name": "microeconomia",
+          "description": "branca delle scienze economiche che studia il comportamento delle singole famiglie e imprese nelle decisioni sull'allocazione di risorse limitate"
+        },
+        "fr": {
+          "name": "microéconomie",
+          "description": "branche des sciences économiques qui étudie le comportement des ménages et des entreprises individuels dans leurs décisions sur l'allocation de ressources limitées"
+        },
+        "es": {
+          "name": "microeconomía",
+          "description": "rama de las ciencias económicas que estudia el comportamiento de los hogares y las empresas individuales al tomar decisiones sobre la asignación de recursos limitados"
+        },
+        "zh": {
+          "name": "微观经济学",
+          "description": "研究单个住户和企业在有限资源配置决策中的行为的经济学分支"
+        },
+        "ar": {
+          "name": "الاقتصاد الجزئي",
+          "description": "فرع من علم الاقتصاد يدرس سلوك الأسر والشركات الفردية في اتخاذ القرارات بشأن تخصيص الموارد المحدودة"
+        }
+      }
     },
     {
       "name": "macroeconomics",
@@ -51,7 +103,33 @@
           "name": "Q39680",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Makroökonomie",
+          "description": "Teilgebiet der Volkswirtschaftslehre, das aggregierte Kennzahlen untersucht"
+        },
+        "it": {
+          "name": "macroeconomia",
+          "description": "branca delle scienze economiche che studia gli indicatori aggregati"
+        },
+        "fr": {
+          "name": "macroéconomie",
+          "description": "branche des sciences économiques qui étudie les indicateurs agrégés"
+        },
+        "es": {
+          "name": "macroeconomía",
+          "description": "rama de las ciencias económicas que estudia los indicadores agregados"
+        },
+        "zh": {
+          "name": "宏观经济学",
+          "description": "研究总量指标的经济学分支"
+        },
+        "ar": {
+          "name": "الاقتصاد الكلي",
+          "description": "فرع من علم الاقتصاد يدرس المؤشرات الإجمالية"
+        }
+      }
     },
     {
       "name": "econometrics",
@@ -65,7 +143,33 @@
           "name": "Q160039",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Ökonometrie",
+          "description": "wissenschaftliche Disziplin"
+        },
+        "it": {
+          "name": "econometria",
+          "description": "disciplina accademica"
+        },
+        "fr": {
+          "name": "économétrie",
+          "description": "discipline universitaire"
+        },
+        "es": {
+          "name": "econometría",
+          "description": "disciplina académica"
+        },
+        "zh": {
+          "name": "计量经济学",
+          "description": "一门学科"
+        },
+        "ar": {
+          "name": "الاقتصاد القياسي",
+          "description": "تخصص أكاديمي"
+        }
+      }
     },
     {
       "name": "supply",
@@ -165,7 +269,33 @@
           "name": "Q3908516",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Unternehmertum",
+          "description": "Schaffung oder Gewinnung wirtschaftlichen Werts"
+        },
+        "it": {
+          "name": "imprenditorialità",
+          "description": "creazione o estrazione di valore economico"
+        },
+        "fr": {
+          "name": "entrepreneuriat",
+          "description": "création ou extraction de valeur économique"
+        },
+        "es": {
+          "name": "espíritu empresarial",
+          "description": "creación o extracción de valor económico"
+        },
+        "zh": {
+          "name": "企业家精神",
+          "description": "经济价值的创造或获取"
+        },
+        "ar": {
+          "name": "ريادة الأعمال",
+          "description": "خلق القيمة الاقتصادية أو استخلاصها"
+        }
+      }
     },
     {
       "name": "cost",
@@ -234,7 +364,33 @@
           "name": "Q43637",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Monopol",
+          "description": "Marktform, in der ein einzelnes Unternehmen den Markt beherrscht"
+        },
+        "it": {
+          "name": "monopolio",
+          "description": "forma di mercato in cui un'unica impresa domina il mercato"
+        },
+        "fr": {
+          "name": "monopole",
+          "description": "structure de marché dans laquelle une seule entreprise domine le marché"
+        },
+        "es": {
+          "name": "monopolio",
+          "description": "estructura de mercado en la que una sola empresa domina el mercado"
+        },
+        "zh": {
+          "name": "垄断",
+          "description": "由单一企业支配市场的市场结构"
+        },
+        "ar": {
+          "name": "احتكار",
+          "description": "هيكل سوق تهيمن فيه شركة واحدة على السوق"
+        }
+      }
     },
     {
       "name": "oligopoly",
@@ -248,7 +404,33 @@
           "name": "Q103639",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Oligopol",
+          "description": "Marktform, in der ein Markt oder eine Branche von wenigen Anbietern beherrscht wird"
+        },
+        "it": {
+          "name": "oligopolio",
+          "description": "forma di mercato in cui un mercato o un settore è dominato da un piccolo numero di venditori"
+        },
+        "fr": {
+          "name": "oligopole",
+          "description": "forme de marché dans laquelle un marché ou un secteur est dominé par un petit nombre de vendeurs"
+        },
+        "es": {
+          "name": "oligopolio",
+          "description": "forma de mercado en la que un mercado o un sector está dominado por un pequeño número de vendedores"
+        },
+        "zh": {
+          "name": "寡头垄断",
+          "description": "市场或行业由少数卖方支配的市场形态"
+        },
+        "ar": {
+          "name": "احتكار القلة",
+          "description": "شكل من أشكال السوق تهيمن فيه قلة من البائعين على سوق أو صناعة"
+        }
+      }
     },
     {
       "name": "externality",
@@ -262,7 +444,33 @@
           "name": "Q275372",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "externer Effekt",
+          "description": "Auswirkung auf eine Partei, die an einer bestimmten wirtschaftlichen Transaktion oder Handlung nicht beteiligt ist"
+        },
+        "it": {
+          "name": "esternalità",
+          "description": "effetto su una parte non coinvolta in una determinata transazione o attività economica"
+        },
+        "fr": {
+          "name": "externalité",
+          "description": "effet sur une partie qui n'est pas impliquée dans une transaction ou un acte économique donné"
+        },
+        "es": {
+          "name": "externalidad",
+          "description": "efecto sobre una parte que no interviene en una transacción o acto económico determinado"
+        },
+        "zh": {
+          "name": "外部性",
+          "description": "对未参与某项经济交易或行为的任何一方所产生的影响"
+        },
+        "ar": {
+          "name": "أثر خارجي",
+          "description": "تأثير في أي طرف غير مشارك في معاملة أو تصرف اقتصادي معين"
+        }
+      }
     },
     {
       "name": "consumption",
@@ -289,7 +497,33 @@
           "name": "Q319622",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Sparen",
+          "description": "der Teil des Einkommens, der nicht für den laufenden Konsum ausgegeben wird"
+        },
+        "it": {
+          "name": "risparmio (macroeconomia)",
+          "description": "la parte del reddito che non viene spesa per il consumo corrente"
+        },
+        "fr": {
+          "name": "épargne (macroéconomie)",
+          "description": "la part du revenu qui n'est pas dépensée pour la consommation courante"
+        },
+        "es": {
+          "name": "ahorro (macroeconomía)",
+          "description": "la parte del ingreso que no se gasta en el consumo corriente"
+        },
+        "zh": {
+          "name": "储蓄（宏观经济学）",
+          "description": "收入中未用于当期消费的部分"
+        },
+        "ar": {
+          "name": "ادخار",
+          "description": "جزء الدخل الذي لا يُنفق على الاستهلاك الجاري"
+        }
+      }
     },
     {
       "name": "investment",
@@ -330,7 +564,33 @@
           "name": "Q161081",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Deflation",
+          "description": "Rückgang des allgemeinen Preisniveaus von Waren und Dienstleistungen"
+        },
+        "it": {
+          "name": "deflazione",
+          "description": "diminuzione del livello generale dei prezzi di beni e servizi"
+        },
+        "fr": {
+          "name": "déflation",
+          "description": "baisse du niveau général des prix des biens et services"
+        },
+        "es": {
+          "name": "deflación",
+          "description": "disminución del nivel general de precios de los bienes y servicios"
+        },
+        "zh": {
+          "name": "通货紧缩",
+          "description": "商品和服务总体价格水平的下降"
+        },
+        "ar": {
+          "name": "انكماش الأسعار",
+          "description": "انخفاض المستوى العام لأسعار السلع والخدمات"
+        }
+      }
     },
     {
       "name": "unemployment",
@@ -357,7 +617,33 @@
           "name": "Q13440398",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Erwerbsbevölkerung",
+          "description": "Mitglieder einer bestimmten Organisation oder Bevölkerung, die arbeitsfähig oder arbeitsberechtigt sind; das Arbeitskräftepotenzial in Beschäftigung; es kann auch alle bezeichnen, die für eine Arbeit zur Verfügung stehen"
+        },
+        "it": {
+          "name": "popolazione attiva",
+          "description": "membri di una determinata organizzazione o popolazione che sono in grado o hanno diritto di lavorare; bacino di manodopera occupata; può indicare anche tutti coloro che sono disponibili a lavorare"
+        },
+        "fr": {
+          "name": "population active",
+          "description": "membres d'une organisation ou d'une population donnée qui sont aptes ou autorisés à travailler ; réservoir de main-d'œuvre en emploi ; peut aussi désigner toutes les personnes disponibles pour travailler"
+        },
+        "es": {
+          "name": "población activa",
+          "description": "miembros de una organización o población determinada que pueden o tienen derecho a trabajar; reserva de mano de obra empleada; también puede designar a todas las personas disponibles para trabajar"
+        },
+        "zh": {
+          "name": "劳动人口",
+          "description": "某一组织或人口中有能力或有资格工作的成员；就业中的劳动力储备；也可指所有可以工作的人"
+        },
+        "ar": {
+          "name": "السكان النشطون اقتصاديا",
+          "description": "أفراد منظمة معينة أو مجموعة سكانية قادرون على العمل أو مؤهلون له؛ مجمع اليد العاملة في التوظيف؛ وقد يعني أيضًا كل المتاحين للعمل"
+        }
+      }
     },
     {
       "name": "recession",
@@ -371,7 +657,33 @@
           "name": "Q176494",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Rezession",
+          "description": "Abschwungphase des Konjunkturzyklus"
+        },
+        "it": {
+          "name": "recessione",
+          "description": "fase di contrazione del ciclo economico"
+        },
+        "fr": {
+          "name": "récession",
+          "description": "phase de contraction du cycle économique"
+        },
+        "es": {
+          "name": "recesión",
+          "description": "fase de contracción del ciclo económico"
+        },
+        "zh": {
+          "name": "经济衰退",
+          "description": "经济周期的收缩阶段"
+        },
+        "ar": {
+          "name": "ركود اقتصادي",
+          "description": "مرحلة انكماش في الدورة الاقتصادية"
+        }
+      }
     },
     {
       "name": "tariff",
@@ -496,7 +808,33 @@
           "name": "Q1368",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Geld",
+          "description": "Gegenstand oder Aufzeichnung, die als Zahlung akzeptiert wird"
+        },
+        "it": {
+          "name": "moneta",
+          "description": "oggetto o registrazione accettato come pagamento"
+        },
+        "fr": {
+          "name": "monnaie (économie)",
+          "description": "objet ou écriture accepté en paiement"
+        },
+        "es": {
+          "name": "dinero",
+          "description": "objeto o registro aceptado como pago"
+        },
+        "zh": {
+          "name": "货币（经济学）",
+          "description": "被接受作为支付手段的物品或记录"
+        },
+        "ar": {
+          "name": "نقود",
+          "description": "شيء أو قيد مقبول وسيلةً للدفع"
+        }
+      }
     },
     {
       "name": "wage",
@@ -546,7 +884,33 @@
     },
     {
       "name": "textbook",
-      "description": "a book used as a standard work for the study of a subject"
+      "description": "a book used as a standard work for the study of a subject",
+      "translations": {
+        "de": {
+          "name": "Lehrbuch",
+          "description": "ein Buch, das als Standardwerk für das Studium eines Fachgebiets verwendet wird"
+        },
+        "it": {
+          "name": "libro di testo",
+          "description": "un libro usato come opera di riferimento per lo studio di una materia"
+        },
+        "fr": {
+          "name": "manuel",
+          "description": "un livre utilisé comme ouvrage de référence pour l'étude d'une matière"
+        },
+        "es": {
+          "name": "libro de texto",
+          "description": "un libro utilizado como obra de referencia para el estudio de una materia"
+        },
+        "zh": {
+          "name": "教科书",
+          "description": "作为学习某一学科的标准著作而使用的书籍"
+        },
+        "ar": {
+          "name": "كتاب دراسي",
+          "description": "كتاب يُستخدم مرجعًا أساسيًا لدراسة مادة ما"
+        }
+      }
     },
     {
       "name": "social",
@@ -559,7 +923,27 @@
       ]
     },
     {
-      "name": "behavioral"
+      "name": "behavioral",
+      "translations": {
+        "de": {
+          "name": "verhaltensbezogen"
+        },
+        "it": {
+          "name": "comportamentale"
+        },
+        "fr": {
+          "name": "comportemental"
+        },
+        "es": {
+          "name": "conductual"
+        },
+        "zh": {
+          "name": "行为的"
+        },
+        "ar": {
+          "name": "سلوكي"
+        }
+      }
     },
     {
       "name": "international"
@@ -574,7 +958,27 @@
       "name": "financial"
     },
     {
-      "name": "monetary"
+      "name": "monetary",
+      "translations": {
+        "de": {
+          "name": "monetär"
+        },
+        "it": {
+          "name": "monetario"
+        },
+        "fr": {
+          "name": "monétaire"
+        },
+        "es": {
+          "name": "monetario"
+        },
+        "zh": {
+          "name": "货币的"
+        },
+        "ar": {
+          "name": "نقدي (اقتصاد)"
+        }
+      }
     },
     {
       "name": "development"
@@ -604,31 +1008,151 @@
       "name": "loss"
     },
     {
-      "name": "opportunity"
+      "name": "opportunity",
+      "translations": {
+        "de": {
+          "name": "Gelegenheit"
+        },
+        "it": {
+          "name": "opportunità"
+        },
+        "fr": {
+          "name": "opportunité"
+        },
+        "es": {
+          "name": "oportunidad"
+        },
+        "zh": {
+          "name": "机会"
+        },
+        "ar": {
+          "name": "فرصة"
+        }
+      }
     },
     {
-      "name": "comparative"
+      "name": "comparative",
+      "translations": {
+        "de": {
+          "name": "komparativ"
+        },
+        "it": {
+          "name": "comparato"
+        },
+        "fr": {
+          "name": "comparatif"
+        },
+        "es": {
+          "name": "comparativo"
+        },
+        "zh": {
+          "name": "比较"
+        },
+        "ar": {
+          "name": "مقارن"
+        }
+      }
     },
     {
-      "name": "advantage"
+      "name": "advantage",
+      "translations": {
+        "de": {
+          "name": "Vorteil"
+        },
+        "it": {
+          "name": "vantaggio"
+        },
+        "fr": {
+          "name": "avantage"
+        },
+        "es": {
+          "name": "ventaja"
+        },
+        "zh": {
+          "name": "优势"
+        },
+        "ar": {
+          "name": "ميزة"
+        }
+      }
     },
     {
       "name": "absolute"
     },
     {
-      "name": "economies"
+      "name": "economies",
+      "translations": {
+        "de": {
+          "name": "Einsparungen"
+        },
+        "it": {
+          "name": "economie"
+        },
+        "fr": {
+          "name": "économies"
+        },
+        "es": {
+          "name": "economías"
+        },
+        "zh": {
+          "name": "经济性"
+        },
+        "ar": {
+          "name": "وفورات"
+        }
+      }
     },
     {
       "name": "scale"
     },
     {
-      "name": "diminishing"
+      "name": "diminishing",
+      "translations": {
+        "de": {
+          "name": "abnehmend"
+        },
+        "it": {
+          "name": "in diminuzione"
+        },
+        "fr": {
+          "name": "en diminution"
+        },
+        "es": {
+          "name": "decreciente"
+        },
+        "zh": {
+          "name": "递减"
+        },
+        "ar": {
+          "name": "متناقص"
+        }
+      }
     },
     {
       "name": "return"
     },
     {
-      "name": "factors"
+      "name": "factors",
+      "translations": {
+        "de": {
+          "name": "Faktoren"
+        },
+        "it": {
+          "name": "fattori"
+        },
+        "fr": {
+          "name": "facteurs"
+        },
+        "es": {
+          "name": "factores"
+        },
+        "zh": {
+          "name": "要素"
+        },
+        "ar": {
+          "name": "عوامل"
+        }
+      }
     },
     {
       "name": "production"
@@ -668,10 +1192,50 @@
       "name": "competition"
     },
     {
-      "name": "monopolistic"
+      "name": "monopolistic",
+      "translations": {
+        "de": {
+          "name": "monopolistisch"
+        },
+        "it": {
+          "name": "monopolistico"
+        },
+        "fr": {
+          "name": "monopolistique"
+        },
+        "es": {
+          "name": "monopolístico"
+        },
+        "zh": {
+          "name": "垄断性"
+        },
+        "ar": {
+          "name": "احتكاري"
+        }
+      }
     },
     {
-      "name": "failure"
+      "name": "failure",
+      "translations": {
+        "de": {
+          "name": "Versagen"
+        },
+        "it": {
+          "name": "fallimento"
+        },
+        "fr": {
+          "name": "défaillance"
+        },
+        "es": {
+          "name": "fallo"
+        },
+        "zh": {
+          "name": "失灵"
+        },
+        "ar": {
+          "name": "فشل"
+        }
+      }
     },
     {
       "name": "good"
@@ -692,7 +1256,27 @@
       "name": "GDP"
     },
     {
-      "name": "deflator"
+      "name": "deflator",
+      "translations": {
+        "de": {
+          "name": "Deflator"
+        },
+        "it": {
+          "name": "deflatore"
+        },
+        "fr": {
+          "name": "déflateur"
+        },
+        "es": {
+          "name": "deflactor"
+        },
+        "zh": {
+          "name": "平减指数"
+        },
+        "ar": {
+          "name": "مخفض الأسعار"
+        }
+      }
     },
     {
       "name": "government"
@@ -722,7 +1306,27 @@
       "name": "fiscal"
     },
     {
-      "name": "policy"
+      "name": "policy",
+      "translations": {
+        "de": {
+          "name": "Politik"
+        },
+        "it": {
+          "name": "politica"
+        },
+        "fr": {
+          "name": "politique (économie)"
+        },
+        "es": {
+          "name": "política"
+        },
+        "zh": {
+          "name": "政策（经济学）"
+        },
+        "ar": {
+          "name": "سياسة"
+        }
+      }
     },
     {
       "name": "base"
@@ -734,13 +1338,53 @@
       "name": "reserve"
     },
     {
-      "name": "requirement"
+      "name": "requirement",
+      "translations": {
+        "de": {
+          "name": "Anforderung"
+        },
+        "it": {
+          "name": "requisito"
+        },
+        "fr": {
+          "name": "exigence"
+        },
+        "es": {
+          "name": "requisito"
+        },
+        "zh": {
+          "name": "要求"
+        },
+        "ar": {
+          "name": "متطلب"
+        }
+      }
     },
     {
       "name": "multiplier"
     },
     {
-      "name": "theory"
+      "name": "theory",
+      "translations": {
+        "de": {
+          "name": "Theorie"
+        },
+        "it": {
+          "name": "teoria"
+        },
+        "fr": {
+          "name": "théorie"
+        },
+        "es": {
+          "name": "teoría"
+        },
+        "zh": {
+          "name": "理论"
+        },
+        "ar": {
+          "name": "نظرية"
+        }
+      }
     },
     {
       "name": "interest"
@@ -787,25 +1431,145 @@
       ]
     },
     {
-      "name": "propensity"
+      "name": "propensity",
+      "translations": {
+        "de": {
+          "name": "Neigung"
+        },
+        "it": {
+          "name": "propensione"
+        },
+        "fr": {
+          "name": "propension"
+        },
+        "es": {
+          "name": "propensión"
+        },
+        "zh": {
+          "name": "倾向"
+        },
+        "ar": {
+          "name": "نزعة"
+        }
+      }
     },
     {
-      "name": "consume"
+      "name": "consume",
+      "translations": {
+        "de": {
+          "name": "konsumieren"
+        },
+        "it": {
+          "name": "consumare"
+        },
+        "fr": {
+          "name": "consommer"
+        },
+        "es": {
+          "name": "consumir"
+        },
+        "zh": {
+          "name": "消费"
+        },
+        "ar": {
+          "name": "استهلك"
+        }
+      }
     },
     {
       "name": "save"
     },
     {
-      "name": "Phillips"
+      "name": "Phillips",
+      "translations": {
+        "de": {
+          "name": "Phillips"
+        },
+        "it": {
+          "name": "Phillips"
+        },
+        "fr": {
+          "name": "Phillips"
+        },
+        "es": {
+          "name": "Phillips"
+        },
+        "zh": {
+          "name": "菲利普斯"
+        },
+        "ar": {
+          "name": "فيليبس"
+        }
+      }
     },
     {
-      "name": "curve"
+      "name": "curve",
+      "translations": {
+        "de": {
+          "name": "Kurve"
+        },
+        "it": {
+          "name": "curva"
+        },
+        "fr": {
+          "name": "courbe"
+        },
+        "es": {
+          "name": "curva"
+        },
+        "zh": {
+          "name": "曲线"
+        },
+        "ar": {
+          "name": "منحنى"
+        }
+      }
     },
     {
-      "name": "Laffer"
+      "name": "Laffer",
+      "translations": {
+        "de": {
+          "name": "Laffer"
+        },
+        "it": {
+          "name": "Laffer"
+        },
+        "fr": {
+          "name": "Laffer"
+        },
+        "es": {
+          "name": "Laffer"
+        },
+        "zh": {
+          "name": "拉弗"
+        },
+        "ar": {
+          "name": "لافر"
+        }
+      }
     },
     {
-      "name": "Lorenz"
+      "name": "Lorenz",
+      "translations": {
+        "de": {
+          "name": "Lorenz"
+        },
+        "it": {
+          "name": "Lorenz"
+        },
+        "fr": {
+          "name": "Lorenz"
+        },
+        "es": {
+          "name": "Lorenz"
+        },
+        "zh": {
+          "name": "洛伦兹"
+        },
+        "ar": {
+          "name": "لورنز"
+        }
+      }
     },
     {
       "name": "Gini"
@@ -814,13 +1578,53 @@
       "name": "coefficient"
     },
     {
-      "name": "Okun's"
+      "name": "Okun's",
+      "translations": {
+        "de": {
+          "name": "Okun"
+        },
+        "it": {
+          "name": "Okun"
+        },
+        "fr": {
+          "name": "Okun"
+        },
+        "es": {
+          "name": "Okun"
+        },
+        "zh": {
+          "name": "奥肯"
+        },
+        "ar": {
+          "name": "أوكن"
+        }
+      }
     },
     {
       "name": "law"
     },
     {
-      "name": "Pareto"
+      "name": "Pareto",
+      "translations": {
+        "de": {
+          "name": "Pareto"
+        },
+        "it": {
+          "name": "Pareto"
+        },
+        "fr": {
+          "name": "Pareto"
+        },
+        "es": {
+          "name": "Pareto"
+        },
+        "zh": {
+          "name": "帕累托"
+        },
+        "ar": {
+          "name": "باريتو"
+        }
+      }
     },
     {
       "name": "efficiency"
@@ -838,16 +1642,76 @@
       "name": "net"
     },
     {
-      "name": "capita"
+      "name": "capita",
+      "translations": {
+        "de": {
+          "name": "Kopf (Statistik)"
+        },
+        "it": {
+          "name": "capite"
+        },
+        "fr": {
+          "name": "tête (statistique)"
+        },
+        "es": {
+          "name": "cápita"
+        },
+        "zh": {
+          "name": "人头"
+        },
+        "ar": {
+          "name": "الفرد"
+        }
+      }
     },
     {
       "name": "rule"
     },
     {
-      "name": "72"
+      "name": "72",
+      "translations": {
+        "de": {
+          "name": "72"
+        },
+        "it": {
+          "name": "72"
+        },
+        "fr": {
+          "name": "72"
+        },
+        "es": {
+          "name": "72"
+        },
+        "zh": {
+          "name": "72"
+        },
+        "ar": {
+          "name": "72"
+        }
+      }
     },
     {
-      "name": "doubling"
+      "name": "doubling",
+      "translations": {
+        "de": {
+          "name": "Verdopplung"
+        },
+        "it": {
+          "name": "raddoppio"
+        },
+        "fr": {
+          "name": "doublement"
+        },
+        "es": {
+          "name": "duplicación"
+        },
+        "zh": {
+          "name": "倍增"
+        },
+        "ar": {
+          "name": "تضاعف"
+        }
+      }
     },
     {
       "name": "time"
@@ -882,119 +1746,545 @@
       "description": "academic disciplines concerned with society and the relationships between individuals in society. see Wikipedia: Social science (Q34749)",
       "from": "science",
       "verb": "kind of",
-      "to": "social"
+      "to": "social",
+      "translations": {
+        "de": {
+          "name": "Sozialwissenschaft",
+          "description": "wissenschaftliche Disziplinen, die sich mit der Gesellschaft und den Beziehungen zwischen den Individuen in der Gesellschaft befassen. siehe Wikipedia: Social science (Q34749)"
+        },
+        "it": {
+          "name": "scienze sociali",
+          "description": "discipline accademiche che si occupano della società e delle relazioni tra gli individui nella società. vedi Wikipedia: Social science (Q34749)"
+        },
+        "fr": {
+          "name": "sciences sociales",
+          "description": "disciplines universitaires qui étudient la société et les relations entre les individus dans la société. voir Wikipedia : Social science (Q34749)"
+        },
+        "es": {
+          "name": "ciencias sociales",
+          "description": "disciplinas académicas que se ocupan de la sociedad y de las relaciones entre los individuos en la sociedad. véase Wikipedia: Social science (Q34749)"
+        },
+        "zh": {
+          "name": "社会科学",
+          "description": "研究社会以及社会中个人之间关系的学科。参见 Wikipedia: Social science (Q34749)"
+        },
+        "ar": {
+          "name": "علوم اجتماعية",
+          "description": "تخصصات أكاديمية تُعنى بالمجتمع وبالعلاقات بين الأفراد فيه. انظر Wikipedia: Social science (Q34749)"
+        }
+      }
     },
     {
       "name": "behavioral economics",
       "description": "discipline of economy studying the effects of psychological, cognitive, emotional, cultural and social factors on decisions. see Wikipedia: Behavioral economics (Q647525)",
       "from": "economics",
       "verb": "kind of",
-      "to": "behavioral"
+      "to": "behavioral",
+      "translations": {
+        "de": {
+          "name": "Verhaltensökonomik",
+          "description": "Teilgebiet der Wirtschaftswissenschaft, das die Auswirkungen psychologischer, kognitiver, emotionaler, kultureller und sozialer Faktoren auf Entscheidungen untersucht. siehe Wikipedia: Behavioral economics (Q647525)"
+        },
+        "it": {
+          "name": "economia comportamentale",
+          "description": "disciplina economica che studia gli effetti dei fattori psicologici, cognitivi, emotivi, culturali e sociali sulle decisioni. vedi Wikipedia: Behavioral economics (Q647525)"
+        },
+        "fr": {
+          "name": "économie comportementale",
+          "description": "discipline économique qui étudie les effets des facteurs psychologiques, cognitifs, émotionnels, culturels et sociaux sur les décisions. voir Wikipedia : Behavioral economics (Q647525)"
+        },
+        "es": {
+          "name": "economía conductual",
+          "description": "disciplina económica que estudia los efectos de los factores psicológicos, cognitivos, emocionales, culturales y sociales en las decisiones. véase Wikipedia: Behavioral economics (Q647525)"
+        },
+        "zh": {
+          "name": "行为经济学",
+          "description": "研究心理、认知、情感、文化和社会因素对决策影响的经济学分支。参见 Wikipedia: Behavioral economics (Q647525)"
+        },
+        "ar": {
+          "name": "الاقتصاد السلوكي",
+          "description": "فرع من الاقتصاد يدرس تأثير العوامل النفسية والمعرفية والعاطفية والثقافية والاجتماعية في القرارات. انظر Wikipedia: Behavioral economics (Q647525)"
+        }
+      }
     },
     {
       "name": "international economics",
       "description": "academic discipline. see Wikipedia: International economics (Q47417)",
       "from": "economics",
       "verb": "kind of",
-      "to": "international"
+      "to": "international",
+      "translations": {
+        "de": {
+          "name": "Außenwirtschaftslehre",
+          "description": "wissenschaftliche Disziplin. siehe Wikipedia: International economics (Q47417)"
+        },
+        "it": {
+          "name": "economia internazionale",
+          "description": "disciplina accademica. vedi Wikipedia: International economics (Q47417)"
+        },
+        "fr": {
+          "name": "économie internationale",
+          "description": "discipline universitaire. voir Wikipedia : International economics (Q47417)"
+        },
+        "es": {
+          "name": "economía internacional",
+          "description": "disciplina académica. véase Wikipedia: International economics (Q47417)"
+        },
+        "zh": {
+          "name": "国际经济学",
+          "description": "一门学科。参见 Wikipedia: International economics (Q47417)"
+        },
+        "ar": {
+          "name": "الاقتصاد الدولي",
+          "description": "تخصص أكاديمي. انظر Wikipedia: International economics (Q47417)"
+        }
+      }
     },
     {
       "name": "public economics",
       "description": "study of government economic and fiscal policy. see Wikipedia: Public economics (Q2248246)",
       "from": "economics",
       "verb": "kind of",
-      "to": "public"
+      "to": "public",
+      "translations": {
+        "de": {
+          "name": "Finanzwissenschaft",
+          "description": "Lehre von der staatlichen Wirtschafts- und Fiskalpolitik. siehe Wikipedia: Public economics (Q2248246)"
+        },
+        "it": {
+          "name": "economia pubblica",
+          "description": "studio della politica economica e fiscale dello Stato. vedi Wikipedia: Public economics (Q2248246)"
+        },
+        "fr": {
+          "name": "économie publique",
+          "description": "étude de la politique économique et budgétaire de l'État. voir Wikipedia : Public economics (Q2248246)"
+        },
+        "es": {
+          "name": "economía pública",
+          "description": "estudio de la política económica y fiscal del Estado. véase Wikipedia: Public economics (Q2248246)"
+        },
+        "zh": {
+          "name": "公共经济学",
+          "description": "研究政府经济政策和财政政策的学科。参见 Wikipedia: Public economics (Q2248246)"
+        },
+        "ar": {
+          "name": "الاقتصاد العام",
+          "description": "دراسة السياسة الاقتصادية والمالية للحكومة. انظر Wikipedia: Public economics (Q2248246)"
+        }
+      }
     },
     {
       "name": "labour economics",
       "description": "functioning and dynamics of the markets for labour. see Wikipedia: Labour economics (Q28161)",
       "from": "economics",
       "verb": "kind of",
-      "to": "labour"
+      "to": "labour",
+      "translations": {
+        "de": {
+          "name": "Arbeitsökonomik",
+          "description": "Funktionsweise und Dynamik der Arbeitsmärkte. siehe Wikipedia: Labour economics (Q28161)"
+        },
+        "it": {
+          "name": "economia del lavoro",
+          "description": "funzionamento e dinamiche dei mercati del lavoro. vedi Wikipedia: Labour economics (Q28161)"
+        },
+        "fr": {
+          "name": "économie du travail",
+          "description": "fonctionnement et dynamique des marchés du travail. voir Wikipedia : Labour economics (Q28161)"
+        },
+        "es": {
+          "name": "economía laboral",
+          "description": "funcionamiento y dinámica de los mercados de trabajo. véase Wikipedia: Labour economics (Q28161)"
+        },
+        "zh": {
+          "name": "劳动经济学",
+          "description": "劳动力市场的运行与动态。参见 Wikipedia: Labour economics (Q28161)"
+        },
+        "ar": {
+          "name": "اقتصاد العمل",
+          "description": "آليات عمل أسواق العمل وديناميكياتها. انظر Wikipedia: Labour economics (Q28161)"
+        }
+      }
     },
     {
       "name": "financial economics",
       "description": "branch of economics concerned with financial or monetary transactions. see Wikipedia: Financial economics (Q2294553)",
       "from": "economics",
       "verb": "kind of",
-      "to": "financial"
+      "to": "financial",
+      "translations": {
+        "de": {
+          "name": "Finanzökonomik",
+          "description": "Teilgebiet der Volkswirtschaftslehre, das sich mit finanziellen oder monetären Transaktionen befasst. siehe Wikipedia: Financial economics (Q2294553)"
+        },
+        "it": {
+          "name": "economia finanziaria",
+          "description": "branca delle scienze economiche che si occupa delle transazioni finanziarie o monetarie. vedi Wikipedia: Financial economics (Q2294553)"
+        },
+        "fr": {
+          "name": "économie financière",
+          "description": "branche des sciences économiques qui étudie les transactions financières ou monétaires. voir Wikipedia : Financial economics (Q2294553)"
+        },
+        "es": {
+          "name": "economía financiera",
+          "description": "rama de las ciencias económicas que se ocupa de las transacciones financieras o monetarias. véase Wikipedia: Financial economics (Q2294553)"
+        },
+        "zh": {
+          "name": "金融经济学",
+          "description": "研究金融或货币交易的经济学分支。参见 Wikipedia: Financial economics (Q2294553)"
+        },
+        "ar": {
+          "name": "الاقتصاد المالي",
+          "description": "فرع من علم الاقتصاد يهتم بالمعاملات المالية أو النقدية. انظر Wikipedia: Financial economics (Q2294553)"
+        }
+      }
     },
     {
       "name": "monetary economics",
       "description": "branch of economics that studies different theories of money. see Wikipedia: Monetary economics (Q580018)",
       "from": "economics",
       "verb": "kind of",
-      "to": "monetary"
+      "to": "monetary",
+      "translations": {
+        "de": {
+          "name": "monetäre Ökonomik",
+          "description": "Teilgebiet der Volkswirtschaftslehre, das verschiedene Theorien des Geldes untersucht. siehe Wikipedia: Monetary economics (Q580018)"
+        },
+        "it": {
+          "name": "economia monetaria",
+          "description": "branca delle scienze economiche che studia le diverse teorie della moneta. vedi Wikipedia: Monetary economics (Q580018)"
+        },
+        "fr": {
+          "name": "économie monétaire",
+          "description": "branche des sciences économiques qui étudie les différentes théories de la monnaie. voir Wikipedia : Monetary economics (Q580018)"
+        },
+        "es": {
+          "name": "economía monetaria",
+          "description": "rama de las ciencias económicas que estudia las distintas teorías del dinero. véase Wikipedia: Monetary economics (Q580018)"
+        },
+        "zh": {
+          "name": "货币经济学",
+          "description": "研究各种货币理论的经济学分支。参见 Wikipedia: Monetary economics (Q580018)"
+        },
+        "ar": {
+          "name": "الاقتصاد النقدي",
+          "description": "فرع من علم الاقتصاد يدرس النظريات المختلفة للنقود. انظر Wikipedia: Monetary economics (Q580018)"
+        }
+      }
     },
     {
       "name": "development economics",
       "description": "economics of developing economies. see Wikipedia: Development economics (Q1127188)",
       "from": "economics",
       "verb": "kind of",
-      "to": "development"
+      "to": "development",
+      "translations": {
+        "de": {
+          "name": "Entwicklungsökonomik",
+          "description": "Volkswirtschaftslehre der Entwicklungsländer. siehe Wikipedia: Development economics (Q1127188)"
+        },
+        "it": {
+          "name": "economia dello sviluppo",
+          "description": "scienze economiche delle economie in via di sviluppo. vedi Wikipedia: Development economics (Q1127188)"
+        },
+        "fr": {
+          "name": "économie du développement",
+          "description": "sciences économiques des économies en développement. voir Wikipedia : Development economics (Q1127188)"
+        },
+        "es": {
+          "name": "economía del desarrollo",
+          "description": "ciencias económicas de las economías en desarrollo. véase Wikipedia: Development economics (Q1127188)"
+        },
+        "zh": {
+          "name": "发展经济学",
+          "description": "研究发展中经济体的经济学。参见 Wikipedia: Development economics (Q1127188)"
+        },
+        "ar": {
+          "name": "اقتصاد التنمية",
+          "description": "علم اقتصاد الاقتصادات النامية. انظر Wikipedia: Development economics (Q1127188)"
+        }
+      }
     },
     {
       "name": "economic equilibrium",
       "description": "state where economic forces such as supply and demand are balanced and the values of economic variables will not change. see Wikipedia: Economic equilibrium (Q836133)",
       "from": "equilibrium",
       "verb": "kind of",
-      "to": "economic"
+      "to": "economic",
+      "translations": {
+        "de": {
+          "name": "ökonomisches Gleichgewicht",
+          "description": "Zustand, in dem wirtschaftliche Kräfte wie Angebot und Nachfrage ausgeglichen sind und sich die Werte der wirtschaftlichen Variablen nicht ändern. siehe Wikipedia: Economic equilibrium (Q836133)"
+        },
+        "it": {
+          "name": "equilibrio economico",
+          "description": "stato in cui le forze economiche come la domanda e l'offerta sono bilanciate e i valori delle variabili economiche non cambiano. vedi Wikipedia: Economic equilibrium (Q836133)"
+        },
+        "fr": {
+          "name": "équilibre économique",
+          "description": "état dans lequel les forces économiques comme l'offre et la demande sont équilibrées et les valeurs des variables économiques ne changent pas. voir Wikipedia : Economic equilibrium (Q836133)"
+        },
+        "es": {
+          "name": "equilibrio económico",
+          "description": "estado en el que las fuerzas económicas como la oferta y la demanda están equilibradas y los valores de las variables económicas no cambian. véase Wikipedia: Economic equilibrium (Q836133)"
+        },
+        "zh": {
+          "name": "经济均衡",
+          "description": "供给与需求等经济力量达到平衡、经济变量的值不再变化的状态。参见 Wikipedia: Economic equilibrium (Q836133)"
+        },
+        "ar": {
+          "name": "التوازن الاقتصادي",
+          "description": "حالة تتوازن فيها القوى الاقتصادية مثل العرض والطلب ولا تتغير فيها قيم المتغيرات الاقتصادية. انظر Wikipedia: Economic equilibrium (Q836133)"
+        }
+      }
     },
     {
       "name": "price elasticity",
       "from": "elasticity",
       "verb": "of",
-      "to": "price"
+      "to": "price",
+      "translations": {
+        "de": {
+          "name": "Preiselastizität"
+        },
+        "it": {
+          "name": "elasticità al prezzo"
+        },
+        "fr": {
+          "name": "élasticité-prix"
+        },
+        "es": {
+          "name": "elasticidad precio"
+        },
+        "zh": {
+          "name": "价格弹性"
+        },
+        "ar": {
+          "name": "المرونة السعرية"
+        }
+      }
     },
     {
       "description": "responsiveness of the quantity demanded of a good or service to a change in its price. see Wikipedia: Price elasticity of demand (Q3194154)",
       "from": "price elasticity",
       "verb": "of",
-      "to": "demand"
+      "to": "demand",
+      "translations": {
+        "de": {
+          "description": "Reaktion der nachgefragten Menge eines Gutes oder einer Dienstleistung auf eine Änderung seines Preises. siehe Wikipedia: Price elasticity of demand (Q3194154)"
+        },
+        "it": {
+          "description": "reattività della quantità domandata di un bene o servizio a una variazione del suo prezzo. vedi Wikipedia: Price elasticity of demand (Q3194154)"
+        },
+        "fr": {
+          "description": "sensibilité de la quantité demandée d'un bien ou d'un service à une variation de son prix. voir Wikipedia : Price elasticity of demand (Q3194154)"
+        },
+        "es": {
+          "description": "sensibilidad de la cantidad demandada de un bien o servicio ante una variación de su precio. véase Wikipedia: Price elasticity of demand (Q3194154)"
+        },
+        "zh": {
+          "description": "商品或服务的需求量对其价格变化的反应程度。参见 Wikipedia: Price elasticity of demand (Q3194154)"
+        },
+        "ar": {
+          "description": "مدى استجابة الكمية المطلوبة من سلعة أو خدمة لتغير سعرها. انظر Wikipedia: Price elasticity of demand (Q3194154)"
+        }
+      }
     },
     {
       "description": "responsiveness of the quantity supplied of a good or service to a change in its price. see Wikipedia: Price elasticity of supply (Q2620132)",
       "from": "price elasticity",
       "verb": "of",
-      "to": "supply"
+      "to": "supply",
+      "translations": {
+        "de": {
+          "description": "Reaktion der angebotenen Menge eines Gutes oder einer Dienstleistung auf eine Änderung seines Preises. siehe Wikipedia: Price elasticity of supply (Q2620132)"
+        },
+        "it": {
+          "description": "reattività della quantità offerta di un bene o servizio a una variazione del suo prezzo. vedi Wikipedia: Price elasticity of supply (Q2620132)"
+        },
+        "fr": {
+          "description": "sensibilité de la quantité offerte d'un bien ou d'un service à une variation de son prix. voir Wikipedia : Price elasticity of supply (Q2620132)"
+        },
+        "es": {
+          "description": "sensibilidad de la cantidad ofrecida de un bien o servicio ante una variación de su precio. véase Wikipedia: Price elasticity of supply (Q2620132)"
+        },
+        "zh": {
+          "description": "商品或服务的供给量对其价格变化的反应程度。参见 Wikipedia: Price elasticity of supply (Q2620132)"
+        },
+        "ar": {
+          "description": "مدى استجابة الكمية المعروضة من سلعة أو خدمة لتغير سعرها. انظر Wikipedia: Price elasticity of supply (Q2620132)"
+        }
+      }
     },
     {
       "name": "income elasticity",
       "from": "elasticity",
       "verb": "of",
-      "to": "income"
+      "to": "income",
+      "translations": {
+        "de": {
+          "name": "Einkommenselastizität (Mikroökonomie)"
+        },
+        "it": {
+          "name": "elasticità al reddito"
+        },
+        "fr": {
+          "name": "élasticité-revenu"
+        },
+        "es": {
+          "name": "elasticidad renta"
+        },
+        "zh": {
+          "name": "收入弹性（微观经济学）"
+        },
+        "ar": {
+          "name": "المرونة الدخلية"
+        }
+      }
     },
     {
       "description": "responsiveness of demand for goods with respect to income change. see Wikipedia: Income elasticity of demand (Q734113)",
       "from": "income elasticity",
       "verb": "of",
-      "to": "demand"
+      "to": "demand",
+      "translations": {
+        "de": {
+          "description": "Reaktion der Nachfrage nach Gütern auf eine Änderung des Einkommens. siehe Wikipedia: Income elasticity of demand (Q734113)"
+        },
+        "it": {
+          "description": "reattività della domanda di beni a una variazione del reddito. vedi Wikipedia: Income elasticity of demand (Q734113)"
+        },
+        "fr": {
+          "description": "sensibilité de la demande de biens à une variation du revenu. voir Wikipedia : Income elasticity of demand (Q734113)"
+        },
+        "es": {
+          "description": "sensibilidad de la demanda de bienes ante una variación del ingreso. véase Wikipedia: Income elasticity of demand (Q734113)"
+        },
+        "zh": {
+          "description": "商品需求对收入变化的反应程度。参见 Wikipedia: Income elasticity of demand (Q734113)"
+        },
+        "ar": {
+          "description": "مدى استجابة الطلب على السلع لتغير الدخل. انظر Wikipedia: Income elasticity of demand (Q734113)"
+        }
+      }
     },
     {
       "name": "cross elasticity",
       "from": "elasticity",
       "verb": "kind of",
-      "to": "cross"
+      "to": "cross",
+      "translations": {
+        "de": {
+          "name": "Kreuzpreiselastizität"
+        },
+        "it": {
+          "name": "elasticità incrociata"
+        },
+        "fr": {
+          "name": "élasticité croisée"
+        },
+        "es": {
+          "name": "elasticidad cruzada"
+        },
+        "zh": {
+          "name": "交叉弹性"
+        },
+        "ar": {
+          "name": "المرونة التقاطعية"
+        }
+      }
     },
     {
       "description": "responsiveness in the quantity demand of one good when a change in price takes place in another good. see Wikipedia: Cross elasticity of demand (Q372919)",
       "from": "cross elasticity",
       "verb": "of",
-      "to": "demand"
+      "to": "demand",
+      "translations": {
+        "de": {
+          "description": "Reaktion der nachgefragten Menge eines Gutes, wenn sich der Preis eines anderen Gutes ändert. siehe Wikipedia: Cross elasticity of demand (Q372919)"
+        },
+        "it": {
+          "description": "reattività della quantità domandata di un bene quando varia il prezzo di un altro bene. vedi Wikipedia: Cross elasticity of demand (Q372919)"
+        },
+        "fr": {
+          "description": "sensibilité de la quantité demandée d'un bien lorsque le prix d'un autre bien varie. voir Wikipedia : Cross elasticity of demand (Q372919)"
+        },
+        "es": {
+          "description": "sensibilidad de la cantidad demandada de un bien cuando cambia el precio de otro bien. véase Wikipedia: Cross elasticity of demand (Q372919)"
+        },
+        "zh": {
+          "description": "当另一种商品的价格发生变化时，某种商品需求量的反应程度。参见 Wikipedia: Cross elasticity of demand (Q372919)"
+        },
+        "ar": {
+          "description": "مدى استجابة الكمية المطلوبة من سلعة ما عندما يتغير سعر سلعة أخرى. انظر Wikipedia: Cross elasticity of demand (Q372919)"
+        }
+      }
     },
     {
       "name": "marginal utility",
       "description": "change in satisfaction resulting from an increase or decrease in consumption of one unit of a good or service. see Wikipedia: Marginal utility (Q842271)",
       "from": "utility",
       "verb": "kind of",
-      "to": "marginal"
+      "to": "marginal",
+      "translations": {
+        "de": {
+          "name": "Grenznutzen",
+          "description": "Änderung der Befriedigung, die sich aus einer Zunahme oder Abnahme des Konsums um eine Einheit eines Gutes oder einer Dienstleistung ergibt. siehe Wikipedia: Marginal utility (Q842271)"
+        },
+        "it": {
+          "name": "utilità marginale",
+          "description": "variazione della soddisfazione derivante da un aumento o una diminuzione del consumo di un'unità di un bene o servizio. vedi Wikipedia: Marginal utility (Q842271)"
+        },
+        "fr": {
+          "name": "utilité marginale",
+          "description": "variation de la satisfaction résultant d'une hausse ou d'une baisse de la consommation d'une unité d'un bien ou d'un service. voir Wikipedia : Marginal utility (Q842271)"
+        },
+        "es": {
+          "name": "utilidad marginal",
+          "description": "cambio en la satisfacción resultante de un aumento o una disminución del consumo de una unidad de un bien o servicio. véase Wikipedia: Marginal utility (Q842271)"
+        },
+        "zh": {
+          "name": "边际效用",
+          "description": "某种商品或服务的消费增加或减少一个单位所引起的满足程度的变化。参见 Wikipedia: Marginal utility (Q842271)"
+        },
+        "ar": {
+          "name": "المنفعة الحدية",
+          "description": "التغير في الإشباع الناتج عن زيادة استهلاك وحدة واحدة من سلعة أو خدمة أو نقصانه. انظر Wikipedia: Marginal utility (Q842271)"
+        }
+      }
     },
     {
       "name": "economic surplus",
       "description": "monetary benefit that accrues to parties to an economic transaction. see Wikipedia: Economic surplus (Q268617)",
       "from": "surplus",
       "verb": "kind of",
-      "to": "economic"
+      "to": "economic",
+      "translations": {
+        "de": {
+          "name": "ökonomische Rente",
+          "description": "geldwerter Vorteil, der den Parteien einer wirtschaftlichen Transaktion zufließt. siehe Wikipedia: Economic surplus (Q268617)"
+        },
+        "it": {
+          "name": "surplus economico",
+          "description": "beneficio monetario che spetta alle parti di una transazione economica. vedi Wikipedia: Economic surplus (Q268617)"
+        },
+        "fr": {
+          "name": "surplus économique",
+          "description": "avantage monétaire qui revient aux parties d'une transaction économique. voir Wikipedia : Economic surplus (Q268617)"
+        },
+        "es": {
+          "name": "excedente económico",
+          "description": "beneficio monetario que obtienen las partes de una transacción económica. véase Wikipedia: Economic surplus (Q268617)"
+        },
+        "zh": {
+          "name": "经济剩余",
+          "description": "经济交易各方所获得的货币利益。参见 Wikipedia: Economic surplus (Q268617)"
+        },
+        "ar": {
+          "name": "الفائض الاقتصادي",
+          "description": "منفعة نقدية تعود على أطراف معاملة اقتصادية. انظر Wikipedia: Economic surplus (Q268617)"
+        }
+      }
     },
     {
       "name": "deadweight loss",
@@ -1008,68 +2298,316 @@
       "description": "when presented with multiple opportunities, the cost of making a certain choice in comparison to its alternatives. see Wikipedia: Opportunity cost (Q185715)",
       "from": "cost",
       "verb": "kind of",
-      "to": "opportunity"
+      "to": "opportunity",
+      "translations": {
+        "de": {
+          "name": "Opportunitätskosten",
+          "description": "bei mehreren Möglichkeiten die Kosten einer bestimmten Entscheidung im Vergleich zu ihren Alternativen. siehe Wikipedia: Opportunity cost (Q185715)"
+        },
+        "it": {
+          "name": "costo opportunità",
+          "description": "di fronte a più possibilità, il costo di una determinata scelta rispetto alle sue alternative. vedi Wikipedia: Opportunity cost (Q185715)"
+        },
+        "fr": {
+          "name": "coût d'opportunité",
+          "description": "face à plusieurs possibilités, le coût d'un choix donné par rapport à ses alternatives. voir Wikipedia : Opportunity cost (Q185715)"
+        },
+        "es": {
+          "name": "coste de oportunidad",
+          "description": "ante varias posibilidades, el coste de tomar una determinada decisión en comparación con sus alternativas. véase Wikipedia: Opportunity cost (Q185715)"
+        },
+        "zh": {
+          "name": "机会成本",
+          "description": "面对多种选择时，作出某一选择相对于其他备选方案的代价。参见 Wikipedia: Opportunity cost (Q185715)"
+        },
+        "ar": {
+          "name": "تكلفة الفرصة البديلة",
+          "description": "عند وجود عدة فرص، تكلفة اتخاذ خيار معين مقارنةً ببدائله. انظر Wikipedia: Opportunity cost (Q185715)"
+        }
+      }
     },
     {
       "name": "comparative advantage",
       "description": "in economics, the advantage one has over others in producing a particular good due to a lower relative marginal cost prior to trade. see Wikipedia: Comparative advantage (Q215551)",
       "from": "advantage",
       "verb": "kind of",
-      "to": "comparative"
+      "to": "comparative",
+      "translations": {
+        "de": {
+          "name": "komparativer Vorteil",
+          "description": "in der Volkswirtschaftslehre der Vorteil, den jemand gegenüber anderen bei der Produktion eines bestimmten Gutes aufgrund niedrigerer relativer Grenzkosten vor dem Handel hat. siehe Wikipedia: Comparative advantage (Q215551)"
+        },
+        "it": {
+          "name": "vantaggio comparato",
+          "description": "in economia, il vantaggio che qualcuno ha rispetto ad altri nel produrre un determinato bene grazie a un costo marginale relativo più basso prima dello scambio. vedi Wikipedia: Comparative advantage (Q215551)"
+        },
+        "fr": {
+          "name": "avantage comparatif",
+          "description": "en économie, l'avantage dont on dispose par rapport aux autres pour produire un bien donné grâce à un coût marginal relatif plus faible avant l'échange. voir Wikipedia : Comparative advantage (Q215551)"
+        },
+        "es": {
+          "name": "ventaja comparativa",
+          "description": "en economía, la ventaja que alguien tiene sobre otros en la producción de un bien determinado gracias a un coste marginal relativo menor antes del comercio. véase Wikipedia: Comparative advantage (Q215551)"
+        },
+        "zh": {
+          "name": "比较优势",
+          "description": "在经济学中，由于贸易前相对边际成本较低而在生产某种商品上相对于他人所具有的优势。参见 Wikipedia: Comparative advantage (Q215551)"
+        },
+        "ar": {
+          "name": "الميزة النسبية",
+          "description": "في علم الاقتصاد، الميزة التي يتمتع بها طرف على الآخرين في إنتاج سلعة معينة بسبب انخفاض التكلفة الحدية النسبية قبل التبادل التجاري. انظر Wikipedia: Comparative advantage (Q215551)"
+        }
+      }
     },
     {
       "name": "absolute advantage",
       "description": "economic concept. see Wikipedia: Absolute advantage (Q332593)",
       "from": "advantage",
       "verb": "kind of",
-      "to": "absolute"
+      "to": "absolute",
+      "translations": {
+        "de": {
+          "name": "absoluter Vorteil",
+          "description": "ökonomisches Konzept. siehe Wikipedia: Absolute advantage (Q332593)"
+        },
+        "it": {
+          "name": "vantaggio assoluto",
+          "description": "concetto economico. vedi Wikipedia: Absolute advantage (Q332593)"
+        },
+        "fr": {
+          "name": "avantage absolu",
+          "description": "concept économique. voir Wikipedia : Absolute advantage (Q332593)"
+        },
+        "es": {
+          "name": "ventaja absoluta",
+          "description": "concepto económico. véase Wikipedia: Absolute advantage (Q332593)"
+        },
+        "zh": {
+          "name": "绝对优势",
+          "description": "一个经济学概念。参见 Wikipedia: Absolute advantage (Q332593)"
+        },
+        "ar": {
+          "name": "الميزة المطلقة",
+          "description": "مفهوم اقتصادي. انظر Wikipedia: Absolute advantage (Q332593)"
+        }
+      }
     },
     {
       "description": "the cost advantages that enterprises obtain due to size, throughput, or scale of operation, with cost per unit of output generally decreasing with increasing scale as fixed costs are spread out over more units of output. see Wikipedia: Economies of scale (Q5970087)",
       "from": "economies",
       "verb": "of",
-      "to": "scale"
+      "to": "scale",
+      "translations": {
+        "de": {
+          "description": "die Kostenvorteile, die Unternehmen aufgrund ihrer Größe, ihres Durchsatzes oder ihres Betriebsumfangs erzielen, wobei die Kosten je Produktionseinheit mit zunehmendem Umfang im Allgemeinen sinken, weil sich die Fixkosten auf mehr Produktionseinheiten verteilen. siehe Wikipedia: Economies of scale (Q5970087)"
+        },
+        "it": {
+          "description": "i vantaggi di costo che le imprese ottengono grazie alle dimensioni, al volume di produzione o alla scala operativa, con un costo per unità prodotta che in genere diminuisce all'aumentare della scala, poiché i costi fissi si ripartiscono su più unità prodotte. vedi Wikipedia: Economies of scale (Q5970087)"
+        },
+        "fr": {
+          "description": "les avantages de coût que les entreprises obtiennent grâce à leur taille, à leur débit ou à l'échelle de leur activité, le coût par unité produite diminuant généralement lorsque l'échelle augmente, car les coûts fixes se répartissent sur davantage d'unités produites. voir Wikipedia : Economies of scale (Q5970087)"
+        },
+        "es": {
+          "description": "las ventajas de costes que obtienen las empresas gracias a su tamaño, su volumen de producción o su escala de operación, con un coste por unidad producida que por lo general disminuye al aumentar la escala, porque los costes fijos se reparten entre más unidades producidas. véase Wikipedia: Economies of scale (Q5970087)"
+        },
+        "zh": {
+          "description": "企业因规模、产量或经营规模而获得的成本优势，由于固定成本分摊到更多产出单位上，单位产出成本通常随规模扩大而下降。参见 Wikipedia: Economies of scale (Q5970087)"
+        },
+        "ar": {
+          "description": "مزايا التكلفة التي تحققها المنشآت بفضل حجمها أو طاقتها الإنتاجية أو نطاق عملياتها، إذ تنخفض تكلفة وحدة الناتج عمومًا مع اتساع النطاق لأن التكاليف الثابتة تتوزع على عدد أكبر من وحدات الناتج. انظر Wikipedia: Economies of scale (Q5970087)"
+        }
+      }
     },
     {
       "name": "diminishing returns",
       "description": "additional factor of production resulting in smaller increase in output. see Wikipedia: Diminishing returns (Q863946)",
       "from": "return",
       "verb": "kind of",
-      "to": "diminishing"
+      "to": "diminishing",
+      "translations": {
+        "de": {
+          "name": "abnehmende Grenzerträge",
+          "description": "ein zusätzlicher Produktionsfaktor führt zu einem geringeren Zuwachs der Produktion. siehe Wikipedia: Diminishing returns (Q863946)"
+        },
+        "it": {
+          "name": "rendimenti decrescenti",
+          "description": "un fattore di produzione aggiuntivo produce un aumento minore della produzione. vedi Wikipedia: Diminishing returns (Q863946)"
+        },
+        "fr": {
+          "name": "rendements décroissants",
+          "description": "un facteur de production supplémentaire entraîne une hausse plus faible de la production. voir Wikipedia : Diminishing returns (Q863946)"
+        },
+        "es": {
+          "name": "rendimientos decrecientes",
+          "description": "un factor de producción adicional da lugar a un aumento menor de la producción. véase Wikipedia: Diminishing returns (Q863946)"
+        },
+        "zh": {
+          "name": "收益递减",
+          "description": "追加的生产要素带来的产出增量越来越小。参见 Wikipedia: Diminishing returns (Q863946)"
+        },
+        "ar": {
+          "name": "تناقص الغلة",
+          "description": "عامل إنتاج إضافي يؤدي إلى زيادة أصغر في الناتج. انظر Wikipedia: Diminishing returns (Q863946)"
+        }
+      }
     },
     {
       "description": "the resources used in the production of goods and services, such as land, labour and capital. see Wikipedia: Factors of production (Q210947)",
       "from": "factors",
       "verb": "of",
-      "to": "production"
+      "to": "production",
+      "translations": {
+        "de": {
+          "description": "die Ressourcen, die bei der Produktion von Waren und Dienstleistungen eingesetzt werden, wie Boden, Arbeit und Kapital. siehe Wikipedia: Factors of production (Q210947)"
+        },
+        "it": {
+          "description": "le risorse impiegate nella produzione di beni e servizi, come la terra, il lavoro e il capitale. vedi Wikipedia: Factors of production (Q210947)"
+        },
+        "fr": {
+          "description": "les ressources utilisées dans la production de biens et services, comme la terre, le travail et le capital. voir Wikipedia : Factors of production (Q210947)"
+        },
+        "es": {
+          "description": "los recursos utilizados en la producción de bienes y servicios, como la tierra, el trabajo y el capital. véase Wikipedia: Factors of production (Q210947)"
+        },
+        "zh": {
+          "description": "用于生产商品和服务的资源，如土地、劳动和资本。参见 Wikipedia: Factors of production (Q210947)"
+        },
+        "ar": {
+          "description": "الموارد المستخدمة في إنتاج السلع والخدمات، مثل الأرض والعمل ورأس المال. انظر Wikipedia: Factors of production (Q210947)"
+        }
+      }
     },
     {
       "name": "fixed cost",
       "description": "business expenses that are not dependent on the level of goods or services produced by the business. see Wikipedia: Fixed cost (Q466764)",
       "from": "cost",
       "verb": "kind of",
-      "to": "fixed"
+      "to": "fixed",
+      "translations": {
+        "de": {
+          "name": "Fixkosten",
+          "description": "Geschäftsausgaben, die nicht von der Menge der vom Unternehmen produzierten Waren oder Dienstleistungen abhängen. siehe Wikipedia: Fixed cost (Q466764)"
+        },
+        "it": {
+          "name": "costo fisso",
+          "description": "spese aziendali che non dipendono dal livello dei beni o servizi prodotti dall'azienda. vedi Wikipedia: Fixed cost (Q466764)"
+        },
+        "fr": {
+          "name": "coût fixe",
+          "description": "dépenses d'une entreprise qui ne dépendent pas du niveau des biens ou services qu'elle produit. voir Wikipedia : Fixed cost (Q466764)"
+        },
+        "es": {
+          "name": "coste fijo",
+          "description": "gastos empresariales que no dependen del nivel de bienes o servicios producidos por la empresa. véase Wikipedia: Fixed cost (Q466764)"
+        },
+        "zh": {
+          "name": "固定成本",
+          "description": "不取决于企业所生产商品或服务数量的经营费用。参见 Wikipedia: Fixed cost (Q466764)"
+        },
+        "ar": {
+          "name": "التكلفة الثابتة",
+          "description": "نفقات الأعمال التي لا تعتمد على مستوى السلع أو الخدمات التي تنتجها المنشأة. انظر Wikipedia: Fixed cost (Q466764)"
+        }
+      }
     },
     {
       "name": "variable cost",
       "description": "costs that change in proportion to the good or service that a business produces. see Wikipedia: Variable cost (Q174915)",
       "from": "cost",
       "verb": "kind of",
-      "to": "variable"
+      "to": "variable",
+      "translations": {
+        "de": {
+          "name": "variable Kosten",
+          "description": "Kosten, die sich im Verhältnis zu den Waren oder Dienstleistungen ändern, die ein Unternehmen produziert. siehe Wikipedia: Variable cost (Q174915)"
+        },
+        "it": {
+          "name": "costo variabile",
+          "description": "costi che variano in proporzione ai beni o servizi prodotti da un'azienda. vedi Wikipedia: Variable cost (Q174915)"
+        },
+        "fr": {
+          "name": "coût variable",
+          "description": "coûts qui varient proportionnellement aux biens ou services qu'une entreprise produit. voir Wikipedia : Variable cost (Q174915)"
+        },
+        "es": {
+          "name": "coste variable",
+          "description": "costes que varían en proporción a los bienes o servicios que produce una empresa. véase Wikipedia: Variable cost (Q174915)"
+        },
+        "zh": {
+          "name": "可变成本",
+          "description": "随企业所生产商品或服务的数量按比例变化的成本。参见 Wikipedia: Variable cost (Q174915)"
+        },
+        "ar": {
+          "name": "التكلفة المتغيرة",
+          "description": "تكاليف تتغير بالتناسب مع السلع أو الخدمات التي تنتجها المنشأة. انظر Wikipedia: Variable cost (Q174915)"
+        }
+      }
     },
     {
       "name": "total cost",
       "description": "total economic cost of production. see Wikipedia: Total cost (Q1289588)",
       "from": "cost",
       "verb": "kind of",
-      "to": "total"
+      "to": "total",
+      "translations": {
+        "de": {
+          "name": "Gesamtkosten",
+          "description": "die gesamten ökonomischen Kosten der Produktion. siehe Wikipedia: Total cost (Q1289588)"
+        },
+        "it": {
+          "name": "costo totale",
+          "description": "il costo economico complessivo della produzione. vedi Wikipedia: Total cost (Q1289588)"
+        },
+        "fr": {
+          "name": "coût total",
+          "description": "le coût économique total de la production. voir Wikipedia : Total cost (Q1289588)"
+        },
+        "es": {
+          "name": "coste total",
+          "description": "el coste económico total de la producción. véase Wikipedia: Total cost (Q1289588)"
+        },
+        "zh": {
+          "name": "总成本",
+          "description": "生产的全部经济成本。参见 Wikipedia: Total cost (Q1289588)"
+        },
+        "ar": {
+          "name": "التكلفة الكلية",
+          "description": "إجمالي التكلفة الاقتصادية للإنتاج. انظر Wikipedia: Total cost (Q1289588)"
+        }
+      }
     },
     {
       "name": "marginal cost",
       "description": "factor in economics. see Wikipedia: Marginal cost (Q382444)",
       "from": "cost",
       "verb": "kind of",
-      "to": "marginal"
+      "to": "marginal",
+      "translations": {
+        "de": {
+          "name": "Grenzkosten",
+          "description": "Größe der Volkswirtschaftslehre. siehe Wikipedia: Marginal cost (Q382444)"
+        },
+        "it": {
+          "name": "costo marginale",
+          "description": "fattore delle scienze economiche. vedi Wikipedia: Marginal cost (Q382444)"
+        },
+        "fr": {
+          "name": "coût marginal",
+          "description": "facteur des sciences économiques. voir Wikipedia : Marginal cost (Q382444)"
+        },
+        "es": {
+          "name": "coste marginal",
+          "description": "factor de las ciencias económicas. véase Wikipedia: Marginal cost (Q382444)"
+        },
+        "zh": {
+          "name": "边际成本",
+          "description": "经济学中的一个因素。参见 Wikipedia: Marginal cost (Q382444)"
+        },
+        "ar": {
+          "name": "التكلفة الحدية",
+          "description": "عامل في علم الاقتصاد. انظر Wikipedia: Marginal cost (Q382444)"
+        }
+      }
     },
     {
       "name": "average cost",
@@ -1083,7 +2621,33 @@
       "description": "term used in microeconomics. see Wikipedia: Marginal revenue (Q841032)",
       "from": "revenue",
       "verb": "kind of",
-      "to": "marginal"
+      "to": "marginal",
+      "translations": {
+        "de": {
+          "name": "Grenzerlös",
+          "description": "Begriff der Mikroökonomie. siehe Wikipedia: Marginal revenue (Q841032)"
+        },
+        "it": {
+          "name": "ricavo marginale",
+          "description": "termine usato in microeconomia. vedi Wikipedia: Marginal revenue (Q841032)"
+        },
+        "fr": {
+          "name": "recette marginale",
+          "description": "terme utilisé en microéconomie. voir Wikipedia : Marginal revenue (Q841032)"
+        },
+        "es": {
+          "name": "ingreso marginal",
+          "description": "término usado en microeconomía. véase Wikipedia: Marginal revenue (Q841032)"
+        },
+        "zh": {
+          "name": "边际收益",
+          "description": "微观经济学中使用的术语。参见 Wikipedia: Marginal revenue (Q841032)"
+        },
+        "ar": {
+          "name": "الإيراد الحدي",
+          "description": "مصطلح يُستخدم في الاقتصاد الجزئي. انظر Wikipedia: Marginal revenue (Q841032)"
+        }
+      }
     },
     {
       "name": "goods sold",
@@ -1109,7 +2673,33 @@
       "description": "ratio between turnover and profit. see Wikipedia: Profit margin (Q1187906)",
       "from": "margin",
       "verb": "of",
-      "to": "profit"
+      "to": "profit",
+      "translations": {
+        "de": {
+          "name": "Umsatzrendite",
+          "description": "Verhältnis zwischen Umsatz und Gewinn. siehe Wikipedia: Profit margin (Q1187906)"
+        },
+        "it": {
+          "name": "margine di profitto",
+          "description": "rapporto tra fatturato e profitto. vedi Wikipedia: Profit margin (Q1187906)"
+        },
+        "fr": {
+          "name": "marge bénéficiaire",
+          "description": "rapport entre le chiffre d'affaires et le bénéfice. voir Wikipedia : Profit margin (Q1187906)"
+        },
+        "es": {
+          "name": "margen de beneficio",
+          "description": "relación entre la facturación y el beneficio. véase Wikipedia: Profit margin (Q1187906)"
+        },
+        "zh": {
+          "name": "净利润率",
+          "description": "营业额与利润之间的比率。参见 Wikipedia: Profit margin (Q1187906)"
+        },
+        "ar": {
+          "name": "هامش الربح الصافي",
+          "description": "النسبة بين رقم الأعمال والربح. انظر Wikipedia: Profit margin (Q1187906)"
+        }
+      }
     },
     {
       "name": "break-even",
@@ -1122,42 +2712,198 @@
       "description": "equality of costs and revenues. see Wikipedia: Break-even point (Q626990)",
       "from": "point",
       "verb": "of",
-      "to": "break-even"
+      "to": "break-even",
+      "translations": {
+        "de": {
+          "name": "Break-even-Point",
+          "description": "Gleichheit von Kosten und Erlösen. siehe Wikipedia: Break-even point (Q626990)"
+        },
+        "it": {
+          "name": "punto di pareggio",
+          "description": "uguaglianza tra costi e ricavi. vedi Wikipedia: Break-even point (Q626990)"
+        },
+        "fr": {
+          "name": "point mort",
+          "description": "égalité des coûts et des recettes. voir Wikipedia : Break-even point (Q626990)"
+        },
+        "es": {
+          "name": "umbral de rentabilidad",
+          "description": "igualdad entre costes e ingresos. véase Wikipedia: Break-even point (Q626990)"
+        },
+        "zh": {
+          "name": "盈亏平衡点",
+          "description": "成本与收入相等。参见 Wikipedia: Break-even point (Q626990)"
+        },
+        "ar": {
+          "name": "عتبة الربحية",
+          "description": "تساوي التكاليف والإيرادات. انظر Wikipedia: Break-even point (Q626990)"
+        }
+      }
     },
     {
       "name": "contribution margin",
       "description": "cost accounting term. see Wikipedia: Contribution margin (Q1545019)",
       "from": "margin",
       "verb": "of",
-      "to": "contribution"
+      "to": "contribution",
+      "translations": {
+        "de": {
+          "name": "Deckungsbeitrag",
+          "description": "Begriff der Kostenrechnung. siehe Wikipedia: Contribution margin (Q1545019)"
+        },
+        "it": {
+          "name": "margine di contribuzione",
+          "description": "termine della contabilità dei costi. vedi Wikipedia: Contribution margin (Q1545019)"
+        },
+        "fr": {
+          "name": "marge sur coûts variables",
+          "description": "terme de la comptabilité analytique. voir Wikipedia : Contribution margin (Q1545019)"
+        },
+        "es": {
+          "name": "margen de contribución",
+          "description": "término de la contabilidad de costes. véase Wikipedia: Contribution margin (Q1545019)"
+        },
+        "zh": {
+          "name": "边际贡献",
+          "description": "成本会计术语。参见 Wikipedia: Contribution margin (Q1545019)"
+        },
+        "ar": {
+          "name": "هامش المساهمة",
+          "description": "مصطلح في محاسبة التكاليف. انظر Wikipedia: Contribution margin (Q1545019)"
+        }
+      }
     },
     {
       "name": "perfect competition",
       "description": "market structure in which firms are price takers for a homogenous product. see Wikipedia: Perfect competition (Q183384)",
       "from": "competition",
       "verb": "kind of",
-      "to": "perfect"
+      "to": "perfect",
+      "translations": {
+        "de": {
+          "name": "vollkommener Wettbewerb",
+          "description": "Marktform, in der die Unternehmen bei einem homogenen Produkt Preisnehmer sind. siehe Wikipedia: Perfect competition (Q183384)"
+        },
+        "it": {
+          "name": "concorrenza perfetta",
+          "description": "forma di mercato in cui le imprese sono price taker per un prodotto omogeneo. vedi Wikipedia: Perfect competition (Q183384)"
+        },
+        "fr": {
+          "name": "concurrence parfaite",
+          "description": "structure de marché dans laquelle les entreprises sont preneuses de prix pour un produit homogène. voir Wikipedia : Perfect competition (Q183384)"
+        },
+        "es": {
+          "name": "competencia perfecta",
+          "description": "estructura de mercado en la que las empresas son precio-aceptantes para un producto homogéneo. véase Wikipedia: Perfect competition (Q183384)"
+        },
+        "zh": {
+          "name": "完全竞争",
+          "description": "企业对同质产品均为价格接受者的市场结构。参见 Wikipedia: Perfect competition (Q183384)"
+        },
+        "ar": {
+          "name": "المنافسة الكاملة",
+          "description": "هيكل سوق تكون فيه الشركات متلقية للسعر لمنتج متجانس. انظر Wikipedia: Perfect competition (Q183384)"
+        }
+      }
     },
     {
       "name": "monopolistic competition",
       "description": "imperfect competition of differentiated products that are not perfect substitutes. see Wikipedia: Monopolistic competition (Q379579)",
       "from": "competition",
       "verb": "kind of",
-      "to": "monopolistic"
+      "to": "monopolistic",
+      "translations": {
+        "de": {
+          "name": "monopolistischer Wettbewerb",
+          "description": "unvollkommener Wettbewerb differenzierter Produkte, die keine vollkommenen Substitute sind. siehe Wikipedia: Monopolistic competition (Q379579)"
+        },
+        "it": {
+          "name": "concorrenza monopolistica",
+          "description": "concorrenza imperfetta tra prodotti differenziati che non sono sostituti perfetti. vedi Wikipedia: Monopolistic competition (Q379579)"
+        },
+        "fr": {
+          "name": "concurrence monopolistique",
+          "description": "concurrence imparfaite entre des produits différenciés qui ne sont pas des substituts parfaits. voir Wikipedia : Monopolistic competition (Q379579)"
+        },
+        "es": {
+          "name": "competencia monopolística",
+          "description": "competencia imperfecta entre productos diferenciados que no son sustitutos perfectos. véase Wikipedia: Monopolistic competition (Q379579)"
+        },
+        "zh": {
+          "name": "垄断竞争",
+          "description": "不能完全相互替代的差异化产品之间的不完全竞争。参见 Wikipedia: Monopolistic competition (Q379579)"
+        },
+        "ar": {
+          "name": "المنافسة الاحتكارية",
+          "description": "منافسة غير كاملة بين منتجات متمايزة ليست بدائل كاملة لبعضها. انظر Wikipedia: Monopolistic competition (Q379579)"
+        }
+      }
     },
     {
       "name": "market failure",
       "description": "situation in which the allocation of goods and services by a free market is not efficient and can be improved upon from the societal point of view, often leading to a net loss of economic value. see Wikipedia: Market failure (Q622657)",
       "from": "failure",
       "verb": "of",
-      "to": "market"
+      "to": "market",
+      "translations": {
+        "de": {
+          "name": "Marktversagen",
+          "description": "Situation, in der die Allokation von Waren und Dienstleistungen durch einen freien Markt nicht effizient ist und aus gesellschaftlicher Sicht verbessert werden kann, was oft zu einem Nettoverlust an wirtschaftlichem Wert führt. siehe Wikipedia: Market failure (Q622657)"
+        },
+        "it": {
+          "name": "fallimento del mercato",
+          "description": "situazione in cui l'allocazione di beni e servizi da parte di un libero mercato non è efficiente e può essere migliorata dal punto di vista della società, spesso con una perdita netta di valore economico. vedi Wikipedia: Market failure (Q622657)"
+        },
+        "fr": {
+          "name": "défaillance du marché",
+          "description": "situation dans laquelle l'allocation des biens et services par un marché libre n'est pas efficiente et peut être améliorée du point de vue de la société, ce qui entraîne souvent une perte nette de valeur économique. voir Wikipedia : Market failure (Q622657)"
+        },
+        "es": {
+          "name": "fallo de mercado",
+          "description": "situación en la que la asignación de bienes y servicios por un mercado libre no es eficiente y puede mejorarse desde el punto de vista de la sociedad, lo que a menudo conduce a una pérdida neta de valor económico. véase Wikipedia: Market failure (Q622657)"
+        },
+        "zh": {
+          "name": "市场失灵",
+          "description": "自由市场对商品和服务的配置缺乏效率、从社会角度看可以改进的情况，常常导致经济价值的净损失。参见 Wikipedia: Market failure (Q622657)"
+        },
+        "ar": {
+          "name": "فشل السوق",
+          "description": "حالة يكون فيها تخصيص السلع والخدمات عن طريق السوق الحرة غير كفء ويمكن تحسينه من وجهة نظر المجتمع، وكثيرًا ما يؤدي إلى خسارة صافية في القيمة الاقتصادية. انظر Wikipedia: Market failure (Q622657)"
+        }
+      }
     },
     {
       "name": "public good",
       "description": "good that is non-excludable and non-rival. see Wikipedia: Public good (economics) (Q272458)",
       "from": "good",
       "verb": "kind of",
-      "to": "public"
+      "to": "public",
+      "translations": {
+        "de": {
+          "name": "öffentliches Gut",
+          "description": "Gut, bei dem niemand vom Konsum ausgeschlossen werden kann und keine Rivalität im Konsum besteht. siehe Wikipedia: Public good (economics) (Q272458)"
+        },
+        "it": {
+          "name": "bene pubblico",
+          "description": "bene non escludibile e non rivale. vedi Wikipedia: Public good (economics) (Q272458)"
+        },
+        "fr": {
+          "name": "bien public",
+          "description": "bien non excluable et non rival. voir Wikipedia : Public good (economics) (Q272458)"
+        },
+        "es": {
+          "name": "bien público",
+          "description": "bien no excluible y no rival. véase Wikipedia: Public good (economics) (Q272458)"
+        },
+        "zh": {
+          "name": "公共物品",
+          "description": "具有非排他性和非竞争性的物品。参见 Wikipedia: Public good (economics) (Q272458)"
+        },
+        "ar": {
+          "name": "سلعة عامة",
+          "description": "سلعة غير قابلة للاستبعاد وغير تنافسية. انظر Wikipedia: Public good (economics) (Q272458)"
+        }
+      }
     },
     {
       "name": "domestic product",
@@ -1180,28 +2926,126 @@
       "name": "national product",
       "from": "product",
       "verb": "kind of",
-      "to": "national"
+      "to": "national",
+      "translations": {
+        "de": {
+          "name": "Sozialprodukt"
+        },
+        "it": {
+          "name": "prodotto nazionale"
+        },
+        "fr": {
+          "name": "produit national"
+        },
+        "es": {
+          "name": "producto nacional"
+        },
+        "zh": {
+          "name": "国民产值"
+        },
+        "ar": {
+          "name": "الناتج القومي"
+        }
+      }
     },
     {
       "name": "gross national product",
       "description": "total domestic and foreign output claimed by residents of a country, consisting of gross domestic product, plus factor incomes earned by foreign residents, minus income earned in the domestic economy by nonresidents. see Wikipedia: Gross national product (Q6803767)",
       "from": "national product",
       "verb": "kind of",
-      "to": "gross"
+      "to": "gross",
+      "translations": {
+        "de": {
+          "name": "Bruttosozialprodukt",
+          "description": "die gesamte inländische und ausländische Produktion, die den Einwohnern eines Landes zusteht, bestehend aus dem Bruttoinlandsprodukt plus den von ausländischen Einwohnern erzielten Faktoreinkommen minus den von Gebietsfremden in der inländischen Wirtschaft erzielten Einkommen. siehe Wikipedia: Gross national product (Q6803767)"
+        },
+        "it": {
+          "name": "prodotto nazionale lordo",
+          "description": "la produzione interna ed estera complessiva spettante ai residenti di un paese, composta dal prodotto interno lordo più i redditi da fattori percepiti dai residenti esteri meno i redditi percepiti nell'economia interna dai non residenti. vedi Wikipedia: Gross national product (Q6803767)"
+        },
+        "fr": {
+          "name": "produit national brut",
+          "description": "la production intérieure et étrangère totale revenant aux résidents d'un pays, composée du produit intérieur brut, plus les revenus des facteurs perçus par les résidents étrangers, moins les revenus perçus dans l'économie intérieure par les non-résidents. voir Wikipedia : Gross national product (Q6803767)"
+        },
+        "es": {
+          "name": "producto nacional bruto",
+          "description": "la producción nacional y extranjera total que corresponde a los residentes de un país, formada por el producto interno bruto, más las rentas de los factores obtenidas por los residentes extranjeros, menos las rentas obtenidas en la economía nacional por los no residentes. véase Wikipedia: Gross national product (Q6803767)"
+        },
+        "zh": {
+          "name": "国民生产总值",
+          "description": "一国居民所拥有的国内和国外总产出，由国内生产总值加上外国居民获得的要素收入、减去非居民在本国经济中获得的收入构成。参见 Wikipedia: Gross national product (Q6803767)"
+        },
+        "ar": {
+          "name": "الناتج القومي الإجمالي",
+          "description": "إجمالي الناتج المحلي والأجنبي الذي يعود إلى المقيمين في بلد ما، ويتكون من الناتج المحلي الإجمالي مضافًا إليه دخول عوامل الإنتاج التي يحققها المقيمون الأجانب مطروحًا منه الدخل الذي يحققه غير المقيمين في الاقتصاد المحلي. انظر Wikipedia: Gross national product (Q6803767)"
+        }
+      }
     },
     {
       "name": "real gross domestic product",
       "description": "macroeconomic measure of the value of economic output adjusted for price changes. see Wikipedia: Real gross domestic product (Q7301159)",
       "from": "gross domestic product",
       "verb": "kind of",
-      "to": "real"
+      "to": "real",
+      "translations": {
+        "de": {
+          "name": "reales Bruttoinlandsprodukt",
+          "description": "makroökonomisches Maß für den Wert der Wirtschaftsleistung, bereinigt um Preisänderungen. siehe Wikipedia: Real gross domestic product (Q7301159)"
+        },
+        "it": {
+          "name": "prodotto interno lordo reale",
+          "description": "misura macroeconomica del valore della produzione economica corretta per le variazioni dei prezzi. vedi Wikipedia: Real gross domestic product (Q7301159)"
+        },
+        "fr": {
+          "name": "produit intérieur brut réel",
+          "description": "mesure macroéconomique de la valeur de la production économique corrigée des variations de prix. voir Wikipedia : Real gross domestic product (Q7301159)"
+        },
+        "es": {
+          "name": "producto interno bruto real",
+          "description": "medida macroeconómica del valor de la producción económica ajustada por las variaciones de precios. véase Wikipedia: Real gross domestic product (Q7301159)"
+        },
+        "zh": {
+          "name": "实际国内生产毛额",
+          "description": "经价格变动调整后的经济产出价值的宏观经济衡量指标。参见 Wikipedia: Real gross domestic product (Q7301159)"
+        },
+        "ar": {
+          "name": "إجمالي الناتج المحلي الحقيقي",
+          "description": "مقياس اقتصادي كلي لقيمة الناتج الاقتصادي معدلةً بحسب تغيرات الأسعار. انظر Wikipedia: Real gross domestic product (Q7301159)"
+        }
+      }
     },
     {
       "name": "GDP deflator",
       "description": "measure of the level of prices of all new, domestically produced, final goods and services in an economy, with respect to a specific base year, but not based on a fixed basket of goods and services. see Wikipedia: GDP deflator (Q796024)",
       "from": "deflator",
       "verb": "of",
-      "to": "GDP"
+      "to": "GDP",
+      "translations": {
+        "de": {
+          "name": "BIP-Deflator",
+          "description": "Maß für das Preisniveau aller neuen, im Inland produzierten Endprodukte und Dienstleistungen einer Volkswirtschaft, bezogen auf ein bestimmtes Basisjahr, aber nicht auf der Grundlage eines festen Waren- und Dienstleistungskorbs. siehe Wikipedia: GDP deflator (Q796024)"
+        },
+        "it": {
+          "name": "deflatore del PIL",
+          "description": "misura del livello dei prezzi di tutti i beni e servizi finali nuovi prodotti internamente in un'economia, rispetto a un determinato anno base, ma non basata su un paniere fisso di beni e servizi. vedi Wikipedia: GDP deflator (Q796024)"
+        },
+        "fr": {
+          "name": "déflateur du PIB",
+          "description": "mesure du niveau des prix de tous les biens et services finaux nouveaux produits sur le territoire d'une économie, par rapport à une année de base déterminée, mais sans reposer sur un panier fixe de biens et services. voir Wikipedia : GDP deflator (Q796024)"
+        },
+        "es": {
+          "name": "deflactor del PIB",
+          "description": "medida del nivel de precios de todos los bienes y servicios finales nuevos producidos en el interior de una economía, respecto a un año base determinado, pero no basada en una cesta fija de bienes y servicios. véase Wikipedia: GDP deflator (Q796024)"
+        },
+        "zh": {
+          "name": "国内生产总值平减指数",
+          "description": "衡量一个经济体内所有新生产的国内最终商品和服务价格水平的指标，以特定基年为基准，但不以固定的商品和服务篮子为基础。参见 Wikipedia: GDP deflator (Q796024)"
+        },
+        "ar": {
+          "name": "مخفض الناتج المحلي الإجمالي",
+          "description": "مقياس لمستوى أسعار جميع السلع والخدمات النهائية الجديدة المنتجة محليًا في اقتصاد ما، بالنسبة إلى سنة أساس محددة، ولكن من دون الاستناد إلى سلة ثابتة من السلع والخدمات. انظر Wikipedia: GDP deflator (Q796024)"
+        }
+      }
     },
     {
       "name": "government spending",
@@ -1214,27 +3058,125 @@
       "description": "total amount of demand for goods and services in an economy. see Wikipedia: Aggregate demand (Q1801078)",
       "from": "demand",
       "verb": "kind of",
-      "to": "aggregate"
+      "to": "aggregate",
+      "translations": {
+        "de": {
+          "name": "gesamtwirtschaftliche Nachfrage",
+          "description": "die gesamte Nachfrage nach Waren und Dienstleistungen in einer Volkswirtschaft. siehe Wikipedia: Aggregate demand (Q1801078)"
+        },
+        "it": {
+          "name": "domanda aggregata",
+          "description": "la quantità totale di domanda di beni e servizi in un'economia. vedi Wikipedia: Aggregate demand (Q1801078)"
+        },
+        "fr": {
+          "name": "demande agrégée",
+          "description": "la quantité totale de biens et services demandée dans une économie. voir Wikipedia : Aggregate demand (Q1801078)"
+        },
+        "es": {
+          "name": "demanda agregada",
+          "description": "la cantidad total de demanda de bienes y servicios en una economía. véase Wikipedia: Aggregate demand (Q1801078)"
+        },
+        "zh": {
+          "name": "总需求",
+          "description": "一个经济体中对商品和服务的需求总量。参见 Wikipedia: Aggregate demand (Q1801078)"
+        },
+        "ar": {
+          "name": "الطلب الكلي",
+          "description": "إجمالي الطلب على السلع والخدمات في اقتصاد ما. انظر Wikipedia: Aggregate demand (Q1801078)"
+        }
+      }
     },
     {
       "name": "aggregate supply",
       "description": "economic concept. see Wikipedia: Aggregate supply (Q2474789)",
       "from": "supply",
       "verb": "kind of",
-      "to": "aggregate"
+      "to": "aggregate",
+      "translations": {
+        "de": {
+          "name": "gesamtwirtschaftliches Angebot",
+          "description": "ökonomisches Konzept. siehe Wikipedia: Aggregate supply (Q2474789)"
+        },
+        "it": {
+          "name": "offerta aggregata",
+          "description": "concetto economico. vedi Wikipedia: Aggregate supply (Q2474789)"
+        },
+        "fr": {
+          "name": "offre agrégée",
+          "description": "concept économique. voir Wikipedia : Aggregate supply (Q2474789)"
+        },
+        "es": {
+          "name": "oferta agregada",
+          "description": "concepto económico. véase Wikipedia: Aggregate supply (Q2474789)"
+        },
+        "zh": {
+          "name": "总供给",
+          "description": "一个经济学概念。参见 Wikipedia: Aggregate supply (Q2474789)"
+        },
+        "ar": {
+          "name": "العرض الكلي",
+          "description": "مفهوم اقتصادي. انظر Wikipedia: Aggregate supply (Q2474789)"
+        }
+      }
     },
     {
       "name": "consumer price",
       "from": "price",
       "verb": "of",
-      "to": "consumer"
+      "to": "consumer",
+      "translations": {
+        "de": {
+          "name": "Verbraucherpreis"
+        },
+        "it": {
+          "name": "prezzo al consumo"
+        },
+        "fr": {
+          "name": "prix à la consommation"
+        },
+        "es": {
+          "name": "precio al consumo"
+        },
+        "zh": {
+          "name": "消费者价格"
+        },
+        "ar": {
+          "name": "سعر المستهلك"
+        }
+      }
     },
     {
       "name": "consumer price index",
       "description": "indicates tracking prices of consumer goods as an economic measure. see Wikipedia: Consumer price index (Q180687)",
       "from": "index",
       "verb": "of",
-      "to": "consumer price"
+      "to": "consumer price",
+      "translations": {
+        "de": {
+          "name": "Verbraucherpreisindex",
+          "description": "Kennzahl, die die Preise von Konsumgütern als wirtschaftliches Maß verfolgt. siehe Wikipedia: Consumer price index (Q180687)"
+        },
+        "it": {
+          "name": "indice dei prezzi al consumo",
+          "description": "indicatore che segue i prezzi dei beni di consumo come misura economica. vedi Wikipedia: Consumer price index (Q180687)"
+        },
+        "fr": {
+          "name": "indice des prix à la consommation",
+          "description": "indicateur qui suit les prix des biens de consommation comme mesure économique. voir Wikipedia : Consumer price index (Q180687)"
+        },
+        "es": {
+          "name": "índice de precios al consumo",
+          "description": "indicador que sigue los precios de los bienes de consumo como medida económica. véase Wikipedia: Consumer price index (Q180687)"
+        },
+        "zh": {
+          "name": "消费者价格指数",
+          "description": "作为经济衡量指标追踪消费品价格的指数。参见 Wikipedia: Consumer price index (Q180687)"
+        },
+        "ar": {
+          "name": "مؤشر أسعار المستهلك",
+          "description": "مؤشر يتتبع أسعار السلع الاستهلاكية بوصفه مقياسًا اقتصاديًا. انظر Wikipedia: Consumer price index (Q180687)"
+        }
+      }
     },
     {
       "name": "economic growth",
@@ -1248,67 +3190,309 @@
       "description": "fluctuation in the degree of utilization of the production potential of an economy. see Wikipedia: Business cycle (Q192311)",
       "from": "cycle",
       "verb": "of",
-      "to": "business"
+      "to": "business",
+      "translations": {
+        "de": {
+          "name": "Konjunkturzyklus",
+          "description": "Schwankung des Auslastungsgrades des Produktionspotenzials einer Volkswirtschaft. siehe Wikipedia: Business cycle (Q192311)"
+        },
+        "it": {
+          "name": "ciclo economico",
+          "description": "fluttuazione del grado di utilizzo del potenziale produttivo di un'economia. vedi Wikipedia: Business cycle (Q192311)"
+        },
+        "fr": {
+          "name": "cycle économique",
+          "description": "fluctuation du degré d'utilisation du potentiel de production d'une économie. voir Wikipedia : Business cycle (Q192311)"
+        },
+        "es": {
+          "name": "ciclo económico",
+          "description": "fluctuación del grado de utilización del potencial productivo de una economía. véase Wikipedia: Business cycle (Q192311)"
+        },
+        "zh": {
+          "name": "经济周期",
+          "description": "一个经济体生产潜力利用程度的波动。参见 Wikipedia: Business cycle (Q192311)"
+        },
+        "ar": {
+          "name": "الدورة الاقتصادية",
+          "description": "تذبذب درجة استغلال الطاقة الإنتاجية لاقتصاد ما. انظر Wikipedia: Business cycle (Q192311)"
+        }
+      }
     },
     {
       "name": "fiscal policy",
       "description": "use of government revenue collection and spending to influence the economy. see Wikipedia: Fiscal policy (Q187021)",
       "from": "policy",
       "verb": "kind of",
-      "to": "fiscal"
+      "to": "fiscal",
+      "translations": {
+        "de": {
+          "name": "Fiskalpolitik",
+          "description": "Einsatz der staatlichen Einnahmenerhebung und der Staatsausgaben, um die Wirtschaft zu beeinflussen. siehe Wikipedia: Fiscal policy (Q187021)"
+        },
+        "it": {
+          "name": "politica fiscale",
+          "description": "uso della riscossione delle entrate pubbliche e della spesa pubblica per influenzare l'economia. vedi Wikipedia: Fiscal policy (Q187021)"
+        },
+        "fr": {
+          "name": "politique budgétaire",
+          "description": "utilisation de la collecte des recettes publiques et des dépenses publiques pour influencer l'économie. voir Wikipedia : Fiscal policy (Q187021)"
+        },
+        "es": {
+          "name": "política fiscal",
+          "description": "uso de la recaudación de ingresos públicos y del gasto público para influir en la economía. véase Wikipedia: Fiscal policy (Q187021)"
+        },
+        "zh": {
+          "name": "财政政策",
+          "description": "利用政府的收入征集和支出来影响经济。参见 Wikipedia: Fiscal policy (Q187021)"
+        },
+        "ar": {
+          "name": "السياسة المالية",
+          "description": "استخدام تحصيل الإيرادات الحكومية والإنفاق الحكومي للتأثير في الاقتصاد. انظر Wikipedia: Fiscal policy (Q187021)"
+        }
+      }
     },
     {
       "name": "monetary policy",
       "description": "subclass of the economic policy. see Wikipedia: Monetary policy (Q178476)",
       "from": "policy",
       "verb": "kind of",
-      "to": "monetary"
+      "to": "monetary",
+      "translations": {
+        "de": {
+          "name": "Geldpolitik",
+          "description": "Teilbereich der Wirtschaftspolitik. siehe Wikipedia: Monetary policy (Q178476)"
+        },
+        "it": {
+          "name": "politica monetaria",
+          "description": "sottoinsieme della politica economica. vedi Wikipedia: Monetary policy (Q178476)"
+        },
+        "fr": {
+          "name": "politique monétaire",
+          "description": "sous-ensemble de la politique économique. voir Wikipedia : Monetary policy (Q178476)"
+        },
+        "es": {
+          "name": "política monetaria",
+          "description": "subconjunto de la política económica. véase Wikipedia: Monetary policy (Q178476)"
+        },
+        "zh": {
+          "name": "货币政策",
+          "description": "经济政策的一个子类。参见 Wikipedia: Monetary policy (Q178476)"
+        },
+        "ar": {
+          "name": "السياسة النقدية",
+          "description": "فرع من السياسة الاقتصادية. انظر Wikipedia: Monetary policy (Q178476)"
+        }
+      }
     },
     {
       "name": "money supply",
       "description": "component of macroeconomics. see Wikipedia: Money supply (Q842206)",
       "from": "supply",
       "verb": "of",
-      "to": "money"
+      "to": "money",
+      "translations": {
+        "de": {
+          "name": "Geldmenge",
+          "description": "Bestandteil der Makroökonomie. siehe Wikipedia: Money supply (Q842206)"
+        },
+        "it": {
+          "name": "offerta di moneta",
+          "description": "componente della macroeconomia. vedi Wikipedia: Money supply (Q842206)"
+        },
+        "fr": {
+          "name": "masse monétaire",
+          "description": "composante de la macroéconomie. voir Wikipedia : Money supply (Q842206)"
+        },
+        "es": {
+          "name": "oferta monetaria",
+          "description": "componente de la macroeconomía. véase Wikipedia: Money supply (Q842206)"
+        },
+        "zh": {
+          "name": "货币供应量",
+          "description": "宏观经济学的组成部分。参见 Wikipedia: Money supply (Q842206)"
+        },
+        "ar": {
+          "name": "عرض النقود",
+          "description": "مكوِّن من مكونات الاقتصاد الكلي. انظر Wikipedia: Money supply (Q842206)"
+        }
+      }
     },
     {
       "name": "monetary base",
       "description": "portion of the commercial banks' reserves that are maintained in accounts with their central bank plus the total currency circulating in the public. see Wikipedia: Monetary base (Q593105)",
       "from": "base",
       "verb": "kind of",
-      "to": "monetary"
+      "to": "monetary",
+      "translations": {
+        "de": {
+          "name": "Geldbasis",
+          "description": "der Teil der Reserven der Geschäftsbanken, der auf Konten bei ihrer Zentralbank gehalten wird, plus das gesamte im Publikum umlaufende Bargeld. siehe Wikipedia: Monetary base (Q593105)"
+        },
+        "it": {
+          "name": "base monetaria",
+          "description": "la parte delle riserve delle banche commerciali detenuta su conti presso la banca centrale più tutto il contante in circolazione presso il pubblico. vedi Wikipedia: Monetary base (Q593105)"
+        },
+        "fr": {
+          "name": "base monétaire",
+          "description": "la part des réserves des banques commerciales détenue sur des comptes auprès de leur banque centrale plus l'ensemble de la monnaie fiduciaire en circulation dans le public. voir Wikipedia : Monetary base (Q593105)"
+        },
+        "es": {
+          "name": "base monetaria",
+          "description": "la parte de las reservas de los bancos comerciales que se mantiene en cuentas en su banco central más todo el efectivo en circulación entre el público. véase Wikipedia: Monetary base (Q593105)"
+        },
+        "zh": {
+          "name": "货币基础",
+          "description": "商业银行存放在其中央银行账户中的准备金加上公众手中流通的全部现金。参见 Wikipedia: Monetary base (Q593105)"
+        },
+        "ar": {
+          "name": "القاعدة النقدية",
+          "description": "الجزء من احتياطيات البنوك التجارية المحتفظ به في حسابات لدى البنك المركزي مضافًا إليه مجموع العملة المتداولة لدى الجمهور. انظر Wikipedia: Monetary base (Q593105)"
+        }
+      }
     },
     {
       "description": "rate of money changing hands. see Wikipedia: Velocity of money (Q1323540)",
       "from": "velocity",
       "verb": "of",
-      "to": "money"
+      "to": "money",
+      "translations": {
+        "de": {
+          "description": "Häufigkeit, mit der Geld den Besitzer wechselt. siehe Wikipedia: Velocity of money (Q1323540)"
+        },
+        "it": {
+          "description": "frequenza con cui la moneta passa di mano. vedi Wikipedia: Velocity of money (Q1323540)"
+        },
+        "fr": {
+          "description": "rythme auquel la monnaie change de mains. voir Wikipedia : Velocity of money (Q1323540)"
+        },
+        "es": {
+          "description": "ritmo al que el dinero cambia de manos. véase Wikipedia: Velocity of money (Q1323540)"
+        },
+        "zh": {
+          "description": "货币易手的频率。参见 Wikipedia: Velocity of money (Q1323540)"
+        },
+        "ar": {
+          "description": "معدل انتقال النقود من يد إلى يد. انظر Wikipedia: Velocity of money (Q1323540)"
+        }
+      }
     },
     {
       "name": "reserve requirement",
       "description": "type of regulation on commercial banks. see Wikipedia: Reserve requirement (Q1058762)",
       "from": "requirement",
       "verb": "of",
-      "to": "reserve"
+      "to": "reserve",
+      "translations": {
+        "de": {
+          "name": "Mindestreservepflicht",
+          "description": "Art der Regulierung von Geschäftsbanken. siehe Wikipedia: Reserve requirement (Q1058762)"
+        },
+        "it": {
+          "name": "riserva obbligatoria",
+          "description": "tipo di regolamentazione delle banche commerciali. vedi Wikipedia: Reserve requirement (Q1058762)"
+        },
+        "fr": {
+          "name": "réserves obligatoires",
+          "description": "type de réglementation des banques commerciales. voir Wikipedia : Reserve requirement (Q1058762)"
+        },
+        "es": {
+          "name": "encaje bancario",
+          "description": "tipo de regulación de los bancos comerciales. véase Wikipedia: Reserve requirement (Q1058762)"
+        },
+        "zh": {
+          "name": "法定准备金",
+          "description": "对商业银行的一种监管。参见 Wikipedia: Reserve requirement (Q1058762)"
+        },
+        "ar": {
+          "name": "الاحتياطي الإلزامي",
+          "description": "نوع من التنظيم المفروض على البنوك التجارية. انظر Wikipedia: Reserve requirement (Q1058762)"
+        }
+      }
     },
     {
       "name": "money multiplier",
       "description": "ratio of money generated by banking system to central bank's monetary base. see Wikipedia: Money multiplier (Q1499566)",
       "from": "multiplier",
       "verb": "of",
-      "to": "money"
+      "to": "money",
+      "translations": {
+        "de": {
+          "name": "Geldmultiplikator",
+          "description": "Verhältnis des vom Bankensystem geschaffenen Geldes zur Geldbasis der Zentralbank. siehe Wikipedia: Money multiplier (Q1499566)"
+        },
+        "it": {
+          "name": "moltiplicatore monetario",
+          "description": "rapporto tra la moneta creata dal sistema bancario e la base monetaria della banca centrale. vedi Wikipedia: Money multiplier (Q1499566)"
+        },
+        "fr": {
+          "name": "multiplicateur monétaire",
+          "description": "rapport entre la monnaie créée par le système bancaire et la base monétaire de la banque centrale. voir Wikipedia : Money multiplier (Q1499566)"
+        },
+        "es": {
+          "name": "multiplicador monetario",
+          "description": "relación entre el dinero generado por el sistema bancario y la base monetaria del banco central. véase Wikipedia: Money multiplier (Q1499566)"
+        },
+        "zh": {
+          "name": "货币乘数",
+          "description": "银行体系创造的货币与中央银行基础货币之比。参见 Wikipedia: Money multiplier (Q1499566)"
+        },
+        "ar": {
+          "name": "المضاعف النقدي",
+          "description": "نسبة النقود التي يولدها النظام المصرفي إلى القاعدة النقدية للبنك المركزي. انظر Wikipedia: Money multiplier (Q1499566)"
+        }
+      }
     },
     {
       "name": "quantity theory",
       "from": "theory",
       "verb": "of",
-      "to": "quantity"
+      "to": "quantity",
+      "translations": {
+        "de": {
+          "name": "Quantitätstheorie"
+        },
+        "it": {
+          "name": "teoria quantitativa"
+        },
+        "fr": {
+          "name": "théorie quantitative"
+        },
+        "es": {
+          "name": "teoría cuantitativa"
+        },
+        "zh": {
+          "name": "数量论"
+        },
+        "ar": {
+          "name": "النظرية الكمية"
+        }
+      }
     },
     {
       "description": "theory in monetary economics. see Wikipedia: Quantity theory of money (Q515911)",
       "from": "quantity theory",
       "verb": "of",
-      "to": "money"
+      "to": "money",
+      "translations": {
+        "de": {
+          "description": "Theorie der monetären Ökonomik. siehe Wikipedia: Quantity theory of money (Q515911)"
+        },
+        "it": {
+          "description": "teoria dell'economia monetaria. vedi Wikipedia: Quantity theory of money (Q515911)"
+        },
+        "fr": {
+          "description": "théorie de l'économie monétaire. voir Wikipedia : Quantity theory of money (Q515911)"
+        },
+        "es": {
+          "description": "teoría de la economía monetaria. véase Wikipedia: Quantity theory of money (Q515911)"
+        },
+        "zh": {
+          "description": "货币经济学中的理论。参见 Wikipedia: Quantity theory of money (Q515911)"
+        },
+        "ar": {
+          "description": "نظرية في الاقتصاد النقدي. انظر Wikipedia: Quantity theory of money (Q515911)"
+        }
+      }
     },
     {
       "name": "interest rate",
@@ -1321,14 +3505,66 @@
       "description": "concept in finance and economics. see Wikipedia: Nominal interest rate (Q1205832)",
       "from": "interest rate",
       "verb": "kind of",
-      "to": "nominal"
+      "to": "nominal",
+      "translations": {
+        "de": {
+          "name": "Nominalzins",
+          "description": "Begriff der Finanzwirtschaft und der Volkswirtschaftslehre. siehe Wikipedia: Nominal interest rate (Q1205832)"
+        },
+        "it": {
+          "name": "tasso di interesse nominale",
+          "description": "concetto della finanza e delle scienze economiche. vedi Wikipedia: Nominal interest rate (Q1205832)"
+        },
+        "fr": {
+          "name": "taux d'intérêt nominal",
+          "description": "concept de la finance et des sciences économiques. voir Wikipedia : Nominal interest rate (Q1205832)"
+        },
+        "es": {
+          "name": "tipo de interés nominal",
+          "description": "concepto de las finanzas y de las ciencias económicas. véase Wikipedia: Nominal interest rate (Q1205832)"
+        },
+        "zh": {
+          "name": "名义利率",
+          "description": "金融学和经济学中的概念。参见 Wikipedia: Nominal interest rate (Q1205832)"
+        },
+        "ar": {
+          "name": "سعر الفائدة الاسمي",
+          "description": "مفهوم في التمويل وعلم الاقتصاد. انظر Wikipedia: Nominal interest rate (Q1205832)"
+        }
+      }
     },
     {
       "name": "real interest rate",
       "description": "the interest rate after taking inflation into account. see Wikipedia: Real interest rate (Q1140421)",
       "from": "interest rate",
       "verb": "kind of",
-      "to": "real"
+      "to": "real",
+      "translations": {
+        "de": {
+          "name": "Realzins",
+          "description": "der Zinssatz unter Berücksichtigung der Inflation. siehe Wikipedia: Real interest rate (Q1140421)"
+        },
+        "it": {
+          "name": "tasso di interesse reale",
+          "description": "il tasso di interesse al netto dell'inflazione. vedi Wikipedia: Real interest rate (Q1140421)"
+        },
+        "fr": {
+          "name": "taux d'intérêt réel",
+          "description": "le taux d'intérêt après prise en compte de l'inflation. voir Wikipedia : Real interest rate (Q1140421)"
+        },
+        "es": {
+          "name": "tipo de interés real",
+          "description": "el tipo de interés una vez descontada la inflación. véase Wikipedia: Real interest rate (Q1140421)"
+        },
+        "zh": {
+          "name": "实际利率",
+          "description": "考虑通货膨胀因素后的利率。参见 Wikipedia: Real interest rate (Q1140421)"
+        },
+        "ar": {
+          "name": "سعر الفائدة الحقيقي",
+          "description": "سعر الفائدة بعد احتساب التضخم. انظر Wikipedia: Real interest rate (Q1140421)"
+        }
+      }
     },
     {
       "name": "exchange rate",
@@ -1352,60 +3588,270 @@
       "description": "difference between the monetary value of exports and imports. see Wikipedia: Balance of trade (Q192796)",
       "from": "balance",
       "verb": "of",
-      "to": "trade"
+      "to": "trade",
+      "translations": {
+        "de": {
+          "description": "Differenz zwischen dem Geldwert der Exporte und dem der Importe. siehe Wikipedia: Balance of trade (Q192796)"
+        },
+        "it": {
+          "description": "differenza tra il valore monetario delle esportazioni e quello delle importazioni. vedi Wikipedia: Balance of trade (Q192796)"
+        },
+        "fr": {
+          "description": "différence entre la valeur monétaire des exportations et celle des importations. voir Wikipedia : Balance of trade (Q192796)"
+        },
+        "es": {
+          "description": "diferencia entre el valor monetario de las exportaciones y el de las importaciones. véase Wikipedia: Balance of trade (Q192796)"
+        },
+        "zh": {
+          "description": "出口货币价值与进口货币价值之差。参见 Wikipedia: Balance of trade (Q192796)"
+        },
+        "ar": {
+          "description": "الفرق بين القيمة النقدية للصادرات والواردات. انظر Wikipedia: Balance of trade (Q192796)"
+        }
+      }
     },
     {
       "name": "current account",
       "description": "concept in international economics. see Wikipedia: Current account (balance of payments) (Q746687)",
       "from": "account",
       "verb": "kind of",
-      "to": "current"
+      "to": "current",
+      "translations": {
+        "de": {
+          "name": "Leistungsbilanz",
+          "description": "Begriff der Außenwirtschaftslehre. siehe Wikipedia: Current account (balance of payments) (Q746687)"
+        },
+        "it": {
+          "name": "partite correnti",
+          "description": "concetto dell'economia internazionale. vedi Wikipedia: Current account (balance of payments) (Q746687)"
+        },
+        "fr": {
+          "name": "balance des transactions courantes",
+          "description": "concept de l'économie internationale. voir Wikipedia : Current account (balance of payments) (Q746687)"
+        },
+        "es": {
+          "name": "cuenta corriente",
+          "description": "concepto de la economía internacional. véase Wikipedia: Current account (balance of payments) (Q746687)"
+        },
+        "zh": {
+          "name": "经常账户",
+          "description": "国际经济学中的概念。参见 Wikipedia: Current account (balance of payments) (Q746687)"
+        },
+        "ar": {
+          "name": "الحساب الجاري",
+          "description": "مفهوم في الاقتصاد الدولي. انظر Wikipedia: Current account (balance of payments) (Q746687)"
+        }
+      }
     },
     {
       "name": "marginal propensity",
       "from": "propensity",
       "verb": "kind of",
-      "to": "marginal"
+      "to": "marginal",
+      "translations": {
+        "de": {
+          "name": "Grenzneigung"
+        },
+        "it": {
+          "name": "propensione marginale"
+        },
+        "fr": {
+          "name": "propension marginale"
+        },
+        "es": {
+          "name": "propensión marginal"
+        },
+        "zh": {
+          "name": "边际倾向"
+        },
+        "ar": {
+          "name": "الميل الحدي"
+        }
+      }
     },
     {
       "description": "metric in economics. see Wikipedia: Marginal propensity to consume (Q1879079)",
       "from": "marginal propensity",
       "verb": "to",
-      "to": "consume"
+      "to": "consume",
+      "translations": {
+        "de": {
+          "description": "Kennzahl der Volkswirtschaftslehre. siehe Wikipedia: Marginal propensity to consume (Q1879079)"
+        },
+        "it": {
+          "description": "indicatore delle scienze economiche. vedi Wikipedia: Marginal propensity to consume (Q1879079)"
+        },
+        "fr": {
+          "description": "indicateur des sciences économiques. voir Wikipedia : Marginal propensity to consume (Q1879079)"
+        },
+        "es": {
+          "description": "indicador de las ciencias económicas. véase Wikipedia: Marginal propensity to consume (Q1879079)"
+        },
+        "zh": {
+          "description": "经济学中的一个指标。参见 Wikipedia: Marginal propensity to consume (Q1879079)"
+        },
+        "ar": {
+          "description": "مؤشر في علم الاقتصاد. انظر Wikipedia: Marginal propensity to consume (Q1879079)"
+        }
+      }
     },
     {
       "description": "fraction of income increase that is saved. see Wikipedia: Marginal propensity to save (Q1661238)",
       "from": "marginal propensity",
       "verb": "to",
-      "to": "save"
+      "to": "save",
+      "translations": {
+        "de": {
+          "description": "Anteil eines Einkommenszuwachses, der gespart wird. siehe Wikipedia: Marginal propensity to save (Q1661238)"
+        },
+        "it": {
+          "description": "quota di un aumento del reddito che viene risparmiata. vedi Wikipedia: Marginal propensity to save (Q1661238)"
+        },
+        "fr": {
+          "description": "part d'une hausse du revenu qui est épargnée. voir Wikipedia : Marginal propensity to save (Q1661238)"
+        },
+        "es": {
+          "description": "fracción de un aumento del ingreso que se ahorra. véase Wikipedia: Marginal propensity to save (Q1661238)"
+        },
+        "zh": {
+          "description": "收入增量中被储蓄的比例。参见 Wikipedia: Marginal propensity to save (Q1661238)"
+        },
+        "ar": {
+          "description": "نسبة الزيادة في الدخل التي تُدخر. انظر Wikipedia: Marginal propensity to save (Q1661238)"
+        }
+      }
     },
     {
       "name": "fiscal multiplier",
       "description": "the ratio of the change in aggregate demand to the change in government spending that caused it. see Wikipedia: Fiscal multiplier (Q18907327)",
       "from": "multiplier",
       "verb": "kind of",
-      "to": "fiscal"
+      "to": "fiscal",
+      "translations": {
+        "de": {
+          "name": "Fiskalmultiplikator",
+          "description": "das Verhältnis der Änderung der gesamtwirtschaftlichen Nachfrage zur Änderung der Staatsausgaben, die sie verursacht hat. siehe Wikipedia: Fiscal multiplier (Q18907327)"
+        },
+        "it": {
+          "name": "moltiplicatore fiscale",
+          "description": "il rapporto tra la variazione della domanda aggregata e la variazione della spesa pubblica che l'ha causata. vedi Wikipedia: Fiscal multiplier (Q18907327)"
+        },
+        "fr": {
+          "name": "multiplicateur budgétaire",
+          "description": "le rapport entre la variation de la demande agrégée et la variation des dépenses publiques qui l'a provoquée. voir Wikipedia : Fiscal multiplier (Q18907327)"
+        },
+        "es": {
+          "name": "multiplicador del gasto público",
+          "description": "la relación entre la variación de la demanda agregada y la variación del gasto público que la causó. véase Wikipedia: Fiscal multiplier (Q18907327)"
+        },
+        "zh": {
+          "name": "财政乘数",
+          "description": "总需求的变化量与引起该变化的政府支出变化量之比。参见 Wikipedia: Fiscal multiplier (Q18907327)"
+        },
+        "ar": {
+          "name": "المضاعف المالي",
+          "description": "نسبة التغير في الطلب الكلي إلى التغير في الإنفاق الحكومي الذي تسبب فيه. انظر Wikipedia: Fiscal multiplier (Q18907327)"
+        }
+      }
     },
     {
       "name": "Phillips curve",
       "description": "economic model illustrating an inverse relationship between inflation and unemployment. see Wikipedia: Phillips curve (Q220841)",
       "from": "curve",
       "verb": "of",
-      "to": "Phillips"
+      "to": "Phillips",
+      "translations": {
+        "de": {
+          "name": "Phillips-Kurve",
+          "description": "ökonomisches Modell, das einen umgekehrten Zusammenhang zwischen Inflation und Arbeitslosigkeit veranschaulicht. siehe Wikipedia: Phillips curve (Q220841)"
+        },
+        "it": {
+          "name": "curva di Phillips",
+          "description": "modello economico che illustra una relazione inversa tra inflazione e disoccupazione. vedi Wikipedia: Phillips curve (Q220841)"
+        },
+        "fr": {
+          "name": "courbe de Phillips",
+          "description": "modèle économique illustrant une relation inverse entre l'inflation et le chômage. voir Wikipedia : Phillips curve (Q220841)"
+        },
+        "es": {
+          "name": "curva de Phillips",
+          "description": "modelo económico que ilustra una relación inversa entre la inflación y el desempleo. véase Wikipedia: Phillips curve (Q220841)"
+        },
+        "zh": {
+          "name": "菲利普斯曲线",
+          "description": "说明通货膨胀与失业之间反向关系的经济模型。参见 Wikipedia: Phillips curve (Q220841)"
+        },
+        "ar": {
+          "name": "منحنى فيليبس",
+          "description": "نموذج اقتصادي يوضح علاقة عكسية بين التضخم والبطالة. انظر Wikipedia: Phillips curve (Q220841)"
+        }
+      }
     },
     {
       "name": "Laffer curve",
       "description": "representation of the relationship between taxation and government revenue. see Wikipedia: Laffer curve (Q504749)",
       "from": "curve",
       "verb": "of",
-      "to": "Laffer"
+      "to": "Laffer",
+      "translations": {
+        "de": {
+          "name": "Laffer-Kurve",
+          "description": "Darstellung des Zusammenhangs zwischen der Besteuerung und den Staatseinnahmen. siehe Wikipedia: Laffer curve (Q504749)"
+        },
+        "it": {
+          "name": "curva di Laffer",
+          "description": "rappresentazione della relazione tra la tassazione e le entrate pubbliche. vedi Wikipedia: Laffer curve (Q504749)"
+        },
+        "fr": {
+          "name": "courbe de Laffer",
+          "description": "représentation de la relation entre l'imposition et les recettes publiques. voir Wikipedia : Laffer curve (Q504749)"
+        },
+        "es": {
+          "name": "curva de Laffer",
+          "description": "representación de la relación entre la tributación y los ingresos públicos. véase Wikipedia: Laffer curve (Q504749)"
+        },
+        "zh": {
+          "name": "拉弗曲线",
+          "description": "表示税收与政府收入之间关系的曲线。参见 Wikipedia: Laffer curve (Q504749)"
+        },
+        "ar": {
+          "name": "منحنى لافر",
+          "description": "تمثيل للعلاقة بين فرض الضرائب والإيرادات الحكومية. انظر Wikipedia: Laffer curve (Q504749)"
+        }
+      }
     },
     {
       "name": "Lorenz curve",
       "description": "graphical representation of the distribution of income or of wealth. see Wikipedia: Lorenz curve (Q430378)",
       "from": "curve",
       "verb": "of",
-      "to": "Lorenz"
+      "to": "Lorenz",
+      "translations": {
+        "de": {
+          "name": "Lorenz-Kurve",
+          "description": "grafische Darstellung der Verteilung des Einkommens oder des Vermögens. siehe Wikipedia: Lorenz curve (Q430378)"
+        },
+        "it": {
+          "name": "curva di Lorenz",
+          "description": "rappresentazione grafica della distribuzione del reddito o della ricchezza. vedi Wikipedia: Lorenz curve (Q430378)"
+        },
+        "fr": {
+          "name": "courbe de Lorenz",
+          "description": "représentation graphique de la répartition des revenus ou de la richesse. voir Wikipedia : Lorenz curve (Q430378)"
+        },
+        "es": {
+          "name": "curva de Lorenz",
+          "description": "representación gráfica de la distribución del ingreso o de la riqueza. véase Wikipedia: Lorenz curve (Q430378)"
+        },
+        "zh": {
+          "name": "洛伦兹曲线",
+          "description": "收入或财富分配的图形表示。参见 Wikipedia: Lorenz curve (Q430378)"
+        },
+        "ar": {
+          "name": "منحنى لورنز",
+          "description": "تمثيل بياني لتوزيع الدخل أو الثروة. انظر Wikipedia: Lorenz curve (Q430378)"
+        }
+      }
     },
     {
       "name": "Gini coefficient",
@@ -1418,26 +3864,118 @@
       "description": "economic relationship. see Wikipedia: Okun's law (Q595592)",
       "from": "law",
       "verb": "of",
-      "to": "Okun's"
+      "to": "Okun's",
+      "translations": {
+        "de": {
+          "name": "Okunsches Gesetz",
+          "description": "wirtschaftlicher Zusammenhang. siehe Wikipedia: Okun's law (Q595592)"
+        },
+        "it": {
+          "name": "legge di Okun",
+          "description": "relazione economica. vedi Wikipedia: Okun's law (Q595592)"
+        },
+        "fr": {
+          "name": "loi d'Okun",
+          "description": "relation économique. voir Wikipedia : Okun's law (Q595592)"
+        },
+        "es": {
+          "name": "ley de Okun",
+          "description": "relación económica. véase Wikipedia: Okun's law (Q595592)"
+        },
+        "zh": {
+          "name": "奥肯定律",
+          "description": "一种经济关系。参见 Wikipedia: Okun's law (Q595592)"
+        },
+        "ar": {
+          "name": "قانون أوكن",
+          "description": "علاقة اقتصادية. انظر Wikipedia: Okun's law (Q595592)"
+        }
+      }
     },
     {
       "description": "principle in economics. see Wikipedia: Law of demand (Q3875012)",
       "from": "law",
       "verb": "of",
-      "to": "demand"
+      "to": "demand",
+      "translations": {
+        "de": {
+          "description": "Prinzip der Volkswirtschaftslehre. siehe Wikipedia: Law of demand (Q3875012)"
+        },
+        "it": {
+          "description": "principio delle scienze economiche. vedi Wikipedia: Law of demand (Q3875012)"
+        },
+        "fr": {
+          "description": "principe des sciences économiques. voir Wikipedia : Law of demand (Q3875012)"
+        },
+        "es": {
+          "description": "principio de las ciencias económicas. véase Wikipedia: Law of demand (Q3875012)"
+        },
+        "zh": {
+          "description": "经济学原理。参见 Wikipedia: Law of demand (Q3875012)"
+        },
+        "ar": {
+          "description": "مبدأ في علم الاقتصاد. انظر Wikipedia: Law of demand (Q3875012)"
+        }
+      }
     },
     {
       "description": "economic theory principle. see Wikipedia: Law of supply (Q3537482)",
       "from": "law",
       "verb": "of",
-      "to": "supply"
+      "to": "supply",
+      "translations": {
+        "de": {
+          "description": "Prinzip der Wirtschaftstheorie. siehe Wikipedia: Law of supply (Q3537482)"
+        },
+        "it": {
+          "description": "principio della teoria economica. vedi Wikipedia: Law of supply (Q3537482)"
+        },
+        "fr": {
+          "description": "principe de la théorie économique. voir Wikipedia : Law of supply (Q3537482)"
+        },
+        "es": {
+          "description": "principio de la teoría económica. véase Wikipedia: Law of supply (Q3537482)"
+        },
+        "zh": {
+          "description": "经济理论原理。参见 Wikipedia: Law of supply (Q3537482)"
+        },
+        "ar": {
+          "description": "مبدأ في النظرية الاقتصادية. انظر Wikipedia: Law of supply (Q3537482)"
+        }
+      }
     },
     {
       "name": "Pareto efficiency",
       "description": "economic concept of a state in which no reallocation of resources can make everyone at least as well off. see Wikipedia: Pareto efficiency (Q36829)",
       "from": "efficiency",
       "verb": "of",
-      "to": "Pareto"
+      "to": "Pareto",
+      "translations": {
+        "de": {
+          "name": "Pareto-Effizienz",
+          "description": "ökonomisches Konzept eines Zustands, in dem keine Umverteilung der Ressourcen alle mindestens gleich gut stellen kann. siehe Wikipedia: Pareto efficiency (Q36829)"
+        },
+        "it": {
+          "name": "efficienza paretiana",
+          "description": "concetto economico di uno stato in cui nessuna riallocazione delle risorse può far stare tutti almeno altrettanto bene. vedi Wikipedia: Pareto efficiency (Q36829)"
+        },
+        "fr": {
+          "name": "optimum de Pareto",
+          "description": "concept économique d'un état dans lequel aucune réallocation des ressources ne peut mettre chacun dans une situation au moins aussi bonne. voir Wikipedia : Pareto efficiency (Q36829)"
+        },
+        "es": {
+          "name": "eficiencia de Pareto",
+          "description": "concepto económico de un estado en el que ninguna reasignación de recursos puede dejar a todos al menos igual de bien. véase Wikipedia: Pareto efficiency (Q36829)"
+        },
+        "zh": {
+          "name": "帕累托效率",
+          "description": "一种经济学概念，指任何资源重新配置都无法使每个人至少同样好的状态。参见 Wikipedia: Pareto efficiency (Q36829)"
+        },
+        "ar": {
+          "name": "كفاءة باريتو",
+          "description": "مفهوم اقتصادي لحالة لا يمكن فيها لأي إعادة توزيع للموارد أن تجعل الجميع في وضع لا يقل عن وضعهم الحالي. انظر Wikipedia: Pareto efficiency (Q36829)"
+        }
+      }
     },
     {
       "name": "present value",
@@ -1451,20 +3989,92 @@
       "description": "value of an asset at a specific date. see Wikipedia: Future value (Q610286)",
       "from": "value",
       "verb": "kind of",
-      "to": "future"
+      "to": "future",
+      "translations": {
+        "de": {
+          "name": "Zukunftswert",
+          "description": "Wert eines Vermögenswerts zu einem bestimmten Zeitpunkt. siehe Wikipedia: Future value (Q610286)"
+        },
+        "it": {
+          "name": "valore futuro",
+          "description": "valore di un'attività a una data specifica. vedi Wikipedia: Future value (Q610286)"
+        },
+        "fr": {
+          "name": "valeur future",
+          "description": "valeur d'un actif à une date déterminée. voir Wikipedia : Future value (Q610286)"
+        },
+        "es": {
+          "name": "valor futuro",
+          "description": "valor de un activo en una fecha determinada. véase Wikipedia: Future value (Q610286)"
+        },
+        "zh": {
+          "name": "未来值",
+          "description": "资产在特定日期的价值。参见 Wikipedia: Future value (Q610286)"
+        },
+        "ar": {
+          "name": "القيمة المستقبلية",
+          "description": "قيمة أصل في تاريخ محدد. انظر Wikipedia: Future value (Q610286)"
+        }
+      }
     },
     {
       "name": "net present value",
       "description": "valuation in finance. see Wikipedia: Net present value (Q192472)",
       "from": "present value",
       "verb": "kind of",
-      "to": "net"
+      "to": "net",
+      "translations": {
+        "de": {
+          "name": "Kapitalwert",
+          "description": "Bewertungsmethode der Finanzwirtschaft. siehe Wikipedia: Net present value (Q192472)"
+        },
+        "it": {
+          "name": "valore attuale netto",
+          "description": "metodo di valutazione in finanza. vedi Wikipedia: Net present value (Q192472)"
+        },
+        "fr": {
+          "name": "valeur actuelle nette",
+          "description": "méthode d'évaluation en finance. voir Wikipedia : Net present value (Q192472)"
+        },
+        "es": {
+          "name": "valor actual neto",
+          "description": "método de valoración en finanzas. véase Wikipedia: Net present value (Q192472)"
+        },
+        "zh": {
+          "name": "净现值",
+          "description": "金融学中的一种估值方法。参见 Wikipedia: Net present value (Q192472)"
+        },
+        "ar": {
+          "name": "صافي القيمة الحالية",
+          "description": "أسلوب تقييم في التمويل. انظر Wikipedia: Net present value (Q192472)"
+        }
+      }
     },
     {
       "description": "ratio between the net profit and cost of investment resulting from an investment of some resources. see Wikipedia: Return on investment (Q939134)",
       "from": "return",
       "verb": "on",
-      "to": "investment"
+      "to": "investment",
+      "translations": {
+        "de": {
+          "description": "Verhältnis zwischen dem Nettogewinn und den Kosten einer Investition, das sich aus dem Einsatz bestimmter Ressourcen ergibt. siehe Wikipedia: Return on investment (Q939134)"
+        },
+        "it": {
+          "description": "rapporto tra l'utile netto e il costo dell'investimento derivante dall'impiego di determinate risorse. vedi Wikipedia: Return on investment (Q939134)"
+        },
+        "fr": {
+          "description": "rapport entre le bénéfice net et le coût de l'investissement résultant de l'investissement de certaines ressources. voir Wikipedia : Return on investment (Q939134)"
+        },
+        "es": {
+          "description": "relación entre el beneficio neto y el coste de la inversión resultante de invertir ciertos recursos. véase Wikipedia: Return on investment (Q939134)"
+        },
+        "zh": {
+          "description": "投入一定资源进行投资所得的净利润与投资成本之比。参见 Wikipedia: Return on investment (Q939134)"
+        },
+        "ar": {
+          "description": "النسبة بين صافي الربح وتكلفة الاستثمار الناتجة عن استثمار بعض الموارد. انظر Wikipedia: Return on investment (Q939134)"
+        }
+      }
     },
     {
       "description": "measure of the profitability of a business. see Wikipedia: Return on equity (Q591174)",
@@ -1477,7 +4087,33 @@
       "description": "ratio to express the profitability of a company's assets in generating income. see Wikipedia: Return on assets (Q1163221)",
       "from": "return",
       "verb": "on",
-      "to": "asset"
+      "to": "asset",
+      "translations": {
+        "de": {
+          "name": "Gesamtkapitalrendite",
+          "description": "Kennzahl, die die Rentabilität der Vermögenswerte eines Unternehmens bei der Erzielung von Einkommen ausdrückt. siehe Wikipedia: Return on assets (Q1163221)"
+        },
+        "it": {
+          "name": "rendimento delle attività",
+          "description": "indice che esprime la redditività delle attività di un'azienda nel generare reddito. vedi Wikipedia: Return on assets (Q1163221)"
+        },
+        "fr": {
+          "name": "rentabilité des actifs",
+          "description": "ratio exprimant la rentabilité des actifs d'une entreprise dans la génération de revenus. voir Wikipedia : Return on assets (Q1163221)"
+        },
+        "es": {
+          "name": "rentabilidad sobre activos",
+          "description": "ratio que expresa la rentabilidad de los activos de una empresa en la generación de ingresos. véase Wikipedia: Return on assets (Q1163221)"
+        },
+        "zh": {
+          "name": "资产收益率",
+          "description": "表示公司资产创造收入的盈利能力的比率。参见 Wikipedia: Return on assets (Q1163221)"
+        },
+        "ar": {
+          "name": "العائد على الأصول",
+          "description": "نسبة تعبر عن ربحية أصول الشركة في توليد الدخل. انظر Wikipedia: Return on assets (Q1163221)"
+        }
+      }
     },
     {
       "name": "GDP per capita",
@@ -1489,14 +4125,60 @@
       "description": "methods of estimating the doubling time of an investment. see Wikipedia: Rule of 72 (Q264016)",
       "from": "rule",
       "verb": "of",
-      "to": "72"
+      "to": "72",
+      "translations": {
+        "de": {
+          "description": "Methoden zur Schätzung der Verdopplungszeit einer Investition. siehe Wikipedia: Rule of 72 (Q264016)"
+        },
+        "it": {
+          "description": "metodi per stimare il tempo di raddoppio di un investimento. vedi Wikipedia: Rule of 72 (Q264016)"
+        },
+        "fr": {
+          "description": "méthodes d'estimation du temps de doublement d'un investissement. voir Wikipedia : Rule of 72 (Q264016)"
+        },
+        "es": {
+          "description": "métodos para estimar el tiempo de duplicación de una inversión. véase Wikipedia: Rule of 72 (Q264016)"
+        },
+        "zh": {
+          "description": "估算一项投资倍增时间的方法。参见 Wikipedia: Rule of 72 (Q264016)"
+        },
+        "ar": {
+          "description": "طرق لتقدير زمن تضاعف استثمار ما. انظر Wikipedia: Rule of 72 (Q264016)"
+        }
+      }
     },
     {
       "name": "doubling time",
       "description": "time required to double a quantity. see Wikipedia: Doubling time (Q1424376)",
       "from": "time",
       "verb": "of",
-      "to": "doubling"
+      "to": "doubling",
+      "translations": {
+        "de": {
+          "name": "Verdopplungszeit",
+          "description": "Zeit, die eine Größe benötigt, um sich zu verdoppeln. siehe Wikipedia: Doubling time (Q1424376)"
+        },
+        "it": {
+          "name": "tempo di raddoppio",
+          "description": "tempo necessario perché una quantità raddoppi. vedi Wikipedia: Doubling time (Q1424376)"
+        },
+        "fr": {
+          "name": "temps de doublement",
+          "description": "temps nécessaire pour qu'une quantité double. voir Wikipedia : Doubling time (Q1424376)"
+        },
+        "es": {
+          "name": "tiempo de duplicación",
+          "description": "tiempo necesario para que una cantidad se duplique. véase Wikipedia: Doubling time (Q1424376)"
+        },
+        "zh": {
+          "name": "倍增时间",
+          "description": "某一数量翻倍所需的时间。参见 Wikipedia: Doubling time (Q1424376)"
+        },
+        "ar": {
+          "name": "زمن التضاعف",
+          "description": "الزمن اللازم لتضاعف كمية ما. انظر Wikipedia: Doubling time (Q1424376)"
+        }
+      }
     },
     {
       "from": "economics",
@@ -2107,13 +4789,53 @@
       "name": "economics textbook",
       "from": "textbook",
       "verb": "of",
-      "to": "economics"
+      "to": "economics",
+      "translations": {
+        "de": {
+          "name": "Lehrbuch der Volkswirtschaftslehre"
+        },
+        "it": {
+          "name": "libro di testo di scienze economiche"
+        },
+        "fr": {
+          "name": "manuel de sciences économiques"
+        },
+        "es": {
+          "name": "libro de texto de ciencias económicas"
+        },
+        "zh": {
+          "name": "经济学教科书"
+        },
+        "ar": {
+          "name": "كتاب دراسي في علم الاقتصاد"
+        }
+      }
     },
     {
       "name": "economics textbook example",
       "from": "example",
       "verb": "of",
-      "to": "economics textbook"
+      "to": "economics textbook",
+      "translations": {
+        "de": {
+          "name": "Lehrbuchbeispiel der Volkswirtschaftslehre"
+        },
+        "it": {
+          "name": "esempio del libro di testo di scienze economiche"
+        },
+        "fr": {
+          "name": "exemple de manuel de sciences économiques"
+        },
+        "es": {
+          "name": "ejemplo de libro de texto de ciencias económicas"
+        },
+        "zh": {
+          "name": "经济学教科书示例"
+        },
+        "ar": {
+          "name": "مثال من كتاب دراسي في علم الاقتصاد"
+        }
+      }
     }
   ],
   "formulas": [
@@ -2125,7 +4847,33 @@
       "assigned": [
         "price",
         "quantity"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition des Erlöses",
+          "description": "die Einnahmen aus Verkäufen, der Preis je Einheit mal der Anzahl verkaufter Einheiten, bevor Kosten abgezogen werden"
+        },
+        "it": {
+          "name": "definizione dei ricavi",
+          "description": "le entrate dalle vendite, il prezzo per unità moltiplicato per il numero di unità vendute, prima di dedurre qualsiasi costo"
+        },
+        "fr": {
+          "name": "définition des recettes",
+          "description": "le produit des ventes, le prix unitaire multiplié par le nombre d'unités vendues, avant déduction de tout coût"
+        },
+        "es": {
+          "name": "definición de los ingresos ordinarios",
+          "description": "los ingresos por ventas, el precio por unidad multiplicado por el número de unidades vendidas, antes de deducir cualquier coste"
+        },
+        "zh": {
+          "name": "营收的定义",
+          "description": "销售收入，即单价乘以售出数量，未扣除任何成本"
+        },
+        "ar": {
+          "name": "تعريف الإيرادات",
+          "description": "الدخل من المبيعات، أي سعر الوحدة مضروبًا في عدد الوحدات المباعة، قبل خصم أي تكاليف"
+        }
+      }
     },
     {
       "name": "definition of total cost",
@@ -2135,7 +4883,33 @@
       "assigned": [
         "fixed cost",
         "variable cost"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition der Gesamtkosten",
+          "description": "die Kosten der Herstellung einer gegebenen Menge, die von der Menge unabhängigen Fixkosten plus die mit ihr wachsenden variablen Kosten"
+        },
+        "it": {
+          "name": "definizione del costo totale",
+          "description": "il costo di produzione di una data quantità, il costo fisso che non dipende dalla quantità più il costo variabile che cresce con essa"
+        },
+        "fr": {
+          "name": "définition du coût total",
+          "description": "le coût de production d'une quantité donnée, le coût fixe qui ne dépend pas de la quantité plus le coût variable qui augmente avec elle"
+        },
+        "es": {
+          "name": "definición del coste total",
+          "description": "el coste de producir una cantidad dada, el coste fijo que no depende de la cantidad más el coste variable que crece con ella"
+        },
+        "zh": {
+          "name": "总成本的定义",
+          "description": "生产给定数量产品的成本，即不随产量变化的固定成本加上随产量增长的可变成本"
+        },
+        "ar": {
+          "name": "تعريف التكلفة الكلية",
+          "description": "تكلفة إنتاج كمية معينة، وهي التكلفة الثابتة التي لا تعتمد على الكمية مضافًا إليها التكلفة المتغيرة التي تزداد معها"
+        }
+      }
     },
     {
       "name": "definition of profit",
@@ -2145,7 +4919,33 @@
       "assigned": [
         "revenue",
         "total cost"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition des Gewinns",
+          "description": "was vom Erlös bleibt, nachdem die Gesamtkosten der Herstellung der verkauften Waren oder Dienstleistungen abgezogen sind"
+        },
+        "it": {
+          "name": "definizione del profitto",
+          "description": "ciò che resta dei ricavi dopo aver dedotto il costo totale di produzione dei beni o servizi venduti"
+        },
+        "fr": {
+          "name": "définition du bénéfice",
+          "description": "ce qui reste des recettes après déduction du coût total de production des biens ou services vendus"
+        },
+        "es": {
+          "name": "definición del beneficio",
+          "description": "lo que queda de los ingresos tras deducir el coste total de producir los bienes o servicios vendidos"
+        },
+        "zh": {
+          "name": "利润的定义",
+          "description": "营收扣除生产已售商品或服务的总成本后的剩余部分"
+        },
+        "ar": {
+          "name": "تعريف الربح",
+          "description": "ما يتبقى من الإيرادات بعد خصم التكلفة الكلية لإنتاج السلع أو الخدمات المباعة"
+        }
+      }
     },
     {
       "name": "definition of average cost",
@@ -2155,7 +4955,33 @@
       "assigned": [
         "total cost",
         "quantity"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition der Durchschnittskosten",
+          "description": "die Kosten je produzierter Einheit, die mit der Menge sinken, solange sich die Fixkosten auf mehr Einheiten verteilen (Skaleneffekte)"
+        },
+        "it": {
+          "name": "definizione del costo medio",
+          "description": "il costo per unità prodotta, che diminuisce con la quantità finché il costo fisso si ripartisce su più unità (economie di scala)"
+        },
+        "fr": {
+          "name": "définition du coût moyen",
+          "description": "le coût par unité produite, qui baisse avec la quantité tant que le coût fixe se répartit sur davantage d'unités (économies d'échelle)"
+        },
+        "es": {
+          "name": "definición del coste medio",
+          "description": "el coste por unidad producida, que disminuye con la cantidad mientras el coste fijo se reparte entre más unidades (economías de escala)"
+        },
+        "zh": {
+          "name": "平均成本的定义",
+          "description": "每单位产品的成本，只要固定成本被分摊到更多单位上，它就随产量增加而下降（规模经济）"
+        },
+        "ar": {
+          "name": "تعريف متوسط التكلفة",
+          "description": "التكلفة لكل وحدة منتجة، وهي تنخفض مع زيادة الكمية ما دامت التكلفة الثابتة تتوزع على عدد أكبر من الوحدات (وفورات الحجم)"
+        }
+      }
     },
     {
       "name": "definition of profit margin",
@@ -2165,7 +4991,33 @@
       "assigned": [
         "profit",
         "revenue"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition der Umsatzrendite",
+          "description": "der Anteil des Erlöses, der als Gewinn verbleibt, ein Maß der Rentabilität, das Unternehmen unterschiedlicher Größe vergleichbar macht"
+        },
+        "it": {
+          "name": "definizione del margine di profitto",
+          "description": "la quota dei ricavi che resta come profitto, una misura di redditività che rende confrontabili aziende di dimensioni diverse"
+        },
+        "fr": {
+          "name": "définition de la marge bénéficiaire",
+          "description": "la part des recettes conservée comme bénéfice, une mesure de rentabilité qui rend comparables des entreprises de tailles différentes"
+        },
+        "es": {
+          "name": "definición del margen de beneficio",
+          "description": "la parte de los ingresos que se conserva como beneficio, una medida de rentabilidad que hace comparables empresas de distintos tamaños"
+        },
+        "zh": {
+          "name": "净利润率的定义",
+          "description": "营收中作为利润留存的比例，是使不同规模的公司具有可比性的盈利能力指标"
+        },
+        "ar": {
+          "name": "تعريف هامش الربح الصافي",
+          "description": "حصة الإيرادات التي تبقى ربحًا، وهي مقياس للربحية يجعل الشركات ذات الأحجام المختلفة قابلة للمقارنة"
+        }
+      }
     },
     {
       "name": "definition of gross margin",
@@ -2175,7 +5027,33 @@
       "assigned": [
         "revenue",
         "cost of goods sold"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition der Bruttomarge",
+          "description": "der Anteil des Erlöses, der nach den direkten Kosten der verkauften Waren und vor den Gemeinkosten verbleibt, der zeigt, wie viel ein Unternehmen an seinen Produkten selbst verdient"
+        },
+        "it": {
+          "name": "definizione del margine lordo",
+          "description": "la quota dei ricavi che resta dopo il costo diretto delle merci vendute, prima dei costi generali, che mostra quanto un'azienda guadagna sui suoi prodotti in sé"
+        },
+        "fr": {
+          "name": "définition de la marge brute",
+          "description": "la part des recettes qui reste après le coût direct des marchandises vendues, avant les frais généraux, qui montre combien une entreprise gagne sur ses produits eux-mêmes"
+        },
+        "es": {
+          "name": "definición del margen bruto",
+          "description": "la parte de los ingresos que queda tras el coste directo de los bienes vendidos, antes de los gastos generales, que muestra cuánto gana una empresa con sus productos en sí"
+        },
+        "zh": {
+          "name": "毛利率的定义",
+          "description": "营收中扣除已售商品直接成本后、扣除间接费用前所剩余的比例，反映公司从产品本身赚取的收益"
+        },
+        "ar": {
+          "name": "تعريف هامش الربح الإجمالي",
+          "description": "حصة الإيرادات المتبقية بعد خصم التكلفة المباشرة للسلع المباعة وقبل التكاليف غير المباشرة، وتبين مقدار ما تكسبه الشركة من منتجاتها ذاتها"
+        }
+      }
     },
     {
       "name": "definition of markup",
@@ -2185,7 +5063,33 @@
       "assigned": [
         "price",
         "cost"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition des Preisaufschlags",
+          "description": "um wie viel der Verkaufspreis die Kosten übersteigt, als Anteil der Kosten; anders als die Marge bezieht er sich auf die Kosten und nicht auf den Preis"
+        },
+        "it": {
+          "name": "definizione del ricarico",
+          "description": "di quanto il prezzo di vendita supera il costo, come quota del costo; a differenza del margine si riferisce al costo e non al prezzo"
+        },
+        "fr": {
+          "name": "définition de la marge",
+          "description": "de combien le prix de vente dépasse le coût, en proportion du coût ; contrairement au taux de marque, elle se rapporte au coût et non au prix"
+        },
+        "es": {
+          "name": "definición del margen",
+          "description": "cuánto supera el precio de venta al coste, como proporción del coste; a diferencia del margen sobre ventas, se refiere al coste y no al precio"
+        },
+        "zh": {
+          "name": "加价的定义",
+          "description": "销售价格超出成本的部分占成本的比例；与利润率不同，它以成本而非价格为基数"
+        },
+        "ar": {
+          "name": "تعريف هامش الربح",
+          "description": "مقدار زيادة سعر البيع على التكلفة كنسبة من التكلفة؛ وعلى خلاف الهامش المحسوب على سعر البيع فإنه يُنسب إلى التكلفة لا إلى السعر"
+        }
+      }
     },
     {
       "name": "definition of gross domestic product",
@@ -2197,7 +5101,33 @@
         "investment",
         "government spending",
         "balance of trade"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition des Bruttoinlandsprodukts",
+          "description": "der Gesamtwert der in einem Land in einer Periode produzierten Waren und Dienstleistungen, gemessen danach, wer sie kauft: Haushalte, Investoren, der Staat und ausländische Kunden abzüglich der Importe"
+        },
+        "it": {
+          "name": "definizione del prodotto interno lordo",
+          "description": "il valore totale dei beni e servizi prodotti in un paese in un periodo, misurato in base a chi li acquista: famiglie, investitori, lo Stato e i clienti esteri al netto delle importazioni"
+        },
+        "fr": {
+          "name": "définition du produit intérieur brut",
+          "description": "la valeur totale des biens et services produits dans un pays au cours d'une période, mesurée selon qui les achète : les ménages, les investisseurs, l'État et les clients étrangers, déduction faite des importations"
+        },
+        "es": {
+          "name": "definición del producto interno bruto",
+          "description": "el valor total de los bienes y servicios producidos en un país en un período, medido según quién los compra: los hogares, los inversores, el Estado y los clientes extranjeros, descontadas las importaciones"
+        },
+        "zh": {
+          "name": "国内生产毛额的定义",
+          "description": "一个国家在一定时期内生产的商品和服务的总价值，按购买者计算：住户、投资者、政府以及扣除进口后的外国客户"
+        },
+        "ar": {
+          "name": "تعريف إجمالي الناتج المحلي",
+          "description": "القيمة الإجمالية للسلع والخدمات المنتجة في بلد ما خلال فترة معينة، مقيسة بحسب من يشتريها: الأسر والمستثمرون والحكومة والعملاء الأجانب بعد خصم الواردات"
+        }
+      }
     },
     {
       "name": "definition of GDP deflator",
@@ -2207,7 +5137,33 @@
       "assigned": [
         "gross domestic product",
         "real gross domestic product"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition des BIP-Deflators",
+          "description": "ein Preisindex aller in einem Land produzierten Güter, das Verhältnis des BIP zu laufenden Preisen zum BIP zu Preisen eines Basisjahres, mit dem das reale Wachstum von der Inflation getrennt wird"
+        },
+        "it": {
+          "name": "definizione del deflatore del PIL",
+          "description": "un indice dei prezzi di tutto ciò che viene prodotto in un paese, il rapporto tra il PIL a prezzi correnti e il PIL ai prezzi di un anno base, usato per separare la crescita reale dall'inflazione"
+        },
+        "fr": {
+          "name": "définition du déflateur du PIB",
+          "description": "un indice des prix de tout ce qui est produit dans un pays, le rapport entre le PIB à prix courants et le PIB aux prix d'une année de base, utilisé pour séparer la croissance réelle de l'inflation"
+        },
+        "es": {
+          "name": "definición del deflactor del PIB",
+          "description": "un índice de precios de todo lo que se produce en un país, el cociente entre el PIB a precios corrientes y el PIB a precios de un año base, que se usa para separar el crecimiento real de la inflación"
+        },
+        "zh": {
+          "name": "国内生产总值平减指数的定义",
+          "description": "一个国家所生产的全部产品的价格指数，即按现价计算的国内生产总值与按基年价格计算的国内生产总值之比，用于将实际增长与通货膨胀区分开"
+        },
+        "ar": {
+          "name": "تعريف مخفض الناتج المحلي الإجمالي",
+          "description": "رقم قياسي لأسعار كل ما يُنتج في بلد ما، وهو نسبة الناتج المحلي الإجمالي بالأسعار الجارية إلى الناتج المحلي الإجمالي بأسعار سنة الأساس، ويُستخدم لفصل النمو الحقيقي عن التضخم"
+        }
+      }
     },
     {
       "name": "definition of GDP per capita",
@@ -2217,7 +5173,33 @@
       "assigned": [
         "gross domestic product",
         "population"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition des BIP pro Kopf",
+          "description": "die Wirtschaftsleistung je Einwohner, die Länder unterschiedlicher Bevölkerungsgröße vergleichbar macht und ein grober Indikator des durchschnittlichen materiellen Lebensstandards ist"
+        },
+        "it": {
+          "name": "definizione del PIL pro capite",
+          "description": "la produzione economica per abitante, che rende confrontabili paesi con popolazioni di dimensioni diverse ed è un indicatore approssimativo del tenore di vita materiale medio"
+        },
+        "fr": {
+          "name": "définition du PIB par habitant",
+          "description": "la production économique par habitant, qui rend comparables des pays de tailles de population différentes et constitue un indicateur approximatif du niveau de vie matériel moyen"
+        },
+        "es": {
+          "name": "definición del PIB per cápita",
+          "description": "la producción económica por habitante, que hace comparables países con poblaciones de distinto tamaño y es un indicador aproximado del nivel de vida material medio"
+        },
+        "zh": {
+          "name": "人均国内生产总值的定义",
+          "description": "每位居民的经济产出，使人口规模不同的国家具有可比性，是平均物质生活水平的粗略指标"
+        },
+        "ar": {
+          "name": "تعريف نصيب الفرد من الناتج المحلي الإجمالي",
+          "description": "الناتج الاقتصادي لكل ساكن، وهو يجعل البلدان ذات الأحجام السكانية المختلفة قابلة للمقارنة، ومؤشر تقريبي على متوسط مستوى المعيشة المادي"
+        }
+      }
     },
     {
       "name": "definition of real interest rate",
@@ -2227,7 +5209,33 @@
       "assigned": [
         "nominal interest rate",
         "inflation"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition des Realzinses",
+          "description": "der um die Inflation bereinigte Zinssatz, der Kaufkraftgewinn eines Sparers oder die wahren Kosten eines Kredits, näherungsweise der Nominalzins minus der Inflationsrate"
+        },
+        "it": {
+          "name": "definizione del tasso di interesse reale",
+          "description": "il tasso di interesse corretto per l'inflazione, il guadagno di potere d'acquisto di un risparmiatore o il costo effettivo di un prestito, approssimato dal tasso nominale meno il tasso di inflazione"
+        },
+        "fr": {
+          "name": "définition du taux d'intérêt réel",
+          "description": "le taux d'intérêt corrigé de l'inflation, le gain de pouvoir d'achat d'un épargnant ou le coût réel d'un emprunt, approché par le taux nominal moins le taux d'inflation"
+        },
+        "es": {
+          "name": "definición del tipo de interés real",
+          "description": "el tipo de interés corregido por la inflación, la ganancia de poder adquisitivo de un ahorrador o el coste real de un préstamo, aproximado por el tipo nominal menos la tasa de inflación"
+        },
+        "zh": {
+          "name": "实际利率的定义",
+          "description": "经通货膨胀调整后的利率，即储蓄者购买力的增益或贷款的真实成本，近似等于名义利率减去通货膨胀率"
+        },
+        "ar": {
+          "name": "تعريف سعر الفائدة الحقيقي",
+          "description": "سعر الفائدة المصحح بالتضخم، أي مكسب القوة الشرائية للمدخر أو التكلفة الحقيقية للقرض، ويُقرَّب بالسعر الاسمي مطروحًا منه معدل التضخم"
+        }
+      }
     },
     {
       "name": "equation of exchange",
@@ -2237,7 +5245,33 @@
       "assigned": [
         "money supply",
         "velocity of money"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Quantitätsgleichung",
+          "description": "die Identität der Quantitätstheorie des Geldes: die Geldmenge mal der Häufigkeit, mit der jede Einheit den Besitzer wechselt, ist gleich dem Preisniveau mal der realen Produktion"
+        },
+        "it": {
+          "name": "equazione degli scambi",
+          "description": "l'identità della teoria quantitativa della moneta: l'offerta di moneta moltiplicata per il numero di volte in cui ogni unità passa di mano è uguale al livello dei prezzi moltiplicato per la produzione reale"
+        },
+        "fr": {
+          "name": "équation des échanges",
+          "description": "l'identité de la théorie quantitative de la monnaie : la masse monétaire multipliée par le nombre de fois où chaque unité change de mains est égale au niveau des prix multiplié par la production réelle"
+        },
+        "es": {
+          "name": "ecuación de intercambio",
+          "description": "la identidad de la teoría cuantitativa del dinero: la oferta monetaria multiplicada por las veces que cada unidad cambia de manos es igual al nivel de precios multiplicado por la producción real"
+        },
+        "zh": {
+          "name": "交易方程",
+          "description": "货币数量论的恒等式：货币供应量乘以每单位货币的易手次数等于价格水平乘以实际产出"
+        },
+        "ar": {
+          "name": "معادلة التبادل",
+          "description": "متطابقة النظرية الكمية للنقود: عرض النقود مضروبًا في عدد مرات انتقال كل وحدة من يد إلى يد يساوي المستوى العام للأسعار مضروبًا في الناتج الحقيقي"
+        }
+      }
     },
     {
       "name": "definition of money multiplier",
@@ -2246,7 +5280,33 @@
       "latex": "m = \\frac{1}{R}",
       "assigned": [
         "reserve requirement"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition des Geldmultiplikators",
+          "description": "der Höchstbetrag an Geld, den das Bankensystem aus einer Einheit Zentralbankgeld schaffen kann, der Kehrwert des Anteils der Einlagen, den die Banken als Reserven halten müssen"
+        },
+        "it": {
+          "name": "definizione del moltiplicatore monetario",
+          "description": "la quantità massima di moneta che il sistema bancario può creare da un'unità di moneta della banca centrale, l'inverso della quota dei depositi che le banche devono tenere come riserve"
+        },
+        "fr": {
+          "name": "définition du multiplicateur monétaire",
+          "description": "le montant maximal de monnaie que le système bancaire peut créer à partir d'une unité de monnaie de banque centrale, l'inverse de la part des dépôts que les banques doivent conserver en réserves"
+        },
+        "es": {
+          "name": "definición del multiplicador monetario",
+          "description": "la cantidad máxima de dinero que el sistema bancario puede crear a partir de una unidad de dinero del banco central, la inversa de la proporción de los depósitos que los bancos deben mantener como reservas"
+        },
+        "zh": {
+          "name": "货币乘数的定义",
+          "description": "银行体系由一单位中央银行货币所能创造的最大货币量，等于银行必须作为准备金保留的存款比例的倒数"
+        },
+        "ar": {
+          "name": "تعريف المضاعف النقدي",
+          "description": "أقصى مقدار من النقود يستطيع النظام المصرفي خلقه من وحدة واحدة من نقود البنك المركزي، وهو مقلوب نسبة الودائع التي يجب على البنوك الاحتفاظ بها احتياطيًا"
+        }
+      }
     },
     {
       "name": "definition of present value",
@@ -2256,7 +5316,33 @@
       "assigned": [
         "future value",
         "interest rate"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition des Barwerts",
+          "description": "der heutige Wert eines Betrags, der eine Periode später eingeht, abgezinst mit dem Zinssatz, weil jetzt verfügbares Geld Zinsen erbringen kann"
+        },
+        "it": {
+          "name": "definizione del valore attuale",
+          "description": "il valore odierno di un importo ricevuto un periodo nel futuro, scontato al tasso di interesse, perché il denaro disponibile ora può fruttare interessi"
+        },
+        "fr": {
+          "name": "définition de la valeur actuelle",
+          "description": "la valeur aujourd'hui d'un montant reçu une période plus tard, actualisée au taux d'intérêt, car l'argent disponible maintenant peut rapporter des intérêts"
+        },
+        "es": {
+          "name": "definición del valor actual",
+          "description": "el valor hoy de un importe recibido un período en el futuro, descontado al tipo de interés, porque el dinero disponible ahora puede generar intereses"
+        },
+        "zh": {
+          "name": "现值的定义",
+          "description": "未来一期收到的一笔金额在今天的价值，按利率折现，因为现在可用的资金能够赚取利息"
+        },
+        "ar": {
+          "name": "تعريف القيمة الحالية",
+          "description": "القيمة اليوم لمبلغ يُستلم بعد فترة واحدة في المستقبل، مخصومًا بمعدل الفائدة، لأن المال المتاح الآن يمكن أن يدر فائدة"
+        }
+      }
     },
     {
       "name": "definition of future value",
@@ -2266,7 +5352,33 @@
       "assigned": [
         "present value",
         "interest rate"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition des Zukunftswerts",
+          "description": "der Wert eines heute angelegten Betrags nach einer Zinsperiode, die Umkehrung des Barwerts"
+        },
+        "it": {
+          "name": "definizione del valore futuro",
+          "description": "il valore di un importo investito oggi dopo un periodo di interessi, l'inverso del valore attuale"
+        },
+        "fr": {
+          "name": "définition de la valeur future",
+          "description": "la valeur d'un montant placé aujourd'hui après une période d'intérêts, l'inverse de la valeur actuelle"
+        },
+        "es": {
+          "name": "definición del valor futuro",
+          "description": "el valor de un importe invertido hoy tras un período de intereses, la inversa del valor actual"
+        },
+        "zh": {
+          "name": "未来值的定义",
+          "description": "今天投资的一笔金额经过一个计息期后的价值，是现值的逆运算"
+        },
+        "ar": {
+          "name": "تعريف القيمة المستقبلية",
+          "description": "قيمة مبلغ مستثمر اليوم بعد فترة فائدة واحدة، وهي معكوس القيمة الحالية"
+        }
+      }
     },
     {
       "name": "definition of return on investment",
@@ -2276,7 +5388,33 @@
       "assigned": [
         "profit",
         "investment"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition der Kapitalrendite",
+          "description": "der erzielte Gewinn je investierter Geldeinheit, das grundlegende Maß, um die Rentabilität von Investitionen zu vergleichen"
+        },
+        "it": {
+          "name": "definizione del ritorno sull'investimento",
+          "description": "il profitto ottenuto per unità di denaro investito, la misura di base per confrontare la redditività degli investimenti"
+        },
+        "fr": {
+          "name": "définition du retour sur investissement",
+          "description": "le bénéfice obtenu par unité d'argent investie, la mesure de base pour comparer la rentabilité des investissements"
+        },
+        "es": {
+          "name": "definición del retorno de la inversión",
+          "description": "el beneficio obtenido por unidad de dinero invertida, la medida básica para comparar la rentabilidad de las inversiones"
+        },
+        "zh": {
+          "name": "投资回报率的定义",
+          "description": "每单位投资资金所获得的利润，是比较各项投资盈利能力的基本指标"
+        },
+        "ar": {
+          "name": "تعريف العائد على الاستثمار",
+          "description": "الربح المحقق لكل وحدة من المال المستثمر، وهو المقياس الأساسي لمقارنة ربحية الاستثمارات"
+        }
+      }
     },
     {
       "name": "definition of return on equity",
@@ -2286,7 +5424,33 @@
       "assigned": [
         "profit",
         "equity"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition der Eigenkapitalrendite",
+          "description": "der erzielte Gewinn je Einheit des Kapitals der Eigentümer, der zeigt, wie gut ein Unternehmen das Geld seiner Aktionäre einsetzt"
+        },
+        "it": {
+          "name": "definizione del rendimento del capitale proprio",
+          "description": "il profitto ottenuto per unità del capitale dei proprietari, che mostra quanto bene un'azienda impiega il denaro dei suoi azionisti"
+        },
+        "fr": {
+          "name": "définition de la rentabilité des capitaux propres",
+          "description": "le bénéfice obtenu par unité du capital des propriétaires, qui montre dans quelle mesure une entreprise utilise bien l'argent de ses actionnaires"
+        },
+        "es": {
+          "name": "definición de la rentabilidad sobre recursos propios",
+          "description": "el beneficio obtenido por unidad del capital de los propietarios, que muestra lo bien que una empresa utiliza el dinero de sus accionistas"
+        },
+        "zh": {
+          "name": "净资产收益率的定义",
+          "description": "每单位所有者资本所获得的利润，反映公司运用股东资金的效果"
+        },
+        "ar": {
+          "name": "تعريف العائد على حقوق الملكية",
+          "description": "الربح المحقق لكل وحدة من رأس مال المالكين، ويبين مدى حسن استخدام الشركة لأموال مساهميها"
+        }
+      }
     },
     {
       "name": "definition of return on assets",
@@ -2296,7 +5460,33 @@
       "assigned": [
         "profit",
         "asset"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition der Gesamtkapitalrendite",
+          "description": "der erzielte Gewinn je Einheit des gesamten Vermögens, der zeigt, wie effizient ein Unternehmen alles nutzt, was es besitzt, unabhängig davon, wie es finanziert ist"
+        },
+        "it": {
+          "name": "definizione del rendimento delle attività",
+          "description": "il profitto ottenuto per unità di tutte le attività, che mostra con quanta efficienza un'azienda utilizza tutto ciò che possiede, indipendentemente da come è finanziata"
+        },
+        "fr": {
+          "name": "définition de la rentabilité des actifs",
+          "description": "le bénéfice obtenu par unité de l'ensemble des actifs, qui montre avec quelle efficience une entreprise utilise tout ce qu'elle possède, quel que soit son mode de financement"
+        },
+        "es": {
+          "name": "definición de la rentabilidad sobre activos",
+          "description": "el beneficio obtenido por unidad del total de los activos, que muestra con qué eficiencia una empresa utiliza todo lo que posee, independientemente de cómo se financie"
+        },
+        "zh": {
+          "name": "资产收益率的定义",
+          "description": "每单位全部资产所获得的利润，反映公司无论以何种方式融资，利用其所拥有的一切的效率"
+        },
+        "ar": {
+          "name": "تعريف العائد على الأصول",
+          "description": "الربح المحقق لكل وحدة من مجموع الأصول، ويبين مدى كفاءة الشركة في استخدام كل ما تملكه بغض النظر عن طريقة تمويلها"
+        }
+      }
     },
     {
       "name": "propensity identity",
@@ -2306,7 +5496,33 @@
       "assigned": [
         "marginal propensity to consume",
         "marginal propensity to save"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Identität der Grenzneigungen",
+          "description": "jede zusätzliche Einheit des Einkommens wird entweder konsumiert oder gespart, daher ergeben die marginale Konsumneigung und die marginale Sparneigung zusammen eins"
+        },
+        "it": {
+          "name": "identità delle propensioni marginali",
+          "description": "ogni unità aggiuntiva di reddito viene consumata o risparmiata, quindi la propensione marginale al consumo e la propensione marginale al risparmio sommate danno uno"
+        },
+        "fr": {
+          "name": "identité des propensions marginales",
+          "description": "chaque unité supplémentaire de revenu est soit consommée, soit épargnée, donc la propension marginale à consommer et la propension marginale à épargner ont pour somme un"
+        },
+        "es": {
+          "name": "identidad de las propensiones marginales",
+          "description": "cada unidad adicional de ingreso se consume o se ahorra, por lo que la propensión marginal a consumir y la propensión marginal a ahorrar suman uno"
+        },
+        "zh": {
+          "name": "边际倾向恒等式",
+          "description": "每增加一单位收入，要么用于消费，要么用于储蓄，因此边际消费倾向与边际储蓄倾向之和等于一"
+        },
+        "ar": {
+          "name": "متطابقة الميول الحدية",
+          "description": "كل وحدة إضافية من الدخل إما تُستهلك وإما تُدخر، لذا فإن مجموع الميل الحدي للاستهلاك والميل الحدي للادخار يساوي واحدًا"
+        }
+      }
     },
     {
       "name": "definition of fiscal multiplier",
@@ -2315,7 +5531,33 @@
       "latex": "k = \\frac{1}{1 - MPC}",
       "assigned": [
         "marginal propensity to consume"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition des Fiskalmultiplikators",
+          "description": "wie stark sich die gesamte Produktion je Einheit zusätzlicher Staatsausgaben im einfachen keynesianischen Modell ändert; er ist umso größer, je mehr von jedem zusätzlichen Einkommen wieder konsumiert wird"
+        },
+        "it": {
+          "name": "definizione del moltiplicatore fiscale",
+          "description": "di quanto varia la produzione totale per ogni unità di spesa pubblica aggiuntiva nel modello keynesiano semplice, tanto maggiore quanto più di ogni reddito aggiuntivo viene di nuovo consumato"
+        },
+        "fr": {
+          "name": "définition du multiplicateur budgétaire",
+          "description": "de combien la production totale varie par unité de dépenses publiques supplémentaires dans le modèle keynésien simple, d'autant plus grand qu'une part importante de chaque revenu supplémentaire est de nouveau consommée"
+        },
+        "es": {
+          "name": "definición del multiplicador del gasto público",
+          "description": "cuánto cambia la producción total por unidad de gasto público adicional en el modelo keynesiano simple, tanto mayor cuanto más de cada ingreso adicional se vuelve a consumir"
+        },
+        "zh": {
+          "name": "财政乘数的定义",
+          "description": "在简单凯恩斯模型中，每增加一单位政府支出所引起的总产出变化量；每笔新增收入中再次用于消费的部分越多，乘数越大"
+        },
+        "ar": {
+          "name": "تعريف المضاعف المالي",
+          "description": "مقدار تغير الناتج الكلي لكل وحدة من الإنفاق الحكومي الإضافي في النموذج الكينزي البسيط، ويكبر كلما زاد ما يُستهلك من جديد من كل دخل إضافي"
+        }
+      }
     },
     {
       "name": "doubling time by the rule of 72",
@@ -2324,7 +5566,33 @@
       "latex": "t \\approx \\frac{72}{r \\cdot 100}",
       "assigned": [
         "interest rate"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Verdopplungszeit nach der 72er-Regel",
+          "description": "eine Faustregel für die Anzahl der Jahre, bis sich ein Betrag bei einem gegebenen jährlichen Zinssatz verdoppelt: 72 geteilt durch den Zinssatz in Prozent, z. B. 12 Jahre bei 6 Prozent"
+        },
+        "it": {
+          "name": "tempo di raddoppio secondo la regola del 72",
+          "description": "una regola empirica per il numero di anni necessari affinché un importo raddoppi a un dato tasso di interesse annuo: 72 diviso per il tasso in percentuale, ad es. 12 anni al 6 percento"
+        },
+        "fr": {
+          "name": "temps de doublement selon la règle de 72",
+          "description": "une règle empirique donnant le nombre d'années nécessaires pour qu'un montant double à un taux d'intérêt annuel donné : 72 divisé par le taux en pour cent, p. ex. 12 ans à 6 pour cent"
+        },
+        "es": {
+          "name": "tiempo de duplicación según la regla del 72",
+          "description": "una regla práctica para el número de años hasta que un importe se duplica a un tipo de interés anual dado: 72 dividido por el tipo en porcentaje, p. ej., 12 años al 6 por ciento"
+        },
+        "zh": {
+          "name": "按72法则计算的倍增时间",
+          "description": "估算一笔金额在给定年利率下翻倍所需年数的经验法则：72除以以百分比表示的利率，例如利率为6%时需要12年"
+        },
+        "ar": {
+          "name": "زمن التضاعف وفق قاعدة 72",
+          "description": "قاعدة تقريبية لعدد السنوات اللازمة حتى يتضاعف مبلغ ما بمعدل فائدة سنوي معين: 72 مقسومًا على المعدل بالنسبة المئوية، مثلًا 12 سنة بمعدل 6 في المئة"
+        }
+      }
     }
   ],
   "sources": [

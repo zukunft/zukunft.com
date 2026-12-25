@@ -10,7 +10,6 @@ CREATE PROCEDURE ref_delete_log
      _old_link_id               smallint,
      _ref_id                    bigint,
      _field_id_description_user smallint)
-
 BEGIN
 
     INSERT INTO change_links ( user_id, change_action_id, change_table_id, old_text_from, old_text_link, old_text_to, old_from_id, old_link_id, row_id)
@@ -33,6 +32,9 @@ BEGIN
      WHERE ref_id = _ref_id;
 
 END;
+
+PREPARE ref_delete_log_call FROM
+    'SELECT ref_delete_log (?,?,?,?,?,?,?,?,?,?)';
 
 SELECT ref_delete_log
        (3,

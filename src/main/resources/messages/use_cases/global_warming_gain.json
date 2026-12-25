@@ -387,49 +387,231 @@
       "description": "the share of the global greenhouse gas emissions that a direct carbon price covers, a carbon tax or an emissions trading system",
       "from": "carbon price coverage",
       "verb": "kind of",
-      "to": "global"
+      "to": "global",
+      "translations": {
+        "de": {
+          "name": "globale CO2-Preis-Abdeckung",
+          "description": "der Anteil der globalen Treibhausgasemissionen, den ein direkter CO2-Preis abdeckt, eine CO2-Steuer oder ein Emissionshandelssystem"
+        },
+        "it": {
+          "name": "copertura globale del prezzo del carbonio",
+          "description": "la quota delle emissioni globali di gas serra coperta da un prezzo diretto del carbonio, una tassa sul carbonio o un sistema di scambio di quote di emissione"
+        },
+        "fr": {
+          "name": "couverture mondiale du prix du carbone",
+          "description": "la part des émissions mondiales de gaz à effet de serre couverte par un prix direct du carbone, une taxe carbone ou un système d'échange de quotas d'émission"
+        },
+        "es": {
+          "name": "cobertura global del precio del carbono",
+          "description": "la proporción de las emisiones mundiales de gases de efecto invernadero que cubre un precio directo del carbono, un impuesto al carbono o un sistema de comercio de derechos de emisión"
+        },
+        "zh": {
+          "name": "全球碳价格覆盖率",
+          "description": "直接碳价格（碳税或排放交易体系）所覆盖的全球温室气体排放份额"
+        },
+        "ar": {
+          "name": "تغطية سعر الكربون العالمية",
+          "description": "حصة انبعاثات غازات الدفيئة العالمية التي يغطيها سعر مباشر للكربون، أي ضريبة كربون أو نظام لتداول الانبعاثات"
+        }
+      }
     },
     {
       "name": "additional carbon price coverage",
       "description": "the share of the global greenhouse gas emissions that a carbon price covers in addition through the public CBAM calculation",
       "from": "carbon price coverage",
       "verb": "kind of",
-      "to": "additional"
+      "to": "additional",
+      "translations": {
+        "de": {
+          "name": "zusätzliche CO2-Preis-Abdeckung",
+          "description": "der Anteil der globalen Treibhausgasemissionen, den ein CO2-Preis durch die öffentliche CBAM-Berechnung zusätzlich abdeckt"
+        },
+        "it": {
+          "name": "copertura aggiuntiva del prezzo del carbonio",
+          "description": "la quota delle emissioni globali di gas serra che un prezzo del carbonio copre in aggiunta grazie al calcolo pubblico del CBAM"
+        },
+        "fr": {
+          "name": "couverture supplémentaire du prix du carbone",
+          "description": "la part des émissions mondiales de gaz à effet de serre qu'un prix du carbone couvre en plus grâce au calcul public du MACF"
+        },
+        "es": {
+          "name": "cobertura adicional del precio del carbono",
+          "description": "la proporción de las emisiones mundiales de gases de efecto invernadero que un precio del carbono cubre adicionalmente gracias al cálculo público del MAFC"
+        },
+        "zh": {
+          "name": "额外碳价格覆盖率",
+          "description": "借助公共CBAM计算额外被碳价格覆盖的全球温室气体排放份额"
+        },
+        "ar": {
+          "name": "تغطية سعر الكربون الإضافية",
+          "description": "حصة انبعاثات غازات الدفيئة العالمية التي يغطيها سعر الكربون إضافيًا بفضل حساب CBAM العام"
+        }
+      }
     },
     {
       "name": "public CBAM calculation reach",
       "description": "the share of the global emissions without a carbon price that come under a carbon price once every importer and exporter can calculate the embedded emissions with the public CBAM calculation",
       "from": "reach",
       "verb": "of",
-      "to": "public CBAM calculation"
+      "to": "public CBAM calculation",
+      "translations": {
+        "de": {
+          "name": "Reichweite der öffentlichen CBAM-Berechnung",
+          "description": "der Anteil der globalen Emissionen ohne CO2-Preis, die unter einen CO2-Preis fallen, sobald jeder Importeur und Exporteur die grauen Emissionen mit der öffentlichen CBAM-Berechnung berechnen kann"
+        },
+        "it": {
+          "name": "portata del calcolo pubblico del CBAM",
+          "description": "la quota delle emissioni globali senza prezzo del carbonio che ricadono sotto un prezzo del carbonio non appena ogni importatore ed esportatore può calcolare le emissioni incorporate con il calcolo pubblico del CBAM"
+        },
+        "fr": {
+          "name": "portée du calcul public du MACF",
+          "description": "la part des émissions mondiales sans prix du carbone qui passent sous un prix du carbone dès que chaque importateur et exportateur peut calculer les émissions intrinsèques avec le calcul public du MACF"
+        },
+        "es": {
+          "name": "alcance del cálculo público del MAFC",
+          "description": "la proporción de las emisiones mundiales sin precio del carbono que pasan a tener un precio del carbono en cuanto cada importador y exportador puede calcular las emisiones implícitas con el cálculo público del MAFC"
+        },
+        "zh": {
+          "name": "公共CBAM计算覆盖面",
+          "description": "尚无碳价格、但一旦每个进口商和出口商都能用公共CBAM计算算出隐含排放便被纳入碳价格的全球排放份额"
+        },
+        "ar": {
+          "name": "مدى وصول حساب CBAM العام",
+          "description": "حصة الانبعاثات العالمية غير الخاضعة لسعر الكربون التي تصبح خاضعة لسعر الكربون بمجرد أن يتمكن كل مستورد ومصدّر من حساب الانبعاثات المضمنة باستخدام حساب CBAM العام"
+        }
+      }
     },
     {
       "name": "carbon price effect",
       "description": "the share of the climate damage of a newly priced emission that the carbon price removes from the potential loss; 1 if the price reaches the social cost of carbon",
       "from": "effect",
       "verb": "of",
-      "to": "carbon price"
+      "to": "carbon price",
+      "translations": {
+        "de": {
+          "name": "Effekt des CO2-Preises",
+          "description": "der Anteil des Klimaschadens einer neu bepreisten Emission, den der CO2-Preis aus dem potenziellen Verlust entfernt; 1, wenn der Preis die sozialen Kosten von CO2 erreicht"
+        },
+        "it": {
+          "name": "effetto del prezzo del carbonio",
+          "description": "la quota del danno climatico di un'emissione con un nuovo prezzo che il prezzo del carbonio elimina dalla perdita potenziale; 1 se il prezzo raggiunge il costo sociale del carbonio"
+        },
+        "fr": {
+          "name": "effet du prix du carbone",
+          "description": "la part du dommage climatique d'une émission nouvellement tarifée que le prix du carbone retire de la perte potentielle ; 1 si le prix atteint le coût social du carbone"
+        },
+        "es": {
+          "name": "efecto del precio del carbono",
+          "description": "la proporción del daño climático de una emisión con nuevo precio que el precio del carbono elimina de la pérdida potencial; 1 si el precio alcanza el coste social del carbono"
+        },
+        "zh": {
+          "name": "碳价格效应",
+          "description": "碳价格从潜在损失中消除的新定价排放的气候损害份额；若价格达到碳的社会成本则为 1"
+        },
+        "ar": {
+          "name": "أثر سعر الكربون",
+          "description": "حصة الضرر المناخي لانبعاث جرى تسعيره حديثًا التي يزيلها سعر الكربون من الخسارة المحتملة؛ 1 إذا بلغ السعر التكلفة الاجتماعية للكربون"
+        }
+      }
     },
     {
       "name": "carbon leakage reduction",
       "description": "the percentage points by which a border carbon adjustment lowers the carbon leakage rate",
       "from": "reduction",
       "verb": "of",
-      "to": "carbon leakage rate"
+      "to": "carbon leakage rate",
+      "translations": {
+        "de": {
+          "name": "Reduktion der CO2-Verlagerung",
+          "description": "die Prozentpunkte, um die ein CO2-Grenzausgleich die CO2-Verlagerungsrate senkt"
+        },
+        "it": {
+          "name": "riduzione della rilocalizzazione delle emissioni di carbonio",
+          "description": "i punti percentuali di cui un adeguamento del carbonio alle frontiere riduce il tasso di rilocalizzazione delle emissioni di carbonio"
+        },
+        "fr": {
+          "name": "réduction de la fuite de carbone",
+          "description": "les points de pourcentage dont un ajustement carbone aux frontières abaisse le taux de fuite de carbone"
+        },
+        "es": {
+          "name": "reducción de la fuga de carbono",
+          "description": "los puntos porcentuales en que un ajuste en frontera por carbono reduce la tasa de fuga de carbono"
+        },
+        "zh": {
+          "name": "碳泄漏削减",
+          "description": "碳边境调节使碳泄漏率降低的百分点数"
+        },
+        "ar": {
+          "name": "تخفيض تسرب الكربون",
+          "description": "عدد النقاط المئوية التي يخفض بها تعديل الكربون على الحدود معدل تسرب الكربون"
+        }
+      }
     },
     {
       "name": "public CBAM calculation loss reduction",
       "description": "the share of the potential loss of global warming that the public CBAM calculation avoids",
       "from": "loss reduction",
       "verb": "of",
-      "to": "public CBAM calculation"
+      "to": "public CBAM calculation",
+      "translations": {
+        "de": {
+          "name": "Verlustreduktion durch öffentliche CBAM-Berechnung",
+          "description": "der Anteil des potenziellen Verlusts durch die globale Erwärmung, den die öffentliche CBAM-Berechnung vermeidet"
+        },
+        "it": {
+          "name": "riduzione della perdita da calcolo pubblico del CBAM",
+          "description": "la quota della perdita potenziale dovuta al riscaldamento globale che il calcolo pubblico del CBAM evita"
+        },
+        "fr": {
+          "name": "réduction de la perte par calcul public du MACF",
+          "description": "la part de la perte potentielle due au réchauffement climatique que le calcul public du MACF évite"
+        },
+        "es": {
+          "name": "reducción de la pérdida por cálculo público del MAFC",
+          "description": "la proporción de la pérdida potencial por el calentamiento global que evita el cálculo público del MAFC"
+        },
+        "zh": {
+          "name": "公共CBAM计算损失削减",
+          "description": "公共CBAM计算所避免的全球变暖潜在损失的份额"
+        },
+        "ar": {
+          "name": "تخفيض الخسارة عبر حساب CBAM العام",
+          "description": "حصة الخسارة المحتملة للاحترار العالمي التي يتجنبها حساب CBAM العام"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming",
       "description": "the gain of the public CBAM calculation for the global warming problem: the share of its potential loss that the solution avoids; the base phrase of the gain calculator with its lists and texts",
       "from": "gain",
       "verb": "of",
-      "to": "public CBAM calculation"
+      "to": "public CBAM calculation",
+      "translations": {
+        "de": {
+          "name": "Gewinn durch öffentliche CBAM-Berechnung bei globaler Erwärmung",
+          "description": "der Gewinn der öffentlichen CBAM-Berechnung beim Problem globale Erwärmung: der Anteil seines potenziellen Verlusts, den die Lösung vermeidet; die Basisphrase des Gewinnrechners mit seinen Listen und Texten"
+        },
+        "it": {
+          "name": "guadagno da calcolo pubblico del CBAM per riscaldamento globale",
+          "description": "il guadagno del calcolo pubblico del CBAM per il problema del riscaldamento globale: la quota della sua perdita potenziale che la soluzione evita; la frase di base del calcolatore del guadagno con i suoi elenchi e testi"
+        },
+        "fr": {
+          "name": "gain par calcul public du MACF pour réchauffement climatique",
+          "description": "le gain du calcul public du MACF pour le problème du réchauffement climatique : la part de sa perte potentielle que la solution évite ; la phrase de base du calculateur de gain avec ses listes et ses textes"
+        },
+        "es": {
+          "name": "ganancia por cálculo público del MAFC para calentamiento global",
+          "description": "la ganancia del cálculo público del MAFC para el problema del calentamiento global: la proporción de su pérdida potencial que la solución evita; la frase base de la calculadora de ganancia con sus listas y textos"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益",
+          "description": "公共CBAM计算对全球变暖问题的增益：该解决方案所避免的其潜在损失的份额；增益计算器的基础短语，带有其列表和文本"
+        },
+        "ar": {
+          "name": "كسب حساب CBAM العام في احترار عالمي",
+          "description": "كسب حساب CBAM العام لمشكلة الاحترار العالمي: حصة خسارتها المحتملة التي يتجنبها الحل؛ العبارة الأساسية لحاسبة الكسب مع قوائمها ونصوصها"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming 2026",
@@ -437,494 +619,2242 @@
       "from": "public CBAM calculation gain for global warming",
       "verb": "kind of",
       "to": "example",
-      "view": "Calculator"
+      "view": "Calculator",
+      "translations": {
+        "de": {
+          "name": "Gewinn durch öffentliche CBAM-Berechnung bei globaler Erwärmung 2026",
+          "description": "die Seitenphrase des Gewinnrechners, die die Listen und die Texte der Seite über „Gewinn durch öffentliche CBAM-Berechnung bei globaler Erwärmung“ findet"
+        },
+        "it": {
+          "name": "guadagno da calcolo pubblico del CBAM per riscaldamento globale 2026",
+          "description": "la frase della pagina del calcolatore del guadagno, che trova gli elenchi e i testi della pagina tramite «guadagno da calcolo pubblico del CBAM per riscaldamento globale»"
+        },
+        "fr": {
+          "name": "gain par calcul public du MACF pour réchauffement climatique 2026",
+          "description": "la phrase de la page du calculateur de gain, qui trouve les listes et les textes de la page au moyen de « gain par calcul public du MACF pour réchauffement climatique »"
+        },
+        "es": {
+          "name": "ganancia por cálculo público del MAFC para calentamiento global 2026",
+          "description": "la frase de la página de la calculadora de ganancia, que encuentra las listas y los textos de la página a través de «ganancia por cálculo público del MAFC para calentamiento global»"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益 2026",
+          "description": "增益计算器的页面短语，通过“公共CBAM计算对全球变暖的增益”找到页面的列表和文本"
+        },
+        "ar": {
+          "name": "كسب حساب CBAM العام في احترار عالمي 2026",
+          "description": "عبارة الصفحة لحاسبة الكسب، التي تجد قوائم الصفحة ونصوصها عبر «كسب حساب CBAM العام في احترار عالمي»"
+        }
+      }
     },
     {
       "name": "global warming gain calculator",
       "description": "the gain calculator makes the global warming row of the start page more precise by the gain of its solution public CBAM calculation",
       "from": "public CBAM calculation gain for global warming 2026",
       "verb": "refines",
-      "to": "global warming"
+      "to": "global warming",
+      "translations": {
+        "de": {
+          "name": "Rechner für den Gewinn bei globaler Erwärmung",
+          "description": "der Gewinnrechner präzisiert die Zeile globale Erwärmung der Startseite durch den Gewinn ihrer Lösung öffentliche CBAM-Berechnung"
+        },
+        "it": {
+          "name": "calcolatore del guadagno per riscaldamento globale",
+          "description": "il calcolatore del guadagno precisa la riga riscaldamento globale della pagina iniziale con il guadagno della sua soluzione calcolo pubblico del CBAM"
+        },
+        "fr": {
+          "name": "calculateur du gain pour réchauffement climatique",
+          "description": "le calculateur de gain précise la ligne réchauffement climatique de la page d'accueil par le gain de sa solution calcul public du MACF"
+        },
+        "es": {
+          "name": "calculadora de la ganancia para calentamiento global",
+          "description": "la calculadora de ganancia precisa la fila calentamiento global de la página de inicio mediante la ganancia de su solución cálculo público del MAFC"
+        },
+        "zh": {
+          "name": "全球变暖增益计算器",
+          "description": "增益计算器通过其解决方案公共CBAM计算的增益，使首页的全球变暖行更加精确"
+        },
+        "ar": {
+          "name": "حاسبة الكسب في احترار عالمي",
+          "description": "تجعل حاسبة الكسب صف الاحترار العالمي في الصفحة الرئيسية أدق من خلال كسب حله حساب CBAM العام"
+        }
+      }
     },
     {
       "name": "global warming gain calculator measure",
       "description": "the gain calculator explains the potential gain of the global warming row of the start page and not its potential loss",
       "from": "public CBAM calculation gain for global warming 2026",
       "verb": "refines",
-      "to": "potential gain"
+      "to": "potential gain",
+      "translations": {
+        "de": {
+          "name": "Messgröße des Rechners für den Gewinn bei globaler Erwärmung",
+          "description": "der Gewinnrechner erklärt den potenziellen Gewinn der Zeile globale Erwärmung der Startseite und nicht ihren potenziellen Verlust"
+        },
+        "it": {
+          "name": "grandezza del calcolatore del guadagno per riscaldamento globale",
+          "description": "il calcolatore del guadagno spiega il guadagno potenziale della riga riscaldamento globale della pagina iniziale e non la sua perdita potenziale"
+        },
+        "fr": {
+          "name": "grandeur du calculateur du gain pour réchauffement climatique",
+          "description": "le calculateur de gain explique le gain potentiel de la ligne réchauffement climatique de la page d'accueil et non sa perte potentielle"
+        },
+        "es": {
+          "name": "magnitud de la calculadora de la ganancia para calentamiento global",
+          "description": "la calculadora de ganancia explica la ganancia potencial de la fila calentamiento global de la página de inicio y no su pérdida potencial"
+        },
+        "zh": {
+          "name": "全球变暖增益计算器度量",
+          "description": "增益计算器解释首页全球变暖行的潜在增益，而不是其潜在损失"
+        },
+        "ar": {
+          "name": "مقياس حاسبة الكسب في احترار عالمي",
+          "description": "تشرح حاسبة الكسب الكسب المحتمل لصف الاحترار العالمي في الصفحة الرئيسية وليس خسارته المحتملة"
+        }
+      }
     },
     {
       "name": "field public CBAM calculation reach",
       "from": "public CBAM calculation reach",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Reichweite der öffentlichen CBAM-Berechnung"
+        },
+        "it": {
+          "name": "campo portata del calcolo pubblico del CBAM"
+        },
+        "fr": {
+          "name": "champ portée du calcul public du MACF"
+        },
+        "es": {
+          "name": "campo alcance del cálculo público del MAFC"
+        },
+        "zh": {
+          "name": "公共CBAM计算覆盖面字段"
+        },
+        "ar": {
+          "name": "حقل مدى وصول حساب CBAM العام"
+        }
+      }
     },
     {
       "name": "field carbon price effect",
       "from": "carbon price effect",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Effekt des CO2-Preises"
+        },
+        "it": {
+          "name": "campo effetto del prezzo del carbonio"
+        },
+        "fr": {
+          "name": "champ effet du prix du carbone"
+        },
+        "es": {
+          "name": "campo efecto del precio del carbono"
+        },
+        "zh": {
+          "name": "碳价格效应字段"
+        },
+        "ar": {
+          "name": "حقل أثر سعر الكربون"
+        }
+      }
     },
     {
       "name": "field global carbon price coverage",
       "from": "global carbon price coverage",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld globale CO2-Preis-Abdeckung"
+        },
+        "it": {
+          "name": "campo copertura globale del prezzo del carbonio"
+        },
+        "fr": {
+          "name": "champ couverture mondiale du prix du carbone"
+        },
+        "es": {
+          "name": "campo cobertura global del precio del carbono"
+        },
+        "zh": {
+          "name": "全球碳价格覆盖率字段"
+        },
+        "ar": {
+          "name": "حقل تغطية سعر الكربون العالمية"
+        }
+      }
     },
     {
       "name": "field carbon leakage reduction",
       "from": "carbon leakage reduction",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Reduktion der CO2-Verlagerung"
+        },
+        "it": {
+          "name": "campo riduzione della rilocalizzazione delle emissioni di carbonio"
+        },
+        "fr": {
+          "name": "champ réduction de la fuite de carbone"
+        },
+        "es": {
+          "name": "campo reducción de la fuga de carbono"
+        },
+        "zh": {
+          "name": "碳泄漏削减字段"
+        },
+        "ar": {
+          "name": "حقل تخفيض تسرب الكربون"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming label",
       "description": "Gain of a public CBAM calculation against global warming",
       "from": "public CBAM calculation gain for global warming",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung",
+          "description": "Gewinn einer öffentlichen CBAM-Berechnung gegen die globale Erwärmung"
+        },
+        "it": {
+          "name": "etichetta del guadagno da calcolo pubblico del CBAM per riscaldamento globale",
+          "description": "Guadagno di un calcolo pubblico del CBAM contro il riscaldamento globale"
+        },
+        "fr": {
+          "name": "libellé du gain par calcul public du MACF pour réchauffement climatique",
+          "description": "Gain d'un calcul public du MACF contre le réchauffement climatique"
+        },
+        "es": {
+          "name": "etiqueta de la ganancia por cálculo público del MAFC para calentamiento global",
+          "description": "Ganancia de un cálculo público del MAFC contra el calentamiento global"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益标签",
+          "description": "公共CBAM计算应对全球变暖的增益"
+        },
+        "ar": {
+          "name": "تسمية كسب حساب CBAM العام في احترار عالمي",
+          "description": "كسب حساب CBAM عام في مواجهة الاحترار العالمي"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming hint",
       "description": "How much of the potential loss of global warming does a public, source-verifiable calculation of the embedded emissions avoid? The EU charges the climate gas emissions embedded in its imports since 2026 {source:Regulation (EU) 2023/956}, but only just over 29 % of the global emissions pay a carbon price {source:World Bank (2026) State and Trends of Carbon Pricing}. If every importer and exporter can calculate the embedded emissions with a public tool, a carbon price can reach the other emissions too, and the border adjustment lowers the leakage of the emissions that are priced already {source:Branger & Quirion (2014b)}. The default inputs are the potential at full reach and full effect; they give the gain of 1.6 trillion EUR per year of the global warming row of the start page.",
       "from": "public CBAM calculation gain for global warming",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung",
+          "description": "Wie viel des potenziellen Verlusts durch die globale Erwärmung vermeidet eine öffentliche, anhand der Quellen überprüfbare Berechnung der grauen Emissionen? Die EU belastet seit 2026 die in ihren Importen enthaltenen Klimagasemissionen {source:Regulation (EU) 2023/956}, aber nur gut 29 % der globalen Emissionen zahlen einen CO2-Preis {source:World Bank (2026) State and Trends of Carbon Pricing}. Wenn jeder Importeur und Exporteur die grauen Emissionen mit einem öffentlichen Werkzeug berechnen kann, kann ein CO2-Preis auch die übrigen Emissionen erreichen, und der Grenzausgleich senkt die Verlagerung der bereits bepreisten Emissionen {source:Branger & Quirion (2014b)}. Die Standardeingaben sind das Potenzial bei voller Reichweite und vollem Effekt; sie ergeben den Gewinn von 1,6 Billionen EUR pro Jahr der Zeile globale Erwärmung der Startseite."
+        },
+        "it": {
+          "name": "suggerimento del guadagno da calcolo pubblico del CBAM per riscaldamento globale",
+          "description": "Quanta parte della perdita potenziale dovuta al riscaldamento globale evita un calcolo pubblico e verificabile alla fonte delle emissioni incorporate? Dal 2026 l'UE fa pagare le emissioni di gas climalteranti incorporate nelle sue importazioni {source:Regulation (EU) 2023/956}, ma solo poco più del 29 % delle emissioni globali paga un prezzo del carbonio {source:World Bank (2026) State and Trends of Carbon Pricing}. Se ogni importatore ed esportatore può calcolare le emissioni incorporate con uno strumento pubblico, un prezzo del carbonio può raggiungere anche le altre emissioni, e l'adeguamento alle frontiere riduce la rilocalizzazione delle emissioni che hanno già un prezzo {source:Branger & Quirion (2014b)}. Gli input predefiniti sono il potenziale con portata piena ed effetto pieno; danno il guadagno di 1,6 bilioni di EUR all'anno della riga riscaldamento globale della pagina iniziale."
+        },
+        "fr": {
+          "name": "indication du gain par calcul public du MACF pour réchauffement climatique",
+          "description": "Quelle part de la perte potentielle due au réchauffement climatique un calcul public et vérifiable à la source des émissions intrinsèques évite-t-il ? Depuis 2026, l'UE taxe les émissions de gaz à effet de serre intrinsèques à ses importations {source:Regulation (EU) 2023/956}, mais seulement un peu plus de 29 % des émissions mondiales paient un prix du carbone {source:World Bank (2026) State and Trends of Carbon Pricing}. Si chaque importateur et exportateur peut calculer les émissions intrinsèques avec un outil public, un prix du carbone peut aussi atteindre les autres émissions, et l'ajustement aux frontières réduit la fuite des émissions déjà tarifées {source:Branger & Quirion (2014b)}. Les saisies par défaut sont le potentiel à portée complète et effet complet ; elles donnent le gain de 1,6 billion d'EUR par an de la ligne réchauffement climatique de la page d'accueil."
+        },
+        "es": {
+          "name": "indicación de la ganancia por cálculo público del MAFC para calentamiento global",
+          "description": "¿Qué parte de la pérdida potencial por el calentamiento global evita un cálculo público y verificable en sus fuentes de las emisiones implícitas? Desde 2026 la UE grava las emisiones de gases de efecto invernadero implícitas en sus importaciones {source:Regulation (EU) 2023/956}, pero solo algo más del 29 % de las emisiones mundiales paga un precio del carbono {source:World Bank (2026) State and Trends of Carbon Pricing}. Si cada importador y exportador puede calcular las emisiones implícitas con una herramienta pública, un precio del carbono puede llegar también a las demás emisiones, y el ajuste en frontera reduce la fuga de las emisiones que ya tienen precio {source:Branger & Quirion (2014b)}. Las entradas por defecto son el potencial con alcance pleno y efecto pleno; dan la ganancia de 1,6 billones de EUR al año de la fila calentamiento global de la página de inicio."
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益提示",
+          "description": "对隐含排放进行公开、可按来源核实的计算，能避免全球变暖潜在损失的多少？欧盟自 2026 年起对其进口商品中隐含的温室气体排放收费 {source:Regulation (EU) 2023/956}，但全球排放中只有略高于 29 % 支付碳价格 {source:World Bank (2026) State and Trends of Carbon Pricing}。如果每个进口商和出口商都能用公共工具计算隐含排放，碳价格也能覆盖其余排放，而边境调节会降低已定价排放的泄漏 {source:Branger & Quirion (2014b)}。默认输入是完全覆盖和完全效应下的潜力；它们得出首页全球变暖行每年 1.6 万亿 EUR 的增益。"
+        },
+        "ar": {
+          "name": "تلميح كسب حساب CBAM العام في احترار عالمي",
+          "description": "ما مقدار الخسارة المحتملة للاحترار العالمي الذي يتجنبه حساب عام وقابل للتحقق من مصادره للانبعاثات المضمنة؟ يفرض الاتحاد الأوروبي منذ 2026 رسومًا على انبعاثات الغازات المناخية المضمنة في وارداته {source:Regulation (EU) 2023/956}، لكن ما يزيد قليلًا على 29 % فقط من الانبعاثات العالمية يدفع سعرًا للكربون {source:World Bank (2026) State and Trends of Carbon Pricing}. وإذا تمكن كل مستورد ومصدّر من حساب الانبعاثات المضمنة بأداة عامة، أمكن لسعر الكربون أن يصل إلى الانبعاثات الأخرى أيضًا، ويخفض التعديل على الحدود تسرب الانبعاثات المسعّرة أصلًا {source:Branger & Quirion (2014b)}. المدخلات الافتراضية هي الإمكانية عند مدى وصول كامل وأثر كامل؛ وهي تعطي كسب 1.6 تريليون EUR سنويًا لصف الاحترار العالمي في الصفحة الرئيسية."
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming inputs",
       "from": "public CBAM calculation gain for global warming",
       "verb": "has a",
-      "to": "calculator input"
+      "to": "calculator input",
+      "translations": {
+        "de": {
+          "name": "Eingaben des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung"
+        },
+        "it": {
+          "name": "input del guadagno da calcolo pubblico del CBAM per riscaldamento globale"
+        },
+        "fr": {
+          "name": "saisies du gain par calcul public du MACF pour réchauffement climatique"
+        },
+        "es": {
+          "name": "entradas de la ganancia por cálculo público del MAFC para calentamiento global"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益输入项"
+        },
+        "ar": {
+          "name": "مدخلات كسب حساب CBAM العام في احترار عالمي"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming inputs label",
       "description": "Your assumptions",
       "from": "public CBAM calculation gain for global warming inputs",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingaben des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung",
+          "description": "Ihre Annahmen"
+        },
+        "it": {
+          "name": "etichetta degli input del guadagno da calcolo pubblico del CBAM per riscaldamento globale",
+          "description": "Le Sue ipotesi"
+        },
+        "fr": {
+          "name": "libellé des saisies du gain par calcul public du MACF pour réchauffement climatique",
+          "description": "Vos hypothèses"
+        },
+        "es": {
+          "name": "etiqueta de las entradas de la ganancia por cálculo público del MAFC para calentamiento global",
+          "description": "Sus supuestos"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益输入项标签",
+          "description": "您的假设"
+        },
+        "ar": {
+          "name": "تسمية مدخلات كسب حساب CBAM العام في احترار عالمي",
+          "description": "افتراضاتك"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming input reach",
       "from": "public CBAM calculation gain for global warming inputs",
       "verb": "has a",
-      "to": "public CBAM calculation reach"
+      "to": "public CBAM calculation reach",
+      "translations": {
+        "de": {
+          "name": "Eingabe Reichweite des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung"
+        },
+        "it": {
+          "name": "input portata del guadagno da calcolo pubblico del CBAM per riscaldamento globale"
+        },
+        "fr": {
+          "name": "saisie portée du gain par calcul public du MACF pour réchauffement climatique"
+        },
+        "es": {
+          "name": "entrada alcance de la ganancia por cálculo público del MAFC para calentamiento global"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益覆盖面输入项"
+        },
+        "ar": {
+          "name": "مدخل مدى الوصول لكسب حساب CBAM العام في احترار عالمي"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming input reach label",
       "description": "Reach of the public calculation",
       "from": "public CBAM calculation gain for global warming input reach",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Reichweite des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung",
+          "description": "Reichweite der öffentlichen Berechnung"
+        },
+        "it": {
+          "name": "etichetta dell'input portata del guadagno da calcolo pubblico del CBAM per riscaldamento globale",
+          "description": "Portata del calcolo pubblico"
+        },
+        "fr": {
+          "name": "libellé de la saisie portée du gain par calcul public du MACF pour réchauffement climatique",
+          "description": "Portée du calcul public"
+        },
+        "es": {
+          "name": "etiqueta de la entrada alcance de la ganancia por cálculo público del MAFC para calentamiento global",
+          "description": "Alcance del cálculo público"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益覆盖面输入项标签",
+          "description": "公共计算的覆盖面"
+        },
+        "ar": {
+          "name": "تسمية مدخل مدى الوصول لكسب حساب CBAM العام في احترار عالمي",
+          "description": "مدى وصول الحساب العام"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming input reach hint",
       "description": "Share of the global emissions without a carbon price today that come under a price once every importer and exporter can calculate their embedded emissions with a public, source-verifiable tool; 100 % is the potential that the start page counts",
       "from": "public CBAM calculation gain for global warming input reach",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Reichweite des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung",
+          "description": "Anteil der globalen Emissionen ohne heutigen CO2-Preis, die unter einen Preis fallen, sobald jeder Importeur und Exporteur seine grauen Emissionen mit einem öffentlichen, anhand der Quellen überprüfbaren Werkzeug berechnen kann; 100 % ist das Potenzial, das die Startseite zählt"
+        },
+        "it": {
+          "name": "suggerimento dell'input portata del guadagno da calcolo pubblico del CBAM per riscaldamento globale",
+          "description": "Quota delle emissioni globali oggi senza prezzo del carbonio che ricadono sotto un prezzo non appena ogni importatore ed esportatore può calcolare le proprie emissioni incorporate con uno strumento pubblico e verificabile alla fonte; il 100 % è il potenziale che conta la pagina iniziale"
+        },
+        "fr": {
+          "name": "indication de la saisie portée du gain par calcul public du MACF pour réchauffement climatique",
+          "description": "Part des émissions mondiales sans prix du carbone aujourd'hui qui passent sous un prix dès que chaque importateur et exportateur peut calculer ses émissions intrinsèques avec un outil public et vérifiable à la source ; 100 % est le potentiel que compte la page d'accueil"
+        },
+        "es": {
+          "name": "indicación de la entrada alcance de la ganancia por cálculo público del MAFC para calentamiento global",
+          "description": "Proporción de las emisiones mundiales hoy sin precio del carbono que pasan a tener un precio en cuanto cada importador y exportador puede calcular sus emisiones implícitas con una herramienta pública y verificable en sus fuentes; el 100 % es el potencial que cuenta la página de inicio"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益覆盖面输入项提示",
+          "description": "目前尚无碳价格、但一旦每个进口商和出口商都能用公开且可按来源核实的工具计算其隐含排放便被纳入价格的全球排放份额；100 % 是首页所计的潜力"
+        },
+        "ar": {
+          "name": "تلميح مدخل مدى الوصول لكسب حساب CBAM العام في احترار عالمي",
+          "description": "حصة الانبعاثات العالمية غير الخاضعة اليوم لسعر الكربون التي تصبح خاضعة لسعر بمجرد أن يتمكن كل مستورد ومصدّر من حساب انبعاثاته المضمنة بأداة عامة قابلة للتحقق من مصادرها؛ و100 % هي الإمكانية التي تحتسبها الصفحة الرئيسية"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming input reach slider",
       "from": "public CBAM calculation gain for global warming input reach",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Reichweite des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung"
+        },
+        "it": {
+          "name": "cursore dell'input portata del guadagno da calcolo pubblico del CBAM per riscaldamento globale"
+        },
+        "fr": {
+          "name": "curseur de la saisie portée du gain par calcul public du MACF pour réchauffement climatique"
+        },
+        "es": {
+          "name": "control deslizante de la entrada alcance de la ganancia por cálculo público del MAFC para calentamiento global"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益覆盖面输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل مدى الوصول لكسب حساب CBAM العام في احترار عالمي"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming input effect",
       "from": "public CBAM calculation gain for global warming inputs",
       "verb": "has a",
-      "to": "carbon price effect"
+      "to": "carbon price effect",
+      "translations": {
+        "de": {
+          "name": "Eingabe Effekt des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung"
+        },
+        "it": {
+          "name": "input effetto del guadagno da calcolo pubblico del CBAM per riscaldamento globale"
+        },
+        "fr": {
+          "name": "saisie effet du gain par calcul public du MACF pour réchauffement climatique"
+        },
+        "es": {
+          "name": "entrada efecto de la ganancia por cálculo público del MAFC para calentamiento global"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益效应输入项"
+        },
+        "ar": {
+          "name": "مدخل الأثر لكسب حساب CBAM العام في احترار عالمي"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming input effect label",
       "description": "Effect of the new carbon price",
       "from": "public CBAM calculation gain for global warming input effect",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Effekt des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung",
+          "description": "Effekt des neuen CO2-Preises"
+        },
+        "it": {
+          "name": "etichetta dell'input effetto del guadagno da calcolo pubblico del CBAM per riscaldamento globale",
+          "description": "Effetto del nuovo prezzo del carbonio"
+        },
+        "fr": {
+          "name": "libellé de la saisie effet du gain par calcul public du MACF pour réchauffement climatique",
+          "description": "Effet du nouveau prix du carbone"
+        },
+        "es": {
+          "name": "etiqueta de la entrada efecto de la ganancia por cálculo público del MAFC para calentamiento global",
+          "description": "Efecto del nuevo precio del carbono"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益效应输入项标签",
+          "description": "新碳价格的效应"
+        },
+        "ar": {
+          "name": "تسمية مدخل الأثر لكسب حساب CBAM العام في احترار عالمي",
+          "description": "أثر سعر الكربون الجديد"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming input effect hint",
       "description": "Share of the climate damage of a newly priced tonne that the price removes from the loss: 100 % if the price reaches the social cost of carbon of about 185 USD per tonne {source:Rennert 2022 Nature}; the average carbon price of nearly 21 USD per tonne in 2026 is about a tenth of it {source:World Bank (2026) State and Trends of Carbon Pricing}",
       "from": "public CBAM calculation gain for global warming input effect",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Effekt des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung",
+          "description": "Anteil des Klimaschadens einer neu bepreisten Tonne, den der Preis aus dem Verlust entfernt: 100 %, wenn der Preis die sozialen Kosten von CO2 von rund 185 USD pro Tonne erreicht {source:Rennert 2022 Nature}; der durchschnittliche CO2-Preis von knapp 21 USD pro Tonne im Jahr 2026 ist etwa ein Zehntel davon {source:World Bank (2026) State and Trends of Carbon Pricing}"
+        },
+        "it": {
+          "name": "suggerimento dell'input effetto del guadagno da calcolo pubblico del CBAM per riscaldamento globale",
+          "description": "Quota del danno climatico di una tonnellata con un nuovo prezzo che il prezzo elimina dalla perdita: 100 % se il prezzo raggiunge il costo sociale del carbonio di circa 185 USD per tonnellata {source:Rennert 2022 Nature}; il prezzo medio del carbonio di quasi 21 USD per tonnellata nel 2026 ne è circa un decimo {source:World Bank (2026) State and Trends of Carbon Pricing}"
+        },
+        "fr": {
+          "name": "indication de la saisie effet du gain par calcul public du MACF pour réchauffement climatique",
+          "description": "Part du dommage climatique d'une tonne nouvellement tarifée que le prix retire de la perte : 100 % si le prix atteint le coût social du carbone d'environ 185 USD par tonne {source:Rennert 2022 Nature} ; le prix moyen du carbone de près de 21 USD par tonne en 2026 en représente environ un dixième {source:World Bank (2026) State and Trends of Carbon Pricing}"
+        },
+        "es": {
+          "name": "indicación de la entrada efecto de la ganancia por cálculo público del MAFC para calentamiento global",
+          "description": "Proporción del daño climático de una tonelada con nuevo precio que el precio elimina de la pérdida: 100 % si el precio alcanza el coste social del carbono de unos 185 USD por tonelada {source:Rennert 2022 Nature}; el precio medio del carbono de casi 21 USD por tonelada en 2026 es aproximadamente una décima parte {source:World Bank (2026) State and Trends of Carbon Pricing}"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益效应输入项提示",
+          "description": "价格从损失中消除的每吨新定价排放的气候损害份额：若价格达到约每吨 185 USD 的碳社会成本则为 100 % {source:Rennert 2022 Nature}；2026 年接近每吨 21 USD 的平均碳价格约为其十分之一 {source:World Bank (2026) State and Trends of Carbon Pricing}"
+        },
+        "ar": {
+          "name": "تلميح مدخل الأثر لكسب حساب CBAM العام في احترار عالمي",
+          "description": "حصة الضرر المناخي لطن جرى تسعيره حديثًا التي يزيلها السعر من الخسارة: 100 % إذا بلغ السعر التكلفة الاجتماعية للكربون البالغة نحو 185 USD للطن {source:Rennert 2022 Nature}؛ ومتوسط سعر الكربون البالغ نحو 21 USD للطن في 2026 يعادل نحو عُشرها {source:World Bank (2026) State and Trends of Carbon Pricing}"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming input effect slider",
       "from": "public CBAM calculation gain for global warming input effect",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Effekt des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung"
+        },
+        "it": {
+          "name": "cursore dell'input effetto del guadagno da calcolo pubblico del CBAM per riscaldamento globale"
+        },
+        "fr": {
+          "name": "curseur de la saisie effet du gain par calcul public du MACF pour réchauffement climatique"
+        },
+        "es": {
+          "name": "control deslizante de la entrada efecto de la ganancia por cálculo público del MAFC para calentamiento global"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益效应输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل الأثر لكسب حساب CBAM العام في احترار عالمي"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming input effect order",
       "from": "public CBAM calculation gain for global warming input effect",
       "verb": "is follower of",
-      "to": "public CBAM calculation gain for global warming input reach"
+      "to": "public CBAM calculation gain for global warming input reach",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Eingabe Effekt des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung"
+        },
+        "it": {
+          "name": "ordine dell'input effetto del guadagno da calcolo pubblico del CBAM per riscaldamento globale"
+        },
+        "fr": {
+          "name": "ordre de la saisie effet du gain par calcul public du MACF pour réchauffement climatique"
+        },
+        "es": {
+          "name": "orden de la entrada efecto de la ganancia por cálculo público del MAFC para calentamiento global"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益效应输入项顺序"
+        },
+        "ar": {
+          "name": "ترتيب مدخل الأثر لكسب حساب CBAM العام في احترار عالمي"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming input coverage",
       "from": "public CBAM calculation gain for global warming inputs",
       "verb": "has a",
-      "to": "global carbon price coverage"
+      "to": "global carbon price coverage",
+      "translations": {
+        "de": {
+          "name": "Eingabe Abdeckung des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung"
+        },
+        "it": {
+          "name": "input copertura del guadagno da calcolo pubblico del CBAM per riscaldamento globale"
+        },
+        "fr": {
+          "name": "saisie couverture du gain par calcul public du MACF pour réchauffement climatique"
+        },
+        "es": {
+          "name": "entrada cobertura de la ganancia por cálculo público del MAFC para calentamiento global"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益覆盖率输入项"
+        },
+        "ar": {
+          "name": "مدخل التغطية لكسب حساب CBAM العام في احترار عالمي"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming input coverage label",
       "description": "Emissions under a carbon price today",
       "from": "public CBAM calculation gain for global warming input coverage",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Abdeckung des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung",
+          "description": "Emissionen mit CO2-Preis heute"
+        },
+        "it": {
+          "name": "etichetta dell'input copertura del guadagno da calcolo pubblico del CBAM per riscaldamento globale",
+          "description": "Emissioni con un prezzo del carbonio oggi"
+        },
+        "fr": {
+          "name": "libellé de la saisie couverture du gain par calcul public du MACF pour réchauffement climatique",
+          "description": "Émissions soumises à un prix du carbone aujourd'hui"
+        },
+        "es": {
+          "name": "etiqueta de la entrada cobertura de la ganancia por cálculo público del MAFC para calentamiento global",
+          "description": "Emisiones con precio del carbono hoy"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益覆盖率输入项标签",
+          "description": "目前已有碳价格的排放"
+        },
+        "ar": {
+          "name": "تسمية مدخل التغطية لكسب حساب CBAM العام في احترار عالمي",
+          "description": "الانبعاثات الخاضعة لسعر الكربون اليوم"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming input coverage hint",
       "description": "Share of the global greenhouse gas emissions covered by a carbon tax or an emissions trading system: just over 29 % in 2026 {source:World Bank (2026) State and Trends of Carbon Pricing}",
       "from": "public CBAM calculation gain for global warming input coverage",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Abdeckung des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung",
+          "description": "Anteil der globalen Treibhausgasemissionen, die eine CO2-Steuer oder ein Emissionshandelssystem abdeckt: gut 29 % im Jahr 2026 {source:World Bank (2026) State and Trends of Carbon Pricing}"
+        },
+        "it": {
+          "name": "suggerimento dell'input copertura del guadagno da calcolo pubblico del CBAM per riscaldamento globale",
+          "description": "Quota delle emissioni globali di gas serra coperta da una tassa sul carbonio o da un sistema di scambio di quote di emissione: poco più del 29 % nel 2026 {source:World Bank (2026) State and Trends of Carbon Pricing}"
+        },
+        "fr": {
+          "name": "indication de la saisie couverture du gain par calcul public du MACF pour réchauffement climatique",
+          "description": "Part des émissions mondiales de gaz à effet de serre couverte par une taxe carbone ou un système d'échange de quotas d'émission : un peu plus de 29 % en 2026 {source:World Bank (2026) State and Trends of Carbon Pricing}"
+        },
+        "es": {
+          "name": "indicación de la entrada cobertura de la ganancia por cálculo público del MAFC para calentamiento global",
+          "description": "Proporción de las emisiones mundiales de gases de efecto invernadero cubierta por un impuesto al carbono o un sistema de comercio de derechos de emisión: algo más del 29 % en 2026 {source:World Bank (2026) State and Trends of Carbon Pricing}"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益覆盖率输入项提示",
+          "description": "碳税或排放交易体系所覆盖的全球温室气体排放份额：2026 年略高于 29 % {source:World Bank (2026) State and Trends of Carbon Pricing}"
+        },
+        "ar": {
+          "name": "تلميح مدخل التغطية لكسب حساب CBAM العام في احترار عالمي",
+          "description": "حصة انبعاثات غازات الدفيئة العالمية التي تغطيها ضريبة كربون أو نظام لتداول الانبعاثات: ما يزيد قليلًا على 29 % في 2026 {source:World Bank (2026) State and Trends of Carbon Pricing}"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming input coverage slider",
       "from": "public CBAM calculation gain for global warming input coverage",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Abdeckung des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung"
+        },
+        "it": {
+          "name": "cursore dell'input copertura del guadagno da calcolo pubblico del CBAM per riscaldamento globale"
+        },
+        "fr": {
+          "name": "curseur de la saisie couverture du gain par calcul public du MACF pour réchauffement climatique"
+        },
+        "es": {
+          "name": "control deslizante de la entrada cobertura de la ganancia por cálculo público del MAFC para calentamiento global"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益覆盖率输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل التغطية لكسب حساب CBAM العام في احترار عالمي"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming input coverage order",
       "from": "public CBAM calculation gain for global warming input coverage",
       "verb": "is follower of",
-      "to": "public CBAM calculation gain for global warming input effect"
+      "to": "public CBAM calculation gain for global warming input effect",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Eingabe Abdeckung des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung"
+        },
+        "it": {
+          "name": "ordine dell'input copertura del guadagno da calcolo pubblico del CBAM per riscaldamento globale"
+        },
+        "fr": {
+          "name": "ordre de la saisie couverture du gain par calcul public du MACF pour réchauffement climatique"
+        },
+        "es": {
+          "name": "orden de la entrada cobertura de la ganancia por cálculo público del MAFC para calentamiento global"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益覆盖率输入项顺序"
+        },
+        "ar": {
+          "name": "ترتيب مدخل التغطية لكسب حساب CBAM العام في احترار عالمي"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming input leakage",
       "from": "public CBAM calculation gain for global warming inputs",
       "verb": "has a",
-      "to": "carbon leakage reduction"
+      "to": "carbon leakage reduction",
+      "translations": {
+        "de": {
+          "name": "Eingabe Verlagerung des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung"
+        },
+        "it": {
+          "name": "input rilocalizzazione del guadagno da calcolo pubblico del CBAM per riscaldamento globale"
+        },
+        "fr": {
+          "name": "saisie fuite du gain par calcul public du MACF pour réchauffement climatique"
+        },
+        "es": {
+          "name": "entrada fuga de la ganancia por cálculo público del MAFC para calentamiento global"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益泄漏输入项"
+        },
+        "ar": {
+          "name": "مدخل التسرب لكسب حساب CBAM العام في احترار عالمي"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming input leakage label",
       "description": "Leakage avoided by the border adjustment",
       "from": "public CBAM calculation gain for global warming input leakage",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Verlagerung des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung",
+          "description": "Durch den Grenzausgleich vermiedene Verlagerung"
+        },
+        "it": {
+          "name": "etichetta dell'input rilocalizzazione del guadagno da calcolo pubblico del CBAM per riscaldamento globale",
+          "description": "Rilocalizzazione evitata dall'adeguamento alle frontiere"
+        },
+        "fr": {
+          "name": "libellé de la saisie fuite du gain par calcul public du MACF pour réchauffement climatique",
+          "description": "Fuite évitée par l'ajustement aux frontières"
+        },
+        "es": {
+          "name": "etiqueta de la entrada fuga de la ganancia por cálculo público del MAFC para calentamiento global",
+          "description": "Fuga evitada por el ajuste en frontera"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益泄漏输入项标签",
+          "description": "边境调节避免的泄漏"
+        },
+        "ar": {
+          "name": "تسمية مدخل التسرب لكسب حساب CBAM العام في احترار عالمي",
+          "description": "التسرب الذي يتجنبه التعديل على الحدود"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming input leakage hint",
       "description": "Percentage points by which a border carbon adjustment lowers the share of the cut emissions that moves abroad: 6 in the meta-regression with all other parameters constant, while the mean of the studies falls from 14 % without to 6 % with an adjustment {source:Branger & Quirion (2014b)}",
       "from": "public CBAM calculation gain for global warming input leakage",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Verlagerung des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung",
+          "description": "Prozentpunkte, um die ein CO2-Grenzausgleich den Anteil der eingesparten Emissionen senkt, der ins Ausland abwandert: 6 in der Meta-Regression bei sonst konstanten Parametern, während der Mittelwert der Studien von 14 % ohne auf 6 % mit Ausgleich fällt {source:Branger & Quirion (2014b)}"
+        },
+        "it": {
+          "name": "suggerimento dell'input rilocalizzazione del guadagno da calcolo pubblico del CBAM per riscaldamento globale",
+          "description": "Punti percentuali di cui un adeguamento del carbonio alle frontiere riduce la quota delle emissioni tagliate che si sposta all'estero: 6 nella meta-regressione a parità di tutti gli altri parametri, mentre la media degli studi scende dal 14 % senza al 6 % con un adeguamento {source:Branger & Quirion (2014b)}"
+        },
+        "fr": {
+          "name": "indication de la saisie fuite du gain par calcul public du MACF pour réchauffement climatique",
+          "description": "Points de pourcentage dont un ajustement carbone aux frontières abaisse la part des émissions réduites qui se déplace à l'étranger : 6 dans la méta-régression, tous les autres paramètres étant constants, tandis que la moyenne des études passe de 14 % sans à 6 % avec un ajustement {source:Branger & Quirion (2014b)}"
+        },
+        "es": {
+          "name": "indicación de la entrada fuga de la ganancia por cálculo público del MAFC para calentamiento global",
+          "description": "Puntos porcentuales en que un ajuste en frontera por carbono reduce la proporción de las emisiones recortadas que se traslada al extranjero: 6 en la metarregresión con todos los demás parámetros constantes, mientras que la media de los estudios baja del 14 % sin ajuste al 6 % con él {source:Branger & Quirion (2014b)}"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益泄漏输入项提示",
+          "description": "碳边境调节使减少的排放中转移到国外的份额降低的百分点数：在其他参数不变的元回归中为 6，而各研究的平均值从无调节时的 14 % 降至有调节时的 6 % {source:Branger & Quirion (2014b)}"
+        },
+        "ar": {
+          "name": "تلميح مدخل التسرب لكسب حساب CBAM العام في احترار عالمي",
+          "description": "عدد النقاط المئوية التي يخفض بها تعديل الكربون على الحدود حصة الانبعاثات المخفَّضة التي تنتقل إلى الخارج: 6 في الانحدار التلوي مع ثبات جميع المعاملات الأخرى، بينما ينخفض متوسط الدراسات من 14 % من دون تعديل إلى 6 % معه {source:Branger & Quirion (2014b)}"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming input leakage slider",
       "from": "public CBAM calculation gain for global warming input leakage",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Verlagerung des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung"
+        },
+        "it": {
+          "name": "cursore dell'input rilocalizzazione del guadagno da calcolo pubblico del CBAM per riscaldamento globale"
+        },
+        "fr": {
+          "name": "curseur de la saisie fuite du gain par calcul public du MACF pour réchauffement climatique"
+        },
+        "es": {
+          "name": "control deslizante de la entrada fuga de la ganancia por cálculo público del MAFC para calentamiento global"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益泄漏输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل التسرب لكسب حساب CBAM العام في احترار عالمي"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming input leakage order",
       "from": "public CBAM calculation gain for global warming input leakage",
       "verb": "is follower of",
-      "to": "public CBAM calculation gain for global warming input coverage"
+      "to": "public CBAM calculation gain for global warming input coverage",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Eingabe Verlagerung des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung"
+        },
+        "it": {
+          "name": "ordine dell'input rilocalizzazione del guadagno da calcolo pubblico del CBAM per riscaldamento globale"
+        },
+        "fr": {
+          "name": "ordre de la saisie fuite du gain par calcul public du MACF pour réchauffement climatique"
+        },
+        "es": {
+          "name": "orden de la entrada fuga de la ganancia por cálculo público del MAFC para calentamiento global"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益泄漏输入项顺序"
+        },
+        "ar": {
+          "name": "ترتيب مدخل التسرب لكسب حساب CBAM العام في احترار عالمي"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming assumptions",
       "from": "public CBAM calculation gain for global warming",
       "verb": "has a",
-      "to": "calculator assumption"
+      "to": "calculator assumption",
+      "translations": {
+        "de": {
+          "name": "Annahmen des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung"
+        },
+        "it": {
+          "name": "ipotesi del guadagno da calcolo pubblico del CBAM per riscaldamento globale"
+        },
+        "fr": {
+          "name": "hypothèses du gain par calcul public du MACF pour réchauffement climatique"
+        },
+        "es": {
+          "name": "supuestos de la ganancia por cálculo público del MAFC para calentamiento global"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益假设"
+        },
+        "ar": {
+          "name": "افتراضات كسب حساب CBAM العام في احترار عالمي"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming assumptions label",
       "description": "Assumptions",
       "from": "public CBAM calculation gain for global warming assumptions",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Annahmen des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung",
+          "description": "Annahmen"
+        },
+        "it": {
+          "name": "etichetta delle ipotesi del guadagno da calcolo pubblico del CBAM per riscaldamento globale",
+          "description": "Ipotesi"
+        },
+        "fr": {
+          "name": "libellé des hypothèses du gain par calcul public du MACF pour réchauffement climatique",
+          "description": "Hypothèses"
+        },
+        "es": {
+          "name": "etiqueta de los supuestos de la ganancia por cálculo público del MAFC para calentamiento global",
+          "description": "Supuestos"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益假设标签",
+          "description": "假设"
+        },
+        "ar": {
+          "name": "تسمية افتراضات كسب حساب CBAM العام في احترار عالمي",
+          "description": "الافتراضات"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming assumption potential loss",
       "from": "public CBAM calculation gain for global warming assumptions",
       "verb": "has a",
-      "to": "potential loss"
+      "to": "potential loss",
+      "translations": {
+        "de": {
+          "name": "Annahme potenzieller Verlust des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung"
+        },
+        "it": {
+          "name": "ipotesi perdita potenziale del guadagno da calcolo pubblico del CBAM per riscaldamento globale"
+        },
+        "fr": {
+          "name": "hypothèse perte potentielle du gain par calcul public du MACF pour réchauffement climatique"
+        },
+        "es": {
+          "name": "supuesto pérdida potencial de la ganancia por cálculo público del MAFC para calentamiento global"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益潜在损失假设"
+        },
+        "ar": {
+          "name": "افتراض الخسارة المحتملة لكسب حساب CBAM العام في احترار عالمي"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming assumption potential loss label",
       "description": "Potential loss of global warming",
       "from": "public CBAM calculation gain for global warming assumption potential loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Annahme potenzieller Verlust des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung",
+          "description": "Potenzieller Verlust durch die globale Erwärmung"
+        },
+        "it": {
+          "name": "etichetta dell'ipotesi perdita potenziale del guadagno da calcolo pubblico del CBAM per riscaldamento globale",
+          "description": "Perdita potenziale dovuta al riscaldamento globale"
+        },
+        "fr": {
+          "name": "libellé de l'hypothèse perte potentielle du gain par calcul public du MACF pour réchauffement climatique",
+          "description": "Perte potentielle due au réchauffement climatique"
+        },
+        "es": {
+          "name": "etiqueta del supuesto pérdida potencial de la ganancia por cálculo público del MAFC para calentamiento global",
+          "description": "Pérdida potencial por el calentamiento global"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益潜在损失假设标签",
+          "description": "全球变暖的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية افتراض الخسارة المحتملة لكسب حساب CBAM العام في احترار عالمي",
+          "description": "الخسارة المحتملة للاحترار العالمي"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming assumption potential loss hint",
       "description": "Trillion EUR per year, the potential loss of the global warming row of the start page: an annual damage of 2 % of the world GDP of 110.05 trillion; the calculator Global cost of climate change explains the cost of the warming",
       "from": "public CBAM calculation gain for global warming assumption potential loss",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Annahme potenzieller Verlust des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung",
+          "description": "Billionen EUR pro Jahr, der potenzielle Verlust der Zeile globale Erwärmung der Startseite: ein jährlicher Schaden von 2 % des Welt-BIP von 110,05 Billionen; der Rechner „Globale Kosten des Klimawandels“ erklärt die Kosten der Erwärmung"
+        },
+        "it": {
+          "name": "suggerimento dell'ipotesi perdita potenziale del guadagno da calcolo pubblico del CBAM per riscaldamento globale",
+          "description": "Bilioni di EUR all'anno, la perdita potenziale della riga riscaldamento globale della pagina iniziale: un danno annuo del 2 % del PIL mondiale di 110,05 bilioni; il calcolatore «Costo globale del cambiamento climatico» spiega il costo del riscaldamento"
+        },
+        "fr": {
+          "name": "indication de l'hypothèse perte potentielle du gain par calcul public du MACF pour réchauffement climatique",
+          "description": "Billions d'EUR par an, la perte potentielle de la ligne réchauffement climatique de la page d'accueil : un dommage annuel de 2 % du PIB mondial de 110,05 billions ; le calculateur « Coût mondial du changement climatique » explique le coût du réchauffement"
+        },
+        "es": {
+          "name": "indicación del supuesto pérdida potencial de la ganancia por cálculo público del MAFC para calentamiento global",
+          "description": "Billones de EUR al año, la pérdida potencial de la fila calentamiento global de la página de inicio: un daño anual del 2 % del PIB mundial de 110,05 billones; la calculadora «Coste global del cambio climático» explica el coste del calentamiento"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益潜在损失假设提示",
+          "description": "万亿 EUR/年，首页全球变暖行的潜在损失：全球国内生产总值 110.05 万亿的 2 % 的年度损害；计算器“全球气候变化成本”解释了变暖的成本"
+        },
+        "ar": {
+          "name": "تلميح افتراض الخسارة المحتملة لكسب حساب CBAM العام في احترار عالمي",
+          "description": "تريليون EUR سنويًا، الخسارة المحتملة لصف الاحترار العالمي في الصفحة الرئيسية: ضرر سنوي بنسبة 2 % من الناتج المحلي الإجمالي العالمي البالغ 110.05 تريليون؛ وتشرح حاسبة «التكلفة العالمية لتغير المناخ» تكلفة الاحترار"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming headline",
       "from": "public CBAM calculation gain for global warming",
       "verb": "has a",
-      "to": "calculator headline"
+      "to": "calculator headline",
+      "translations": {
+        "de": {
+          "name": "Überschrift des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung"
+        },
+        "it": {
+          "name": "titolo del guadagno da calcolo pubblico del CBAM per riscaldamento globale"
+        },
+        "fr": {
+          "name": "titre du gain par calcul public du MACF pour réchauffement climatique"
+        },
+        "es": {
+          "name": "titular de la ganancia por cálculo público del MAFC para calentamiento global"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益标题"
+        },
+        "ar": {
+          "name": "العنوان الرئيسي لكسب حساب CBAM العام في احترار عالمي"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming headline label",
       "description": "Potential gain of the public CBAM calculation",
       "from": "public CBAM calculation gain for global warming headline",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung",
+          "description": "Potenzieller Gewinn der öffentlichen CBAM-Berechnung"
+        },
+        "it": {
+          "name": "etichetta del titolo del guadagno da calcolo pubblico del CBAM per riscaldamento globale",
+          "description": "Guadagno potenziale del calcolo pubblico del CBAM"
+        },
+        "fr": {
+          "name": "libellé du titre du gain par calcul public du MACF pour réchauffement climatique",
+          "description": "Gain potentiel du calcul public du MACF"
+        },
+        "es": {
+          "name": "etiqueta del titular de la ganancia por cálculo público del MAFC para calentamiento global",
+          "description": "Ganancia potencial del cálculo público del MAFC"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益标题标签",
+          "description": "公共CBAM计算的潜在增益"
+        },
+        "ar": {
+          "name": "تسمية العنوان الرئيسي لكسب حساب CBAM العام في احترار عالمي",
+          "description": "الكسب المحتمل لحساب CBAM العام"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming headline hint",
       "description": "With your assumptions a carbon price covers {result:additional carbon price coverage:1} % of the global emissions in addition, and the public CBAM calculation avoids {result:public CBAM calculation loss reduction:1} % of the potential loss of global warming of {result:potential loss:1} trillion EUR per year: a gain of {result:potential gain:2} trillion EUR per year. The default inputs give the 1.6 trillion EUR per year of the start page.",
       "from": "public CBAM calculation gain for global warming headline",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Überschrift des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung",
+          "description": "Mit Ihren Annahmen deckt ein CO2-Preis zusätzlich {result:zusätzliche CO2-Preis-Abdeckung:1} % der globalen Emissionen ab, und die öffentliche CBAM-Berechnung vermeidet {result:Verlustreduktion durch öffentliche CBAM-Berechnung:1} % des potenziellen Verlusts durch die globale Erwärmung von {result:potenzieller Verlust:1} Billionen EUR pro Jahr: ein Gewinn von {result:potenzieller Gewinn:2} Billionen EUR pro Jahr. Die Standardeingaben ergeben die 1,6 Billionen EUR pro Jahr der Startseite."
+        },
+        "it": {
+          "name": "suggerimento del titolo del guadagno da calcolo pubblico del CBAM per riscaldamento globale",
+          "description": "Con le Sue ipotesi un prezzo del carbonio copre in aggiunta il {result:copertura aggiuntiva del prezzo del carbonio:1} % delle emissioni globali, e il calcolo pubblico del CBAM evita il {result:riduzione della perdita da calcolo pubblico del CBAM:1} % della perdita potenziale dovuta al riscaldamento globale di {result:perdita potenziale:1} bilioni di EUR all'anno: un guadagno di {result:guadagno potenziale:2} bilioni di EUR all'anno. Gli input predefiniti danno gli 1,6 bilioni di EUR all'anno della pagina iniziale."
+        },
+        "fr": {
+          "name": "indication du titre du gain par calcul public du MACF pour réchauffement climatique",
+          "description": "Avec vos hypothèses, un prix du carbone couvre en plus {result:couverture supplémentaire du prix du carbone:1} % des émissions mondiales, et le calcul public du MACF évite {result:réduction de la perte par calcul public du MACF:1} % de la perte potentielle due au réchauffement climatique de {result:perte potentielle:1} billions d'EUR par an : un gain de {result:gain potentiel:2} billions d'EUR par an. Les saisies par défaut donnent les 1,6 billion d'EUR par an de la page d'accueil."
+        },
+        "es": {
+          "name": "indicación del titular de la ganancia por cálculo público del MAFC para calentamiento global",
+          "description": "Con sus supuestos, un precio del carbono cubre adicionalmente el {result:cobertura adicional del precio del carbono:1} % de las emisiones mundiales, y el cálculo público del MAFC evita el {result:reducción de la pérdida por cálculo público del MAFC:1} % de la pérdida potencial por el calentamiento global de {result:pérdida potencial:1} billones de EUR al año: una ganancia de {result:ganancia potencial:2} billones de EUR al año. Las entradas por defecto dan los 1,6 billones de EUR al año de la página de inicio."
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益标题提示",
+          "description": "根据您的假设，碳价格额外覆盖全球排放的 {result:额外碳价格覆盖率:1} %，公共CBAM计算避免每年 {result:潜在损失:1} 万亿 EUR 的全球变暖潜在损失中的 {result:公共CBAM计算损失削减:1} %：每年增益 {result:潜在增益:2} 万亿 EUR。默认输入得出首页的每年 1.6 万亿 EUR。"
+        },
+        "ar": {
+          "name": "تلميح العنوان الرئيسي لكسب حساب CBAM العام في احترار عالمي",
+          "description": "وفق افتراضاتك يغطي سعر الكربون إضافيًا {result:تغطية سعر الكربون الإضافية:1} % من الانبعاثات العالمية، ويتجنب حساب CBAM العام {result:تخفيض الخسارة عبر حساب CBAM العام:1} % من الخسارة المحتملة للاحترار العالمي البالغة {result:خسارة محتملة:1} تريليون EUR سنويًا: أي كسب قدره {result:كسب محتمل:2} تريليون EUR سنويًا. وتعطي المدخلات الافتراضية 1.6 تريليون EUR سنويًا كما في الصفحة الرئيسية."
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming headline gain",
       "from": "public CBAM calculation gain for global warming headline",
       "verb": "with",
-      "to": "potential gain"
+      "to": "potential gain",
+      "translations": {
+        "de": {
+          "name": "Überschrift Gewinn des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung"
+        },
+        "it": {
+          "name": "titolo guadagno del guadagno da calcolo pubblico del CBAM per riscaldamento globale"
+        },
+        "fr": {
+          "name": "titre gain du gain par calcul public du MACF pour réchauffement climatique"
+        },
+        "es": {
+          "name": "titular ganancia de la ganancia por cálculo público del MAFC para calentamiento global"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益标题增益"
+        },
+        "ar": {
+          "name": "الكسب في العنوان الرئيسي لكسب حساب CBAM العام في احترار عالمي"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming headline gain label",
       "description": "Gain, trillion EUR per year",
       "from": "public CBAM calculation gain for global warming headline gain",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift Gewinn des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung",
+          "description": "Gewinn, Billionen EUR pro Jahr"
+        },
+        "it": {
+          "name": "etichetta del titolo guadagno del guadagno da calcolo pubblico del CBAM per riscaldamento globale",
+          "description": "Guadagno, bilioni di EUR all'anno"
+        },
+        "fr": {
+          "name": "libellé du titre gain du gain par calcul public du MACF pour réchauffement climatique",
+          "description": "Gain, billions d'EUR par an"
+        },
+        "es": {
+          "name": "etiqueta del titular ganancia de la ganancia por cálculo público del MAFC para calentamiento global",
+          "description": "Ganancia, billones de EUR al año"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益标题增益标签",
+          "description": "增益，万亿 EUR/年"
+        },
+        "ar": {
+          "name": "تسمية الكسب في العنوان الرئيسي لكسب حساب CBAM العام في احترار عالمي",
+          "description": "الكسب، تريليون EUR سنويًا"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming headline loss reduction",
       "from": "public CBAM calculation gain for global warming headline",
       "verb": "with",
-      "to": "public CBAM calculation loss reduction"
+      "to": "public CBAM calculation loss reduction",
+      "translations": {
+        "de": {
+          "name": "Überschrift Verlustreduktion des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung"
+        },
+        "it": {
+          "name": "titolo riduzione della perdita del guadagno da calcolo pubblico del CBAM per riscaldamento globale"
+        },
+        "fr": {
+          "name": "titre réduction de la perte du gain par calcul public du MACF pour réchauffement climatique"
+        },
+        "es": {
+          "name": "titular reducción de la pérdida de la ganancia por cálculo público del MAFC para calentamiento global"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益标题损失削减"
+        },
+        "ar": {
+          "name": "تخفيض الخسارة في العنوان الرئيسي لكسب حساب CBAM العام في احترار عالمي"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming headline loss reduction label",
       "description": "Share of the loss avoided",
       "from": "public CBAM calculation gain for global warming headline loss reduction",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift Verlustreduktion des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung",
+          "description": "Anteil des vermiedenen Verlusts"
+        },
+        "it": {
+          "name": "etichetta del titolo riduzione della perdita del guadagno da calcolo pubblico del CBAM per riscaldamento globale",
+          "description": "Quota della perdita evitata"
+        },
+        "fr": {
+          "name": "libellé du titre réduction de la perte du gain par calcul public du MACF pour réchauffement climatique",
+          "description": "Part de la perte évitée"
+        },
+        "es": {
+          "name": "etiqueta del titular reducción de la pérdida de la ganancia por cálculo público del MAFC para calentamiento global",
+          "description": "Proporción de la pérdida evitada"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益标题损失削减标签",
+          "description": "避免的损失份额"
+        },
+        "ar": {
+          "name": "تسمية تخفيض الخسارة في العنوان الرئيسي لكسب حساب CBAM العام في احترار عالمي",
+          "description": "حصة الخسارة المتجنَّبة"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming headline loss reduction order",
       "from": "public CBAM calculation gain for global warming headline loss reduction",
       "verb": "is follower of",
-      "to": "public CBAM calculation gain for global warming headline gain"
+      "to": "public CBAM calculation gain for global warming headline gain",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Überschrift Verlustreduktion des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung"
+        },
+        "it": {
+          "name": "ordine del titolo riduzione della perdita del guadagno da calcolo pubblico del CBAM per riscaldamento globale"
+        },
+        "fr": {
+          "name": "ordre du titre réduction de la perte du gain par calcul public du MACF pour réchauffement climatique"
+        },
+        "es": {
+          "name": "orden del titular reducción de la pérdida de la ganancia por cálculo público del MAFC para calentamiento global"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益标题损失削减顺序"
+        },
+        "ar": {
+          "name": "ترتيب تخفيض الخسارة في العنوان الرئيسي لكسب حساب CBAM العام في احترار عالمي"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming columns",
       "from": "public CBAM calculation gain for global warming",
       "verb": "has a",
-      "to": "calculator result column"
+      "to": "calculator result column",
+      "translations": {
+        "de": {
+          "name": "Spalten des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung"
+        },
+        "it": {
+          "name": "colonne del guadagno da calcolo pubblico del CBAM per riscaldamento globale"
+        },
+        "fr": {
+          "name": "colonnes du gain par calcul public du MACF pour réchauffement climatique"
+        },
+        "es": {
+          "name": "columnas de la ganancia por cálculo público del MAFC para calentamiento global"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益列"
+        },
+        "ar": {
+          "name": "أعمدة كسب حساب CBAM العام في احترار عالمي"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming columns label",
       "description": "From the loss to the gain",
       "from": "public CBAM calculation gain for global warming columns",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Spalten des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung",
+          "description": "Vom Verlust zum Gewinn"
+        },
+        "it": {
+          "name": "etichetta delle colonne del guadagno da calcolo pubblico del CBAM per riscaldamento globale",
+          "description": "Dalla perdita al guadagno"
+        },
+        "fr": {
+          "name": "libellé des colonnes du gain par calcul public du MACF pour réchauffement climatique",
+          "description": "De la perte au gain"
+        },
+        "es": {
+          "name": "etiqueta de las columnas de la ganancia por cálculo público del MAFC para calentamiento global",
+          "description": "De la pérdida a la ganancia"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益列标签",
+          "description": "从损失到增益"
+        },
+        "ar": {
+          "name": "تسمية أعمدة كسب حساب CBAM العام في احترار عالمي",
+          "description": "من الخسارة إلى الكسب"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming column estimate",
       "from": "public CBAM calculation gain for global warming columns",
       "verb": "has a",
-      "to": "estimate"
+      "to": "estimate",
+      "translations": {
+        "de": {
+          "name": "Spalte Schätzung des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung"
+        },
+        "it": {
+          "name": "colonna stima del guadagno da calcolo pubblico del CBAM per riscaldamento globale"
+        },
+        "fr": {
+          "name": "colonne estimation du gain par calcul public du MACF pour réchauffement climatique"
+        },
+        "es": {
+          "name": "columna estimación de la ganancia por cálculo público del MAFC para calentamiento global"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益估计列"
+        },
+        "ar": {
+          "name": "عمود التقدير لكسب حساب CBAM العام في احترار عالمي"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming column estimate label",
       "description": "Your estimate",
       "from": "public CBAM calculation gain for global warming column estimate",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Spalte Schätzung des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung",
+          "description": "Ihre Schätzung"
+        },
+        "it": {
+          "name": "etichetta della colonna stima del guadagno da calcolo pubblico del CBAM per riscaldamento globale",
+          "description": "La Sua stima"
+        },
+        "fr": {
+          "name": "libellé de la colonne estimation du gain par calcul public du MACF pour réchauffement climatique",
+          "description": "Votre estimation"
+        },
+        "es": {
+          "name": "etiqueta de la columna estimación de la ganancia por cálculo público del MAFC para calentamiento global",
+          "description": "Su estimación"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益估计列标签",
+          "description": "您的估计"
+        },
+        "ar": {
+          "name": "تسمية عمود التقدير لكسب حساب CBAM العام في احترار عالمي",
+          "description": "تقديرك"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming row groups",
       "from": "public CBAM calculation gain for global warming",
       "verb": "has a",
-      "to": "calculator row group"
+      "to": "calculator row group",
+      "translations": {
+        "de": {
+          "name": "Zeilengruppen des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung"
+        },
+        "it": {
+          "name": "gruppi di righe del guadagno da calcolo pubblico del CBAM per riscaldamento globale"
+        },
+        "fr": {
+          "name": "groupes de lignes du gain par calcul public du MACF pour réchauffement climatique"
+        },
+        "es": {
+          "name": "grupos de filas de la ganancia por cálculo público del MAFC para calentamiento global"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益行组"
+        },
+        "ar": {
+          "name": "مجموعات الصفوف لكسب حساب CBAM العام في احترار عالمي"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming rows reduction",
       "from": "public CBAM calculation gain for global warming row groups",
       "verb": "has a",
-      "to": "reduction"
+      "to": "reduction",
+      "translations": {
+        "de": {
+          "name": "Zeilen Reduktion des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung"
+        },
+        "it": {
+          "name": "righe riduzione del guadagno da calcolo pubblico del CBAM per riscaldamento globale"
+        },
+        "fr": {
+          "name": "lignes réduction du gain par calcul public du MACF pour réchauffement climatique"
+        },
+        "es": {
+          "name": "filas reducción de la ganancia por cálculo público del MAFC para calentamiento global"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益削减行"
+        },
+        "ar": {
+          "name": "صفوف التخفيض لكسب حساب CBAM العام في احترار عالمي"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming rows reduction label",
       "description": "Loss reduction",
       "from": "public CBAM calculation gain for global warming rows reduction",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeilen Reduktion des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung",
+          "description": "Verlustreduktion"
+        },
+        "it": {
+          "name": "etichetta delle righe riduzione del guadagno da calcolo pubblico del CBAM per riscaldamento globale",
+          "description": "Riduzione della perdita"
+        },
+        "fr": {
+          "name": "libellé des lignes réduction du gain par calcul public du MACF pour réchauffement climatique",
+          "description": "Réduction de la perte"
+        },
+        "es": {
+          "name": "etiqueta de las filas reducción de la ganancia por cálculo público del MAFC para calentamiento global",
+          "description": "Reducción de la pérdida"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益削减行标签",
+          "description": "损失削减"
+        },
+        "ar": {
+          "name": "تسمية صفوف التخفيض لكسب حساب CBAM العام في احترار عالمي",
+          "description": "تخفيض الخسارة"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming row coverage",
       "from": "public CBAM calculation gain for global warming rows reduction",
       "verb": "has a",
-      "to": "additional carbon price coverage"
+      "to": "additional carbon price coverage",
+      "translations": {
+        "de": {
+          "name": "Zeile Abdeckung des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung"
+        },
+        "it": {
+          "name": "riga copertura del guadagno da calcolo pubblico del CBAM per riscaldamento globale"
+        },
+        "fr": {
+          "name": "ligne couverture du gain par calcul public du MACF pour réchauffement climatique"
+        },
+        "es": {
+          "name": "fila cobertura de la ganancia por cálculo público del MAFC para calentamiento global"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益覆盖率行"
+        },
+        "ar": {
+          "name": "صف التغطية لكسب حساب CBAM العام في احترار عالمي"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming row coverage label",
       "description": "Emissions newly under a carbon price",
       "from": "public CBAM calculation gain for global warming row coverage",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile Abdeckung des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung",
+          "description": "Neu mit einem CO2-Preis belegte Emissionen"
+        },
+        "it": {
+          "name": "etichetta della riga copertura del guadagno da calcolo pubblico del CBAM per riscaldamento globale",
+          "description": "Emissioni con un nuovo prezzo del carbonio"
+        },
+        "fr": {
+          "name": "libellé de la ligne couverture du gain par calcul public du MACF pour réchauffement climatique",
+          "description": "Émissions nouvellement soumises à un prix du carbone"
+        },
+        "es": {
+          "name": "etiqueta de la fila cobertura de la ganancia por cálculo público del MAFC para calentamiento global",
+          "description": "Emisiones que pasan a tener precio del carbono"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益覆盖率行标签",
+          "description": "新纳入碳价格的排放"
+        },
+        "ar": {
+          "name": "تسمية صف التغطية لكسب حساب CBAM العام في احترار عالمي",
+          "description": "الانبعاثات الخاضعة حديثًا لسعر الكربون"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming row coverage hint",
       "description": "share of the global emissions: the emissions without a carbon price today times the reach of the public calculation",
       "from": "public CBAM calculation gain for global warming row coverage",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile Abdeckung des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung",
+          "description": "Anteil der globalen Emissionen: die Emissionen ohne heutigen CO2-Preis mal die Reichweite der öffentlichen Berechnung"
+        },
+        "it": {
+          "name": "suggerimento della riga copertura del guadagno da calcolo pubblico del CBAM per riscaldamento globale",
+          "description": "quota delle emissioni globali: le emissioni oggi senza prezzo del carbonio per la portata del calcolo pubblico"
+        },
+        "fr": {
+          "name": "indication de la ligne couverture du gain par calcul public du MACF pour réchauffement climatique",
+          "description": "part des émissions mondiales : les émissions sans prix du carbone aujourd'hui multipliées par la portée du calcul public"
+        },
+        "es": {
+          "name": "indicación de la fila cobertura de la ganancia por cálculo público del MAFC para calentamiento global",
+          "description": "proporción de las emisiones mundiales: las emisiones hoy sin precio del carbono por el alcance del cálculo público"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益覆盖率行提示",
+          "description": "全球排放的份额：目前无碳价格的排放乘以公共计算的覆盖面"
+        },
+        "ar": {
+          "name": "تلميح صف التغطية لكسب حساب CBAM العام في احترار عالمي",
+          "description": "حصة الانبعاثات العالمية: الانبعاثات غير الخاضعة لسعر الكربون اليوم مضروبة في مدى وصول الحساب العام"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming row loss reduction",
       "from": "public CBAM calculation gain for global warming rows reduction",
       "verb": "has a",
-      "to": "public CBAM calculation loss reduction"
+      "to": "public CBAM calculation loss reduction",
+      "translations": {
+        "de": {
+          "name": "Zeile Verlustreduktion des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung"
+        },
+        "it": {
+          "name": "riga riduzione della perdita del guadagno da calcolo pubblico del CBAM per riscaldamento globale"
+        },
+        "fr": {
+          "name": "ligne réduction de la perte du gain par calcul public du MACF pour réchauffement climatique"
+        },
+        "es": {
+          "name": "fila reducción de la pérdida de la ganancia por cálculo público del MAFC para calentamiento global"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益损失削减行"
+        },
+        "ar": {
+          "name": "صف تخفيض الخسارة لكسب حساب CBAM العام في احترار عالمي"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming row loss reduction label",
       "description": "Loss reduction",
       "from": "public CBAM calculation gain for global warming row loss reduction",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile Verlustreduktion des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung",
+          "description": "Verlustreduktion"
+        },
+        "it": {
+          "name": "etichetta della riga riduzione della perdita del guadagno da calcolo pubblico del CBAM per riscaldamento globale",
+          "description": "Riduzione della perdita"
+        },
+        "fr": {
+          "name": "libellé de la ligne réduction de la perte du gain par calcul public du MACF pour réchauffement climatique",
+          "description": "Réduction de la perte"
+        },
+        "es": {
+          "name": "etiqueta de la fila reducción de la pérdida de la ganancia por cálculo público del MAFC para calentamiento global",
+          "description": "Reducción de la pérdida"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益损失削减行标签",
+          "description": "损失削减"
+        },
+        "ar": {
+          "name": "تسمية صف تخفيض الخسارة لكسب حساب CBAM العام في احترار عالمي",
+          "description": "تخفيض الخسارة"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming row loss reduction hint",
       "description": "the newly priced emissions times the effect of the price plus the emissions under a price today times the leakage avoided",
       "from": "public CBAM calculation gain for global warming row loss reduction",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile Verlustreduktion des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung",
+          "description": "die neu bepreisten Emissionen mal den Effekt des Preises plus die heute bepreisten Emissionen mal die vermiedene Verlagerung"
+        },
+        "it": {
+          "name": "suggerimento della riga riduzione della perdita del guadagno da calcolo pubblico del CBAM per riscaldamento globale",
+          "description": "le emissioni con un nuovo prezzo per l'effetto del prezzo più le emissioni che oggi hanno un prezzo per la rilocalizzazione evitata"
+        },
+        "fr": {
+          "name": "indication de la ligne réduction de la perte du gain par calcul public du MACF pour réchauffement climatique",
+          "description": "les émissions nouvellement tarifées multipliées par l'effet du prix plus les émissions tarifées aujourd'hui multipliées par la fuite évitée"
+        },
+        "es": {
+          "name": "indicación de la fila reducción de la pérdida de la ganancia por cálculo público del MAFC para calentamiento global",
+          "description": "las emisiones con nuevo precio por el efecto del precio más las emisiones que hoy tienen precio por la fuga evitada"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益损失削减行提示",
+          "description": "新定价的排放乘以价格效应，加上目前已定价的排放乘以避免的泄漏"
+        },
+        "ar": {
+          "name": "تلميح صف تخفيض الخسارة لكسب حساب CBAM العام في احترار عالمي",
+          "description": "الانبعاثات المسعّرة حديثًا مضروبة في أثر السعر زائد الانبعاثات المسعّرة اليوم مضروبة في التسرب المتجنَّب"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming row loss reduction highlight",
       "from": "public CBAM calculation gain for global warming row loss reduction",
       "verb": "has a",
-      "to": "calculator highlight"
+      "to": "calculator highlight",
+      "translations": {
+        "de": {
+          "name": "Hervorhebung der Zeile Verlustreduktion des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung"
+        },
+        "it": {
+          "name": "evidenziazione della riga riduzione della perdita del guadagno da calcolo pubblico del CBAM per riscaldamento globale"
+        },
+        "fr": {
+          "name": "mise en évidence de la ligne réduction de la perte du gain par calcul public du MACF pour réchauffement climatique"
+        },
+        "es": {
+          "name": "resaltado de la fila reducción de la pérdida de la ganancia por cálculo público del MAFC para calentamiento global"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益损失削减行突出显示"
+        },
+        "ar": {
+          "name": "إبراز صف تخفيض الخسارة لكسب حساب CBAM العام في احترار عالمي"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming row loss reduction order",
       "from": "public CBAM calculation gain for global warming row loss reduction",
       "verb": "is follower of",
-      "to": "public CBAM calculation gain for global warming row coverage"
+      "to": "public CBAM calculation gain for global warming row coverage",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeile Verlustreduktion des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung"
+        },
+        "it": {
+          "name": "ordine della riga riduzione della perdita del guadagno da calcolo pubblico del CBAM per riscaldamento globale"
+        },
+        "fr": {
+          "name": "ordre de la ligne réduction de la perte du gain par calcul public du MACF pour réchauffement climatique"
+        },
+        "es": {
+          "name": "orden de la fila reducción de la pérdida de la ganancia por cálculo público del MAFC para calentamiento global"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益损失削减行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صف تخفيض الخسارة لكسب حساب CBAM العام في احترار عالمي"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming rows gain",
       "from": "public CBAM calculation gain for global warming row groups",
       "verb": "has a",
-      "to": "gain"
+      "to": "gain",
+      "translations": {
+        "de": {
+          "name": "Zeilen Gewinn des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung"
+        },
+        "it": {
+          "name": "righe guadagno del guadagno da calcolo pubblico del CBAM per riscaldamento globale"
+        },
+        "fr": {
+          "name": "lignes gain du gain par calcul public du MACF pour réchauffement climatique"
+        },
+        "es": {
+          "name": "filas ganancia de la ganancia por cálculo público del MAFC para calentamiento global"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益增益行"
+        },
+        "ar": {
+          "name": "صفوف الكسب لكسب حساب CBAM العام في احترار عالمي"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming rows gain label",
       "description": "Gain per year",
       "from": "public CBAM calculation gain for global warming rows gain",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeilen Gewinn des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung",
+          "description": "Gewinn pro Jahr"
+        },
+        "it": {
+          "name": "etichetta delle righe guadagno del guadagno da calcolo pubblico del CBAM per riscaldamento globale",
+          "description": "Guadagno all'anno"
+        },
+        "fr": {
+          "name": "libellé des lignes gain du gain par calcul public du MACF pour réchauffement climatique",
+          "description": "Gain par an"
+        },
+        "es": {
+          "name": "etiqueta de las filas ganancia de la ganancia por cálculo público del MAFC para calentamiento global",
+          "description": "Ganancia al año"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益增益行标签",
+          "description": "每年增益"
+        },
+        "ar": {
+          "name": "تسمية صفوف الكسب لكسب حساب CBAM العام في احترار عالمي",
+          "description": "الكسب سنويًا"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming rows gain order",
       "from": "public CBAM calculation gain for global warming rows gain",
       "verb": "is follower of",
-      "to": "public CBAM calculation gain for global warming rows reduction"
+      "to": "public CBAM calculation gain for global warming rows reduction",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeilen Gewinn des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung"
+        },
+        "it": {
+          "name": "ordine delle righe guadagno del guadagno da calcolo pubblico del CBAM per riscaldamento globale"
+        },
+        "fr": {
+          "name": "ordre des lignes gain du gain par calcul public du MACF pour réchauffement climatique"
+        },
+        "es": {
+          "name": "orden de las filas ganancia de la ganancia por cálculo público del MAFC para calentamiento global"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益增益行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صفوف الكسب لكسب حساب CBAM العام في احترار عالمي"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming row potential loss",
       "from": "public CBAM calculation gain for global warming rows gain",
       "verb": "has a",
-      "to": "potential loss"
+      "to": "potential loss",
+      "translations": {
+        "de": {
+          "name": "Zeile potenzieller Verlust des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung"
+        },
+        "it": {
+          "name": "riga perdita potenziale del guadagno da calcolo pubblico del CBAM per riscaldamento globale"
+        },
+        "fr": {
+          "name": "ligne perte potentielle du gain par calcul public du MACF pour réchauffement climatique"
+        },
+        "es": {
+          "name": "fila pérdida potencial de la ganancia por cálculo público del MAFC para calentamiento global"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益潜在损失行"
+        },
+        "ar": {
+          "name": "صف الخسارة المحتملة لكسب حساب CBAM العام في احترار عالمي"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming row potential loss label",
       "description": "Potential loss of global warming",
       "from": "public CBAM calculation gain for global warming row potential loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile potenzieller Verlust des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung",
+          "description": "Potenzieller Verlust durch die globale Erwärmung"
+        },
+        "it": {
+          "name": "etichetta della riga perdita potenziale del guadagno da calcolo pubblico del CBAM per riscaldamento globale",
+          "description": "Perdita potenziale dovuta al riscaldamento globale"
+        },
+        "fr": {
+          "name": "libellé de la ligne perte potentielle du gain par calcul public du MACF pour réchauffement climatique",
+          "description": "Perte potentielle due au réchauffement climatique"
+        },
+        "es": {
+          "name": "etiqueta de la fila pérdida potencial de la ganancia por cálculo público del MAFC para calentamiento global",
+          "description": "Pérdida potencial por el calentamiento global"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益潜在损失行标签",
+          "description": "全球变暖的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية صف الخسارة المحتملة لكسب حساب CBAM العام في احترار عالمي",
+          "description": "الخسارة المحتملة للاحترار العالمي"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming row potential loss hint",
       "description": "trillion EUR per year, the number of the start page",
       "from": "public CBAM calculation gain for global warming row potential loss",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile potenzieller Verlust des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung",
+          "description": "Billionen EUR pro Jahr, die Zahl der Startseite"
+        },
+        "it": {
+          "name": "suggerimento della riga perdita potenziale del guadagno da calcolo pubblico del CBAM per riscaldamento globale",
+          "description": "bilioni di EUR all'anno, il numero della pagina iniziale"
+        },
+        "fr": {
+          "name": "indication de la ligne perte potentielle du gain par calcul public du MACF pour réchauffement climatique",
+          "description": "billions d'EUR par an, le chiffre de la page d'accueil"
+        },
+        "es": {
+          "name": "indicación de la fila pérdida potencial de la ganancia por cálculo público del MAFC para calentamiento global",
+          "description": "billones de EUR al año, la cifra de la página de inicio"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益潜在损失行提示",
+          "description": "万亿 EUR/年，首页的数字"
+        },
+        "ar": {
+          "name": "تلميح صف الخسارة المحتملة لكسب حساب CBAM العام في احترار عالمي",
+          "description": "تريليون EUR سنويًا، رقم الصفحة الرئيسية"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming row potential gain",
       "from": "public CBAM calculation gain for global warming rows gain",
       "verb": "has a",
-      "to": "potential gain"
+      "to": "potential gain",
+      "translations": {
+        "de": {
+          "name": "Zeile potenzieller Gewinn des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung"
+        },
+        "it": {
+          "name": "riga guadagno potenziale del guadagno da calcolo pubblico del CBAM per riscaldamento globale"
+        },
+        "fr": {
+          "name": "ligne gain potentiel du gain par calcul public du MACF pour réchauffement climatique"
+        },
+        "es": {
+          "name": "fila ganancia potencial de la ganancia por cálculo público del MAFC para calentamiento global"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益潜在增益行"
+        },
+        "ar": {
+          "name": "صف الكسب المحتمل لكسب حساب CBAM العام في احترار عالمي"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming row potential gain label",
       "description": "Potential gain",
       "from": "public CBAM calculation gain for global warming row potential gain",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile potenzieller Gewinn des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung",
+          "description": "Potenzieller Gewinn"
+        },
+        "it": {
+          "name": "etichetta della riga guadagno potenziale del guadagno da calcolo pubblico del CBAM per riscaldamento globale",
+          "description": "Guadagno potenziale"
+        },
+        "fr": {
+          "name": "libellé de la ligne gain potentiel du gain par calcul public du MACF pour réchauffement climatique",
+          "description": "Gain potentiel"
+        },
+        "es": {
+          "name": "etiqueta de la fila ganancia potencial de la ganancia por cálculo público del MAFC para calentamiento global",
+          "description": "Ganancia potencial"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益潜在增益行标签",
+          "description": "潜在增益"
+        },
+        "ar": {
+          "name": "تسمية صف الكسب المحتمل لكسب حساب CBAM العام في احترار عالمي",
+          "description": "الكسب المحتمل"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming row potential gain hint",
       "description": "trillion EUR per year: the potential loss times the loss reduction",
       "from": "public CBAM calculation gain for global warming row potential gain",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile potenzieller Gewinn des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung",
+          "description": "Billionen EUR pro Jahr: der potenzielle Verlust mal die Verlustreduktion"
+        },
+        "it": {
+          "name": "suggerimento della riga guadagno potenziale del guadagno da calcolo pubblico del CBAM per riscaldamento globale",
+          "description": "bilioni di EUR all'anno: la perdita potenziale per la riduzione della perdita"
+        },
+        "fr": {
+          "name": "indication de la ligne gain potentiel du gain par calcul public du MACF pour réchauffement climatique",
+          "description": "billions d'EUR par an : la perte potentielle multipliée par la réduction de la perte"
+        },
+        "es": {
+          "name": "indicación de la fila ganancia potencial de la ganancia por cálculo público del MAFC para calentamiento global",
+          "description": "billones de EUR al año: la pérdida potencial por la reducción de la pérdida"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益潜在增益行提示",
+          "description": "万亿 EUR/年：潜在损失乘以损失削减"
+        },
+        "ar": {
+          "name": "تلميح صف الكسب المحتمل لكسب حساب CBAM العام في احترار عالمي",
+          "description": "تريليون EUR سنويًا: الخسارة المحتملة مضروبة في تخفيض الخسارة"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming row potential gain highlight",
       "from": "public CBAM calculation gain for global warming row potential gain",
       "verb": "has a",
-      "to": "calculator highlight"
+      "to": "calculator highlight",
+      "translations": {
+        "de": {
+          "name": "Hervorhebung der Zeile potenzieller Gewinn des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung"
+        },
+        "it": {
+          "name": "evidenziazione della riga guadagno potenziale del guadagno da calcolo pubblico del CBAM per riscaldamento globale"
+        },
+        "fr": {
+          "name": "mise en évidence de la ligne gain potentiel du gain par calcul public du MACF pour réchauffement climatique"
+        },
+        "es": {
+          "name": "resaltado de la fila ganancia potencial de la ganancia por cálculo público del MAFC para calentamiento global"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益潜在增益行突出显示"
+        },
+        "ar": {
+          "name": "إبراز صف الكسب المحتمل لكسب حساب CBAM العام في احترار عالمي"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming row potential gain order",
       "from": "public CBAM calculation gain for global warming row potential gain",
       "verb": "is follower of",
-      "to": "public CBAM calculation gain for global warming row potential loss"
+      "to": "public CBAM calculation gain for global warming row potential loss",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeile potenzieller Gewinn des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung"
+        },
+        "it": {
+          "name": "ordine della riga guadagno potenziale del guadagno da calcolo pubblico del CBAM per riscaldamento globale"
+        },
+        "fr": {
+          "name": "ordre de la ligne gain potentiel du gain par calcul public du MACF pour réchauffement climatique"
+        },
+        "es": {
+          "name": "orden de la fila ganancia potencial de la ganancia por cálculo público del MAFC para calentamiento global"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益潜在增益行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صف الكسب المحتمل لكسب حساب CBAM العام في احترار عالمي"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming notes",
       "from": "public CBAM calculation gain for global warming",
       "verb": "has a",
-      "to": "calculator note"
+      "to": "calculator note",
+      "translations": {
+        "de": {
+          "name": "Anmerkungen des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung"
+        },
+        "it": {
+          "name": "note del guadagno da calcolo pubblico del CBAM per riscaldamento globale"
+        },
+        "fr": {
+          "name": "notes du gain par calcul public du MACF pour réchauffement climatique"
+        },
+        "es": {
+          "name": "notas de la ganancia por cálculo público del MAFC para calentamiento global"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益注释"
+        },
+        "ar": {
+          "name": "ملاحظات كسب حساب CBAM العام في احترار عالمي"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming notes label",
       "description": "Notes",
       "from": "public CBAM calculation gain for global warming notes",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkungen des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung",
+          "description": "Anmerkungen"
+        },
+        "it": {
+          "name": "etichetta delle note del guadagno da calcolo pubblico del CBAM per riscaldamento globale",
+          "description": "Note"
+        },
+        "fr": {
+          "name": "libellé des notes du gain par calcul public du MACF pour réchauffement climatique",
+          "description": "Notes"
+        },
+        "es": {
+          "name": "etiqueta de las notas de la ganancia por cálculo público del MAFC para calentamiento global",
+          "description": "Notas"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益注释标签",
+          "description": "注释"
+        },
+        "ar": {
+          "name": "تسمية ملاحظات كسب حساب CBAM العام في احترار عالمي",
+          "description": "ملاحظات"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming note price",
       "description": "The default effect of 100 % is the potential: the newly priced emissions pay their full social cost of about 185 USD per tonne in USD of 2020 {source:Rennert 2022 Nature}. The average carbon price of 2026 is nearly 21 USD per tonne {source:World Bank (2026) State and Trends of Carbon Pricing}, about a tenth of it; if the effect grows with the price, an effect of 10 % gives a loss reduction of about 9 % and a gain of about 0.2 trillion EUR per year instead of the 1.6 of the start page.",
       "from": "public CBAM calculation gain for global warming notes",
       "verb": "has a",
-      "to": "carbon price effect"
+      "to": "carbon price effect",
+      "translations": {
+        "de": {
+          "name": "Anmerkung Preis des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung",
+          "description": "Der Standardeffekt von 100 % ist das Potenzial: Die neu bepreisten Emissionen zahlen ihre vollen sozialen Kosten von rund 185 USD pro Tonne in USD von 2020 {source:Rennert 2022 Nature}. Der durchschnittliche CO2-Preis von 2026 liegt bei knapp 21 USD pro Tonne {source:World Bank (2026) State and Trends of Carbon Pricing}, etwa einem Zehntel davon; wenn der Effekt mit dem Preis wächst, ergibt ein Effekt von 10 % eine Verlustreduktion von etwa 9 % und einen Gewinn von etwa 0,2 Billionen EUR pro Jahr statt der 1,6 der Startseite."
+        },
+        "it": {
+          "name": "nota prezzo del guadagno da calcolo pubblico del CBAM per riscaldamento globale",
+          "description": "L'effetto predefinito del 100 % è il potenziale: le emissioni con un nuovo prezzo pagano il loro intero costo sociale di circa 185 USD per tonnellata in USD del 2020 {source:Rennert 2022 Nature}. Il prezzo medio del carbonio del 2026 è di quasi 21 USD per tonnellata {source:World Bank (2026) State and Trends of Carbon Pricing}, circa un decimo; se l'effetto cresce con il prezzo, un effetto del 10 % dà una riduzione della perdita di circa il 9 % e un guadagno di circa 0,2 bilioni di EUR all'anno invece degli 1,6 della pagina iniziale."
+        },
+        "fr": {
+          "name": "note prix du gain par calcul public du MACF pour réchauffement climatique",
+          "description": "L'effet par défaut de 100 % est le potentiel : les émissions nouvellement tarifées paient leur coût social complet d'environ 185 USD par tonne en USD de 2020 {source:Rennert 2022 Nature}. Le prix moyen du carbone de 2026 est de près de 21 USD par tonne {source:World Bank (2026) State and Trends of Carbon Pricing}, environ un dixième ; si l'effet croît avec le prix, un effet de 10 % donne une réduction de la perte d'environ 9 % et un gain d'environ 0,2 billion d'EUR par an au lieu des 1,6 de la page d'accueil."
+        },
+        "es": {
+          "name": "nota precio de la ganancia por cálculo público del MAFC para calentamiento global",
+          "description": "El efecto por defecto del 100 % es el potencial: las emisiones con nuevo precio pagan todo su coste social de unos 185 USD por tonelada en USD de 2020 {source:Rennert 2022 Nature}. El precio medio del carbono de 2026 es de casi 21 USD por tonelada {source:World Bank (2026) State and Trends of Carbon Pricing}, aproximadamente una décima parte; si el efecto crece con el precio, un efecto del 10 % da una reducción de la pérdida de alrededor del 9 % y una ganancia de unos 0,2 billones de EUR al año en lugar de los 1,6 de la página de inicio."
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益价格注释",
+          "description": "默认效应 100 % 是潜力：新定价的排放支付其全部社会成本，约为每吨 185 USD（2020 年美元）{source:Rennert 2022 Nature}。2026 年的平均碳价格接近每吨 21 USD {source:World Bank (2026) State and Trends of Carbon Pricing}，约为其十分之一；如果效应随价格增长，10 % 的效应得出约 9 % 的损失削减和每年约 0.2 万亿 EUR 的增益，而不是首页的 1.6 万亿 EUR。"
+        },
+        "ar": {
+          "name": "ملاحظة السعر لكسب حساب CBAM العام في احترار عالمي",
+          "description": "الأثر الافتراضي البالغ 100 % هو الإمكانية: تدفع الانبعاثات المسعّرة حديثًا كامل تكلفتها الاجتماعية البالغة نحو 185 USD للطن بدولارات 2020 {source:Rennert 2022 Nature}. ويبلغ متوسط سعر الكربون في 2026 نحو 21 USD للطن {source:World Bank (2026) State and Trends of Carbon Pricing}، أي نحو عُشرها؛ وإذا نما الأثر مع السعر، فإن أثرًا بنسبة 10 % يعطي تخفيضًا للخسارة بنحو 9 % وكسبًا بنحو 0.2 تريليون EUR سنويًا بدلًا من 1.6 في الصفحة الرئيسية."
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming note price label",
       "description": "What the carbon prices of today would give",
       "from": "public CBAM calculation gain for global warming note price",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkung Preis des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung",
+          "description": "Was die heutigen CO2-Preise ergäben"
+        },
+        "it": {
+          "name": "etichetta della nota prezzo del guadagno da calcolo pubblico del CBAM per riscaldamento globale",
+          "description": "Che cosa darebbero i prezzi del carbonio di oggi"
+        },
+        "fr": {
+          "name": "libellé de la note prix du gain par calcul public du MACF pour réchauffement climatique",
+          "description": "Ce que donneraient les prix du carbone d'aujourd'hui"
+        },
+        "es": {
+          "name": "etiqueta de la nota precio de la ganancia por cálculo público del MAFC para calentamiento global",
+          "description": "Lo que darían los precios del carbono de hoy"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益价格注释标签",
+          "description": "当前碳价格将带来的结果"
+        },
+        "ar": {
+          "name": "تسمية ملاحظة السعر لكسب حساب CBAM العام في احترار عالمي",
+          "description": "ما ستعطيه أسعار الكربون الحالية"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming note model limits",
       "description": "a newly priced tonne counts with its whole damage at an effect of 100 %, which needs a price at the social cost of carbon; the emissions are not weighted by their damage or by their abatement cost; the leakage avoided is applied to all emissions under a price today, an upper bound, because the leakage concerns only the emission cut of the trade-exposed industries; the gain is the annual gain once the prices are in place, without the years until then; the potential loss is the number of the start page and not calculated on this page",
       "from": "public CBAM calculation gain for global warming notes",
       "verb": "has a",
-      "to": "model limits"
+      "to": "model limits",
+      "translations": {
+        "de": {
+          "name": "Anmerkung Grenzen des Modells des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung",
+          "description": "eine neu bepreiste Tonne zählt bei einem Effekt von 100 % mit ihrem ganzen Schaden, was einen Preis in Höhe der sozialen Kosten von CO2 voraussetzt; die Emissionen sind weder nach ihrem Schaden noch nach ihren Vermeidungskosten gewichtet; die vermiedene Verlagerung wird auf alle heute bepreisten Emissionen angewendet, eine Obergrenze, weil die Verlagerung nur die Emissionsminderung der handelsexponierten Industrien betrifft; der Gewinn ist der jährliche Gewinn, sobald die Preise gelten, ohne die Jahre bis dahin; der potenzielle Verlust ist die Zahl der Startseite und wird nicht auf dieser Seite berechnet"
+        },
+        "it": {
+          "name": "nota limiti del modello del guadagno da calcolo pubblico del CBAM per riscaldamento globale",
+          "description": "una tonnellata con un nuovo prezzo conta con tutto il suo danno a un effetto del 100 %, il che richiede un prezzo pari al costo sociale del carbonio; le emissioni non sono ponderate né per il loro danno né per il loro costo di abbattimento; la rilocalizzazione evitata è applicata a tutte le emissioni che oggi hanno un prezzo, un limite superiore, perché la rilocalizzazione riguarda solo il taglio delle emissioni delle industrie esposte al commercio; il guadagno è il guadagno annuo una volta che i prezzi sono in vigore, senza gli anni fino ad allora; la perdita potenziale è il numero della pagina iniziale e non è calcolata in questa pagina"
+        },
+        "fr": {
+          "name": "note limites du modèle du gain par calcul public du MACF pour réchauffement climatique",
+          "description": "une tonne nouvellement tarifée compte avec tout son dommage à un effet de 100 %, ce qui exige un prix au niveau du coût social du carbone ; les émissions ne sont pondérées ni par leur dommage ni par leur coût de réduction ; la fuite évitée est appliquée à toutes les émissions tarifées aujourd'hui, une borne supérieure, car la fuite ne concerne que la réduction des émissions des industries exposées aux échanges ; le gain est le gain annuel une fois les prix en place, sans les années d'ici là ; la perte potentielle est le chiffre de la page d'accueil et n'est pas calculée sur cette page"
+        },
+        "es": {
+          "name": "nota límites del modelo de la ganancia por cálculo público del MAFC para calentamiento global",
+          "description": "una tonelada con nuevo precio cuenta con todo su daño con un efecto del 100 %, lo que requiere un precio al nivel del coste social del carbono; las emisiones no se ponderan ni por su daño ni por su coste de reducción; la fuga evitada se aplica a todas las emisiones que hoy tienen precio, un límite superior, porque la fuga solo afecta al recorte de emisiones de las industrias expuestas al comercio; la ganancia es la ganancia anual una vez que los precios están vigentes, sin los años hasta entonces; la pérdida potencial es la cifra de la página de inicio y no se calcula en esta página"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益模型局限注释",
+          "description": "在 100 % 的效应下，一吨新定价的排放以其全部损害计入，这需要价格达到碳的社会成本；排放未按其损害或减排成本加权；避免的泄漏被应用于目前所有已定价的排放，这是一个上限，因为泄漏只涉及贸易暴露型产业的减排；增益是价格到位后的年度增益，不含此前的年份；潜在损失是首页的数字，不在本页计算"
+        },
+        "ar": {
+          "name": "ملاحظة حدود النموذج لكسب حساب CBAM العام في احترار عالمي",
+          "description": "يُحتسب الطن المسعّر حديثًا بكامل ضرره عند أثر بنسبة 100 %، وهو ما يتطلب سعرًا عند مستوى التكلفة الاجتماعية للكربون؛ ولا تُرجَّح الانبعاثات بحسب ضررها ولا بحسب تكلفة خفضها؛ ويُطبَّق التسرب المتجنَّب على جميع الانبعاثات المسعّرة اليوم، وهو حد أعلى، لأن التسرب لا يخص إلا خفض انبعاثات الصناعات المعرضة للتجارة؛ والكسب هو الكسب السنوي بعد تطبيق الأسعار، من دون السنوات التي تسبق ذلك؛ والخسارة المحتملة هي رقم الصفحة الرئيسية ولا تُحسب في هذه الصفحة"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming note model limits label",
       "description": "Model limits",
       "from": "public CBAM calculation gain for global warming note model limits",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkung Grenzen des Modells des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung",
+          "description": "Grenzen des Modells"
+        },
+        "it": {
+          "name": "etichetta della nota limiti del modello del guadagno da calcolo pubblico del CBAM per riscaldamento globale",
+          "description": "Limiti del modello"
+        },
+        "fr": {
+          "name": "libellé de la note limites du modèle du gain par calcul public du MACF pour réchauffement climatique",
+          "description": "Limites du modèle"
+        },
+        "es": {
+          "name": "etiqueta de la nota límites del modelo de la ganancia por cálculo público del MAFC para calentamiento global",
+          "description": "Límites del modelo"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益模型局限注释标签",
+          "description": "模型局限"
+        },
+        "ar": {
+          "name": "تسمية ملاحظة حدود النموذج لكسب حساب CBAM العام في احترار عالمي",
+          "description": "حدود النموذج"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain for global warming note model limits order",
       "from": "public CBAM calculation gain for global warming note model limits",
       "verb": "is follower of",
-      "to": "public CBAM calculation gain for global warming note price"
+      "to": "public CBAM calculation gain for global warming note price",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Anmerkung Grenzen des Modells des Gewinns durch öffentliche CBAM-Berechnung bei globaler Erwärmung"
+        },
+        "it": {
+          "name": "ordine della nota limiti del modello del guadagno da calcolo pubblico del CBAM per riscaldamento globale"
+        },
+        "fr": {
+          "name": "ordre de la note limites du modèle du gain par calcul public du MACF pour réchauffement climatique"
+        },
+        "es": {
+          "name": "orden de la nota límites del modelo de la ganancia por cálculo público del MAFC para calentamiento global"
+        },
+        "zh": {
+          "name": "公共CBAM计算对全球变暖的增益模型局限注释顺序"
+        },
+        "ar": {
+          "name": "ترتيب ملاحظة حدود النموذج لكسب حساب CBAM العام في احترار عالمي"
+        }
+      }
     }
   ],
   "formulas": [
@@ -935,7 +2865,33 @@
       "assigned": [
         "global carbon price coverage",
         "public CBAM calculation reach"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für die zusätzliche CO2-Preis-Abdeckung",
+          "description": "der Anteil der globalen Emissionen ohne heutigen CO2-Preis mal der Anteil davon, den die öffentliche CBAM-Berechnung unter einen Preis bringt"
+        },
+        "it": {
+          "name": "formula della copertura aggiuntiva del prezzo del carbonio",
+          "description": "la quota delle emissioni globali oggi senza prezzo del carbonio per la quota di esse che il calcolo pubblico del CBAM porta sotto un prezzo"
+        },
+        "fr": {
+          "name": "formule de la couverture supplémentaire du prix du carbone",
+          "description": "la part des émissions mondiales sans prix du carbone aujourd'hui multipliée par la part de celles-ci que le calcul public du MACF soumet à un prix"
+        },
+        "es": {
+          "name": "fórmula de la cobertura adicional del precio del carbono",
+          "description": "la proporción de las emisiones mundiales hoy sin precio del carbono por la proporción de ellas que el cálculo público del MAFC somete a un precio"
+        },
+        "zh": {
+          "name": "额外碳价格覆盖率公式",
+          "description": "目前无碳价格的全球排放份额乘以其中由公共CBAM计算纳入价格的份额"
+        },
+        "ar": {
+          "name": "صيغة تغطية سعر الكربون الإضافية",
+          "description": "حصة الانبعاثات العالمية غير الخاضعة لسعر الكربون اليوم مضروبة في الحصة منها التي يُخضعها حساب CBAM العام لسعر"
+        }
+      }
     },
     {
       "name": "public CBAM calculation loss reduction formula",
@@ -945,13 +2901,65 @@
         "additional carbon price coverage",
         "carbon leakage reduction",
         "carbon price effect"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel für die Verlustreduktion durch öffentliche CBAM-Berechnung",
+          "description": "die Verlustreduktion durch die öffentliche CBAM-Berechnung: die neu mit einem CO2-Preis belegten Emissionen mal den Effekt des Preises, plus die heute mit einem CO2-Preis belegten Emissionen mal die Verlagerung, die der Grenzausgleich vermeidet"
+        },
+        "it": {
+          "name": "formula della riduzione della perdita da calcolo pubblico del CBAM",
+          "description": "la riduzione della perdita grazie al calcolo pubblico del CBAM: le emissioni con un nuovo prezzo del carbonio per l'effetto del prezzo, più le emissioni oggi con un prezzo del carbonio per la rilocalizzazione che l'adeguamento alle frontiere evita"
+        },
+        "fr": {
+          "name": "formule de la réduction de la perte par calcul public du MACF",
+          "description": "la réduction de la perte par le calcul public du MACF : les émissions nouvellement soumises à un prix du carbone multipliées par l'effet du prix, plus les émissions soumises à un prix du carbone aujourd'hui multipliées par la fuite que l'ajustement aux frontières évite"
+        },
+        "es": {
+          "name": "fórmula de la reducción de la pérdida por cálculo público del MAFC",
+          "description": "la reducción de la pérdida por el cálculo público del MAFC: las emisiones que pasan a tener precio del carbono por el efecto del precio, más las emisiones que hoy tienen precio del carbono por la fuga que evita el ajuste en frontera"
+        },
+        "zh": {
+          "name": "公共CBAM计算损失削减公式",
+          "description": "公共CBAM计算的损失削减：新纳入碳价格的排放乘以价格效应，加上目前已有碳价格的排放乘以边境调节所避免的泄漏"
+        },
+        "ar": {
+          "name": "صيغة تخفيض الخسارة عبر حساب CBAM العام",
+          "description": "تخفيض الخسارة عبر حساب CBAM العام: الانبعاثات الخاضعة حديثًا لسعر الكربون مضروبة في أثر السعر، زائد الانبعاثات الخاضعة لسعر الكربون اليوم مضروبة في التسرب الذي يتجنبه التعديل على الحدود"
+        }
+      }
     },
     {
       "name": "public CBAM calculation gain formula",
       "description": "the potential loss of global warming times the share of it that the public CBAM calculation avoids",
       "expression": "\"potential gain\",\"trillion\",\"EUR\" = \"potential loss\" * \"public CBAM calculation loss reduction\"",
-      "assigned_word": "public CBAM calculation loss reduction"
+      "assigned_word": "public CBAM calculation loss reduction",
+      "translations": {
+        "de": {
+          "name": "Formel für den Gewinn durch öffentliche CBAM-Berechnung",
+          "description": "der potenzielle Verlust durch die globale Erwärmung mal der Anteil davon, den die öffentliche CBAM-Berechnung vermeidet"
+        },
+        "it": {
+          "name": "formula del guadagno da calcolo pubblico del CBAM",
+          "description": "la perdita potenziale dovuta al riscaldamento globale per la quota di essa che il calcolo pubblico del CBAM evita"
+        },
+        "fr": {
+          "name": "formule du gain par calcul public du MACF",
+          "description": "la perte potentielle due au réchauffement climatique multipliée par la part de celle-ci que le calcul public du MACF évite"
+        },
+        "es": {
+          "name": "fórmula de la ganancia por cálculo público del MAFC",
+          "description": "la pérdida potencial por el calentamiento global por la proporción de ella que evita el cálculo público del MAFC"
+        },
+        "zh": {
+          "name": "公共CBAM计算增益公式",
+          "description": "全球变暖的潜在损失乘以其中由公共CBAM计算避免的份额"
+        },
+        "ar": {
+          "name": "صيغة كسب حساب CBAM العام",
+          "description": "الخسارة المحتملة للاحترار العالمي مضروبة في الحصة منها التي يتجنبها حساب CBAM العام"
+        }
+      }
     }
   ],
   "sources": [
@@ -963,7 +2971,33 @@
     {
       "name": "World Bank (2026) State and Trends of Carbon Pricing",
       "description": "World Bank (2026): State and Trends of Carbon Pricing 2026. Washington, DC. Press release of 19 May 2026: just over 29 percent of the global greenhouse gas emissions are covered by direct carbon pricing with 87 instruments, which mobilised more than 107 billion USD for public budgets in 2025; the average carbon price is nearly 21 USD per tonne CO2e.",
-      "url": "https://www.worldbank.org/en/news/press-release/2026/05/19/direct-carbon-pricing-covers-nearly-one-third-of-global-emissions"
+      "url": "https://www.worldbank.org/en/news/press-release/2026/05/19/direct-carbon-pricing-covers-nearly-one-third-of-global-emissions",
+      "translations": {
+        "de": {
+          "name": "World Bank (2026) State and Trends of Carbon Pricing",
+          "description": "World Bank (2026): State and Trends of Carbon Pricing 2026. Washington, DC. Pressemitteilung vom 19. Mai 2026: Gut 29 Prozent der globalen Treibhausgasemissionen sind durch eine direkte CO2-Bepreisung mit 87 Instrumenten abgedeckt, die 2025 mehr als 107 Milliarden USD für öffentliche Haushalte mobilisierten; der durchschnittliche CO2-Preis beträgt knapp 21 USD pro Tonne CO2e."
+        },
+        "it": {
+          "name": "World Bank (2026) State and Trends of Carbon Pricing",
+          "description": "World Bank (2026): State and Trends of Carbon Pricing 2026. Washington, DC. Comunicato stampa del 19 maggio 2026: poco più del 29 percento delle emissioni globali di gas serra è coperto da una tariffazione diretta del carbonio con 87 strumenti, che nel 2025 hanno mobilitato oltre 107 miliardi di USD per i bilanci pubblici; il prezzo medio del carbonio è di quasi 21 USD per tonnellata di CO2e."
+        },
+        "fr": {
+          "name": "World Bank (2026) State and Trends of Carbon Pricing",
+          "description": "World Bank (2026): State and Trends of Carbon Pricing 2026. Washington, DC. Communiqué de presse du 19 mai 2026 : un peu plus de 29 pour cent des émissions mondiales de gaz à effet de serre sont couvertes par une tarification directe du carbone avec 87 instruments, qui ont mobilisé plus de 107 milliards d'USD pour les budgets publics en 2025 ; le prix moyen du carbone est de près de 21 USD par tonne de CO2e."
+        },
+        "es": {
+          "name": "World Bank (2026) State and Trends of Carbon Pricing",
+          "description": "World Bank (2026): State and Trends of Carbon Pricing 2026. Washington, DC. Comunicado de prensa del 19 de mayo de 2026: algo más del 29 por ciento de las emisiones mundiales de gases de efecto invernadero está cubierto por una fijación directa del precio del carbono con 87 instrumentos, que movilizaron más de 107 mil millones de USD para los presupuestos públicos en 2025; el precio medio del carbono es de casi 21 USD por tonelada de CO2e."
+        },
+        "zh": {
+          "name": "World Bank (2026) State and Trends of Carbon Pricing",
+          "description": "World Bank (2026): State and Trends of Carbon Pricing 2026. Washington, DC. 2026 年 5 月 19 日新闻稿：略高于 29 % 的全球温室气体排放被 87 项直接碳定价工具覆盖，这些工具在 2025 年为公共预算筹集了超过 1070 亿 USD；平均碳价格接近每吨 CO2e 21 USD。"
+        },
+        "ar": {
+          "name": "World Bank (2026) State and Trends of Carbon Pricing",
+          "description": "World Bank (2026): State and Trends of Carbon Pricing 2026. Washington, DC. بيان صحفي بتاريخ 19 مايو 2026: ما يزيد قليلًا على 29 في المائة من انبعاثات غازات الدفيئة العالمية يغطيها تسعير مباشر للكربون عبر 87 أداة، حشدت أكثر من 107 مليارات USD للميزانيات العامة في 2025؛ ويبلغ متوسط سعر الكربون نحو 21 USD للطن من مكافئ ثاني أكسيد الكربون."
+        }
+      }
     },
     {
       "name": "Branger & Quirion (2014b)",
@@ -1090,6 +3124,14 @@
         "public CBAM calculation gain for global warming 2026"
       ],
       "description": "the potential: every emission without a carbon price comes under a price once its embedded emissions can be calculated publicly; with the full effect of the price this reproduces the loss reduction of 72.73 percent and the gain of 1.6 trillion EUR of the start page",
+      "translations": {
+        "de": {"description": "das Potenzial: jede Emission ohne CO2-Preis fällt unter einen Preis, sobald ihre grauen Emissionen öffentlich berechnet werden können; mit dem vollen Effekt des Preises ergibt dies die Verlustreduktion von 72,73 Prozent und den Gewinn von 1,6 Billionen EUR der Startseite"},
+        "it": {"description": "il potenziale: ogni emissione senza prezzo del carbonio ricade sotto un prezzo non appena le sue emissioni incorporate possono essere calcolate pubblicamente; con l'effetto pieno del prezzo questo riproduce la riduzione della perdita del 72,73 per cento e il guadagno di 1,6 mila miliardi di EUR della pagina iniziale"},
+        "fr": {"description": "le potentiel : chaque émission sans prix du carbone passe sous un prix dès que ses émissions intrinsèques peuvent être calculées publiquement ; avec le plein effet du prix, cela reproduit la réduction de la perte de 72,73 pour cent et le gain de 1,6 billion d'EUR de la page d'accueil"},
+        "es": {"description": "el potencial: cada emisión sin precio del carbono pasa a tener un precio en cuanto sus emisiones implícitas pueden calcularse públicamente; con el efecto completo del precio, esto reproduce la reducción de la pérdida del 72,73 por ciento y la ganancia de 1,6 billones de EUR de la página de inicio"},
+        "zh": {"description": "潜力：一旦隐含排放能够公开计算，每一项尚无碳价格的排放都会被纳入价格；在价格充分发挥效应时，这将得出首页的 72.73% 的损失削减和 1.6 万亿 EUR 的增益"},
+        "ar": {"description": "الإمكانية: يصبح كل انبعاث غير خاضع لسعر الكربون خاضعًا لسعر بمجرد أن يمكن حساب انبعاثاته المضمنة علنًا؛ ومع الأثر الكامل للسعر ينتج عن ذلك تخفيض الخسارة البالغ 72.73 في المئة والكسب البالغ 1.6 تريليون EUR الواردان في الصفحة الرئيسية"}
+      },
       "number": 1
     },
     {
@@ -1110,6 +3152,14 @@
         "public CBAM calculation gain for global warming 2026"
       ],
       "description": "the potential: the new price reaches the social cost of carbon, so that the whole damage of a newly priced emission leaves the potential loss; at the average carbon price of 2026 the effect would be about a tenth",
+      "translations": {
+        "de": {"description": "das Potenzial: der neue Preis erreicht die sozialen Kosten des Kohlenstoffs, sodass der gesamte Schaden einer neu bepreisten Emission aus dem potenziellen Verlust entfällt; beim durchschnittlichen CO2-Preis von 2026 wäre der Effekt etwa ein Zehntel"},
+        "it": {"description": "il potenziale: il nuovo prezzo raggiunge il costo sociale del carbonio, così che l'intero danno di un'emissione appena sottoposta a prezzo esce dalla perdita potenziale; al prezzo medio del carbonio del 2026 l'effetto sarebbe circa un decimo"},
+        "fr": {"description": "le potentiel : le nouveau prix atteint le coût social du carbone, de sorte que la totalité du dommage d'une émission nouvellement soumise à un prix sort de la perte potentielle ; au prix moyen du carbone de 2026, l'effet serait d'environ un dixième"},
+        "es": {"description": "el potencial: el nuevo precio alcanza el coste social del carbono, de modo que todo el daño de una emisión recién sujeta a un precio sale de la pérdida potencial; con el precio medio del carbono de 2026 el efecto sería de aproximadamente una décima parte"},
+        "zh": {"description": "潜力：新价格达到碳的社会成本，使新纳入定价的排放的全部损害从潜在损失中消除；按 2026 年的平均碳价格，效应约为十分之一"},
+        "ar": {"description": "الإمكانية: يبلغ السعر الجديد التكلفة الاجتماعية للكربون، بحيث يخرج كامل ضرر الانبعاث المسعَّر حديثًا من الخسارة المحتملة؛ وعند متوسط سعر الكربون لعام 2026 سيكون الأثر نحو العُشر"}
+      },
       "number": 1
     },
     {
@@ -1130,6 +3180,14 @@
       ],
       "source": "World Bank (2026) State and Trends of Carbon Pricing",
       "description": "just over 29 percent of the global greenhouse gas emissions covered by direct carbon pricing in 2026",
+      "translations": {
+        "de": {"description": "etwas mehr als 29 Prozent der globalen Treibhausgasemissionen sind 2026 durch eine direkte CO2-Bepreisung abgedeckt"},
+        "it": {"description": "poco più del 29 per cento delle emissioni globali di gas serra è coperto da una tariffazione diretta del carbonio nel 2026"},
+        "fr": {"description": "un peu plus de 29 pour cent des émissions mondiales de gaz à effet de serre sont couvertes par une tarification directe du carbone en 2026"},
+        "es": {"description": "algo más del 29 por ciento de las emisiones mundiales de gases de efecto invernadero están cubiertas por una tarificación directa del carbono en 2026"},
+        "zh": {"description": "2026 年全球温室气体排放中略高于 29% 的部分受到直接碳定价覆盖"},
+        "ar": {"description": "ما يزيد قليلًا على 29 في المئة من انبعاثات غازات الدفيئة العالمية يغطيها التسعير المباشر للكربون في عام 2026"}
+      },
       "number": 0.29
     },
     {
@@ -1140,6 +3198,14 @@
       ],
       "source": "Branger & Quirion (2014b)",
       "description": "meta-regression: all other parameters constant, border carbon adjustments reduce the leakage ratio by 6 percentage points; the mean leakage of the studies is 14 percent without and 6 percent with them",
+      "translations": {
+        "de": {"description": "Metaregression: bei sonst konstanten Parametern senken CO2-Grenzausgleiche die CO2-Verlagerungsrate um 6 Prozentpunkte; die mittlere CO2-Verlagerung der Studien beträgt 14 Prozent ohne und 6 Prozent mit ihnen"},
+        "it": {"description": "metaregressione: a parità di tutti gli altri parametri, gli adeguamenti del carbonio alle frontiere riducono il tasso di rilocalizzazione di 6 punti percentuali; la rilocalizzazione media degli studi è del 14 per cento senza e del 6 per cento con essi"},
+        "fr": {"description": "méta-régression : tous les autres paramètres étant constants, les ajustements carbone aux frontières réduisent le taux de fuite de 6 points de pourcentage ; la fuite moyenne des études est de 14 pour cent sans et de 6 pour cent avec eux"},
+        "es": {"description": "metarregresión: con todos los demás parámetros constantes, los ajustes en frontera por carbono reducen la tasa de fuga en 6 puntos porcentuales; la fuga media de los estudios es del 14 por ciento sin ellos y del 6 por ciento con ellos"},
+        "zh": {"description": "元回归：在所有其他参数不变的情况下，碳边境调节使泄漏率降低 6 个百分点；各项研究的平均泄漏率在没有碳边境调节时为 14%，有碳边境调节时为 6%"},
+        "ar": {"description": "انحدار تلوي: مع ثبات جميع المعلمات الأخرى، تخفض تعديلات الكربون على الحدود معدل التسرب بمقدار 6 نقاط مئوية؛ ويبلغ متوسط التسرب في الدراسات 14 في المئة من دونها و6 في المئة معها"}
+      },
       "number": 0.06
     },
     {
@@ -1151,6 +3217,14 @@
         "public CBAM calculation gain for global warming 2026"
       ],
       "description": "the potential loss of the global warming row of the start page: the annual damage of 2 percent of the world GDP of 110.047 trillion EUR (problem_global_warming.json); assumed, because the coverage of the damage share is assumed",
+      "translations": {
+        "de": {"description": "der potenzielle Verlust der Zeile globale Erwärmung der Startseite: der jährliche Schaden von 2 Prozent des Welt-BIP von 110,047 Billionen EUR (problem_global_warming.json); angenommen, weil die Abdeckung des Schadensanteils angenommen ist"},
+        "it": {"description": "la perdita potenziale della riga riscaldamento globale della pagina iniziale: il danno annuo del 2 per cento del PIL mondiale di 110,047 mila miliardi di EUR (problem_global_warming.json); ipotizzata, perché la copertura della quota di danno è ipotizzata"},
+        "fr": {"description": "la perte potentielle de la ligne réchauffement climatique de la page d'accueil : le dommage annuel de 2 pour cent du PIB mondial de 110,047 billions d'EUR (problem_global_warming.json) ; supposée, car la couverture de la part de dommage est supposée"},
+        "es": {"description": "la pérdida potencial de la fila calentamiento global de la página de inicio: el daño anual del 2 por ciento del PIB mundial de 110,047 billones de EUR (problem_global_warming.json); supuesta, porque la cobertura de la proporción de daño es supuesta"},
+        "zh": {"description": "首页全球变暖行的潜在损失：占 110.047 万亿 EUR 世界 GDP 2% 的年度损害（problem_global_warming.json）；为假设值，因为损害份额的覆盖率是假设的"},
+        "ar": {"description": "الخسارة المحتملة لصف الاحترار العالمي في الصفحة الرئيسية: الضرر السنوي البالغ 2 في المئة من الناتج المحلي الإجمالي العالمي البالغ 110.047 تريليون EUR (problem_global_warming.json)؛ وهي مفترضة لأن تغطية حصة الضرر مفترضة"}
+      },
       "number": 2.2
     }
   ],

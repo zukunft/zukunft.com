@@ -30,7 +30,33 @@
     },
     {
       "name": "elevation",
-      "description": "height above mean sea level"
+      "description": "height above mean sea level",
+      "translations": {
+        "de": {
+          "name": "Höhenlage",
+          "description": "Höhe über dem mittleren Meeresspiegel"
+        },
+        "it": {
+          "name": "altitudine",
+          "description": "altezza sul livello medio del mare"
+        },
+        "fr": {
+          "name": "altitude (géographie)",
+          "description": "hauteur au-dessus du niveau moyen de la mer"
+        },
+        "es": {
+          "name": "elevación",
+          "description": "altura sobre el nivel medio del mar"
+        },
+        "zh": {
+          "name": "海拔",
+          "description": "高于平均海平面的高度"
+        },
+        "ar": {
+          "name": "ارتفاع عن سطح البحر",
+          "description": "الارتفاع فوق متوسط مستوى سطح البحر"
+        }
+      }
     },
     {
       "name": "metre"
@@ -59,26 +85,156 @@
     },
     {
       "name": "nationality",
-      "description": "legal belonging to a state"
+      "description": "legal belonging to a state",
+      "translations": {
+        "de": {
+          "name": "Staatsangehörigkeit",
+          "description": "rechtliche Zugehörigkeit zu einem Staat"
+        },
+        "it": {
+          "name": "nazionalità",
+          "description": "appartenenza giuridica a uno Stato"
+        },
+        "fr": {
+          "name": "nationalité",
+          "description": "appartenance juridique à un État"
+        },
+        "es": {
+          "name": "nacionalidad",
+          "description": "pertenencia jurídica a un Estado"
+        },
+        "zh": {
+          "name": "国籍",
+          "description": "在法律上隶属于某个国家"
+        },
+        "ar": {
+          "name": "جنسية",
+          "description": "الانتماء القانوني إلى دولة"
+        }
+      }
     },
     {
       "name": "median",
-      "description": "value separating the higher half from the lower half"
+      "description": "value separating the higher half from the lower half",
+      "translations": {
+        "de": {
+          "name": "Median",
+          "description": "Wert, der die obere Hälfte von der unteren Hälfte trennt"
+        },
+        "it": {
+          "name": "mediana",
+          "description": "valore che separa la metà superiore dalla metà inferiore"
+        },
+        "fr": {
+          "name": "médiane",
+          "description": "valeur qui sépare la moitié supérieure de la moitié inférieure"
+        },
+        "es": {
+          "name": "mediana",
+          "description": "valor que separa la mitad superior de la mitad inferior"
+        },
+        "zh": {
+          "name": "中位数",
+          "description": "将较高的一半与较低的一半分开的数值"
+        },
+        "ar": {
+          "name": "وسيط",
+          "description": "القيمة التي تفصل النصف الأعلى عن النصف الأدنى"
+        }
+      }
     },
     {
       "name": "age",
-      "description": "length of time a person has lived"
+      "description": "length of time a person has lived",
+      "translations": {
+        "de": {
+          "name": "Alter",
+          "description": "Zeitspanne, die eine Person gelebt hat"
+        },
+        "it": {
+          "name": "età",
+          "description": "periodo di tempo che una persona ha vissuto"
+        },
+        "fr": {
+          "name": "âge",
+          "description": "durée pendant laquelle une personne a vécu"
+        },
+        "es": {
+          "name": "edad",
+          "description": "tiempo que ha vivido una persona"
+        },
+        "zh": {
+          "name": "年龄",
+          "description": "一个人已经生活的时间长度"
+        },
+        "ar": {
+          "name": "عمر",
+          "description": "طول المدة التي عاشها الشخص"
+        }
+      }
     },
     {
       "name": "year"
     },
     {
       "name": "male",
-      "description": "sex category"
+      "description": "sex category",
+      "translations": {
+        "de": {
+          "name": "männlich",
+          "description": "Geschlechtskategorie"
+        },
+        "it": {
+          "name": "maschile",
+          "description": "categoria di sesso"
+        },
+        "fr": {
+          "name": "masculin",
+          "description": "catégorie de sexe"
+        },
+        "es": {
+          "name": "masculino",
+          "description": "categoría de sexo"
+        },
+        "zh": {
+          "name": "男性",
+          "description": "性别类别"
+        },
+        "ar": {
+          "name": "ذكر",
+          "description": "فئة الجنس"
+        }
+      }
     },
     {
       "name": "female",
-      "description": "sex category"
+      "description": "sex category",
+      "translations": {
+        "de": {
+          "name": "weiblich",
+          "description": "Geschlechtskategorie"
+        },
+        "it": {
+          "name": "femminile",
+          "description": "categoria di sesso"
+        },
+        "fr": {
+          "name": "féminin",
+          "description": "catégorie de sexe"
+        },
+        "es": {
+          "name": "femenino",
+          "description": "categoría de sexo"
+        },
+        "zh": {
+          "name": "女性",
+          "description": "性别类别"
+        },
+        "ar": {
+          "name": "أنثى",
+          "description": "فئة الجنس"
+        }
+      }
     },
     {
       "name": "birth",
@@ -86,19 +242,123 @@
     },
     {
       "name": "household",
-      "description": "people living together in one dwelling"
+      "description": "people living together in one dwelling",
+      "translations": {
+        "de": {
+          "name": "Haushalt",
+          "description": "Personen, die zusammen in einer Wohnung leben"
+        },
+        "it": {
+          "name": "economia domestica",
+          "description": "persone che vivono insieme in un'abitazione"
+        },
+        "fr": {
+          "name": "ménage",
+          "description": "personnes vivant ensemble dans un logement"
+        },
+        "es": {
+          "name": "hogar",
+          "description": "personas que viven juntas en una vivienda"
+        },
+        "zh": {
+          "name": "住户",
+          "description": "共同居住在一处住宅中的人"
+        },
+        "ar": {
+          "name": "أسرة معيشية",
+          "description": "أشخاص يعيشون معًا في مسكن واحد"
+        }
+      }
     },
     {
       "name": "unemployment",
-      "description": "share of labour force without paid work"
+      "description": "share of labour force without paid work",
+      "translations": {
+        "de": {
+          "name": "Arbeitslosigkeit",
+          "description": "Anteil der Erwerbspersonen ohne bezahlte Arbeit"
+        },
+        "it": {
+          "name": "disoccupazione",
+          "description": "quota della forza lavoro senza lavoro retribuito"
+        },
+        "fr": {
+          "name": "chômage",
+          "description": "part de la population active sans travail rémunéré"
+        },
+        "es": {
+          "name": "desempleo",
+          "description": "proporción de la población activa sin trabajo remunerado"
+        },
+        "zh": {
+          "name": "失业",
+          "description": "劳动力中没有有偿工作的比例"
+        },
+        "ar": {
+          "name": "بطالة",
+          "description": "نسبة القوى العاملة التي ليس لها عمل مدفوع الأجر"
+        }
+      }
     },
     {
       "name": "employment",
-      "description": "state of having paid work"
+      "description": "state of having paid work",
+      "translations": {
+        "de": {
+          "name": "Beschäftigung",
+          "description": "Zustand, bezahlte Arbeit zu haben"
+        },
+        "it": {
+          "name": "occupazione",
+          "description": "condizione di avere un lavoro retribuito"
+        },
+        "fr": {
+          "name": "emploi",
+          "description": "fait d'avoir un travail rémunéré"
+        },
+        "es": {
+          "name": "empleo",
+          "description": "situación de tener un trabajo remunerado"
+        },
+        "zh": {
+          "name": "就业状态",
+          "description": "拥有有偿工作的状态"
+        },
+        "ar": {
+          "name": "عمالة",
+          "description": "حالة امتلاك عمل مدفوع الأجر"
+        }
+      }
     },
     {
       "name": "salary",
-      "description": "fixed regular payment for work"
+      "description": "fixed regular payment for work",
+      "translations": {
+        "de": {
+          "name": "Lohn",
+          "description": "feste regelmäßige Zahlung für Arbeit"
+        },
+        "it": {
+          "name": "stipendio",
+          "description": "pagamento fisso e regolare per il lavoro"
+        },
+        "fr": {
+          "name": "salaire",
+          "description": "paiement fixe et régulier pour un travail"
+        },
+        "es": {
+          "name": "salario",
+          "description": "pago fijo y regular por el trabajo"
+        },
+        "zh": {
+          "name": "工资",
+          "description": "为工作支付的固定定期报酬"
+        },
+        "ar": {
+          "name": "راتب",
+          "description": "مبلغ ثابت يُدفع بانتظام مقابل العمل"
+        }
+      }
     },
     {
       "name": "month"
@@ -108,26 +368,156 @@
     },
     {
       "name": "startup",
-      "description": "newly created business seeking scalable growth"
+      "description": "newly created business seeking scalable growth",
+      "translations": {
+        "de": {
+          "name": "Start-up",
+          "description": "neu gegründetes Unternehmen, das skalierbares Wachstum anstrebt"
+        },
+        "it": {
+          "name": "start-up",
+          "description": "impresa di nuova costituzione che punta a una crescita scalabile"
+        },
+        "fr": {
+          "name": "start-up",
+          "description": "entreprise nouvellement créée qui vise une croissance évolutive"
+        },
+        "es": {
+          "name": "empresa emergente",
+          "description": "empresa de nueva creación que busca un crecimiento escalable"
+        },
+        "zh": {
+          "name": "初创企业",
+          "description": "寻求可扩展增长的新创企业"
+        },
+        "ar": {
+          "name": "شركة ناشئة",
+          "description": "شركة حديثة التأسيس تسعى إلى نمو قابل للتوسع"
+        }
+      }
     },
     {
       "name": "rank",
-      "description": "position in an ordered list"
+      "description": "position in an ordered list",
+      "translations": {
+        "de": {
+          "name": "Rang",
+          "description": "Position in einer geordneten Liste"
+        },
+        "it": {
+          "name": "rango",
+          "description": "posizione in un elenco ordinato"
+        },
+        "fr": {
+          "name": "rang",
+          "description": "position dans une liste ordonnée"
+        },
+        "es": {
+          "name": "puesto",
+          "description": "posición en una lista ordenada"
+        },
+        "zh": {
+          "name": "名次",
+          "description": "在有序列表中的位置"
+        },
+        "ar": {
+          "name": "مرتبة",
+          "description": "الموقع في قائمة مرتبة"
+        }
+      }
     },
     {
       "name": "global"
     },
     {
       "name": "dwelling",
-      "description": "place of residence"
+      "description": "place of residence",
+      "translations": {
+        "de": {
+          "name": "Wohnung",
+          "description": "Ort zum Wohnen"
+        },
+        "it": {
+          "name": "abitazione",
+          "description": "luogo di residenza"
+        },
+        "fr": {
+          "name": "logement",
+          "description": "lieu de résidence"
+        },
+        "es": {
+          "name": "vivienda",
+          "description": "lugar de residencia"
+        },
+        "zh": {
+          "name": "住宅",
+          "description": "居住的地方"
+        },
+        "ar": {
+          "name": "مسكن",
+          "description": "مكان السكن"
+        }
+      }
     },
     {
       "name": "apartment",
-      "description": "self‑contained housing unit inside a building"
+      "description": "self‑contained housing unit inside a building",
+      "translations": {
+        "de": {
+          "name": "Etagenwohnung",
+          "description": "abgeschlossene Wohneinheit in einem Gebäude"
+        },
+        "it": {
+          "name": "appartamento",
+          "description": "unità abitativa autonoma all'interno di un edificio"
+        },
+        "fr": {
+          "name": "appartement",
+          "description": "unité d'habitation indépendante à l'intérieur d'un bâtiment"
+        },
+        "es": {
+          "name": "apartamento",
+          "description": "unidad de vivienda independiente dentro de un edificio"
+        },
+        "zh": {
+          "name": "公寓",
+          "description": "建筑物内独立的住房单元"
+        },
+        "ar": {
+          "name": "شقة",
+          "description": "وحدة سكنية مستقلة داخل مبنى"
+        }
+      }
     },
     {
       "name": "rent",
-      "description": "payment for use of property"
+      "description": "payment for use of property",
+      "translations": {
+        "de": {
+          "name": "Miete",
+          "description": "Zahlung für die Nutzung von Eigentum"
+        },
+        "it": {
+          "name": "affitto",
+          "description": "pagamento per l'uso di un bene"
+        },
+        "fr": {
+          "name": "loyer",
+          "description": "paiement pour l'usage d'un bien"
+        },
+        "es": {
+          "name": "alquiler",
+          "description": "pago por el uso de una propiedad"
+        },
+        "zh": {
+          "name": "租金",
+          "description": "使用财产所支付的费用"
+        },
+        "ar": {
+          "name": "إيجار",
+          "description": "مبلغ يُدفع مقابل استخدام ممتلكات"
+        }
+      }
     },
     {
       "name": "price",
@@ -135,31 +525,213 @@
     },
     {
       "name": "vacancy",
-      "description": "share of dwellings available for occupation"
+      "description": "share of dwellings available for occupation",
+      "translations": {
+        "de": {
+          "name": "Leerstand",
+          "description": "Anteil der Wohnungen, die zum Bezug verfügbar sind"
+        },
+        "it": {
+          "name": "sfitto",
+          "description": "quota di abitazioni disponibili per essere occupate"
+        },
+        "fr": {
+          "name": "vacance",
+          "description": "part des logements disponibles pour être occupés"
+        },
+        "es": {
+          "name": "desocupación",
+          "description": "proporción de viviendas disponibles para ser ocupadas"
+        },
+        "zh": {
+          "name": "空置",
+          "description": "可供入住的住宅所占比例"
+        },
+        "ar": {
+          "name": "شغور",
+          "description": "نسبة المساكن المتاحة للإشغال"
+        }
+      }
     },
     {
       "name": "tram",
-      "description": "rail vehicle running on streets"
+      "description": "rail vehicle running on streets",
+      "translations": {
+        "de": {
+          "name": "Tram",
+          "description": "Schienenfahrzeug, das auf Straßen fährt"
+        },
+        "it": {
+          "name": "tram",
+          "description": "veicolo su rotaia che circola sulle strade"
+        },
+        "fr": {
+          "name": "tram",
+          "description": "véhicule ferroviaire circulant dans les rues"
+        },
+        "es": {
+          "name": "tranvía",
+          "description": "vehículo ferroviario que circula por las calles"
+        },
+        "zh": {
+          "name": "有轨电车",
+          "description": "在街道上运行的轨道车辆"
+        },
+        "ar": {
+          "name": "ترام",
+          "description": "مركبة سككية تسير في الشوارع"
+        }
+      }
     },
     {
       "name": "bus",
-      "description": "large road vehicle carrying passengers"
+      "description": "large road vehicle carrying passengers",
+      "translations": {
+        "de": {
+          "name": "Bus",
+          "description": "großes Straßenfahrzeug zur Beförderung von Fahrgästen"
+        },
+        "it": {
+          "name": "autobus",
+          "description": "grande veicolo stradale che trasporta passeggeri"
+        },
+        "fr": {
+          "name": "bus",
+          "description": "grand véhicule routier transportant des passagers"
+        },
+        "es": {
+          "name": "autobús",
+          "description": "vehículo de carretera grande que transporta pasajeros"
+        },
+        "zh": {
+          "name": "公共汽车",
+          "description": "载运乘客的大型道路车辆"
+        },
+        "ar": {
+          "name": "حافلة",
+          "description": "مركبة طرق كبيرة تنقل الركاب"
+        }
+      }
     },
     {
       "name": "punctuality",
-      "description": "degree of arriving at scheduled time"
+      "description": "degree of arriving at scheduled time",
+      "translations": {
+        "de": {
+          "name": "Pünktlichkeit",
+          "description": "Grad der Ankunft zur planmäßigen Zeit"
+        },
+        "it": {
+          "name": "puntualità",
+          "description": "grado di arrivo all'orario previsto"
+        },
+        "fr": {
+          "name": "ponctualité",
+          "description": "degré d'arrivée à l'heure prévue"
+        },
+        "es": {
+          "name": "puntualidad",
+          "description": "grado de llegada a la hora prevista"
+        },
+        "zh": {
+          "name": "准点率",
+          "description": "按预定时间到达的程度"
+        },
+        "ar": {
+          "name": "دقة المواعيد",
+          "description": "درجة الوصول في الموعد المحدد"
+        }
+      }
     },
     {
       "name": "bicycle",
-      "description": "human‑powered two‑wheel vehicle"
+      "description": "human‑powered two‑wheel vehicle",
+      "translations": {
+        "de": {
+          "name": "Fahrrad",
+          "description": "durch Muskelkraft angetriebenes zweirädriges Fahrzeug"
+        },
+        "it": {
+          "name": "bicicletta",
+          "description": "veicolo a due ruote azionato dalla forza umana"
+        },
+        "fr": {
+          "name": "vélo",
+          "description": "véhicule à deux roues mû par la force humaine"
+        },
+        "es": {
+          "name": "bicicleta",
+          "description": "vehículo de dos ruedas impulsado por fuerza humana"
+        },
+        "zh": {
+          "name": "自行车",
+          "description": "以人力驱动的两轮车辆"
+        },
+        "ar": {
+          "name": "دراجة هوائية",
+          "description": "مركبة ذات عجلتين تعمل بالقوة البشرية"
+        }
+      }
     },
     {
       "name": "track",
-      "description": "prepared path for movement"
+      "description": "prepared path for movement",
+      "translations": {
+        "de": {
+          "name": "Fahrweg",
+          "description": "angelegter Weg für die Fortbewegung"
+        },
+        "it": {
+          "name": "pista",
+          "description": "percorso predisposto per il movimento"
+        },
+        "fr": {
+          "name": "piste",
+          "description": "voie aménagée pour le déplacement"
+        },
+        "es": {
+          "name": "pista",
+          "description": "camino preparado para el desplazamiento"
+        },
+        "zh": {
+          "name": "路径",
+          "description": "为通行而修建的路径"
+        },
+        "ar": {
+          "name": "مسار",
+          "description": "طريق مُعدّ للحركة"
+        }
+      }
     },
     {
       "name": "fountain",
-      "description": "structure issuing water"
+      "description": "structure issuing water",
+      "translations": {
+        "de": {
+          "name": "Brunnen",
+          "description": "Bauwerk, aus dem Wasser austritt"
+        },
+        "it": {
+          "name": "fontana",
+          "description": "struttura da cui sgorga acqua"
+        },
+        "fr": {
+          "name": "fontaine",
+          "description": "ouvrage d'où jaillit de l'eau"
+        },
+        "es": {
+          "name": "fuente (agua)",
+          "description": "estructura de la que brota agua"
+        },
+        "zh": {
+          "name": "喷泉",
+          "description": "出水的构筑物"
+        },
+        "ar": {
+          "name": "نافورة",
+          "description": "منشأة يتدفق منها الماء"
+        }
+      }
     },
     {
       "name": "education",
@@ -167,52 +739,358 @@
     },
     {
       "name": "school",
-      "description": "institution for educating children"
+      "description": "institution for educating children",
+      "translations": {
+        "de": {
+          "name": "Schule",
+          "description": "Einrichtung zur Bildung von Kindern"
+        },
+        "it": {
+          "name": "scuola",
+          "description": "istituzione per l'istruzione dei bambini"
+        },
+        "fr": {
+          "name": "école",
+          "description": "établissement d'éducation des enfants"
+        },
+        "es": {
+          "name": "escuela",
+          "description": "institución para la educación de los niños"
+        },
+        "zh": {
+          "name": "学校",
+          "description": "教育儿童的机构"
+        },
+        "ar": {
+          "name": "مدرسة",
+          "description": "مؤسسة لتعليم الأطفال"
+        }
+      }
     },
     {
       "name": "university",
-      "description": "highest level teaching and research institution"
+      "description": "highest level teaching and research institution",
+      "translations": {
+        "de": {
+          "name": "Universität",
+          "description": "Lehr- und Forschungseinrichtung der höchsten Stufe"
+        },
+        "it": {
+          "name": "università",
+          "description": "istituzione di insegnamento e di ricerca di livello più alto"
+        },
+        "fr": {
+          "name": "université",
+          "description": "établissement d'enseignement et de recherche du plus haut niveau"
+        },
+        "es": {
+          "name": "universidad",
+          "description": "institución de enseñanza e investigación del nivel más alto"
+        },
+        "zh": {
+          "name": "大学",
+          "description": "最高层次的教学和研究机构"
+        },
+        "ar": {
+          "name": "جامعة",
+          "description": "مؤسسة تعليم وبحث من أعلى مستوى"
+        }
+      }
     },
     {
       "name": "student",
-      "description": "person enrolled at an educational institution"
+      "description": "person enrolled at an educational institution",
+      "translations": {
+        "de": {
+          "name": "Student",
+          "description": "Person, die an einer Bildungseinrichtung eingeschrieben ist"
+        },
+        "it": {
+          "name": "studente",
+          "description": "persona iscritta a un istituto di istruzione"
+        },
+        "fr": {
+          "name": "étudiant",
+          "description": "personne inscrite dans un établissement d'enseignement"
+        },
+        "es": {
+          "name": "estudiante",
+          "description": "persona matriculada en una institución educativa"
+        },
+        "zh": {
+          "name": "学生",
+          "description": "在教育机构注册的人"
+        },
+        "ar": {
+          "name": "طالب",
+          "description": "شخص مسجل في مؤسسة تعليمية"
+        }
+      }
     },
     {
       "name": "PISA",
-      "description": "OECD Programme for International Student Assessment"
+      "description": "OECD Programme for International Student Assessment",
+      "translations": {
+        "de": {
+          "name": "PISA",
+          "description": "Programm der OECD zur internationalen Schülerbewertung"
+        },
+        "it": {
+          "name": "PISA",
+          "description": "Programma dell'OCSE per la valutazione internazionale degli studenti"
+        },
+        "fr": {
+          "name": "PISA",
+          "description": "Programme international pour le suivi des acquis des élèves de l'OCDE"
+        },
+        "es": {
+          "name": "PISA",
+          "description": "Programa para la Evaluación Internacional de Alumnos de la OCDE"
+        },
+        "zh": {
+          "name": "PISA",
+          "description": "经合组织国际学生评估项目"
+        },
+        "ar": {
+          "name": "PISA",
+          "description": "برنامج منظمة التعاون الاقتصادي والتنمية للتقييم الدولي للطلاب"
+        }
+      }
     },
     {
       "name": "health"
     },
     {
       "name": "hospital",
-      "description": "institution providing medical treatment"
+      "description": "institution providing medical treatment",
+      "translations": {
+        "de": {
+          "name": "Krankenhaus",
+          "description": "Einrichtung, die medizinische Behandlung erbringt"
+        },
+        "it": {
+          "name": "ospedale",
+          "description": "istituzione che fornisce cure mediche"
+        },
+        "fr": {
+          "name": "hôpital",
+          "description": "établissement qui dispense des soins médicaux"
+        },
+        "es": {
+          "name": "hospital",
+          "description": "institución que presta tratamiento médico"
+        },
+        "zh": {
+          "name": "医院",
+          "description": "提供医疗救治的机构"
+        },
+        "ar": {
+          "name": "مستشفى",
+          "description": "مؤسسة تقدم العلاج الطبي"
+        }
+      }
     },
     {
       "name": "doctor",
-      "description": "qualified medical practitioner"
+      "description": "qualified medical practitioner",
+      "translations": {
+        "de": {
+          "name": "Arzt",
+          "description": "qualifizierter praktizierender Mediziner"
+        },
+        "it": {
+          "name": "medico",
+          "description": "professionista medico qualificato"
+        },
+        "fr": {
+          "name": "médecin",
+          "description": "praticien médical qualifié"
+        },
+        "es": {
+          "name": "médico",
+          "description": "profesional médico cualificado"
+        },
+        "zh": {
+          "name": "医生",
+          "description": "合格的执业医师"
+        },
+        "ar": {
+          "name": "طبيب",
+          "description": "ممارس طبي مؤهل"
+        }
+      }
     },
     {
       "name": "environment",
-      "description": "surroundings in which organisms live"
+      "description": "surroundings in which organisms live",
+      "translations": {
+        "de": {
+          "name": "Umwelt",
+          "description": "Umgebung, in der Lebewesen leben"
+        },
+        "it": {
+          "name": "ambiente",
+          "description": "ambito circostante in cui vivono gli organismi"
+        },
+        "fr": {
+          "name": "environnement",
+          "description": "milieu dans lequel vivent les organismes"
+        },
+        "es": {
+          "name": "medio ambiente",
+          "description": "entorno en el que viven los organismos"
+        },
+        "zh": {
+          "name": "环境",
+          "description": "生物生活的周围环境"
+        },
+        "ar": {
+          "name": "بيئة",
+          "description": "المحيط الذي تعيش فيه الكائنات الحية"
+        }
+      }
     },
     {
       "name": "forest",
-      "description": "large area covered chiefly with trees"
+      "description": "large area covered chiefly with trees",
+      "translations": {
+        "de": {
+          "name": "Wald",
+          "description": "große Fläche, die hauptsächlich mit Bäumen bedeckt ist"
+        },
+        "it": {
+          "name": "foresta",
+          "description": "vasta area coperta principalmente da alberi"
+        },
+        "fr": {
+          "name": "forêt",
+          "description": "grande surface couverte principalement d'arbres"
+        },
+        "es": {
+          "name": "bosque",
+          "description": "gran superficie cubierta principalmente de árboles"
+        },
+        "zh": {
+          "name": "森林",
+          "description": "主要被树木覆盖的大片区域"
+        },
+        "ar": {
+          "name": "غابة",
+          "description": "مساحة كبيرة مغطاة أساسًا بالأشجار"
+        }
+      }
     },
     {
       "name": "water",
-      "description": "liquid H₂O, essential for life"
+      "description": "liquid H₂O, essential for life",
+      "translations": {
+        "de": {
+          "name": "Wasser",
+          "description": "flüssiges H₂O, lebensnotwendig"
+        },
+        "it": {
+          "name": "acqua",
+          "description": "H₂O liquida, essenziale per la vita"
+        },
+        "fr": {
+          "name": "eau",
+          "description": "H₂O liquide, essentielle à la vie"
+        },
+        "es": {
+          "name": "agua",
+          "description": "H₂O líquida, esencial para la vida"
+        },
+        "zh": {
+          "name": "水",
+          "description": "液态 H₂O，生命所必需"
+        },
+        "ar": {
+          "name": "ماء",
+          "description": "H₂O السائل، ضروري للحياة"
+        }
+      }
     },
     {
       "name": "lake",
-      "description": "large inland body of water"
+      "description": "large inland body of water",
+      "translations": {
+        "de": {
+          "name": "See",
+          "description": "großes Binnengewässer"
+        },
+        "it": {
+          "name": "lago",
+          "description": "grande specchio d'acqua interno"
+        },
+        "fr": {
+          "name": "lac",
+          "description": "grande étendue d'eau intérieure"
+        },
+        "es": {
+          "name": "lago",
+          "description": "gran masa de agua interior"
+        },
+        "zh": {
+          "name": "湖",
+          "description": "大型内陆水体"
+        },
+        "ar": {
+          "name": "بحيرة",
+          "description": "مسطح مائي داخلي كبير"
+        }
+      }
     },
     {
-      "name": "carbon"
+      "name": "carbon",
+      "translations": {
+        "de": {
+          "name": "Kohlenstoff",
+          "description": "ein chemisches Element; in der Klimapolitik kurz für Kohlendioxid und andere Treibhausgase."
+        },
+        "it": {
+          "name": "carbonio",
+          "description": "un elemento chimico; nella politica climatica abbreviazione di anidride carbonica e altri gas serra."
+        },
+        "fr": {
+          "name": "carbone",
+          "description": "un élément chimique ; dans la politique climatique, abréviation de dioxyde de carbone et d'autres gaz à effet de serre."
+        },
+        "es": {
+          "name": "carbono",
+          "description": "un elemento químico; en la política climática, abreviatura de dióxido de carbono y otros gases de efecto invernadero."
+        },
+        "zh": {
+          "name": "碳",
+          "description": "一种化学元素；在气候政策中是二氧化碳和其他温室气体的简称。"
+        },
+        "ar": {
+          "name": "كربون",
+          "description": "عنصر كيميائي؛ وفي السياسة المناخية اختصار لثاني أكسيد الكربون وغازات الدفيئة الأخرى."
+        }
+      }
     },
     {
-      "name": "dioxide"
+      "name": "dioxide",
+      "translations": {
+        "de": {
+          "name": "Dioxid"
+        },
+        "it": {
+          "name": "diossido"
+        },
+        "fr": {
+          "name": "dioxyde"
+        },
+        "es": {
+          "name": "dióxido"
+        },
+        "zh": {
+          "name": "二氧化物"
+        },
+        "ar": {
+          "name": "ثنائي أكسيد"
+        }
+      }
     },
     {
       "name": "tonne",
@@ -220,7 +1098,33 @@
     },
     {
       "name": "budget",
-      "description": "plan of income and expenditure over a period"
+      "description": "plan of income and expenditure over a period",
+      "translations": {
+        "de": {
+          "name": "Budget",
+          "description": "Plan der Einnahmen und Ausgaben über einen Zeitraum"
+        },
+        "it": {
+          "name": "bilancio preventivo",
+          "description": "piano delle entrate e delle uscite su un periodo"
+        },
+        "fr": {
+          "name": "budget",
+          "description": "plan des recettes et des dépenses sur une période"
+        },
+        "es": {
+          "name": "presupuesto",
+          "description": "plan de ingresos y gastos para un período"
+        },
+        "zh": {
+          "name": "预算",
+          "description": "一段时期内的收支计划"
+        },
+        "ar": {
+          "name": "ميزانية",
+          "description": "خطة الإيرادات والنفقات خلال فترة"
+        }
+      }
     },
     {
       "name": "billion"
@@ -231,19 +1135,123 @@
     },
     {
       "name": "rating",
-      "description": "assessment of creditworthiness"
+      "description": "assessment of creditworthiness",
+      "translations": {
+        "de": {
+          "name": "Rating",
+          "description": "Beurteilung der Kreditwürdigkeit"
+        },
+        "it": {
+          "name": "rating",
+          "description": "valutazione del merito di credito"
+        },
+        "fr": {
+          "name": "notation",
+          "description": "évaluation de la solvabilité"
+        },
+        "es": {
+          "name": "calificación",
+          "description": "evaluación de la solvencia"
+        },
+        "zh": {
+          "name": "评级",
+          "description": "对信用度的评估"
+        },
+        "ar": {
+          "name": "تقييم",
+          "description": "تقييم الجدارة الائتمانية"
+        }
+      }
     },
     {
       "name": "tourism",
-      "description": "travel for pleasure or business"
+      "description": "travel for pleasure or business",
+      "translations": {
+        "de": {
+          "name": "Tourismus",
+          "description": "Reisen zum Vergnügen oder aus geschäftlichen Gründen"
+        },
+        "it": {
+          "name": "turismo",
+          "description": "viaggi per piacere o per affari"
+        },
+        "fr": {
+          "name": "tourisme",
+          "description": "voyages d'agrément ou d'affaires"
+        },
+        "es": {
+          "name": "turismo",
+          "description": "viajes por placer o por negocios"
+        },
+        "zh": {
+          "name": "旅游业",
+          "description": "以休闲或商务为目的的旅行"
+        },
+        "ar": {
+          "name": "سياحة",
+          "description": "السفر بغرض الترفيه أو العمل"
+        }
+      }
     },
     {
       "name": "safety",
-      "description": "condition of being protected from harm"
+      "description": "condition of being protected from harm",
+      "translations": {
+        "de": {
+          "name": "Sicherheit (Schutz vor Schaden)",
+          "description": "Zustand, vor Schaden geschützt zu sein"
+        },
+        "it": {
+          "name": "sicurezza (incolumità)",
+          "description": "condizione di essere protetti da danni"
+        },
+        "fr": {
+          "name": "sécurité (protection contre les dommages)",
+          "description": "état d'être protégé contre les dommages"
+        },
+        "es": {
+          "name": "seguridad (protección contra daños)",
+          "description": "condición de estar protegido contra daños"
+        },
+        "zh": {
+          "name": "安全（免受伤害）",
+          "description": "免受伤害的状态"
+        },
+        "ar": {
+          "name": "سلامة",
+          "description": "حالة الحماية من الأذى"
+        }
+      }
     },
     {
       "name": "homicide",
-      "description": "killing of one human by another"
+      "description": "killing of one human by another",
+      "translations": {
+        "de": {
+          "name": "Tötungsdelikt",
+          "description": "Tötung eines Menschen durch einen anderen"
+        },
+        "it": {
+          "name": "omicidio",
+          "description": "uccisione di un essere umano da parte di un altro"
+        },
+        "fr": {
+          "name": "homicide",
+          "description": "fait pour un être humain d'en tuer un autre"
+        },
+        "es": {
+          "name": "homicidio",
+          "description": "muerte de un ser humano causada por otro"
+        },
+        "zh": {
+          "name": "杀人",
+          "description": "一人杀害另一人"
+        },
+        "ar": {
+          "name": "جريمة قتل",
+          "description": "قتل إنسان على يد إنسان آخر"
+        }
+      }
     },
     {
       "name": "democracy",
@@ -251,46 +1259,306 @@
     },
     {
       "name": "district",
-      "description": "administrative subdivision of a city"
+      "description": "administrative subdivision of a city",
+      "translations": {
+        "de": {
+          "name": "Stadtkreis",
+          "description": "Verwaltungseinheit einer Stadt"
+        },
+        "it": {
+          "name": "circoscrizione",
+          "description": "suddivisione amministrativa di una città"
+        },
+        "fr": {
+          "name": "arrondissement",
+          "description": "subdivision administrative d'une ville"
+        },
+        "es": {
+          "name": "distrito",
+          "description": "subdivisión administrativa de una ciudad"
+        },
+        "zh": {
+          "name": "区",
+          "description": "城市的行政分区"
+        },
+        "ar": {
+          "name": "دائرة",
+          "description": "تقسيم إداري لمدينة"
+        }
+      }
     },
     {
       "name": "language",
-      "description": "system of communication"
+      "description": "system of communication",
+      "translations": {
+        "de": {
+          "name": "Sprache",
+          "description": "Kommunikationssystem"
+        },
+        "it": {
+          "name": "lingua",
+          "description": "sistema di comunicazione"
+        },
+        "fr": {
+          "name": "langue",
+          "description": "système de communication"
+        },
+        "es": {
+          "name": "idioma",
+          "description": "sistema de comunicación"
+        },
+        "zh": {
+          "name": "语言",
+          "description": "交流系统"
+        },
+        "ar": {
+          "name": "لغة",
+          "description": "نظام تواصل"
+        }
+      }
     },
     {
       "name": "German",
-      "description": "West‑Germanic language, official in Zurich"
+      "description": "West‑Germanic language, official in Zurich",
+      "translations": {
+        "de": {
+          "name": "Deutsch",
+          "description": "westgermanische Sprache, Amtssprache in Zürich"
+        },
+        "it": {
+          "name": "tedesco",
+          "description": "lingua germanica occidentale, ufficiale a Zurigo"
+        },
+        "fr": {
+          "name": "allemand",
+          "description": "langue germanique occidentale, officielle à Zurich"
+        },
+        "es": {
+          "name": "alemán",
+          "description": "lengua germánica occidental, oficial en Zúrich"
+        },
+        "zh": {
+          "name": "德语",
+          "description": "西日耳曼语言，苏黎世的官方语言"
+        },
+        "ar": {
+          "name": "اللغة الألمانية",
+          "description": "لغة جرمانية غربية، رسمية في زيورخ"
+        }
+      }
     },
     {
       "name": "agglomeration",
-      "description": "urban core plus surrounding built‑up areas"
+      "description": "urban core plus surrounding built‑up areas",
+      "translations": {
+        "de": {
+          "name": "Agglomeration",
+          "description": "städtischer Kern mit den umliegenden überbauten Gebieten"
+        },
+        "it": {
+          "name": "agglomerazione",
+          "description": "nucleo urbano più le aree edificate circostanti"
+        },
+        "fr": {
+          "name": "agglomération",
+          "description": "noyau urbain et zones bâties environnantes"
+        },
+        "es": {
+          "name": "aglomeración",
+          "description": "núcleo urbano más las zonas edificadas circundantes"
+        },
+        "zh": {
+          "name": "都市区",
+          "description": "城市核心区及周边建成区"
+        },
+        "ar": {
+          "name": "تجمع حضري",
+          "description": "نواة حضرية مع المناطق المبنية المحيطة بها"
+        }
+      }
     },
     {
       "name": "commuter",
-      "description": "person travelling regularly between home and work"
+      "description": "person travelling regularly between home and work",
+      "translations": {
+        "de": {
+          "name": "Pendler",
+          "description": "Person, die regelmäßig zwischen Zuhause und Arbeit unterwegs ist"
+        },
+        "it": {
+          "name": "pendolare",
+          "description": "persona che si sposta regolarmente tra casa e lavoro"
+        },
+        "fr": {
+          "name": "pendulaire",
+          "description": "personne qui se déplace régulièrement entre son domicile et son travail"
+        },
+        "es": {
+          "name": "viajero pendular",
+          "description": "persona que se desplaza regularmente entre su casa y el trabajo"
+        },
+        "zh": {
+          "name": "通勤者",
+          "description": "定期往返于住所和工作地点之间的人"
+        },
+        "ar": {
+          "name": "متنقل يومي",
+          "description": "شخص يتنقل بانتظام بين منزله وعمله"
+        }
+      }
     },
     {
       "name": "inbound",
-      "description": "coming into the place"
+      "description": "coming into the place",
+      "translations": {
+        "de": {
+          "name": "eingehend",
+          "description": "an den Ort kommend"
+        },
+        "it": {
+          "name": "in entrata",
+          "description": "che entra nel luogo"
+        },
+        "fr": {
+          "name": "entrant",
+          "description": "qui entre dans le lieu"
+        },
+        "es": {
+          "name": "entrante",
+          "description": "que entra en el lugar"
+        },
+        "zh": {
+          "name": "流入",
+          "description": "进入该地"
+        },
+        "ar": {
+          "name": "وارد",
+          "description": "قادم إلى المكان"
+        }
+      }
     },
     {
       "name": "outbound",
-      "description": "going out of the place"
+      "description": "going out of the place",
+      "translations": {
+        "de": {
+          "name": "ausgehend",
+          "description": "aus dem Ort hinausgehend"
+        },
+        "it": {
+          "name": "in uscita",
+          "description": "che esce dal luogo"
+        },
+        "fr": {
+          "name": "sortant",
+          "description": "qui sort du lieu"
+        },
+        "es": {
+          "name": "saliente",
+          "description": "que sale del lugar"
+        },
+        "zh": {
+          "name": "流出",
+          "description": "离开该地"
+        },
+        "ar": {
+          "name": "صادر",
+          "description": "خارج من المكان"
+        }
+      }
     },
     {
       "name": "internet",
-      "description": "global computer network"
+      "description": "global computer network",
+      "translations": {
+        "de": {
+          "name": "Internet",
+          "description": "weltweites Computernetz"
+        },
+        "it": {
+          "name": "internet",
+          "description": "rete informatica mondiale"
+        },
+        "fr": {
+          "name": "Internet",
+          "description": "réseau informatique mondial"
+        },
+        "es": {
+          "name": "internet",
+          "description": "red informática mundial"
+        },
+        "zh": {
+          "name": "互联网",
+          "description": "全球计算机网络"
+        },
+        "ar": {
+          "name": "إنترنت",
+          "description": "شبكة حواسيب عالمية"
+        }
+      }
     },
     {
       "name": "day"
     },
     {
       "name": "sunshine",
-      "description": "direct sunlight reaching the ground"
+      "description": "direct sunlight reaching the ground",
+      "translations": {
+        "de": {
+          "name": "Sonnenschein",
+          "description": "direktes Sonnenlicht, das den Boden erreicht"
+        },
+        "it": {
+          "name": "soleggiamento",
+          "description": "luce solare diretta che raggiunge il suolo"
+        },
+        "fr": {
+          "name": "ensoleillement",
+          "description": "lumière solaire directe atteignant le sol"
+        },
+        "es": {
+          "name": "insolación",
+          "description": "luz solar directa que llega al suelo"
+        },
+        "zh": {
+          "name": "日照",
+          "description": "到达地面的直射阳光"
+        },
+        "ar": {
+          "name": "سطوع الشمس",
+          "description": "ضوء الشمس المباشر الذي يصل إلى الأرض"
+        }
+      }
     },
     {
       "name": "precipitation",
-      "description": "rain, snow, hail etc. falling from atmosphere"
+      "description": "rain, snow, hail etc. falling from atmosphere",
+      "translations": {
+        "de": {
+          "name": "Niederschlag",
+          "description": "Regen, Schnee, Hagel usw., die aus der Atmosphäre fallen"
+        },
+        "it": {
+          "name": "precipitazione",
+          "description": "pioggia, neve, grandine ecc. che cadono dall'atmosfera"
+        },
+        "fr": {
+          "name": "précipitations",
+          "description": "pluie, neige, grêle, etc. tombant de l'atmosphère"
+        },
+        "es": {
+          "name": "precipitación",
+          "description": "lluvia, nieve, granizo, etc. que caen de la atmósfera"
+        },
+        "zh": {
+          "name": "降水",
+          "description": "从大气中降落的雨、雪、冰雹等"
+        },
+        "ar": {
+          "name": "هطول",
+          "description": "المطر والثلج والبَرَد وغيرها مما يسقط من الغلاف الجوي"
+        }
+      }
     },
     {
       "name": "millimetre",
@@ -298,7 +1566,33 @@
     },
     {
       "name": "index",
-      "description": "number representing change relative to a base"
+      "description": "number representing change relative to a base",
+      "translations": {
+        "de": {
+          "name": "Index",
+          "description": "Zahl, die eine Veränderung gegenüber einer Basis darstellt"
+        },
+        "it": {
+          "name": "indice",
+          "description": "numero che rappresenta la variazione rispetto a una base"
+        },
+        "fr": {
+          "name": "indice",
+          "description": "nombre représentant l'évolution par rapport à une base"
+        },
+        "es": {
+          "name": "índice",
+          "description": "número que representa el cambio respecto a una base"
+        },
+        "zh": {
+          "name": "指数",
+          "description": "表示相对于基数之变化的数值"
+        },
+        "ar": {
+          "name": "مؤشر",
+          "description": "رقم يمثل التغير مقارنة بأساس"
+        }
+      }
     },
     {
       "name": "employee",
@@ -310,15 +1604,93 @@
     },
     {
       "name": "service",
-      "description": "economic activity not producing tangible goods"
+      "description": "economic activity not producing tangible goods",
+      "translations": {
+        "de": {
+          "name": "Dienstleistung",
+          "description": "wirtschaftliche Tätigkeit, die keine materiellen Güter herstellt"
+        },
+        "it": {
+          "name": "servizio",
+          "description": "attività economica che non produce beni materiali"
+        },
+        "fr": {
+          "name": "service",
+          "description": "activité économique qui ne produit pas de biens matériels"
+        },
+        "es": {
+          "name": "servicio",
+          "description": "actividad económica que no produce bienes tangibles"
+        },
+        "zh": {
+          "name": "服务",
+          "description": "不生产有形商品的经济活动"
+        },
+        "ar": {
+          "name": "خدمة",
+          "description": "نشاط اقتصادي لا ينتج سلعًا ملموسة"
+        }
+      }
     },
     {
       "name": "industry",
-      "description": "economic activity concerned with processing goods"
+      "description": "economic activity concerned with processing goods",
+      "translations": {
+        "de": {
+          "name": "Industrie",
+          "description": "wirtschaftliche Tätigkeit, die sich mit der Verarbeitung von Gütern befasst"
+        },
+        "it": {
+          "name": "industria",
+          "description": "attività economica che si occupa della lavorazione di beni"
+        },
+        "fr": {
+          "name": "industrie",
+          "description": "activité économique consacrée à la transformation de biens"
+        },
+        "es": {
+          "name": "industria",
+          "description": "actividad económica dedicada a la transformación de bienes"
+        },
+        "zh": {
+          "name": "产业",
+          "description": "从事商品加工的经济活动"
+        },
+        "ar": {
+          "name": "صناعة",
+          "description": "نشاط اقتصادي يُعنى بمعالجة السلع"
+        }
+      }
     },
     {
       "name": "agriculture",
-      "description": "cultivation of plants and rearing of animals"
+      "description": "cultivation of plants and rearing of animals",
+      "translations": {
+        "de": {
+          "name": "Landwirtschaft",
+          "description": "Anbau von Pflanzen und Haltung von Tieren"
+        },
+        "it": {
+          "name": "agricoltura",
+          "description": "coltivazione di piante e allevamento di animali"
+        },
+        "fr": {
+          "name": "agriculture",
+          "description": "culture des plantes et élevage des animaux"
+        },
+        "es": {
+          "name": "agricultura",
+          "description": "cultivo de plantas y cría de animales"
+        },
+        "zh": {
+          "name": "农业",
+          "description": "种植植物和饲养动物"
+        },
+        "ar": {
+          "name": "زراعة",
+          "description": "زراعة النباتات وتربية الحيوانات"
+        }
+      }
     },
     {
       "name": "public",
@@ -326,95 +1698,693 @@
     },
     {
       "name": "parking",
-      "description": "the act of leaving a vehicle in a designated place"
+      "description": "the act of leaving a vehicle in a designated place",
+      "translations": {
+        "de": {
+          "name": "Parken",
+          "description": "das Abstellen eines Fahrzeugs an einem dafür vorgesehenen Ort"
+        },
+        "it": {
+          "name": "parcheggio",
+          "description": "l'atto di lasciare un veicolo in un luogo designato"
+        },
+        "fr": {
+          "name": "stationnement",
+          "description": "le fait de laisser un véhicule dans un endroit prévu à cet effet"
+        },
+        "es": {
+          "name": "estacionamiento",
+          "description": "el acto de dejar un vehículo en un lugar designado"
+        },
+        "zh": {
+          "name": "停车",
+          "description": "将车辆停放在指定地点的行为"
+        },
+        "ar": {
+          "name": "وقوف السيارات",
+          "description": "ترك مركبة في مكان مخصص لذلك"
+        }
+      }
     },
     {
       "name": "space",
-      "description": "an area reserved for a particular purpose"
+      "description": "an area reserved for a particular purpose",
+      "translations": {
+        "de": {
+          "name": "Platz",
+          "description": "ein für einen bestimmten Zweck reservierter Bereich"
+        },
+        "it": {
+          "name": "spazio",
+          "description": "un'area riservata a uno scopo particolare"
+        },
+        "fr": {
+          "name": "espace",
+          "description": "une zone réservée à un usage particulier"
+        },
+        "es": {
+          "name": "espacio",
+          "description": "un área reservada para un fin determinado"
+        },
+        "zh": {
+          "name": "场地",
+          "description": "为特定用途预留的区域"
+        },
+        "ar": {
+          "name": "حيز",
+          "description": "منطقة مخصصة لغرض معين"
+        }
+      }
     },
     {
       "name": "fare",
-      "description": "the price charged to a passenger for public transport"
+      "description": "the price charged to a passenger for public transport",
+      "translations": {
+        "de": {
+          "name": "Fahrpreis",
+          "description": "der Preis, der einem Fahrgast für den öffentlichen Verkehr berechnet wird"
+        },
+        "it": {
+          "name": "tariffa",
+          "description": "il prezzo addebitato a un passeggero per il trasporto pubblico"
+        },
+        "fr": {
+          "name": "tarif",
+          "description": "le prix facturé à un passager pour les transports publics"
+        },
+        "es": {
+          "name": "tarifa",
+          "description": "el precio que se cobra a un pasajero por el transporte público"
+        },
+        "zh": {
+          "name": "票价",
+          "description": "向公共交通乘客收取的费用"
+        },
+        "ar": {
+          "name": "أجرة",
+          "description": "السعر الذي يُفرض على الراكب مقابل النقل العام"
+        }
+      }
     },
     {
       "name": "zone",
-      "description": "a subdivided area with a common tariff or purpose"
+      "description": "a subdivided area with a common tariff or purpose",
+      "translations": {
+        "de": {
+          "name": "Zone",
+          "description": "ein abgegrenztes Gebiet mit einem gemeinsamen Tarif oder Zweck"
+        },
+        "it": {
+          "name": "zona",
+          "description": "un'area suddivisa con una tariffa o uno scopo comune"
+        },
+        "fr": {
+          "name": "zone",
+          "description": "une zone délimitée avec un tarif ou un usage commun"
+        },
+        "es": {
+          "name": "zona",
+          "description": "un área delimitada con una tarifa o un fin común"
+        },
+        "zh": {
+          "name": "区域",
+          "description": "具有统一票价或用途的划分区域"
+        },
+        "ar": {
+          "name": "منطقة",
+          "description": "منطقة مقسمة ذات تعرفة أو غرض مشترك"
+        }
+      }
     },
     {
       "name": "QS",
-      "description": "Quacquarelli Symonds, publisher of the QS World University Rankings"
+      "description": "Quacquarelli Symonds, publisher of the QS World University Rankings",
+      "translations": {
+        "de": {
+          "name": "QS",
+          "description": "Quacquarelli Symonds, Herausgeber des QS-Weltuniversitätsrankings"
+        },
+        "it": {
+          "name": "QS",
+          "description": "Quacquarelli Symonds, editore della classifica mondiale delle università QS"
+        },
+        "fr": {
+          "name": "QS",
+          "description": "Quacquarelli Symonds, éditeur du classement mondial des universités QS"
+        },
+        "es": {
+          "name": "QS",
+          "description": "Quacquarelli Symonds, editor de la clasificación mundial de universidades QS"
+        },
+        "zh": {
+          "name": "QS",
+          "description": "Quacquarelli Symonds，QS 世界大学排名的发布机构"
+        },
+        "ar": {
+          "name": "QS",
+          "description": "Quacquarelli Symonds، ناشر تصنيف QS العالمي للجامعات"
+        }
+      }
     },
     {
       "name": "patent",
-      "description": "an exclusive right granted for an invention"
+      "description": "an exclusive right granted for an invention",
+      "translations": {
+        "de": {
+          "name": "Patent",
+          "description": "ein für eine Erfindung gewährtes ausschließliches Recht"
+        },
+        "it": {
+          "name": "brevetto",
+          "description": "un diritto esclusivo concesso per un'invenzione"
+        },
+        "fr": {
+          "name": "brevet",
+          "description": "un droit exclusif accordé pour une invention"
+        },
+        "es": {
+          "name": "patente",
+          "description": "un derecho exclusivo concedido por una invención"
+        },
+        "zh": {
+          "name": "专利",
+          "description": "就一项发明授予的专有权"
+        },
+        "ar": {
+          "name": "براءة اختراع",
+          "description": "حق حصري يُمنح لاختراع"
+        }
+      }
     },
     {
       "name": "region",
-      "description": "an area of land larger than a city and its surroundings"
+      "description": "an area of land larger than a city and its surroundings",
+      "translations": {
+        "de": {
+          "name": "Region",
+          "description": "ein Gebiet, das größer ist als eine Stadt und ihre Umgebung"
+        },
+        "it": {
+          "name": "regione",
+          "description": "un territorio più grande di una città e dei suoi dintorni"
+        },
+        "fr": {
+          "name": "région",
+          "description": "un territoire plus vaste qu'une ville et ses environs"
+        },
+        "es": {
+          "name": "región",
+          "description": "un territorio más grande que una ciudad y sus alrededores"
+        },
+        "zh": {
+          "name": "地区",
+          "description": "比一座城市及其周边更大的一片土地"
+        },
+        "ar": {
+          "name": "إقليم",
+          "description": "رقعة من الأرض أكبر من مدينة وضواحيها"
+        }
+      }
     },
     {
       "name": "seat",
-      "description": "a membership position in an elected assembly"
+      "description": "a membership position in an elected assembly",
+      "translations": {
+        "de": {
+          "name": "Sitz",
+          "description": "ein Mitgliedsplatz in einer gewählten Versammlung"
+        },
+        "it": {
+          "name": "seggio",
+          "description": "una posizione di membro in un'assemblea eletta"
+        },
+        "fr": {
+          "name": "siège",
+          "description": "une place de membre dans une assemblée élue"
+        },
+        "es": {
+          "name": "escaño",
+          "description": "un puesto de miembro en una asamblea elegida"
+        },
+        "zh": {
+          "name": "席位",
+          "description": "民选议会中的一个成员席位"
+        },
+        "ar": {
+          "name": "مقعد",
+          "description": "منصب عضوية في جمعية منتخبة"
+        }
+      }
     },
     {
       "name": "Gemeinderat",
-      "description": "the municipal parliament and legislative body of the city of Zurich"
+      "description": "the municipal parliament and legislative body of the city of Zurich",
+      "translations": {
+        "de": {
+          "name": "Gemeinderat",
+          "description": "das Gemeindeparlament und die Legislative der Stadt Zürich"
+        },
+        "it": {
+          "name": "Gemeinderat",
+          "description": "il parlamento comunale e organo legislativo della città di Zurigo"
+        },
+        "fr": {
+          "name": "Gemeinderat",
+          "description": "le parlement communal et organe législatif de la ville de Zurich"
+        },
+        "es": {
+          "name": "Gemeinderat",
+          "description": "el parlamento municipal y órgano legislativo de la ciudad de Zúrich"
+        },
+        "zh": {
+          "name": "苏黎世市议会",
+          "description": "苏黎世市的市议会和立法机构"
+        },
+        "ar": {
+          "name": "المجلس البلدي لزيورخ",
+          "description": "البرلمان البلدي والهيئة التشريعية لمدينة زيورخ"
+        }
+      }
     },
     {
       "name": "period",
-      "description": "a length of time with a defined start and end"
+      "description": "a length of time with a defined start and end",
+      "translations": {
+        "de": {
+          "name": "Zeitraum",
+          "description": "eine Zeitspanne mit definiertem Anfang und Ende"
+        },
+        "it": {
+          "name": "periodo di tempo",
+          "description": "un intervallo di tempo con un inizio e una fine definiti"
+        },
+        "fr": {
+          "name": "période",
+          "description": "une durée avec un début et une fin définis"
+        },
+        "es": {
+          "name": "período",
+          "description": "un lapso de tiempo con un inicio y un final definidos"
+        },
+        "zh": {
+          "name": "期间",
+          "description": "有明确起止时间的一段时间"
+        },
+        "ar": {
+          "name": "فترة زمنية",
+          "description": "مدة زمنية ذات بداية ونهاية محددتين"
+        }
+      }
     },
     {
       "name": "freedom",
-      "description": "the state of being free from constraint"
+      "description": "the state of being free from constraint",
+      "translations": {
+        "de": {
+          "name": "Freiheit",
+          "description": "der Zustand, frei von Zwang zu sein"
+        },
+        "it": {
+          "name": "libertà",
+          "description": "la condizione di essere liberi da costrizioni"
+        },
+        "fr": {
+          "name": "liberté",
+          "description": "l'état d'être libre de toute contrainte"
+        },
+        "es": {
+          "name": "libertad",
+          "description": "el estado de estar libre de restricciones"
+        },
+        "zh": {
+          "name": "自由（状态）",
+          "description": "不受约束的状态"
+        },
+        "ar": {
+          "name": "حرية",
+          "description": "حالة التحرر من القيود"
+        }
+      }
     },
     {
       "name": "museum",
-      "description": "institution that cares for and displays a collection"
+      "description": "institution that cares for and displays a collection",
+      "translations": {
+        "de": {
+          "name": "Museum",
+          "description": "Einrichtung, die eine Sammlung pflegt und ausstellt"
+        },
+        "it": {
+          "name": "museo",
+          "description": "istituzione che conserva ed espone una collezione"
+        },
+        "fr": {
+          "name": "musée",
+          "description": "institution qui conserve et expose une collection"
+        },
+        "es": {
+          "name": "museo",
+          "description": "institución que conserva y exhibe una colección"
+        },
+        "zh": {
+          "name": "博物馆",
+          "description": "保管并展示藏品的机构"
+        },
+        "ar": {
+          "name": "متحف",
+          "description": "مؤسسة تعتني بمجموعة وتعرضها"
+        }
+      }
     },
     {
       "name": "theatre",
-      "description": "building or company for the performance of plays"
+      "description": "building or company for the performance of plays",
+      "translations": {
+        "de": {
+          "name": "Theater",
+          "description": "Gebäude oder Ensemble für die Aufführung von Theaterstücken"
+        },
+        "it": {
+          "name": "teatro",
+          "description": "edificio o compagnia per la rappresentazione di opere teatrali"
+        },
+        "fr": {
+          "name": "théâtre",
+          "description": "bâtiment ou troupe pour la représentation de pièces"
+        },
+        "es": {
+          "name": "teatro",
+          "description": "edificio o compañía para la representación de obras de teatro"
+        },
+        "zh": {
+          "name": "剧院",
+          "description": "用于演出戏剧的建筑或剧团"
+        },
+        "ar": {
+          "name": "مسرح",
+          "description": "مبنى أو فرقة لتقديم العروض المسرحية"
+        }
+      }
     },
     {
       "name": "restaurant",
-      "description": "business that prepares and serves food to guests"
+      "description": "business that prepares and serves food to guests",
+      "translations": {
+        "de": {
+          "name": "Restaurant",
+          "description": "Betrieb, der Speisen zubereitet und Gästen serviert"
+        },
+        "it": {
+          "name": "ristorante",
+          "description": "esercizio che prepara e serve cibo agli ospiti"
+        },
+        "fr": {
+          "name": "restaurant",
+          "description": "établissement qui prépare et sert des repas aux clients"
+        },
+        "es": {
+          "name": "restaurante",
+          "description": "negocio que prepara y sirve comida a los clientes"
+        },
+        "zh": {
+          "name": "餐厅",
+          "description": "为客人准备和提供食物的经营场所"
+        },
+        "ar": {
+          "name": "مطعم",
+          "description": "منشأة تعد الطعام وتقدمه للضيوف"
+        }
+      }
     },
     {
       "name": "hotel",
-      "description": "establishment providing paid lodging"
+      "description": "establishment providing paid lodging",
+      "translations": {
+        "de": {
+          "name": "Hotel",
+          "description": "Betrieb, der entgeltliche Unterkunft bietet"
+        },
+        "it": {
+          "name": "albergo",
+          "description": "struttura che offre alloggio a pagamento"
+        },
+        "fr": {
+          "name": "hôtel",
+          "description": "établissement offrant un hébergement payant"
+        },
+        "es": {
+          "name": "hotel",
+          "description": "establecimiento que ofrece alojamiento de pago"
+        },
+        "zh": {
+          "name": "酒店",
+          "description": "提供付费住宿的场所"
+        },
+        "ar": {
+          "name": "فندق",
+          "description": "منشأة توفر الإقامة مقابل أجر"
+        }
+      }
     },
     {
       "name": "electricity",
-      "description": "energy from the flow of electric charge"
+      "description": "energy from the flow of electric charge",
+      "translations": {
+        "de": {
+          "name": "Elektrizität",
+          "description": "Energie aus dem Fluss elektrischer Ladung"
+        },
+        "it": {
+          "name": "elettricità",
+          "description": "energia derivante dal flusso di carica elettrica"
+        },
+        "fr": {
+          "name": "électricité",
+          "description": "énergie issue du flux de charge électrique"
+        },
+        "es": {
+          "name": "electricidad",
+          "description": "energía procedente del flujo de carga eléctrica"
+        },
+        "zh": {
+          "name": "电力",
+          "description": "来自电荷流动的能量"
+        },
+        "ar": {
+          "name": "كهرباء",
+          "description": "طاقة ناتجة عن تدفق الشحنة الكهربائية"
+        }
+      }
     },
     {
       "name": "renewable",
-      "description": "replenished naturally on a human timescale"
+      "description": "replenished naturally on a human timescale",
+      "translations": {
+        "de": {
+          "name": "erneuerbar",
+          "description": "auf natürliche Weise in menschlichen Zeiträumen erneuert"
+        },
+        "it": {
+          "name": "rinnovabile",
+          "description": "ricostituito naturalmente su una scala temporale umana"
+        },
+        "fr": {
+          "name": "renouvelable",
+          "description": "renouvelé naturellement à l'échelle de temps humaine"
+        },
+        "es": {
+          "name": "renovable",
+          "description": "repuesto de forma natural en una escala de tiempo humana"
+        },
+        "zh": {
+          "name": "可再生",
+          "description": "在人类时间尺度上可自然补充的"
+        },
+        "ar": {
+          "name": "متجدد",
+          "description": "يتجدد طبيعيًا على مقياس زمني بشري"
+        }
+      }
     },
     {
       "name": "waste",
-      "description": "material discarded after use"
+      "description": "material discarded after use",
+      "translations": {
+        "de": {
+          "name": "Abfall",
+          "description": "nach Gebrauch weggeworfenes Material"
+        },
+        "it": {
+          "name": "rifiuti",
+          "description": "materiale scartato dopo l'uso"
+        },
+        "fr": {
+          "name": "déchets",
+          "description": "matériau jeté après usage"
+        },
+        "es": {
+          "name": "residuos",
+          "description": "material desechado después de su uso"
+        },
+        "zh": {
+          "name": "废物",
+          "description": "使用后丢弃的材料"
+        },
+        "ar": {
+          "name": "نفايات",
+          "description": "مواد يُتخلص منها بعد الاستخدام"
+        }
+      }
     },
     {
       "name": "recycling",
-      "description": "converting waste into reusable material"
+      "description": "converting waste into reusable material",
+      "translations": {
+        "de": {
+          "name": "Recycling",
+          "description": "Umwandlung von Abfall in wiederverwendbares Material"
+        },
+        "it": {
+          "name": "riciclaggio",
+          "description": "trasformazione dei rifiuti in materiale riutilizzabile"
+        },
+        "fr": {
+          "name": "recyclage",
+          "description": "transformation des déchets en matériau réutilisable"
+        },
+        "es": {
+          "name": "reciclaje",
+          "description": "conversión de residuos en material reutilizable"
+        },
+        "zh": {
+          "name": "回收利用",
+          "description": "将废物转化为可再利用的材料"
+        },
+        "ar": {
+          "name": "إعادة التدوير",
+          "description": "تحويل النفايات إلى مواد قابلة لإعادة الاستخدام"
+        }
+      }
     },
     {
       "name": "road",
-      "description": "a route for vehicles between two places"
+      "description": "a route for vehicles between two places",
+      "translations": {
+        "de": {
+          "name": "Straße",
+          "description": "eine Verkehrsverbindung für Fahrzeuge zwischen zwei Orten"
+        },
+        "it": {
+          "name": "strada",
+          "description": "un percorso per veicoli tra due luoghi"
+        },
+        "fr": {
+          "name": "voie routière",
+          "description": "un itinéraire pour véhicules entre deux lieux"
+        },
+        "es": {
+          "name": "carretera",
+          "description": "una vía para vehículos entre dos lugares"
+        },
+        "zh": {
+          "name": "道路",
+          "description": "两地之间供车辆通行的路线"
+        },
+        "ar": {
+          "name": "طريق",
+          "description": "مسار للمركبات بين مكانين"
+        }
+      }
     },
     {
       "name": "trip",
-      "description": "a single journey from one place to another"
+      "description": "a single journey from one place to another",
+      "translations": {
+        "de": {
+          "name": "Fahrt",
+          "description": "eine einzelne Reise von einem Ort zu einem anderen"
+        },
+        "it": {
+          "name": "viaggio",
+          "description": "un singolo spostamento da un luogo a un altro"
+        },
+        "fr": {
+          "name": "trajet",
+          "description": "un déplacement unique d'un lieu à un autre"
+        },
+        "es": {
+          "name": "viaje",
+          "description": "un único desplazamiento de un lugar a otro"
+        },
+        "zh": {
+          "name": "出行",
+          "description": "从一地到另一地的单次出行"
+        },
+        "ar": {
+          "name": "رحلة",
+          "description": "رحلة واحدة من مكان إلى آخر"
+        }
+      }
     },
     {
       "name": "expectancy",
-      "description": "the expected value of a quantity"
+      "description": "the expected value of a quantity",
+      "translations": {
+        "de": {
+          "name": "Erwartung",
+          "description": "der Erwartungswert einer Größe"
+        },
+        "it": {
+          "name": "aspettativa",
+          "description": "il valore atteso di una grandezza"
+        },
+        "fr": {
+          "name": "espérance",
+          "description": "la valeur attendue d'une grandeur"
+        },
+        "es": {
+          "name": "esperanza",
+          "description": "el valor esperado de una magnitud"
+        },
+        "zh": {
+          "name": "期望",
+          "description": "某个量的期望值"
+        },
+        "ar": {
+          "name": "توقع",
+          "description": "القيمة المتوقعة لكمية ما"
+        }
+      }
     },
     {
       "name": "mortality",
-      "description": "the incidence of death in a population"
+      "description": "the incidence of death in a population",
+      "translations": {
+        "de": {
+          "name": "Sterblichkeit",
+          "description": "das Auftreten von Todesfällen in einer Bevölkerung"
+        },
+        "it": {
+          "name": "mortalità",
+          "description": "l'incidenza dei decessi in una popolazione"
+        },
+        "fr": {
+          "name": "mortalité",
+          "description": "l'incidence des décès dans une population"
+        },
+        "es": {
+          "name": "mortalidad",
+          "description": "la incidencia de las defunciones en una población"
+        },
+        "zh": {
+          "name": "死亡率",
+          "description": "人群中死亡的发生率"
+        },
+        "ar": {
+          "name": "معدل الوفيات",
+          "description": "معدل حدوث الوفاة في مجموعة سكانية"
+        }
+      }
     },
     {
       "name": "woman",
@@ -422,14 +2392,66 @@
     },
     {
       "name": "drinking",
-      "description": "suitable or intended for consumption as a drink"
+      "description": "suitable or intended for consumption as a drink",
+      "translations": {
+        "de": {
+          "name": "trinkbar",
+          "description": "geeignet oder bestimmt zum Verzehr als Getränk"
+        },
+        "it": {
+          "name": "potabile",
+          "description": "adatto o destinato al consumo come bevanda"
+        },
+        "fr": {
+          "name": "potable",
+          "description": "propre ou destiné à être consommé comme boisson"
+        },
+        "es": {
+          "name": "potable",
+          "description": "apto o destinado al consumo como bebida"
+        },
+        "zh": {
+          "name": "饮用",
+          "description": "适合或供作为饮品饮用的"
+        },
+        "ar": {
+          "name": "صالح للشرب",
+          "description": "صالح أو مخصص للاستهلاك كمشروب"
+        }
+      }
     },
     {
       "name": "mathematics"
     },
     {
       "name": "reading",
-      "description": "the skill of interpreting written text"
+      "description": "the skill of interpreting written text",
+      "translations": {
+        "de": {
+          "name": "Lesen",
+          "description": "die Fähigkeit, geschriebenen Text zu verstehen"
+        },
+        "it": {
+          "name": "lettura",
+          "description": "la capacità di interpretare un testo scritto"
+        },
+        "fr": {
+          "name": "lecture",
+          "description": "la capacité d'interpréter un texte écrit"
+        },
+        "es": {
+          "name": "lectura",
+          "description": "la habilidad de interpretar un texto escrito"
+        },
+        "zh": {
+          "name": "阅读",
+          "description": "理解书面文字的能力"
+        },
+        "ar": {
+          "name": "قراءة",
+          "description": "مهارة تفسير النص المكتوب"
+        }
+      }
     },
     {
       "name": "science"
@@ -446,27 +2468,183 @@
     },
     {
       "name": "S&P",
-      "description": "S&P Global Ratings, a credit rating agency"
+      "description": "S&P Global Ratings, a credit rating agency",
+      "translations": {
+        "de": {
+          "name": "S&P",
+          "description": "S&P Global Ratings, eine Ratingagentur"
+        },
+        "it": {
+          "name": "S&P",
+          "description": "S&P Global Ratings, un'agenzia di rating"
+        },
+        "fr": {
+          "name": "S&P",
+          "description": "S&P Global Ratings, une agence de notation"
+        },
+        "es": {
+          "name": "S&P",
+          "description": "S&P Global Ratings, una agencia de calificación crediticia"
+        },
+        "zh": {
+          "name": "S&P",
+          "description": "S&P Global Ratings，一家信用评级机构"
+        },
+        "ar": {
+          "name": "S&P",
+          "description": "S&P Global Ratings، وكالة تصنيف ائتماني"
+        }
+      }
     },
     {
       "name": "Fitch",
-      "description": "Fitch Ratings, a credit rating agency"
+      "description": "Fitch Ratings, a credit rating agency",
+      "translations": {
+        "de": {
+          "name": "Fitch",
+          "description": "Fitch Ratings, eine Ratingagentur"
+        },
+        "it": {
+          "name": "Fitch",
+          "description": "Fitch Ratings, un'agenzia di rating"
+        },
+        "fr": {
+          "name": "Fitch",
+          "description": "Fitch Ratings, une agence de notation"
+        },
+        "es": {
+          "name": "Fitch",
+          "description": "Fitch Ratings, una agencia de calificación crediticia"
+        },
+        "zh": {
+          "name": "Fitch",
+          "description": "Fitch Ratings，一家信用评级机构"
+        },
+        "ar": {
+          "name": "Fitch",
+          "description": "Fitch Ratings، وكالة تصنيف ائتماني"
+        }
+      }
     },
     {
       "name": "VBZ",
-      "description": "Verkehrsbetriebe Zürich, the public transport operator of the city"
+      "description": "Verkehrsbetriebe Zürich, the public transport operator of the city",
+      "translations": {
+        "de": {
+          "name": "VBZ",
+          "description": "Verkehrsbetriebe Zürich, der Betreiber des öffentlichen Verkehrs der Stadt"
+        },
+        "it": {
+          "name": "VBZ",
+          "description": "Verkehrsbetriebe Zürich, l'azienda di trasporto pubblico della città"
+        },
+        "fr": {
+          "name": "VBZ",
+          "description": "Verkehrsbetriebe Zürich, l'exploitant des transports publics de la ville"
+        },
+        "es": {
+          "name": "VBZ",
+          "description": "Verkehrsbetriebe Zürich, el operador del transporte público de la ciudad"
+        },
+        "zh": {
+          "name": "VBZ",
+          "description": "Verkehrsbetriebe Zürich，该市的公共交通运营商"
+        },
+        "ar": {
+          "name": "VBZ",
+          "description": "Verkehrsbetriebe Zürich، مشغل النقل العام في المدينة"
+        }
+      }
     },
     {
       "name": "ZVV",
-      "description": "Zürcher Verkehrsverbund, the transport network of the canton"
+      "description": "Zürcher Verkehrsverbund, the transport network of the canton",
+      "translations": {
+        "de": {
+          "name": "ZVV",
+          "description": "Zürcher Verkehrsverbund, das Verkehrsnetz des Kantons"
+        },
+        "it": {
+          "name": "ZVV",
+          "description": "Zürcher Verkehrsverbund, la rete dei trasporti del cantone"
+        },
+        "fr": {
+          "name": "ZVV",
+          "description": "Zürcher Verkehrsverbund, le réseau de transport du canton"
+        },
+        "es": {
+          "name": "ZVV",
+          "description": "Zürcher Verkehrsverbund, la red de transporte del cantón"
+        },
+        "zh": {
+          "name": "ZVV",
+          "description": "Zürcher Verkehrsverbund，该州的交通网络"
+        },
+        "ar": {
+          "name": "ZVV",
+          "description": "Zürcher Verkehrsverbund، شبكة النقل في الكانتون"
+        }
+      }
     },
     {
       "name": "RSF",
-      "description": "Reporters Without Borders, publisher of the World Press Freedom Index"
+      "description": "Reporters Without Borders, publisher of the World Press Freedom Index",
+      "translations": {
+        "de": {
+          "name": "RSF",
+          "description": "Reporter ohne Grenzen, Herausgeber der Rangliste der Pressefreiheit"
+        },
+        "it": {
+          "name": "RSF",
+          "description": "Reporter senza frontiere, editore dell'Indice mondiale della libertà di stampa"
+        },
+        "fr": {
+          "name": "RSF",
+          "description": "Reporters sans frontières, éditeur du Classement mondial de la liberté de la presse"
+        },
+        "es": {
+          "name": "RSF",
+          "description": "Reporteros sin Fronteras, editor de la Clasificación Mundial de la Libertad de Prensa"
+        },
+        "zh": {
+          "name": "RSF",
+          "description": "无国界记者，《世界新闻自由指数》的发布者"
+        },
+        "ar": {
+          "name": "RSF",
+          "description": "مراسلون بلا حدود، ناشر التصنيف العالمي لحرية الصحافة"
+        }
+      }
     },
     {
       "name": "GFCI 36",
-      "description": "the 36th edition of the Global Financial Centres Index"
+      "description": "the 36th edition of the Global Financial Centres Index",
+      "translations": {
+        "de": {
+          "name": "GFCI 36",
+          "description": "die 36. Ausgabe des Global Financial Centres Index"
+        },
+        "it": {
+          "name": "GFCI 36",
+          "description": "la 36ª edizione del Global Financial Centres Index"
+        },
+        "fr": {
+          "name": "GFCI 36",
+          "description": "la 36e édition du Global Financial Centres Index"
+        },
+        "es": {
+          "name": "GFCI 36",
+          "description": "la 36.ª edición del Global Financial Centres Index"
+        },
+        "zh": {
+          "name": "GFCI 36",
+          "description": "Global Financial Centres Index 第 36 期"
+        },
+        "ar": {
+          "name": "GFCI 36",
+          "description": "الإصدار السادس والثلاثون من Global Financial Centres Index"
+        }
+      }
     },
     {
       "name": "100"
@@ -475,21 +2653,93 @@
       "name": "point"
     },
     {
-      "name": "scale"
+      "name": "scale",
+      "translations": {
+        "de": {
+          "name": "Skala"
+        },
+        "it": {
+          "name": "scala"
+        },
+        "fr": {
+          "name": "échelle"
+        },
+        "es": {
+          "name": "escala"
+        },
+        "zh": {
+          "name": "量表"
+        },
+        "ar": {
+          "name": "مقياس"
+        }
+      }
     },
     {
       "name": "square"
     },
     {
       "name": "bit",
-      "description": "the smallest unit of digital information"
+      "description": "the smallest unit of digital information",
+      "translations": {
+        "de": {
+          "name": "Bit",
+          "description": "die kleinste Einheit digitaler Information"
+        },
+        "it": {
+          "name": "bit",
+          "description": "la più piccola unità di informazione digitale"
+        },
+        "fr": {
+          "name": "bit",
+          "description": "la plus petite unité d'information numérique"
+        },
+        "es": {
+          "name": "bit",
+          "description": "la unidad más pequeña de información digital"
+        },
+        "zh": {
+          "name": "比特",
+          "description": "数字信息的最小单位"
+        },
+        "ar": {
+          "name": "بت",
+          "description": "أصغر وحدة للمعلومات الرقمية"
+        }
+      }
     },
     {
       "name": "second"
     },
     {
       "name": "product",
-      "description": "the goods and services that are produced"
+      "description": "the goods and services that are produced",
+      "translations": {
+        "de": {
+          "name": "Produkt",
+          "description": "die Waren und Dienstleistungen, die produziert werden"
+        },
+        "it": {
+          "name": "prodotto",
+          "description": "i beni e i servizi che vengono prodotti"
+        },
+        "fr": {
+          "name": "produit",
+          "description": "les biens et services qui sont produits"
+        },
+        "es": {
+          "name": "producto",
+          "description": "los bienes y servicios que se producen"
+        },
+        "zh": {
+          "name": "产出",
+          "description": "所生产的商品和服务"
+        },
+        "ar": {
+          "name": "منتج",
+          "description": "السلع والخدمات التي يتم إنتاجها"
+        }
+      }
     },
     {
       "name": "domestic"
@@ -506,23 +2756,153 @@
     },
     {
       "name": "home",
-      "description": "a dwelling used by a person to live in"
+      "description": "a dwelling used by a person to live in",
+      "translations": {
+        "de": {
+          "name": "Zuhause",
+          "description": "eine Wohnung, die eine Person zum Wohnen nutzt"
+        },
+        "it": {
+          "name": "casa",
+          "description": "un'abitazione usata da una persona per viverci"
+        },
+        "fr": {
+          "name": "domicile",
+          "description": "un logement qu'une personne utilise pour y vivre"
+        },
+        "es": {
+          "name": "domicilio",
+          "description": "una vivienda que una persona usa para vivir"
+        },
+        "zh": {
+          "name": "家",
+          "description": "供人居住的住宅"
+        },
+        "ar": {
+          "name": "منزل",
+          "description": "مسكن يستخدمه شخص للعيش فيه"
+        }
+      }
     },
     {
       "name": "transport",
-      "description": "the movement of people or goods from one place to another"
+      "description": "the movement of people or goods from one place to another",
+      "translations": {
+        "de": {
+          "name": "Verkehr",
+          "description": "die Beförderung von Personen oder Gütern von einem Ort zu einem anderen"
+        },
+        "it": {
+          "name": "trasporto",
+          "description": "lo spostamento di persone o merci da un luogo a un altro"
+        },
+        "fr": {
+          "name": "transport",
+          "description": "le déplacement de personnes ou de marchandises d'un lieu à un autre"
+        },
+        "es": {
+          "name": "transporte",
+          "description": "el desplazamiento de personas o mercancías de un lugar a otro"
+        },
+        "zh": {
+          "name": "运输",
+          "description": "人员或货物从一地到另一地的移动"
+        },
+        "ar": {
+          "name": "مواصلات",
+          "description": "نقل الأشخاص أو البضائع من مكان إلى آخر"
+        }
+      }
     },
     {
       "name": "green",
-      "description": "qualifier: covered with vegetation"
+      "description": "qualifier: covered with vegetation",
+      "translations": {
+        "de": {
+          "name": "grün",
+          "description": "Qualifikator: mit Vegetation bedeckt"
+        },
+        "it": {
+          "name": "verde",
+          "description": "qualificatore: coperto di vegetazione"
+        },
+        "fr": {
+          "name": "vert",
+          "description": "qualificatif : couvert de végétation"
+        },
+        "es": {
+          "name": "verde",
+          "description": "calificador: cubierto de vegetación"
+        },
+        "zh": {
+          "name": "绿色",
+          "description": "限定词：被植被覆盖的"
+        },
+        "ar": {
+          "name": "أخضر",
+          "description": "مُحدِّد: مغطى بالنباتات"
+        }
+      }
     },
     {
       "name": "stay",
-      "description": "the time that a visitor spends at a place"
+      "description": "the time that a visitor spends at a place",
+      "translations": {
+        "de": {
+          "name": "Aufenthalt",
+          "description": "die Zeit, die ein Besucher an einem Ort verbringt"
+        },
+        "it": {
+          "name": "soggiorno",
+          "description": "il tempo che un visitatore trascorre in un luogo"
+        },
+        "fr": {
+          "name": "séjour",
+          "description": "le temps qu'un visiteur passe dans un lieu"
+        },
+        "es": {
+          "name": "estancia",
+          "description": "el tiempo que un visitante pasa en un lugar"
+        },
+        "zh": {
+          "name": "停留",
+          "description": "访客在某地度过的时间"
+        },
+        "ar": {
+          "name": "إقامة",
+          "description": "الوقت الذي يقضيه الزائر في مكان ما"
+        }
+      }
     },
     {
       "name": "overnight",
-      "description": "qualifier: lasting for one night"
+      "description": "qualifier: lasting for one night",
+      "translations": {
+        "de": {
+          "name": "über Nacht",
+          "description": "Qualifikator: eine Nacht dauernd"
+        },
+        "it": {
+          "name": "per una notte",
+          "description": "qualificatore: della durata di una notte"
+        },
+        "fr": {
+          "name": "d'une nuit",
+          "description": "qualificatif : d'une durée d'une nuit"
+        },
+        "es": {
+          "name": "de una noche",
+          "description": "calificador: que dura una noche"
+        },
+        "zh": {
+          "name": "过夜",
+          "description": "限定词：持续一晚的"
+        },
+        "ar": {
+          "name": "لليلة واحدة",
+          "description": "مُحدِّد: يستمر ليلة واحدة"
+        }
+      }
     },
     {
       "name": "quality",
@@ -533,26 +2913,156 @@
     },
     {
       "name": "development",
-      "description": "the process of growing or improving"
+      "description": "the process of growing or improving",
+      "translations": {
+        "de": {
+          "name": "Entwicklung",
+          "description": "der Prozess des Wachsens oder der Verbesserung"
+        },
+        "it": {
+          "name": "sviluppo",
+          "description": "il processo di crescita o di miglioramento"
+        },
+        "fr": {
+          "name": "développement",
+          "description": "le processus de croissance ou d'amélioration"
+        },
+        "es": {
+          "name": "desarrollo",
+          "description": "el proceso de crecimiento o de mejora"
+        },
+        "zh": {
+          "name": "发展",
+          "description": "成长或改善的过程"
+        },
+        "ar": {
+          "name": "تنمية",
+          "description": "عملية النمو أو التحسن"
+        }
+      }
     },
     {
       "name": "human"
     },
     {
       "name": "coefficient",
-      "description": "a number that describes a property of a system"
+      "description": "a number that describes a property of a system",
+      "translations": {
+        "de": {
+          "name": "Koeffizient",
+          "description": "eine Zahl, die eine Eigenschaft eines Systems beschreibt"
+        },
+        "it": {
+          "name": "coefficiente",
+          "description": "un numero che descrive una proprietà di un sistema"
+        },
+        "fr": {
+          "name": "coefficient",
+          "description": "un nombre qui décrit une propriété d'un système"
+        },
+        "es": {
+          "name": "coeficiente",
+          "description": "un número que describe una propiedad de un sistema"
+        },
+        "zh": {
+          "name": "系数",
+          "description": "描述系统某一特性的数值"
+        },
+        "ar": {
+          "name": "معامل",
+          "description": "عدد يصف خاصية من خصائص نظام ما"
+        }
+      }
     },
     {
       "name": "Gini",
-      "description": "Corrado Gini, the statistician who defined the coefficient"
+      "description": "Corrado Gini, the statistician who defined the coefficient",
+      "translations": {
+        "de": {
+          "name": "Gini",
+          "description": "Corrado Gini, der Statistiker, der den Koeffizienten definiert hat"
+        },
+        "it": {
+          "name": "Gini",
+          "description": "Corrado Gini, lo statistico che ha definito il coefficiente"
+        },
+        "fr": {
+          "name": "Gini",
+          "description": "Corrado Gini, le statisticien qui a défini le coefficient"
+        },
+        "es": {
+          "name": "Gini",
+          "description": "Corrado Gini, el estadístico que definió el coeficiente"
+        },
+        "zh": {
+          "name": "基尼",
+          "description": "科拉多·基尼（Corrado Gini），定义该系数的统计学家"
+        },
+        "ar": {
+          "name": "جيني",
+          "description": "كورادو جيني (Corrado Gini)، الإحصائي الذي عرّف المعامل"
+        }
+      }
     },
     {
       "name": "full‑time",
-      "description": "qualifier: with the complete regular working time"
+      "description": "qualifier: with the complete regular working time",
+      "translations": {
+        "de": {
+          "name": "Vollzeit",
+          "description": "Qualifikator: mit der vollen regulären Arbeitszeit"
+        },
+        "it": {
+          "name": "tempo pieno",
+          "description": "qualificatore: con l'intero orario di lavoro regolare"
+        },
+        "fr": {
+          "name": "temps plein",
+          "description": "qualificatif : avec la totalité du temps de travail régulier"
+        },
+        "es": {
+          "name": "tiempo completo",
+          "description": "calificador: con la jornada laboral regular completa"
+        },
+        "zh": {
+          "name": "全职",
+          "description": "限定词：按完整的正常工作时间"
+        },
+        "ar": {
+          "name": "دوام كامل",
+          "description": "مُحدِّد: بكامل وقت العمل المعتاد"
+        }
+      }
     },
     {
       "name": "equivalent",
-      "description": "the amount that corresponds to a reference amount"
+      "description": "the amount that corresponds to a reference amount",
+      "translations": {
+        "de": {
+          "name": "Äquivalent",
+          "description": "die Menge, die einer Referenzmenge entspricht"
+        },
+        "it": {
+          "name": "equivalente",
+          "description": "la quantità che corrisponde a una quantità di riferimento"
+        },
+        "fr": {
+          "name": "équivalent",
+          "description": "la quantité qui correspond à une quantité de référence"
+        },
+        "es": {
+          "name": "equivalente",
+          "description": "la cantidad que corresponde a una cantidad de referencia"
+        },
+        "zh": {
+          "name": "当量",
+          "description": "与参考量相对应的量"
+        },
+        "ar": {
+          "name": "مكافئ",
+          "description": "المقدار الذي يقابل مقدارًا مرجعيًا"
+        }
+      }
     },
     {
       "name": "GDP",
@@ -589,23 +3099,123 @@
     },
     {
       "name": "2020-2024",
-      "type": "time"
+      "type": "time",
+      "translations": {
+        "de": {
+          "name": "2020-2024"
+        },
+        "it": {
+          "name": "2020-2024"
+        },
+        "fr": {
+          "name": "2020-2024"
+        },
+        "es": {
+          "name": "2020-2024"
+        },
+        "zh": {
+          "name": "2020-2024"
+        },
+        "ar": {
+          "name": "2020-2024"
+        }
+      }
     },
     {
       "name": "2025-09",
-      "type": "time"
+      "type": "time",
+      "translations": {
+        "de": {
+          "name": "2025-09"
+        },
+        "it": {
+          "name": "2025-09"
+        },
+        "fr": {
+          "name": "2025-09"
+        },
+        "es": {
+          "name": "2025-09"
+        },
+        "zh": {
+          "name": "2025-09"
+        },
+        "ar": {
+          "name": "2025-09"
+        }
+      }
     },
     {
       "name": "2026-03",
-      "type": "time"
+      "type": "time",
+      "translations": {
+        "de": {
+          "name": "2026-03"
+        },
+        "it": {
+          "name": "2026-03"
+        },
+        "fr": {
+          "name": "2026-03"
+        },
+        "es": {
+          "name": "2026-03"
+        },
+        "zh": {
+          "name": "2026-03"
+        },
+        "ar": {
+          "name": "2026-03"
+        }
+      }
     },
     {
       "name": "2024-12-31",
-      "type": "time"
+      "type": "time",
+      "translations": {
+        "de": {
+          "name": "2024-12-31"
+        },
+        "it": {
+          "name": "2024-12-31"
+        },
+        "fr": {
+          "name": "2024-12-31"
+        },
+        "es": {
+          "name": "2024-12-31"
+        },
+        "zh": {
+          "name": "2024-12-31"
+        },
+        "ar": {
+          "name": "2024-12-31"
+        }
+      }
     },
     {
       "name": "2025-12-31",
-      "type": "time"
+      "type": "time",
+      "translations": {
+        "de": {
+          "name": "2025-12-31"
+        },
+        "it": {
+          "name": "2025-12-31"
+        },
+        "fr": {
+          "name": "2025-12-31"
+        },
+        "es": {
+          "name": "2025-12-31"
+        },
+        "zh": {
+          "name": "2025-12-31"
+        },
+        "ar": {
+          "name": "2025-12-31"
+        }
+      }
     },
     {
       "name": "franc"
@@ -615,7 +3225,33 @@
     },
     {
       "name": "economy",
-      "description": "the system by which the goods and services of a region are produced and traded"
+      "description": "the system by which the goods and services of a region are produced and traded",
+      "translations": {
+        "de": {
+          "name": "Wirtschaft",
+          "description": "das System, durch das die Waren und Dienstleistungen einer Region produziert und gehandelt werden"
+        },
+        "it": {
+          "name": "economia",
+          "description": "il sistema con cui i beni e i servizi di una regione vengono prodotti e scambiati"
+        },
+        "fr": {
+          "name": "économie",
+          "description": "le système par lequel les biens et services d'une région sont produits et échangés"
+        },
+        "es": {
+          "name": "economía",
+          "description": "el sistema mediante el cual se producen y comercian los bienes y servicios de una región"
+        },
+        "zh": {
+          "name": "经济体",
+          "description": "一个地区的商品和服务得以生产和交易的体系"
+        },
+        "ar": {
+          "name": "اقتصاد",
+          "description": "النظام الذي يتم من خلاله إنتاج السلع والخدمات في منطقة ما وتداولها"
+        }
+      }
     },
     {
       "name": "national"
@@ -625,20 +3261,118 @@
     },
     {
       "name": "multiplier",
-      "description": "a number by which another number is multiplied, e.g. the tax multiplier in percent of the simple tax"
+      "description": "a number by which another number is multiplied, e.g. the tax multiplier in percent of the simple tax",
+      "translations": {
+        "de": {
+          "name": "Multiplikator",
+          "description": "eine Zahl, mit der eine andere Zahl multipliziert wird, z. B. der Steuerfuß in Prozent der einfachen Steuer"
+        },
+        "it": {
+          "name": "moltiplicatore",
+          "description": "un numero per cui si moltiplica un altro numero, ad es. il moltiplicatore d'imposta in percentuale dell'imposta semplice"
+        },
+        "fr": {
+          "name": "multiplicateur",
+          "description": "un nombre par lequel on multiplie un autre nombre, p. ex. le coefficient fiscal en pour cent de l'impôt simple"
+        },
+        "es": {
+          "name": "multiplicador",
+          "description": "un número por el que se multiplica otro número, p. ej. el multiplicador fiscal en porcentaje del impuesto simple"
+        },
+        "zh": {
+          "name": "乘数",
+          "description": "用来乘以另一个数的数，例如以简单税额百分比表示的税率乘数"
+        },
+        "ar": {
+          "name": "مضاعف",
+          "description": "عدد يُضرب فيه عدد آخر، مثل مضاعف الضريبة بالنسبة المئوية من الضريبة البسيطة"
+        }
+      }
     },
     {
-      "name": "line"
+      "name": "line",
+      "translations": {
+        "de": {
+          "name": "Linie",
+          "description": "ein festgelegtes Niveau, das als Grenze dient"
+        },
+        "it": {
+          "name": "linea",
+          "description": "un livello fisso usato come limite"
+        },
+        "fr": {
+          "name": "ligne",
+          "description": "un niveau fixe utilisé comme limite"
+        },
+        "es": {
+          "name": "línea",
+          "description": "un nivel fijo utilizado como límite"
+        },
+        "zh": {
+          "name": "线路",
+          "description": "用作界限的固定水平"
+        },
+        "ar": {
+          "name": "خط",
+          "description": "مستوى ثابت يُستخدم حدًّا فاصلًا"
+        }
+      }
     },
     {
-      "name": "primary"
+      "name": "primary",
+      "translations": {
+        "de": {
+          "name": "primär"
+        },
+        "it": {
+          "name": "primario"
+        },
+        "fr": {
+          "name": "primaire"
+        },
+        "es": {
+          "name": "primario"
+        },
+        "zh": {
+          "name": "初级"
+        },
+        "ar": {
+          "name": "ابتدائي"
+        }
+      }
     },
     {
       "name": "speed"
     },
     {
       "name": "Eidgenössische Technische Hochschule",
-      "description": "the Swiss federal institute of technology, abbreviated ETH, in Zurich and as EPFL in Lausanne"
+      "description": "the Swiss federal institute of technology, abbreviated ETH, in Zurich and as EPFL in Lausanne",
+      "translations": {
+        "de": {
+          "name": "Eidgenössische Technische Hochschule",
+          "description": "die Eidgenössische Technische Hochschule, abgekürzt ETH, in Zürich und als EPFL in Lausanne"
+        },
+        "it": {
+          "name": "Politecnico federale",
+          "description": "il Politecnico federale svizzero, abbreviato ETH, a Zurigo e come EPFL a Losanna"
+        },
+        "fr": {
+          "name": "École polytechnique fédérale",
+          "description": "l'École polytechnique fédérale suisse, abrégée ETH, à Zurich et sous le nom d'EPFL à Lausanne"
+        },
+        "es": {
+          "name": "Escuela Politécnica Federal",
+          "description": "la Escuela Politécnica Federal suiza, abreviada ETH, en Zúrich y como EPFL en Lausana"
+        },
+        "zh": {
+          "name": "瑞士联邦理工学院",
+          "description": "瑞士联邦理工学院，在苏黎世简称 ETH，在洛桑简称 EPFL"
+        },
+        "ar": {
+          "name": "المعهد الفدرالي السويسري للتكنولوجيا",
+          "description": "المعهد الفدرالي السويسري للتكنولوجيا، ويُختصر ETH في زيورخ وEPFL في لوزان"
+        }
+      }
     }
   ],
   "triples": [
@@ -648,20 +3382,92 @@
       "verb": "of",
       "to": "carbon",
       "type": "measure_unit",
-      "description": "CO₂, main greenhouse gas"
+      "description": "CO₂, main greenhouse gas",
+      "translations": {
+        "de": {
+          "name": "Kohlendioxid",
+          "description": "CO₂, wichtigstes Treibhausgas"
+        },
+        "it": {
+          "name": "anidride carbonica",
+          "description": "CO₂, principale gas serra"
+        },
+        "fr": {
+          "name": "dioxyde de carbone",
+          "description": "CO₂, principal gaz à effet de serre"
+        },
+        "es": {
+          "name": "dióxido de carbono",
+          "description": "CO₂, principal gas de efecto invernadero"
+        },
+        "zh": {
+          "name": "二氧化碳",
+          "description": "CO₂，主要的温室气体"
+        },
+        "ar": {
+          "name": "ثاني أكسيد الكربون",
+          "description": "CO₂، غاز الدفيئة الرئيسي"
+        }
+      }
     },
     {
       "name": "point scale",
       "from": "scale",
       "verb": "of",
-      "to": "point"
+      "to": "point",
+      "translations": {
+        "de": {
+          "name": "Punkteskala"
+        },
+        "it": {
+          "name": "scala a punti"
+        },
+        "fr": {
+          "name": "échelle de points"
+        },
+        "es": {
+          "name": "escala de puntos"
+        },
+        "zh": {
+          "name": "分制"
+        },
+        "ar": {
+          "name": "مقياس نقاط"
+        }
+      }
     },
     {
       "name": "100 point scale",
       "from": "point scale",
       "verb": "with",
       "to": "100",
-      "description": "a measurement scale ranging from 0 to 100 points"
+      "description": "a measurement scale ranging from 0 to 100 points",
+      "translations": {
+        "de": {
+          "name": "100-Punkte-Skala",
+          "description": "eine Messskala von 0 bis 100 Punkten"
+        },
+        "it": {
+          "name": "scala a 100 punti",
+          "description": "una scala di misura che va da 0 a 100 punti"
+        },
+        "fr": {
+          "name": "échelle de 100 points",
+          "description": "une échelle de mesure allant de 0 à 100 points"
+        },
+        "es": {
+          "name": "escala de 100 puntos",
+          "description": "una escala de medida que va de 0 a 100 puntos"
+        },
+        "zh": {
+          "name": "百分制",
+          "description": "从 0 到 100 分的测量量表"
+        },
+        "ar": {
+          "name": "مقياس من 100 نقطة",
+          "description": "مقياس قياس يتراوح من 0 إلى 100 نقطة"
+        }
+      }
     },
     {
       "name": "Swiss franc",
@@ -696,7 +3502,33 @@
       ],
       "from": "density",
       "verb": "of",
-      "to": "population"
+      "to": "population",
+      "translations": {
+        "de": {
+          "name": "Bevölkerungsdichte",
+          "description": "Messung der Bevölkerung pro Flächen- oder Volumeneinheit"
+        },
+        "it": {
+          "name": "densità di popolazione",
+          "description": "misura della popolazione per unità di superficie o di volume"
+        },
+        "fr": {
+          "name": "densité de population",
+          "description": "mesure de la population par unité de surface ou de volume"
+        },
+        "es": {
+          "name": "densidad de población",
+          "description": "medida de la población por unidad de superficie o de volumen"
+        },
+        "zh": {
+          "name": "人口密度",
+          "description": "单位面积或单位体积内人口的度量"
+        },
+        "ar": {
+          "name": "كثافة سكانية",
+          "description": "قياس عدد السكان لكل وحدة مساحة أو حجم"
+        }
+      }
     },
     {
       "name": "foreign nationals",
@@ -720,7 +3552,27 @@
       "name": "median age",
       "from": "median",
       "verb": "of",
-      "to": "age"
+      "to": "age",
+      "translations": {
+        "de": {
+          "name": "Medianalter"
+        },
+        "it": {
+          "name": "età mediana"
+        },
+        "fr": {
+          "name": "âge médian"
+        },
+        "es": {
+          "name": "edad mediana"
+        },
+        "zh": {
+          "name": "年龄中位数"
+        },
+        "ar": {
+          "name": "عمر وسيط"
+        }
+      }
     },
     {
       "name": "square metre",
@@ -742,13 +3594,59 @@
       "verb": "per",
       "to": "second",
       "description": "unit of data rate",
-      "type": "measure_unit"
+      "type": "measure_unit",
+      "translations": {
+        "de": {
+          "name": "Bit pro Sekunde",
+          "description": "Einheit der Datenrate"
+        },
+        "it": {
+          "name": "bit al secondo",
+          "description": "unità di velocità di trasmissione dei dati"
+        },
+        "fr": {
+          "name": "bit par seconde",
+          "description": "unité de débit de données"
+        },
+        "es": {
+          "name": "bit por segundo",
+          "description": "unidad de tasa de datos"
+        },
+        "zh": {
+          "name": "比特每秒",
+          "description": "数据速率单位"
+        },
+        "ar": {
+          "name": "بت في الثانية",
+          "description": "وحدة معدل البيانات"
+        }
+      }
     },
     {
       "name": "domestic product",
       "from": "product",
       "verb": "kind of",
-      "to": "domestic"
+      "to": "domestic",
+      "translations": {
+        "de": {
+          "name": "Inlandsprodukt"
+        },
+        "it": {
+          "name": "prodotto interno"
+        },
+        "fr": {
+          "name": "produit intérieur"
+        },
+        "es": {
+          "name": "producto interno"
+        },
+        "zh": {
+          "name": "国内产出"
+        },
+        "ar": {
+          "name": "ناتج محلي"
+        }
+      }
     },
     {
       "name": "gross domestic product",
@@ -761,7 +3659,33 @@
           "name": "Gross_domestic_product",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Bruttoinlandsprodukt",
+          "description": "Gesamtmarktwert der produzierten Waren und Dienstleistungen"
+        },
+        "it": {
+          "name": "prodotto interno lordo",
+          "description": "valore di mercato totale dei beni e dei servizi prodotti"
+        },
+        "fr": {
+          "name": "produit intérieur brut",
+          "description": "valeur marchande totale des biens et services produits"
+        },
+        "es": {
+          "name": "producto interno bruto",
+          "description": "valor de mercado total de los bienes y servicios producidos"
+        },
+        "zh": {
+          "name": "国内生产毛额",
+          "description": "所生产商品和服务的市场总值"
+        },
+        "ar": {
+          "name": "إجمالي الناتج المحلي",
+          "description": "القيمة السوقية الإجمالية للسلع والخدمات المنتجة"
+        }
+      }
     },
     {
       "from": "GDP",
@@ -773,47 +3697,217 @@
       "from": "centre",
       "verb": "kind of",
       "to": "financial",
-      "description": "location with concentration of financial institutions"
+      "description": "location with concentration of financial institutions",
+      "translations": {
+        "de": {
+          "name": "Finanzplatz",
+          "description": "Standort mit einer Konzentration von Finanzinstituten"
+        },
+        "it": {
+          "name": "piazza finanziaria",
+          "description": "luogo con una concentrazione di istituzioni finanziarie"
+        },
+        "fr": {
+          "name": "place financière",
+          "description": "lieu de concentration d'institutions financières"
+        },
+        "es": {
+          "name": "centro financiero",
+          "description": "lugar con una concentración de instituciones financieras"
+        },
+        "zh": {
+          "name": "金融中心",
+          "description": "金融机构集中的地点"
+        },
+        "ar": {
+          "name": "مركز مالي",
+          "description": "موقع تتركز فيه المؤسسات المالية"
+        }
+      }
     },
     {
       "name": "second home",
       "from": "home",
       "verb": "kind of",
       "to": "second",
-      "description": "dwelling used other than as principal residence"
+      "description": "dwelling used other than as principal residence",
+      "translations": {
+        "de": {
+          "name": "Zweitwohnung",
+          "description": "Wohnung, die nicht als Hauptwohnsitz genutzt wird"
+        },
+        "it": {
+          "name": "seconda casa",
+          "description": "abitazione utilizzata non come residenza principale"
+        },
+        "fr": {
+          "name": "résidence secondaire",
+          "description": "logement utilisé autrement que comme résidence principale"
+        },
+        "es": {
+          "name": "segunda residencia",
+          "description": "vivienda utilizada no como residencia principal"
+        },
+        "zh": {
+          "name": "第二住所",
+          "description": "不作为主要住所使用的住宅"
+        },
+        "ar": {
+          "name": "منزل ثانٍ",
+          "description": "مسكن يُستخدم لغير الإقامة الرئيسية"
+        }
+      }
     },
     {
       "name": "public transport",
       "from": "transport",
       "verb": "kind of",
       "to": "public",
-      "description": "shared passenger transport available to general public"
+      "description": "shared passenger transport available to general public",
+      "translations": {
+        "de": {
+          "name": "öffentlicher Verkehr",
+          "description": "gemeinsam genutzter Personenverkehr, der der Allgemeinheit zur Verfügung steht"
+        },
+        "it": {
+          "name": "trasporto pubblico",
+          "description": "trasporto collettivo di passeggeri a disposizione del pubblico"
+        },
+        "fr": {
+          "name": "transports publics",
+          "description": "transport collectif de voyageurs accessible au grand public"
+        },
+        "es": {
+          "name": "transporte público",
+          "description": "transporte colectivo de pasajeros disponible para el público en general"
+        },
+        "zh": {
+          "name": "公共交通",
+          "description": "向公众开放的共享客运交通"
+        },
+        "ar": {
+          "name": "نقل عام",
+          "description": "نقل مشترك للركاب متاح لعامة الناس"
+        }
+      }
     },
     {
       "name": "green space",
       "from": "space",
       "verb": "kind of",
       "to": "green",
-      "description": "land covered with vegetation"
+      "description": "land covered with vegetation",
+      "translations": {
+        "de": {
+          "name": "Grünfläche",
+          "description": "mit Vegetation bedecktes Land"
+        },
+        "it": {
+          "name": "spazio verde",
+          "description": "terreno coperto di vegetazione"
+        },
+        "fr": {
+          "name": "espace vert",
+          "description": "terrain couvert de végétation"
+        },
+        "es": {
+          "name": "espacio verde",
+          "description": "terreno cubierto de vegetación"
+        },
+        "zh": {
+          "name": "绿地",
+          "description": "被植被覆盖的土地"
+        },
+        "ar": {
+          "name": "مساحة خضراء",
+          "description": "أرض مغطاة بالنباتات"
+        }
+      }
     },
     {
       "name": "overnight stay",
       "from": "stay",
       "verb": "kind of",
       "to": "overnight",
-      "description": "one night spent by a visitor in accommodation"
+      "description": "one night spent by a visitor in accommodation",
+      "translations": {
+        "de": {
+          "name": "Übernachtung",
+          "description": "eine Nacht, die ein Besucher in einer Unterkunft verbringt"
+        },
+        "it": {
+          "name": "pernottamento",
+          "description": "una notte trascorsa da un visitatore in un alloggio"
+        },
+        "fr": {
+          "name": "nuitée",
+          "description": "une nuit passée par un visiteur dans un hébergement"
+        },
+        "es": {
+          "name": "pernoctación",
+          "description": "una noche pasada por un visitante en un alojamiento"
+        },
+        "zh": {
+          "name": "过夜住宿",
+          "description": "访客在住宿场所度过的一晚"
+        },
+        "ar": {
+          "name": "مبيت",
+          "description": "ليلة يقضيها زائر في مكان إقامة"
+        }
+      }
     },
     {
       "from": "quality",
       "verb": "of",
       "to": "life",
-      "description": "general well‑being of individuals and societies"
+      "description": "general well‑being of individuals and societies",
+      "translations": {
+        "de": {
+          "description": "allgemeines Wohlbefinden von Individuen und Gesellschaften"
+        },
+        "it": {
+          "description": "benessere generale degli individui e delle società"
+        },
+        "fr": {
+          "description": "bien-être général des individus et des sociétés"
+        },
+        "es": {
+          "description": "bienestar general de las personas y las sociedades"
+        },
+        "zh": {
+          "description": "个人和社会的总体福祉"
+        },
+        "ar": {
+          "description": "الرفاه العام للأفراد والمجتمعات"
+        }
+      }
     },
     {
       "name": "human development",
       "from": "development",
       "verb": "of",
-      "to": "human"
+      "to": "human",
+      "translations": {
+        "de": {
+          "name": "menschliche Entwicklung"
+        },
+        "it": {
+          "name": "sviluppo umano"
+        },
+        "fr": {
+          "name": "développement humain"
+        },
+        "es": {
+          "name": "desarrollo humano"
+        },
+        "zh": {
+          "name": "人类发展"
+        },
+        "ar": {
+          "name": "تنمية بشرية"
+        }
+      }
     },
     {
       "name": "human development index",
@@ -826,7 +3920,33 @@
           "name": "Human_Development_Index",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Index der menschlichen Entwicklung",
+          "description": "zusammengesetzter Index der UNO aus Lebenserwartung, Bildung und Einkommen"
+        },
+        "it": {
+          "name": "indice di sviluppo umano",
+          "description": "indice composito dell'ONU di aspettativa di vita, istruzione e reddito"
+        },
+        "fr": {
+          "name": "indice de développement humain",
+          "description": "indice composite de l'ONU fondé sur l'espérance de vie, l'éducation et le revenu"
+        },
+        "es": {
+          "name": "índice de desarrollo humano",
+          "description": "índice compuesto de la ONU de esperanza de vida, educación e ingresos"
+        },
+        "zh": {
+          "name": "人类发展指数",
+          "description": "联合国由预期寿命、教育和收入构成的综合指数"
+        },
+        "ar": {
+          "name": "مؤشر التنمية البشرية",
+          "description": "مؤشر مركب للأمم المتحدة يجمع متوسط العمر المتوقع والتعليم والدخل"
+        }
+      }
     },
     {
       "name": "Gini coefficient",
@@ -839,14 +3959,66 @@
           "name": "Gini_coefficient",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Gini-Koeffizient",
+          "description": "Maß der statistischen Streuung für die Einkommens-/Vermögensungleichheit"
+        },
+        "it": {
+          "name": "coefficiente di Gini",
+          "description": "misura della dispersione statistica per la disuguaglianza di reddito/ricchezza"
+        },
+        "fr": {
+          "name": "coefficient de Gini",
+          "description": "mesure de la dispersion statistique pour l'inégalité de revenu/de patrimoine"
+        },
+        "es": {
+          "name": "coeficiente de Gini",
+          "description": "medida de la dispersión estadística para la desigualdad de ingresos/riqueza"
+        },
+        "zh": {
+          "name": "基尼系数",
+          "description": "衡量收入/财富不平等的统计离散度指标"
+        },
+        "ar": {
+          "name": "معامل جيني",
+          "description": "مقياس للتشتت الإحصائي لعدم المساواة في الدخل/الثروة"
+        }
+      }
     },
     {
       "name": "full‑time equivalent",
       "from": "equivalent",
       "verb": "of",
       "to": "full‑time",
-      "description": "standardised measure of workload"
+      "description": "standardised measure of workload",
+      "translations": {
+        "de": {
+          "name": "Vollzeitäquivalent",
+          "description": "standardisiertes Maß der Arbeitsbelastung"
+        },
+        "it": {
+          "name": "equivalente a tempo pieno",
+          "description": "misura standardizzata del carico di lavoro"
+        },
+        "fr": {
+          "name": "équivalent temps plein",
+          "description": "mesure normalisée de la charge de travail"
+        },
+        "es": {
+          "name": "equivalente a tiempo completo",
+          "description": "medida normalizada de la carga de trabajo"
+        },
+        "zh": {
+          "name": "全职当量",
+          "description": "标准化的工作量度量"
+        },
+        "ar": {
+          "name": "مكافئ الدوام الكامل",
+          "description": "مقياس موحد لعبء العمل"
+        }
+      }
     },
     {
       "name": "GDP per capita",
@@ -858,181 +4030,781 @@
       "name": "median monthly salary",
       "from": "salary",
       "verb": "per",
-      "to": "month"
+      "to": "month",
+      "translations": {
+        "de": {
+          "name": "monatlicher Medianlohn"
+        },
+        "it": {
+          "name": "stipendio mensile mediano"
+        },
+        "fr": {
+          "name": "salaire mensuel médian"
+        },
+        "es": {
+          "name": "salario mensual mediano"
+        },
+        "zh": {
+          "name": "月工资中位数"
+        },
+        "ar": {
+          "name": "راتب شهري وسيط"
+        }
+      }
     },
     {
       "name": "financial centre rank",
       "from": "rank",
       "verb": "of",
-      "to": "financial centre"
+      "to": "financial centre",
+      "translations": {
+        "de": {
+          "name": "Rang als Finanzplatz"
+        },
+        "it": {
+          "name": "rango della piazza finanziaria"
+        },
+        "fr": {
+          "name": "rang de la place financière"
+        },
+        "es": {
+          "name": "puesto del centro financiero"
+        },
+        "zh": {
+          "name": "金融中心名次"
+        },
+        "ar": {
+          "name": "مرتبة المركز المالي"
+        }
+      }
     },
     {
       "name": "median rent per m²",
       "from": "rent",
       "verb": "per",
-      "to": "square metre"
+      "to": "square metre",
+      "translations": {
+        "de": {
+          "name": "Medianmiete pro m²"
+        },
+        "it": {
+          "name": "affitto mediano per m²"
+        },
+        "fr": {
+          "name": "loyer médian par m²"
+        },
+        "es": {
+          "name": "alquiler mediano por m²"
+        },
+        "zh": {
+          "name": "每平方米租金中位数"
+        },
+        "ar": {
+          "name": "إيجار وسيط لكل m²"
+        }
+      }
     },
     {
       "name": "apartment price per m²",
       "from": "price",
       "verb": "per",
-      "to": "square metre"
+      "to": "square metre",
+      "translations": {
+        "de": {
+          "name": "Wohnungspreis pro m²"
+        },
+        "it": {
+          "name": "prezzo degli appartamenti per m²"
+        },
+        "fr": {
+          "name": "prix des appartements par m²"
+        },
+        "es": {
+          "name": "precio de los apartamentos por m²"
+        },
+        "zh": {
+          "name": "每平方米公寓价格"
+        },
+        "ar": {
+          "name": "سعر الشقة لكل m²"
+        }
+      }
     },
     {
       "name": "housing vacancy rate",
       "from": "vacancy",
       "verb": "of",
-      "to": "apartment"
+      "to": "apartment",
+      "translations": {
+        "de": {
+          "name": "Leerwohnungsziffer"
+        },
+        "it": {
+          "name": "tasso di abitazioni sfitte"
+        },
+        "fr": {
+          "name": "taux de logements vacants"
+        },
+        "es": {
+          "name": "tasa de desocupación de viviendas"
+        },
+        "zh": {
+          "name": "住房空置率"
+        },
+        "ar": {
+          "name": "معدل شغور المساكن"
+        }
+      }
     },
     {
       "name": "public transport punctuality",
       "from": "punctuality",
       "verb": "of",
-      "to": "public transport"
+      "to": "public transport",
+      "translations": {
+        "de": {
+          "name": "Pünktlichkeit des öffentlichen Verkehrs"
+        },
+        "it": {
+          "name": "puntualità del trasporto pubblico"
+        },
+        "fr": {
+          "name": "ponctualité des transports publics"
+        },
+        "es": {
+          "name": "puntualidad del transporte público"
+        },
+        "zh": {
+          "name": "公共交通准点率"
+        },
+        "ar": {
+          "name": "دقة مواعيد النقل العام"
+        }
+      }
     },
     {
       "name": "tram line",
       "from": "line",
       "verb": "of",
-      "to": "tram"
+      "to": "tram",
+      "translations": {
+        "de": {
+          "name": "Tramlinie"
+        },
+        "it": {
+          "name": "linea tranviaria"
+        },
+        "fr": {
+          "name": "ligne de tram"
+        },
+        "es": {
+          "name": "línea de tranvía"
+        },
+        "zh": {
+          "name": "有轨电车线路"
+        },
+        "ar": {
+          "name": "خط ترام"
+        }
+      }
     },
     {
       "name": "bus line",
       "from": "line",
       "verb": "of",
-      "to": "bus"
+      "to": "bus",
+      "translations": {
+        "de": {
+          "name": "Buslinie"
+        },
+        "it": {
+          "name": "linea di autobus"
+        },
+        "fr": {
+          "name": "ligne de bus"
+        },
+        "es": {
+          "name": "línea de autobús"
+        },
+        "zh": {
+          "name": "公共汽车线路"
+        },
+        "ar": {
+          "name": "خط حافلات"
+        }
+      }
     },
     {
       "name": "bicycle track",
       "from": "track",
       "verb": "of",
-      "to": "bicycle"
+      "to": "bicycle",
+      "translations": {
+        "de": {
+          "name": "Radweg"
+        },
+        "it": {
+          "name": "pista ciclabile"
+        },
+        "fr": {
+          "name": "piste cyclable"
+        },
+        "es": {
+          "name": "carril bici"
+        },
+        "zh": {
+          "name": "自行车道"
+        },
+        "ar": {
+          "name": "مسار للدراجات"
+        }
+      }
     },
     {
       "name": "doctors per 1000 inhabitants",
       "from": "doctor",
       "verb": "per",
-      "to": "inhabitant"
+      "to": "inhabitant",
+      "translations": {
+        "de": {
+          "name": "Ärzte pro 1000 Einwohner"
+        },
+        "it": {
+          "name": "medici per 1000 abitanti"
+        },
+        "fr": {
+          "name": "médecins pour 1000 habitants"
+        },
+        "es": {
+          "name": "médicos por cada 1000 habitantes"
+        },
+        "zh": {
+          "name": "每 1000 名居民医生数"
+        },
+        "ar": {
+          "name": "أطباء لكل 1000 ساكن"
+        }
+      }
     },
     {
       "name": "Lake Zurich",
       "from": "Zurich",
       "verb": "is a",
-      "to": "lake"
+      "to": "lake",
+      "translations": {
+        "de": {
+          "name": "Zürichsee"
+        },
+        "it": {
+          "name": "lago di Zurigo"
+        },
+        "fr": {
+          "name": "lac de Zurich"
+        },
+        "es": {
+          "name": "lago de Zúrich"
+        },
+        "zh": {
+          "name": "苏黎世湖"
+        },
+        "ar": {
+          "name": "بحيرة زيورخ"
+        }
+      }
     },
     {
       "name": "CO₂ emissions per capita",
       "from": "carbon dioxide",
       "verb": "per",
-      "to": "inhabitant"
+      "to": "inhabitant",
+      "translations": {
+        "de": {
+          "name": "CO₂-Emissionen pro Kopf"
+        },
+        "it": {
+          "name": "emissioni di CO₂ pro capite"
+        },
+        "fr": {
+          "name": "émissions de CO₂ par habitant"
+        },
+        "es": {
+          "name": "emisiones de CO₂ per cápita"
+        },
+        "zh": {
+          "name": "人均 CO₂ 排放量"
+        },
+        "ar": {
+          "name": "انبعاثات CO₂ للفرد"
+        }
+      }
     },
     {
       "name": "tax multiplier",
       "from": "multiplier",
       "verb": "of",
-      "to": "tax"
+      "to": "tax",
+      "translations": {
+        "de": {
+          "name": "Steuerfuß"
+        },
+        "it": {
+          "name": "moltiplicatore d'imposta"
+        },
+        "fr": {
+          "name": "coefficient fiscal"
+        },
+        "es": {
+          "name": "multiplicador fiscal"
+        },
+        "zh": {
+          "name": "税率乘数"
+        },
+        "ar": {
+          "name": "مضاعف الضريبة"
+        }
+      }
     },
     {
       "name": "AAA credit rating",
       "from": "rating",
       "verb": "of",
-      "to": "Zurich (canton)"
+      "to": "Zurich (canton)",
+      "translations": {
+        "de": {
+          "name": "AAA-Bonitätsrating"
+        },
+        "it": {
+          "name": "rating creditizio AAA"
+        },
+        "fr": {
+          "name": "notation de crédit AAA"
+        },
+        "es": {
+          "name": "calificación crediticia AAA"
+        },
+        "zh": {
+          "name": "AAA 信用评级"
+        },
+        "ar": {
+          "name": "تصنيف ائتماني AAA"
+        }
+      }
     },
     {
       "name": "annual tourist overnight stays",
       "from": "overnight stay",
       "verb": "per",
-      "to": "year"
+      "to": "year",
+      "translations": {
+        "de": {
+          "name": "jährliche touristische Übernachtungen"
+        },
+        "it": {
+          "name": "pernottamenti turistici annui"
+        },
+        "fr": {
+          "name": "nuitées touristiques annuelles"
+        },
+        "es": {
+          "name": "pernoctaciones turísticas anuales"
+        },
+        "zh": {
+          "name": "年度游客过夜数"
+        },
+        "ar": {
+          "name": "ليالي مبيت سياحية سنوية"
+        }
+      }
     },
     {
       "name": "homicide rate per 100 000",
       "from": "homicide",
       "verb": "per",
-      "to": "inhabitant"
+      "to": "inhabitant",
+      "translations": {
+        "de": {
+          "name": "Tötungsdeliktrate pro 100.000"
+        },
+        "it": {
+          "name": "tasso di omicidi per 100.000"
+        },
+        "fr": {
+          "name": "taux d'homicides pour 100 000"
+        },
+        "es": {
+          "name": "tasa de homicidios por cada 100 000"
+        },
+        "zh": {
+          "name": "每 100,000 人凶杀率"
+        },
+        "ar": {
+          "name": "معدل جرائم القتل لكل 100,000"
+        }
+      }
     },
     {
       "name": "quality of life rank",
       "from": "rank",
       "verb": "of",
-      "to": "quality of life"
+      "to": "quality of life",
+      "translations": {
+        "de": {
+          "name": "Rang der Lebensqualität"
+        },
+        "it": {
+          "name": "rango della qualità della vita"
+        },
+        "fr": {
+          "name": "rang de qualité de vie"
+        },
+        "es": {
+          "name": "puesto de calidad de vida"
+        },
+        "zh": {
+          "name": "生活质量名次"
+        },
+        "ar": {
+          "name": "مرتبة جودة الحياة"
+        }
+      }
     },
     {
       "name": "inbound commuters to Zurich (city)",
       "from": "commuter",
       "verb": "in",
-      "to": "Zurich (city)"
+      "to": "Zurich (city)",
+      "translations": {
+        "de": {
+          "name": "Zupendler nach Zürich (Stadt)"
+        },
+        "it": {
+          "name": "pendolari in entrata a Zurigo (città)"
+        },
+        "fr": {
+          "name": "pendulaires entrants à Zurich (ville)"
+        },
+        "es": {
+          "name": "viajeros pendulares entrantes a Zúrich (ciudad)"
+        },
+        "zh": {
+          "name": "流入苏黎世（城市）的通勤者"
+        },
+        "ar": {
+          "name": "متنقلون وافدون إلى زيورخ (مدينة)"
+        }
+      }
     },
     {
       "name": "outbound commuters from Zurich (city)",
       "from": "commuter",
       "verb": "of",
-      "to": "Zurich (city)"
+      "to": "Zurich (city)",
+      "translations": {
+        "de": {
+          "name": "Wegpendler aus Zürich (Stadt)"
+        },
+        "it": {
+          "name": "pendolari in uscita da Zurigo (città)"
+        },
+        "fr": {
+          "name": "pendulaires sortants de Zurich (ville)"
+        },
+        "es": {
+          "name": "viajeros pendulares salientes de Zúrich (ciudad)"
+        },
+        "zh": {
+          "name": "从苏黎世（城市）流出的通勤者"
+        },
+        "ar": {
+          "name": "متنقلون مغادرون من زيورخ (مدينة)"
+        }
+      }
     },
     {
       "name": "annual sunshine duration",
       "from": "sunshine",
       "verb": "per",
-      "to": "year"
+      "to": "year",
+      "translations": {
+        "de": {
+          "name": "jährliche Sonnenscheindauer"
+        },
+        "it": {
+          "name": "durata annua del soleggiamento"
+        },
+        "fr": {
+          "name": "durée annuelle d'ensoleillement"
+        },
+        "es": {
+          "name": "duración anual de la insolación"
+        },
+        "zh": {
+          "name": "年日照时数"
+        },
+        "ar": {
+          "name": "مدة سطوع الشمس السنوية"
+        }
+      }
     },
     {
       "name": "annual precipitation total",
       "from": "precipitation",
       "verb": "per",
-      "to": "year"
+      "to": "year",
+      "translations": {
+        "de": {
+          "name": "jährliche Niederschlagsmenge"
+        },
+        "it": {
+          "name": "precipitazioni totali annue"
+        },
+        "fr": {
+          "name": "cumul annuel des précipitations"
+        },
+        "es": {
+          "name": "precipitación total anual"
+        },
+        "zh": {
+          "name": "年降水总量"
+        },
+        "ar": {
+          "name": "إجمالي الهطول السنوي"
+        }
+      }
     },
     {
       "name": "service sector",
       "from": "sector",
       "verb": "kind of",
-      "to": "service"
+      "to": "service",
+      "translations": {
+        "de": {
+          "name": "Dienstleistungssektor"
+        },
+        "it": {
+          "name": "settore dei servizi"
+        },
+        "fr": {
+          "name": "secteur des services"
+        },
+        "es": {
+          "name": "sector de servicios"
+        },
+        "zh": {
+          "name": "服务业部门"
+        },
+        "ar": {
+          "name": "قطاع الخدمات"
+        }
+      }
     },
     {
       "name": "industry sector",
       "from": "sector",
       "verb": "kind of",
-      "to": "industry"
+      "to": "industry",
+      "translations": {
+        "de": {
+          "name": "Industriesektor"
+        },
+        "it": {
+          "name": "settore industriale"
+        },
+        "fr": {
+          "name": "secteur industriel"
+        },
+        "es": {
+          "name": "sector industrial"
+        },
+        "zh": {
+          "name": "工业部门"
+        },
+        "ar": {
+          "name": "قطاع الصناعة"
+        }
+      }
     },
     {
       "name": "agriculture sector",
       "from": "sector",
       "verb": "kind of",
-      "to": "agriculture"
+      "to": "agriculture",
+      "translations": {
+        "de": {
+          "name": "Landwirtschaftssektor"
+        },
+        "it": {
+          "name": "settore agricolo"
+        },
+        "fr": {
+          "name": "secteur agricole"
+        },
+        "es": {
+          "name": "sector agrícola"
+        },
+        "zh": {
+          "name": "农业部门"
+        },
+        "ar": {
+          "name": "قطاع الزراعة"
+        }
+      }
     },
     {
       "name": "average household size",
       "from": "inhabitant",
       "verb": "per",
-      "to": "household"
+      "to": "household",
+      "translations": {
+        "de": {
+          "name": "durchschnittliche Haushaltsgröße"
+        },
+        "it": {
+          "name": "dimensione media delle economie domestiche"
+        },
+        "fr": {
+          "name": "taille moyenne des ménages"
+        },
+        "es": {
+          "name": "tamaño medio del hogar"
+        },
+        "zh": {
+          "name": "平均住户规模"
+        },
+        "ar": {
+          "name": "متوسط حجم الأسرة المعيشية"
+        }
+      }
     },
     {
       "name": "annual births",
       "from": "birth",
       "verb": "per",
-      "to": "year"
+      "to": "year",
+      "translations": {
+        "de": {
+          "name": "jährliche Geburten"
+        },
+        "it": {
+          "name": "nascite annue"
+        },
+        "fr": {
+          "name": "naissances annuelles"
+        },
+        "es": {
+          "name": "nacimientos anuales"
+        },
+        "zh": {
+          "name": "年出生数"
+        },
+        "ar": {
+          "name": "ولادات سنوية"
+        }
+      }
     },
     {
       "name": "population growth",
       "from": "growth",
       "verb": "of",
-      "to": "population"
+      "to": "population",
+      "translations": {
+        "de": {
+          "name": "Bevölkerungswachstum"
+        },
+        "it": {
+          "name": "crescita della popolazione"
+        },
+        "fr": {
+          "name": "croissance de la population"
+        },
+        "es": {
+          "name": "crecimiento de la población"
+        },
+        "zh": {
+          "name": "人口增长"
+        },
+        "ar": {
+          "name": "نمو السكان"
+        }
+      }
     },
     {
       "name": "Zurich region",
       "from": "Zurich",
       "verb": "is a",
-      "to": "region"
+      "to": "region",
+      "translations": {
+        "de": {
+          "name": "Region Zürich"
+        },
+        "it": {
+          "name": "regione di Zurigo"
+        },
+        "fr": {
+          "name": "région de Zurich"
+        },
+        "es": {
+          "name": "región de Zúrich"
+        },
+        "zh": {
+          "name": "苏黎世地区"
+        },
+        "ar": {
+          "name": "إقليم زيورخ"
+        }
+      }
     },
     {
       "name": "number of parking spaces",
       "from": "space",
       "verb": "of",
-      "to": "parking"
+      "to": "parking",
+      "translations": {
+        "de": {
+          "name": "Anzahl Parkplätze"
+        },
+        "it": {
+          "name": "numero di posti auto"
+        },
+        "fr": {
+          "name": "nombre de places de stationnement"
+        },
+        "es": {
+          "name": "número de plazas de estacionamiento"
+        },
+        "zh": {
+          "name": "停车位数量"
+        },
+        "ar": {
+          "name": "عدد مواقف السيارات"
+        }
+      }
     },
     {
       "name": "fare zone",
       "from": "zone",
       "verb": "of",
-      "to": "fare"
+      "to": "fare",
+      "translations": {
+        "de": {
+          "name": "Tarifzone"
+        },
+        "it": {
+          "name": "zona tariffaria"
+        },
+        "fr": {
+          "name": "zone tarifaire"
+        },
+        "es": {
+          "name": "zona tarifaria"
+        },
+        "zh": {
+          "name": "票价区"
+        },
+        "ar": {
+          "name": "منطقة تعرفة"
+        }
+      }
     },
     {
       "name": "ETH Zurich",
@@ -1045,175 +4817,935 @@
       ],
       "from": "Eidgenössische Technische Hochschule",
       "verb": "of",
-      "to": "Zurich"
+      "to": "Zurich",
+      "translations": {
+        "de": {
+          "name": "ETH Zürich",
+          "description": "die Eidgenössische Technische Hochschule in Zürich"
+        },
+        "it": {
+          "name": "Politecnico federale di Zurigo",
+          "description": "il Politecnico federale svizzero di Zurigo"
+        },
+        "fr": {
+          "name": "École polytechnique fédérale de Zurich",
+          "description": "l'École polytechnique fédérale suisse de Zurich"
+        },
+        "es": {
+          "name": "Escuela Politécnica Federal de Zúrich",
+          "description": "la Escuela Politécnica Federal suiza en Zúrich"
+        },
+        "zh": {
+          "name": "苏黎世联邦理工学院",
+          "description": "位于苏黎世的瑞士联邦理工学院"
+        },
+        "ar": {
+          "name": "المعهد الفدرالي السويسري للتكنولوجيا في زيورخ",
+          "description": "المعهد الفدرالي السويسري للتكنولوجيا في زيورخ"
+        }
+      }
     },
     {
       "name": "university rank",
       "from": "rank",
       "verb": "of",
-      "to": "university"
+      "to": "university",
+      "translations": {
+        "de": {
+          "name": "Universitätsrang"
+        },
+        "it": {
+          "name": "rango dell'università"
+        },
+        "fr": {
+          "name": "rang de l'université"
+        },
+        "es": {
+          "name": "puesto de la universidad"
+        },
+        "zh": {
+          "name": "大学名次"
+        },
+        "ar": {
+          "name": "مرتبة الجامعة"
+        }
+      }
     },
     {
       "name": "number of patent applications per 10 000",
       "from": "patent",
       "verb": "in",
-      "to": "Zurich (city)"
+      "to": "Zurich (city)",
+      "translations": {
+        "de": {
+          "name": "Anzahl Patentanmeldungen pro 10.000"
+        },
+        "it": {
+          "name": "numero di domande di brevetto per 10.000"
+        },
+        "fr": {
+          "name": "nombre de demandes de brevet pour 10 000"
+        },
+        "es": {
+          "name": "número de solicitudes de patente por cada 10 000"
+        },
+        "zh": {
+          "name": "专利申请数（每 10,000）"
+        },
+        "ar": {
+          "name": "عدد طلبات براءات الاختراع لكل 10,000"
+        }
+      }
     },
     {
       "name": "legislative period",
       "from": "period",
       "verb": "of",
-      "to": "Gemeinderat"
+      "to": "Gemeinderat",
+      "translations": {
+        "de": {
+          "name": "Legislaturperiode"
+        },
+        "it": {
+          "name": "legislatura"
+        },
+        "fr": {
+          "name": "législature"
+        },
+        "es": {
+          "name": "legislatura"
+        },
+        "zh": {
+          "name": "立法任期"
+        },
+        "ar": {
+          "name": "ولاية تشريعية"
+        }
+      }
     },
     {
       "name": "Zurich agglomeration",
       "from": "Zurich",
       "verb": "is a",
-      "to": "agglomeration"
+      "to": "agglomeration",
+      "translations": {
+        "de": {
+          "name": "Agglomeration Zürich"
+        },
+        "it": {
+          "name": "agglomerazione di Zurigo"
+        },
+        "fr": {
+          "name": "agglomération de Zurich"
+        },
+        "es": {
+          "name": "aglomeración de Zúrich"
+        },
+        "zh": {
+          "name": "苏黎世都市区"
+        },
+        "ar": {
+          "name": "تجمع زيورخ الحضري"
+        }
+      }
     },
     {
       "name": "press freedom rank",
       "from": "rank",
       "verb": "of",
-      "to": "freedom"
+      "to": "freedom",
+      "translations": {
+        "de": {
+          "name": "Rang der Pressefreiheit"
+        },
+        "it": {
+          "name": "rango della libertà di stampa"
+        },
+        "fr": {
+          "name": "rang de la liberté de la presse"
+        },
+        "es": {
+          "name": "puesto de libertad de prensa"
+        },
+        "zh": {
+          "name": "新闻自由名次"
+        },
+        "ar": {
+          "name": "مرتبة حرية الصحافة"
+        }
+      }
     },
     {
       "name": "number of hotel beds",
       "from": "hotel",
       "verb": "in",
-      "to": "Zurich (city)"
+      "to": "Zurich (city)",
+      "translations": {
+        "de": {
+          "name": "Anzahl Hotelbetten"
+        },
+        "it": {
+          "name": "numero di posti letto in albergo"
+        },
+        "fr": {
+          "name": "nombre de lits d'hôtel"
+        },
+        "es": {
+          "name": "número de camas de hotel"
+        },
+        "zh": {
+          "name": "酒店床位数"
+        },
+        "ar": {
+          "name": "عدد أسرّة الفنادق"
+        }
+      }
     },
     {
       "name": "annual public transport trips per inhabitant",
       "from": "trip",
       "verb": "per",
-      "to": "inhabitant"
+      "to": "inhabitant",
+      "translations": {
+        "de": {
+          "name": "jährliche Fahrten im öffentlichen Verkehr pro Einwohner"
+        },
+        "it": {
+          "name": "viaggi annui con il trasporto pubblico per abitante"
+        },
+        "fr": {
+          "name": "trajets annuels en transports publics par habitant"
+        },
+        "es": {
+          "name": "viajes anuales en transporte público por habitante"
+        },
+        "zh": {
+          "name": "每位居民年度公共交通出行次数"
+        },
+        "ar": {
+          "name": "رحلات نقل عام سنوية لكل ساكن"
+        }
+      }
     },
     {
       "name": "life expectancy at birth",
       "from": "expectancy",
       "verb": "of",
-      "to": "birth"
+      "to": "birth",
+      "translations": {
+        "de": {
+          "name": "Lebenserwartung bei Geburt"
+        },
+        "it": {
+          "name": "aspettativa di vita alla nascita"
+        },
+        "fr": {
+          "name": "espérance de vie à la naissance"
+        },
+        "es": {
+          "name": "esperanza de vida al nacer"
+        },
+        "zh": {
+          "name": "出生时预期寿命"
+        },
+        "ar": {
+          "name": "متوسط العمر المتوقع عند الولادة"
+        }
+      }
     },
     {
       "name": "infant mortality per 1000 live births",
       "from": "mortality",
       "verb": "per",
-      "to": "birth"
+      "to": "birth",
+      "translations": {
+        "de": {
+          "name": "Säuglingssterblichkeit pro 1000 Lebendgeburten"
+        },
+        "it": {
+          "name": "mortalità infantile per 1000 nati vivi"
+        },
+        "fr": {
+          "name": "mortalité infantile pour 1000 naissances vivantes"
+        },
+        "es": {
+          "name": "mortalidad infantil por cada 1000 nacidos vivos"
+        },
+        "zh": {
+          "name": "每 1000 例活产婴儿死亡率"
+        },
+        "ar": {
+          "name": "وفيات الرضع لكل 1000 مولود حي"
+        }
+      }
     },
     {
       "name": "city employee",
       "from": "employee",
       "verb": "of",
-      "to": "city"
+      "to": "city",
+      "translations": {
+        "de": {
+          "name": "städtischer Mitarbeiter"
+        },
+        "it": {
+          "name": "dipendente comunale"
+        },
+        "fr": {
+          "name": "employé municipal"
+        },
+        "es": {
+          "name": "empleado municipal"
+        },
+        "zh": {
+          "name": "市政员工"
+        },
+        "ar": {
+          "name": "موظف بلدي"
+        }
+      }
     },
     {
       "name": "drinking water",
       "from": "water",
       "verb": "kind of",
-      "to": "drinking"
+      "to": "drinking",
+      "translations": {
+        "de": {
+          "name": "Trinkwasser"
+        },
+        "it": {
+          "name": "acqua potabile"
+        },
+        "fr": {
+          "name": "eau potable"
+        },
+        "es": {
+          "name": "agua potable"
+        },
+        "zh": {
+          "name": "饮用水"
+        },
+        "ar": {
+          "name": "مياه الشرب"
+        }
+      }
     },
     {
       "name": "megabit per second",
       "from": "bit per second",
       "verb": "scaled by",
-      "to": "million"
+      "to": "million",
+      "translations": {
+        "de": {
+          "name": "Megabit pro Sekunde"
+        },
+        "it": {
+          "name": "megabit al secondo"
+        },
+        "fr": {
+          "name": "mégabit par seconde"
+        },
+        "es": {
+          "name": "megabit por segundo"
+        },
+        "zh": {
+          "name": "兆比特每秒"
+        },
+        "ar": {
+          "name": "ميغابت في الثانية"
+        }
+      }
     },
     {
       "name": "sector (economy)",
       "description": "a distinct part of an economy, e.g. the service sector",
       "from": "sector",
       "verb": "must be one of",
-      "to": "economy"
+      "to": "economy",
+      "translations": {
+        "de": {
+          "name": "Sektor (Wirtschaft)",
+          "description": "ein abgegrenzter Teil einer Wirtschaft, z. B. der Dienstleistungssektor"
+        },
+        "it": {
+          "name": "settore (economia)",
+          "description": "una parte distinta di un'economia, ad es. il settore dei servizi"
+        },
+        "fr": {
+          "name": "secteur (économie)",
+          "description": "une partie distincte d'une économie, p. ex. le secteur des services"
+        },
+        "es": {
+          "name": "sector (economía)",
+          "description": "una parte diferenciada de una economía, p. ej. el sector de servicios"
+        },
+        "zh": {
+          "name": "部门（经济体）",
+          "description": "经济体中一个独立的组成部分，例如服务业部门"
+        },
+        "ar": {
+          "name": "قطاع (اقتصاد)",
+          "description": "جزء متميز من الاقتصاد، مثل قطاع الخدمات"
+        }
+      }
     }
   ],
   "sources": [
     {
       "name": "Statistik Stadt Zürich 2025",
       "description": "Statistisches Amt der Stadt Zürich, official key figures 2024/2025",
-      "url": "https://www.stadt-zuerich.ch/ssz.html"
+      "url": "https://www.stadt-zuerich.ch/ssz.html",
+      "translations": {
+        "de": {
+          "name": "Statistik Stadt Zürich 2025",
+          "description": "Statistisches Amt der Stadt Zürich, offizielle Kennzahlen 2024/2025"
+        },
+        "it": {
+          "name": "Statistik Stadt Zürich 2025",
+          "description": "Statistisches Amt der Stadt Zürich, cifre chiave ufficiali 2024/2025"
+        },
+        "fr": {
+          "name": "Statistik Stadt Zürich 2025",
+          "description": "Statistisches Amt der Stadt Zürich, chiffres clés officiels 2024/2025"
+        },
+        "es": {
+          "name": "Statistik Stadt Zürich 2025",
+          "description": "Statistisches Amt der Stadt Zürich, cifras clave oficiales 2024/2025"
+        },
+        "zh": {
+          "name": "Statistik Stadt Zürich 2025",
+          "description": "Statistisches Amt der Stadt Zürich，2024/2025 年官方关键数据"
+        },
+        "ar": {
+          "name": "Statistik Stadt Zürich 2025",
+          "description": "Statistisches Amt der Stadt Zürich، الأرقام الرئيسية الرسمية 2024/2025"
+        }
+      }
     },
     {
       "name": "BFS 2024",
       "description": "Swiss Federal Statistical Office, city statistics",
-      "url": "https://www.bfs.admin.ch"
+      "url": "https://www.bfs.admin.ch",
+      "translations": {
+        "de": {
+          "name": "BFS 2024",
+          "description": "Bundesamt für Statistik, Städtestatistik"
+        },
+        "it": {
+          "name": "BFS 2024",
+          "description": "Ufficio federale di statistica, statistica delle città"
+        },
+        "fr": {
+          "name": "BFS 2024",
+          "description": "Office fédéral de la statistique, statistique des villes"
+        },
+        "es": {
+          "name": "BFS 2024",
+          "description": "Oficina Federal de Estadística de Suiza, estadísticas urbanas"
+        },
+        "zh": {
+          "name": "BFS 2024",
+          "description": "瑞士联邦统计局，城市统计"
+        },
+        "ar": {
+          "name": "BFS 2024",
+          "description": "المكتب الفدرالي السويسري للإحصاء، إحصاءات المدن"
+        }
+      }
     },
     {
       "name": "Wikipedia Zurich",
       "description": "English Wikipedia entry for Zurich, data as at May 2026",
-      "url": "https://en.wikipedia.org/wiki/Z%C3%BCrich"
+      "url": "https://en.wikipedia.org/wiki/Z%C3%BCrich",
+      "translations": {
+        "de": {
+          "name": "Wikipedia Zurich",
+          "description": "Eintrag der englischen Wikipedia zu Zürich, Datenstand Mai 2026"
+        },
+        "it": {
+          "name": "Wikipedia Zurich",
+          "description": "voce della Wikipedia in inglese su Zurigo, dati aggiornati a maggio 2026"
+        },
+        "fr": {
+          "name": "Wikipedia Zurich",
+          "description": "article de Wikipédia en anglais sur Zurich, données à mai 2026"
+        },
+        "es": {
+          "name": "Wikipedia Zurich",
+          "description": "entrada de la Wikipedia en inglés sobre Zúrich, datos a mayo de 2026"
+        },
+        "zh": {
+          "name": "Wikipedia Zurich",
+          "description": "英文维基百科的苏黎世词条，数据截至 2026 年 5 月"
+        },
+        "ar": {
+          "name": "Wikipedia Zurich",
+          "description": "مدخل ويكيبيديا الإنجليزية عن زيورخ، البيانات حتى مايو 2026"
+        }
+      }
     },
     {
       "name": "Mercer 2025",
-      "description": "Mercer Quality of Living Survey 2025"
+      "description": "Mercer Quality of Living Survey 2025",
+      "translations": {
+        "de": {
+          "name": "Mercer 2025",
+          "description": "Mercer-Umfrage zur Lebensqualität 2025"
+        },
+        "it": {
+          "name": "Mercer 2025",
+          "description": "indagine Mercer sulla qualità della vita 2025"
+        },
+        "fr": {
+          "name": "Mercer 2025",
+          "description": "enquête Mercer sur la qualité de vie 2025"
+        },
+        "es": {
+          "name": "Mercer 2025",
+          "description": "encuesta Mercer sobre la calidad de vida 2025"
+        },
+        "zh": {
+          "name": "Mercer 2025",
+          "description": "Mercer 2025 年生活质量调查"
+        },
+        "ar": {
+          "name": "Mercer 2025",
+          "description": "مسح Mercer لجودة المعيشة 2025"
+        }
+      }
     },
     {
       "name": "Global Financial Centres Index 36",
       "description": "Z/Yen and China Development Institute, The Global Financial Centres Index 36, 24 September 2024: Zurich 17th with a rating of 722, behind New York, London and Hong Kong",
-      "url": "https://www.longfinance.net/documents/3907/GFCI_36_Report_2024.09.24_v1.1.pdf"
+      "url": "https://www.longfinance.net/documents/3907/GFCI_36_Report_2024.09.24_v1.1.pdf",
+      "translations": {
+        "de": {
+          "name": "Global Financial Centres Index 36",
+          "description": "Z/Yen und China Development Institute, The Global Financial Centres Index 36, 24. September 2024: Zürich auf Rang 17 mit einer Bewertung von 722, hinter New York, London und Hongkong"
+        },
+        "it": {
+          "name": "Global Financial Centres Index 36",
+          "description": "Z/Yen e China Development Institute, The Global Financial Centres Index 36, 24 settembre 2024: Zurigo 17ª con un punteggio di 722, dietro New York, Londra e Hong Kong"
+        },
+        "fr": {
+          "name": "Global Financial Centres Index 36",
+          "description": "Z/Yen et China Development Institute, The Global Financial Centres Index 36, 24 septembre 2024 : Zurich 17e avec une note de 722, derrière New York, Londres et Hong Kong"
+        },
+        "es": {
+          "name": "Global Financial Centres Index 36",
+          "description": "Z/Yen y China Development Institute, The Global Financial Centres Index 36, 24 de septiembre de 2024: Zúrich 17.ª con una puntuación de 722, por detrás de Nueva York, Londres y Hong Kong"
+        },
+        "zh": {
+          "name": "Global Financial Centres Index 36",
+          "description": "Z/Yen 和 China Development Institute，The Global Financial Centres Index 36，2024年9月24日：苏黎世以 722 分位列第 17，排在纽约、伦敦和香港之后"
+        },
+        "ar": {
+          "name": "Global Financial Centres Index 36",
+          "description": "Z/Yen وChina Development Institute، The Global Financial Centres Index 36، 24 سبتمبر 2024: زيورخ في المرتبة 17 بتقييم 722، بعد نيويورك ولندن وهونغ كونغ"
+        }
+      }
     },
     {
       "name": "BAK Economics 2025",
-      "description": "Regional economic estimates for Zurich"
+      "description": "Regional economic estimates for Zurich",
+      "translations": {
+        "de": {
+          "name": "BAK Economics 2025",
+          "description": "Regionale Wirtschaftsschätzungen für Zürich"
+        },
+        "it": {
+          "name": "BAK Economics 2025",
+          "description": "Stime economiche regionali per Zurigo"
+        },
+        "fr": {
+          "name": "BAK Economics 2025",
+          "description": "Estimations économiques régionales pour Zurich"
+        },
+        "es": {
+          "name": "BAK Economics 2025",
+          "description": "Estimaciones económicas regionales para Zúrich"
+        },
+        "zh": {
+          "name": "BAK Economics 2025",
+          "description": "苏黎世的区域经济估算"
+        },
+        "ar": {
+          "name": "BAK Economics 2025",
+          "description": "تقديرات اقتصادية إقليمية لزيورخ"
+        }
+      }
     },
     {
       "name": "OECD",
       "description": "Organisation for Economic Co-operation and Development, PISA 2022 results",
-      "url": "https://www.oecd.org"
+      "url": "https://www.oecd.org",
+      "translations": {
+        "de": {
+          "name": "OECD",
+          "description": "Organisation für wirtschaftliche Zusammenarbeit und Entwicklung, PISA-Ergebnisse 2022"
+        },
+        "it": {
+          "name": "OECD",
+          "description": "Organizzazione per la cooperazione e lo sviluppo economico, risultati PISA 2022"
+        },
+        "fr": {
+          "name": "OECD",
+          "description": "Organisation de coopération et de développement économiques, résultats PISA 2022"
+        },
+        "es": {
+          "name": "OECD",
+          "description": "Organización para la Cooperación y el Desarrollo Económicos, resultados de PISA 2022"
+        },
+        "zh": {
+          "name": "OECD",
+          "description": "经济合作与发展组织，PISA 2022 结果"
+        },
+        "ar": {
+          "name": "OECD",
+          "description": "منظمة التعاون الاقتصادي والتنمية، نتائج PISA 2022"
+        }
+      }
     },
     {
       "name": "MeteoSwiss",
       "description": "Federal Office of Meteorology and Climatology, Zurich climate normals",
-      "url": "https://www.meteoswiss.admin.ch"
+      "url": "https://www.meteoswiss.admin.ch",
+      "translations": {
+        "de": {
+          "name": "MeteoSchweiz",
+          "description": "Bundesamt für Meteorologie und Klimatologie, Klimanormwerte Zürich"
+        },
+        "it": {
+          "name": "MeteoSvizzera",
+          "description": "Ufficio federale di meteorologia e climatologia, valori climatici normali di Zurigo"
+        },
+        "fr": {
+          "name": "MétéoSuisse",
+          "description": "Office fédéral de météorologie et de climatologie, normes climatologiques de Zurich"
+        },
+        "es": {
+          "name": "MeteoSwiss",
+          "description": "Oficina Federal de Meteorología y Climatología, normales climatológicas de Zúrich"
+        },
+        "zh": {
+          "name": "MeteoSwiss",
+          "description": "瑞士联邦气象和气候办公室，苏黎世气候标准值"
+        },
+        "ar": {
+          "name": "MeteoSwiss",
+          "description": "المكتب الفدرالي للأرصاد الجوية وعلم المناخ، المعدلات المناخية لزيورخ"
+        }
+      }
     },
     {
       "name": "S&P/Fitch",
-      "description": "Standard & Poor's and Fitch Ratings sovereign and sub-sovereign credit ratings"
+      "description": "Standard & Poor's and Fitch Ratings sovereign and sub-sovereign credit ratings",
+      "translations": {
+        "de": {
+          "name": "S&P/Fitch",
+          "description": "Bonitätsratings von Standard & Poor's und Fitch Ratings für Staaten und subnationale Gebietskörperschaften"
+        },
+        "it": {
+          "name": "S&P/Fitch",
+          "description": "rating creditizi sovrani e sub-sovrani di Standard & Poor's e Fitch Ratings"
+        },
+        "fr": {
+          "name": "S&P/Fitch",
+          "description": "notations de crédit souveraines et sous-souveraines de Standard & Poor's et Fitch Ratings"
+        },
+        "es": {
+          "name": "S&P/Fitch",
+          "description": "calificaciones crediticias soberanas y subsoberanas de Standard & Poor's y Fitch Ratings"
+        },
+        "zh": {
+          "name": "S&P/Fitch",
+          "description": "Standard & Poor's 和 Fitch Ratings 的主权及次主权信用评级"
+        },
+        "ar": {
+          "name": "S&P/Fitch",
+          "description": "التصنيفات الائتمانية السيادية ودون السيادية الصادرة عن Standard & Poor's وFitch Ratings"
+        }
+      }
     },
     {
       "name": "EIU",
       "description": "Economist Intelligence Unit, Democracy Index 2024",
-      "url": "https://www.eiu.com"
+      "url": "https://www.eiu.com",
+      "translations": {
+        "de": {
+          "name": "EIU",
+          "description": "Economist Intelligence Unit, Demokratieindex 2024"
+        },
+        "it": {
+          "name": "EIU",
+          "description": "Economist Intelligence Unit, indice di democrazia 2024"
+        },
+        "fr": {
+          "name": "EIU",
+          "description": "Economist Intelligence Unit, indice de démocratie 2024"
+        },
+        "es": {
+          "name": "EIU",
+          "description": "Economist Intelligence Unit, índice de democracia 2024"
+        },
+        "zh": {
+          "name": "EIU",
+          "description": "Economist Intelligence Unit，2024 年民主指数"
+        },
+        "ar": {
+          "name": "EIU",
+          "description": "Economist Intelligence Unit، مؤشر الديمقراطية 2024"
+        }
+      }
     },
     {
       "name": "UNDP",
       "description": "United Nations Development Programme, Human Development Index",
-      "url": "https://hdr.undp.org"
+      "url": "https://hdr.undp.org",
+      "translations": {
+        "de": {
+          "name": "UNDP",
+          "description": "Entwicklungsprogramm der Vereinten Nationen, Index der menschlichen Entwicklung"
+        },
+        "it": {
+          "name": "UNDP",
+          "description": "Programma delle Nazioni Unite per lo sviluppo, indice di sviluppo umano"
+        },
+        "fr": {
+          "name": "UNDP",
+          "description": "Programme des Nations unies pour le développement, indice de développement humain"
+        },
+        "es": {
+          "name": "UNDP",
+          "description": "Programa de las Naciones Unidas para el Desarrollo, índice de desarrollo humano"
+        },
+        "zh": {
+          "name": "UNDP",
+          "description": "联合国开发计划署，人类发展指数"
+        },
+        "ar": {
+          "name": "UNDP",
+          "description": "برنامج الأمم المتحدة الإنمائي، مؤشر التنمية البشرية"
+        }
+      }
     },
     {
       "name": "Ookla",
       "description": "Ookla Speedtest global broadband and mobile speed data",
-      "url": "https://www.speedtest.net/global-index"
+      "url": "https://www.speedtest.net/global-index",
+      "translations": {
+        "de": {
+          "name": "Ookla",
+          "description": "weltweite Breitband- und Mobilfunk-Geschwindigkeitsdaten von Ookla Speedtest"
+        },
+        "it": {
+          "name": "Ookla",
+          "description": "dati globali di Ookla Speedtest sulla velocità della banda larga e della rete mobile"
+        },
+        "fr": {
+          "name": "Ookla",
+          "description": "données mondiales d'Ookla Speedtest sur les débits du haut débit fixe et mobile"
+        },
+        "es": {
+          "name": "Ookla",
+          "description": "datos mundiales de Ookla Speedtest sobre la velocidad de la banda ancha y la red móvil"
+        },
+        "zh": {
+          "name": "Ookla",
+          "description": "Ookla Speedtest 全球宽带和移动网络速度数据"
+        },
+        "ar": {
+          "name": "Ookla",
+          "description": "بيانات Ookla Speedtest العالمية لسرعات النطاق العريض والهاتف المحمول"
+        }
+      }
     },
     {
       "name": "Numbeo",
       "description": "Numbeo crowd-sourced quality of life and safety index database",
-      "url": "https://www.numbeo.com"
+      "url": "https://www.numbeo.com",
+      "translations": {
+        "de": {
+          "name": "Numbeo",
+          "description": "durch Crowdsourcing erstellte Numbeo-Datenbank mit Indizes zu Lebensqualität und Sicherheit"
+        },
+        "it": {
+          "name": "Numbeo",
+          "description": "database Numbeo di indici sulla qualità della vita e sulla sicurezza basato sul crowdsourcing"
+        },
+        "fr": {
+          "name": "Numbeo",
+          "description": "base de données participative Numbeo d'indices de qualité de vie et de sécurité"
+        },
+        "es": {
+          "name": "Numbeo",
+          "description": "base de datos colaborativa de Numbeo con índices de calidad de vida y seguridad"
+        },
+        "zh": {
+          "name": "Numbeo",
+          "description": "Numbeo 众包的生活质量和安全指数数据库"
+        },
+        "ar": {
+          "name": "Numbeo",
+          "description": "قاعدة بيانات Numbeo لمؤشرات جودة الحياة والسلامة القائمة على التعهيد الجماعي"
+        }
+      }
     },
     {
       "name": "RSF",
       "description": "Reporters Without Borders, World Press Freedom Index 2025",
-      "url": "https://rsf.org"
+      "url": "https://rsf.org",
+      "translations": {
+        "de": {
+          "name": "RSF",
+          "description": "Reporter ohne Grenzen, Rangliste der Pressefreiheit 2025"
+        },
+        "it": {
+          "name": "RSF",
+          "description": "Reporter senza frontiere, Indice mondiale della libertà di stampa 2025"
+        },
+        "fr": {
+          "name": "RSF",
+          "description": "Reporters sans frontières, Classement mondial de la liberté de la presse 2025"
+        },
+        "es": {
+          "name": "RSF",
+          "description": "Reporteros sin Fronteras, Clasificación Mundial de la Libertad de Prensa 2025"
+        },
+        "zh": {
+          "name": "RSF",
+          "description": "无国界记者，2025 年世界新闻自由指数"
+        },
+        "ar": {
+          "name": "RSF",
+          "description": "مراسلون بلا حدود، التصنيف العالمي لحرية الصحافة 2025"
+        }
+      }
     },
     {
       "name": "VBZ",
       "description": "Verkehrsbetriebe Zürich, the public transport operator of the city of Zurich",
-      "url": "https://www.vbz.ch"
+      "url": "https://www.vbz.ch",
+      "translations": {
+        "de": {
+          "name": "VBZ",
+          "description": "Verkehrsbetriebe Zürich, der Betreiber des öffentlichen Verkehrs der Stadt Zürich"
+        },
+        "it": {
+          "name": "VBZ",
+          "description": "Verkehrsbetriebe Zürich, l'azienda di trasporto pubblico della città di Zurigo"
+        },
+        "fr": {
+          "name": "VBZ",
+          "description": "Verkehrsbetriebe Zürich, l'exploitant des transports publics de la ville de Zurich"
+        },
+        "es": {
+          "name": "VBZ",
+          "description": "Verkehrsbetriebe Zürich, el operador del transporte público de la ciudad de Zúrich"
+        },
+        "zh": {
+          "name": "VBZ",
+          "description": "Verkehrsbetriebe Zürich，苏黎世市的公共交通运营商"
+        },
+        "ar": {
+          "name": "VBZ",
+          "description": "Verkehrsbetriebe Zürich، مشغل النقل العام في مدينة زيورخ"
+        }
+      }
     },
     {
       "name": "ZVV",
       "description": "Zürcher Verkehrsverbund, the public transport network of the canton of Zurich",
-      "url": "https://www.zvv.ch"
+      "url": "https://www.zvv.ch",
+      "translations": {
+        "de": {
+          "name": "ZVV",
+          "description": "Zürcher Verkehrsverbund, das Netz des öffentlichen Verkehrs des Kantons Zürich"
+        },
+        "it": {
+          "name": "ZVV",
+          "description": "Zürcher Verkehrsverbund, la rete del trasporto pubblico del cantone di Zurigo"
+        },
+        "fr": {
+          "name": "ZVV",
+          "description": "Zürcher Verkehrsverbund, le réseau de transports publics du canton de Zurich"
+        },
+        "es": {
+          "name": "ZVV",
+          "description": "Zürcher Verkehrsverbund, la red de transporte público del cantón de Zúrich"
+        },
+        "zh": {
+          "name": "ZVV",
+          "description": "Zürcher Verkehrsverbund，苏黎世州的公共交通网络"
+        },
+        "ar": {
+          "name": "ZVV",
+          "description": "Zürcher Verkehrsverbund، شبكة النقل العام في كانتون زيورخ"
+        }
+      }
     },
     {
       "name": "QS",
       "description": "QS World University Rankings 2025",
-      "url": "https://www.topuniversities.com"
+      "url": "https://www.topuniversities.com",
+      "translations": {
+        "de": {
+          "name": "QS",
+          "description": "QS-Weltuniversitätsranking 2025"
+        },
+        "it": {
+          "name": "QS",
+          "description": "classifica mondiale delle università QS 2025"
+        },
+        "fr": {
+          "name": "QS",
+          "description": "classement mondial des universités QS 2025"
+        },
+        "es": {
+          "name": "QS",
+          "description": "clasificación mundial de universidades QS 2025"
+        },
+        "zh": {
+          "name": "QS",
+          "description": "QS 世界大学排名 2025"
+        },
+        "ar": {
+          "name": "QS",
+          "description": "تصنيف QS العالمي للجامعات 2025"
+        }
+      }
     },
     {
       "name": "EPO",
       "description": "European Patent Office, patent applications statistics",
-      "url": "https://www.epo.org"
+      "url": "https://www.epo.org",
+      "translations": {
+        "de": {
+          "name": "EPO",
+          "description": "Europäisches Patentamt, Statistik der Patentanmeldungen"
+        },
+        "it": {
+          "name": "EPO",
+          "description": "Ufficio europeo dei brevetti, statistiche sulle domande di brevetto"
+        },
+        "fr": {
+          "name": "EPO",
+          "description": "Office européen des brevets, statistiques des demandes de brevet"
+        },
+        "es": {
+          "name": "EPO",
+          "description": "Oficina Europea de Patentes, estadísticas de solicitudes de patente"
+        },
+        "zh": {
+          "name": "EPO",
+          "description": "欧洲专利局，专利申请统计"
+        },
+        "ar": {
+          "name": "EPO",
+          "description": "المكتب الأوروبي للبراءات، إحصاءات طلبات البراءات"
+        }
+      }
     }
   ],
   "values": [

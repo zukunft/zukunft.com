@@ -95,9 +95,6 @@ class source extends sandbox_code_id
     const string VIEW_ADD = views::SOURCE_ADD;
     const string VIEW_EDIT = views::SOURCE_EDIT;
     const string VIEW_DEL = views::SOURCE_DEL;
-    const int VIEW_ADD_ID = views::SOURCE_ADD_ID;
-    const int VIEW_EDIT_ID = views::SOURCE_EDIT_ID;
-    const int VIEW_DEL_ID = views::SOURCE_DEL_ID;
 
     // crud message id
     const msg_id MSG_ADD = msg_id::SOURCE_ADD;
@@ -339,7 +336,7 @@ class source extends sandbox_code_id
     function name_link(
         array  $url_arr = [],
         string $style = '',
-        int $msk_id = views::SOURCE_ID,
+        int|string $msk_id = views::SOURCE,
         string $base_url = ''
     ): string
     {

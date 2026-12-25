@@ -137,6 +137,15 @@ class wikidata_import
 
     /**
      * @param array $url_arr the url vars of the preview page
+     * @return bool true if the url names the phrase or the wikidata id of the preview, false e.g. for a typed url
+     */
+    function has_item(array $url_arr): bool
+    {
+        return $this->request_vars($url_arr) != [];
+    }
+
+    /**
+     * @param array $url_arr the url vars of the preview page
      * @return array the url vars of the api call: the phrase or the wikidata id, empty if the url names none
      */
     private function request_vars(array $url_arr): array
@@ -313,7 +322,7 @@ class wikidata_import
         global $mtr;
         $html = new html_base();
         $result = $html->form_start(self::FORM_NAME);
-        $result .= $html->form_hidden(url_var::MASK, (string)views::IMPORT_PREVIEW_ID, self::FORM_NAME);
+        $result .= $html->form_view_hidden(views::IMPORT_PREVIEW, self::FORM_NAME);
         foreach ($this->request_vars($url_arr) as $key => $val) {
             $result .= $html->form_hidden($key, (string)$val, self::FORM_NAME);
         }
@@ -343,8 +352,8 @@ class wikidata_import
         $result = $html->form_start(self::FORM_NAME);
         $result .= $html->form_field(url_var::EXTERNAL_KEY, msg_id::WIKIDATA_ID_FIELD, '', html_base::INPUT_TEXT,
             '', '', self::FORM_NAME);
-        $result .= $html->form_hidden(url_var::MASK, (string)views::IMPORT_PREVIEW_ID, self::FORM_NAME);
-        $result .= $html->form_hidden(url_var::BACK . url_var::MASK, (string)views::IMPORT_WIKIDATA_ID, self::FORM_NAME);
+        $result .= $html->form_view_hidden(views::IMPORT_PREVIEW, self::FORM_NAME);
+        $result .= $html->form_view_hidden(views::IMPORT_WIKIDATA, self::FORM_NAME, url_var::BACK);
         // no submit name, because the button only opens the preview, which writes nothing
         $result .= $html->button_bs($mtr->txt(msg_id::IMPORT_PREVIEW_SHOW));
         $result .= $html->form_end();

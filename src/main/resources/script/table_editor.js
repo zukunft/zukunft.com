@@ -202,8 +202,8 @@
     const SPEC = [
         {
             group: "columns", open: true, fields: [
-                {key: "column_level", type: "select", options: ["mayor", "main", "minor", "all"]},
-                {key: "column_mayor", tier: "mayor", type: "tokens", wide: true},
+                {key: "column_level", type: "select", options: ["major", "main", "minor", "all"]},
+                {key: "column_major", tier: "major", type: "tokens", wide: true},
                 {key: "column_main", tier: "main", type: "tokens", wide: true}
             ]
         },
@@ -429,7 +429,7 @@
         return result;
     }
 
-    /* the own columns of the tier in their order e.g. 2024 and 2025 for mayor */
+    /* the own columns of the tier in their order e.g. 2024 and 2025 for major */
     function seedColumns(tier) {
         const colTrp = tripleOf(phraseName, VERB.has, COLUMN_KEYWORD);
         let result = [];
@@ -1035,7 +1035,7 @@
         return result;
     }
 
-    /* the tier of an own column as the triple from the column item to the tier e.g. mayor */
+    /* the tier of an own column as the triple from the column item to the tier e.g. major */
     function writeTier(out, itemName, tier, tiers) {
         const savedTier = TRIPLES.find(function (t) {
             return t.from === itemName && t.verb === VERB.has && tiers.some(function (f) {
@@ -1757,7 +1757,7 @@
     /* ---------- column selection ---------- */
     function activeColumns() {
         const lv = view.columns.column_level;
-        let cols = parseList(view.columns.column_mayor);
+        let cols = parseList(view.columns.column_major);
         if (lv === "main" || lv === "minor" || lv === "all") {
             cols = cols.concat(parseList(view.columns.column_main));
         }

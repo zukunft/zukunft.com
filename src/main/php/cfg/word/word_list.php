@@ -127,6 +127,9 @@ use Zukunft\ZukunftCom\main\php\shared\const\fields\triple_fields;
 
 class word_list extends sandbox_list_named
 {
+    // the warning of a search for linked words that is started without any word
+    const string EMPTY_SEARCH = 'The word list is empty, so nothing could be found';
+
     // $lst of base_list is the array of the loaded word objects
     // (key is at the moment the database id, but it looks like this has no advantages,
     // so a normal 0 to n order could have more advantages)
@@ -410,7 +413,7 @@ class word_list extends sandbox_list_named
         $qp = $this->load_sql($sc);
         $join_field = '';
         if ($this->count() <= 0) {
-            log_warning('The word list is empty, so nothing could be found', self::class . "->load_sql_by_linked_type");
+            log_warning(self::EMPTY_SEARCH, self::class . "->load_sql_by_linked_type");
             $qp->name = '';
         } else {
             if ($direction == foaf_direction::UP) {
@@ -514,7 +517,7 @@ class word_list extends sandbox_list_named
 
         $qp = $this->load_sql_linked_words($db_con->sql_creator(), $vrb, $direction);
         if ($qp->name == '') {
-            log_warning('The word list is empty, so nothing could be found', self::class . '->load_linked_words');
+            log_warning(self::EMPTY_SEARCH, self::class . '->load_linked_words');
         } else {
             $db_con->usr_id = $this->get_user()->id;
             $db_wrd_lst = $db_con->get($qp, $msg, 'word list');
@@ -665,7 +668,8 @@ class word_list extends sandbox_list_named
         }
         $loops = 0;
         $additional_added = clone $this;
-        do {
+        // checked before the first load, because e.g. the words of a phrase list with only triples have no linked words
+        while (!empty($additional_added->lst()) and $loops < $max_loops) {
             $loops = $loops + 1;
             // load all linked words
             $additional_added = $additional_added->load_linked_words(
@@ -678,7 +682,7 @@ class word_list extends sandbox_list_named
             if ($loops >= def::MAX_RECURSIVE) {
                 log_fatal("max number (" . $loops . ") of loops reached.", "word_list->foaf_level");
             }
-        } while (!empty($additional_added->lst()) and $loops < $max_loops);
+        }
         log_debug('->foaf_level done');
         return $added_wrd_lst;
     }

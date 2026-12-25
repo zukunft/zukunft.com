@@ -9,6 +9,46 @@ To fix a bug or add a feature to this project follow these steps
 5. request a review and if it is fine create a pull request to the development branch
 6. once the change is in the development branch the [build process](build_process.md) will start the automatic full test and the deployment process towards production
 
+## new pod
+
+Test a change of the install on a Debian 13 vm, with `script/install.sh`, with `script/install.sh ansible` and with the
+playbook `test.yml`:
+
+- once with an empty database
+- once with an existing database, which must stay unchanged with `ENV=test` and `ENV=prod`
+
+Then install the test pod and after it the prod pod ([ansible](../deploy/ansible/README.md)) and check on each:
+
+1. sign up, activate the account and reset the password once in a browser
+2. the first daily report ([mails to the admin](#mails-to-the-admin))
+
+## user acceptance test
+
+Before the user acceptance test the database of the test pod is replaced by a copy of the related prod database:
+
+```bash
+sudo /var/www/html/script/copy_prod_db.sh
+```
+
+The script only reads from prod. It replaces the emails and ip addresses and removes the passwords, keys, phone numbers,
+official ids, sessions, system log and open jobs of prod; only the admins keep these user data. The user names, first and
+last names and the data of the users stay, so the test pod needs the same access protection as prod. If a step fails,
+the database of before is used again, else it is kept as `<name>_old` until the next copy. It works only with
+`ENV=test`, postgres and the database on the test server.
+
+Once per test pod:
+
+1. on prod create a user only for the copy e.g. `zukunft_copy` and a postgres role of the same name that can only read:
+   `CREATE ROLE zukunft_copy LOGIN; GRANT pg_read_all_data TO zukunft_copy;`
+2. on test create a key without password for root with `ssh-keygen -t ed25519` and connect once by hand to confirm the
+   host key of prod
+3. on prod add the public key to the `authorized_keys` of `zukunft_copy`, limited to the dump (`zukunft` is the name of
+   the database user of the pod and of the database):
+   `restrict,command="pg_dump --format=custom --no-owner --no-acl --exclude-schema=zukunft --exclude-schema=zukunft_admin zukunft" ssh-ed25519 ...`
+4. on test set `PROD_DB_SSH=zukunft_copy@www.example.org` in the `.env` (`zukunft_prod_db_ssh` of the ansible role)
+
+The postgres version of test must not be older than the one of prod.
+
 ## testing
 
 The recommended steps to test any code changes are
@@ -157,9 +197,16 @@ the first step is to update the database, so
 
 ## backend job scheduler
 
-zukunft.com runs periodic backend jobs (a proactive cache refresh sweep and a database cleanup) without a user interaction. The dispatcher entry point is `bin/job_runner.php`; it refuses to run via a web request and executes the due jobs as the system user.
+zukunft.com runs periodic backend jobs (a proactive cache refresh sweep, a database cleanup, the daily status report and the check for critical events) without a user interaction. The dispatcher entry point is `bin/job_runner.php`; it refuses to run via a web request and executes the due jobs as the system user.
 
 On a debian install `install.sh` sets up a systemd service and timer automatically (the unit files live in `deploy/systemd/`, the timer fires the dispatcher every minute). Reactive cache updates triggered by a single user request are handled in the request itself and are intentionally not part of the scheduler.
+
+A program update does not change the installed units. After a change in `deploy/systemd/` run the ansible role with `--tags zukunft_jobs` or, for a pod with the default `WWW_ROOT` and `WEB_USER`, as root:
+
+```bash
+cp /var/www/html/deploy/systemd/zukunft-jobs.{service,timer} /etc/systemd/system/
+systemctl daemon-reload
+```
 
 ### check the job status
 
@@ -176,6 +223,19 @@ journalctl -u zukunft-jobs -f              # follow the output of the next run l
 sudo -u www-data php /var/www/html/bin/job_runner.php   # use your WEB_USER and WWW_ROOT
 ```
 
+### mails to the admin
+
+The jobs send two mails to the `ADMIN_MAIL` of the `.env` with the mail account of the signup (`SIGNUP_MAIL_*`). They contain only numbers and the link to the admin dashboard. An empty `ADMIN_MAIL` sends none.
+
+- daily status report: once per day from the hour `pod > email > report` of `config.yaml`, with a consistency check that adds missing code links and owners
+- critical events: checked every minute, e.g. many requests or failed logins, a fatal error, a full disk or a database that cannot be opened. The same event is sent again after the hours of `pod > email > warning > period`
+
+A mail that cannot be sent is written to the `sys_log` and tried again after an hour.
+
+The requests per hour are counted in the access log of the web server (`pod > email > warning > requests > path`). The right to read it comes from `SupplementaryGroups=adm` in `zukunft-jobs.service`, so a run by hand as the web user does not have it. Without this right the daily report names the log as not readable and high traffic is not reported, so check this in the first report after `ADMIN_MAIL` is set.
+
+If the daily report is missing, the job runner or the server is down. Let an external service check the url, because the server cannot report this itself.
+
 ### disable and remove the scheduler
 
 ```bash
@@ -186,5 +246,5 @@ systemctl daemon-reload
 
 ### add or change a job type
 
-The job types are defined in `src/main/php/shared/types/job_types.php` and seeded from `src/main/resources/db_code_links/job_types.csv`, so adding one follows the "additional line in src/main/resources/db_code_links" step above (run `reset_db.php` and refresh the `ui_config.json` and `type_lists.json` fixtures). Each job type is a class in `src/main/php/cfg/system/` that implements the `job_exe` interface (see `job_cache_refresh` and `job_db_cleanup`); dispatch by the job type code id happens in `job->exe()`.
+The job types are defined in `src/main/php/shared/types/job_types.php` and seeded from `src/main/resources/db_code_links/job_types.csv`, so adding one follows the "additional line in src/main/resources/db_code_links" step above (run `reset_db.php` and refresh the `ui_config.json` and `type_lists.json` fixtures). Each job type is a class in `src/main/php/cfg/system/` that implements the `job_exe` interface (see `job_cache_refresh` and `job_db_cleanup`), or extends `job_mail` if it sends a mail to the admin; dispatch by the job type code id happens in `job->exe()`.
 

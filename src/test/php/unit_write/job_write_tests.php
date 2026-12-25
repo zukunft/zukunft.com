@@ -33,17 +33,24 @@
 namespace Zukunft\ZukunftCom\test\php\unit_write;
 
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
+use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
+include_once paths::MODEL_SYSTEM . 'job_status_report.php';
+include_once paths::SERVICE . 'config.php';
 include_once paths::SHARED_TYPES . 'job_types.php';
+include_once test_paths::UNIT . 'status_mail_tests.php';
+include_once test_paths::UTILS . 'test_mail_sender.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\group\group;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\cfg\result\result;
 use Zukunft\ZukunftCom\main\php\cfg\system\job;
 use Zukunft\ZukunftCom\main\php\cfg\system\job_list;
+use Zukunft\ZukunftCom\main\php\cfg\system\job_status_report;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\value\value;
+use Zukunft\ZukunftCom\main\php\service\config;
 use Zukunft\ZukunftCom\main\php\shared\const\values;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\types\job_types;
@@ -51,7 +58,9 @@ use Zukunft\ZukunftCom\test\php\const\formula_names;
 use Zukunft\ZukunftCom\test\php\const\triple_names;
 use Zukunft\ZukunftCom\test\php\const\word_names;
 use Zukunft\ZukunftCom\test\php\create\test_db_load;
+use Zukunft\ZukunftCom\test\php\unit\status_mail_tests;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
+use Zukunft\ZukunftCom\test\php\utils\test_mail_sender;
 
 class job_write_tests
 {
@@ -65,6 +74,8 @@ class job_write_tests
     // the standard deviation of the later walk row SCHP (src/test/resources/unit/result/list.csv)
     const float SCHP_DEVIATION_STD = -115;
     const float LISN_DEVIATION_USER = 5000;
+    // the time of a status report that has been sent long ago
+    const string REPORT_TIME_OLD = '2023-01-03T20:59:59+00:00';
 
     function run(test_cleanup $t): void
     {
@@ -202,6 +213,56 @@ class job_write_tests
         $schp_back = $this->user_number($t->usr1, $schp_dev_grp, $msg);
         $t->assert($test_name, $schp_back, self::SCHP_DEVIATION_STD);
         $msg->reset();
+    }
+
+    /**
+     * the daily status report is sent once per day, and a report that the mail server refuses stays due
+     * no mail is sent, because the sender of the test only keeps the subjects
+     *
+     * @param test_cleanup $t the test env
+     */
+    function run_status_report(test_cleanup $t): void
+    {
+        global $db_con;
+        $msg = new user_message(user::system()); // the job runner runs the report as the system user
+
+        $ts = 'db write job status report ';
+        $t->header($ts);
+        $conf = new config();
+        $last_report = (string)$conf->get_db(config::LAST_STATUS_REPORT, $db_con, $msg);
+        $last_try = (string)$conf->get_db(config::LAST_REPORT_TRY, $db_con, $msg);
+        $snd = new test_mail_sender();
+        $snd->accepted = false;
+        $job = new job_status_report($snd, status_mail_tests::MAIL_TO);
+
+        $test_name = 'a report that the mail server refuses is not sent';
+        $conf->set(config::LAST_STATUS_REPORT, self::REPORT_TIME_OLD, $db_con, $msg);
+        $conf->set(config::LAST_REPORT_TRY, self::REPORT_TIME_OLD, $db_con, $msg);
+        // with the consistency check of the database
+        $t->assert($test_name, $job->execute($msg), 0, $t::TIMEOUT_LIMIT_IMPORT);
+        $test_name = '... but reported';
+        $t->assert_false($test_name, $msg->is_ok());
+        $msg->reset();
+        $test_name = '... and does not change the time of the last report';
+        $sent = $conf->get_db(config::LAST_STATUS_REPORT, $db_con, $msg);
+        $t->assert($test_name, $sent, self::REPORT_TIME_OLD, $t::TIMEOUT_LIMIT_DB);
+        $snd->accepted = true;
+        $test_name = '... and is not tried again within an hour';
+        $t->assert($test_name, $job->execute($msg), 0, $t::TIMEOUT_LIMIT_DB);
+        $test_name = '... but after an hour';
+        $conf->set(config::LAST_REPORT_TRY, self::REPORT_TIME_OLD, $db_con, $msg);
+        $t->assert($test_name, $job->execute($msg), 1, $t::TIMEOUT_LIMIT_IMPORT);
+        $test_name = 'a second report at the same day is not sent';
+        $conf->set(config::LAST_REPORT_TRY, self::REPORT_TIME_OLD, $db_con, $msg);
+        $t->assert($test_name, $job->execute($msg), 0, $t::TIMEOUT_LIMIT_DB);
+        $test_name = 'the mail server got the refused and the accepted report';
+        $t->assert($test_name, count($snd->subjects), 2);
+        $test_name = 'without a problem';
+        $t->assert_msg($test_name, $msg);
+
+        // the job runner of this pod sends its next report as planned
+        $conf->set(config::LAST_STATUS_REPORT, $last_report, $db_con, $msg);
+        $conf->set(config::LAST_REPORT_TRY, $last_try, $db_con, $msg);
     }
 
     /**

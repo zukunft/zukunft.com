@@ -101,6 +101,9 @@ class system_object
     // these errors are still counted in errors below (log_keep_error counts also a dropped entry), so a log
     // loop is never hidden, and this counter tells how many of the errors the log writer caused
     public int $log_dropped = 0;
+    // false from the start of the database setup until the sys_log has its levels, functions and system users, so
+    // that log_msg keeps an entry in the text error log instead of an insert that would fail (sql_db::setup_db)
+    public bool $sys_log_ready = true;
     // the log object for standard io logging
     public text_log $log_txt;
 
@@ -293,6 +296,7 @@ class system_object
     }
 
     /**
+     * TODO Prio 1 use the user of $msg if it is set and make sure that it is set by the calling funktion if possible
      * the id of the source "my estimates" of a value without external source, which a user value row
      * without own source is stored with, because the source is part of the key of the user row;
      * read once per request by its code id, because the id differs per pod
@@ -303,7 +307,8 @@ class system_object
     function no_source_id(user_message $msg = new user_message()): int
     {
         if ($this->no_src_id === null) {
-            $src = new source($this->system_user() ?? new user());
+            // the virtual system user, because it needs no database read (log 2026-12-12_log_function_user.md)
+            $src = new source(user::system());
             $this->no_src_id = $src->load_by_code_id(sources::TRUST_ME_BRO_CODE, $msg);
             if ($this->no_src_id <= 0) {
                 log_err('the source "' . sources::TRUST_ME_BRO_CODE . '" of a value without external source is missing');

@@ -36,14 +36,19 @@ namespace Zukunft\ZukunftCom\main\php\web\user;
 
 use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 
+include_once html_paths::SHARED_CONST . 'views.php';
 include_once html_paths::SHARED_ENUM . 'messages.php';
 include_once html_paths::SHARED_HELPER . 'Message.php';
+include_once html_paths::SHARED_HELPER . 'Translator.php';
 include_once html_paths::SHARED_TYPES . 'api_type_list.php';
 include_once html_paths::SHARED . 'json_fields.php';
 include_once html_paths::SHARED . 'library.php';
 
+use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\helper\Message;
+use Zukunft\ZukunftCom\main\php\shared\helper\Translator;
+use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\api_type_list;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 
@@ -117,6 +122,20 @@ class user_message extends Message
         $msg = new user_message($this->usr);
         $msg->lan = $this->lan;
         return $msg;
+    }
+
+    /**
+     * so that a page offers no link to an admin mask that the requesting user cannot open (see frontend::admin_mask_denied)
+     * @param string $msk_code_id the code id of the view that a link opens
+     * @return bool true if the view is no admin mask or the requesting user may open the admin masks
+     */
+    function can_open_mask(string $msk_code_id): bool
+    {
+        $can_open = true;
+        if (in_array($msk_code_id, views::ADMIN_MASK_CODE_IDS, true)) {
+            $can_open = ($this->usr !== null and $this->usr->can_use_admin_masks());
+        }
+        return $can_open;
     }
 
 
@@ -235,6 +254,7 @@ class user_message extends Message
     /**
      * add a warning message with variables
      * and add the translated message to the log so that the admin can also see it
+     * a finding in the data or the refusal of a change of the user, which the admin cannot act on, uses add_finding_with_vars
      *
      * @param msg_id|null $msg_id the message text to add
      * @param array $var_lst the vars that should be added to the message text
@@ -244,7 +264,7 @@ class user_message extends Message
     {
         $this->add_with_severity($msg_id, $var_lst, msg_id::WARNING);
         $msg = $this->get_last_message_translated();
-        log_warning($msg);
+        log_warning_on_msg($msg, $this);
     }
 
     /**
@@ -304,6 +324,20 @@ class user_message extends Message
         if ($txt !== '' && !in_array($txt, $this->info)) {
             $this->info[] = $txt;
         }
+    }
+
+    /**
+     * @return string the translated messages with vars in the language of the page, if it has a translation file,
+     *                else in the language of the translator
+     */
+    function var_message_text(): string
+    {
+        global $mtr;
+        $lan = $this->lan ?? '';
+        if ($lan != '' and !Translator::has_language_file($lan)) {
+            $lan = '';
+        }
+        return new library()->msg_var_text($this->get_all_var_messages(), $mtr, $lan);
     }
 
     function get_last_info(): string

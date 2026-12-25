@@ -76,13 +76,13 @@ class component_list extends sandbox_list_named
      * @param int $limit the max number of component names to add to the list
      *                   (untyped like in the parent, because php does not allow a child
      *                   to add a type to an untyped parent parameter)
-     * @param int $msk_id the id of the view used to show a single component
+     * @param int|string $msk_id the id or the code id of the view used to show a single component
      * @return string the linked component names
      */
     function name_link(
         array  $url_arr = [],
         $limit = config::LIMIT_NAME_LIST,
-        int    $msk_id = views::COMPONENT_DEFAULT_ID
+        int|string $msk_id = views::COMPONENT
     ): string
     {
         $names = [];

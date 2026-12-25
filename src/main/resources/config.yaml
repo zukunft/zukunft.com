@@ -177,6 +177,12 @@ zukunft.com:
                 ip-ranges:
                   sys-conf-value: 270
                   tooltip-comment: "the estimated number of ip-ranges that can be created per second"
+                users:
+                  sys-conf-value: 100
+                  tooltip-comment: "the estimated number of users that can be created per second"
+                verbs:
+                  sys-conf-value: 100
+                  tooltip-comment: "the estimated number of verbs that can be created per second"
               update:
                 words:
                   sys-conf-value: 590
@@ -239,10 +245,38 @@ zukunft.com:
                 ip-ranges:
                   sys-conf-value: 95
                   tooltip-comment: "the estimated number of ip-ranges that can be added or updated in the database per second"
+                users:
+                  sys-conf-value: 100
+                  tooltip-comment: "the estimated number of users that can be added or updated in the database per second"
+                verbs:
+                  sys-conf-value: 100
+                  tooltip-comment: "the estimated number of verbs that can be added or updated in the database per second"
+                elements:
+                  sys-conf-value: 800
+                  tooltip-comment: "the estimated number of formula elements that can be added to the database per second using the list of predefined SQL statements"
               remove:
                 elements:
                   sys-conf-value: 800
                   tooltip-comment: "the estimated number of elements that can be removed from the database per second using the list of predefined SQL statements"
+              delete:
+                words:
+                  sys-conf-value: 590
+                  tooltip-comment: "the estimated number of words that can be deleted per second"
+                triples:
+                  sys-conf-value: 580
+                  tooltip-comment: "the estimated number of triples that can be deleted per second"
+                sources:
+                  sys-conf-value: 570
+                  tooltip-comment: "the estimated number of sources that can be deleted per second"
+                formulas:
+                  sys-conf-value: 540
+                  tooltip-comment: "the estimated number of formulas that can be deleted per second"
+                views:
+                  sys-conf-value: 530
+                  tooltip-comment: "the estimated number of views that can be deleted per second"
+                components:
+                  sys-conf-value: 520
+                  tooltip-comment: "the estimated number of components that can be deleted per second"
           max errors:
             sys-conf-value: 10
             tooltip-comment: "the number of errors that the message of a failed import names; the other errors are counted as '... and n more'"
@@ -260,6 +294,12 @@ zukunft.com:
         triples:
           max levels: 99
           tooltip-comment: "the maximal number of levels that are allowed for a triple e.g. if math and const are combined this is level 1, if pi is a math const this is level 2 and so on"
+        formulas:
+          max levels: 99
+          tooltip-comment: "the maximal number of levels of formulas that use the result of another formula"
+        components:
+          max levels: 99
+          tooltip-comment: "the maximal number of levels of components that depend on other components"
       calculation:
         block size:
           average delay:
@@ -274,18 +314,18 @@ zukunft.com:
         startup:
           welcome text:
             sys-conf-value: "Welcome to zukunft.com. This open source and open data system could help to avoid wrong decisions based on structured data. {intro} This early version {version} already contains some samples:"
-            tooltip-comment: "the text below the logo of the start page (index.html), which the test run writes like the pinned views; {version} is replaced by the version of version.txt, because a version number written here would be outdated by the next version, and {intro} by the intro link"
+            tooltip-comment: "the text below the logo of the start page (index.html), which like the pinned views is written by the button of the server admin page or the next program update; {version} is replaced by the version of version.txt, because a version number written here would be outdated by the next version, and {intro} by the intro link"
           intro link:
-            sys-conf-value: "Read why numbers need words and how zukunft.com calculates with them."
+            sys-conf-value: "Click here for more details."
             tooltip-comment: "the text of the link to the idea and introduction of zukunft.com (docs/idea_and_intro.md) in the welcome text of the start page"
           search text:
-            sys-conf-value: "Use the field below for some more keyword pages, but do not yet expect a complete database at the moment. If a keyword is not found you can add it to the database based on e.g. wikipedia. wikidata and other systems to use more data for decisions processes. To be able to change data, you need to sign in."
-            tooltip-comment: "the text above the search field that explains what can be search and what the expected results are"
+            sys-conf-value: "Use the field below for some more keyword pages. {search} Do not yet expect a complete database at the moment. If a keyword is not found you can add it to the database based on e.g. wikipedia. wikidata and other systems to use more data for decisions processes. To be able to change data, you need to sign in."
+            tooltip-comment: "the text above the search field that explains what can be search and what the expected results are; {search} is the place of the search field, so the text after it is shown below the field in a smaller font"
           login text:
             sys-conf-value: "To be able to change data in this version {version}, please"
             tooltip-comment: "the text above the signup and the login button of the start page (index.html); {version} is replaced by the version of version.txt"
           pinned views:
-            tooltip-comment: "the views linked below the welcome text and above the search text of the start page (index.html), one paragraph per view with its name as the link and its tooltip in the line below; the key is the url name for direct typing e.g. zukunft.com/pv; with an empty url, which is not saved as a value, the test run creates the url from the view name and the phrase name, because their ids differ by pod; the description of the pinned view of the start view (problems) is shown by the start view above its table; languages lists the code ids of the languages whose start page links the view e.g. de for index_de.html, with the name, the tooltip and the description in English in the view itself and in each other language below its code id"
+            tooltip-comment: "the views linked below the welcome text and above the search text of the start page (index.html), one paragraph per view with its name as the link and its tooltip in the line below; the key is the url name for direct typing e.g. zukunft.com/pv; with an empty url, which is not saved as a value, the write of the pages creates the url from the view name and the phrase name, because their ids differ by pod; the description of the pinned view of the start view (problems) is shown by the start view above its table; languages lists the code ids of the languages whose start page links the view e.g. de for index_de.html, with the name, the tooltip and the description in English in the view itself and in each other language below its code id"
             problems:
               languages: "en, de, it, fr, es, zh, ar"
               url: "/http/view.php?m=1&dla=table_chart"
@@ -349,46 +389,46 @@ zukunft.com:
               view name: "Calculator"
               phrase name: "new NPP vote 2027"
               name: "new CH npp"
-              tooltip: "calculate if Switzerland should allow to build new nuclear power plant or not. Advanced users can use the editor (in the edit menu) to adjust all parameters or create a new decision page using e.g. an LLM chatbot and verify the results using zukunft.com."
+              tooltip: "calculate whether Switzerland should allow new nuclear power plants; the editor can change every parameter"
               es:
                 name: "nueva central nuclear CH"
-                tooltip: "calcular si Suiza debería permitir o no la construcción de nuevas centrales nucleares. Los usuarios avanzados pueden usar el editor (en el menú de edición) para ajustar todos los parámetros o crear una nueva página de decisión con, p. ej., un chatbot LLM y verificar los resultados con zukunft.com."
+                tooltip: "calcular si Suiza debería permitir nuevas centrales nucleares; en el editor se puede cambiar cada parámetro"
               zh:
                 name: "瑞士新建核电站"
-                tooltip: "计算瑞士是否应允许建造新的核电站。高级用户可以使用编辑器（在编辑菜单中）调整所有参数，或例如借助 LLM 聊天机器人创建新的决策页面，并使用 zukunft.com 验证结果。"
+                tooltip: "计算瑞士是否应允许新建核电站；编辑器可修改每个参数"
               ar:
                 name: "محطة نووية سويسرية جديدة"
-                tooltip: "حساب ما إذا كان ينبغي لسويسرا أن تسمح ببناء محطات طاقة نووية جديدة أم لا. يمكن للمستخدمين المتقدمين استخدام المحرر (في قائمة التحرير) لضبط جميع المعلمات أو إنشاء صفحة قرار جديدة، مثلًا باستخدام روبوت محادثة LLM، والتحقق من النتائج باستخدام zukunft.com."
+                tooltip: "حساب ما إذا كان ينبغي لسويسرا السماح بمحطات نووية جديدة؛ يمكن تغيير كل معلمة بالمحرر"
             akw:
               languages: "de"
               url: ""
               view name: "Calculator"
               phrase name: "new NPP vote 2027"
               name: "new CH npp"
-              tooltip: "calculate if Switzerland should allow to build new nuclear power plant or not. Advanced users can use the editor (in the edit menu) to adjust all parameters or create a new decision page using e.g. an LLM chatbot and verify the results using zukunft.com."
+              tooltip: "calculate whether Switzerland should allow new nuclear power plants; the editor can change every parameter"
               de:
                 name: "neues CH-KKW"
-                tooltip: "berechnen, ob die Schweiz den Bau neuer Kernkraftwerke erlauben soll oder nicht. Fortgeschrittene Benutzer können mit dem Editor (im Menü Bearbeiten) alle Parameter anpassen oder z.B. mit einem LLM-Chatbot eine neue Entscheidungsseite erstellen und die Ergebnisse mit zukunft.com prüfen."
+                tooltip: "berechnen, ob die Schweiz neue Kernkraftwerke erlauben soll; im Editor kann jeder Parameter geändert werden"
             nucleaire:
               languages: "fr"
               url: ""
               view name: "Calculator"
               phrase name: "new NPP vote 2027"
               name: "new CH npp"
-              tooltip: "calculate if Switzerland should allow to build new nuclear power plant or not. Advanced users can use the editor (in the edit menu) to adjust all parameters or create a new decision page using e.g. an LLM chatbot and verify the results using zukunft.com."
+              tooltip: "calculate whether Switzerland should allow new nuclear power plants; the editor can change every parameter"
               fr:
                 name: "nouvelle centrale nucléaire CH"
-                tooltip: "calculer si la Suisse devrait autoriser ou non la construction de nouvelles centrales nucléaires. Les utilisateurs avancés peuvent utiliser l'éditeur (dans le menu d'édition) pour ajuster tous les paramètres ou créer une nouvelle page de décision, p. ex. à l'aide d'un chatbot LLM, et vérifier les résultats avec zukunft.com."
+                tooltip: "calculer si la Suisse devrait autoriser de nouvelles centrales nucléaires ; l'éditeur permet de modifier chaque paramètre"
             nucleare:
               languages: "it"
               url: ""
               view name: "Calculator"
               phrase name: "new NPP vote 2027"
               name: "new CH npp"
-              tooltip: "calculate if Switzerland should allow to build new nuclear power plant or not. Advanced users can use the editor (in the edit menu) to adjust all parameters or create a new decision page using e.g. an LLM chatbot and verify the results using zukunft.com."
+              tooltip: "calculate whether Switzerland should allow new nuclear power plants; the editor can change every parameter"
               it:
                 name: "nuova centrale nucleare CH"
-                tooltip: "calcola se la Svizzera debba consentire o no la costruzione di nuove centrali nucleari. Gli utenti esperti possono usare l'editor (nel menu di modifica) per adattare tutti i parametri o creare una nuova pagina decisionale, ad es. con un chatbot LLM, e verificare i risultati con zukunft.com."
+                tooltip: "calcola se la Svizzera debba consentire nuove centrali nucleari; nell'editor si può modificare ogni parametro"
             cbam:
               languages: "en, de, it, fr, es, zh, ar"
               url: ""
@@ -445,25 +485,25 @@ zukunft.com:
               view name: "Calculator"
               phrase name: "ABB share decision"
               name: "Company sheet"
-              tooltip: "decide whether to buy, hold or sell a share: five valuation methods on the key figures of the company give a weighted target price, which is compared with the share price including a margin of safety. Every input can be changed, and the ABB share is the worked example"
+              tooltip: "decide whether to buy, hold or sell a share using five valuation methods, with the ABB share as an example"
               de:
                 name: "Unternehmensblatt"
-                tooltip: "entscheiden, ob eine Aktie gekauft, gehalten oder verkauft werden soll: fünf Bewertungsmethoden auf den Kennzahlen des Unternehmens ergeben ein gewichtetes Kursziel, das mit dem Aktienkurs einschliesslich einer Sicherheitsmarge verglichen wird. Jede Eingabe kann geändert werden, und die ABB-Aktie ist das durchgerechnete Beispiel"
+                tooltip: "mit fünf Bewertungsmethoden entscheiden, ob eine Aktie gekauft, gehalten oder verkauft wird; Beispiel ABB-Aktie"
               it:
                 name: "Scheda aziendale"
-                tooltip: "decidere se comprare, tenere o vendere un'azione: cinque metodi di valutazione sugli indicatori chiave dell'azienda danno un prezzo obiettivo ponderato, che viene confrontato con il prezzo dell'azione incluso un margine di sicurezza. Ogni dato inserito può essere modificato, e l'azione ABB è l'esempio svolto"
+                tooltip: "decidere se comprare, tenere o vendere un'azione con cinque metodi di valutazione, con l'azione ABB come esempio"
               fr:
                 name: "Fiche d'entreprise"
-                tooltip: "décider s'il faut acheter, conserver ou vendre une action : cinq méthodes d'évaluation appliquées aux chiffres clés de l'entreprise donnent un cours cible pondéré, qui est comparé au cours de l'action en incluant une marge de sécurité. Chaque saisie peut être modifiée, et l'action ABB sert d'exemple détaillé"
+                tooltip: "décider s'il faut acheter, conserver ou vendre une action à l'aide de cinq méthodes d'évaluation, avec l'action ABB comme exemple"
               es:
                 name: "Ficha de empresa"
-                tooltip: "decidir si comprar, mantener o vender una acción: cinco métodos de valoración aplicados a las cifras clave de la empresa dan un precio objetivo ponderado, que se compara con la cotización de la acción incluido un margen de seguridad. Cada entrada se puede cambiar, y la acción de ABB es el ejemplo desarrollado"
+                tooltip: "decidir si comprar, mantener o vender una acción con cinco métodos de valoración, con la acción de ABB como ejemplo"
               zh:
                 name: "公司概况表"
-                tooltip: "决定买入、持有还是卖出一只股票：基于公司关键数据的五种估值方法得出加权目标价，并与包含安全边际的股价进行比较。每项输入均可更改，ABB 股票为完整计算的示例"
+                tooltip: "用五种估值方法决定买入、持有或卖出股票，例如 ABB"
               ar:
                 name: "بطاقة الشركة"
-                tooltip: "تحديد ما إذا كان ينبغي شراء سهم أو الاحتفاظ به أو بيعه: تعطي خمس طرق تقييم مطبَّقة على المؤشرات الرئيسية للشركة سعرًا مستهدفًا مرجَّحًا، يُقارَن بسعر السهم مع احتساب هامش أمان. يمكن تغيير كل مُدخل، وسهم ABB هو المثال المحسوب بالكامل"
+                tooltip: "تحديد ما إذا كان ينبغي شراء سهم أو الاحتفاظ به أو بيعه بخمس طرق تقييم، مثل سهم ABB"
             panels:
               languages: "en, de, it, fr, es, zh, ar"
               url: ""
@@ -473,7 +513,7 @@ zukunft.com:
               tooltip: "step by step process to calculate the installation of photovoltaic panels including the prices and payoff"
               de:
                 name: "PV-Amortisation"
-                tooltip: "Schritt-für-Schritt-Berechnung der Installation von Photovoltaikmodulen einschliesslich der Preise und der Amortisation"
+                tooltip: "Schritt-für-Schritt-Berechnung der Installation von Photovoltaikmodulen einschließlich der Preise und der Amortisation"
               it:
                 name: "Ammortamento FV"
                 tooltip: "calcolo passo per passo dell'installazione di pannelli fotovoltaici, inclusi i prezzi e l'ammortamento"
@@ -658,6 +698,38 @@ zukunft.com:
               period:
                 days: 10
                 tooltip-comment: "the admin dashboard shows the slow requests of the system times of this number of last days"
+        email:
+          report:
+            daily:
+              hour:
+                sys-conf-value: 6
+                tooltip-comment: "the hour of the day in the time zone of the php.ini, by default UTC, from which the job runner sends the daily status report to the ADMIN_MAIL of the .env"
+          warning:
+            period:
+              hour:
+                sys-conf-value: 6
+                tooltip-comment: "the number of last hours whose critical events are sent to the ADMIN_MAIL of the .env and until a mail with the same event is sent again"
+            login:
+              max:
+                sys-conf-value: 100
+                tooltip-comment: "a mail is sent from this number of failed logins within the period"
+            requests:
+              max:
+                sys-conf-value: 100000
+                tooltip-comment: "a mail is sent from this number of requests to the web server within an hour"
+              factor:
+                sys-conf-value: 5
+                tooltip-comment: "a mail is sent if the requests of an hour reach this multiple of the average of the same hour of the last days"
+              period:
+                days:
+                  sys-conf-value: 7
+                  tooltip-comment: "the number of last days used for the average of the same hour"
+              min:
+                sys-conf-value: 1000
+                tooltip-comment: "fewer requests within an hour are never seen as unusual"
+              path:
+                sys-conf-value: "/var/log/apache2/access.log"
+                tooltip-comment: "the access log of the web server in which the job runner counts the requests, so its user needs the right to read the file"
     user:
       tooltip-comment: "settings that each user can set individually"
       default:

@@ -390,10 +390,47 @@ class files
     ];
     // the allow-list of the extensionless forward pages in the docroot
     CONST string HTACCESS = test_paths::DOCROOT . DIRECTORY_SEPARATOR . '.htaccess';
+    // the server admin page, which a test only runs as a copy in a temp folder (see server_admin_tests)
+    CONST string SERVER_ADMIN_PAGE = test_paths::DOCROOT . DIRECTORY_SEPARATOR . 'http' . DIRECTORY_SEPARATOR
+        . 'server_admin.php';
+    CONST string SERVER_ADMIN_SCRIPT = test_paths::SHELL_SCRIPTS . 'server_admin.sh';
     // the install of a pod on the server itself and its twin, the main tasks of the ansible role, which import the
     // other task files of the role; both run the same scripts of the program (see install_steps_tests)
     CONST string INSTALL_SCRIPT = test_paths::SHELL_SCRIPTS . 'install.sh';
+    // the update of the program by the admin page and the sudoers entry of the web user, which install.sh and
+    // update.sh write by the same function
+    CONST string UPDATE_SCRIPT = test_paths::SHELL_SCRIPTS . 'update.sh';
+    CONST string ADMIN_SUDOERS_SCRIPT = test_paths::SHELL_SCRIPTS . 'admin_sudoers.sh';
+    // the setup of the sudo rule by hand
+    CONST string SERVER_ADMIN_README = test_paths::DOCROOT . DIRECTORY_SEPARATOR . 'server_admin'
+        . DIRECTORY_SEPARATOR . 'README.md';
     CONST string ANSIBLE_MAIN_TASKS = test_paths::ANSIBLE_TASKS . 'main.yml';
+    // the tasks of the role that install the program with the sudoers entry of the web user
+    CONST string ANSIBLE_PROGRAM_TASKS = test_paths::ANSIBLE_TASKS . 'program.yml';
+    // the .env of a pod by its placeholders, the template of the .env of the role, whose vars "install.sh ansible"
+    // writes from the .env (set_env.sh), and the services of the docker install
+    CONST string SET_ENV_SCRIPT = test_paths::SHELL_SCRIPTS . 'set_env.sh';
+    // the copy of the prod database to a test pod and its sql that removes the personal data
+    CONST string COPY_PROD_DB_SCRIPT = test_paths::SHELL_SCRIPTS . 'copy_prod_db.sh';
+    CONST string COPY_PROD_DB_SQL = paths::RES . paths::DB_RES_SUB . 'copy' . DIRECTORY_SEPARATOR . 'postgres'
+        . DIRECTORY_SEPARATOR . 'clean_prod_copy.sql';
+    CONST string ENV_EXAMPLE = test_paths::DOCROOT . DIRECTORY_SEPARATOR . '.env.example';
+    CONST string ANSIBLE_ENV_TEMPLATE = test_paths::ANSIBLE_TASKS . '..' . DIRECTORY_SEPARATOR . 'templates'
+        . DIRECTORY_SEPARATOR . 'env.j2';
+    // the default settings of the role with the list of the packages
+    CONST string ANSIBLE_DEFAULTS = test_paths::ANSIBLE_TASKS . '..' . DIRECTORY_SEPARATOR . 'defaults'
+        . DIRECTORY_SEPARATOR . 'main.yml';
+    // the apache rules of the role, which install.sh writes too
+    CONST string ANSIBLE_APACHE_TEMPLATE = test_paths::ANSIBLE_TASKS . '..' . DIRECTORY_SEPARATOR . 'templates'
+        . DIRECTORY_SEPARATOR . 'apache_zukunft.conf.j2';
+    // the rules of the web application firewall of the role
+    CONST string ANSIBLE_WAF_TEMPLATE = test_paths::ANSIBLE_TASKS . '..' . DIRECTORY_SEPARATOR . 'templates'
+        . DIRECTORY_SEPARATOR . 'modsecurity_zukunft.conf.j2';
+    // the unit of the job runner, which install.sh and the role copy to systemd
+    CONST string JOB_SERVICE = test_paths::DOCROOT . DIRECTORY_SEPARATOR . 'deploy' . DIRECTORY_SEPARATOR
+        . 'systemd' . DIRECTORY_SEPARATOR . 'zukunft-jobs.service';
+    CONST string DOCKER_COMPOSE = test_paths::DOCROOT . DIRECTORY_SEPARATOR . 'docker-compose.yaml';
+    CONST string DOCKERFILE = test_paths::DOCROOT . DIRECTORY_SEPARATOR . 'docker' . DIRECTORY_SEPARATOR . 'Dockerfile';
 
     // the snapshots that no test of a run writes, but that must never be removed by the
     // cleanup of the unused test files e.g. the initial test page created before the
@@ -601,6 +638,7 @@ class files
     CONST string IMPORT_BACKFIRE_EFFECT = test_paths::IMPORT . 'backfire_effect' . self::JSON;
     CONST string IMPORT_CAR_COLOR_INTEREST_RATE_CORRELATION = test_paths::IMPORT . 'car_color_interest_rate_correlation' . self::JSON;
     CONST string IMPORT_CARBON_LEAKAGE_EFFECT = test_paths::IMPORT . 'carbon_leakage_effect' . self::JSON;
+    CONST string IMPORT_CARBON_LEAKAGE_EVIDENCE = test_paths::IMPORT . 'carbon_leakage_evidence' . self::JSON;
     // declares CO2-eq as the triple {equivalent of CO2} like the main data
     CONST string IMPORT_CBAM_ALU = test_paths::IMPORT . 'CBAM_alu' . self::JSON;
     CONST string IMPORT_CBAM_COSTS = test_paths::IMPORT . 'CBAM_costs' . self::JSON;
@@ -623,11 +661,23 @@ class files
     // declares CO2-eq as the triple {equivalent of CO2} like the main data
     CONST string IMPORT_METHANE_CLIMATE_METRICS = test_paths::IMPORT . 'methane_climate_metrics' . self::JSON;
     CONST string IMPORT_NPP_CH_COST_CALC = test_paths::IMPORT . 'npp_ch_cost_calc' . self::JSON;
+    CONST string IMPORT_OVERSTIMULATION_TO_POPULISM_EVIDENCE_CHAIN = test_paths::IMPORT . 'overstimulation_to_populism_evidence_chain' . self::JSON;
     CONST string IMPORT_POWER_DEVOLUTION_PARADOX = test_paths::IMPORT . 'power_devolution_paradox' . self::JSON;
+    // the global, German and Swiss remaining carbon budgets and the EU ETS numbers for emission_cap_reduction_rate_calculator.json
+    CONST string IMPORT_REMAINING_CARBON_BUDGET_GLOBAL_DE_CH = test_paths::IMPORT . 'remaining_carbon_budget_global_de_ch' . self::JSON;
     CONST string IMPORT_SWISS_LIVESTOCK_WITHOUT_IMPORT = test_paths::IMPORT . 'swiss_livestock_without_import' . self::JSON;
     CONST string IMPORT_TAX_EFFECTS = test_paths::IMPORT . 'tax_effects' . self::JSON;
     CONST string IMPORT_TRUE_COSTS_CLIMATE_CHANGE = test_paths::IMPORT . 'true_costs_climate_change' . self::JSON;
     CONST string IMPORT_WHY_ASK_WHY = test_paths::IMPORT . 'why_ask_why' . self::JSON;
+    // the topics of the forum comments of the author with the studies that support or contradict them
+    CONST string IMPORT_AI_CODING_ASSISTANT_PRODUCTIVITY = test_paths::IMPORT . 'ai_coding_assistant_productivity_evidence' . self::JSON;
+    CONST string IMPORT_CLIMATE_DAMAGE_ATTRIBUTION_BY_WEALTH = test_paths::IMPORT . 'climate_damage_attribution_by_wealth' . self::JSON;
+    CONST string IMPORT_COGNITIVE_BIAS_REPLICATION = test_paths::IMPORT . 'cognitive_bias_effect_sizes_and_replication' . self::JSON;
+    CONST string IMPORT_DELPHI_AND_CROWD_FORECASTING = test_paths::IMPORT . 'delphi_and_crowd_forecasting_accuracy' . self::JSON;
+    CONST string IMPORT_MISINFORMATION_INTERVENTIONS = test_paths::IMPORT . 'misinformation_interventions_effect_sizes' . self::JSON;
+    CONST string IMPORT_OWN_FORUM_COMMENTS_MODERATION = test_paths::IMPORT . 'own_forum_comments_moderation_stats' . self::JSON;
+    CONST string IMPORT_PRESS_CODE_ONLINE_COVERAGE = test_paths::IMPORT . 'press_code_online_coverage' . self::JSON;
+    CONST string IMPORT_SOLAR_VS_HUMAN_ENERGY_USE = test_paths::IMPORT . 'solar_energy_vs_human_energy_use' . self::JSON;
     CONST string IMPORT_EDGE_FIXED_GENERATED_NAME = test_paths::IMPORT_EDGE_CASES . 'fixed_generated_name' . self::JSON;
     CONST string IMPORT_EDGE_FIXED_NAME = test_paths::IMPORT_EDGE_CASES . 'fixed_name' . self::JSON;
     CONST string IMPORT_EDGE_GENERATED_NAME = test_paths::IMPORT_EDGE_CASES . 'generated_name' . self::JSON;
@@ -638,6 +688,8 @@ class files
     CONST string IMPORT_OSTRACISM = test_paths::IMPORT_PROTECTED_TOLERANCE . 'ostracism' . self::JSON;
     CONST string IMPORT_V_DEM_SAMPLE = test_paths::IMPORT_V_DEM . 'v_dem_sample' . self::JSON;
     CONST string IMPORT_WTW_SAMPLE = test_paths::IMPORT_V_DEM . 'wtw_sample' . self::JSON;
+    // the users json of the 0.0.2 sample, next to the data json of each user (import_v002_files::data_file)
+    CONST string IMPORT_V002_SAMPLE_USERS = test_paths::IMPORT_V002 . 'zukunft_v0.0.2_sample_users' . self::JSON;
     CONST string IMPORT_CURRENCY_WIKIPEDIA = test_paths::IMPORT_WIKIPEDIA . 'currency' . self::JSON;
     // the summary of the Zurich page with a pronunciation in the lead text for the wikipedia refresh tests
     CONST string IMPORT_WIKIPEDIA_SUMMARY_ZURICH = test_paths::IMPORT_WIKIPEDIA_CACHE . 'summary_Zurich' . self::JSON;
@@ -862,6 +914,17 @@ class files
         self::IMPORT_BACKFIRE_EFFECT,
         self::IMPORT_TAX_EFFECTS,
         self::IMPORT_AI_VALUE_PER_CAPITA,
+        self::IMPORT_OVERSTIMULATION_TO_POPULISM_EVIDENCE_CHAIN,
+        self::IMPORT_CARBON_LEAKAGE_EVIDENCE,
+        self::IMPORT_REMAINING_CARBON_BUDGET_GLOBAL_DE_CH,
+        self::IMPORT_AI_CODING_ASSISTANT_PRODUCTIVITY,
+        self::IMPORT_CLIMATE_DAMAGE_ATTRIBUTION_BY_WEALTH,
+        self::IMPORT_COGNITIVE_BIAS_REPLICATION,
+        self::IMPORT_DELPHI_AND_CROWD_FORECASTING,
+        self::IMPORT_MISINFORMATION_INTERVENTIONS,
+        self::IMPORT_OWN_FORUM_COMMENTS_MODERATION,
+        self::IMPORT_PRESS_CODE_ONLINE_COVERAGE,
+        self::IMPORT_SOLAR_VS_HUMAN_ENERGY_USE,
     ];
 
 

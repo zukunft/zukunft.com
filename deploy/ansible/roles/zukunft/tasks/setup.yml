@@ -6,7 +6,7 @@
     login_db: "{{ zukunft_db_name }}"
     query: "SELECT count(*) AS table_count FROM information_schema.tables WHERE table_schema = 'public'"
   register: zukunft_pg_tables
-  when: zukunft_initial_install and zukunft_db == 'postgres'
+  when: zukunft_initial_install | bool and zukunft_db == 'postgres'
 
 - name: Count the tables of the zukunft mariadb database before the initial install
   community.mysql.mysql_query:
@@ -14,19 +14,51 @@
     login_unix_socket: "{{ zukunft_mariadb_socket }}"
     query: "SELECT count(*) AS table_count FROM information_schema.tables WHERE table_schema = DATABASE()"
   register: zukunft_maria_tables
-  when: zukunft_initial_install and zukunft_db == 'mariadb'
+  when: zukunft_initial_install | bool and zukunft_db == 'mariadb'
 
 - name: Check that the initial install does not recreate a database with data by mistake
   vars:
     zukunft_table_count: "{{ zukunft_pg_tables.query_result[0].table_count if zukunft_db == 'postgres' else zukunft_maria_tables.query_result[0][0].table_count }}"
   ansible.builtin.assert:
-    that: zukunft_table_count | int == 0 or zukunft_reset_existing_db
-    fail_msg: "the database {{ zukunft_db_name }} has tables; set zukunft_reset_existing_db to recreate it"
-  when: zukunft_initial_install
+    that: zukunft_table_count | int == 0 or zukunft_reset_existing_db | bool
+    fail_msg: "the database {{ zukunft_db_name }} has tables; in dev set zukunft_reset_existing_db to recreate it, in prod and test remove the tables by hand if they are really not needed any more"
+  when: zukunft_initial_install | bool
 
-- name: Create the database tables and the initial users
-  ansible.builtin.command: php {{ zukunft_www_root }}/test/reset_db.php
-  when: zukunft_initial_install
+# reset_db.php recreates the database only in the dev environment; in the others the db check sets up a database
+# that has no config table, so the tables have to be removed here for a real reset
+- name: Remove all tables of the postgres database that is to be recreated
+  become: true
+  become_user: postgres
+  community.postgresql.postgresql_query:
+    login_db: "{{ zukunft_db_name }}"
+    query: "DROP SCHEMA public CASCADE; CREATE SCHEMA public AUTHORIZATION {{ zukunft_db_user }}"
+  when: zukunft_initial_install | bool and zukunft_reset_existing_db | bool and zukunft_db == 'postgres'
+
+- name: Remove the mariadb database that is to be recreated
+  community.mysql.mysql_db:
+    name: "{{ zukunft_db_name }}"
+    state: absent
+    login_unix_socket: "{{ zukunft_mariadb_socket }}"
+  when: zukunft_initial_install | bool and zukunft_reset_existing_db | bool and zukunft_db == 'mariadb'
+
+- name: Create the empty mariadb database again
+  community.mysql.mysql_db:
+    name: "{{ zukunft_db_name }}"
+    encoding: utf8mb4
+    collation: utf8mb4_unicode_ci
+    login_unix_socket: "{{ zukunft_mariadb_socket }}"
+  when: zukunft_initial_install | bool and zukunft_reset_existing_db | bool and zukunft_db == 'mariadb'
+
+- name: Create the database tables and the initial users, which the db check fills with the system data
+  # as the web user like the php scripts of main.yml; only this script gets the login of the owner of the tables
+  ansible.builtin.command: >-
+    bash -c 'if [ -f {{ zukunft_db_setup_env }} ]; then set -a; . {{ zukunft_db_setup_env }}; fi; exec "$@"' bash
+    runuser -u {{ zukunft_web_user }} -- php {{ zukunft_www_root }}/test/reset_db.php
+  # the errors of its summary are counted at the end of the install (main.yml)
+  register: zukunft_reset_db_run
+  # also a failed setup, so that the passwords are blanked; the check of the installed pod stops without a database
+  failed_when: false
+  when: zukunft_initial_install | bool
 
 # the initial users are stored with a bcrypt hash, so the cleartext passwords are not needed any more
 - name: Blank the one-time login passwords and the setup flag in the .env
@@ -35,6 +67,13 @@
     regexp: '^(ADMIN_PW|CO_ADMIN_PW|USER_PW|CO_USER_PW|ZUKUNFT_ALLOW_SETUP)=.*'
     replace: '\1='
   no_log: true
+
+# the setup of the web user cannot switch its flag off, because only root writes the folder of the .env
+- name: Switch the database setup off in the .env
+  ansible.builtin.replace:
+    path: "{{ zukunft_www_root | dirname }}/.env"
+    regexp: '^DB_SETUP=.*'
+    replace: 'DB_SETUP=false'
 
 # the web user must be able to read the .env, otherwise the program silently uses its defaults
 # (127.0.0.1 and the password change_me) and cannot connect to the database

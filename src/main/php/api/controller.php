@@ -70,6 +70,9 @@ use Zukunft\ZukunftCom\main\php\shared\url_var;
 class controller
 {
 
+    // the warning of an api answer that is neither a message with header nor a known answer without header
+    const string HEADER_MISSING = 'message header missing in api message';
+
     /*
      * interface functions used by api
      */
@@ -77,11 +80,12 @@ class controller
     /**
      * read the body of the current write request as it has been sent e.g. a json file to import
      *
+     * @param int|null $max_bytes the most bytes to read e.g. one more than the import limit, null for the whole body
      * @return string the body or an empty string if the request has none
      */
-    function request_text(): string
+    function request_text(?int $max_bytes = null): string
     {
-        $result = file_get_contents(rest_ctrl::REQUEST_BODY_FILENAME);
+        $result = file_get_contents(rest_ctrl::REQUEST_BODY_FILENAME, false, null, 0, $max_bytes);
         return $result === false ? '' : $result;
     }
 
@@ -184,12 +188,13 @@ class controller
 
         $result = ''; // reset the json message string
         // the texts of a page in another language than the default are the translation of the user, and the
-        // standard row is saved in the default language (docs/llm/log/2026-12-09_language_L4b.md)
+        // standard row is saved in the default language (docs/llm/dev-log/2026-12-09_language_L4b.md)
         $upd = new update_put();
         $trl_lst = new translation_list();
         $api_json = $upd->texts_in_language($dbo, $id, $api_json, $trl_lst, $msg);
         $sav_msg = $upd->in_default_language($msg); // the problems of the save, merged into $msg below
         $dbo->api_mapper($api_json, $sav_msg);
+        $upd->expression_in_language($dbo, $msg);
         $dbo->id = $id;
         // set after the mapper, which starts from an object without translation
         if ($dbo instanceof sandbox and !$trl_lst->is_empty()) {
@@ -614,6 +619,33 @@ class controller
     }
 
     /**
+     * true if the api sends the answer without header by design: the error answer of get_response and
+     * curl_response, whose text the caller shows e.g. config::load, and the answer of a saved change,
+     * which has the id and maybe the time of a slow answer (with_time), the object of an object api e.g. a triple
+     * and the json list of a list api e.g. wordList, which send the objects without header (api_json without
+     * api_types::HEADER), and the value list with each phrase once (sandbox_value_list::with_phrases_once)
+     *
+     * @param array $api_msg the complete api answer without the body key
+     * @return bool true if the missing header is expected
+     */
+    function is_answer_without_header(array $api_msg): bool
+    {
+        return array_is_list($api_msg)
+            or array_key_exists(json_fields::MSG, $api_msg)
+            or array_key_exists(url_var::ID, $api_msg)
+            or array_key_exists(json_fields::PHRASES, $api_msg);
+    }
+
+    /**
+     * @param array $api_msg the api answer without header and not expected without header
+     * @return string the warning text with the fields of the answer, so that the api that has sent it can be found
+     */
+    function header_missing_text(array $api_msg): string
+    {
+        return self::HEADER_MISSING . ' with the fields ' . implode(', ', array_keys($api_msg));
+    }
+
+    /**
      * check if an api message is fine
      * @param array|null $api_msg the complete api message including the header and in some cases several body parts
      * @param string $body_key to select a body part of the api message
@@ -629,11 +661,13 @@ class controller
             if ($msg_ok) {
                 if (array_key_exists($body_key, $api_msg)) {
                     $body = $api_msg[$body_key];
+                } elseif ($this->is_answer_without_header($api_msg)) {
+                    $body = $api_msg;
                 } else {
                     // TODO Prio 3 activate next line and avoid these cases
                     // $msg_ok = false;
                     $body = $api_msg;
-                    log_warning('message header missing in api message');
+                    log_warning($this->header_missing_text($api_msg));
                 }
             }
             if ($msg_ok) {

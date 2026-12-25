@@ -136,7 +136,7 @@ class formula_link_write_tests
         $target = $phr->name();
         $t->assert('formula_link->load by phrase id and link id "' . $phr->dsp_name(), $result, $target);
 
-        // the description in another language (docs/llm/log/2026-12-09_language_L4a.md)
+        // the description in another language (docs/llm/dev-log/2026-12-09_language_L4a.md)
         $t->subheader($ts . 'translation');
         $txt_de = test_const::FORMULA_LINK_COM . ' ' . languages::TRANSLATE;
         new language_write_tests()->run_description_translation($t, $frm_lnk2, $txt_de);

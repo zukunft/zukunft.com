@@ -57,7 +57,7 @@
       "name": "annual"
     },
     {
-      "name": "htp"
+      "name": "HTP"
     },
     {
       "name": "GDP"
@@ -200,10 +200,10 @@
       "to": "potential"
     },
     {
-      "name": "percent htp",
+      "name": "percent HTP",
       "from": "percent",
       "verb": "of",
-      "to": "htp",
+      "to": "HTP",
       "type": "percent"
     },
     {
@@ -258,7 +258,33 @@
       "description": "the share of the potential loss that the solution avoids, the share by which the Delphi method reduces the decisions taken on biased information; the change of the biased decisions is negative, because it is a reduction, while the avoided share of the loss is stated positive",
       "expression": "\"loss reduction\",\"percent\" = 0 - \"Delphi method\",\"biased information\"",
       "latex": "r = -\\Delta b",
-      "assigned_word": "decisions"
+      "assigned_word": "decisions",
+      "translations": {
+        "de": {
+          "name": "Verlustreduktion durch die Delphi-Methode",
+          "description": "der Anteil des potenziellen Verlusts, den die Lösung vermeidet, der Anteil, um den die Delphi-Methode die auf einseitiger Information getroffenen Entscheidungen verringert; die Veränderung der einseitigen Entscheidungen ist negativ, weil sie eine Reduktion ist, während der vermiedene Anteil des Verlusts positiv angegeben wird"
+        },
+        "it": {
+          "name": "riduzione della perdita tramite il metodo Delphi",
+          "description": "la quota della perdita potenziale che la soluzione evita, la quota di cui il metodo Delphi riduce le decisioni prese sulla base di informazioni distorte; la variazione delle decisioni distorte è negativa, perché è una riduzione, mentre la quota evitata della perdita è indicata come positiva"
+        },
+        "fr": {
+          "name": "réduction de la perte par la méthode Delphi",
+          "description": "la part de la perte potentielle que la solution évite, la part dont la méthode Delphi réduit les décisions prises sur la base d'informations biaisées ; la variation des décisions biaisées est négative, car c'est une réduction, tandis que la part évitée de la perte est indiquée positive"
+        },
+        "es": {
+          "name": "reducción de la pérdida mediante el método Delphi",
+          "description": "la proporción de la pérdida potencial que evita la solución, la proporción en que el método Delphi reduce las decisiones tomadas con información sesgada; el cambio de las decisiones sesgadas es negativo, porque es una reducción, mientras que la proporción evitada de la pérdida se indica como positiva"
+        },
+        "zh": {
+          "name": "通过德尔菲法实现的损失削减",
+          "description": "该解决方案所避免的潜在损失份额，即德尔菲法使基于有偏信息作出的决策减少的份额；有偏决策的变化为负值，因为它是一种削减，而所避免的损失份额以正值表示"
+        },
+        "ar": {
+          "name": "تخفيض الخسارة عبر طريقة دلفي",
+          "description": "حصة الخسارة المحتملة التي يتجنبها الحل، أي الحصة التي تخفض بها طريقة دلفي القرارات المتخذة بناءً على معلومات متحيزة؛ والتغير في القرارات المتحيزة سالب لأنه تخفيض، بينما تُذكر الحصة المتجنبة من الخسارة موجبة"
+        }
+      }
     },
     {
       "name": "long run damage share of the GDP",
@@ -269,9 +295,9 @@
     },
     {
       "name": "welfare damage share",
-      "description": "the share of the global happy time points that a problem costs, the share of the GDP it costs multiplied by the factor by which the welfare damage exceeds the money damage, because htp counts the healthy life years that the GDP does not (concept paper introduction)",
-      "expression": "\"potential loss\",\"percent htp\" = \"potential loss\",\"percent\",\"GDP\" * \"welfare weight\",\"factor\"",
-      "latex": "d_{htp} = d_{GDP} \\cdot w",
+      "description": "the share of the global happy time points that a problem costs, the share of the GDP it costs multiplied by the factor by which the welfare damage exceeds the money damage, because HTP counts the healthy life years that the GDP does not (concept paper introduction)",
+      "expression": "\"potential loss\",\"percent HTP\" = \"potential loss\",\"percent\",\"GDP\" * \"welfare weight\",\"factor\"",
+      "latex": "d_{HTP} = d_{GDP} \\cdot w",
       "assigned_word": "welfare weight"
     },
     {
@@ -283,9 +309,9 @@
     },
     {
       "name": "avoided welfare loss with a gain factor",
-      "description": "the happy time points that a solution saves, the world htp multiplied by the share of them that the problem costs, by the share of that loss which the solution avoids and by the gain share of the problem, which is 1 for every problem; the result is stated positive, because it is a gain",
-      "expression": "\"potential gain\",\"billion\",\"htp\" = 0 - \"potential loss\",\"percent htp\" * \"world\",\"htp\",\"billion\" * \"loss reduction\",\"percent\" * \"gain share\",\"factor\"",
-      "latex": "G = -d_{htp} \\cdot HTP_{world} \\cdot r \\cdot k",
+      "description": "the happy time points that a solution saves, the world HTP multiplied by the share of them that the problem costs, by the share of that loss which the solution avoids and by the gain share of the problem, which is 1 for every problem; the result is stated positive, because it is a gain",
+      "expression": "\"potential gain\",\"billion\",\"HTP\" = 0 - \"potential loss\",\"percent HTP\" * \"world\",\"HTP\",\"billion\" * \"loss reduction\",\"percent\" * \"gain share\",\"factor\"",
+      "latex": "G = -d_{HTP} \\cdot HTP_{world} \\cdot r \\cdot k",
       "assigned_word": "loss reduction"
     },
     {
@@ -301,7 +327,33 @@
       "name": "Linstone & Turoff (1975) Delphi method",
       "description": "Linstone, H. A. & Turoff, M. (Eds.) (1975): The Delphi Method: Techniques and Applications. Addison-Wesley.",
       "url": "https://web.njit.edu/~turoff/pubs/delphibook/index.html",
-      "type": "api"
+      "type": "api",
+      "translations": {
+        "de": {
+          "name": "Linstone & Turoff (1975) Delphi method",
+          "description": "Linstone, H. A. und Turoff, M. (Hrsg.) (1975): The Delphi Method: Techniques and Applications. Addison-Wesley."
+        },
+        "it": {
+          "name": "Linstone & Turoff (1975) Delphi method",
+          "description": "Linstone, H. A. e Turoff, M. (a cura di) (1975): The Delphi Method: Techniques and Applications. Addison-Wesley."
+        },
+        "fr": {
+          "name": "Linstone & Turoff (1975) Delphi method",
+          "description": "Linstone, H. A. et Turoff, M. (dir.) (1975) : The Delphi Method: Techniques and Applications. Addison-Wesley."
+        },
+        "es": {
+          "name": "Linstone & Turoff (1975) Delphi method",
+          "description": "Linstone, H. A. y Turoff, M. (eds.) (1975): The Delphi Method: Techniques and Applications. Addison-Wesley."
+        },
+        "zh": {
+          "name": "Linstone & Turoff (1975) Delphi method",
+          "description": "Linstone, H. A. 和 Turoff, M.（编）(1975)：The Delphi Method: Techniques and Applications。Addison-Wesley。"
+        },
+        "ar": {
+          "name": "Linstone & Turoff (1975) Delphi method",
+          "description": "Linstone, H. A. وTuroff, M. (محرران) (1975): The Delphi Method: Techniques and Applications. Addison-Wesley."
+        }
+      }
     },
     {
       "name": "IMF World Economic Outlook 2024"
@@ -326,7 +378,15 @@
         "percent"
       ],
       "number": "-0.15",
-      "description": "the share by which the Delphi method reduces the decisions taken on biased information; the word decisions keeps this value out of the probability range of the ranking cells, which name the Delphi method and biased information as well"
+      "description": "the share by which the Delphi method reduces the decisions taken on biased information; the word decisions keeps this value out of the probability range of the ranking cells, which name the Delphi method and biased information as well",
+      "translations": {
+        "de": {"description": "der Anteil, um den die Delphi-Methode die auf einseitiger Information getroffenen Entscheidungen verringert; das Wort Entscheidungen hält diesen Wert aus dem Wahrscheinlichkeitsbereich der Zellen der Rangfolge heraus, die ebenfalls die Delphi-Methode und einseitige Information nennen"},
+        "it": {"description": "la quota di cui il metodo Delphi riduce le decisioni prese sulla base di informazione distorta; la parola decisioni tiene questo valore fuori dall'intervallo di probabilità delle celle della classifica, che nominano anch'esse il metodo Delphi e l'informazione distorta"},
+        "fr": {"description": "la part dont la méthode Delphi réduit les décisions prises sur la base d'une information biaisée ; le mot décisions tient cette valeur hors de l'intervalle de probabilité des cellules du classement, qui nomment elles aussi la méthode Delphi et l'information biaisée"},
+        "es": {"description": "la proporción en que el método Delphi reduce las decisiones tomadas con información sesgada; la palabra decisiones mantiene este valor fuera del intervalo de probabilidad de las celdas de la clasificación, que también nombran el método Delphi y la información sesgada"},
+        "zh": {"description": "德尔菲法使基于有偏信息作出的决策减少的份额；“决策”一词使该值不计入排名单元格的概率区间，因为这些单元格同样包含德尔菲法和有偏信息"},
+        "ar": {"description": "الحصة التي تخفض بها طريقة دلفي القرارات المتخذة بناءً على معلومات متحيزة؛ وكلمة قرارات تُبقي هذه القيمة خارج نطاق الاحتمال لخلايا الترتيب، التي تذكر هي أيضًا طريقة دلفي والمعلومات المتحيزة"}
+      }
     },
     {
       "words": [
@@ -338,7 +398,15 @@
       ],
       "number": "110.047109",
       "source": "IMF World Economic Outlook 2024",
-      "description": "the world GDP of solution_prio.json in trillion instead of million EUR, so that the annual damage of a problem can be calculated within this file"
+      "description": "the world GDP of solution_prio.json in trillion instead of million EUR, so that the annual damage of a problem can be calculated within this file",
+      "translations": {
+        "de": {"description": "das Welt-BIP aus solution_prio.json in Billionen statt Millionen EUR, damit der jährliche Schaden eines Problems innerhalb dieser Datei berechnet werden kann"},
+        "it": {"description": "il PIL mondiale di solution_prio.json in migliaia di miliardi anziché in milioni di EUR, in modo che il danno annuo di un problema possa essere calcolato all'interno di questo file"},
+        "fr": {"description": "le PIB mondial de solution_prio.json en billions au lieu de millions d'EUR, afin que le dommage annuel d'un problème puisse être calculé dans ce fichier"},
+        "es": {"description": "el PIB mundial de solution_prio.json en billones en lugar de millones de EUR, para que el daño anual de un problema pueda calcularse dentro de este archivo"},
+        "zh": {"description": "solution_prio.json 中的世界 GDP，以万亿而不是百万 EUR 为单位，以便在本文件内计算一个问题的年度损害"},
+        "ar": {"description": "الناتج المحلي الإجمالي العالمي من solution_prio.json بتريليونات EUR بدلًا من الملايين، حتى يمكن حساب الضرر السنوي لمشكلة ما داخل هذا الملف"}
+      }
     },
     {
       "words": [
@@ -349,7 +417,15 @@
         "assumed"
       ],
       "number": "0.007884",
-      "description": "the share of the world GDP that biased information costs per year, as calculated by the biased information loss calculator: public procurement is 12 percent of the GDP (Bosio & Djankov 2020), an assumed 30 percent of these decisions are taken on incomplete information and on average 21.9 percent of the actual cost of public works is not foreseen (Flyvbjerg, Holm & Buhl 2002: a 28 percent average cost overrun of 258 transport projects means that 21.9 percent of the actual cost was not foreseen); 12 percent * 30 percent * 21.9 percent = 0.7884 percent"
+      "description": "the share of the world GDP that biased information costs per year, as calculated by the biased information loss calculator: public procurement is 12 percent of the GDP (Bosio & Djankov 2020), an assumed 30 percent of these decisions are taken on incomplete information and on average 21.9 percent of the actual cost of public works is not foreseen (Flyvbjerg, Holm & Buhl 2002: a 28 percent average cost overrun of 258 transport projects means that 21.9 percent of the actual cost was not foreseen); 12 percent * 30 percent * 21.9 percent = 0.7884 percent",
+      "translations": {
+        "de": {"description": "der Anteil des Welt-BIP, den einseitige Information pro Jahr kostet, wie vom Verlustrechner der einseitigen Information berechnet: die öffentliche Beschaffung beträgt 12 Prozent des BIP (Bosio & Djankov 2020), angenommene 30 Prozent dieser Entscheidungen werden auf Grundlage unvollständiger Information getroffen und im Durchschnitt sind 21,9 Prozent der tatsächlichen Kosten öffentlicher Bauvorhaben nicht vorhergesehen (Flyvbjerg, Holm & Buhl 2002: eine durchschnittliche Kostenüberschreitung von 28 Prozent bei 258 Verkehrsprojekten bedeutet, dass 21,9 Prozent der tatsächlichen Kosten nicht vorhergesehen wurden); 12 Prozent * 30 Prozent * 21,9 Prozent = 0,7884 Prozent"},
+        "it": {"description": "la quota del PIL mondiale che l'informazione distorta costa ogni anno, come calcolata dal calcolatore della perdita da informazione distorta: gli appalti pubblici sono il 12 per cento del PIL (Bosio & Djankov 2020), si ipotizza che il 30 per cento di queste decisioni sia preso sulla base di informazioni incomplete e in media il 21,9 per cento del costo effettivo delle opere pubbliche non è previsto (Flyvbjerg, Holm & Buhl 2002: uno sforamento medio dei costi del 28 per cento in 258 progetti di trasporto significa che il 21,9 per cento del costo effettivo non era previsto); 12 per cento * 30 per cento * 21,9 per cento = 0,7884 per cento"},
+        "fr": {"description": "la part du PIB mondial que l'information biaisée coûte par an, telle que calculée par le calculateur de la perte due à l'information biaisée : les marchés publics représentent 12 pour cent du PIB (Bosio & Djankov 2020), 30 pour cent de ces décisions, valeur supposée, sont prises sur la base d'informations incomplètes et en moyenne 21,9 pour cent du coût réel des travaux publics ne sont pas prévus (Flyvbjerg, Holm & Buhl 2002 : un dépassement moyen des coûts de 28 pour cent pour 258 projets de transport signifie que 21,9 pour cent du coût réel n'étaient pas prévus) ; 12 pour cent * 30 pour cent * 21,9 pour cent = 0,7884 pour cent"},
+        "es": {"description": "la parte del PIB mundial que cuesta al año la información sesgada, según la calculadora de la pérdida por información sesgada: la contratación pública es el 12 por ciento del PIB (Bosio & Djankov 2020), se supone que el 30 por ciento de estas decisiones se toman con información incompleta y, en promedio, el 21,9 por ciento del coste real de las obras públicas no está previsto (Flyvbjerg, Holm & Buhl 2002: un sobrecoste medio del 28 por ciento en 258 proyectos de transporte significa que el 21,9 por ciento del coste real no estaba previsto); 12 por ciento * 30 por ciento * 21,9 por ciento = 0,7884 por ciento"},
+        "zh": {"description": "有偏信息每年造成的代价占世界 GDP 的份额，由有偏信息损失计算器计算得出：公共采购占 GDP 的 12%（Bosio & Djankov 2020），假设其中 30% 的决策基于不完整的信息作出，公共工程实际成本平均有 21.9% 未被预见（Flyvbjerg, Holm & Buhl 2002：258 个交通项目平均成本超支 28%，意味着实际成本的 21.9% 未被预见）；12% * 30% * 21.9% = 0.7884%"},
+        "ar": {"description": "حصة الناتج المحلي الإجمالي العالمي التي تكلفها المعلومات المتحيزة سنويًا، كما تحسبها حاسبة خسارة المعلومات المتحيزة: تمثل المشتريات العامة 12 في المئة من الناتج المحلي الإجمالي (Bosio & Djankov 2020)، ويُفترض أن 30 في المئة من هذه القرارات تُتخذ بناءً على معلومات غير كاملة، وفي المتوسط لا يكون 21.9 في المئة من التكلفة الفعلية للأشغال العامة متوقعًا (Flyvbjerg, Holm & Buhl 2002: تجاوز التكلفة بمتوسط 28 في المئة في 258 مشروع نقل يعني أن 21.9 في المئة من التكلفة الفعلية لم يكن متوقعًا)؛ 12 في المئة * 30 في المئة * 21.9 في المئة = 0.7884 في المئة"}
+      }
     },
     {
       "words": [
@@ -360,7 +436,15 @@
         "assumed"
       ],
       "number": "16",
-      "description": "how many times bigger the long run loss is than the loss per year; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
+      "description": "how many times bigger the long run loss is than the loss per year; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world HTP that is based on global warming",
+      "translations": {
+        "de": {"description": "um wie viel größer der langfristige Verlust ist als der Verlust pro Jahr; der Faktor der Erderwärmung, den jedes Problem verwendet, damit die Gewinne in Happy Time Points mit den Welt-HTP vergleichbar sind, die auf der Erderwärmung beruhen"},
+        "it": {"description": "quante volte la perdita a lungo termine è maggiore della perdita annua; il fattore del riscaldamento globale, usato da ogni problema, affinché i guadagni in happy time points siano confrontabili con gli HTP mondiali basati sul riscaldamento globale"},
+        "fr": {"description": "combien de fois la perte à long terme est plus grande que la perte par an ; le facteur du réchauffement climatique, que chaque problème utilise, afin que les gains en happy time points soient comparables aux HTP mondiaux fondés sur le réchauffement climatique"},
+        "es": {"description": "cuántas veces mayor es la pérdida a largo plazo que la pérdida anual; el factor del calentamiento global, que usa cada problema, para que las ganancias en happy time points sean comparables con los HTP mundiales basados en el calentamiento global"},
+        "zh": {"description": "长期损失是年度损失的多少倍；采用每个问题都使用的全球变暖因子，使以 happy time points 计的收益可与基于全球变暖的世界 HTP 相比较"},
+        "ar": {"description": "كم مرة تفوق الخسارة طويلة الأجل الخسارة السنوية؛ وهو معامل الاحترار العالمي الذي تستخدمه كل مشكلة، حتى تكون المكاسب بنقاط happy time points قابلة للمقارنة مع HTP العالمي المبني على الاحترار العالمي"}
+      }
     },
     {
       "words": [
@@ -370,7 +454,15 @@
         "assumed"
       ],
       "number": "1.15625",
-      "description": "how much bigger the loss in happy time points is than the loss in GDP; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
+      "description": "how much bigger the loss in happy time points is than the loss in GDP; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world HTP that is based on global warming",
+      "translations": {
+        "de": {"description": "um wie viel größer der Verlust in Happy Time Points ist als der Verlust an BIP; der Faktor der Erderwärmung, den jedes Problem verwendet, damit die Gewinne in Happy Time Points mit den Welt-HTP vergleichbar sind, die auf der Erderwärmung beruhen"},
+        "it": {"description": "quanto la perdita in happy time points è maggiore della perdita di PIL; il fattore del riscaldamento globale, usato da ogni problema, affinché i guadagni in happy time points siano confrontabili con gli HTP mondiali basati sul riscaldamento globale"},
+        "fr": {"description": "de combien la perte en happy time points est plus grande que la perte de PIB ; le facteur du réchauffement climatique, que chaque problème utilise, afin que les gains en happy time points soient comparables aux HTP mondiaux fondés sur le réchauffement climatique"},
+        "es": {"description": "cuánto mayor es la pérdida en happy time points que la pérdida de PIB; el factor del calentamiento global, que usa cada problema, para que las ganancias en happy time points sean comparables con los HTP mundiales basados en el calentamiento global"},
+        "zh": {"description": "以 happy time points 计的损失比 GDP 损失大多少；采用每个问题都使用的全球变暖因子，使以 happy time points 计的收益可与基于全球变暖的世界 HTP 相比较"},
+        "ar": {"description": "بكم تفوق الخسارة بنقاط happy time points الخسارة في الناتج المحلي الإجمالي؛ وهو معامل الاحترار العالمي الذي تستخدمه كل مشكلة، حتى تكون المكاسب بنقاط happy time points قابلة للمقارنة مع HTP العالمي المبني على الاحترار العالمي"}
+      }
     },
     {
       "words": [
@@ -379,17 +471,33 @@
         "assumed"
       ],
       "number": "557392.656386",
-      "description": "the person years per trillion EUR of annual damage that the solution parts of problem_biased_information_solutions.json need: their 483600 person years, each of the 35 parts weighted with its fulfillment probability, divided by the potential loss of 0.867611 trillion EUR"
+      "description": "the person years per trillion EUR of annual damage that the solution parts of problem_biased_information_solutions.json need: their 483600 person years, each of the 35 parts weighted with its fulfillment probability, divided by the potential loss of 0.867611 trillion EUR",
+      "translations": {
+        "de": {"description": "die Personenjahre pro Billion EUR jährlichen Schadens, die die Lösungsteile von problem_biased_information_solutions.json benötigen: ihre 483600 Personenjahre, jeder der 35 Teile gewichtet mit seiner Erfüllungswahrscheinlichkeit, geteilt durch den potenziellen Verlust von 0,867611 Billionen EUR"},
+        "it": {"description": "gli anni-persona per mille miliardi di EUR di danno annuo di cui hanno bisogno le parti della soluzione di problem_biased_information_solutions.json: i loro 483600 anni-persona, ciascuna delle 35 parti ponderata con la sua probabilità di realizzazione, divisi per la perdita potenziale di 0,867611 migliaia di miliardi di EUR"},
+        "fr": {"description": "les années-personnes par billion d'EUR de dommage annuel dont ont besoin les parties de la solution de problem_biased_information_solutions.json : leurs 483600 années-personnes, chacune des 35 parties étant pondérée par sa probabilité de réalisation, divisées par la perte potentielle de 0,867611 billion d'EUR"},
+        "es": {"description": "los años-persona por billón de EUR de daño anual que necesitan las partes de la solución de problem_biased_information_solutions.json: sus 483600 años-persona, cada una de las 35 partes ponderada con su probabilidad de realización, divididos por la pérdida potencial de 0,867611 billones de EUR"},
+        "zh": {"description": "problem_biased_information_solutions.json 的各解决方案部分每万亿 EUR 年度损害所需的人年：其 483600 人年（35 个部分各按其实现概率加权）除以 0.867611 万亿 EUR 的潜在损失"},
+        "ar": {"description": "عدد الأشخاص-السنوات لكل تريليون EUR من الضرر السنوي الذي تحتاج إليه أجزاء الحل في problem_biased_information_solutions.json: أي 483600 شخص-سنة، مع ترجيح كل جزء من الأجزاء الـ 35 باحتمال تحقيقه، مقسومة على الخسارة المحتملة البالغة 0.867611 تريليون EUR"}
+      }
     },
     {
       "words": [
         "world",
-        "htp",
+        "HTP",
         "billion",
         "assumed"
       ],
       "number": "1189.19",
-      "description": "the happy time points of the whole world over the horizon of the ranking, the same placeholder as in problem_global_warming.json, where it sets the scale of the htp gains of every problem"
+      "description": "the happy time points of the whole world over the horizon of the ranking, the same placeholder as in problem_global_warming.json, where it sets the scale of the HTP gains of every problem",
+      "translations": {
+        "de": {"description": "die Happy Time Points der ganzen Welt über den Horizont der Rangfolge, derselbe Platzhalter wie in problem_global_warming.json, wo er die Skala der HTP-Gewinne jedes Problems festlegt"},
+        "it": {"description": "gli happy time points del mondo intero sull'orizzonte della classifica, lo stesso segnaposto di problem_global_warming.json, dove fissa la scala dei guadagni in HTP di ogni problema"},
+        "fr": {"description": "les happy time points du monde entier sur l'horizon du classement, la même valeur provisoire que dans problem_global_warming.json, où elle fixe l'échelle des gains en HTP de chaque problème"},
+        "es": {"description": "los happy time points de todo el mundo en el horizonte de la clasificación, el mismo valor provisional que en problem_global_warming.json, donde fija la escala de las ganancias en HTP de cada problema"},
+        "zh": {"description": "整个世界在排名期限内的 happy time points，与 problem_global_warming.json 中相同的占位值，它在那里确定每个问题的 HTP 收益的尺度"},
+        "ar": {"description": "نقاط happy time points للعالم بأسره على مدى أفق الترتيب، وهي القيمة المؤقتة نفسها كما في problem_global_warming.json، حيث تحدد مقياس مكاسب HTP لكل مشكلة"}
+      }
     },
     {
       "words": [
@@ -399,7 +507,15 @@
         "assumed"
       ],
       "number": "1",
-      "description": "1 for every problem: the gain is the share of the world htp that the loss reduction avoids, without a factor of its own"
+      "description": "1 for every problem: the gain is the share of the world HTP that the loss reduction avoids, without a factor of its own",
+      "translations": {
+        "de": {"description": "1 für jedes Problem: der Gewinn ist der Anteil der Welt-HTP, den die Verlustminderung vermeidet, ohne eigenen Faktor"},
+        "it": {"description": "1 per ogni problema: il guadagno è la quota degli HTP mondiali che la riduzione della perdita evita, senza un fattore proprio"},
+        "fr": {"description": "1 pour chaque problème : le gain est la part des HTP mondiaux que la réduction de la perte évite, sans facteur propre"},
+        "es": {"description": "1 para cada problema: la ganancia es la parte de los HTP mundiales que evita la reducción de la pérdida, sin un factor propio"},
+        "zh": {"description": "每个问题均为 1：收益是减少损失所避免的世界 HTP 份额，没有自己的因子"},
+        "ar": {"description": "1 لكل مشكلة: المكسب هو حصة HTP العالمي التي يتجنبها خفض الخسارة، دون معامل خاص بها"}
+      }
     },
     {
       "words": [
@@ -410,7 +526,15 @@
         "variance low (system)"
       ],
       "number": "0.3333",
-      "description": "the centre divided by 3.0 for the 80 percent probability range of an estimate with a confidence below 15 percent (see the view-validation of solution_prio.json)"
+      "description": "the centre divided by 3.0 for the 80 percent probability range of an estimate with a confidence below 15 percent (see the view-validation of solution_prio.json)",
+      "translations": {
+        "de": {"description": "der Mittelwert geteilt durch 3,0 für den 80-Prozent-Wahrscheinlichkeitsbereich einer Schätzung mit einer Konfidenz unter 15 Prozent (siehe die view-validation von solution_prio.json)"},
+        "it": {"description": "il valore centrale diviso per 3,0 per l'intervallo di probabilità dell'80 per cento di una stima con una confidenza inferiore al 15 per cento (vedi la view-validation di solution_prio.json)"},
+        "fr": {"description": "la valeur centrale divisée par 3,0 pour l'intervalle de probabilité de 80 pour cent d'une estimation avec une confiance inférieure à 15 pour cent (voir la view-validation de solution_prio.json)"},
+        "es": {"description": "el valor central dividido por 3,0 para el intervalo de probabilidad del 80 por ciento de una estimación con una confianza inferior al 15 por ciento (véase la view-validation de solution_prio.json)"},
+        "zh": {"description": "中心值除以 3.0，对应置信度低于 15% 的估计的 80% 概率区间（见 solution_prio.json 的 view-validation）"},
+        "ar": {"description": "القيمة المركزية مقسومة على 3.0 لنطاق الاحتمال البالغ 80 في المئة لتقدير بدرجة ثقة أقل من 15 في المئة (انظر view-validation في solution_prio.json)"}
+      }
     },
     {
       "words": [
@@ -421,7 +545,15 @@
         "variance high (system)"
       ],
       "number": "3.0",
-      "description": "the centre times 3.0 for the 80 percent probability range of an estimate with a confidence below 15 percent"
+      "description": "the centre times 3.0 for the 80 percent probability range of an estimate with a confidence below 15 percent",
+      "translations": {
+        "de": {"description": "der Mittelwert mal 3,0 für den 80-Prozent-Wahrscheinlichkeitsbereich einer Schätzung mit einer Konfidenz unter 15 Prozent"},
+        "it": {"description": "il valore centrale moltiplicato per 3,0 per l'intervallo di probabilità dell'80 per cento di una stima con una confidenza inferiore al 15 per cento"},
+        "fr": {"description": "la valeur centrale multipliée par 3,0 pour l'intervalle de probabilité de 80 pour cent d'une estimation avec une confiance inférieure à 15 pour cent"},
+        "es": {"description": "el valor central multiplicado por 3,0 para el intervalo de probabilidad del 80 por ciento de una estimación con una confianza inferior al 15 por ciento"},
+        "zh": {"description": "中心值乘以 3.0，对应置信度低于 15% 的估计的 80% 概率区间"},
+        "ar": {"description": "القيمة المركزية مضروبة في 3.0 لنطاق الاحتمال البالغ 80 في المئة لتقدير بدرجة ثقة أقل من 15 في المئة"}
+      }
     },
     {
       "words": [
@@ -431,7 +563,15 @@
         "variance low (system)"
       ],
       "number": "2.5",
-      "description": "the loss is stated as a negative share, so the bigger share is the numerically lower bound"
+      "description": "the loss is stated as a negative share, so the bigger share is the numerically lower bound",
+      "translations": {
+        "de": {"description": "der Verlust ist als negativer Anteil angegeben, daher ist der größere Anteil die zahlenmäßig untere Grenze"},
+        "it": {"description": "la perdita è indicata come quota negativa, quindi la quota maggiore è il limite numericamente inferiore"},
+        "fr": {"description": "la perte est indiquée comme une part négative, la plus grande part est donc la borne numériquement inférieure"},
+        "es": {"description": "la pérdida se indica como una proporción negativa, por lo que la proporción mayor es el límite numéricamente inferior"},
+        "zh": {"description": "损失以负份额表示，因此较大的份额是数值上的下限"},
+        "ar": {"description": "الخسارة مذكورة كحصة سالبة، ولذلك تكون الحصة الأكبر هي الحد الأدنى عدديًا"}
+      }
     },
     {
       "words": [
@@ -441,51 +581,91 @@
         "variance high (system)"
       ],
       "number": "0.4",
-      "description": "the loss is stated as a negative share, so the smaller share is the numerically higher bound"
+      "description": "the loss is stated as a negative share, so the smaller share is the numerically higher bound",
+      "translations": {
+        "de": {"description": "der Verlust ist als negativer Anteil angegeben, daher ist der kleinere Anteil die zahlenmäßig obere Grenze"},
+        "it": {"description": "la perdita è indicata come quota negativa, quindi la quota minore è il limite numericamente superiore"},
+        "fr": {"description": "la perte est indiquée comme une part négative, la plus petite part est donc la borne numériquement supérieure"},
+        "es": {"description": "la pérdida se indica como una proporción negativa, por lo que la proporción menor es el límite numéricamente superior"},
+        "zh": {"description": "损失以负份额表示，因此较小的份额是数值上的上限"},
+        "ar": {"description": "الخسارة مذكورة كحصة سالبة، ولذلك تكون الحصة الأصغر هي الحد الأعلى عدديًا"}
+      }
     },
     {
       "words": [
         "biased information",
-        "percent htp",
+        "percent HTP",
         "probability range factor",
         "variance low (system)"
       ],
       "number": "2.5",
-      "description": "the loss is stated as a negative share, so the bigger share is the numerically lower bound"
+      "description": "the loss is stated as a negative share, so the bigger share is the numerically lower bound",
+      "translations": {
+        "de": {"description": "der Verlust ist als negativer Anteil angegeben, daher ist der größere Anteil die zahlenmäßig untere Grenze"},
+        "it": {"description": "la perdita è indicata come quota negativa, quindi la quota maggiore è il limite numericamente inferiore"},
+        "fr": {"description": "la perte est indiquée comme une part négative, la plus grande part est donc la borne numériquement inférieure"},
+        "es": {"description": "la pérdida se indica como una proporción negativa, por lo que la proporción mayor es el límite numéricamente inferior"},
+        "zh": {"description": "损失以负份额表示，因此较大的份额是数值上的下限"},
+        "ar": {"description": "الخسارة مذكورة كحصة سالبة، ولذلك تكون الحصة الأكبر هي الحد الأدنى عدديًا"}
+      }
     },
     {
       "words": [
         "biased information",
-        "percent htp",
+        "percent HTP",
         "probability range factor",
         "variance high (system)"
       ],
       "number": "0.4",
-      "description": "the loss is stated as a negative share, so the smaller share is the numerically higher bound"
+      "description": "the loss is stated as a negative share, so the smaller share is the numerically higher bound",
+      "translations": {
+        "de": {"description": "der Verlust ist als negativer Anteil angegeben, daher ist der kleinere Anteil die zahlenmäßig obere Grenze"},
+        "it": {"description": "la perdita è indicata come quota negativa, quindi la quota minore è il limite numericamente superiore"},
+        "fr": {"description": "la perte est indiquée comme une part négative, la plus petite part est donc la borne numériquement supérieure"},
+        "es": {"description": "la pérdida se indica como una proporción negativa, por lo que la proporción menor es el límite numéricamente superior"},
+        "zh": {"description": "损失以负份额表示，因此较小的份额是数值上的上限"},
+        "ar": {"description": "الخسارة مذكورة كحصة سالبة، ولذلك تكون الحصة الأصغر هي الحد الأعلى عدديًا"}
+      }
     },
     {
       "words": [
         "biased information",
         "Delphi method",
         "billion",
-        "htp",
+        "HTP",
         "probability range factor",
         "variance low (system)"
       ],
       "number": "0.4",
-      "description": "the centre divided by 2.5, the range factor of an estimate, because the gain rests on the assumed loss"
+      "description": "the centre divided by 2.5, the range factor of an estimate, because the gain rests on the assumed loss",
+      "translations": {
+        "de": {"description": "der Mittelwert geteilt durch 2,5, der Bereichsfaktor einer Schätzung, weil der Gewinn auf dem angenommenen Verlust beruht"},
+        "it": {"description": "il valore centrale diviso per 2,5, il fattore di intervallo di una stima, perché il guadagno si basa sulla perdita ipotizzata"},
+        "fr": {"description": "la valeur centrale divisée par 2,5, le facteur d'intervalle d'une estimation, car le gain repose sur la perte supposée"},
+        "es": {"description": "el valor central dividido por 2,5, el factor de intervalo de una estimación, porque la ganancia se basa en la pérdida supuesta"},
+        "zh": {"description": "中心值除以 2.5，即估计的区间因子，因为收益基于假设的损失"},
+        "ar": {"description": "القيمة المركزية مقسومة على 2.5، وهو معامل نطاق التقدير، لأن المكسب يستند إلى الخسارة المفترضة"}
+      }
     },
     {
       "words": [
         "biased information",
         "Delphi method",
         "billion",
-        "htp",
+        "HTP",
         "probability range factor",
         "variance high (system)"
       ],
       "number": "2.5",
-      "description": "the centre times 2.5, the range factor of an estimate"
+      "description": "the centre times 2.5, the range factor of an estimate",
+      "translations": {
+        "de": {"description": "der Mittelwert mal 2,5, der Bereichsfaktor einer Schätzung"},
+        "it": {"description": "il valore centrale moltiplicato per 2,5, il fattore di intervallo di una stima"},
+        "fr": {"description": "la valeur centrale multipliée par 2,5, le facteur d'intervalle d'une estimation"},
+        "es": {"description": "el valor central multiplicado por 2,5, el factor de intervalo de una estimación"},
+        "zh": {"description": "中心值乘以 2.5，即估计的区间因子"},
+        "ar": {"description": "القيمة المركزية مضروبة في 2.5، وهو معامل نطاق التقدير"}
+      }
     },
     {
       "words": [
@@ -496,7 +676,15 @@
         "variance low (system)"
       ],
       "number": "0.4",
-      "description": "the centre divided by 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent"
+      "description": "the centre divided by 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent",
+      "translations": {
+        "de": {"description": "der Mittelwert geteilt durch 2,5 für den 80-Prozent-Wahrscheinlichkeitsbereich einer Schätzung mit einer Konfidenz von 20 Prozent"},
+        "it": {"description": "il valore centrale diviso per 2,5 per l'intervallo di probabilità dell'80 per cento di una stima con una confidenza del 20 per cento"},
+        "fr": {"description": "la valeur centrale divisée par 2,5 pour l'intervalle de probabilité de 80 pour cent d'une estimation avec une confiance de 20 pour cent"},
+        "es": {"description": "el valor central dividido por 2,5 para el intervalo de probabilidad del 80 por ciento de una estimación con una confianza del 20 por ciento"},
+        "zh": {"description": "中心值除以 2.5，对应置信度为 20% 的估计的 80% 概率区间"},
+        "ar": {"description": "القيمة المركزية مقسومة على 2.5 لنطاق الاحتمال البالغ 80 في المئة لتقدير بدرجة ثقة 20 في المئة"}
+      }
     },
     {
       "words": [
@@ -507,7 +695,15 @@
         "variance high (system)"
       ],
       "number": "2.5",
-      "description": "the centre times 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent"
+      "description": "the centre times 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent",
+      "translations": {
+        "de": {"description": "der Mittelwert mal 2,5 für den 80-Prozent-Wahrscheinlichkeitsbereich einer Schätzung mit einer Konfidenz von 20 Prozent"},
+        "it": {"description": "il valore centrale moltiplicato per 2,5 per l'intervallo di probabilità dell'80 per cento di una stima con una confidenza del 20 per cento"},
+        "fr": {"description": "la valeur centrale multipliée par 2,5 pour l'intervalle de probabilité de 80 pour cent d'une estimation avec une confiance de 20 pour cent"},
+        "es": {"description": "el valor central multiplicado por 2,5 para el intervalo de probabilidad del 80 por ciento de una estimación con una confianza del 20 por ciento"},
+        "zh": {"description": "中心值乘以 2.5，对应置信度为 20% 的估计的 80% 概率区间"},
+        "ar": {"description": "القيمة المركزية مضروبة في 2.5 لنطاق الاحتمال البالغ 80 في المئة لتقدير بدرجة ثقة 20 في المئة"}
+      }
     },
     {
       "words": [
@@ -518,7 +714,15 @@
         "variance low (system)"
       ],
       "number": "0.4",
-      "description": "the centre divided by 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent"
+      "description": "the centre divided by 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent",
+      "translations": {
+        "de": {"description": "der Mittelwert geteilt durch 2,5 für den 80-Prozent-Wahrscheinlichkeitsbereich einer Schätzung mit einer Konfidenz von 20 Prozent"},
+        "it": {"description": "il valore centrale diviso per 2,5 per l'intervallo di probabilità dell'80 per cento di una stima con una confidenza del 20 per cento"},
+        "fr": {"description": "la valeur centrale divisée par 2,5 pour l'intervalle de probabilité de 80 pour cent d'une estimation avec une confiance de 20 pour cent"},
+        "es": {"description": "el valor central dividido por 2,5 para el intervalo de probabilidad del 80 por ciento de una estimación con una confianza del 20 por ciento"},
+        "zh": {"description": "中心值除以 2.5，对应置信度为 20% 的估计的 80% 概率区间"},
+        "ar": {"description": "القيمة المركزية مقسومة على 2.5 لنطاق الاحتمال البالغ 80 في المئة لتقدير بدرجة ثقة 20 في المئة"}
+      }
     },
     {
       "words": [
@@ -529,7 +733,15 @@
         "variance high (system)"
       ],
       "number": "2.5",
-      "description": "the centre times 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent"
+      "description": "the centre times 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent",
+      "translations": {
+        "de": {"description": "der Mittelwert mal 2,5 für den 80-Prozent-Wahrscheinlichkeitsbereich einer Schätzung mit einer Konfidenz von 20 Prozent"},
+        "it": {"description": "il valore centrale moltiplicato per 2,5 per l'intervallo di probabilità dell'80 per cento di una stima con una confidenza del 20 per cento"},
+        "fr": {"description": "la valeur centrale multipliée par 2,5 pour l'intervalle de probabilité de 80 pour cent d'une estimation avec une confiance de 20 pour cent"},
+        "es": {"description": "el valor central multiplicado por 2,5 para el intervalo de probabilidad del 80 por ciento de una estimación con una confianza del 20 por ciento"},
+        "zh": {"description": "中心值乘以 2.5，对应置信度为 20% 的估计的 80% 概率区间"},
+        "ar": {"description": "القيمة المركزية مضروبة في 2.5 لنطاق الاحتمال البالغ 80 في المئة لتقدير بدرجة ثقة 20 في المئة"}
+      }
     }
   ],
   "calc-validation": [
@@ -610,7 +822,7 @@
       "words": [
         "biased information",
         "potential loss",
-        "percent htp",
+        "percent HTP",
         "assumed"
       ],
       "number": "-0.145854",
@@ -643,13 +855,13 @@
         "Delphi method",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -658,11 +870,11 @@
         "Delphi method",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "26.0172",
-      "note": "0 - -0.145854 * 1189.19 billion htp * 15 percent * 1"
+      "note": "0 - -0.145854 * 1189.19 billion HTP * 15 percent * 1"
     },
     {
       "context": [
@@ -779,7 +991,7 @@
       "context": [
         "biased information",
         "potential loss",
-        "percent htp",
+        "percent HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -788,7 +1000,7 @@
       "words": [
         "biased information",
         "potential loss",
-        "percent htp",
+        "percent HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -799,7 +1011,7 @@
       "context": [
         "biased information",
         "potential loss",
-        "percent htp",
+        "percent HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -808,7 +1020,7 @@
       "words": [
         "biased information",
         "potential loss",
-        "percent htp",
+        "percent HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -821,7 +1033,7 @@
         "Delphi method",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -832,7 +1044,7 @@
         "Delphi method",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -845,7 +1057,7 @@
         "Delphi method",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -856,7 +1068,7 @@
         "Delphi method",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],

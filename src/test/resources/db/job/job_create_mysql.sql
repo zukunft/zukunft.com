@@ -16,6 +16,7 @@ CREATE TABLE IF NOT EXISTS jobs
     parameter       bigint    DEFAULT NULL COMMENT 'id of the phrase with the snapped parameter set for this job start',
     change_field_id smallint  DEFAULT NULL COMMENT 'e.g. for undo jobs the id of the field that should be changed',
     row_id          text      DEFAULT NULL COMMENT 'e.g. for undo jobs the id of the row that should be changed',
+    row_ids         text      DEFAULT NULL COMMENT 'the ids of the rows of a job for several rows as a json list e.g. the values of an import',
     source_id       bigint    DEFAULT NULL COMMENT 'used for import to link the source',
     ref_id          bigint    DEFAULT NULL COMMENT 'used for import to link the reference',
     priority        smallint  DEFAULT NULL COMMENT 'the base priority of the job',

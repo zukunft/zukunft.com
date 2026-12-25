@@ -40,18 +40,22 @@ include_once html_paths::VALUE . 'value_list.php';
 include_once paths::MODEL_VALUE . 'value_list.php';
 include_once paths::SHARED . 'group_id_url.php';
 
+use Zukunft\ZukunftCom\main\php\cfg\db\sql;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
 use Zukunft\ZukunftCom\main\php\cfg\group\group_id;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
+use Zukunft\ZukunftCom\main\php\cfg\value\value;
 use Zukunft\ZukunftCom\main\php\cfg\value\value_list;
 use Zukunft\ZukunftCom\main\php\web\value\value_list as value_list_ui;
 use Zukunft\ZukunftCom\main\php\shared\const\groups;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\shared\const\values;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\value_types;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\group_id_url;
@@ -60,12 +64,18 @@ use Zukunft\ZukunftCom\test\php\const\word_names;
 use Zukunft\ZukunftCom\test\php\create\test_groups;
 use Zukunft\ZukunftCom\test\php\create\test_phrases;
 use Zukunft\ZukunftCom\test\php\create\test_sources;
+use Zukunft\ZukunftCom\test\php\create\test_users;
 use Zukunft\ZukunftCom\test\php\create\test_values;
 use Zukunft\ZukunftCom\test\php\create\test_words;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
 class value_list_tests
 {
+    // the names of the selects of one table of the union of a value list by phrases
+    const string TV_SQL_BIG_BY_PHR = 'value_list_big_by_phr';
+    const string TV_SQL_BY_PHR = 'value_list_by_phr';
+    // the value tables that are selected by a pattern of the group id: values_standard, values and values_big
+    const int TV_GROUP_TABLES = 3;
 
     public test_cleanup $test;
     public value_list $lst;
@@ -108,6 +118,13 @@ class value_list_tests
         $test_name = '... and the given name of the group';
         $name_given = $desc_lst->lst()[0]->grp()->name_given();
         $t->assert($test_name, $name_given, groups::TN_READ);
+        // else the block save of an import would drop the translations, which the save of a single value writes
+        $test_name = '... and the translations of the group';
+        $trl_lst = new value_list($t->usr1);
+        $trl_lst->add($t_val->value_translated());
+        $trl_lst->set_grp_ids($msg);
+        $trl = $trl_lst->lst()[0]->grp()->trl_lst?->get(languages::TRANSLATE_ID);
+        $t->assert($test_name, $trl?->description, groups::TN_READ_COM . ' ' . languages::TRANSLATE);
         // negative: a value without a description and name gets none from the new group
         $test_name = '... but adds no description to a group without one';
         $plain_lst = new value_list($t->usr1);
@@ -115,6 +132,8 @@ class value_list_tests
         $plain_lst->set_grp_ids($msg);
         $plain_desc = $plain_lst->lst()[0]->get_description() ?? '';
         $t->assert($test_name, $plain_desc, '');
+        $test_name = '... and no translations';
+        $t->assert_null($test_name, $plain_lst->lst()[0]->grp()->trl_lst);
 
         $t->subheader($ts . 'modify value list');
         $time_val_lst = $t_val->value_list($msg)->filter_by_time($msg, $t_phr->phrase_list());
@@ -130,6 +149,29 @@ class value_list_tests
         $val_lst = new value_list($t->usr1);
         $added = $val_lst->add(null);
         $t->assert_false($test_name, $added);
+
+        // one recalc job for all values of an import of a user (value_list::save)
+        $t->subheader($ts . 'import recalc job');
+        $t_usr = new test_users($t);
+        $test_name = 'the import of a normal user needs a recalc job';
+        $imp_lst = new value_list($t_usr->user_sys_normal());
+        $val_pi = $t_val->value_pi();
+        $imp_lst->add($val_pi);
+        $t->assert_true($test_name, $imp_lst->is_import_recalc_needed());
+        $test_name = '... for the group id of each saved value';
+        $t->assert($test_name, $imp_lst->recalc_ids(), [$val_pi->id()]);
+        // negative: the setup of the system user brings the results with its files
+        $test_name = '... but not the import of the system user';
+        $sys_lst = new value_list($t_usr->system_user());
+        $sys_lst->add($t_val->value_pi());
+        $t->assert_false($test_name, $sys_lst->is_import_recalc_needed());
+        // negative: a value without a number is not saved, so it needs no recalc
+        $test_name = '... and not an import of only a value without a number';
+        $null_lst = new value_list($t_usr->user_sys_normal());
+        $val_null = $t_val->value_pi();
+        $val_null->set_value(null);
+        $null_lst->add($val_null);
+        $t->assert_false($test_name, $null_lst->is_import_recalc_needed());
 
         $t->subheader($ts . 'sort value list');
         // the factory adds the low impact value first and the high impact value second
@@ -274,6 +316,26 @@ class value_list_tests
         $test_name = 'load values related to any phrase of a longer word and triple list '
             . 'e.g. all phrase related to the math number pi';
         $t->assert_sql_by_phr_lst($test_name, $val_lst, $t_phr->phrase_list(), true);
+        // the status line of a slow read names the select of one table of the union
+        $test_name = 'the select of the big table of a value list by phrases names its table once';
+        $qp = $val_lst->load_sql_by_phr_lst_single($sc, value::class, false, [sql_type::BIG], [1], [2], 3);
+        $t->assert($test_name, $qp->name, self::TV_SQL_BIG_BY_PHR);
+        // negative: the table of the default values has no extension
+        $test_name = '... and the select of the default table names no table';
+        $qp = $val_lst->load_sql_by_phr_lst_single($sc, value::class, false, [sql_type::MOST], [1], [2], 3);
+        $t->assert($test_name, $qp->name, self::TV_SQL_BY_PHR);
+        // e.g. the 538 phrases of the NPP page took 9.7 s with one pattern per phrase and 0.1 s with one per table
+        $test_name = 'the values of any phrase of a list are selected by one pattern per group table';
+        $any_phr_lst = $t_phr->phrase_list();
+        // the postgres pattern match, because e.g. the sql by ids above has left the creator in the MySQL dialect
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $val_lst->load_sql_by_phr_lst($sc, $any_phr_lst, false, true);
+        $key_match = 'group_id ' . sql::REGEXP_PG;
+        $t->assert($test_name, substr_count($qp->sql, $key_match), self::TV_GROUP_TABLES);
+        // negative: a value of all phrases needs the pattern of each phrase
+        $test_name = '... but the values of all phrases by one pattern per phrase';
+        $qp = $val_lst->load_sql_by_phr_lst($sc, $any_phr_lst);
+        $t->assert($test_name, substr_count($qp->sql, $key_match), self::TV_GROUP_TABLES * $any_phr_lst->count());
 
 
         $t->subheader($ts . 'im- and export');

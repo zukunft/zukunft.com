@@ -91,17 +91,24 @@ if (!empty($_POST)) {
 }
 
 // TODO Prio 3 remove overwrite suggestion for online debugging
-//$url_array = [url_var::MASK => views::ERROR_UPDATE_ID, url_var::ID => views::START_ID];
+//$url_array = [url_var::MASK => views::ERROR_UPDATE, url_var::ID => 1];
 if ($debug > 10) {
-    log_debug('url array: ' . library::dsp_array($url_array, true));
+    log_debug('url array: ' . library::dsp_array(url_var::without_secrets($url_array), true));
 }
 
 // TODO Prio 2 llm: if the request is a static page (views::STATIC_VIEWS), just show it e.g. from the html file stored in the root folder /login or /start and skip the database opening and closing
 // TODO Prio 2 llm: create a process to refresh the static pages for via /http/update_static.php script that cal also be called by an admin user or a scheduled batch job (make sure that no other files are overwritten and that this cannot be user for code injections)
 
 
-// open database
 $app = new frontend();
+
+// a visitor without login gets an already cached page without a database user that can read more than these pages
+$public_page = $app->public_page_or_null($url_array, $_SERVER[rest_ctrl::REMOTE_ADDR] ?? '');
+if ($public_page !== null) {
+    exit($public_page);
+}
+
+// open database
 $db_con = $app->start("view", $msg_ui, $url_array);
 
 // the message of the action that has redirected to this page, shown once (see frontend::redirect_url)
@@ -166,17 +173,21 @@ if ($db_con->is_open()) {
         // e.g. a typed url falls back to the default view of the target object (word edit
         // mask -> word default view) and masks without an object view fall back to the
         // start page; checked before the page cache probe, so that the blocked request is
-        // answered with the cached page and the message is added to it (see cached_page_or_null)
-        $mask_id = $url_array[url_var::MASK] ?? 0;
-        if (in_array($mask_id, views::IP_BLOCKED_MASKS_IDS) and $usr->is_blocked()) {
-            log_warning('change view ' . $mask_id . ' requested by the blocked user ' . $usr->dsp_id());
+        // answered with the cached page and the message is added to it (see cached_page_or_null);
+        // like the refusal of a user change it is only told to the user and not written to the
+        // system log, because the admin cannot act on it
+        $mask = url_var::view_of_url($url_array);
+        if (frontend::view_blocked_for_ip($mask) and $usr->is_blocked()) {
             $msg_ui->add(msg_id::CHANGE_BLOCKED_FOR_IP_USER, []);
             $back_url = html_base::url_par_from_back_part($url_array);
-            $back_msk_id = (int)($back_url[url_var::MASK] ?? 0);
-            if ($back_msk_id > 0 and !in_array($back_msk_id, views::IP_BLOCKED_MASKS_IDS)) {
+            // the back view by its code id or by its id, which is a number above zero
+            $back_msk = url_var::view_of_url($back_url);
+            $has_back = (is_numeric($back_msk) ? (int)$back_msk > 0 : $back_msk != '');
+            if ($has_back and !frontend::view_blocked_for_ip($back_msk)) {
                 $url_array = $back_url;
             } else {
-                $show_url = [url_var::MASK => new views()->change_to_show_id($mask_id)];
+                $show_code_id = new views()->change_to_show(url_var::view_code_id($mask));
+                $show_url = [url_var::MASK => html_base::view_for_url($show_code_id)];
                 // e.g. the admin user edit names its user by url_var::USER_TO_EDIT or by the id of an old link
                 $obj_id = url_var::object_id($url_array);
                 if ($obj_id != 0) {
@@ -212,6 +223,19 @@ if ($db_con->is_open()) {
             $web_txt .= $cached_page;
         } else {
 
+            // a plain view is started before the setup, so that the user sees at once each step of the setup;
+            // an action needs its redirect and a download or a report its own start as the first output
+            $is_post_action = isset($url_array[url_var::POST_SUBMIT]);
+            $is_get_action = frontend::is_get_action($url_array);
+            $is_csv = url_var::is_csv_export($url_array);
+            $is_export = url_var::is_file_export($url_array);
+            // the loading end closes the html elements of the loading start, so it is added only after it
+            $loading_sent = !($is_report or $is_csv or $is_export or $is_post_action or $is_get_action);
+            if ($loading_sent) {
+                $ui_sys = $ui->start_cache($msg_ui);
+                $ui->send_loading_start($msg_ui, $start_time, msg_id::PAGE_LOADING_STEP_USER_DATA);
+            }
+
             // TODO Prio o move loading of user data to frontend e.g. to skip it for the login page
             $usr->load_usr_data($msg);
 
@@ -230,13 +254,14 @@ if ($db_con->is_open()) {
             // TODO Prio 1 load the config from cache if nothing has been changed
             $ui_sys->cfg = new config();
             $ui_sys->cfg->load($sys, $msg_ui);
+            if ($loading_sent) {
+                $ui->send_loading_theme($msg_ui);
+            }
 
             // execute the user request and POST-Redirect-GET to prevent re-submission on reload
             // the same predicate gates the anti-csrf token check in frontend::request_token_valid, so an
             // action is never dispatched here without a token having been required at session start
             $sys->times->switch(system_time_type::URL_TO_ACTION);
-            $is_post_action = isset($url_array[url_var::POST_SUBMIT]);
-            $is_get_action = in_array($url_array[url_var::MASK] ?? 0, views::GET_ACTION_IDS);
             // never run the action of a request whose session token is not valid any more (fail closed
             // against csrf); the user still gets the page or the login form (see session_recovery_url)
             $is_action = ($is_post_action or $is_get_action) && $app->session_token_valid;
@@ -260,8 +285,6 @@ if ($db_con->is_open()) {
                 // show the result to the user
                 // and use the cached html pages for view-only requests to reduce the response time
                 $sys->times->switch(system_time_type::URL_TO_HTML);
-                // the loading end closes the html elements of the loading start, so it is added only after it
-                $loading_sent = false;
                 if ($is_report) {
                     $ui->report_watch();
                     // the other pages of the user do not wait for the session while the report is created
@@ -281,10 +304,8 @@ if ($db_con->is_open()) {
                     }
                     $page_html = $ui->report_end_html($url_array, $msg_ui);
                 } else {
-                    $is_csv = url_var::is_csv_export($url_array);
-                    $is_export = url_var::is_file_export($url_array);
                     // a download sends no page, so the header of the file must be the first output
-                    if (!$is_csv and !$is_export) {
+                    if (!$loading_sent and !$is_csv and !$is_export) {
                         $ui->send_loading_start($msg_ui, $start_time);
                         $loading_sent = true;
                     }

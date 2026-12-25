@@ -445,7 +445,7 @@ class result_list extends sandbox_list_value
         $html = new html_base();
         $formula_links = '';
         foreach ($this->lst() as $res) {
-            $formula_links .= ' ' . $html->ref($html->url_back(views::FORMULA_EDIT_ID, $res->frm->id, $url_arr), $res->number) . ' ';
+            $formula_links .= ' ' . $html->ref($html->url_back(views::FORMULA_EDIT, $res->frm->id, $url_arr), $res->number) . ' ';
         }
         if ($formula_links <> '') {
             $result .= ' (or ' . $formula_links . ')';

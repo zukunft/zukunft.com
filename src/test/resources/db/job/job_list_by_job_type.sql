@@ -9,8 +9,11 @@ PREPARE job_list_by_job_type (bigint, bigint, bigint) AS
                parameter,
                change_field_id,
                row_id,
+               row_ids,
                source_id,
                ref_id,
                priority
           FROM jobs
-         WHERE job_type_id = $1 LIMIT $2 OFFSET $3;
+         WHERE job_type_id = $1
+         LIMIT $2
+        OFFSET $3;

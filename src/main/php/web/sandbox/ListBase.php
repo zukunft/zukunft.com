@@ -326,7 +326,12 @@ class ListBase extends ListOfIdObjects
      */
     function set_from_json(string $json_api_msg): user_message
     {
-        return $this->api_mapper(json_decode($json_api_msg, true));
+        $msg = new user_message(); // the message IS the return value, so the caller merges it
+        $json_array = rest_call::json_of_message($json_api_msg, $this::class, $msg);
+        if ($json_array !== null) {
+            $msg = $this->api_mapper($json_array);
+        }
+        return $msg;
     }
 
     /**
@@ -542,7 +547,11 @@ class ListBase extends ListOfIdObjects
     function lst_key_sort_by_name(array $highlighted = []): array
     {
         $result = $this->lst_key();
-        natsort($result);
+        $names = $result;
+        // two entries with the same name e.g. the word and the triple "operating income" by their id, so that the
+        // order does not depend on the order of the load
+        // an entry without name is sorted as an empty name, because strnatcmp takes no null
+        uksort($result, fn($a, $b) => strnatcmp($names[$a] ?? '', $names[$b] ?? '') ?: ($a <=> $b));
 
         if (!empty($highlighted)) {
             $highlightSet = array_flip($highlighted);

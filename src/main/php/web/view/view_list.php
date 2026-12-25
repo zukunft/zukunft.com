@@ -252,17 +252,26 @@ class view_list extends ListBase
      */
     function default_id(sandbox $sbx): int
     {
+        return url_var::view_id($this->default_code_id($sbx));
+    }
+
+    /**
+     * @param sandbox $sbx the object to which the default view should be found
+     * @return string the code id of the view if no view has been selected until now
+     */
+    function default_code_id(sandbox $sbx): string
+    {
         return match ($sbx::class) {
-            word::class => views::WORD_ID,
-            verb::class => views::VERB_ID,
-            triple::class => views::TRIPLE_ID,
-            source::class => views::SOURCE_ID,
-            ref::class => views::REF_ID,
-            language::class => views::LANGUAGE_ID,
-            value::class => views::VALUE_DEFAULT_ID,
-            formula::class => views::FORMULA_ID,
-            result::class => views::RESULT_ID,
-            default => views::START_ID
+            word::class => views::WORD,
+            verb::class => views::VERB,
+            triple::class => views::TRIPLE,
+            source::class => views::SOURCE,
+            ref::class => views::REF,
+            language::class => views::LANGUAGE,
+            value::class => views::VALUE,
+            formula::class => views::FORMULA,
+            result::class => views::RESULT,
+            default => views::START_CODE
         };
     }
 

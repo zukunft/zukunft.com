@@ -67,6 +67,7 @@ use Zukunft\ZukunftCom\main\php\shared\helper\MapObject;
 use Zukunft\ZukunftCom\main\php\web\frontend;
 use Zukunft\ZukunftCom\test\php\unit_ui\all_ui_tests;
 use Zukunft\ZukunftCom\test\php\unit_workflow\all_workflow_tests;
+use Zukunft\ZukunftCom\test\php\unit_write\import_write_tests;
 use Zukunft\ZukunftCom\test\php\utils\all_tests;
 use const Zukunft\ZukunftCom\test\php\utils\ERROR_LIMIT;
 use const Zukunft\ZukunftCom\test\php\utils\FRONTEND_TEST;
@@ -76,8 +77,12 @@ global $db_con;
 
 // open database and display header
 $app = new test_app();
+// the start reports 'config is empty' on a pod where the config has not been imported yet, which is the case
+// that this script fixes; a message with an error stops the row mappers (e.g. of the user), so the start gets
+// its own message and the loading and the reports of the tests start with a clean one
+$start_msg = new user_message();
+$db_con = $app->start("unit and integration testing with full data load", $start_msg);
 $msg = new user_message();
-$db_con = $app->start("unit and integration testing with full data load", $msg);
 
 if ($db_con->is_open()) {
 
@@ -97,6 +102,11 @@ if ($db_con->is_open()) {
             $t = new all_tests();
             $t->set_users();
             $t->header('Start zukunft.com tests without database read or write tests');
+
+            // php test/test_full_load.php --data-only skips the tests and only imports the data, e.g. to repair a pod
+            // where a failing test has stopped the script before the import
+            $data_only = in_array('--data-only', $argv ?? [], true);
+            if (!$data_only) {
 
             // login so that the api calls of the test scripts are permitted
             // also on a pod that blocks the changes of a user without login
@@ -140,10 +150,15 @@ if ($db_con->is_open()) {
             } else {
                 $t->dsp_result();
             }
+            }
 
             // additionally load the complete initial setup data into the database
             $t->header('Load the full initial setup data');
-            $result = $t->import_base_data($t->usr1);
+            // as the owner of the system data, because the import of another user changes it only for this user
+            $result = $t->import_base_data($t->usr_system);
+            // the requesting user of the test data import like in test_re_pin.php, because a save refuses a change
+            // without it
+            $msg->usr = $t->usr1;
             $imp_msg = $msg->clone_reset(); // a buffer, because $msg holds the reports of the tests before
             if (!$t->import_test_data($t->usr1, $imp_msg)) {
                 $result .= $imp_msg->all_message_text();
@@ -151,12 +166,24 @@ if ($db_con->is_open()) {
             if ($result != '') {
                 echo $result . "\n";
             }
+            // the 0.0.2 sample as the data of its public users also on a tested pod without a reset in test.php,
+            // until the real 0.0.2 users and their data are imported in prod (docs/llm/pending.md)
+            new import_write_tests()->run_v002_sample($t);
 
         } else {
             echo 'Only admin users are allowed to start the system testing. Login as an admin for system testing.' . "\n";
         }
+    } else {
+        echo 'The full data load has not been started, because no user could be loaded: ' . $result
+            . ' / user id ' . $start_usr->id . ' name "' . $start_usr->name . '" ip "' . $start_usr->ip_addr . '"'
+            . ' / ' . $msg->all_message_text() . "\n";
     }
 
     // Closing connection
     $app->end($db_con, false);
+} else {
+    // never end silently, because the setup would continue without the sample data
+    echo 'The full data load has not been started, because the database connection could not be opened: '
+        . $start_msg->all_message_text() . "\n";
+    exit(1);
 }

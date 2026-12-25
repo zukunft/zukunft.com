@@ -90,7 +90,12 @@ class pdf_writer
     const string JPEG_START = "\xFF\xD8\xFF";
     // between the texts of the same line in the plain text of a pdf e.g. the cells of a table row
     const string TEXT_CELL_SEP = ' | ';
+    // the step of the creation of the file that the listener of the test log gets while output() loops (step_progress)
+    const string STEP_OUTPUT = 'pdf file output';
 
+    // called with the step within each loop of output(), so that the test log names a long creation of the file;
+    // null outside the tests, so that nothing is ever written into the file or the page of the request
+    public ?Closure $on_step = null;
     // the size of the current page in points
     private int $width = self::PAGE_LONG;
     private int $height = self::PAGE_SHORT;
@@ -331,6 +336,7 @@ class pdf_writer
         $font_id = self::OBJECT_FIRST_FONT;
         // only the fonts that a page uses e.g. not the fallback font of a text that the chosen font can show
         foreach ($this->fonts as $font => $fnt) {
+            $this->step_progress();
             if ($this->used[$font] != []) {
                 $fonts[] = '/' . $font . ' ' . $font_id . ' 0 R';
                 $objects += $fnt->objects($font_id, $this->used[$font]);
@@ -341,6 +347,7 @@ class pdf_writer
         $image = $this->img_data == '' ? '' : ' /XObject << /' . self::IMAGE_NAME . ' ' . self::OBJECT_IMAGE . ' 0 R >>';
         $kids = [];
         foreach ($this->pages as $pos => $stream) {
+            $this->step_progress();
             $page_id = $font_id + 2 * $pos;
             $kids[] = $page_id . ' 0 R';
             [$width, $height] = $this->sizes[$pos];
@@ -378,6 +385,18 @@ class pdf_writer
      */
 
     /**
+     * name the creation of the file to the listener of the test log, which decides if a line is due
+     *
+     * @return void
+     */
+    private function step_progress(): void
+    {
+        if ($this->on_step !== null) {
+            ($this->on_step)(self::STEP_OUTPUT);
+        }
+    }
+
+    /**
      * add the footer line to each finished page
      */
     private function add_footers(): void
@@ -385,6 +404,7 @@ class pdf_writer
         if ($this->footer_page !== null) {
             $count = count($this->pages);
             foreach ($this->pages as $pos => $stream) {
+                $this->step_progress();
                 $right = ($this->footer_page)($pos + 1, $count);
                 $this->content = '';
                 $this->lines = $this->page_lines[$pos];
@@ -714,6 +734,7 @@ class pdf_writer
         $result = "%PDF-1.4\n";
         $table = '';
         foreach ($objects as $id => $object) {
+            $this->step_progress();
             $table .= sprintf("%010d 00000 n \n", strlen($result));
             $result .= $id . " 0 obj\n" . $object . "\nendobj\n";
         }

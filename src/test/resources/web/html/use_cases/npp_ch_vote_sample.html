@@ -749,17 +749,70 @@
                                 </span>
                     </div>
                     <div class="field">
-                        <label for="n-sys">
+                        <label>
                             System cost of intermittent supply
-                            <span class="tag a">assumed 0.4</span>
+                            <span class="tag">assumed 0.3</span>
+                        </label>
+                        <div class="ro" id="ro-sys">25.6 CHF/MWh</div>
+                        <!-- read only like the generated page, which calculates it as the sum of the four parts below; the script of the sample writes the sum -->
+                        <span class="hint">
+                                    The sum of the four parts below: storage, backup and grid cost per renewable MWh beyond the plant itself; no Swiss figure exists [2]
+                                </span>
+                    </div>
+                    <div class="field">
+                        <label for="n-sbat">
+                            Battery storage
+                            <span class="tag a">assumed 0.3</span>
                         </label>
                         <div class="row">
-                            <input type="range" id="r-sys" min="0" max="80" step="5">
-                            <input type="number" id="n-sys" value="20" min="0" max="80" step="5">
+                            <input type="range" id="r-sbat" min="0" max="100" step="0.1">
+                            <input type="number" id="n-sbat" value="9" min="0" max="100" step="0.1">
                             <span class="unit">CHF/MWh</span>
                         </div>
                         <span class="hint">
-                                    Storage, backup and grid cost per renewable MWh beyond the plant itself; no Swiss figure exists [2]
+                                    Batteries that shift PV and wind from day to night: 9.7 EUR per renewable MWh in a European model with today's grid [17]
+                                </span>
+                    </div>
+                    <div class="field">
+                        <label for="n-sphs">
+                            Pumped storage
+                            <span class="tag a">assumed 0.3</span>
+                        </label>
+                        <div class="row">
+                            <input type="range" id="r-sphs" min="0" max="50" step="0.1">
+                            <input type="number" id="n-sphs" value="0.3" min="0" max="50" step="0.1">
+                            <span class="unit">CHF/MWh</span>
+                        </div>
+                        <span class="hint">
+                                    The existing pumped-storage hydro, which the European model does not expand: 0.3 EUR per MWh of demand [17]
+                                </span>
+                    </div>
+                    <div class="field">
+                        <label for="n-sp2x">
+                            Power-to-X and backup plants
+                            <span class="tag a">assumed 0.3</span>
+                        </label>
+                        <div class="row">
+                            <input type="range" id="r-sp2x" min="0" max="100" step="0.1">
+                            <input type="number" id="n-sp2x" value="4.4" min="0" max="100" step="0.1">
+                            <span class="unit">CHF/MWh</span>
+                        </div>
+                        <span class="hint">
+                                    Gas plants for the hours without wind and sun: 4.8 EUR per renewable MWh in the European model; without its hydrogen storage, because the winter trade counts the seasonal shift [17]
+                                </span>
+                    </div>
+                    <div class="field">
+                        <label for="n-soth">
+                            Other: grid, connection and overbuild
+                            <span class="tag a">assumed 0.4</span>
+                        </label>
+                        <div class="row">
+                            <input type="range" id="r-soth" min="0" max="100" step="0.1">
+                            <input type="number" id="n-soth" value="11.9" min="0" max="100" step="0.1">
+                            <span class="unit">CHF/MWh</span>
+                        </div>
+                        <span class="hint">
+                                    OECD NEA at 50 % wind and PV: grid 7.0, connection 3.4 and curtailed energy 3.5 USD per MWh [18]
                                 </span>
                     </div>
                     <div class="field">
@@ -801,7 +854,7 @@
                             <span class="unit">%</span>
                         </div>
                         <span class="hint">
-                                    BFE 2026 nominal: PV 3.75 %, wind 4.45 %; with an inflation of 1 % 2.72 % and 3.42 % real, so 2.8 % for the mix of 90 % PV and 10 % wind [17]
+                                    BFE 2026 nominal: PV 3.75 %, wind 4.45 %; with an inflation of 1 % 2.72 % and 3.42 % real, so 2.8 % for the mix of 90 % PV and 10 % wind [19]
                                 </span>
                     </div>
                     <div class="field">
@@ -815,7 +868,7 @@
                             <span class="unit">CHF/kW</span>
                         </div>
                         <span class="hint">
-                                    PSI for 2050: 774-1'107 CHF/kW for a roof of 30 kW, 1'034-1'475 for 10 kW [18]
+                                    PSI for 2050: 774-1'107 CHF/kW for a roof of 30 kW, 1'034-1'475 for 10 kW [20]
                                 </span>
                     </div>
                     <div class="field">
@@ -829,7 +882,7 @@
                             <span class="unit">CHF/kW</span>
                         </div>
                         <span class="hint">
-                                    PSI for 2050: 534-814 CHF/kW for 100 kW, 455-693 for 1'000 kW [18]
+                                    PSI for 2050: 534-814 CHF/kW for 100 kW, 455-693 for 1'000 kW [20]
                                 </span>
                     </div>
                     <div class="field">
@@ -843,7 +896,7 @@
                             <span class="unit">CHF/kW</span>
                         </div>
                         <span class="hint">
-                                    Swiss wind parks from 2030: 1'730 CHF/kW, without the planning and permission cost of 4.6-5.6 million CHF per park [18]
+                                    Swiss wind parks from 2030: 1'730 CHF/kW, without the planning and permission cost of 4.6-5.6 million CHF per park [20]
                                 </span>
                     </div>
                     <div class="field">
@@ -857,7 +910,7 @@
                             <span class="unit">CHF/MWh</span>
                         </div>
                         <span class="hint">
-                                    3 Rp/kWh up to 100 kW, including the replacement of the inverter [18]
+                                    3 Rp/kWh up to 100 kW, including the replacement of the inverter [20]
                                 </span>
                     </div>
                     <div class="field">
@@ -871,7 +924,7 @@
                             <span class="unit">CHF/MWh</span>
                         </div>
                         <span class="hint">
-                                    2 Rp/kWh above 100 kW, including the replacement of the inverter [18]
+                                    2 Rp/kWh above 100 kW, including the replacement of the inverter [20]
                                 </span>
                     </div>
                     <div class="field">
@@ -885,7 +938,7 @@
                             <span class="unit">CHF/MWh</span>
                         </div>
                         <span class="hint">
-                                    4 Rp/kWh for the Swiss wind parks from 2030 [18]
+                                    4 Rp/kWh for the Swiss wind parks from 2030 [20]
                                 </span>
                     </div>
                     <div class="field">
@@ -899,7 +952,7 @@
                             <span class="unit">%</span>
                         </div>
                         <span class="hint">
-                                    Swiss average yield 1'013 kWh/kW a year, 850-1'500 by site [18]
+                                    Swiss average yield 1'013 kWh/kW a year, 850-1'500 by site [20]
                                 </span>
                     </div>
                     <div class="field">
@@ -913,7 +966,7 @@
                             <span class="unit">%</span>
                         </div>
                         <span class="hint">
-                                    Swiss turbines 21 %, Germany 22 % [18]
+                                    Swiss turbines 21 %, Germany 22 % [20]
                                 </span>
                     </div>
                     <div class="field">
@@ -927,7 +980,7 @@
                             <span class="unit">a</span>
                         </div>
                         <span class="hint">
-                                    PSI: the modules last 30 years today and 35 years from 2035 [18]
+                                    PSI: the modules last 30 years today and 35 years from 2035 [20]
                                 </span>
                     </div>
                     <div class="field">
@@ -941,7 +994,7 @@
                             <span class="unit">a</span>
                         </div>
                         <span class="hint">
-                                    Wind turbines usually run 20 to 25 years; PSI: 20 years for the Swiss reference turbine [19]
+                                    Wind turbines usually run 20 to 25 years; PSI: 20 years for the Swiss reference turbine [21]
                                 </span>
                     </div>
                     <div class="field">
@@ -955,7 +1008,7 @@
                             <span class="unit">%</span>
                         </div>
                         <span class="hint">
-                                    Half of the PV power installed in 2025 is in plants above 100 kW: 672.6 of 1'332.9 MW [20]
+                                    Half of the PV power installed in 2025 is in plants above 100 kW: 672.6 of 1'332.9 MW [22]
                                 </span>
                     </div>
                     <div class="field">
@@ -1404,6 +1457,16 @@
                                     energy expert feedback 2026
                                 </li>
                                 <li>
+                                    <a href="https://arxiv.org/abs/1704.05492">
+                                        Schlachtberger et al. 2017
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="https://www.oecd-nea.org/upload/docs/application/pdf/2019-12/7299-system-costs.pdf">
+                                        OECD NEA system costs 2019
+                                    </a>
+                                </li>
+                                <li>
                                     <a href="https://www.bfe.admin.ch/de/wacc-kalkulatorischer-zinssatz">
                                         BFE WACC 2026
                                     </a>
@@ -1426,11 +1489,6 @@
                                 <li>
                                     <a href="https://pubdb.bfe.admin.ch/de/publication/download/10641">
                                         BFE energy perspectives winter electricity 2021
-                                    </a>
-                                </li>
-                                <li>
-                                    <a href="https://www.oecd-nea.org/upload/docs/application/pdf/2019-12/7299-system-costs.pdf">
-                                        OECD NEA system costs 2019
                                     </a>
                                 </li>
                             </ol>
@@ -1465,9 +1523,27 @@
                                 "quality": "measured",
                                 "source": 5
                             },
-                            "sys": {
+                            "sbat": {
                                 "unit": "CHF/MWh",
-                                "default": 20,
+                                "default": 9,
+                                "quality": "assumed",
+                                "confidence": 0.3
+                            },
+                            "sphs": {
+                                "unit": "CHF/MWh",
+                                "default": 0.3,
+                                "quality": "assumed",
+                                "confidence": 0.3
+                            },
+                            "sp2x": {
+                                "unit": "CHF/MWh",
+                                "default": 4.4,
+                                "quality": "assumed",
+                                "confidence": 0.3
+                            },
+                            "soth": {
+                                "unit": "CHF/MWh",
+                                "default": 11.9,
                                 "quality": "assumed",
                                 "confidence": 0.4
                             },
@@ -1487,61 +1563,61 @@
                                 "unit": "%",
                                 "default": 2.8,
                                 "quality": "measured",
-                                "source": 17
+                                "source": 19
                             },
                             "socc": {
                                 "unit": "CHF/kW",
                                 "default": 940,
                                 "quality": "measured",
-                                "source": 18
+                                "source": 20
                             },
                             "locc": {
                                 "unit": "CHF/kW",
                                 "default": 674,
                                 "quality": "measured",
-                                "source": 18
+                                "source": 20
                             },
                             "wocc": {
                                 "unit": "CHF/kW",
                                 "default": 1730,
                                 "quality": "measured",
-                                "source": 18
+                                "source": 20
                             },
                             "sopex": {
                                 "unit": "CHF/MWh",
                                 "default": 30,
                                 "quality": "measured",
-                                "source": 18
+                                "source": 20
                             },
                             "lopex": {
                                 "unit": "CHF/MWh",
                                 "default": 20,
                                 "quality": "measured",
-                                "source": 18
+                                "source": 20
                             },
                             "wopex": {
                                 "unit": "CHF/MWh",
                                 "default": 40,
                                 "quality": "measured",
-                                "source": 18
+                                "source": 20
                             },
                             "pvcf": {
                                 "unit": "%",
                                 "default": 11.6,
                                 "quality": "measured",
-                                "source": 18
+                                "source": 20
                             },
                             "wcf": {
                                 "unit": "%",
                                 "default": 21,
                                 "quality": "measured",
-                                "source": 18
+                                "source": 20
                             },
                             "pvlife": {
                                 "unit": "a",
                                 "default": 35,
                                 "quality": "measured",
-                                "source": 18
+                                "source": 20
                             },
                             "wlife": {
                                 "unit": "a",
@@ -1553,7 +1629,7 @@
                                 "unit": "%",
                                 "default": 50,
                                 "quality": "measured",
-                                "source": 19
+                                "source": 21
                             },
                             "wshare": {
                                 "unit": "%",
@@ -1650,7 +1726,12 @@
                                 "occ": 5000,
                                 "wacc": 5,
                                 "build": 8,
-                                "sec": 120
+                                "sec": 120,
+                                "sbat": 34,
+                                "sphs": 1,
+                                "sp2x": 39,
+                                "soth": 46,
+                                "res": 45
                             },
                             "bak_base": {
                                 "occ": 8826,
@@ -1660,20 +1741,35 @@
                                 "cf": 85,
                                 "life": 60,
                                 "opex": 39.3,
-                                "sec": 40
+                                "sec": 40,
+                                "sbat": 9,
+                                "sphs": 0.3,
+                                "sp2x": 4.4,
+                                "soth": 11.9,
+                                "res": 12.4
                             },
                             "eth_high": {
                                 "occ": 12000,
                                 "wacc": 5,
                                 "build": 12,
-                                "sec": 40
+                                "sec": 40,
+                                "sbat": 9,
+                                "sphs": 0.3,
+                                "sp2x": 4.4,
+                                "soth": 11.9,
+                                "res": 12.4
                             },
                             "academies_high": {
                                 "occ": 19500,
                                 "wacc": 5,
                                 "build": 17,
                                 "cap": 1.63,
-                                "sec": 40
+                                "sec": 40,
+                                "sbat": 9,
+                                "sphs": 0.3,
+                                "sp2x": 4.4,
+                                "soth": 11.9,
+                                "res": 12.4
                             }
                         },
                         "format": {
@@ -1764,7 +1860,9 @@
                             r.wind = renewable_cost_per_mwh(inp.wocc, ren_rate, inp.wlife, inp.wcf / 100, inp.wopex);
                             var pv_mix = (1 - large_share) * r.small_pv + large_share * r.large_pv;
                             r.renewable = (1 - wind_share) * pv_mix + wind_share * r.wind;
-                            r.alt_cost = r.renewable + inp.sys;
+                            // the system cost formula of the json: the sum of its four parts
+                            r.sys = inp.sbat + inp.sphs + inp.sp2x + inp.soth;
+                            r.alt_cost = r.renewable + r.sys;
                             r.shifted = r.production * winter_shift;
                             r.trade = r.shifted * inp.pimp - r.shifted * inp.pexp;
                             r.security = r.shifted * inp.sec;
@@ -1812,6 +1910,25 @@
                             return result;
                         }
 
+                        // a read only number like the page writes it: three significant digits, a whole number with one
+                        // decimal at most and no zero behind the last decimal (ui_list::calculator_rough_text)
+                        function fmt_rough(number, unit) {
+                            var abs = Math.abs(number);
+                            var decimals = abs > 0 ? Math.max(0, 3 - (Math.floor(Math.log10(abs)) + 1)) : 0;
+                            if (Number.isInteger(number)) {
+                                decimals = Math.min(decimals, 1);
+                            } else {
+                                var exact = Number(number.toFixed(8));
+                                var shown = 0;
+                                while (shown < decimals && Number(exact.toFixed(shown)) !== exact) {
+                                    shown++;
+                                }
+                                decimals = shown;
+                            }
+                            var result = fmt_unit(number, decimals, unit);
+                            return result;
+                        }
+
                         function fmt_signed(number, decimals, unit) {
                             var cls = format.positive;
                             var sign = "+";
@@ -1829,6 +1946,7 @@
                         }
 
                         function render(inp, r) {
+                            set_text("ro-sys", fmt_rough(r.sys, "CHF/MWh"));
                             set_text("res-production", fmt_unit(r.production, 2, "TWh"));
                             set_text("res-production-diff", fmt_signed(r.production, 2, "TWh"));
                             set_text("res-capex", fmt_unit(r.capex, 1, "billion CHF"));

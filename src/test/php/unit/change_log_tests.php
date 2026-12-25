@@ -239,7 +239,7 @@ class change_log_tests
         $log = $t_log->log_big();
         $t->assert_sql_insert($sc, $log);
 
-        // the change of a translation names its language (docs/llm/log/2026-12-07_language_L2a.md)
+        // the change of a translation names its language (docs/llm/dev-log/2026-12-07_language_L2a.md)
         $t->subheader($ts . 'translation sql read');
         $log = new change($t->usr1);
         $test_name = 'the last change of a field of a row in a language';
@@ -252,6 +252,17 @@ class change_log_tests
         $test_name = '... is mapped with the language';
         $log->row_mapper($this->translation_log_row($t), $msg, '', $t->usr1);
         $t->assert($test_name, $log->language_id, languages::TRANSLATE_ID);
+        $msg->reset();
+        // the user id of a change row is its author, which can differ from the user who reads the change log
+        $test_name = 'a change of another author is mapped without a warning that the user ids do not match';
+        $log_other = new change($t->usr2);
+        $msg->log_test_only = true;
+        $msg->log_test_txt = '';
+        $log_other->row_mapper($this->translation_log_row($t), $msg);
+        $msg->log_test_only = false;
+        $t->assert($test_name, $msg->log_test_txt, '');
+        $test_name = '... with the author of the row';
+        $t->assert($test_name, $log_other->get_user_id(), $t->usr1->id());
         $msg->reset();
 
         $t->subheader($ts . 'value sql write');
@@ -300,8 +311,8 @@ class change_log_tests
 
         $t->subheader($ts . 'load list');
         $log_lst = new change_log_list();
-        // TODO Prio 2 activate
-        //$t->assert_sql_by_user($sc, $log_lst);
+        // with the language of each change, which the undo of the user page needs
+        $t->assert_sql_by_user($sc, $log_lst);
         // the last-change query must use its own prepared name (change_by_wrd_last), because the
         // all-changes query of a word (change_by_wrd) selects with one more parameter
         $this->assert_sql_list_last(word::class, 1, $log_lst, $db_con, $t);
@@ -367,6 +378,11 @@ class change_log_tests
         $this->assert_sql_list_by_field(value::class, sandbox_multi::FLD_VALUE, $t_val->value($msg)->id(), $log_lst, $db_con, $t);
         $this->assert_sql_list_by_field(value::class, sandbox_multi::FLD_VALUE, $t_val->value_16()->id(), $log_lst, $db_con, $t);
         $this->assert_sql_list_by_field(value::class, sandbox_multi::FLD_VALUE, $t_val->value_17_plus()->id(), $log_lst, $db_con, $t);
+        // the owner changes are selected by the row id, because they are in the change tables of the groups
+        $this->assert_sql_list_by_field(value::class, user_db::FLD_ID, $t_val->value($msg)->id(), $log_lst, $db_con, $t);
+        $this->assert_sql_list_by_field(value::class, user_db::FLD_ID, $t_val->value_16()->id(), $log_lst, $db_con, $t);
+        $this->assert_sql_list_by_field(value::class, user_db::FLD_ID, $t_val->value_17_plus()->id(), $log_lst, $db_con, $t);
+        $this->assert_sql_list_by_field(result::class, user_db::FLD_ID, $t_grp->group_16()->id(), $log_lst, $db_con, $t);
         // a result change is logged like a value change, so a result is also selected by its group id
         $this->assert_sql_list_by_field(result::class, '', 1, $log_lst, $db_con, $t);
         $this->assert_sql_list_by_field(result::class, '', $t_grp->group_16()->id(), $log_lst, $db_con, $t);
@@ -393,6 +409,22 @@ class change_log_tests
         $t->assert($test_name, $log_lst->change_class(value::class, $grp_id), change_values_big::class);
         $test_name = '... and of a result like a value';
         $t->assert($test_name, $log_lst->change_class(result::class, 1), change_values_prime::class);
+        // the name of an owner is a text, so it does not fit into a value change table
+        $test_name = 'the owner changes of a prime value are in the changes table';
+        $chg_class = $log_lst->change_class(value::class, $t_val->value($msg)->id(), user_db::FLD_ID);
+        $t->assert($test_name, $chg_class, change::class);
+        $test_name = '... of a value with 16 phrases in the norm table of the groups';
+        $chg_class = $log_lst->change_class(value::class, $t_val->value_16()->id(), user_db::FLD_ID);
+        $t->assert($test_name, $chg_class, changes_norm::class);
+        $test_name = '... of a value with more phrases in the big table of the groups';
+        $chg_class = $log_lst->change_class(value::class, $t_val->value_17_plus()->id(), user_db::FLD_ID);
+        $t->assert($test_name, $chg_class, changes_big::class);
+        $test_name = '... and of a result like a value';
+        $t->assert($test_name, $log_lst->change_class(result::class, 1, user_db::FLD_ID), change::class);
+        // negative: only the linked names are logged like a group
+        $test_name = '... but the number changes of a value stay in its value change table';
+        $chg_class = $log_lst->change_class(value::class, $t_val->value($msg)->id(), sandbox_multi::FLD_VALUE);
+        $t->assert($test_name, $chg_class, change_values_prime::class);
         $test_name = 'the changes of a prime group are in the changes table';
         $grp_id = $t_grp->group()->id();
         $t->assert($test_name, $log_lst->change_class(group::class, $grp_id), change::class);
@@ -471,6 +503,25 @@ class change_log_tests
         $log = $t_log->log_word_add_view();
         $vars = $log->api_json_array([], $msg);
         $t->assert_key_not_exists($test_name, json_fields::OTHER_VALUES, $vars);
+        $msg->reset();
+
+        // the language of a translation is sent, so that the undo changes the text of this language
+        $test_name = 'language of a changed translation';
+        $log = $t_log->log_word_add_description();
+        $log->language_id = languages::TRANSLATE_ID;
+        $vars = $log->api_json_array([], $msg);
+        $t->assert($test_name, $vars[json_fields::LANGUAGE] ?? 0, languages::TRANSLATE_ID);
+        $msg->reset();
+
+        // negative: a change in the default language sends no language
+        $test_name = 'no language of a change in the default language';
+        $log->language_id = null;
+        $vars = $log->api_json_array([], $msg);
+        $t->assert_key_not_exists($test_name, json_fields::LANGUAGE, $vars);
+        $test_name = '... also if the default language is set';
+        $log->language_id = languages::DEFAULT_ID;
+        $vars = $log->api_json_array([], $msg);
+        $t->assert_key_not_exists($test_name, json_fields::LANGUAGE, $vars);
         $msg->reset();
 
         // the old value of an updated named object field

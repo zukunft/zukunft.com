@@ -303,10 +303,10 @@ class formula extends formula_map
         $nbr_pre = $this->numbers($latex_pre);
         $nbr_new = $this->numbers($latex);
         if (count($trm_pre) != count($trm_new) or count($nbr_pre) != count($nbr_new)) {
-            $msg->add_warning_with_vars(msg_id::FORMULA_LATEX_CHANGE_NOT_MAPPED, []);
+            $msg->add_finding_with_vars(msg_id::FORMULA_LATEX_CHANGE_NOT_MAPPED, []);
         } elseif (count($trm_pre) != count($this->expression_names($result))
             or count($nbr_pre) != count($this->numbers($result))) {
-            $msg->add_warning_with_vars(msg_id::FORMULA_LATEX_DIFFERS_FROM_EXPRESSION, []);
+            $msg->add_finding_with_vars(msg_id::FORMULA_LATEX_DIFFERS_FROM_EXPRESSION, []);
         } else {
             $result = $this->apply_latex_diff($result, $trm_pre, $trm_new, $nbr_pre, $nbr_new);
             $this->usr_text = $result;
@@ -1260,7 +1260,9 @@ class formula extends formula_map
                 if ($has_usr_num) {
                     $res->is_std = false;
                 }
-                $res->num_text = str_replace($elm_grp->symbol, implode(chars::FUNC_ARG_SEPARATOR, $nums), $res->num_text);
+                // with all digits that a float keeps, because the text of a float has only 14 (calc_internal::number_text)
+                $nums_txt = array_map(fn($num) => calc_internal::number_text($num ?? ''), $nums);
+                $res->num_text = str_replace($elm_grp->symbol, implode(chars::FUNC_ARG_SEPARATOR, $nums_txt), $res->num_text);
                 foreach ($updates as $update) {
                     if ($res->last_val_update < $update) {
                         $res->last_val_update = $update;
@@ -1442,7 +1444,8 @@ class formula extends formula_map
                     if (!$fig->is_std()) {
                         $res->is_std = false;
                     }
-                    $res->num_text = str_replace($fig->get_symbol(), $fig->number(), $res->num_text);
+                    $num_txt = calc_internal::number_text($fig->number() ?? '');
+                    $res->num_text = str_replace($fig->get_symbol(), $num_txt, $res->num_text);
                     if ($res->last_val_update < $fig->last_update()) {
                         $res->last_val_update = $fig->last_update();
                     }
@@ -1498,7 +1501,8 @@ class formula extends formula_map
         if (!$fig->is_std()) {
             $res->is_std = false;
         }
-        $res->num_text = str_replace($fig->get_symbol(), $fig->number(), $res->num_text);
+        $num_txt = calc_internal::number_text($fig->number() ?? '');
+        $res->num_text = str_replace($fig->get_symbol(), $num_txt, $res->num_text);
         if ($res->last_val_update < $fig->last_update()) {
             $res->last_val_update = $fig->last_update();
         }
@@ -1520,7 +1524,8 @@ class formula extends formula_map
         if (!$fig->is_std()) {
             $res_new->is_std = false;
         }
-        $res_new->num_text = str_replace($fig->get_symbol(), $fig->number(), $res_new->num_text);
+        $num_txt = calc_internal::number_text($fig->number() ?? '');
+        $res_new->num_text = str_replace($fig->get_symbol(), $num_txt, $res_new->num_text);
         if ($res->last_val_update < $fig->last_update()) {
             $res->last_val_update = $fig->last_update();
         }
@@ -2130,7 +2135,7 @@ class formula extends formula_map
     /**
      * set the user text from the reference text with the names of the default language, because the database keeps
      * the user text and the latex in the default language; a user text typed in another language would else be
-     * stored with the names of that language (docs/llm/log/2026-12-09_language_L4e.md)
+     * stored with the names of that language (docs/llm/dev-log/2026-12-09_language_L4e.md)
      *
      * @param user_message $msg to report a term of the reference text that cannot be read
      * @return bool true if the user text is in the default language
@@ -2144,7 +2149,7 @@ class formula extends formula_map
             $exp->set_ref_text($this->ref_text, $def_msg);
             $def_txt = $exp->user_text($def_msg);
             if ($def_msg->is_ok() and $def_txt != '') {
-                $this->usr_text = $def_txt;
+                $this->usr_text = $this->with_spaces_of($this->usr_text ?? '', $def_txt);
                 $this->usr_text_lan_id = languages::DEFAULT_ID;
             }
             $msg->merge($def_msg);
@@ -2156,7 +2161,7 @@ class formula extends formula_map
      * update the user text based on the database reference text
      *
      * @param term_list|null $trm_lst a list of preloaded terms that should be used for the transformation
-     * @return string which is empty if the update of the reference text was successful and otherwise the error message that should be shown to the user
+     * @return string which is empty if the update of the user text was successful and otherwise the error message that should be shown to the user
      */
     function generate_usr_text(?term_list $trm_lst = null): string
     {
@@ -2165,9 +2170,15 @@ class formula extends formula_map
         // TODO Prio 2 thread the message from the callers of get_usr_text
         $conv_msg = new user_message($this->get_user()); // not reported, see the TODO above
         $exp = new expression($this);
-        $exp->set_user_text($this->usr_text, $conv_msg);
-        $this->ref_text = $exp->ref_text($conv_msg, $trm_lst);
-        $this->ref_text_dirty = false;
+        $exp->set_ref_text($this->ref_text, $conv_msg, $trm_lst);
+        $usr_txt = $exp->user_text($conv_msg, $trm_lst) ?? '';
+        if (!$conv_msg->is_ok()) {
+            $result = $conv_msg->all_message_text();
+        } elseif ($usr_txt != '') {
+            $this->usr_text = $usr_txt;
+            $this->usr_text_lan_id = languages::DEFAULT_ID;
+            $this->usr_text_dirty = false;
+        }
         return $result;
     }
 

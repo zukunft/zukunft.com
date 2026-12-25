@@ -61,6 +61,7 @@ use Zukunft\ZukunftCom\main\php\cfg\ref\ref_list;
 use Zukunft\ZukunftCom\main\php\cfg\ref\ref_type;
 use Zukunft\ZukunftCom\main\php\cfg\ref\ref_type_list;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
@@ -239,7 +240,7 @@ class ref_tests
         // always deleted with log (sandbox::sql_delete), so a second test object would write another version of the fixture
         $t->assert_sql_delete($sc, $ref, [sql_type::LOG, sql_type::USER]);
 
-        // the description of a reference in the language of the request (docs/llm/log/2026-12-09_language_L4a.md)
+        // the description of a reference in the language of the request (docs/llm/dev-log/2026-12-09_language_L4a.md)
         $t->subheader($ts . 'sql read in a language');
         $sc_lan = new sql_creator();
         $sc_lan->set_language(languages::TRANSLATE_ID);
@@ -278,6 +279,32 @@ class ref_tests
         $t->subheader($ts . 'base object handling');
         $ref = $t_ref->ref_filled();
         $t->assert_reset($ref);
+
+        // the user row of a reference has only the fields of ref_fields::ALL_NAMES (sandbox::load_user_changes)
+        $t->subheader($ts . 'row mapper');
+        $usr_row = [
+            ref_fields::FLD_ID => refs::PI_ID,
+            ref_fields::FLD_EX_KEY => refs::PI_KEY,
+            fields::FLD_URL => null,
+            fields::FLD_DESCRIPTION => null,
+            fields::FLD_EXCLUDED => null,
+        ];
+        $test_name = 'a user row without the phrase, the type and the source is mapped without a message';
+        $ref_usr = $t_ref->reference();
+        $ref_usr->row_mapper_sandbox($usr_row, $msg, true);
+        $t->assert_msg($test_name, $msg);
+        $test_name = '... with its external key';
+        $t->assert($test_name, $ref_usr->get_external_key(), refs::PI_KEY);
+        // the row mapper resets the object (db_object_seq_id::row_mapper) and sandbox::save_user_row loads the
+        // user row into a reset clone, so the user row object has only the fields of the user row
+        $test_name = '... and no type, which only the standard row has';
+        $t->assert_null($test_name, $ref_usr->predicate_id());
+        // negative: the type of a standard row is used
+        $test_name = '... but a row with a type sets the type';
+        $wp_id = $sys->typ_lst->ref_typ->id(ref_types::WIKIPEDIA);
+        $ref_std = $t_ref->reference();
+        $ref_std->row_mapper_sandbox($usr_row + [ref_fields::FLD_TYPE => $wp_id], $msg, true);
+        $t->assert($test_name, $ref_std->predicate_id(), $wp_id);
 
         $t->subheader($ts . 'debug id');
 
@@ -682,7 +709,7 @@ class ref_tests
         $t->assert_key_not_exists($test_name, json_fields::DESCRIPTION, $exp);
         $msg->reset();
 
-        // the translations of the description like the ones of a word (docs/llm/log/2026-12-09_language_L4a.md)
+        // the translations of the description like the ones of a word (docs/llm/dev-log/2026-12-09_language_L4a.md)
         $test_name = 'the import reads the translation of a reference';
         $imp_msg = new user_message($t->usr1);
         $trl_json = [languages::TRANSLATE => [json_fields::DESCRIPTION => refs::PI_COM . ' ' . languages::TRANSLATE]];

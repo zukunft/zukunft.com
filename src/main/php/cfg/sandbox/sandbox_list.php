@@ -154,9 +154,15 @@ class sandbox_list extends list_db_write
         bool                                                         $load_all = false
     ): bool
     {
+        global $sys;
         $result = false;
         if ($db_rows != null) {
+            $total = count($db_rows);
+            $done = 0;
             foreach ($db_rows as $db_row) {
+                // the mapping of many rows takes seconds, so the status line names how far it is
+                $sys->times->progress_rows($done, $total);
+                $done++;
                 $excluded = null;
                 if (array_key_exists(fields::FLD_EXCLUDED, $db_row)) {
                     $excluded = $db_row[fields::FLD_EXCLUDED];
@@ -172,6 +178,7 @@ class sandbox_list extends list_db_write
                     $msg->merge($row_msg);
                 }
             }
+            $sys->times->end_rows();
         }
         return $result;
     }
@@ -512,7 +519,7 @@ class sandbox_list extends list_db_write
             $msg->add(msg_id::USER_MISSING,
                 [msg_id::VAR_NAME => $this->dsp_id()]);
         }
-        if ($obj_to_add->get_user() !== $this->get_user()) {
+        if (!$this->is_list_user($obj_to_add->get_user())) {
             if (!$this->get_user()->is_admin() and !$this->get_user()->is_system()) {
                 $msg->add(msg_id::LIST_USER_NO_MATCH,
                     [
@@ -541,7 +548,7 @@ class sandbox_list extends list_db_write
     ): bool
     {
         $same = true;
-        if ($obj_to_add->get_user() !== $this->get_user()) {
+        if (!$this->is_list_user($obj_to_add->get_user())) {
             if ($obj_to_add->get_user() == null) {
                 $obj_to_add->set_user($this->get_user());
             } else {
@@ -555,6 +562,19 @@ class sandbox_list extends list_db_write
             }
         }
         return $same;
+    }
+
+    /**
+     * @param user|null $usr the user of an object to add to this list
+     * @return bool true if it is the user of this list, also as another object of the same database row, because a
+     *              load creates its own user object; a user without a database id only as the same object
+     */
+    private function is_list_user(?user $usr): bool
+    {
+        $is_same_obj = ($usr === $this->get_user());
+        $is_same_row = ($usr != null and $usr->id() > 0 and $usr->id() == $this->get_user()->id());
+        $result = ($is_same_obj or $is_same_row);
+        return $result;
     }
 
 

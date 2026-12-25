@@ -7,6 +7,24 @@
         "class": "word"
     },
     {
+        "id": 4001,
+        "name": "Asset Class",
+        "type_id": 1,
+        "class": "word"
+    },
+    {
+        "id": 3777,
+        "name": "Bank",
+        "type_id": 1,
+        "class": "word"
+    },
+    {
+        "id": 4009,
+        "name": "Banks",
+        "type_id": 1,
+        "class": "word"
+    },
+    {
         "id": 8,
         "protection": 3,
         "name": "base unit",
@@ -37,15 +55,27 @@
         "class": "triple"
     },
     {
-        "id": 4607,
+        "id": 4640,
         "name": "bond (finance)",
         "description": "the finance reading of the ambiguous word 'bond': a debt security under which the issuer owes the holders the face value and the interest",
         "class": "triple"
     },
     {
+        "id": 3782,
+        "name": "Brand",
+        "type_id": 1,
+        "class": "word"
+    },
+    {
         "id": 268,
         "name": "canton",
         "description": "a member state of the Swiss federation",
+        "type_id": 1,
+        "class": "word"
+    },
+    {
+        "id": 3758,
+        "name": "Canton",
         "type_id": 1,
         "class": "word"
     },
@@ -62,7 +92,7 @@
         "class": "triple"
     },
     {
-        "id": 4694,
+        "id": 4727,
         "name": "child portfolio",
         "description": "the part of the original portfolio that one child receives; every child portfolio is a child portfolio, so that the page shows one input and one column per child",
         "class": "triple"
@@ -87,6 +117,12 @@
         "class": "word"
     },
     {
+        "id": 1179,
+        "name": "climate dividend",
+        "description": "Per-capita refund of carbon price revenue. Direct effect small; main value is raising public acceptance and thus the fulfillment probability of carbon pricing. Translation of the German keyword 'Klimageld'.",
+        "class": "triple"
+    },
+    {
         "id": 1161,
         "name": "climate solution",
         "description": "A mitigation option that reduces global greenhouse gas emissions, ranked here by effort return score.",
@@ -102,6 +138,19 @@
         "protection": 3,
         "name": "company",
         "description": "legal entity made up of an association of people for the purpose of carrying on a commercial or industrial enterprise",
+        "type_id": 1,
+        "class": "word"
+    },
+    {
+        "id": 3957,
+        "name": "Company",
+        "type_id": 1,
+        "class": "word"
+    },
+    {
+        "id": 3732,
+        "name": "Company main ratio",
+        "description": "The main ratio relevant for a company",
         "type_id": 1,
         "class": "word"
     },
@@ -133,6 +182,12 @@
         "class": "word"
     },
     {
+        "id": 4004,
+        "name": "Country",
+        "type_id": 1,
+        "class": "word"
+    },
+    {
         "id": 3040,
         "name": "country code",
         "description": "the two-letter ISO 3166-1 alpha-2 code of a country, used as the prefix of its postal codes",
@@ -142,6 +197,12 @@
         "id": 495,
         "name": "currency",
         "description": "A currency is a system of money in common use within a specific environment over time, especially for people in a nation state. It is typically issued and controlled by a central bank or monetary authority and serves as a medium of exchange, unit of account, and store of value.",
+        "type_id": 1,
+        "class": "word"
+    },
+    {
+        "id": 3961,
+        "name": "Currency",
         "type_id": 1,
         "class": "word"
     },
@@ -257,11 +318,16 @@
         "class": "triple"
     },
     {
-        "id": 2586,
+        "id": 2588,
         "name": "holding",
         "description": "the quantity of one security or currency in a portfolio, also called a position",
         "type_id": 1,
         "class": "word"
+    },
+    {
+        "id": 11664,
+        "name": "income decile",
+        "class": "triple"
     },
     {
         "id": 2107,
@@ -291,7 +357,7 @@
         "class": "word"
     },
     {
-        "id": 8974,
+        "id": 9007,
         "name": "major currency",
         "description": "one of the most traded currencies of the foreign exchange market: the US dollar, the euro, the Japanese yen, the pound sterling, the Australian dollar, the Canadian dollar and the Swiss franc",
         "class": "triple"
@@ -314,6 +380,12 @@
         "name": "mathematical constant",
         "description": "A mathematical constant that never changes e.g. Pi",
         "type_id": 20,
+        "class": "triple"
+    },
+    {
+        "id": 12598,
+        "name": "micro market",
+        "description": "the smallest market segment in which a consumer chooses between offers, e.g. online book retail and not online retail, or Internet search and not Internet services",
         "class": "triple"
     },
     {
@@ -340,6 +412,11 @@
         "id": 4043,
         "name": "new NPP",
         "description": "a nuclear power plant built after the vote of 2027, in operation from about 2050",
+        "class": "triple"
+    },
+    {
+        "id": 12384,
+        "name": "online encyclopedia",
         "class": "triple"
     },
     {
@@ -380,6 +457,17 @@
         "class": "word"
     },
     {
+        "id": 12383,
+        "name": "printed encyclopedia",
+        "class": "triple"
+    },
+    {
+        "id": 3784,
+        "name": "Product",
+        "type_id": 1,
+        "class": "word"
+    },
+    {
         "id": 2788,
         "name": "proprietary software reason",
         "description": "a reason of the potential loss of proprietary software; the page of this phrase shows the table of the reasons with the loss that each causes",
@@ -392,6 +480,13 @@
         "class": "triple"
     },
     {
+        "id": 413,
+        "name": "ratio",
+        "description": "the quotient of two values of the same or of a different unit",
+        "type_id": 1,
+        "class": "word"
+    },
+    {
         "id": 470,
         "name": "reason",
         "description": "the cause of a problem, e.g. the climate gas emissions of global warming, linked with '<reason> is a reason'; the loss that a reason causes carries the problem, the word reason and the reason",
@@ -399,9 +494,22 @@
         "class": "word"
     },
     {
+        "id": 3546,
+        "name": "refrigerant",
+        "description": "the working fluid of a heat pump or a refrigerator, which takes up heat when it evaporates and gives it off when it condenses",
+        "type_id": 1,
+        "class": "word"
+    },
+    {
         "id": 1074,
         "name": "region",
         "description": "an area of land larger than a city and its surroundings",
+        "type_id": 1,
+        "class": "word"
+    },
+    {
+        "id": 4005,
+        "name": "Region",
         "type_id": 1,
         "class": "word"
     },
@@ -433,6 +541,18 @@
         "class": "word"
     },
     {
+        "id": 11885,
+        "name": "scenario period",
+        "description": "the convergence period of a fixed scenario of the page",
+        "class": "triple"
+    },
+    {
+        "id": 12927,
+        "name": "scenario price",
+        "description": "a CO2 price to compare the climate cost of a trip",
+        "class": "triple"
+    },
+    {
         "id": 8,
         "protection": 3,
         "name": "science",
@@ -448,7 +568,13 @@
         "class": "word"
     },
     {
-        "id": 5927,
+        "id": 4003,
+        "name": "Sector",
+        "type_id": 1,
+        "class": "word"
+    },
+    {
+        "id": 5960,
         "name": "sector of revenue",
         "description": "a part of the revenue of a company split by its business area, the rows of the table of this use case",
         "class": "triple"
@@ -495,6 +621,12 @@
         "class": "word"
     },
     {
+        "id": 11862,
+        "name": "wealth cap level",
+        "description": "the net wealth that one person keeps in the long run; the part above it is taxed away over the convergence period",
+        "class": "triple"
+    },
+    {
         "id": 2899,
         "name": "wealth concentration reason",
         "description": "a reason of the potential loss of wealth concentration; the page of this phrase shows the table of the reasons with the loss that each causes",
@@ -512,6 +644,12 @@
         "name": "year",
         "description": "A year is a unit of time equal to the orbital period of the Earth around the Sun, about 365.25 days.",
         "type_id": 11,
+        "class": "word"
+    },
+    {
+        "id": 3701,
+        "name": "Year",
+        "type_id": 1,
         "class": "word"
     },
     {

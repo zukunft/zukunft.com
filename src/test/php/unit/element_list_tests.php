@@ -36,12 +36,14 @@ use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 
 include_once paths::MODEL_ELEMENT . 'element_list.php';
+include_once paths::MODEL_FORMULA . 'formula.php';
 include_once paths::MODEL_PHRASE . 'term.php';
 include_once html_paths::ELEMENT . 'element_group.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\element\element_list;
+use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\term;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\const\chars;
@@ -82,6 +84,12 @@ class element_list_tests
         $test_name = 'sql to load all elements of one formula';
         $frm = $t_frm->formula();
         $t->assert_sql_by_frm_id($sc, $elm_lst, $frm->id(), $test_name);
+
+        $test_name = 'sql to load the elements of one formula of every user e.g. to delete them with the formula';
+        $sc->reset(sql_db::POSTGRES);
+        $t->assert_qp($elm_lst->load_sql_by_frm_all_users($sc, $frm->id()), $sc->db_type, $test_name);
+        $sc->reset(sql_db::MYSQL);
+        $t->assert_qp($elm_lst->load_sql_by_frm_all_users($sc, $frm->id()), $sc->db_type, $test_name);
 
         $test_name = 'sql to load one type of elements related in one formula';
         $elm_type_id = $sys->typ_lst->elm_typ->id(element_types::WORD_SELECTOR);
@@ -135,6 +143,27 @@ class element_list_tests
         $elm_lst->add($t_frm->element());
         $cnt = $elm_lst->count();
         $t->assert($test_name, $cnt, 1);
+
+        $t->subheader($ts . 'info');
+        $test_name = 'the elements of the owner have each term of the elements of a user';
+        $elm_lst = $t_frm->element_list();
+        $t->assert_true($test_name, $elm_lst->has_terms_of($t_frm->element_list()));
+        // negative: e.g. an owner who has created the formula without an import
+        $test_name = '... but not if the owner has no elements';
+        $empty_lst = new element_list($t->usr1);
+        $t->assert_false($test_name, $empty_lst->has_terms_of($elm_lst));
+        $test_name = '... nor if the owner has only the element of another term';
+        $elm_this = $t_frm->element();
+        $elm_this->obj = $t_frm->formula_this();
+        $other_lst = new element_list($t->usr1);
+        $other_lst->add($elm_this);
+        $t->assert_false($test_name, $other_lst->has_terms_of($elm_lst));
+        $test_name = '... nor if a term of the user is not loaded';
+        $elm_empty = $t_frm->element();
+        $elm_empty->obj = new formula($t->usr1);
+        $not_loaded_lst = new element_list($t->usr1);
+        $not_loaded_lst->add($elm_empty);
+        $t->assert_false($test_name, $not_loaded_lst->has_terms_of($not_loaded_lst));
 
         $t->subheader($ts . 'api mapper');
         $test_name = 'the frontend api mapper adds every element of the group';

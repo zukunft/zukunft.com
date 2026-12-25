@@ -107,6 +107,14 @@
                                         add view
                                     </a>
                                 </li>
+                                <li class="menu-header">
+                                    import
+                                </li>
+                                <li>
+                                    <a href="http://localhost/http/view.php?m=145">
+                                        import json
+                                    </a>
+                                </li>
                             </ul>
                         </details>
                         <details class="lang-menu">
@@ -204,7 +212,7 @@
                     "time": "2022-12-26 18:23:45",
                     "selection": [
                         {
-                            "id": 5927,
+                            "id": 5960,
                             "name": "sector of revenue",
                             "description": "a part of the revenue of a company split by its business area, the rows of the table of this use case"
                         }
@@ -217,6 +225,13 @@
                             "description": "1 (one, unit, unity) is a number, numeral, and glyph. It is the first and smallest positive integer of the infinite sequence of natural numbers. Used to force the scaling to one unit",
                             "type_code_id": "scaling_hidden",
                             "type": "hidden scaling"
+                        },
+                        {
+                            "id": 12,
+                            "protection": "admin_protection",
+                            "name": "life",
+                            "description": "Life, sometimes referred to as biota, is a quality that distinguishes matter that has biological processes, such as signaling and self-sustaining processes, from matter that does not.",
+                            "type_code_id": "default"
                         },
                         {
                             "id": 19,
@@ -253,6 +268,13 @@
                             "description": "Is a symbol for the metre, the base unit of length in the International System of Units (SI).",
                             "type_code_id": "measure_unit",
                             "type": "measure unit"
+                        },
+                        {
+                            "id": 99,
+                            "protection": "admin_protection",
+                            "name": "rate",
+                            "description": "In mathematics, a rate is the quotient of two quantities, often represented as a fraction.",
+                            "type_code_id": "default"
                         },
                         {
                             "id": 100,
@@ -315,18 +337,6 @@
                             "type": "latest"
                         },
                         {
-                            "id": 261,
-                            "name": "this",
-                            "type_code_id": "formula_link",
-                            "type": "formula link"
-                        },
-                        {
-                            "id": 263,
-                            "name": "prior",
-                            "type_code_id": "formula_link",
-                            "type": "formula link"
-                        },
-                        {
                             "id": 294,
                             "protection": "admin_protection",
                             "name": "zukunft.com",
@@ -359,7 +369,8 @@
                         },
                         {
                             "id": 352,
-                            "name": "mayor",
+                            "name": "major",
+                            "description": "greater in importance, size or rank than others of the same kind; in the foreign exchange market the major currencies are the most traded ones",
                             "type_code_id": "default"
                         },
                         {
@@ -386,6 +397,13 @@
                             "type": "scaling"
                         },
                         {
+                            "id": 369,
+                            "name": "EUR",
+                            "description": "ISO 4217 alphabetic code for the euro.",
+                            "type_code_id": "measure_unit",
+                            "type": "measure unit"
+                        },
+                        {
                             "id": 373,
                             "name": "2024",
                             "description": "the year 2024",
@@ -393,9 +411,21 @@
                             "type": "time"
                         },
                         {
+                            "id": 375,
+                            "name": "wealth",
+                            "description": "the total value of the assets owned by a person, community or country, minus liabilities.",
+                            "type_code_id": "default"
+                        },
+                        {
                             "id": 398,
                             "name": "share",
                             "description": "attributable proportion of a whole, 0..1",
+                            "type_code_id": "default"
+                        },
+                        {
+                            "id": 399,
+                            "name": "tax",
+                            "description": "compulsory financial charge to public authority",
                             "type_code_id": "default"
                         },
                         {
@@ -421,6 +451,23 @@
                             "id": 485,
                             "name": "total",
                             "description": "the whole amount or count, e.g. the total number of possible outcomes",
+                            "type_code_id": "default"
+                        },
+                        {
+                            "id": 504,
+                            "name": "exchange",
+                            "type_code_id": "default"
+                        },
+                        {
+                            "id": 511,
+                            "name": "price",
+                            "description": "amount of money required to buy something",
+                            "type_code_id": "default"
+                        },
+                        {
+                            "id": 532,
+                            "name": "Euro",
+                            "description": "The euro (symbol: \u20ac; currency code: EUR) is the official currency of 21 of the 27 member states of the European Union. This group of states is officially known as the euro area, more commonly named the eurozone. The euro is divided into 100 euro cents.",
                             "type_code_id": "default"
                         },
                         {
@@ -471,70 +518,75 @@
                             "type": "time"
                         },
                         {
-                            "id": 804,
+                            "id": 803,
                             "protection": "admin_protection",
                             "name": "name"
                         },
                         {
-                            "id": 806,
+                            "id": 805,
                             "protection": "admin_protection",
                             "name": "phrase",
                             "description": "a word or a triple, which selects or stores a value"
                         },
                         {
-                            "id": 813,
+                            "id": 812,
                             "protection": "admin_protection",
                             "name": "size"
                         },
                         {
-                            "id": 816,
+                            "id": 815,
                             "protection": "admin_protection",
                             "name": "table"
                         },
                         {
-                            "id": 820,
+                            "id": 819,
                             "protection": "admin_protection",
                             "name": "value"
                         },
                         {
-                            "id": 821,
+                            "id": 820,
                             "protection": "admin_protection",
                             "name": "version"
                         },
                         {
-                            "id": 827,
+                            "id": 826,
                             "name": "row"
                         },
                         {
-                            "id": 828,
+                            "id": 827,
                             "name": "limit"
                         },
                         {
-                            "id": 845,
+                            "id": 844,
                             "name": "sources"
                         },
                         {
-                            "id": 868,
+                            "id": 869,
                             "name": "tooltip",
                             "description": "the text shown if the user moves the mouse over a control"
                         },
                         {
-                            "id": 889,
+                            "id": 890,
                             "name": "bottom",
                             "description": "the lowest part or group"
                         },
                         {
-                            "id": 892,
+                            "id": 893,
                             "name": "format"
                         },
                         {
-                            "id": 893,
+                            "id": 894,
                             "name": "level"
                         },
                         {
                             "id": 937,
                             "name": "language",
                             "description": "system of communication"
+                        },
+                        {
+                            "id": 941,
+                            "name": "calculator",
+                            "description": "a page that calculates results from the inputs of the user for one initial phrase e.g. a PV installation"
                         },
                         {
                             "id": 949,
@@ -565,6 +617,12 @@
                             "id": 1006,
                             "name": "density",
                             "description": "quantity per unit area or volume",
+                            "type_code_id": "default"
+                        },
+                        {
+                            "id": 1064,
+                            "name": "index",
+                            "description": "number representing change relative to a base",
                             "type_code_id": "default"
                         },
                         {
@@ -602,6 +660,11 @@
                             "type_code_id": "default"
                         },
                         {
+                            "id": 1381,
+                            "name": "surcharge",
+                            "type_code_id": "default"
+                        },
+                        {
                             "id": 1498,
                             "name": "frozen",
                             "description": "blocked so that it cannot be paid out until a condition is met",
@@ -611,6 +674,12 @@
                             "id": 1537,
                             "name": "responsive",
                             "type_code_id": "default"
+                        },
+                        {
+                            "id": 1643,
+                            "name": "2006",
+                            "type_code_id": "time",
+                            "type": "time"
                         },
                         {
                             "id": 1645,
@@ -623,8 +692,24 @@
                             "type_code_id": "default"
                         },
                         {
+                            "id": 1763,
+                            "name": "OECD",
+                            "description": "the member countries of the Organisation for Economic Co-operation and Development taken together, e.g. as the average of the countries of a survey",
+                            "type_code_id": "default"
+                        },
+                        {
+                            "id": 1903,
+                            "name": "consumer",
+                            "type_code_id": "default"
+                        },
+                        {
                             "id": 1920,
                             "name": "corporate",
+                            "type_code_id": "default"
+                        },
+                        {
+                            "id": 1934,
+                            "name": "statistical",
                             "type_code_id": "default"
                         },
                         {
@@ -774,148 +859,171 @@
                             "type_code_id": "default"
                         },
                         {
+                            "id": 2423,
+                            "name": "hint",
+                            "description": "a short help text shown next to or below a label",
+                            "type_code_id": "default"
+                        },
+                        {
                             "id": 2445,
                             "name": "csv",
                             "description": "comma-separated values, a text format with one line per table row",
                             "type_code_id": "default"
                         },
                         {
-                            "id": 2648,
+                            "id": 2650,
                             "name": "ABBN",
                             "description": "the SIX ticker of the share of ABB Ltd",
                             "type_code_id": "default"
                         },
                         {
-                            "id": 2705,
+                            "id": 2707,
                             "name": "normal",
                             "type_code_id": "default"
                         },
                         {
-                            "id": 2813,
+                            "id": 2815,
                             "name": "robotics",
                             "type_code_id": "default"
                         },
                         {
-                            "id": 2823,
+                            "id": 2825,
                             "name": "motion",
                             "type_code_id": "default"
                         },
                         {
-                            "id": 2866,
+                            "id": 2868,
                             "name": "automation",
                             "description": "the control of a process or a machine by a technical system instead of a person, e.g. the control system of a chemical plant",
                             "type_code_id": "default"
                         },
                         {
-                            "id": 2867,
+                            "id": 2869,
                             "name": "Americas",
                             "description": "North, Central and South America together, e.g. as a sales region of a company",
                             "type_code_id": "default"
                         },
                         {
-                            "id": 2868,
+                            "id": 2870,
                             "name": "AMEA",
                             "description": "Asia, Middle East and Africa, a sales region of a company e.g. of ABB",
                             "type_code_id": "default"
                         },
                         {
-                            "id": 2869,
+                            "id": 2871,
                             "name": "EL",
                             "type_code_id": "default"
                         },
                         {
-                            "id": 2870,
+                            "id": 2872,
                             "name": "MO",
                             "type_code_id": "default"
                         },
                         {
-                            "id": 2871,
+                            "id": 2873,
                             "name": "listed",
                             "description": "in the order of the list as it is given, e.g. the own columns of a table in the order the user has set",
                             "type_code_id": "default"
                         },
                         {
-                            "id": 2872,
+                            "id": 2874,
                             "name": "subject",
                             "description": "the from side of a triple, e.g. 'ABB Motion' in 'ABB Motion is a sector of revenue'",
                             "type_code_id": "default"
                         },
                         {
-                            "id": 2873,
+                            "id": 2875,
                             "name": "show",
                             "description": "to display something, e.g. a table row without a value",
                             "type_code_id": "default"
                         },
                         {
-                            "id": 2874,
+                            "id": 2876,
                             "name": "expanded",
                             "description": "opened, so that the parts below are visible, e.g. the sub-rows of a table row",
                             "type_code_id": "default"
                         },
                         {
-                            "id": 2875,
+                            "id": 2877,
                             "name": "own",
                             "description": "belonging to the object itself and not derived from its parts, e.g. the own value of a parent row instead of the sum of its children",
                             "type_code_id": "default"
                         },
                         {
-                            "id": 2876,
+                            "id": 2878,
                             "name": "siblings",
                             "description": "the phrases with the same parent, e.g. the sub-sectors of one sector",
                             "type_code_id": "default"
                         },
                         {
-                            "id": 2877,
+                            "id": 2879,
                             "name": "dash",
                             "description": "the sign - shown in place of a missing number",
                             "type_code_id": "default"
                         },
                         {
-                            "id": 2878,
+                            "id": 2880,
                             "name": "none",
                             "description": "nothing of the kind, e.g. no delta shown",
                             "type_code_id": "default"
                         },
                         {
-                            "id": 2879,
+                            "id": 2881,
                             "name": "auto",
                             "description": "decided by the system from the type of the content, e.g. numbers right and texts left",
                             "type_code_id": "default"
                         },
                         {
-                            "id": 2880,
+                            "id": 2882,
                             "name": "preferred",
                             "description": "chosen before the others, e.g. the value of the preferred source if several sources have a value",
                             "type_code_id": "default"
                         },
                         {
-                            "id": 2881,
+                            "id": 2883,
                             "name": "scroll",
                             "description": "to move the visible part of a page or a table, e.g. a wide table on a small screen",
                             "type_code_id": "default"
                         },
                         {
-                            "id": 2882,
+                            "id": 2884,
                             "name": "static",
                             "description": "not updated by itself, only when the page is read again",
                             "type_code_id": "default"
                         },
                         {
-                            "id": 2883,
+                            "id": 2885,
                             "name": "English",
                             "description": "the language of England, the USA and many other countries, e.g. the language of the texts of a table",
                             "type_code_id": "default"
                         },
                         {
-                            "id": 2884,
+                            "id": 2886,
                             "name": "json",
                             "description": "JavaScript Object Notation, a text format for structured data",
                             "type_code_id": "default"
                         },
                         {
-                            "id": 2885,
+                            "id": 2887,
                             "name": "visible",
                             "description": "what the user sees at the moment, e.g. the rows of the current page of a table",
+                            "type_code_id": "default"
+                        },
+                        {
+                            "id": 3495,
+                            "name": "2005",
+                            "type_code_id": "default"
+                        },
+                        {
+                            "id": 3518,
+                            "name": "US Department of Transportation",
+                            "description": "the federal department of the United States for transport policy and safety",
+                            "type_code_id": "default"
+                        },
+                        {
+                            "id": 3519,
+                            "name": "US Environmental Protection Agency",
+                            "description": "the federal agency of the United States for the protection of human health and the environment",
                             "type_code_id": "default"
                         }
                     ],
@@ -975,12 +1083,36 @@
                             "to": "million"
                         },
                         {
+                            "id": 430,
+                            "name": "exchange rate",
+                            "description": "An exchange rate is the rate at which one currency will be exchanged for another. It is also regarded as the value of one country's currency in relation to another currency.",
+                            "from": "rate",
+                            "verb": "of",
+                            "to": "exchange"
+                        },
+                        {
                             "id": 470,
                             "name": "US dollar",
                             "description": "The United States dollar (symbol: $; currency code: USD) is the official currency of the United States and several other countries. It is the world's primary reserve currency and the most-traded currency on the foreign exchange market. The dollar is divided into 100 cents.",
                             "from": "dollar",
                             "verb": "of",
                             "to": "US"
+                        },
+                        {
+                            "id": 520,
+                            "name": "EUR is symbol for Euro",
+                            "from": "EUR",
+                            "verb": "is symbol for",
+                            "to": "Euro"
+                        },
+                        {
+                            "id": 527,
+                            "name": "USD per EUR",
+                            "description": "the exchange rate: US dollars paid for one euro",
+                            "type": "measure unit",
+                            "from": "USD",
+                            "verb": "per",
+                            "to": "EUR"
                         },
                         {
                             "id": 549,
@@ -1004,12 +1136,49 @@
                             "to": "year"
                         },
                         {
+                            "id": 1290,
+                            "name": "wealth tax",
+                            "from": "tax",
+                            "verb": "of",
+                            "to": "wealth"
+                        },
+                        {
+                            "id": 1293,
+                            "name": "wealth surcharge",
+                            "description": "a progressive surcharge on the wealth tax for the part of the net wealth that exceeds the value of a statistical life (concept paper section 5)",
+                            "from": "surcharge",
+                            "verb": "of",
+                            "to": "wealth tax"
+                        },
+                        {
                             "id": 1334,
                             "name": "table column",
                             "description": "list: the items of a triple from a phrase to this keyword are the own columns of the table of the phrase in their order, instead of the columns of all tables",
                             "from": "table",
                             "verb": "has a",
                             "to": "column"
+                        },
+                        {
+                            "id": 2946,
+                            "name": "statistical life",
+                            "from": "life",
+                            "verb": "kind of",
+                            "to": "statistical"
+                        },
+                        {
+                            "id": 2977,
+                            "name": "value of a statistical life",
+                            "from": "value",
+                            "verb": "of",
+                            "to": "statistical life"
+                        },
+                        {
+                            "id": 2999,
+                            "name": "wealth cap at the value of a statistical life",
+                            "description": "the wealth surcharge of the concept paper: a progressive surcharge on the wealth tax for the part of the net wealth that exceeds the value of a statistical life, capped at the rate that halves the largest wealth over 30 years",
+                            "from": "wealth surcharge",
+                            "verb": "on",
+                            "to": "value of a statistical life"
                         },
                         {
                             "id": 3551,
@@ -1022,7 +1191,7 @@
                         {
                             "id": 3556,
                             "name": "table column (system)",
-                            "description": "keyword for the parameters of the columns of a table; the column tiers mayor, main and minor are the children of column (system)",
+                            "description": "keyword for the parameters of the columns of a table; the column tiers major, main and minor are the children of column (system)",
                             "from": "table parameter (system)",
                             "verb": "can be",
                             "to": "table column"
@@ -1508,6 +1677,30 @@
                             "to": "version"
                         },
                         {
+                            "id": 3703,
+                            "name": "calculator (system)",
+                            "description": "keyword of the calculator view; a phrase gets its calculator page by the triples to the keywords below",
+                            "from": "calculator",
+                            "verb": "can be",
+                            "to": "zukunft.com system"
+                        },
+                        {
+                            "id": 3720,
+                            "name": "calculator label",
+                            "description": "text property: the description of a triple from an item or from a phrase to this keyword is the label of the item e.g. the page title, a heading, a field label, a column header or a row label; the label of the item wins over the label of its phrase",
+                            "from": "calculator (system)",
+                            "verb": "has a",
+                            "to": "label"
+                        },
+                        {
+                            "id": 3721,
+                            "name": "calculator hint",
+                            "description": "text property: the description of a triple from an item or from a phrase to this keyword is the hint of the item e.g. the lead text or the sub text of a row; the hint of the item wins over the hint of its phrase",
+                            "from": "calculator (system)",
+                            "verb": "has a",
+                            "to": "hint"
+                        },
+                        {
                             "id": 3842,
                             "name": "a (year)",
                             "description": "a as the symbol of the year in a unit per year e.g. kWh/kWp\u00b7a",
@@ -1532,7 +1725,7 @@
                             "to": "share (ratio)"
                         },
                         {
-                            "id": 5461,
+                            "id": 5494,
                             "name": "ABBN (ticker)",
                             "description": "the ticker symbol under which the ABB share is traded on SIX",
                             "from": "ABBN",
@@ -1540,7 +1733,7 @@
                             "to": "ABB"
                         },
                         {
-                            "id": 5927,
+                            "id": 5960,
                             "name": "sector of revenue",
                             "description": "a part of the revenue of a company split by its business area, the rows of the table of this use case",
                             "from": "sector",
@@ -1548,7 +1741,7 @@
                             "to": "revenue"
                         },
                         {
-                            "id": 5928,
+                            "id": 5961,
                             "name": "ABB Electrification",
                             "description": "the business area of ABB for the distribution of electricity from source to socket, e.g. switchgear, circuit breakers and building automation",
                             "from": "ABB",
@@ -1556,7 +1749,7 @@
                             "to": "electrification"
                         },
                         {
-                            "id": 5929,
+                            "id": 5962,
                             "name": "ABB Motion",
                             "description": "the business area of ABB for drives, motors, generators and traction converters",
                             "from": "ABB",
@@ -1564,7 +1757,7 @@
                             "to": "motion"
                         },
                         {
-                            "id": 5930,
+                            "id": 5963,
                             "name": "ABB Automation",
                             "description": "the business area of ABB for the automation of the process, hybrid and marine industries, which includes the Machine Automation division since 2025",
                             "from": "ABB",
@@ -1572,7 +1765,7 @@
                             "to": "automation"
                         },
                         {
-                            "id": 5931,
+                            "id": 5964,
                             "name": "ABB Corporate and Other",
                             "description": "the headquarters, the real estate, the treasury, E-mobility and the other non-core activities of ABB",
                             "from": "ABB",
@@ -1580,7 +1773,7 @@
                             "to": "corporate"
                         },
                         {
-                            "id": 5932,
+                            "id": 5965,
                             "name": "ABB Robotics division",
                             "description": "the Robotics division of ABB, which is sold to SoftBank Group and shown as a discontinued operation since 2025",
                             "from": "ABB",
@@ -1588,119 +1781,119 @@
                             "to": "robotics"
                         },
                         {
-                            "id": 5933,
+                            "id": 5966,
                             "name": "ABB Electrification Europe",
                             "from": "ABB Electrification",
                             "verb": "has a",
                             "to": "Europe"
                         },
                         {
-                            "id": 5934,
+                            "id": 5967,
                             "name": "ABB Electrification Americas",
                             "from": "ABB Electrification",
                             "verb": "has a",
                             "to": "Americas"
                         },
                         {
-                            "id": 5935,
+                            "id": 5968,
                             "name": "ABB Electrification AMEA",
                             "from": "ABB Electrification",
                             "verb": "has a",
                             "to": "AMEA"
                         },
                         {
-                            "id": 5936,
+                            "id": 5969,
                             "name": "ABB Motion Europe",
                             "from": "ABB Motion",
                             "verb": "has a",
                             "to": "Europe"
                         },
                         {
-                            "id": 5937,
+                            "id": 5970,
                             "name": "ABB Motion Americas",
                             "from": "ABB Motion",
                             "verb": "has a",
                             "to": "Americas"
                         },
                         {
-                            "id": 5938,
+                            "id": 5971,
                             "name": "ABB Motion AMEA",
                             "from": "ABB Motion",
                             "verb": "has a",
                             "to": "AMEA"
                         },
                         {
-                            "id": 5939,
+                            "id": 5972,
                             "name": "ABB Automation Europe",
                             "from": "ABB Automation",
                             "verb": "has a",
                             "to": "Europe"
                         },
                         {
-                            "id": 5940,
+                            "id": 5973,
                             "name": "ABB Automation Americas",
                             "from": "ABB Automation",
                             "verb": "has a",
                             "to": "Americas"
                         },
                         {
-                            "id": 5941,
+                            "id": 5974,
                             "name": "ABB Automation AMEA",
                             "from": "ABB Automation",
                             "verb": "has a",
                             "to": "AMEA"
                         },
                         {
-                            "id": 5942,
+                            "id": 5975,
                             "name": "ABB Electrification (sector of revenue)",
                             "from": "ABB Electrification",
                             "verb": "is a",
                             "to": "sector of revenue"
                         },
                         {
-                            "id": 5943,
+                            "id": 5976,
                             "name": "ABB Motion (sector of revenue)",
                             "from": "ABB Motion",
                             "verb": "is a",
                             "to": "sector of revenue"
                         },
                         {
-                            "id": 5944,
+                            "id": 5977,
                             "name": "ABB Automation (sector of revenue)",
                             "from": "ABB Automation",
                             "verb": "is a",
                             "to": "sector of revenue"
                         },
                         {
-                            "id": 5945,
+                            "id": 5978,
                             "name": "ABB Corporate and Other (sector of revenue)",
                             "from": "ABB Corporate and Other",
                             "verb": "is a",
                             "to": "sector of revenue"
                         },
                         {
-                            "id": 5946,
+                            "id": 5979,
                             "name": "ABB Robotics division (sector of revenue)",
                             "from": "ABB Robotics division",
                             "verb": "is a",
                             "to": "sector of revenue"
                         },
                         {
-                            "id": 5947,
+                            "id": 5980,
                             "name": "EL is an acronym for ABB Electrification",
                             "from": "EL",
                             "verb": "is an acronym for",
                             "to": "ABB Electrification"
                         },
                         {
-                            "id": 5948,
+                            "id": 5981,
                             "name": "MO is an acronym for ABB Motion",
                             "from": "MO",
                             "verb": "is an acronym for",
                             "to": "ABB Motion"
                         },
                         {
-                            "id": 5949,
+                            "id": 5982,
                             "name": "sector of revenue columns",
                             "description": "the own columns of the table of the sectors of revenue",
                             "from": "sector of revenue",
@@ -1708,49 +1901,49 @@
                             "to": "table column"
                         },
                         {
-                            "id": 5950,
+                            "id": 5983,
                             "name": "sector of revenue column level",
                             "from": "sector of revenue",
                             "verb": "has a",
                             "to": "level table column (system)"
                         },
                         {
-                            "id": 5951,
+                            "id": 5984,
                             "name": "sector of revenue column order rule",
                             "from": "sector of revenue",
                             "verb": "has a",
                             "to": "order rule table column (system)"
                         },
                         {
-                            "id": 5952,
+                            "id": 5985,
                             "name": "sector of revenue header label",
                             "from": "sector of revenue",
                             "verb": "has a",
                             "to": "label header (system)"
                         },
                         {
-                            "id": 5953,
+                            "id": 5986,
                             "name": "sector of revenue header unit",
                             "from": "sector of revenue",
                             "verb": "has a",
                             "to": "show unit header (system)"
                         },
                         {
-                            "id": 5954,
+                            "id": 5987,
                             "name": "sector of revenue column pivot",
                             "from": "sector of revenue",
                             "verb": "has a",
                             "to": "pivot phrase table column (system)"
                         },
                         {
-                            "id": 5955,
+                            "id": 5988,
                             "name": "sector of revenue row phrase",
                             "from": "sector of revenue",
                             "verb": "has a",
                             "to": "phrase row (system)"
                         },
                         {
-                            "id": 5956,
+                            "id": 5989,
                             "name": "sector of revenue row verb",
                             "description": "is a",
                             "from": "sector of revenue",
@@ -1758,28 +1951,28 @@
                             "to": "verb row (system)"
                         },
                         {
-                            "id": 5957,
+                            "id": 5990,
                             "name": "sector of revenue row direction",
                             "from": "sector of revenue",
                             "verb": "has a",
                             "to": "direction row (system)"
                         },
                         {
-                            "id": 5958,
+                            "id": 5991,
                             "name": "sector of revenue row empty",
                             "from": "sector of revenue",
                             "verb": "has a",
                             "to": "empty row (system)"
                         },
                         {
-                            "id": 5959,
+                            "id": 5992,
                             "name": "sector of revenue row label",
                             "from": "sector of revenue",
                             "verb": "has a",
                             "to": "row label mode header (system)"
                         },
                         {
-                            "id": 5960,
+                            "id": 5993,
                             "name": "sector of revenue hierarchy verb",
                             "description": "is part of",
                             "from": "sector of revenue",
@@ -1787,49 +1980,49 @@
                             "to": "verb hierarchy (system)"
                         },
                         {
-                            "id": 5961,
+                            "id": 5994,
                             "name": "sector of revenue hierarchy expand",
                             "from": "sector of revenue",
                             "verb": "has a",
                             "to": "expand hierarchy (system)"
                         },
                         {
-                            "id": 5962,
+                            "id": 5995,
                             "name": "sector of revenue hierarchy indent",
                             "from": "sector of revenue",
                             "verb": "has a",
                             "to": "indent hierarchy (system)"
                         },
                         {
-                            "id": 5963,
+                            "id": 5996,
                             "name": "sector of revenue hierarchy parent value",
                             "from": "sector of revenue",
                             "verb": "has a",
                             "to": "parent value hierarchy (system)"
                         },
                         {
-                            "id": 5964,
+                            "id": 5997,
                             "name": "sector of revenue hierarchy orphans",
                             "from": "sector of revenue",
                             "verb": "has a",
                             "to": "orphans hierarchy (system)"
                         },
                         {
-                            "id": 5965,
+                            "id": 5998,
                             "name": "sector of revenue hierarchy sort scope",
                             "from": "sector of revenue",
                             "verb": "has a",
                             "to": "sort scope hierarchy (system)"
                         },
                         {
-                            "id": 5966,
+                            "id": 5999,
                             "name": "sector of revenue value unit",
                             "from": "sector of revenue",
                             "verb": "has a",
                             "to": "unit value (system)"
                         },
                         {
-                            "id": 5967,
+                            "id": 6000,
                             "name": "sector of revenue value format",
                             "description": "#,##0",
                             "from": "sector of revenue",
@@ -1837,63 +2030,63 @@
                             "to": "format value (system)"
                         },
                         {
-                            "id": 5968,
+                            "id": 6001,
                             "name": "sector of revenue value missing",
                             "from": "sector of revenue",
                             "verb": "has a",
                             "to": "missing value (system)"
                         },
                         {
-                            "id": 5969,
+                            "id": 6002,
                             "name": "sector of revenue value delta",
                             "from": "sector of revenue",
                             "verb": "has a",
                             "to": "delta value (system)"
                         },
                         {
-                            "id": 5970,
+                            "id": 6003,
                             "name": "sector of revenue value source",
                             "from": "sector of revenue",
                             "verb": "has a",
                             "to": "show source value (system)"
                         },
                         {
-                            "id": 5971,
+                            "id": 6004,
                             "name": "sector of revenue value align",
                             "from": "sector of revenue",
                             "verb": "has a",
                             "to": "align value (system)"
                         },
                         {
-                            "id": 5972,
+                            "id": 6005,
                             "name": "sector of revenue value time",
                             "from": "sector of revenue",
                             "verb": "has a",
                             "to": "time value (system)"
                         },
                         {
-                            "id": 5973,
+                            "id": 6006,
                             "name": "sector of revenue value source mode",
                             "from": "sector of revenue",
                             "verb": "has a",
                             "to": "source mode value (system)"
                         },
                         {
-                            "id": 5974,
+                            "id": 6007,
                             "name": "sector of revenue totals row",
                             "from": "sector of revenue",
                             "verb": "has a",
                             "to": "totals row aggregation (system)"
                         },
                         {
-                            "id": 5975,
+                            "id": 6008,
                             "name": "sector of revenue aggregation scope",
                             "from": "sector of revenue",
                             "verb": "has a",
                             "to": "scope aggregation (system)"
                         },
                         {
-                            "id": 5976,
+                            "id": 6009,
                             "name": "sector of revenue title",
                             "description": "Revenue by sector",
                             "from": "sector of revenue",
@@ -1901,7 +2094,7 @@
                             "to": "title layout (system)"
                         },
                         {
-                            "id": 5977,
+                            "id": 6010,
                             "name": "sector of revenue caption",
                             "description": "ABB Ltd, third-party revenues in million USD, Robotics as a discontinued operation (ABB Financial Report 2025). Click a business area to open its regions.",
                             "from": "sector of revenue",
@@ -1909,28 +2102,28 @@
                             "to": "caption layout (system)"
                         },
                         {
-                            "id": 5978,
+                            "id": 6011,
                             "name": "sector of revenue density",
                             "from": "sector of revenue",
                             "verb": "has a",
                             "to": "density layout (system)"
                         },
                         {
-                            "id": 5979,
+                            "id": 6012,
                             "name": "sector of revenue striped",
                             "from": "sector of revenue",
                             "verb": "has a",
                             "to": "striped layout (system)"
                         },
                         {
-                            "id": 5980,
+                            "id": 6013,
                             "name": "sector of revenue borders",
                             "from": "sector of revenue",
                             "verb": "has a",
                             "to": "borders layout (system)"
                         },
                         {
-                            "id": 5981,
+                            "id": 6014,
                             "name": "sector of revenue max width",
                             "description": "100%",
                             "from": "sector of revenue",
@@ -1938,585 +2131,709 @@
                             "to": "max width layout (system)"
                         },
                         {
-                            "id": 5982,
+                            "id": 6015,
                             "name": "sector of revenue responsive mode",
                             "from": "sector of revenue",
                             "verb": "has a",
                             "to": "responsive mode layout (system)"
                         },
                         {
-                            "id": 5983,
+                            "id": 6016,
                             "name": "sector of revenue sortable",
                             "from": "sector of revenue",
                             "verb": "has a",
                             "to": "sortable interaction (system)"
                         },
                         {
-                            "id": 5984,
+                            "id": 6017,
                             "name": "sector of revenue searchable",
                             "from": "sector of revenue",
                             "verb": "has a",
                             "to": "searchable interaction (system)"
                         },
                         {
-                            "id": 5985,
+                            "id": 6018,
                             "name": "sector of revenue drilldown",
                             "from": "sector of revenue",
                             "verb": "has a",
                             "to": "drilldown interaction (system)"
                         },
                         {
-                            "id": 5986,
+                            "id": 6019,
                             "name": "sector of revenue refresh mode",
                             "from": "sector of revenue",
                             "verb": "has a",
                             "to": "refresh mode interaction (system)"
                         },
                         {
-                            "id": 5987,
+                            "id": 6020,
                             "name": "sector of revenue language",
                             "from": "sector of revenue",
                             "verb": "has a",
                             "to": "language context (system)"
                         },
                         {
-                            "id": 5988,
+                            "id": 6021,
                             "name": "sector of revenue time reference",
                             "from": "sector of revenue",
                             "verb": "has a",
                             "to": "time reference context (system)"
                         },
                         {
-                            "id": 5989,
+                            "id": 6022,
                             "name": "sector of revenue profile",
                             "from": "sector of revenue",
                             "verb": "has a",
                             "to": "profile context (system)"
                         },
                         {
-                            "id": 5990,
+                            "id": 6023,
                             "name": "sector of revenue export formats",
                             "from": "sector of revenue",
                             "verb": "has a",
                             "to": "formats export (system)"
                         },
                         {
-                            "id": 5991,
+                            "id": 6024,
                             "name": "sector of revenue export scope",
                             "from": "sector of revenue",
                             "verb": "has a",
                             "to": "scope export (system)"
                         },
                         {
-                            "id": 5992,
+                            "id": 6025,
                             "name": "sector of revenue export sources",
                             "from": "sector of revenue",
                             "verb": "has a",
                             "to": "include sources export (system)"
                         },
                         {
-                            "id": 5993,
+                            "id": 6026,
                             "name": "sector of revenue persist user changes",
                             "from": "sector of revenue",
                             "verb": "has a",
                             "to": "persist user changes state (system)"
                         },
                         {
-                            "id": 5994,
+                            "id": 6027,
                             "name": "ABB Electrification Europe (sector of revenue)",
                             "from": "ABB Electrification Europe",
                             "verb": "is a",
                             "to": "sector of revenue"
                         },
                         {
-                            "id": 5995,
+                            "id": 6028,
                             "name": "ABB Electrification Americas (sector of revenue)",
                             "from": "ABB Electrification Americas",
                             "verb": "is a",
                             "to": "sector of revenue"
                         },
                         {
-                            "id": 5996,
+                            "id": 6029,
                             "name": "ABB Electrification AMEA (sector of revenue)",
                             "from": "ABB Electrification AMEA",
                             "verb": "is a",
                             "to": "sector of revenue"
                         },
                         {
-                            "id": 5997,
+                            "id": 6030,
                             "name": "ABB Motion Europe (sector of revenue)",
                             "from": "ABB Motion Europe",
                             "verb": "is a",
                             "to": "sector of revenue"
                         },
                         {
-                            "id": 5998,
+                            "id": 6031,
                             "name": "ABB Motion Americas (sector of revenue)",
                             "from": "ABB Motion Americas",
                             "verb": "is a",
                             "to": "sector of revenue"
                         },
                         {
-                            "id": 5999,
+                            "id": 6032,
                             "name": "ABB Motion AMEA (sector of revenue)",
                             "from": "ABB Motion AMEA",
                             "verb": "is a",
                             "to": "sector of revenue"
                         },
                         {
-                            "id": 6000,
+                            "id": 6033,
                             "name": "ABB Automation Europe (sector of revenue)",
                             "from": "ABB Automation Europe",
                             "verb": "is a",
                             "to": "sector of revenue"
                         },
                         {
-                            "id": 6001,
+                            "id": 6034,
                             "name": "ABB Automation Americas (sector of revenue)",
                             "from": "ABB Automation Americas",
                             "verb": "is a",
                             "to": "sector of revenue"
                         },
                         {
-                            "id": 6002,
+                            "id": 6035,
                             "name": "ABB Automation AMEA (sector of revenue)",
                             "from": "ABB Automation AMEA",
                             "verb": "is a",
                             "to": "sector of revenue"
                         },
                         {
-                            "id": 6003,
+                            "id": 6036,
                             "name": "ABB Electrification Europe is part of ABB Electrification",
                             "from": "ABB Electrification Europe",
                             "verb": "is part of",
                             "to": "ABB Electrification"
                         },
                         {
-                            "id": 6004,
+                            "id": 6037,
                             "name": "ABB Electrification Americas is part of ABB Electrification",
                             "from": "ABB Electrification Americas",
                             "verb": "is part of",
                             "to": "ABB Electrification"
                         },
                         {
-                            "id": 6005,
+                            "id": 6038,
                             "name": "ABB Electrification AMEA is part of ABB Electrification",
                             "from": "ABB Electrification AMEA",
                             "verb": "is part of",
                             "to": "ABB Electrification"
                         },
                         {
-                            "id": 6006,
+                            "id": 6039,
                             "name": "ABB Motion Europe is part of ABB Motion",
                             "from": "ABB Motion Europe",
                             "verb": "is part of",
                             "to": "ABB Motion"
                         },
                         {
-                            "id": 6007,
+                            "id": 6040,
                             "name": "ABB Motion Americas is part of ABB Motion",
                             "from": "ABB Motion Americas",
                             "verb": "is part of",
                             "to": "ABB Motion"
                         },
                         {
-                            "id": 6008,
+                            "id": 6041,
                             "name": "ABB Motion AMEA is part of ABB Motion",
                             "from": "ABB Motion AMEA",
                             "verb": "is part of",
                             "to": "ABB Motion"
                         },
                         {
-                            "id": 6009,
+                            "id": 6042,
                             "name": "ABB Automation Europe is part of ABB Automation",
                             "from": "ABB Automation Europe",
                             "verb": "is part of",
                             "to": "ABB Automation"
                         },
                         {
-                            "id": 6010,
+                            "id": 6043,
                             "name": "ABB Automation Americas is part of ABB Automation",
                             "from": "ABB Automation Americas",
                             "verb": "is part of",
                             "to": "ABB Automation"
                         },
                         {
-                            "id": 6011,
+                            "id": 6044,
                             "name": "ABB Automation AMEA is part of ABB Automation",
                             "from": "ABB Automation AMEA",
                             "verb": "is part of",
                             "to": "ABB Automation"
                         },
                         {
-                            "id": 6012,
+                            "id": 6045,
                             "name": "sector of revenue columns 2024",
                             "from": "sector of revenue columns",
                             "verb": "has a",
                             "to": "2024"
                         },
                         {
-                            "id": 6013,
+                            "id": 6046,
                             "name": "sector of revenue columns 2025",
                             "from": "sector of revenue columns",
                             "verb": "has a",
                             "to": "2025"
                         },
                         {
-                            "id": 6014,
+                            "id": 6047,
                             "name": "sector of revenue columns growth",
                             "from": "sector of revenue columns",
                             "verb": "has a",
                             "to": "growth"
                         },
                         {
-                            "id": 6015,
+                            "id": 6048,
                             "name": "sector of revenue columns share",
                             "from": "sector of revenue columns",
                             "verb": "has a",
                             "to": "share"
                         },
                         {
-                            "id": 6016,
+                            "id": 6049,
                             "name": "sector of revenue columns source",
                             "from": "sector of revenue columns",
                             "verb": "has a",
                             "to": "source"
                         },
                         {
-                            "id": 6017,
+                            "id": 6050,
                             "name": "sector of revenue columns confidence",
                             "from": "sector of revenue columns",
                             "verb": "has a",
                             "to": "confidence"
                         },
                         {
-                            "id": 6018,
-                            "name": "sector of revenue column level mayor",
+                            "id": 6051,
+                            "name": "sector of revenue column level major",
                             "from": "sector of revenue column level",
                             "verb": "has a",
-                            "to": "mayor"
+                            "to": "major"
                         },
                         {
-                            "id": 6019,
+                            "id": 6052,
                             "name": "sector of revenue column order rule listed",
                             "from": "sector of revenue column order rule",
                             "verb": "has a",
                             "to": "listed"
                         },
                         {
-                            "id": 6020,
+                            "id": 6053,
                             "name": "sector of revenue header label full",
                             "from": "sector of revenue header label",
                             "verb": "has a",
                             "to": "full"
                         },
                         {
-                            "id": 6021,
+                            "id": 6054,
                             "name": "sector of revenue column pivot year",
                             "from": "sector of revenue column pivot",
                             "verb": "has a",
                             "to": "year"
                         },
                         {
-                            "id": 6022,
+                            "id": 6055,
                             "name": "sector of revenue row phrase sector of revenue",
                             "from": "sector of revenue row phrase",
                             "verb": "has a",
                             "to": "sector of revenue"
                         },
                         {
-                            "id": 6023,
+                            "id": 6056,
                             "name": "sector of revenue row direction subject",
                             "from": "sector of revenue row direction",
                             "verb": "has a",
                             "to": "subject"
                         },
                         {
-                            "id": 6024,
+                            "id": 6057,
                             "name": "sector of revenue row empty show",
                             "from": "sector of revenue row empty",
                             "verb": "has a",
                             "to": "show"
                         },
                         {
-                            "id": 6025,
+                            "id": 6058,
                             "name": "sector of revenue row label name",
                             "from": "sector of revenue row label",
                             "verb": "has a",
                             "to": "name"
                         },
                         {
-                            "id": 6026,
+                            "id": 6059,
                             "name": "sector of revenue hierarchy expand expanded",
                             "from": "sector of revenue hierarchy expand",
                             "verb": "has a",
                             "to": "expanded"
                         },
                         {
-                            "id": 6027,
+                            "id": 6060,
                             "name": "sector of revenue hierarchy indent indent",
                             "from": "sector of revenue hierarchy indent",
                             "verb": "has a",
                             "to": "indent"
                         },
                         {
-                            "id": 6028,
+                            "id": 6061,
                             "name": "sector of revenue hierarchy parent value own",
                             "from": "sector of revenue hierarchy parent value",
                             "verb": "has a",
                             "to": "own"
                         },
                         {
-                            "id": 6029,
+                            "id": 6062,
                             "name": "sector of revenue hierarchy orphans bottom",
                             "from": "sector of revenue hierarchy orphans",
                             "verb": "has a",
                             "to": "bottom"
                         },
                         {
-                            "id": 6030,
+                            "id": 6063,
                             "name": "sector of revenue hierarchy sort scope siblings",
                             "from": "sector of revenue hierarchy sort scope",
                             "verb": "has a",
                             "to": "siblings"
                         },
                         {
-                            "id": 6031,
+                            "id": 6064,
                             "name": "sector of revenue value unit million",
                             "from": "sector of revenue value unit",
                             "verb": "has a",
                             "to": "million"
                         },
                         {
-                            "id": 6032,
+                            "id": 6065,
                             "name": "sector of revenue value unit USD",
                             "from": "sector of revenue value unit",
                             "verb": "has a",
                             "to": "USD"
                         },
                         {
-                            "id": 6033,
+                            "id": 6066,
                             "name": "sector of revenue value missing dash",
                             "from": "sector of revenue value missing",
                             "verb": "has a",
                             "to": "dash"
                         },
                         {
-                            "id": 6034,
+                            "id": 6067,
                             "name": "sector of revenue value delta none",
                             "from": "sector of revenue value delta",
                             "verb": "has a",
                             "to": "none"
                         },
                         {
-                            "id": 6035,
+                            "id": 6068,
                             "name": "sector of revenue value source tooltip",
                             "from": "sector of revenue value source",
                             "verb": "has a",
                             "to": "tooltip"
                         },
                         {
-                            "id": 6036,
+                            "id": 6069,
                             "name": "sector of revenue value align auto",
                             "from": "sector of revenue value align",
                             "verb": "has a",
                             "to": "auto"
                         },
                         {
-                            "id": 6037,
+                            "id": 6070,
                             "name": "sector of revenue value time latest",
                             "from": "sector of revenue value time",
                             "verb": "has a",
                             "to": "latest"
                         },
                         {
-                            "id": 6038,
+                            "id": 6071,
                             "name": "sector of revenue value source mode preferred",
                             "from": "sector of revenue value source mode",
                             "verb": "has a",
                             "to": "preferred"
                         },
                         {
-                            "id": 6039,
+                            "id": 6072,
                             "name": "sector of revenue totals row sum",
                             "from": "sector of revenue totals row",
                             "verb": "has a",
                             "to": "sum"
                         },
                         {
-                            "id": 6040,
+                            "id": 6073,
                             "name": "sector of revenue aggregation scope all",
                             "from": "sector of revenue aggregation scope",
                             "verb": "has a",
                             "to": "all"
                         },
                         {
-                            "id": 6041,
+                            "id": 6074,
                             "name": "sector of revenue density normal",
                             "from": "sector of revenue density",
                             "verb": "has a",
                             "to": "normal"
                         },
                         {
-                            "id": 6042,
+                            "id": 6075,
                             "name": "sector of revenue borders horizontal",
                             "from": "sector of revenue borders",
                             "verb": "has a",
                             "to": "horizontal"
                         },
                         {
-                            "id": 6043,
+                            "id": 6076,
                             "name": "sector of revenue responsive mode scroll",
                             "from": "sector of revenue responsive mode",
                             "verb": "has a",
                             "to": "scroll"
                         },
                         {
-                            "id": 6044,
+                            "id": 6077,
                             "name": "sector of revenue drilldown phrase",
                             "from": "sector of revenue drilldown",
                             "verb": "has a",
                             "to": "phrase"
                         },
                         {
-                            "id": 6045,
+                            "id": 6078,
                             "name": "sector of revenue refresh mode static",
                             "from": "sector of revenue refresh mode",
                             "verb": "has a",
                             "to": "static"
                         },
                         {
-                            "id": 6046,
+                            "id": 6079,
                             "name": "sector of revenue language English",
                             "from": "sector of revenue language",
                             "verb": "has a",
                             "to": "English"
                         },
                         {
-                            "id": 6047,
+                            "id": 6080,
                             "name": "sector of revenue time reference 2025",
                             "from": "sector of revenue time reference",
                             "verb": "has a",
                             "to": "2025"
                         },
                         {
-                            "id": 6048,
+                            "id": 6081,
                             "name": "sector of revenue profile default",
                             "from": "sector of revenue profile",
                             "verb": "has a",
                             "to": "default"
                         },
                         {
-                            "id": 6049,
+                            "id": 6082,
                             "name": "sector of revenue export formats csv",
                             "from": "sector of revenue export formats",
                             "verb": "has a",
                             "to": "csv"
                         },
                         {
-                            "id": 6050,
+                            "id": 6083,
                             "name": "sector of revenue export formats json",
                             "from": "sector of revenue export formats",
                             "verb": "has a",
                             "to": "json"
                         },
                         {
-                            "id": 6051,
+                            "id": 6084,
                             "name": "sector of revenue export scope visible",
                             "from": "sector of revenue export scope",
                             "verb": "has a",
                             "to": "visible"
                         },
                         {
-                            "id": 6052,
+                            "id": 6085,
                             "name": "sector of revenue columns 2025 is follower of sector of revenue columns 2024",
                             "from": "sector of revenue columns 2025",
                             "verb": "is follower of",
                             "to": "sector of revenue columns 2024"
                         },
                         {
-                            "id": 6053,
+                            "id": 6086,
                             "name": "sector of revenue columns growth is follower of sector of revenue columns 2025",
                             "from": "sector of revenue columns growth",
                             "verb": "is follower of",
                             "to": "sector of revenue columns 2025"
                         },
                         {
-                            "id": 6054,
+                            "id": 6087,
                             "name": "sector of revenue columns share is follower of sector of revenue columns growth",
                             "from": "sector of revenue columns share",
                             "verb": "is follower of",
                             "to": "sector of revenue columns growth"
                         },
                         {
-                            "id": 6055,
+                            "id": 6088,
                             "name": "sector of revenue columns source is follower of sector of revenue columns share",
                             "from": "sector of revenue columns source",
                             "verb": "is follower of",
                             "to": "sector of revenue columns share"
                         },
                         {
-                            "id": 6056,
+                            "id": 6089,
                             "name": "sector of revenue columns confidence is follower of sector of revenue columns source",
                             "from": "sector of revenue columns confidence",
                             "verb": "is follower of",
                             "to": "sector of revenue columns source"
                         },
                         {
-                            "id": 6057,
-                            "name": "sector of revenue columns 2024 mayor",
+                            "id": 6090,
+                            "name": "sector of revenue columns 2024 major",
                             "from": "sector of revenue columns 2024",
                             "verb": "has a",
-                            "to": "mayor"
+                            "to": "major"
                         },
                         {
-                            "id": 6058,
-                            "name": "sector of revenue columns 2025 mayor",
+                            "id": 6091,
+                            "name": "sector of revenue columns 2025 major",
                             "from": "sector of revenue columns 2025",
                             "verb": "has a",
-                            "to": "mayor"
+                            "to": "major"
                         },
                         {
-                            "id": 6059,
+                            "id": 6092,
                             "name": "sector of revenue columns growth main",
                             "from": "sector of revenue columns growth",
                             "verb": "has a",
                             "to": "main"
                         },
                         {
-                            "id": 6060,
+                            "id": 6093,
                             "name": "sector of revenue columns share minor",
                             "from": "sector of revenue columns share",
                             "verb": "has a",
                             "to": "minor"
                         },
                         {
-                            "id": 6061,
+                            "id": 6094,
                             "name": "sector of revenue columns source marginal",
                             "from": "sector of revenue columns source",
                             "verb": "has a",
                             "to": "marginal"
                         },
                         {
-                            "id": 6062,
+                            "id": 6095,
                             "name": "sector of revenue columns confidence marginal",
                             "from": "sector of revenue columns confidence",
                             "verb": "has a",
                             "to": "marginal"
                         },
                         {
-                            "id": 6063,
+                            "id": 6096,
                             "name": "sector of revenue value unit USD is follower of sector of revenue value unit million",
                             "from": "sector of revenue value unit USD",
                             "verb": "is follower of",
                             "to": "sector of revenue value unit million"
                         },
                         {
-                            "id": 6064,
+                            "id": 6097,
                             "name": "sector of revenue export formats json is follower of sector of revenue export formats csv",
                             "from": "sector of revenue export formats json",
                             "verb": "is follower of",
                             "to": "sector of revenue export formats csv"
+                        },
+                        {
+                            "id": 11860,
+                            "name": "consumer price",
+                            "from": "price",
+                            "verb": "of",
+                            "to": "consumer"
+                        },
+                        {
+                            "id": 11862,
+                            "name": "wealth cap level",
+                            "description": "the net wealth that one person keeps in the long run; the part above it is taxed away over the convergence period",
+                            "from": "level",
+                            "verb": "of",
+                            "to": "wealth cap at the value of a statistical life"
+                        },
+                        {
+                            "id": 11863,
+                            "name": "US DOT VSL",
+                            "description": "the value of a statistical life that the US Department of Transportation uses in its benefit cost analyses",
+                            "from": "value of a statistical life",
+                            "verb": "of",
+                            "to": "US Department of Transportation"
+                        },
+                        {
+                            "id": 11864,
+                            "name": "US EPA VSL",
+                            "description": "the central value of a statistical life of the US Environmental Protection Agency, stated in USD of 2006 and updated to the year of the analysis",
+                            "from": "value of a statistical life",
+                            "verb": "of",
+                            "to": "US Environmental Protection Agency"
+                        },
+                        {
+                            "id": 11865,
+                            "name": "OECD VSL",
+                            "description": "the base value of a statistical life for the OECD countries of the OECD meta-analysis of stated preference studies, in USD of 2005",
+                            "from": "value of a statistical life",
+                            "verb": "of",
+                            "to": "OECD"
+                        },
+                        {
+                            "id": 11882,
+                            "name": "price ratio",
+                            "from": "ratio",
+                            "verb": "of",
+                            "to": "price"
+                        },
+                        {
+                            "id": 11897,
+                            "name": "wealth cap label",
+                            "description": "Wealth cap at the value of a statistical life",
+                            "from": "wealth cap at the value of a statistical life",
+                            "verb": "has a",
+                            "to": "calculator label"
+                        },
+                        {
+                            "id": 11898,
+                            "name": "wealth cap hint",
+                            "description": "How much would a cap on private wealth at the value of a statistical life raise in Germany and Switzerland, and could it pay a basic income? The wealth above the cap is taxed away over the convergence period; the sigmoid wealth tax of the forum comments is shown as a second schedule.",
+                            "from": "wealth cap at the value of a statistical life",
+                            "verb": "has a",
+                            "to": "calculator hint"
+                        },
+                        {
+                            "id": 11905,
+                            "name": "consumer price index",
+                            "description": "indicates tracking prices of consumer goods as an economic measure. see Wikipedia: Consumer price index (Q180687)",
+                            "from": "index",
+                            "verb": "of",
+                            "to": "consumer price"
+                        },
+                        {
+                            "id": 11915,
+                            "name": "OECD VSL label",
+                            "description": "OECD base value (2005, inflated)",
+                            "from": "OECD VSL",
+                            "verb": "has a",
+                            "to": "calculator label"
+                        },
+                        {
+                            "id": 11917,
+                            "name": "US EPA VSL label",
+                            "description": "US EPA VSL (2006, inflated)",
+                            "from": "US EPA VSL",
+                            "verb": "has a",
+                            "to": "calculator label"
+                        },
+                        {
+                            "id": 11918,
+                            "name": "US DOT VSL label",
+                            "description": "US DOT VSL (2024)",
+                            "from": "US DOT VSL",
+                            "verb": "has a",
+                            "to": "calculator label"
+                        },
+                        {
+                            "id": 11928,
+                            "name": "US price ratio",
+                            "description": "the US consumer price index of 2024 divided by the index of an earlier year, to state an earlier USD amount in USD of 2024",
+                            "from": "price ratio",
+                            "verb": "of",
+                            "to": "US"
+                        },
+                        {
+                            "id": 11974,
+                            "name": "US consumer price index",
+                            "description": "the consumer price index for all urban consumers of the United States (CPI-U), 1982-84 = 100",
+                            "from": "consumer price index",
+                            "verb": "of",
+                            "to": "US"
+                        },
+                        {
+                            "id": 13150,
+                            "name": "million is alias of mio",
+                            "from": "million",
+                            "verb": "is alias of",
+                            "to": "mio"
+                        },
+                        {
+                            "id": 13151,
+                            "name": "mio is alias of million",
+                            "from": "mio",
+                            "verb": "is alias of",
+                            "to": "million"
                         }
                     ],
                     "formulas": [
@@ -2600,12 +2917,13 @@
                                 "GDP",
                                 "inhabitants",
                                 "population",
-                                "year"
+                                "year",
+                                "Year"
                             ],
                             "impact": null
                         },
                         {
-                            "id": 330,
+                            "id": 331,
                             "name": "growth to the prior period",
                             "description": "the relative change of the revenue of a sector against the prior year, the column growth of the table",
                             "type_code_id": "default",
@@ -2615,7 +2933,7 @@
                             "impact": null
                         },
                         {
-                            "id": 331,
+                            "id": 332,
                             "name": "share of the total",
                             "description": "the part of the revenue of a sector in the total revenue of the company in the same year, the column share of the table",
                             "type_code_id": "default",
@@ -2623,17 +2941,101 @@
                             "latex": "\\text{share} = \\frac{ \\text{revenue} }{ \\text{total revenue} }",
                             "assigned_word": "sector of revenue",
                             "impact": null
+                        },
+                        {
+                            "id": 464,
+                            "name": "US price ratio 2005 formula",
+                            "description": "the factor that states a USD amount of 2005 in USD of 2024",
+                            "type_code_id": "default",
+                            "expression": "\"US price ratio\",\"2005\" = \"US consumer price index\",\"2024\" / \"US consumer price index\",\"2005\"",
+                            "latex": "\\text{US price ratio},\\text{2005} = \\text{US consumer price index},\\text{2024} / \\text{US consumer price index},\\text{2005}",
+                            "assigned": [
+                                "2005",
+                                "2024",
+                                "US consumer price index"
+                            ],
+                            "impact": null
+                        },
+                        {
+                            "id": 465,
+                            "name": "US price ratio 2006 formula",
+                            "description": "the factor that states a USD amount of 2006 in USD of 2024",
+                            "type_code_id": "default",
+                            "expression": "\"US price ratio\",\"2006\" = \"US consumer price index\",\"2024\" / \"US consumer price index\",\"2006\"",
+                            "latex": "\\text{US price ratio},\\text{2006} = \\text{US consumer price index},\\text{2024} / \\text{US consumer price index},\\text{2006}",
+                            "assigned": [
+                                "2006",
+                                "2024",
+                                "US consumer price index"
+                            ],
+                            "impact": null
+                        },
+                        {
+                            "id": 466,
+                            "name": "US DOT cap formula",
+                            "description": "the US DOT value of a statistical life of 2024 in EUR at the ECB rate of 2024",
+                            "type_code_id": "default",
+                            "expression": "\"US DOT VSL\",\"wealth cap level\",\"EUR\" = \"US DOT VSL\",\"USD\" / \"exchange rate\",\"USD per EUR\"",
+                            "latex": "\\text{US DOT VSL},\\text{wealth cap level},\\text{EUR} = \\text{US DOT VSL},\\text{USD} / \\text{exchange rate},\\text{USD per EUR}",
+                            "assigned": [
+                                "exchange rate",
+                                "USD",
+                                "US DOT VSL",
+                                "USD per EUR"
+                            ],
+                            "impact": null
+                        },
+                        {
+                            "id": 467,
+                            "name": "US EPA cap formula",
+                            "description": "the US EPA value of a statistical life in USD of 2006, inflated to 2024 by the US consumer prices and converted to EUR",
+                            "type_code_id": "default",
+                            "expression": "\"US EPA VSL\",\"wealth cap level\",\"EUR\" = \"US EPA VSL\",\"USD\" * \"US price ratio\" / \"exchange rate\",\"USD per EUR\"",
+                            "latex": "\\text{US EPA VSL},\\text{wealth cap level},\\text{EUR} = \\text{US EPA VSL},\\text{USD} \\cdot \\text{US price ratio} / \\text{exchange rate},\\text{USD per EUR}",
+                            "assigned": [
+                                "exchange rate",
+                                "USD",
+                                "USD per EUR",
+                                "US EPA VSL",
+                                "US price ratio"
+                            ],
+                            "impact": null
+                        },
+                        {
+                            "id": 468,
+                            "name": "OECD cap formula",
+                            "description": "the OECD base value of a statistical life in USD of 2005, inflated to 2024 by the US consumer prices and converted to EUR",
+                            "type_code_id": "default",
+                            "expression": "\"OECD VSL\",\"wealth cap level\",\"EUR\" = \"OECD VSL\",\"USD\" * \"US price ratio\" / \"exchange rate\",\"USD per EUR\"",
+                            "latex": "\\text{OECD VSL},\\text{wealth cap level},\\text{EUR} = \\text{OECD VSL},\\text{USD} \\cdot \\text{US price ratio} / \\text{exchange rate},\\text{USD per EUR}",
+                            "assigned": [
+                                "exchange rate",
+                                "OECD VSL",
+                                "USD",
+                                "USD per EUR",
+                                "US price ratio"
+                            ],
+                            "impact": null
+                        },
+                        {
+                            "id": 553,
+                            "name": "scale mio to one",
+                            "type_code_id": "default",
+                            "expression": "\"one\"=\"million\"*1000000",
+                            "latex": "\\text{one}=\\text{m}*1000000",
+                            "assigned_word": "million",
+                            "impact": null
                         }
                     ],
                     "sources": [
                         {
-                            "id": 544,
+                            "id": 545,
                             "name": "ABB Financial Report 2025, note 23",
                             "description": "ABB Ltd (2026): Financial Report 2025, note 23 Operating segment and geographic data, pages 114 and 115: the third-party revenues of 2025 and 2024 in million USD by business area and geographical market, with 2024 recast to the business areas of 2025",
                             "url": "https://library.e.abb.com/public/b32991481e8b4418a5c5261c5ff25440/ABB%20Financial%20Report%202025.pdf"
                         },
                         {
-                            "id": 545,
+                            "id": 546,
                             "name": "ABB Financial Report 2025, note 3",
                             "description": "ABB Ltd (2026): Financial Report 2025, note 3 Discontinued operations, page 71: the total revenues of the Robotics division, which is sold to SoftBank Group, 2,331 million USD in 2025 and 2,267 million USD in 2024",
                             "url": "https://library.e.abb.com/public/b32991481e8b4418a5c5261c5ff25440/ABB%20Financial%20Report%202025.pdf"
@@ -2641,7 +3043,7 @@
                     ],
                     "values": [
                         {
-                            "id": 2381616935,
+                            "id": 2381616968,
                             "words": [
                                 "frozen table column (system)",
                                 "sector of revenue"
@@ -2649,7 +3051,7 @@
                             "number": 1
                         },
                         {
-                            "id": 2382272295,
+                            "id": 2382272328,
                             "words": [
                                 "limit row (system)",
                                 "sector of revenue"
@@ -2657,7 +3059,7 @@
                             "number": 50
                         },
                         {
-                            "id": 2382337831,
+                            "id": 2382337864,
                             "words": [
                                 "page size row (system)",
                                 "sector of revenue"
@@ -2665,7 +3067,7 @@
                             "number": 6
                         },
                         {
-                            "id": 2383058727,
+                            "id": 2383058760,
                             "words": [
                                 "max depth hierarchy (system)",
                                 "sector of revenue"
@@ -2673,7 +3075,7 @@
                             "number": 2
                         },
                         {
-                            "id": 2383648551,
+                            "id": 2383648584,
                             "words": [
                                 "scale value (system)",
                                 "sector of revenue"
@@ -2681,7 +3083,7 @@
                             "number": 1
                         },
                         {
-                            "id": 2386925351,
+                            "id": 2386925384,
                             "words": [
                                 "sector of revenue",
                                 "view version state (system)"
@@ -2689,7 +3091,7 @@
                             "number": 1
                         },
                         {
-                            "id": "/Qc-1V+3p+6T+94+",
+                            "id": "/R7-1V+3p+6T+94+",
                             "words": [
                                 "2024",
                                 "million",
@@ -2701,7 +3103,7 @@
                             "number": 15190
                         },
                         {
-                            "id": "/Qc-1V+6T+94+9i+",
+                            "id": "/R7-1V+6T+94+9i+",
                             "words": [
                                 "2025",
                                 "million",
@@ -2713,7 +3115,7 @@
                             "number": 17087
                         },
                         {
-                            "id": "/Qd-1V+3p+6T+94+",
+                            "id": "/R8-1V+3p+6T+94+",
                             "words": [
                                 "2024",
                                 "million",
@@ -2725,7 +3127,7 @@
                             "number": 7212
                         },
                         {
-                            "id": "/Qd-1V+6T+94+9i+",
+                            "id": "/R8-1V+6T+94+9i+",
                             "words": [
                                 "2025",
                                 "million",
@@ -2737,7 +3139,7 @@
                             "number": 7680
                         },
                         {
-                            "id": "/Qe-1V+3p+6T+94+",
+                            "id": "/R9-1V+3p+6T+94+",
                             "words": [
                                 "2024",
                                 "million",
@@ -2749,7 +3151,7 @@
                             "number": 7657
                         },
                         {
-                            "id": "/Qe-1V+6T+94+9i+",
+                            "id": "/R9-1V+6T+94+9i+",
                             "words": [
                                 "2025",
                                 "million",
@@ -2761,7 +3163,7 @@
                             "number": 8031
                         },
                         {
-                            "id": "/Qf-1V+3p+6T+94+",
+                            "id": "/RA-1V+3p+6T+94+",
                             "words": [
                                 "2024",
                                 "million",
@@ -2773,7 +3175,7 @@
                             "number": 524
                         },
                         {
-                            "id": "/Qf-1V+6T+94+9i+",
+                            "id": "/RA-1V+6T+94+9i+",
                             "words": [
                                 "2025",
                                 "million",
@@ -2785,7 +3187,7 @@
                             "number": 422
                         },
                         {
-                            "id": "/Qg-1V+3p+6T+94+",
+                            "id": "/RB-1V+3p+6T+94+",
                             "words": [
                                 "2024",
                                 "million",
@@ -2797,7 +3199,7 @@
                             "number": 2267
                         },
                         {
-                            "id": "/Qg-1V+6T+94+9i+",
+                            "id": "/RB-1V+6T+94+9i+",
                             "words": [
                                 "2025",
                                 "million",
@@ -2809,7 +3211,7 @@
                             "number": 2331
                         },
                         {
-                            "id": "/Qh-1V+3p+6T+94+",
+                            "id": "/RC-1V+3p+6T+94+",
                             "words": [
                                 "2024",
                                 "million",
@@ -2821,7 +3223,7 @@
                             "number": 4566
                         },
                         {
-                            "id": "/Qh-1V+6T+94+9i+",
+                            "id": "/RC-1V+6T+94+9i+",
                             "words": [
                                 "2025",
                                 "million",
@@ -2833,7 +3235,7 @@
                             "number": 5150
                         },
                         {
-                            "id": "/Qi-1V+3p+6T+94+",
+                            "id": "/RD-1V+3p+6T+94+",
                             "words": [
                                 "2024",
                                 "million",
@@ -2845,7 +3247,7 @@
                             "number": 6577
                         },
                         {
-                            "id": "/Qi-1V+6T+94+9i+",
+                            "id": "/RD-1V+6T+94+9i+",
                             "words": [
                                 "2025",
                                 "million",
@@ -2857,7 +3259,7 @@
                             "number": 7589
                         },
                         {
-                            "id": "/Qj-1V+3p+6T+94+",
+                            "id": "/RE-1V+3p+6T+94+",
                             "words": [
                                 "2024",
                                 "million",
@@ -2869,7 +3271,7 @@
                             "number": 4047
                         },
                         {
-                            "id": "/Qj-1V+6T+94+9i+",
+                            "id": "/RE-1V+6T+94+9i+",
                             "words": [
                                 "2025",
                                 "million",
@@ -2881,7 +3283,7 @@
                             "number": 4348
                         },
                         {
-                            "id": "/Qk-1V+3p+6T+94+",
+                            "id": "/RF-1V+3p+6T+94+",
                             "words": [
                                 "2024",
                                 "million",
@@ -2893,7 +3295,7 @@
                             "number": 2241
                         },
                         {
-                            "id": "/Qk-1V+6T+94+9i+",
+                            "id": "/RF-1V+6T+94+9i+",
                             "words": [
                                 "2025",
                                 "million",
@@ -2905,7 +3307,7 @@
                             "number": 2610
                         },
                         {
-                            "id": "/Ql-1V+3p+6T+94+",
+                            "id": "/RG-1V+3p+6T+94+",
                             "words": [
                                 "2024",
                                 "million",
@@ -2917,7 +3319,7 @@
                             "number": 2618
                         },
                         {
-                            "id": "/Ql-1V+6T+94+9i+",
+                            "id": "/RG-1V+6T+94+9i+",
                             "words": [
                                 "2025",
                                 "million",
@@ -2929,7 +3331,7 @@
                             "number": 2663
                         },
                         {
-                            "id": "/Qm-1V+3p+6T+94+",
+                            "id": "/RH-1V+3p+6T+94+",
                             "words": [
                                 "2024",
                                 "million",
@@ -2941,7 +3343,7 @@
                             "number": 2353
                         },
                         {
-                            "id": "/Qm-1V+6T+94+9i+",
+                            "id": "/RH-1V+6T+94+9i+",
                             "words": [
                                 "2025",
                                 "million",
@@ -2953,7 +3355,7 @@
                             "number": 2407
                         },
                         {
-                            "id": "/Qn-1V+3p+6T+94+",
+                            "id": "/RI-1V+3p+6T+94+",
                             "words": [
                                 "2024",
                                 "million",
@@ -2965,7 +3367,7 @@
                             "number": 3110
                         },
                         {
-                            "id": "/Qn-1V+6T+94+9i+",
+                            "id": "/RI-1V+6T+94+9i+",
                             "words": [
                                 "2025",
                                 "million",
@@ -2977,7 +3379,7 @@
                             "number": 3438
                         },
                         {
-                            "id": "/Qo-1V+3p+6T+94+",
+                            "id": "/RJ-1V+3p+6T+94+",
                             "words": [
                                 "2024",
                                 "million",
@@ -2989,7 +3391,7 @@
                             "number": 1970
                         },
                         {
-                            "id": "/Qo-1V+6T+94+9i+",
+                            "id": "/RJ-1V+6T+94+9i+",
                             "words": [
                                 "2025",
                                 "million",
@@ -3001,7 +3403,7 @@
                             "number": 2024
                         },
                         {
-                            "id": "/Qp-1V+3p+6T+94+",
+                            "id": "/RK-1V+3p+6T+94+",
                             "words": [
                                 "2024",
                                 "million",
@@ -3013,7 +3415,7 @@
                             "number": 2577
                         },
                         {
-                            "id": "/Qp-1V+6T+94+9i+",
+                            "id": "/RK-1V+6T+94+9i+",
                             "words": [
                                 "2025",
                                 "million",
@@ -3323,8 +3725,8 @@
                     "table_editor_unreachable": "The pod cannot be reached, please try again.",
                     "table_editor_group_columns": "Columns",
                     "table_editor_column_level": "Level shown",
-                    "table_editor_column_mayor": "Mayor columns",
-                    "table_editor_column_mayor_hint": "always shown",
+                    "table_editor_column_major": "Major columns",
+                    "table_editor_column_major_hint": "always shown",
                     "table_editor_column_main": "Main columns",
                     "table_editor_column_main_hint": "added at level main",
                     "table_editor_group_column_details": "Column details",
@@ -3544,8 +3946,8 @@
                     },
                     "urls": {
                         "put": "http://localhost/api/updatePut/",
-                        "table": "/http/view.php?m=2\u0026id=-5927",
-                        "no_js": "/http/view.php?m=194\u0026id=-5927\u0026sc=0"
+                        "table": "/http/view.php?m=2\u0026id=-5960",
+                        "no_js": "/http/view.php?m=194\u0026id=-5960\u0026sc=0"
                     }
                 }
             </script>
@@ -3566,7 +3968,7 @@
                     About
                 </a>
                 &middot;
-                <a href="http://localhost/http/privacy_policy.html">
+                <a href="http://localhost/http/docs.php?doc=privacy_policy">
                     Privacy Policy
                 </a>
                 &middot; 

@@ -46,6 +46,7 @@ use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\test\php\const\triple_names;
 use Zukunft\ZukunftCom\test\php\create\test_triples;
+use Zukunft\ZukunftCom\test\php\create\test_verbs;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 
 class triple_list_ui_tests
@@ -119,6 +120,38 @@ class triple_list_ui_tests
         $add_lst = new triple_list();
         $added = $add_lst->add(null, $msg);
         $t->assert_false($test_name, $added);
+        $msg->reset();
+
+        // a long loop over the triples e.g. of the verb page names itself to the test log while it runs
+        $t->subheader($ts . 'progress');
+        global $ui_sys;
+        $named = [];
+        $collect = function (string $step) use (&$named): void {
+            $named[] = $step;
+        };
+        // set before each call, because each assert gives the listener back to the test log (attach_progress)
+        $ui_sys->on_step = $collect;
+        $test_name = 'the names of the triples name their loop per triple to the test log';
+        $lst->names_linked($msg);
+        $t->assert($test_name, $named, [triple_list::STEP_NAMES, triple_list::STEP_NAMES]);
+        // negative: an empty list has no loop to name
+        $test_name = '... but an empty list names nothing';
+        $named = [];
+        $ui_sys->on_step = $collect;
+        new triple_list()->names_linked($msg);
+        $t->assert($test_name, $named, []);
+        $test_name = 'the selection of the triples of a verb names its loop per triple to the test log';
+        $named = [];
+        $ui_sys->on_step = $collect;
+        $lst->get_by_verb(test_verbs::verb_ui(), $msg);
+        $t->assert($test_name, $named, [triple_list::STEP_BY_VERB, triple_list::STEP_BY_VERB]);
+        // negative: without a verb nothing is selected, so no loop runs
+        $test_name = '... but without a verb nothing is named';
+        $named = [];
+        $ui_sys->on_step = $collect;
+        $lst->get_by_verb(null, $msg);
+        $t->assert($test_name, $named, []);
+        $t->attach_progress();
         $msg->reset();
     }
 

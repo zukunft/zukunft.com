@@ -23,7 +23,7 @@
       "status": 3,
       "function_id": 5,
       "trace": "the technical trace 2 back description for debugging",
-      "type_id": 5,
+      "type_id": 6,
       "description": "the error has been replicated and the fix will be deployed",
       "solver": 1,
       "solver_name": "zukunft.com system"

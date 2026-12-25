@@ -110,6 +110,15 @@ class view_read_tests
         $lnk = $msk_trm->trm_msk_lst->lst()[0];
         $t->assert($test_name, $lnk->term()->id_obj(), word_names::MATH_ID);
         $msg->reset();
+        // negative: a term that no earlier file has added keeps its link without a database term
+        $test_name = '... but a term that is not in the database stays without id';
+        $msk_miss = new view($t->usr1);
+        $msk_miss->set_name(views::TEST_ADD_NAME);
+        $msk_miss->add_term(new test_terms($t)->by_name(word_names::TEST_NOT_IN_DB), $msg);
+        $msk_miss->set_term_links_by_db_name($msg);
+        $lnk_miss = $msk_miss->trm_msk_lst->lst()[0];
+        $t->assert($test_name, $lnk_miss->term()->id_obj(), 0);
+        $msg->reset();
 
         $t->subheader($ts . 'types');
 

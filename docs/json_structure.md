@@ -127,7 +127,9 @@ editor shows the name of the phrase.
 ### Input fields
 
 - **number with limits**: `heated area` · `can be` · `number with limits`, with the
-  values `field limit down`, `field limit up` and `field step` of the phrase
+  values `field limit down`, `field limit up` and `field step` of the phrase; the
+  limits leave room for extreme scenarios, so in doubt the range is the bigger one
+  (decision of the developer of 2026-12-13)
 - **phrase selector**: `heating system` · `can be` · `phrase selector`. Its options are:
   - triples named `heating system option …`, each with an optional label and order
   - phrases that `is a` heating system, with an optional order

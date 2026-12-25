@@ -11,6 +11,7 @@ PREPARE triple_by_id FROM
                IF(u.triple_name    IS NULL, s.triple_name,    u.triple_name)    AS triple_name,
                IF(u.name_given     IS NULL, s.name_given,     u.name_given)     AS name_given,
                IF(u.name_generated IS NULL, s.name_generated, u.name_generated) AS name_generated,
+               IF(u.plural         IS NULL, s.plural,         u.plural)         AS plural,
                IF(u.description    IS NULL, s.description,    u.description)    AS description,
                IF(u.weight         IS NULL, s.weight,         u.weight)         AS weight,
                IF(u.phrase_type_id IS NULL, s.phrase_type_id, u.phrase_type_id) AS phrase_type_id,

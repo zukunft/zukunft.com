@@ -352,35 +352,165 @@
       "description": "the share of the deadweight loss of the markups that arises in market segments where one firm holds more than the market share threshold, so that the market share tax applies",
       "from": "coverage",
       "verb": "of",
-      "to": "market share tax"
+      "to": "market share tax",
+      "translations": {
+        "de": {
+          "name": "Abdeckung der Marktanteilssteuer",
+          "description": "der Anteil des Wohlfahrtsverlusts der Preisaufschläge, der in Marktsegmenten entsteht, in denen ein Unternehmen mehr als die Marktanteilsschwelle hält, sodass die Marktanteilssteuer greift"
+        },
+        "it": {
+          "name": "grado di copertura dell'imposta sulla quota di mercato",
+          "description": "la quota della perdita secca dei ricarichi che si genera nei segmenti di mercato in cui un'impresa detiene più della soglia della quota di mercato, così che si applica l'imposta sulla quota di mercato"
+        },
+        "fr": {
+          "name": "couverture de l'impôt sur la part de marché",
+          "description": "la part de la perte sèche des marges qui naît dans les segments de marché où une entreprise détient plus que le seuil de part de marché, de sorte que l'impôt sur la part de marché s'applique"
+        },
+        "es": {
+          "name": "cobertura del impuesto sobre la cuota de mercado",
+          "description": "la parte de la pérdida de peso muerto de los márgenes que se produce en los segmentos de mercado en los que una empresa tiene más que el umbral de cuota de mercado, de modo que se aplica el impuesto sobre la cuota de mercado"
+        },
+        "zh": {
+          "name": "市场份额税覆盖率",
+          "description": "加价造成的无谓损失中，产生于某一企业所占份额超过市场份额门槛、因而适用市场份额税的细分市场的份额"
+        },
+        "ar": {
+          "name": "تغطية ضريبة الحصة السوقية",
+          "description": "حصة خسارة الوزن الميت الناتجة عن هوامش الربح التي تنشأ في شرائح السوق التي تمتلك فيها شركة واحدة أكثر من عتبة الحصة السوقية، بحيث تُطبَّق ضريبة الحصة السوقية"
+        }
+      }
     },
     {
       "name": "market share tax effect",
       "description": "the share of the deadweight loss in the covered market segments that the market share tax removes, because the dominant firm lowers its markup or loses market share to competitors",
       "from": "effect",
       "verb": "of",
-      "to": "market share tax"
+      "to": "market share tax",
+      "translations": {
+        "de": {
+          "name": "Effekt der Marktanteilssteuer",
+          "description": "der Anteil des Wohlfahrtsverlusts in den abgedeckten Marktsegmenten, den die Marktanteilssteuer beseitigt, weil das marktbeherrschende Unternehmen seinen Preisaufschlag senkt oder Marktanteile an Wettbewerber verliert"
+        },
+        "it": {
+          "name": "effetto dell'imposta sulla quota di mercato",
+          "description": "la quota della perdita secca nei segmenti di mercato coperti che l'imposta sulla quota di mercato elimina, perché l'impresa dominante riduce il suo ricarico o perde quote di mercato a favore dei concorrenti"
+        },
+        "fr": {
+          "name": "effet de l'impôt sur la part de marché",
+          "description": "la part de la perte sèche dans les segments de marché couverts que l'impôt sur la part de marché supprime, parce que l'entreprise dominante réduit sa marge ou perd des parts de marché au profit de ses concurrents"
+        },
+        "es": {
+          "name": "efecto del impuesto sobre la cuota de mercado",
+          "description": "la parte de la pérdida de peso muerto en los segmentos de mercado cubiertos que el impuesto sobre la cuota de mercado elimina, porque la empresa dominante reduce su margen o pierde cuota de mercado frente a sus competidores"
+        },
+        "zh": {
+          "name": "市场份额税效应",
+          "description": "在所覆盖的细分市场中市场份额税所消除的无谓损失份额，因为占支配地位的企业降低其加价或将市场份额让给竞争对手"
+        },
+        "ar": {
+          "name": "أثر ضريبة الحصة السوقية",
+          "description": "حصة خسارة الوزن الميت في شرائح السوق المشمولة التي تزيلها ضريبة الحصة السوقية، لأن الشركة المهيمنة تخفض هامش ربحها أو تفقد حصة سوقية لصالح منافسيها"
+        }
+      }
     },
     {
       "name": "market share tax reach",
       "description": "the share of the world economy, measured by the GDP, whose countries levy the market share tax",
       "from": "reach",
       "verb": "of",
-      "to": "market share tax"
+      "to": "market share tax",
+      "translations": {
+        "de": {
+          "name": "Reichweite der Marktanteilssteuer",
+          "description": "der Anteil der Weltwirtschaft, gemessen am BIP, dessen Länder die Marktanteilssteuer erheben"
+        },
+        "it": {
+          "name": "portata dell'imposta sulla quota di mercato",
+          "description": "la quota dell'economia mondiale, misurata dal PIL, i cui paesi applicano l'imposta sulla quota di mercato"
+        },
+        "fr": {
+          "name": "portée de l'impôt sur la part de marché",
+          "description": "la part de l'économie mondiale, mesurée par le PIB, dont les pays prélèvent l'impôt sur la part de marché"
+        },
+        "es": {
+          "name": "alcance del impuesto sobre la cuota de mercado",
+          "description": "la parte de la economía mundial, medida por el PIB, cuyos países aplican el impuesto sobre la cuota de mercado"
+        },
+        "zh": {
+          "name": "市场份额税实施范围",
+          "description": "以国内生产总值衡量、其所在国家征收市场份额税的世界经济份额"
+        },
+        "ar": {
+          "name": "نطاق تطبيق ضريبة الحصة السوقية",
+          "description": "حصة الاقتصاد العالمي، مقيسةً بالناتج المحلي الإجمالي، التي تفرض بلدانها ضريبة الحصة السوقية"
+        }
+      }
     },
     {
       "name": "market share tax loss reduction",
       "description": "the share of the potential loss of market power that the market share tax avoids: the coverage times the effect times the reach",
       "from": "loss reduction",
       "verb": "of",
-      "to": "market share tax"
+      "to": "market share tax",
+      "translations": {
+        "de": {
+          "name": "Verlustreduktion durch die Marktanteilssteuer",
+          "description": "der Anteil des potenziellen Verlusts durch Marktmacht, den die Marktanteilssteuer vermeidet: die Abdeckung mal den Effekt mal die Reichweite"
+        },
+        "it": {
+          "name": "riduzione della perdita tramite l'imposta sulla quota di mercato",
+          "description": "la quota della perdita potenziale da potere di mercato che l'imposta sulla quota di mercato evita: il grado di copertura per l'effetto per la portata"
+        },
+        "fr": {
+          "name": "réduction de la perte par l'impôt sur la part de marché",
+          "description": "la part de la perte potentielle due au pouvoir de marché que l'impôt sur la part de marché évite : la couverture fois l'effet fois la portée"
+        },
+        "es": {
+          "name": "reducción de la pérdida por el impuesto sobre la cuota de mercado",
+          "description": "la parte de la pérdida potencial por poder de mercado que el impuesto sobre la cuota de mercado evita: la cobertura por el efecto por el alcance"
+        },
+        "zh": {
+          "name": "市场份额税损失削减",
+          "description": "市场份额税所避免的市场支配力潜在损失的份额：覆盖率乘以效应乘以实施范围"
+        },
+        "ar": {
+          "name": "تخفيض الخسارة بضريبة الحصة السوقية",
+          "description": "حصة الخسارة المحتملة الناجمة عن القوة السوقية التي تتجنبها ضريبة الحصة السوقية: التغطية مضروبةً في الأثر مضروبًا في نطاق التطبيق"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power",
       "description": "the part of the yearly loss of market power that the market share tax avoids; the base phrase of the gain calculator with its lists and texts",
       "from": "market share tax",
       "verb": "reduces",
-      "to": "market power"
+      "to": "market power",
+      "translations": {
+        "de": {
+          "name": "Gewinn durch Marktanteilssteuer bei Marktmacht",
+          "description": "der Teil des jährlichen Verlusts durch Marktmacht, den die Marktanteilssteuer vermeidet; die Basisphrase des Gewinnrechners mit seinen Listen und Texten"
+        },
+        "it": {
+          "name": "guadagno da imposta sulla quota di mercato per potere di mercato",
+          "description": "la parte della perdita annua da potere di mercato che l'imposta sulla quota di mercato evita; la frase base del calcolatore del guadagno con le sue liste e i suoi testi"
+        },
+        "fr": {
+          "name": "gain par impôt sur la part de marché pour pouvoir de marché",
+          "description": "la partie de la perte annuelle due au pouvoir de marché que l'impôt sur la part de marché évite ; la phrase de base du calculateur de gain avec ses listes et ses textes"
+        },
+        "es": {
+          "name": "ganancia por impuesto sobre la cuota de mercado para poder de mercado",
+          "description": "la parte de la pérdida anual por poder de mercado que el impuesto sobre la cuota de mercado evita; la frase base de la calculadora de ganancia con sus listas y sus textos"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益",
+          "description": "市场份额税所避免的市场支配力年度损失部分；增益计算器的基础短语及其列表和文本"
+        },
+        "ar": {
+          "name": "كسب ضريبة الحصة السوقية في القوة السوقية",
+          "description": "الجزء من الخسارة السنوية الناجمة عن القوة السوقية الذي تتجنبه ضريبة الحصة السوقية؛ العبارة الأساسية لحاسبة الكسب مع قوائمها ونصوصها"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power 2026",
@@ -388,498 +518,2254 @@
       "from": "market share tax gain for market power",
       "verb": "kind of",
       "to": "example",
-      "view": "Calculator"
+      "view": "Calculator",
+      "translations": {
+        "de": {
+          "name": "Gewinn durch Marktanteilssteuer bei Marktmacht 2026",
+          "description": "die Seitenphrase des Gewinnrechners, die die Listen und die Texte der Seite über „Gewinn durch Marktanteilssteuer bei Marktmacht“ findet"
+        },
+        "it": {
+          "name": "guadagno da imposta sulla quota di mercato per potere di mercato 2026",
+          "description": "la frase della pagina del calcolatore del guadagno, che trova le liste e i testi della pagina tramite «guadagno da imposta sulla quota di mercato per potere di mercato»"
+        },
+        "fr": {
+          "name": "gain par impôt sur la part de marché pour pouvoir de marché 2026",
+          "description": "la phrase de la page du calculateur de gain, qui trouve les listes et les textes de la page par « gain par impôt sur la part de marché pour pouvoir de marché »"
+        },
+        "es": {
+          "name": "ganancia por impuesto sobre la cuota de mercado para poder de mercado 2026",
+          "description": "la frase de la página de la calculadora de ganancia, que encuentra las listas y los textos de la página a través de «ganancia por impuesto sobre la cuota de mercado para poder de mercado»"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益 2026",
+          "description": "增益计算器的页面短语，它通过“市场份额税对市场支配力的增益”找到页面的列表和文本"
+        },
+        "ar": {
+          "name": "كسب ضريبة الحصة السوقية في القوة السوقية 2026",
+          "description": "عبارة الصفحة لحاسبة الكسب، التي تجد قوائم الصفحة ونصوصها عبر «كسب ضريبة الحصة السوقية في القوة السوقية»"
+        }
+      }
     },
     {
       "name": "market power gain calculator",
       "description": "the gain calculator makes the market power row of the start page more precise by the gain of the market share tax",
       "from": "market share tax gain for market power 2026",
       "verb": "refines",
-      "to": "market power"
+      "to": "market power",
+      "translations": {
+        "de": {
+          "name": "Rechner für den Gewinn bei Marktmacht",
+          "description": "der Gewinnrechner präzisiert die Zeile Marktmacht der Startseite durch den Gewinn der Marktanteilssteuer"
+        },
+        "it": {
+          "name": "calcolatore del guadagno per potere di mercato",
+          "description": "il calcolatore del guadagno precisa la riga potere di mercato della pagina iniziale con il guadagno dell'imposta sulla quota di mercato"
+        },
+        "fr": {
+          "name": "calculateur de gain pour pouvoir de marché",
+          "description": "le calculateur de gain précise la ligne pouvoir de marché de la page d'accueil par le gain de l'impôt sur la part de marché"
+        },
+        "es": {
+          "name": "calculadora de ganancia para poder de mercado",
+          "description": "la calculadora de ganancia precisa la fila poder de mercado de la página de inicio con la ganancia del impuesto sobre la cuota de mercado"
+        },
+        "zh": {
+          "name": "市场支配力增益计算器",
+          "description": "增益计算器通过市场份额税的增益使首页的市场支配力行更加精确"
+        },
+        "ar": {
+          "name": "حاسبة الكسب في القوة السوقية",
+          "description": "تجعل حاسبة الكسب صف القوة السوقية في الصفحة الرئيسية أكثر دقة من خلال كسب ضريبة الحصة السوقية"
+        }
+      }
     },
     {
       "name": "market power gain calculator measure",
       "description": "the gain calculator explains the potential gain of the market power row of the start page and not its potential loss",
       "from": "market share tax gain for market power 2026",
       "verb": "refines",
-      "to": "potential gain"
+      "to": "potential gain",
+      "translations": {
+        "de": {
+          "name": "Messgröße des Rechners für den Gewinn bei Marktmacht",
+          "description": "der Gewinnrechner erklärt den potenziellen Gewinn der Zeile Marktmacht der Startseite und nicht ihren potenziellen Verlust"
+        },
+        "it": {
+          "name": "grandezza del calcolatore del guadagno per potere di mercato",
+          "description": "il calcolatore del guadagno spiega il guadagno potenziale della riga potere di mercato della pagina iniziale e non la sua perdita potenziale"
+        },
+        "fr": {
+          "name": "grandeur du calculateur de gain pour pouvoir de marché",
+          "description": "le calculateur de gain explique le gain potentiel de la ligne pouvoir de marché de la page d'accueil et non sa perte potentielle"
+        },
+        "es": {
+          "name": "magnitud de la calculadora de ganancia para poder de mercado",
+          "description": "la calculadora de ganancia explica la ganancia potencial de la fila poder de mercado de la página de inicio y no su pérdida potencial"
+        },
+        "zh": {
+          "name": "市场支配力增益计算器度量",
+          "description": "增益计算器解释首页市场支配力行的潜在增益，而不是其潜在损失"
+        },
+        "ar": {
+          "name": "مقياس حاسبة الكسب في القوة السوقية",
+          "description": "تشرح حاسبة الكسب الكسب المحتمل لصف القوة السوقية في الصفحة الرئيسية وليس خسارته المحتملة"
+        }
+      }
     },
     {
       "name": "field market share tax coverage",
       "from": "market share tax coverage",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Abdeckung der Marktanteilssteuer"
+        },
+        "it": {
+          "name": "campo grado di copertura dell'imposta sulla quota di mercato"
+        },
+        "fr": {
+          "name": "champ couverture de l'impôt sur la part de marché"
+        },
+        "es": {
+          "name": "campo cobertura del impuesto sobre la cuota de mercado"
+        },
+        "zh": {
+          "name": "市场份额税覆盖率字段"
+        },
+        "ar": {
+          "name": "حقل تغطية ضريبة الحصة السوقية"
+        }
+      }
     },
     {
       "name": "field market share tax effect",
       "from": "market share tax effect",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Effekt der Marktanteilssteuer"
+        },
+        "it": {
+          "name": "campo effetto dell'imposta sulla quota di mercato"
+        },
+        "fr": {
+          "name": "champ effet de l'impôt sur la part de marché"
+        },
+        "es": {
+          "name": "campo efecto del impuesto sobre la cuota de mercado"
+        },
+        "zh": {
+          "name": "市场份额税效应字段"
+        },
+        "ar": {
+          "name": "حقل أثر ضريبة الحصة السوقية"
+        }
+      }
     },
     {
       "name": "field market share tax reach",
       "from": "market share tax reach",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Reichweite der Marktanteilssteuer"
+        },
+        "it": {
+          "name": "campo portata dell'imposta sulla quota di mercato"
+        },
+        "fr": {
+          "name": "champ portée de l'impôt sur la part de marché"
+        },
+        "es": {
+          "name": "campo alcance del impuesto sobre la cuota de mercado"
+        },
+        "zh": {
+          "name": "市场份额税实施范围字段"
+        },
+        "ar": {
+          "name": "حقل نطاق تطبيق ضريبة الحصة السوقية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power label",
       "description": "Gain of a market share tax against market power",
       "from": "market share tax gain for market power",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung des Gewinns durch Marktanteilssteuer bei Marktmacht",
+          "description": "Gewinn einer Marktanteilssteuer gegen Marktmacht"
+        },
+        "it": {
+          "name": "etichetta del guadagno da imposta sulla quota di mercato per potere di mercato",
+          "description": "Guadagno di un'imposta sulla quota di mercato contro il potere di mercato"
+        },
+        "fr": {
+          "name": "libellé du gain par impôt sur la part de marché pour pouvoir de marché",
+          "description": "Gain d'un impôt sur la part de marché contre le pouvoir de marché"
+        },
+        "es": {
+          "name": "etiqueta de la ganancia por impuesto sobre la cuota de mercado para poder de mercado",
+          "description": "Ganancia de un impuesto sobre la cuota de mercado contra el poder de mercado"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益标签",
+          "description": "市场份额税对抗市场支配力的增益"
+        },
+        "ar": {
+          "name": "تسمية كسب ضريبة الحصة السوقية في القوة السوقية",
+          "description": "كسب ضريبة على الحصة السوقية في مواجهة القوة السوقية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power hint",
       "description": "A supplementary tax on the corporate profits that rises with the market share in the smallest relevant market segment makes market dominance less profitable. How much of the yearly loss caused by market power does it avoid? The calculator multiplies the potential loss of market power by the share of the loss in the segments where one firm holds more than the 30 % threshold of the tax, by the share of that loss that the tax removes there and by the share of the world economy that levies the tax.",
       "from": "market share tax gain for market power",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis des Gewinns durch Marktanteilssteuer bei Marktmacht",
+          "description": "Eine Zusatzsteuer auf die Unternehmensgewinne, die mit dem Marktanteil im kleinsten relevanten Marktsegment steigt, macht Marktbeherrschung weniger rentabel. Wie viel des jährlichen Verlusts durch Marktmacht vermeidet sie? Der Rechner multipliziert den potenziellen Verlust durch Marktmacht mit dem Anteil des Verlusts in den Segmenten, in denen ein Unternehmen mehr als die 30-%-Schwelle der Steuer hält, mit dem Anteil dieses Verlusts, den die Steuer dort beseitigt, und mit dem Anteil der Weltwirtschaft, der die Steuer erhebt."
+        },
+        "it": {
+          "name": "suggerimento del guadagno da imposta sulla quota di mercato per potere di mercato",
+          "description": "Un'imposta supplementare sugli utili delle imprese che cresce con la quota di mercato nel più piccolo segmento di mercato rilevante rende meno redditizio il dominio del mercato. Quanta parte della perdita annua causata dal potere di mercato evita? Il calcolatore moltiplica la perdita potenziale da potere di mercato per la quota della perdita nei segmenti in cui un'impresa detiene più della soglia del 30 % dell'imposta, per la quota di tale perdita che l'imposta vi elimina e per la quota dell'economia mondiale che applica l'imposta."
+        },
+        "fr": {
+          "name": "indication du gain par impôt sur la part de marché pour pouvoir de marché",
+          "description": "Un impôt supplémentaire sur les bénéfices des entreprises, qui augmente avec la part de marché dans le plus petit segment de marché pertinent, rend la domination du marché moins rentable. Quelle part de la perte annuelle causée par le pouvoir de marché évite-t-il ? Le calculateur multiplie la perte potentielle due au pouvoir de marché par la part de la perte dans les segments où une entreprise détient plus que le seuil de 30 % de l'impôt, par la part de cette perte que l'impôt y supprime et par la part de l'économie mondiale qui prélève l'impôt."
+        },
+        "es": {
+          "name": "indicación de la ganancia por impuesto sobre la cuota de mercado para poder de mercado",
+          "description": "Un impuesto complementario sobre los beneficios empresariales que aumenta con la cuota de mercado en el segmento de mercado relevante más pequeño hace que el dominio del mercado sea menos rentable. ¿Cuánto de la pérdida anual causada por el poder de mercado evita? La calculadora multiplica la pérdida potencial por poder de mercado por la parte de la pérdida en los segmentos en los que una empresa tiene más que el umbral del 30 % del impuesto, por la parte de esa pérdida que el impuesto elimina allí y por la parte de la economía mundial que aplica el impuesto."
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益提示",
+          "description": "一种对企业利润征收、随最小相关细分市场中的市场份额上升的附加税，会降低市场支配地位的盈利性。它能避免市场支配力造成的年度损失中的多少？计算器将市场支配力的潜在损失乘以某一企业所占份额超过该税 30% 门槛的细分市场中的损失份额，再乘以该税在那里消除的该损失份额，以及征收该税的世界经济份额。"
+        },
+        "ar": {
+          "name": "تلميح كسب ضريبة الحصة السوقية في القوة السوقية",
+          "description": "إن ضريبة إضافية على أرباح الشركات ترتفع مع الحصة السوقية في أصغر شريحة سوقية ذات صلة تجعل الهيمنة على السوق أقل ربحية. فما مقدار ما تتجنبه من الخسارة السنوية التي تسببها القوة السوقية؟ تضرب الحاسبة الخسارة المحتملة الناجمة عن القوة السوقية في حصة الخسارة في الشرائح التي تمتلك فيها شركة واحدة أكثر من عتبة الضريبة البالغة 30 %، وفي حصة تلك الخسارة التي تزيلها الضريبة هناك، وفي حصة الاقتصاد العالمي التي تفرض الضريبة."
+        }
+      }
     },
     {
       "name": "market share tax gain for market power headline",
       "from": "market share tax gain for market power",
       "verb": "has a",
-      "to": "calculator headline"
+      "to": "calculator headline",
+      "translations": {
+        "de": {
+          "name": "Überschrift des Gewinns durch Marktanteilssteuer bei Marktmacht"
+        },
+        "it": {
+          "name": "titolo del guadagno da imposta sulla quota di mercato per potere di mercato"
+        },
+        "fr": {
+          "name": "titre du gain par impôt sur la part de marché pour pouvoir de marché"
+        },
+        "es": {
+          "name": "titular de la ganancia por impuesto sobre la cuota de mercado para poder de mercado"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益标题"
+        },
+        "ar": {
+          "name": "العنوان الرئيسي لكسب ضريبة الحصة السوقية في القوة السوقية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power headline label",
       "description": "Loss of market power avoided per year",
       "from": "market share tax gain for market power headline",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift des Gewinns durch Marktanteilssteuer bei Marktmacht",
+          "description": "Vermiedener Verlust durch Marktmacht pro Jahr"
+        },
+        "it": {
+          "name": "etichetta del titolo del guadagno da imposta sulla quota di mercato per potere di mercato",
+          "description": "Perdita da potere di mercato evitata ogni anno"
+        },
+        "fr": {
+          "name": "libellé du titre du gain par impôt sur la part de marché pour pouvoir de marché",
+          "description": "Perte due au pouvoir de marché évitée par an"
+        },
+        "es": {
+          "name": "etiqueta del titular de la ganancia por impuesto sobre la cuota de mercado para poder de mercado",
+          "description": "Pérdida por poder de mercado evitada al año"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益标题标签",
+          "description": "每年避免的市场支配力损失"
+        },
+        "ar": {
+          "name": "تسمية العنوان الرئيسي لكسب ضريبة الحصة السوقية في القوة السوقية",
+          "description": "الخسارة الناجمة عن القوة السوقية المتجنَّبة سنويًا"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power headline hint",
       "description": "With your inputs the market share tax avoids about {result:potential gain:2} trillion EUR of the yearly loss of market power. With the default inputs this is the 0.48 trillion EUR of the start page table: 1.6 trillion EUR potential loss times 30 % loss reduction.",
       "from": "market share tax gain for market power headline",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Überschrift des Gewinns durch Marktanteilssteuer bei Marktmacht",
+          "description": "Mit Ihren Eingaben vermeidet die Marktanteilssteuer etwa {result:potenzieller Gewinn:2} Billionen EUR des jährlichen Verlusts durch Marktmacht. Mit den Standardeingaben sind das die 0,48 Billionen EUR der Tabelle der Startseite: 1,6 Billionen EUR potenzieller Verlust mal 30 % Verlustreduktion."
+        },
+        "it": {
+          "name": "suggerimento del titolo del guadagno da imposta sulla quota di mercato per potere di mercato",
+          "description": "Con i Suoi input l'imposta sulla quota di mercato evita circa {result:guadagno potenziale:2} mila miliardi di EUR della perdita annua da potere di mercato. Con gli input predefiniti sono 0,48 mila miliardi di EUR, come nella tabella della pagina iniziale: 1,6 mila miliardi di EUR di perdita potenziale per il 30 % di riduzione della perdita."
+        },
+        "fr": {
+          "name": "indication du titre du gain par impôt sur la part de marché pour pouvoir de marché",
+          "description": "Avec vos saisies, l'impôt sur la part de marché évite environ {result:gain potentiel:2} billions d'EUR de la perte annuelle due au pouvoir de marché. Avec les saisies par défaut, ce sont les 0,48 billion d'EUR du tableau de la page d'accueil : 1,6 billion d'EUR de perte potentielle fois 30 % de réduction de la perte."
+        },
+        "es": {
+          "name": "indicación del titular de la ganancia por impuesto sobre la cuota de mercado para poder de mercado",
+          "description": "Con sus entradas, el impuesto sobre la cuota de mercado evita alrededor de {result:ganancia potencial:2} billones de EUR de la pérdida anual por poder de mercado. Con las entradas predeterminadas son los 0,48 billones de EUR de la tabla de la página de inicio: 1,6 billones de EUR de pérdida potencial por un 30 % de reducción de la pérdida."
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益标题提示",
+          "description": "按您的输入，市场份额税可避免市场支配力年度损失中约 {result:潜在增益:2} 万亿 EUR。按默认输入，即首页表格中的 0.48 万亿 EUR：1.6 万亿 EUR 潜在损失乘以 30% 损失削减。"
+        },
+        "ar": {
+          "name": "تلميح العنوان الرئيسي لكسب ضريبة الحصة السوقية في القوة السوقية",
+          "description": "بمدخلاتك تتجنب ضريبة الحصة السوقية نحو {result:كسب محتمل:2} تريليون EUR من الخسارة السنوية الناجمة عن القوة السوقية. وبالمدخلات الافتراضية يبلغ ذلك 0.48 تريليون EUR كما في جدول الصفحة الرئيسية: 1.6 تريليون EUR خسارة محتملة مضروبةً في 30 % تخفيض الخسارة."
+        }
+      }
     },
     {
       "name": "market share tax gain for market power headline gain",
       "from": "market share tax gain for market power headline",
       "verb": "with",
-      "to": "potential gain"
+      "to": "potential gain",
+      "translations": {
+        "de": {
+          "name": "Überschrift Gewinn des Gewinns durch Marktanteilssteuer bei Marktmacht"
+        },
+        "it": {
+          "name": "titolo guadagno del guadagno da imposta sulla quota di mercato per potere di mercato"
+        },
+        "fr": {
+          "name": "titre gain du gain par impôt sur la part de marché pour pouvoir de marché"
+        },
+        "es": {
+          "name": "titular ganancia de la ganancia por impuesto sobre la cuota de mercado para poder de mercado"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益标题增益项"
+        },
+        "ar": {
+          "name": "بند الكسب في العنوان الرئيسي لكسب ضريبة الحصة السوقية في القوة السوقية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power headline gain label",
       "description": "Potential gain per year",
       "from": "market share tax gain for market power headline gain",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift Gewinn des Gewinns durch Marktanteilssteuer bei Marktmacht",
+          "description": "Potenzieller Gewinn pro Jahr"
+        },
+        "it": {
+          "name": "etichetta del titolo guadagno del guadagno da imposta sulla quota di mercato per potere di mercato",
+          "description": "Guadagno potenziale annuo"
+        },
+        "fr": {
+          "name": "libellé du titre gain du gain par impôt sur la part de marché pour pouvoir de marché",
+          "description": "Gain potentiel par an"
+        },
+        "es": {
+          "name": "etiqueta del titular ganancia de la ganancia por impuesto sobre la cuota de mercado para poder de mercado",
+          "description": "Ganancia potencial por año"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益标题增益项标签",
+          "description": "每年潜在增益"
+        },
+        "ar": {
+          "name": "تسمية بند الكسب في العنوان الرئيسي لكسب ضريبة الحصة السوقية في القوة السوقية",
+          "description": "الكسب المحتمل السنوي"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power headline loss reduction",
       "from": "market share tax gain for market power headline",
       "verb": "with",
-      "to": "market share tax loss reduction"
+      "to": "market share tax loss reduction",
+      "translations": {
+        "de": {
+          "name": "Überschrift Verlustreduktion des Gewinns durch Marktanteilssteuer bei Marktmacht"
+        },
+        "it": {
+          "name": "titolo riduzione della perdita del guadagno da imposta sulla quota di mercato per potere di mercato"
+        },
+        "fr": {
+          "name": "titre réduction de la perte du gain par impôt sur la part de marché pour pouvoir de marché"
+        },
+        "es": {
+          "name": "titular reducción de la pérdida de la ganancia por impuesto sobre la cuota de mercado para poder de mercado"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益标题损失削减项"
+        },
+        "ar": {
+          "name": "بند تخفيض الخسارة في العنوان الرئيسي لكسب ضريبة الحصة السوقية في القوة السوقية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power headline loss reduction label",
       "description": "Share of the loss avoided",
       "from": "market share tax gain for market power headline loss reduction",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift Verlustreduktion des Gewinns durch Marktanteilssteuer bei Marktmacht",
+          "description": "Anteil des vermiedenen Verlusts"
+        },
+        "it": {
+          "name": "etichetta del titolo riduzione della perdita del guadagno da imposta sulla quota di mercato per potere di mercato",
+          "description": "Quota della perdita evitata"
+        },
+        "fr": {
+          "name": "libellé du titre réduction de la perte du gain par impôt sur la part de marché pour pouvoir de marché",
+          "description": "Part de la perte évitée"
+        },
+        "es": {
+          "name": "etiqueta del titular reducción de la pérdida de la ganancia por impuesto sobre la cuota de mercado para poder de mercado",
+          "description": "Parte de la pérdida evitada"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益标题损失削减项标签",
+          "description": "所避免的损失份额"
+        },
+        "ar": {
+          "name": "تسمية بند تخفيض الخسارة في العنوان الرئيسي لكسب ضريبة الحصة السوقية في القوة السوقية",
+          "description": "حصة الخسارة المتجنَّبة"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power headline loss reduction order",
       "from": "market share tax gain for market power headline loss reduction",
       "verb": "is follower of",
-      "to": "market share tax gain for market power headline gain"
+      "to": "market share tax gain for market power headline gain",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Überschrift Verlustreduktion des Gewinns durch Marktanteilssteuer bei Marktmacht"
+        },
+        "it": {
+          "name": "ordine del titolo riduzione della perdita del guadagno da imposta sulla quota di mercato per potere di mercato"
+        },
+        "fr": {
+          "name": "ordre du titre réduction de la perte du gain par impôt sur la part de marché pour pouvoir de marché"
+        },
+        "es": {
+          "name": "orden del titular reducción de la pérdida de la ganancia por impuesto sobre la cuota de mercado para poder de mercado"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益标题损失削减项顺序"
+        },
+        "ar": {
+          "name": "ترتيب بند تخفيض الخسارة في العنوان الرئيسي لكسب ضريبة الحصة السوقية في القوة السوقية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power headline loss",
       "from": "market share tax gain for market power headline",
       "verb": "with",
-      "to": "potential loss"
+      "to": "potential loss",
+      "translations": {
+        "de": {
+          "name": "Überschrift Verlust des Gewinns durch Marktanteilssteuer bei Marktmacht"
+        },
+        "it": {
+          "name": "titolo perdita del guadagno da imposta sulla quota di mercato per potere di mercato"
+        },
+        "fr": {
+          "name": "titre perte du gain par impôt sur la part de marché pour pouvoir de marché"
+        },
+        "es": {
+          "name": "titular pérdida de la ganancia por impuesto sobre la cuota de mercado para poder de mercado"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益标题损失项"
+        },
+        "ar": {
+          "name": "بند الخسارة في العنوان الرئيسي لكسب ضريبة الحصة السوقية في القوة السوقية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power headline loss label",
       "description": "Potential loss of market power per year",
       "from": "market share tax gain for market power headline loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift Verlust des Gewinns durch Marktanteilssteuer bei Marktmacht",
+          "description": "Potenzieller Verlust durch Marktmacht pro Jahr"
+        },
+        "it": {
+          "name": "etichetta del titolo perdita del guadagno da imposta sulla quota di mercato per potere di mercato",
+          "description": "Perdita potenziale annua da potere di mercato"
+        },
+        "fr": {
+          "name": "libellé du titre perte du gain par impôt sur la part de marché pour pouvoir de marché",
+          "description": "Perte potentielle due au pouvoir de marché par an"
+        },
+        "es": {
+          "name": "etiqueta del titular pérdida de la ganancia por impuesto sobre la cuota de mercado para poder de mercado",
+          "description": "Pérdida potencial por poder de mercado al año"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益标题损失项标签",
+          "description": "市场支配力每年的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية بند الخسارة في العنوان الرئيسي لكسب ضريبة الحصة السوقية في القوة السوقية",
+          "description": "الخسارة المحتملة السنوية الناجمة عن القوة السوقية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power headline loss order",
       "from": "market share tax gain for market power headline loss",
       "verb": "is follower of",
-      "to": "market share tax gain for market power headline loss reduction"
+      "to": "market share tax gain for market power headline loss reduction",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Überschrift Verlust des Gewinns durch Marktanteilssteuer bei Marktmacht"
+        },
+        "it": {
+          "name": "ordine del titolo perdita del guadagno da imposta sulla quota di mercato per potere di mercato"
+        },
+        "fr": {
+          "name": "ordre du titre perte du gain par impôt sur la part de marché pour pouvoir de marché"
+        },
+        "es": {
+          "name": "orden del titular pérdida de la ganancia por impuesto sobre la cuota de mercado para poder de mercado"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益标题损失项顺序"
+        },
+        "ar": {
+          "name": "ترتيب بند الخسارة في العنوان الرئيسي لكسب ضريبة الحصة السوقية في القوة السوقية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power inputs",
       "from": "market share tax gain for market power",
       "verb": "has a",
-      "to": "calculator input"
+      "to": "calculator input",
+      "translations": {
+        "de": {
+          "name": "Eingaben des Gewinns durch Marktanteilssteuer bei Marktmacht"
+        },
+        "it": {
+          "name": "input del guadagno da imposta sulla quota di mercato per potere di mercato"
+        },
+        "fr": {
+          "name": "saisies du gain par impôt sur la part de marché pour pouvoir de marché"
+        },
+        "es": {
+          "name": "entradas de la ganancia por impuesto sobre la cuota de mercado para poder de mercado"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益输入项"
+        },
+        "ar": {
+          "name": "مدخلات كسب ضريبة الحصة السوقية في القوة السوقية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power inputs label",
       "description": "Drivers of the loss reduction",
       "from": "market share tax gain for market power inputs",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingaben des Gewinns durch Marktanteilssteuer bei Marktmacht",
+          "description": "Treiber der Verlustreduktion"
+        },
+        "it": {
+          "name": "etichetta degli input del guadagno da imposta sulla quota di mercato per potere di mercato",
+          "description": "Fattori della riduzione della perdita"
+        },
+        "fr": {
+          "name": "libellé des saisies du gain par impôt sur la part de marché pour pouvoir de marché",
+          "description": "Facteurs de la réduction de la perte"
+        },
+        "es": {
+          "name": "etiqueta de las entradas de la ganancia por impuesto sobre la cuota de mercado para poder de mercado",
+          "description": "Factores de la reducción de la pérdida"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益输入项标签",
+          "description": "损失削减的驱动因素"
+        },
+        "ar": {
+          "name": "تسمية مدخلات كسب ضريبة الحصة السوقية في القوة السوقية",
+          "description": "العوامل المحرِّكة لتخفيض الخسارة"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power input coverage",
       "from": "market share tax gain for market power inputs",
       "verb": "has a",
-      "to": "market share tax coverage"
+      "to": "market share tax coverage",
+      "translations": {
+        "de": {
+          "name": "Eingabe Abdeckung des Gewinns durch Marktanteilssteuer bei Marktmacht"
+        },
+        "it": {
+          "name": "input grado di copertura del guadagno da imposta sulla quota di mercato per potere di mercato"
+        },
+        "fr": {
+          "name": "saisie couverture du gain par impôt sur la part de marché pour pouvoir de marché"
+        },
+        "es": {
+          "name": "entrada cobertura de la ganancia por impuesto sobre la cuota de mercado para poder de mercado"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益覆盖率输入项"
+        },
+        "ar": {
+          "name": "مدخل التغطية لكسب ضريبة الحصة السوقية في القوة السوقية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power input coverage label",
       "description": "Coverage: loss in segments above the threshold",
       "from": "market share tax gain for market power input coverage",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Abdeckung des Gewinns durch Marktanteilssteuer bei Marktmacht",
+          "description": "Abdeckung: Verlust in Segmenten oberhalb der Schwelle"
+        },
+        "it": {
+          "name": "etichetta dell'input grado di copertura del guadagno da imposta sulla quota di mercato per potere di mercato",
+          "description": "Grado di copertura: perdita nei segmenti al di sopra della soglia"
+        },
+        "fr": {
+          "name": "libellé de la saisie couverture du gain par impôt sur la part de marché pour pouvoir de marché",
+          "description": "Couverture : perte dans les segments au-dessus du seuil"
+        },
+        "es": {
+          "name": "etiqueta de la entrada cobertura de la ganancia por impuesto sobre la cuota de mercado para poder de mercado",
+          "description": "Cobertura: pérdida en los segmentos por encima del umbral"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益覆盖率输入项标签",
+          "description": "覆盖率：高于门槛的细分市场中的损失"
+        },
+        "ar": {
+          "name": "تسمية مدخل التغطية لكسب ضريبة الحصة السوقية في القوة السوقية",
+          "description": "التغطية: الخسارة في الشرائح التي تتجاوز العتبة"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power input coverage hint",
       "description": "Share of the deadweight loss of the markups that arises in market segments where one firm holds more than the 30 % threshold of the tax. The rise of the markups since 1980 is driven by the upper tail of the firms while the median markup is unchanged {source:De Loecker, Eeckhout & Unger (2020)}; no study states the share above a market share threshold, so 75 % is assumed.",
       "from": "market share tax gain for market power input coverage",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Abdeckung des Gewinns durch Marktanteilssteuer bei Marktmacht",
+          "description": "Anteil des Wohlfahrtsverlusts der Preisaufschläge, der in Marktsegmenten entsteht, in denen ein Unternehmen mehr als die 30-%-Schwelle der Steuer hält. Der Anstieg der Preisaufschläge seit 1980 wird vom oberen Rand der Unternehmen getrieben, während der Median der Preisaufschläge unverändert bleibt {source:De Loecker, Eeckhout & Unger (2020)}; keine Studie nennt den Anteil oberhalb einer Marktanteilsschwelle, daher werden 75 % angenommen."
+        },
+        "it": {
+          "name": "suggerimento dell'input grado di copertura del guadagno da imposta sulla quota di mercato per potere di mercato",
+          "description": "Quota della perdita secca dei ricarichi che si genera nei segmenti di mercato in cui un'impresa detiene più della soglia del 30 % dell'imposta. L'aumento dei ricarichi dal 1980 è trainato dalla coda superiore delle imprese, mentre il ricarico mediano resta invariato {source:De Loecker, Eeckhout & Unger (2020)}; nessuno studio indica la quota al di sopra di una soglia della quota di mercato, quindi si ipotizza il 75 %."
+        },
+        "fr": {
+          "name": "indication de la saisie couverture du gain par impôt sur la part de marché pour pouvoir de marché",
+          "description": "Part de la perte sèche des marges qui naît dans les segments de marché où une entreprise détient plus que le seuil de 30 % de l'impôt. La hausse des marges depuis 1980 est portée par la queue supérieure de la distribution des entreprises, tandis que la marge médiane reste inchangée {source:De Loecker, Eeckhout & Unger (2020)} ; aucune étude n'indique la part au-dessus d'un seuil de part de marché, c'est pourquoi 75 % sont supposés."
+        },
+        "es": {
+          "name": "indicación de la entrada cobertura de la ganancia por impuesto sobre la cuota de mercado para poder de mercado",
+          "description": "Parte de la pérdida de peso muerto de los márgenes que se produce en los segmentos de mercado en los que una empresa tiene más que el umbral del 30 % del impuesto. El aumento de los márgenes desde 1980 lo impulsa la cola superior de las empresas, mientras que el margen mediano no cambia {source:De Loecker, Eeckhout & Unger (2020)}; ningún estudio indica la parte por encima de un umbral de cuota de mercado, por lo que se supone un 75 %."
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益覆盖率输入项提示",
+          "description": "加价造成的无谓损失中，产生于某一企业所占份额超过该税 30% 门槛的细分市场的份额。自 1980 年以来加价的上升由企业分布的上尾推动，而加价中位数保持不变 {source:De Loecker, Eeckhout & Unger (2020)}；没有研究给出高于市场份额门槛的份额，因此假设为 75%。"
+        },
+        "ar": {
+          "name": "تلميح مدخل التغطية لكسب ضريبة الحصة السوقية في القوة السوقية",
+          "description": "حصة خسارة الوزن الميت الناتجة عن هوامش الربح التي تنشأ في شرائح السوق التي تمتلك فيها شركة واحدة أكثر من عتبة الضريبة البالغة 30 %. إن ارتفاع هوامش الربح منذ 1980 تقوده الشريحة العليا من الشركات بينما يبقى الهامش الوسيط دون تغيير {source:De Loecker, Eeckhout & Unger (2020)}؛ ولا تذكر أي دراسة الحصة التي تتجاوز عتبة الحصة السوقية، لذا يُفترض 75 %."
+        }
+      }
     },
     {
       "name": "market share tax gain for market power input coverage slider",
       "from": "market share tax gain for market power input coverage",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Abdeckung des Gewinns durch Marktanteilssteuer bei Marktmacht"
+        },
+        "it": {
+          "name": "cursore dell'input grado di copertura del guadagno da imposta sulla quota di mercato per potere di mercato"
+        },
+        "fr": {
+          "name": "curseur de la saisie couverture du gain par impôt sur la part de marché pour pouvoir de marché"
+        },
+        "es": {
+          "name": "control deslizante de la entrada cobertura de la ganancia por impuesto sobre la cuota de mercado para poder de mercado"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益覆盖率输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل التغطية لكسب ضريبة الحصة السوقية في القوة السوقية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power input effect",
       "from": "market share tax gain for market power inputs",
       "verb": "has a",
-      "to": "market share tax effect"
+      "to": "market share tax effect",
+      "translations": {
+        "de": {
+          "name": "Eingabe Effekt des Gewinns durch Marktanteilssteuer bei Marktmacht"
+        },
+        "it": {
+          "name": "input effetto del guadagno da imposta sulla quota di mercato per potere di mercato"
+        },
+        "fr": {
+          "name": "saisie effet du gain par impôt sur la part de marché pour pouvoir de marché"
+        },
+        "es": {
+          "name": "entrada efecto de la ganancia por impuesto sobre la cuota de mercado para poder de mercado"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益效应输入项"
+        },
+        "ar": {
+          "name": "مدخل الأثر لكسب ضريبة الحصة السوقية في القوة السوقية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power input effect label",
       "description": "Effect: share of that loss removed",
       "from": "market share tax gain for market power input effect",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Effekt des Gewinns durch Marktanteilssteuer bei Marktmacht",
+          "description": "Effekt: beseitigter Anteil dieses Verlusts"
+        },
+        "it": {
+          "name": "etichetta dell'input effetto del guadagno da imposta sulla quota di mercato per potere di mercato",
+          "description": "Effetto: quota di tale perdita eliminata"
+        },
+        "fr": {
+          "name": "libellé de la saisie effet du gain par impôt sur la part de marché pour pouvoir de marché",
+          "description": "Effet : part de cette perte supprimée"
+        },
+        "es": {
+          "name": "etiqueta de la entrada efecto de la ganancia por impuesto sobre la cuota de mercado para poder de mercado",
+          "description": "Efecto: parte de esa pérdida eliminada"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益效应输入项标签",
+          "description": "效应：该损失被消除的份额"
+        },
+        "ar": {
+          "name": "تسمية مدخل الأثر لكسب ضريبة الحصة السوقية في القوة السوقية",
+          "description": "الأثر: حصة تلك الخسارة التي تُزال"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power input effect hint",
       "description": "Share of the loss in the covered segments that the tax removes, because the dominant firm lowers its markup or loses market share to competitors. The aggregate markup causes about two thirds of the cost of the markups and the misallocation about one third, and a size-dependent policy lowers the aggregate markup but raises the misallocation {source:Edmond, Midrigan & Xu (2018)}; 50 % is assumed.",
       "from": "market share tax gain for market power input effect",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Effekt des Gewinns durch Marktanteilssteuer bei Marktmacht",
+          "description": "Anteil des Verlusts in den abgedeckten Segmenten, den die Steuer beseitigt, weil das marktbeherrschende Unternehmen seinen Preisaufschlag senkt oder Marktanteile an Wettbewerber verliert. Der aggregierte Preisaufschlag verursacht etwa zwei Drittel der Kosten der Preisaufschläge und die Fehlallokation etwa ein Drittel, und eine größenabhängige Politik senkt den aggregierten Preisaufschlag, erhöht aber die Fehlallokation {source:Edmond, Midrigan & Xu (2018)}; angenommen werden 50 %."
+        },
+        "it": {
+          "name": "suggerimento dell'input effetto del guadagno da imposta sulla quota di mercato per potere di mercato",
+          "description": "Quota della perdita nei segmenti coperti che l'imposta elimina, perché l'impresa dominante riduce il suo ricarico o perde quote di mercato a favore dei concorrenti. Il ricarico aggregato causa circa due terzi del costo dei ricarichi e l'allocazione inefficiente circa un terzo, e una politica dipendente dalla dimensione riduce il ricarico aggregato ma aumenta l'allocazione inefficiente {source:Edmond, Midrigan & Xu (2018)}; si ipotizza il 50 %."
+        },
+        "fr": {
+          "name": "indication de la saisie effet du gain par impôt sur la part de marché pour pouvoir de marché",
+          "description": "Part de la perte dans les segments couverts que l'impôt supprime, parce que l'entreprise dominante réduit sa marge ou perd des parts de marché au profit de ses concurrents. La marge agrégée cause environ deux tiers du coût des marges et la mauvaise allocation environ un tiers, et une politique dépendant de la taille abaisse la marge agrégée mais augmente la mauvaise allocation {source:Edmond, Midrigan & Xu (2018)} ; 50 % sont supposés."
+        },
+        "es": {
+          "name": "indicación de la entrada efecto de la ganancia por impuesto sobre la cuota de mercado para poder de mercado",
+          "description": "Parte de la pérdida en los segmentos cubiertos que el impuesto elimina, porque la empresa dominante reduce su margen o pierde cuota de mercado frente a sus competidores. El margen agregado causa alrededor de dos tercios del coste de los márgenes y la mala asignación alrededor de un tercio, y una política dependiente del tamaño reduce el margen agregado pero aumenta la mala asignación {source:Edmond, Midrigan & Xu (2018)}; se supone un 50 %."
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益效应输入项提示",
+          "description": "在所覆盖的细分市场中该税所消除的损失份额，因为占支配地位的企业降低其加价或将市场份额让给竞争对手。总体加价造成加价成本的约三分之二，错配造成约三分之一，而与企业规模挂钩的政策会降低总体加价，但会加剧错配 {source:Edmond, Midrigan & Xu (2018)}；假设为 50%。"
+        },
+        "ar": {
+          "name": "تلميح مدخل الأثر لكسب ضريبة الحصة السوقية في القوة السوقية",
+          "description": "حصة الخسارة في الشرائح المشمولة التي تزيلها الضريبة، لأن الشركة المهيمنة تخفض هامش ربحها أو تفقد حصة سوقية لصالح منافسيها. يسبب هامش الربح الإجمالي نحو ثلثي تكلفة هوامش الربح ويسبب سوء التخصيص نحو الثلث، وتخفض السياسة المرتبطة بحجم الشركة هامش الربح الإجمالي لكنها تزيد سوء التخصيص {source:Edmond, Midrigan & Xu (2018)}؛ ويُفترض 50 %."
+        }
+      }
     },
     {
       "name": "market share tax gain for market power input effect slider",
       "from": "market share tax gain for market power input effect",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Effekt des Gewinns durch Marktanteilssteuer bei Marktmacht"
+        },
+        "it": {
+          "name": "cursore dell'input effetto del guadagno da imposta sulla quota di mercato per potere di mercato"
+        },
+        "fr": {
+          "name": "curseur de la saisie effet du gain par impôt sur la part de marché pour pouvoir de marché"
+        },
+        "es": {
+          "name": "control deslizante de la entrada efecto de la ganancia por impuesto sobre la cuota de mercado para poder de mercado"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益效应输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل الأثر لكسب ضريبة الحصة السوقية في القوة السوقية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power input effect order",
       "from": "market share tax gain for market power input effect",
       "verb": "is follower of",
-      "to": "market share tax gain for market power input coverage"
+      "to": "market share tax gain for market power input coverage",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Eingabe Effekt des Gewinns durch Marktanteilssteuer bei Marktmacht"
+        },
+        "it": {
+          "name": "ordine dell'input effetto del guadagno da imposta sulla quota di mercato per potere di mercato"
+        },
+        "fr": {
+          "name": "ordre de la saisie effet du gain par impôt sur la part de marché pour pouvoir de marché"
+        },
+        "es": {
+          "name": "orden de la entrada efecto de la ganancia por impuesto sobre la cuota de mercado para poder de mercado"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益效应输入项顺序"
+        },
+        "ar": {
+          "name": "ترتيب مدخل الأثر لكسب ضريبة الحصة السوقية في القوة السوقية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power input reach",
       "from": "market share tax gain for market power inputs",
       "verb": "has a",
-      "to": "market share tax reach"
+      "to": "market share tax reach",
+      "translations": {
+        "de": {
+          "name": "Eingabe Reichweite des Gewinns durch Marktanteilssteuer bei Marktmacht"
+        },
+        "it": {
+          "name": "input portata del guadagno da imposta sulla quota di mercato per potere di mercato"
+        },
+        "fr": {
+          "name": "saisie portée du gain par impôt sur la part de marché pour pouvoir de marché"
+        },
+        "es": {
+          "name": "entrada alcance de la ganancia por impuesto sobre la cuota de mercado para poder de mercado"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益实施范围输入项"
+        },
+        "ar": {
+          "name": "مدخل نطاق التطبيق لكسب ضريبة الحصة السوقية في القوة السوقية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power input reach label",
       "description": "Reach: share of the world economy that levies the tax",
       "from": "market share tax gain for market power input reach",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Reichweite des Gewinns durch Marktanteilssteuer bei Marktmacht",
+          "description": "Reichweite: Anteil der Weltwirtschaft, der die Steuer erhebt"
+        },
+        "it": {
+          "name": "etichetta dell'input portata del guadagno da imposta sulla quota di mercato per potere di mercato",
+          "description": "Portata: quota dell'economia mondiale che applica l'imposta"
+        },
+        "fr": {
+          "name": "libellé de la saisie portée du gain par impôt sur la part de marché pour pouvoir de marché",
+          "description": "Portée : part de l'économie mondiale qui prélève l'impôt"
+        },
+        "es": {
+          "name": "etiqueta de la entrada alcance de la ganancia por impuesto sobre la cuota de mercado para poder de mercado",
+          "description": "Alcance: parte de la economía mundial que aplica el impuesto"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益实施范围输入项标签",
+          "description": "实施范围：征收该税的世界经济份额"
+        },
+        "ar": {
+          "name": "تسمية مدخل نطاق التطبيق لكسب ضريبة الحصة السوقية في القوة السوقية",
+          "description": "نطاق التطبيق: حصة الاقتصاد العالمي التي تفرض الضريبة"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power input reach hint",
       "description": "Share of the world GDP in the countries that levy the tax. The global minimum tax of 15 % for large multinational groups was agreed in 2021 by countries with more than 90 % of the world GDP {source:OECD Two-Pillar Statement 2021}; 80 % is assumed, because a market share tax also hits the national champions.",
       "from": "market share tax gain for market power input reach",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Reichweite des Gewinns durch Marktanteilssteuer bei Marktmacht",
+          "description": "Anteil des Welt-BIP in den Ländern, die die Steuer erheben. Die globale Mindeststeuer von 15 % für große multinationale Konzerne wurde 2021 von Ländern mit mehr als 90 % des Welt-BIP vereinbart {source:OECD Two-Pillar Statement 2021}; angenommen werden 80 %, weil eine Marktanteilssteuer auch die nationalen Champions trifft."
+        },
+        "it": {
+          "name": "suggerimento dell'input portata del guadagno da imposta sulla quota di mercato per potere di mercato",
+          "description": "Quota del PIL mondiale nei paesi che applicano l'imposta. L'imposta minima globale del 15 % per i grandi gruppi multinazionali è stata concordata nel 2021 da paesi con oltre il 90 % del PIL mondiale {source:OECD Two-Pillar Statement 2021}; si ipotizza l'80 %, perché un'imposta sulla quota di mercato colpisce anche i campioni nazionali."
+        },
+        "fr": {
+          "name": "indication de la saisie portée du gain par impôt sur la part de marché pour pouvoir de marché",
+          "description": "Part du PIB mondial dans les pays qui prélèvent l'impôt. L'impôt minimum mondial de 15 % pour les grands groupes multinationaux a été convenu en 2021 par des pays représentant plus de 90 % du PIB mondial {source:OECD Two-Pillar Statement 2021} ; 80 % sont supposés, car un impôt sur la part de marché touche aussi les champions nationaux."
+        },
+        "es": {
+          "name": "indicación de la entrada alcance de la ganancia por impuesto sobre la cuota de mercado para poder de mercado",
+          "description": "Parte del PIB mundial en los países que aplican el impuesto. El impuesto mínimo global del 15 % para los grandes grupos multinacionales fue acordado en 2021 por países con más del 90 % del PIB mundial {source:OECD Two-Pillar Statement 2021}; se supone un 80 %, porque un impuesto sobre la cuota de mercado también afecta a los campeones nacionales."
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益实施范围输入项提示",
+          "description": "征收该税的国家占世界国内生产总值的份额。针对大型跨国集团的 15% 全球最低税于 2021 年由占世界国内生产总值 90% 以上的国家商定 {source:OECD Two-Pillar Statement 2021}；假设为 80%，因为市场份额税也会冲击本国龙头企业。"
+        },
+        "ar": {
+          "name": "تلميح مدخل نطاق التطبيق لكسب ضريبة الحصة السوقية في القوة السوقية",
+          "description": "حصة الناتج المحلي الإجمالي العالمي في البلدان التي تفرض الضريبة. اتُّفق في 2021 على الضريبة الدنيا العالمية البالغة 15 % للمجموعات الكبيرة متعددة الجنسيات من قِبل بلدان تمثل أكثر من 90 % من الناتج المحلي الإجمالي العالمي {source:OECD Two-Pillar Statement 2021}؛ ويُفترض 80 %، لأن ضريبة الحصة السوقية تطال أيضًا الشركات الوطنية الرائدة."
+        }
+      }
     },
     {
       "name": "market share tax gain for market power input reach slider",
       "from": "market share tax gain for market power input reach",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Reichweite des Gewinns durch Marktanteilssteuer bei Marktmacht"
+        },
+        "it": {
+          "name": "cursore dell'input portata del guadagno da imposta sulla quota di mercato per potere di mercato"
+        },
+        "fr": {
+          "name": "curseur de la saisie portée du gain par impôt sur la part de marché pour pouvoir de marché"
+        },
+        "es": {
+          "name": "control deslizante de la entrada alcance de la ganancia por impuesto sobre la cuota de mercado para poder de mercado"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益实施范围输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل نطاق التطبيق لكسب ضريبة الحصة السوقية في القوة السوقية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power input reach order",
       "from": "market share tax gain for market power input reach",
       "verb": "is follower of",
-      "to": "market share tax gain for market power input effect"
+      "to": "market share tax gain for market power input effect",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Eingabe Reichweite des Gewinns durch Marktanteilssteuer bei Marktmacht"
+        },
+        "it": {
+          "name": "ordine dell'input portata del guadagno da imposta sulla quota di mercato per potere di mercato"
+        },
+        "fr": {
+          "name": "ordre de la saisie portée du gain par impôt sur la part de marché pour pouvoir de marché"
+        },
+        "es": {
+          "name": "orden de la entrada alcance de la ganancia por impuesto sobre la cuota de mercado para poder de mercado"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益实施范围输入项顺序"
+        },
+        "ar": {
+          "name": "ترتيب مدخل نطاق التطبيق لكسب ضريبة الحصة السوقية في القوة السوقية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power assumptions",
       "from": "market share tax gain for market power",
       "verb": "has a",
-      "to": "calculator assumption"
+      "to": "calculator assumption",
+      "translations": {
+        "de": {
+          "name": "Annahmen des Gewinns durch Marktanteilssteuer bei Marktmacht"
+        },
+        "it": {
+          "name": "ipotesi del guadagno da imposta sulla quota di mercato per potere di mercato"
+        },
+        "fr": {
+          "name": "hypothèses du gain par impôt sur la part de marché pour pouvoir de marché"
+        },
+        "es": {
+          "name": "supuestos de la ganancia por impuesto sobre la cuota de mercado para poder de mercado"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益假设"
+        },
+        "ar": {
+          "name": "افتراضات كسب ضريبة الحصة السوقية في القوة السوقية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power assumption potential loss",
       "from": "market share tax gain for market power assumptions",
       "verb": "has a",
-      "to": "potential loss"
+      "to": "potential loss",
+      "translations": {
+        "de": {
+          "name": "Annahme potenzieller Verlust des Gewinns durch Marktanteilssteuer bei Marktmacht"
+        },
+        "it": {
+          "name": "ipotesi perdita potenziale del guadagno da imposta sulla quota di mercato per potere di mercato"
+        },
+        "fr": {
+          "name": "hypothèse perte potentielle du gain par impôt sur la part de marché pour pouvoir de marché"
+        },
+        "es": {
+          "name": "supuesto pérdida potencial de la ganancia por impuesto sobre la cuota de mercado para poder de mercado"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益潜在损失假设"
+        },
+        "ar": {
+          "name": "افتراض الخسارة المحتملة لكسب ضريبة الحصة السوقية في القوة السوقية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power assumption potential loss label",
       "description": "Potential loss of market power per year",
       "from": "market share tax gain for market power assumption potential loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Annahme potenzieller Verlust des Gewinns durch Marktanteilssteuer bei Marktmacht",
+          "description": "Potenzieller Verlust durch Marktmacht pro Jahr"
+        },
+        "it": {
+          "name": "etichetta dell'ipotesi perdita potenziale del guadagno da imposta sulla quota di mercato per potere di mercato",
+          "description": "Perdita potenziale annua da potere di mercato"
+        },
+        "fr": {
+          "name": "libellé de l'hypothèse perte potentielle du gain par impôt sur la part de marché pour pouvoir de marché",
+          "description": "Perte potentielle due au pouvoir de marché par an"
+        },
+        "es": {
+          "name": "etiqueta del supuesto pérdida potencial de la ganancia por impuesto sobre la cuota de mercado para poder de mercado",
+          "description": "Pérdida potencial por poder de mercado al año"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益潜在损失假设标签",
+          "description": "市场支配力每年的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية افتراض الخسارة المحتملة لكسب ضريبة الحصة السوقية في القوة السوقية",
+          "description": "الخسارة المحتملة السنوية الناجمة عن القوة السوقية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power assumption potential loss hint",
       "description": "Trillion EUR per year, the number of the start page table: about 1.45 % of the world GDP of 110.05 trillion as deadweight loss of the markups; the GDP is the IMF number of 2024 {source:IMF World Economic Outlook 2024}. The loss calculator of market power explains how the loss is built.",
       "from": "market share tax gain for market power assumption potential loss",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Annahme potenzieller Verlust des Gewinns durch Marktanteilssteuer bei Marktmacht",
+          "description": "Billionen EUR pro Jahr, die Zahl der Tabelle der Startseite: etwa 1,45 % des Welt-BIP von 110,05 Billionen als Wohlfahrtsverlust der Preisaufschläge; das BIP ist die Zahl des IWF für 2024 {source:IWF-Weltwirtschaftsausblick 2024}. Der Rechner für den Verlust durch Marktmacht erklärt, wie sich der Verlust zusammensetzt."
+        },
+        "it": {
+          "name": "suggerimento dell'ipotesi perdita potenziale del guadagno da imposta sulla quota di mercato per potere di mercato",
+          "description": "Mila miliardi di EUR all'anno, il numero della tabella della pagina iniziale: circa l'1,45 % del PIL mondiale di 110,05 mila miliardi come perdita secca dei ricarichi; il PIL è il dato dell'FMI per il 2024 {source:FMI Prospettive dell'economia mondiale 2024}. Il calcolatore della perdita da potere di mercato spiega come si compone la perdita."
+        },
+        "fr": {
+          "name": "indication de l'hypothèse perte potentielle du gain par impôt sur la part de marché pour pouvoir de marché",
+          "description": "Billions d'EUR par an, le nombre du tableau de la page d'accueil : environ 1,45 % du PIB mondial de 110,05 billions comme perte sèche des marges ; le PIB est le chiffre du FMI pour 2024 {source:FMI Perspectives de l'économie mondiale 2024}. Le calculateur de la perte due au pouvoir de marché explique comment la perte se compose."
+        },
+        "es": {
+          "name": "indicación del supuesto pérdida potencial de la ganancia por impuesto sobre la cuota de mercado para poder de mercado",
+          "description": "Billones de EUR al año, el número de la tabla de la página de inicio: alrededor del 1,45 % del PIB mundial de 110,05 billones como pérdida de peso muerto de los márgenes; el PIB es la cifra del FMI de 2024 {source:FMI Perspectivas de la economía mundial 2024}. La calculadora de la pérdida por poder de mercado explica cómo se compone la pérdida."
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益潜在损失假设提示",
+          "description": "万亿 EUR/年，即首页表格中的数字：约为 110.05 万亿世界国内生产总值的 1.45%，作为加价造成的无谓损失；国内生产总值采用国际货币基金组织 2024 年的数字 {source:国际货币基金组织《世界经济展望》2024}。市场支配力损失计算器解释了该损失的构成。"
+        },
+        "ar": {
+          "name": "تلميح افتراض الخسارة المحتملة لكسب ضريبة الحصة السوقية في القوة السوقية",
+          "description": "تريليون EUR سنويًا، وهو رقم جدول الصفحة الرئيسية: نحو 1.45 % من الناتج المحلي الإجمالي العالمي البالغ 110.05 تريليون بوصفها خسارة الوزن الميت الناتجة عن هوامش الربح؛ والناتج المحلي الإجمالي هو رقم صندوق النقد الدولي لعام 2024 {source:صندوق النقد الدولي - آفاق الاقتصاد العالمي 2024}. وتشرح حاسبة الخسارة بسبب القوة السوقية كيف تتكوّن الخسارة."
+        }
+      }
     },
     {
       "name": "market share tax gain for market power columns",
       "from": "market share tax gain for market power",
       "verb": "has a",
-      "to": "calculator result column"
+      "to": "calculator result column",
+      "translations": {
+        "de": {
+          "name": "Spalten des Gewinns durch Marktanteilssteuer bei Marktmacht"
+        },
+        "it": {
+          "name": "colonne del guadagno da imposta sulla quota di mercato per potere di mercato"
+        },
+        "fr": {
+          "name": "colonnes du gain par impôt sur la part de marché pour pouvoir de marché"
+        },
+        "es": {
+          "name": "columnas de la ganancia por impuesto sobre la cuota de mercado para poder de mercado"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益列"
+        },
+        "ar": {
+          "name": "أعمدة كسب ضريبة الحصة السوقية في القوة السوقية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power columns label",
       "description": "How the gain is built",
       "from": "market share tax gain for market power columns",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Spalten des Gewinns durch Marktanteilssteuer bei Marktmacht",
+          "description": "Wie sich der Gewinn zusammensetzt"
+        },
+        "it": {
+          "name": "etichetta delle colonne del guadagno da imposta sulla quota di mercato per potere di mercato",
+          "description": "Come si compone il guadagno"
+        },
+        "fr": {
+          "name": "libellé des colonnes du gain par impôt sur la part de marché pour pouvoir de marché",
+          "description": "Comment le gain se compose"
+        },
+        "es": {
+          "name": "etiqueta de las columnas de la ganancia por impuesto sobre la cuota de mercado para poder de mercado",
+          "description": "Cómo se compone la ganancia"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益列标签",
+          "description": "增益的构成"
+        },
+        "ar": {
+          "name": "تسمية أعمدة كسب ضريبة الحصة السوقية في القوة السوقية",
+          "description": "كيف يتكوّن الكسب"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power column annual",
       "from": "market share tax gain for market power columns",
       "verb": "has a",
-      "to": "annual"
+      "to": "annual",
+      "translations": {
+        "de": {
+          "name": "Spalte jährlich des Gewinns durch Marktanteilssteuer bei Marktmacht"
+        },
+        "it": {
+          "name": "colonna annuale del guadagno da imposta sulla quota di mercato per potere di mercato"
+        },
+        "fr": {
+          "name": "colonne annuelle du gain par impôt sur la part de marché pour pouvoir de marché"
+        },
+        "es": {
+          "name": "columna anual de la ganancia por impuesto sobre la cuota de mercado para poder de mercado"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益年度列"
+        },
+        "ar": {
+          "name": "العمود السنوي لكسب ضريبة الحصة السوقية في القوة السوقية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power row groups",
       "from": "market share tax gain for market power",
       "verb": "has a",
-      "to": "calculator row group"
+      "to": "calculator row group",
+      "translations": {
+        "de": {
+          "name": "Zeilengruppen des Gewinns durch Marktanteilssteuer bei Marktmacht"
+        },
+        "it": {
+          "name": "gruppi di righe del guadagno da imposta sulla quota di mercato per potere di mercato"
+        },
+        "fr": {
+          "name": "groupes de lignes du gain par impôt sur la part de marché pour pouvoir de marché"
+        },
+        "es": {
+          "name": "grupos de filas de la ganancia por impuesto sobre la cuota de mercado para poder de mercado"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益行组"
+        },
+        "ar": {
+          "name": "مجموعات الصفوف لكسب ضريبة الحصة السوقية في القوة السوقية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power rows reduction",
       "from": "market share tax gain for market power row groups",
       "verb": "has a",
-      "to": "reduction"
+      "to": "reduction",
+      "translations": {
+        "de": {
+          "name": "Zeilen Reduktion des Gewinns durch Marktanteilssteuer bei Marktmacht"
+        },
+        "it": {
+          "name": "righe riduzione del guadagno da imposta sulla quota di mercato per potere di mercato"
+        },
+        "fr": {
+          "name": "lignes réduction du gain par impôt sur la part de marché pour pouvoir de marché"
+        },
+        "es": {
+          "name": "filas reducción de la ganancia por impuesto sobre la cuota de mercado para poder de mercado"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益削减行"
+        },
+        "ar": {
+          "name": "صفوف التخفيض لكسب ضريبة الحصة السوقية في القوة السوقية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power rows reduction label",
       "description": "Share of the loss that the tax avoids",
       "from": "market share tax gain for market power rows reduction",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeilen Reduktion des Gewinns durch Marktanteilssteuer bei Marktmacht",
+          "description": "Anteil des Verlusts, den die Steuer vermeidet"
+        },
+        "it": {
+          "name": "etichetta delle righe riduzione del guadagno da imposta sulla quota di mercato per potere di mercato",
+          "description": "Quota della perdita che l'imposta evita"
+        },
+        "fr": {
+          "name": "libellé des lignes réduction du gain par impôt sur la part de marché pour pouvoir de marché",
+          "description": "Part de la perte que l'impôt évite"
+        },
+        "es": {
+          "name": "etiqueta de las filas reducción de la ganancia por impuesto sobre la cuota de mercado para poder de mercado",
+          "description": "Parte de la pérdida que el impuesto evita"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益削减行标签",
+          "description": "该税所避免的损失份额"
+        },
+        "ar": {
+          "name": "تسمية صفوف التخفيض لكسب ضريبة الحصة السوقية في القوة السوقية",
+          "description": "حصة الخسارة التي تتجنبها الضريبة"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power row coverage",
       "from": "market share tax gain for market power rows reduction",
       "verb": "has a",
-      "to": "market share tax coverage"
+      "to": "market share tax coverage",
+      "translations": {
+        "de": {
+          "name": "Zeile Abdeckung des Gewinns durch Marktanteilssteuer bei Marktmacht"
+        },
+        "it": {
+          "name": "riga grado di copertura del guadagno da imposta sulla quota di mercato per potere di mercato"
+        },
+        "fr": {
+          "name": "ligne couverture du gain par impôt sur la part de marché pour pouvoir de marché"
+        },
+        "es": {
+          "name": "fila cobertura de la ganancia por impuesto sobre la cuota de mercado para poder de mercado"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益覆盖率行"
+        },
+        "ar": {
+          "name": "صف التغطية لكسب ضريبة الحصة السوقية في القوة السوقية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power row coverage label",
       "description": "Coverage",
       "from": "market share tax gain for market power row coverage",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile Abdeckung des Gewinns durch Marktanteilssteuer bei Marktmacht",
+          "description": "Abdeckung"
+        },
+        "it": {
+          "name": "etichetta della riga grado di copertura del guadagno da imposta sulla quota di mercato per potere di mercato",
+          "description": "Grado di copertura"
+        },
+        "fr": {
+          "name": "libellé de la ligne couverture du gain par impôt sur la part de marché pour pouvoir de marché",
+          "description": "Couverture"
+        },
+        "es": {
+          "name": "etiqueta de la fila cobertura de la ganancia por impuesto sobre la cuota de mercado para poder de mercado",
+          "description": "Cobertura"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益覆盖率行标签",
+          "description": "覆盖率"
+        },
+        "ar": {
+          "name": "تسمية صف التغطية لكسب ضريبة الحصة السوقية في القوة السوقية",
+          "description": "التغطية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power row effect",
       "from": "market share tax gain for market power rows reduction",
       "verb": "has a",
-      "to": "market share tax effect"
+      "to": "market share tax effect",
+      "translations": {
+        "de": {
+          "name": "Zeile Effekt des Gewinns durch Marktanteilssteuer bei Marktmacht"
+        },
+        "it": {
+          "name": "riga effetto del guadagno da imposta sulla quota di mercato per potere di mercato"
+        },
+        "fr": {
+          "name": "ligne effet du gain par impôt sur la part de marché pour pouvoir de marché"
+        },
+        "es": {
+          "name": "fila efecto de la ganancia por impuesto sobre la cuota de mercado para poder de mercado"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益效应行"
+        },
+        "ar": {
+          "name": "صف الأثر لكسب ضريبة الحصة السوقية في القوة السوقية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power row effect label",
       "description": "Effect",
       "from": "market share tax gain for market power row effect",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile Effekt des Gewinns durch Marktanteilssteuer bei Marktmacht",
+          "description": "Effekt"
+        },
+        "it": {
+          "name": "etichetta della riga effetto del guadagno da imposta sulla quota di mercato per potere di mercato",
+          "description": "Effetto"
+        },
+        "fr": {
+          "name": "libellé de la ligne effet du gain par impôt sur la part de marché pour pouvoir de marché",
+          "description": "Effet"
+        },
+        "es": {
+          "name": "etiqueta de la fila efecto de la ganancia por impuesto sobre la cuota de mercado para poder de mercado",
+          "description": "Efecto"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益效应行标签",
+          "description": "效应"
+        },
+        "ar": {
+          "name": "تسمية صف الأثر لكسب ضريبة الحصة السوقية في القوة السوقية",
+          "description": "الأثر"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power row effect order",
       "from": "market share tax gain for market power row effect",
       "verb": "is follower of",
-      "to": "market share tax gain for market power row coverage"
+      "to": "market share tax gain for market power row coverage",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeile Effekt des Gewinns durch Marktanteilssteuer bei Marktmacht"
+        },
+        "it": {
+          "name": "ordine della riga effetto del guadagno da imposta sulla quota di mercato per potere di mercato"
+        },
+        "fr": {
+          "name": "ordre de la ligne effet du gain par impôt sur la part de marché pour pouvoir de marché"
+        },
+        "es": {
+          "name": "orden de la fila efecto de la ganancia por impuesto sobre la cuota de mercado para poder de mercado"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益效应行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صف الأثر لكسب ضريبة الحصة السوقية في القوة السوقية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power row reach",
       "from": "market share tax gain for market power rows reduction",
       "verb": "has a",
-      "to": "market share tax reach"
+      "to": "market share tax reach",
+      "translations": {
+        "de": {
+          "name": "Zeile Reichweite des Gewinns durch Marktanteilssteuer bei Marktmacht"
+        },
+        "it": {
+          "name": "riga portata del guadagno da imposta sulla quota di mercato per potere di mercato"
+        },
+        "fr": {
+          "name": "ligne portée du gain par impôt sur la part de marché pour pouvoir de marché"
+        },
+        "es": {
+          "name": "fila alcance de la ganancia por impuesto sobre la cuota de mercado para poder de mercado"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益实施范围行"
+        },
+        "ar": {
+          "name": "صف نطاق التطبيق لكسب ضريبة الحصة السوقية في القوة السوقية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power row reach label",
       "description": "Reach",
       "from": "market share tax gain for market power row reach",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile Reichweite des Gewinns durch Marktanteilssteuer bei Marktmacht",
+          "description": "Reichweite"
+        },
+        "it": {
+          "name": "etichetta della riga portata del guadagno da imposta sulla quota di mercato per potere di mercato",
+          "description": "Portata"
+        },
+        "fr": {
+          "name": "libellé de la ligne portée du gain par impôt sur la part de marché pour pouvoir de marché",
+          "description": "Portée"
+        },
+        "es": {
+          "name": "etiqueta de la fila alcance de la ganancia por impuesto sobre la cuota de mercado para poder de mercado",
+          "description": "Alcance"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益实施范围行标签",
+          "description": "实施范围"
+        },
+        "ar": {
+          "name": "تسمية صف نطاق التطبيق لكسب ضريبة الحصة السوقية في القوة السوقية",
+          "description": "نطاق التطبيق"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power row reach order",
       "from": "market share tax gain for market power row reach",
       "verb": "is follower of",
-      "to": "market share tax gain for market power row effect"
+      "to": "market share tax gain for market power row effect",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeile Reichweite des Gewinns durch Marktanteilssteuer bei Marktmacht"
+        },
+        "it": {
+          "name": "ordine della riga portata del guadagno da imposta sulla quota di mercato per potere di mercato"
+        },
+        "fr": {
+          "name": "ordre de la ligne portée du gain par impôt sur la part de marché pour pouvoir de marché"
+        },
+        "es": {
+          "name": "orden de la fila alcance de la ganancia por impuesto sobre la cuota de mercado para poder de mercado"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益实施范围行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صف نطاق التطبيق لكسب ضريبة الحصة السوقية في القوة السوقية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power row loss reduction",
       "from": "market share tax gain for market power rows reduction",
       "verb": "has a",
-      "to": "market share tax loss reduction"
+      "to": "market share tax loss reduction",
+      "translations": {
+        "de": {
+          "name": "Zeile Verlustreduktion des Gewinns durch Marktanteilssteuer bei Marktmacht"
+        },
+        "it": {
+          "name": "riga riduzione della perdita del guadagno da imposta sulla quota di mercato per potere di mercato"
+        },
+        "fr": {
+          "name": "ligne réduction de la perte du gain par impôt sur la part de marché pour pouvoir de marché"
+        },
+        "es": {
+          "name": "fila reducción de la pérdida de la ganancia por impuesto sobre la cuota de mercado para poder de mercado"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益损失削减行"
+        },
+        "ar": {
+          "name": "صف تخفيض الخسارة لكسب ضريبة الحصة السوقية في القوة السوقية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power row loss reduction label",
       "description": "Loss reduction",
       "from": "market share tax gain for market power row loss reduction",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile Verlustreduktion des Gewinns durch Marktanteilssteuer bei Marktmacht",
+          "description": "Verlustreduktion"
+        },
+        "it": {
+          "name": "etichetta della riga riduzione della perdita del guadagno da imposta sulla quota di mercato per potere di mercato",
+          "description": "Riduzione della perdita"
+        },
+        "fr": {
+          "name": "libellé de la ligne réduction de la perte du gain par impôt sur la part de marché pour pouvoir de marché",
+          "description": "Réduction de la perte"
+        },
+        "es": {
+          "name": "etiqueta de la fila reducción de la pérdida de la ganancia por impuesto sobre la cuota de mercado para poder de mercado",
+          "description": "Reducción de la pérdida"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益损失削减行标签",
+          "description": "损失削减"
+        },
+        "ar": {
+          "name": "تسمية صف تخفيض الخسارة لكسب ضريبة الحصة السوقية في القوة السوقية",
+          "description": "تخفيض الخسارة"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power row loss reduction hint",
       "description": "coverage times effect times reach; 30 % in the start page table",
       "from": "market share tax gain for market power row loss reduction",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile Verlustreduktion des Gewinns durch Marktanteilssteuer bei Marktmacht",
+          "description": "Abdeckung mal Effekt mal Reichweite; 30 % in der Tabelle der Startseite"
+        },
+        "it": {
+          "name": "suggerimento della riga riduzione della perdita del guadagno da imposta sulla quota di mercato per potere di mercato",
+          "description": "grado di copertura per effetto per portata; 30 % nella tabella della pagina iniziale"
+        },
+        "fr": {
+          "name": "indication de la ligne réduction de la perte du gain par impôt sur la part de marché pour pouvoir de marché",
+          "description": "couverture fois effet fois portée ; 30 % dans le tableau de la page d'accueil"
+        },
+        "es": {
+          "name": "indicación de la fila reducción de la pérdida de la ganancia por impuesto sobre la cuota de mercado para poder de mercado",
+          "description": "cobertura por efecto por alcance; 30 % en la tabla de la página de inicio"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益损失削减行提示",
+          "description": "覆盖率乘以效应乘以实施范围；首页表格中为 30%"
+        },
+        "ar": {
+          "name": "تلميح صف تخفيض الخسارة لكسب ضريبة الحصة السوقية في القوة السوقية",
+          "description": "التغطية مضروبةً في الأثر مضروبًا في نطاق التطبيق؛ 30 % في جدول الصفحة الرئيسية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power row loss reduction highlight",
       "from": "market share tax gain for market power row loss reduction",
       "verb": "has a",
-      "to": "calculator highlight"
+      "to": "calculator highlight",
+      "translations": {
+        "de": {
+          "name": "Hervorhebung der Zeile Verlustreduktion des Gewinns durch Marktanteilssteuer bei Marktmacht"
+        },
+        "it": {
+          "name": "evidenziazione della riga riduzione della perdita del guadagno da imposta sulla quota di mercato per potere di mercato"
+        },
+        "fr": {
+          "name": "mise en évidence de la ligne réduction de la perte du gain par impôt sur la part de marché pour pouvoir de marché"
+        },
+        "es": {
+          "name": "resaltado de la fila reducción de la pérdida de la ganancia por impuesto sobre la cuota de mercado para poder de mercado"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益损失削减行突出显示"
+        },
+        "ar": {
+          "name": "إبراز صف تخفيض الخسارة لكسب ضريبة الحصة السوقية في القوة السوقية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power row loss reduction order",
       "from": "market share tax gain for market power row loss reduction",
       "verb": "is follower of",
-      "to": "market share tax gain for market power row reach"
+      "to": "market share tax gain for market power row reach",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeile Verlustreduktion des Gewinns durch Marktanteilssteuer bei Marktmacht"
+        },
+        "it": {
+          "name": "ordine della riga riduzione della perdita del guadagno da imposta sulla quota di mercato per potere di mercato"
+        },
+        "fr": {
+          "name": "ordre de la ligne réduction de la perte du gain par impôt sur la part de marché pour pouvoir de marché"
+        },
+        "es": {
+          "name": "orden de la fila reducción de la pérdida de la ganancia por impuesto sobre la cuota de mercado para poder de mercado"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益损失削减行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صف تخفيض الخسارة لكسب ضريبة الحصة السوقية في القوة السوقية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power rows gain",
       "from": "market share tax gain for market power row groups",
       "verb": "has a",
-      "to": "gain"
+      "to": "gain",
+      "translations": {
+        "de": {
+          "name": "Zeilen Gewinn des Gewinns durch Marktanteilssteuer bei Marktmacht"
+        },
+        "it": {
+          "name": "righe guadagno del guadagno da imposta sulla quota di mercato per potere di mercato"
+        },
+        "fr": {
+          "name": "lignes gain du gain par impôt sur la part de marché pour pouvoir de marché"
+        },
+        "es": {
+          "name": "filas ganancia de la ganancia por impuesto sobre la cuota de mercado para poder de mercado"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益增益行"
+        },
+        "ar": {
+          "name": "صفوف الكسب لكسب ضريبة الحصة السوقية في القوة السوقية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power rows gain label",
       "description": "Gain per year",
       "from": "market share tax gain for market power rows gain",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeilen Gewinn des Gewinns durch Marktanteilssteuer bei Marktmacht",
+          "description": "Gewinn pro Jahr"
+        },
+        "it": {
+          "name": "etichetta delle righe guadagno del guadagno da imposta sulla quota di mercato per potere di mercato",
+          "description": "Guadagno annuo"
+        },
+        "fr": {
+          "name": "libellé des lignes gain du gain par impôt sur la part de marché pour pouvoir de marché",
+          "description": "Gain par an"
+        },
+        "es": {
+          "name": "etiqueta de las filas ganancia de la ganancia por impuesto sobre la cuota de mercado para poder de mercado",
+          "description": "Ganancia por año"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益增益行标签",
+          "description": "每年增益"
+        },
+        "ar": {
+          "name": "تسمية صفوف الكسب لكسب ضريبة الحصة السوقية في القوة السوقية",
+          "description": "الكسب السنوي"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power rows gain order",
       "from": "market share tax gain for market power rows gain",
       "verb": "is follower of",
-      "to": "market share tax gain for market power rows reduction"
+      "to": "market share tax gain for market power rows reduction",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeilen Gewinn des Gewinns durch Marktanteilssteuer bei Marktmacht"
+        },
+        "it": {
+          "name": "ordine delle righe guadagno del guadagno da imposta sulla quota di mercato per potere di mercato"
+        },
+        "fr": {
+          "name": "ordre des lignes gain du gain par impôt sur la part de marché pour pouvoir de marché"
+        },
+        "es": {
+          "name": "orden de las filas ganancia de la ganancia por impuesto sobre la cuota de mercado para poder de mercado"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益增益行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صفوف الكسب لكسب ضريبة الحصة السوقية في القوة السوقية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power row potential loss",
       "from": "market share tax gain for market power rows gain",
       "verb": "has a",
-      "to": "potential loss"
+      "to": "potential loss",
+      "translations": {
+        "de": {
+          "name": "Zeile potenzieller Verlust des Gewinns durch Marktanteilssteuer bei Marktmacht"
+        },
+        "it": {
+          "name": "riga perdita potenziale del guadagno da imposta sulla quota di mercato per potere di mercato"
+        },
+        "fr": {
+          "name": "ligne perte potentielle du gain par impôt sur la part de marché pour pouvoir de marché"
+        },
+        "es": {
+          "name": "fila pérdida potencial de la ganancia por impuesto sobre la cuota de mercado para poder de mercado"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益潜在损失行"
+        },
+        "ar": {
+          "name": "صف الخسارة المحتملة لكسب ضريبة الحصة السوقية في القوة السوقية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power row potential loss label",
       "description": "Potential loss of market power",
       "from": "market share tax gain for market power row potential loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile potenzieller Verlust des Gewinns durch Marktanteilssteuer bei Marktmacht",
+          "description": "Potenzieller Verlust durch Marktmacht"
+        },
+        "it": {
+          "name": "etichetta della riga perdita potenziale del guadagno da imposta sulla quota di mercato per potere di mercato",
+          "description": "Perdita potenziale da potere di mercato"
+        },
+        "fr": {
+          "name": "libellé de la ligne perte potentielle du gain par impôt sur la part de marché pour pouvoir de marché",
+          "description": "Perte potentielle due au pouvoir de marché"
+        },
+        "es": {
+          "name": "etiqueta de la fila pérdida potencial de la ganancia por impuesto sobre la cuota de mercado para poder de mercado",
+          "description": "Pérdida potencial por poder de mercado"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益潜在损失行标签",
+          "description": "市场支配力的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية صف الخسارة المحتملة لكسب ضريبة الحصة السوقية في القوة السوقية",
+          "description": "الخسارة المحتملة الناجمة عن القوة السوقية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power row potential gain",
       "from": "market share tax gain for market power rows gain",
       "verb": "has a",
-      "to": "potential gain"
+      "to": "potential gain",
+      "translations": {
+        "de": {
+          "name": "Zeile potenzieller Gewinn des Gewinns durch Marktanteilssteuer bei Marktmacht"
+        },
+        "it": {
+          "name": "riga guadagno potenziale del guadagno da imposta sulla quota di mercato per potere di mercato"
+        },
+        "fr": {
+          "name": "ligne gain potentiel du gain par impôt sur la part de marché pour pouvoir de marché"
+        },
+        "es": {
+          "name": "fila ganancia potencial de la ganancia por impuesto sobre la cuota de mercado para poder de mercado"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益潜在增益行"
+        },
+        "ar": {
+          "name": "صف الكسب المحتمل لكسب ضريبة الحصة السوقية في القوة السوقية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power row potential gain label",
       "description": "Potential gain of the market share tax",
       "from": "market share tax gain for market power row potential gain",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile potenzieller Gewinn des Gewinns durch Marktanteilssteuer bei Marktmacht",
+          "description": "Potenzieller Gewinn der Marktanteilssteuer"
+        },
+        "it": {
+          "name": "etichetta della riga guadagno potenziale del guadagno da imposta sulla quota di mercato per potere di mercato",
+          "description": "Guadagno potenziale dell'imposta sulla quota di mercato"
+        },
+        "fr": {
+          "name": "libellé de la ligne gain potentiel du gain par impôt sur la part de marché pour pouvoir de marché",
+          "description": "Gain potentiel de l'impôt sur la part de marché"
+        },
+        "es": {
+          "name": "etiqueta de la fila ganancia potencial de la ganancia por impuesto sobre la cuota de mercado para poder de mercado",
+          "description": "Ganancia potencial del impuesto sobre la cuota de mercado"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益潜在增益行标签",
+          "description": "市场份额税的潜在增益"
+        },
+        "ar": {
+          "name": "تسمية صف الكسب المحتمل لكسب ضريبة الحصة السوقية في القوة السوقية",
+          "description": "الكسب المحتمل لضريبة الحصة السوقية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power row potential gain hint",
       "description": "potential loss times loss reduction; 0.48 trillion EUR in the start page table",
       "from": "market share tax gain for market power row potential gain",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile potenzieller Gewinn des Gewinns durch Marktanteilssteuer bei Marktmacht",
+          "description": "potenzieller Verlust mal Verlustreduktion; 0,48 Billionen EUR in der Tabelle der Startseite"
+        },
+        "it": {
+          "name": "suggerimento della riga guadagno potenziale del guadagno da imposta sulla quota di mercato per potere di mercato",
+          "description": "perdita potenziale per riduzione della perdita; 0,48 mila miliardi di EUR nella tabella della pagina iniziale"
+        },
+        "fr": {
+          "name": "indication de la ligne gain potentiel du gain par impôt sur la part de marché pour pouvoir de marché",
+          "description": "perte potentielle fois réduction de la perte ; 0,48 billion d'EUR dans le tableau de la page d'accueil"
+        },
+        "es": {
+          "name": "indicación de la fila ganancia potencial de la ganancia por impuesto sobre la cuota de mercado para poder de mercado",
+          "description": "pérdida potencial por reducción de la pérdida; 0,48 billones de EUR en la tabla de la página de inicio"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益潜在增益行提示",
+          "description": "潜在损失乘以损失削减；首页表格中为 0.48 万亿 EUR"
+        },
+        "ar": {
+          "name": "تلميح صف الكسب المحتمل لكسب ضريبة الحصة السوقية في القوة السوقية",
+          "description": "الخسارة المحتملة مضروبةً في تخفيض الخسارة؛ 0.48 تريليون EUR في جدول الصفحة الرئيسية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power row potential gain highlight",
       "from": "market share tax gain for market power row potential gain",
       "verb": "has a",
-      "to": "calculator highlight"
+      "to": "calculator highlight",
+      "translations": {
+        "de": {
+          "name": "Hervorhebung der Zeile potenzieller Gewinn des Gewinns durch Marktanteilssteuer bei Marktmacht"
+        },
+        "it": {
+          "name": "evidenziazione della riga guadagno potenziale del guadagno da imposta sulla quota di mercato per potere di mercato"
+        },
+        "fr": {
+          "name": "mise en évidence de la ligne gain potentiel du gain par impôt sur la part de marché pour pouvoir de marché"
+        },
+        "es": {
+          "name": "resaltado de la fila ganancia potencial de la ganancia por impuesto sobre la cuota de mercado para poder de mercado"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益潜在增益行突出显示"
+        },
+        "ar": {
+          "name": "إبراز صف الكسب المحتمل لكسب ضريبة الحصة السوقية في القوة السوقية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power row potential gain order",
       "from": "market share tax gain for market power row potential gain",
       "verb": "is follower of",
-      "to": "market share tax gain for market power row potential loss"
+      "to": "market share tax gain for market power row potential loss",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeile potenzieller Gewinn des Gewinns durch Marktanteilssteuer bei Marktmacht"
+        },
+        "it": {
+          "name": "ordine della riga guadagno potenziale del guadagno da imposta sulla quota di mercato per potere di mercato"
+        },
+        "fr": {
+          "name": "ordre de la ligne gain potentiel du gain par impôt sur la part de marché pour pouvoir de marché"
+        },
+        "es": {
+          "name": "orden de la fila ganancia potencial de la ganancia por impuesto sobre la cuota de mercado para poder de mercado"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益潜在增益行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صف الكسب المحتمل لكسب ضريبة الحصة السوقية في القوة السوقية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power detail tables",
       "from": "market share tax gain for market power",
       "verb": "has a",
-      "to": "calculator detail table"
+      "to": "calculator detail table",
+      "translations": {
+        "de": {
+          "name": "Detailtabellen des Gewinns durch Marktanteilssteuer bei Marktmacht"
+        },
+        "it": {
+          "name": "tabelle di dettaglio del guadagno da imposta sulla quota di mercato per potere di mercato"
+        },
+        "fr": {
+          "name": "tableaux de détail du gain par impôt sur la part de marché pour pouvoir de marché"
+        },
+        "es": {
+          "name": "tablas de detalle de la ganancia por impuesto sobre la cuota de mercado para poder de mercado"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益明细表"
+        },
+        "ar": {
+          "name": "جداول التفاصيل لكسب ضريبة الحصة السوقية في القوة السوقية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power detail tables label",
       "description": "Formulas and sources",
       "from": "market share tax gain for market power detail tables",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Detailtabellen des Gewinns durch Marktanteilssteuer bei Marktmacht",
+          "description": "Formeln und Quellen"
+        },
+        "it": {
+          "name": "etichetta delle tabelle di dettaglio del guadagno da imposta sulla quota di mercato per potere di mercato",
+          "description": "Formule e fonti"
+        },
+        "fr": {
+          "name": "libellé des tableaux de détail du gain par impôt sur la part de marché pour pouvoir de marché",
+          "description": "Formules et sources"
+        },
+        "es": {
+          "name": "etiqueta de las tablas de detalle de la ganancia por impuesto sobre la cuota de mercado para poder de mercado",
+          "description": "Fórmulas y fuentes"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益明细表标签",
+          "description": "公式和来源"
+        },
+        "ar": {
+          "name": "تسمية جداول التفاصيل لكسب ضريبة الحصة السوقية في القوة السوقية",
+          "description": "الصيغ والمصادر"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power notes",
       "from": "market share tax gain for market power",
       "verb": "has a",
-      "to": "calculator note"
+      "to": "calculator note",
+      "translations": {
+        "de": {
+          "name": "Anmerkungen des Gewinns durch Marktanteilssteuer bei Marktmacht"
+        },
+        "it": {
+          "name": "note del guadagno da imposta sulla quota di mercato per potere di mercato"
+        },
+        "fr": {
+          "name": "notes du gain par impôt sur la part de marché pour pouvoir de marché"
+        },
+        "es": {
+          "name": "notas de la ganancia por impuesto sobre la cuota de mercado para poder de mercado"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益注释"
+        },
+        "ar": {
+          "name": "ملاحظات كسب ضريبة الحصة السوقية في القوة السوقية"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power notes label",
       "description": "Notes",
       "from": "market share tax gain for market power notes",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkungen des Gewinns durch Marktanteilssteuer bei Marktmacht",
+          "description": "Anmerkungen"
+        },
+        "it": {
+          "name": "etichetta delle note del guadagno da imposta sulla quota di mercato per potere di mercato",
+          "description": "Note"
+        },
+        "fr": {
+          "name": "libellé des notes du gain par impôt sur la part de marché pour pouvoir de marché",
+          "description": "Notes"
+        },
+        "es": {
+          "name": "etiqueta de las notas de la ganancia por impuesto sobre la cuota de mercado para poder de mercado",
+          "description": "Notas"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益注释标签",
+          "description": "注释"
+        },
+        "ar": {
+          "name": "تسمية ملاحظات كسب ضريبة الحصة السوقية في القوة السوقية",
+          "description": "ملاحظات"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power note threshold",
       "description": "Below a market share of 30 % in the smallest relevant market segment the ordinary tax legislation applies again, so that the tax tends to keep at least three competitors in every segment. The coverage counts only the loss in the segments above this threshold. The 30 % are the threshold of the concept paper, a policy choice and no measured number.",
       "from": "market share tax gain for market power notes",
       "verb": "has a",
-      "to": "market share threshold"
+      "to": "market share threshold",
+      "translations": {
+        "de": {
+          "name": "Anmerkung Schwelle des Gewinns durch Marktanteilssteuer bei Marktmacht",
+          "description": "Unterhalb eines Marktanteils von 30 % im kleinsten relevanten Marktsegment gilt wieder die ordentliche Steuergesetzgebung, sodass die Steuer tendenziell mindestens drei Wettbewerber in jedem Segment erhält. Die Abdeckung zählt nur den Verlust in den Segmenten oberhalb dieser Schwelle. Die 30 % sind die Schwelle des Konzeptpapiers, eine politische Entscheidung und keine gemessene Zahl."
+        },
+        "it": {
+          "name": "nota soglia del guadagno da imposta sulla quota di mercato per potere di mercato",
+          "description": "Al di sotto di una quota di mercato del 30 % nel più piccolo segmento di mercato rilevante si applica di nuovo la legislazione fiscale ordinaria, così che l'imposta tende a mantenere almeno tre concorrenti in ogni segmento. Il grado di copertura conta solo la perdita nei segmenti al di sopra di questa soglia. Il 30 % è la soglia del documento concettuale, una scelta politica e non un numero misurato."
+        },
+        "fr": {
+          "name": "note seuil du gain par impôt sur la part de marché pour pouvoir de marché",
+          "description": "En dessous d'une part de marché de 30 % dans le plus petit segment de marché pertinent, la législation fiscale ordinaire s'applique de nouveau, de sorte que l'impôt tend à maintenir au moins trois concurrents dans chaque segment. La couverture ne compte que la perte dans les segments au-dessus de ce seuil. Les 30 % sont le seuil de la note conceptuelle, un choix politique et non un nombre mesuré."
+        },
+        "es": {
+          "name": "nota umbral de la ganancia por impuesto sobre la cuota de mercado para poder de mercado",
+          "description": "Por debajo de una cuota de mercado del 30 % en el segmento de mercado relevante más pequeño vuelve a aplicarse la legislación fiscal ordinaria, de modo que el impuesto tiende a mantener al menos tres competidores en cada segmento. La cobertura solo cuenta la pérdida en los segmentos por encima de este umbral. El 30 % es el umbral del documento conceptual, una decisión política y no un número medido."
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益门槛注释",
+          "description": "在最小的相关细分市场中，市场份额低于 30% 时重新适用普通税法，使该税倾向于在每个细分市场中至少保留三个竞争者。覆盖率只计算高于该门槛的细分市场中的损失。30% 是概念文件中的门槛，是一项政策选择，而不是测量得出的数字。"
+        },
+        "ar": {
+          "name": "ملاحظة العتبة لكسب ضريبة الحصة السوقية في القوة السوقية",
+          "description": "دون حصة سوقية قدرها 30 % في أصغر شريحة سوقية ذات صلة يُعاد تطبيق التشريع الضريبي العادي، بحيث تميل الضريبة إلى الإبقاء على ثلاثة منافسين على الأقل في كل شريحة. ولا تحتسب التغطية إلا الخسارة في الشرائح التي تتجاوز هذه العتبة. ونسبة 30 % هي عتبة الورقة المفاهيمية، وهي خيار سياسي وليست رقمًا مقيسًا."
+        }
+      }
     },
     {
       "name": "market share tax gain for market power note threshold label",
       "description": "The threshold of the tax",
       "from": "market share tax gain for market power note threshold",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkung Schwelle des Gewinns durch Marktanteilssteuer bei Marktmacht",
+          "description": "Die Schwelle der Steuer"
+        },
+        "it": {
+          "name": "etichetta della nota soglia del guadagno da imposta sulla quota di mercato per potere di mercato",
+          "description": "La soglia dell'imposta"
+        },
+        "fr": {
+          "name": "libellé de la note seuil du gain par impôt sur la part de marché pour pouvoir de marché",
+          "description": "Le seuil de l'impôt"
+        },
+        "es": {
+          "name": "etiqueta de la nota umbral de la ganancia por impuesto sobre la cuota de mercado para poder de mercado",
+          "description": "El umbral del impuesto"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益门槛注释标签",
+          "description": "该税的门槛"
+        },
+        "ar": {
+          "name": "تسمية ملاحظة العتبة لكسب ضريبة الحصة السوقية في القوة السوقية",
+          "description": "عتبة الضريبة"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power note model limits",
       "description": "The three drivers are multiplied as if they were independent, and each is an own assumption without a study that measures it for a market share tax, so the gain is an order of magnitude. A size-dependent policy lowers the aggregate markup, but it also raises the misallocation between the firms {source:Edmond, Midrigan & Xu (2018)}; and a dominant firm could also lower its market share by a higher price, which would raise the loss. The effect assumes that the market share moves to competitors. The gain is the yearly gain once the tax is in place: the years until the markets have adjusted are not modelled, and the tax revenue is no gain, because it is a transfer and no avoided loss.",
       "from": "market share tax gain for market power notes",
       "verb": "has a",
-      "to": "model limits"
+      "to": "model limits",
+      "translations": {
+        "de": {
+          "name": "Anmerkung Grenzen des Modells des Gewinns durch Marktanteilssteuer bei Marktmacht",
+          "description": "Die drei Treiber werden multipliziert, als wären sie unabhängig, und jeder ist eine eigene Annahme ohne eine Studie, die ihn für eine Marktanteilssteuer misst, sodass der Gewinn eine Größenordnung ist. Eine größenabhängige Politik senkt den aggregierten Preisaufschlag, erhöht aber auch die Fehlallokation zwischen den Unternehmen {source:Edmond, Midrigan & Xu (2018)}; und ein marktbeherrschendes Unternehmen könnte seinen Marktanteil auch durch einen höheren Preis senken, was den Verlust erhöhen würde. Der Effekt nimmt an, dass der Marktanteil zu den Wettbewerbern wandert. Der Gewinn ist der jährliche Gewinn, sobald die Steuer gilt: Die Jahre, bis sich die Märkte angepasst haben, sind nicht modelliert, und die Steuereinnahmen sind kein Gewinn, weil sie ein Transfer und kein vermiedener Verlust sind."
+        },
+        "it": {
+          "name": "nota limiti del modello del guadagno da imposta sulla quota di mercato per potere di mercato",
+          "description": "I tre fattori vengono moltiplicati come se fossero indipendenti, e ciascuno è un'ipotesi propria senza uno studio che lo misuri per un'imposta sulla quota di mercato, quindi il guadagno è un ordine di grandezza. Una politica dipendente dalla dimensione riduce il ricarico aggregato, ma aumenta anche l'allocazione inefficiente tra le imprese {source:Edmond, Midrigan & Xu (2018)}; e un'impresa dominante potrebbe ridurre la sua quota di mercato anche con un prezzo più alto, il che aumenterebbe la perdita. L'effetto presuppone che la quota di mercato passi ai concorrenti. Il guadagno è il guadagno annuo una volta che l'imposta è in vigore: gli anni fino all'adeguamento dei mercati non sono modellati, e il gettito fiscale non è un guadagno, perché è un trasferimento e non una perdita evitata."
+        },
+        "fr": {
+          "name": "note limites du modèle du gain par impôt sur la part de marché pour pouvoir de marché",
+          "description": "Les trois facteurs sont multipliés comme s'ils étaient indépendants, et chacun est une hypothèse propre sans étude qui le mesure pour un impôt sur la part de marché, de sorte que le gain est un ordre de grandeur. Une politique dépendant de la taille abaisse la marge agrégée, mais elle augmente aussi la mauvaise allocation entre les entreprises {source:Edmond, Midrigan & Xu (2018)} ; et une entreprise dominante pourrait aussi réduire sa part de marché par un prix plus élevé, ce qui augmenterait la perte. L'effet suppose que la part de marché passe aux concurrents. Le gain est le gain annuel une fois l'impôt en place : les années jusqu'à l'adaptation des marchés ne sont pas modélisées, et les recettes fiscales ne sont pas un gain, car elles sont un transfert et non une perte évitée."
+        },
+        "es": {
+          "name": "nota límites del modelo de la ganancia por impuesto sobre la cuota de mercado para poder de mercado",
+          "description": "Los tres factores se multiplican como si fueran independientes, y cada uno es un supuesto propio sin un estudio que lo mida para un impuesto sobre la cuota de mercado, por lo que la ganancia es un orden de magnitud. Una política dependiente del tamaño reduce el margen agregado, pero también aumenta la mala asignación entre las empresas {source:Edmond, Midrigan & Xu (2018)}; y una empresa dominante también podría reducir su cuota de mercado con un precio más alto, lo que aumentaría la pérdida. El efecto supone que la cuota de mercado pasa a los competidores. La ganancia es la ganancia anual una vez que el impuesto está en vigor: los años hasta que los mercados se han ajustado no se modelan, y la recaudación fiscal no es una ganancia, porque es una transferencia y no una pérdida evitada."
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益模型局限注释",
+          "description": "这三个驱动因素被当作相互独立来相乘，而且每个都是自行设定的假设，没有研究针对市场份额税对其进行测量，因此该增益只是一个数量级。与企业规模挂钩的政策会降低总体加价，但也会加剧企业之间的错配 {source:Edmond, Midrigan & Xu (2018)}；此外，占支配地位的企业也可能通过提高价格来降低其市场份额，这会增加损失。效应假设市场份额转移给竞争对手。该增益是该税实施后的年度增益：市场完成调整之前的年份未被建模，而且税收收入不是增益，因为它是一种转移，而不是被避免的损失。"
+        },
+        "ar": {
+          "name": "ملاحظة حدود النموذج لكسب ضريبة الحصة السوقية في القوة السوقية",
+          "description": "تُضرب العوامل الثلاثة كما لو كانت مستقلة، وكل منها افتراض خاص من دون دراسة تقيسه لضريبة على الحصة السوقية، لذا لا يمثل الكسب إلا رتبة مقدار. إن سياسة مرتبطة بحجم الشركة تخفض هامش الربح الإجمالي، لكنها تزيد أيضًا سوء التخصيص بين الشركات {source:Edmond, Midrigan & Xu (2018)}؛ كما يمكن للشركة المهيمنة أن تخفض حصتها السوقية برفع السعر، مما يزيد الخسارة. ويفترض الأثر أن الحصة السوقية تنتقل إلى المنافسين. والكسب هو الكسب السنوي بعد تطبيق الضريبة: فالسنوات حتى تتكيف الأسواق غير مُنمذَجة، وإيرادات الضريبة ليست كسبًا، لأنها تحويل وليست خسارة متجنَّبة."
+        }
+      }
     },
     {
       "name": "market share tax gain for market power note model limits label",
       "description": "Model limits",
       "from": "market share tax gain for market power note model limits",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkung Grenzen des Modells des Gewinns durch Marktanteilssteuer bei Marktmacht",
+          "description": "Grenzen des Modells"
+        },
+        "it": {
+          "name": "etichetta della nota limiti del modello del guadagno da imposta sulla quota di mercato per potere di mercato",
+          "description": "Limiti del modello"
+        },
+        "fr": {
+          "name": "libellé de la note limites du modèle du gain par impôt sur la part de marché pour pouvoir de marché",
+          "description": "Limites du modèle"
+        },
+        "es": {
+          "name": "etiqueta de la nota límites del modelo de la ganancia por impuesto sobre la cuota de mercado para poder de mercado",
+          "description": "Límites del modelo"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益模型局限注释标签",
+          "description": "模型局限"
+        },
+        "ar": {
+          "name": "تسمية ملاحظة حدود النموذج لكسب ضريبة الحصة السوقية في القوة السوقية",
+          "description": "حدود النموذج"
+        }
+      }
     },
     {
       "name": "market share tax gain for market power note model limits order",
       "from": "market share tax gain for market power note model limits",
       "verb": "is follower of",
-      "to": "market share tax gain for market power note threshold"
+      "to": "market share tax gain for market power note threshold",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Anmerkung Grenzen des Modells des Gewinns durch Marktanteilssteuer bei Marktmacht"
+        },
+        "it": {
+          "name": "ordine della nota limiti del modello del guadagno da imposta sulla quota di mercato per potere di mercato"
+        },
+        "fr": {
+          "name": "ordre de la note limites du modèle du gain par impôt sur la part de marché pour pouvoir de marché"
+        },
+        "es": {
+          "name": "orden de la nota límites del modelo de la ganancia por impuesto sobre la cuota de mercado para poder de mercado"
+        },
+        "zh": {
+          "name": "市场份额税对市场支配力的增益模型局限注释顺序"
+        },
+        "ar": {
+          "name": "ترتيب ملاحظة حدود النموذج لكسب ضريبة الحصة السوقية في القوة السوقية"
+        }
+      }
     }
   ],
   "formulas": [
@@ -892,14 +2778,66 @@
         "market share tax coverage",
         "market share tax effect",
         "market share tax reach"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel der Verlustreduktion durch die Marktanteilssteuer",
+          "description": "der Anteil des potenziellen Verlusts durch Marktmacht, den die Marktanteilssteuer vermeidet: der Anteil des Wohlfahrtsverlusts in den Segmenten oberhalb der Marktanteilsschwelle mal den Anteil davon, den die Steuer dort beseitigt, mal den Anteil der Weltwirtschaft, der die Steuer erhebt"
+        },
+        "it": {
+          "name": "formula della riduzione della perdita tramite l'imposta sulla quota di mercato",
+          "description": "la quota della perdita potenziale da potere di mercato che l'imposta sulla quota di mercato evita: la quota della perdita secca nei segmenti al di sopra della soglia della quota di mercato per la quota di essa che l'imposta vi elimina per la quota dell'economia mondiale che applica l'imposta"
+        },
+        "fr": {
+          "name": "formule de la réduction de la perte par l'impôt sur la part de marché",
+          "description": "la part de la perte potentielle due au pouvoir de marché que l'impôt sur la part de marché évite : la part de la perte sèche dans les segments au-dessus du seuil de part de marché fois la part de celle-ci que l'impôt y supprime fois la part de l'économie mondiale qui prélève l'impôt"
+        },
+        "es": {
+          "name": "fórmula de la reducción de la pérdida por el impuesto sobre la cuota de mercado",
+          "description": "la parte de la pérdida potencial por poder de mercado que el impuesto sobre la cuota de mercado evita: la parte de la pérdida de peso muerto en los segmentos por encima del umbral de cuota de mercado por la parte de ella que el impuesto elimina allí por la parte de la economía mundial que aplica el impuesto"
+        },
+        "zh": {
+          "name": "市场份额税损失削减公式",
+          "description": "市场份额税所避免的市场支配力潜在损失的份额：高于市场份额门槛的细分市场中的无谓损失份额，乘以该税在那里消除的份额，再乘以征收该税的世界经济份额"
+        },
+        "ar": {
+          "name": "صيغة تخفيض الخسارة بضريبة الحصة السوقية",
+          "description": "حصة الخسارة المحتملة الناجمة عن القوة السوقية التي تتجنبها ضريبة الحصة السوقية: حصة خسارة الوزن الميت في الشرائح التي تتجاوز عتبة الحصة السوقية مضروبةً في الحصة التي تزيلها الضريبة منها هناك مضروبةً في حصة الاقتصاد العالمي التي تفرض الضريبة"
+        }
+      }
     },
     {
       "name": "market share tax gain formula",
       "description": "the potential gain of the market share tax in trillion EUR per year: the potential loss of market power times the share of it that the tax avoids, so that the gain is stated in the unit of the loss and is never bigger than the loss",
       "expression": "\"potential gain\",\"trillion\",\"EUR\" = \"potential loss\",\"trillion\",\"EUR\" * \"market share tax loss reduction\",\"percent\"",
       "latex": "\\text{potential gain} = \\text{potential loss} \\cdot \\text{market share tax loss reduction}",
-      "assigned_word": "market share tax loss reduction"
+      "assigned_word": "market share tax loss reduction",
+      "translations": {
+        "de": {
+          "name": "Formel des Gewinns der Marktanteilssteuer",
+          "description": "der potenzielle Gewinn der Marktanteilssteuer in Billionen EUR pro Jahr: der potenzielle Verlust durch Marktmacht mal den Anteil davon, den die Steuer vermeidet, sodass der Gewinn in der Einheit des Verlusts angegeben wird und nie größer als der Verlust ist"
+        },
+        "it": {
+          "name": "formula del guadagno dell'imposta sulla quota di mercato",
+          "description": "il guadagno potenziale dell'imposta sulla quota di mercato in migliaia di miliardi di EUR all'anno: la perdita potenziale da potere di mercato per la quota di essa che l'imposta evita, così che il guadagno sia indicato nell'unità della perdita e non sia mai maggiore della perdita"
+        },
+        "fr": {
+          "name": "formule du gain de l'impôt sur la part de marché",
+          "description": "le gain potentiel de l'impôt sur la part de marché en billions d'EUR par an : la perte potentielle due au pouvoir de marché fois la part de celle-ci que l'impôt évite, de sorte que le gain soit indiqué dans l'unité de la perte et ne soit jamais supérieur à la perte"
+        },
+        "es": {
+          "name": "fórmula de la ganancia del impuesto sobre la cuota de mercado",
+          "description": "la ganancia potencial del impuesto sobre la cuota de mercado en billones de EUR al año: la pérdida potencial por poder de mercado por la parte de ella que el impuesto evita, de modo que la ganancia se indica en la unidad de la pérdida y nunca es mayor que la pérdida"
+        },
+        "zh": {
+          "name": "市场份额税增益公式",
+          "description": "市场份额税以每年万亿 EUR 计的潜在增益：市场支配力的潜在损失乘以该税所避免的份额，使增益以损失的单位表示，且永远不会大于损失"
+        },
+        "ar": {
+          "name": "صيغة كسب ضريبة الحصة السوقية",
+          "description": "الكسب المحتمل لضريبة الحصة السوقية بتريليونات EUR سنويًا: الخسارة المحتملة الناجمة عن القوة السوقية مضروبةً في الحصة التي تتجنبها الضريبة منها، بحيث يُذكر الكسب بوحدة الخسارة ولا يكون أبدًا أكبر من الخسارة"
+        }
+      }
     }
   ],
   "sources": [
@@ -922,7 +2860,33 @@
       "name": "OECD Two-Pillar Statement 2021",
       "description": "OECD/G20 Inclusive Framework on BEPS (8 October 2021): Statement on a Two-Pillar Solution to Address the Tax Challenges Arising from the Digitalisation of the Economy. Pillar Two: a global minimum tax rate of 15 percent for the multinational groups with a revenue of at least 750 million euros; 139 member jurisdictions have agreed to the statement as of 9 June 2023. The OECD press release of the same day names 136 countries and jurisdictions representing more than 90 percent of the global GDP.",
       "url": "https://www.oecd.org/tax/beps/statement-on-a-two-pillar-solution-to-address-the-tax-challenges-arising-from-the-digitalisation-of-the-economy-october-2021.pdf",
-      "type": "PDF"
+      "type": "PDF",
+      "translations": {
+        "de": {
+          "name": "OECD Two-Pillar Statement 2021",
+          "description": "OECD/G20 Inclusive Framework on BEPS (8. Oktober 2021): Statement on a Two-Pillar Solution to Address the Tax Challenges Arising from the Digitalisation of the Economy. Säule Zwei: ein globaler Mindeststeuersatz von 15 Prozent für die multinationalen Konzerne mit einem Umsatz von mindestens 750 Millionen Euro; 139 Mitgliedsjurisdiktionen haben der Erklärung zugestimmt (Stand 9. Juni 2023). Die Pressemitteilung der OECD vom selben Tag nennt 136 Länder und Jurisdiktionen, die mehr als 90 Prozent des globalen BIP repräsentieren."
+        },
+        "it": {
+          "name": "OECD Two-Pillar Statement 2021",
+          "description": "OECD/G20 Inclusive Framework on BEPS (8 ottobre 2021): Statement on a Two-Pillar Solution to Address the Tax Challenges Arising from the Digitalisation of the Economy. Secondo pilastro: un'aliquota d'imposta minima globale del 15 per cento per i gruppi multinazionali con ricavi di almeno 750 milioni di euro; 139 giurisdizioni membri hanno aderito alla dichiarazione (situazione al 9 giugno 2023). Il comunicato stampa dell'OCSE dello stesso giorno cita 136 paesi e giurisdizioni che rappresentano oltre il 90 per cento del PIL mondiale."
+        },
+        "fr": {
+          "name": "OECD Two-Pillar Statement 2021",
+          "description": "OECD/G20 Inclusive Framework on BEPS (8 octobre 2021) : Statement on a Two-Pillar Solution to Address the Tax Challenges Arising from the Digitalisation of the Economy. Pilier Deux : un taux d'imposition minimum mondial de 15 pour cent pour les groupes multinationaux dont le chiffre d'affaires atteint au moins 750 millions d'euros ; 139 juridictions membres ont adhéré à la déclaration au 9 juin 2023. Le communiqué de presse de l'OCDE du même jour cite 136 pays et juridictions représentant plus de 90 pour cent du PIB mondial."
+        },
+        "es": {
+          "name": "OECD Two-Pillar Statement 2021",
+          "description": "OECD/G20 Inclusive Framework on BEPS (8 de octubre de 2021): Statement on a Two-Pillar Solution to Address the Tax Challenges Arising from the Digitalisation of the Economy. Pilar Dos: un tipo impositivo mínimo global del 15 por ciento para los grupos multinacionales con unos ingresos de al menos 750 millones de euros; 139 jurisdicciones miembros se habían adherido a la declaración a 9 de junio de 2023. El comunicado de prensa de la OCDE del mismo día cita 136 países y jurisdicciones que representan más del 90 por ciento del PIB mundial."
+        },
+        "zh": {
+          "name": "OECD Two-Pillar Statement 2021",
+          "description": "OECD/G20 Inclusive Framework on BEPS（2021 年 10 月 8 日）：Statement on a Two-Pillar Solution to Address the Tax Challenges Arising from the Digitalisation of the Economy。支柱二：对收入至少 7.5 亿欧元的跨国集团实行 15% 的全球最低税率；截至 2023 年 6 月 9 日，已有 139 个成员辖区同意该声明。经合组织同日发布的新闻稿列出了 136 个国家和辖区，其国内生产总值占全球的 90% 以上。"
+        },
+        "ar": {
+          "name": "OECD Two-Pillar Statement 2021",
+          "description": "OECD/G20 Inclusive Framework on BEPS (8 أكتوبر 2021): Statement on a Two-Pillar Solution to Address the Tax Challenges Arising from the Digitalisation of the Economy. الركيزة الثانية: معدل ضريبة أدنى عالمي قدره 15 في المئة للمجموعات متعددة الجنسيات التي تبلغ إيراداتها 750 مليون يورو على الأقل؛ وقد وافقت 139 ولاية قضائية عضوًا على البيان حتى 9 يونيو 2023. ويذكر البيان الصحفي لمنظمة التعاون الاقتصادي والتنمية الصادر في اليوم نفسه 136 دولة وولاية قضائية تمثل أكثر من 90 في المئة من الناتج المحلي الإجمالي العالمي."
+        }
+      }
     }
   ],
   "values": [
@@ -998,6 +2962,14 @@
         "EUR"
       ],
       "description": "the potential loss of market power per year of the start page table, the world GDP of 110.047109 trillion times the assumed deadweight loss of the markups of 1.4539 percent of the GDP (problem_market_power.json); the loss calculator of market power explains it",
+      "translations": {
+        "de": {"description": "der potenzielle Verlust durch Marktmacht pro Jahr der Tabelle der Startseite, das Welt-BIP von 110,047109 Billionen mal den angenommenen Wohlfahrtsverlust der Preisaufschläge von 1,4539 Prozent des BIP (problem_market_power.json); der Rechner für den Verlust durch Marktmacht erklärt ihn"},
+        "it": {"description": "la perdita potenziale da potere di mercato all'anno della tabella della pagina iniziale, il PIL mondiale di 110,047109 migliaia di miliardi moltiplicato per la perdita secca ipotizzata dei ricarichi dell'1,4539 per cento del PIL (problem_market_power.json); il calcolatore della perdita da potere di mercato la spiega"},
+        "fr": {"description": "la perte potentielle due au pouvoir de marché par an du tableau de la page d'accueil, le PIB mondial de 110,047109 billions multiplié par la perte sèche supposée des marges de 1,4539 pour cent du PIB (problem_market_power.json) ; le calculateur de la perte due au pouvoir de marché l'explique"},
+        "es": {"description": "la pérdida potencial por poder de mercado al año de la tabla de la página de inicio, el PIB mundial de 110,047109 billones multiplicado por la pérdida de peso muerto supuesta de los márgenes del 1,4539 por ciento del PIB (problem_market_power.json); la calculadora de la pérdida por poder de mercado la explica"},
+        "zh": {"description": "首页表格中市场支配力每年的潜在损失，即 110.047109 万亿的世界 GDP 乘以假设的占 GDP 1.4539% 的加价无谓损失（problem_market_power.json）；市场支配力损失计算器对此作出解释"},
+        "ar": {"description": "الخسارة المحتملة السنوية بسبب القوة السوقية في جدول الصفحة الرئيسية، أي الناتج المحلي الإجمالي العالمي البالغ 110.047109 تريليون مضروبًا في خسارة الوزن الميت المفترضة الناتجة عن هوامش الربح والبالغة 1.4539 في المئة من الناتج المحلي الإجمالي (problem_market_power.json)؛ وتشرحها حاسبة الخسارة بسبب القوة السوقية"}
+      },
       "number": 1.6
     },
     {
@@ -1008,6 +2980,14 @@
         "percent"
       ],
       "description": "the share of the deadweight loss of the markups in the market segments above the market share threshold of 30 percent; an own assumption, because the rise of the markups is driven by the upper tail of the firms (De Loecker, Eeckhout & Unger 2020), but no study states the share above a market share threshold",
+      "translations": {
+        "de": {"description": "der Anteil des Wohlfahrtsverlusts der Preisaufschläge in den Marktsegmenten oberhalb der Marktanteilsschwelle von 30 Prozent; eine eigene Annahme, weil der Anstieg der Preisaufschläge vom oberen Rand der Unternehmen getrieben wird (De Loecker, Eeckhout & Unger 2020), aber keine Studie den Anteil oberhalb einer Marktanteilsschwelle nennt"},
+        "it": {"description": "la quota della perdita secca dei ricarichi nei segmenti di mercato al di sopra della soglia della quota di mercato del 30 per cento; un'ipotesi propria, perché l'aumento dei ricarichi è trainato dalla coda superiore delle imprese (De Loecker, Eeckhout & Unger 2020), ma nessuno studio indica la quota al di sopra di una soglia della quota di mercato"},
+        "fr": {"description": "la part de la perte sèche des marges dans les segments de marché au-dessus du seuil de part de marché de 30 pour cent ; une hypothèse propre, car la hausse des marges est portée par la queue supérieure de la distribution des entreprises (De Loecker, Eeckhout & Unger 2020), mais aucune étude n'indique la part au-dessus d'un seuil de part de marché"},
+        "es": {"description": "la parte de la pérdida de peso muerto de los márgenes en los segmentos de mercado por encima del umbral de cuota de mercado del 30 por ciento; un supuesto propio, porque el aumento de los márgenes lo impulsa la cola superior de las empresas (De Loecker, Eeckhout & Unger 2020), pero ningún estudio indica la parte por encima de un umbral de cuota de mercado"},
+        "zh": {"description": "加价造成的无谓损失中，处于高于 30% 市场份额门槛的细分市场的份额；这是自行假设，因为加价的上升由企业分布的上尾推动（De Loecker, Eeckhout & Unger 2020），但没有研究给出高于市场份额门槛的份额"},
+        "ar": {"description": "حصة خسارة الوزن الميت الناتجة عن هوامش الربح في شرائح السوق التي تتجاوز عتبة الحصة السوقية البالغة 30 في المئة؛ وهي افتراض خاص، لأن ارتفاع هوامش الربح تقوده الشريحة العليا من الشركات (De Loecker, Eeckhout & Unger 2020)، لكن لا تذكر أي دراسة الحصة التي تتجاوز عتبة للحصة السوقية"}
+      },
       "number": 0.75
     },
     {
@@ -1018,6 +2998,14 @@
         "percent"
       ],
       "description": "the share of the loss in the covered segments that the tax removes; an own assumption, half, because the aggregate markup causes about two thirds of the cost of the markups, but a size-dependent policy also raises the misallocation (Edmond, Midrigan & Xu)",
+      "translations": {
+        "de": {"description": "der Anteil des Verlusts in den abgedeckten Segmenten, den die Steuer beseitigt; eine eigene Annahme, die Hälfte, weil der aggregierte Preisaufschlag etwa zwei Drittel der Kosten der Preisaufschläge verursacht, eine größenabhängige Politik aber auch die Fehlallokation erhöht (Edmond, Midrigan & Xu)"},
+        "it": {"description": "la quota della perdita nei segmenti coperti che l'imposta elimina; un'ipotesi propria, la metà, perché il ricarico aggregato causa circa due terzi del costo dei ricarichi, ma una politica dipendente dalla dimensione aumenta anche l'allocazione inefficiente (Edmond, Midrigan & Xu)"},
+        "fr": {"description": "la part de la perte dans les segments couverts que l'impôt supprime ; une hypothèse propre, la moitié, car la marge agrégée cause environ deux tiers du coût des marges, mais une politique dépendant de la taille augmente aussi la mauvaise allocation (Edmond, Midrigan & Xu)"},
+        "es": {"description": "la parte de la pérdida en los segmentos cubiertos que el impuesto elimina; un supuesto propio, la mitad, porque el margen agregado causa alrededor de dos tercios del coste de los márgenes, pero una política dependiente del tamaño también aumenta la mala asignación (Edmond, Midrigan & Xu)"},
+        "zh": {"description": "该税在所覆盖的细分市场中消除的损失份额；这是自行假设，取一半，因为总体加价造成加价成本的约三分之二，但与企业规模挂钩的政策也会加剧错配（Edmond, Midrigan & Xu）"},
+        "ar": {"description": "حصة الخسارة في الشرائح المشمولة التي تزيلها الضريبة؛ وهي افتراض خاص بمقدار النصف، لأن هامش الربح الإجمالي يسبب نحو ثلثي تكلفة هوامش الربح، لكن السياسة المرتبطة بحجم الشركة تزيد أيضًا سوء التخصيص (Edmond, Midrigan & Xu)"}
+      },
       "number": 0.5
     },
     {
@@ -1028,6 +3016,14 @@
         "percent"
       ],
       "description": "the share of the world GDP in the countries that levy the tax; an own assumption, below the more than 90 percent of the world GDP of the countries that agreed to the global minimum tax in 2021 (OECD), because a market share tax also hits the national champions",
+      "translations": {
+        "de": {"description": "der Anteil des Welt-BIP in den Ländern, die die Steuer erheben; eine eigene Annahme, unter den mehr als 90 Prozent des Welt-BIP der Länder, die 2021 der globalen Mindeststeuer zugestimmt haben (OECD), weil eine Marktanteilssteuer auch die nationalen Champions trifft"},
+        "it": {"description": "la quota del PIL mondiale nei paesi che applicano l'imposta; un'ipotesi propria, inferiore alla quota di oltre il 90 per cento del PIL mondiale dei paesi che nel 2021 hanno concordato l'imposta minima globale (OECD), perché un'imposta sulla quota di mercato colpisce anche i campioni nazionali"},
+        "fr": {"description": "la part du PIB mondial dans les pays qui prélèvent l'impôt ; une hypothèse propre, inférieure aux plus de 90 pour cent du PIB mondial des pays qui ont convenu de l'impôt minimum mondial en 2021 (OECD), car un impôt sur la part de marché touche aussi les champions nationaux"},
+        "es": {"description": "la parte del PIB mundial en los países que aplican el impuesto; un supuesto propio, inferior a la parte de más del 90 por ciento del PIB mundial de los países que acordaron el impuesto mínimo global en 2021 (OECD), porque un impuesto sobre la cuota de mercado también afecta a los campeones nacionales"},
+        "zh": {"description": "征收该税的国家占世界 GDP 的份额；这是自行假设，低于 2021 年商定全球最低税的国家所占的 90% 以上的世界 GDP（OECD），因为市场份额税也会冲击本国龙头企业"},
+        "ar": {"description": "حصة الناتج المحلي الإجمالي العالمي في البلدان التي تفرض الضريبة؛ وهي افتراض خاص يقل عن حصة البلدان التي اتفقت على الضريبة الدنيا العالمية في 2021، والتي تتجاوز 90 في المئة من الناتج المحلي الإجمالي العالمي (OECD)، لأن ضريبة الحصة السوقية تصيب أيضًا الشركات الوطنية الرائدة"}
+      },
       "number": 0.8
     }
   ],

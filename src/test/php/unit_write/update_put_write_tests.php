@@ -36,8 +36,12 @@
 namespace Zukunft\ZukunftCom\test\php\unit_write;
 
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
+include_once html_paths::USER . 'user.php';
+include_once html_paths::USER . 'user_message.php';
+include_once html_paths::WORD . 'word.php';
 include_once paths::EXPORT . 'phrase_data.php';
 include_once paths::MODEL_FORMULA . 'formula.php';
 include_once paths::MODEL_HELPER . 'db_cache_page.php';
@@ -103,6 +107,9 @@ use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\phrase_types;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
+use Zukunft\ZukunftCom\main\php\web\user\user as user_ui;
+use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
+use Zukunft\ZukunftCom\main\php\web\word\word as word_ui;
 use Zukunft\ZukunftCom\test\php\const\files as test_files;
 use Zukunft\ZukunftCom\test\php\create\test_db_load;
 use Zukunft\ZukunftCom\test\php\const\formula_names;
@@ -262,7 +269,7 @@ class update_put_write_tests
 
         $test_name = 'the phrase data answer is cached before the put';
         $cac_page->save_html(self::TV_PAGE_URL, self::TV_HTML, $chk_msg);
-        $cac_key = db_cache_page::api_key(phrase_data::class, [url_var::ID => word_names::TEST_ADD_ID], $t->usr1->id());
+        $cac_key = db_cache_page::api_key(phrase_data::class, [url_var::ID => word_names::TEST_ADD_ID], $t->usr1->id(), languages::DEFAULT_ID);
         $cac_page->save_json($cac_key, self::TV_API_JSON, new DateTime(), $chk_msg);
         $t->assert($test_name, $cac_page->json_by_key($cac_key, $chk_msg), self::TV_API_JSON, test_base::TIMEOUT_LIMIT_DB);
 
@@ -397,6 +404,7 @@ class update_put_write_tests
         $this->run_npp_vote($t);
         $this->run_notes_and_sources($t);
         $this->run_language($t);
+        $this->run_language_form($t);
     }
 
     /**
@@ -1256,9 +1264,22 @@ class update_put_write_tests
         $chg_names = $this->message_names($this->message_triples($msg_trp, true));
         $chg_lst = $this->triples_by_name($chg_names, $std_msg);
 
+        // a failed earlier run may have left e.g. the exclusion of a column that the message links, which is removed,
+        // so that this run starts with the imported triples, and reported
+        $test_name = 'no own version of a triple is left by an earlier run';
+        $link_lst = $this->triples_by_name($this->linked_names($msg_new), $std_msg);
+        $left_names = $this->del_own_versions(array_merge($std_lst, $chg_lst, $link_lst), $usr);
+        $t->assert($test_name, $left_names, []);
+
         $test_name = 'the named triples of the message are not yet in the database';
         $shown = $this->shown_names($this->triples_by_name($this->message_names($msg_new), $chk_msg));
         $t->assert($test_name, $shown, [], test_base::TIMEOUT_LIMIT_DB);
+
+        // any other triple would stay excluded for the user, because the undo adds only the named triples again
+        $test_name = 'the message removes only the named triples';
+        $del_lst = $json[json_fields::BODY][json_fields::DELETE];
+        $t->assert($test_name, count($del_lst), count($std_ids));
+        $json[json_fields::BODY][json_fields::DELETE] = array_slice($del_lst, 0, count($std_ids));
 
         $test_name = 'put the changed triples';
         foreach ($std_ids as $pos => $id) {
@@ -1618,6 +1639,38 @@ class update_put_write_tests
             }
         }
         return $result;
+    }
+
+    /**
+     * remove what a user has changed or excluded of the given triples, so that a test starts with the imported triples
+     *
+     * @param triple[] $trp_lst the triples as another user has loaded them, with the id 0 if a name is no triple
+     * @param user $usr the user whose own versions are removed
+     * @return array the names of the triples whose own version has been removed, empty if none was left
+     */
+    private function del_own_versions(array $trp_lst, user $usr): array
+    {
+        $result = [];
+        $msg = new user_message($usr);
+        $ids = array_unique(array_filter($this->triple_ids($trp_lst)));
+        foreach ($this->triples_by_id($ids, $msg) as $trp) {
+            if ($trp->has_usr_cfg()) {
+                $result[] = $trp->name();
+                $trp->del_usr_cfg($msg);
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param array $trp_json_lst the triples of a message
+     * @return array the names of the phrases that the triples link
+     */
+    private function linked_names(array $trp_json_lst): array
+    {
+        $from_names = array_column($trp_json_lst, json_fields::EX_FROM);
+        $to_names = array_column($trp_json_lst, json_fields::EX_TO);
+        return array_unique(array_merge($from_names, $to_names));
     }
 
     /**
@@ -2087,7 +2140,7 @@ class update_put_write_tests
     /**
      * the save of the calculator editor on a page in German (q=de): the texts that the editor sends in German are
      * the translation of the user, the texts in the default language stay, and a phrase is found by its German name
-     * (docs/llm/log/2026-12-09_language_L4b.md)
+     * (docs/llm/dev-log/2026-12-09_language_L4b.md)
      * public to run the save in a language also alone from the selected tests
      *
      * @param test_cleanup $t the test environment with the test users
@@ -2160,6 +2213,17 @@ class update_put_write_tests
         $trp_en = new triple($t->usr1);
         $trp_en->load_by_id($trp->id(), $chk_msg);
         $t->assert_same($test_name, $trp_en->description, $trp_com);
+        $test_name = 'the cleared description on a page in German';
+        $clr_json = array_merge($trp_json, [json_fields::DESCRIPTION => '']);
+        $put_body = $upd->put($this->section_message(json_fields::TRIPLES, $clr_json), $msg_de);
+        $t->assert_msg($test_name, $msg_de, test_base::TIMEOUT_LIMIT_DB_MULTI);
+        $msg_de->reset();
+        $test_name = '... is confirmed as a change';
+        $t->assert($test_name, $put_body[json_fields::TRIPLES][0][json_fields::ACTION] ?? '', update_put::CHANGED);
+        $test_name = '... which removes the German description, so that the one in the default language is shown';
+        $trp_de = new triple($t->usr1);
+        $trp_de->load_by_id($trp->id(), $chk_de);
+        $t->assert_same($test_name, $trp_de->description, $trp_com);
         // negative: a page in English shows the English names, so a German name is unknown there
         $test_name = 'the German name of a word is not found on a page in English';
         $upd->put($this->section_message(json_fields::TRIPLES, $trp_json), $msg);
@@ -2181,6 +2245,20 @@ class update_put_write_tests
         $wrd_de = new word($t->usr1);
         $wrd_de->load_by_id($wrd->id(), $chk_de);
         $t->assert($test_name, $wrd_de->name(), $name_de);
+        $test_name = 'another user clears the own German name';
+        $wrd_json = [json_fields::ID => $wrd->id(), json_fields::NAME => ''];
+        $upd->put($this->section_message(json_fields::WORDS, $wrd_json), $msg_de2);
+        $t->assert_msg($test_name, $msg_de2, test_base::TIMEOUT_LIMIT_DB_MULTI);
+        $msg_de2->reset();
+        $test_name = '... and sees the German name of the owner again';
+        $wrd_de2 = new word($t->usr2);
+        $wrd_de2->load_by_id($wrd->id(), $chk_de2);
+        $t->assert($test_name, $wrd_de2->name(), $name_de, test_base::TIMEOUT_LIMIT_DB);
+        // negative: the German name of the owner is not removed by another user
+        $test_name = '... which another user cannot clear';
+        $put_body = $upd->put($this->section_message(json_fields::WORDS, $wrd_json), $msg_de2);
+        $t->assert($test_name, $put_body[json_fields::WORDS][0][json_fields::ACTION] ?? '', update_put::UNCHANGED, test_base::TIMEOUT_LIMIT_DB_MULTI);
+        $msg_de2->reset();
 
         // negative: a save in the default language is saved to the default row as before, not as a translation
         $test_name = 'the save of the unchanged English name on a page in English changes nothing';
@@ -2203,6 +2281,167 @@ class update_put_write_tests
         $trp_en->del($msg);
         $t->assert_msg('remove the triple of the German page test', $msg, test_base::TIMEOUT_LIMIT_DB_MULTI);
         $t->cleanup_change_log_of_deleted([$trp_en]);
+    }
+
+    /**
+     * the confirmed html edit form of a word on a page in German (q=de): the changed texts are the translation of the
+     * user and the texts in the default language stay, like the save of the calculator editor (run_language)
+     * public to run the form in a language also alone from the selected tests
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @return void
+     */
+    function run_language_form(test_cleanup $t): void
+    {
+        $t->subheader('db write html edit form on a page in German');
+        $msg = new user_message($t->usr1);
+        $msg_de = new user_message($t->usr1); // the check of the texts in German
+        $msg_de->lan_id = languages::TRANSLATE_ID;
+        // the requesting user and the language of the page are carried by the frontend message
+        $msg_ui = new user_message_ui();
+        $usr_ui = new user_ui();
+        $usr_ui->set_from_json($t->usr1->api_json(), $msg_ui);
+        $msg_ui->usr = $usr_ui;
+        $msg_ui_de = new user_message_ui();
+        $msg_ui_de->usr = $usr_ui;
+        $msg_ui_de->lan = languages::TRANSLATE;
+
+        $name_en = word_names::TEST_ADD_VIA_FUNC;
+        $name_de = $name_en . ' ' . languages::TRANSLATE;
+        $com_en = word_names::TEST_PARENT;
+        $com_de = $com_en . ' ' . languages::TRANSLATE;
+        $wrd = new test_db_load($t)->test_word($msg, $name_en);
+        $com_before = $wrd->get_description() ?? '';
+
+        // negative: the form of a page in the default language changes the standard texts as before
+        $test_name = 'the description changed by the form on a page in English';
+        $upd_msg = $this->save_word_form($wrd->id(), [url_var::NAME => $name_en, url_var::DESCRIPTION => $com_en], $msg_ui);
+        $t->assert_msg($test_name, $upd_msg, test_base::TIMEOUT_LIMIT_DB_MULTI);
+        $wrd_en = new word($t->usr1);
+        $wrd_en->load_by_id($wrd->id(), $msg);
+        $test_name = '... is the English description';
+        $t->assert($test_name, $wrd_en->get_description(), $com_en);
+        $test_name = '... and adds no translation';
+        $no_trl = $wrd_en->seen_translation(languages::TRANSLATE_ID, $msg)->is_empty();
+        $t->assert_true($test_name, $no_trl);
+
+        $test_name = 'the name and the description changed by the form on a page in German';
+        $form_de = [url_var::NAME => $name_de, url_var::DESCRIPTION => $com_de];
+        $upd_msg = $this->save_word_form($wrd->id(), $form_de, $msg_ui_de);
+        $t->assert_msg($test_name, $upd_msg, test_base::TIMEOUT_LIMIT_DB_MULTI);
+        $wrd_de = new word($t->usr1);
+        $wrd_de->load_by_id($wrd->id(), $msg_de);
+        $test_name = '... are the German name';
+        $t->assert($test_name, $wrd_de->name(), $name_de);
+        $test_name = '... and the German description';
+        $t->assert($test_name, $wrd_de->get_description(), $com_de);
+        // negative: the texts in the default language are not overwritten
+        $wrd_en = new word($t->usr1);
+        $wrd_en->load_by_id($wrd->id(), $msg);
+        $test_name = '... but the English name is unchanged';
+        $t->assert($test_name, $wrd_en->name(), $name_en);
+        $test_name = '... and the English description too';
+        $t->assert($test_name, $wrd_en->get_description(), $com_en);
+
+        $test_name = 'the description cleared by the form on a page in German';
+        $form_de = [url_var::NAME => $name_de, url_var::DESCRIPTION => ''];
+        $upd_msg = $this->save_word_form($wrd->id(), $form_de, $msg_ui_de);
+        $t->assert_msg($test_name, $upd_msg, test_base::TIMEOUT_LIMIT_DB_MULTI);
+        $wrd_de = new word($t->usr1);
+        $wrd_de->load_by_id($wrd->id(), $msg_de);
+        $test_name = '... removes the German description, so that the English one is shown';
+        $t->assert($test_name, $wrd_de->get_description(), $com_en);
+        $test_name = '... but not the German name';
+        $t->assert($test_name, $wrd_de->name(), $name_de);
+
+        // negative: an empty name is refused like on a page in English and does not clear the German name
+        $test_name = 'a form on a page in German without a name is refused';
+        $upd_msg = $this->save_word_form($wrd->id(), [url_var::DESCRIPTION => $com_de], $msg_ui_de);
+        $t->assert_true($test_name, $upd_msg->has_msg_id(msg_id::NAME_EMPTY), test_base::TIMEOUT_LIMIT_DB_MULTI);
+        $wrd_de = new word($t->usr1);
+        $wrd_de->load_by_id($wrd->id(), $msg_de);
+        $test_name = '... and keeps the German name';
+        $t->assert($test_name, $wrd_de->name(), $name_de);
+        $test_name = '... and the description';
+        $t->assert($test_name, $wrd_de->get_description(), $com_en);
+
+        // negative: on a page in English an emptied name would leave the word without name
+        $undo_name = [url_var::NAME => '', url_var::PRE . url_var::NAME => $name_de];
+        $test_name = 'the name emptied on a page in English is refused';
+        $t->assert_false($test_name, $this->word_form_valid($wrd->id(), $undo_name, $msg_ui));
+        $msg_ui->reset();
+
+        // the undo of the first German name has no old value, so it opens the form with an empty name
+        $test_name = 'the undo of the first German name can be confirmed on a page in German';
+        $t->assert_true($test_name, $this->word_form_valid($wrd->id(), $undo_name, $msg_ui_de));
+        $msg_ui_de->reset();
+        $test_name = '... and saved';
+        $upd_msg = $this->save_word_form($wrd->id(), $undo_name, $msg_ui_de);
+        $t->assert_msg($test_name, $upd_msg, test_base::TIMEOUT_LIMIT_DB_MULTI);
+        $wrd_de = new word($t->usr1);
+        $wrd_de->load_by_id($wrd->id(), $msg_de);
+        $test_name = '... which removes the German name, so that the English one is shown';
+        $t->assert($test_name, $wrd_de->name(), $name_en);
+        $wrd_en = new word($t->usr1);
+        $wrd_en->load_by_id($wrd->id(), $msg);
+        $test_name = '... and keeps the English name';
+        $t->assert($test_name, $wrd_en->name(), $name_en);
+
+        // the plural is not sent by the api json of the form if it is empty, like the name
+        $test_name = 'the German plural added by the form on a page in German';
+        $plural_de = $name_de . ' plural';
+        $upd_msg = $this->save_word_form($wrd->id(), [url_var::NAME => $name_en, url_var::PLURAL => $plural_de], $msg_ui_de);
+        $t->assert_msg($test_name, $upd_msg, test_base::TIMEOUT_LIMIT_DB_MULTI);
+        $test_name = '... is the plural in German';
+        $wrd_de = new word($t->usr1);
+        $wrd_de->load_by_id($wrd->id(), $msg_de);
+        $t->assert($test_name, $wrd_de->plural, $plural_de);
+        $test_name = 'the undo of the first German plural';
+        $undo_plural = [url_var::NAME => $name_en, url_var::PLURAL => '', url_var::PRE . url_var::PLURAL => $plural_de];
+        $upd_msg = $this->save_word_form($wrd->id(), $undo_plural, $msg_ui_de);
+        $t->assert_msg($test_name, $upd_msg, test_base::TIMEOUT_LIMIT_DB_MULTI);
+        $test_name = '... removes it';
+        $wrd_de = new word($t->usr1);
+        $wrd_de->load_by_id($wrd->id(), $msg_de);
+        $t->assert_same($test_name, $wrd_de->plural, $wrd_en->plural);
+
+        // the test word keeps no translation and has its description again
+        $test_name = 'remove the German texts of the form test';
+        $this->remove_translation($wrd_en, $msg);
+        $t->assert_msg($test_name, $msg);
+        $test_name = 'restore the English description of the form test';
+        $form_en = [url_var::NAME => $name_en, url_var::DESCRIPTION => $com_before];
+        $upd_msg = $this->save_word_form($wrd->id(), $form_en, $msg_ui);
+        $t->assert_msg($test_name, $upd_msg, test_base::TIMEOUT_LIMIT_DB_MULTI);
+    }
+
+    /**
+     * save the confirmed edit form of a word like frontend::action_crud, which fills an object with only the id
+     * @param int $id the database id of the word
+     * @param array $fields the url vars and the values of the fields of the form
+     * @param user_message_ui $msg_ui with the requesting user and the language of the page
+     * @return user_message_ui the problems of the save
+     */
+    private function save_word_form(int $id, array $fields, user_message_ui $msg_ui): user_message_ui
+    {
+        $wrd_ui = new word_ui();
+        $wrd_ui->set_id($id);
+        $wrd_ui->url_mapper([url_var::ID => $id] + $fields, $msg_ui);
+        return $wrd_ui->update($msg_ui);
+    }
+
+    /**
+     * check the edit form of a word before the confirm page like frontend::url_to_action
+     * @param int $id the database id of the word
+     * @param array $fields the url vars and the values of the fields of the form
+     * @param user_message_ui $msg_ui with the language of the page, gets a warning for each invalid field
+     * @return bool true if the change can be confirmed
+     */
+    private function word_form_valid(int $id, array $fields, user_message_ui $msg_ui): bool
+    {
+        $wrd_ui = new word_ui();
+        $wrd_ui->url_mapper([url_var::ID => $id] + $fields, $msg_ui);
+        return $wrd_ui->input_valid($msg_ui, url_var::CRUD_UPDATE);
     }
 
     /**

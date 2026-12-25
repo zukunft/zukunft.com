@@ -115,9 +115,7 @@ class change_log_list extends ListBase
     ): user_message
     {
         $json = $this->load_api_by_object_field($class, $msg, $id, $fld, $usr, $size, $page);
-        $actual = json_decode($json, true);
-
-        $this->set_from_json($actual);
+        $msg->merge($this->set_from_json($json));
 
         return $msg;
     }
@@ -240,7 +238,8 @@ class change_log_list extends ListBase
     {
         $lib = new library();
         $result = new change_log_list();
-        $tbl_id_lst = $lib->ui_class_to_table_id_list($dbo::class);
+        // the api class, because the component page shows a component_exe, which has no change table of its own
+        $tbl_id_lst = $lib->ui_class_to_table_id_list($dbo->api_class());
         foreach ($this->lst() as $chg) {
             if (in_array($chg->table_id, $tbl_id_lst)) {
                 if ($chg->row_id == $dbo->id()) {

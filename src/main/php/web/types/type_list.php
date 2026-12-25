@@ -82,9 +82,9 @@ class type_list
     // the separator between two entries of a one line list
     // TODO Prio 1 read the separator from the config.yaml (user: frontend: lists: separator: entry)
     const string ENTRY_SEPARATOR = ', ';
-    // the view that shows the complete list, used as the target of the "... and n more" tail;
-    // overwritten by the child that has such a view, 0 keeps the tail an unlinked text
-    const int VIEW_ALL_ID = 0;
+    // the code id of the view that shows the complete list, used as the target of the "... and n more" tail;
+    // overwritten by the child that has such a view, an empty code id keeps the tail an unlinked text
+    const string VIEW_ALL = '';
     // the url var of the form field that selects an entry of this list, e.g. url_var::SHARE;
     // overwritten by every child that has a selector, so that the field name of a selector and
     // the '8'-prefixed name of its opening value are always the same (see db_object::add_pre_value)
@@ -467,6 +467,19 @@ class type_list
     }
 
     /**
+     * the entries of this list ordered by their database id, e.g. the languages as the database has them, so that the
+     * html does not depend on the order of the api answer; returned like sort_by_name and not sorted in place
+     *
+     * @return array the list entries ordered by id
+     */
+    function sort_by_id(): array
+    {
+        $lst = $this->lst();
+        usort($lst, fn(verb|type_object $one, verb|type_object $two) => $one->id() <=> $two->id());
+        return $lst;
+    }
+
+    /**
      * the entries of this list ordered by the system calculated relevance, highest first,
      * so that a shortened list shows the entries that matter most to the user
      *
@@ -529,9 +542,9 @@ class type_list
     {
         $result = msg_id::THREE_POINTS->text() . ' ' . msg_id::AND_MORE_BEFORE->text() . ' '
             . $diff . ' ' . msg_id::MORE->text();
-        if ($with_link and $this::VIEW_ALL_ID != 0) {
+        if ($with_link and $this::VIEW_ALL != '') {
             $html = new html_base();
-            $result = $html->ref($html->url_back($this::VIEW_ALL_ID, base_url: $base_url), $result);
+            $result = $html->ref($html->url_back($this::VIEW_ALL, base_url: $base_url), $result);
         }
         return $result;
     }

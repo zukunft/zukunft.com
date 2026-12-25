@@ -261,7 +261,7 @@ class view_write_tests
     }
 
     /**
-     * the translation of a view with the code that all translated objects share (docs/llm/log/2026-12-08_language_L3b.md):
+     * the translation of a view with the code that all translated objects share (docs/llm/dev-log/2026-12-08_language_L3b.md):
      * the name in a language is the row of the owner (the standard) or the own row of another user,
      * unique within the views of the language, a new owner takes over the standard
      * and the delete of the view removes its translations

@@ -26,8 +26,11 @@ PREPARE source_by_name_lan FROM
                                AND lo.user_id = s.user_id
                                AND lo.language_id = ? WHERE ((lu.source_name = ? OR (lu.source_name IS NULL
                                AND lo.source_name = ?)) OR ((u.source_name = ? OR (s.source_name = ?
-                               AND u.source_name IS NULL))
+                               AND u.source_name IS NULL)) IS TRUE
                                AND NOT EXISTS (SELECT ns.source_id FROM sources ns
+     LEFT JOIN user_sources nu  ON ns.source_id = nu.source_id
+                               AND nu.user_id = ?
+                               AND nu.language_id = 1
      LEFT JOIN user_sources nlu ON ns.source_id = nlu.source_id
                                AND nlu.user_id = ?
                                AND nlu.language_id = ?
@@ -35,4 +38,5 @@ PREPARE source_by_name_lan FROM
                                AND nlo.user_id = ns.user_id
                                AND nlo.language_id = ?
          WHERE (nlu.source_name = COALESCE(u.source_name, s.source_name) OR (nlu.source_name IS NULL
-           AND nlo.source_name = COALESCE(u.source_name, s.source_name))))))';
+           AND nlo.source_name = COALESCE(u.source_name, s.source_name)))
+           AND COALESCE(nu.excluded, ns.excluded, 0) = 0)))';

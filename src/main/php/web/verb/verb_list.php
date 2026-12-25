@@ -34,6 +34,7 @@ namespace Zukunft\ZukunftCom\main\php\web\verb;
 use Zukunft\ZukunftCom\main\php\web\const\paths as html_paths;
 
 include_once html_paths::HTML . 'html_base.php';
+include_once html_paths::HTML . 'rest_call.php';
 include_once html_paths::TYPES . 'type_list.php';
 include_once html_paths::USER . 'user.php';
 include_once html_paths::USER . 'user_message.php';
@@ -42,6 +43,7 @@ include_once html_paths::SHARED_CONST . 'views.php';
 include_once html_paths::SHARED . 'library.php';
 
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
+use Zukunft\ZukunftCom\main\php\web\html\rest_call;
 use Zukunft\ZukunftCom\main\php\web\types\type_list;
 use Zukunft\ZukunftCom\main\php\web\user\user;
 use Zukunft\ZukunftCom\main\php\web\user\user_message;
@@ -56,8 +58,8 @@ class verb_list extends type_list
      * const
      */
 
-    // the view that shows the complete list, used as the target of the "... and n more" tail
-    const int VIEW_ALL_ID = views::VERBS_ID;
+    // the code id of the view that shows the complete list, used as the target of the "... and n more" tail
+    const string VIEW_ALL = views::VERBS;
 
 
     private ?user $usr = null; // the user object of the person for whom the verb list is loaded, so to say the viewer
@@ -90,7 +92,12 @@ class verb_list extends type_list
      */
     function set_from_json(string $json_api_msg, user_message $msg, bool $allow_duplicates = false): bool
     {
-        return $this->set_from_json_array(json_decode($json_api_msg, true), $msg, verb::class, $allow_duplicates);
+        $result = false;
+        $json_array = rest_call::json_of_message($json_api_msg, $this::class, $msg);
+        if ($json_array !== null) {
+            $result = $this->set_from_json_array($json_array, $msg, verb::class, $allow_duplicates);
+        }
+        return $result;
     }
 
     /**

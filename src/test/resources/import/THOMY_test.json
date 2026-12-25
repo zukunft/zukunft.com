@@ -20,6 +20,9 @@
       "type": "measure_unit"
     },
     {
+      "name": "assumed"
+    },
+    {
       "name": "THOMY"
     },
     {
@@ -137,7 +140,8 @@
         "fat",
         "100ml",
         "gram",
-        "2020"
+        "2020",
+        "assumed"
       ],
       "number": "22"
     }

@@ -68,6 +68,7 @@ include_once html_paths::SANDBOX . 'sandbox.php';
 include_once html_paths::SANDBOX . 'sandbox_code_id.php';
 include_once html_paths::SANDBOX . 'sandbox_link.php';
 include_once html_paths::SANDBOX . 'sandbox_list.php';
+include_once html_paths::SANDBOX . 'sandbox_named.php';
 include_once html_paths::SYSTEM . 'language.php';
 include_once html_paths::TYPES . 'type_list.php';
 include_once html_paths::TYPES . 'type_lists.php';
@@ -116,6 +117,7 @@ use Zukunft\ZukunftCom\main\php\web\sandbox\sandbox;
 use Zukunft\ZukunftCom\main\php\web\sandbox\sandbox_code_id;
 use Zukunft\ZukunftCom\main\php\web\sandbox\sandbox_link;
 use Zukunft\ZukunftCom\main\php\web\sandbox\sandbox_list;
+use Zukunft\ZukunftCom\main\php\web\sandbox\sandbox_named;
 use Zukunft\ZukunftCom\main\php\web\system\language;
 use Zukunft\ZukunftCom\main\php\web\types\type_list;
 use Zukunft\ZukunftCom\main\php\web\types\type_lists;
@@ -398,10 +400,10 @@ class system_form extends component
     {
         $html = new html_base();
 
-        $lnk = $this->edit_link($dbo, $url_array);
+        $lnk = $this->edit_link($dbo, $msg, $url_array);
 
         // category subtitle is created based on verbs listed in verbs::CATEGORY_VERBS
-        $cat = $this->category_subtitle($dbo, $max);
+        $cat = $this->category_subtitle($dbo, $msg, $max);
 
         // type subtitle with a link to the type page if the object has a non-default type
         $typ = $this->type_subtitle($dbo, $msg);
@@ -436,12 +438,14 @@ class system_form extends component
      * category subtitle for a phrase like "<verb name> <link1>, <link2>, ..."
      *
      * @param db_object $dbo the object whose name is shown as the page title
+     * @param user_message $msg to report an object class that is not expected to have a page title
      * @param int $max to limit the number of related phrases shown before a "..." link
      * @return string the html code for the page title with the related-phrases and edit links
      */
     private function category_subtitle(
-        db_object $dbo,
-        int       $max = def::LIMIT_RELATED_PER_VERB
+        db_object    $dbo,
+        user_message $msg,
+        int          $max = def::LIMIT_RELATED_PER_VERB
     ): string
     {
         $result = '';
@@ -456,13 +460,14 @@ class system_form extends component
             if ($dbo->phr_lst != null) {
                 $result = $dbo->phr_lst->assigned_subtitle($max);
             }
-        } elseif ($dbo instanceof sandbox_value) {
-            // a value and a result list their related phrases already in the title heading, so the
+        } elseif ($dbo instanceof sandbox) {
+            // a value and a result list their related phrases already in the title heading and the other
+            // objects e.g. a view, a component or a reference are not linked to a phrase by a verb, so the
             // subtitle is left to the type, share and protection parts
             $result = '';
         } else {
             $lib = new library();
-            log_warning('category_subtitle not yet defined for ' . $lib->class_to_name($dbo::class));
+            log_warning_on_msg('category_subtitle not yet defined for ' . $lib->class_to_name($dbo::class), $msg);
         }
         return $result;
     }
@@ -542,13 +547,18 @@ class system_form extends component
      * or if the pod blocks the change of an ip user (see /http/view.php)
      *
      * @param db_object $dbo any database object that can be changed by the user or an admin
+     * @param user_message $msg with the requesting user, because e.g. only an admin may change a verb
      * @param array $url_array the url params of the calling page used to create the back params
-     * @return string for a link icon to change the object
+     * @return string for a link icon to change the object or an empty string if the user cannot open the edit page
      */
-    private function edit_link(db_object $dbo, array $url_array = []): string
+    private function edit_link(db_object $dbo, user_message $msg, array $url_array = []): string
     {
-        // the icon is built by the object, because the reference name link shows the same icon
-        return $dbo->edit_icon_link($url_array);
+        $lnk = '';
+        if ($msg->can_open_mask($dbo::VIEW_EDIT)) {
+            // the icon is built by the object, because the reference name link shows the same icon
+            $lnk = $dbo->edit_icon_link($url_array);
+        }
+        return $lnk;
     }
 
     /**
@@ -598,7 +608,8 @@ class system_form extends component
         $html = new html_base();
         // on a confirm view the next submit is the confirmation that writes the change, so advance the
         // step to confirmed; on the edit / add / del view it is the save that first asks to confirm
-        $step = in_array($msk_id, views::CONFIRM_MASKS_IDS) ? url_var::STEP_CONFIRMED : url_var::STEP_CONFIRM;
+        $is_confirm = in_array(url_var::view_code_id($msk_id), views::CONFIRM_MASKS_CODE_IDS, true);
+        $step = $is_confirm ? url_var::STEP_CONFIRMED : url_var::STEP_CONFIRM;
         return $html->input(url_var::STEP, msg_id::FORM_FIELD_CONFIRM, $step, html_base::INPUT_HIDDEN);
     }
 
@@ -689,42 +700,45 @@ class system_form extends component
     /**
      * show the name of an object to the user
      * @param db_object|type_object $dbo the object
+     * @param user_message $msg to report a code id without a defined name
      * @param string $code_id e.g. to select the name in case of a link object
      * @return string the html code to show the object name to the user
      */
-    function show_name(db_object|type_object $dbo, string $code_id = ''): string
+    function show_name(db_object|type_object $dbo, user_message $msg, string $code_id = ''): string
     {
-        return $this->get_name($dbo, $code_id);
+        return $this->get_name($dbo, $msg, $code_id);
     }
 
     /**
      * show the name of an object as a headline in the center
      * @param db_object|type_object $dbo the object
+     * @param user_message $msg to report a code id without a defined name
      * @param string $code_id e.g. to select the name in case of a link object
      * @return string the html code to show the object name to the user
      */
-    function show_name_big(db_object|type_object $dbo, string $code_id = ''): string
+    function show_name_big(db_object|type_object $dbo, user_message $msg, string $code_id = ''): string
     {
-        return html_base::h3($this->get_name($dbo, $code_id));
+        return html_base::h3($this->get_name($dbo, $msg, $code_id));
     }
 
     /**
      * TODO Prio 2 remove exceptions
      * get the name of an object
      * @param db_object|type_object $dbo the object
+     * @param user_message $msg to report a code id without a defined name
      * @param string $code_id e.g. to select the name in case of a link object
      * @return string the html code to show the object name to the user
      */
-    private function get_name(db_object|type_object $dbo, string $code_id = ''): string
+    private function get_name(db_object|type_object $dbo, user_message $msg, string $code_id = ''): string
     {
-        if ($code_id == '') {
+        if ($code_id == '' or in_array($code_id, components::SHOW_OWN_NAME)) {
             $result = $dbo->name();
         } elseif ($code_id == 'show_field_formula_name') {
             $result = $dbo->formula_name();
         } elseif ($code_id == 'show_field_phrase_name') {
             $result = $dbo->phrase_name();
         } else {
-            log_warning('code id ' . $code_id . ' not yet defined in show_name');
+            log_warning_on_msg('code id ' . $code_id . ' not yet defined in show_name', $msg);
             $result = $dbo->name();
         }
         return $this->esc($result);
@@ -898,7 +912,7 @@ class system_form extends component
             // api message only carry the component id
             $cmp = $ui_sys?->typ_lst_cache?->get_component_by_id($dbo->linked_component_id);
             // name_link() returns safe html, so it is added behind the label unescaped
-            $html_code = $cmp?->name_link([], '', views::COMPONENT_DEFAULT_ID) ?? '';
+            $html_code = $cmp?->name_link([], '', views::COMPONENT) ?? '';
             $type_name = $ui_sys?->typ_lst_cache?->cmp_lnk_typ?->name($dbo->component_link_type_id);
             // the link type says how the two components belong together, so it is only useful
             // behind the name of the linked component
@@ -1504,7 +1518,9 @@ class system_form extends component
 
     function form_name(db_object|type_object $dbo, string $style_text): string
     {
-        return $this->form_field_tracked(url_var::NAME, msg_id::FORM_FIELD_NAME, $dbo->name(), $style_text, $dbo);
+        // the stored name, so that a save of the form keeps e.g. the ß of "Maße" also on a Swiss German page
+        $name = ($dbo instanceof sandbox_named) ? $dbo->name_to_edit() : $dbo->name();
+        return $this->form_field_tracked(url_var::NAME, msg_id::FORM_FIELD_NAME, $name, $style_text, $dbo);
     }
 
     /**
@@ -1520,9 +1536,9 @@ class system_form extends component
         $html = new html_base();
         global $mtr;
         $result = $html->form_field(url_var::NAME, msg_id::FORM_FIELD_NAME, '', html_base::INPUT_TEXT, '', $style_text);
-        $result .= $html->form_hidden(url_var::MASK, (string)views::WORD_ADD_DETAIL_ID);
+        $result .= $html->form_view_hidden(views::WORD_ADD_DETAIL);
         $result .= $html->form_hidden(url_var::STEP, url_var::STEP_CONFIRMED);
-        $result .= $html->form_hidden(url_var::BACK . url_var::MASK, (string)views::WORD_ID);
+        $result .= $html->form_view_hidden(views::WORD, prefix: url_var::BACK);
         $result .= $html->button_bs($mtr->txt(msg_id::SYSTEM_BUTTON_ADD), '', '', url_var::POST_SUBMIT);
         return $result;
     }
@@ -1540,9 +1556,9 @@ class system_form extends component
         $html = new html_base();
         global $mtr;
         $result = $html->form_field(url_var::NAME, msg_id::FORM_FIELD_NAME, '', html_base::INPUT_TEXT, '', $style_text);
-        $result .= $html->form_hidden(url_var::MASK, (string)views::TRIPLE_ADD_DETAIL_ID);
+        $result .= $html->form_view_hidden(views::TRIPLE_ADD_DETAIL);
         $result .= $html->form_hidden(url_var::STEP, url_var::STEP_CONFIRMED);
-        $result .= $html->form_hidden(url_var::BACK . url_var::MASK, (string)views::TRIPLE_ID);
+        $result .= $html->form_view_hidden(views::TRIPLE, prefix: url_var::BACK);
         $result .= $html->button_bs($mtr->txt(msg_id::SYSTEM_BUTTON_ADD), '', '', url_var::POST_SUBMIT);
         return $result;
     }
@@ -1553,8 +1569,10 @@ class system_form extends component
      */
     function form_description(db_object|type_object $dbo): string
     {
+        // the stored description, so that a save of the form keeps the text also on the page of a regional variant
+        $description = ($dbo instanceof sandbox_named) ? ($dbo->description_to_edit() ?? '') : $dbo->get_description();
         return $this->form_field_tracked(
-            url_var::DESCRIPTION, msg_id::FORM_FIELD_DESCRIPTION, $dbo->get_description(), view_styles::COL_SM_12, $dbo);
+            url_var::DESCRIPTION, msg_id::FORM_FIELD_DESCRIPTION, $description, view_styles::COL_SM_12, $dbo);
     }
 
     /**
@@ -1809,18 +1827,18 @@ class system_form extends component
     private function form_value_overwrite_fields(sandbox_value $dbo, string $style_text): string
     {
         $html = new html_base();
-        $edit_mask = views::VALUE_EDIT_ID;
-        $back_mask = views::VALUE_DEFAULT_ID;
+        $edit_mask = views::VALUE_EDIT;
+        $back_mask = views::VALUE;
         if ($dbo instanceof result) {
-            $edit_mask = views::RESULT_EDIT_ID;
-            $back_mask = views::RESULT_ID;
+            $edit_mask = views::RESULT_EDIT;
+            $back_mask = views::RESULT;
         }
         $id = (string)$dbo->id();
         $result = $this->form_field_value_by_type($dbo, $style_text);
-        $result .= $html->form_hidden(url_var::MASK, (string)$edit_mask);
+        $result .= $html->form_view_hidden($edit_mask);
         $result .= $html->form_hidden(url_var::ID, $id);
         $result .= $html->form_hidden(url_var::STEP, url_var::STEP_CONFIRMED);
-        $result .= $html->form_hidden(url_var::BACK . url_var::MASK, (string)$back_mask);
+        $result .= $html->form_view_hidden($back_mask, prefix: url_var::BACK);
         $result .= $html->form_hidden(url_var::BACK . url_var::ID, $id);
         $result .= $this->button_save();
         return $result;
@@ -2181,7 +2199,10 @@ class system_form extends component
         }
         if ($id == null) {
             $id = 0;
-            log_warning('id missing in ' . $dbo->dsp_id());
+            // the add form of a new object has no selected phrase yet
+            if ($dbo->id() != 0) {
+                log_warning_on_msg('id missing in ' . $dbo->dsp_id(), $msg);
+            }
         }
 
         // the from and to phrase of an existing triple cannot be changed
@@ -3347,13 +3368,13 @@ class system_form extends component
     ): string
     {
         $html = new html_base();
-        $views = new views();
-        $base_id = $views->code_id_to_id($views->system_to_base($views->id_to_code_id($msk_id)));
+        $base_code_id = new views()->system_to_base(url_var::view_code_id($msk_id));
+        $base_id = html_base::view_for_url($base_code_id);
         $id = $dbo?->id() ?? 0;
         // a generic confirm view has no base mapping of its own, so return to the '9'-prefixed back
         // target (the object's own default view + id set when the confirm view was opened)
-        if ($base_id == 0) {
-            $base_id = (int)($url_array[url_var::BACK . url_var::MASK] ?? 0);
+        if ($base_code_id == '') {
+            $base_id = $url_array[url_var::BACK . url_var::MASK] ?? 0;
             $id = (int)($url_array[url_var::BACK . url_var::ID] ?? $id);
         }
         $result = '';
@@ -3421,8 +3442,9 @@ class system_form extends component
         global $mtr;
         $html = new html_base();
         $result = $html->form_hidden(url_var::MASK, (string)$msk_id);
-        if (array_key_exists($msk_id, views::EXPORT_FORMATS)) {
-            $result .= $html->form_hidden(url_var::EXPORT_FORMAT, views::EXPORT_FORMATS[$msk_id]);
+        $msk_code_id = url_var::view_code_id($msk_id);
+        if (array_key_exists($msk_code_id, views::EXPORT_FORMATS)) {
+            $result .= $html->form_hidden(url_var::EXPORT_FORMAT, views::EXPORT_FORMATS[$msk_code_id]);
         }
         $txt = $mtr->txt(msg_id::SYSTEM_BUTTON_EXPORT);
         $result .= $html->button_bs($txt, html_base::BS_BTN_EXPORT, '', url_var::EXPORT_FILE, '', url_var::TRUE);
@@ -3441,7 +3463,7 @@ class system_form extends component
         $usr = $msg->usr;
         if ($usr != null and $usr->is_admin()) {
             $html = new html_base();
-            $url = html_base::url(views::LANGUAGE_ADD_ID);
+            $url = html_base::url(views::LANGUAGE_ADD);
             $result = $html->ref($url, $mtr->txt(msg_id::BUTTON_ADD_LANGUAGES), '', html_base::BS_BTN);
         }
         return $result;

@@ -24,7 +24,27 @@
       "name": "sort"
     },
     {
-      "name": "ascending"
+      "name": "ascending",
+      "translations": {
+        "de": {
+          "name": "aufsteigend"
+        },
+        "it": {
+          "name": "crescente"
+        },
+        "fr": {
+          "name": "croissant"
+        },
+        "es": {
+          "name": "ascendente"
+        },
+        "zh": {
+          "name": "升序"
+        },
+        "ar": {
+          "name": "تصاعدي (ترتيب)"
+        }
+      }
     },
     {
       "name": "descending"
@@ -33,16 +53,76 @@
       "name": "numeric"
     },
     {
-      "name": "alpha"
+      "name": "alpha",
+      "translations": {
+        "de": {
+          "name": "alphabetisch"
+        },
+        "it": {
+          "name": "alfabetico"
+        },
+        "fr": {
+          "name": "alphabétique"
+        },
+        "es": {
+          "name": "alfabético"
+        },
+        "zh": {
+          "name": "字母顺序"
+        },
+        "ar": {
+          "name": "أبجدي"
+        }
+      }
     },
     {
       "name": "parent"
     },
     {
-      "name": "row"
+      "name": "row",
+      "translations": {
+        "de": {
+          "name": "row"
+        },
+        "it": {
+          "name": "row"
+        },
+        "fr": {
+          "name": "row"
+        },
+        "es": {
+          "name": "row"
+        },
+        "zh": {
+          "name": "row"
+        },
+        "ar": {
+          "name": "row"
+        }
+      }
     },
     {
-      "name": "hierarchy"
+      "name": "hierarchy",
+      "translations": {
+        "de": {
+          "name": "Hierarchie"
+        },
+        "it": {
+          "name": "gerarchia"
+        },
+        "fr": {
+          "name": "hiérarchie"
+        },
+        "es": {
+          "name": "jerarquía"
+        },
+        "zh": {
+          "name": "层级"
+        },
+        "ar": {
+          "name": "تسلسل هرمي"
+        }
+      }
     },
     {
       "name": "value"
@@ -51,16 +131,102 @@
       "name": "aggregation"
     },
     {
-      "name": "header"
+      "name": "header",
+      "translations": {
+        "de": {
+          "name": "header"
+        },
+        "it": {
+          "name": "header"
+        },
+        "fr": {
+          "name": "header"
+        },
+        "es": {
+          "name": "header"
+        },
+        "zh": {
+          "name": "header"
+        },
+        "ar": {
+          "name": "header"
+        }
+      }
     },
     {
-      "name": "layout"
+      "name": "layout",
+      "translations": {
+        "de": {
+          "name": "Layout"
+        },
+        "it": {
+          "name": "layout"
+        },
+        "fr": {
+          "name": "mise en page"
+        },
+        "es": {
+          "name": "maquetación"
+        },
+        "zh": {
+          "name": "布局"
+        },
+        "ar": {
+          "name": "تخطيط الصفحة"
+        }
+      }
     },
     {
-      "name": "interaction"
+      "name": "interaction",
+      "translations": {
+        "de": {
+          "name": "Interaktion",
+          "description": "Interaktionseffekt im ANOVA-Modell"
+        },
+        "it": {
+          "name": "interazione",
+          "description": "effetto di interazione nel modello ANOVA"
+        },
+        "fr": {
+          "name": "interaction",
+          "description": "effet d'interaction dans le modèle ANOVA"
+        },
+        "es": {
+          "name": "interacción",
+          "description": "efecto de interacción en el modelo ANOVA"
+        },
+        "zh": {
+          "name": "交互",
+          "description": "ANOVA 模型中的交互效应"
+        },
+        "ar": {
+          "name": "تفاعل",
+          "description": "أثر التفاعل في نموذج ANOVA"
+        }
+      }
     },
     {
-      "name": "context"
+      "name": "context",
+      "translations": {
+        "de": {
+          "name": "context"
+        },
+        "it": {
+          "name": "context"
+        },
+        "fr": {
+          "name": "context"
+        },
+        "es": {
+          "name": "context"
+        },
+        "zh": {
+          "name": "context"
+        },
+        "ar": {
+          "name": "context"
+        }
+      }
     },
     {
       "name": "export"
@@ -69,7 +235,27 @@
       "name": "state"
     },
     {
-      "name": "all"
+      "name": "all",
+      "translations": {
+        "de": {
+          "name": "all"
+        },
+        "it": {
+          "name": "all"
+        },
+        "fr": {
+          "name": "all"
+        },
+        "es": {
+          "name": "all"
+        },
+        "zh": {
+          "name": "all"
+        },
+        "ar": {
+          "name": "all"
+        }
+      }
     },
     {
       "name": "level"
@@ -81,31 +267,203 @@
       "name": "rule"
     },
     {
-      "name": "groups"
+      "name": "groups",
+      "translations": {
+        "de": {
+          "name": "Gruppen"
+        },
+        "it": {
+          "name": "gruppi"
+        },
+        "fr": {
+          "name": "groupes"
+        },
+        "es": {
+          "name": "grupos"
+        },
+        "zh": {
+          "name": "组（复数）"
+        },
+        "ar": {
+          "name": "مجموعات"
+        }
+      }
     },
     {
       "name": "frozen"
     },
     {
-      "name": "width"
+      "name": "width",
+      "translations": {
+        "de": {
+          "name": "width"
+        },
+        "it": {
+          "name": "width"
+        },
+        "fr": {
+          "name": "width"
+        },
+        "es": {
+          "name": "width"
+        },
+        "zh": {
+          "name": "width"
+        },
+        "ar": {
+          "name": "width"
+        }
+      }
     },
     {
-      "name": "hidden"
+      "name": "hidden",
+      "translations": {
+        "de": {
+          "name": "ausgeblendet"
+        },
+        "it": {
+          "name": "nascosto"
+        },
+        "fr": {
+          "name": "masqué"
+        },
+        "es": {
+          "name": "oculto"
+        },
+        "zh": {
+          "name": "已隐藏"
+        },
+        "ar": {
+          "name": "مخفي"
+        }
+      }
     },
     {
-      "name": "pivot"
+      "name": "pivot",
+      "translations": {
+        "de": {
+          "name": "Pivot"
+        },
+        "it": {
+          "name": "pivot"
+        },
+        "fr": {
+          "name": "pivot"
+        },
+        "es": {
+          "name": "pivote"
+        },
+        "zh": {
+          "name": "透视"
+        },
+        "ar": {
+          "name": "محوري"
+        }
+      }
     },
     {
-      "name": "phrase"
+      "name": "phrase",
+      "translations": {
+        "de": {
+          "name": "phrase",
+          "description": "ein Wort oder ein Tripel, das einen Wert auswählt oder speichert"
+        },
+        "it": {
+          "name": "phrase",
+          "description": "una parola o una tripla, che seleziona o memorizza un valore"
+        },
+        "fr": {
+          "name": "phrase",
+          "description": "un mot ou un triplet, qui sélectionne ou enregistre une valeur"
+        },
+        "es": {
+          "name": "phrase",
+          "description": "una palabra o un triple, que selecciona o almacena un valor"
+        },
+        "zh": {
+          "name": "phrase",
+          "description": "一个词或一个三元组，用于选择或存储一个数值"
+        },
+        "ar": {
+          "name": "phrase",
+          "description": "كلمة أو ثلاثية تختار قيمة أو تخزنها"
+        }
+      }
     },
     {
-      "name": "verb"
+      "name": "verb",
+      "translations": {
+        "de": {
+          "name": "Verb"
+        },
+        "it": {
+          "name": "verbo"
+        },
+        "fr": {
+          "name": "verbe"
+        },
+        "es": {
+          "name": "verbo"
+        },
+        "zh": {
+          "name": "动词"
+        },
+        "ar": {
+          "name": "فعل"
+        }
+      }
     },
     {
-      "name": "direction"
+      "name": "direction",
+      "translations": {
+        "de": {
+          "name": "Richtung",
+          "description": "kausale Richtung eines Zusammenhangs zwischen zwei Faktoren"
+        },
+        "it": {
+          "name": "direzione",
+          "description": "direzione causale di un'associazione tra due fattori"
+        },
+        "fr": {
+          "name": "direction",
+          "description": "direction causale d'une association entre deux facteurs"
+        },
+        "es": {
+          "name": "dirección",
+          "description": "dirección causal de una asociación entre dos factores"
+        },
+        "zh": {
+          "name": "方向",
+          "description": "两个因素之间关联的因果方向"
+        },
+        "ar": {
+          "name": "اتجاه",
+          "description": "الاتجاه السببي للارتباط بين عاملين"
+        }
+      }
     },
     {
-      "name": "filter"
+      "name": "filter",
+      "translations": {
+        "de": {
+          "name": "Filter"
+        },
+        "it": {
+          "name": "filtro"
+        },
+        "fr": {
+          "name": "filtre"
+        },
+        "es": {
+          "name": "filtro"
+        },
+        "zh": {
+          "name": "筛选"
+        },
+        "ar": {
+          "name": "تصفية"
+        }
+      }
     },
     {
       "name": "limit"
@@ -114,40 +472,266 @@
       "name": "size"
     },
     {
-      "name": "page"
+      "name": "page",
+      "translations": {
+        "de": {
+          "name": "page",
+          "description": "Seitenzahl in einer Fachzeitschrift"
+        },
+        "it": {
+          "name": "page",
+          "description": "numero di pagina di una rivista scientifica"
+        },
+        "fr": {
+          "name": "page",
+          "description": "numéro de page d'une revue scientifique"
+        },
+        "es": {
+          "name": "page",
+          "description": "número de página de una revista científica"
+        },
+        "zh": {
+          "name": "page",
+          "description": "期刊页码"
+        },
+        "ar": {
+          "name": "page",
+          "description": "رقم الصفحة في المجلة العلمية"
+        }
+      }
     },
     {
-      "name": "pinned"
+      "name": "pinned",
+      "translations": {
+        "de": {
+          "name": "angeheftet"
+        },
+        "it": {
+          "name": "fissato"
+        },
+        "fr": {
+          "name": "épinglé"
+        },
+        "es": {
+          "name": "fijado"
+        },
+        "zh": {
+          "name": "置顶"
+        },
+        "ar": {
+          "name": "مثبت"
+        }
+      }
     },
     {
-      "name": "empty"
+      "name": "empty",
+      "translations": {
+        "de": {
+          "name": "leer"
+        },
+        "it": {
+          "name": "vuoto"
+        },
+        "fr": {
+          "name": "vide"
+        },
+        "es": {
+          "name": "vacío"
+        },
+        "zh": {
+          "name": "空"
+        },
+        "ar": {
+          "name": "فارغ"
+        }
+      }
     },
     {
-      "name": "add"
+      "name": "add",
+      "translations": {
+        "de": {
+          "name": "hinzufügen"
+        },
+        "it": {
+          "name": "aggiungere"
+        },
+        "fr": {
+          "name": "ajouter"
+        },
+        "es": {
+          "name": "añadir"
+        },
+        "zh": {
+          "name": "添加"
+        },
+        "ar": {
+          "name": "إضافة"
+        }
+      }
     },
     {
-      "name": "delete"
+      "name": "delete",
+      "translations": {
+        "de": {
+          "name": "löschen"
+        },
+        "it": {
+          "name": "eliminare"
+        },
+        "fr": {
+          "name": "supprimer"
+        },
+        "es": {
+          "name": "borrar"
+        },
+        "zh": {
+          "name": "删除"
+        },
+        "ar": {
+          "name": "حذف"
+        }
+      }
     },
     {
       "name": "mandatory"
     },
     {
-      "name": "suggested"
+      "name": "suggested",
+      "translations": {
+        "de": {
+          "name": "vorgeschlagen"
+        },
+        "it": {
+          "name": "suggerito"
+        },
+        "fr": {
+          "name": "suggéré"
+        },
+        "es": {
+          "name": "sugerido"
+        },
+        "zh": {
+          "name": "推荐"
+        },
+        "ar": {
+          "name": "مقترح"
+        }
+      }
     },
     {
-      "name": "expand"
+      "name": "expand",
+      "translations": {
+        "de": {
+          "name": "aufklappen"
+        },
+        "it": {
+          "name": "espandere"
+        },
+        "fr": {
+          "name": "développer"
+        },
+        "es": {
+          "name": "expandir"
+        },
+        "zh": {
+          "name": "展开"
+        },
+        "ar": {
+          "name": "توسيع الفروع"
+        }
+      }
     },
     {
-      "name": "depth"
+      "name": "depth",
+      "translations": {
+        "de": {
+          "name": "Tiefe"
+        },
+        "it": {
+          "name": "profondità"
+        },
+        "fr": {
+          "name": "profondeur"
+        },
+        "es": {
+          "name": "profundidad"
+        },
+        "zh": {
+          "name": "深度"
+        },
+        "ar": {
+          "name": "عمق"
+        }
+      }
     },
     {
-      "name": "indent"
+      "name": "indent",
+      "translations": {
+        "de": {
+          "name": "Einzug"
+        },
+        "it": {
+          "name": "rientro"
+        },
+        "fr": {
+          "name": "retrait"
+        },
+        "es": {
+          "name": "sangría"
+        },
+        "zh": {
+          "name": "缩进"
+        },
+        "ar": {
+          "name": "مسافة بادئة"
+        }
+      }
     },
     {
-      "name": "orphans"
+      "name": "orphans",
+      "translations": {
+        "de": {
+          "name": "Waisen"
+        },
+        "it": {
+          "name": "orfani"
+        },
+        "fr": {
+          "name": "orphelins"
+        },
+        "es": {
+          "name": "huérfanos"
+        },
+        "zh": {
+          "name": "孤立项"
+        },
+        "ar": {
+          "name": "عناصر يتيمة"
+        }
+      }
     },
     {
-      "name": "multi"
+      "name": "multi",
+      "translations": {
+        "de": {
+          "name": "mehrere"
+        },
+        "it": {
+          "name": "molteplice"
+        },
+        "fr": {
+          "name": "multi"
+        },
+        "es": {
+          "name": "varios"
+        },
+        "zh": {
+          "name": "多个"
+        },
+        "ar": {
+          "name": "تعدد"
+        }
+      }
     },
     {
       "name": "type"
@@ -174,124 +758,868 @@
       "name": "confidence"
     },
     {
-      "name": "missing"
+      "name": "missing",
+      "translations": {
+        "de": {
+          "name": "fehlend"
+        },
+        "it": {
+          "name": "mancante"
+        },
+        "fr": {
+          "name": "manquant"
+        },
+        "es": {
+          "name": "faltante"
+        },
+        "zh": {
+          "name": "缺失"
+        },
+        "ar": {
+          "name": "مفقود"
+        }
+      }
     },
     {
-      "name": "align"
+      "name": "align",
+      "translations": {
+        "de": {
+          "name": "ausrichten"
+        },
+        "it": {
+          "name": "allineare"
+        },
+        "fr": {
+          "name": "aligner"
+        },
+        "es": {
+          "name": "alinear"
+        },
+        "zh": {
+          "name": "对齐方式"
+        },
+        "ar": {
+          "name": "محاذاة"
+        }
+      }
     },
     {
-      "name": "truncate"
+      "name": "truncate",
+      "translations": {
+        "de": {
+          "name": "kürzen"
+        },
+        "it": {
+          "name": "troncare"
+        },
+        "fr": {
+          "name": "tronquer"
+        },
+        "es": {
+          "name": "truncar"
+        },
+        "zh": {
+          "name": "截断"
+        },
+        "ar": {
+          "name": "اقتطاع"
+        }
+      }
     },
     {
-      "name": "style"
+      "name": "style",
+      "translations": {
+        "de": {
+          "name": "Stil"
+        },
+        "it": {
+          "name": "stile"
+        },
+        "fr": {
+          "name": "style"
+        },
+        "es": {
+          "name": "estilo"
+        },
+        "zh": {
+          "name": "样式"
+        },
+        "ar": {
+          "name": "نمط"
+        }
+      }
     },
     {
-      "name": "delta"
+      "name": "delta",
+      "translations": {
+        "de": {
+          "name": "Delta"
+        },
+        "it": {
+          "name": "delta"
+        },
+        "fr": {
+          "name": "delta"
+        },
+        "es": {
+          "name": "delta"
+        },
+        "zh": {
+          "name": "变化量"
+        },
+        "ar": {
+          "name": "دلتا"
+        }
+      }
     },
     {
-      "name": "editable"
+      "name": "editable",
+      "translations": {
+        "de": {
+          "name": "editable"
+        },
+        "it": {
+          "name": "editable"
+        },
+        "fr": {
+          "name": "editable"
+        },
+        "es": {
+          "name": "editable"
+        },
+        "zh": {
+          "name": "editable"
+        },
+        "ar": {
+          "name": "editable"
+        }
+      }
     },
     {
-      "name": "subtotals"
+      "name": "subtotals",
+      "translations": {
+        "de": {
+          "name": "Zwischensummen"
+        },
+        "it": {
+          "name": "subtotali"
+        },
+        "fr": {
+          "name": "sous-totaux"
+        },
+        "es": {
+          "name": "subtotales"
+        },
+        "zh": {
+          "name": "小计"
+        },
+        "ar": {
+          "name": "مجاميع فرعية"
+        }
+      }
     },
     {
-      "name": "function"
+      "name": "function",
+      "translations": {
+        "de": {
+          "name": "Funktion",
+          "description": "In der Mathematik ordnet eine Funktion von einer Menge X in eine Menge Y jedem Element von X genau ein Element von Y zu."
+        },
+        "it": {
+          "name": "funzione",
+          "description": "In matematica, una funzione da un insieme X a un insieme Y associa a ogni elemento di X esattamente un elemento di Y."
+        },
+        "fr": {
+          "name": "fonction",
+          "description": "En mathématiques, une fonction d'un ensemble X vers un ensemble Y associe à chaque élément de X exactement un élément de Y."
+        },
+        "es": {
+          "name": "función",
+          "description": "En matemáticas, una función de un conjunto X en un conjunto Y asigna a cada elemento de X exactamente un elemento de Y."
+        },
+        "zh": {
+          "name": "函数",
+          "description": "在数学中，从集合 X 到集合 Y 的函数为 X 的每个元素指定 Y 中恰好一个元素。"
+        },
+        "ar": {
+          "name": "دالة",
+          "description": "في الرياضيات، تُسند الدالة من مجموعة X إلى مجموعة Y لكل عنصر من X عنصرًا واحدًا بالضبط من Y."
+        }
+      }
     },
     {
-      "name": "scope"
+      "name": "scope",
+      "translations": {
+        "de": {
+          "name": "Geltungsbereich"
+        },
+        "it": {
+          "name": "ambito"
+        },
+        "fr": {
+          "name": "périmètre"
+        },
+        "es": {
+          "name": "ámbito"
+        },
+        "zh": {
+          "name": "适用范围"
+        },
+        "ar": {
+          "name": "مجال"
+        }
+      }
     },
     {
-      "name": "label"
+      "name": "label",
+      "translations": {
+        "de": {
+          "name": "label",
+          "description": "der Text, der ein Eingabefeld für den Benutzer benennt"
+        },
+        "it": {
+          "name": "label",
+          "description": "il testo che dà il nome a un campo di inserimento per l'utente"
+        },
+        "fr": {
+          "name": "label",
+          "description": "le texte qui nomme un champ de saisie pour l'utilisateur"
+        },
+        "es": {
+          "name": "label",
+          "description": "el texto que da nombre a un campo de entrada para el usuario"
+        },
+        "zh": {
+          "name": "label",
+          "description": "为用户命名输入字段的文本"
+        },
+        "ar": {
+          "name": "label",
+          "description": "النص الذي يسمّي حقل الإدخال للمستخدم"
+        }
+      }
     },
     {
-      "name": "rotate"
+      "name": "rotate",
+      "translations": {
+        "de": {
+          "name": "drehen"
+        },
+        "it": {
+          "name": "ruotare"
+        },
+        "fr": {
+          "name": "pivoter"
+        },
+        "es": {
+          "name": "rotar"
+        },
+        "zh": {
+          "name": "转动"
+        },
+        "ar": {
+          "name": "تدوير"
+        }
+      }
     },
     {
-      "name": "tooltip"
+      "name": "tooltip",
+      "translations": {
+        "de": {
+          "name": "tooltip",
+          "description": "der Text, der gezeigt wird, wenn der Benutzer die Maus über ein Bedienelement bewegt"
+        },
+        "it": {
+          "name": "tooltip",
+          "description": "il testo mostrato quando l'utente sposta il mouse su un controllo"
+        },
+        "fr": {
+          "name": "tooltip",
+          "description": "le texte affiché lorsque l'utilisateur déplace la souris sur une commande"
+        },
+        "es": {
+          "name": "tooltip",
+          "description": "el texto que se muestra cuando el usuario mueve el ratón sobre un control"
+        },
+        "zh": {
+          "name": "tooltip",
+          "description": "用户将鼠标移到控件上时显示的文本"
+        },
+        "ar": {
+          "name": "tooltip",
+          "description": "النص الذي يظهر عندما يحرّك المستخدم الفأرة فوق عنصر تحكم"
+        }
+      }
     },
     {
-      "name": "title"
+      "name": "title",
+      "translations": {
+        "de": {
+          "name": "Titel"
+        },
+        "it": {
+          "name": "titolo"
+        },
+        "fr": {
+          "name": "titre"
+        },
+        "es": {
+          "name": "título"
+        },
+        "zh": {
+          "name": "标题"
+        },
+        "ar": {
+          "name": "عنوان"
+        }
+      }
     },
     {
-      "name": "caption"
+      "name": "caption",
+      "translations": {
+        "de": {
+          "name": "Beschriftung"
+        },
+        "it": {
+          "name": "didascalia"
+        },
+        "fr": {
+          "name": "légende"
+        },
+        "es": {
+          "name": "leyenda"
+        },
+        "zh": {
+          "name": "说明文字"
+        },
+        "ar": {
+          "name": "تعليق توضيحي"
+        }
+      }
     },
     {
       "name": "density"
     },
     {
-      "name": "striped"
+      "name": "striped",
+      "translations": {
+        "de": {
+          "name": "gestreift"
+        },
+        "it": {
+          "name": "a righe"
+        },
+        "fr": {
+          "name": "rayé"
+        },
+        "es": {
+          "name": "rayado"
+        },
+        "zh": {
+          "name": "条纹"
+        },
+        "ar": {
+          "name": "مقلم"
+        }
+      }
     },
     {
-      "name": "borders"
+      "name": "borders",
+      "translations": {
+        "de": {
+          "name": "Rahmenlinien"
+        },
+        "it": {
+          "name": "bordi"
+        },
+        "fr": {
+          "name": "bordures"
+        },
+        "es": {
+          "name": "bordes"
+        },
+        "zh": {
+          "name": "边框"
+        },
+        "ar": {
+          "name": "حدود الخلايا"
+        }
+      }
     },
     {
-      "name": "transpose"
+      "name": "transpose",
+      "translations": {
+        "de": {
+          "name": "transponieren"
+        },
+        "it": {
+          "name": "trasporre"
+        },
+        "fr": {
+          "name": "transposer"
+        },
+        "es": {
+          "name": "transponer"
+        },
+        "zh": {
+          "name": "转置"
+        },
+        "ar": {
+          "name": "تبديل المحاور"
+        }
+      }
     },
     {
       "name": "responsive"
     },
     {
-      "name": "sortable"
+      "name": "sortable",
+      "translations": {
+        "de": {
+          "name": "sortierbar"
+        },
+        "it": {
+          "name": "ordinabile"
+        },
+        "fr": {
+          "name": "triable"
+        },
+        "es": {
+          "name": "ordenable"
+        },
+        "zh": {
+          "name": "可排序"
+        },
+        "ar": {
+          "name": "قابل للفرز"
+        }
+      }
     },
     {
-      "name": "filterable"
+      "name": "filterable",
+      "translations": {
+        "de": {
+          "name": "filterbar"
+        },
+        "it": {
+          "name": "filtrabile"
+        },
+        "fr": {
+          "name": "filtrable"
+        },
+        "es": {
+          "name": "filtrable"
+        },
+        "zh": {
+          "name": "可筛选"
+        },
+        "ar": {
+          "name": "قابل للتصفية"
+        }
+      }
     },
     {
-      "name": "searchable"
+      "name": "searchable",
+      "translations": {
+        "de": {
+          "name": "durchsuchbar"
+        },
+        "it": {
+          "name": "ricercabile"
+        },
+        "fr": {
+          "name": "consultable"
+        },
+        "es": {
+          "name": "buscable"
+        },
+        "zh": {
+          "name": "可搜索"
+        },
+        "ar": {
+          "name": "قابل للبحث"
+        }
+      }
     },
     {
-      "name": "selectable"
+      "name": "selectable",
+      "translations": {
+        "de": {
+          "name": "auswählbar"
+        },
+        "it": {
+          "name": "selezionabile"
+        },
+        "fr": {
+          "name": "sélectionnable"
+        },
+        "es": {
+          "name": "seleccionable"
+        },
+        "zh": {
+          "name": "可选择"
+        },
+        "ar": {
+          "name": "قابل للتحديد"
+        }
+      }
     },
     {
-      "name": "drilldown"
+      "name": "drilldown",
+      "translations": {
+        "de": {
+          "name": "Drilldown"
+        },
+        "it": {
+          "name": "drill-down"
+        },
+        "fr": {
+          "name": "exploration descendante"
+        },
+        "es": {
+          "name": "desglose"
+        },
+        "zh": {
+          "name": "钻取"
+        },
+        "ar": {
+          "name": "تعمق"
+        }
+      }
     },
     {
-      "name": "reorderable"
+      "name": "reorderable",
+      "translations": {
+        "de": {
+          "name": "umsortierbar"
+        },
+        "it": {
+          "name": "riordinabile"
+        },
+        "fr": {
+          "name": "réorganisable"
+        },
+        "es": {
+          "name": "reordenable"
+        },
+        "zh": {
+          "name": "可重新排序"
+        },
+        "ar": {
+          "name": "قابل لإعادة الترتيب"
+        }
+      }
     },
     {
-      "name": "resizable"
+      "name": "resizable",
+      "translations": {
+        "de": {
+          "name": "größenveränderbar"
+        },
+        "it": {
+          "name": "ridimensionabile"
+        },
+        "fr": {
+          "name": "redimensionnable"
+        },
+        "es": {
+          "name": "redimensionable"
+        },
+        "zh": {
+          "name": "可调整大小"
+        },
+        "ar": {
+          "name": "قابل لتغيير الحجم"
+        }
+      }
     },
     {
-      "name": "refresh"
+      "name": "refresh",
+      "translations": {
+        "de": {
+          "name": "refresh",
+          "description": "die Seite mit der geänderten Eingabe erneut zeigen"
+        },
+        "it": {
+          "name": "refresh",
+          "description": "mostrare di nuovo la pagina con l'input modificato"
+        },
+        "fr": {
+          "name": "refresh",
+          "description": "afficher de nouveau la page avec la saisie modifiée"
+        },
+        "es": {
+          "name": "refresh",
+          "description": "mostrar de nuevo la página con la entrada modificada"
+        },
+        "zh": {
+          "name": "refresh",
+          "description": "用更改后的输入重新显示页面"
+        },
+        "ar": {
+          "name": "refresh",
+          "description": "عرض الصفحة مرة أخرى بالمدخلات المعدّلة"
+        }
+      }
     },
     {
-      "name": "owner"
+      "name": "owner",
+      "translations": {
+        "de": {
+          "name": "Eigentümer"
+        },
+        "it": {
+          "name": "titolare"
+        },
+        "fr": {
+          "name": "détenteur"
+        },
+        "es": {
+          "name": "titular"
+        },
+        "zh": {
+          "name": "所有者"
+        },
+        "ar": {
+          "name": "مالك"
+        }
+      }
     },
     {
-      "name": "shared"
+      "name": "shared",
+      "translations": {
+        "de": {
+          "name": "geteilt"
+        },
+        "it": {
+          "name": "condiviso"
+        },
+        "fr": {
+          "name": "partagé"
+        },
+        "es": {
+          "name": "compartido"
+        },
+        "zh": {
+          "name": "共享"
+        },
+        "ar": {
+          "name": "تمت مشاركته"
+        }
+      }
     },
     {
       "name": "language"
     },
     {
-      "name": "profile"
+      "name": "profile",
+      "translations": {
+        "de": {
+          "name": "Profil"
+        },
+        "it": {
+          "name": "profilo"
+        },
+        "fr": {
+          "name": "profil"
+        },
+        "es": {
+          "name": "perfil"
+        },
+        "zh": {
+          "name": "档案"
+        },
+        "ar": {
+          "name": "ملف تعريف"
+        }
+      }
     },
     {
       "name": "reference"
     },
     {
-      "name": "formats"
+      "name": "formats",
+      "translations": {
+        "de": {
+          "name": "Formate"
+        },
+        "it": {
+          "name": "formati"
+        },
+        "fr": {
+          "name": "formats"
+        },
+        "es": {
+          "name": "formatos"
+        },
+        "zh": {
+          "name": "格式（复数）"
+        },
+        "ar": {
+          "name": "تنسيقات"
+        }
+      }
     },
     {
-      "name": "sources"
+      "name": "sources",
+      "translations": {
+        "de": {
+          "name": "sources"
+        },
+        "it": {
+          "name": "sources"
+        },
+        "fr": {
+          "name": "sources"
+        },
+        "es": {
+          "name": "sources"
+        },
+        "zh": {
+          "name": "sources"
+        },
+        "ar": {
+          "name": "sources"
+        }
+      }
     },
     {
-      "name": "persist"
+      "name": "persist",
+      "translations": {
+        "de": {
+          "name": "beibehalten"
+        },
+        "it": {
+          "name": "conservare"
+        },
+        "fr": {
+          "name": "conserver"
+        },
+        "es": {
+          "name": "conservar"
+        },
+        "zh": {
+          "name": "保留"
+        },
+        "ar": {
+          "name": "حفظ دائم"
+        }
+      }
     },
     {
-      "name": "reset"
+      "name": "reset",
+      "translations": {
+        "de": {
+          "name": "zurücksetzen"
+        },
+        "it": {
+          "name": "reimpostare"
+        },
+        "fr": {
+          "name": "réinitialiser"
+        },
+        "es": {
+          "name": "restablecer"
+        },
+        "zh": {
+          "name": "重置"
+        },
+        "ar": {
+          "name": "إعادة تعيين"
+        }
+      }
     },
     {
-      "name": "version"
+      "name": "version",
+      "translations": {
+        "de": {
+          "name": "Version"
+        },
+        "it": {
+          "name": "versione"
+        },
+        "fr": {
+          "name": "version"
+        },
+        "es": {
+          "name": "versión"
+        },
+        "zh": {
+          "name": "版本"
+        },
+        "ar": {
+          "name": "نسخة"
+        }
+      }
     },
     {
-      "name": "parameter"
+      "name": "parameter",
+      "translations": {
+        "de": {
+          "name": "Parameter"
+        },
+        "it": {
+          "name": "parametro"
+        },
+        "fr": {
+          "name": "paramètre"
+        },
+        "es": {
+          "name": "parámetro"
+        },
+        "zh": {
+          "name": "参数"
+        },
+        "ar": {
+          "name": "معلمة"
+        }
+      }
     },
     {
-      "name": "unmatched"
+      "name": "unmatched",
+      "translations": {
+        "de": {
+          "name": "nicht zugeordnet"
+        },
+        "it": {
+          "name": "non abbinato"
+        },
+        "fr": {
+          "name": "non apparié"
+        },
+        "es": {
+          "name": "no asignado"
+        },
+        "zh": {
+          "name": "未匹配"
+        },
+        "ar": {
+          "name": "غير مطابق"
+        }
+      }
     },
     {
-      "name": "background"
+      "name": "background",
+      "translations": {
+        "de": {
+          "name": "Hintergrund"
+        },
+        "it": {
+          "name": "sfondo"
+        },
+        "fr": {
+          "name": "arrière-plan"
+        },
+        "es": {
+          "name": "fondo (diseño)"
+        },
+        "zh": {
+          "name": "背景"
+        },
+        "ar": {
+          "name": "خلفية"
+        }
+      }
     },
     {
       "name": "design"
@@ -337,7 +1665,33 @@
       "from": "ascending",
       "verb": "kind of",
       "to": "numeric",
-      "code_id": "numeric_asc"
+      "code_id": "numeric_asc",
+      "translations": {
+        "de": {
+          "name": "numerisch aufsteigend",
+          "description": "Sortierbedingung: nach der Zahl der Spalte, die kleinste Zahl oben"
+        },
+        "it": {
+          "name": "numerico crescente",
+          "description": "condizione di ordinamento: in base al numero della colonna, il numero più piccolo in alto"
+        },
+        "fr": {
+          "name": "numérique croissant",
+          "description": "condition de tri : selon le nombre de la colonne, le plus petit nombre en haut"
+        },
+        "es": {
+          "name": "numérico ascendente",
+          "description": "condición de ordenación: por el número de la columna, el número más pequeño arriba"
+        },
+        "zh": {
+          "name": "数值升序",
+          "description": "排序条件：按该列的数字排序，最小的数字在最上面"
+        },
+        "ar": {
+          "name": "تصاعدي رقمي",
+          "description": "شرط الفرز: حسب رقم العمود، أصغر رقم في الأعلى"
+        }
+      }
     },
     {
       "name": "alpha ascending",
@@ -345,7 +1699,33 @@
       "from": "ascending",
       "verb": "kind of",
       "to": "alpha",
-      "code_id": "alpha_asc"
+      "code_id": "alpha_asc",
+      "translations": {
+        "de": {
+          "name": "alphabetisch aufsteigend",
+          "description": "Sortierbedingung: nach dem Text der Spalte, von a bis z"
+        },
+        "it": {
+          "name": "alfabetico crescente",
+          "description": "condizione di ordinamento: in base al testo della colonna, dalla a alla z"
+        },
+        "fr": {
+          "name": "alphabétique croissant",
+          "description": "condition de tri : selon le texte de la colonne, de a à z"
+        },
+        "es": {
+          "name": "alfabético ascendente",
+          "description": "condición de ordenación: por el texto de la columna, de la a a la z"
+        },
+        "zh": {
+          "name": "字母升序",
+          "description": "排序条件：按该列的文本排序，从 a 到 z"
+        },
+        "ar": {
+          "name": "تصاعدي أبجدي",
+          "description": "شرط الفرز: حسب نص العمود، من a إلى z"
+        }
+      }
     },
     {
       "name": "alpha descending",
@@ -353,13 +1733,59 @@
       "from": "descending",
       "verb": "kind of",
       "to": "alpha",
-      "code_id": "alpha_desc"
+      "code_id": "alpha_desc",
+      "translations": {
+        "de": {
+          "name": "alphabetisch absteigend",
+          "description": "Sortierbedingung: nach dem Text der Spalte, von z bis a"
+        },
+        "it": {
+          "name": "alfabetico decrescente",
+          "description": "condizione di ordinamento: in base al testo della colonna, dalla z alla a"
+        },
+        "fr": {
+          "name": "alphabétique décroissant",
+          "description": "condition de tri : selon le texte de la colonne, de z à a"
+        },
+        "es": {
+          "name": "alfabético descendente",
+          "description": "condición de ordenación: por el texto de la columna, de la z a la a"
+        },
+        "zh": {
+          "name": "字母降序",
+          "description": "排序条件：按该列的文本排序，从 z 到 a"
+        },
+        "ar": {
+          "name": "تنازلي أبجدي",
+          "description": "شرط الفرز: حسب نص العمود، من z إلى a"
+        }
+      }
     },
     {
       "name": "alpha parent",
       "from": "alpha",
       "verb": "of",
-      "to": "parent"
+      "to": "parent",
+      "translations": {
+        "de": {
+          "name": "alphabetisch nach Elternelement"
+        },
+        "it": {
+          "name": "alfabetico per elemento padre"
+        },
+        "fr": {
+          "name": "alphabétique par parent"
+        },
+        "es": {
+          "name": "alfabético por elemento padre"
+        },
+        "zh": {
+          "name": "按父项字母顺序"
+        },
+        "ar": {
+          "name": "أبجدي حسب العنصر الأب"
+        }
+      }
     },
     {
       "name": "alpha parent ascending",
@@ -367,7 +1793,33 @@
       "from": "ascending",
       "verb": "kind of",
       "to": "alpha parent",
-      "code_id": "alpha_parent_asc"
+      "code_id": "alpha_parent_asc",
+      "translations": {
+        "de": {
+          "name": "alphabetisch nach Elternelement aufsteigend",
+          "description": "Sortierbedingung: nach dem Text des Elternelements in der Spalte, von a bis z"
+        },
+        "it": {
+          "name": "alfabetico per elemento padre crescente",
+          "description": "condizione di ordinamento: in base al testo dell'elemento padre nella colonna, dalla a alla z"
+        },
+        "fr": {
+          "name": "alphabétique par parent croissant",
+          "description": "condition de tri : selon le texte du parent dans la colonne, de a à z"
+        },
+        "es": {
+          "name": "alfabético por elemento padre ascendente",
+          "description": "condición de ordenación: por el texto del elemento padre en la columna, de la a a la z"
+        },
+        "zh": {
+          "name": "按父项字母升序",
+          "description": "排序条件：按该列中父项的文本排序，从 a 到 z"
+        },
+        "ar": {
+          "name": "تصاعدي أبجدي حسب العنصر الأب",
+          "description": "شرط الفرز: حسب نص العنصر الأب في العمود، من a إلى z"
+        }
+      }
     },
     {
       "name": "alpha parent descending",
@@ -375,7 +1827,33 @@
       "from": "descending",
       "verb": "kind of",
       "to": "alpha parent",
-      "code_id": "alpha_parent_desc"
+      "code_id": "alpha_parent_desc",
+      "translations": {
+        "de": {
+          "name": "alphabetisch nach Elternelement absteigend",
+          "description": "Sortierbedingung: nach dem Text des Elternelements in der Spalte, von z bis a"
+        },
+        "it": {
+          "name": "alfabetico per elemento padre decrescente",
+          "description": "condizione di ordinamento: in base al testo dell'elemento padre nella colonna, dalla z alla a"
+        },
+        "fr": {
+          "name": "alphabétique par parent décroissant",
+          "description": "condition de tri : selon le texte du parent dans la colonne, de z à a"
+        },
+        "es": {
+          "name": "alfabético por elemento padre descendente",
+          "description": "condición de ordenación: por el texto del elemento padre en la columna, de la z a la a"
+        },
+        "zh": {
+          "name": "按父项字母降序",
+          "description": "排序条件：按该列中父项的文本排序，从 z 到 a"
+        },
+        "ar": {
+          "name": "تنازلي أبجدي حسب العنصر الأب",
+          "description": "شرط الفرز: حسب نص العنصر الأب في العمود، من z إلى a"
+        }
+      }
     },
     {
       "name": "table column",
@@ -399,15 +1877,67 @@
       "from": "zukunft.com system",
       "verb": "has a",
       "to": "parameter",
-      "code_id": "system_table_parameter"
+      "code_id": "system_table_parameter",
+      "translations": {
+        "de": {
+          "name": "Tabellenparameter (System)",
+          "description": "Schlüsselwort für die Parameter einer Tabelle; die Gruppen liegen auf seiner to-Seite, damit die Phrasendaten einer Seite, die ein Wort wie Export verwendet, nicht zu ihnen gelangen"
+        },
+        "it": {
+          "name": "parametro della tabella (sistema)",
+          "description": "parola chiave per i parametri di una tabella; i gruppi sono sul suo lato to, così che i dati di frase di una pagina che usa una parola come esportazione non arrivino fino a loro"
+        },
+        "fr": {
+          "name": "paramètre de tableau (système)",
+          "description": "mot-clé pour les paramètres d'un tableau ; les groupes sont de son côté to, afin que les données de phrase d'une page qui utilise un mot comme exportation n'y parviennent pas"
+        },
+        "es": {
+          "name": "parámetro de tabla (sistema)",
+          "description": "palabra clave para los parámetros de una tabla; los grupos están en su lado to, para que los datos de frase de una página que usa una palabra como exportación no lleguen hasta ellos"
+        },
+        "zh": {
+          "name": "表格参数（系统）",
+          "description": "表格参数的关键词；各组位于其 to 一侧，这样使用诸如出口这类词的页面的短语数据就不会遍历到它们"
+        },
+        "ar": {
+          "name": "معلمة الجدول (نظام)",
+          "description": "كلمة مفتاحية لمعلمات الجدول؛ تقع المجموعات على جانب to منها، لكي لا تصل إليها بيانات العبارات لصفحة تستخدم كلمة مثل تصدير"
+        }
+      }
     },
     {
       "name": "table column (system)",
-      "description": "keyword for the parameters of the columns of a table; the column tiers mayor, main and minor are the children of column (system)",
+      "description": "keyword for the parameters of the columns of a table; the column tiers major, main and minor are the children of column (system)",
       "from": "table parameter (system)",
       "verb": "can be",
       "to": "table column",
-      "code_id": "system_table_column_parameter"
+      "code_id": "system_table_column_parameter",
+      "translations": {
+        "de": {
+          "name": "Tabellenspalte (System)",
+          "description": "Schlüsselwort für die Parameter der Spalten einer Tabelle; die Spaltenstufen wichtig, hauptsächlich und untergeordnet sind die Kinder von Spalte (System)"
+        },
+        "it": {
+          "name": "colonna della tabella (sistema)",
+          "description": "parola chiave per i parametri delle colonne di una tabella; i livelli di colonna importante, principale e secondario sono i figli di colonna (sistema)"
+        },
+        "fr": {
+          "name": "colonne de tableau (système)",
+          "description": "mot-clé pour les paramètres des colonnes d'un tableau ; les niveaux de colonne important, principal et secondaire sont les enfants de colonne (système)"
+        },
+        "es": {
+          "name": "columna de tabla (sistema)",
+          "description": "palabra clave para los parámetros de las columnas de una tabla; los niveles de columna importante, principal y secundario son los hijos de columna (sistema)"
+        },
+        "zh": {
+          "name": "表格列（系统）",
+          "description": "表格各列参数的关键词；重要、主要和次要这几个列层级是列（系统）的子项"
+        },
+        "ar": {
+          "name": "عمود الجدول (نظام)",
+          "description": "كلمة مفتاحية لمعلمات أعمدة الجدول؛ مستويات الأعمدة مهم ورئيسي وثانوي هي أبناء عمود (نظام)"
+        }
+      }
     },
     {
       "name": "all table column (system)",
@@ -415,7 +1945,33 @@
       "from": "table column (system)",
       "verb": "can be",
       "to": "all",
-      "code_id": "system_columns_all"
+      "code_id": "system_columns_all",
+      "translations": {
+        "de": {
+          "name": "alle Tabellenspalten (System)",
+          "description": "Kennzeichen: jede Phrase zeigen, die für mindestens eine Zeile einen Wert hat."
+        },
+        "it": {
+          "name": "tutte le colonne della tabella (sistema)",
+          "description": "Flag: mostra ogni frase che ha un valore per almeno una riga."
+        },
+        "fr": {
+          "name": "toutes les colonnes de tableau (système)",
+          "description": "Indicateur : afficher chaque phrase qui a une valeur pour au moins une ligne."
+        },
+        "es": {
+          "name": "todas las columnas de tabla (sistema)",
+          "description": "Indicador: mostrar cada frase que tiene un valor para al menos una fila."
+        },
+        "zh": {
+          "name": "全部表格列（系统）",
+          "description": "标志：显示至少在一行中有数值的每个短语。"
+        },
+        "ar": {
+          "name": "جميع أعمدة الجدول (نظام)",
+          "description": "علامة: إظهار كل عبارة لها قيمة في صف واحد على الأقل."
+        }
+      }
     },
     {
       "name": "level table column (system)",
@@ -423,7 +1979,33 @@
       "from": "table column (system)",
       "verb": "can be",
       "to": "level",
-      "code_id": "system_column_level"
+      "code_id": "system_column_level",
+      "translations": {
+        "de": {
+          "name": "Ebene der Tabellenspalten (System)",
+          "description": "Welche Ebene gerade aktiv ist: wichtig / hauptsächlich / untergeordnet / alle."
+        },
+        "it": {
+          "name": "livello delle colonne della tabella (sistema)",
+          "description": "Quale livello è attualmente attivo: importante / principale / secondario / tutti."
+        },
+        "fr": {
+          "name": "niveau des colonnes de tableau (système)",
+          "description": "Quel niveau est actuellement actif : important / principal / secondaire / tous."
+        },
+        "es": {
+          "name": "nivel de las columnas de tabla (sistema)",
+          "description": "Qué nivel está activo actualmente: importante / principal / secundario / todos."
+        },
+        "zh": {
+          "name": "表格列级别（系统）",
+          "description": "当前激活的级别：重要 / 主要 / 次要 / 全部。"
+        },
+        "ar": {
+          "name": "مستوى أعمدة الجدول (نظام)",
+          "description": "المستوى النشط حاليًا: مهم / رئيسي / ثانوي / الكل."
+        }
+      }
     },
     {
       "name": "order table column (system)",
@@ -431,7 +2013,33 @@
       "from": "table column (system)",
       "verb": "can be",
       "to": "order",
-      "code_id": "system_column_order"
+      "code_id": "system_column_order",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Tabellenspalten (System)",
+          "description": "Explizite Sortierreihenfolge der Spalten, unabhängig von der Ebene."
+        },
+        "it": {
+          "name": "ordine delle colonne della tabella (sistema)",
+          "description": "Ordine esplicito delle colonne, indipendente dal livello."
+        },
+        "fr": {
+          "name": "ordre des colonnes de tableau (système)",
+          "description": "Ordre de tri explicite des colonnes, indépendant du niveau."
+        },
+        "es": {
+          "name": "orden de las columnas de tabla (sistema)",
+          "description": "Orden explícito de las columnas, independiente del nivel."
+        },
+        "zh": {
+          "name": "表格列顺序（系统）",
+          "description": "列的显式排序顺序，与级别无关。"
+        },
+        "ar": {
+          "name": "ترتيب أعمدة الجدول (نظام)",
+          "description": "ترتيب فرز صريح للأعمدة، مستقل عن المستوى."
+        }
+      }
     },
     {
       "name": "order rule table column (system)",
@@ -439,7 +2047,33 @@
       "from": "table column (system)",
       "verb": "can be",
       "to": "rule",
-      "code_id": "system_column_order_rule"
+      "code_id": "system_column_order_rule",
+      "translations": {
+        "de": {
+          "name": "Reihenfolgeregel der Tabellenspalten (System)",
+          "description": "Regel, die gilt, wenn keine explizite Reihenfolge angegeben ist: alphabetisch, nach Anzahl der Werte, nach letzter Änderung, nach Relevanz."
+        },
+        "it": {
+          "name": "regola d'ordine delle colonne della tabella (sistema)",
+          "description": "Regola usata quando non è indicato un ordine esplicito: alfabetico, per numero di valori, per ultima modifica, per rilevanza."
+        },
+        "fr": {
+          "name": "règle d'ordre des colonnes de tableau (système)",
+          "description": "Règle utilisée lorsqu'aucun ordre explicite n'est indiqué : alphabétique, par nombre de valeurs, par dernière modification, par pertinence."
+        },
+        "es": {
+          "name": "regla de orden de las columnas de tabla (sistema)",
+          "description": "Regla que se usa cuando no se indica un orden explícito: alfabético, por número de valores, por último cambio, por relevancia."
+        },
+        "zh": {
+          "name": "表格列顺序规则（系统）",
+          "description": "未给出显式顺序时使用的规则：按字母、按数值数量、按最后更改、按相关性。"
+        },
+        "ar": {
+          "name": "قاعدة ترتيب أعمدة الجدول (نظام)",
+          "description": "القاعدة المستخدمة عند عدم تحديد ترتيب صريح: أبجديًا، أو حسب عدد القيم، أو حسب آخر تغيير، أو حسب الأهمية."
+        }
+      }
     },
     {
       "name": "groups table column (system)",
@@ -447,7 +2081,33 @@
       "from": "table column (system)",
       "verb": "can be",
       "to": "groups",
-      "code_id": "system_column_groups"
+      "code_id": "system_column_groups",
+      "translations": {
+        "de": {
+          "name": "Gruppen der Tabellenspalten (System)",
+          "description": "Unter einer gemeinsamen Kopfzeile gruppierte Spalten (z. B. alle Jahre unter „Erlös“)."
+        },
+        "it": {
+          "name": "gruppi delle colonne della tabella (sistema)",
+          "description": "Colonne raggruppate sotto un'intestazione comune (ad es. tutti gli anni sotto «ricavi»)."
+        },
+        "fr": {
+          "name": "groupes des colonnes de tableau (système)",
+          "description": "Colonnes regroupées sous un en-tête commun (p. ex. toutes les années sous « recettes »)."
+        },
+        "es": {
+          "name": "grupos de las columnas de tabla (sistema)",
+          "description": "Columnas agrupadas bajo un encabezado común (p. ej. todos los años bajo «ingresos ordinarios»)."
+        },
+        "zh": {
+          "name": "表格列分组（系统）",
+          "description": "归入同一表头下的列（例如“营收”下的所有年份）。"
+        },
+        "ar": {
+          "name": "مجموعات أعمدة الجدول (نظام)",
+          "description": "أعمدة مجمّعة تحت ترويسة مشتركة (مثلًا جميع السنوات تحت «إيرادات»)."
+        }
+      }
     },
     {
       "name": "frozen table column (system)",
@@ -455,7 +2115,33 @@
       "from": "table column (system)",
       "verb": "can be",
       "to": "frozen",
-      "code_id": "system_column_frozen"
+      "code_id": "system_column_frozen",
+      "translations": {
+        "de": {
+          "name": "eingefrorene Tabellenspalten (System)",
+          "description": "Anzahl der vorderen Spalten, die beim horizontalen Scrollen fixiert bleiben."
+        },
+        "it": {
+          "name": "colonne della tabella bloccate (sistema)",
+          "description": "Numero delle colonne iniziali che restano fisse durante lo scorrimento orizzontale."
+        },
+        "fr": {
+          "name": "colonnes de tableau figées (système)",
+          "description": "Nombre de colonnes de tête qui restent fixes lors du défilement horizontal."
+        },
+        "es": {
+          "name": "columnas de tabla inmovilizadas (sistema)",
+          "description": "Número de columnas iniciales que permanecen fijas al desplazarse horizontalmente."
+        },
+        "zh": {
+          "name": "冻结表格列（系统）",
+          "description": "水平滚动时保持固定的前几列的数量。"
+        },
+        "ar": {
+          "name": "أعمدة الجدول المجمدة (نظام)",
+          "description": "عدد الأعمدة الأولى التي تبقى ثابتة عند التمرير أفقيًا."
+        }
+      }
     },
     {
       "name": "width table column (system)",
@@ -463,7 +2149,33 @@
       "from": "table column (system)",
       "verb": "can be",
       "to": "width",
-      "code_id": "system_column_width"
+      "code_id": "system_column_width",
+      "translations": {
+        "de": {
+          "name": "Breite der Tabellenspalten (System)",
+          "description": "Feste, automatische oder minimale/maximale Breite pro Spalte."
+        },
+        "it": {
+          "name": "larghezza delle colonne della tabella (sistema)",
+          "description": "Larghezza fissa, automatica o minima/massima per colonna."
+        },
+        "fr": {
+          "name": "largeur des colonnes de tableau (système)",
+          "description": "Largeur fixe, automatique ou min/max par colonne."
+        },
+        "es": {
+          "name": "ancho de las columnas de tabla (sistema)",
+          "description": "Ancho fijo, automático o mínimo/máximo por columna."
+        },
+        "zh": {
+          "name": "表格列宽度（系统）",
+          "description": "每列的固定、自动或最小/最大宽度。"
+        },
+        "ar": {
+          "name": "عرض أعمدة الجدول (نظام)",
+          "description": "عرض ثابت أو تلقائي أو أدنى/أقصى لكل عمود."
+        }
+      }
     },
     {
       "name": "hidden user table column (system)",
@@ -471,7 +2183,33 @@
       "from": "table column (system)",
       "verb": "can be",
       "to": "hidden",
-      "code_id": "system_column_hidden_user"
+      "code_id": "system_column_hidden_user",
+      "translations": {
+        "de": {
+          "name": "vom Benutzer ausgeblendete Tabellenspalten (System)",
+          "description": "Spalten, die der Benutzer ausdrücklich ausgeblendet hat; dies hat Vorrang vor der Ebene."
+        },
+        "it": {
+          "name": "colonne della tabella nascoste dall'utente (sistema)",
+          "description": "Colonne che l'utente ha nascosto esplicitamente, con precedenza sul livello."
+        },
+        "fr": {
+          "name": "colonnes de tableau masquées par l'utilisateur (système)",
+          "description": "Colonnes que l'utilisateur a explicitement masquées, ce qui prime sur le niveau."
+        },
+        "es": {
+          "name": "columnas de tabla ocultas por el usuario (sistema)",
+          "description": "Columnas que el usuario ha ocultado explícitamente, con prioridad sobre el nivel."
+        },
+        "zh": {
+          "name": "用户隐藏的表格列（系统）",
+          "description": "用户明确隐藏的列，优先于级别。"
+        },
+        "ar": {
+          "name": "أعمدة الجدول المخفية من المستخدم (نظام)",
+          "description": "الأعمدة التي أخفاها المستخدم صراحةً، متجاوزًا المستوى."
+        }
+      }
     },
     {
       "name": "pivot phrase table column (system)",
@@ -479,7 +2217,33 @@
       "from": "table column (system)",
       "verb": "can be",
       "to": "pivot",
-      "code_id": "system_column_pivot_phrase"
+      "code_id": "system_column_pivot_phrase",
+      "translations": {
+        "de": {
+          "name": "Pivot-Phrase der Tabellenspalten (System)",
+          "description": "Die Phrase, deren verwandte Phrasen zu den Spalten werden (z. B. „Jahr“ → 2024, 2025 …)."
+        },
+        "it": {
+          "name": "frase pivot delle colonne della tabella (sistema)",
+          "description": "La frase le cui frasi correlate diventano le colonne (ad es. «anno» → 2024, 2025 …)."
+        },
+        "fr": {
+          "name": "phrase pivot des colonnes de tableau (système)",
+          "description": "La phrase dont les phrases associées deviennent les colonnes (p. ex. « année » → 2024, 2025 …)."
+        },
+        "es": {
+          "name": "frase pivote de las columnas de tabla (sistema)",
+          "description": "La frase cuyas frases relacionadas se convierten en las columnas (p. ej. «año» → 2024, 2025 …)."
+        },
+        "zh": {
+          "name": "表格列透视短语（系统）",
+          "description": "其相关短语成为列的短语（例如“年” → 2024、2025 …）。"
+        },
+        "ar": {
+          "name": "عبارة محورية لأعمدة الجدول (نظام)",
+          "description": "العبارة التي تصبح العبارات المرتبطة بها هي الأعمدة (مثلًا «سنة» → 2024، 2025 …)."
+        }
+      }
     },
     {
       "name": "row (system)",
@@ -487,7 +2251,33 @@
       "from": "table parameter (system)",
       "verb": "can be",
       "to": "row",
-      "code_id": "system_row"
+      "code_id": "system_row",
+      "translations": {
+        "de": {
+          "name": "Zeile (System)",
+          "description": "Schlüsselwort für die Parameter der Zeilen einer Tabelle"
+        },
+        "it": {
+          "name": "riga (sistema)",
+          "description": "parola chiave per i parametri delle righe di una tabella"
+        },
+        "fr": {
+          "name": "ligne (système)",
+          "description": "mot-clé pour les paramètres des lignes d'un tableau"
+        },
+        "es": {
+          "name": "fila (sistema)",
+          "description": "palabra clave para los parámetros de las filas de una tabla"
+        },
+        "zh": {
+          "name": "行（系统）",
+          "description": "表格各行参数的关键词"
+        },
+        "ar": {
+          "name": "صف (نظام)",
+          "description": "كلمة مفتاحية لمعلمات صفوف الجدول"
+        }
+      }
     },
     {
       "name": "phrase row (system)",
@@ -495,7 +2285,33 @@
       "from": "row (system)",
       "verb": "can be",
       "to": "phrase",
-      "code_id": "system_row_phrase"
+      "code_id": "system_row_phrase",
+      "translations": {
+        "de": {
+          "name": "Phrase der Zeilen (System)",
+          "description": "Die Phrase, deren verwandte Phrasen die Zeilen festlegen (z. B. „Sektor des Erlöses“)."
+        },
+        "it": {
+          "name": "frase delle righe (sistema)",
+          "description": "La frase le cui frasi correlate definiscono le righe (ad es. «settore dei ricavi»)."
+        },
+        "fr": {
+          "name": "phrase des lignes (système)",
+          "description": "La phrase dont les phrases associées définissent les lignes (p. ex. « secteur des recettes »)."
+        },
+        "es": {
+          "name": "frase de las filas (sistema)",
+          "description": "La frase cuyas frases relacionadas definen las filas (p. ej. «sector de los ingresos ordinarios»)."
+        },
+        "zh": {
+          "name": "行短语（系统）",
+          "description": "其相关短语定义各行的短语（例如“营收部门”）。"
+        },
+        "ar": {
+          "name": "عبارة الصفوف (نظام)",
+          "description": "العبارة التي تحدد العبارات المرتبطة بها الصفوف (مثلًا «قطاع الإيرادات»)."
+        }
+      }
     },
     {
       "name": "verb row (system)",
@@ -503,7 +2319,33 @@
       "from": "row (system)",
       "verb": "can be",
       "to": "verb",
-      "code_id": "system_row_verb"
+      "code_id": "system_row_verb",
+      "translations": {
+        "de": {
+          "name": "Verb der Zeilen (System)",
+          "description": "Das Verb, mit dem die verwandten Phrasen gefunden werden („ist ein“, „ist Teil von“, „hat“)."
+        },
+        "it": {
+          "name": "verbo delle righe (sistema)",
+          "description": "Il verbo usato per trovare le frasi correlate («è un», «è parte di», «ha»)."
+        },
+        "fr": {
+          "name": "verbe des lignes (système)",
+          "description": "Le verbe utilisé pour trouver les phrases associées (« est un », « fait partie de », « a »)."
+        },
+        "es": {
+          "name": "verbo de las filas (sistema)",
+          "description": "El verbo que se usa para encontrar las frases relacionadas («es un», «es parte de», «tiene»)."
+        },
+        "zh": {
+          "name": "行动词（系统）",
+          "description": "用于查找相关短语的动词（“是”、“隶属于”、“有”）。"
+        },
+        "ar": {
+          "name": "فعل الصفوف (نظام)",
+          "description": "الفعل المستخدم للعثور على العبارات المرتبطة («هو»، «هو جزء من»، «لديه»)."
+        }
+      }
     },
     {
       "name": "direction row (system)",
@@ -511,7 +2353,33 @@
       "from": "row (system)",
       "verb": "can be",
       "to": "direction",
-      "code_id": "system_row_direction"
+      "code_id": "system_row_direction",
+      "translations": {
+        "de": {
+          "name": "Richtung der Zeilen (System)",
+          "description": "Ob die Zeilenphrase das Subjekt oder das Objekt des Tripels ist."
+        },
+        "it": {
+          "name": "direzione delle righe (sistema)",
+          "description": "Se la frase della riga è il soggetto o l'oggetto della tripla."
+        },
+        "fr": {
+          "name": "direction des lignes (système)",
+          "description": "Si la phrase de ligne est le sujet ou l'objet du triplet."
+        },
+        "es": {
+          "name": "dirección de las filas (sistema)",
+          "description": "Si la frase de la fila es el sujeto o el objeto del triple."
+        },
+        "zh": {
+          "name": "行方向（系统）",
+          "description": "行短语是三元组的主语还是宾语。"
+        },
+        "ar": {
+          "name": "اتجاه الصفوف (نظام)",
+          "description": "ما إذا كانت عبارة الصف هي الفاعل أم المفعول به في الثلاثية."
+        }
+      }
     },
     {
       "name": "filter row (system)",
@@ -519,7 +2387,33 @@
       "from": "row (system)",
       "verb": "can be",
       "to": "filter",
-      "code_id": "system_row_filter"
+      "code_id": "system_row_filter",
+      "translations": {
+        "de": {
+          "name": "Filter der Zeilen (System)",
+          "description": "Zusätzliche Bedingungen, die eine Zeile erfüllen muss (Wertebereich, hat Quelle, Zeitraum)."
+        },
+        "it": {
+          "name": "filtro delle righe (sistema)",
+          "description": "Condizioni aggiuntive che una riga deve soddisfare (intervallo di valori, ha una fonte, intervallo di tempo)."
+        },
+        "fr": {
+          "name": "filtre des lignes (système)",
+          "description": "Conditions supplémentaires qu'une ligne doit remplir (plage de valeurs, a une source, période)."
+        },
+        "es": {
+          "name": "filtro de las filas (sistema)",
+          "description": "Condiciones adicionales que debe cumplir una fila (rango de valores, tiene fuente, intervalo de tiempo)."
+        },
+        "zh": {
+          "name": "行筛选（系统）",
+          "description": "行必须满足的附加条件（数值范围、有来源、时间范围）。"
+        },
+        "ar": {
+          "name": "تصفية الصفوف (نظام)",
+          "description": "شروط إضافية يجب أن يستوفيها الصف (نطاق القيم، وجود مصدر، النطاق الزمني)."
+        }
+      }
     },
     {
       "name": "order row (system)",
@@ -527,7 +2421,33 @@
       "from": "row (system)",
       "verb": "can be",
       "to": "order",
-      "code_id": "system_row_order"
+      "code_id": "system_row_order",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeilen (System)",
+          "description": "Sortierspalte und -richtung; kann eine Liste für eine mehrstufige Sortierung sein."
+        },
+        "it": {
+          "name": "ordine delle righe (sistema)",
+          "description": "Colonna e direzione di ordinamento; può essere un elenco per un ordinamento su più livelli."
+        },
+        "fr": {
+          "name": "ordre des lignes (système)",
+          "description": "Colonne et sens de tri ; peut être une liste pour un tri à plusieurs niveaux."
+        },
+        "es": {
+          "name": "orden de las filas (sistema)",
+          "description": "Columna y dirección de ordenación; puede ser una lista para una ordenación de varios niveles."
+        },
+        "zh": {
+          "name": "行顺序（系统）",
+          "description": "排序列和方向；可以是用于多级排序的列表。"
+        },
+        "ar": {
+          "name": "ترتيب الصفوف (نظام)",
+          "description": "عمود الفرز واتجاهه؛ ويمكن أن يكون قائمة للفرز متعدد المستويات."
+        }
+      }
     },
     {
       "name": "order rule row (system)",
@@ -535,7 +2455,33 @@
       "from": "row (system)",
       "verb": "can be",
       "to": "rule",
-      "code_id": "system_row_order_rule"
+      "code_id": "system_row_order_rule",
+      "translations": {
+        "de": {
+          "name": "Reihenfolgeregel der Zeilen (System)",
+          "description": "Standardsortierung, wenn nichts gewählt ist: alphabetisch, nach der ersten Wertspalte, nach der Position in der Hierarchie."
+        },
+        "it": {
+          "name": "regola d'ordine delle righe (sistema)",
+          "description": "Ordinamento predefinito quando non è scelto nulla: alfabetico, per la prima colonna di valori, per posizione nella gerarchia."
+        },
+        "fr": {
+          "name": "règle d'ordre des lignes (système)",
+          "description": "Tri par défaut lorsque rien n'est choisi : alphabétique, par la première colonne de valeurs, par position dans la hiérarchie."
+        },
+        "es": {
+          "name": "regla de orden de las filas (sistema)",
+          "description": "Ordenación predeterminada cuando no se elige nada: alfabética, por la primera columna de valores, por posición en la jerarquía."
+        },
+        "zh": {
+          "name": "行顺序规则（系统）",
+          "description": "未作选择时的默认排序：按字母、按第一个数值列、按层级位置。"
+        },
+        "ar": {
+          "name": "قاعدة ترتيب الصفوف (نظام)",
+          "description": "الفرز الافتراضي عند عدم اختيار أي شيء: أبجديًا، أو حسب أول عمود قيم، أو حسب الموضع في التسلسل الهرمي."
+        }
+      }
     },
     {
       "name": "limit row (system)",
@@ -543,7 +2489,33 @@
       "from": "row (system)",
       "verb": "can be",
       "to": "limit",
-      "code_id": "system_row_limit"
+      "code_id": "system_row_limit",
+      "translations": {
+        "de": {
+          "name": "Begrenzung der Zeilen (System)",
+          "description": "Höchstzahl der angezeigten Zeilen, bevor die Seitenaufteilung einsetzt."
+        },
+        "it": {
+          "name": "limite delle righe (sistema)",
+          "description": "Numero massimo di righe mostrate prima che entri in funzione la paginazione."
+        },
+        "fr": {
+          "name": "limitation des lignes (système)",
+          "description": "Nombre maximal de lignes affichées avant que la pagination ne s'active."
+        },
+        "es": {
+          "name": "límite de las filas (sistema)",
+          "description": "Número máximo de filas mostradas antes de que se active la paginación."
+        },
+        "zh": {
+          "name": "行数上限（系统）",
+          "description": "启用分页前显示的最大行数。"
+        },
+        "ar": {
+          "name": "حد الصفوف (نظام)",
+          "description": "الحد الأقصى لعدد الصفوف المعروضة قبل بدء التقسيم إلى صفحات."
+        }
+      }
     },
     {
       "name": "page size row (system)",
@@ -551,7 +2523,33 @@
       "from": "row (system)",
       "verb": "can be",
       "to": "size",
-      "code_id": "system_row_page_size"
+      "code_id": "system_row_page_size",
+      "translations": {
+        "de": {
+          "name": "Seitengröße der Zeilen (System)",
+          "description": "Zeilen pro Seite, wenn die Seitenaufteilung aktiv ist."
+        },
+        "it": {
+          "name": "dimensione della pagina delle righe (sistema)",
+          "description": "Righe per pagina quando la paginazione è attiva."
+        },
+        "fr": {
+          "name": "taille de page des lignes (système)",
+          "description": "Lignes par page lorsque la pagination est activée."
+        },
+        "es": {
+          "name": "tamaño de página de las filas (sistema)",
+          "description": "Filas por página cuando la paginación está activada."
+        },
+        "zh": {
+          "name": "行分页大小（系统）",
+          "description": "启用分页时每页的行数。"
+        },
+        "ar": {
+          "name": "حجم صفحة الصفوف (نظام)",
+          "description": "عدد الصفوف في كل صفحة عند تفعيل التقسيم إلى صفحات."
+        }
+      }
     },
     {
       "name": "page row (system)",
@@ -559,7 +2557,33 @@
       "from": "row (system)",
       "verb": "can be",
       "to": "page",
-      "code_id": "system_row_page"
+      "code_id": "system_row_page",
+      "translations": {
+        "de": {
+          "name": "Seite der Zeilen (System)",
+          "description": "Die aktuell angezeigte Seite."
+        },
+        "it": {
+          "name": "pagina delle righe (sistema)",
+          "description": "La pagina attualmente mostrata."
+        },
+        "fr": {
+          "name": "page des lignes (système)",
+          "description": "La page actuellement affichée."
+        },
+        "es": {
+          "name": "página de las filas (sistema)",
+          "description": "La página que se muestra actualmente."
+        },
+        "zh": {
+          "name": "行页码（系统）",
+          "description": "当前显示的页面。"
+        },
+        "ar": {
+          "name": "صفحة الصفوف (نظام)",
+          "description": "الصفحة المعروضة حاليًا."
+        }
+      }
     },
     {
       "name": "show all row (system)",
@@ -567,7 +2591,33 @@
       "from": "row (system)",
       "verb": "can be",
       "to": "all",
-      "code_id": "system_row_show_all"
+      "code_id": "system_row_show_all",
+      "translations": {
+        "de": {
+          "name": "alle Zeilen zeigen (System)",
+          "description": "Kennzeichen: die Begrenzung ignorieren und alle Zeilen zeigen (mit Seitenaufteilung)."
+        },
+        "it": {
+          "name": "mostra tutte le righe (sistema)",
+          "description": "Flag: ignora il limite e mostra tutte le righe (con paginazione)."
+        },
+        "fr": {
+          "name": "afficher toutes les lignes (système)",
+          "description": "Indicateur : ignorer la limitation et afficher toutes les lignes (avec pagination)."
+        },
+        "es": {
+          "name": "mostrar todas las filas (sistema)",
+          "description": "Indicador: ignorar el límite y mostrar todas las filas (con paginación)."
+        },
+        "zh": {
+          "name": "显示全部行（系统）",
+          "description": "标志：忽略上限并显示所有行（分页显示）。"
+        },
+        "ar": {
+          "name": "إظهار جميع الصفوف (نظام)",
+          "description": "علامة: تجاهل الحد وإظهار جميع الصفوف (مع التقسيم إلى صفحات)."
+        }
+      }
     },
     {
       "name": "frozen row (system)",
@@ -575,7 +2625,33 @@
       "from": "row (system)",
       "verb": "can be",
       "to": "frozen",
-      "code_id": "system_row_frozen"
+      "code_id": "system_row_frozen",
+      "translations": {
+        "de": {
+          "name": "eingefrorene Zeilen (System)",
+          "description": "Anzahl der Kopf- und Summenzeilen, die beim vertikalen Scrollen fixiert bleiben."
+        },
+        "it": {
+          "name": "righe bloccate (sistema)",
+          "description": "Numero di righe di intestazione/totale che restano fisse durante lo scorrimento verticale."
+        },
+        "fr": {
+          "name": "lignes figées (système)",
+          "description": "Nombre de lignes d'en-tête/de total qui restent fixes lors du défilement vertical."
+        },
+        "es": {
+          "name": "filas inmovilizadas (sistema)",
+          "description": "Número de filas de encabezado/total que permanecen fijas al desplazarse verticalmente."
+        },
+        "zh": {
+          "name": "冻结行（系统）",
+          "description": "垂直滚动时保持固定的表头行/合计行的数量。"
+        },
+        "ar": {
+          "name": "صفوف مجمدة (نظام)",
+          "description": "عدد صفوف الترويسة/المجموع التي تبقى ثابتة عند التمرير عموديًا."
+        }
+      }
     },
     {
       "name": "pinned row (system)",
@@ -583,7 +2659,33 @@
       "from": "row (system)",
       "verb": "can be",
       "to": "pinned",
-      "code_id": "system_row_pinned"
+      "code_id": "system_row_pinned",
+      "translations": {
+        "de": {
+          "name": "angeheftete Zeilen (System)",
+          "description": "Zeilen, die der Benutzer unabhängig von der Sortierung oben behalten möchte."
+        },
+        "it": {
+          "name": "righe fissate (sistema)",
+          "description": "Righe che l'utente vuole mantenere in alto indipendentemente dall'ordinamento."
+        },
+        "fr": {
+          "name": "lignes épinglées (système)",
+          "description": "Lignes que l'utilisateur veut garder en haut quel que soit le tri."
+        },
+        "es": {
+          "name": "filas fijadas (sistema)",
+          "description": "Filas que el usuario quiere mantener arriba independientemente de la ordenación."
+        },
+        "zh": {
+          "name": "置顶行（系统）",
+          "description": "无论如何排序，用户都希望保留在顶部的行。"
+        },
+        "ar": {
+          "name": "صفوف مثبتة (نظام)",
+          "description": "الصفوف التي يريد المستخدم إبقاءها في الأعلى بغض النظر عن الفرز."
+        }
+      }
     },
     {
       "name": "hidden user row (system)",
@@ -591,7 +2693,33 @@
       "from": "row (system)",
       "verb": "can be",
       "to": "hidden",
-      "code_id": "system_row_hidden_user"
+      "code_id": "system_row_hidden_user",
+      "translations": {
+        "de": {
+          "name": "vom Benutzer ausgeblendete Zeilen (System)",
+          "description": "Zeilen, die der Benutzer ausdrücklich aus der Ansicht entfernt hat."
+        },
+        "it": {
+          "name": "righe nascoste dall'utente (sistema)",
+          "description": "Righe che l'utente ha rimosso esplicitamente dalla vista."
+        },
+        "fr": {
+          "name": "lignes masquées par l'utilisateur (système)",
+          "description": "Lignes que l'utilisateur a explicitement retirées de la vue."
+        },
+        "es": {
+          "name": "filas ocultas por el usuario (sistema)",
+          "description": "Filas que el usuario ha quitado explícitamente de la vista."
+        },
+        "zh": {
+          "name": "用户隐藏的行（系统）",
+          "description": "用户明确从视图中移除的行。"
+        },
+        "ar": {
+          "name": "صفوف مخفية من المستخدم (نظام)",
+          "description": "الصفوف التي أزالها المستخدم صراحةً من العرض."
+        }
+      }
     },
     {
       "name": "empty row (system)",
@@ -599,7 +2727,33 @@
       "from": "row (system)",
       "verb": "can be",
       "to": "empty",
-      "code_id": "system_row_empty"
+      "code_id": "system_row_empty",
+      "translations": {
+        "de": {
+          "name": "leere Zeilen (System)",
+          "description": "Zeilen ohne Wert in einer sichtbaren Spalte zeigen, ausblenden oder ausgrauen."
+        },
+        "it": {
+          "name": "righe vuote (sistema)",
+          "description": "Mostra, nascondi o rendi grigie le righe che non hanno alcun valore in nessuna colonna visibile."
+        },
+        "fr": {
+          "name": "lignes vides (système)",
+          "description": "Afficher, masquer ou griser les lignes qui n'ont de valeur dans aucune colonne visible."
+        },
+        "es": {
+          "name": "filas vacías (sistema)",
+          "description": "Mostrar, ocultar o atenuar en gris las filas que no tienen valor en ninguna columna visible."
+        },
+        "zh": {
+          "name": "空行（系统）",
+          "description": "显示、隐藏或灰显在任何可见列中都没有数值的行。"
+        },
+        "ar": {
+          "name": "صفوف فارغة (نظام)",
+          "description": "إظهار الصفوف التي ليس لها قيمة في أي عمود مرئي أو إخفاؤها أو تظليلها بالرمادي."
+        }
+      }
     },
     {
       "name": "add row (system)",
@@ -607,7 +2761,33 @@
       "from": "row (system)",
       "verb": "can be",
       "to": "add",
-      "code_id": "system_row_add"
+      "code_id": "system_row_add",
+      "translations": {
+        "de": {
+          "name": "Zeile hinzufügen (System)",
+          "description": "Kennzeichen: die Tabelle zeigt eine Schaltfläche zum Hinzufügen einer Zeile, die ein neues Kind der Zeilenphrase in der Sandbox des Benutzers hinzufügt."
+        },
+        "it": {
+          "name": "aggiungi riga (sistema)",
+          "description": "Flag: la tabella mostra un pulsante per aggiungere una riga, che aggiunge un nuovo figlio della frase della riga nella sandbox dell'utente."
+        },
+        "fr": {
+          "name": "ajouter une ligne (système)",
+          "description": "Indicateur : le tableau affiche un bouton pour ajouter une ligne, qui ajoute un nouvel enfant de la phrase de ligne dans le bac à sable de l'utilisateur."
+        },
+        "es": {
+          "name": "añadir fila (sistema)",
+          "description": "Indicador: la tabla muestra un botón para añadir una fila, que añade un nuevo hijo de la frase de la fila en el entorno de pruebas del usuario."
+        },
+        "zh": {
+          "name": "添加行（系统）",
+          "description": "标志：表格显示一个添加行的按钮，它在用户的沙盒中添加行短语的一个新子项。"
+        },
+        "ar": {
+          "name": "إضافة صف (نظام)",
+          "description": "علامة: يعرض الجدول زرًا لإضافة صف، يضيف ابنًا جديدًا لعبارة الصف في بيئة الاختبار الخاصة بالمستخدم."
+        }
+      }
     },
     {
       "name": "delete row (system)",
@@ -615,7 +2795,33 @@
       "from": "row (system)",
       "verb": "can be",
       "to": "delete",
-      "code_id": "system_row_delete"
+      "code_id": "system_row_delete",
+      "translations": {
+        "de": {
+          "name": "Zeile löschen (System)",
+          "description": "Kennzeichen: jede Zeile, die der Benutzer hinzugefügt hat, zeigt eine Schaltfläche zum Löschen."
+        },
+        "it": {
+          "name": "elimina riga (sistema)",
+          "description": "Flag: ogni riga che l'utente ha aggiunto mostra un pulsante per eliminarla."
+        },
+        "fr": {
+          "name": "supprimer une ligne (système)",
+          "description": "Indicateur : chaque ligne que l'utilisateur a ajoutée affiche un bouton pour la supprimer."
+        },
+        "es": {
+          "name": "borrar fila (sistema)",
+          "description": "Indicador: cada fila que el usuario ha añadido muestra un botón para borrarla."
+        },
+        "zh": {
+          "name": "删除行（系统）",
+          "description": "标志：用户添加的每一行都显示一个删除该行的按钮。"
+        },
+        "ar": {
+          "name": "حذف صف (نظام)",
+          "description": "علامة: كل صف أضافه المستخدم يعرض زرًا لحذفه."
+        }
+      }
     },
     {
       "name": "mandatory add (system)",
@@ -623,7 +2829,33 @@
       "from": "add row (system)",
       "verb": "can be",
       "to": "mandatory",
-      "code_id": "system_add_mandatory"
+      "code_id": "system_add_mandatory",
+      "translations": {
+        "de": {
+          "name": "Pflichtangabe beim Hinzufügen (System)",
+          "description": "Ein Tripel '<table phrase> has a <phrase>', das dieses Schlüsselwort sein kann, lässt die Hinzufügen-Ansicht für jede neue Zeile nach der Phrase oder einem Wert davon fragen, z. B. nach dem potenziellen Verlust eines neuen globalen Problems."
+        },
+        "it": {
+          "name": "aggiunta obbligatoria (sistema)",
+          "description": "Una tripla '<table phrase> has a <phrase>' che può essere questa parola chiave fa sì che la vista di aggiunta chieda la frase o un suo valore per ogni nuova riga, ad es. la perdita potenziale di un nuovo problema globale."
+        },
+        "fr": {
+          "name": "ajout obligatoire (système)",
+          "description": "Un triplet '<table phrase> has a <phrase>' qui peut être ce mot-clé fait demander par la vue d'ajout la phrase ou une valeur de celle-ci pour chaque nouvelle ligne, p. ex. la perte potentielle d'un nouveau problème mondial."
+        },
+        "es": {
+          "name": "adición obligatoria (sistema)",
+          "description": "Un triple '<table phrase> has a <phrase>' que puede ser esta palabra clave hace que la vista de adición pida la frase o un valor de ella para cada nueva fila, p. ej. la pérdida potencial de un nuevo problema global."
+        },
+        "zh": {
+          "name": "添加时必填（系统）",
+          "description": "可以是此关键词的三元组 '<table phrase> has a <phrase>' 使添加视图为每个新行询问该短语或其数值，例如新全球性问题的潜在损失。"
+        },
+        "ar": {
+          "name": "إضافة إلزامية (نظام)",
+          "description": "الثلاثية '<table phrase> has a <phrase>' التي يمكن أن تكون هذه الكلمة المفتاحية تجعل عرض الإضافة يطلب العبارة أو قيمة لها لكل صف جديد، مثلًا الخسارة المحتملة لمشكلة عالمية جديدة."
+        }
+      }
     },
     {
       "name": "suggested add (system)",
@@ -631,7 +2863,33 @@
       "from": "add row (system)",
       "verb": "can be",
       "to": "suggested",
-      "code_id": "system_add_suggested"
+      "code_id": "system_add_suggested",
+      "translations": {
+        "de": {
+          "name": "vorgeschlagene Angabe beim Hinzufügen (System)",
+          "description": "Ein Tripel '<table phrase> has a <phrase>', das dieses Schlüsselwort sein kann, lässt die Hinzufügen-Ansicht für jede neue Zeile die Phrase oder einen Wert davon anbieten, was der Benutzer überspringen kann."
+        },
+        "it": {
+          "name": "aggiunta suggerita (sistema)",
+          "description": "Una tripla '<table phrase> has a <phrase>' che può essere questa parola chiave fa sì che la vista di aggiunta offra la frase o un suo valore per ogni nuova riga, che l'utente può saltare."
+        },
+        "fr": {
+          "name": "ajout suggéré (système)",
+          "description": "Un triplet '<table phrase> has a <phrase>' qui peut être ce mot-clé fait proposer par la vue d'ajout la phrase ou une valeur de celle-ci pour chaque nouvelle ligne, que l'utilisateur peut ignorer."
+        },
+        "es": {
+          "name": "adición sugerida (sistema)",
+          "description": "Un triple '<table phrase> has a <phrase>' que puede ser esta palabra clave hace que la vista de adición ofrezca la frase o un valor de ella para cada nueva fila, que el usuario puede omitir."
+        },
+        "zh": {
+          "name": "添加时推荐（系统）",
+          "description": "可以是此关键词的三元组 '<table phrase> has a <phrase>' 使添加视图为每个新行提供该短语或其数值，用户可以跳过。"
+        },
+        "ar": {
+          "name": "إضافة مقترحة (نظام)",
+          "description": "الثلاثية '<table phrase> has a <phrase>' التي يمكن أن تكون هذه الكلمة المفتاحية تجعل عرض الإضافة يقترح العبارة أو قيمة لها لكل صف جديد، ويمكن للمستخدم تخطيها."
+        }
+      }
     },
     {
       "name": "hierarchy (system)",
@@ -639,7 +2897,33 @@
       "from": "table parameter (system)",
       "verb": "can be",
       "to": "hierarchy",
-      "code_id": "system_hierarchy"
+      "code_id": "system_hierarchy",
+      "translations": {
+        "de": {
+          "name": "Hierarchie (System)",
+          "description": "Schlüsselwort für die Parameter der Unterzeilen einer Tabelle"
+        },
+        "it": {
+          "name": "gerarchia (sistema)",
+          "description": "parola chiave per i parametri delle sottorighe di una tabella"
+        },
+        "fr": {
+          "name": "hiérarchie (système)",
+          "description": "mot-clé pour les paramètres des sous-lignes d'un tableau"
+        },
+        "es": {
+          "name": "jerarquía (sistema)",
+          "description": "palabra clave para los parámetros de las subfilas de una tabla"
+        },
+        "zh": {
+          "name": "层级（系统）",
+          "description": "表格子行参数的关键词"
+        },
+        "ar": {
+          "name": "تسلسل هرمي (نظام)",
+          "description": "كلمة مفتاحية لمعلمات الصفوف الفرعية للجدول"
+        }
+      }
     },
     {
       "name": "verb hierarchy (system)",
@@ -647,7 +2931,33 @@
       "from": "hierarchy (system)",
       "verb": "can be",
       "to": "verb",
-      "code_id": "system_hierarchy_verb"
+      "code_id": "system_hierarchy_verb",
+      "translations": {
+        "de": {
+          "name": "Hierarchieverb (System)",
+          "description": "Das Verb, das die Unterzeilen festlegt („ist Teil von“)."
+        },
+        "it": {
+          "name": "verbo della gerarchia (sistema)",
+          "description": "Il verbo che definisce le sottorighe («è parte di»)."
+        },
+        "fr": {
+          "name": "verbe de la hiérarchie (système)",
+          "description": "Le verbe qui définit les sous-lignes (« fait partie de »)."
+        },
+        "es": {
+          "name": "verbo de la jerarquía (sistema)",
+          "description": "El verbo que define las subfilas («es parte de»)."
+        },
+        "zh": {
+          "name": "层级动词（系统）",
+          "description": "定义子行的动词（“隶属于”）。"
+        },
+        "ar": {
+          "name": "فعل التسلسل الهرمي (نظام)",
+          "description": "الفعل الذي يحدد الصفوف الفرعية («هو جزء من»)."
+        }
+      }
     },
     {
       "name": "expand hierarchy (system)",
@@ -655,7 +2965,33 @@
       "from": "hierarchy (system)",
       "verb": "can be",
       "to": "expand",
-      "code_id": "system_hierarchy_expand"
+      "code_id": "system_hierarchy_expand",
+      "translations": {
+        "de": {
+          "name": "Hierarchie aufklappen (System)",
+          "description": "Standardzustand der Unterzeilen: zugeklappt, aufgeklappt, bis Ebene n aufgeklappt."
+        },
+        "it": {
+          "name": "espansione della gerarchia (sistema)",
+          "description": "Stato predefinito delle sottorighe: compresse, espanse, espanse fino al livello n."
+        },
+        "fr": {
+          "name": "développement de la hiérarchie (système)",
+          "description": "État par défaut des sous-lignes : réduites, développées, développées jusqu'au niveau n."
+        },
+        "es": {
+          "name": "expansión de la jerarquía (sistema)",
+          "description": "Estado predeterminado de las subfilas: contraídas, expandidas, expandidas hasta el nivel n."
+        },
+        "zh": {
+          "name": "层级展开（系统）",
+          "description": "子行的默认状态：折叠、展开、展开到第 n 级。"
+        },
+        "ar": {
+          "name": "توسيع فروع التسلسل الهرمي (نظام)",
+          "description": "الحالة الافتراضية للصفوف الفرعية: مطوية، أو موسعة، أو موسعة حتى المستوى n."
+        }
+      }
     },
     {
       "name": "max depth hierarchy (system)",
@@ -663,7 +2999,33 @@
       "from": "hierarchy (system)",
       "verb": "can be",
       "to": "depth",
-      "code_id": "system_hierarchy_max_depth"
+      "code_id": "system_hierarchy_max_depth",
+      "translations": {
+        "de": {
+          "name": "maximale Hierarchietiefe (System)",
+          "description": "Wie viele Ebenen von Unterzeilen geöffnet werden dürfen."
+        },
+        "it": {
+          "name": "profondità massima della gerarchia (sistema)",
+          "description": "Quanti livelli di sottorighe possono essere aperti."
+        },
+        "fr": {
+          "name": "profondeur maximale de la hiérarchie (système)",
+          "description": "Combien de niveaux de sous-lignes peuvent être ouverts."
+        },
+        "es": {
+          "name": "profundidad máxima de la jerarquía (sistema)",
+          "description": "Cuántos niveles de subfilas se pueden abrir."
+        },
+        "zh": {
+          "name": "层级最大深度（系统）",
+          "description": "可以打开多少级子行。"
+        },
+        "ar": {
+          "name": "أقصى عمق للتسلسل الهرمي (نظام)",
+          "description": "عدد مستويات الصفوف الفرعية التي يجوز فتحها."
+        }
+      }
     },
     {
       "name": "indent hierarchy (system)",
@@ -671,7 +3033,33 @@
       "from": "hierarchy (system)",
       "verb": "can be",
       "to": "indent",
-      "code_id": "system_hierarchy_indent"
+      "code_id": "system_hierarchy_indent",
+      "translations": {
+        "de": {
+          "name": "Hierarchieeinzug (System)",
+          "description": "Visueller Einzug pro Ebene (oder Baumlinien oder eine separate Spalte „Ebene“)."
+        },
+        "it": {
+          "name": "rientro della gerarchia (sistema)",
+          "description": "Rientro visivo per livello (oppure linee ad albero, oppure una colonna «livello» separata)."
+        },
+        "fr": {
+          "name": "retrait de la hiérarchie (système)",
+          "description": "Retrait visuel par niveau (ou lignes d'arborescence, ou une colonne « niveau » séparée)."
+        },
+        "es": {
+          "name": "sangría de la jerarquía (sistema)",
+          "description": "Sangría visual por nivel (o líneas de árbol, o una columna «nivel» aparte)."
+        },
+        "zh": {
+          "name": "层级缩进（系统）",
+          "description": "每级的可视缩进（或树状线，或单独的“级别”列）。"
+        },
+        "ar": {
+          "name": "مسافة بادئة للتسلسل الهرمي (نظام)",
+          "description": "مسافة بادئة مرئية لكل مستوى (أو خطوط شجرية، أو عمود «مستوى» منفصل)."
+        }
+      }
     },
     {
       "name": "parent value hierarchy (system)",
@@ -679,7 +3067,33 @@
       "from": "hierarchy (system)",
       "verb": "can be",
       "to": "value",
-      "code_id": "system_hierarchy_parent_value"
+      "code_id": "system_hierarchy_parent_value",
+      "translations": {
+        "de": {
+          "name": "Wert des Elternelements der Hierarchie (System)",
+          "description": "Wie der Wert der Elternzeile gezeigt wird: eigener Wert, Summe der Kinder, beides oder leer."
+        },
+        "it": {
+          "name": "valore dell'elemento padre della gerarchia (sistema)",
+          "description": "Come viene mostrato il valore della riga padre: valore proprio, somma dei figli, entrambi o vuoto."
+        },
+        "fr": {
+          "name": "valeur du parent de la hiérarchie (système)",
+          "description": "Comment la valeur de la ligne parente est affichée : valeur propre, somme des enfants, les deux ou vide."
+        },
+        "es": {
+          "name": "valor del elemento padre de la jerarquía (sistema)",
+          "description": "Cómo se muestra el valor de la fila padre: valor propio, suma de los hijos, ambos o en blanco."
+        },
+        "zh": {
+          "name": "层级父项数值（系统）",
+          "description": "父行数值的显示方式：自身数值、子项之和、两者或留空。"
+        },
+        "ar": {
+          "name": "قيمة العنصر الأب في التسلسل الهرمي (نظام)",
+          "description": "طريقة عرض قيمة الصف الأب: القيمة الخاصة، أو مجموع الأبناء، أو كلاهما، أو فارغ."
+        }
+      }
     },
     {
       "name": "orphans hierarchy (system)",
@@ -687,7 +3101,33 @@
       "from": "hierarchy (system)",
       "verb": "can be",
       "to": "orphans",
-      "code_id": "system_hierarchy_orphans"
+      "code_id": "system_hierarchy_orphans",
+      "translations": {
+        "de": {
+          "name": "Waisen der Hierarchie (System)",
+          "description": "Wohin Zeilen ohne Elternelement kommen: oben, unten, ausgeblendet."
+        },
+        "it": {
+          "name": "orfani della gerarchia (sistema)",
+          "description": "Dove mettere le righe che non hanno un padre: in alto, in basso, nascoste."
+        },
+        "fr": {
+          "name": "orphelins de la hiérarchie (système)",
+          "description": "Où placer les lignes qui n'ont pas de parent : en haut, en bas, masquées."
+        },
+        "es": {
+          "name": "huérfanos de la jerarquía (sistema)",
+          "description": "Dónde poner las filas que no tienen padre: arriba, abajo, ocultas."
+        },
+        "zh": {
+          "name": "层级孤立项（系统）",
+          "description": "没有父项的行放在哪里：顶部、底部、隐藏。"
+        },
+        "ar": {
+          "name": "عناصر يتيمة في التسلسل الهرمي (نظام)",
+          "description": "أين توضع الصفوف التي ليس لها أب: في الأعلى، أو في الأسفل، أو مخفية."
+        }
+      }
     },
     {
       "name": "multi parent hierarchy (system)",
@@ -695,7 +3135,33 @@
       "from": "hierarchy (system)",
       "verb": "can be",
       "to": "multi",
-      "code_id": "system_hierarchy_multi_parent"
+      "code_id": "system_hierarchy_multi_parent",
+      "translations": {
+        "de": {
+          "name": "mehrere Elternelemente der Hierarchie (System)",
+          "description": "Eine Phrase kann Teil mehrerer Phrasen sein: sie unter jeder, unter der ersten oder einmal mit einer Markierung zeigen."
+        },
+        "it": {
+          "name": "più elementi padre della gerarchia (sistema)",
+          "description": "Una frase può far parte di più frasi: mostrarla sotto ciascuna, sotto la prima o una volta con un indicatore."
+        },
+        "fr": {
+          "name": "parents multiples de la hiérarchie (système)",
+          "description": "Une phrase peut faire partie de plusieurs phrases : l'afficher sous chacune, sous la première ou une seule fois avec un marqueur."
+        },
+        "es": {
+          "name": "varios elementos padre de la jerarquía (sistema)",
+          "description": "Una frase puede ser parte de varias frases: mostrarla bajo cada una, bajo la primera o una vez con una marca."
+        },
+        "zh": {
+          "name": "层级多个父项（系统）",
+          "description": "一个短语可以隶属于多个短语：在每个短语下显示、在第一个下显示，或带标记只显示一次。"
+        },
+        "ar": {
+          "name": "تعدد العناصر الأب في التسلسل الهرمي (نظام)",
+          "description": "يمكن أن تكون العبارة جزءًا من عدة عبارات: إظهارها تحت كل منها، أو تحت الأولى، أو مرة واحدة مع علامة."
+        }
+      }
     },
     {
       "name": "sort scope hierarchy (system)",
@@ -703,7 +3169,33 @@
       "from": "hierarchy (system)",
       "verb": "can be",
       "to": "scope",
-      "code_id": "system_hierarchy_sort_scope"
+      "code_id": "system_hierarchy_sort_scope",
+      "translations": {
+        "de": {
+          "name": "Geltungsbereich der Sortierung in der Hierarchie (System)",
+          "description": "Die Sortierung gilt nur innerhalb von Geschwistern oder macht den Baum flach."
+        },
+        "it": {
+          "name": "ambito di ordinamento della gerarchia (sistema)",
+          "description": "L'ordinamento si applica solo tra elementi fratelli oppure appiattisce l'albero."
+        },
+        "fr": {
+          "name": "périmètre du tri de la hiérarchie (système)",
+          "description": "Le tri s'applique uniquement entre éléments frères ou aplatit l'arborescence."
+        },
+        "es": {
+          "name": "ámbito de ordenación de la jerarquía (sistema)",
+          "description": "La ordenación se aplica solo entre elementos hermanos o aplana el árbol."
+        },
+        "zh": {
+          "name": "层级排序适用范围（系统）",
+          "description": "排序仅在同级之间进行，或将树展平。"
+        },
+        "ar": {
+          "name": "مجال الفرز في التسلسل الهرمي (نظام)",
+          "description": "يُطبَّق الفرز داخل العناصر الشقيقة فقط أو يسطّح الشجرة."
+        }
+      }
     },
     {
       "name": "value (system)",
@@ -711,7 +3203,33 @@
       "from": "table parameter (system)",
       "verb": "can be",
       "to": "value",
-      "code_id": "system_value"
+      "code_id": "system_value",
+      "translations": {
+        "de": {
+          "name": "Wert (System)",
+          "description": "Schlüsselwort für die Parameter der in einer Tabelle gezeigten Werte"
+        },
+        "it": {
+          "name": "valore (sistema)",
+          "description": "parola chiave per i parametri dei valori mostrati in una tabella"
+        },
+        "fr": {
+          "name": "valeur (système)",
+          "description": "mot-clé pour les paramètres des valeurs affichées dans un tableau"
+        },
+        "es": {
+          "name": "valor (sistema)",
+          "description": "palabra clave para los parámetros de los valores mostrados en una tabla"
+        },
+        "zh": {
+          "name": "数值（系统）",
+          "description": "表格中显示的数值的参数关键词"
+        },
+        "ar": {
+          "name": "قيمة (نظام)",
+          "description": "كلمة مفتاحية لمعلمات القيم المعروضة في الجدول"
+        }
+      }
     },
     {
       "name": "type value (system)",
@@ -719,7 +3237,33 @@
       "from": "value (system)",
       "verb": "can be",
       "to": "type",
-      "code_id": "system_value_type"
+      "code_id": "system_value_type",
+      "translations": {
+        "de": {
+          "name": "Typ der Werte (System)",
+          "description": "Erwarteter Typ pro Spalte: Zahl, Text, Datum, Wahrheitswert, Link, Phrase."
+        },
+        "it": {
+          "name": "tipo dei valori (sistema)",
+          "description": "Tipo previsto per colonna: numero, testo, data, booleano, link, frase."
+        },
+        "fr": {
+          "name": "type des valeurs (système)",
+          "description": "Type attendu par colonne : nombre, texte, date, booléen, lien, phrase."
+        },
+        "es": {
+          "name": "tipo de los valores (sistema)",
+          "description": "Tipo esperado por columna: número, texto, fecha, booleano, enlace, frase."
+        },
+        "zh": {
+          "name": "数值的类型（系统）",
+          "description": "每列的预期类型：数字、文本、日期、布尔值、链接、短语。"
+        },
+        "ar": {
+          "name": "نوع القيم (نظام)",
+          "description": "النوع المتوقع لكل عمود: رقم، نص، تاريخ، قيمة منطقية، رابط، عبارة."
+        }
+      }
     },
     {
       "name": "format value (system)",
@@ -727,7 +3271,33 @@
       "from": "value (system)",
       "verb": "can be",
       "to": "format",
-      "code_id": "system_value_format"
+      "code_id": "system_value_format",
+      "translations": {
+        "de": {
+          "name": "Format der Werte (System)",
+          "description": "Zahlenformat: Dezimalstellen, Tausendertrennzeichen, Prozent, wissenschaftlich."
+        },
+        "it": {
+          "name": "formato dei valori (sistema)",
+          "description": "Formato numerico: decimali, separatore delle migliaia, percentuale, scientifico."
+        },
+        "fr": {
+          "name": "format des valeurs (système)",
+          "description": "Format des nombres : décimales, séparateur des milliers, pourcentage, scientifique."
+        },
+        "es": {
+          "name": "formato de los valores (sistema)",
+          "description": "Formato numérico: decimales, separador de miles, porcentaje, científico."
+        },
+        "zh": {
+          "name": "数值的格式（系统）",
+          "description": "数字格式：小数位、千位分隔符、百分比、科学计数法。"
+        },
+        "ar": {
+          "name": "تنسيق القيم (نظام)",
+          "description": "تنسيق الأرقام: المنازل العشرية، فاصل الآلاف، النسبة المئوية، الصيغة العلمية."
+        }
+      }
     },
     {
       "name": "unit value (system)",
@@ -735,7 +3305,33 @@
       "from": "value (system)",
       "verb": "can be",
       "to": "unit",
-      "code_id": "system_value_unit"
+      "code_id": "system_value_unit",
+      "translations": {
+        "de": {
+          "name": "Einheit der Werte (System)",
+          "description": "Angezeigte Einheit (in der Kopfzeile oder in der Zelle) und Zieleinheit für die Umrechnung."
+        },
+        "it": {
+          "name": "unità dei valori (sistema)",
+          "description": "Unità mostrata (nell'intestazione o nella cella) e unità di destinazione per la conversione."
+        },
+        "fr": {
+          "name": "unité des valeurs (système)",
+          "description": "Unité affichée (dans l'en-tête ou dans la cellule) et unité cible de la conversion."
+        },
+        "es": {
+          "name": "unidad de los valores (sistema)",
+          "description": "Unidad mostrada (en el encabezado o en la celda) y unidad de destino para la conversión."
+        },
+        "zh": {
+          "name": "数值的单位（系统）",
+          "description": "显示的单位（在表头或单元格中）以及换算的目标单位。"
+        },
+        "ar": {
+          "name": "وحدة القيم (نظام)",
+          "description": "الوحدة المعروضة (في الترويسة أو في الخلية) والوحدة المستهدفة للتحويل."
+        }
+      }
     },
     {
       "name": "scale value (system)",
@@ -743,7 +3339,33 @@
       "from": "value (system)",
       "verb": "can be",
       "to": "scale",
-      "code_id": "system_value_scale"
+      "code_id": "system_value_scale",
+      "translations": {
+        "de": {
+          "name": "Skala der Werte (System)",
+          "description": "Skalierungsfaktor für die Anzeige (Tausend, Millionen)."
+        },
+        "it": {
+          "name": "scala dei valori (sistema)",
+          "description": "Fattore di scala per la visualizzazione (migliaia, milioni)."
+        },
+        "fr": {
+          "name": "échelle des valeurs (système)",
+          "description": "Facteur d'échelle pour l'affichage (milliers, millions)."
+        },
+        "es": {
+          "name": "escala de los valores (sistema)",
+          "description": "Factor de escala para la visualización (miles, millones)."
+        },
+        "zh": {
+          "name": "数值的比例（系统）",
+          "description": "显示用的缩放系数（千、百万）。"
+        },
+        "ar": {
+          "name": "مقياس القيم (نظام)",
+          "description": "معامل القياس للعرض (آلاف، ملايين)."
+        }
+      }
     },
     {
       "name": "time value (system)",
@@ -751,7 +3373,33 @@
       "from": "value (system)",
       "verb": "can be",
       "to": "time",
-      "code_id": "system_value_time"
+      "code_id": "system_value_time",
+      "translations": {
+        "de": {
+          "name": "Zeit der Werte (System)",
+          "description": "Auf welchen Zeitpunkt oder Zeitraum sich der Wert bezieht (neuester, bestimmtes Jahr, Durchschnitt)."
+        },
+        "it": {
+          "name": "tempo dei valori (sistema)",
+          "description": "A quale momento o periodo si riferisce il valore (il più recente, anno specifico, media)."
+        },
+        "fr": {
+          "name": "temps des valeurs (système)",
+          "description": "À quel moment ou à quelle période la valeur se rapporte (la plus récente, année précise, moyenne)."
+        },
+        "es": {
+          "name": "tiempo de los valores (sistema)",
+          "description": "A qué momento o período se refiere el valor (el más reciente, año concreto, promedio)."
+        },
+        "zh": {
+          "name": "数值的时间（系统）",
+          "description": "数值所指的时间点或时期（最新、特定年份、平均值）。"
+        },
+        "ar": {
+          "name": "وقت القيم (نظام)",
+          "description": "النقطة الزمنية أو الفترة التي تشير إليها القيمة (الأحدث، سنة محددة، المتوسط)."
+        }
+      }
     },
     {
       "name": "source mode value (system)",
@@ -759,7 +3407,33 @@
       "from": "value (system)",
       "verb": "can be",
       "to": "mode",
-      "code_id": "system_value_source_mode"
+      "code_id": "system_value_source_mode",
+      "translations": {
+        "de": {
+          "name": "Quellenmodus der Werte (System)",
+          "description": "Welcher Wert gilt, wenn es mehrere Quellen gibt: bevorzugte Quelle, neuester, Durchschnitt, eigener des Benutzers."
+        },
+        "it": {
+          "name": "modalità della fonte dei valori (sistema)",
+          "description": "Quale valore prevale quando esistono più fonti: fonte preferita, il più recente, media, quello dell'utente."
+        },
+        "fr": {
+          "name": "mode de source des valeurs (système)",
+          "description": "Quelle valeur l'emporte lorsqu'il existe plusieurs sources : source préférée, la plus récente, moyenne, celle de l'utilisateur."
+        },
+        "es": {
+          "name": "modo de fuente de los valores (sistema)",
+          "description": "Qué valor prevalece cuando existen varias fuentes: fuente preferida, el más reciente, promedio, el propio del usuario."
+        },
+        "zh": {
+          "name": "数值的来源模式（系统）",
+          "description": "存在多个来源时采用哪个数值：首选来源、最新、平均值、用户自己的。"
+        },
+        "ar": {
+          "name": "وضع مصدر القيم (نظام)",
+          "description": "القيمة التي تُعتمد عند وجود عدة مصادر: المصدر المفضل، أو الأحدث، أو المتوسط، أو قيمة المستخدم نفسه."
+        }
+      }
     },
     {
       "name": "show source value (system)",
@@ -767,7 +3441,33 @@
       "from": "value (system)",
       "verb": "can be",
       "to": "source",
-      "code_id": "system_value_show_source"
+      "code_id": "system_value_show_source",
+      "translations": {
+        "de": {
+          "name": "Quelle der Werte zeigen (System)",
+          "description": "Die Quelle direkt im Text, als Tooltip, als eigene Spalte oder gar nicht zeigen."
+        },
+        "it": {
+          "name": "mostra la fonte dei valori (sistema)",
+          "description": "Mostrare la fonte in linea, come tooltip, come colonna separata o per niente."
+        },
+        "fr": {
+          "name": "afficher la source des valeurs (système)",
+          "description": "Afficher la source en ligne, en info-bulle, dans une colonne séparée ou pas du tout."
+        },
+        "es": {
+          "name": "mostrar la fuente de los valores (sistema)",
+          "description": "Mostrar la fuente en línea, como información emergente, como columna aparte o no mostrarla."
+        },
+        "zh": {
+          "name": "显示数值的来源（系统）",
+          "description": "将来源内嵌显示、作为提示显示、作为单独的列显示，或完全不显示。"
+        },
+        "ar": {
+          "name": "إظهار مصدر القيم (نظام)",
+          "description": "إظهار المصدر ضمن النص، أو كتلميح، أو كعمود منفصل، أو عدم إظهاره إطلاقًا."
+        }
+      }
     },
     {
       "name": "show confidence value (system)",
@@ -775,7 +3475,33 @@
       "from": "value (system)",
       "verb": "can be",
       "to": "confidence",
-      "code_id": "system_value_show_confidence"
+      "code_id": "system_value_show_confidence",
+      "translations": {
+        "de": {
+          "name": "Konfidenz der Werte zeigen (System)",
+          "description": "Kennzeichen gemessen / angenommen und Konfidenzzahl zeigen."
+        },
+        "it": {
+          "name": "mostra la confidenza dei valori (sistema)",
+          "description": "Mostrare il flag misurato / ipotizzato e il numero di confidenza."
+        },
+        "fr": {
+          "name": "afficher la confiance des valeurs (système)",
+          "description": "Afficher l'indicateur mesuré / supposé et le nombre de confiance."
+        },
+        "es": {
+          "name": "mostrar la confianza de los valores (sistema)",
+          "description": "Mostrar el indicador medido / supuesto y el número de confianza."
+        },
+        "zh": {
+          "name": "显示数值的置信度（系统）",
+          "description": "显示实测 / 假定标志和置信度数字。"
+        },
+        "ar": {
+          "name": "إظهار ثقة القيم (نظام)",
+          "description": "إظهار علامة مقيس / مفترض ورقم الثقة."
+        }
+      }
     },
     {
       "name": "missing value (system)",
@@ -783,7 +3509,33 @@
       "from": "value (system)",
       "verb": "can be",
       "to": "missing",
-      "code_id": "system_value_missing"
+      "code_id": "system_value_missing",
+      "translations": {
+        "de": {
+          "name": "fehlender Wert (System)",
+          "description": "Was für eine leere Zelle angezeigt wird: leer, „k. A.“, Strich, Schätzung."
+        },
+        "it": {
+          "name": "valore mancante (sistema)",
+          "description": "Cosa mostrare per una cella vuota: vuoto, «n.d.», trattino, stima."
+        },
+        "fr": {
+          "name": "valeur manquante (système)",
+          "description": "Ce qu'il faut afficher pour une cellule vide : vide, « n/d », tiret, estimation."
+        },
+        "es": {
+          "name": "valor faltante (sistema)",
+          "description": "Qué mostrar para una celda vacía: en blanco, «n/d», guion, estimación."
+        },
+        "zh": {
+          "name": "缺失数值（系统）",
+          "description": "空单元格显示什么：留空、“不适用”、短横线、估计值。"
+        },
+        "ar": {
+          "name": "قيمة مفقودة (نظام)",
+          "description": "ما يُعرض للخلية الفارغة: فراغ، «غير متاح»، شرطة، تقدير."
+        }
+      }
     },
     {
       "name": "align value (system)",
@@ -791,7 +3543,33 @@
       "from": "value (system)",
       "verb": "can be",
       "to": "align",
-      "code_id": "system_value_align"
+      "code_id": "system_value_align",
+      "translations": {
+        "de": {
+          "name": "Ausrichtung der Werte (System)",
+          "description": "Links, rechts, zentriert je nach Spaltentyp."
+        },
+        "it": {
+          "name": "allineamento dei valori (sistema)",
+          "description": "A sinistra, a destra, al centro per tipo di colonna."
+        },
+        "fr": {
+          "name": "alignement des valeurs (système)",
+          "description": "À gauche, à droite, centré selon le type de colonne."
+        },
+        "es": {
+          "name": "alineación de los valores (sistema)",
+          "description": "A la izquierda, a la derecha, centrado según el tipo de columna."
+        },
+        "zh": {
+          "name": "数值的对齐方式（系统）",
+          "description": "按列类型左对齐、右对齐、居中。"
+        },
+        "ar": {
+          "name": "محاذاة القيم (نظام)",
+          "description": "يسار، يمين، وسط حسب نوع العمود."
+        }
+      }
     },
     {
       "name": "truncate value (system)",
@@ -799,7 +3577,33 @@
       "from": "value (system)",
       "verb": "can be",
       "to": "truncate",
-      "code_id": "system_value_truncate"
+      "code_id": "system_value_truncate",
+      "translations": {
+        "de": {
+          "name": "Kürzung der Werte (System)",
+          "description": "Maximale Textlänge vor dem Kürzen mit Tooltip."
+        },
+        "it": {
+          "name": "troncamento dei valori (sistema)",
+          "description": "Lunghezza massima del testo prima del troncamento con tooltip."
+        },
+        "fr": {
+          "name": "troncature des valeurs (système)",
+          "description": "Longueur maximale du texte avant la troncature avec info-bulle."
+        },
+        "es": {
+          "name": "truncamiento de los valores (sistema)",
+          "description": "Longitud máxima del texto antes del truncamiento con información emergente."
+        },
+        "zh": {
+          "name": "数值的截断（系统）",
+          "description": "截断并显示提示前的最大文本长度。"
+        },
+        "ar": {
+          "name": "اقتطاع القيم (نظام)",
+          "description": "الحد الأقصى لطول النص قبل الاقتطاع مع تلميح."
+        }
+      }
     },
     {
       "name": "conditional style value (system)",
@@ -807,7 +3611,33 @@
       "from": "value (system)",
       "verb": "can be",
       "to": "style",
-      "code_id": "system_value_conditional_style"
+      "code_id": "system_value_conditional_style",
+      "translations": {
+        "de": {
+          "name": "bedingter Stil der Werte (System)",
+          "description": "Regeln für Farbe, Fettdruck oder Symbol abhängig vom Wert (Schwellenwerte, Deltas)."
+        },
+        "it": {
+          "name": "stile condizionale dei valori (sistema)",
+          "description": "Regole per colore, grassetto o icona a seconda del valore (soglie, delta)."
+        },
+        "fr": {
+          "name": "style conditionnel des valeurs (système)",
+          "description": "Règles de couleur, de gras ou d'icône selon la valeur (seuils, deltas)."
+        },
+        "es": {
+          "name": "estilo condicional de los valores (sistema)",
+          "description": "Reglas de color, negrita o icono según el valor (umbrales, deltas)."
+        },
+        "zh": {
+          "name": "数值的条件样式（系统）",
+          "description": "根据数值设置颜色、粗体或图标的规则（阈值、变化量）。"
+        },
+        "ar": {
+          "name": "نمط شرطي للقيم (نظام)",
+          "description": "قواعد للون أو الخط العريض أو الأيقونة حسب القيمة (العتبات، الفروق)."
+        }
+      }
     },
     {
       "name": "delta value (system)",
@@ -815,7 +3645,33 @@
       "from": "value (system)",
       "verb": "can be",
       "to": "delta",
-      "code_id": "system_value_delta"
+      "code_id": "system_value_delta",
+      "translations": {
+        "de": {
+          "name": "Delta der Werte (System)",
+          "description": "Die Veränderung gegenüber einer Referenz (vorherige Periode, andere Quelle) absolut oder in Prozent zeigen."
+        },
+        "it": {
+          "name": "delta dei valori (sistema)",
+          "description": "Mostrare la variazione rispetto a un riferimento (periodo precedente, altra fonte) in valore assoluto o in percentuale."
+        },
+        "fr": {
+          "name": "delta des valeurs (système)",
+          "description": "Afficher la variation par rapport à une référence (période précédente, autre source) en valeur absolue ou en pourcentage."
+        },
+        "es": {
+          "name": "delta de los valores (sistema)",
+          "description": "Mostrar el cambio respecto a una referencia (período anterior, otra fuente) en valor absoluto o en porcentaje."
+        },
+        "zh": {
+          "name": "数值的变化量（系统）",
+          "description": "以绝对值或百分比显示相对于参照（上一期、其他来源）的变化。"
+        },
+        "ar": {
+          "name": "دلتا القيم (نظام)",
+          "description": "إظهار التغير مقارنةً بمرجع (الفترة السابقة، مصدر آخر) بقيمة مطلقة أو بالنسبة المئوية."
+        }
+      }
     },
     {
       "name": "editable value (system)",
@@ -823,7 +3679,33 @@
       "from": "value (system)",
       "verb": "can be",
       "to": "editable",
-      "code_id": "system_value_editable"
+      "code_id": "system_value_editable",
+      "translations": {
+        "de": {
+          "name": "bearbeitbarer Wert (System)",
+          "description": "Ob der Benutzer einen Wert direkt in der Zelle eingeben darf."
+        },
+        "it": {
+          "name": "valore modificabile (sistema)",
+          "description": "Se l'utente può inserire un valore direttamente nella cella."
+        },
+        "fr": {
+          "name": "valeur modifiable (système)",
+          "description": "Si l'utilisateur peut saisir une valeur directement dans la cellule."
+        },
+        "es": {
+          "name": "valor editable (sistema)",
+          "description": "Si el usuario puede introducir un valor directamente en la celda."
+        },
+        "zh": {
+          "name": "可编辑数值（系统）",
+          "description": "用户是否可以直接在单元格中输入数值。"
+        },
+        "ar": {
+          "name": "قيمة قابلة للتحرير (نظام)",
+          "description": "ما إذا كان يجوز للمستخدم إدخال قيمة مباشرةً في الخلية."
+        }
+      }
     },
     {
       "name": "unmatched values value (system)",
@@ -831,7 +3713,33 @@
       "from": "value (system)",
       "verb": "can be",
       "to": "unmatched",
-      "code_id": "system_value_unmatched"
+      "code_id": "system_value_unmatched",
+      "translations": {
+        "de": {
+          "name": "nicht zugeordnete Werte (System)",
+          "description": "Kennzeichen: die Werte zeigen, die zu keiner Spalte oder keiner Zeile passen und standardmäßig ausgeblendet sind."
+        },
+        "it": {
+          "name": "valori non abbinati (sistema)",
+          "description": "Flag: mostra i valori che non corrispondono a nessuna colonna o a nessuna riga, che per impostazione predefinita sono nascosti."
+        },
+        "fr": {
+          "name": "valeurs non appariées (système)",
+          "description": "Indicateur : afficher les valeurs qui ne correspondent à aucune colonne ou à aucune ligne, qui sont masquées par défaut."
+        },
+        "es": {
+          "name": "valores no asignados (sistema)",
+          "description": "Indicador: mostrar los valores que no encajan en ninguna columna o en ninguna fila, que están ocultos de forma predeterminada."
+        },
+        "zh": {
+          "name": "未匹配的数值（系统）",
+          "description": "标志：显示不适合任何列或任何行的数值，这些数值默认隐藏。"
+        },
+        "ar": {
+          "name": "قيم غير مطابقة (نظام)",
+          "description": "علامة: إظهار القيم التي لا تناسب أي عمود أو أي صف، والتي تكون مخفية افتراضيًا."
+        }
+      }
     },
     {
       "name": "aggregation (system)",
@@ -839,7 +3747,33 @@
       "from": "table parameter (system)",
       "verb": "can be",
       "to": "aggregation",
-      "code_id": "system_aggregation"
+      "code_id": "system_aggregation",
+      "translations": {
+        "de": {
+          "name": "Aggregation (System)",
+          "description": "Schlüsselwort für die Parameter der Summen einer Tabelle"
+        },
+        "it": {
+          "name": "aggregazione (sistema)",
+          "description": "parola chiave per i parametri dei totali di una tabella"
+        },
+        "fr": {
+          "name": "agrégation (système)",
+          "description": "mot-clé pour les paramètres des totaux d'un tableau"
+        },
+        "es": {
+          "name": "agregación (sistema)",
+          "description": "palabra clave para los parámetros de los totales de una tabla"
+        },
+        "zh": {
+          "name": "汇总（系统）",
+          "description": "表格合计参数的关键词"
+        },
+        "ar": {
+          "name": "تجميع (نظام)",
+          "description": "كلمة مفتاحية لمعلمات مجاميع الجدول"
+        }
+      }
     },
     {
       "name": "totals row aggregation (system)",
@@ -847,7 +3781,33 @@
       "from": "aggregation (system)",
       "verb": "can be",
       "to": "row",
-      "code_id": "system_totals_row"
+      "code_id": "system_totals_row",
+      "translations": {
+        "de": {
+          "name": "Summenzeile der Aggregation (System)",
+          "description": "Eine Summenzeile zeigen: Summe, Durchschnitt, Anzahl, keine."
+        },
+        "it": {
+          "name": "riga dei totali dell'aggregazione (sistema)",
+          "description": "Mostrare una riga di totale: somma, media, conteggio, nessuna."
+        },
+        "fr": {
+          "name": "ligne des totaux de l'agrégation (système)",
+          "description": "Afficher une ligne de total : somme, moyenne, nombre, aucune."
+        },
+        "es": {
+          "name": "fila de totales de la agregación (sistema)",
+          "description": "Mostrar una fila de total: suma, promedio, recuento, ninguna."
+        },
+        "zh": {
+          "name": "汇总合计行（系统）",
+          "description": "显示合计行：求和、平均值、计数、无。"
+        },
+        "ar": {
+          "name": "صف المجاميع للتجميع (نظام)",
+          "description": "إظهار صف للمجموع: مجموع، متوسط، عدد، لا شيء."
+        }
+      }
     },
     {
       "name": "totals column aggregation (system)",
@@ -855,7 +3815,33 @@
       "from": "aggregation (system)",
       "verb": "can be",
       "to": "column",
-      "code_id": "system_totals_column"
+      "code_id": "system_totals_column",
+      "translations": {
+        "de": {
+          "name": "Summenspalte der Aggregation (System)",
+          "description": "Eine Summenspalte über die sichtbaren Spalten zeigen."
+        },
+        "it": {
+          "name": "colonna dei totali dell'aggregazione (sistema)",
+          "description": "Mostrare una colonna di totale sulle colonne visibili."
+        },
+        "fr": {
+          "name": "colonne des totaux de l'agrégation (système)",
+          "description": "Afficher une colonne de total sur les colonnes visibles."
+        },
+        "es": {
+          "name": "columna de totales de la agregación (sistema)",
+          "description": "Mostrar una columna de total de las columnas visibles."
+        },
+        "zh": {
+          "name": "汇总合计列（系统）",
+          "description": "显示跨所有可见列的合计列。"
+        },
+        "ar": {
+          "name": "عمود المجاميع للتجميع (نظام)",
+          "description": "إظهار عمود للمجموع عبر الأعمدة المرئية."
+        }
+      }
     },
     {
       "name": "subtotals aggregation (system)",
@@ -863,7 +3849,33 @@
       "from": "aggregation (system)",
       "verb": "can be",
       "to": "subtotals",
-      "code_id": "system_subtotals"
+      "code_id": "system_subtotals",
+      "translations": {
+        "de": {
+          "name": "Zwischensummen der Aggregation (System)",
+          "description": "Zwischensummen pro Hierarchieebene oder pro Gruppe."
+        },
+        "it": {
+          "name": "subtotali dell'aggregazione (sistema)",
+          "description": "Subtotali per livello di gerarchia o per gruppo."
+        },
+        "fr": {
+          "name": "sous-totaux de l'agrégation (système)",
+          "description": "Sous-totaux par niveau de hiérarchie ou par groupe."
+        },
+        "es": {
+          "name": "subtotales de la agregación (sistema)",
+          "description": "Subtotales por nivel de jerarquía o por grupo."
+        },
+        "zh": {
+          "name": "汇总小计（系统）",
+          "description": "按层级或按组的小计。"
+        },
+        "ar": {
+          "name": "مجاميع فرعية للتجميع (نظام)",
+          "description": "مجاميع فرعية لكل مستوى في التسلسل الهرمي أو لكل مجموعة."
+        }
+      }
     },
     {
       "name": "function aggregation (system)",
@@ -871,7 +3883,33 @@
       "from": "aggregation (system)",
       "verb": "can be",
       "to": "function",
-      "code_id": "system_aggregation_function"
+      "code_id": "system_aggregation_function",
+      "translations": {
+        "de": {
+          "name": "Funktion der Aggregation (System)",
+          "description": "Funktion pro Spalte, wenn Zeilen zugeklappt sind: Summe, Durchschnitt, Min, Max, letzter."
+        },
+        "it": {
+          "name": "funzione dell'aggregazione (sistema)",
+          "description": "Funzione per colonna quando le righe sono compresse: somma, media, min, max, ultimo."
+        },
+        "fr": {
+          "name": "fonction de l'agrégation (système)",
+          "description": "Fonction par colonne lorsque les lignes sont réduites : somme, moyenne, min, max, dernier."
+        },
+        "es": {
+          "name": "función de la agregación (sistema)",
+          "description": "Función por columna cuando las filas están contraídas: suma, promedio, mín, máx, último."
+        },
+        "zh": {
+          "name": "汇总函数（系统）",
+          "description": "行折叠时每列的函数：求和、平均值、最小值、最大值、最后一个。"
+        },
+        "ar": {
+          "name": "دالة التجميع (نظام)",
+          "description": "الدالة لكل عمود عند طي الصفوف: مجموع، متوسط، أدنى، أقصى، أخير."
+        }
+      }
     },
     {
       "name": "scope aggregation (system)",
@@ -879,7 +3917,33 @@
       "from": "aggregation (system)",
       "verb": "can be",
       "to": "scope",
-      "code_id": "system_aggregation_scope"
+      "code_id": "system_aggregation_scope",
+      "translations": {
+        "de": {
+          "name": "Geltungsbereich der Aggregation (System)",
+          "description": "Ob die Summen nur die sichtbaren Zeilen oder alle Zeilen einschließlich der auf anderen Seiten umfassen."
+        },
+        "it": {
+          "name": "ambito dell'aggregazione (sistema)",
+          "description": "Se i totali coprono solo le righe visibili o tutte le righe, comprese quelle su altre pagine."
+        },
+        "fr": {
+          "name": "périmètre de l'agrégation (système)",
+          "description": "Si les totaux couvrent uniquement les lignes visibles ou toutes les lignes, y compris celles des autres pages."
+        },
+        "es": {
+          "name": "ámbito de la agregación (sistema)",
+          "description": "Si los totales abarcan solo las filas visibles o todas las filas, incluidas las de otras páginas."
+        },
+        "zh": {
+          "name": "汇总适用范围（系统）",
+          "description": "合计仅覆盖可见行，还是覆盖包括分页行在内的所有行。"
+        },
+        "ar": {
+          "name": "مجال التجميع (نظام)",
+          "description": "ما إذا كانت المجاميع تشمل الصفوف المرئية فقط أم جميع الصفوف بما فيها الموجودة في صفحات أخرى."
+        }
+      }
     },
     {
       "name": "header (system)",
@@ -887,7 +3951,33 @@
       "from": "table parameter (system)",
       "verb": "can be",
       "to": "header",
-      "code_id": "system_header"
+      "code_id": "system_header",
+      "translations": {
+        "de": {
+          "name": "Kopfzeile (System)",
+          "description": "Schlüsselwort für die Parameter der Kopfzeilen einer Tabelle"
+        },
+        "it": {
+          "name": "intestazione (sistema)",
+          "description": "parola chiave per i parametri delle intestazioni di una tabella"
+        },
+        "fr": {
+          "name": "en-tête (système)",
+          "description": "mot-clé pour les paramètres des en-têtes d'un tableau"
+        },
+        "es": {
+          "name": "encabezado (sistema)",
+          "description": "palabra clave para los parámetros de los encabezados de una tabla"
+        },
+        "zh": {
+          "name": "表头（系统）",
+          "description": "表格表头参数的关键词"
+        },
+        "ar": {
+          "name": "ترويسة (نظام)",
+          "description": "كلمة مفتاحية لمعلمات ترويسات الجدول"
+        }
+      }
     },
     {
       "name": "label header (system)",
@@ -895,7 +3985,33 @@
       "from": "header (system)",
       "verb": "can be",
       "to": "label",
-      "code_id": "system_header_label"
+      "code_id": "system_header_label",
+      "translations": {
+        "de": {
+          "name": "Bezeichnung der Kopfzeile (System)",
+          "description": "Kurze Bezeichnung oder vollständiger Phrasenname pro Spalte."
+        },
+        "it": {
+          "name": "etichetta dell'intestazione (sistema)",
+          "description": "Etichetta breve o nome completo della frase per colonna."
+        },
+        "fr": {
+          "name": "libellé de l'en-tête (système)",
+          "description": "Libellé court ou nom complet de la phrase par colonne."
+        },
+        "es": {
+          "name": "etiqueta del encabezado (sistema)",
+          "description": "Etiqueta corta o nombre completo de la frase por columna."
+        },
+        "zh": {
+          "name": "表头标签（系统）",
+          "description": "每列使用短标签还是完整的短语名称。"
+        },
+        "ar": {
+          "name": "تسمية الترويسة (نظام)",
+          "description": "تسمية قصيرة مقابل الاسم الكامل للعبارة لكل عمود."
+        }
+      }
     },
     {
       "name": "rotate header (system)",
@@ -903,7 +4019,33 @@
       "from": "header (system)",
       "verb": "can be",
       "to": "rotate",
-      "code_id": "system_header_rotate"
+      "code_id": "system_header_rotate",
+      "translations": {
+        "de": {
+          "name": "Kopfzeile drehen (System)",
+          "description": "Text der Kopfzeile drehen, um Breite zu sparen."
+        },
+        "it": {
+          "name": "ruota l'intestazione (sistema)",
+          "description": "Ruotare il testo dell'intestazione per risparmiare larghezza."
+        },
+        "fr": {
+          "name": "faire pivoter l'en-tête (système)",
+          "description": "Faire pivoter le texte de l'en-tête pour gagner de la largeur."
+        },
+        "es": {
+          "name": "rotar el encabezado (sistema)",
+          "description": "Rotar el texto del encabezado para ahorrar ancho."
+        },
+        "zh": {
+          "name": "旋转表头（系统）",
+          "description": "旋转表头文本以节省宽度。"
+        },
+        "ar": {
+          "name": "تدوير الترويسة (نظام)",
+          "description": "تدوير نص الترويسة لتوفير العرض."
+        }
+      }
     },
     {
       "name": "show unit header (system)",
@@ -911,7 +4053,33 @@
       "from": "header (system)",
       "verb": "can be",
       "to": "unit",
-      "code_id": "system_header_show_unit"
+      "code_id": "system_header_show_unit",
+      "translations": {
+        "de": {
+          "name": "Einheit in der Kopfzeile zeigen (System)",
+          "description": "Einheit in der Kopfzeile statt in der Zelle."
+        },
+        "it": {
+          "name": "mostra l'unità nell'intestazione (sistema)",
+          "description": "Unità nell'intestazione invece che nella cella."
+        },
+        "fr": {
+          "name": "afficher l'unité dans l'en-tête (système)",
+          "description": "Unité dans l'en-tête au lieu de la cellule."
+        },
+        "es": {
+          "name": "mostrar la unidad en el encabezado (sistema)",
+          "description": "Unidad en el encabezado en lugar de en la celda."
+        },
+        "zh": {
+          "name": "在表头显示单位（系统）",
+          "description": "单位显示在表头而不是单元格中。"
+        },
+        "ar": {
+          "name": "إظهار الوحدة في الترويسة (نظام)",
+          "description": "الوحدة في الترويسة بدلًا من الخلية."
+        }
+      }
     },
     {
       "name": "tooltip header (system)",
@@ -919,7 +4087,33 @@
       "from": "header (system)",
       "verb": "can be",
       "to": "tooltip",
-      "code_id": "system_header_tooltip"
+      "code_id": "system_header_tooltip",
+      "translations": {
+        "de": {
+          "name": "Tooltip der Kopfzeile (System)",
+          "description": "Die Beschreibung der Phrase beim Überfahren mit der Maus zeigen."
+        },
+        "it": {
+          "name": "tooltip dell'intestazione (sistema)",
+          "description": "Mostrare la descrizione della frase al passaggio del mouse."
+        },
+        "fr": {
+          "name": "info-bulle de l'en-tête (système)",
+          "description": "Afficher la description de la phrase au survol."
+        },
+        "es": {
+          "name": "información emergente del encabezado (sistema)",
+          "description": "Mostrar la descripción de la frase al pasar el ratón."
+        },
+        "zh": {
+          "name": "表头提示（系统）",
+          "description": "鼠标悬停时显示短语描述。"
+        },
+        "ar": {
+          "name": "تلميح الترويسة (نظام)",
+          "description": "إظهار وصف العبارة عند تمرير الفأرة."
+        }
+      }
     },
     {
       "name": "row label mode header (system)",
@@ -927,7 +4121,33 @@
       "from": "header (system)",
       "verb": "can be",
       "to": "mode",
-      "code_id": "system_row_label_mode"
+      "code_id": "system_row_label_mode",
+      "translations": {
+        "de": {
+          "name": "Modus der Zeilenbezeichnung (System)",
+          "description": "Zeilenbezeichnung als Phrasenname, Abkürzung, ID oder mit Beschreibung."
+        },
+        "it": {
+          "name": "modalità dell'etichetta di riga (sistema)",
+          "description": "Etichetta di riga come nome della frase, abbreviazione, id o con descrizione."
+        },
+        "fr": {
+          "name": "mode du libellé de ligne (système)",
+          "description": "Libellé de ligne sous forme de nom de phrase, d'abréviation, d'id ou avec description."
+        },
+        "es": {
+          "name": "modo de la etiqueta de fila (sistema)",
+          "description": "Etiqueta de fila como nombre de la frase, abreviatura, id o con descripción."
+        },
+        "zh": {
+          "name": "行标签模式（系统）",
+          "description": "行标签显示为短语名称、缩写、ID 或带描述。"
+        },
+        "ar": {
+          "name": "وضع تسمية الصف (نظام)",
+          "description": "تسمية الصف كاسم العبارة، أو اختصار، أو معرّف، أو مع الوصف."
+        }
+      }
     },
     {
       "name": "layout (system)",
@@ -935,7 +4155,33 @@
       "from": "table parameter (system)",
       "verb": "can be",
       "to": "layout",
-      "code_id": "system_layout"
+      "code_id": "system_layout",
+      "translations": {
+        "de": {
+          "name": "Layout (System)",
+          "description": "Schlüsselwort für die Parameter des Layouts einer Tabelle"
+        },
+        "it": {
+          "name": "layout (sistema)",
+          "description": "parola chiave per i parametri del layout di una tabella"
+        },
+        "fr": {
+          "name": "mise en page (système)",
+          "description": "mot-clé pour les paramètres de la mise en page d'un tableau"
+        },
+        "es": {
+          "name": "maquetación (sistema)",
+          "description": "palabra clave para los parámetros de la maquetación de una tabla"
+        },
+        "zh": {
+          "name": "布局（系统）",
+          "description": "表格布局参数的关键词"
+        },
+        "ar": {
+          "name": "تخطيط الصفحة (نظام)",
+          "description": "كلمة مفتاحية لمعلمات تخطيط صفحة الجدول"
+        }
+      }
     },
     {
       "name": "title layout (system)",
@@ -943,7 +4189,33 @@
       "from": "layout (system)",
       "verb": "can be",
       "to": "title",
-      "code_id": "system_title"
+      "code_id": "system_title",
+      "translations": {
+        "de": {
+          "name": "Titel des Layouts (System)",
+          "description": "Tabellentitel (standardmäßig die Zeilenphrase und die Wertphrase)."
+        },
+        "it": {
+          "name": "titolo del layout (sistema)",
+          "description": "Titolo della tabella (per impostazione predefinita la frase della riga e la frase del valore)."
+        },
+        "fr": {
+          "name": "titre de la mise en page (système)",
+          "description": "Titre du tableau (par défaut la phrase de ligne et la phrase de valeur)."
+        },
+        "es": {
+          "name": "título de la maquetación (sistema)",
+          "description": "Título de la tabla (de forma predeterminada la frase de la fila y la frase del valor)."
+        },
+        "zh": {
+          "name": "布局标题（系统）",
+          "description": "表格标题（默认为行短语和数值短语）。"
+        },
+        "ar": {
+          "name": "عنوان تخطيط الصفحة (نظام)",
+          "description": "عنوان الجدول (افتراضيًا عبارة الصف وعبارة القيمة)."
+        }
+      }
     },
     {
       "name": "caption layout (system)",
@@ -951,7 +4223,33 @@
       "from": "layout (system)",
       "verb": "can be",
       "to": "caption",
-      "code_id": "system_caption"
+      "code_id": "system_caption",
+      "translations": {
+        "de": {
+          "name": "Beschriftung des Layouts (System)",
+          "description": "Erläuternder Text unter der Tabelle."
+        },
+        "it": {
+          "name": "didascalia del layout (sistema)",
+          "description": "Testo esplicativo sotto la tabella."
+        },
+        "fr": {
+          "name": "légende de la mise en page (système)",
+          "description": "Texte explicatif sous le tableau."
+        },
+        "es": {
+          "name": "leyenda de la maquetación (sistema)",
+          "description": "Texto explicativo debajo de la tabla."
+        },
+        "zh": {
+          "name": "布局说明文字（系统）",
+          "description": "表格下方的说明文字。"
+        },
+        "ar": {
+          "name": "تعليق توضيحي لتخطيط الصفحة (نظام)",
+          "description": "نص توضيحي أسفل الجدول."
+        }
+      }
     },
     {
       "name": "density layout (system)",
@@ -959,7 +4257,33 @@
       "from": "layout (system)",
       "verb": "can be",
       "to": "density",
-      "code_id": "system_density"
+      "code_id": "system_density",
+      "translations": {
+        "de": {
+          "name": "Dichte des Layouts (System)",
+          "description": "Kompakte, normale, komfortable Zeilenhöhe."
+        },
+        "it": {
+          "name": "densità del layout (sistema)",
+          "description": "Altezza delle righe compatta, normale, comoda."
+        },
+        "fr": {
+          "name": "densité de la mise en page (système)",
+          "description": "Hauteur de ligne compacte, normale, confortable."
+        },
+        "es": {
+          "name": "densidad de la maquetación (sistema)",
+          "description": "Altura de fila compacta, normal, cómoda."
+        },
+        "zh": {
+          "name": "布局密度（系统）",
+          "description": "紧凑、正常、宽松的行高。"
+        },
+        "ar": {
+          "name": "كثافة تخطيط الصفحة (نظام)",
+          "description": "ارتفاع صف مضغوط أو عادي أو مريح."
+        }
+      }
     },
     {
       "name": "striped layout (system)",
@@ -967,7 +4291,33 @@
       "from": "layout (system)",
       "verb": "can be",
       "to": "striped",
-      "code_id": "system_striped"
+      "code_id": "system_striped",
+      "translations": {
+        "de": {
+          "name": "gestreiftes Layout (System)",
+          "description": "Abwechselnder Zeilenhintergrund."
+        },
+        "it": {
+          "name": "layout a righe (sistema)",
+          "description": "Sfondo delle righe alternato."
+        },
+        "fr": {
+          "name": "mise en page rayée (système)",
+          "description": "Arrière-plan des lignes en alternance."
+        },
+        "es": {
+          "name": "maquetación rayada (sistema)",
+          "description": "Fondo de fila alterno."
+        },
+        "zh": {
+          "name": "条纹布局（系统）",
+          "description": "交替的行背景。"
+        },
+        "ar": {
+          "name": "تخطيط صفحة مقلم (نظام)",
+          "description": "خلفية صفوف متناوبة."
+        }
+      }
     },
     {
       "name": "borders layout (system)",
@@ -975,7 +4325,33 @@
       "from": "layout (system)",
       "verb": "can be",
       "to": "borders",
-      "code_id": "system_borders"
+      "code_id": "system_borders",
+      "translations": {
+        "de": {
+          "name": "Rahmenlinien des Layouts (System)",
+          "description": "Keine, horizontal, volles Raster."
+        },
+        "it": {
+          "name": "bordi del layout (sistema)",
+          "description": "Nessuno, orizzontali, griglia completa."
+        },
+        "fr": {
+          "name": "bordures de la mise en page (système)",
+          "description": "Aucune, horizontales, grille complète."
+        },
+        "es": {
+          "name": "bordes de la maquetación (sistema)",
+          "description": "Ninguno, horizontales, cuadrícula completa."
+        },
+        "zh": {
+          "name": "布局边框（系统）",
+          "description": "无、水平、完整网格。"
+        },
+        "ar": {
+          "name": "حدود خلايا تخطيط الصفحة (نظام)",
+          "description": "بلا حدود، أفقية، شبكة كاملة."
+        }
+      }
     },
     {
       "name": "transpose layout (system)",
@@ -983,7 +4359,33 @@
       "from": "layout (system)",
       "verb": "can be",
       "to": "transpose",
-      "code_id": "system_transpose"
+      "code_id": "system_transpose",
+      "translations": {
+        "de": {
+          "name": "Layout transponieren (System)",
+          "description": "Zeilen und Spalten vertauschen."
+        },
+        "it": {
+          "name": "trasponi il layout (sistema)",
+          "description": "Scambiare righe e colonne."
+        },
+        "fr": {
+          "name": "transposer la mise en page (système)",
+          "description": "Intervertir les lignes et les colonnes."
+        },
+        "es": {
+          "name": "transponer la maquetación (sistema)",
+          "description": "Intercambiar filas y columnas."
+        },
+        "zh": {
+          "name": "转置布局（系统）",
+          "description": "交换行和列。"
+        },
+        "ar": {
+          "name": "تبديل محاور تخطيط الصفحة (نظام)",
+          "description": "تبديل الصفوف والأعمدة."
+        }
+      }
     },
     {
       "name": "max width layout (system)",
@@ -991,7 +4393,33 @@
       "from": "layout (system)",
       "verb": "can be",
       "to": "width",
-      "code_id": "system_max_width"
+      "code_id": "system_max_width",
+      "translations": {
+        "de": {
+          "name": "maximale Breite des Layouts (System)",
+          "description": "Tabellenbreite in px, Prozent oder an den Inhalt angepasst."
+        },
+        "it": {
+          "name": "larghezza massima del layout (sistema)",
+          "description": "Larghezza della tabella in px, percentuale o adattata al contenuto."
+        },
+        "fr": {
+          "name": "largeur maximale de la mise en page (système)",
+          "description": "Largeur du tableau en px, en pourcentage ou ajustée au contenu."
+        },
+        "es": {
+          "name": "ancho máximo de la maquetación (sistema)",
+          "description": "Ancho de la tabla en px, en porcentaje o ajustado al contenido."
+        },
+        "zh": {
+          "name": "布局最大宽度（系统）",
+          "description": "表格宽度，以 px、百分比或适应内容表示。"
+        },
+        "ar": {
+          "name": "أقصى عرض لتخطيط الصفحة (نظام)",
+          "description": "عرض الجدول بوحدة px أو بالنسبة المئوية أو بما يلائم المحتوى."
+        }
+      }
     },
     {
       "name": "responsive mode layout (system)",
@@ -999,7 +4427,33 @@
       "from": "layout (system)",
       "verb": "can be",
       "to": "responsive",
-      "code_id": "system_responsive_mode"
+      "code_id": "system_responsive_mode",
+      "translations": {
+        "de": {
+          "name": "responsiver Modus des Layouts (System)",
+          "description": "Auf kleinen Bildschirmen: horizontal scrollen, Spalten stapeln, zuerst die Nebenspalten weglassen."
+        },
+        "it": {
+          "name": "modalità responsive del layout (sistema)",
+          "description": "Su schermi piccoli: scorrimento orizzontale, colonne impilate, eliminare prima le colonne secondarie."
+        },
+        "fr": {
+          "name": "mode adaptatif de la mise en page (système)",
+          "description": "Sur les petits écrans : défilement horizontal, colonnes empilées, supprimer d'abord les colonnes secondaires."
+        },
+        "es": {
+          "name": "modo adaptable de la maquetación (sistema)",
+          "description": "En pantallas pequeñas: desplazamiento horizontal, apilar columnas, quitar primero las columnas secundarias."
+        },
+        "zh": {
+          "name": "布局响应式模式（系统）",
+          "description": "在小屏幕上：水平滚动、堆叠列、先去掉次要列。"
+        },
+        "ar": {
+          "name": "وضع التجاوب لتخطيط الصفحة (نظام)",
+          "description": "على الشاشات الصغيرة: التمرير الأفقي، أو تكديس الأعمدة، أو حذف الأعمدة الثانوية أولًا."
+        }
+      }
     },
     {
       "name": "background layout (system)",
@@ -1007,7 +4461,33 @@
       "from": "layout (system)",
       "verb": "can be",
       "to": "background",
-      "code_id": "system_background"
+      "code_id": "system_background",
+      "translations": {
+        "de": {
+          "name": "Hintergrund des Layouts (System)",
+          "description": "Kennzeichen: den grauen Hintergrund des Designs zeigen, der standardmäßig ausgeblendet ist."
+        },
+        "it": {
+          "name": "sfondo del layout (sistema)",
+          "description": "Flag: mostra lo sfondo grigio del design, che per impostazione predefinita è nascosto."
+        },
+        "fr": {
+          "name": "arrière-plan de la mise en page (système)",
+          "description": "Indicateur : afficher l'arrière-plan gris du design, qui est masqué par défaut."
+        },
+        "es": {
+          "name": "fondo de la maquetación (sistema)",
+          "description": "Indicador: mostrar el fondo gris del diseño, que está oculto de forma predeterminada."
+        },
+        "zh": {
+          "name": "布局背景（系统）",
+          "description": "标志：显示设计的灰色背景，该背景默认隐藏。"
+        },
+        "ar": {
+          "name": "خلفية تخطيط الصفحة (نظام)",
+          "description": "علامة: إظهار الخلفية الرمادية للتصميم، وهي مخفية افتراضيًا."
+        }
+      }
     },
     {
       "name": "design layout (system)",
@@ -1015,7 +4495,33 @@
       "from": "layout (system)",
       "verb": "can be",
       "to": "design",
-      "code_id": "system_design"
+      "code_id": "system_design",
+      "translations": {
+        "de": {
+          "name": "Design des Layouts (System)",
+          "description": "Der Name des Tabellendesigns aus config.yaml, das das Standarddesign für diese Tabelle überschreibt."
+        },
+        "it": {
+          "name": "design del layout (sistema)",
+          "description": "Il nome del design di tabella di config.yaml che sovrascrive il design predefinito per questa tabella."
+        },
+        "fr": {
+          "name": "design de la mise en page (système)",
+          "description": "Le nom du design de tableau de config.yaml qui remplace le design par défaut pour ce tableau."
+        },
+        "es": {
+          "name": "diseño de la maquetación (sistema)",
+          "description": "El nombre del diseño de tabla de config.yaml que sobrescribe el diseño predeterminado para esta tabla."
+        },
+        "zh": {
+          "name": "布局设计（系统）",
+          "description": "config.yaml 中覆盖此表格默认设计的表格设计的名称。"
+        },
+        "ar": {
+          "name": "تصميم تخطيط الصفحة (نظام)",
+          "description": "اسم تصميم الجدول في config.yaml الذي يحل محل التصميم الافتراضي لهذا الجدول."
+        }
+      }
     },
     {
       "name": "interaction (system)",
@@ -1023,7 +4529,33 @@
       "from": "table parameter (system)",
       "verb": "can be",
       "to": "interaction",
-      "code_id": "system_interaction"
+      "code_id": "system_interaction",
+      "translations": {
+        "de": {
+          "name": "Interaktion (System)",
+          "description": "Schlüsselwort für die Parameter der Interaktion des Benutzers mit einer Tabelle"
+        },
+        "it": {
+          "name": "interazione (sistema)",
+          "description": "parola chiave per i parametri dell'interazione dell'utente con una tabella"
+        },
+        "fr": {
+          "name": "interaction (système)",
+          "description": "mot-clé pour les paramètres de l'interaction de l'utilisateur avec un tableau"
+        },
+        "es": {
+          "name": "interacción (sistema)",
+          "description": "palabra clave para los parámetros de la interacción del usuario con una tabla"
+        },
+        "zh": {
+          "name": "交互（系统）",
+          "description": "用户与表格交互的参数关键词"
+        },
+        "ar": {
+          "name": "تفاعل (نظام)",
+          "description": "كلمة مفتاحية لمعلمات تفاعل المستخدم مع الجدول"
+        }
+      }
     },
     {
       "name": "sortable interaction (system)",
@@ -1031,7 +4563,33 @@
       "from": "interaction (system)",
       "verb": "can be",
       "to": "sortable",
-      "code_id": "system_sortable"
+      "code_id": "system_sortable",
+      "translations": {
+        "de": {
+          "name": "sortierbare Interaktion (System)",
+          "description": "Ob der Benutzer zum Sortieren auf die Kopfzeilen klicken kann."
+        },
+        "it": {
+          "name": "interazione ordinabile (sistema)",
+          "description": "Se l'utente può fare clic sulle intestazioni per ordinare."
+        },
+        "fr": {
+          "name": "interaction triable (système)",
+          "description": "Si l'utilisateur peut cliquer sur les en-têtes pour trier."
+        },
+        "es": {
+          "name": "interacción ordenable (sistema)",
+          "description": "Si el usuario puede hacer clic en los encabezados para ordenar."
+        },
+        "zh": {
+          "name": "可排序交互（系统）",
+          "description": "用户是否可以点击表头进行排序。"
+        },
+        "ar": {
+          "name": "تفاعل قابل للفرز (نظام)",
+          "description": "ما إذا كان بإمكان المستخدم النقر على الترويسات للفرز."
+        }
+      }
     },
     {
       "name": "filterable interaction (system)",
@@ -1039,7 +4597,33 @@
       "from": "interaction (system)",
       "verb": "can be",
       "to": "filterable",
-      "code_id": "system_filterable"
+      "code_id": "system_filterable",
+      "translations": {
+        "de": {
+          "name": "filterbare Interaktion (System)",
+          "description": "Filterfelder pro Spalte."
+        },
+        "it": {
+          "name": "interazione filtrabile (sistema)",
+          "description": "Caselle di filtro per colonna."
+        },
+        "fr": {
+          "name": "interaction filtrable (système)",
+          "description": "Champs de filtre par colonne."
+        },
+        "es": {
+          "name": "interacción filtrable (sistema)",
+          "description": "Cuadros de filtro por columna."
+        },
+        "zh": {
+          "name": "可筛选交互（系统）",
+          "description": "每列的筛选框。"
+        },
+        "ar": {
+          "name": "تفاعل قابل للتصفية (نظام)",
+          "description": "مربعات تصفية لكل عمود."
+        }
+      }
     },
     {
       "name": "searchable interaction (system)",
@@ -1047,7 +4631,33 @@
       "from": "interaction (system)",
       "verb": "can be",
       "to": "searchable",
-      "code_id": "system_searchable"
+      "code_id": "system_searchable",
+      "translations": {
+        "de": {
+          "name": "durchsuchbare Interaktion (System)",
+          "description": "Freitextsuche über die sichtbare Tabelle."
+        },
+        "it": {
+          "name": "interazione ricercabile (sistema)",
+          "description": "Ricerca a testo libero nella tabella visibile."
+        },
+        "fr": {
+          "name": "interaction consultable (système)",
+          "description": "Recherche en texte libre dans le tableau visible."
+        },
+        "es": {
+          "name": "interacción buscable (sistema)",
+          "description": "Búsqueda de texto libre en la tabla visible."
+        },
+        "zh": {
+          "name": "可搜索交互（系统）",
+          "description": "在可见表格中进行自由文本搜索。"
+        },
+        "ar": {
+          "name": "تفاعل قابل للبحث (نظام)",
+          "description": "بحث بنص حر في الجدول المرئي."
+        }
+      }
     },
     {
       "name": "selectable interaction (system)",
@@ -1055,7 +4665,33 @@
       "from": "interaction (system)",
       "verb": "can be",
       "to": "selectable",
-      "code_id": "system_selectable"
+      "code_id": "system_selectable",
+      "translations": {
+        "de": {
+          "name": "auswählbare Interaktion (System)",
+          "description": "Zeilen können für weitere Aktionen ausgewählt werden (einzeln / mehrere)."
+        },
+        "it": {
+          "name": "interazione selezionabile (sistema)",
+          "description": "Le righe possono essere selezionate (singola / multipla) per ulteriori azioni."
+        },
+        "fr": {
+          "name": "interaction sélectionnable (système)",
+          "description": "Les lignes peuvent être sélectionnées (une seule / plusieurs) pour d'autres actions."
+        },
+        "es": {
+          "name": "interacción seleccionable (sistema)",
+          "description": "Las filas se pueden seleccionar (una / varias) para otras acciones."
+        },
+        "zh": {
+          "name": "可选择交互（系统）",
+          "description": "可以选择行（单选 / 多选）以进行后续操作。"
+        },
+        "ar": {
+          "name": "تفاعل قابل للتحديد (نظام)",
+          "description": "يمكن تحديد الصفوف (صف واحد / عدة صفوف) لإجراءات أخرى."
+        }
+      }
     },
     {
       "name": "drilldown interaction (system)",
@@ -1063,7 +4699,33 @@
       "from": "interaction (system)",
       "verb": "can be",
       "to": "drilldown",
-      "code_id": "system_drilldown"
+      "code_id": "system_drilldown",
+      "translations": {
+        "de": {
+          "name": "Drilldown-Interaktion (System)",
+          "description": "Ein Klick auf eine Zeile oder Zelle öffnet die Phrase, den Werteverlauf oder eine Untertabelle."
+        },
+        "it": {
+          "name": "interazione drill-down (sistema)",
+          "description": "Facendo clic su una riga o su una cella si apre la frase, la cronologia del valore o una sottotabella."
+        },
+        "fr": {
+          "name": "interaction d'exploration descendante (système)",
+          "description": "Un clic sur une ligne ou une cellule ouvre la phrase, l'historique de la valeur ou un sous-tableau."
+        },
+        "es": {
+          "name": "interacción de desglose (sistema)",
+          "description": "Al hacer clic en una fila o celda se abre la frase, el historial del valor o una subtabla."
+        },
+        "zh": {
+          "name": "钻取交互（系统）",
+          "description": "点击行或单元格会打开该短语、数值历史或子表格。"
+        },
+        "ar": {
+          "name": "تفاعل التعمق (نظام)",
+          "description": "النقر على صف أو خلية يفتح العبارة أو سجل القيمة أو جدولًا فرعيًا."
+        }
+      }
     },
     {
       "name": "reorderable interaction (system)",
@@ -1071,7 +4733,33 @@
       "from": "interaction (system)",
       "verb": "can be",
       "to": "reorderable",
-      "code_id": "system_reorderable"
+      "code_id": "system_reorderable",
+      "translations": {
+        "de": {
+          "name": "umsortierbare Interaktion (System)",
+          "description": "Der Benutzer darf Spalten oder Zeilen verschieben."
+        },
+        "it": {
+          "name": "interazione riordinabile (sistema)",
+          "description": "L'utente può trascinare colonne o righe."
+        },
+        "fr": {
+          "name": "interaction réorganisable (système)",
+          "description": "L'utilisateur peut faire glisser des colonnes ou des lignes."
+        },
+        "es": {
+          "name": "interacción reordenable (sistema)",
+          "description": "El usuario puede arrastrar columnas o filas."
+        },
+        "zh": {
+          "name": "可重新排序交互（系统）",
+          "description": "用户可以拖动列或行。"
+        },
+        "ar": {
+          "name": "تفاعل قابل لإعادة الترتيب (نظام)",
+          "description": "يجوز للمستخدم سحب الأعمدة أو الصفوف."
+        }
+      }
     },
     {
       "name": "resizable interaction (system)",
@@ -1079,7 +4767,33 @@
       "from": "interaction (system)",
       "verb": "can be",
       "to": "resizable",
-      "code_id": "system_resizable"
+      "code_id": "system_resizable",
+      "translations": {
+        "de": {
+          "name": "größenveränderbare Interaktion (System)",
+          "description": "Der Benutzer darf Spaltenbreiten ändern."
+        },
+        "it": {
+          "name": "interazione ridimensionabile (sistema)",
+          "description": "L'utente può modificare la larghezza delle colonne."
+        },
+        "fr": {
+          "name": "interaction redimensionnable (système)",
+          "description": "L'utilisateur peut modifier la largeur des colonnes."
+        },
+        "es": {
+          "name": "interacción redimensionable (sistema)",
+          "description": "El usuario puede cambiar el ancho de las columnas."
+        },
+        "zh": {
+          "name": "可调整大小交互（系统）",
+          "description": "用户可以更改列宽。"
+        },
+        "ar": {
+          "name": "تفاعل قابل لتغيير الحجم (نظام)",
+          "description": "يجوز للمستخدم تغيير عرض الأعمدة."
+        }
+      }
     },
     {
       "name": "refresh mode interaction (system)",
@@ -1087,7 +4801,33 @@
       "from": "interaction (system)",
       "verb": "can be",
       "to": "refresh",
-      "code_id": "system_refresh_mode"
+      "code_id": "system_refresh_mode",
+      "translations": {
+        "de": {
+          "name": "Aktualisierungsmodus der Interaktion (System)",
+          "description": "Statisch, Neuladen auf Anforderung, Live-Aktualisierung."
+        },
+        "it": {
+          "name": "modalità di aggiornamento dell'interazione (sistema)",
+          "description": "Statico, ricaricamento su richiesta, aggiornamento in tempo reale."
+        },
+        "fr": {
+          "name": "mode d'actualisation de l'interaction (système)",
+          "description": "Statique, rechargement à la demande, mise à jour en direct."
+        },
+        "es": {
+          "name": "modo de actualización de la interacción (sistema)",
+          "description": "Estático, recarga a petición, actualización en directo."
+        },
+        "zh": {
+          "name": "交互刷新模式（系统）",
+          "description": "静态、按需重新加载、实时更新。"
+        },
+        "ar": {
+          "name": "وضع تحديث التفاعل (نظام)",
+          "description": "ثابت، إعادة تحميل عند الطلب، تحديث مباشر."
+        }
+      }
     },
     {
       "name": "context (system)",
@@ -1095,7 +4835,33 @@
       "from": "table parameter (system)",
       "verb": "can be",
       "to": "context",
-      "code_id": "system_context"
+      "code_id": "system_context",
+      "translations": {
+        "de": {
+          "name": "Kontext (System)",
+          "description": "Schlüsselwort für die Parameter des Kontexts einer Tabelle"
+        },
+        "it": {
+          "name": "contesto (sistema)",
+          "description": "parola chiave per i parametri del contesto di una tabella"
+        },
+        "fr": {
+          "name": "contexte (système)",
+          "description": "mot-clé pour les paramètres du contexte d'un tableau"
+        },
+        "es": {
+          "name": "contexto (sistema)",
+          "description": "palabra clave para los parámetros del contexto de una tabla"
+        },
+        "zh": {
+          "name": "上下文（系统）",
+          "description": "表格上下文参数的关键词"
+        },
+        "ar": {
+          "name": "سياق (نظام)",
+          "description": "كلمة مفتاحية لمعلمات سياق الجدول"
+        }
+      }
     },
     {
       "name": "view owner context (system)",
@@ -1103,7 +4869,33 @@
       "from": "context (system)",
       "verb": "can be",
       "to": "owner",
-      "code_id": "system_view_owner"
+      "code_id": "system_view_owner",
+      "translations": {
+        "de": {
+          "name": "Eigentümer der Ansicht (System)",
+          "description": "Der Benutzer oder die Gruppe, die diese Ansicht festgelegt hat (zum Teilen)."
+        },
+        "it": {
+          "name": "titolare della vista (sistema)",
+          "description": "L'utente o il gruppo che ha definito questa vista (per la condivisione)."
+        },
+        "fr": {
+          "name": "détenteur de la vue (système)",
+          "description": "L'utilisateur ou le groupe qui a défini cette vue (pour le partage)."
+        },
+        "es": {
+          "name": "titular de la vista (sistema)",
+          "description": "El usuario o el grupo que definió esta vista (para compartir)."
+        },
+        "zh": {
+          "name": "视图所有者（系统）",
+          "description": "定义此视图的用户或组（用于共享）。"
+        },
+        "ar": {
+          "name": "مالك العرض (نظام)",
+          "description": "المستخدم أو المجموعة التي عرّفت هذا العرض (للمشاركة)."
+        }
+      }
     },
     {
       "name": "view shared context (system)",
@@ -1111,7 +4903,33 @@
       "from": "context (system)",
       "verb": "can be",
       "to": "shared",
-      "code_id": "system_view_shared"
+      "code_id": "system_view_shared",
+      "translations": {
+        "de": {
+          "name": "geteilte Ansicht (System)",
+          "description": "Ob andere Benutzer die Definition wiederverwenden dürfen."
+        },
+        "it": {
+          "name": "vista condivisa (sistema)",
+          "description": "Se altri utenti possono riutilizzare la definizione."
+        },
+        "fr": {
+          "name": "vue partagée (système)",
+          "description": "Si d'autres utilisateurs peuvent réutiliser la définition."
+        },
+        "es": {
+          "name": "vista compartida (sistema)",
+          "description": "Si otros usuarios pueden reutilizar la definición."
+        },
+        "zh": {
+          "name": "共享视图（系统）",
+          "description": "其他用户是否可以重复使用该定义。"
+        },
+        "ar": {
+          "name": "عرض تمت مشاركته (نظام)",
+          "description": "ما إذا كان يجوز لمستخدمين آخرين إعادة استخدام التعريف."
+        }
+      }
     },
     {
       "name": "language context (system)",
@@ -1119,7 +4937,33 @@
       "from": "context (system)",
       "verb": "can be",
       "to": "language",
-      "code_id": "system_language"
+      "code_id": "system_language",
+      "translations": {
+        "de": {
+          "name": "Sprache des Kontexts (System)",
+          "description": "Sprache für Phrasennamen und Formate."
+        },
+        "it": {
+          "name": "lingua del contesto (sistema)",
+          "description": "Lingua per i nomi delle frasi e i formati."
+        },
+        "fr": {
+          "name": "langue du contexte (système)",
+          "description": "Langue des noms de phrases et des formats."
+        },
+        "es": {
+          "name": "idioma del contexto (sistema)",
+          "description": "Idioma para los nombres de las frases y los formatos."
+        },
+        "zh": {
+          "name": "上下文语言（系统）",
+          "description": "短语名称和格式所用的语言。"
+        },
+        "ar": {
+          "name": "لغة السياق (نظام)",
+          "description": "لغة أسماء العبارات والتنسيقات."
+        }
+      }
     },
     {
       "name": "profile context (system)",
@@ -1127,7 +4971,33 @@
       "from": "context (system)",
       "verb": "can be",
       "to": "profile",
-      "code_id": "system_profile"
+      "code_id": "system_profile",
+      "translations": {
+        "de": {
+          "name": "Profil des Kontexts (System)",
+          "description": "Aus welchem Benutzerprofil / Schätzungssatz die Werte stammen."
+        },
+        "it": {
+          "name": "profilo del contesto (sistema)",
+          "description": "Da quale profilo utente / insieme di stime provengono i valori."
+        },
+        "fr": {
+          "name": "profil du contexte (système)",
+          "description": "De quel profil utilisateur / jeu d'estimations proviennent les valeurs."
+        },
+        "es": {
+          "name": "perfil del contexto (sistema)",
+          "description": "De qué perfil de usuario / conjunto de estimaciones proceden los valores."
+        },
+        "zh": {
+          "name": "上下文档案（系统）",
+          "description": "数值来自哪个用户档案 / 估算集。"
+        },
+        "ar": {
+          "name": "ملف تعريف السياق (نظام)",
+          "description": "ملف تعريف المستخدم / مجموعة التقديرات التي تأتي منها القيم."
+        }
+      }
     },
     {
       "name": "time reference context (system)",
@@ -1135,7 +5005,33 @@
       "from": "context (system)",
       "verb": "can be",
       "to": "reference",
-      "code_id": "system_time_reference"
+      "code_id": "system_time_reference",
+      "translations": {
+        "de": {
+          "name": "Zeitbezug des Kontexts (System)",
+          "description": "Globales „Stand“-Datum für alle Werte."
+        },
+        "it": {
+          "name": "riferimento temporale del contesto (sistema)",
+          "description": "Data di riferimento globale («alla data») per tutti i valori."
+        },
+        "fr": {
+          "name": "référence temporelle du contexte (système)",
+          "description": "Date de référence globale (« à la date du ») pour toutes les valeurs."
+        },
+        "es": {
+          "name": "referencia temporal del contexto (sistema)",
+          "description": "Fecha de referencia global («a fecha de») para todos los valores."
+        },
+        "zh": {
+          "name": "上下文时间参照（系统）",
+          "description": "所有数值的全局“截至”日期。"
+        },
+        "ar": {
+          "name": "مرجع زمني للسياق (نظام)",
+          "description": "تاريخ «اعتبارًا من» عام لجميع القيم."
+        }
+      }
     },
     {
       "name": "export (system)",
@@ -1143,7 +5039,33 @@
       "from": "table parameter (system)",
       "verb": "can be",
       "to": "export",
-      "code_id": "system_export"
+      "code_id": "system_export",
+      "translations": {
+        "de": {
+          "name": "Export (System)",
+          "description": "Schlüsselwort für die Parameter des Exports einer Tabelle"
+        },
+        "it": {
+          "name": "esportazione (sistema)",
+          "description": "parola chiave per i parametri dell'esportazione di una tabella"
+        },
+        "fr": {
+          "name": "export (système)",
+          "description": "mot-clé pour les paramètres de l'export d'un tableau"
+        },
+        "es": {
+          "name": "exportación (sistema)",
+          "description": "palabra clave para los parámetros de la exportación de una tabla"
+        },
+        "zh": {
+          "name": "导出（系统）",
+          "description": "表格导出参数的关键词"
+        },
+        "ar": {
+          "name": "تصدير (نظام)",
+          "description": "كلمة مفتاحية لمعلمات تصدير الجدول"
+        }
+      }
     },
     {
       "name": "formats export (system)",
@@ -1151,7 +5073,33 @@
       "from": "export (system)",
       "verb": "can be",
       "to": "formats",
-      "code_id": "system_export_formats"
+      "code_id": "system_export_formats",
+      "translations": {
+        "de": {
+          "name": "Exportformate (System)",
+          "description": "Erlaubte Exporte: CSV, JSON, Markdown, PDF, Bild."
+        },
+        "it": {
+          "name": "formati di esportazione (sistema)",
+          "description": "Esportazioni consentite: CSV, JSON, Markdown, PDF, immagine."
+        },
+        "fr": {
+          "name": "formats d'export (système)",
+          "description": "Exports autorisés : CSV, JSON, Markdown, PDF, image."
+        },
+        "es": {
+          "name": "formatos de exportación (sistema)",
+          "description": "Exportaciones permitidas: CSV, JSON, Markdown, PDF, imagen."
+        },
+        "zh": {
+          "name": "导出格式（系统）",
+          "description": "允许的导出：CSV、JSON、Markdown、PDF、图像。"
+        },
+        "ar": {
+          "name": "تنسيقات التصدير (نظام)",
+          "description": "عمليات التصدير المسموح بها: CSV، JSON، Markdown، PDF، صورة."
+        }
+      }
     },
     {
       "name": "scope export (system)",
@@ -1159,7 +5107,33 @@
       "from": "export (system)",
       "verb": "can be",
       "to": "scope",
-      "code_id": "system_export_scope"
+      "code_id": "system_export_scope",
+      "translations": {
+        "de": {
+          "name": "Geltungsbereich des Exports (System)",
+          "description": "Nur sichtbare Zellen, alle Zeilen/Spalten oder einschließlich ausgeblendeter Quellen."
+        },
+        "it": {
+          "name": "ambito dell'esportazione (sistema)",
+          "description": "Solo le celle visibili, oppure tutte le righe/colonne, oppure comprese le fonti nascoste."
+        },
+        "fr": {
+          "name": "périmètre de l'export (système)",
+          "description": "Uniquement les cellules visibles, ou toutes les lignes/colonnes, ou y compris les sources masquées."
+        },
+        "es": {
+          "name": "ámbito de la exportación (sistema)",
+          "description": "Solo las celdas visibles, o todas las filas/columnas, o incluidas las fuentes ocultas."
+        },
+        "zh": {
+          "name": "导出适用范围（系统）",
+          "description": "仅可见单元格、所有行/列，或包括隐藏的来源。"
+        },
+        "ar": {
+          "name": "مجال التصدير (نظام)",
+          "description": "الخلايا المرئية فقط، أو جميع الصفوف/الأعمدة، أو بما في ذلك المصادر المخفية."
+        }
+      }
     },
     {
       "name": "include sources export (system)",
@@ -1167,7 +5141,33 @@
       "from": "export (system)",
       "verb": "can be",
       "to": "sources",
-      "code_id": "system_export_include_sources"
+      "code_id": "system_export_include_sources",
+      "translations": {
+        "de": {
+          "name": "Quellen in den Export aufnehmen (System)",
+          "description": "Die Quellenliste an den Export anhängen."
+        },
+        "it": {
+          "name": "includi le fonti nell'esportazione (sistema)",
+          "description": "Allegare l'elenco delle fonti all'esportazione."
+        },
+        "fr": {
+          "name": "inclure les sources dans l'export (système)",
+          "description": "Joindre la liste des sources à l'export."
+        },
+        "es": {
+          "name": "incluir las fuentes en la exportación (sistema)",
+          "description": "Adjuntar la lista de fuentes a la exportación."
+        },
+        "zh": {
+          "name": "导出时包含来源（系统）",
+          "description": "将来源列表附加到导出中。"
+        },
+        "ar": {
+          "name": "تضمين المصادر في التصدير (نظام)",
+          "description": "إرفاق قائمة المصادر بالتصدير."
+        }
+      }
     },
     {
       "name": "state (system)",
@@ -1175,7 +5175,33 @@
       "from": "table parameter (system)",
       "verb": "can be",
       "to": "state",
-      "code_id": "system_state"
+      "code_id": "system_state",
+      "translations": {
+        "de": {
+          "name": "Zustand (System)",
+          "description": "Schlüsselwort für die Parameter des Zustands einer Tabelle"
+        },
+        "it": {
+          "name": "stato (sistema)",
+          "description": "parola chiave per i parametri dello stato di una tabella"
+        },
+        "fr": {
+          "name": "état (système)",
+          "description": "mot-clé pour les paramètres de l'état d'un tableau"
+        },
+        "es": {
+          "name": "estado (sistema)",
+          "description": "palabra clave para los parámetros del estado de una tabla"
+        },
+        "zh": {
+          "name": "状态（系统）",
+          "description": "表格状态参数的关键词"
+        },
+        "ar": {
+          "name": "حالة (نظام)",
+          "description": "كلمة مفتاحية لمعلمات حالة الجدول"
+        }
+      }
     },
     {
       "name": "persist user changes state (system)",
@@ -1183,7 +5209,33 @@
       "from": "state (system)",
       "verb": "can be",
       "to": "persist",
-      "code_id": "system_persist_user_changes"
+      "code_id": "system_persist_user_changes",
+      "translations": {
+        "de": {
+          "name": "Benutzeränderungen beibehalten (System)",
+          "description": "Die Spalten-/Zeilenauswahl des Benutzers zwischen Sitzungen speichern."
+        },
+        "it": {
+          "name": "conserva le modifiche dell'utente (sistema)",
+          "description": "Ricordare le scelte di colonne/righe dell'utente tra una sessione e l'altra."
+        },
+        "fr": {
+          "name": "conserver les modifications de l'utilisateur (système)",
+          "description": "Mémoriser les choix de colonnes/lignes de l'utilisateur d'une session à l'autre."
+        },
+        "es": {
+          "name": "conservar los cambios del usuario (sistema)",
+          "description": "Recordar las elecciones de columnas/filas del usuario entre sesiones."
+        },
+        "zh": {
+          "name": "保留用户更改（系统）",
+          "description": "在会话之间记住用户对列/行的选择。"
+        },
+        "ar": {
+          "name": "حفظ دائم لتغييرات المستخدم (نظام)",
+          "description": "تذكّر اختيارات المستخدم للأعمدة/الصفوف بين الجلسات."
+        }
+      }
     },
     {
       "name": "reset to default state (system)",
@@ -1191,7 +5243,33 @@
       "from": "state (system)",
       "verb": "can be",
       "to": "reset",
-      "code_id": "system_reset_to_default"
+      "code_id": "system_reset_to_default",
+      "translations": {
+        "de": {
+          "name": "auf Standard zurücksetzen (System)",
+          "description": "Dem Benutzer erlauben, zur festgelegten Ansicht zurückzukehren."
+        },
+        "it": {
+          "name": "reimposta il predefinito (sistema)",
+          "description": "Consentire all'utente di tornare alla vista definita."
+        },
+        "fr": {
+          "name": "réinitialiser par défaut (système)",
+          "description": "Permettre à l'utilisateur de revenir à la vue définie."
+        },
+        "es": {
+          "name": "restablecer lo predeterminado (sistema)",
+          "description": "Permitir al usuario volver a la vista definida."
+        },
+        "zh": {
+          "name": "重置为默认（系统）",
+          "description": "允许用户返回已定义的视图。"
+        },
+        "ar": {
+          "name": "إعادة التعيين إلى الافتراضي (نظام)",
+          "description": "السماح للمستخدم بالعودة إلى العرض المعرَّف."
+        }
+      }
     },
     {
       "name": "view version state (system)",
@@ -1199,7 +5277,33 @@
       "from": "state (system)",
       "verb": "can be",
       "to": "version",
-      "code_id": "system_view_version"
+      "code_id": "system_view_version",
+      "translations": {
+        "de": {
+          "name": "Version der Ansicht (System)",
+          "description": "Version der Definition, damit Änderungen an der Ansicht wie Werte nachverfolgt werden können."
+        },
+        "it": {
+          "name": "versione della vista (sistema)",
+          "description": "Versione della definizione, così che le modifiche alla vista possano essere tracciate come i valori."
+        },
+        "fr": {
+          "name": "version de la vue (système)",
+          "description": "Version de la définition, afin que les modifications de la vue puissent être suivies comme des valeurs."
+        },
+        "es": {
+          "name": "versión de la vista (sistema)",
+          "description": "Versión de la definición, para que los cambios de la vista se puedan rastrear como los valores."
+        },
+        "zh": {
+          "name": "视图版本（系统）",
+          "description": "定义的版本，以便像数值一样追踪对视图的更改。"
+        },
+        "ar": {
+          "name": "نسخة العرض (نظام)",
+          "description": "نسخة التعريف، لكي يمكن تتبع التغييرات على العرض مثل القيم."
+        }
+      }
     },
     {
       "name": "global problem",
@@ -1224,40 +5328,184 @@
       "description": "the start table of the global problems shows a button to add a global problem",
       "from": "global problem",
       "verb": "has a",
-      "to": "add row (system)"
+      "to": "add row (system)",
+      "translations": {
+        "de": {
+          "name": "Zeile hinzufügen bei globalem Problem",
+          "description": "die Starttabelle der globalen Probleme zeigt eine Schaltfläche zum Hinzufügen eines globalen Problems"
+        },
+        "it": {
+          "name": "aggiungi riga per problema globale",
+          "description": "la tabella iniziale dei problemi globali mostra un pulsante per aggiungere un problema globale"
+        },
+        "fr": {
+          "name": "ajouter une ligne pour problème mondial",
+          "description": "le tableau de départ des problèmes mondiaux affiche un bouton pour ajouter un problème mondial"
+        },
+        "es": {
+          "name": "añadir fila para problema global",
+          "description": "la tabla inicial de los problemas globales muestra un botón para añadir un problema global"
+        },
+        "zh": {
+          "name": "全球性问题添加行",
+          "description": "全球性问题的起始表格显示一个添加全球性问题的按钮"
+        },
+        "ar": {
+          "name": "إضافة صف لمشكلة عالمية",
+          "description": "يعرض جدول البداية للمشكلات العالمية زرًا لإضافة مشكلة عالمية"
+        }
+      }
     },
     {
       "name": "global problem delete row",
       "description": "the start table of the global problems shows a button to delete a global problem that the user has added",
       "from": "global problem",
       "verb": "has a",
-      "to": "delete row (system)"
+      "to": "delete row (system)",
+      "translations": {
+        "de": {
+          "name": "Zeile löschen bei globalem Problem",
+          "description": "die Starttabelle der globalen Probleme zeigt eine Schaltfläche zum Löschen eines globalen Problems, das der Benutzer hinzugefügt hat"
+        },
+        "it": {
+          "name": "elimina riga per problema globale",
+          "description": "la tabella iniziale dei problemi globali mostra un pulsante per eliminare un problema globale che l'utente ha aggiunto"
+        },
+        "fr": {
+          "name": "supprimer une ligne pour problème mondial",
+          "description": "le tableau de départ des problèmes mondiaux affiche un bouton pour supprimer un problème mondial que l'utilisateur a ajouté"
+        },
+        "es": {
+          "name": "borrar fila para problema global",
+          "description": "la tabla inicial de los problemas globales muestra un botón para borrar un problema global que el usuario ha añadido"
+        },
+        "zh": {
+          "name": "全球性问题删除行",
+          "description": "全球性问题的起始表格显示一个按钮，用于删除用户添加的全球性问题"
+        },
+        "ar": {
+          "name": "حذف صف لمشكلة عالمية",
+          "description": "يعرض جدول البداية للمشكلات العالمية زرًا لحذف مشكلة عالمية أضافها المستخدم"
+        }
+      }
     },
     {
       "name": "potential loss of a global problem",
       "from": "global problem",
       "verb": "has a",
-      "to": "potential loss"
+      "to": "potential loss",
+      "translations": {
+        "de": {
+          "name": "potenzieller Verlust eines globalen Problems"
+        },
+        "it": {
+          "name": "perdita potenziale di un problema globale"
+        },
+        "fr": {
+          "name": "perte potentielle d'un problème mondial"
+        },
+        "es": {
+          "name": "pérdida potencial de un problema global"
+        },
+        "zh": {
+          "name": "全球性问题的潜在损失"
+        },
+        "ar": {
+          "name": "خسارة محتملة لمشكلة عالمية"
+        }
+      }
     },
     {
       "name": "mandatory potential loss of a global problem",
       "description": "the add view asks for the potential loss of each new global problem",
       "from": "potential loss of a global problem",
       "verb": "can be",
-      "to": "mandatory add (system)"
+      "to": "mandatory add (system)",
+      "translations": {
+        "de": {
+          "name": "obligatorischer potenzieller Verlust eines globalen Problems",
+          "description": "die Hinzufügen-Ansicht fragt nach dem potenziellen Verlust jedes neuen globalen Problems"
+        },
+        "it": {
+          "name": "perdita potenziale obbligatoria di un problema globale",
+          "description": "la vista di aggiunta chiede la perdita potenziale di ogni nuovo problema globale"
+        },
+        "fr": {
+          "name": "perte potentielle obligatoire d'un problème mondial",
+          "description": "la vue d'ajout demande la perte potentielle de chaque nouveau problème mondial"
+        },
+        "es": {
+          "name": "pérdida potencial obligatoria de un problema global",
+          "description": "la vista de adición pide la pérdida potencial de cada nuevo problema global"
+        },
+        "zh": {
+          "name": "全球性问题的强制性潜在损失",
+          "description": "添加视图询问每个新全球性问题的潜在损失"
+        },
+        "ar": {
+          "name": "خسارة محتملة إلزامية لمشكلة عالمية",
+          "description": "يطلب عرض الإضافة الخسارة المحتملة لكل مشكلة عالمية جديدة"
+        }
+      }
     },
     {
       "name": "potential gain of a global problem",
       "from": "global problem",
       "verb": "has a",
-      "to": "potential gain"
+      "to": "potential gain",
+      "translations": {
+        "de": {
+          "name": "potenzieller Gewinn eines globalen Problems"
+        },
+        "it": {
+          "name": "guadagno potenziale di un problema globale"
+        },
+        "fr": {
+          "name": "gain potentiel d'un problème mondial"
+        },
+        "es": {
+          "name": "ganancia potencial de un problema global"
+        },
+        "zh": {
+          "name": "全球性问题的潜在增益"
+        },
+        "ar": {
+          "name": "كسب محتمل لمشكلة عالمية"
+        }
+      }
     },
     {
       "name": "suggested potential gain of a global problem",
       "description": "the add view offers the potential gain of each new global problem, which the user can skip",
       "from": "potential gain of a global problem",
       "verb": "can be",
-      "to": "suggested add (system)"
+      "to": "suggested add (system)",
+      "translations": {
+        "de": {
+          "name": "vorgeschlagener potenzieller Gewinn eines globalen Problems",
+          "description": "die Hinzufügen-Ansicht bietet den potenziellen Gewinn jedes neuen globalen Problems an, was der Benutzer überspringen kann"
+        },
+        "it": {
+          "name": "guadagno potenziale suggerito di un problema globale",
+          "description": "la vista di aggiunta offre il guadagno potenziale di ogni nuovo problema globale, che l'utente può saltare"
+        },
+        "fr": {
+          "name": "gain potentiel suggéré d'un problème mondial",
+          "description": "la vue d'ajout propose le gain potentiel de chaque nouveau problème mondial, que l'utilisateur peut ignorer"
+        },
+        "es": {
+          "name": "ganancia potencial sugerida de un problema global",
+          "description": "la vista de adición ofrece la ganancia potencial de cada nuevo problema global, que el usuario puede omitir"
+        },
+        "zh": {
+          "name": "全球性问题的推荐潜在增益",
+          "description": "添加视图提供每个新全球性问题的潜在增益，用户可以跳过"
+        },
+        "ar": {
+          "name": "كسب محتمل مقترح لمشكلة عالمية",
+          "description": "يقترح عرض الإضافة الكسب المحتمل لكل مشكلة عالمية جديدة، ويمكن للمستخدم تخطيه"
+        }
+      }
     }
   ],
   "components": [
@@ -1266,42 +5514,224 @@
       "description": "show the language specific title of the table editor",
       "type": "system_title_for_phrase",
       "code_id": "system_title_table_editor",
-      "ui_msg_code_id": "system_title_table_editor"
+      "ui_msg_code_id": "system_title_table_editor",
+      "translations": {
+        "de": {
+          "name": "Systemtitel Tabelleneditor",
+          "description": "den sprachspezifischen Titel des Tabelleneditors zeigen"
+        },
+        "it": {
+          "name": "titolo di sistema editor di tabelle",
+          "description": "mostrare il titolo specifico della lingua dell'editor di tabelle"
+        },
+        "fr": {
+          "name": "titre système éditeur de tableau",
+          "description": "afficher le titre propre à la langue de l'éditeur de tableau"
+        },
+        "es": {
+          "name": "título del sistema editor de tablas",
+          "description": "mostrar el título específico del idioma del editor de tablas"
+        },
+        "zh": {
+          "name": "表格编辑器系统标题",
+          "description": "显示表格编辑器的特定语言标题"
+        },
+        "ar": {
+          "name": "عنوان النظام لمحرر الجداول",
+          "description": "إظهار العنوان الخاص باللغة لمحرر الجداول"
+        }
+      }
     },
     {
       "name": "system title calculation editor",
       "description": "show the language specific title of the calculation editor",
       "type": "system_title_for_phrase",
       "code_id": "system_title_calculation_editor",
-      "ui_msg_code_id": "system_title_calculation_editor"
+      "ui_msg_code_id": "system_title_calculation_editor",
+      "translations": {
+        "de": {
+          "name": "Systemtitel Berechnungseditor",
+          "description": "den sprachspezifischen Titel des Berechnungseditors zeigen"
+        },
+        "it": {
+          "name": "titolo di sistema editor di calcolo",
+          "description": "mostrare il titolo specifico della lingua dell'editor di calcolo"
+        },
+        "fr": {
+          "name": "titre système éditeur de calcul",
+          "description": "afficher le titre propre à la langue de l'éditeur de calcul"
+        },
+        "es": {
+          "name": "título del sistema editor de cálculo",
+          "description": "mostrar el título específico del idioma del editor de cálculo"
+        },
+        "zh": {
+          "name": "计算编辑器系统标题",
+          "description": "显示计算编辑器的特定语言标题"
+        },
+        "ar": {
+          "name": "عنوان النظام لمحرر الحساب",
+          "description": "إظهار العنوان الخاص باللغة لمحرر الحساب"
+        }
+      }
     },
     {
       "name": "phrase selector",
       "description": "placeholder to select the word or triple that an editor starts from",
       "type": "select_phrase",
-      "code_id": "phrase_selector"
+      "code_id": "phrase_selector",
+      "translations": {
+        "de": {
+          "name": "Phrasenauswahl",
+          "description": "Platzhalter zur Auswahl des Wortes oder Tripels, von dem ein Editor ausgeht"
+        },
+        "it": {
+          "name": "selettore di frase",
+          "description": "segnaposto per selezionare la parola o la tripla da cui parte un editor"
+        },
+        "fr": {
+          "name": "sélecteur de phrase",
+          "description": "espace réservé pour sélectionner le mot ou le triplet dont part un éditeur"
+        },
+        "es": {
+          "name": "selector de frase",
+          "description": "marcador de posición para seleccionar la palabra o el triple del que parte un editor"
+        },
+        "zh": {
+          "name": "短语选择器",
+          "description": "用于选择编辑器起始的词或三元组的占位符"
+        },
+        "ar": {
+          "name": "محدد العبارة",
+          "description": "عنصر نائب لاختيار الكلمة أو الثلاثية التي يبدأ منها المحرر"
+        }
+      }
     },
     {
       "name": "column tiers",
       "description": "the columns of each column tier that are related to the phrase of the table",
       "type": "triple_list",
-      "column": "column (system)"
+      "column": "column (system)",
+      "translations": {
+        "de": {
+          "name": "Spaltenstufen",
+          "description": "die Spalten jeder Spaltenstufe, die mit der Phrase der Tabelle verwandt sind"
+        },
+        "it": {
+          "name": "livelli di colonna",
+          "description": "le colonne di ogni livello di colonna correlate alla frase della tabella"
+        },
+        "fr": {
+          "name": "niveaux de colonnes",
+          "description": "les colonnes de chaque niveau de colonne qui sont associées à la phrase du tableau"
+        },
+        "es": {
+          "name": "niveles de columna",
+          "description": "las columnas de cada nivel de columna relacionadas con la frase de la tabla"
+        },
+        "zh": {
+          "name": "列层级",
+          "description": "每个列层级中与表格短语相关的列"
+        },
+        "ar": {
+          "name": "مستويات الأعمدة",
+          "description": "أعمدة كل مستوى من مستويات الأعمدة المرتبطة بعبارة الجدول"
+        }
+      }
     },
     {
       "name": "table editor table",
       "description": "the table of the phrase of the table editor with the columns that the column tiers above define",
-      "type": "table_with_related_columns"
+      "type": "table_with_related_columns",
+      "translations": {
+        "de": {
+          "name": "Tabelle des Tabelleneditors",
+          "description": "die Tabelle der Phrase des Tabelleneditors mit den Spalten, die die Spaltenstufen oben festlegen"
+        },
+        "it": {
+          "name": "tabella dell'editor di tabelle",
+          "description": "la tabella della frase dell'editor di tabelle con le colonne definite dai livelli di colonna sopra"
+        },
+        "fr": {
+          "name": "tableau de l'éditeur de tableau",
+          "description": "le tableau de la phrase de l'éditeur de tableau avec les colonnes que définissent les niveaux de colonnes ci-dessus"
+        },
+        "es": {
+          "name": "tabla del editor de tablas",
+          "description": "la tabla de la frase del editor de tablas con las columnas que definen los niveles de columna de arriba"
+        },
+        "zh": {
+          "name": "表格编辑器表格",
+          "description": "表格编辑器短语的表格，带有上方列层级所定义的列"
+        },
+        "ar": {
+          "name": "جدول محرر الجداول",
+          "description": "جدول عبارة محرر الجداول مع الأعمدة التي تحددها مستويات الأعمدة أعلاه"
+        }
+      }
     },
     {
       "name": "button show editor phrase",
       "description": "the form of the phrase selector that shows the editor again for the selected word or triple",
       "type": "process_catch_button_refresh",
-      "ui_msg_code_id": "editor_button_show"
+      "ui_msg_code_id": "editor_button_show",
+      "translations": {
+        "de": {
+          "name": "Schaltfläche Editor für Phrase zeigen",
+          "description": "das Formular der Phrasenauswahl, das den Editor für das ausgewählte Wort oder Tripel erneut zeigt"
+        },
+        "it": {
+          "name": "pulsante mostra editor per la frase",
+          "description": "il modulo del selettore di frase che mostra di nuovo l'editor per la parola o la tripla selezionata"
+        },
+        "fr": {
+          "name": "bouton afficher l'éditeur pour la phrase",
+          "description": "le formulaire du sélecteur de phrase qui affiche de nouveau l'éditeur pour le mot ou le triplet sélectionné"
+        },
+        "es": {
+          "name": "botón mostrar editor de la frase",
+          "description": "el formulario del selector de frase que vuelve a mostrar el editor para la palabra o el triple seleccionado"
+        },
+        "zh": {
+          "name": "显示短语编辑器按钮",
+          "description": "短语选择器的表单，用于为所选的词或三元组重新显示编辑器"
+        },
+        "ar": {
+          "name": "زر إظهار المحرر للعبارة",
+          "description": "نموذج محدد العبارة الذي يعرض المحرر مرة أخرى للكلمة أو الثلاثية المحددة"
+        }
+      }
     },
     {
       "name": "calculator editor",
       "description": "the editor of the calculator page of the phrase with its own phrase selector, built by a script from the phrase data of the phrase",
-      "type": "calculator_editor"
+      "type": "calculator_editor",
+      "translations": {
+        "de": {
+          "name": "Rechnereditor",
+          "description": "der Editor der Rechnerseite der Phrase mit eigener Phrasenauswahl, von einem Skript aus den Phrasendaten der Phrase aufgebaut"
+        },
+        "it": {
+          "name": "editor del calcolatore",
+          "description": "l'editor della pagina del calcolatore della frase con un proprio selettore di frase, costruito da uno script a partire dai dati di frase della frase"
+        },
+        "fr": {
+          "name": "éditeur de calculateur",
+          "description": "l'éditeur de la page de calculateur de la phrase avec son propre sélecteur de phrase, construit par un script à partir des données de phrase de la phrase"
+        },
+        "es": {
+          "name": "editor de calculadora",
+          "description": "el editor de la página de calculadora de la frase con su propio selector de frase, construido por un script a partir de los datos de frase de la frase"
+        },
+        "zh": {
+          "name": "计算器编辑器",
+          "description": "该短语计算器页面的编辑器，带有自己的短语选择器，由脚本根据该短语的短语数据构建"
+        },
+        "ar": {
+          "name": "محرر الحاسبة",
+          "description": "محرر صفحة الحاسبة للعبارة مع محدد عبارة خاص به، يبنيه برنامج نصي من بيانات العبارة"
+        }
+      }
     }
   ],
   "views": [
@@ -1331,7 +5761,33 @@
           "position": "5",
           "name": "table editor table"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Tabelleneditor",
+          "description": "Platzhalter, um die Spalten, die Zeilen und die Standardsortierung einer Tabelle ausgehend von einem Wort oder Tripel festzulegen"
+        },
+        "it": {
+          "name": "editor di tabelle",
+          "description": "segnaposto per definire le colonne, le righe e l'ordinamento predefinito di una tabella a partire da una parola o tripla"
+        },
+        "fr": {
+          "name": "éditeur de tableau",
+          "description": "espace réservé pour définir les colonnes, les lignes et le tri par défaut d'un tableau à partir d'un mot ou d'un triplet"
+        },
+        "es": {
+          "name": "editor de tablas",
+          "description": "marcador de posición para definir las columnas, las filas y la ordenación predeterminada de una tabla a partir de una palabra o un triple"
+        },
+        "zh": {
+          "name": "表格编辑器",
+          "description": "从词或三元组出发定义表格的列、行和默认排序的占位符"
+        },
+        "ar": {
+          "name": "محرر الجداول",
+          "description": "عنصر نائب لتعريف أعمدة الجدول وصفوفه وفرزه الافتراضي انطلاقًا من كلمة أو ثلاثية"
+        }
+      }
     },
     {
       "name": "Calculator editor",
@@ -1343,7 +5799,33 @@
           "position": "1",
           "name": "calculator editor"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Rechnereditor",
+          "description": "der Editor, um die Rechnerseite eines Wortes oder Tripels festzulegen"
+        },
+        "it": {
+          "name": "editor del calcolatore",
+          "description": "l'editor per definire la pagina del calcolatore di una parola o tripla"
+        },
+        "fr": {
+          "name": "éditeur de calculateur",
+          "description": "l'éditeur pour définir la page de calculateur d'un mot ou d'un triplet"
+        },
+        "es": {
+          "name": "editor de calculadora",
+          "description": "el editor para definir la página de calculadora de una palabra o un triple"
+        },
+        "zh": {
+          "name": "计算器编辑器",
+          "description": "用于定义词或三元组的计算器页面的编辑器"
+        },
+        "ar": {
+          "name": "محرر الحاسبة",
+          "description": "المحرر لتعريف صفحة الحاسبة لكلمة أو ثلاثية"
+        }
+      }
     },
     {
       "name": "Table"
@@ -1354,7 +5836,27 @@
       "parent": "Table",
       "child": "Table editor",
       "type": "editor",
-      "description": "the edit menu of the table offers the table editor with the same phrase"
+      "description": "the edit menu of the table offers the table editor with the same phrase",
+      "translations": {
+        "de": {
+          "description": "das Bearbeitungsmenü der Tabelle bietet den Tabelleneditor mit derselben Phrase an"
+        },
+        "it": {
+          "description": "il menu di modifica della tabella offre l'editor di tabelle con la stessa frase"
+        },
+        "fr": {
+          "description": "le menu d'édition du tableau propose l'éditeur de tableau avec la même phrase"
+        },
+        "es": {
+          "description": "el menú de edición de la tabla ofrece el editor de tablas con la misma frase"
+        },
+        "zh": {
+          "description": "表格的编辑菜单提供带有相同短语的表格编辑器"
+        },
+        "ar": {
+          "description": "تعرض قائمة التحرير في الجدول محرر الجداول بالعبارة نفسها"
+        }
+      }
     }
   ]
 }

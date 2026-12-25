@@ -975,7 +975,7 @@ class word extends sandbox_code_id
         if (count($this->ref_lst) > 0) {
             $ref_lst = [];
             foreach ($this->ref_lst as $ref) {
-                // without load e.g. for a unit test, because a ref has translations (docs/llm/log/2026-12-09_language_L4a.md)
+                // without load e.g. for a unit test, because a ref has translations (docs/llm/dev-log/2026-12-09_language_L4a.md)
                 $ref_lst[] = $ref->export_json($msg, [], $do_load);
             }
             $vars[json_fields::REFS] = $ref_lst;
@@ -1508,7 +1508,18 @@ class word extends sandbox_code_id
      */
     function fill(word|CombineObject|db_object_seq_id $obj, user $usr_req): user_message
     {
+        global $sys;
+
         $msg = parent::fill($obj, $usr_req);
+        // an import without type has the default type, but an expression must find the formula of a formula word;
+        // the types are only looked up for two different types, because e.g. the config load fills words before the types are loaded
+        $obj_typ_id = $obj->type_id($msg);
+        if ($obj_typ_id !== null and $obj_typ_id !== $this->type_id) {
+            $frm_typ_id = $sys->typ_lst->phr_typ->id(phrase_types::FORMULA_LINK);
+            if ($obj_typ_id === $frm_typ_id and $this->type_id === $sys->typ_lst->phr_typ->default_id()) {
+                $this->type_id = $frm_typ_id;
+            }
+        }
         if ($this->plural === null and $obj->plural != null) {
             $this->plural = $obj->plural;
         }
@@ -1855,7 +1866,7 @@ class word extends sandbox_code_id
         $db_con->set_class(word::class);
         $db_con->set_usr($this->get_user()->id);
         $db_con->set_fields(array(fields::FLD_VIEW));
-        $db_con->set_join_usr_count_fields(array(user_db::FLD_ID), word::class);
+        $db_con->set_join_usr_count_fields(array(user_db::FLD_ID), word::class, $this->id());
         $qp = new sql_par(self::class);
         $qp->name = 'word_view_most_used';
         $db_con->set_name($qp->name);
@@ -1982,6 +1993,7 @@ class word extends sandbox_code_id
 
     /**
      * the values and results first, because they are lost by a delete
+     * the data that the deleting user has excluded counts too, because other users may still use it
      *
      * @param user_message $msg to enrich with problems and suggested solutions
      * @return bool true if a value, a result, a formula or a triple uses this word, false for a word without id
@@ -1994,7 +2006,7 @@ class word extends sandbox_code_id
         }
         $phr = $this->phrase();
         $val_lst = new value_list($this->get_user());
-        $val_lst->load_by_phr($phr, $msg, 1);
+        $val_lst->load_by_phr($phr, $msg, 1, 0, true);
         $used = !$val_lst->is_empty();
         if (!$used) {
             $res_lst = new result_list($this->get_user());
@@ -2004,15 +2016,15 @@ class word extends sandbox_code_id
         if (!$used) {
             // a formula linked to the word or a formula expression that names it
             $frm_lst = new formula_list($this->get_user());
-            $frm_lst->load_by_phr($phr, $msg);
+            $frm_lst->load_by_phr($phr, $msg, true);
             $frm_ref_lst = new formula_list($this->get_user());
-            $frm_ref_lst->load_by_word_ref($this, $msg);
+            $frm_ref_lst->load_by_word_ref($this, $msg, true);
             $used = (!$frm_lst->is_empty() or !$frm_ref_lst->is_empty());
         }
         if (!$used) {
             // a triple with this word as from or to
             $trp_lst = new triple_list($this->get_user());
-            $trp_lst->load_by_phr($phr, $msg);
+            $trp_lst->load_by_phr($phr, $msg, null, foaf_direction::BOTH, true);
             $used = !$trp_lst->is_empty();
         }
         return $used;
@@ -2296,22 +2308,7 @@ class word extends sandbox_code_id
                 $obj->view
             );
         }
-        // TODO Prio 2 move to language forms
-        if ($obj->plural !== $this->plural) {
-            if ($do_log) {
-                $lst->add_field(
-                    sql::FLD_LOG_FIELD_PREFIX . word_fields::FLD_PLURAL,
-                    $sys->typ_lst->cng_fld->id($table_id . word_fields::FLD_PLURAL),
-                    change::FLD_FIELD_ID_SQL_TYP
-                );
-            }
-            $lst->add_field(
-                word_fields::FLD_PLURAL,
-                $this->plural,
-                word_db::FLD_PLURAL_SQL_TYP,
-                $obj->plural
-            );
-        }
+        $lst->add_plural($this, $obj, $do_log, $table_id);
         if ($obj->impact !== $this->impact) {
             if ($do_log) {
                 $lst->add_field(

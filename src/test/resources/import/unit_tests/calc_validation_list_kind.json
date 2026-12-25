@@ -8,13 +8,13 @@
   ],
   "words": [
     {
-      "name": "fruit basket"
+      "name": "basket"
     },
     {
       "name": "fruit"
     },
     {
-      "name": "stone fruit"
+      "name": "drupe"
     },
     {
       "name": "apple"
@@ -54,14 +54,14 @@
       "to": "fruit"
     },
     {
-      "from": "stone fruit",
+      "from": "drupe",
       "verb": "is a",
       "to": "fruit"
     },
     {
       "from": "cherry",
       "verb": "is a",
-      "to": "stone fruit"
+      "to": "drupe"
     }
   ],
   "formulas": [
@@ -75,7 +75,7 @@
   "values": [
     {
       "words": [
-        "fruit basket",
+        "basket",
         "apple",
         "weight",
         "kg",
@@ -85,7 +85,7 @@
     },
     {
       "words": [
-        "fruit basket",
+        "basket",
         "pear",
         "weight",
         "kg",
@@ -95,7 +95,7 @@
     },
     {
       "words": [
-        "fruit basket",
+        "basket",
         "cherry",
         "weight",
         "kg",
@@ -105,7 +105,7 @@
     },
     {
       "words": [
-        "fruit basket",
+        "basket",
         "lid",
         "weight",
         "kg",
@@ -117,21 +117,21 @@
   "calc-validation": [
     {
       "context": [
-        "fruit basket",
+        "basket",
         "fruit",
         "weight",
         "kg"
       ],
       "formula": "weight of the fruits",
       "words": [
-        "fruit basket",
+        "basket",
         "total",
         "fruit",
         "weight",
         "kg"
       ],
       "number": "5.5",
-      "note": "the apple and the pear are a fruit and the cherry is a stone fruit, which is a fruit; the lid is no fruit"
+      "note": "the apple and the pear are a fruit and the cherry is a drupe, which is a fruit; the lid is no fruit"
     }
   ]
 }

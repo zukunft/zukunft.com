@@ -92,12 +92,9 @@ class user extends db_object
 
     // TODO Prio 1 allow only admin users to add or change other users
     // curl views
-    const string VIEW_ADD = views::USER_ADD;
-    const string VIEW_EDIT = views::USER_EDIT;
-    const string VIEW_DEL = views::USER_DEL;
-    const int VIEW_ADD_ID = views::USER_ADMIN_ADD_ID;
-    const int VIEW_EDIT_ID = views::USER_ADMIN_EDIT_ID;
-    const int VIEW_DEL_ID = views::USER_ADMIN_DEL_ID;
+    const string VIEW_ADD = views::USER_ADMIN_ADD;
+    const string VIEW_EDIT = views::USER_ADMIN_EDIT;
+    const string VIEW_DEL = views::USER_ADMIN_DEL;
 
     // curl message id
     const msg_id MSG_ADD = msg_id::USER_ADD;
@@ -244,7 +241,7 @@ class user extends db_object
             // an unchecked checkbox is not part of the form post,
             // so the flag is false if it is missing in a post of the admin user edit form
             // and it stays unchanged for all other posts e.g. the user settings
-            if (($url_array[url_var::MASK] ?? 0) == views::USER_ADMIN_EDIT_ID) {
+            if (url_var::view_code_id($url_array[url_var::MASK] ?? 0) === views::USER_ADMIN_EDIT) {
                 $this->uses_sandbox = array_key_exists(url_var::USER_USES_SANDBOX, $url_array);
             }
         }
@@ -620,6 +617,14 @@ class user extends db_object
     }
 
     /**
+     * @return bool true if the user may open the admin masks (views::ADMIN_MASK_CODE_IDS), e.g. to change a verb
+     */
+    function can_use_admin_masks(): bool
+    {
+        return ($this->is_admin() or $this->is_system() or $this->is_system_test());
+    }
+
+    /**
      * @returns bool true if the user is allowed to see the admin-only fields (the cached usage and
      *               impact numbers, see fields::LOG_ADMIN_ONLY) in the change log and the confirm
      *               change preview, because the cached numbers are system internals that would
@@ -795,7 +800,7 @@ class user extends db_object
     function name_link(
         array  $url_arr = [],
         string $style = '',
-        int $msk_id = views::USER_ID,
+        int|string $msk_id = views::USER,
         string $base_url = ''
     ): string
     {
@@ -861,7 +866,7 @@ class user extends db_object
             label: $mtr->txt(msg_id::FORM_NAME_PASSWORD_RE)));
         $form_str .= $html->form_session_token();
         $form_str .= $extra_hidden;
-        $form_str .= $html->button_submit($mtr->txt(msg_id::SIGN_UP));
+        $form_str .= $html->button($mtr->txt(msg_id::SIGN_UP), html_base::INPUT_SUBMIT, name: url_var::POST_SUBMIT);
         return $html->form_simple(api::MAIN_SCRIPT, html_base::METHOD_POST, $form_str);
     }
 
@@ -899,7 +904,8 @@ class user extends db_object
             label: $mtr->txt(msg_id::FORM_NAME_PASSWORD_RE)));
         $form_str .= $html->form_session_token();
         $form_str .= $extra_hidden;
-        $form_str .= $html->button_submit($mtr->txt(msg_id::ACTIVATE_SUBMIT));
+        $form_str .= $html->button($mtr->txt(msg_id::ACTIVATE_SUBMIT), html_base::INPUT_SUBMIT,
+            name: url_var::POST_SUBMIT);
         return $html->form_simple(api::MAIN_SCRIPT, html_base::METHOD_POST, $form_str);
     }
 
@@ -922,7 +928,8 @@ class user extends db_object
             label: $mtr->txt(msg_id::FORM_NAME_USER_EMAIL)));
         $form_str .= $html->form_session_token();
         $form_str .= $extra_hidden;
-        $form_str .= $html->button_submit($mtr->txt(msg_id::RESET_SUBMIT));
+        $form_str .= $html->button($mtr->txt(msg_id::RESET_SUBMIT), html_base::INPUT_SUBMIT,
+            name: url_var::POST_SUBMIT);
         $cancel_url = $back_url !== '' ? $back_url : api::MAIN_SCRIPT;
         $or_cancel = ' ' . $mtr->txt(msg_id::OR) . ' ' . $mtr->txt(msg_id::CANCEL_AND_GO) . ' ' . $html->ref($cancel_url, $mtr->txt(msg_id::BACK_LINK));
         return $html->form_simple(api::MAIN_SCRIPT, html_base::METHOD_POST, $form_str) . $or_cancel;
@@ -1005,7 +1012,7 @@ class user extends db_object
     function display(): string
     {
         $html = new html_base();
-        return $html->ref_view(views::USER_ID, $this->id, $this->name ?? '');
+        return $html->ref_view(views::USER, $this->id, $this->name ?? '');
     }
 
 

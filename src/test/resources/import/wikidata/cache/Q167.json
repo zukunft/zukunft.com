@@ -4,8 +4,8 @@
             "pageid": 305,
             "ns": 0,
             "title": "Q167",
-            "lastrevid": 2564315910,
-            "modified": "2026-11-03T12:16:20Z",
+            "lastrevid": 2582947636,
+            "modified": "2026-12-15T10:25:26Z",
             "type": "item",
             "id": "Q167",
             "labels": {
@@ -1654,15 +1654,15 @@
                 "mul": [
                     {
                         "language": "mul",
-                        "value": "3.14"
-                    },
-                    {
-                        "language": "mul",
                         "value": "τ/2"
                     },
                     {
                         "language": "mul",
                         "value": "3.1415926535897932384"
+                    },
+                    {
+                        "language": "mul",
+                        "value": "3.14..."
                     }
                 ],
                 "mag": [
@@ -5791,6 +5791,49 @@
                         ],
                         "id": "Q167$d40a9aeb-4cf8-4a55-dea7-1d212a06a708",
                         "rank": "normal"
+                    }
+                ],
+                "P14983": [
+                    {
+                        "mainsnak": {
+                            "snaktype": "value",
+                            "property": "P14983",
+                            "hash": "e0e265a2480b242784a5dbcf0c2556d00510fc58",
+                            "datavalue": {
+                                "value": "301501",
+                                "type": "string"
+                            },
+                            "datatype": "external-id"
+                        },
+                        "type": "statement",
+                        "id": "Q167$6C631660-473F-4EC3-B53E-9CF1AE973F46",
+                        "rank": "normal",
+                        "references": [
+                            {
+                                "hash": "d1b99edcc8372801b791985653a96bbb6de0e5a9",
+                                "snaks": {
+                                    "P248": [
+                                        {
+                                            "snaktype": "value",
+                                            "property": "P248",
+                                            "hash": "65fbf6f41413d0307df7f7c510274078ae50061a",
+                                            "datavalue": {
+                                                "value": {
+                                                    "entity-type": "item",
+                                                    "numeric-id": 10856286,
+                                                    "id": "Q10856286"
+                                                },
+                                                "type": "wikibase-entityid"
+                                            },
+                                            "datatype": "wikibase-item"
+                                        }
+                                    ]
+                                },
+                                "snaks-order": [
+                                    "P248"
+                                ]
+                            }
+                        ]
                     }
                 ]
             },

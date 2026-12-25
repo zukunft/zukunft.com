@@ -255,12 +255,17 @@ class user extends db_id_object_non_sandbox
     private ?string $password = null;      // only used for the login and password change process
     public ?string $activation_key = null; // var used for the registration and logon process
     public ?DateTime $activation_timeout = null;
+    // false if loaded without user_db::FLD_NAMES_CRITICAL, so that a save never overwrites these fields
+    private bool $has_critical = true;
     public ?DateTime $db_now = null;       // timestamp of the database server to have a reference with time zone e.g. for the activation timeout
     public ?DateTime $last_login = null;
     public ?DateTime $last_logoff = null;
 
     // for the permission settings
     public ?int $profile_id = null;        // id of the preloaded user profiles to define the base permissions of the user that should be used now
+    // the user whose right raise_signup_profile has checked e.g. the signup user, so that the save checks the profile
+    // with this user and not with the account itself; never mapped from a json
+    private ?user $profile_authorizer = null;
     public ?string $code_id = null;        // the main id to detect system users
     public ?int $type_id = null;           // the confirmation level / status of the user e.g. email checked or passport checked which might lead to a different profile id
     public ?int $right_level = null;       // can be used to reduce the right level of the profile
@@ -349,12 +354,14 @@ class user extends db_id_object_non_sandbox
         $this->password = null;
         $this->activation_key = null;
         $this->activation_timeout = null;
+        $this->has_critical = true;
         $this->db_now = null;
         $this->last_login = null;
         $this->last_logoff = null;
 
         // for the permission settings
         $this->profile_id = null;
+        $this->profile_authorizer = null;
         $this->code_id = null;
         $this->type_id = null;
         $this->right_level = null;
@@ -424,9 +431,12 @@ class user extends db_id_object_non_sandbox
         $result = parent::row_mapper($db_row, $msg, self::FLD_ID);
         if ($result) {
             $this->name = $db_row[user_db::FLD_NAME];
-            $this->ip_addr = $db_row[user_db::FLD_IP_ADDR];
-            $this->email = $db_row[user_db::FLD_EMAIL];
-
+            if (array_key_exists(user_db::FLD_IP_ADDR, $db_row)) {
+                $this->ip_addr = $db_row[user_db::FLD_IP_ADDR];
+            }
+            if (array_key_exists(user_db::FLD_EMAIL, $db_row)) {
+                $this->email = $db_row[user_db::FLD_EMAIL];
+            }
             if (array_key_exists(user_db::FLD_PASSWORD, $db_row)) {
                 $this->password = $db_row[user_db::FLD_PASSWORD];
             }
@@ -531,18 +541,26 @@ class user extends db_id_object_non_sandbox
         parent::api_mapper($api_json, $msg);
 
         // map the fields that are common for import and api json messages
+        // but never the activation key of the request, because a known key could confirm an email of another user;
+        // the api json sends only the timeout of the key (api_json_array)
+        $key_before = $this->activation_key;
         $this->json_mapper($api_json, $msg);
+        $this->activation_key = $key_before;
 
         // map the api specific fields e.g. the json fields using the database id
         // TODO Prio 1 check that the api, url and import mapper just map the fields
         //             and the permission check of critical fields is done before the database save
         // the mapper only maps the field faithfully (a round trip must preserve the real profile);
-        // the profile is a critical field that must not be trusted from the request, so the
-        // privilege check is done in save_user via enforce_profile_privilege before the db write
+        // the profile and the code id are critical fields that must not be trusted from the request, so the
+        // privilege check is done by enforce_critical_fields before the db write;
+        // a missing profile stays null, so that e.g. an edit of the name keeps the stored profile
         if (key_exists(json_fields::PROFILE_ID, $api_json)) {
             $this->profile_id = $api_json[json_fields::PROFILE_ID];
         } else {
-            $this->profile_id = user_profiles::NORMAL_ID;
+            $this->profile_id = null;
+        }
+        if (key_exists(json_fields::CODE_ID, $api_json)) {
+            $this->code_id = $api_json[json_fields::CODE_ID];
         }
         // the type and the status are mapped faithfully like the profile: a missing json field
         // stays null meaning "not specified", so a save of a json-born user keeps the stored
@@ -611,33 +629,48 @@ class user extends db_id_object_non_sandbox
         $map = new object_mapper();
 
         // map the fields that are common for import and api json messages
+        $key_before = $this->activation_key;
+        $timeout_before = $this->activation_timeout;
         $this->json_mapper($in_ex_json, $msg);
 
-        // the code id should never be changed via api
+        // the activation key confirms the email of the user, so an imported key could confirm an email of another user
+        if (key_exists(json_fields::ACTIVATION_KEY, $in_ex_json)
+            or key_exists(json_fields::ACTIVATION_TIMEOUT, $in_ex_json)) {
+            if (!$this->critical_import_permitted(user_db::FLD_ACTIVATION_KEY, $msg)) {
+                $this->activation_key = $key_before;
+                $this->activation_timeout = $timeout_before;
+            }
+        }
+
+        // the code id should never be changed via api and only by the system like on the save
+        // (enforce_code_id_privilege), because the code id selects e.g. the local admin user
         if (key_exists(json_fields::CODE_ID, $in_ex_json)) {
-            if ($this->critical_import_permitted(fields::FLD_CODE_ID, $msg)) {
+            if ($msg->usr === null) {
+                $this->critical_import_permitted(fields::FLD_CODE_ID, $msg);
+            } elseif ($msg->usr->can_overwrite_code_id()) {
                 $this->set_code_id($in_ex_json[json_fields::CODE_ID], $msg);
+            } else {
+                $this->add_not_allowed(fields::FLD_CODE_ID, $msg->usr, $msg);
             }
         }
 
         // map the api specific fields e.g. the json fields using the database id
+        // a missing profile stays null, so that the save keeps the stored profile and gives only a new user the default
         if (key_exists(json_fields::PROFILE, $in_ex_json)) {
             $this->set_profile($in_ex_json[json_fields::PROFILE], $msg);
         } else {
-            $this->profile_id = user_profiles::NORMAL_ID;
+            $this->profile_id = null;
         }
+        // a missing type and status stay null like the profile, so that the save keeps the stored ones
+        // and gives only a new user the defaults (see set_new_user_defaults)
         if (key_exists(json_fields::TYPE_NAME, $in_ex_json)) {
             $this->set_type($in_ex_json[json_fields::TYPE_NAME], $msg);
-        } else {
-            $this->type_id = $sys->typ_lst->usr_typ->id(user_types::GUEST);
         }
         // the status too, because it can e.g. activate a user that an admin has set to read only
         if (key_exists(json_fields::STATUS, $in_ex_json)) {
             if ($this->critical_import_permitted(user_db::FLD_STATUS, $msg)) {
                 $this->status_id = $sys->typ_lst->usr_sta->id($in_ex_json[json_fields::STATUS]);
             }
-        } else {
-            $this->status_id = $sys->typ_lst->usr_sta->id(user_statuum::ACTIVE);
         }
         // a missing flag reads as false like a null db value (see docs/llm/constants.md)
         if (key_exists(json_fields::USES_SANDBOX, $in_ex_json)) {
@@ -672,15 +705,27 @@ class user extends db_id_object_non_sandbox
         } elseif ($msg->usr->is_admin() or $msg->usr->is_system()) {
             $result = true;
         } else {
-            $lib = new library();
-            $msg->add(msg_id::NOT_ALLOWED_TO, [
-                msg_id::VAR_USER_NAME => $msg->usr->name(),
-                msg_id::VAR_USER_PROFILE => $msg->usr->profile_code_id(),
-                msg_id::VAR_NAME => $fld_name,
-                msg_id::VAR_CLASS_NAME => $lib->class_to_name($this::class)
-            ]);
+            $this->add_not_allowed($fld_name, $msg->usr, $msg);
         }
         return $result;
+    }
+
+    /**
+     * tell the requesting user that a critical field of this user has not been changed
+     * @param string $fld_name the db field name of the critical field, which the refusal names
+     * @param user $usr_req the user whose request is refused
+     * @param user_message $msg to report why the field is refused
+     * @return void the refusal is added to $msg
+     */
+    private function add_not_allowed(string $fld_name, user $usr_req, user_message $msg): void
+    {
+        $lib = new library();
+        $msg->add(msg_id::NOT_ALLOWED_TO, [
+            msg_id::VAR_USER_NAME => $usr_req->name(),
+            msg_id::VAR_USER_PROFILE => $usr_req->profile_code_id(),
+            msg_id::VAR_NAME => $fld_name,
+            msg_id::VAR_CLASS_NAME => $lib->class_to_name($this::class)
+        ]);
     }
 
     /**
@@ -725,10 +770,7 @@ class user extends db_id_object_non_sandbox
             $this->last_logoff = $lib->get_datetime($json[json_fields::LAST_LOGOFF], $this->dsp_id());
         }
 
-        // TODO Prio 1 restrict changes to admin users
-        if (key_exists(json_fields::CODE_ID, $json)) {
-            $this->code_id = $json[json_fields::CODE_ID];
-        }
+        // the code id is a critical field mapped by the api and the import mapper with their own check
         if (key_exists(json_fields::RIGHT_LEVEL, $json)) {
             $this->right_level = $json[json_fields::RIGHT_LEVEL];
         }
@@ -841,7 +883,7 @@ class user extends db_id_object_non_sandbox
      * sent to the session validated requesters only: the api endpoint limits even this
      * core message to an admin, the user himself or the session-less server side call
      * of the own frontend that renders the user page title (see api/user/index.php and
-     * server_guard::from_own_pod), so that an external caller cannot use the api to
+     * server_guard::from_own_frontend), so that an external caller cannot use the api to
      * enumerate the usernames; the email and the other personal fields are never part
      * of this message and stay limited to an admin or the user himself
      *
@@ -1022,7 +1064,7 @@ class user extends db_id_object_non_sandbox
         if (!$this->has_db_id() || !$pw_ok) {
             $msg->add(msg_id::PASSWORD_WRONG, []);
             // the admin dashboard lists the failed logins by the typed name to detect a brute force attack;
-            // a warning is below text_log::LOG_LEVEL, so the entry is forced into the system log
+            // forced, so that the entry is written also if the log level is raised (text_log::LOG_LEVEL)
             log_msg(sys_log_functions::LOGIN_FAILED_TEXT, $usr_name, sys_log_levels::WARNING_ID,
                 sys_log_functions::USER_LOGIN_FAILED, '', null, true);
         }
@@ -1264,7 +1306,8 @@ class user extends db_id_object_non_sandbox
      * normal or ip user the requested id is ignored and the session user's own data is loaded, so
      * the request cannot use the user parameter to read another user's private data (idor)
      * @param int $req_usr_id the requested data user id from the api request, 0 for the session user
-     * @param bool $from_pod true if the request has been sent by this pod itself (see server_guard::from_own_pod)
+     * @param bool $from_pod true if the request has been sent by the own frontend with the pod secret
+     *                       (see server_guard::from_own_frontend)
      * @return user the session user, or the loaded requested user when the caller is permitted
      */
     function data_user(int $req_usr_id, user_message $msg, bool $from_pod = false): user
@@ -1286,7 +1329,8 @@ class user extends db_id_object_non_sandbox
      * the id of the user whose data an api request should load without loading the user,
      * e.g. to count the request in the user log for the browsing user (see data_user)
      * @param int $req_usr_id the requested data user id from the api request, 0 for the session user
-     * @param bool $from_pod true if the request has been sent by this pod itself (see server_guard::from_own_pod)
+     * @param bool $from_pod true if the request has been sent by the own frontend with the pod secret
+     *                       (see server_guard::from_own_frontend)
      * @return int the id of the session user, or the requested id when the caller is permitted
      */
     function data_user_id(int $req_usr_id, bool $from_pod = false): int
@@ -1294,8 +1338,9 @@ class user extends db_id_object_non_sandbox
         $result = $this->id;
         // only switch to the requested data user if it differs from the session user and
         // only when the session user may see another user's data (an admin or the system user) or
-        // the request comes from this pod itself ($from_pod, see server_guard::from_own_pod),
-        // because the own html frontend has validated the browsing user's session before calling
+        // the request comes from the own frontend with the pod secret ($from_pod, see server_guard::from_own_frontend),
+        // because a loopback call without the secret may come e.g. from a proxy on the same host, and the own html
+        // frontend has validated the browsing user's session before calling
         // the read api server-to-server e.g. to show the user's own changed word description; a
         // normal or ip user requesting a foreign id keeps the session user, blocking the idor
         if ($req_usr_id > 0
@@ -1411,6 +1456,95 @@ class user extends db_id_object_non_sandbox
     {
         global $db_con;
 
+        // the read user cannot read the critical fields; requested here and not by the text of the sql, because
+        // injected sql could name such a field
+        $db_con->use_role(sql_db::ROLE_WRITE);
+        $this->has_critical = true;
+        return $this->load_row($qp, $msg);
+    }
+
+    /**
+     * load the user of a request without the critical fields, which the read user of the database cannot read
+     * @param int $id the id of the user
+     * @param string|null $ip the ip of the user if it is known, else null
+     * @param user_message $msg to report a failed query to the requesting user
+     * @return void
+     */
+    private function load_without_critical(int $id, ?string $ip, user_message $msg): void
+    {
+        global $db_con;
+
+        // without a row the ip of the request is still needed to find the anonymous user
+        if ($this->load_row($this->load_sql_without_critical($db_con->sql_creator(), $id), $msg) > 0) {
+            $this->has_critical = false;
+            $this->ip_addr = $ip;
+        }
+    }
+
+    /**
+     * the ids of the users with the given ip, found by a function of the database, because the read user cannot read
+     * the ip of a user
+     * @param string|null $ip the ip of the request
+     * @param user_message $msg to report a failed query to the requesting user
+     * @return array the ids as int, the oldest user first
+     */
+    private function ids_by_ip(?string $ip, user_message $msg): array
+    {
+        global $db_con;
+
+        $db_rows = $db_con->get($this->load_sql_ids_by_ip((string)$ip), $msg, 'user ids by ip');
+        return array_map(intval(...), array_column($db_rows ?: [], self::FLD_ID));
+    }
+
+    /**
+     * load the logged-in user of a request
+     * @param int $id the id of the user of the session
+     * @param string|null $req_ip the ip of the request
+     * @param user_message $msg to report a failed query to the requesting user
+     * @return void
+     */
+    private function load_session_user(int $id, ?string $req_ip, user_message $msg): void
+    {
+        global $db_con;
+
+        // a new ip is saved, which needs the complete user
+        if ($db_con->is_read_user() and in_array($id, $this->ids_by_ip($req_ip, $msg), true)) {
+            $this->load_without_critical($id, $req_ip, $msg);
+        } else {
+            $this->load_by_id($id, $msg);
+        }
+    }
+
+    /**
+     * load the first user with the ip of a request
+     * @param string $req_ip the ip of the request
+     * @param user_message $msg to report a failed query to the requesting user
+     * @return void
+     */
+    private function load_by_request_ip(string $req_ip, user_message $msg): void
+    {
+        global $db_con;
+
+        if ($db_con->is_read_user()) {
+            $id = $this->ids_by_ip($req_ip, $msg)[0] ?? 0;
+            if ($id > 0) {
+                $this->load_without_critical($id, $req_ip, $msg);
+            }
+        } else {
+            $this->load_by_ip($req_ip, $msg);
+        }
+    }
+
+    /**
+     * load a user with the fields of the given query
+     * @param sql_par $qp the query parameters created by the calling function
+     * @param user_message $msg to report a failed query to the requesting user
+     * @return int the id of the object found and zero if nothing is found
+     */
+    private function load_row(sql_par $qp, user_message $msg): int
+    {
+        global $db_con;
+
         // reset the id first so that a missing database row is reported with id 0
         // also within the object and never with a stale id (see db_object_seq_id::load)
         $this->id = 0;
@@ -1472,6 +1606,39 @@ class user extends db_id_object_non_sandbox
         $sc->add_where(self::FLD_ID, $id);
         $qp->sql = $sc->sql();
         $qp->par = $sc->get_par();
+
+        return $qp;
+    }
+
+    /**
+     * public only for the unit test
+     * @param sql_creator $sc with the target db_type set
+     * @param int $id the id of the user
+     * @return sql_par the sql to load a user without the fields that the read user of the database cannot read
+     */
+    function load_sql_without_critical(sql_creator $sc, int $id): sql_par
+    {
+        $qp = $this->load_sql($sc, 'id_without_critical');
+        $sc->set_fields(array_values(array_diff(user_db::FLD_NAMES, user_db::FLD_NAMES_CRITICAL)));
+        $sc->add_where(self::FLD_ID, $id);
+        $qp->sql = $sc->sql();
+        $qp->par = $sc->get_par();
+
+        return $qp;
+    }
+
+    /**
+     * public only for the unit test
+     * @param string $ip the ip of the request
+     * @return sql_par the sql to get the ids of the users with the ip, only for postgres (db_grants_read.sql)
+     */
+    function load_sql_ids_by_ip(string $ip): sql_par
+    {
+        $qp = new sql_par(self::class);
+        $qp->name .= 'ip_ids';
+        $qp->sql = sql::PREPARE . ' ' . $qp->name . ' (text) ' . sql::AS . ' '
+            . sql::SELECT . ' user_ids_by_ip($1) ' . sql::AS . ' ' . self::FLD_ID . ';';
+        $qp->par = [$ip];
 
         return $qp;
     }
@@ -1744,7 +1911,7 @@ class user extends db_id_object_non_sandbox
                     // keep the request ip before load_by_id overwrites it with the stored ip, so the
                     // user table always keeps the last used ip of the logged in user (see save_last_ip)
                     $req_ip = $this->ip_addr;
-                    $this->load_by_id($_SESSION[url_var::SESSION_USER_ID], $msg);
+                    $this->load_session_user((int)$_SESSION[url_var::SESSION_USER_ID], $req_ip, $msg);
                     log_debug('use session id ' . $this->id);
                     $this->save_last_ip($req_ip);
                 }
@@ -1759,7 +1926,7 @@ class user extends db_id_object_non_sandbox
             // else use the IP address (for testing don't overwrite any testing ip)
             log_debug('load by ip addr ' . $this->ip_addr);
             $req_ip = $this->ip_addr;
-            $this->load_by_ip($req_ip, $msg);
+            $this->load_by_request_ip($req_ip, $msg);
             // ip equality must never authenticate an account that has a login: a user with a login
             // is identified by the session (checked above), and the last ip of a logged in user is
             // kept in the user row (see save_last_ip), so matching it here would keep that user
@@ -1789,6 +1956,10 @@ class user extends db_id_object_non_sandbox
                 $result = $msg->get_last_message();
             }
         }
+        // only an admin changes e.g. the types; by the id, because the types may not yet be loaded
+        if ($this->id > 0 and $result == '' and $this->profile_id == user_profiles::ADMIN_ID) {
+            $db_con->use_role(sql_db::ROLE_ADMIN);
+        }
         log_debug(' done with "' . $this->name . '" (' . $this->id . ')');
         return $result;
     }
@@ -1802,8 +1973,12 @@ class user extends db_id_object_non_sandbox
      */
     private function load_frontend_visitor(user_message $msg): void
     {
+        global $db_con;
+
         $usr_id = server_guard::frontend_user_id();
-        if ($usr_id > 0) {
+        if ($usr_id > 0 and $db_con->is_read_user()) {
+            $this->load_without_critical($usr_id, null, $msg);
+        } elseif ($usr_id > 0) {
             $this->load_by_id($usr_id, $msg);
         }
     }
@@ -2075,6 +2250,31 @@ class user extends db_id_object_non_sandbox
     }
 
     /**
+     * public, because it decides who may delete a user, so it is unit tested
+     * @param user_message $msg with the requesting user and to report why the delete is refused
+     * @return bool true if the requesting user may delete this user: the user itself, the system and an admin,
+     *              but an admin not a system user (can_change)
+     */
+    function can_be_deleted_by(user_message $msg): bool
+    {
+        $can_del = false;
+        if ($msg->usr === null) {
+            log_err_reported('user not set in user_message', 'can_be_deleted_by');
+            $msg->add(msg_id::USER_MISSING, [msg_id::VAR_NAME => $this->dsp_id()]);
+        } elseif ($msg->usr->can_change($this)) {
+            $can_del = true;
+        } else {
+            log_warning('user ' . $msg->usr->dsp_id() . ' has requested to delete user ' . $this->dsp_id()
+                . ' without permission');
+            $msg->add(msg_id::USER_NO_UPDATE_PRIVILEGES, [
+                msg_id::VAR_USER_NAME => $this->name() ?? '',
+                msg_id::VAR_USER_PROFILE => $msg->usr->name_and_profile() ?? ''
+            ]);
+        }
+        return $can_del;
+    }
+
+    /**
      * check if the requesting user is permitted to do any changes on the user
      * this function is part of the profile list because the profile list is already a cached object
      *
@@ -2157,7 +2357,7 @@ class user extends db_id_object_non_sandbox
      * and reported instead of passing silently. the check stays out of api_mapper (which must map the
      * field faithfully for a round trip) and is done here before the database write (see save_user)
      *
-     * @param int $req_profile_id the profile id requested for this user (e.g. mapped from the api json)
+     * @param int|null $req_profile_id the profile id requested for this user (e.g. mapped from the api json), null keeps the current
      * @param int|null $cur_profile_id the profile id currently stored, or null when a new user is added
      * @param user $usr_req the user requesting the change whose privileges decide the outcome
      * @param user_message $msg to report a refused escalation to the user
@@ -2165,7 +2365,7 @@ class user extends db_id_object_non_sandbox
      *             the current (or the normal profile for a new user)
      */
     function enforce_profile_privilege(
-        int          $req_profile_id,
+        ?int         $req_profile_id,
         ?int         $cur_profile_id,
         user         $usr_req,
         user_message $msg
@@ -2173,9 +2373,10 @@ class user extends db_id_object_non_sandbox
     {
         // a new user starts from the normal profile, an existing user from its stored profile
         $cur_profile_id = $cur_profile_id ?? user_profiles::NORMAL_ID;
-        // keeping the current profile is never an escalation, so allow it without a privilege check
-        if ($req_profile_id == $cur_profile_id) {
-            return $req_profile_id;
+        // keeping the current profile is never an escalation, so allow it without a privilege check;
+        // a request without a profile e.g. an edit of the name keeps it
+        if ($req_profile_id === null or $req_profile_id == $cur_profile_id) {
+            return $cur_profile_id;
         }
         if ($usr_req->can_set_profile($req_profile_id)) {
             return $req_profile_id;
@@ -2186,6 +2387,69 @@ class user extends db_id_object_non_sandbox
             msg_id::VAR_USER_PROFILE => $usr_req->name_and_profile() ?? ''
         ]);
         return $cur_profile_id;
+    }
+
+    /**
+     * only a system user may change the code id of a user, because the code id selects e.g. the local admin user;
+     * like for every object a request without code id never clears the stored one (see sandbox::save_code_id)
+     *
+     * @param string|null $req_code_id the code id requested for this user, null or empty if the request names none
+     * @param string|null $cur_code_id the code id currently stored, null for a new user or a user without code id
+     * @param user $usr_req the user requesting the change whose privileges decide the outcome
+     * @param user_message $msg to report a refused change to the user
+     * @return string|null the code id that may be written: the requested one if allowed, otherwise the current
+     */
+    function enforce_code_id_privilege(
+        ?string      $req_code_id,
+        ?string      $cur_code_id,
+        user         $usr_req,
+        user_message $msg
+    ): ?string
+    {
+        $result = $cur_code_id;
+        if ($req_code_id != '' and $req_code_id !== $cur_code_id) {
+            if ($usr_req->can_overwrite_code_id()) {
+                $result = $req_code_id;
+            } else {
+                $this->add_not_allowed(fields::FLD_CODE_ID, $usr_req, $msg);
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * refuse a change of the profile or the code id that the requesting user may not do, before the database write,
+     * because the mappers map these critical fields faithfully
+     *
+     * @param user|db_object_seq_id|null $db_rec the user as stored in the database, null for a new user
+     * @param user $usr_req the user who requests the add or the change
+     * @param user_message $msg to report a refused change to the user
+     * @return void the allowed profile and code id are set in this user
+     */
+    function enforce_critical_fields(user|db_object_seq_id|null $db_rec, user $usr_req, user_message $msg): void
+    {
+        $cur_profile_id = $db_rec?->profile_id;
+        $cur_code_id = $db_rec?->code_id;
+        // a signup step is checked with the user who has raised it (raise_signup_profile), but still for the profile
+        // that is saved, so a later change of the profile is checked with the right of that user
+        $pro_usr = $this->profile_authorizer ?? $usr_req;
+        $this->profile_id = $this->enforce_profile_privilege($this->profile_id, $cur_profile_id, $pro_usr, $msg);
+        $this->code_id = $this->enforce_code_id_privilege($this->code_id, $cur_code_id, $usr_req, $msg);
+    }
+
+    /**
+     * public, because it decides the type and the status of a new user, so it is unit tested
+     * @return void a missing type and status of a new user are set to the defaults e.g. of a user import without them
+     */
+    function set_new_user_defaults(): void
+    {
+        global $sys;
+        if ($this->type_id === null) {
+            $this->type_id = $sys->typ_lst->usr_typ->default_id();
+        }
+        if ($this->status_id === null) {
+            $this->status_id = $sys->typ_lst->usr_sta->default_id();
+        }
     }
 
     /**
@@ -2343,7 +2607,9 @@ class user extends db_id_object_non_sandbox
                 // check the importing profile and make sure that gaining additional privileges is impossible
                 // the user profiles must always be in the order that the lower ID has same or less rights
                 // TODO Prio 1 use the right level of the profile
-                if ($profile_id >= $this->profile_id) {
+                if (!$this->import_permitted($usr_req, $msg)) {
+                    log_debug('import of ' . $this->dsp_id() . ' refused');
+                } elseif ($profile_id >= $this->profile_id) {
                     $this->save_user($msg, $usr_req);
                 } else {
                     $msg->add(msg_id::USER_NO_IMPORT_PRIVILEGES, [
@@ -2391,7 +2657,8 @@ class user extends db_id_object_non_sandbox
 
         $vars[json_fields::PROFILE] = $this->profile_name();
         $vars[json_fields::CODE_ID] = $this->code_id;
-        $vars[json_fields::TYPE] = $this->type_name();
+        // the type by its name like the profile, in the json field that import_mapper reads
+        $vars[json_fields::TYPE_NAME] = $this->type_name();
         $vars[json_fields::RIGHT_LEVEL] = $this->right_level;
         $vars[json_fields::STATUS] = $this->status_name();
         $vars[json_fields::EXCLUDED] = $this->excluded;
@@ -2903,6 +3170,30 @@ class user extends db_id_object_non_sandbox
     }
 
     /**
+     * public, because it decides who may import this user also without the api (import::put_permitted), so it is unit tested
+     * @param user|null $usr_req the user who imports this user
+     * @param user_message $msg to report the refused import
+     * @return bool true if the requesting user may import users, which only an admin or the system and test profile may
+     */
+    function import_permitted(?user $usr_req, user_message $msg): bool
+    {
+        $permitted = false;
+        if ($usr_req !== null and $usr_req->can_import()) {
+            $permitted = true;
+        } else {
+            $req_name = '';
+            if ($usr_req !== null) {
+                $req_name = $usr_req->name_and_profile() ?? '';
+            }
+            $msg->add(msg_id::USER_NO_IMPORT_PRIVILEGES, [
+                msg_id::VAR_USER_NAME => $this->name() ?? '',
+                msg_id::VAR_USER_PROFILE => $req_name
+            ]);
+        }
+        return $permitted;
+    }
+
+    /**
      * @return term load the last term used by the user
      */
     function last_term(user_message $msg): term
@@ -3085,6 +3376,8 @@ class user extends db_id_object_non_sandbox
             $new_id = $sys->typ_lst->usr_pro->id($code_id);
             if ($usr_req->can_set_profile($new_id)) {
                 $this->profile_id = $new_id;
+                // the save is e.g. done by the account itself, which may not raise its own profile
+                $this->profile_authorizer = $usr_req;
             } else {
                 $msg->add(msg_id::USER_NO_UPDATE_PRIVILEGES, [
                     msg_id::VAR_USER_NAME => $this->name() ?? '',
@@ -3104,7 +3397,11 @@ class user extends db_id_object_non_sandbox
         global $sys;
         $usr = $msg->usr;
         if ($usr != null) {
-            $type_id = $sys->typ_lst->usr_typ->id($code_id);
+            // the export writes the type name (export_json), so that an exported user can be imported again
+            $type_id = $sys->typ_lst->usr_typ->id($code_id, false);
+            if ($type_id <= 0) {
+                $type_id = $sys->typ_lst->usr_typ->id_by_name($code_id);
+            }
             if ($usr->can_set_type_id()) {
                 $this->type_id = $type_id;
             } else {
@@ -3321,10 +3618,10 @@ class user extends db_id_object_non_sandbox
         if ($msg->is_ok()) {
             if ($this->id == 0) {
 
-                // the profile is a critical field, so a new user may only get a higher profile if the
+                // the profile and the code id are critical fields, so a new user may only get a higher profile if the
                 // requester is privileged; an unprivileged request falls back to the normal profile
-                $this->profile_id = $this->enforce_profile_privilege(
-                    $this->profile_id, null, $usr_req, $msg);
+                $this->enforce_critical_fields(null, $usr_req, $msg);
+                $this->set_new_user_defaults();
 
                 // create a user if no similar user has been found
                 $msg->merge($this->db_insert($db_con, $usr_req, $msg));
@@ -3342,16 +3639,56 @@ class user extends db_id_object_non_sandbox
                         msg_id::VAR_CLASS_NAME => $lib->class_to_name($this::class)
                     ]);
                 } else {
-                    // the profile is a critical field, so only a privileged requester may raise it;
-                    // an unprivileged profile change is refused and reset to the stored profile
-                    $this->profile_id = $this->enforce_profile_privilege(
-                        $this->profile_id, $db_rec->profile_id, $usr_req, $msg);
+                    // the profile and the code id are critical fields, so only a privileged requester may change them;
+                    // an unprivileged change is refused and reset to the stored value
+                    $this->enforce_critical_fields($db_rec, $usr_req, $msg);
                     if (!$this->is_same($db_rec, $msg)) {
                         $msg->merge($this->db_update_user($db_con, $db_rec, $usr_req));
                     }
                 }
             }
         }
+    }
+
+    /**
+     * add a user via the generic save e.g. of the user add view, which does not call save_user
+     *
+     * @param user_message $msg with the requesting user to collect the problem messages
+     * @param sql_db $db_con the database connection
+     * @param sql_type_list $sc_par_lst the parameters for the sql statement creation
+     * @return bool true if the user has been added
+     */
+    function db_add(user_message $msg, sql_db $db_con, sql_type_list $sc_par_lst): bool
+    {
+        // without a requesting user can_be_added_by refuses the add
+        if ($msg->usr !== null) {
+            $this->enforce_critical_fields(null, $msg->usr, $msg);
+        }
+        $this->set_new_user_defaults();
+        return parent::db_add($msg, $db_con, $sc_par_lst);
+    }
+
+    /**
+     * update a user via the generic save e.g. of the user edit view, which does not call save_user
+     *
+     * @param db_object_seq_id $db_rec the user as it is in the database before the update
+     * @param user_message $msg with the requesting user to collect the problem messages
+     * @param sql_db $db_con the database connection
+     * @param sql_type_list $sc_par_lst the parameters for the sql statement creation
+     * @return bool true if the user has been updated
+     */
+    function db_update_row(
+        db_object_seq_id $db_rec,
+        user_message     $msg,
+        sql_db           $db_con,
+        sql_type_list    $sc_par_lst
+    ): bool
+    {
+        // without a requesting user can_be_changed_by refuses the update
+        if ($msg->usr !== null) {
+            $this->enforce_critical_fields($db_rec, $msg->usr, $msg);
+        }
+        return parent::db_update_row($db_rec, $msg, $db_con, $sc_par_lst);
     }
 
     /**
@@ -4013,7 +4350,7 @@ class user extends db_id_object_non_sandbox
             );
         }
         // the ip address should always be included
-        if ($obj->ip_addr !== $this->ip_addr) {
+        if ($this->has_critical and $obj->ip_addr !== $this->ip_addr) {
             if ($do_log) {
                 $lst->add_field(
                     sql::FLD_LOG_FIELD_PREFIX . user_db::FLD_IP_ADDR,
@@ -4029,7 +4366,9 @@ class user extends db_id_object_non_sandbox
             );
         }
         // the is used as the name if no name is given
-        if ($obj->email !== $this->email) {
+        // like the type a null in-memory email means "not specified" e.g. an edit or an import without it,
+        // so a null never overwrites the stored email
+        if ($this->email !== null and $obj->email !== $this->email) {
             if ($do_log) {
                 $lst->add_field(
                     sql::FLD_LOG_FIELD_PREFIX . user_db::FLD_EMAIL,
@@ -4085,7 +4424,7 @@ class user extends db_id_object_non_sandbox
             );
         }
         // the activation_timeout is used during the signup process and is not logged
-        if ($obj->activation_timeout <> $this->activation_timeout) {
+        if ($this->has_critical and $obj->activation_timeout <> $this->activation_timeout) {
             // the change of the activation_timeout if logged e.g. to be able to limit the number of login attempts
             if ($do_log) {
                 $lst->add_field(
@@ -4408,7 +4747,11 @@ class user extends db_id_object_non_sandbox
      */
     function del(user_message $msg, user|null $usr_req = null): bool
     {
-        if ($this->never_used()) {
+        // a refused request deletes nothing, also not the cache and the log rows of the user;
+        // can_be_deleted_by tells the user why
+        if (!$this->can_be_deleted_by($msg)) {
+            log_debug('delete of ' . $this->dsp_id() . ' refused');
+        } elseif ($this->never_used()) {
             $lib = new library();
             $class_name = $lib->class_to_name($this::class);
             if ($this->id == 0) {

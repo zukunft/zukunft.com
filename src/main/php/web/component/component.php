@@ -114,9 +114,6 @@ class component extends sandbox_code_id
     const string VIEW_ADD = views::COMPONENT_ADD;
     const string VIEW_EDIT = views::COMPONENT_EDIT;
     const string VIEW_DEL = views::COMPONENT_DEL;
-    const int VIEW_ADD_ID = views::COMPONENT_ADD_ID;
-    const int VIEW_EDIT_ID = views::COMPONENT_EDIT_ID;
-    const int VIEW_DEL_ID = views::COMPONENT_DEL_ID;
 
     // crud message id
     const msg_id MSG_ADD = msg_id::COMPONENT_ADD;
@@ -334,7 +331,7 @@ class component extends sandbox_code_id
             if ($changed) {
                 $usr = $msg->usr;
                 if ($usr == null or !$usr->can_set_code_id()) {
-                    $msg->add_warning_with_vars(msg_id::CODE_ID_CHANGE_NOT_ALLOWED, [
+                    $msg->add_finding_with_vars(msg_id::CODE_ID_CHANGE_NOT_ALLOWED, [
                         msg_id::VAR_CLASS_NAME => library::class_to_name_translated($this::class)
                     ]);
                     $result = false;
@@ -527,13 +524,13 @@ class component extends sandbox_code_id
      * create the html code to show the component name with the link to change the component parameters
      * @param array $url_arr the url vars of the calling page for the back link
      * @param string $style the CSS style that should be used
-     * @param int $msk_id database id of the view that should be shown
+     * @param int|string $msk_id database id or code id of the view that should be shown
      * @returns string the html code
      */
     function name_link(
         array  $url_arr = [],
         string $style = '',
-        int $msk_id = views::COMPONENT_EDIT_ID,
+        int|string $msk_id = views::COMPONENT_EDIT,
         string $base_url = ''
     ): string
     {
@@ -918,7 +915,8 @@ class component extends sandbox_code_id
     function name_sub_title(): string
     {
         // one size below the page title (see system_page::view_title)
-        return new html_base()->text_h3($this->name());
+        $html = new html_base();
+        return $html->text_h3($html->esc($this->name()));
     }
 
     /**
@@ -926,7 +924,8 @@ class component extends sandbox_code_id
      */
     function description_text(): string
     {
-        return new html_base()->p($this->get_description());
+        $html = new html_base();
+        return $html->p($html->esc($this->get_description()));
     }
 
     /**
@@ -934,7 +933,8 @@ class component extends sandbox_code_id
      */
     function details_start(): string
     {
-        return new html_base()->details_start($this->name());
+        $html = new html_base();
+        return $html->details_start($html->esc($this->name()));
     }
 
     /**

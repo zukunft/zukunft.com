@@ -11,7 +11,7 @@ the maintenance backup and the password-hash helper.
 | File                    | Committed | Purpose                                                     |
 |-------------------------|-----------|-------------------------------------------------------------|
 | `hashpw.php`            | yes       | CLI: turn a password into the bcrypt hash for `.env`        |
-| `db_upgrade.php`        | yes       | CLI run by `script/server_admin.sh upgrade-database` (mirrors setup.php) |
+| `db_upgrade.php`        | yes       | CLI run by `script/server_admin.sh`, the only script that upgrades the database |
 | `state.json`            | no        | runtime toggle state, written by the admin page             |
 | `user_whitelist.txt`    | no        | one allowed user (name or id) per line                      |
 | `ip_whitelist.txt`      | no        | one allowed IP / CIDR per line                              |
@@ -85,7 +85,7 @@ The **Update program** and **Upgrade database** buttons run
 must be in place for that:
 
 1. a **passwordless sudo** rule for the web server user (`www-data` on Debian),
-   scoped to exactly that one script,
+   pinned to the three sub-commands of that one script,
 2. the **execute bit** on `script/server_admin.sh` and `script/update.sh`,
 3. a git **`safe.directory`** exception for the web root — the update runs as
    root while the web root belongs to another user, and git rejects a repo owned
@@ -106,7 +106,7 @@ easy to review and remove:
 # /etc/sudoers.d/zukunft-server-admin  (chmod 0440, edit via visudo)
 # e.g. sudo visudo -f /etc/sudoers.d/zukunft-server-admin 
 #      and add this line:
-www-data ALL=(root) NOPASSWD: /var/www/html/script/server_admin.sh
+www-data ALL=(root) NOPASSWD: /var/www/html/script/server_admin.sh update-program, /var/www/html/script/server_admin.sh upgrade-database, /var/www/html/script/server_admin.sh update-pinned-pages
 # ... and 
 sudo chmod +x /var/www/html/script/update.sh 
 sudo chmod +x /var/www/html/script/server_admin.sh 
@@ -117,10 +117,18 @@ sudo git config --system --add safe.directory /var/www/html
 Adjust the user and the absolute path to your install (`WEB_USER` and
 `WWW_ROOT` in `.env`). Use `--system` (writes `/etc/gitconfig`), **not**
 `--global`: sudo may keep the caller's `HOME`, so root's global config is not
-reliably `/root/.gitconfig`. Keep the sudo rule pinned to the single script —
-never grant the web user broader sudo. `update-program` pulls from the
+reliably `/root/.gitconfig`. Keep the sudo rule pinned to the three sub-commands
+(the same rule as `script/admin_sudoers.sh` writes) — never grant the web user
+broader sudo. `update-program` pulls from the
 repository configured as `SOURCE_REPO_URL` in `.env`, so an update can only ever
 come from that source.
+
+The **Update the pinned pages** button writes the start pages and the short url
+pages again with the pinned views of the configuration. A change of a pinned
+config value is shown only after this button or the next `update-program`.
+It uses the same sudo rule with the sub-command `update-pinned-pages`, so a pod
+whose `/etc/sudoers.d/zukunft-server-admin` lists the sub-commands without this
+one needs it added there.
 
 If the rule is missing (or a script is not executable) the admin page shows
 *"… could not be started (exit code 1); the web server user is likely not

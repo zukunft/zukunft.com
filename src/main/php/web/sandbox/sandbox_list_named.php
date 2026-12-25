@@ -116,7 +116,7 @@ class sandbox_list_named extends sandbox_list
      */
     function set_from_json(string $json_api_msg): user_message
     {
-        $msg = $this->api_mapper(json_decode($json_api_msg, true));
+        $msg = parent::set_from_json($json_api_msg);
         $this->set_hash_dirty();
         return $msg;
     }

@@ -261,7 +261,7 @@ class application
         if (api_status::requested($server)) {
             $names = [triples::RESPONSE_TIME, words::TARGET, words::FRONTEND, words::BEHAVIOUR];
             $sts = new api_status($sys->start_time, (float)$cfg->get_by($names, def::FALLBACK_RESPONSE_TIME_TARGET));
-            $sys->times->on_switch = fn(string $step) => $sts->send($step);
+            $sys->times->on_switch = fn(string $step) => $sts->send($sys->times->status_step($step));
         }
     }
 
@@ -405,7 +405,8 @@ class application
         $db_con->open();
         if (!$db_con->is_open()) {
             log_debug($code_name . ': start db setup');
-            if ($db_con->setup()) {
+            // an api request never creates the database, because its open may fail only for a moment
+            if ($db_con->setup_on_failed_open(PHP_SAPI) and $db_con->setup()) {
                 $db_con->open();
                 if (!$db_con->is_open()) {
                     log_fatal('Cannot connect to database', 'prg_restart');
@@ -419,7 +420,7 @@ class application
             $db_chk = new db_check();
             $msg = new user_message(user::system()); // the db check is a system call, see above
             if (!$db_chk->db_check($db_con, $msg)) {
-                echo '\n';
+                echo "\n";
                 echo $msg->all_message_text();
                 $db_con->close();
                 $db_con = null;
@@ -521,7 +522,7 @@ class application
         global $sys;
         global $cfg;
 
-        $usr_id = $msg->usr?->data_user_id(server_guard::requested_user_id(), server_guard::from_own_pod()) ?? 0;
+        $usr_id = $msg->usr?->data_user_id(server_guard::requested_user_id(), server_guard::from_own_frontend()) ?? 0;
         if ($db_con->is_open() and $usr_id > 0 and user_log::allowed($msg, $usr_id, $cfg)) {
             $is_update = server_guard::request_method() != rest_ctrl::GET;
             $usr_log = new user_log();

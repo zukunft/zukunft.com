@@ -34,7 +34,33 @@
           "name": "Q168338",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Behaviorismus",
+          "description": "Ansatz in der Psychologie"
+        },
+        "it": {
+          "name": "comportamentismo",
+          "description": "approccio alla psicologia"
+        },
+        "fr": {
+          "name": "behaviorisme",
+          "description": "approche de la psychologie"
+        },
+        "es": {
+          "name": "conductismo",
+          "description": "enfoque de la psicología"
+        },
+        "zh": {
+          "name": "行为主义",
+          "description": "心理学的一种取向"
+        },
+        "ar": {
+          "name": "سلوكية",
+          "description": "نهج في علم النفس"
+        }
+      }
     },
     {
       "name": "neuropsychology",
@@ -48,7 +74,33 @@
           "name": "Q3872",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Neuropsychologie",
+          "description": "Erforschung des Gehirns im Zusammenhang mit bestimmten psychischen Prozessen und Verhaltensweisen"
+        },
+        "it": {
+          "name": "neuropsicologia",
+          "description": "studio del cervello in relazione a specifici processi psicologici e comportamenti"
+        },
+        "fr": {
+          "name": "neuropsychologie",
+          "description": "étude du cerveau en lien avec des processus psychologiques et des comportements spécifiques"
+        },
+        "es": {
+          "name": "neuropsicología",
+          "description": "estudio del cerebro en relación con procesos psicológicos y conductas específicos"
+        },
+        "zh": {
+          "name": "神经心理学",
+          "description": "研究大脑与特定心理过程和行为之间关系的学科"
+        },
+        "ar": {
+          "name": "علم النفس العصبي",
+          "description": "دراسة الدماغ من حيث علاقته بعمليات نفسية وسلوكيات محددة"
+        }
+      }
     },
     {
       "name": "psychometrics",
@@ -62,7 +114,33 @@
           "name": "Q506132",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Psychometrie",
+          "description": "Lehre von der Theorie und Technik psychologischer Messung"
+        },
+        "it": {
+          "name": "psicometria",
+          "description": "studio della teoria e della tecnica della misurazione psicologica"
+        },
+        "fr": {
+          "name": "psychométrie",
+          "description": "étude de la théorie et de la technique de la mesure psychologique"
+        },
+        "es": {
+          "name": "psicometría",
+          "description": "estudio de la teoría y la técnica de la medición psicológica"
+        },
+        "zh": {
+          "name": "心理测量学",
+          "description": "研究心理测量的理论和技术的学科"
+        },
+        "ar": {
+          "name": "قياس نفسي",
+          "description": "دراسة نظرية القياس النفسي وتقنياته"
+        }
+      }
     },
     {
       "name": "psychophysics",
@@ -76,7 +154,33 @@
           "name": "Q500096",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Psychophysik",
+          "description": "wissenschaftliche Erforschung der Wahrnehmungssysteme"
+        },
+        "it": {
+          "name": "psicofisica",
+          "description": "studio scientifico dei sistemi percettivi"
+        },
+        "fr": {
+          "name": "psychophysique",
+          "description": "étude scientifique des systèmes perceptifs"
+        },
+        "es": {
+          "name": "psicofísica",
+          "description": "estudio científico de los sistemas perceptivos"
+        },
+        "zh": {
+          "name": "心理物理学",
+          "description": "对知觉系统的科学研究"
+        },
+        "ar": {
+          "name": "علم النفس الفيزيائي",
+          "description": "الدراسة العلمية لأنظمة الإدراك"
+        }
+      }
     },
     {
       "name": "cognition",
@@ -90,7 +194,33 @@
           "name": "Q2200417",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kognition",
+          "description": "geistige Tätigkeit oder geistiger Prozess des Erwerbs von Wissen und Verständnis durch Denken, Erfahrung und die Sinne"
+        },
+        "it": {
+          "name": "cognizione",
+          "description": "azione o processo mentale di acquisizione di conoscenza e comprensione attraverso il pensiero, l'esperienza e i sensi"
+        },
+        "fr": {
+          "name": "cognition",
+          "description": "action ou processus mental d'acquisition de connaissances et de compréhension par la pensée, l'expérience et les sens"
+        },
+        "es": {
+          "name": "cognición",
+          "description": "acción o proceso mental de adquirir conocimiento y comprensión a través del pensamiento, la experiencia y los sentidos"
+        },
+        "zh": {
+          "name": "认知过程",
+          "description": "通过思维、经验和感官获得知识和理解的心理活动或过程"
+        },
+        "ar": {
+          "name": "إدراك",
+          "description": "فعل أو عملية ذهنية لاكتساب المعرفة والفهم عن طريق التفكير والخبرة والحواس"
+        }
+      }
     },
     {
       "name": "memory",
@@ -118,7 +248,33 @@
           "name": "Q160402",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Wahrnehmung",
+          "description": "Organisation, Erkennung und Deutung sensorischer Informationen, um die Umwelt im Gehirn darzustellen und zu verstehen"
+        },
+        "it": {
+          "name": "percezione",
+          "description": "organizzazione, identificazione e interpretazione delle informazioni sensoriali per rappresentare e comprendere l'ambiente nel cervello"
+        },
+        "fr": {
+          "name": "perception",
+          "description": "organisation, identification et interprétation des informations sensorielles afin de représenter et de comprendre l'environnement dans le cerveau"
+        },
+        "es": {
+          "name": "percepción",
+          "description": "organización, identificación e interpretación de la información sensorial para representar y comprender el entorno en el cerebro"
+        },
+        "zh": {
+          "name": "知觉",
+          "description": "对感觉信息进行组织、识别和解释，以便在大脑中表征和理解环境"
+        },
+        "ar": {
+          "name": "إدراك حسي",
+          "description": "تنظيم المعلومات الحسية وتحديدها وتفسيرها من أجل تمثيل البيئة وفهمها في الدماغ"
+        }
+      }
     },
     {
       "name": "attention",
@@ -132,7 +288,33 @@
           "name": "Q6501338",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Aufmerksamkeit",
+          "description": "verhaltensbezogener und kognitiver Prozess der selektiven Konzentration auf einen bestimmten Aspekt von Information, ob als subjektiv oder objektiv betrachtet, unter Ausblendung anderer wahrnehmbarer Informationen"
+        },
+        "it": {
+          "name": "attenzione",
+          "description": "processo comportamentale e cognitivo di concentrazione selettiva su un aspetto specifico dell'informazione, ritenuto soggettivo o oggettivo, ignorando le altre informazioni percepibili"
+        },
+        "fr": {
+          "name": "attention",
+          "description": "processus comportemental et cognitif de concentration sélective sur un aspect particulier de l'information, jugé subjectif ou objectif, tout en ignorant les autres informations perceptibles"
+        },
+        "es": {
+          "name": "atención (psicología)",
+          "description": "proceso conductual y cognitivo de concentración selectiva en un aspecto concreto de la información, considerado subjetivo u objetivo, mientras se ignora otra información perceptible"
+        },
+        "zh": {
+          "name": "注意",
+          "description": "选择性地集中于信息的某一特定方面（无论被视为主观还是客观）而忽略其他可感知信息的行为和认知过程"
+        },
+        "ar": {
+          "name": "انتباه",
+          "description": "عملية سلوكية ومعرفية للتركيز الانتقائي على جانب محدد من المعلومات، ذاتيًا كان أو موضوعيًا، مع تجاهل المعلومات الأخرى القابلة للإدراك"
+        }
+      }
     },
     {
       "name": "reasoning",
@@ -160,7 +342,33 @@
           "name": "Q9420",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Gedanke",
+          "description": "geistige Tätigkeit, die das subjektive Bewusstsein eines Menschen einbezieht"
+        },
+        "it": {
+          "name": "pensiero (psicologia)",
+          "description": "attività mentale che coinvolge la coscienza soggettiva di un individuo"
+        },
+        "fr": {
+          "name": "pensée (psychologie)",
+          "description": "activité mentale impliquant la conscience subjective d'un individu"
+        },
+        "es": {
+          "name": "pensamiento (psicología)",
+          "description": "actividad mental que implica la conciencia subjetiva de un individuo"
+        },
+        "zh": {
+          "name": "思想",
+          "description": "涉及个人主观意识的心理活动"
+        },
+        "ar": {
+          "name": "فكر",
+          "description": "نشاط ذهني يشمل الوعي الذاتي للفرد"
+        }
+      }
     },
     {
       "name": "consciousness",
@@ -188,7 +396,33 @@
           "name": "Q170658",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Kreativität",
+          "description": "kognitiver Prozess, bei dem etwas Neues und irgendwie Wertvolles entsteht"
+        },
+        "it": {
+          "name": "creatività",
+          "description": "processo cognitivo attraverso cui si forma qualcosa di nuovo e in qualche modo prezioso"
+        },
+        "fr": {
+          "name": "créativité",
+          "description": "processus cognitif par lequel quelque chose de nouveau et d'une certaine valeur est créé"
+        },
+        "es": {
+          "name": "creatividad",
+          "description": "proceso cognitivo por el que se forma algo nuevo y de algún modo valioso"
+        },
+        "zh": {
+          "name": "创造力",
+          "description": "形成某种新颖且具有一定价值之物的认知过程"
+        },
+        "ar": {
+          "name": "إبداعية",
+          "description": "عملية معرفية يتكون بها شيء جديد وذو قيمة ما"
+        }
+      }
     },
     {
       "name": "encoding",
@@ -202,7 +436,33 @@
           "name": "Q18653",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Enkodierung",
+          "description": "Gedächtnisprozess"
+        },
+        "it": {
+          "name": "codifica",
+          "description": "processo della memoria"
+        },
+        "fr": {
+          "name": "encodage",
+          "description": "processus mnésique"
+        },
+        "es": {
+          "name": "codificación",
+          "description": "proceso de la memoria"
+        },
+        "zh": {
+          "name": "编码",
+          "description": "记忆过程"
+        },
+        "ar": {
+          "name": "ترميز",
+          "description": "عملية من عمليات الذاكرة"
+        }
+      }
     },
     {
       "name": "recall",
@@ -244,7 +504,33 @@
           "name": "Q1377840",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Vergessen",
+          "description": "Verlust im menschlichen Gedächtnis gespeicherter Informationen oder Unfähigkeit, sie abzurufen"
+        },
+        "it": {
+          "name": "oblio",
+          "description": "perdita o mancato richiamo di informazioni immagazzinate nella memoria umana"
+        },
+        "fr": {
+          "name": "oubli",
+          "description": "perte ou incapacité de rappeler des informations stockées dans la mémoire humaine"
+        },
+        "es": {
+          "name": "olvido",
+          "description": "pérdida o incapacidad de recordar información almacenada en la memoria humana"
+        },
+        "zh": {
+          "name": "遗忘",
+          "description": "人类记忆中所储存信息的丧失或无法回忆"
+        },
+        "ar": {
+          "name": "نسيان",
+          "description": "فقدان المعلومات المخزنة في الذاكرة البشرية أو العجز عن استرجاعها"
+        }
+      }
     },
     {
       "name": "heuristic",
@@ -258,7 +544,33 @@
           "name": "Q5748260",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Heuristik",
+          "description": "einfache Strategien, Regeln oder Denkprozesse, mit denen schnelle Urteile oder Entscheidungen getroffen werden"
+        },
+        "it": {
+          "name": "euristica",
+          "description": "strategie, regole o processi mentali semplici impiegati per formulare giudizi o prendere decisioni rapidamente"
+        },
+        "fr": {
+          "name": "heuristique",
+          "description": "stratégies, règles ou processus mentaux simples mis en œuvre pour porter des jugements ou prendre des décisions rapides"
+        },
+        "es": {
+          "name": "heurística",
+          "description": "estrategias, reglas o procesos mentales sencillos que intervienen en la formulación de juicios o decisiones rápidos"
+        },
+        "zh": {
+          "name": "启发式",
+          "description": "用于快速作出判断或决策的简单策略、规则或心理过程"
+        },
+        "ar": {
+          "name": "استدلال إرشادي",
+          "description": "استراتيجيات أو قواعد أو عمليات ذهنية بسيطة تُستخدم في إصدار أحكام أو اتخاذ قرارات سريعة"
+        }
+      }
     },
     {
       "name": "behavior",
@@ -300,7 +612,33 @@
           "name": "Q1321905",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Verstärkung",
+          "description": "Konsequenz, die das künftige Verhalten eines Organismus stärkt, wann immer diesem Verhalten ein bestimmter vorausgehender Reiz vorangeht"
+        },
+        "it": {
+          "name": "rinforzo",
+          "description": "conseguenza che rafforza il comportamento futuro di un organismo ogni volta che quel comportamento è preceduto da uno specifico stimolo antecedente"
+        },
+        "fr": {
+          "name": "renforcement",
+          "description": "conséquence qui renforce le comportement futur d'un organisme chaque fois que ce comportement est précédé d'un stimulus antécédent précis"
+        },
+        "es": {
+          "name": "refuerzo",
+          "description": "consecuencia que fortalece la conducta futura de un organismo siempre que esa conducta vaya precedida de un estímulo antecedente específico"
+        },
+        "zh": {
+          "name": "强化",
+          "description": "每当某一行为之前出现特定的先行刺激时，能加强生物体未来该行为的后果"
+        },
+        "ar": {
+          "name": "تعزيز (علم النفس)",
+          "description": "نتيجة تقوي السلوك المستقبلي للكائن الحي كلما سبق ذلك السلوكَ مثيرٌ سابق محدد"
+        }
+      }
     },
     {
       "name": "punishment",
@@ -314,7 +652,33 @@
           "name": "Q3544090",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Bestrafung",
+          "description": "Aspekt der operanten Konditionierung; Veränderung in der Umgebung eines Menschen oder Tieres nach einem bestimmten Verhalten oder einer Reaktion, die die Wahrscheinlichkeit verringert, dass dieses Verhalten künftig erneut auftritt"
+        },
+        "it": {
+          "name": "punizione",
+          "description": "aspetto del condizionamento operante; cambiamento nell'ambiente di un essere umano o di un animale che avviene dopo un determinato comportamento o risposta e che riduce la probabilità che quel comportamento si ripeta in futuro"
+        },
+        "fr": {
+          "name": "punition",
+          "description": "facette du conditionnement opérant ; changement dans l'environnement d'un être humain ou d'un animal qui survient après un comportement ou une réponse donnés et qui réduit la probabilité que ce comportement se reproduise à l'avenir"
+        },
+        "es": {
+          "name": "castigo",
+          "description": "faceta del condicionamiento operante; cambio en el entorno de una persona o un animal que se produce tras una conducta o respuesta determinada y que reduce la probabilidad de que esa conducta vuelva a darse en el futuro"
+        },
+        "zh": {
+          "name": "惩罚",
+          "description": "操作性条件反射的一个方面；在某一行为或反应之后人或动物环境中发生的变化，它降低该行为将来再次出现的可能性"
+        },
+        "ar": {
+          "name": "عقاب",
+          "description": "جانب من الإشراط الإجرائي؛ تغير في محيط الإنسان أو الحيوان يحدث بعد سلوك أو استجابة معينة ويقلل احتمال تكرار ذلك السلوك في المستقبل"
+        }
+      }
     },
     {
       "name": "habituation",
@@ -328,7 +692,33 @@
           "name": "Q1136816",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Habituation",
+          "description": "Abnahme einer Verhaltensreaktion auf einen wiederholten Reiz"
+        },
+        "it": {
+          "name": "abituazione",
+          "description": "diminuzione di una risposta comportamentale a uno stimolo ripetuto"
+        },
+        "fr": {
+          "name": "habituation",
+          "description": "diminution d'une réponse comportementale à un stimulus répété"
+        },
+        "es": {
+          "name": "habituación",
+          "description": "disminución de una respuesta conductual ante un estímulo repetido"
+        },
+        "zh": {
+          "name": "习惯化",
+          "description": "对重复刺激的行为反应减弱"
+        },
+        "ar": {
+          "name": "تعود",
+          "description": "تناقص الاستجابة السلوكية لمثير متكرر"
+        }
+      }
     },
     {
       "name": "extinction",
@@ -342,7 +732,33 @@
           "name": "Q1385098",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Extinktion",
+          "description": "allmähliches Abklingen einer nicht verstärkten konditionierten Reaktion"
+        },
+        "it": {
+          "name": "estinzione",
+          "description": "affievolimento nel tempo di una risposta condizionata non rinforzata"
+        },
+        "fr": {
+          "name": "extinction",
+          "description": "affaiblissement progressif d'une réponse conditionnée non renforcée"
+        },
+        "es": {
+          "name": "extinción",
+          "description": "desvanecimiento con el tiempo de una respuesta condicionada no reforzada"
+        },
+        "zh": {
+          "name": "消退",
+          "description": "未被强化的条件反应随时间逐渐减弱"
+        },
+        "ar": {
+          "name": "انطفاء",
+          "description": "تلاشي الاستجابة الشرطية غير المعززة مع مرور الوقت"
+        }
+      }
     },
     {
       "name": "stimulus",
@@ -356,7 +772,33 @@
           "name": "Q3771842",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Reiz",
+          "description": "in der Psychologie ein Gegenstand oder Ereignis, das in einem Organismus eine sensorische oder verhaltensbezogene Reaktion auslöst"
+        },
+        "it": {
+          "name": "stimolo",
+          "description": "in psicologia, un oggetto o un evento che suscita in un organismo una risposta sensoriale o comportamentale"
+        },
+        "fr": {
+          "name": "stimulus",
+          "description": "en psychologie, objet ou événement qui suscite une réponse sensorielle ou comportementale chez un organisme"
+        },
+        "es": {
+          "name": "estímulo",
+          "description": "en psicología, objeto o suceso que provoca una respuesta sensorial o conductual en un organismo"
+        },
+        "zh": {
+          "name": "刺激",
+          "description": "心理学中，引起生物体感觉或行为反应的物体或事件"
+        },
+        "ar": {
+          "name": "مثير",
+          "description": "في علم النفس، شيء أو حدث يستثير استجابة حسية أو سلوكية لدى الكائن الحي"
+        }
+      }
     },
     {
       "name": "temperament",
@@ -370,7 +812,33 @@
           "name": "Q80157",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Temperament",
+          "description": "Begriff für die Mischung der angeborenen Aspekte der Persönlichkeit"
+        },
+        "it": {
+          "name": "temperamento",
+          "description": "termine che indica la combinazione degli aspetti innati della personalità"
+        },
+        "fr": {
+          "name": "tempérament",
+          "description": "terme désignant le mélange des aspects innés de la personnalité"
+        },
+        "es": {
+          "name": "temperamento",
+          "description": "término que indica la mezcla de los aspectos innatos de la personalidad"
+        },
+        "zh": {
+          "name": "气质",
+          "description": "用于表示人格中各种先天方面之组合的术语"
+        },
+        "ar": {
+          "name": "طبع",
+          "description": "مصطلح يدل على مزيج الجوانب الفطرية من الشخصية"
+        }
+      }
     },
     {
       "name": "attitude",
@@ -384,7 +852,33 @@
           "name": "Q622645",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Einstellung",
+          "description": "psychologisches Konstrukt, eine geistige und emotionale Größe, die einem Menschen innewohnt oder ihn kennzeichnet"
+        },
+        "it": {
+          "name": "atteggiamento",
+          "description": "costrutto psicologico, un'entità mentale ed emotiva insita in una persona o che la caratterizza"
+        },
+        "fr": {
+          "name": "attitude",
+          "description": "construit psychologique, entité mentale et émotionnelle inhérente à une personne ou qui la caractérise"
+        },
+        "es": {
+          "name": "actitud",
+          "description": "constructo psicológico, una entidad mental y emocional inherente a una persona o que la caracteriza"
+        },
+        "zh": {
+          "name": "态度",
+          "description": "一种心理建构，是内在于人或刻画人的心理和情感实体"
+        },
+        "ar": {
+          "name": "اتجاه نفسي",
+          "description": "بناء نفسي، وهو كيان عقلي وانفعالي ملازم للشخص أو مميز له"
+        }
+      }
     },
     {
       "name": "obedience",
@@ -398,7 +892,33 @@
           "name": "Q1456974",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Gehorsam",
+          "description": "Befolgen der Anweisungen einer Autoritätsperson"
+        },
+        "it": {
+          "name": "obbedienza",
+          "description": "il cedere alle istruzioni di una figura autorevole"
+        },
+        "fr": {
+          "name": "obéissance",
+          "description": "fait de se plier aux instructions d'une figure d'autorité"
+        },
+        "es": {
+          "name": "obediencia",
+          "description": "sometimiento a las instrucciones de una figura de autoridad"
+        },
+        "zh": {
+          "name": "服从",
+          "description": "顺从权威人物的指示"
+        },
+        "ar": {
+          "name": "طاعة",
+          "description": "الانصياع لتعليمات صاحب سلطة"
+        }
+      }
     },
     {
       "name": "persuasion",
@@ -440,7 +960,33 @@
           "name": "Q182263",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Empathie",
+          "description": "Fähigkeit, aus dem Bezugsrahmen einer anderen Person heraus zu verstehen oder zu fühlen, was diese erlebt"
+        },
+        "it": {
+          "name": "empatia",
+          "description": "capacità di comprendere o sentire ciò che un'altra persona sta vivendo, dal suo punto di vista"
+        },
+        "fr": {
+          "name": "empathie",
+          "description": "capacité de comprendre ou de ressentir ce que vit une autre personne, depuis son propre cadre de référence"
+        },
+        "es": {
+          "name": "empatía",
+          "description": "capacidad de comprender o sentir lo que otra persona está experimentando desde el marco de referencia de esta"
+        },
+        "zh": {
+          "name": "共情",
+          "description": "从他人的参照框架出发理解或感受其正在经历之事的能力"
+        },
+        "ar": {
+          "name": "تعاطف",
+          "description": "القدرة على فهم ما يمر به شخص آخر أو الشعور به من داخل إطاره المرجعي"
+        }
+      }
     },
     {
       "name": "personality",
@@ -454,7 +1000,33 @@
           "name": "Q641118",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Persönlichkeit",
+          "description": "psychische Merkmale eines Individuums (bezieht sich meist nur auf Menschen)"
+        },
+        "it": {
+          "name": "personalità",
+          "description": "caratteristiche psicologiche di un individuo (di solito riferite solo agli esseri umani)"
+        },
+        "fr": {
+          "name": "personnalité",
+          "description": "caractéristiques psychologiques d'un individu (se rapportant généralement aux seuls êtres humains)"
+        },
+        "es": {
+          "name": "personalidad",
+          "description": "características psicológicas de un individuo (normalmente referidas solo a los seres humanos)"
+        },
+        "zh": {
+          "name": "人格",
+          "description": "个体的心理特征（通常仅指人类）"
+        },
+        "ar": {
+          "name": "شخصية",
+          "description": "الخصائص النفسية للفرد (وتشير عادةً إلى البشر فقط)"
+        }
+      }
     },
     {
       "name": "extraversion",
@@ -468,7 +1040,33 @@
           "name": "Q127588",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Extraversion",
+          "description": "Persönlichkeitsmerkmal"
+        },
+        "it": {
+          "name": "estroversione",
+          "description": "tratto della personalità"
+        },
+        "fr": {
+          "name": "extraversion",
+          "description": "trait de personnalité"
+        },
+        "es": {
+          "name": "extraversión",
+          "description": "rasgo de la personalidad"
+        },
+        "zh": {
+          "name": "外向性",
+          "description": "一种人格特质"
+        },
+        "ar": {
+          "name": "انبساط",
+          "description": "سمة شخصية"
+        }
+      }
     },
     {
       "name": "neuroticism",
@@ -482,18 +1080,96 @@
           "name": "Q1540168",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Neurotizismus",
+          "description": "Persönlichkeitsmerkmal der Neigung, negative Emotionen zu erleben"
+        },
+        "it": {
+          "name": "nevroticismo",
+          "description": "tratto della personalità consistente nella tendenza a provare emozioni negative"
+        },
+        "fr": {
+          "name": "névrosisme",
+          "description": "trait de personnalité correspondant à la tendance à éprouver des émotions négatives"
+        },
+        "es": {
+          "name": "neuroticismo",
+          "description": "rasgo de la personalidad consistente en la tendencia a experimentar emociones negativas"
+        },
+        "zh": {
+          "name": "神经质",
+          "description": "倾向于体验负面情绪的人格特质"
+        },
+        "ar": {
+          "name": "عصابية",
+          "description": "سمة شخصية تتمثل في الميل إلى الشعور بالانفعالات السلبية"
+        }
+      }
     },
     {
       "name": "self"
     },
     {
       "name": "concept",
-      "description": "an abstract idea, the mental representation of something"
+      "description": "an abstract idea, the mental representation of something",
+      "translations": {
+        "de": {
+          "name": "Konzept",
+          "description": "eine abstrakte Idee, die gedankliche Vorstellung von etwas"
+        },
+        "it": {
+          "name": "concetto",
+          "description": "un'idea astratta, la rappresentazione mentale di qualcosa"
+        },
+        "fr": {
+          "name": "concept",
+          "description": "une idée abstraite, la représentation mentale de quelque chose"
+        },
+        "es": {
+          "name": "concepto",
+          "description": "una idea abstracta, la representación mental de algo"
+        },
+        "zh": {
+          "name": "概念",
+          "description": "抽象的观念，即对某事物的心理表征"
+        },
+        "ar": {
+          "name": "مفهوم",
+          "description": "فكرة مجردة، أي التمثيل الذهني لشيء ما"
+        }
+      }
     },
     {
       "name": "esteem",
-      "description": "respect and favourable regard for someone"
+      "description": "respect and favourable regard for someone",
+      "translations": {
+        "de": {
+          "name": "Wertschätzung",
+          "description": "Respekt und hohe Meinung von jemandem"
+        },
+        "it": {
+          "name": "considerazione",
+          "description": "rispetto e considerazione favorevole per qualcuno"
+        },
+        "fr": {
+          "name": "estime",
+          "description": "respect et considération favorable envers quelqu'un"
+        },
+        "es": {
+          "name": "estima",
+          "description": "respeto y consideración favorable hacia alguien"
+        },
+        "zh": {
+          "name": "尊重",
+          "description": "对某人的尊敬和好评"
+        },
+        "ar": {
+          "name": "احترام",
+          "description": "احترام شخص ما والنظر إليه بعين التقدير"
+        }
+      }
     },
     {
       "name": "phobia",
@@ -507,7 +1183,33 @@
           "name": "Q175854",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Phobie",
+          "description": "Angststörung, die durch eine anhaltende und übermäßige Furcht vor einer Vorstellung, einem Gegenstand oder einer Situation bestimmt ist"
+        },
+        "it": {
+          "name": "fobia",
+          "description": "disturbo d'ansia definito da una paura persistente ed eccessiva di un concetto, di un oggetto o di una situazione"
+        },
+        "fr": {
+          "name": "phobie",
+          "description": "trouble anxieux défini par une peur persistante et excessive d'un concept, d'un objet ou d'une situation"
+        },
+        "es": {
+          "name": "fobia",
+          "description": "trastorno de ansiedad definido por un miedo persistente y excesivo a un concepto, un objeto o una situación"
+        },
+        "zh": {
+          "name": "恐惧症",
+          "description": "以对某一概念、物体或情境持续而过度的恐惧为特征的焦虑障碍"
+        },
+        "ar": {
+          "name": "رهاب",
+          "description": "اضطراب قلق يتحدد بخوف مستمر ومفرط من فكرة أو شيء أو موقف"
+        }
+      }
     },
     {
       "name": "schizophrenia",
@@ -521,7 +1223,33 @@
           "name": "Q41112",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Schizophrenie",
+          "description": "psychotische Störung, die durch eine verminderte (abgestumpfte) emotionale Ansprechbarkeit und den Zerfall der Denkprozesse gekennzeichnet ist"
+        },
+        "it": {
+          "name": "schizofrenia",
+          "description": "disturbo psicotico caratterizzato da una scarsa (appiattita) reattività emotiva e dalla disgregazione dei processi di pensiero"
+        },
+        "fr": {
+          "name": "schizophrénie",
+          "description": "trouble psychotique caractérisé par une faible réactivité émotionnelle (émoussée) et une désintégration des processus de pensée"
+        },
+        "es": {
+          "name": "esquizofrenia",
+          "description": "trastorno psicótico caracterizado por una escasa (embotada) respuesta emocional y la desintegración de los procesos de pensamiento"
+        },
+        "zh": {
+          "name": "精神分裂症",
+          "description": "以情感反应贫乏（迟钝）和思维过程解体为特征的精神病性障碍"
+        },
+        "ar": {
+          "name": "فصام",
+          "description": "اضطراب ذهاني يتميز بضعف الاستجابة الانفعالية (تبلدها) وتفكك عمليات التفكير"
+        }
+      }
     },
     {
       "name": "psychosis",
@@ -535,7 +1263,33 @@
           "name": "Q170082",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Psychose",
+          "description": "abnormer Zustand des Geistes mit Halluzinationen und Wahnvorstellungen, der ein Symptom verschiedener Störungen oder anderer Ursachen ist"
+        },
+        "it": {
+          "name": "psicosi",
+          "description": "condizione anomala della mente che comporta allucinazioni e deliri ed è un sintomo di vari disturbi o di altre cause"
+        },
+        "fr": {
+          "name": "psychose",
+          "description": "état anormal de l'esprit qui comporte des hallucinations et des délires et qui est un symptôme de divers troubles ou d'autres causes"
+        },
+        "es": {
+          "name": "psicosis",
+          "description": "estado anormal de la mente que implica alucinaciones y delirios y es un síntoma de diversos trastornos u otras causas"
+        },
+        "zh": {
+          "name": "精神病",
+          "description": "一种伴有幻觉和妄想的异常精神状态，是多种障碍或其他原因的症状"
+        },
+        "ar": {
+          "name": "ذهان",
+          "description": "حالة عقلية غير طبيعية تنطوي على هلوسات وأوهام، وهي عرض لاضطرابات مختلفة أو لأسباب أخرى"
+        }
+      }
     },
     {
       "name": "anxiety",
@@ -577,7 +1331,33 @@
           "name": "Q183257",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Psychotherapie",
+          "description": "klinisch angewandte Psychologie für eine gewünschte Verhaltensänderung"
+        },
+        "it": {
+          "name": "psicoterapia",
+          "description": "psicologia applicata in ambito clinico per un cambiamento desiderato del comportamento"
+        },
+        "fr": {
+          "name": "psychothérapie",
+          "description": "psychologie appliquée en clinique en vue d'un changement de comportement souhaité"
+        },
+        "es": {
+          "name": "psicoterapia",
+          "description": "psicología aplicada clínicamente para lograr un cambio de conducta deseado"
+        },
+        "zh": {
+          "name": "心理治疗",
+          "description": "为实现期望的行为改变而在临床上应用的心理学"
+        },
+        "ar": {
+          "name": "علاج نفسي",
+          "description": "علم نفس مطبق سريريًا لإحداث تغيير مرغوب في السلوك"
+        }
+      }
     },
     {
       "name": "counseling",
@@ -591,7 +1371,33 @@
           "name": "Q12166572",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "psychologische Beratung",
+          "description": "Teilgebiet der Psychologie"
+        },
+        "it": {
+          "name": "counseling",
+          "description": "branca della psicologia"
+        },
+        "fr": {
+          "name": "conseil psychologique",
+          "description": "branche de la psychologie"
+        },
+        "es": {
+          "name": "orientación psicológica",
+          "description": "rama de la psicología"
+        },
+        "zh": {
+          "name": "心理咨询",
+          "description": "心理学的分支"
+        },
+        "ar": {
+          "name": "إرشاد نفسي",
+          "description": "فرع من فروع علم النفس"
+        }
+      }
     },
     {
       "name": "psychoanalysis",
@@ -605,7 +1411,33 @@
           "name": "Q41630",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Psychoanalyse",
+          "description": "psychologische Theorie, die 1890 vom Wiener Neurologen Sigmund Freud begründet wurde"
+        },
+        "it": {
+          "name": "psicoanalisi",
+          "description": "teoria psicologica fondata nel 1890 dal neurologo viennese Sigmund Freud"
+        },
+        "fr": {
+          "name": "psychanalyse",
+          "description": "théorie psychologique fondée en 1890 par le neurologue viennois Sigmund Freud"
+        },
+        "es": {
+          "name": "psicoanálisis",
+          "description": "teoría psicológica fundada en 1890 por el neurólogo vienés Sigmund Freud"
+        },
+        "zh": {
+          "name": "精神分析",
+          "description": "由维也纳神经学家西格蒙德·弗洛伊德于1890年创立的心理学理论"
+        },
+        "ar": {
+          "name": "تحليل نفسي",
+          "description": "نظرية نفسية أسسها طبيب الأعصاب الفييني سيغموند فرويد عام 1890"
+        }
+      }
     },
     {
       "name": "id",
@@ -619,7 +1451,33 @@
           "name": "Q486893",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Es",
+          "description": "psychologisches Konzept von Sigmund Freud"
+        },
+        "it": {
+          "name": "Es",
+          "description": "concetto psicologico di Sigmund Freud"
+        },
+        "fr": {
+          "name": "ça",
+          "description": "concept psychologique de Sigmund Freud"
+        },
+        "es": {
+          "name": "ello",
+          "description": "concepto psicológico de Sigmund Freud"
+        },
+        "zh": {
+          "name": "本我",
+          "description": "西格蒙德·弗洛伊德提出的心理学概念"
+        },
+        "ar": {
+          "name": "الهو",
+          "description": "مفهوم نفسي وضعه سيغموند فرويد"
+        }
+      }
     },
     {
       "name": "neuron"
@@ -636,7 +1494,33 @@
           "name": "Q187181",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Synapse",
+          "description": "Verbindungsstelle zwischen einer Nervenfaser eines Neurons und einem anderen Neuron, einer Muskelfaser oder einer Gliazelle"
+        },
+        "it": {
+          "name": "sinapsi",
+          "description": "giunzione tra una fibra nervosa di un neurone e un altro neurone, una fibra muscolare o una cellula gliale"
+        },
+        "fr": {
+          "name": "synapse",
+          "description": "jonction entre une fibre nerveuse d'un neurone et un autre neurone, une fibre musculaire ou une cellule gliale"
+        },
+        "es": {
+          "name": "sinapsis",
+          "description": "unión entre una fibra nerviosa de una neurona y otra neurona, una fibra muscular o una célula glial"
+        },
+        "zh": {
+          "name": "突触",
+          "description": "一个神经元的神经纤维与另一个神经元、肌纤维或神经胶质细胞之间的连接部位"
+        },
+        "ar": {
+          "name": "مشبك عصبي",
+          "description": "موضع الاتصال بين ليف عصبي لخلية عصبية وخلية عصبية أخرى أو ليف عضلي أو خلية دبقية"
+        }
+      }
     },
     {
       "name": "neurotransmitter",
@@ -650,7 +1534,33 @@
           "name": "Q162657",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Neurotransmitter",
+          "description": "körpereigene chemische Stoffe, die Signale über eine Synapse von einem Neuron zum anderen übertragen"
+        },
+        "it": {
+          "name": "neurotrasmettitore",
+          "description": "sostanze chimiche endogene che trasmettono segnali attraverso una sinapsi da un neurone a un altro"
+        },
+        "fr": {
+          "name": "neurotransmetteur",
+          "description": "substances chimiques endogènes qui transmettent des signaux d'un neurone à un autre à travers une synapse"
+        },
+        "es": {
+          "name": "neurotransmisor",
+          "description": "sustancias químicas endógenas que transmiten señales a través de una sinapsis de una neurona a otra"
+        },
+        "zh": {
+          "name": "神经递质",
+          "description": "通过突触将信号从一个神经元传递到另一个神经元的内源性化学物质"
+        },
+        "ar": {
+          "name": "ناقل عصبي",
+          "description": "مواد كيميائية داخلية المنشأ تنقل الإشارات عبر المشبك من خلية عصبية إلى أخرى"
+        }
+      }
     },
     {
       "name": "dopamine",
@@ -664,7 +1574,33 @@
           "name": "Q170304",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Dopamin",
+          "description": "organische chemische Verbindung, die sowohl als Hormon als auch als Neurotransmitter wirkt"
+        },
+        "it": {
+          "name": "dopamina",
+          "description": "sostanza chimica organica che agisce sia come ormone sia come neurotrasmettitore"
+        },
+        "fr": {
+          "name": "dopamine",
+          "description": "substance chimique organique qui agit à la fois comme hormone et comme neurotransmetteur"
+        },
+        "es": {
+          "name": "dopamina",
+          "description": "sustancia química orgánica que funciona como hormona y como neurotransmisor"
+        },
+        "zh": {
+          "name": "多巴胺",
+          "description": "既作为激素又作为神经递质发挥作用的有机化合物"
+        },
+        "ar": {
+          "name": "دوبامين",
+          "description": "مادة كيميائية عضوية تعمل هرمونًا وناقلًا عصبيًا في آن واحد"
+        }
+      }
     },
     {
       "name": "serotonin",
@@ -678,7 +1614,33 @@
           "name": "Q167934",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Serotonin",
+          "description": "Monoamin-Neurotransmitter"
+        },
+        "it": {
+          "name": "serotonina",
+          "description": "neurotrasmettitore monoamminico"
+        },
+        "fr": {
+          "name": "sérotonine",
+          "description": "neurotransmetteur de la famille des monoamines"
+        },
+        "es": {
+          "name": "serotonina",
+          "description": "neurotransmisor monoamínico"
+        },
+        "zh": {
+          "name": "5-羟色胺",
+          "description": "单胺类神经递质"
+        },
+        "ar": {
+          "name": "سيروتونين",
+          "description": "ناقل عصبي أحادي الأمين"
+        }
+      }
     },
     {
       "name": "reflex",
@@ -692,7 +1654,33 @@
           "name": "Q179405",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Reflex",
+          "description": "automatische, unterbewusste Reaktion auf einen Reiz"
+        },
+        "it": {
+          "name": "riflesso",
+          "description": "risposta automatica e inconscia a uno stimolo"
+        },
+        "fr": {
+          "name": "réflexe",
+          "description": "réponse automatique et inconsciente à un stimulus"
+        },
+        "es": {
+          "name": "reflejo",
+          "description": "respuesta automática e inconsciente a un estímulo"
+        },
+        "zh": {
+          "name": "反射",
+          "description": "对刺激的自动、下意识的反应"
+        },
+        "ar": {
+          "name": "منعكس",
+          "description": "استجابة تلقائية لاشعورية لمثير"
+        }
+      }
     },
     {
       "name": "amnesia",
@@ -706,7 +1694,33 @@
           "name": "Q11072",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Amnesie",
+          "description": "kognitive Störung, bei der das Gedächtnis gestört ist oder verloren geht, mit dem Verlust zuvor gebildeter Erinnerungen und der Fähigkeit, neue Erinnerungen zu bilden; auch anhaltend hoher Blutdruck und ein schwerer Schock können eine Amnesie verursachen"
+        },
+        "it": {
+          "name": "amnesia",
+          "description": "disturbo cognitivo in cui la memoria è alterata o perduta, con la perdita dei ricordi già formati e della capacità di formarne di nuovi; anche una pressione alta persistente e uno shock grave possono causare amnesia"
+        },
+        "fr": {
+          "name": "amnésie",
+          "description": "trouble cognitif dans lequel la mémoire est perturbée ou perdue, avec la perte de souvenirs déjà établis et de la capacité à en former de nouveaux ; une hypertension persistante et un choc grave peuvent aussi provoquer une amnésie"
+        },
+        "es": {
+          "name": "amnesia",
+          "description": "trastorno cognitivo en el que la memoria se altera o se pierde, con la pérdida de recuerdos ya establecidos y de la capacidad de crear otros nuevos; la presión arterial alta continua y un shock grave también pueden causar amnesia"
+        },
+        "zh": {
+          "name": "遗忘症",
+          "description": "记忆受到干扰或丧失的认知障碍，包括丧失既有记忆和丧失形成新记忆的能力；持续高血压和严重休克也可能导致遗忘症"
+        },
+        "ar": {
+          "name": "فقدان الذاكرة",
+          "description": "اضطراب معرفي تضطرب فيه الذاكرة أو تُفقد، ويشمل فقدان الذكريات المكوَّنة سابقًا وفقدان القدرة على تكوين ذكريات جديدة؛ وقد يسبب ارتفاع ضغط الدم المستمر والصدمة الشديدة فقدان الذاكرة أيضًا"
+        }
+      }
     },
     {
       "name": "sensation",
@@ -720,7 +1734,33 @@
           "name": "Q3955369",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Empfindung",
+          "description": "die Erfassung äußerer oder innerer Reize durch den Körper"
+        },
+        "it": {
+          "name": "sensazione",
+          "description": "la rilevazione di stimolazioni esterne o interne da parte del corpo"
+        },
+        "fr": {
+          "name": "sensation",
+          "description": "la détection de stimulations externes ou internes par le corps"
+        },
+        "es": {
+          "name": "sensación",
+          "description": "la detección de estímulos externos o internos por el cuerpo"
+        },
+        "zh": {
+          "name": "感觉",
+          "description": "身体对外部或内部刺激的察觉"
+        },
+        "ar": {
+          "name": "إحساس",
+          "description": "كشف الجسم للتنبيه الخارجي أو الداخلي"
+        }
+      }
     },
     {
       "name": "reliability",
@@ -734,7 +1774,33 @@
           "name": "Q18748",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Reliabilität",
+          "description": "Beständigkeit eines Maßes in Psychometrie und Statistik, d. h. ob es unter gleichbleibenden Bedingungen ähnliche Ergebnisse liefert"
+        },
+        "it": {
+          "name": "attendibilità",
+          "description": "coerenza di una misura in psicometria e in statistica, cioè se produce risultati simili in condizioni costanti"
+        },
+        "fr": {
+          "name": "fidélité",
+          "description": "constance d'une mesure en psychométrie et en statistique, c'est-à-dire sa capacité à donner des résultats semblables dans des conditions constantes"
+        },
+        "es": {
+          "name": "fiabilidad",
+          "description": "consistencia de una medida en psicometría y estadística, es decir, si produce resultados similares en condiciones constantes"
+        },
+        "zh": {
+          "name": "信度",
+          "description": "心理测量学和统计学中测量的一致性，即在一致的条件下能否得出相似的结果"
+        },
+        "ar": {
+          "name": "ثبات",
+          "description": "اتساق المقياس في القياس النفسي والإحصاء، أي ما إذا كان يعطي نتائج متشابهة في ظروف ثابتة"
+        }
+      }
     },
     {
       "name": "validity",
@@ -748,7 +1814,33 @@
           "name": "Q18757",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Validität",
+          "description": "Ausmaß, in dem ein Konzept, eine Schlussfolgerung oder eine Messung gut begründet ist und der realen Welt genau entspricht"
+        },
+        "it": {
+          "name": "validità",
+          "description": "misura in cui un concetto, una conclusione o una misurazione è ben fondato e corrisponde fedelmente al mondo reale"
+        },
+        "fr": {
+          "name": "validité",
+          "description": "mesure dans laquelle un concept, une conclusion ou une mesure est bien fondé et correspond fidèlement au monde réel"
+        },
+        "es": {
+          "name": "validez",
+          "description": "grado en que un concepto, una conclusión o una medición está bien fundamentado y se corresponde con precisión con el mundo real"
+        },
+        "zh": {
+          "name": "效度",
+          "description": "概念、结论或测量有充分依据并准确符合现实世界的程度"
+        },
+        "ar": {
+          "name": "صدق",
+          "description": "مدى رسوخ أساس المفهوم أو الاستنتاج أو القياس ومطابقته الدقيقة للعالم الحقيقي"
+        }
+      }
     },
     {
       "name": "stress"
@@ -765,7 +1857,33 @@
           "name": "Q1759895",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Bewältigung",
+          "description": "Strategien, die bei der Auseinandersetzung mit bestimmten Ereignissen eingesetzt werden, um unangenehme Gefühle zu verringern"
+        },
+        "it": {
+          "name": "coping",
+          "description": "strategie usate nel confronto con determinati eventi per ridurre le emozioni spiacevoli"
+        },
+        "fr": {
+          "name": "coping",
+          "description": "stratégies utilisées face à certains événements pour réduire les émotions désagréables"
+        },
+        "es": {
+          "name": "afrontamiento",
+          "description": "estrategias usadas al enfrentarse a ciertos sucesos para reducir las emociones desagradables"
+        },
+        "zh": {
+          "name": "应对",
+          "description": "在面对某些事件时用来减少不愉快情绪的策略"
+        },
+        "ar": {
+          "name": "تأقلم",
+          "description": "استراتيجيات تُستخدم عند مواجهة بعض الأحداث للحد من الانفعالات غير السارة"
+        }
+      }
     },
     {
       "name": "placebo",
@@ -779,11 +1897,63 @@
           "name": "Q269829",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Placebo",
+          "description": "Substanz oder Behandlung ohne therapeutischen Wert"
+        },
+        "it": {
+          "name": "placebo",
+          "description": "sostanza o trattamento privo di valore terapeutico"
+        },
+        "fr": {
+          "name": "placebo",
+          "description": "substance ou traitement sans valeur thérapeutique"
+        },
+        "es": {
+          "name": "placebo",
+          "description": "sustancia o tratamiento sin valor terapéutico"
+        },
+        "zh": {
+          "name": "安慰剂",
+          "description": "没有治疗价值的物质或疗法"
+        },
+        "ar": {
+          "name": "دواء وهمي",
+          "description": "مادة أو علاج بلا قيمة علاجية"
+        }
+      }
     },
     {
       "name": "actualization",
-      "description": "the act of making something real, the realisation of a potential"
+      "description": "the act of making something real, the realisation of a potential",
+      "translations": {
+        "de": {
+          "name": "Verwirklichung",
+          "description": "die Handlung, etwas wirklich werden zu lassen, die Verwirklichung eines Potenzials"
+        },
+        "it": {
+          "name": "attualizzazione",
+          "description": "l'atto di rendere reale qualcosa, la realizzazione di un potenziale"
+        },
+        "fr": {
+          "name": "actualisation",
+          "description": "l'acte de rendre quelque chose réel, la réalisation d'un potentiel"
+        },
+        "es": {
+          "name": "materialización",
+          "description": "el acto de hacer real algo, la realización de un potencial"
+        },
+        "zh": {
+          "name": "现实化",
+          "description": "使某事物成为现实的行为，即潜能的实现"
+        },
+        "ar": {
+          "name": "تجسيد",
+          "description": "فعل جعل الشيء واقعًا، أي تحقيق الإمكانات"
+        }
+      }
     },
     {
       "name": "emotion",
@@ -797,7 +1967,33 @@
           "name": "Q9415",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Emotion",
+          "description": "biologische Zustände, die mit dem Nervensystem verbunden sind"
+        },
+        "it": {
+          "name": "emozione",
+          "description": "stati biologici associati al sistema nervoso"
+        },
+        "fr": {
+          "name": "émotion",
+          "description": "états biologiques associés au système nerveux"
+        },
+        "es": {
+          "name": "emoción",
+          "description": "estados biológicos asociados al sistema nervioso"
+        },
+        "zh": {
+          "name": "情绪",
+          "description": "与神经系统相关的生物状态"
+        },
+        "ar": {
+          "name": "عاطفة",
+          "description": "حالات بيولوجية مرتبطة بالجهاز العصبي"
+        }
+      }
     },
     {
       "name": "motivation",
@@ -811,7 +2007,33 @@
           "name": "Q644302",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Motivation",
+          "description": "innerer Zustand, der zielgerichtetes Verhalten bewirkt"
+        },
+        "it": {
+          "name": "motivazione",
+          "description": "stato interiore che causa un comportamento orientato a uno scopo"
+        },
+        "fr": {
+          "name": "motivation",
+          "description": "état intérieur qui provoque un comportement orienté vers un but"
+        },
+        "es": {
+          "name": "motivación",
+          "description": "estado interno que provoca una conducta dirigida a un objetivo"
+        },
+        "zh": {
+          "name": "动机",
+          "description": "引起目标导向行为的内部状态"
+        },
+        "ar": {
+          "name": "دافعية",
+          "description": "حالة داخلية تسبب السلوك الموجه نحو هدف"
+        }
+      }
     },
     {
       "name": "drive",
@@ -825,7 +2047,33 @@
           "name": "Q11009445",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Trieb",
+          "description": "Theorie, die psychische Triebe zu definieren, zu analysieren oder zu klassifizieren versucht"
+        },
+        "it": {
+          "name": "pulsione",
+          "description": "teoria che cerca di definire, analizzare o classificare le pulsioni psicologiche"
+        },
+        "fr": {
+          "name": "pulsion",
+          "description": "théorie qui tente de définir, d'analyser ou de classer les pulsions psychologiques"
+        },
+        "es": {
+          "name": "pulsión",
+          "description": "teoría que intenta definir, analizar o clasificar las pulsiones psicológicas"
+        },
+        "zh": {
+          "name": "驱力",
+          "description": "试图定义、分析或分类心理驱力的理论"
+        },
+        "ar": {
+          "name": "دافع",
+          "description": "نظرية تحاول تعريف الدوافع النفسية أو تحليلها أو تصنيفها"
+        }
+      }
     },
     {
       "name": "instinct",
@@ -839,7 +2087,33 @@
           "name": "Q18237",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Instinkt",
+          "description": "angeborene Neigung eines Lebewesens"
+        },
+        "it": {
+          "name": "istinto",
+          "description": "inclinazione innata di un organismo vivente"
+        },
+        "fr": {
+          "name": "instinct",
+          "description": "inclination innée d'un organisme vivant"
+        },
+        "es": {
+          "name": "instinto",
+          "description": "inclinación innata de un organismo vivo"
+        },
+        "zh": {
+          "name": "本能",
+          "description": "生物体固有的倾向"
+        },
+        "ar": {
+          "name": "غريزة",
+          "description": "ميل فطري لدى الكائن الحي"
+        }
+      }
     },
     {
       "name": "need",
@@ -867,7 +2141,33 @@
           "name": "Q331769",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Stimmung",
+          "description": "relativ lang anhaltender emotionaler, innerer und subjektiver Zustand"
+        },
+        "it": {
+          "name": "umore",
+          "description": "stato emotivo, interiore e soggettivo relativamente duraturo"
+        },
+        "fr": {
+          "name": "humeur",
+          "description": "état émotionnel, intérieur et subjectif relativement durable"
+        },
+        "es": {
+          "name": "estado de ánimo",
+          "description": "estado emocional, interno y subjetivo relativamente duradero"
+        },
+        "zh": {
+          "name": "心境",
+          "description": "相对持久的情绪性、内在和主观的状态"
+        },
+        "ar": {
+          "name": "حالة مزاجية",
+          "description": "حالة انفعالية داخلية وذاتية تدوم مدة طويلة نسبيًا"
+        }
+      }
     },
     {
       "name": "affect",
@@ -881,7 +2181,33 @@
           "name": "Q159904",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Affekt",
+          "description": "Erleben eines Gefühls oder einer Emotion"
+        },
+        "it": {
+          "name": "affetto",
+          "description": "esperienza di un sentimento o di un'emozione"
+        },
+        "fr": {
+          "name": "affect",
+          "description": "expérience d'un sentiment ou d'une émotion"
+        },
+        "es": {
+          "name": "afecto",
+          "description": "experiencia de un sentimiento o una emoción"
+        },
+        "zh": {
+          "name": "情感",
+          "description": "感受或情绪的体验"
+        },
+        "ar": {
+          "name": "وجدان",
+          "description": "خبرة الشعور أو الانفعال"
+        }
+      }
     },
     {
       "name": "fear",
@@ -895,7 +2221,33 @@
           "name": "Q44619",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Furcht",
+          "description": "durch wahrgenommene Gefahr oder Bedrohung ausgelöste Emotion"
+        },
+        "it": {
+          "name": "paura",
+          "description": "emozione indotta da un pericolo o da una minaccia percepiti"
+        },
+        "fr": {
+          "name": "peur",
+          "description": "émotion provoquée par un danger ou une menace perçus"
+        },
+        "es": {
+          "name": "miedo",
+          "description": "emoción inducida por un peligro o una amenaza percibidos"
+        },
+        "zh": {
+          "name": "恐惧",
+          "description": "由感知到的危险或威胁引起的情绪"
+        },
+        "ar": {
+          "name": "خوف",
+          "description": "انفعال يثيره خطر أو تهديد مُدرَك"
+        }
+      }
     },
     {
       "name": "science"
@@ -904,28 +2256,128 @@
       "name": "mean"
     },
     {
-      "name": "clinical"
+      "name": "clinical",
+      "translations": {
+        "de": {
+          "name": "klinisch"
+        },
+        "it": {
+          "name": "clinico"
+        },
+        "fr": {
+          "name": "clinique"
+        },
+        "es": {
+          "name": "clínico"
+        },
+        "zh": {
+          "name": "临床"
+        },
+        "ar": {
+          "name": "سريري"
+        }
+      }
     },
     {
       "name": "cognitive"
     },
     {
-      "name": "developmental"
+      "name": "developmental",
+      "translations": {
+        "de": {
+          "name": "entwicklungsbezogen"
+        },
+        "it": {
+          "name": "dello sviluppo"
+        },
+        "fr": {
+          "name": "développemental"
+        },
+        "es": {
+          "name": "del desarrollo"
+        },
+        "zh": {
+          "name": "发展性"
+        },
+        "ar": {
+          "name": "نمائي"
+        }
+      }
     },
     {
       "name": "social"
     },
     {
-      "name": "educational"
+      "name": "educational",
+      "translations": {
+        "de": {
+          "name": "pädagogisch"
+        },
+        "it": {
+          "name": "educativo"
+        },
+        "fr": {
+          "name": "éducatif"
+        },
+        "es": {
+          "name": "educativo"
+        },
+        "zh": {
+          "name": "教育的"
+        },
+        "ar": {
+          "name": "تربوي"
+        }
+      }
     },
     {
       "name": "industrial"
     },
     {
-      "name": "organizational"
+      "name": "organizational",
+      "translations": {
+        "de": {
+          "name": "organisatorisch"
+        },
+        "it": {
+          "name": "organizzativo"
+        },
+        "fr": {
+          "name": "organisationnel"
+        },
+        "es": {
+          "name": "organizacional"
+        },
+        "zh": {
+          "name": "组织的"
+        },
+        "ar": {
+          "name": "تنظيمي"
+        }
+      }
     },
     {
-      "name": "abnormal"
+      "name": "abnormal",
+      "translations": {
+        "de": {
+          "name": "abnorm"
+        },
+        "it": {
+          "name": "anormale"
+        },
+        "fr": {
+          "name": "anormal"
+        },
+        "es": {
+          "name": "anormal"
+        },
+        "zh": {
+          "name": "异常"
+        },
+        "ar": {
+          "name": "غير سوي"
+        }
+      }
     },
     {
       "name": "health"
@@ -937,31 +2389,191 @@
       "name": "evolutionary"
     },
     {
-      "name": "forensic"
+      "name": "forensic",
+      "translations": {
+        "de": {
+          "name": "forensisch"
+        },
+        "it": {
+          "name": "forense"
+        },
+        "fr": {
+          "name": "forensique"
+        },
+        "es": {
+          "name": "forense"
+        },
+        "zh": {
+          "name": "司法"
+        },
+        "ar": {
+          "name": "شرعي"
+        }
+      }
     },
     {
-      "name": "gestalt"
+      "name": "gestalt",
+      "translations": {
+        "de": {
+          "name": "Gestalt"
+        },
+        "it": {
+          "name": "Gestalt"
+        },
+        "fr": {
+          "name": "Gestalt"
+        },
+        "es": {
+          "name": "Gestalt"
+        },
+        "zh": {
+          "name": "格式塔"
+        },
+        "ar": {
+          "name": "جشطالت"
+        }
+      }
     },
     {
       "name": "depth"
     },
     {
-      "name": "optical"
+      "name": "optical",
+      "translations": {
+        "de": {
+          "name": "optisch"
+        },
+        "it": {
+          "name": "ottico"
+        },
+        "fr": {
+          "name": "optique"
+        },
+        "es": {
+          "name": "óptico"
+        },
+        "zh": {
+          "name": "光学的"
+        },
+        "ar": {
+          "name": "بصري"
+        }
+      }
     },
     {
-      "name": "illusion"
+      "name": "illusion",
+      "translations": {
+        "de": {
+          "name": "Illusion"
+        },
+        "it": {
+          "name": "illusione"
+        },
+        "fr": {
+          "name": "illusion"
+        },
+        "es": {
+          "name": "ilusión"
+        },
+        "zh": {
+          "name": "错觉"
+        },
+        "ar": {
+          "name": "وهم"
+        }
+      }
     },
     {
-      "name": "classical"
+      "name": "classical",
+      "translations": {
+        "de": {
+          "name": "klassisch"
+        },
+        "it": {
+          "name": "classico"
+        },
+        "fr": {
+          "name": "classique"
+        },
+        "es": {
+          "name": "clásico"
+        },
+        "zh": {
+          "name": "经典"
+        },
+        "ar": {
+          "name": "كلاسيكي"
+        }
+      }
     },
     {
-      "name": "operant"
+      "name": "operant",
+      "translations": {
+        "de": {
+          "name": "operant"
+        },
+        "it": {
+          "name": "operante"
+        },
+        "fr": {
+          "name": "opérant"
+        },
+        "es": {
+          "name": "operante"
+        },
+        "zh": {
+          "name": "操作性"
+        },
+        "ar": {
+          "name": "إجرائي"
+        }
+      }
     },
     {
-      "name": "conditioning"
+      "name": "conditioning",
+      "translations": {
+        "de": {
+          "name": "Konditionierung"
+        },
+        "it": {
+          "name": "condizionamento"
+        },
+        "fr": {
+          "name": "conditionnement"
+        },
+        "es": {
+          "name": "condicionamiento"
+        },
+        "zh": {
+          "name": "条件作用"
+        },
+        "ar": {
+          "name": "إشراط"
+        }
+      }
     },
     {
-      "name": "attachment"
+      "name": "attachment",
+      "translations": {
+        "de": {
+          "name": "Bindung (Psychologie)"
+        },
+        "it": {
+          "name": "attaccamento"
+        },
+        "fr": {
+          "name": "attachement"
+        },
+        "es": {
+          "name": "apego"
+        },
+        "zh": {
+          "name": "依恋"
+        },
+        "ar": {
+          "name": "تعلق"
+        }
+      }
     },
     {
       "name": "theory"
@@ -970,22 +2582,122 @@
       "name": "object"
     },
     {
-      "name": "permanence"
+      "name": "permanence",
+      "translations": {
+        "de": {
+          "name": "Permanenz"
+        },
+        "it": {
+          "name": "permanenza"
+        },
+        "fr": {
+          "name": "permanence"
+        },
+        "es": {
+          "name": "permanencia"
+        },
+        "zh": {
+          "name": "永久性"
+        },
+        "ar": {
+          "name": "ديمومة"
+        }
+      }
     },
     {
       "name": "development"
     },
     {
-      "name": "nature"
+      "name": "nature",
+      "translations": {
+        "de": {
+          "name": "Veranlagung"
+        },
+        "it": {
+          "name": "natura"
+        },
+        "fr": {
+          "name": "inné"
+        },
+        "es": {
+          "name": "naturaleza"
+        },
+        "zh": {
+          "name": "天性"
+        },
+        "ar": {
+          "name": "طبيعة"
+        }
+      }
     },
     {
-      "name": "nurture"
+      "name": "nurture",
+      "translations": {
+        "de": {
+          "name": "Erziehung"
+        },
+        "it": {
+          "name": "educazione"
+        },
+        "fr": {
+          "name": "acquis"
+        },
+        "es": {
+          "name": "crianza (psicología)"
+        },
+        "zh": {
+          "name": "养育"
+        },
+        "ar": {
+          "name": "تنشئة"
+        }
+      }
     },
     {
-      "name": "dissonance"
+      "name": "dissonance",
+      "translations": {
+        "de": {
+          "name": "Dissonanz"
+        },
+        "it": {
+          "name": "dissonanza"
+        },
+        "fr": {
+          "name": "dissonance"
+        },
+        "es": {
+          "name": "disonancia"
+        },
+        "zh": {
+          "name": "失调"
+        },
+        "ar": {
+          "name": "تنافر"
+        }
+      }
     },
     {
-      "name": "bystander"
+      "name": "bystander",
+      "translations": {
+        "de": {
+          "name": "Zuschauer"
+        },
+        "it": {
+          "name": "spettatore"
+        },
+        "fr": {
+          "name": "témoin"
+        },
+        "es": {
+          "name": "espectador"
+        },
+        "zh": {
+          "name": "旁观者"
+        },
+        "ar": {
+          "name": "متفرج"
+        }
+      }
     },
     {
       "name": "effect"
@@ -997,13 +2709,53 @@
       "name": "trait"
     },
     {
-      "name": "big"
+      "name": "big",
+      "translations": {
+        "de": {
+          "name": "groß (Big Five)"
+        },
+        "it": {
+          "name": "grosso"
+        },
+        "fr": {
+          "name": "gros"
+        },
+        "es": {
+          "name": "gran"
+        },
+        "zh": {
+          "name": "大"
+        },
+        "ar": {
+          "name": "ضخم"
+        }
+      }
     },
     {
       "name": "five"
     },
     {
-      "name": "traits"
+      "name": "traits",
+      "translations": {
+        "de": {
+          "name": "Merkmale"
+        },
+        "it": {
+          "name": "tratti"
+        },
+        "fr": {
+          "name": "traits"
+        },
+        "es": {
+          "name": "rasgos"
+        },
+        "zh": {
+          "name": "特质"
+        },
+        "ar": {
+          "name": "سمات"
+        }
+      }
     },
     {
       "name": "mental",
@@ -1019,25 +2771,125 @@
       "name": "disorder"
     },
     {
-      "name": "bipolar"
+      "name": "bipolar",
+      "translations": {
+        "de": {
+          "name": "bipolar"
+        },
+        "it": {
+          "name": "bipolare"
+        },
+        "fr": {
+          "name": "bipolaire"
+        },
+        "es": {
+          "name": "bipolar"
+        },
+        "zh": {
+          "name": "双相"
+        },
+        "ar": {
+          "name": "ثنائي القطب"
+        }
+      }
     },
     {
       "name": "behavioral"
     },
     {
-      "name": "therapy"
+      "name": "therapy",
+      "translations": {
+        "de": {
+          "name": "Therapie"
+        },
+        "it": {
+          "name": "terapia"
+        },
+        "fr": {
+          "name": "thérapie"
+        },
+        "es": {
+          "name": "terapia"
+        },
+        "zh": {
+          "name": "疗法"
+        },
+        "ar": {
+          "name": "مداواة"
+        }
+      }
     },
     {
-      "name": "defence"
+      "name": "defence",
+      "translations": {
+        "de": {
+          "name": "Abwehr"
+        },
+        "it": {
+          "name": "difesa"
+        },
+        "fr": {
+          "name": "défense"
+        },
+        "es": {
+          "name": "defensa"
+        },
+        "zh": {
+          "name": "防御"
+        },
+        "ar": {
+          "name": "دفاع"
+        }
+      }
     },
     {
       "name": "mechanism"
     },
     {
-      "name": "unconscious"
+      "name": "unconscious",
+      "translations": {
+        "de": {
+          "name": "unbewusst"
+        },
+        "it": {
+          "name": "non cosciente"
+        },
+        "fr": {
+          "name": "non conscient"
+        },
+        "es": {
+          "name": "no consciente"
+        },
+        "zh": {
+          "name": "无意识"
+        },
+        "ar": {
+          "name": "لاواع"
+        }
+      }
     },
     {
-      "name": "mind"
+      "name": "mind",
+      "translations": {
+        "de": {
+          "name": "Geist"
+        },
+        "it": {
+          "name": "mente"
+        },
+        "fr": {
+          "name": "esprit"
+        },
+        "es": {
+          "name": "mente"
+        },
+        "zh": {
+          "name": "心智"
+        },
+        "ar": {
+          "name": "عقل"
+        }
+      }
     },
     {
       "name": "absolute"
@@ -1070,16 +2922,76 @@
       "name": "needs"
     },
     {
-      "name": "magical"
+      "name": "magical",
+      "translations": {
+        "de": {
+          "name": "magisch"
+        },
+        "it": {
+          "name": "magico"
+        },
+        "fr": {
+          "name": "magique"
+        },
+        "es": {
+          "name": "mágico"
+        },
+        "zh": {
+          "name": "神奇"
+        },
+        "ar": {
+          "name": "سحري"
+        }
+      }
     },
     {
-      "name": "seven"
+      "name": "seven",
+      "translations": {
+        "de": {
+          "name": "sieben"
+        },
+        "it": {
+          "name": "sette"
+        },
+        "fr": {
+          "name": "sept"
+        },
+        "es": {
+          "name": "siete"
+        },
+        "zh": {
+          "name": "七"
+        },
+        "ar": {
+          "name": "سبعة"
+        }
+      }
     },
     {
       "name": "age"
     },
     {
-      "name": "chronological"
+      "name": "chronological",
+      "translations": {
+        "de": {
+          "name": "chronologisch"
+        },
+        "it": {
+          "name": "cronologico"
+        },
+        "fr": {
+          "name": "chronologique"
+        },
+        "es": {
+          "name": "cronológico"
+        },
+        "zh": {
+          "name": "按时间顺序的"
+        },
+        "ar": {
+          "name": "زمني"
+        }
+      }
     },
     {
       "name": "fraction"
@@ -1088,7 +3000,27 @@
       "name": "intensity"
     },
     {
-      "name": "perceived"
+      "name": "perceived",
+      "translations": {
+        "de": {
+          "name": "wahrgenommen"
+        },
+        "it": {
+          "name": "percepito"
+        },
+        "fr": {
+          "name": "perçu"
+        },
+        "es": {
+          "name": "percibido"
+        },
+        "zh": {
+          "name": "感知的"
+        },
+        "ar": {
+          "name": "مدرك"
+        }
+      }
     },
     {
       "name": "scaling"
@@ -1124,47 +3056,293 @@
       "name": "working"
     },
     {
-      "name": "sensory"
+      "name": "sensory",
+      "translations": {
+        "de": {
+          "name": "sensorisch"
+        },
+        "it": {
+          "name": "sensoriale"
+        },
+        "fr": {
+          "name": "sensoriel"
+        },
+        "es": {
+          "name": "sensorial"
+        },
+        "zh": {
+          "name": "感觉的"
+        },
+        "ar": {
+          "name": "حسي"
+        }
+      }
     },
     {
       "name": "bias"
     },
     {
-      "name": "confirmation"
+      "name": "confirmation",
+      "translations": {
+        "de": {
+          "name": "Bestätigung"
+        },
+        "it": {
+          "name": "conferma"
+        },
+        "fr": {
+          "name": "confirmation"
+        },
+        "es": {
+          "name": "confirmación"
+        },
+        "zh": {
+          "name": "确认"
+        },
+        "ar": {
+          "name": "تأكيد"
+        }
+      }
     },
     {
       "name": "Weber"
     },
     {
-      "name": "Fechner"
+      "name": "Fechner",
+      "translations": {
+        "de": {
+          "name": "Fechner"
+        },
+        "it": {
+          "name": "Fechner"
+        },
+        "fr": {
+          "name": "Fechner"
+        },
+        "es": {
+          "name": "Fechner"
+        },
+        "zh": {
+          "name": "费希纳"
+        },
+        "ar": {
+          "name": "فخنر"
+        }
+      }
     },
     {
-      "name": "just"
+      "name": "just",
+      "translations": {
+        "de": {
+          "name": "eben"
+        },
+        "it": {
+          "name": "appena"
+        },
+        "fr": {
+          "name": "juste"
+        },
+        "es": {
+          "name": "apenas"
+        },
+        "zh": {
+          "name": "刚好"
+        },
+        "ar": {
+          "name": "بالكاد"
+        }
+      }
     },
     {
-      "name": "noticeable"
+      "name": "noticeable",
+      "translations": {
+        "de": {
+          "name": "merklich"
+        },
+        "it": {
+          "name": "percettibile"
+        },
+        "fr": {
+          "name": "perceptible"
+        },
+        "es": {
+          "name": "perceptible"
+        },
+        "zh": {
+          "name": "可察觉"
+        },
+        "ar": {
+          "name": "محسوس"
+        }
+      }
     },
     {
-      "name": "obsessive"
+      "name": "obsessive",
+      "translations": {
+        "de": {
+          "name": "obsessiv"
+        },
+        "it": {
+          "name": "ossessivo"
+        },
+        "fr": {
+          "name": "obsessionnel"
+        },
+        "es": {
+          "name": "obsesivo"
+        },
+        "zh": {
+          "name": "强迫观念性"
+        },
+        "ar": {
+          "name": "وسواسي"
+        }
+      }
     },
     {
-      "name": "compulsive"
+      "name": "compulsive",
+      "translations": {
+        "de": {
+          "name": "kompulsiv"
+        },
+        "it": {
+          "name": "compulsivo"
+        },
+        "fr": {
+          "name": "compulsif"
+        },
+        "es": {
+          "name": "compulsivo"
+        },
+        "zh": {
+          "name": "强迫行为性"
+        },
+        "ar": {
+          "name": "قهري"
+        }
+      }
     },
     {
       "name": "post",
-      "description": "after the primary analysis"
+      "description": "after the primary analysis",
+      "translations": {
+        "de": {
+          "name": "post",
+          "description": "nach der Hauptanalyse"
+        },
+        "it": {
+          "name": "post",
+          "description": "dopo l'analisi principale"
+        },
+        "fr": {
+          "name": "post",
+          "description": "après l'analyse principale"
+        },
+        "es": {
+          "name": "post",
+          "description": "después del análisis principal"
+        },
+        "zh": {
+          "name": "后",
+          "description": "在主要分析之后"
+        },
+        "ar": {
+          "name": "لاحق",
+          "description": "بعد التحليل الرئيسي"
+        }
+      }
     },
     {
-      "name": "traumatic"
+      "name": "traumatic",
+      "translations": {
+        "de": {
+          "name": "traumatisch"
+        },
+        "it": {
+          "name": "traumatico"
+        },
+        "fr": {
+          "name": "traumatique"
+        },
+        "es": {
+          "name": "traumático"
+        },
+        "zh": {
+          "name": "创伤性"
+        },
+        "ar": {
+          "name": "صادم"
+        }
+      }
     },
     {
-      "name": "Maslow's"
+      "name": "Maslow's",
+      "translations": {
+        "de": {
+          "name": "Maslows"
+        },
+        "it": {
+          "name": "di Maslow"
+        },
+        "fr": {
+          "name": "de Maslow"
+        },
+        "es": {
+          "name": "de Maslow"
+        },
+        "zh": {
+          "name": "马斯洛的"
+        },
+        "ar": {
+          "name": "لماسلو"
+        }
+      }
     },
     {
-      "name": "Dunbar's"
+      "name": "Dunbar's",
+      "translations": {
+        "de": {
+          "name": "Dunbars"
+        },
+        "it": {
+          "name": "di Dunbar"
+        },
+        "fr": {
+          "name": "de Dunbar"
+        },
+        "es": {
+          "name": "de Dunbar"
+        },
+        "zh": {
+          "name": "邓巴的"
+        },
+        "ar": {
+          "name": "لدنبار"
+        }
+      }
     },
     {
-      "name": "Stevens"
+      "name": "Stevens",
+      "translations": {
+        "de": {
+          "name": "Stevens"
+        },
+        "it": {
+          "name": "Stevens"
+        },
+        "fr": {
+          "name": "Stevens"
+        },
+        "es": {
+          "name": "Stevens"
+        },
+        "zh": {
+          "name": "史蒂文斯"
+        },
+        "ar": {
+          "name": "ستيفنز"
+        }
+      }
     },
     {
       "name": "number"
@@ -1176,21 +3354,99 @@
       "description": "integration of science and clinical knowledge for the purpose of relieving psychologically based dysfunction. see Wikipedia: Clinical psychology (Q199906)",
       "from": "psychology",
       "verb": "kind of",
-      "to": "clinical"
+      "to": "clinical",
+      "translations": {
+        "de": {
+          "name": "klinische Psychologie",
+          "description": "Verbindung von Wissenschaft und klinischem Wissen mit dem Ziel, psychisch bedingte Funktionsstörungen zu lindern. siehe Wikipedia: Clinical psychology (Q199906)"
+        },
+        "it": {
+          "name": "psicologia clinica",
+          "description": "integrazione di scienza e conoscenza clinica allo scopo di alleviare le disfunzioni di origine psicologica. vedi Wikipedia: Clinical psychology (Q199906)"
+        },
+        "fr": {
+          "name": "psychologie clinique",
+          "description": "intégration de la science et des connaissances cliniques dans le but de soulager les dysfonctionnements d'origine psychologique. voir Wikipedia : Clinical psychology (Q199906)"
+        },
+        "es": {
+          "name": "psicología clínica",
+          "description": "integración de la ciencia y el conocimiento clínico con el fin de aliviar las disfunciones de origen psicológico. véase Wikipedia: Clinical psychology (Q199906)"
+        },
+        "zh": {
+          "name": "临床心理学",
+          "description": "整合科学与临床知识，以缓解心理原因所致的功能失调。参见 Wikipedia: Clinical psychology (Q199906)"
+        },
+        "ar": {
+          "name": "علم النفس السريري",
+          "description": "تكامل العلم والمعرفة السريرية بهدف تخفيف الاختلالات ذات المنشأ النفسي. انظر Wikipedia: Clinical psychology (Q199906)"
+        }
+      }
     },
     {
       "name": "cognitive psychology",
       "description": "subdiscipline of psychology. see Wikipedia: Cognitive psychology (Q23373)",
       "from": "psychology",
       "verb": "kind of",
-      "to": "cognitive"
+      "to": "cognitive",
+      "translations": {
+        "de": {
+          "name": "kognitive Psychologie",
+          "description": "Teildisziplin der Psychologie. siehe Wikipedia: Cognitive psychology (Q23373)"
+        },
+        "it": {
+          "name": "psicologia cognitiva",
+          "description": "sottodisciplina della psicologia. vedi Wikipedia: Cognitive psychology (Q23373)"
+        },
+        "fr": {
+          "name": "psychologie cognitive",
+          "description": "sous-discipline de la psychologie. voir Wikipedia : Cognitive psychology (Q23373)"
+        },
+        "es": {
+          "name": "psicología cognitiva",
+          "description": "subdisciplina de la psicología. véase Wikipedia: Cognitive psychology (Q23373)"
+        },
+        "zh": {
+          "name": "认知心理学",
+          "description": "心理学的分支学科。参见 Wikipedia: Cognitive psychology (Q23373)"
+        },
+        "ar": {
+          "name": "علم النفس المعرفي",
+          "description": "تخصص فرعي من علم النفس. انظر Wikipedia: Cognitive psychology (Q23373)"
+        }
+      }
     },
     {
       "name": "developmental psychology",
       "description": "scientific study of changes that occur in human beings over the course of their lives. see Wikipedia: Developmental psychology (Q175002)",
       "from": "psychology",
       "verb": "kind of",
-      "to": "developmental"
+      "to": "developmental",
+      "translations": {
+        "de": {
+          "name": "Entwicklungspsychologie",
+          "description": "wissenschaftliche Erforschung der Veränderungen, die bei Menschen im Laufe ihres Lebens auftreten. siehe Wikipedia: Developmental psychology (Q175002)"
+        },
+        "it": {
+          "name": "psicologia dello sviluppo",
+          "description": "studio scientifico dei cambiamenti che avvengono negli esseri umani nel corso della loro vita. vedi Wikipedia: Developmental psychology (Q175002)"
+        },
+        "fr": {
+          "name": "psychologie du développement",
+          "description": "étude scientifique des changements qui se produisent chez les êtres humains au cours de leur vie. voir Wikipedia : Developmental psychology (Q175002)"
+        },
+        "es": {
+          "name": "psicología del desarrollo",
+          "description": "estudio científico de los cambios que se producen en los seres humanos a lo largo de su vida. véase Wikipedia: Developmental psychology (Q175002)"
+        },
+        "zh": {
+          "name": "发展心理学",
+          "description": "对人在一生中所发生变化的科学研究。参见 Wikipedia: Developmental psychology (Q175002)"
+        },
+        "ar": {
+          "name": "علم نفس النمو",
+          "description": "الدراسة العلمية للتغيرات التي تطرأ على البشر على مدى حياتهم. انظر Wikipedia: Developmental psychology (Q175002)"
+        }
+      }
     },
     {
       "name": "social psychology",
@@ -1203,7 +3459,33 @@
       "description": "branch of psychology concerned with the scientific study of human learning. see Wikipedia: Educational psychology (Q59157)",
       "from": "psychology",
       "verb": "kind of",
-      "to": "educational"
+      "to": "educational",
+      "translations": {
+        "de": {
+          "name": "pädagogische Psychologie",
+          "description": "Teilgebiet der Psychologie, das sich mit der wissenschaftlichen Erforschung des menschlichen Lernens befasst. siehe Wikipedia: Educational psychology (Q59157)"
+        },
+        "it": {
+          "name": "psicologia dell'educazione",
+          "description": "branca della psicologia che si occupa dello studio scientifico dell'apprendimento umano. vedi Wikipedia: Educational psychology (Q59157)"
+        },
+        "fr": {
+          "name": "psychologie de l'éducation",
+          "description": "branche de la psychologie consacrée à l'étude scientifique de l'apprentissage humain. voir Wikipedia : Educational psychology (Q59157)"
+        },
+        "es": {
+          "name": "psicología educativa",
+          "description": "rama de la psicología que se ocupa del estudio científico del aprendizaje humano. véase Wikipedia: Educational psychology (Q59157)"
+        },
+        "zh": {
+          "name": "教育心理学",
+          "description": "以科学方法研究人类学习的心理学分支。参见 Wikipedia: Educational psychology (Q59157)"
+        },
+        "ar": {
+          "name": "علم النفس التربوي",
+          "description": "فرع من علم النفس يُعنى بالدراسة العلمية للتعلم البشري. انظر Wikipedia: Educational psychology (Q59157)"
+        }
+      }
     },
     {
       "from": "industrial",
@@ -1215,49 +3497,231 @@
       "description": "branch of psychology. see Wikipedia: Industrial and organizational psychology (Q2045692)",
       "from": "psychology",
       "verb": "kind of",
-      "to": "industrial and organizational"
+      "to": "industrial and organizational",
+      "translations": {
+        "de": {
+          "name": "Arbeits- und Organisationspsychologie",
+          "description": "Teilgebiet der Psychologie. siehe Wikipedia: Industrial and organizational psychology (Q2045692)"
+        },
+        "it": {
+          "name": "psicologia del lavoro e delle organizzazioni",
+          "description": "branca della psicologia. vedi Wikipedia: Industrial and organizational psychology (Q2045692)"
+        },
+        "fr": {
+          "name": "psychologie du travail et des organisations",
+          "description": "branche de la psychologie. voir Wikipedia : Industrial and organizational psychology (Q2045692)"
+        },
+        "es": {
+          "name": "psicología industrial y organizacional",
+          "description": "rama de la psicología. véase Wikipedia: Industrial and organizational psychology (Q2045692)"
+        },
+        "zh": {
+          "name": "工业与组织心理学",
+          "description": "心理学的分支。参见 Wikipedia: Industrial and organizational psychology (Q2045692)"
+        },
+        "ar": {
+          "name": "علم النفس الصناعي والتنظيمي",
+          "description": "فرع من فروع علم النفس. انظر Wikipedia: Industrial and organizational psychology (Q2045692)"
+        }
+      }
     },
     {
       "name": "personality psychology",
       "description": "branch of psychology focused on personality. see Wikipedia: Personality psychology (Q271716)",
       "from": "psychology",
       "verb": "kind of",
-      "to": "personality"
+      "to": "personality",
+      "translations": {
+        "de": {
+          "name": "Persönlichkeitspsychologie",
+          "description": "auf die Persönlichkeit ausgerichtetes Teilgebiet der Psychologie. siehe Wikipedia: Personality psychology (Q271716)"
+        },
+        "it": {
+          "name": "psicologia della personalità",
+          "description": "branca della psicologia incentrata sulla personalità. vedi Wikipedia: Personality psychology (Q271716)"
+        },
+        "fr": {
+          "name": "psychologie de la personnalité",
+          "description": "branche de la psychologie axée sur la personnalité. voir Wikipedia : Personality psychology (Q271716)"
+        },
+        "es": {
+          "name": "psicología de la personalidad",
+          "description": "rama de la psicología centrada en la personalidad. véase Wikipedia: Personality psychology (Q271716)"
+        },
+        "zh": {
+          "name": "人格心理学",
+          "description": "以人格为研究重点的心理学分支。参见 Wikipedia: Personality psychology (Q271716)"
+        },
+        "ar": {
+          "name": "علم نفس الشخصية",
+          "description": "فرع من علم النفس يركز على الشخصية. انظر Wikipedia: Personality psychology (Q271716)"
+        }
+      }
     },
     {
       "name": "abnormal psychology",
       "description": "branch of psychology that studies unusual patterns of behavior, emotion, and thought, which could possibly be understood as a mental disorder. see Wikipedia: Abnormal psychology (Q1987782)",
       "from": "psychology",
       "verb": "kind of",
-      "to": "abnormal"
+      "to": "abnormal",
+      "translations": {
+        "de": {
+          "name": "Psychopathologie",
+          "description": "Teilgebiet der Psychologie, das ungewöhnliche Muster des Verhaltens, Fühlens und Denkens untersucht, die möglicherweise als psychische Störung verstanden werden können. siehe Wikipedia: Abnormal psychology (Q1987782)"
+        },
+        "it": {
+          "name": "psicologia anormale",
+          "description": "branca della psicologia che studia modelli insoliti di comportamento, emozione e pensiero che potrebbero essere intesi come un disturbo mentale. vedi Wikipedia: Abnormal psychology (Q1987782)"
+        },
+        "fr": {
+          "name": "psychopathologie",
+          "description": "branche de la psychologie qui étudie les schémas inhabituels de comportement, d'émotion et de pensée pouvant éventuellement être compris comme un trouble mental. voir Wikipedia : Abnormal psychology (Q1987782)"
+        },
+        "es": {
+          "name": "psicología anormal",
+          "description": "rama de la psicología que estudia patrones inusuales de conducta, emoción y pensamiento que podrían entenderse como un trastorno mental. véase Wikipedia: Abnormal psychology (Q1987782)"
+        },
+        "zh": {
+          "name": "变态心理学",
+          "description": "研究可能被理解为精神障碍的异常行为、情绪和思维模式的心理学分支。参见 Wikipedia: Abnormal psychology (Q1987782)"
+        },
+        "ar": {
+          "name": "علم النفس المرضي",
+          "description": "فرع من علم النفس يدرس الأنماط غير المألوفة في السلوك والانفعال والتفكير التي قد تُفهم على أنها اضطراب نفسي. انظر Wikipedia: Abnormal psychology (Q1987782)"
+        }
+      }
     },
     {
       "name": "health psychology",
       "description": "the study of psychological and behavioral processes in health, illness, and healthcare. see Wikipedia: Health psychology (Q1403186)",
       "from": "psychology",
       "verb": "kind of",
-      "to": "health"
+      "to": "health",
+      "translations": {
+        "de": {
+          "name": "Gesundheitspsychologie",
+          "description": "die Erforschung psychischer und verhaltensbezogener Prozesse bei Gesundheit, Krankheit und Gesundheitsversorgung. siehe Wikipedia: Health psychology (Q1403186)"
+        },
+        "it": {
+          "name": "psicologia della salute",
+          "description": "lo studio dei processi psicologici e comportamentali nella salute, nella malattia e nell'assistenza sanitaria. vedi Wikipedia: Health psychology (Q1403186)"
+        },
+        "fr": {
+          "name": "psychologie de la santé",
+          "description": "l'étude des processus psychologiques et comportementaux dans la santé, la maladie et les soins de santé. voir Wikipedia : Health psychology (Q1403186)"
+        },
+        "es": {
+          "name": "psicología de la salud",
+          "description": "el estudio de los procesos psicológicos y conductuales en la salud, la enfermedad y la atención sanitaria. véase Wikipedia: Health psychology (Q1403186)"
+        },
+        "zh": {
+          "name": "健康心理学",
+          "description": "研究健康、疾病和医疗保健中的心理和行为过程。参见 Wikipedia: Health psychology (Q1403186)"
+        },
+        "ar": {
+          "name": "علم نفس الصحة",
+          "description": "دراسة العمليات النفسية والسلوكية في الصحة والمرض والرعاية الصحية. انظر Wikipedia: Health psychology (Q1403186)"
+        }
+      }
     },
     {
       "name": "positive psychology",
       "description": "scientific study of the positive aspects of the human experience that make life worth living. see Wikipedia: Positive psychology (Q718809)",
       "from": "psychology",
       "verb": "kind of",
-      "to": "positive"
+      "to": "positive",
+      "translations": {
+        "de": {
+          "name": "positive Psychologie",
+          "description": "wissenschaftliche Erforschung der positiven Aspekte menschlicher Erfahrung, die das Leben lebenswert machen. siehe Wikipedia: Positive psychology (Q718809)"
+        },
+        "it": {
+          "name": "psicologia positiva",
+          "description": "studio scientifico degli aspetti positivi dell'esperienza umana che rendono la vita degna di essere vissuta. vedi Wikipedia: Positive psychology (Q718809)"
+        },
+        "fr": {
+          "name": "psychologie positive",
+          "description": "étude scientifique des aspects positifs de l'expérience humaine qui rendent la vie digne d'être vécue. voir Wikipedia : Positive psychology (Q718809)"
+        },
+        "es": {
+          "name": "psicología positiva",
+          "description": "estudio científico de los aspectos positivos de la experiencia humana que hacen que la vida merezca la pena. véase Wikipedia: Positive psychology (Q718809)"
+        },
+        "zh": {
+          "name": "积极心理学",
+          "description": "对使生活有价值的人类经验积极方面的科学研究。参见 Wikipedia: Positive psychology (Q718809)"
+        },
+        "ar": {
+          "name": "علم النفس الإيجابي",
+          "description": "الدراسة العلمية للجوانب الإيجابية من التجربة الإنسانية التي تجعل الحياة جديرة بأن تُعاش. انظر Wikipedia: Positive psychology (Q718809)"
+        }
+      }
     },
     {
       "name": "evolutionary psychology",
       "description": "branch of psychology. see Wikipedia: Evolutionary psychology (Q219695)",
       "from": "psychology",
       "verb": "kind of",
-      "to": "evolutionary"
+      "to": "evolutionary",
+      "translations": {
+        "de": {
+          "name": "Evolutionspsychologie",
+          "description": "Teilgebiet der Psychologie. siehe Wikipedia: Evolutionary psychology (Q219695)"
+        },
+        "it": {
+          "name": "psicologia evoluzionistica",
+          "description": "branca della psicologia. vedi Wikipedia: Evolutionary psychology (Q219695)"
+        },
+        "fr": {
+          "name": "psychologie évolutionniste",
+          "description": "branche de la psychologie. voir Wikipedia : Evolutionary psychology (Q219695)"
+        },
+        "es": {
+          "name": "psicología evolucionista",
+          "description": "rama de la psicología. véase Wikipedia: Evolutionary psychology (Q219695)"
+        },
+        "zh": {
+          "name": "进化心理学",
+          "description": "心理学的分支。参见 Wikipedia: Evolutionary psychology (Q219695)"
+        },
+        "ar": {
+          "name": "علم النفس التطوري",
+          "description": "فرع من فروع علم النفس. انظر Wikipedia: Evolutionary psychology (Q219695)"
+        }
+      }
     },
     {
       "name": "forensic psychology",
       "description": "the intersection between psychology and the justice system. see Wikipedia: Forensic psychology (Q932219)",
       "from": "psychology",
       "verb": "kind of",
-      "to": "forensic"
+      "to": "forensic",
+      "translations": {
+        "de": {
+          "name": "forensische Psychologie",
+          "description": "die Schnittstelle zwischen Psychologie und Justizsystem. siehe Wikipedia: Forensic psychology (Q932219)"
+        },
+        "it": {
+          "name": "psicologia forense",
+          "description": "l'intersezione tra la psicologia e il sistema giudiziario. vedi Wikipedia: Forensic psychology (Q932219)"
+        },
+        "fr": {
+          "name": "psychologie légale",
+          "description": "l'intersection entre la psychologie et le système judiciaire. voir Wikipedia : Forensic psychology (Q932219)"
+        },
+        "es": {
+          "name": "psicología forense",
+          "description": "la intersección entre la psicología y el sistema judicial. véase Wikipedia: Forensic psychology (Q932219)"
+        },
+        "zh": {
+          "name": "司法心理学",
+          "description": "心理学与司法系统的交叉领域。参见 Wikipedia: Forensic psychology (Q932219)"
+        },
+        "ar": {
+          "name": "علم النفس الجنائي",
+          "description": "مجال التقاطع بين علم النفس والنظام القضائي. انظر Wikipedia: Forensic psychology (Q932219)"
+        }
+      }
     },
     {
       "name": "short-term",
@@ -1270,7 +3734,33 @@
       "description": "the capacity for holding a small amount of information in an active, readily available state for a short interval; without rehearsal it lasts only seconds (about 15 to 30 seconds). see Wikipedia: Short-term memory (Q18599)",
       "from": "memory",
       "verb": "kind of",
-      "to": "short-term"
+      "to": "short-term",
+      "translations": {
+        "de": {
+          "name": "Kurzzeitgedächtnis",
+          "description": "die Fähigkeit, eine kleine Menge an Informationen für kurze Zeit in einem aktiven, sofort verfügbaren Zustand zu halten; ohne Wiederholung hält sie nur Sekunden (etwa 15 bis 30 Sekunden). siehe Wikipedia: Short-term memory (Q18599)"
+        },
+        "it": {
+          "name": "memoria a breve termine",
+          "description": "la capacità di mantenere una piccola quantità di informazioni in uno stato attivo e subito disponibile per un breve intervallo; senza ripetizione dura solo pochi secondi (circa da 15 a 30 secondi). vedi Wikipedia: Short-term memory (Q18599)"
+        },
+        "fr": {
+          "name": "mémoire à court terme",
+          "description": "la capacité de maintenir une petite quantité d'informations dans un état actif et immédiatement disponible pendant un court intervalle ; sans répétition, elle ne dure que quelques secondes (environ 15 à 30 secondes). voir Wikipedia : Short-term memory (Q18599)"
+        },
+        "es": {
+          "name": "memoria a corto plazo",
+          "description": "la capacidad de mantener una pequeña cantidad de información en un estado activo y fácilmente disponible durante un intervalo corto; sin repaso solo dura unos segundos (entre 15 y 30 segundos aproximadamente). véase Wikipedia: Short-term memory (Q18599)"
+        },
+        "zh": {
+          "name": "短时记忆",
+          "description": "在短时间内将少量信息保持在活跃、随时可用状态的能力；若不复述，只能持续几秒钟（约15至30秒）。参见 Wikipedia: Short-term memory (Q18599)"
+        },
+        "ar": {
+          "name": "ذاكرة قصيرة المدى",
+          "description": "القدرة على الاحتفاظ بكمية صغيرة من المعلومات في حالة نشطة ومتاحة بسهولة لفترة قصيرة؛ ودون تكرار لا تدوم إلا ثواني (نحو 15 إلى 30 ثانية). انظر Wikipedia: Short-term memory (Q18599)"
+        }
+      }
     },
     {
       "name": "long-term",
@@ -1283,7 +3773,33 @@
       "description": "memory process that deals with the storage, retrieval and modification of information a long time (typically weeks, months or years) after receiving that information. see Wikipedia: Long-term memory (Q18601)",
       "from": "memory",
       "verb": "kind of",
-      "to": "long-term"
+      "to": "long-term",
+      "translations": {
+        "de": {
+          "name": "Langzeitgedächtnis",
+          "description": "Gedächtnisprozess, der die Speicherung, den Abruf und die Veränderung von Informationen lange Zeit (typischerweise Wochen, Monate oder Jahre) nach ihrer Aufnahme umfasst. siehe Wikipedia: Long-term memory (Q18601)"
+        },
+        "it": {
+          "name": "memoria a lungo termine",
+          "description": "processo della memoria che riguarda la conservazione, il recupero e la modifica delle informazioni molto tempo (di solito settimane, mesi o anni) dopo averle ricevute. vedi Wikipedia: Long-term memory (Q18601)"
+        },
+        "fr": {
+          "name": "mémoire à long terme",
+          "description": "processus mnésique qui concerne le stockage, la récupération et la modification d'informations longtemps (généralement des semaines, des mois ou des années) après leur réception. voir Wikipedia : Long-term memory (Q18601)"
+        },
+        "es": {
+          "name": "memoria a largo plazo",
+          "description": "proceso de la memoria que se ocupa del almacenamiento, la recuperación y la modificación de la información mucho tiempo (normalmente semanas, meses o años) después de recibirla. véase Wikipedia: Long-term memory (Q18601)"
+        },
+        "zh": {
+          "name": "长时记忆",
+          "description": "在接收信息很长时间（通常为数周、数月或数年）之后对信息进行存储、提取和修改的记忆过程。参见 Wikipedia: Long-term memory (Q18601)"
+        },
+        "ar": {
+          "name": "ذاكرة طويلة المدى",
+          "description": "عملية في الذاكرة تتناول تخزين المعلومات واسترجاعها وتعديلها بعد مدة طويلة (عادةً أسابيع أو أشهر أو سنوات) من تلقيها. انظر Wikipedia: Long-term memory (Q18601)"
+        }
+      }
     },
     {
       "name": "working memory",
@@ -1296,63 +3812,297 @@
       "description": "bodily experienced sensations from the past. see Wikipedia: Sensory memory (Q1080996)",
       "from": "memory",
       "verb": "kind of",
-      "to": "sensory"
+      "to": "sensory",
+      "translations": {
+        "de": {
+          "name": "sensorisches Gedächtnis",
+          "description": "körperlich erlebte Empfindungen aus der Vergangenheit. siehe Wikipedia: Sensory memory (Q1080996)"
+        },
+        "it": {
+          "name": "memoria sensoriale",
+          "description": "sensazioni vissute fisicamente in passato. vedi Wikipedia: Sensory memory (Q1080996)"
+        },
+        "fr": {
+          "name": "mémoire sensorielle",
+          "description": "sensations vécues corporellement dans le passé. voir Wikipedia : Sensory memory (Q1080996)"
+        },
+        "es": {
+          "name": "memoria sensorial",
+          "description": "sensaciones experimentadas corporalmente en el pasado. véase Wikipedia: Sensory memory (Q1080996)"
+        },
+        "zh": {
+          "name": "感觉记忆",
+          "description": "过去身体所体验到的感觉。参见 Wikipedia: Sensory memory (Q1080996)"
+        },
+        "ar": {
+          "name": "ذاكرة حسية",
+          "description": "أحاسيس مرّ بها الجسد في الماضي. انظر Wikipedia: Sensory memory (Q1080996)"
+        }
+      }
     },
     {
       "name": "cognitive bias",
       "description": "systematic pattern of deviation from norm or rationality in judgment due to subjective perception of reality. see Wikipedia: Cognitive bias (Q1127759)",
       "from": "bias",
       "verb": "kind of",
-      "to": "cognitive"
+      "to": "cognitive",
+      "translations": {
+        "de": {
+          "name": "kognitive Verzerrung",
+          "description": "systematisches Muster der Abweichung von der Norm oder der Rationalität im Urteil aufgrund einer subjektiven Wahrnehmung der Wirklichkeit. siehe Wikipedia: Cognitive bias (Q1127759)"
+        },
+        "it": {
+          "name": "bias cognitivo",
+          "description": "schema sistematico di deviazione dalla norma o dalla razionalità nel giudizio, dovuto a una percezione soggettiva della realtà. vedi Wikipedia: Cognitive bias (Q1127759)"
+        },
+        "fr": {
+          "name": "biais cognitif",
+          "description": "schéma systématique d'écart par rapport à la norme ou à la rationalité dans le jugement, dû à une perception subjective de la réalité. voir Wikipedia : Cognitive bias (Q1127759)"
+        },
+        "es": {
+          "name": "sesgo cognitivo",
+          "description": "patrón sistemático de desviación de la norma o de la racionalidad en el juicio debido a una percepción subjetiva de la realidad. véase Wikipedia: Cognitive bias (Q1127759)"
+        },
+        "zh": {
+          "name": "认知偏误",
+          "description": "由于对现实的主观感知而在判断中系统性偏离常规或理性的模式。参见 Wikipedia: Cognitive bias (Q1127759)"
+        },
+        "ar": {
+          "name": "تحيز معرفي",
+          "description": "نمط منهجي من الانحراف عن المعيار أو العقلانية في الحكم بسبب الإدراك الذاتي للواقع. انظر Wikipedia: Cognitive bias (Q1127759)"
+        }
+      }
     },
     {
       "name": "confirmation bias",
       "description": "tendency of people to favor information that confirms their beliefs or hypotheses. see Wikipedia: Confirmation bias (Q431498)",
       "from": "bias",
       "verb": "kind of",
-      "to": "confirmation"
+      "to": "confirmation",
+      "translations": {
+        "de": {
+          "name": "Bestätigungsfehler",
+          "description": "Neigung von Menschen, Informationen zu bevorzugen, die ihre Überzeugungen oder Hypothesen bestätigen. siehe Wikipedia: Confirmation bias (Q431498)"
+        },
+        "it": {
+          "name": "bias di conferma",
+          "description": "tendenza delle persone a privilegiare le informazioni che confermano le proprie convinzioni o ipotesi. vedi Wikipedia: Confirmation bias (Q431498)"
+        },
+        "fr": {
+          "name": "biais de confirmation",
+          "description": "tendance des personnes à privilégier les informations qui confirment leurs croyances ou leurs hypothèses. voir Wikipedia : Confirmation bias (Q431498)"
+        },
+        "es": {
+          "name": "sesgo de confirmación",
+          "description": "tendencia de las personas a favorecer la información que confirma sus creencias o hipótesis. véase Wikipedia: Confirmation bias (Q431498)"
+        },
+        "zh": {
+          "name": "确认偏误",
+          "description": "人们偏好能证实自身信念或假设的信息的倾向。参见 Wikipedia: Confirmation bias (Q431498)"
+        },
+        "ar": {
+          "name": "تحيز تأكيدي",
+          "description": "ميل الناس إلى تفضيل المعلومات التي تؤكد معتقداتهم أو فرضياتهم. انظر Wikipedia: Confirmation bias (Q431498)"
+        }
+      }
     },
     {
       "name": "gestalt psychology",
       "description": "theory of mind examining human perception, structures and organizing principles in sensory impressions. see Wikipedia: Gestalt psychology (Q272021)",
       "from": "psychology",
       "verb": "kind of",
-      "to": "gestalt"
+      "to": "gestalt",
+      "translations": {
+        "de": {
+          "name": "Gestaltpsychologie",
+          "description": "Theorie des Geistes, die die menschliche Wahrnehmung sowie die Strukturen und ordnenden Prinzipien in Sinneseindrücken untersucht. siehe Wikipedia: Gestalt psychology (Q272021)"
+        },
+        "it": {
+          "name": "psicologia della Gestalt",
+          "description": "teoria della mente che esamina la percezione umana, le strutture e i principi organizzativi delle impressioni sensoriali. vedi Wikipedia: Gestalt psychology (Q272021)"
+        },
+        "fr": {
+          "name": "psychologie de la forme",
+          "description": "théorie de l'esprit qui étudie la perception humaine, les structures et les principes d'organisation des impressions sensorielles. voir Wikipedia : Gestalt psychology (Q272021)"
+        },
+        "es": {
+          "name": "psicología de la Gestalt",
+          "description": "teoría de la mente que examina la percepción humana, las estructuras y los principios organizadores de las impresiones sensoriales. véase Wikipedia: Gestalt psychology (Q272021)"
+        },
+        "zh": {
+          "name": "格式塔心理学",
+          "description": "研究人类知觉以及感觉印象中的结构和组织原则的心智理论。参见 Wikipedia: Gestalt psychology (Q272021)"
+        },
+        "ar": {
+          "name": "علم نفس الجشطالت",
+          "description": "نظرية في العقل تدرس الإدراك البشري والبنى ومبادئ التنظيم في الانطباعات الحسية. انظر Wikipedia: Gestalt psychology (Q272021)"
+        }
+      }
     },
     {
       "name": "depth perception",
       "description": "visual ability to perceive the world in three dimensions (3D). see Wikipedia: Depth perception (Q1749840)",
       "from": "perception",
       "verb": "of",
-      "to": "depth"
+      "to": "depth",
+      "translations": {
+        "de": {
+          "name": "Tiefenwahrnehmung",
+          "description": "visuelle Fähigkeit, die Welt in drei Dimensionen (3D) wahrzunehmen. siehe Wikipedia: Depth perception (Q1749840)"
+        },
+        "it": {
+          "name": "percezione della profondità",
+          "description": "capacità visiva di percepire il mondo in tre dimensioni (3D). vedi Wikipedia: Depth perception (Q1749840)"
+        },
+        "fr": {
+          "name": "perception de la profondeur",
+          "description": "capacité visuelle de percevoir le monde en trois dimensions (3D). voir Wikipedia : Depth perception (Q1749840)"
+        },
+        "es": {
+          "name": "percepción de la profundidad",
+          "description": "capacidad visual de percibir el mundo en tres dimensiones (3D). véase Wikipedia: Depth perception (Q1749840)"
+        },
+        "zh": {
+          "name": "深度知觉",
+          "description": "以三维（3D）方式感知世界的视觉能力。参见 Wikipedia: Depth perception (Q1749840)"
+        },
+        "ar": {
+          "name": "إدراك العمق",
+          "description": "القدرة البصرية على إدراك العالم في ثلاثة أبعاد (3D). انظر Wikipedia: Depth perception (Q1749840)"
+        }
+      }
     },
     {
       "name": "optical illusion",
       "description": "distortion of the senses or perception of reality, which may reveal how the human brain normally organizes and interprets sensory stimulation. see Wikipedia: Illusion (Q182593)",
       "from": "illusion",
       "verb": "kind of",
-      "to": "optical"
+      "to": "optical",
+      "translations": {
+        "de": {
+          "name": "optische Täuschung",
+          "description": "Verzerrung der Sinne oder der Wahrnehmung der Wirklichkeit, die zeigen kann, wie das menschliche Gehirn Sinnesreize normalerweise ordnet und deutet. siehe Wikipedia: Illusion (Q182593)"
+        },
+        "it": {
+          "name": "illusione ottica",
+          "description": "distorsione dei sensi o della percezione della realtà, che può rivelare come il cervello umano organizza e interpreta normalmente gli stimoli sensoriali. vedi Wikipedia: Illusion (Q182593)"
+        },
+        "fr": {
+          "name": "illusion d'optique",
+          "description": "distorsion des sens ou de la perception de la réalité, qui peut révéler la manière dont le cerveau humain organise et interprète normalement les stimulations sensorielles. voir Wikipedia : Illusion (Q182593)"
+        },
+        "es": {
+          "name": "ilusión óptica",
+          "description": "distorsión de los sentidos o de la percepción de la realidad que puede revelar cómo el cerebro humano organiza e interpreta normalmente la estimulación sensorial. véase Wikipedia: Illusion (Q182593)"
+        },
+        "zh": {
+          "name": "视错觉",
+          "description": "感官或对现实感知的扭曲，可揭示人脑通常如何组织和解释感觉刺激。参见 Wikipedia: Illusion (Q182593)"
+        },
+        "ar": {
+          "name": "خداع بصري",
+          "description": "تشويه للحواس أو لإدراك الواقع قد يكشف كيف ينظم الدماغ البشري عادةً التنبيه الحسي ويفسره. انظر Wikipedia: Illusion (Q182593)"
+        }
+      }
     },
     {
       "name": "classical conditioning",
       "description": "learning procedure in which biologically potent stimulus is paired with a neutral stimulus. see Wikipedia: Classical conditioning (Q212737)",
       "from": "conditioning",
       "verb": "kind of",
-      "to": "classical"
+      "to": "classical",
+      "translations": {
+        "de": {
+          "name": "klassische Konditionierung",
+          "description": "Lernverfahren, bei dem ein biologisch wirksamer Reiz mit einem neutralen Reiz gepaart wird. siehe Wikipedia: Classical conditioning (Q212737)"
+        },
+        "it": {
+          "name": "condizionamento classico",
+          "description": "procedura di apprendimento in cui uno stimolo biologicamente potente viene associato a uno stimolo neutro. vedi Wikipedia: Classical conditioning (Q212737)"
+        },
+        "fr": {
+          "name": "conditionnement classique",
+          "description": "procédure d'apprentissage dans laquelle un stimulus biologiquement puissant est associé à un stimulus neutre. voir Wikipedia : Classical conditioning (Q212737)"
+        },
+        "es": {
+          "name": "condicionamiento clásico",
+          "description": "procedimiento de aprendizaje en el que un estímulo biológicamente potente se empareja con un estímulo neutro. véase Wikipedia: Classical conditioning (Q212737)"
+        },
+        "zh": {
+          "name": "经典条件反射",
+          "description": "将具有生物学效力的刺激与中性刺激配对的学习程序。参见 Wikipedia: Classical conditioning (Q212737)"
+        },
+        "ar": {
+          "name": "إشراط كلاسيكي",
+          "description": "إجراء تعلم يُقرن فيه مثير فعال بيولوجيًا بمثير محايد. انظر Wikipedia: Classical conditioning (Q212737)"
+        }
+      }
     },
     {
       "name": "operant conditioning",
       "description": "learning to anticipate future events on the basis of past experience with the consequences of one's own behavior. see Wikipedia: Operant conditioning (Q847079)",
       "from": "conditioning",
       "verb": "kind of",
-      "to": "operant"
+      "to": "operant",
+      "translations": {
+        "de": {
+          "name": "operante Konditionierung",
+          "description": "Lernen, künftige Ereignisse auf Grundlage früherer Erfahrungen mit den Folgen des eigenen Verhaltens vorherzusehen. siehe Wikipedia: Operant conditioning (Q847079)"
+        },
+        "it": {
+          "name": "condizionamento operante",
+          "description": "apprendimento ad anticipare eventi futuri sulla base dell'esperienza passata con le conseguenze del proprio comportamento. vedi Wikipedia: Operant conditioning (Q847079)"
+        },
+        "fr": {
+          "name": "conditionnement opérant",
+          "description": "apprentissage consistant à anticiper des événements futurs sur la base de l'expérience passée des conséquences de son propre comportement. voir Wikipedia : Operant conditioning (Q847079)"
+        },
+        "es": {
+          "name": "condicionamiento operante",
+          "description": "aprendizaje para anticipar sucesos futuros a partir de la experiencia pasada con las consecuencias de la propia conducta. véase Wikipedia: Operant conditioning (Q847079)"
+        },
+        "zh": {
+          "name": "操作性条件反射",
+          "description": "根据过去对自身行为后果的经验来预期未来事件的学习。参见 Wikipedia: Operant conditioning (Q847079)"
+        },
+        "ar": {
+          "name": "إشراط إجرائي",
+          "description": "تعلم توقع الأحداث المستقبلية بناءً على الخبرة السابقة بعواقب السلوك الذاتي. انظر Wikipedia: Operant conditioning (Q847079)"
+        }
+      }
     },
     {
       "name": "attachment theory",
       "description": "psychological ethological theory about human relationships. see Wikipedia: Attachment theory (Q909609)",
       "from": "theory",
       "verb": "of",
-      "to": "attachment"
+      "to": "attachment",
+      "translations": {
+        "de": {
+          "name": "Bindungstheorie",
+          "description": "psychologische und ethologische Theorie über menschliche Beziehungen. siehe Wikipedia: Attachment theory (Q909609)"
+        },
+        "it": {
+          "name": "teoria dell'attaccamento",
+          "description": "teoria psicologica ed etologica sulle relazioni umane. vedi Wikipedia: Attachment theory (Q909609)"
+        },
+        "fr": {
+          "name": "théorie de l'attachement",
+          "description": "théorie psychologique et éthologique des relations humaines. voir Wikipedia : Attachment theory (Q909609)"
+        },
+        "es": {
+          "name": "teoría del apego",
+          "description": "teoría psicológica y etológica sobre las relaciones humanas. véase Wikipedia: Attachment theory (Q909609)"
+        },
+        "zh": {
+          "name": "依恋理论",
+          "description": "关于人际关系的心理学和动物行为学理论。参见 Wikipedia: Attachment theory (Q909609)"
+        },
+        "ar": {
+          "name": "نظرية التعلق",
+          "description": "نظرية نفسية إيثولوجية حول العلاقات الإنسانية. انظر Wikipedia: Attachment theory (Q909609)"
+        }
+      }
     },
     {
       "name": "cognitive development",
@@ -1365,61 +4115,283 @@
       "description": "understanding that objects continue to exist even when they cannot be observed. see Wikipedia: Object permanence (Q1417978)",
       "from": "permanence",
       "verb": "of",
-      "to": "object"
+      "to": "object",
+      "translations": {
+        "de": {
+          "name": "Objektpermanenz",
+          "description": "Verständnis, dass Gegenstände weiter existieren, auch wenn sie nicht wahrgenommen werden können. siehe Wikipedia: Object permanence (Q1417978)"
+        },
+        "it": {
+          "name": "permanenza dell'oggetto",
+          "description": "comprensione che gli oggetti continuano a esistere anche quando non possono essere osservati. vedi Wikipedia: Object permanence (Q1417978)"
+        },
+        "fr": {
+          "name": "permanence de l'objet",
+          "description": "compréhension que les objets continuent d'exister même lorsqu'ils ne peuvent pas être observés. voir Wikipedia : Object permanence (Q1417978)"
+        },
+        "es": {
+          "name": "permanencia del objeto",
+          "description": "comprensión de que los objetos siguen existiendo aunque no puedan observarse. véase Wikipedia: Object permanence (Q1417978)"
+        },
+        "zh": {
+          "name": "客体永久性",
+          "description": "理解物体即使无法被观察到也依然存在。参见 Wikipedia: Object permanence (Q1417978)"
+        },
+        "ar": {
+          "name": "ديمومة الشيء",
+          "description": "إدراك أن الأشياء تظل موجودة حتى عندما يتعذر رؤيتها. انظر Wikipedia: Object permanence (Q1417978)"
+        }
+      }
     },
     {
       "name": "nature versus nurture",
       "description": "relative importance of an individual's innate qualities (\"nature\" in the sense of nativism or innatism) as compared to an individual's personal experiences (\"nurture\" in the sense of empiricism or behaviorism). see Wikipedia: Nature versus nurture (Q1773859)",
       "from": "nature",
       "verb": "and",
-      "to": "nurture"
+      "to": "nurture",
+      "translations": {
+        "de": {
+          "name": "Anlage und Umwelt",
+          "description": "relative Bedeutung der angeborenen Eigenschaften eines Menschen („Anlage“ im Sinne des Nativismus oder Innatismus) im Vergleich zu seinen persönlichen Erfahrungen („Umwelt“ im Sinne des Empirismus oder Behaviorismus). siehe Wikipedia: Nature versus nurture (Q1773859)"
+        },
+        "it": {
+          "name": "natura contro cultura",
+          "description": "importanza relativa delle qualità innate di un individuo («natura» nel senso di nativismo o innatismo) rispetto alle sue esperienze personali («cultura» nel senso di empirismo o comportamentismo). vedi Wikipedia: Nature versus nurture (Q1773859)"
+        },
+        "fr": {
+          "name": "inné et acquis",
+          "description": "importance relative des qualités innées d'un individu (« inné » au sens du nativisme ou de l'innéisme) par rapport à ses expériences personnelles (« acquis » au sens de l'empirisme ou du behaviorisme). voir Wikipedia : Nature versus nurture (Q1773859)"
+        },
+        "es": {
+          "name": "naturaleza contra crianza",
+          "description": "importancia relativa de las cualidades innatas de una persona («naturaleza» en el sentido del nativismo o innatismo) frente a sus experiencias personales («crianza» en el sentido del empirismo o el conductismo). véase Wikipedia: Nature versus nurture (Q1773859)"
+        },
+        "zh": {
+          "name": "先天与后天",
+          "description": "个人先天素质（“先天”，指先天论或天赋论意义上的）与个人经历（“后天”，指经验论或行为主义意义上的）的相对重要性。参见 Wikipedia: Nature versus nurture (Q1773859)"
+        },
+        "ar": {
+          "name": "الطبيعة مقابل التنشئة",
+          "description": "الأهمية النسبية للصفات الفطرية لدى الفرد («الطبيعة» بمعنى المذهب الفطري أو الفطرية) مقارنةً بتجاربه الشخصية («التنشئة» بمعنى التجريبية أو السلوكية). انظر Wikipedia: Nature versus nurture (Q1773859)"
+        }
+      }
     },
     {
       "name": "cognitive dissonance",
       "description": "mental stress or discomfort experienced by an individual who holds two or more contradictory beliefs, ideas, or values at the same time. see Wikipedia: Cognitive dissonance (Q209722)",
       "from": "dissonance",
       "verb": "kind of",
-      "to": "cognitive"
+      "to": "cognitive",
+      "translations": {
+        "de": {
+          "name": "kognitive Dissonanz",
+          "description": "psychische Belastung oder Unbehagen, das ein Mensch erlebt, der gleichzeitig zwei oder mehr widersprüchliche Überzeugungen, Ideen oder Werte hat. siehe Wikipedia: Cognitive dissonance (Q209722)"
+        },
+        "it": {
+          "name": "dissonanza cognitiva",
+          "description": "tensione o disagio mentale provato da un individuo che ha contemporaneamente due o più convinzioni, idee o valori contraddittori. vedi Wikipedia: Cognitive dissonance (Q209722)"
+        },
+        "fr": {
+          "name": "dissonance cognitive",
+          "description": "tension ou inconfort mental ressenti par une personne qui entretient en même temps deux croyances, idées ou valeurs contradictoires ou plus. voir Wikipedia : Cognitive dissonance (Q209722)"
+        },
+        "es": {
+          "name": "disonancia cognitiva",
+          "description": "tensión o malestar mental que experimenta una persona que sostiene al mismo tiempo dos o más creencias, ideas o valores contradictorios. véase Wikipedia: Cognitive dissonance (Q209722)"
+        },
+        "zh": {
+          "name": "认知失调",
+          "description": "个人同时持有两种或多种相互矛盾的信念、观念或价值观时所体验到的心理紧张或不适。参见 Wikipedia: Cognitive dissonance (Q209722)"
+        },
+        "ar": {
+          "name": "تنافر معرفي",
+          "description": "توتر أو انزعاج نفسي يشعر به الفرد حين يعتنق في الوقت نفسه معتقدين أو فكرتين أو قيمتين متناقضتين أو أكثر. انظر Wikipedia: Cognitive dissonance (Q209722)"
+        }
+      }
     },
     {
       "name": "bystander effect",
       "description": "social psychological phenomenon in which individuals are less likely to offer help to a victim when other people are present. see Wikipedia: Bystander effect (Q230749)",
       "from": "effect",
       "verb": "of",
-      "to": "bystander"
+      "to": "bystander",
+      "translations": {
+        "de": {
+          "name": "Zuschauereffekt",
+          "description": "sozialpsychologisches Phänomen, bei dem Einzelne einem Opfer seltener helfen, wenn andere Menschen anwesend sind. siehe Wikipedia: Bystander effect (Q230749)"
+        },
+        "it": {
+          "name": "effetto spettatore",
+          "description": "fenomeno della psicologia sociale per cui gli individui sono meno propensi ad aiutare una vittima quando sono presenti altre persone. vedi Wikipedia: Bystander effect (Q230749)"
+        },
+        "fr": {
+          "name": "effet du témoin",
+          "description": "phénomène de psychologie sociale dans lequel les individus sont moins enclins à porter secours à une victime en présence d'autres personnes. voir Wikipedia : Bystander effect (Q230749)"
+        },
+        "es": {
+          "name": "efecto espectador",
+          "description": "fenómeno de la psicología social por el que las personas son menos propensas a ayudar a una víctima cuando hay otras personas presentes. véase Wikipedia: Bystander effect (Q230749)"
+        },
+        "zh": {
+          "name": "旁观者效应",
+          "description": "一种社会心理学现象：当有其他人在场时，个人向受害者提供帮助的可能性降低。参见 Wikipedia: Bystander effect (Q230749)"
+        },
+        "ar": {
+          "name": "تأثير المتفرج",
+          "description": "ظاهرة في علم النفس الاجتماعي يقل فيها احتمال أن يقدم الأفراد المساعدة لضحية عند وجود أشخاص آخرين. انظر Wikipedia: Bystander effect (Q230749)"
+        }
+      }
     },
     {
       "name": "social influence",
       "description": "alteration of attitudes and behaviors based on outside influences. see Wikipedia: Social influence (Q1307337)",
       "from": "influence",
       "verb": "kind of",
-      "to": "social"
+      "to": "social",
+      "translations": {
+        "de": {
+          "name": "sozialer Einfluss",
+          "description": "Veränderung von Einstellungen und Verhaltensweisen durch äußere Einflüsse. siehe Wikipedia: Social influence (Q1307337)"
+        },
+        "it": {
+          "name": "influenza sociale",
+          "description": "modifica di atteggiamenti e comportamenti dovuta a influenze esterne. vedi Wikipedia: Social influence (Q1307337)"
+        },
+        "fr": {
+          "name": "influence sociale",
+          "description": "modification des attitudes et des comportements sous l'effet d'influences extérieures. voir Wikipedia : Social influence (Q1307337)"
+        },
+        "es": {
+          "name": "influencia social",
+          "description": "alteración de actitudes y conductas a partir de influencias externas. véase Wikipedia: Social influence (Q1307337)"
+        },
+        "zh": {
+          "name": "社会影响",
+          "description": "因外部影响而导致的态度和行为的改变。参见 Wikipedia: Social influence (Q1307337)"
+        },
+        "ar": {
+          "name": "تأثير اجتماعي",
+          "description": "تغير المواقف والسلوكيات بفعل مؤثرات خارجية. انظر Wikipedia: Social influence (Q1307337)"
+        }
+      }
     },
     {
       "name": "trait theory",
       "description": "approach to the study of human personality. see Wikipedia: Trait theory (Q18773)",
       "from": "theory",
       "verb": "of",
-      "to": "trait"
+      "to": "trait",
+      "translations": {
+        "de": {
+          "name": "Eigenschaftstheorie",
+          "description": "Ansatz zur Erforschung der menschlichen Persönlichkeit. siehe Wikipedia: Trait theory (Q18773)"
+        },
+        "it": {
+          "name": "teoria dei tratti",
+          "description": "approccio allo studio della personalità umana. vedi Wikipedia: Trait theory (Q18773)"
+        },
+        "fr": {
+          "name": "théorie des traits",
+          "description": "approche de l'étude de la personnalité humaine. voir Wikipedia : Trait theory (Q18773)"
+        },
+        "es": {
+          "name": "teoría de los rasgos",
+          "description": "enfoque del estudio de la personalidad humana. véase Wikipedia: Trait theory (Q18773)"
+        },
+        "zh": {
+          "name": "特质理论",
+          "description": "研究人类人格的一种方法。参见 Wikipedia: Trait theory (Q18773)"
+        },
+        "ar": {
+          "name": "نظرية السمات",
+          "description": "نهج لدراسة الشخصية الإنسانية. انظر Wikipedia: Trait theory (Q18773)"
+        }
+      }
     },
     {
       "name": "Big Five",
       "from": "five",
       "verb": "kind of",
-      "to": "big"
+      "to": "big",
+      "translations": {
+        "de": {
+          "name": "Big Five"
+        },
+        "it": {
+          "name": "Big Five"
+        },
+        "fr": {
+          "name": "Big Five"
+        },
+        "es": {
+          "name": "cinco grandes"
+        },
+        "zh": {
+          "name": "大五"
+        },
+        "ar": {
+          "name": "الخمسة الكبار"
+        }
+      }
     },
     {
       "name": "personality traits",
       "from": "traits",
       "verb": "of",
-      "to": "personality"
+      "to": "personality",
+      "translations": {
+        "de": {
+          "name": "Persönlichkeitsmerkmale"
+        },
+        "it": {
+          "name": "tratti di personalità"
+        },
+        "fr": {
+          "name": "traits de personnalité"
+        },
+        "es": {
+          "name": "rasgos de personalidad"
+        },
+        "zh": {
+          "name": "人格特质"
+        },
+        "ar": {
+          "name": "سمات الشخصية"
+        }
+      }
     },
     {
       "name": "Big Five personality traits",
       "description": "personality model consisting of five broad dimensions of personality. see Wikipedia: Big Five personality traits (Q378132)",
       "from": "personality traits",
       "verb": "kind of",
-      "to": "Big Five"
+      "to": "Big Five",
+      "translations": {
+        "de": {
+          "name": "Big-Five-Persönlichkeitsmerkmale",
+          "description": "Persönlichkeitsmodell aus fünf breiten Dimensionen der Persönlichkeit. siehe Wikipedia: Big Five personality traits (Q378132)"
+        },
+        "it": {
+          "name": "tratti di personalità Big Five",
+          "description": "modello della personalità composto da cinque ampie dimensioni. vedi Wikipedia: Big Five personality traits (Q378132)"
+        },
+        "fr": {
+          "name": "traits de personnalité Big Five",
+          "description": "modèle de la personnalité composé de cinq grandes dimensions. voir Wikipedia : Big Five personality traits (Q378132)"
+        },
+        "es": {
+          "name": "cinco grandes rasgos de personalidad",
+          "description": "modelo de personalidad compuesto por cinco amplias dimensiones de la personalidad. véase Wikipedia: Big Five personality traits (Q378132)"
+        },
+        "zh": {
+          "name": "大五人格特质",
+          "description": "由五个宽泛人格维度构成的人格模型。参见 Wikipedia: Big Five personality traits (Q378132)"
+        },
+        "ar": {
+          "name": "سمات الشخصية الخمس الكبرى",
+          "description": "نموذج للشخصية يتكون من خمسة أبعاد واسعة للشخصية. انظر Wikipedia: Big Five personality traits (Q378132)"
+        }
+      }
     },
     {
       "name": "mental disorder",
@@ -1433,26 +4405,118 @@
       "description": "mental illness characterized by mood changes. see Wikipedia: Bipolar disorder (Q131755)",
       "from": "disorder",
       "verb": "kind of",
-      "to": "bipolar"
+      "to": "bipolar",
+      "translations": {
+        "de": {
+          "name": "bipolare Störung",
+          "description": "psychische Erkrankung, die durch Stimmungsschwankungen gekennzeichnet ist. siehe Wikipedia: Bipolar disorder (Q131755)"
+        },
+        "it": {
+          "name": "disturbo bipolare",
+          "description": "malattia mentale caratterizzata da sbalzi d'umore. vedi Wikipedia: Bipolar disorder (Q131755)"
+        },
+        "fr": {
+          "name": "trouble bipolaire",
+          "description": "maladie mentale caractérisée par des changements d'humeur. voir Wikipedia : Bipolar disorder (Q131755)"
+        },
+        "es": {
+          "name": "trastorno bipolar",
+          "description": "enfermedad mental caracterizada por cambios del estado de ánimo. véase Wikipedia: Bipolar disorder (Q131755)"
+        },
+        "zh": {
+          "name": "双相情感障碍",
+          "description": "以情绪变化为特征的精神疾病。参见 Wikipedia: Bipolar disorder (Q131755)"
+        },
+        "ar": {
+          "name": "اضطراب ثنائي القطب",
+          "description": "مرض نفسي يتميز بتقلبات المزاج. انظر Wikipedia: Bipolar disorder (Q131755)"
+        }
+      }
     },
     {
       "name": "obsessive-compulsive",
       "from": "obsessive",
       "verb": "and",
-      "to": "compulsive"
+      "to": "compulsive",
+      "translations": {
+        "de": {
+          "name": "obsessiv-kompulsiv"
+        },
+        "it": {
+          "name": "ossessivo-compulsivo"
+        },
+        "fr": {
+          "name": "obsessionnel-compulsif"
+        },
+        "es": {
+          "name": "obsesivo-compulsivo"
+        },
+        "zh": {
+          "name": "强迫性"
+        },
+        "ar": {
+          "name": "وسواسي قهري"
+        }
+      }
     },
     {
       "name": "obsessive-compulsive disorder",
       "description": "mental disorder involving obsessions and compulsions. see Wikipedia: Obsessive–compulsive disorder (Q178190)",
       "from": "disorder",
       "verb": "kind of",
-      "to": "obsessive-compulsive"
+      "to": "obsessive-compulsive",
+      "translations": {
+        "de": {
+          "name": "Zwangsstörung",
+          "description": "psychische Störung mit Zwangsgedanken und Zwangshandlungen. siehe Wikipedia: Obsessive–compulsive disorder (Q178190)"
+        },
+        "it": {
+          "name": "disturbo ossessivo-compulsivo",
+          "description": "disturbo mentale caratterizzato da ossessioni e compulsioni. vedi Wikipedia: Obsessive–compulsive disorder (Q178190)"
+        },
+        "fr": {
+          "name": "trouble obsessionnel compulsif",
+          "description": "trouble mental comportant des obsessions et des compulsions. voir Wikipedia : Obsessive–compulsive disorder (Q178190)"
+        },
+        "es": {
+          "name": "trastorno obsesivo-compulsivo",
+          "description": "trastorno mental que implica obsesiones y compulsiones. véase Wikipedia: Obsessive–compulsive disorder (Q178190)"
+        },
+        "zh": {
+          "name": "强迫症",
+          "description": "以强迫观念和强迫行为为特征的精神障碍。参见 Wikipedia: Obsessive–compulsive disorder (Q178190)"
+        },
+        "ar": {
+          "name": "اضطراب الوسواس القهري",
+          "description": "اضطراب نفسي ينطوي على وساوس وأفعال قهرية. انظر Wikipedia: Obsessive–compulsive disorder (Q178190)"
+        }
+      }
     },
     {
       "name": "post-traumatic",
       "from": "traumatic",
       "verb": "kind of",
-      "to": "post"
+      "to": "post",
+      "translations": {
+        "de": {
+          "name": "posttraumatisch"
+        },
+        "it": {
+          "name": "post-traumatico"
+        },
+        "fr": {
+          "name": "post-traumatique"
+        },
+        "es": {
+          "name": "postraumático"
+        },
+        "zh": {
+          "name": "创伤后"
+        },
+        "ar": {
+          "name": "ما بعد الصدمة"
+        }
+      }
     },
     {
       "name": "stress (psychology)",
@@ -1469,67 +4533,309 @@
           "name": "Q3500368",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Stress (Psychologie)",
+          "description": "psychisches Gefühl von Anspannung und Druck, das das Risiko für Schlaganfälle, Herzinfarkte, Geschwüre und psychische Erkrankungen wie Depressionen sowie für die Verschlimmerung einer Vorerkrankung erhöhen kann; die psychologische Lesart des mehrdeutigen Wortes „Stress“, angezeigt als „Stress“, wobei „Psychologie“ nur im Tooltip erscheint"
+        },
+        "it": {
+          "name": "stress (psicologia)",
+          "description": "sensazione psicologica di tensione e pressione, che può aumentare il rischio di ictus, infarti, ulcere e malattie mentali come la depressione, nonché di aggravamento di una condizione preesistente; la lettura psicologica della parola ambigua «stress», visualizzata come «stress» con «psicologia» mostrato solo nel tooltip"
+        },
+        "fr": {
+          "name": "stress (psychologie)",
+          "description": "sentiment psychologique de tension et de pression, qui peut accroître le risque d'accidents vasculaires cérébraux, de crises cardiaques, d'ulcères et de maladies mentales comme la dépression, ainsi que d'aggravation d'une affection préexistante ; la lecture psychologique du mot ambigu « stress », affiché comme « stress » avec « psychologie » affiché uniquement dans l'infobulle"
+        },
+        "es": {
+          "name": "estrés (psicología)",
+          "description": "sensación psicológica de tensión y presión que puede aumentar el riesgo de accidentes cerebrovasculares, infartos, úlceras y enfermedades mentales como la depresión, así como de agravamiento de una afección preexistente; la lectura psicológica de la palabra ambigua «estrés», mostrada como «estrés» con «psicología» visible solo en el tooltip"
+        },
+        "zh": {
+          "name": "压力（心理学）",
+          "description": "一种紧张和压迫的心理感受，可能增加中风、心脏病发作、溃疡以及抑郁症等精神疾病的风险，并可能加重已有疾病；歧义词“压力”在心理学中的含义，显示为“压力”，“心理学”仅在工具提示中显示"
+        },
+        "ar": {
+          "name": "إجهاد (علم النفس)",
+          "description": "شعور نفسي بالتوتر والضغط قد يزيد خطر السكتات الدماغية والنوبات القلبية والقرح والأمراض النفسية مثل الاكتئاب وتفاقم حالة مرضية سابقة؛ القراءة النفسية للكلمة الملتبسة «إجهاد»، تُعرض بوصفها «إجهاد»، ولا يظهر «علم النفس» إلا في تلميح الأداة"
+        }
+      }
     },
     {
       "name": "stress disorder",
       "from": "disorder",
       "verb": "of",
-      "to": "stress (psychology)"
+      "to": "stress (psychology)",
+      "translations": {
+        "de": {
+          "name": "Belastungsstörung"
+        },
+        "it": {
+          "name": "disturbo da stress"
+        },
+        "fr": {
+          "name": "trouble de stress"
+        },
+        "es": {
+          "name": "trastorno por estrés"
+        },
+        "zh": {
+          "name": "应激障碍"
+        },
+        "ar": {
+          "name": "اضطراب الإجهاد"
+        }
+      }
     },
     {
       "name": "post-traumatic stress disorder",
       "description": "psychiatric disorder that developed after experiencing or witnessing a terrifying or life-threatening event. see Wikipedia: Post-traumatic stress disorder (Q202387)",
       "from": "stress disorder",
       "verb": "kind of",
-      "to": "post-traumatic"
+      "to": "post-traumatic",
+      "translations": {
+        "de": {
+          "name": "posttraumatische Belastungsstörung",
+          "description": "psychiatrische Störung, die sich nach dem Erleben oder Beobachten eines schrecklichen oder lebensbedrohlichen Ereignisses entwickelt. siehe Wikipedia: Post-traumatic stress disorder (Q202387)"
+        },
+        "it": {
+          "name": "disturbo da stress post-traumatico",
+          "description": "disturbo psichiatrico che si sviluppa dopo aver vissuto o assistito a un evento terrificante o potenzialmente letale. vedi Wikipedia: Post-traumatic stress disorder (Q202387)"
+        },
+        "fr": {
+          "name": "trouble de stress post-traumatique",
+          "description": "trouble psychiatrique qui se développe après avoir vécu un événement terrifiant ou mettant la vie en danger, ou en avoir été témoin. voir Wikipedia : Post-traumatic stress disorder (Q202387)"
+        },
+        "es": {
+          "name": "trastorno de estrés postraumático",
+          "description": "trastorno psiquiátrico que se desarrolla tras vivir o presenciar un suceso aterrador o que pone en peligro la vida. véase Wikipedia: Post-traumatic stress disorder (Q202387)"
+        },
+        "zh": {
+          "name": "创伤后应激障碍",
+          "description": "在经历或目睹可怕或危及生命的事件后出现的精神障碍。参见 Wikipedia: Post-traumatic stress disorder (Q202387)"
+        },
+        "ar": {
+          "name": "اضطراب ما بعد الصدمة",
+          "description": "اضطراب نفسي ينشأ بعد معايشة حدث مرعب أو مهدد للحياة أو مشاهدته. انظر Wikipedia: Post-traumatic stress disorder (Q202387)"
+        }
+      }
     },
     {
       "name": "behavioral therapy",
       "from": "therapy",
       "verb": "kind of",
-      "to": "behavioral"
+      "to": "behavioral",
+      "translations": {
+        "de": {
+          "name": "Verhaltenstherapie"
+        },
+        "it": {
+          "name": "terapia comportamentale"
+        },
+        "fr": {
+          "name": "thérapie comportementale"
+        },
+        "es": {
+          "name": "terapia conductual"
+        },
+        "zh": {
+          "name": "行为疗法"
+        },
+        "ar": {
+          "name": "علاج سلوكي"
+        }
+      }
     },
     {
       "name": "cognitive behavioral therapy",
       "description": "psychotherapeutic approach that addresses dysfunctional emotions, behaviors and cognitions. see Wikipedia: Cognitive behavioral therapy (Q1147152)",
       "from": "behavioral therapy",
       "verb": "kind of",
-      "to": "cognitive"
+      "to": "cognitive",
+      "translations": {
+        "de": {
+          "name": "kognitive Verhaltenstherapie",
+          "description": "psychotherapeutischer Ansatz, der sich mit dysfunktionalen Emotionen, Verhaltensweisen und Kognitionen befasst. siehe Wikipedia: Cognitive behavioral therapy (Q1147152)"
+        },
+        "it": {
+          "name": "terapia cognitivo-comportamentale",
+          "description": "approccio psicoterapeutico che affronta emozioni, comportamenti e cognizioni disfunzionali. vedi Wikipedia: Cognitive behavioral therapy (Q1147152)"
+        },
+        "fr": {
+          "name": "thérapie cognitivo-comportementale",
+          "description": "approche psychothérapeutique qui traite les émotions, les comportements et les cognitions dysfonctionnels. voir Wikipedia : Cognitive behavioral therapy (Q1147152)"
+        },
+        "es": {
+          "name": "terapia cognitivo-conductual",
+          "description": "enfoque psicoterapéutico que aborda emociones, conductas y cogniciones disfuncionales. véase Wikipedia: Cognitive behavioral therapy (Q1147152)"
+        },
+        "zh": {
+          "name": "认知行为疗法",
+          "description": "处理功能失调的情绪、行为和认知的心理治疗方法。参见 Wikipedia: Cognitive behavioral therapy (Q1147152)"
+        },
+        "ar": {
+          "name": "علاج معرفي سلوكي",
+          "description": "نهج علاجي نفسي يعالج الانفعالات والسلوكيات والمعارف المختلة. انظر Wikipedia: Cognitive behavioral therapy (Q1147152)"
+        }
+      }
     },
     {
       "name": "defence mechanism",
       "description": "unconscious psychological mechanism that reduces anxiety arising from unacceptable or potentially harmful stimuli. see Wikipedia: Defence mechanism (Q2866472)",
       "from": "mechanism",
       "verb": "of",
-      "to": "defence"
+      "to": "defence",
+      "translations": {
+        "de": {
+          "name": "Abwehrmechanismus",
+          "description": "unbewusster psychischer Mechanismus, der Angst verringert, die aus inakzeptablen oder potenziell schädlichen Reizen entsteht. siehe Wikipedia: Defence mechanism (Q2866472)"
+        },
+        "it": {
+          "name": "meccanismo di difesa",
+          "description": "meccanismo psicologico inconscio che riduce l'ansia derivante da stimoli inaccettabili o potenzialmente dannosi. vedi Wikipedia: Defence mechanism (Q2866472)"
+        },
+        "fr": {
+          "name": "mécanisme de défense",
+          "description": "mécanisme psychologique inconscient qui réduit l'anxiété provenant de stimuli inacceptables ou potentiellement nuisibles. voir Wikipedia : Defence mechanism (Q2866472)"
+        },
+        "es": {
+          "name": "mecanismo de defensa",
+          "description": "mecanismo psicológico inconsciente que reduce la ansiedad derivada de estímulos inaceptables o potencialmente dañinos. véase Wikipedia: Defence mechanism (Q2866472)"
+        },
+        "zh": {
+          "name": "防御机制",
+          "description": "一种无意识的心理机制，可减轻由不可接受或可能有害的刺激所引起的焦虑。参见 Wikipedia: Defence mechanism (Q2866472)"
+        },
+        "ar": {
+          "name": "آلية دفاعية",
+          "description": "آلية نفسية لاواعية تخفف القلق الناشئ عن مثيرات غير مقبولة أو قد تكون ضارة. انظر Wikipedia: Defence mechanism (Q2866472)"
+        }
+      }
     },
     {
       "name": "unconscious mind",
       "description": "group of psychic characters and processes that are reflected in behaviour, even though not shown in the conciousness. see Wikipedia: Unconscious mind (Q192105)",
       "from": "mind",
       "verb": "kind of",
-      "to": "unconscious"
+      "to": "unconscious",
+      "translations": {
+        "de": {
+          "name": "das Unbewusste",
+          "description": "Gesamtheit psychischer Eigenschaften und Vorgänge, die sich im Verhalten widerspiegeln, obwohl sie nicht im Bewusstsein erscheinen. siehe Wikipedia: Unconscious mind (Q192105)"
+        },
+        "it": {
+          "name": "inconscio",
+          "description": "insieme di caratteri e processi psichici che si riflettono nel comportamento, pur non manifestandosi nella coscienza. vedi Wikipedia: Unconscious mind (Q192105)"
+        },
+        "fr": {
+          "name": "inconscient",
+          "description": "ensemble de caractères et de processus psychiques qui se reflètent dans le comportement, bien qu'ils n'apparaissent pas dans la conscience. voir Wikipedia : Unconscious mind (Q192105)"
+        },
+        "es": {
+          "name": "inconsciente",
+          "description": "conjunto de caracteres y procesos psíquicos que se reflejan en la conducta aunque no se manifiesten en la conciencia. véase Wikipedia: Unconscious mind (Q192105)"
+        },
+        "zh": {
+          "name": "潜意识",
+          "description": "虽未显现于意识中、却反映在行为里的心理特征和过程的总和。参见 Wikipedia: Unconscious mind (Q192105)"
+        },
+        "ar": {
+          "name": "العقل الباطن",
+          "description": "مجموعة من الخصائص والعمليات النفسية التي تنعكس في السلوك رغم أنها لا تظهر في الوعي. انظر Wikipedia: Unconscious mind (Q192105)"
+        }
+      }
     },
     {
       "name": "absolute threshold",
       "description": "term in neuroscience and psychophysics. see Wikipedia: Absolute threshold (Q2609467)",
       "from": "threshold",
       "verb": "kind of",
-      "to": "absolute"
+      "to": "absolute",
+      "translations": {
+        "de": {
+          "name": "absolute Schwelle",
+          "description": "Begriff der Neurowissenschaft und der Psychophysik. siehe Wikipedia: Absolute threshold (Q2609467)"
+        },
+        "it": {
+          "name": "soglia assoluta",
+          "description": "termine delle neuroscienze e della psicofisica. vedi Wikipedia: Absolute threshold (Q2609467)"
+        },
+        "fr": {
+          "name": "seuil absolu",
+          "description": "terme des neurosciences et de la psychophysique. voir Wikipedia : Absolute threshold (Q2609467)"
+        },
+        "es": {
+          "name": "umbral absoluto",
+          "description": "término de la neurociencia y la psicofísica. véase Wikipedia: Absolute threshold (Q2609467)"
+        },
+        "zh": {
+          "name": "绝对阈限",
+          "description": "神经科学和心理物理学术语。参见 Wikipedia: Absolute threshold (Q2609467)"
+        },
+        "ar": {
+          "name": "عتبة مطلقة",
+          "description": "مصطلح في علم الأعصاب وعلم النفس الفيزيائي. انظر Wikipedia: Absolute threshold (Q2609467)"
+        }
+      }
     },
     {
       "name": "just-noticeable",
       "from": "noticeable",
       "verb": "kind of",
-      "to": "just"
+      "to": "just",
+      "translations": {
+        "de": {
+          "name": "eben merklich"
+        },
+        "it": {
+          "name": "appena percettibile"
+        },
+        "fr": {
+          "name": "juste perceptible"
+        },
+        "es": {
+          "name": "apenas perceptible"
+        },
+        "zh": {
+          "name": "刚好可觉察"
+        },
+        "ar": {
+          "name": "بالكاد محسوس"
+        }
+      }
     },
     {
       "name": "just-noticeable difference",
       "description": "amount that a stimulus must be changed to be detected. see Wikipedia: Just-noticeable difference (Q1224386)",
       "from": "difference",
       "verb": "kind of",
-      "to": "just-noticeable"
+      "to": "just-noticeable",
+      "translations": {
+        "de": {
+          "name": "Unterschiedsschwelle",
+          "description": "Betrag, um den ein Reiz verändert werden muss, damit die Änderung bemerkt wird. siehe Wikipedia: Just-noticeable difference (Q1224386)"
+        },
+        "it": {
+          "name": "differenza appena percettibile",
+          "description": "quantità di cui uno stimolo deve variare per essere rilevato. vedi Wikipedia: Just-noticeable difference (Q1224386)"
+        },
+        "fr": {
+          "name": "différence juste perceptible",
+          "description": "quantité dont un stimulus doit être modifié pour que le changement soit détecté. voir Wikipedia : Just-noticeable difference (Q1224386)"
+        },
+        "es": {
+          "name": "diferencia apenas perceptible",
+          "description": "cantidad en que debe cambiarse un estímulo para que se detecte. véase Wikipedia: Just-noticeable difference (Q1224386)"
+        },
+        "zh": {
+          "name": "最小可觉差",
+          "description": "刺激必须改变才能被察觉的量。参见 Wikipedia: Just-noticeable difference (Q1224386)"
+        },
+        "ar": {
+          "name": "أدنى فرق محسوس",
+          "description": "المقدار الذي يجب أن يتغير به المثير حتى يُكشف. انظر Wikipedia: Just-noticeable difference (Q1224386)"
+        }
+      }
     },
     {
       "name": "Weber (psychology)",
@@ -1542,40 +4848,184 @@
           "name": "Ernst_Heinrich_Weber",
           "type": "wikipedia"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Weber (Psychologie)",
+          "description": "Ernst Heinrich Weber, deutscher Arzt und einer der Begründer der experimentellen Psychologie, nach dem der Weber-Quotient und das Weber-Fechner-Gesetz benannt sind; die psychologische Lesart des mehrdeutigen Wortes „Weber“, angezeigt als „Weber“, wobei „Psychologie“ nur im Tooltip erscheint"
+        },
+        "it": {
+          "name": "Weber (psicologia)",
+          "description": "Ernst Heinrich Weber, medico tedesco e uno dei fondatori della psicologia sperimentale, da cui prendono il nome la frazione di Weber e la legge di Weber-Fechner; la lettura psicologica della parola ambigua «Weber», visualizzata come «Weber» con «psicologia» mostrato solo nel tooltip"
+        },
+        "fr": {
+          "name": "Weber (psychologie)",
+          "description": "Ernst Heinrich Weber, médecin allemand et l'un des fondateurs de la psychologie expérimentale, qui a donné son nom à la fraction de Weber et à la loi de Weber-Fechner ; la lecture psychologique du mot ambigu « Weber », affiché comme « Weber » avec « psychologie » affiché uniquement dans l'infobulle"
+        },
+        "es": {
+          "name": "Weber (psicología)",
+          "description": "Ernst Heinrich Weber, médico alemán y uno de los fundadores de la psicología experimental, que da nombre a la fracción de Weber y a la ley de Weber-Fechner; la lectura psicológica de la palabra ambigua «Weber», mostrada como «Weber» con «psicología» visible solo en el tooltip"
+        },
+        "zh": {
+          "name": "韦伯（心理学）",
+          "description": "恩斯特·海因里希·韦伯，德国医生，实验心理学的创始人之一，韦伯分数和韦伯-费希纳定律以他命名；歧义词“韦伯”在心理学中的含义，显示为“韦伯”，“心理学”仅在工具提示中显示"
+        },
+        "ar": {
+          "name": "ويبر (علم النفس)",
+          "description": "إرنست هاينريش ويبر، طبيب ألماني وأحد مؤسسي علم النفس التجريبي، سُمّي باسمه كسر ويبر وقانون ويبر-فخنر؛ القراءة النفسية للكلمة الملتبسة «ويبر»، تُعرض بوصفها «ويبر»، ولا يظهر «علم النفس» إلا في تلميح الأداة"
+        }
+      }
     },
     {
       "name": "Weber-Fechner",
       "from": "Weber (psychology)",
       "verb": "and",
-      "to": "Fechner"
+      "to": "Fechner",
+      "translations": {
+        "de": {
+          "name": "Weber-Fechner"
+        },
+        "it": {
+          "name": "Weber-Fechner"
+        },
+        "fr": {
+          "name": "Weber-Fechner"
+        },
+        "es": {
+          "name": "Weber-Fechner"
+        },
+        "zh": {
+          "name": "韦伯-费希纳"
+        },
+        "ar": {
+          "name": "ويبر-فخنر"
+        }
+      }
     },
     {
       "name": "Weber-Fechner law",
       "description": "psychophysics law that the minimum perceptible increase of stimulus is proportional to the stimulus and that intensity of our sensation increases logarithmically. see Wikipedia: Weber–Fechner law (Q835216)",
       "from": "law",
       "verb": "of",
-      "to": "Weber-Fechner"
+      "to": "Weber-Fechner",
+      "translations": {
+        "de": {
+          "name": "Weber-Fechner-Gesetz",
+          "description": "Gesetz der Psychophysik, nach dem die kleinste wahrnehmbare Zunahme eines Reizes proportional zum Reiz ist und die Intensität unserer Empfindung logarithmisch zunimmt. siehe Wikipedia: Weber–Fechner law (Q835216)"
+        },
+        "it": {
+          "name": "legge di Weber-Fechner",
+          "description": "legge della psicofisica secondo cui il minimo aumento percettibile di uno stimolo è proporzionale allo stimolo e l'intensità della nostra sensazione cresce in modo logaritmico. vedi Wikipedia: Weber–Fechner law (Q835216)"
+        },
+        "fr": {
+          "name": "loi de Weber-Fechner",
+          "description": "loi de la psychophysique selon laquelle la plus petite augmentation perceptible d'un stimulus est proportionnelle au stimulus et l'intensité de notre sensation croît de façon logarithmique. voir Wikipedia : Weber–Fechner law (Q835216)"
+        },
+        "es": {
+          "name": "ley de Weber-Fechner",
+          "description": "ley de la psicofísica según la cual el menor aumento perceptible de un estímulo es proporcional al estímulo y la intensidad de nuestra sensación aumenta de forma logarítmica. véase Wikipedia: Weber–Fechner law (Q835216)"
+        },
+        "zh": {
+          "name": "韦伯-费希纳定律",
+          "description": "心理物理学定律：刺激的最小可察觉增量与刺激成正比，而感觉强度按对数增长。参见 Wikipedia: Weber–Fechner law (Q835216)"
+        },
+        "ar": {
+          "name": "قانون ويبر-فخنر",
+          "description": "قانون في علم النفس الفيزيائي ينص على أن أدنى زيادة محسوسة في المثير تتناسب مع المثير وأن شدة إحساسنا تزداد لوغاريتميًا. انظر Wikipedia: Weber–Fechner law (Q835216)"
+        }
+      }
     },
     {
       "name": "signal detection",
       "from": "detection",
       "verb": "of",
-      "to": "signal"
+      "to": "signal",
+      "translations": {
+        "de": {
+          "name": "Signalentdeckung"
+        },
+        "it": {
+          "name": "detezione del segnale"
+        },
+        "fr": {
+          "name": "détection du signal"
+        },
+        "es": {
+          "name": "detección de señales"
+        },
+        "zh": {
+          "name": "信号检测"
+        },
+        "ar": {
+          "name": "كشف الإشارة"
+        }
+      }
     },
     {
       "name": "signal detection theory",
       "description": "analyzed the detection of difficult to detect signals and provides a measure of the quality of the detection. see Wikipedia: Detection theory (Q120811)",
       "from": "theory",
       "verb": "of",
-      "to": "signal detection"
+      "to": "signal detection",
+      "translations": {
+        "de": {
+          "name": "Signalentdeckungstheorie",
+          "description": "analysiert die Erkennung schwer erkennbarer Signale und liefert ein Maß für die Güte der Erkennung. siehe Wikipedia: Detection theory (Q120811)"
+        },
+        "it": {
+          "name": "teoria della detezione del segnale",
+          "description": "analizza il rilevamento di segnali difficili da rilevare e fornisce una misura della qualità del rilevamento. vedi Wikipedia: Detection theory (Q120811)"
+        },
+        "fr": {
+          "name": "théorie de la détection du signal",
+          "description": "analyse la détection de signaux difficiles à détecter et fournit une mesure de la qualité de la détection. voir Wikipedia : Detection theory (Q120811)"
+        },
+        "es": {
+          "name": "teoría de detección de señales",
+          "description": "analiza la detección de señales difíciles de detectar y proporciona una medida de la calidad de la detección. véase Wikipedia: Detection theory (Q120811)"
+        },
+        "zh": {
+          "name": "信号检测论",
+          "description": "分析难以察觉的信号的检测，并提供检测质量的度量。参见 Wikipedia: Detection theory (Q120811)"
+        },
+        "ar": {
+          "name": "نظرية كشف الإشارة",
+          "description": "تحلل كشف الإشارات العسيرة الكشف وتوفر مقياسًا لجودة الكشف. انظر Wikipedia: Detection theory (Q120811)"
+        }
+      }
     },
     {
       "name": "intelligence quotient",
       "description": "score from a test designed to assess intelligence. see Wikipedia: Intelligence quotient (Q170277)",
       "from": "quotient",
       "verb": "of",
-      "to": "intelligence"
+      "to": "intelligence",
+      "translations": {
+        "de": {
+          "name": "Intelligenzquotient",
+          "description": "Punktwert eines Tests zur Messung der Intelligenz. siehe Wikipedia: Intelligence quotient (Q170277)"
+        },
+        "it": {
+          "name": "quoziente d'intelligenza",
+          "description": "punteggio di un test concepito per valutare l'intelligenza. vedi Wikipedia: Intelligence quotient (Q170277)"
+        },
+        "fr": {
+          "name": "quotient intellectuel",
+          "description": "score d'un test conçu pour évaluer l'intelligence. voir Wikipedia : Intelligence quotient (Q170277)"
+        },
+        "es": {
+          "name": "cociente intelectual",
+          "description": "puntuación de una prueba diseñada para evaluar la inteligencia. véase Wikipedia: Intelligence quotient (Q170277)"
+        },
+        "zh": {
+          "name": "智商",
+          "description": "用于评估智力的测验所得的分数。参见 Wikipedia: Intelligence quotient (Q170277)"
+        },
+        "ar": {
+          "name": "حاصل الذكاء",
+          "description": "درجة اختبار مصمم لتقييم الذكاء. انظر Wikipedia: Intelligence quotient (Q170277)"
+        }
+      }
     },
     {
       "from": "hierarchy",
@@ -1587,90 +5037,422 @@
       "description": "theory in developmental psychology proposed by Abraham Maslow, comprising a five-tier model of human needs: physiological, safety, love and belonging, esteem, and self-actualization. see Wikipedia: Maslow's hierarchy of needs (Q179515)",
       "from": "hierarchy of needs",
       "verb": "of",
-      "to": "Maslow's"
+      "to": "Maslow's",
+      "translations": {
+        "de": {
+          "name": "maslowsche Bedürfnishierarchie",
+          "description": "von Abraham Maslow vorgeschlagene Theorie der Entwicklungspsychologie, die ein fünfstufiges Modell der menschlichen Bedürfnisse umfasst: physiologische Bedürfnisse, Sicherheit, Liebe und Zugehörigkeit, Wertschätzung und Selbstverwirklichung. siehe Wikipedia: Maslow's hierarchy of needs (Q179515)"
+        },
+        "it": {
+          "name": "gerarchia dei bisogni di Maslow",
+          "description": "teoria della psicologia dello sviluppo proposta da Abraham Maslow, che comprende un modello a cinque livelli dei bisogni umani: fisiologici, di sicurezza, di amore e appartenenza, di stima e di autorealizzazione. vedi Wikipedia: Maslow's hierarchy of needs (Q179515)"
+        },
+        "fr": {
+          "name": "hiérarchie des besoins de Maslow",
+          "description": "théorie de la psychologie du développement proposée par Abraham Maslow, qui comprend un modèle à cinq niveaux des besoins humains : physiologiques, de sécurité, d'amour et d'appartenance, d'estime et d'accomplissement de soi. voir Wikipedia : Maslow's hierarchy of needs (Q179515)"
+        },
+        "es": {
+          "name": "jerarquía de necesidades de Maslow",
+          "description": "teoría de la psicología del desarrollo propuesta por Abraham Maslow que comprende un modelo de cinco niveles de las necesidades humanas: fisiológicas, de seguridad, de amor y pertenencia, de estima y de autorrealización. véase Wikipedia: Maslow's hierarchy of needs (Q179515)"
+        },
+        "zh": {
+          "name": "马斯洛需求层次",
+          "description": "亚伯拉罕·马斯洛提出的发展心理学理论，包含人类需求的五层模型：生理、安全、爱与归属、尊重和自我实现。参见 Wikipedia: Maslow's hierarchy of needs (Q179515)"
+        },
+        "ar": {
+          "name": "هرم ماسلو للاحتياجات",
+          "description": "نظرية في علم نفس النمو اقترحها أبراهام ماسلو، تتضمن نموذجًا من خمسة مستويات للحاجات الإنسانية: الفسيولوجية والأمان والحب والانتماء والتقدير وتحقيق الذات. انظر Wikipedia: Maslow's hierarchy of needs (Q179515)"
+        }
+      }
     },
     {
       "name": "Dunbar's number",
       "description": "value important in sociology and anthropology. see Wikipedia: Dunbar's number (Q1137451)",
       "from": "number",
       "verb": "of",
-      "to": "Dunbar's"
+      "to": "Dunbar's",
+      "translations": {
+        "de": {
+          "name": "Dunbar-Zahl",
+          "description": "in der Soziologie und Anthropologie wichtiger Wert. siehe Wikipedia: Dunbar's number (Q1137451)"
+        },
+        "it": {
+          "name": "numero di Dunbar",
+          "description": "valore importante in sociologia e antropologia. vedi Wikipedia: Dunbar's number (Q1137451)"
+        },
+        "fr": {
+          "name": "nombre de Dunbar",
+          "description": "valeur importante en sociologie et en anthropologie. voir Wikipedia : Dunbar's number (Q1137451)"
+        },
+        "es": {
+          "name": "número de Dunbar",
+          "description": "valor importante en sociología y antropología. véase Wikipedia: Dunbar's number (Q1137451)"
+        },
+        "zh": {
+          "name": "邓巴数",
+          "description": "在社会学和人类学中具有重要意义的数值。参见 Wikipedia: Dunbar's number (Q1137451)"
+        },
+        "ar": {
+          "name": "عدد دنبار",
+          "description": "قيمة مهمة في علم الاجتماع وعلم الإنسان. انظر Wikipedia: Dunbar's number (Q1137451)"
+        }
+      }
     },
     {
       "name": "magical number",
       "from": "number",
       "verb": "kind of",
-      "to": "magical"
+      "to": "magical",
+      "translations": {
+        "de": {
+          "name": "magische Zahl"
+        },
+        "it": {
+          "name": "numero magico"
+        },
+        "fr": {
+          "name": "nombre magique"
+        },
+        "es": {
+          "name": "número mágico"
+        },
+        "zh": {
+          "name": "神奇数字"
+        },
+        "ar": {
+          "name": "رقم سحري"
+        }
+      }
     },
     {
       "name": "the magical number seven",
       "description": "1956 thesis by George Miller on working memory capacity. see Wikipedia: The Magical Number Seven, Plus or Minus Two (Q1542532)",
       "from": "seven",
       "verb": "of",
-      "to": "magical number"
+      "to": "magical number",
+      "translations": {
+        "de": {
+          "name": "die magische Zahl Sieben",
+          "description": "These von George Miller aus dem Jahr 1956 zur Kapazität des Arbeitsgedächtnisses. siehe Wikipedia: The Magical Number Seven, Plus or Minus Two (Q1542532)"
+        },
+        "it": {
+          "name": "il magico numero sette",
+          "description": "tesi del 1956 di George Miller sulla capacità della memoria di lavoro. vedi Wikipedia: The Magical Number Seven, Plus or Minus Two (Q1542532)"
+        },
+        "fr": {
+          "name": "le nombre magique sept",
+          "description": "thèse de George Miller de 1956 sur la capacité de la mémoire de travail. voir Wikipedia : The Magical Number Seven, Plus or Minus Two (Q1542532)"
+        },
+        "es": {
+          "name": "el número mágico siete",
+          "description": "tesis de 1956 de George Miller sobre la capacidad de la memoria de trabajo. véase Wikipedia: The Magical Number Seven, Plus or Minus Two (Q1542532)"
+        },
+        "zh": {
+          "name": "神奇的数字7",
+          "description": "乔治·米勒于1956年提出的关于工作记忆容量的论点。参见 Wikipedia: The Magical Number Seven, Plus or Minus Two (Q1542532)"
+        },
+        "ar": {
+          "name": "الرقم السحري سبعة",
+          "description": "أطروحة جورج ميلر عام 1956 حول سعة الذاكرة العاملة. انظر Wikipedia: The Magical Number Seven, Plus or Minus Two (Q1542532)"
+        }
+      }
     },
     {
       "name": "mental age",
       "description": "the age level at which a person performs intellectually, as measured by a standardized test",
       "from": "age",
       "verb": "kind of",
-      "to": "mental"
+      "to": "mental",
+      "translations": {
+        "de": {
+          "name": "Intelligenzalter",
+          "description": "die Altersstufe, auf der ein Mensch intellektuelle Leistungen erbringt, gemessen mit einem standardisierten Test"
+        },
+        "it": {
+          "name": "età mentale",
+          "description": "il livello di età corrispondente alle prestazioni intellettive di una persona, misurato con un test standardizzato"
+        },
+        "fr": {
+          "name": "âge mental",
+          "description": "le niveau d'âge auquel une personne réussit intellectuellement, mesuré par un test standardisé"
+        },
+        "es": {
+          "name": "edad mental",
+          "description": "el nivel de edad en el que una persona rinde intelectualmente, medido con una prueba estandarizada"
+        },
+        "zh": {
+          "name": "心理年龄",
+          "description": "以标准化测验测得的一个人智力表现所对应的年龄水平"
+        },
+        "ar": {
+          "name": "عمر عقلي",
+          "description": "مستوى العمر الذي يؤدي عنده الشخص فكريًا، كما يقيسه اختبار مقنن"
+        }
+      }
     },
     {
       "name": "chronological age",
       "description": "the actual age of a person measured in years since birth",
       "from": "age",
       "verb": "kind of",
-      "to": "chronological"
+      "to": "chronological",
+      "translations": {
+        "de": {
+          "name": "Lebensalter",
+          "description": "das tatsächliche Alter eines Menschen, gemessen in Jahren seit der Geburt"
+        },
+        "it": {
+          "name": "età cronologica",
+          "description": "l'età effettiva di una persona misurata in anni dalla nascita"
+        },
+        "fr": {
+          "name": "âge chronologique",
+          "description": "l'âge réel d'une personne, mesuré en années depuis la naissance"
+        },
+        "es": {
+          "name": "edad cronológica",
+          "description": "la edad real de una persona medida en años desde el nacimiento"
+        },
+        "zh": {
+          "name": "实足年龄",
+          "description": "一个人自出生起以年计的实际年龄"
+        },
+        "ar": {
+          "name": "عمر زمني",
+          "description": "العمر الفعلي للشخص مقيسًا بالسنوات منذ الولادة"
+        }
+      }
     },
     {
       "name": "Weber fraction",
       "description": "the constant ratio of the just-noticeable difference to the magnitude of the original stimulus",
       "from": "fraction",
       "verb": "of",
-      "to": "Weber (psychology)"
+      "to": "Weber (psychology)",
+      "translations": {
+        "de": {
+          "name": "Weber-Quotient",
+          "description": "das konstante Verhältnis der Unterschiedsschwelle zur Größe des Ausgangsreizes"
+        },
+        "it": {
+          "name": "frazione di Weber",
+          "description": "il rapporto costante tra la differenza appena percettibile e la grandezza dello stimolo originale"
+        },
+        "fr": {
+          "name": "fraction de Weber",
+          "description": "le rapport constant entre la différence juste perceptible et la grandeur du stimulus initial"
+        },
+        "es": {
+          "name": "fracción de Weber",
+          "description": "la razón constante entre la diferencia apenas perceptible y la magnitud del estímulo original"
+        },
+        "zh": {
+          "name": "韦伯分数",
+          "description": "最小可觉差与原始刺激大小之间的恒定比值"
+        },
+        "ar": {
+          "name": "كسر ويبر",
+          "description": "النسبة الثابتة بين أدنى فرق محسوس ومقدار المثير الأصلي"
+        }
+      }
     },
     {
       "name": "stimulus intensity",
       "description": "the physical magnitude of a stimulus presented to a sense organ",
       "from": "intensity",
       "verb": "of",
-      "to": "stimulus"
+      "to": "stimulus",
+      "translations": {
+        "de": {
+          "name": "Reizintensität",
+          "description": "die physikalische Größe eines Reizes, der einem Sinnesorgan dargeboten wird"
+        },
+        "it": {
+          "name": "intensità dello stimolo",
+          "description": "la grandezza fisica di uno stimolo presentato a un organo di senso"
+        },
+        "fr": {
+          "name": "intensité du stimulus",
+          "description": "la grandeur physique d'un stimulus présenté à un organe sensoriel"
+        },
+        "es": {
+          "name": "intensidad del estímulo",
+          "description": "la magnitud física de un estímulo presentado a un órgano sensorial"
+        },
+        "zh": {
+          "name": "刺激强度",
+          "description": "呈现给感觉器官的刺激的物理大小"
+        },
+        "ar": {
+          "name": "شدة المثير",
+          "description": "المقدار الفيزيائي لمثير يُعرض على عضو حسي"
+        }
+      }
     },
     {
       "name": "perceived intensity",
       "description": "the subjective magnitude of a sensation as experienced by a person",
       "from": "intensity",
       "verb": "kind of",
-      "to": "perceived"
+      "to": "perceived",
+      "translations": {
+        "de": {
+          "name": "wahrgenommene Intensität",
+          "description": "die subjektive Größe einer Empfindung, wie ein Mensch sie erlebt"
+        },
+        "it": {
+          "name": "intensità percepita",
+          "description": "la grandezza soggettiva di una sensazione così come la vive una persona"
+        },
+        "fr": {
+          "name": "intensité perçue",
+          "description": "la grandeur subjective d'une sensation telle qu'une personne la ressent"
+        },
+        "es": {
+          "name": "intensidad percibida",
+          "description": "la magnitud subjetiva de una sensación tal como la experimenta una persona"
+        },
+        "zh": {
+          "name": "感知强度",
+          "description": "人所体验到的感觉的主观大小"
+        },
+        "ar": {
+          "name": "شدة مدركة",
+          "description": "المقدار الذاتي لإحساس كما يختبره الشخص"
+        }
+      }
     },
     {
       "name": "scaling constant",
       "description": "a constant of proportionality relating a sensation to the physical stimulus that produces it",
       "from": "constant",
       "verb": "kind of",
-      "to": "scaling"
+      "to": "scaling",
+      "translations": {
+        "de": {
+          "name": "Skalierungskonstante",
+          "description": "eine Proportionalitätskonstante, die eine Empfindung mit dem physikalischen Reiz verknüpft, der sie hervorruft"
+        },
+        "it": {
+          "name": "costante di scala",
+          "description": "una costante di proporzionalità che mette in relazione una sensazione con lo stimolo fisico che la produce"
+        },
+        "fr": {
+          "name": "constante d'échelle",
+          "description": "une constante de proportionnalité qui relie une sensation au stimulus physique qui la produit"
+        },
+        "es": {
+          "name": "constante de escala",
+          "description": "una constante de proporcionalidad que relaciona una sensación con el estímulo físico que la produce"
+        },
+        "zh": {
+          "name": "标度常数",
+          "description": "把感觉与产生它的物理刺激联系起来的比例常数"
+        },
+        "ar": {
+          "name": "ثابت التحجيم",
+          "description": "ثابت تناسب يربط الإحساس بالمثير الفيزيائي الذي يُحدثه"
+        }
+      }
     },
     {
       "name": "Stevens exponent",
       "description": "the exponent in Stevens' power law that depends on the type of stimulus being judged",
       "from": "exponent",
       "verb": "of",
-      "to": "Stevens"
+      "to": "Stevens",
+      "translations": {
+        "de": {
+          "name": "Stevens-Exponent",
+          "description": "der Exponent im stevensschen Potenzgesetz, der von der Art des beurteilten Reizes abhängt"
+        },
+        "it": {
+          "name": "esponente di Stevens",
+          "description": "l'esponente della legge di potenza di Stevens, che dipende dal tipo di stimolo valutato"
+        },
+        "fr": {
+          "name": "exposant de Stevens",
+          "description": "l'exposant de la loi de puissance de Stevens, qui dépend du type de stimulus évalué"
+        },
+        "es": {
+          "name": "exponente de Stevens",
+          "description": "el exponente de la ley de potencias de Stevens, que depende del tipo de estímulo que se juzga"
+        },
+        "zh": {
+          "name": "史蒂文斯指数",
+          "description": "史蒂文斯幂定律中的指数，取决于所判断刺激的类型"
+        },
+        "ar": {
+          "name": "أس ستيفنز",
+          "description": "الأس في قانون القوة لستيفنز، ويتوقف على نوع المثير الذي يُقدَّر"
+        }
+      }
     },
     {
       "name": "raw score",
       "description": "an original measurement or test result before it is converted to a standardized score",
       "from": "score",
       "verb": "kind of",
-      "to": "raw"
+      "to": "raw",
+      "translations": {
+        "de": {
+          "name": "Rohwert",
+          "description": "ein ursprünglicher Messwert oder ein Testergebnis, bevor es in einen standardisierten Wert umgerechnet wird"
+        },
+        "it": {
+          "name": "punteggio grezzo",
+          "description": "una misura o un risultato di un test originale, prima della conversione in un punteggio standardizzato"
+        },
+        "fr": {
+          "name": "score brut",
+          "description": "une mesure ou un résultat de test d'origine, avant sa conversion en score standardisé"
+        },
+        "es": {
+          "name": "puntuación directa",
+          "description": "una medición o un resultado de prueba original antes de convertirlo en una puntuación estandarizada"
+        },
+        "zh": {
+          "name": "原始分数",
+          "description": "转换为标准化分数之前的原始测量值或测验结果"
+        },
+        "ar": {
+          "name": "درجة خام",
+          "description": "قياس أو نتيجة اختبار أصلية قبل تحويلها إلى درجة معيارية"
+        }
+      }
     },
     {
       "name": "standard score",
       "description": "the number of standard deviations by which a raw score lies above or below the mean",
       "from": "score",
       "verb": "kind of",
-      "to": "standard"
+      "to": "standard",
+      "translations": {
+        "de": {
+          "name": "Standardwert",
+          "description": "die Anzahl der Standardabweichungen, um die ein Rohwert über oder unter dem Mittelwert liegt"
+        },
+        "it": {
+          "name": "punteggio standard",
+          "description": "il numero di deviazioni standard di cui un punteggio grezzo si trova al di sopra o al di sotto della media"
+        },
+        "fr": {
+          "name": "score standard",
+          "description": "le nombre d'écarts types dont un score brut se situe au-dessus ou au-dessous de la moyenne"
+        },
+        "es": {
+          "name": "puntuación estándar",
+          "description": "el número de desviaciones estándar que una puntuación directa está por encima o por debajo de la media"
+        },
+        "zh": {
+          "name": "标准分数",
+          "description": "原始分数高于或低于均值的标准差个数"
+        },
+        "ar": {
+          "name": "درجة قياسية",
+          "description": "عدد الانحرافات المعيارية التي تقع بها الدرجة الخام فوق المتوسط أو دونه"
+        }
+      }
     },
     {
       "name": "standard deviation",
@@ -2023,7 +5805,33 @@
           "name": "Q1860557",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Selbstkonzept",
+          "description": "die inneren Überzeugungen einer Person über sich selbst"
+        },
+        "it": {
+          "name": "concetto di sé",
+          "description": "le convinzioni interiori di una persona su sé stessa"
+        },
+        "fr": {
+          "name": "concept de soi",
+          "description": "les croyances intérieures d'une personne sur elle-même"
+        },
+        "es": {
+          "name": "autoconcepto",
+          "description": "las creencias internas de una persona sobre sí misma"
+        },
+        "zh": {
+          "name": "自我概念",
+          "description": "一个人对自己的内在信念"
+        },
+        "ar": {
+          "name": "مفهوم الذات",
+          "description": "معتقدات الشخص الداخلية عن نفسه"
+        }
+      }
     },
     {
       "name": "self-esteem",
@@ -2040,7 +5848,33 @@
           "name": "Q10981881",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Selbstwertgefühl",
+          "description": "Begriff der Psychologie für die gesamte emotionale Bewertung des eigenen Werts durch eine Person"
+        },
+        "it": {
+          "name": "autostima",
+          "description": "termine usato in psicologia per indicare la valutazione emotiva complessiva che una persona dà del proprio valore"
+        },
+        "fr": {
+          "name": "estime de soi",
+          "description": "terme utilisé en psychologie pour désigner l'évaluation émotionnelle globale qu'une personne fait de sa propre valeur"
+        },
+        "es": {
+          "name": "autoestima",
+          "description": "término usado en psicología para reflejar la evaluación emocional global que una persona hace de su propio valor"
+        },
+        "zh": {
+          "name": "自尊",
+          "description": "心理学术语，指一个人对自身价值的总体情感评价"
+        },
+        "ar": {
+          "name": "تقدير الذات",
+          "description": "مصطلح يُستخدم في علم النفس للدلالة على التقييم العاطفي الشامل الذي يجريه الشخص لقيمته الذاتية"
+        }
+      }
     },
     {
       "from": "self-concept",
@@ -2237,7 +6071,33 @@
           "name": "Q198827",
           "type": "wikidata"
         }
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Selbstverwirklichung",
+          "description": "Begriff, der in verschiedenen psychologischen Theorien verwendet wird"
+        },
+        "it": {
+          "name": "autorealizzazione",
+          "description": "termine usato in diverse teorie psicologiche"
+        },
+        "fr": {
+          "name": "accomplissement de soi",
+          "description": "terme utilisé dans diverses théories psychologiques"
+        },
+        "es": {
+          "name": "autorrealización",
+          "description": "término usado en diversas teorías psicológicas"
+        },
+        "zh": {
+          "name": "自我实现",
+          "description": "多种心理学理论中使用的术语"
+        },
+        "ar": {
+          "name": "تحقيق الذات",
+          "description": "مصطلح مستخدم في نظريات نفسية مختلفة"
+        }
+      }
     },
     {
       "from": "self-actualization",
@@ -2254,7 +6114,33 @@
       "assigned": [
         "mental age",
         "chronological age"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition des Intelligenzquotienten",
+          "description": "der ursprüngliche Quotienten-IQ nach Stern: das in einem Test erreichte Intelligenzalter geteilt durch das tatsächliche Alter eines Kindes, multipliziert mit 100; moderne Tests verwenden stattdessen einen Abweichungswert"
+        },
+        "it": {
+          "name": "definizione del quoziente d'intelligenza",
+          "description": "il QI originale di Stern come rapporto: l'età mentale raggiunta in un test divisa per l'età effettiva di un bambino, moltiplicata per 100; i test moderni usano invece un punteggio di deviazione"
+        },
+        "fr": {
+          "name": "définition du quotient intellectuel",
+          "description": "le QI originel de Stern sous forme de rapport : l'âge mental atteint dans un test divisé par l'âge réel d'un enfant, multiplié par 100 ; les tests modernes utilisent plutôt un score d'écart"
+        },
+        "es": {
+          "name": "definición del cociente intelectual",
+          "description": "el CI original de Stern como cociente: la edad mental alcanzada en una prueba dividida por la edad real de un niño, multiplicada por 100; las pruebas modernas usan en su lugar una puntuación de desviación"
+        },
+        "zh": {
+          "name": "智商的定义",
+          "description": "斯特恩最初的比率智商：测验中达到的心理年龄除以儿童的实际年龄，再乘以100；现代测验改用离差分数"
+        },
+        "ar": {
+          "name": "تعريف حاصل الذكاء",
+          "description": "حاصل الذكاء النسبي الأصلي عند شتيرن: العمر العقلي الذي يبلغه الطفل في اختبار مقسومًا على عمره الفعلي ومضروبًا في 100؛ وتستخدم الاختبارات الحديثة بدلًا منه درجة انحرافية"
+        }
+      }
     },
     {
       "name": "Weber's law",
@@ -2264,7 +6150,33 @@
       "assigned": [
         "Weber fraction",
         "stimulus intensity"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "webersches Gesetz",
+          "description": "die kleinste Änderung eines Reizes, die ein Mensch bemerken kann, ist ein konstanter Bruchteil der Reizintensität, z. B. braucht ein schwereres Gewicht ein größeres zusätzliches Gewicht, damit es sich anders anfühlt"
+        },
+        "it": {
+          "name": "legge di Weber",
+          "description": "la più piccola variazione di uno stimolo che una persona riesce a notare è una frazione costante dell'intensità dello stimolo, ad es. un peso più pesante richiede un peso aggiunto maggiore per essere percepito diverso"
+        },
+        "fr": {
+          "name": "loi de Weber",
+          "description": "le plus petit changement d'un stimulus qu'une personne peut remarquer est une fraction constante de l'intensité du stimulus, p. ex. un poids plus lourd demande un poids ajouté plus grand pour paraître différent"
+        },
+        "es": {
+          "name": "ley de Weber",
+          "description": "el menor cambio de un estímulo que una persona puede notar es una fracción constante de la intensidad del estímulo, p. ej. un peso mayor necesita un peso añadido más grande para sentirse distinto"
+        },
+        "zh": {
+          "name": "韦伯定律",
+          "description": "人能察觉的刺激最小变化量是刺激强度的一个恒定比例，例如较重的物体需要增加更多的重量才能感觉到差别"
+        },
+        "ar": {
+          "name": "قانون ويبر",
+          "description": "أصغر تغير في مثير يستطيع الإنسان ملاحظته هو كسر ثابت من شدة المثير، فمثلًا يحتاج الوزن الأثقل إلى وزن مضاف أكبر ليُحَسّ بالفرق"
+        }
+      }
     },
     {
       "name": "Fechner's law",
@@ -2273,7 +6185,33 @@
       "latex": "S = k \\ln\\frac{I}{I_0}",
       "assigned": [
         "stimulus intensity"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "fechnersches Gesetz",
+          "description": "die wahrgenommene Intensität eines Reizes wächst mit dem Logarithmus seiner physikalischen Intensität, sodass gleiche Intensitätsverhältnisse als gleiche Stufen empfunden werden, z. B. die Dezibelskala der Lautheit"
+        },
+        "it": {
+          "name": "legge di Fechner",
+          "description": "l'intensità percepita di uno stimolo cresce con il logaritmo della sua intensità fisica, così che rapporti uguali di intensità sono percepiti come passi uguali, ad es. la scala in decibel del volume sonoro"
+        },
+        "fr": {
+          "name": "loi de Fechner",
+          "description": "l'intensité perçue d'un stimulus croît avec le logarithme de son intensité physique, de sorte que des rapports d'intensité égaux sont ressentis comme des pas égaux, p. ex. l'échelle en décibels de la sonie"
+        },
+        "es": {
+          "name": "ley de Fechner",
+          "description": "la intensidad percibida de un estímulo crece con el logaritmo de su intensidad física, de modo que razones iguales de intensidad se perciben como pasos iguales, p. ej. la escala de decibelios de la sonoridad"
+        },
+        "zh": {
+          "name": "费希纳定律",
+          "description": "刺激的感知强度随其物理强度的对数增长，因此相等的强度比被感受为相等的级差，例如响度的分贝标度"
+        },
+        "ar": {
+          "name": "قانون فخنر",
+          "description": "تزداد الشدة المدركة لمثير مع لوغاريتم شدته الفيزيائية، فتُحَسّ النسب المتساوية في الشدة خطواتٍ متساوية، مثل مقياس الديسيبل لعلو الصوت"
+        }
+      }
     },
     {
       "name": "Stevens' power law",
@@ -2283,7 +6221,33 @@
       "assigned": [
         "stimulus intensity",
         "Stevens exponent"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "stevenssches Potenzgesetz",
+          "description": "die wahrgenommene Intensität eines Reizes ist eine Potenz seiner physikalischen Intensität mit einem Exponenten, der vom Sinn abhängt, z. B. unter 1 für die Helligkeit und über 1 für einen Stromschlag"
+        },
+        "it": {
+          "name": "legge di potenza di Stevens",
+          "description": "l'intensità percepita di uno stimolo è una potenza della sua intensità fisica, con un esponente che dipende dal senso, ad es. inferiore a 1 per la luminosità e superiore a 1 per la scossa elettrica"
+        },
+        "fr": {
+          "name": "loi de puissance de Stevens",
+          "description": "l'intensité perçue d'un stimulus est une puissance de son intensité physique, avec un exposant qui dépend du sens, p. ex. inférieur à 1 pour la luminosité et supérieur à 1 pour le choc électrique"
+        },
+        "es": {
+          "name": "ley de potencias de Stevens",
+          "description": "la intensidad percibida de un estímulo es una potencia de su intensidad física con un exponente que depende del sentido, p. ej. menor que 1 para el brillo y mayor que 1 para la descarga eléctrica"
+        },
+        "zh": {
+          "name": "史蒂文斯幂定律",
+          "description": "刺激的感知强度是其物理强度的幂，指数取决于感觉通道，例如亮度小于1，电击大于1"
+        },
+        "ar": {
+          "name": "قانون القوة لستيفنز",
+          "description": "الشدة المدركة لمثير هي قوة أُسّية لشدته الفيزيائية بأسٍّ يتوقف على الحاسة، مثلًا أقل من 1 للسطوع وأكبر من 1 للصدمة الكهربائية"
+        }
+      }
     },
     {
       "name": "definition of standard score",
@@ -2294,7 +6258,33 @@
         "raw score",
         "mean",
         "standard deviation"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Definition des Standardwerts",
+          "description": "ein Testergebnis, ausgedrückt als Anzahl der Standardabweichungen über oder unter dem Mittelwert der Referenzgruppe, sodass die Ergebnisse verschiedener Tests verglichen werden können"
+        },
+        "it": {
+          "name": "definizione del punteggio standard",
+          "description": "un risultato di un test espresso come numero di deviazioni standard al di sopra o al di sotto della media del gruppo di riferimento, così che i risultati di test diversi possano essere confrontati"
+        },
+        "fr": {
+          "name": "définition du score standard",
+          "description": "un résultat de test exprimé en nombre d'écarts types au-dessus ou au-dessous de la moyenne du groupe de référence, afin de pouvoir comparer les résultats de tests différents"
+        },
+        "es": {
+          "name": "definición de la puntuación estándar",
+          "description": "un resultado de prueba expresado como el número de desviaciones estándar por encima o por debajo de la media del grupo de referencia, de modo que se puedan comparar los resultados de pruebas distintas"
+        },
+        "zh": {
+          "name": "标准分数的定义",
+          "description": "以高于或低于参照群体均值的标准差个数表示的测验结果，使不同测验的结果可以相互比较"
+        },
+        "ar": {
+          "name": "تعريف الدرجة القياسية",
+          "description": "نتيجة اختبار يُعبَّر عنها بعدد الانحرافات المعيارية فوق متوسط المجموعة المرجعية أو دونه، بحيث يمكن مقارنة نتائج الاختبارات المختلفة"
+        }
+      }
     }
   ],
   "sources": [
@@ -2304,7 +6294,33 @@
     },
     {
       "name": "psychology reference data",
-      "description": "commonly cited estimates from psychology research used as reference values"
+      "description": "commonly cited estimates from psychology research used as reference values",
+      "translations": {
+        "de": {
+          "name": "Referenzdaten der Psychologie",
+          "description": "häufig zitierte Schätzwerte aus der psychologischen Forschung, die als Referenzwerte dienen"
+        },
+        "it": {
+          "name": "dati di riferimento di psicologia",
+          "description": "stime comunemente citate della ricerca psicologica, usate come valori di riferimento"
+        },
+        "fr": {
+          "name": "données de référence de psychologie",
+          "description": "estimations couramment citées de la recherche en psychologie, utilisées comme valeurs de référence"
+        },
+        "es": {
+          "name": "datos de referencia de psicología",
+          "description": "estimaciones citadas con frecuencia de la investigación en psicología, usadas como valores de referencia"
+        },
+        "zh": {
+          "name": "心理学参考数据",
+          "description": "心理学研究中常被引用、用作参考值的估计值"
+        },
+        "ar": {
+          "name": "بيانات مرجعية في علم النفس",
+          "description": "تقديرات شائعة الاستشهاد من أبحاث علم النفس تُستخدم قيمًا مرجعية"
+        }
+      }
     }
   ],
   "values": [

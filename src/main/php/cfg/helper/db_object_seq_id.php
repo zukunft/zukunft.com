@@ -844,7 +844,8 @@ class db_object_seq_id extends db_object
         // read the database values to be able to check if something has been changed;
         // done first, because it needs to be done for user and general object values
         $db_rec = clone $this;
-        $db_rec->reset();
+        // with the user, because the mapper compares it with the user of the row e.g. of a cached config
+        $db_rec->reset(true);
         if ($db_rec->load_by_id($this->id(), $msg) != $this->id()) {
             $msg->add(msg_id::FAILED_RELOAD_CLASS, [
                 msg_id::VAR_CLASS_NAME => $class_name
@@ -1136,14 +1137,9 @@ class db_object_seq_id extends db_object
         $qp->sql = $qp_func->sql . ' ' . $sql . ';';
         $qp->par = $fvt_lst_out->values();
 
-        // create the function call
-        $qp->call_sql = ' ' . sql::SELECT . ' ' . $qp_func->name . ' (';
-
-        $call_val_str = $fvt_lst_out->par_sql($sc);
-
-        $qp->call_sql .= $call_val_str . ');';
-
-        return $qp;
+        // create the prepared function call
+        // the values e.g. the stored name are given by pg_execute and never become part of the sql (sql injection)
+        return $sc->sql_call($qp, $qp_func->name, $fvt_lst_out);
     }
 
     /**
@@ -1455,9 +1451,9 @@ class db_object_seq_id extends db_object
         } else {
             $qp->sql = $sc->create_sql_update(
                 $this->id_field(), $this->id(), $fvt_lst);
-            // use the sql creator parameters because create_sql_update
-            // has added the where id at the end of the parameter list
-            $qp->par = $sc->get_par();
+            // the ids of the types like for the insert and not their names e.g. of the job status, and at the end
+            // the where id that create_sql_update has added
+            $qp->par = [...$fvt_lst->db_values(), $this->id()];
         }
 
         return $qp;

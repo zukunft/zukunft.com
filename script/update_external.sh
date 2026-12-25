@@ -3,7 +3,7 @@
 
 # must be in current project directory
 # e.g. /home/user/PhpProjects/zukunft.com
-# prepare once with: chmod 777 update_external.sh
+# prepare once with: chmod u+x update_external.sh
 CURRENT_DIR=$(pwd)
 
 if [[ "$CURRENT_DIR" == */zukunft.com ]]; then

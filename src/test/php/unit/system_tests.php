@@ -36,6 +36,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\test\php\const\triple_names;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
+include_once paths::API_OBJECT . 'controller.php';
 include_once paths::SERVICE . 'config.php';
 include_once paths::MODEL_GROUP . 'group.php';
 include_once paths::MODEL_LOG . 'change.php';
@@ -76,6 +77,7 @@ include_once test_paths::UTILS . 'test_cleanup.php';
 include_once test_paths::CONST . 'files.php';
 
 use Zukunft\ZukunftCom\main\php\service\config;
+use Zukunft\ZukunftCom\main\php\api\controller;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\const\def;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
@@ -116,6 +118,7 @@ use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\const\refs;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
+use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\test\php\const\word_names;
 use Zukunft\ZukunftCom\test\php\create\test_components;
 use Zukunft\ZukunftCom\test\php\create\test_figures;
@@ -144,6 +147,11 @@ class system_tests
 {
 
     // use path that does not need to be included
+    // the text of an error answer of an api for the user e.g. of api/config
+    const string TV_API_ERROR = 'System Test config not loaded';
+    // the id in the answer of a saved change e.g. of a view
+    const int TV_API_ID = 47;
+
     const array PATH_NO_INCLUDE = [
         'PgSql\Connection',
         'Zukunft\ZukunftCom\main\php\cfg\const\paths',
@@ -601,6 +609,52 @@ class system_tests
         $created_sql = $log_lst->load_sql($db_con)->sql;
         $expected_sql = $t->file('db/sys_log/sys_log_list_mysql.sql');
         $t->assert('sys_log_list->load_sql by id for MySQL', $lib->trim($created_sql), $lib->trim($expected_sql));
+
+        $t->subheader($ts . 'api message check');
+
+        // the error answer of controller::get_response has no header, but its text for the user e.g. for config::load
+        $test_name = 'the error answer of an api without header gives its text to the caller';
+        $ctrl = new controller();
+        $err_body = $ctrl->check_api_msg([json_fields::MSG => self::TV_API_ERROR]);
+        $err_txt = $err_body[json_fields::MSG] ?? '';
+        $t->assert($test_name, $err_txt, self::TV_API_ERROR);
+        // negative: the body of an answer with header is the part of the body key, not the complete answer
+        $test_name = '... but of an answer with header only its body';
+        $ok_body = $ctrl->check_api_msg([json_fields::BODY => [json_fields::MSG => self::TV_API_ERROR]], json_fields::BODY);
+        $ok_txt = $ok_body[json_fields::MSG] ?? '';
+        $t->assert($test_name, $ok_txt, self::TV_API_ERROR);
+        // the answer of a saved change has only the id and no header (controller::curl_response)
+        $test_name = 'the id answer of a saved change has no header by design';
+        $id_ans = [json_fields::API_TIME => [], url_var::ID => self::TV_API_ID];
+        $t->assert($test_name, $ctrl->is_answer_without_header($id_ans), true);
+        $test_name = '... and gives the id to the caller';
+        $id_body = $ctrl->check_api_msg($id_ans);
+        $t->assert($test_name, $id_body[url_var::ID] ?? 0, self::TV_API_ID);
+        $test_name = '... like the error answer';
+        $t->assert($test_name, $ctrl->is_answer_without_header([json_fields::MSG => self::TV_API_ERROR]), true);
+        // the answer of an object api e.g. the triple of an id is the object without header
+        $test_name = 'the object of an object api has no header by design';
+        $obj_ans = [url_var::ID => self::TV_API_ID, json_fields::NAME => self::TV_API_ERROR];
+        $t->assert($test_name, $ctrl->is_answer_without_header($obj_ans), true);
+        // the answer of a value list with each phrase once e.g. a paged list with next_page
+        $test_name = '... and the value list with each phrase once';
+        $phr_ans = [json_fields::PHRASES => [], json_fields::NEXT_PAGE => true];
+        $t->assert($test_name, $ctrl->is_answer_without_header($phr_ans), true);
+        // negative: an answer without id, list, message or phrases needs a header, so its missing header is still reported
+        $test_name = '... but not an answer without an id';
+        $name_ans = [json_fields::NAME => self::TV_API_ERROR];
+        $t->assert($test_name, $ctrl->is_answer_without_header($name_ans), false);
+        // a list api e.g. wordList answers with a json list of the objects without header
+        $test_name = 'the json list of a list api has no header by design';
+        $lst_ans = [[url_var::ID => self::TV_API_ID, json_fields::NAME => self::TV_API_ERROR]];
+        $t->assert($test_name, $ctrl->is_answer_without_header($lst_ans), true);
+        $test_name = '... and gives the list to the caller';
+        $t->assert($test_name, $ctrl->check_api_msg($lst_ans), $lst_ans);
+        $test_name = '... also if the list is empty';
+        $t->assert($test_name, $ctrl->is_answer_without_header([]), true);
+        // negative: the fields of an object without header are named in the warning, so the api can be found
+        $test_name = 'the warning about a missing header names the fields of the answer';
+        $t->assert_text_contains($test_name, $ctrl->header_missing_text($name_ans), json_fields::NAME);
 
         /*
          * system log frontend API tests

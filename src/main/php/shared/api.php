@@ -61,19 +61,20 @@ class api
     const string MAIN_SCRIPT_EXT = self::SCRIPT_PATH_NAME . 'view.php';
     const string MAIN_SCRIPT = self::SCRIPT_PATH . 'view.php';
     const string ABOUT_SCRIPT = self::SCRIPT_PATH . 'about.php';
-    const string PRIVACY_SCRIPT = self::SCRIPT_PATH . 'privacy_policy.html';
     // shows a markdown document of /docs/ as html (see http/docs.php)
     const string DOCS_SCRIPT = self::SCRIPT_PATH . 'docs.php';
     // the server admin page has its own authentication (see http/server_admin.php)
     const string SERVER_ADMIN_SCRIPT = self::SCRIPT_PATH . 'server_admin.php';
     // creates the pdf of the posted data of the calculator editor (see http/calculator_pdf.php)
     const string CALCULATOR_PDF_SCRIPT = self::SCRIPT_PATH . 'calculator_pdf.php';
-    const string FIND_SCRIPT = self::MAIN_SCRIPT . url_var::PAR . url_var::MASK . url_var::EQ . views::WORD_FIND_ID;
-    const string LOGIN_SCRIPT = self::MAIN_SCRIPT . url_var::PAR . url_var::MASK . url_var::EQ . views::LOGIN_ID;
-    const string SIGNUP_SCRIPT = self::MAIN_SCRIPT . url_var::PAR . url_var::MASK . url_var::EQ . views::SIGNUP_ID;
-    const string LOGIN_ACTIVATE_SCRIPT = self::MAIN_SCRIPT . url_var::PAR . url_var::MASK . url_var::EQ . views::LOGIN_ACTIVATE_ID;
-    const string LOGOUT_SCRIPT = self::MAIN_SCRIPT . url_var::PAR . url_var::MASK . url_var::EQ . views::LOGOUT_ID;
-    const string RESET_SCRIPT = self::MAIN_SCRIPT . url_var::PAR . url_var::MASK . url_var::EQ . views::LOGIN_RESET_ID;
+    // with the code id of the view, so that the url is the same on every pod; a page with the view cache writes the
+    // id of its pod (see html_base::view_url)
+    const string FIND_SCRIPT = self::MAIN_SCRIPT . url_var::PAR . url_var::MASK . url_var::EQ . views::WORD_FIND;
+    const string LOGIN_SCRIPT = self::MAIN_SCRIPT . url_var::PAR . url_var::MASK . url_var::EQ . views::LOGIN;
+    const string SIGNUP_SCRIPT = self::MAIN_SCRIPT . url_var::PAR . url_var::MASK . url_var::EQ . views::SIGNUP;
+    const string LOGIN_ACTIVATE_SCRIPT = self::MAIN_SCRIPT . url_var::PAR . url_var::MASK . url_var::EQ . views::LOGIN_ACTIVATE;
+    const string LOGOUT_SCRIPT = self::MAIN_SCRIPT . url_var::PAR . url_var::MASK . url_var::EQ . views::LOGOUT;
+    const string RESET_SCRIPT = self::MAIN_SCRIPT . url_var::PAR . url_var::MASK . url_var::EQ . views::LOGIN_RESET;
 
     // the http header name of the per session anti csrf token that must be sent with every
     // api write call of a session (see server_guard::csrf_token_valid)
@@ -111,15 +112,15 @@ class api
     const string RESET_FORWARD = DIRECTORY_SEPARATOR . 'reset';
     const string LOGOUT_FORWARD = DIRECTORY_SEPARATOR . 'logout';
     const string FIND_FORWARD = DIRECTORY_SEPARATOR . 'find';
-    // the view that each static forward page in the docroot opens; the test run rewrites a page
-    // if its view id has changed (see html_base::forward_page and base_ui_tests)
+    // the code id of the view that each static forward page in the docroot opens, which is the same on every pod;
+    // the test run writes the pages (see html_base::forward_page and base_ui_tests)
     const array FORWARD_VIEWS = [
-        self::LOGIN_FORWARD => views::LOGIN_ID,
-        self::SIGNUP_FORWARD => views::SIGNUP_ID,
-        self::LOGIN_ACTIVATE_FORWARD => views::LOGIN_ACTIVATE_ID,
-        self::LOGOUT_FORWARD => views::LOGOUT_ID,
-        self::FIND_FORWARD => views::WORD_FIND_ID,
-        self::SETTINGS_REL => views::SYSTEM_CONFIG_ID,
+        self::LOGIN_FORWARD => views::LOGIN,
+        self::SIGNUP_FORWARD => views::SIGNUP,
+        self::LOGIN_ACTIVATE_FORWARD => views::LOGIN_ACTIVATE,
+        self::LOGOUT_FORWARD => views::LOGOUT,
+        self::FIND_FORWARD => views::WORD_FIND,
+        self::SETTINGS_REL => views::SYSTEM_CONFIG,
     ];
     const string URL_DEV = THIS_URL . api::MAIN_SCRIPT_EXT . url_var::PAR . url_var::MASK . url_var::EQ;
 
@@ -221,6 +222,16 @@ class api
         if ($msg_ok) {
             if (array_key_exists($body_key, $api_msg)) {
                 $body = $api_msg[$body_key];
+            } elseif (array_is_list($api_msg)) {
+                // a list api e.g. wordList sends the json list of the objects without header
+                $body = $api_msg;
+            } elseif (array_key_exists(json_fields::MSG, $api_msg)) {
+                // the error answer of controller::get_response has no header, and the caller shows its text
+                $body = $api_msg;
+            } elseif (array_key_exists(url_var::ID, $api_msg)
+                and array_diff(array_keys($api_msg), [url_var::ID, json_fields::API_TIME]) == []) {
+                // the answer of a saved change has only the id and no header (controller::curl_response)
+                $body = $api_msg;
             } else {
                 // TODO Prio 3 activate next line and avoid these cases
                 // $msg_ok = false;

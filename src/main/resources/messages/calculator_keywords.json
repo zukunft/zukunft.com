@@ -10,19 +10,123 @@
   "words": [
     {
       "name": "calculator",
-      "description": "a page that calculates results from the inputs of the user for one initial phrase e.g. a PV installation"
+      "description": "a page that calculates results from the inputs of the user for one initial phrase e.g. a PV installation",
+      "translations": {
+        "de": {
+          "name": "calculator",
+          "description": "eine Seite, die aus den Eingaben des Benutzers Ergebnisse für eine Ausgangsphrase berechnet, z. B. eine PV-Anlage"
+        },
+        "it": {
+          "name": "calculator",
+          "description": "una pagina che calcola i risultati dai dati inseriti dall'utente per una frase iniziale, ad es. un impianto fotovoltaico"
+        },
+        "fr": {
+          "name": "calculator",
+          "description": "une page qui calcule des résultats à partir des saisies de l'utilisateur pour une phrase initiale, p. ex. une installation photovoltaïque"
+        },
+        "es": {
+          "name": "calculator",
+          "description": "una página que calcula resultados a partir de las entradas del usuario para una frase inicial, p. ej. una instalación fotovoltaica"
+        },
+        "zh": {
+          "name": "calculator",
+          "description": "根据用户的输入为一个初始短语计算结果的页面，例如一套光伏装置"
+        },
+        "ar": {
+          "name": "calculator",
+          "description": "صفحة تحسب النتائج من مدخلات المستخدم لعبارة أولية واحدة، مثلًا منشأة كهروضوئية"
+        }
+      }
     },
     {
       "name": "hint",
-      "description": "a short help text shown next to or below a label"
+      "description": "a short help text shown next to or below a label",
+      "translations": {
+        "de": {
+          "name": "hint",
+          "description": "ein kurzer Hilfetext, der neben oder unter einer Beschriftung angezeigt wird"
+        },
+        "it": {
+          "name": "hint",
+          "description": "un breve testo di aiuto mostrato accanto o sotto un'etichetta"
+        },
+        "fr": {
+          "name": "hint",
+          "description": "un court texte d'aide affiché à côté ou en dessous d'un libellé"
+        },
+        "es": {
+          "name": "hint",
+          "description": "un breve texto de ayuda que se muestra junto a una etiqueta o debajo de ella"
+        },
+        "zh": {
+          "name": "hint",
+          "description": "显示在标签旁边或下方的简短帮助文本"
+        },
+        "ar": {
+          "name": "hint",
+          "description": "نص مساعدة قصير يُعرض بجانب تسمية أو أسفلها"
+        }
+      }
     },
     {
       "name": "highlight",
-      "description": "a mark that makes an item stand out e.g. a key row of a result table"
+      "description": "a mark that makes an item stand out e.g. a key row of a result table",
+      "translations": {
+        "de": {
+          "name": "highlight",
+          "description": "eine Markierung, die ein Element hervorhebt, z. B. eine Schlüsselzeile einer Ergebnistabelle"
+        },
+        "it": {
+          "name": "highlight",
+          "description": "un contrassegno che fa risaltare un elemento, ad es. una riga chiave di una tabella dei risultati"
+        },
+        "fr": {
+          "name": "highlight",
+          "description": "une marque qui fait ressortir un élément, p. ex. une ligne clé d'un tableau de résultats"
+        },
+        "es": {
+          "name": "highlight",
+          "description": "una marca que hace destacar un elemento, p. ej. una fila clave de una tabla de resultados"
+        },
+        "zh": {
+          "name": "highlight",
+          "description": "使某一项突出显示的标记，例如结果表中的关键行"
+        },
+        "ar": {
+          "name": "highlight",
+          "description": "علامة تُبرز عنصرًا، مثلًا صفًا رئيسيًا في جدول النتائج"
+        }
+      }
     },
     {
       "name": "sign",
-      "description": "whether a number is positive or negative"
+      "description": "whether a number is positive or negative",
+      "translations": {
+        "de": {
+          "name": "sign",
+          "description": "ob eine Zahl positiv oder negativ ist"
+        },
+        "it": {
+          "name": "sign",
+          "description": "se un numero è positivo o negativo"
+        },
+        "fr": {
+          "name": "sign",
+          "description": "si un nombre est positif ou négatif"
+        },
+        "es": {
+          "name": "sign",
+          "description": "si un número es positivo o negativo"
+        },
+        "zh": {
+          "name": "sign",
+          "description": "一个数字是正数还是负数"
+        },
+        "ar": {
+          "name": "sign",
+          "description": "ما إذا كان العدد موجبًا أم سالبًا"
+        }
+      }
     },
     {
       "name": "source"
@@ -40,7 +144,27 @@
       "name": "input"
     },
     {
-      "name": "assumption"
+      "name": "assumption",
+      "translations": {
+        "de": {
+          "name": "assumption"
+        },
+        "it": {
+          "name": "assumption"
+        },
+        "fr": {
+          "name": "assumption"
+        },
+        "es": {
+          "name": "assumption"
+        },
+        "zh": {
+          "name": "assumption"
+        },
+        "ar": {
+          "name": "assumption"
+        }
+      }
     },
     {
       "name": "column"
@@ -56,23 +180,135 @@
     },
     {
       "name": "repeat",
-      "description": "an input that the user can add and remove several times e.g. one target weight per child"
+      "description": "an input that the user can add and remove several times e.g. one target weight per child",
+      "translations": {
+        "de": {
+          "name": "repeat",
+          "description": "eine Eingabe, die der Benutzer mehrmals hinzufügen und entfernen kann, z. B. eine Zielgewichtung pro Kind"
+        },
+        "it": {
+          "name": "repeat",
+          "description": "un dato inserito che l'utente può aggiungere e rimuovere più volte, ad es. una ponderazione obiettivo per ogni figlio"
+        },
+        "fr": {
+          "name": "repeat",
+          "description": "une saisie que l'utilisateur peut ajouter et supprimer plusieurs fois, p. ex. une pondération cible par enfant"
+        },
+        "es": {
+          "name": "repeat",
+          "description": "una entrada que el usuario puede añadir y quitar varias veces, p. ej. una ponderación objetivo por hijo"
+        },
+        "zh": {
+          "name": "repeat",
+          "description": "用户可以多次添加和移除的输入，例如每个子女一个目标权重"
+        },
+        "ar": {
+          "name": "repeat",
+          "description": "مُدخل يمكن للمستخدم إضافته وإزالته عدة مرات، مثلًا وزن مستهدف واحد لكل طفل"
+        }
+      }
     },
     {
-      "name": "checkbox"
+      "name": "checkbox",
+      "translations": {
+        "de": {
+          "name": "checkbox"
+        },
+        "it": {
+          "name": "checkbox"
+        },
+        "fr": {
+          "name": "checkbox"
+        },
+        "es": {
+          "name": "checkbox"
+        },
+        "zh": {
+          "name": "checkbox"
+        },
+        "ar": {
+          "name": "checkbox"
+        }
+      }
     },
     {
-      "name": "read"
+      "name": "read",
+      "translations": {
+        "de": {
+          "name": "read"
+        },
+        "it": {
+          "name": "read"
+        },
+        "fr": {
+          "name": "read"
+        },
+        "es": {
+          "name": "read"
+        },
+        "zh": {
+          "name": "read"
+        },
+        "ar": {
+          "name": "read"
+        }
+      }
     },
     {
-      "name": "only"
+      "name": "only",
+      "translations": {
+        "de": {
+          "name": "only"
+        },
+        "it": {
+          "name": "only"
+        },
+        "fr": {
+          "name": "only"
+        },
+        "es": {
+          "name": "only"
+        },
+        "zh": {
+          "name": "only"
+        },
+        "ar": {
+          "name": "only"
+        }
+      }
     },
     {
       "name": "warning"
     },
     {
       "name": "section",
-      "description": "a part of a page that can be opened and closed"
+      "description": "a part of a page that can be opened and closed",
+      "translations": {
+        "de": {
+          "name": "section",
+          "description": "ein Teil einer Seite, der geöffnet und geschlossen werden kann"
+        },
+        "it": {
+          "name": "section",
+          "description": "una parte di una pagina che può essere aperta e chiusa"
+        },
+        "fr": {
+          "name": "section",
+          "description": "une partie d'une page qui peut être ouverte et fermée"
+        },
+        "es": {
+          "name": "section",
+          "description": "una parte de una página que se puede abrir y cerrar"
+        },
+        "zh": {
+          "name": "section",
+          "description": "页面中可以展开和收起的部分"
+        },
+        "ar": {
+          "name": "section",
+          "description": "جزء من صفحة يمكن فتحه وإغلاقه"
+        }
+      }
     },
     {
       "name": "editable"
@@ -87,7 +323,27 @@
       "name": "number"
     },
     {
-      "name": "decimals"
+      "name": "decimals",
+      "translations": {
+        "de": {
+          "name": "decimals"
+        },
+        "it": {
+          "name": "decimals"
+        },
+        "fr": {
+          "name": "decimals"
+        },
+        "es": {
+          "name": "decimals"
+        },
+        "zh": {
+          "name": "decimals"
+        },
+        "ar": {
+          "name": "decimals"
+        }
+      }
     },
     {
       "name": "width"
@@ -99,34 +355,194 @@
       "name": "colour"
     },
     {
-      "name": "note"
+      "name": "note",
+      "translations": {
+        "de": {
+          "name": "note"
+        },
+        "it": {
+          "name": "note"
+        },
+        "fr": {
+          "name": "note"
+        },
+        "es": {
+          "name": "note"
+        },
+        "zh": {
+          "name": "note"
+        },
+        "ar": {
+          "name": "note"
+        }
+      }
     },
     {
-      "name": "check"
+      "name": "check",
+      "translations": {
+        "de": {
+          "name": "check"
+        },
+        "it": {
+          "name": "check"
+        },
+        "fr": {
+          "name": "check"
+        },
+        "es": {
+          "name": "check"
+        },
+        "zh": {
+          "name": "check"
+        },
+        "ar": {
+          "name": "check"
+        }
+      }
     },
     {
-      "name": "diagram"
+      "name": "diagram",
+      "translations": {
+        "de": {
+          "name": "diagram"
+        },
+        "it": {
+          "name": "diagram"
+        },
+        "fr": {
+          "name": "diagram"
+        },
+        "es": {
+          "name": "diagram"
+        },
+        "zh": {
+          "name": "diagram"
+        },
+        "ar": {
+          "name": "diagram"
+        }
+      }
     },
     {
-      "name": "file"
+      "name": "file",
+      "translations": {
+        "de": {
+          "name": "file"
+        },
+        "it": {
+          "name": "file"
+        },
+        "fr": {
+          "name": "file"
+        },
+        "es": {
+          "name": "file"
+        },
+        "zh": {
+          "name": "file"
+        },
+        "ar": {
+          "name": "file"
+        }
+      }
     },
     {
       "name": "import"
     },
     {
-      "name": "download"
+      "name": "download",
+      "translations": {
+        "de": {
+          "name": "download"
+        },
+        "it": {
+          "name": "download"
+        },
+        "fr": {
+          "name": "download"
+        },
+        "es": {
+          "name": "download"
+        },
+        "zh": {
+          "name": "download"
+        },
+        "ar": {
+          "name": "download"
+        }
+      }
     },
     {
-      "name": "printable"
+      "name": "printable",
+      "translations": {
+        "de": {
+          "name": "printable"
+        },
+        "it": {
+          "name": "printable"
+        },
+        "fr": {
+          "name": "printable"
+        },
+        "es": {
+          "name": "printable"
+        },
+        "zh": {
+          "name": "printable"
+        },
+        "ar": {
+          "name": "printable"
+        }
+      }
     },
     {
       "name": "report"
     },
     {
-      "name": "copy"
+      "name": "copy",
+      "translations": {
+        "de": {
+          "name": "copy"
+        },
+        "it": {
+          "name": "copy"
+        },
+        "fr": {
+          "name": "copy"
+        },
+        "es": {
+          "name": "copy"
+        },
+        "zh": {
+          "name": "copy"
+        },
+        "ar": {
+          "name": "copy"
+        }
+      }
     },
     {
-      "name": "save"
+      "name": "save",
+      "translations": {
+        "de": {
+          "name": "save"
+        },
+        "it": {
+          "name": "save"
+        },
+        "fr": {
+          "name": "save"
+        },
+        "es": {
+          "name": "save"
+        },
+        "zh": {
+          "name": "save"
+        },
+        "ar": {
+          "name": "save"
+        }
+      }
     },
     {
       "name": "case"
@@ -138,17 +554,103 @@
       "name": "independent"
     },
     {
-      "name": "slider"
+      "name": "slider",
+      "translations": {
+        "de": {
+          "name": "slider"
+        },
+        "it": {
+          "name": "slider"
+        },
+        "fr": {
+          "name": "slider"
+        },
+        "es": {
+          "name": "slider"
+        },
+        "zh": {
+          "name": "slider"
+        },
+        "ar": {
+          "name": "slider"
+        }
+      }
     },
     {
       "name": "preset",
-      "description": "a named set of input values that the user can apply at once"
+      "description": "a named set of input values that the user can apply at once",
+      "translations": {
+        "de": {
+          "name": "preset",
+          "description": "ein benannter Satz von Eingabewerten, den der Benutzer auf einmal anwenden kann"
+        },
+        "it": {
+          "name": "preset",
+          "description": "un insieme denominato di valori di input che l'utente può applicare in una volta sola"
+        },
+        "fr": {
+          "name": "preset",
+          "description": "un ensemble nommé de valeurs de saisie que l'utilisateur peut appliquer en une seule fois"
+        },
+        "es": {
+          "name": "preset",
+          "description": "un conjunto con nombre de valores de entrada que el usuario puede aplicar de una vez"
+        },
+        "zh": {
+          "name": "preset",
+          "description": "一组带名称的输入值，用户可以一次性应用"
+        },
+        "ar": {
+          "name": "preset",
+          "description": "مجموعة مسمّاة من قيم الإدخال يمكن للمستخدم تطبيقها دفعة واحدة"
+        }
+      }
     },
     {
-      "name": "tag"
+      "name": "tag",
+      "translations": {
+        "de": {
+          "name": "tag"
+        },
+        "it": {
+          "name": "tag"
+        },
+        "fr": {
+          "name": "tag"
+        },
+        "es": {
+          "name": "tag"
+        },
+        "zh": {
+          "name": "tag"
+        },
+        "ar": {
+          "name": "tag"
+        }
+      }
     },
     {
-      "name": "more"
+      "name": "more",
+      "translations": {
+        "de": {
+          "name": "more"
+        },
+        "it": {
+          "name": "more"
+        },
+        "fr": {
+          "name": "more"
+        },
+        "es": {
+          "name": "more"
+        },
+        "zh": {
+          "name": "more"
+        },
+        "ar": {
+          "name": "more"
+        }
+      }
     },
     {
       "name": "sources"
@@ -157,7 +659,33 @@
       "name": "argument"
     },
     {
-      "name": "verdict"
+      "name": "verdict",
+      "translations": {
+        "de": {
+          "name": "verdict",
+          "description": "die Empfehlung, die der Rechner aus den Zahlen ableitet: ja, nein oder unentschieden"
+        },
+        "it": {
+          "name": "verdict",
+          "description": "la raccomandazione che il calcolatore ricava dai numeri: sì, no o indeciso"
+        },
+        "fr": {
+          "name": "verdict",
+          "description": "la recommandation que le calculateur déduit des nombres : oui, non ou indécis"
+        },
+        "es": {
+          "name": "verdict",
+          "description": "la recomendación que la calculadora deduce de los números: sí, no o indeciso"
+        },
+        "zh": {
+          "name": "verdict",
+          "description": "计算器根据数字得出的建议：是、否或未定"
+        },
+        "ar": {
+          "name": "verdict",
+          "description": "التوصية التي تستخلصها الحاسبة من الأرقام: نعم أو لا أو غير محسوم"
+        }
+      }
     },
     {
       "name": "scale"
@@ -166,10 +694,56 @@
       "name": "difference"
     },
     {
-      "name": "cell"
+      "name": "cell",
+      "translations": {
+        "de": {
+          "name": "cell",
+          "description": "die grundlegende strukturelle und funktionelle Einheit aller Lebewesen"
+        },
+        "it": {
+          "name": "cell",
+          "description": "l'unità strutturale e funzionale di base di tutti gli organismi viventi"
+        },
+        "fr": {
+          "name": "cell",
+          "description": "l'unité structurelle et fonctionnelle de base de tous les organismes vivants"
+        },
+        "es": {
+          "name": "cell",
+          "description": "la unidad estructural y funcional básica de todos los organismos vivos"
+        },
+        "zh": {
+          "name": "cell",
+          "description": "所有生物体的基本结构和功能单位"
+        },
+        "ar": {
+          "name": "cell",
+          "description": "الوحدة البنيوية والوظيفية الأساسية لجميع الكائنات الحية"
+        }
+      }
     },
     {
-      "name": "sensitivity"
+      "name": "sensitivity",
+      "translations": {
+        "de": {
+          "name": "sensitivity"
+        },
+        "it": {
+          "name": "sensitivity"
+        },
+        "fr": {
+          "name": "sensitivity"
+        },
+        "es": {
+          "name": "sensitivity"
+        },
+        "zh": {
+          "name": "sensitivity"
+        },
+        "ar": {
+          "name": "sensitivity"
+        }
+      }
     },
     {
       "name": "alternative"
@@ -178,7 +752,27 @@
       "name": "order"
     },
     {
-      "name": "each"
+      "name": "each",
+      "translations": {
+        "de": {
+          "name": "each"
+        },
+        "it": {
+          "name": "each"
+        },
+        "fr": {
+          "name": "each"
+        },
+        "es": {
+          "name": "each"
+        },
+        "zh": {
+          "name": "each"
+        },
+        "ar": {
+          "name": "each"
+        }
+      }
     },
     {
       "name": "all"
@@ -187,7 +781,27 @@
       "name": "first"
     },
     {
-      "name": "last"
+      "name": "last",
+      "translations": {
+        "de": {
+          "name": "last"
+        },
+        "it": {
+          "name": "last"
+        },
+        "fr": {
+          "name": "last"
+        },
+        "es": {
+          "name": "last"
+        },
+        "zh": {
+          "name": "last"
+        },
+        "ar": {
+          "name": "last"
+        }
+      }
     },
     {
       "name": "long"
@@ -196,13 +810,53 @@
       "name": "middle"
     },
     {
-      "name": "short"
+      "name": "short",
+      "translations": {
+        "de": {
+          "name": "short"
+        },
+        "it": {
+          "name": "short"
+        },
+        "fr": {
+          "name": "short"
+        },
+        "es": {
+          "name": "short"
+        },
+        "zh": {
+          "name": "short"
+        },
+        "ar": {
+          "name": "short"
+        }
+      }
     },
     {
       "name": "link"
     },
     {
-      "name": "panel"
+      "name": "panel",
+      "translations": {
+        "de": {
+          "name": "panel"
+        },
+        "it": {
+          "name": "panel"
+        },
+        "fr": {
+          "name": "panel"
+        },
+        "es": {
+          "name": "panel"
+        },
+        "zh": {
+          "name": "panel"
+        },
+        "ar": {
+          "name": "panel"
+        }
+      }
     },
     {
       "name": "right"
@@ -223,7 +877,33 @@
       "from": "calculator",
       "verb": "can be",
       "to": "zukunft.com system",
-      "code_id": "system_calculator"
+      "code_id": "system_calculator",
+      "translations": {
+        "de": {
+          "name": "calculator (system)",
+          "description": "Schlüsselwort der Rechner-Ansicht; eine Phrase erhält ihre Rechnerseite durch die Tripel zu den folgenden Schlüsselwörtern"
+        },
+        "it": {
+          "name": "calculator (system)",
+          "description": "parola chiave della vista calcolatore; una frase ottiene la sua pagina del calcolatore tramite le triple verso le parole chiave seguenti"
+        },
+        "fr": {
+          "name": "calculator (system)",
+          "description": "mot-clé de la vue calculateur ; une phrase obtient sa page de calculateur par les triplets vers les mots-clés ci-dessous"
+        },
+        "es": {
+          "name": "calculator (system)",
+          "description": "palabra clave de la vista calculadora; una frase obtiene su página de calculadora mediante los triples hacia las palabras clave siguientes"
+        },
+        "zh": {
+          "name": "calculator (system)",
+          "description": "计算器视图的关键词；短语通过指向下列关键词的三元组获得其计算器页面"
+        },
+        "ar": {
+          "name": "calculator (system)",
+          "description": "كلمة مفتاحية لعرض الحاسبة؛ تحصل العبارة على صفحة الحاسبة الخاصة بها من خلال الثلاثيات المتجهة إلى الكلمات المفتاحية أدناه"
+        }
+      }
     },
     {
       "name": "calculator label",
@@ -231,7 +911,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "label",
-      "code_id": "system_calculator_label"
+      "code_id": "system_calculator_label",
+      "translations": {
+        "de": {
+          "name": "calculator label",
+          "description": "Texteigenschaft: die Beschreibung eines Tripels von einem Element oder von einer Phrase zu diesem Schlüsselwort ist die Beschriftung des Elements, z. B. der Seitentitel, eine Überschrift, eine Feldbeschriftung, ein Spaltenkopf oder eine Zeilenbeschriftung; die Beschriftung des Elements hat Vorrang vor der Beschriftung seiner Phrase"
+        },
+        "it": {
+          "name": "calculator label",
+          "description": "proprietà di testo: la descrizione di una tripla da un elemento o da una frase verso questa parola chiave è l'etichetta dell'elemento, ad es. il titolo della pagina, un'intestazione, l'etichetta di un campo, l'intestazione di una colonna o l'etichetta di una riga; l'etichetta dell'elemento prevale sull'etichetta della sua frase"
+        },
+        "fr": {
+          "name": "calculator label",
+          "description": "propriété de texte : la description d'un triplet d'un élément ou d'une phrase vers ce mot-clé est le libellé de l'élément, p. ex. le titre de la page, un intitulé, le libellé d'un champ, l'en-tête d'une colonne ou le libellé d'une ligne ; le libellé de l'élément l'emporte sur le libellé de sa phrase"
+        },
+        "es": {
+          "name": "calculator label",
+          "description": "propiedad de texto: la descripción de un triple de un elemento o de una frase hacia esta palabra clave es la etiqueta del elemento, p. ej. el título de la página, un encabezado, la etiqueta de un campo, el encabezado de una columna o la etiqueta de una fila; la etiqueta del elemento prevalece sobre la etiqueta de su frase"
+        },
+        "zh": {
+          "name": "calculator label",
+          "description": "文本属性：从某一项或某个短语指向此关键词的三元组的描述即为该项的标签，例如页面标题、小标题、字段标签、列标题或行标签；该项的标签优先于其短语的标签"
+        },
+        "ar": {
+          "name": "calculator label",
+          "description": "خاصية نصية: وصف الثلاثية من عنصر أو من عبارة إلى هذه الكلمة المفتاحية هو تسمية العنصر، مثلًا عنوان الصفحة أو عنوان فرعي أو تسمية حقل أو رأس عمود أو تسمية صف؛ وتتقدّم تسمية العنصر على تسمية عبارته"
+        }
+      }
     },
     {
       "name": "calculator hint",
@@ -239,7 +945,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "hint",
-      "code_id": "system_calculator_hint"
+      "code_id": "system_calculator_hint",
+      "translations": {
+        "de": {
+          "name": "calculator hint",
+          "description": "Texteigenschaft: die Beschreibung eines Tripels von einem Element oder von einer Phrase zu diesem Schlüsselwort ist der Hinweis des Elements, z. B. der Einleitungstext oder der Untertext einer Zeile; der Hinweis des Elements hat Vorrang vor dem Hinweis seiner Phrase"
+        },
+        "it": {
+          "name": "calculator hint",
+          "description": "proprietà di testo: la descrizione di una tripla da un elemento o da una frase verso questa parola chiave è il suggerimento dell'elemento, ad es. il testo introduttivo o il sottotesto di una riga; il suggerimento dell'elemento prevale sul suggerimento della sua frase"
+        },
+        "fr": {
+          "name": "calculator hint",
+          "description": "propriété de texte : la description d'un triplet d'un élément ou d'une phrase vers ce mot-clé est l'indication de l'élément, p. ex. le texte d'introduction ou le sous-texte d'une ligne ; l'indication de l'élément l'emporte sur l'indication de sa phrase"
+        },
+        "es": {
+          "name": "calculator hint",
+          "description": "propiedad de texto: la descripción de un triple de un elemento o de una frase hacia esta palabra clave es la indicación del elemento, p. ej. el texto introductorio o el subtexto de una fila; la indicación del elemento prevalece sobre la indicación de su frase"
+        },
+        "zh": {
+          "name": "calculator hint",
+          "description": "文本属性：从某一项或某个短语指向此关键词的三元组的描述即为该项的提示，例如导语或某一行的副文本；该项的提示优先于其短语的提示"
+        },
+        "ar": {
+          "name": "calculator hint",
+          "description": "خاصية نصية: وصف الثلاثية من عنصر أو من عبارة إلى هذه الكلمة المفتاحية هو تلميح العنصر، مثلًا النص التمهيدي أو النص الفرعي لصف؛ ويتقدّم تلميح العنصر على تلميح عبارته"
+        }
+      }
     },
     {
       "name": "calculator input",
@@ -247,7 +979,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "input",
-      "code_id": "system_calculator_input"
+      "code_id": "system_calculator_input",
+      "translations": {
+        "de": {
+          "name": "calculator input",
+          "description": "Liste: die Elemente des Gruppentripels zu diesem Schlüsselwort sind die Eingabefelder"
+        },
+        "it": {
+          "name": "calculator input",
+          "description": "elenco: gli elementi della tripla di gruppo verso questa parola chiave sono i campi di immissione"
+        },
+        "fr": {
+          "name": "calculator input",
+          "description": "liste : les éléments du triplet de groupe vers ce mot-clé sont les champs de saisie"
+        },
+        "es": {
+          "name": "calculator input",
+          "description": "lista: los elementos del triple de grupo hacia esta palabra clave son los campos de entrada"
+        },
+        "zh": {
+          "name": "calculator input",
+          "description": "列表：指向此关键词的组三元组的各项即为输入字段"
+        },
+        "ar": {
+          "name": "calculator input",
+          "description": "قائمة: عناصر ثلاثية المجموعة المتجهة إلى هذه الكلمة المفتاحية هي حقول الإدخال"
+        }
+      }
     },
     {
       "name": "calculator assumption",
@@ -255,7 +1013,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "assumption",
-      "code_id": "system_calculator_assumption"
+      "code_id": "system_calculator_assumption",
+      "translations": {
+        "de": {
+          "name": "calculator assumption",
+          "description": "Liste: die Annahmen, die zuerst und mit einer Beschriftung angezeigt werden; die übrigen Operanden folgen nach Beschriftung sortiert"
+        },
+        "it": {
+          "name": "calculator assumption",
+          "description": "elenco: le ipotesi mostrate per prime e con un'etichetta; gli altri operandi seguono ordinati per etichetta"
+        },
+        "fr": {
+          "name": "calculator assumption",
+          "description": "liste : les hypothèses affichées en premier et avec un libellé ; les autres opérandes suivent, triés par libellé"
+        },
+        "es": {
+          "name": "calculator assumption",
+          "description": "lista: los supuestos que se muestran primero y con una etiqueta; los demás operandos siguen ordenados por etiqueta"
+        },
+        "zh": {
+          "name": "calculator assumption",
+          "description": "列表：优先显示并带有标签的假设；其他操作数随后按标签排序列出"
+        },
+        "ar": {
+          "name": "calculator assumption",
+          "description": "قائمة: الافتراضات التي تُعرض أولًا ومعها تسمية؛ وتليها المعاملات الأخرى مرتبة حسب التسمية"
+        }
+      }
     },
     {
       "name": "calculator result column",
@@ -263,7 +1047,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "column",
-      "code_id": "system_calculator_result_column"
+      "code_id": "system_calculator_result_column",
+      "translations": {
+        "de": {
+          "name": "calculator result column",
+          "description": "Liste: die Spaltenphrasen der Hauptergebnistabelle"
+        },
+        "it": {
+          "name": "calculator result column",
+          "description": "elenco: le frasi di colonna della tabella principale dei risultati"
+        },
+        "fr": {
+          "name": "calculator result column",
+          "description": "liste : les phrases de colonne du tableau de résultats principal"
+        },
+        "es": {
+          "name": "calculator result column",
+          "description": "lista: las frases de columna de la tabla de resultados principal"
+        },
+        "zh": {
+          "name": "calculator result column",
+          "description": "列表：主结果表的列短语"
+        },
+        "ar": {
+          "name": "calculator result column",
+          "description": "قائمة: عبارات الأعمدة في جدول النتائج الرئيسي"
+        }
+      }
     },
     {
       "name": "calculator row group",
@@ -271,7 +1081,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "group",
-      "code_id": "system_calculator_row_group"
+      "code_id": "system_calculator_row_group",
+      "translations": {
+        "de": {
+          "name": "calculator row group",
+          "description": "Liste von Listen: die Zeilengruppen der Hauptergebnistabelle, jede mit ihren Zeilen; eine Zeile hat „with“-Filter, und ihre Nebenergebnisse sind die „has a“-Tripel der Zeilenphrase oder der Filterphrase"
+        },
+        "it": {
+          "name": "calculator row group",
+          "description": "elenco di elenchi: i gruppi di righe della tabella principale dei risultati, ciascuno con le sue righe; una riga ha filtri «with» e i suoi risultati secondari sono le triple «has a» della frase della riga o della frase del filtro"
+        },
+        "fr": {
+          "name": "calculator row group",
+          "description": "liste de listes : les groupes de lignes du tableau de résultats principal, chacun avec ses lignes ; une ligne a des filtres « with », et ses résultats secondaires sont les triplets « has a » de la phrase de la ligne ou de la phrase du filtre"
+        },
+        "es": {
+          "name": "calculator row group",
+          "description": "lista de listas: los grupos de filas de la tabla de resultados principal, cada uno con sus filas; una fila tiene filtros «with», y sus resultados secundarios son los triples «has a» de la frase de la fila o de la frase del filtro"
+        },
+        "zh": {
+          "name": "calculator row group",
+          "description": "列表的列表：主结果表的行组，每组含其各行；一行带有“with”筛选条件，其附属结果是行短语或筛选短语的“has a”三元组"
+        },
+        "ar": {
+          "name": "calculator row group",
+          "description": "قائمة من القوائم: مجموعات الصفوف في جدول النتائج الرئيسي، كل منها مع صفوفها؛ للصف مرشحات «with»، ونتائجه الجانبية هي ثلاثيات «has a» لعبارة الصف أو لعبارة المرشح"
+        }
+      }
     },
     {
       "name": "calculator detail table",
@@ -279,7 +1115,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "table",
-      "code_id": "system_calculator_detail_table"
+      "code_id": "system_calculator_detail_table",
+      "translations": {
+        "de": {
+          "name": "calculator detail table",
+          "description": "Liste: die Detailtabellen, jede mit ihren Spalten („has a“) und ihren Zusatzzeilen („with“)"
+        },
+        "it": {
+          "name": "calculator detail table",
+          "description": "elenco: le tabelle di dettaglio, ciascuna con le sue colonne («has a») e le sue righe aggiuntive («with»)"
+        },
+        "fr": {
+          "name": "calculator detail table",
+          "description": "liste : les tableaux de détail, chacun avec ses colonnes (« has a ») et ses lignes supplémentaires (« with »)"
+        },
+        "es": {
+          "name": "calculator detail table",
+          "description": "lista: las tablas de detalle, cada una con sus columnas («has a») y sus filas adicionales («with»)"
+        },
+        "zh": {
+          "name": "calculator detail table",
+          "description": "列表：明细表，每个明细表含其列（“has a”）和附加行（“with”）"
+        },
+        "ar": {
+          "name": "calculator detail table",
+          "description": "قائمة: جداول التفاصيل، كل منها مع أعمدته («has a») وصفوفه الإضافية («with»)"
+        }
+      }
     },
     {
       "name": "calculator highlight",
@@ -287,7 +1149,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "highlight",
-      "code_id": "system_calculator_highlight"
+      "code_id": "system_calculator_highlight",
+      "translations": {
+        "de": {
+          "name": "calculator highlight",
+          "description": "Flag: ein Element, oder eine Phrase auf jeder Seite, mit einem Tripel zu diesem Schlüsselwort wird als Schlüsselzeile angezeigt"
+        },
+        "it": {
+          "name": "calculator highlight",
+          "description": "flag: un elemento, o una frase su ogni pagina, con una tripla verso questa parola chiave viene mostrato come riga chiave"
+        },
+        "fr": {
+          "name": "calculator highlight",
+          "description": "indicateur : un élément, ou une phrase sur chaque page, ayant un triplet vers ce mot-clé est affiché comme ligne clé"
+        },
+        "es": {
+          "name": "calculator highlight",
+          "description": "indicador: un elemento, o una frase en cada página, con un triple hacia esta palabra clave se muestra como fila clave"
+        },
+        "zh": {
+          "name": "calculator highlight",
+          "description": "标志：带有指向此关键词的三元组的项（或在每个页面上的短语）显示为关键行"
+        },
+        "ar": {
+          "name": "calculator highlight",
+          "description": "علامة: العنصر الذي له ثلاثية إلى هذه الكلمة المفتاحية، أو العبارة التي لها ذلك في كل صفحة، يُعرض كصف رئيسي"
+        }
+      }
     },
     {
       "name": "calculator signed",
@@ -295,7 +1183,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "sign",
-      "code_id": "system_calculator_signed"
+      "code_id": "system_calculator_signed",
+      "translations": {
+        "de": {
+          "name": "calculator signed",
+          "description": "Flag: die Zellen einer Zeilengruppe mit einem Tripel zu diesem Schlüsselwort zeigen das Vorzeichen der Zahl durch ihren Stil; die Zellen einer Zeile oder einer Spalte zeigen zudem das Pluszeichen, und den Stil nur, wenn die Zahl nicht auf null gerundet wird"
+        },
+        "it": {
+          "name": "calculator signed",
+          "description": "flag: le celle di un gruppo di righe con una tripla verso questa parola chiave mostrano il segno del numero tramite il loro stile; le celle di una riga o di una colonna mostrano anche il segno più, e lo stile solo se il numero non si arrotonda a zero"
+        },
+        "fr": {
+          "name": "calculator signed",
+          "description": "indicateur : les cellules d'un groupe de lignes ayant un triplet vers ce mot-clé montrent le signe du nombre par leur style ; les cellules d'une ligne ou d'une colonne montrent aussi le signe plus, et le style seulement si le nombre ne s'arrondit pas à zéro"
+        },
+        "es": {
+          "name": "calculator signed",
+          "description": "indicador: las celdas de un grupo de filas con un triple hacia esta palabra clave muestran el signo del número mediante su estilo; las celdas de una fila o de una columna muestran también el signo más, y el estilo solo si el número no se redondea a cero"
+        },
+        "zh": {
+          "name": "calculator signed",
+          "description": "标志：带有指向此关键词的三元组的行组，其单元格通过样式显示数字的正负号；行或列的单元格还会显示加号，并且仅当数字不会舍入为零时才显示样式"
+        },
+        "ar": {
+          "name": "calculator signed",
+          "description": "علامة: خلايا مجموعة الصفوف التي لها ثلاثية إلى هذه الكلمة المفتاحية تُظهر إشارة العدد من خلال نمطها؛ وتُظهر خلايا الصف أو العمود أيضًا علامة الجمع، ولا تُظهر النمط إلا إذا لم يُقرَّب العدد إلى الصفر"
+        }
+      }
     },
     {
       "name": "calculator source",
@@ -303,13 +1217,59 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "source",
-      "code_id": "system_calculator_source"
+      "code_id": "system_calculator_source",
+      "translations": {
+        "de": {
+          "name": "calculator source",
+          "description": "Flag: eine Zahl einer Instanz, die die Hinzufügen-Schaltfläche einer wiederholten Eingabe mit einem Tripel zu diesem Schlüsselwort hinzufügt, erhält die Quelle der ersten Instanz; ohne dieses Flag hat die Zahl keine Quelle, weil eine wiederholte Eingabe, z. B. die Zielgewichtung eines Kindes, meist eine direkte Eingabe des Benutzers ist"
+        },
+        "it": {
+          "name": "calculator source",
+          "description": "flag: un numero di un'istanza che il pulsante di aggiunta di un dato ripetuto con una tripla verso questa parola chiave aggiunge riceve la fonte della prima istanza; senza questo flag il numero non ha fonte, perché un dato ripetuto, ad es. la ponderazione obiettivo di un figlio, è per lo più un dato inserito direttamente dall'utente"
+        },
+        "fr": {
+          "name": "calculator source",
+          "description": "indicateur : un nombre d'une instance qu'ajoute le bouton d'ajout d'une saisie répétée ayant un triplet vers ce mot-clé reçoit la source de la première instance ; sans cet indicateur, le nombre n'a pas de source, car une saisie répétée, p. ex. la pondération cible d'un enfant, est le plus souvent une saisie directe de l'utilisateur"
+        },
+        "es": {
+          "name": "calculator source",
+          "description": "indicador: un número de una instancia que añade el botón de añadir de una entrada repetida con un triple hacia esta palabra clave recibe la fuente de la primera instancia; sin este indicador el número no tiene fuente, porque una entrada repetida, p. ej. la ponderación objetivo de un hijo, es casi siempre una entrada directa del usuario"
+        },
+        "zh": {
+          "name": "calculator source",
+          "description": "标志：对于带有指向此关键词的三元组的重复输入，其添加按钮所添加实例的数字获得第一个实例的来源；没有此标志时该数字没有来源，因为重复输入（例如某个子女的目标权重）大多是用户的直接输入"
+        },
+        "ar": {
+          "name": "calculator source",
+          "description": "علامة: الرقم الخاص بمثيل يضيفه زر الإضافة لمُدخل متكرر له ثلاثية إلى هذه الكلمة المفتاحية يحصل على مصدر المثيل الأول؛ ومن دون هذه العلامة لا يكون للرقم مصدر، لأن المُدخل المتكرر، مثلًا الوزن المستهدف لطفل، هو في الغالب إدخال مباشر من المستخدم"
+        }
+      }
     },
     {
       "name": "number note",
       "from": "note",
       "verb": "of",
-      "to": "number"
+      "to": "number",
+      "translations": {
+        "de": {
+          "name": "number note"
+        },
+        "it": {
+          "name": "number note"
+        },
+        "fr": {
+          "name": "number note"
+        },
+        "es": {
+          "name": "number note"
+        },
+        "zh": {
+          "name": "number note"
+        },
+        "ar": {
+          "name": "number note"
+        }
+      }
     },
     {
       "name": "calculator number note",
@@ -317,7 +1277,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "number note",
-      "code_id": "system_calculator_number_note"
+      "code_id": "system_calculator_number_note",
+      "translations": {
+        "de": {
+          "name": "calculator number note",
+          "description": "Texteigenschaft: die Beschreibung eines Tripels von einer Zeile zu diesem Schlüsselwort ist eine kurze Anmerkung, die die Seite hinter der Einheit der Zahl in der Beschriftung der Zeile anzeigt, z. B. PV-gewichtet"
+        },
+        "it": {
+          "name": "calculator number note",
+          "description": "proprietà di testo: la descrizione di una tripla da una riga verso questa parola chiave è una breve nota che la pagina mostra dopo l'unità del numero nell'etichetta della riga, ad es. ponderato PV"
+        },
+        "fr": {
+          "name": "calculator number note",
+          "description": "propriété de texte : la description d'un triplet d'une ligne vers ce mot-clé est une courte remarque que la page affiche après l'unité du nombre dans le libellé de la ligne, p. ex. pondéré PV"
+        },
+        "es": {
+          "name": "calculator number note",
+          "description": "propiedad de texto: la descripción de un triple de una fila hacia esta palabra clave es una nota breve que la página muestra detrás de la unidad del número en la etiqueta de la fila, p. ej. ponderado por PV"
+        },
+        "zh": {
+          "name": "calculator number note",
+          "description": "文本属性：从某一行指向此关键词的三元组的描述是一条简短备注，页面将其显示在该行标签中数字单位的后面，例如 PV 加权"
+        },
+        "ar": {
+          "name": "calculator number note",
+          "description": "خاصية نصية: وصف الثلاثية من صف إلى هذه الكلمة المفتاحية هو ملاحظة قصيرة تعرضها الصفحة بعد وحدة العدد في تسمية الصف، مثلًا مرجَّح بـ PV"
+        }
+      }
     },
     {
       "name": "calculator repeat",
@@ -325,7 +1311,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "repeat",
-      "code_id": "system_calculator_repeat"
+      "code_id": "system_calculator_repeat",
+      "translations": {
+        "de": {
+          "name": "calculator repeat",
+          "description": "VORGESCHLAGENES NEUES ELEMENT: Feldtyp: ein Eingabeelement mit einem Tripel zu diesem Schlüsselwort wird einmal pro Instanz mit einer Hinzufügen- und einer Entfernen-Schaltfläche angezeigt, z. B. die Zielgewichtung jedes Kindes; die minimale und die maximale Anzahl sind die Werte „field limit down“ und „field limit up“ des Tripels zu diesem Schlüsselwort, die Instanzen sind die Phrasen, die über „is a“ mit der Elementphrase verbunden sind, z. B. das Portfolio des ersten Kindes, eine neue Instanz wird nach dem nächsten Ordinalzahlwort benannt, und die Ergebnisspalten und die Detailtabellenspalten der wiederholten Phrase folgen der Anzahl; erfordert ein Wiederholungsfeld und eine dynamische Spaltenliste im Frontend-Code"
+        },
+        "it": {
+          "name": "calculator repeat",
+          "description": "NUOVO ELEMENTO PROPOSTO: tipo di campo: un elemento di input con una tripla verso questa parola chiave viene mostrato una volta per ogni istanza con un pulsante di aggiunta e uno di rimozione, ad es. la ponderazione obiettivo di ogni figlio; il numero minimo e il numero massimo sono i valori «field limit down» e «field limit up» della tripla verso questa parola chiave, le istanze sono le frasi collegate tramite «is a» alla frase dell'elemento, ad es. il portafoglio del primo figlio, una nuova istanza prende il nome dalla parola ordinale successiva, e le colonne dei risultati e le colonne della tabella di dettaglio della frase ripetuta seguono il numero; richiede un campo ripetibile e un elenco dinamico di colonne nel codice del frontend"
+        },
+        "fr": {
+          "name": "calculator repeat",
+          "description": "NOUVEL ÉLÉMENT PROPOSÉ : type de champ : un élément de saisie ayant un triplet vers ce mot-clé est affiché une fois par instance avec un bouton d'ajout et un bouton de suppression, p. ex. la pondération cible de chaque enfant ; le nombre minimal et le nombre maximal sont les valeurs « field limit down » et « field limit up » du triplet vers ce mot-clé, les instances sont les phrases liées par « is a » à la phrase de l'élément, p. ex. le portefeuille du premier enfant, une nouvelle instance est nommée par le mot ordinal suivant, et les colonnes de résultat et les colonnes du tableau de détail de la phrase répétée suivent ce nombre ; nécessite un champ répétable et une liste de colonnes dynamique dans le code du frontend"
+        },
+        "es": {
+          "name": "calculator repeat",
+          "description": "NUEVO ELEMENTO PROPUESTO: tipo de campo: un elemento de entrada con un triple hacia esta palabra clave se muestra una vez por instancia con un botón de añadir y uno de quitar, p. ej. la ponderación objetivo de cada hijo; el número mínimo y el número máximo son los valores «field limit down» y «field limit up» del triple hacia esta palabra clave, las instancias son las frases unidas mediante «is a» a la frase del elemento, p. ej. la cartera del primer hijo, una instancia nueva recibe el nombre de la siguiente palabra ordinal, y las columnas de resultados y las columnas de la tabla de detalle de la frase repetida siguen ese número; requiere un campo repetible y una lista dinámica de columnas en el código del frontend"
+        },
+        "zh": {
+          "name": "calculator repeat",
+          "description": "拟议新元素：字段类型：带有指向此关键词的三元组的输入项按每个实例显示一次，并带有添加按钮和移除按钮，例如每个子女的目标权重；最小数量和最大数量是指向此关键词的三元组的“field limit down”和“field limit up”数值，实例是通过“is a”指向该项短语的短语，例如第一个子女的投资组合，新实例以下一个序数词命名，重复短语的结果列和明细表列随数量而变化；需要在前端代码中提供重复字段和动态列列表"
+        },
+        "ar": {
+          "name": "calculator repeat",
+          "description": "عنصر جديد مقترح: نوع الحقل: عنصر الإدخال الذي له ثلاثية إلى هذه الكلمة المفتاحية يُعرض مرة واحدة لكل مثيل مع زر إضافة وزر إزالة، مثلًا الوزن المستهدف لكل طفل؛ والعدد الأدنى والعدد الأقصى هما قيمتا «field limit down» و«field limit up» للثلاثية المتجهة إلى هذه الكلمة المفتاحية، والمثيلات هي العبارات المرتبطة بعبارة العنصر عبر «is a»، مثلًا محفظة الطفل الأول، ويُسمّى المثيل الجديد بالكلمة الترتيبية التالية، وتتبع أعمدة النتائج وأعمدة جدول التفاصيل للعبارة المتكررة هذا العدد؛ يتطلب حقل تكرار وقائمة أعمدة ديناميكية في شيفرة الواجهة الأمامية"
+        }
+      }
     },
     {
       "name": "calculator checkbox",
@@ -333,43 +1345,189 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "checkbox",
-      "code_id": "system_calculator_checkbox"
+      "code_id": "system_calculator_checkbox",
+      "translations": {
+        "de": {
+          "name": "calculator checkbox",
+          "description": "Feldtyp: eine Eingabephrase mit einem Tripel zu diesem Schlüsselwort wird als Kontrollkästchen mit ihrer Beschriftung und ihrem Hinweis angezeigt, z. B. Kinder spiegeln oder Barmittel aufteilen; angekreuzt ist der Wert 1, nicht angekreuzt der Wert 0, sodass eine Formel ihn als Faktor verwenden kann"
+        },
+        "it": {
+          "name": "calculator checkbox",
+          "description": "tipo di campo: una frase di input con una tripla verso questa parola chiave viene mostrata come casella di controllo con la sua etichetta e il suo suggerimento, ad es. rispecchiare i figli o dividere la liquidità; selezionata è il valore 1, non selezionata il valore 0, così una formula può usarla come fattore"
+        },
+        "fr": {
+          "name": "calculator checkbox",
+          "description": "type de champ : une phrase de saisie ayant un triplet vers ce mot-clé est affichée comme case à cocher avec son libellé et son indication, p. ex. refléter les enfants ou répartir la trésorerie ; cochée vaut la valeur 1, non cochée la valeur 0, de sorte qu'une formule peut l'utiliser comme facteur"
+        },
+        "es": {
+          "name": "calculator checkbox",
+          "description": "tipo de campo: una frase de entrada con un triple hacia esta palabra clave se muestra como casilla de verificación con su etiqueta y su indicación, p. ej. reflejar a los hijos o dividir el efectivo; marcada es el valor 1, sin marcar el valor 0, de modo que una fórmula puede usarla como factor"
+        },
+        "zh": {
+          "name": "calculator checkbox",
+          "description": "字段类型：带有指向此关键词的三元组的输入短语显示为复选框，并带有其标签和提示，例如镜像子女或拆分现金；勾选为数值 1，未勾选为数值 0，因此公式可以将其用作因子"
+        },
+        "ar": {
+          "name": "calculator checkbox",
+          "description": "نوع الحقل: عبارة الإدخال التي لها ثلاثية إلى هذه الكلمة المفتاحية تُعرض كمربع اختيار مع تسميتها وتلميحها، مثلًا عكس الأطفال أو تقسيم النقد؛ والمحدَّد هو القيمة 1 وغير المحدَّد هو القيمة 0، بحيث يمكن للصيغة استخدامه عاملًا"
+        }
+      }
     },
     {
       "name": "read only",
       "from": "only",
       "verb": "kind of",
-      "to": "read"
+      "to": "read",
+      "translations": {
+        "de": {
+          "name": "read only"
+        },
+        "it": {
+          "name": "read only"
+        },
+        "fr": {
+          "name": "read only"
+        },
+        "es": {
+          "name": "read only"
+        },
+        "zh": {
+          "name": "read only"
+        },
+        "ar": {
+          "name": "read only"
+        }
+      }
     },
     {
       "name": "row number",
       "from": "number",
       "verb": "of",
-      "to": "row"
+      "to": "row",
+      "translations": {
+        "de": {
+          "name": "row number"
+        },
+        "it": {
+          "name": "row number"
+        },
+        "fr": {
+          "name": "row number"
+        },
+        "es": {
+          "name": "row number"
+        },
+        "zh": {
+          "name": "row number"
+        },
+        "ar": {
+          "name": "row number"
+        }
+      }
     },
     {
       "name": "file import",
       "from": "import",
       "verb": "of",
-      "to": "file"
+      "to": "file",
+      "translations": {
+        "de": {
+          "name": "file import"
+        },
+        "it": {
+          "name": "file import"
+        },
+        "fr": {
+          "name": "file import"
+        },
+        "es": {
+          "name": "file import"
+        },
+        "zh": {
+          "name": "file import"
+        },
+        "ar": {
+          "name": "file import"
+        }
+      }
     },
     {
       "name": "printable report",
       "from": "report",
       "verb": "kind of",
-      "to": "printable"
+      "to": "printable",
+      "translations": {
+        "de": {
+          "name": "printable report"
+        },
+        "it": {
+          "name": "printable report"
+        },
+        "fr": {
+          "name": "printable report"
+        },
+        "es": {
+          "name": "printable report"
+        },
+        "zh": {
+          "name": "printable report"
+        },
+        "ar": {
+          "name": "printable report"
+        }
+      }
     },
     {
       "name": "column unit",
       "from": "unit",
       "verb": "of",
-      "to": "column"
+      "to": "column",
+      "translations": {
+        "de": {
+          "name": "column unit"
+        },
+        "it": {
+          "name": "column unit"
+        },
+        "fr": {
+          "name": "column unit"
+        },
+        "es": {
+          "name": "column unit"
+        },
+        "zh": {
+          "name": "column unit"
+        },
+        "ar": {
+          "name": "column unit"
+        }
+      }
     },
     {
       "name": "page independent",
       "from": "independent",
       "verb": "of",
-      "to": "page"
+      "to": "page",
+      "translations": {
+        "de": {
+          "name": "page independent"
+        },
+        "it": {
+          "name": "page independent"
+        },
+        "fr": {
+          "name": "page independent"
+        },
+        "es": {
+          "name": "page independent"
+        },
+        "zh": {
+          "name": "page independent"
+        },
+        "ar": {
+          "name": "page independent"
+        }
+      }
     },
     {
       "name": "calculator read only",
@@ -377,7 +1535,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "read only",
-      "code_id": "system_calculator_read_only"
+      "code_id": "system_calculator_read_only",
+      "translations": {
+        "de": {
+          "name": "calculator read only",
+          "description": "Flag: ein Eingabeelement mit einem Tripel zu diesem Schlüsselwort zeigt statt eines Feldes die Zahl seiner Phrase, z. B. die Zielgewichtung des Elternteils"
+        },
+        "it": {
+          "name": "calculator read only",
+          "description": "flag: un elemento di input con una tripla verso questa parola chiave mostra il numero della sua frase al posto di un campo, ad es. la ponderazione obiettivo del genitore"
+        },
+        "fr": {
+          "name": "calculator read only",
+          "description": "indicateur : un élément de saisie ayant un triplet vers ce mot-clé affiche le nombre de sa phrase au lieu d'un champ, p. ex. la pondération cible du parent"
+        },
+        "es": {
+          "name": "calculator read only",
+          "description": "indicador: un elemento de entrada con un triple hacia esta palabra clave muestra el número de su frase en lugar de un campo, p. ej. la ponderación objetivo del progenitor"
+        },
+        "zh": {
+          "name": "calculator read only",
+          "description": "标志：带有指向此关键词的三元组的输入项显示其短语的数字而非字段，例如家长的目标权重"
+        },
+        "ar": {
+          "name": "calculator read only",
+          "description": "علامة: عنصر الإدخال الذي له ثلاثية إلى هذه الكلمة المفتاحية يعرض رقم عبارته بدلًا من حقل، مثلًا الوزن المستهدف للوالد"
+        }
+      }
     },
     {
       "name": "calculator warning",
@@ -385,7 +1569,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "warning",
-      "code_id": "system_calculator_warning"
+      "code_id": "system_calculator_warning",
+      "translations": {
+        "de": {
+          "name": "calculator warning",
+          "description": "Texteigenschaft: die Beschreibung eines Tripels von einer Ergebnisphrase zu diesem Schlüsselwort wird unter den Eingabefeldern als Warnung angezeigt, solange das Ergebnis der Seitenphrase über null liegt, z. B. der Überschuss der Gewichtungen der Kinder über 100 %"
+        },
+        "it": {
+          "name": "calculator warning",
+          "description": "proprietà di testo: la descrizione di una tripla da una frase di risultato verso questa parola chiave viene mostrata sotto i campi di immissione come avviso finché il risultato della frase della pagina è superiore a zero, ad es. l'eccedenza delle ponderazioni dei figli oltre il 100 %"
+        },
+        "fr": {
+          "name": "calculator warning",
+          "description": "propriété de texte : la description d'un triplet d'une phrase de résultat vers ce mot-clé est affichée sous les champs de saisie comme avertissement tant que le résultat de la phrase de la page est supérieur à zéro, p. ex. l'excédent des pondérations des enfants au-delà de 100 %"
+        },
+        "es": {
+          "name": "calculator warning",
+          "description": "propiedad de texto: la descripción de un triple de una frase de resultado hacia esta palabra clave se muestra debajo de los campos de entrada como advertencia mientras el resultado de la frase de la página sea mayor que cero, p. ej. el exceso de las ponderaciones de los hijos por encima del 100 %"
+        },
+        "zh": {
+          "name": "calculator warning",
+          "description": "文本属性：从某个结果短语指向此关键词的三元组的描述，在页面短语的结果大于零期间作为警告显示在输入字段下方，例如子女权重超出 100 % 的部分"
+        },
+        "ar": {
+          "name": "calculator warning",
+          "description": "خاصية نصية: وصف الثلاثية من عبارة نتيجة إلى هذه الكلمة المفتاحية يُعرض أسفل حقول الإدخال كتحذير ما دامت نتيجة عبارة الصفحة أكبر من الصفر، مثلًا زيادة أوزان الأطفال على 100 %"
+        }
+      }
     },
     {
       "name": "calculator section",
@@ -393,7 +1603,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "section",
-      "code_id": "system_calculator_section"
+      "code_id": "system_calculator_section",
+      "translations": {
+        "de": {
+          "name": "calculator section",
+          "description": "Flag: eine Detailtabelle mit einem Tripel zu diesem Schlüsselwort erhält einen eigenen eingeklappten Abschnitt mit ihrer Beschriftung als Titelzeile, in der Reihenfolge der „is follower of“-Kette, z. B. Aufteilungsdurchlauf und Bestände"
+        },
+        "it": {
+          "name": "calculator section",
+          "description": "flag: una tabella di dettaglio con una tripla verso questa parola chiave ottiene una propria sezione chiusa con la sua etichetta come riga del titolo, nell'ordine della catena «is follower of», ad es. percorso di suddivisione e posizioni"
+        },
+        "fr": {
+          "name": "calculator section",
+          "description": "indicateur : un tableau de détail ayant un triplet vers ce mot-clé obtient sa propre section repliée avec son libellé comme ligne de titre, dans l'ordre de la chaîne « is follower of », p. ex. parcours de répartition et positions"
+        },
+        "es": {
+          "name": "calculator section",
+          "description": "indicador: una tabla de detalle con un triple hacia esta palabra clave obtiene una sección plegada propia con su etiqueta como línea de título, en el orden de la cadena «is follower of», p. ej. recorrido de reparto y posiciones"
+        },
+        "zh": {
+          "name": "calculator section",
+          "description": "标志：带有指向此关键词的三元组的明细表获得一个独立的折叠分区，以其标签作为标题行，按照“is follower of”链的顺序排列，例如拆分遍历和持仓"
+        },
+        "ar": {
+          "name": "calculator section",
+          "description": "علامة: جدول التفاصيل الذي له ثلاثية إلى هذه الكلمة المفتاحية يحصل على قسم مطوي خاص به مع تسميته كسطر عنوان، بترتيب سلسلة «is follower of»، مثلًا مسار التقسيم والحيازات"
+        }
+      }
     },
     {
       "name": "calculator editable",
@@ -401,7 +1637,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "editable",
-      "code_id": "system_calculator_editable"
+      "code_id": "system_calculator_editable",
+      "translations": {
+        "de": {
+          "name": "calculator editable",
+          "description": "Flag: die Zellen einer Detailtabellenspalte mit einem Tripel zu diesem Schlüsselwort sind Zahlenfelder, die zum Speicherformular gehören, z. B. die Anzahl, der Kurs und die Handelseinheit der Bestände"
+        },
+        "it": {
+          "name": "calculator editable",
+          "description": "flag: le celle di una colonna della tabella di dettaglio con una tripla verso questa parola chiave sono campi numerici che entrano nel modulo di salvataggio, ad es. la quantità, il prezzo e il lotto minimo delle posizioni"
+        },
+        "fr": {
+          "name": "calculator editable",
+          "description": "indicateur : les cellules d'une colonne de tableau de détail ayant un triplet vers ce mot-clé sont des champs numériques qui rejoignent le formulaire d'enregistrement, p. ex. la quantité, le prix et la quotité des positions"
+        },
+        "es": {
+          "name": "calculator editable",
+          "description": "indicador: las celdas de una columna de la tabla de detalle con un triple hacia esta palabra clave son campos numéricos que se unen al formulario de guardado, p. ej. la cantidad, el precio y el tamaño del lote de las posiciones"
+        },
+        "zh": {
+          "name": "calculator editable",
+          "description": "标志：带有指向此关键词的三元组的明细表列，其单元格是加入保存表单的数字字段，例如持仓的数量、价格和交易单位"
+        },
+        "ar": {
+          "name": "calculator editable",
+          "description": "علامة: خلايا عمود جدول التفاصيل الذي له ثلاثية إلى هذه الكلمة المفتاحية هي حقول أرقام تنضم إلى نموذج الحفظ، مثلًا الكمية والسعر وحجم اللوت للحيازات"
+        }
+      }
     },
     {
       "name": "calculator phrase column",
@@ -409,7 +1671,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "phrase",
-      "code_id": "system_calculator_phrase_column"
+      "code_id": "system_calculator_phrase_column",
+      "translations": {
+        "de": {
+          "name": "calculator phrase column",
+          "description": "Eigenschaft eines Listenelements: eine Detailtabellenspalte mit einem Tripel zu diesem Schlüsselwort zeigt statt einer Zahl die Phrase, die die gespeicherten Zahlen mit einer Quelle der Zeile haben und die eine Spaltenphrase ist, z. B. CHF, das eine Währung ist, für einen Bestand"
+        },
+        "it": {
+          "name": "calculator phrase column",
+          "description": "proprietà di un elemento dell'elenco: una colonna della tabella di dettaglio con una tripla verso questa parola chiave mostra, al posto di un numero, la frase che hanno i numeri salvati con una fonte della riga e che è una frase di colonna, ad es. CHF, che è una valuta, per una posizione"
+        },
+        "fr": {
+          "name": "calculator phrase column",
+          "description": "propriété d'élément de liste : une colonne de tableau de détail ayant un triplet vers ce mot-clé affiche, au lieu d'un nombre, la phrase qu'ont les nombres enregistrés avec une source de la ligne et qui est une phrase de colonne, p. ex. CHF, qui est une monnaie, pour une position"
+        },
+        "es": {
+          "name": "calculator phrase column",
+          "description": "propiedad de elemento de lista: una columna de la tabla de detalle con un triple hacia esta palabra clave muestra, en lugar de un número, la frase que tienen los números guardados con una fuente de la fila y que es una frase de columna, p. ej. CHF, que es una moneda, para una posición"
+        },
+        "zh": {
+          "name": "calculator phrase column",
+          "description": "列表项属性：带有指向此关键词的三元组的明细表列不显示数字，而是显示该行带来源的已存数字所具有、且属于列短语的那个短语，例如对于某一持仓显示 CHF（一种货币）"
+        },
+        "ar": {
+          "name": "calculator phrase column",
+          "description": "خاصية عنصر قائمة: عمود جدول التفاصيل الذي له ثلاثية إلى هذه الكلمة المفتاحية يعرض بدلًا من الرقم العبارةَ التي تملكها الأرقام المحفوظة ذات المصدر في الصف والتي هي عبارة عمود، مثلًا CHF، وهي عملة، لحيازة ما"
+        }
+      }
     },
     {
       "name": "calculator row number",
@@ -417,7 +1705,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "row number",
-      "code_id": "system_calculator_row_number"
+      "code_id": "system_calculator_row_number",
+      "translations": {
+        "de": {
+          "name": "calculator row number",
+          "description": "Flag: eine Detailtabelle mit einem Tripel zu diesem Schlüsselwort zeigt die Position der Zeile als erste Spalte, z. B. den Schritt des Aufteilungsdurchlaufs"
+        },
+        "it": {
+          "name": "calculator row number",
+          "description": "flag: una tabella di dettaglio con una tripla verso questa parola chiave mostra la posizione della riga come prima colonna, ad es. il passo del percorso di suddivisione"
+        },
+        "fr": {
+          "name": "calculator row number",
+          "description": "indicateur : un tableau de détail ayant un triplet vers ce mot-clé affiche la position de la ligne comme première colonne, p. ex. l'étape du parcours de répartition"
+        },
+        "es": {
+          "name": "calculator row number",
+          "description": "indicador: una tabla de detalle con un triple hacia esta palabra clave muestra la posición de la fila como primera columna, p. ej. el paso del recorrido de reparto"
+        },
+        "zh": {
+          "name": "calculator row number",
+          "description": "标志：带有指向此关键词的三元组的明细表将行的位置显示为第一列，例如拆分遍历的步骤"
+        },
+        "ar": {
+          "name": "calculator row number",
+          "description": "علامة: جدول التفاصيل الذي له ثلاثية إلى هذه الكلمة المفتاحية يعرض موضع الصف كعمود أول، مثلًا خطوة مسار التقسيم"
+        }
+      }
     },
     {
       "name": "calculator decimals",
@@ -425,13 +1739,59 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "decimals",
-      "code_id": "system_calculator_decimals"
+      "code_id": "system_calculator_decimals",
+      "translations": {
+        "de": {
+          "name": "calculator decimals",
+          "description": "Zahleneigenschaft: ein Wert mit einer Phrase und diesem Schlüsselwort legt die Nachkommastellen der Zellen der Zeile der Phrase in der Ergebnistabelle fest, z. B. 3 für die realisierte Gewichtung, sodass eine Spalte die Zeilen mit unterschiedlichen Nachkommastellen zeigt"
+        },
+        "it": {
+          "name": "calculator decimals",
+          "description": "proprietà numerica: un valore con una frase e questa parola chiave imposta i decimali delle celle della riga della frase nella tabella dei risultati, ad es. 3 per la ponderazione realizzata, così una colonna mostra le righe con decimali diversi"
+        },
+        "fr": {
+          "name": "calculator decimals",
+          "description": "propriété numérique : une valeur avec une phrase et ce mot-clé fixe les décimales des cellules de la ligne de la phrase dans le tableau de résultats, p. ex. 3 pour la pondération réalisée, de sorte qu'une colonne affiche les lignes avec des décimales différentes"
+        },
+        "es": {
+          "name": "calculator decimals",
+          "description": "propiedad numérica: un valor con una frase y esta palabra clave fija los decimales de las celdas de la fila de la frase en la tabla de resultados, p. ej. 3 para la ponderación realizada, de modo que una columna muestra las filas con decimales distintos"
+        },
+        "zh": {
+          "name": "calculator decimals",
+          "description": "数字属性：带有某个短语和此关键词的数值设定结果表中该短语所在行单元格的小数位数，例如实现权重为 3，使同一列中的各行显示不同的小数位数"
+        },
+        "ar": {
+          "name": "calculator decimals",
+          "description": "خاصية رقمية: القيمة المقترنة بعبارة وبهذه الكلمة المفتاحية تحدد عدد المنازل العشرية لخلايا صف العبارة في جدول النتائج، مثلًا 3 للوزن المحقَّق، بحيث يعرض عمود واحد الصفوف بمنازل عشرية مختلفة"
+        }
+      }
     },
     {
       "name": "result width",
       "from": "width",
       "verb": "of",
-      "to": "result"
+      "to": "result",
+      "translations": {
+        "de": {
+          "name": "result width"
+        },
+        "it": {
+          "name": "result width"
+        },
+        "fr": {
+          "name": "result width"
+        },
+        "es": {
+          "name": "result width"
+        },
+        "zh": {
+          "name": "result width"
+        },
+        "ar": {
+          "name": "result width"
+        }
+      }
     },
     {
       "name": "calculator result width",
@@ -439,14 +1799,66 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "result width",
-      "code_id": "system_calculator_result_width"
+      "code_id": "system_calculator_result_width",
+      "translations": {
+        "de": {
+          "name": "calculator result width",
+          "description": "Zahleneigenschaft: ein Wert mit der Seitenphrase und diesem Schlüsselwort legt die Breite des Ergebnisbereichs der Seite in Pixeln fest, z. B. 896 für die breite Tabelle der Portfolioaufteilung; ohne den Wert hat die Seite die Standardbreite"
+        },
+        "it": {
+          "name": "calculator result width",
+          "description": "proprietà numerica: un valore con la frase della pagina e questa parola chiave imposta la larghezza del pannello dei risultati della pagina in pixel, ad es. 896 per la tabella larga della suddivisione del portafoglio; senza il valore la pagina ha la larghezza standard"
+        },
+        "fr": {
+          "name": "calculator result width",
+          "description": "propriété numérique : une valeur avec la phrase de la page et ce mot-clé fixe la largeur du panneau de résultats de la page en pixels, p. ex. 896 pour le tableau large de la répartition du portefeuille ; sans cette valeur, la page a la largeur standard"
+        },
+        "es": {
+          "name": "calculator result width",
+          "description": "propiedad numérica: un valor con la frase de la página y esta palabra clave fija el ancho del panel de resultados de la página en píxeles, p. ej. 896 para la tabla ancha del reparto de la cartera; sin el valor la página tiene el ancho estándar"
+        },
+        "zh": {
+          "name": "calculator result width",
+          "description": "数字属性：带有页面短语和此关键词的数值以像素为单位设定页面结果面板的宽度，例如投资组合拆分的宽表为 896；没有该数值时页面采用标准宽度"
+        },
+        "ar": {
+          "name": "calculator result width",
+          "description": "خاصية رقمية: القيمة المقترنة بعبارة الصفحة وبهذه الكلمة المفتاحية تحدد عرض لوحة النتائج في الصفحة بالبكسل، مثلًا 896 للجدول العريض لتقسيم المحفظة؛ ومن دون هذه القيمة يكون للصفحة العرض القياسي"
+        }
+      }
     },
     {
       "name": "calculator colour",
       "description": "flag: the columns with a triple to this keyword get the colours of the page palette e.g. the dark blue for a single column such as the parent and four cycling blues for the instances such as the children, in the header and in the cells of a detail table",
       "from": "calculator (system)",
       "verb": "has a",
-      "to": "colour"
+      "to": "colour",
+      "translations": {
+        "de": {
+          "name": "calculator colour",
+          "description": "Flag: die Spalten mit einem Tripel zu diesem Schlüsselwort erhalten die Farben der Seitenpalette, z. B. das Dunkelblau für eine einzelne Spalte wie den Elternteil und vier abwechselnde Blautöne für die Instanzen wie die Kinder, im Kopf und in den Zellen einer Detailtabelle"
+        },
+        "it": {
+          "name": "calculator colour",
+          "description": "flag: le colonne con una tripla verso questa parola chiave ricevono i colori della tavolozza della pagina, ad es. il blu scuro per una singola colonna come il genitore e quattro blu che si alternano ciclicamente per le istanze come i figli, nell'intestazione e nelle celle di una tabella di dettaglio"
+        },
+        "fr": {
+          "name": "calculator colour",
+          "description": "indicateur : les colonnes ayant un triplet vers ce mot-clé reçoivent les couleurs de la palette de la page, p. ex. le bleu foncé pour une colonne unique comme le parent et quatre bleus alternant en cycle pour les instances comme les enfants, dans l'en-tête et dans les cellules d'un tableau de détail"
+        },
+        "es": {
+          "name": "calculator colour",
+          "description": "indicador: las columnas con un triple hacia esta palabra clave reciben los colores de la paleta de la página, p. ej. el azul oscuro para una sola columna como el progenitor y cuatro azules que se alternan cíclicamente para las instancias como los hijos, en el encabezado y en las celdas de una tabla de detalle"
+        },
+        "zh": {
+          "name": "calculator colour",
+          "description": "标志：带有指向此关键词的三元组的列使用页面调色板的颜色，例如单个列（如家长）使用深蓝色，实例（如子女）使用四种循环交替的蓝色，用于明细表的表头和单元格"
+        },
+        "ar": {
+          "name": "calculator colour",
+          "description": "علامة: الأعمدة التي لها ثلاثية إلى هذه الكلمة المفتاحية تحصل على ألوان لوحة ألوان الصفحة، مثلًا الأزرق الداكن لعمود منفرد مثل الوالد وأربع درجات من الأزرق تتناوب دوريًا للمثيلات مثل الأطفال، في الرأس وفي خلايا جدول التفاصيل"
+        }
+      }
     },
     {
       "name": "calculator note",
@@ -454,7 +1866,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "note",
-      "code_id": "system_calculator_note"
+      "code_id": "system_calculator_note",
+      "translations": {
+        "de": {
+          "name": "calculator note",
+          "description": "Liste: die Elemente des Gruppentripels zu diesem Schlüsselwort sind die Anmerkungen der Seite in einem Abschnitt mit der Beschriftung der Gruppe: die Beschreibung eines Elements ist der Text, dem die Beschriftung des Elements fett vorangestellt ist, in der Reihenfolge der „is follower of“-Kette und vor den Formelanmerkungen, z. B. warum die Reihenfolge des Durchlaufs wichtig ist"
+        },
+        "it": {
+          "name": "calculator note",
+          "description": "elenco: gli elementi della tripla di gruppo verso questa parola chiave sono le note della pagina in una sezione con l'etichetta del gruppo: la descrizione di un elemento è il testo preceduto dall'etichetta dell'elemento in grassetto, nell'ordine della catena «is follower of» e prima delle note delle formule, ad es. perché l'ordine del percorso è importante"
+        },
+        "fr": {
+          "name": "calculator note",
+          "description": "liste : les éléments du triplet de groupe vers ce mot-clé sont les remarques de la page dans une section portant le libellé du groupe : la description d'un élément est le texte précédé du libellé de l'élément en gras, dans l'ordre de la chaîne « is follower of » et avant les remarques des formules, p. ex. pourquoi l'ordre du parcours est important"
+        },
+        "es": {
+          "name": "calculator note",
+          "description": "lista: los elementos del triple de grupo hacia esta palabra clave son las notas de la página en una sección con la etiqueta del grupo: la descripción de un elemento es el texto precedido de la etiqueta del elemento en negrita, en el orden de la cadena «is follower of» y antes de las notas de las fórmulas, p. ej. por qué importa el orden del recorrido"
+        },
+        "zh": {
+          "name": "calculator note",
+          "description": "列表：指向此关键词的组三元组的各项是页面的备注，位于带有该组标签的分区中：某一项的描述即为正文，其前以粗体显示该项的标签，按照“is follower of”链的顺序排列并位于公式备注之前，例如为什么遍历的顺序很重要"
+        },
+        "ar": {
+          "name": "calculator note",
+          "description": "قائمة: عناصر ثلاثية المجموعة المتجهة إلى هذه الكلمة المفتاحية هي ملاحظات الصفحة في قسم يحمل تسمية المجموعة: وصف العنصر هو النص الذي تسبقه تسمية العنصر بخط عريض، بترتيب سلسلة «is follower of» وقبل ملاحظات الصيغ، مثلًا لماذا يهم ترتيب المسار"
+        }
+      }
     },
     {
       "name": "calculator check",
@@ -462,7 +1900,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "check",
-      "code_id": "system_calculator_check"
+      "code_id": "system_calculator_check",
+      "translations": {
+        "de": {
+          "name": "calculator check",
+          "description": "ein Tripel von der Basisphrase zu diesem Schlüsselwort zeigt eine Prüftabelle mit einer Zeile pro Wert mit dem Wort „expected“: die erwartete Zahl, die berechnete Zahl, also die Zahl mit denselben Phrasen ohne „expected“, und „stimmt“ oder „weicht ab“ als Status; die Beschreibung des erwarteten Werts ist die Beschriftung der Zeile und seine Quelle der Hinweis, z. B. die Aufteilungsvereinbarung"
+        },
+        "it": {
+          "name": "calculator check",
+          "description": "una tripla dalla frase di base verso questa parola chiave mostra una tabella di verifica con una riga per ogni valore con la parola «expected»: il numero atteso, il numero calcolato, cioè il numero con le stesse frasi senza «expected», e «corrisponde» o «diverge» come stato; la descrizione del valore atteso è l'etichetta della riga e la sua fonte il suggerimento, ad es. l'accordo di suddivisione"
+        },
+        "fr": {
+          "name": "calculator check",
+          "description": "un triplet de la phrase de base vers ce mot-clé affiche un tableau de contrôle avec une ligne par valeur portant le mot « expected » : le nombre attendu, le nombre calculé, c'est-à-dire le nombre avec les mêmes phrases sans « expected », et « correspond » ou « diffère » comme statut ; la description de la valeur attendue est le libellé de la ligne et sa source l'indication, p. ex. l'accord de répartition"
+        },
+        "es": {
+          "name": "calculator check",
+          "description": "un triple de la frase base hacia esta palabra clave muestra una tabla de comprobación con una fila por cada valor con la palabra «expected»: el número esperado, el número calculado, que es el número con las mismas frases sin «expected», y «coincide» o «difiere» como estado; la descripción del valor esperado es la etiqueta de la fila y su fuente la indicación, p. ej. el acuerdo de reparto"
+        },
+        "zh": {
+          "name": "calculator check",
+          "description": "从基础短语指向此关键词的三元组会显示一个核对表，每个带有词“expected”的数值占一行：预期数字、计算数字（即具有相同短语但不含“expected”的数字），以及作为状态的“一致”或“不一致”；预期数值的描述是该行的标签，其来源是提示，例如拆分协议"
+        },
+        "ar": {
+          "name": "calculator check",
+          "description": "الثلاثية من العبارة الأساسية إلى هذه الكلمة المفتاحية تعرض جدول تحقق بصف واحد لكل قيمة تحمل الكلمة «expected»: الرقم المتوقع، والرقم المحسوب، وهو الرقم الذي له العبارات نفسها من دون «expected»، و«مطابق» أو «مختلف» كحالة؛ ووصف القيمة المتوقعة هو تسمية الصف ومصدرها هو التلميح، مثلًا اتفاق التقسيم"
+        }
+      }
     },
     {
       "name": "calculator diagram",
@@ -470,7 +1934,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "diagram",
-      "code_id": "system_calculator_diagram"
+      "code_id": "system_calculator_diagram",
+      "translations": {
+        "de": {
+          "name": "calculator diagram",
+          "description": "Texteigenschaft: eine Detailtabellenspalte mit einem Tripel zu diesem Schlüsselwort wird zusätzlich als Linie entlang der Zeilen ihrer Tabelle gezeichnet, in einem Abschnitt mit der Beschreibung des Tripels als Titelzeile und einer Legende der letzten Zahl, z. B. die kumulierte Abweichung entlang des Durchlaufs"
+        },
+        "it": {
+          "name": "calculator diagram",
+          "description": "proprietà di testo: una colonna della tabella di dettaglio con una tripla verso questa parola chiave viene disegnata anche come linea lungo le righe della sua tabella, in una sezione con la descrizione della tripla come riga del titolo e una legenda dell'ultimo numero, ad es. la deviazione cumulata lungo il percorso"
+        },
+        "fr": {
+          "name": "calculator diagram",
+          "description": "propriété de texte : une colonne de tableau de détail ayant un triplet vers ce mot-clé est aussi tracée comme une courbe le long des lignes de son tableau, dans une section avec la description du triplet comme ligne de titre et une légende du dernier nombre, p. ex. l'écart cumulé le long du parcours"
+        },
+        "es": {
+          "name": "calculator diagram",
+          "description": "propiedad de texto: una columna de la tabla de detalle con un triple hacia esta palabra clave se dibuja también como una línea a lo largo de las filas de su tabla, en una sección con la descripción del triple como línea de título y una leyenda del último número, p. ej. la desviación acumulada a lo largo del recorrido"
+        },
+        "zh": {
+          "name": "calculator diagram",
+          "description": "文本属性：带有指向此关键词的三元组的明细表列还会沿其表格各行绘制成一条折线，位于以该三元组的描述为标题行的分区中，并带有最后一个数字的图例，例如沿遍历的累计偏差"
+        },
+        "ar": {
+          "name": "calculator diagram",
+          "description": "خاصية نصية: عمود جدول التفاصيل الذي له ثلاثية إلى هذه الكلمة المفتاحية يُرسم أيضًا كخط على امتداد صفوف جدوله، في قسم يكون فيه وصف الثلاثية سطر العنوان مع مفتاح للرقم الأخير، مثلًا الانحراف التراكمي على امتداد المسار"
+        }
+      }
     },
     {
       "name": "calculator file import",
@@ -478,7 +1968,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "file import",
-      "code_id": "system_calculator_file_import"
+      "code_id": "system_calculator_file_import",
+      "translations": {
+        "de": {
+          "name": "calculator file import",
+          "description": "VORGESCHLAGENES NEUES ELEMENT: Schaltfläche: ein Tripel von einer Liste, einem Element oder einer Detailtabelle zu diesem Schlüsselwort zeigt eine Import-Schaltfläche, deren Beschriftung die Beschriftung des Tripels ist und deren Datei die Werte ihrer Phrase füllt, z. B. das Portfolio oder die Wechselkurse importieren; erfordert den Dateiimport der Rechnerseite"
+        },
+        "it": {
+          "name": "calculator file import",
+          "description": "NUOVO ELEMENTO PROPOSTO: pulsante: una tripla da un elenco, da un elemento o da una tabella di dettaglio verso questa parola chiave mostra un pulsante di importazione, la cui etichetta è l'etichetta della tripla e il cui file riempie i valori della sua frase, ad es. importare il portafoglio o i tassi di cambio; richiede l'importazione di file della pagina del calcolatore"
+        },
+        "fr": {
+          "name": "calculator file import",
+          "description": "NOUVEL ÉLÉMENT PROPOSÉ : bouton : un triplet d'une liste, d'un élément ou d'un tableau de détail vers ce mot-clé affiche un bouton d'importation, dont le libellé est le libellé du triplet et dont le fichier remplit les valeurs de sa phrase, p. ex. importer le portefeuille ou les taux de change ; nécessite l'importation de fichiers de la page du calculateur"
+        },
+        "es": {
+          "name": "calculator file import",
+          "description": "NUEVO ELEMENTO PROPUESTO: botón: un triple de una lista, de un elemento o de una tabla de detalle hacia esta palabra clave muestra un botón de importación, cuya etiqueta es la etiqueta del triple y cuyo archivo rellena los valores de su frase, p. ej. importar la cartera o los tipos de cambio; requiere la importación de archivos de la página de la calculadora"
+        },
+        "zh": {
+          "name": "calculator file import",
+          "description": "拟议新元素：按钮：从列表、某一项或明细表指向此关键词的三元组会显示一个导入按钮，其标签为该三元组的标签，其文件填充所属短语的数值，例如导入投资组合或汇率；需要计算器页面的文件导入功能"
+        },
+        "ar": {
+          "name": "calculator file import",
+          "description": "عنصر جديد مقترح: زر: الثلاثية من قائمة أو عنصر أو جدول تفاصيل إلى هذه الكلمة المفتاحية تعرض زر استيراد، تسميته هي تسمية الثلاثية ويملأ ملفه قيم عبارته، مثلًا استيراد المحفظة أو أسعار الصرف؛ يتطلب استيراد الملفات في صفحة الحاسبة"
+        }
+      }
     },
     {
       "name": "calculator download",
@@ -486,7 +2002,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "download",
-      "code_id": "system_calculator_download"
+      "code_id": "system_calculator_download",
+      "translations": {
+        "de": {
+          "name": "calculator download",
+          "description": "VORGESCHLAGENES NEUES ELEMENT: Schaltfläche: ein Tripel von der Eingabeliste zu diesem Schlüsselwort zeigt eine Download-Schaltfläche, die die Tabellen der Seite als Tabellenkalkulationsdatei exportiert"
+        },
+        "it": {
+          "name": "calculator download",
+          "description": "NUOVO ELEMENTO PROPOSTO: pulsante: una tripla dall'elenco dei dati inseriti verso questa parola chiave mostra un pulsante di download che esporta le tabelle della pagina come foglio di calcolo"
+        },
+        "fr": {
+          "name": "calculator download",
+          "description": "NOUVEL ÉLÉMENT PROPOSÉ : bouton : un triplet de la liste des saisies vers ce mot-clé affiche un bouton de téléchargement qui exporte les tableaux de la page sous forme de feuille de calcul"
+        },
+        "es": {
+          "name": "calculator download",
+          "description": "NUEVO ELEMENTO PROPUESTO: botón: un triple de la lista de entradas hacia esta palabra clave muestra un botón de descarga que exporta las tablas de la página como hoja de cálculo"
+        },
+        "zh": {
+          "name": "calculator download",
+          "description": "拟议新元素：按钮：从输入列表指向此关键词的三元组会显示一个下载按钮，将页面的表格导出为电子表格"
+        },
+        "ar": {
+          "name": "calculator download",
+          "description": "عنصر جديد مقترح: زر: الثلاثية من قائمة المدخلات إلى هذه الكلمة المفتاحية تعرض زر تنزيل يصدّر جداول الصفحة كجدول بيانات"
+        }
+      }
     },
     {
       "name": "calculator printable report",
@@ -494,7 +2036,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "printable report",
-      "code_id": "system_calculator_printable_report"
+      "code_id": "system_calculator_printable_report",
+      "translations": {
+        "de": {
+          "name": "calculator printable report",
+          "description": "Schaltfläche: ein Tripel von der Eingabeliste zu diesem Schlüsselwort zeigt eine Bericht-Schaltfläche, die die Seite als pdf öffnet"
+        },
+        "it": {
+          "name": "calculator printable report",
+          "description": "pulsante: una tripla dall'elenco dei dati inseriti verso questa parola chiave mostra un pulsante di rapporto che apre la pagina come pdf"
+        },
+        "fr": {
+          "name": "calculator printable report",
+          "description": "bouton : un triplet de la liste des saisies vers ce mot-clé affiche un bouton de rapport qui ouvre la page en pdf"
+        },
+        "es": {
+          "name": "calculator printable report",
+          "description": "botón: un triple de la lista de entradas hacia esta palabra clave muestra un botón de informe que abre la página como pdf"
+        },
+        "zh": {
+          "name": "calculator printable report",
+          "description": "按钮：从输入列表指向此关键词的三元组会显示一个报告按钮，以 pdf 格式打开页面"
+        },
+        "ar": {
+          "name": "calculator printable report",
+          "description": "زر: الثلاثية من قائمة المدخلات إلى هذه الكلمة المفتاحية تعرض زر تقرير يفتح الصفحة كملف pdf"
+        }
+      }
     },
     {
       "name": "calculator copy",
@@ -502,7 +2070,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "copy",
-      "code_id": "system_calculator_copy"
+      "code_id": "system_calculator_copy",
+      "translations": {
+        "de": {
+          "name": "calculator copy",
+          "description": "VORGESCHLAGENES NEUES ELEMENT: Schaltfläche: ein Tripel von einer Detailtabelle zu diesem Schlüsselwort zeigt die beiden Schaltflächen „Als zukunft.com JSON kopieren“ und „Als CSV kopieren“, die die Zeilen der Tabelle in die Zwischenablage kopieren, und zeigt den Text markiert an, wenn das Kopieren blockiert ist"
+        },
+        "it": {
+          "name": "calculator copy",
+          "description": "NUOVO ELEMENTO PROPOSTO: pulsante: una tripla da una tabella di dettaglio verso questa parola chiave mostra i due pulsanti «Copia come JSON di zukunft.com» e «Copia come CSV», che copiano le righe della tabella negli appunti, e mostra il testo selezionato se la copia è bloccata"
+        },
+        "fr": {
+          "name": "calculator copy",
+          "description": "NOUVEL ÉLÉMENT PROPOSÉ : bouton : un triplet d'un tableau de détail vers ce mot-clé affiche les deux boutons « Copier en JSON zukunft.com » et « Copier en CSV », qui copient les lignes du tableau dans le presse-papiers, et affiche le texte sélectionné si la copie est bloquée"
+        },
+        "es": {
+          "name": "calculator copy",
+          "description": "NUEVO ELEMENTO PROPUESTO: botón: un triple de una tabla de detalle hacia esta palabra clave muestra los dos botones «Copiar como JSON de zukunft.com» y «Copiar como CSV», que copian las filas de la tabla al portapapeles, y muestra el texto seleccionado si la copia está bloqueada"
+        },
+        "zh": {
+          "name": "calculator copy",
+          "description": "拟议新元素：按钮：从明细表指向此关键词的三元组会显示“复制为 zukunft.com JSON”和“复制为 CSV”两个按钮，将表格的行复制到剪贴板，若复制被阻止则显示已选中的文本"
+        },
+        "ar": {
+          "name": "calculator copy",
+          "description": "عنصر جديد مقترح: زر: الثلاثية من جدول تفاصيل إلى هذه الكلمة المفتاحية تعرض الزرين «نسخ بتنسيق zukunft.com JSON» و«نسخ بتنسيق CSV»، اللذين ينسخان صفوف الجدول إلى الحافظة، وتعرض النص محددًا إذا كان النسخ محظورًا"
+        }
+      }
     },
     {
       "name": "calculator save",
@@ -510,7 +2104,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "save",
-      "code_id": "system_calculator_save"
+      "code_id": "system_calculator_save",
+      "translations": {
+        "de": {
+          "name": "calculator save",
+          "description": "Schaltfläche: ein Tripel von der Annahmenliste zu diesem Schlüsselwort zeigt eine Speichern-Schaltfläche, deren Beschriftung die Beschriftung des Tripels ist, z. B. die Wechselkurse speichern; die Felder der Liste bilden ein eigenes Formular, sodass diese Schaltfläche nur sie speichert und das Speichern der Eingaben sie nicht sendet"
+        },
+        "it": {
+          "name": "calculator save",
+          "description": "pulsante: una tripla dall'elenco delle ipotesi verso questa parola chiave mostra un pulsante di salvataggio la cui etichetta è l'etichetta della tripla, ad es. salvare i tassi di cambio; i campi dell'elenco formano un proprio modulo, così questo pulsante salva solo loro e il salvataggio dei dati inseriti non li invia"
+        },
+        "fr": {
+          "name": "calculator save",
+          "description": "bouton : un triplet de la liste des hypothèses vers ce mot-clé affiche un bouton d'enregistrement dont le libellé est le libellé du triplet, p. ex. enregistrer les taux de change ; les champs de la liste forment leur propre formulaire, de sorte que ce bouton n'enregistre qu'eux et que l'enregistrement des saisies ne les envoie pas"
+        },
+        "es": {
+          "name": "calculator save",
+          "description": "botón: un triple de la lista de supuestos hacia esta palabra clave muestra un botón de guardar cuya etiqueta es la etiqueta del triple, p. ej. guardar los tipos de cambio; los campos de la lista forman un formulario propio, de modo que este botón solo los guarda a ellos y el guardado de las entradas no los envía"
+        },
+        "zh": {
+          "name": "calculator save",
+          "description": "按钮：从假设列表指向此关键词的三元组会显示一个保存按钮，其标签为该三元组的标签，例如保存汇率；该列表的字段组成单独的表单，因此此按钮只保存这些字段，而保存输入时不会提交它们"
+        },
+        "ar": {
+          "name": "calculator save",
+          "description": "زر: الثلاثية من قائمة الافتراضات إلى هذه الكلمة المفتاحية تعرض زر حفظ تسميته هي تسمية الثلاثية، مثلًا حفظ أسعار الصرف؛ وتنضم حقول القائمة إلى نموذج خاص بها، بحيث لا يحفظ هذا الزر سواها ولا يرسلها حفظ المدخلات"
+        }
+      }
     },
     {
       "name": "calculator case",
@@ -518,7 +2138,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "case",
-      "code_id": "system_calculator_case"
+      "code_id": "system_calculator_case",
+      "translations": {
+        "de": {
+          "name": "calculator case",
+          "description": "Flag: ein Tripel von der Eingabeliste zu diesem Schlüsselwort zeigt das Feld für den Namen eines Falls über der Speichern-Schaltfläche einer Seite, die aus einer anderen Phrase aufgebaut ist, sodass der Benutzer die Eingaben als eigenen Fall speichern kann"
+        },
+        "it": {
+          "name": "calculator case",
+          "description": "flag: una tripla dall'elenco dei dati inseriti verso questa parola chiave mostra il campo per il nome di un caso sopra il pulsante di salvataggio di una pagina costruita da un'altra frase, così l'utente può salvare i dati inseriti come caso proprio"
+        },
+        "fr": {
+          "name": "calculator case",
+          "description": "indicateur : un triplet de la liste des saisies vers ce mot-clé affiche le champ du nom d'un cas au-dessus du bouton d'enregistrement d'une page construite à partir d'une autre phrase, afin que l'utilisateur puisse enregistrer les saisies comme son propre cas"
+        },
+        "es": {
+          "name": "calculator case",
+          "description": "indicador: un triple de la lista de entradas hacia esta palabra clave muestra el campo para el nombre de un caso encima del botón de guardar de una página construida a partir de otra frase, de modo que el usuario pueda guardar las entradas como un caso propio"
+        },
+        "zh": {
+          "name": "calculator case",
+          "description": "标志：从输入列表指向此关键词的三元组会在由另一个短语构建的页面的保存按钮上方显示方案名称字段，以便用户将输入保存为自己的方案"
+        },
+        "ar": {
+          "name": "calculator case",
+          "description": "علامة: الثلاثية من قائمة المدخلات إلى هذه الكلمة المفتاحية تعرض حقل اسم الحالة فوق زر الحفظ في صفحة مبنية من عبارة أخرى، بحيث يستطيع المستخدم حفظ المدخلات كحالة خاصة به"
+        }
+      }
     },
     {
       "name": "calculator page independent",
@@ -526,7 +2172,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "page independent",
-      "code_id": "system_calculator_page_independent"
+      "code_id": "system_calculator_page_independent",
+      "translations": {
+        "de": {
+          "name": "calculator page independent",
+          "description": "VORGESCHLAGENES NEUES ELEMENT: Flag: ein Element, eine Detailtabelle oder die Prüftabelle mit einem Tripel zu diesem Schlüsselwort wählt seine Zahlen ohne die Seitenphrase aus, z. B. die Bestände eines Bankauszugs, die für jede Aufteilung des Depots dieselben sind; erfordert die Zahlen der durchlaufenen Phrasen ohne die Seitenphrase in calculator_numbers"
+        },
+        "it": {
+          "name": "calculator page independent",
+          "description": "NUOVO ELEMENTO PROPOSTO: flag: un elemento, una tabella di dettaglio o la tabella di verifica con una tripla verso questa parola chiave seleziona i suoi numeri senza la frase della pagina, ad es. le posizioni di un estratto conto bancario, che sono le stesse per ogni suddivisione del deposito; richiede i numeri delle frasi percorse senza la frase della pagina in calculator_numbers"
+        },
+        "fr": {
+          "name": "calculator page independent",
+          "description": "NOUVEL ÉLÉMENT PROPOSÉ : indicateur : un élément, un tableau de détail ou le tableau de contrôle ayant un triplet vers ce mot-clé sélectionne ses nombres sans la phrase de la page, p. ex. les positions d'un relevé bancaire, qui sont les mêmes pour chaque répartition du dépôt ; nécessite les nombres des phrases parcourues sans la phrase de la page dans calculator_numbers"
+        },
+        "es": {
+          "name": "calculator page independent",
+          "description": "NUEVO ELEMENTO PROPUESTO: indicador: un elemento, una tabla de detalle o la tabla de comprobación con un triple hacia esta palabra clave selecciona sus números sin la frase de la página, p. ej. las posiciones de un extracto bancario, que son las mismas para cada reparto del depósito; requiere los números de las frases recorridas sin la frase de la página en calculator_numbers"
+        },
+        "zh": {
+          "name": "calculator page independent",
+          "description": "拟议新元素：标志：带有指向此关键词的三元组的项、明细表或核对表在选择其数字时不使用页面短语，例如银行对账单中的持仓，它们对托管账户的每种拆分都相同；需要在 calculator_numbers 中提供不含页面短语的已遍历短语的数字"
+        },
+        "ar": {
+          "name": "calculator page independent",
+          "description": "عنصر جديد مقترح: علامة: العنصر أو جدول التفاصيل أو جدول التحقق الذي له ثلاثية إلى هذه الكلمة المفتاحية يختار أرقامه من دون عبارة الصفحة، مثلًا حيازات كشف حساب مصرفي، وهي نفسها لكل تقسيم لحساب الإيداع؛ يتطلب أرقام العبارات التي جرى المرور بها من دون عبارة الصفحة في calculator_numbers"
+        }
+      }
     },
     {
       "name": "calculator column unit",
@@ -534,67 +2206,293 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "column unit",
-      "code_id": "system_calculator_column_unit"
+      "code_id": "system_calculator_column_unit",
+      "translations": {
+        "de": {
+          "name": "calculator column unit",
+          "description": "Flag: eine Detailtabellenspalte mit einem Tripel zu diesem Schlüsselwort zeigt die Einheit jeder Zahl als Untertext der Zelle, z. B. Aktien oder CHF"
+        },
+        "it": {
+          "name": "calculator column unit",
+          "description": "flag: una colonna della tabella di dettaglio con una tripla verso questa parola chiave mostra l'unità di ogni numero come sottotesto della cella, ad es. azioni o CHF"
+        },
+        "fr": {
+          "name": "calculator column unit",
+          "description": "indicateur : une colonne de tableau de détail ayant un triplet vers ce mot-clé affiche l'unité de chaque nombre comme sous-texte de la cellule, p. ex. actions ou CHF"
+        },
+        "es": {
+          "name": "calculator column unit",
+          "description": "indicador: una columna de la tabla de detalle con un triple hacia esta palabra clave muestra la unidad de cada número como subtexto de la celda, p. ej. acciones o CHF"
+        },
+        "zh": {
+          "name": "calculator column unit",
+          "description": "标志：带有指向此关键词的三元组的明细表列将每个数字的单位显示为单元格的副文本，例如股或 CHF"
+        },
+        "ar": {
+          "name": "calculator column unit",
+          "description": "علامة: عمود جدول التفاصيل الذي له ثلاثية إلى هذه الكلمة المفتاحية يعرض وحدة كل رقم كنص فرعي للخلية، مثلًا أسهم أو CHF"
+        }
+      }
     },
     {
       "name": "row unit",
       "from": "unit",
       "verb": "of",
-      "to": "row"
+      "to": "row",
+      "translations": {
+        "de": {
+          "name": "row unit"
+        },
+        "it": {
+          "name": "row unit"
+        },
+        "fr": {
+          "name": "row unit"
+        },
+        "es": {
+          "name": "row unit"
+        },
+        "zh": {
+          "name": "row unit"
+        },
+        "ar": {
+          "name": "row unit"
+        }
+      }
     },
     {
       "name": "cell unit",
       "from": "unit",
       "verb": "of",
-      "to": "cell"
+      "to": "cell",
+      "translations": {
+        "de": {
+          "name": "cell unit"
+        },
+        "it": {
+          "name": "cell unit"
+        },
+        "fr": {
+          "name": "cell unit"
+        },
+        "es": {
+          "name": "cell unit"
+        },
+        "zh": {
+          "name": "cell unit"
+        },
+        "ar": {
+          "name": "cell unit"
+        }
+      }
     },
     {
       "name": "each cell unit",
       "from": "cell unit",
       "verb": "kind of",
-      "to": "each"
+      "to": "each",
+      "translations": {
+        "de": {
+          "name": "each cell unit"
+        },
+        "it": {
+          "name": "each cell unit"
+        },
+        "fr": {
+          "name": "each cell unit"
+        },
+        "es": {
+          "name": "each cell unit"
+        },
+        "zh": {
+          "name": "each cell unit"
+        },
+        "ar": {
+          "name": "each cell unit"
+        }
+      }
     },
     {
       "name": "all cells unit",
       "from": "cell unit",
       "verb": "kind of",
-      "to": "all"
+      "to": "all",
+      "translations": {
+        "de": {
+          "name": "all cells unit"
+        },
+        "it": {
+          "name": "all cells unit"
+        },
+        "fr": {
+          "name": "all cells unit"
+        },
+        "es": {
+          "name": "all cells unit"
+        },
+        "zh": {
+          "name": "all cells unit"
+        },
+        "ar": {
+          "name": "all cells unit"
+        }
+      }
     },
     {
       "name": "first cell unit",
       "from": "cell unit",
       "verb": "kind of",
-      "to": "first"
+      "to": "first",
+      "translations": {
+        "de": {
+          "name": "first cell unit"
+        },
+        "it": {
+          "name": "first cell unit"
+        },
+        "fr": {
+          "name": "first cell unit"
+        },
+        "es": {
+          "name": "first cell unit"
+        },
+        "zh": {
+          "name": "first cell unit"
+        },
+        "ar": {
+          "name": "first cell unit"
+        }
+      }
     },
     {
       "name": "last cell unit",
       "from": "cell unit",
       "verb": "kind of",
-      "to": "last"
+      "to": "last",
+      "translations": {
+        "de": {
+          "name": "last cell unit"
+        },
+        "it": {
+          "name": "last cell unit"
+        },
+        "fr": {
+          "name": "last cell unit"
+        },
+        "es": {
+          "name": "last cell unit"
+        },
+        "zh": {
+          "name": "last cell unit"
+        },
+        "ar": {
+          "name": "last cell unit"
+        }
+      }
     },
     {
       "name": "long unit",
       "from": "unit",
       "verb": "kind of",
-      "to": "long"
+      "to": "long",
+      "translations": {
+        "de": {
+          "name": "long unit"
+        },
+        "it": {
+          "name": "long unit"
+        },
+        "fr": {
+          "name": "long unit"
+        },
+        "es": {
+          "name": "long unit"
+        },
+        "zh": {
+          "name": "long unit"
+        },
+        "ar": {
+          "name": "long unit"
+        }
+      }
     },
     {
       "name": "middle unit",
       "from": "unit",
       "verb": "kind of",
-      "to": "middle"
+      "to": "middle",
+      "translations": {
+        "de": {
+          "name": "middle unit"
+        },
+        "it": {
+          "name": "middle unit"
+        },
+        "fr": {
+          "name": "middle unit"
+        },
+        "es": {
+          "name": "middle unit"
+        },
+        "zh": {
+          "name": "middle unit"
+        },
+        "ar": {
+          "name": "middle unit"
+        }
+      }
     },
     {
       "name": "short unit",
       "from": "unit",
       "verb": "kind of",
-      "to": "short"
+      "to": "short",
+      "translations": {
+        "de": {
+          "name": "short unit"
+        },
+        "it": {
+          "name": "short unit"
+        },
+        "fr": {
+          "name": "short unit"
+        },
+        "es": {
+          "name": "short unit"
+        },
+        "zh": {
+          "name": "short unit"
+        },
+        "ar": {
+          "name": "short unit"
+        }
+      }
     },
     {
       "name": "unit link",
       "from": "link",
       "verb": "of",
-      "to": "unit"
+      "to": "unit",
+      "translations": {
+        "de": {
+          "name": "unit link"
+        },
+        "it": {
+          "name": "unit link"
+        },
+        "fr": {
+          "name": "unit link"
+        },
+        "es": {
+          "name": "unit link"
+        },
+        "zh": {
+          "name": "unit link"
+        },
+        "ar": {
+          "name": "unit link"
+        }
+      }
     },
     {
       "name": "calculator unit in row",
@@ -602,7 +2500,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "row unit",
-      "code_id": "system_calculator_unit_in_row"
+      "code_id": "system_calculator_unit_in_row",
+      "translations": {
+        "de": {
+          "name": "calculator unit in row",
+          "description": "Flag: eine Zeile der Ergebnistabelle, ihre Zeilengruppe oder die Seitenphrase mit einem Tripel zu diesem Schlüsselwort zeigt die Einheit ihrer Zahlen nur unter der Beschriftung der Zeile und nie in einer Zelle"
+        },
+        "it": {
+          "name": "calculator unit in row",
+          "description": "flag: una riga della tabella dei risultati, il suo gruppo di righe o la frase della pagina con una tripla verso questa parola chiave mostra l'unità dei suoi numeri solo sotto l'etichetta della riga e mai in una cella"
+        },
+        "fr": {
+          "name": "calculator unit in row",
+          "description": "indicateur : une ligne du tableau de résultats, son groupe de lignes ou la phrase de la page ayant un triplet vers ce mot-clé affiche l'unité de ses nombres uniquement sous le libellé de la ligne et jamais dans une cellule"
+        },
+        "es": {
+          "name": "calculator unit in row",
+          "description": "indicador: una fila de la tabla de resultados, su grupo de filas o la frase de la página con un triple hacia esta palabra clave muestra la unidad de sus números solo debajo de la etiqueta de la fila y nunca en una celda"
+        },
+        "zh": {
+          "name": "calculator unit in row",
+          "description": "标志：若结果表的某一行、其行组或页面短语带有指向此关键词的三元组，则其数字的单位仅显示在行标签下方，绝不显示在单元格中"
+        },
+        "ar": {
+          "name": "calculator unit in row",
+          "description": "علامة: إذا كانت لصف في جدول النتائج أو لمجموعة صفوفه أو لعبارة الصفحة ثلاثية إلى هذه الكلمة المفتاحية، تُعرض وحدة أرقامه أسفل تسمية الصف فقط ولا تُعرض أبدًا في خلية"
+        }
+      }
     },
     {
       "name": "calculator unit in each cell",
@@ -610,7 +2534,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "each cell unit",
-      "code_id": "system_calculator_unit_in_each_cell"
+      "code_id": "system_calculator_unit_in_each_cell",
+      "translations": {
+        "de": {
+          "name": "calculator unit in each cell",
+          "description": "Flag: eine Zeile der Ergebnistabelle, ihre Zeilengruppe oder die Seitenphrase mit einem Tripel zu diesem Schlüsselwort zeigt die Einheit hinter jeder Zahl, auch wenn die erste Überschrift oder der Hinweis der Zeile sie nennt"
+        },
+        "it": {
+          "name": "calculator unit in each cell",
+          "description": "flag: una riga della tabella dei risultati, il suo gruppo di righe o la frase della pagina con una tripla verso questa parola chiave mostra l'unità dopo ogni numero, anche se la prima intestazione o il suggerimento della riga la indica"
+        },
+        "fr": {
+          "name": "calculator unit in each cell",
+          "description": "indicateur : une ligne du tableau de résultats, son groupe de lignes ou la phrase de la page ayant un triplet vers ce mot-clé affiche l'unité après chaque nombre, même si le premier en-tête ou l'indication de la ligne la mentionne"
+        },
+        "es": {
+          "name": "calculator unit in each cell",
+          "description": "indicador: una fila de la tabla de resultados, su grupo de filas o la frase de la página con un triple hacia esta palabra clave muestra la unidad detrás de cada número, aunque el primer encabezado o la indicación de la fila la nombre"
+        },
+        "zh": {
+          "name": "calculator unit in each cell",
+          "description": "标志：若结果表的某一行、其行组或页面短语带有指向此关键词的三元组，则在每个数字后面显示单位，即使第一个表头或该行的提示已注明该单位"
+        },
+        "ar": {
+          "name": "calculator unit in each cell",
+          "description": "علامة: إذا كانت لصف في جدول النتائج أو لمجموعة صفوفه أو لعبارة الصفحة ثلاثية إلى هذه الكلمة المفتاحية، تُعرض الوحدة بعد كل رقم، حتى لو ذكرها الرأس الأول أو تلميح الصف"
+        }
+      }
     },
     {
       "name": "calculator unit in all cells",
@@ -618,7 +2568,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "all cells unit",
-      "code_id": "system_calculator_unit_in_all_cells"
+      "code_id": "system_calculator_unit_in_all_cells",
+      "translations": {
+        "de": {
+          "name": "calculator unit in all cells",
+          "description": "Flag: eine Zeile der Ergebnistabelle, ihre Zeilengruppe oder die Seitenphrase mit einem Tripel zu diesem Schlüsselwort zeigt die Einheit hinter jeder Zahl, wenn alle Zahlen der Zeile eine gemeinsame Einheit haben, sonst die Einheiten unter der Beschriftung der Zeile"
+        },
+        "it": {
+          "name": "calculator unit in all cells",
+          "description": "flag: una riga della tabella dei risultati, il suo gruppo di righe o la frase della pagina con una tripla verso questa parola chiave mostra l'unità dopo ogni numero se tutti i numeri della riga hanno la stessa unità, altrimenti le unità sotto l'etichetta della riga"
+        },
+        "fr": {
+          "name": "calculator unit in all cells",
+          "description": "indicateur : une ligne du tableau de résultats, son groupe de lignes ou la phrase de la page ayant un triplet vers ce mot-clé affiche l'unité après chaque nombre si tous les nombres de la ligne partagent une même unité, sinon les unités sous le libellé de la ligne"
+        },
+        "es": {
+          "name": "calculator unit in all cells",
+          "description": "indicador: una fila de la tabla de resultados, su grupo de filas o la frase de la página con un triple hacia esta palabra clave muestra la unidad detrás de cada número si todos los números de la fila comparten una unidad; si no, las unidades debajo de la etiqueta de la fila"
+        },
+        "zh": {
+          "name": "calculator unit in all cells",
+          "description": "标志：若结果表的某一行、其行组或页面短语带有指向此关键词的三元组，则当该行所有数字共用一个单位时在每个数字后面显示单位，否则在行标签下方显示各单位"
+        },
+        "ar": {
+          "name": "calculator unit in all cells",
+          "description": "علامة: إذا كانت لصف في جدول النتائج أو لمجموعة صفوفه أو لعبارة الصفحة ثلاثية إلى هذه الكلمة المفتاحية، تُعرض الوحدة بعد كل رقم إذا اشتركت جميع أرقام الصف في وحدة واحدة، وإلا تُعرض الوحدات أسفل تسمية الصف"
+        }
+      }
     },
     {
       "name": "calculator unit in first cell",
@@ -626,7 +2602,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "first cell unit",
-      "code_id": "system_calculator_unit_in_first_cell"
+      "code_id": "system_calculator_unit_in_first_cell",
+      "translations": {
+        "de": {
+          "name": "calculator unit in first cell",
+          "description": "Flag: eine Zeile der Ergebnistabelle, ihre Zeilengruppe oder die Seitenphrase mit einem Tripel zu diesem Schlüsselwort zeigt die Einheit nur hinter der ersten Zahl der Zeile"
+        },
+        "it": {
+          "name": "calculator unit in first cell",
+          "description": "flag: una riga della tabella dei risultati, il suo gruppo di righe o la frase della pagina con una tripla verso questa parola chiave mostra l'unità solo dopo il primo numero della riga"
+        },
+        "fr": {
+          "name": "calculator unit in first cell",
+          "description": "indicateur : une ligne du tableau de résultats, son groupe de lignes ou la phrase de la page ayant un triplet vers ce mot-clé affiche l'unité uniquement après le premier nombre de la ligne"
+        },
+        "es": {
+          "name": "calculator unit in first cell",
+          "description": "indicador: una fila de la tabla de resultados, su grupo de filas o la frase de la página con un triple hacia esta palabra clave muestra la unidad solo detrás del primer número de la fila"
+        },
+        "zh": {
+          "name": "calculator unit in first cell",
+          "description": "标志：若结果表的某一行、其行组或页面短语带有指向此关键词的三元组，则仅在该行第一个数字后面显示单位"
+        },
+        "ar": {
+          "name": "calculator unit in first cell",
+          "description": "علامة: إذا كانت لصف في جدول النتائج أو لمجموعة صفوفه أو لعبارة الصفحة ثلاثية إلى هذه الكلمة المفتاحية، تُعرض الوحدة بعد الرقم الأول في الصف فقط"
+        }
+      }
     },
     {
       "name": "calculator unit in last cell",
@@ -634,7 +2636,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "last cell unit",
-      "code_id": "system_calculator_unit_in_last_cell"
+      "code_id": "system_calculator_unit_in_last_cell",
+      "translations": {
+        "de": {
+          "name": "calculator unit in last cell",
+          "description": "Flag: eine Zeile der Ergebnistabelle, ihre Zeilengruppe oder die Seitenphrase mit einem Tripel zu diesem Schlüsselwort zeigt die Einheit nur hinter der letzten Zahl der Zeile"
+        },
+        "it": {
+          "name": "calculator unit in last cell",
+          "description": "flag: una riga della tabella dei risultati, il suo gruppo di righe o la frase della pagina con una tripla verso questa parola chiave mostra l'unità solo dopo l'ultimo numero della riga"
+        },
+        "fr": {
+          "name": "calculator unit in last cell",
+          "description": "indicateur : une ligne du tableau de résultats, son groupe de lignes ou la phrase de la page ayant un triplet vers ce mot-clé affiche l'unité uniquement après le dernier nombre de la ligne"
+        },
+        "es": {
+          "name": "calculator unit in last cell",
+          "description": "indicador: una fila de la tabla de resultados, su grupo de filas o la frase de la página con un triple hacia esta palabra clave muestra la unidad solo detrás del último número de la fila"
+        },
+        "zh": {
+          "name": "calculator unit in last cell",
+          "description": "标志：若结果表的某一行、其行组或页面短语带有指向此关键词的三元组，则仅在该行最后一个数字后面显示单位"
+        },
+        "ar": {
+          "name": "calculator unit in last cell",
+          "description": "علامة: إذا كانت لصف في جدول النتائج أو لمجموعة صفوفه أو لعبارة الصفحة ثلاثية إلى هذه الكلمة المفتاحية، تُعرض الوحدة بعد الرقم الأخير في الصف فقط"
+        }
+      }
     },
     {
       "name": "calculator unit long",
@@ -642,7 +2670,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "long unit",
-      "code_id": "system_calculator_unit_long"
+      "code_id": "system_calculator_unit_long",
+      "translations": {
+        "de": {
+          "name": "calculator unit long",
+          "description": "Flag: eine Zeile der Ergebnistabelle, ihre Zeilengruppe oder die Seitenphrase mit einem Tripel zu diesem Schlüsselwort nennt die Skalierung und die Einheit mit ihren Wörtern, z. B. Billionen USD pro Jahr"
+        },
+        "it": {
+          "name": "calculator unit long",
+          "description": "flag: una riga della tabella dei risultati, il suo gruppo di righe o la frase della pagina con una tripla verso questa parola chiave indica la scala e l'unità con le loro parole, ad es. mille miliardi di USD all'anno"
+        },
+        "fr": {
+          "name": "calculator unit long",
+          "description": "indicateur : une ligne du tableau de résultats, son groupe de lignes ou la phrase de la page ayant un triplet vers ce mot-clé nomme l'échelle et l'unité par leurs mots, p. ex. billions d'USD par an"
+        },
+        "es": {
+          "name": "calculator unit long",
+          "description": "indicador: una fila de la tabla de resultados, su grupo de filas o la frase de la página con un triple hacia esta palabra clave nombra la escala y la unidad con sus palabras, p. ej. billones de USD al año"
+        },
+        "zh": {
+          "name": "calculator unit long",
+          "description": "标志：若结果表的某一行、其行组或页面短语带有指向此关键词的三元组，则用文字表示数量级和单位，例如万亿 USD 每年"
+        },
+        "ar": {
+          "name": "calculator unit long",
+          "description": "علامة: إذا كانت لصف في جدول النتائج أو لمجموعة صفوفه أو لعبارة الصفحة ثلاثية إلى هذه الكلمة المفتاحية، تُذكر رتبة المقدار والوحدة بكلماتهما، مثلًا تريليون USD سنويًا"
+        }
+      }
     },
     {
       "name": "calculator unit middle",
@@ -650,7 +2704,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "middle unit",
-      "code_id": "system_calculator_unit_middle"
+      "code_id": "system_calculator_unit_middle",
+      "translations": {
+        "de": {
+          "name": "calculator unit middle",
+          "description": "Flag: eine Zeile der Ergebnistabelle, ihre Zeilengruppe oder die Seitenphrase mit einem Tripel zu diesem Schlüsselwort nennt die Skalierung mit ihrem Symbol und die Einheit mit ihren Wörtern, z. B. tn USD pro Jahr"
+        },
+        "it": {
+          "name": "calculator unit middle",
+          "description": "flag: una riga della tabella dei risultati, il suo gruppo di righe o la frase della pagina con una tripla verso questa parola chiave indica la scala con il suo simbolo e l'unità con le sue parole, ad es. tn USD all'anno"
+        },
+        "fr": {
+          "name": "calculator unit middle",
+          "description": "indicateur : une ligne du tableau de résultats, son groupe de lignes ou la phrase de la page ayant un triplet vers ce mot-clé nomme l'échelle par son symbole et l'unité par ses mots, p. ex. tn USD par an"
+        },
+        "es": {
+          "name": "calculator unit middle",
+          "description": "indicador: una fila de la tabla de resultados, su grupo de filas o la frase de la página con un triple hacia esta palabra clave nombra la escala con su símbolo y la unidad con sus palabras, p. ej. tn USD al año"
+        },
+        "zh": {
+          "name": "calculator unit middle",
+          "description": "标志：若结果表的某一行、其行组或页面短语带有指向此关键词的三元组，则用符号表示数量级、用文字表示单位，例如 tn USD 每年"
+        },
+        "ar": {
+          "name": "calculator unit middle",
+          "description": "علامة: إذا كانت لصف في جدول النتائج أو لمجموعة صفوفه أو لعبارة الصفحة ثلاثية إلى هذه الكلمة المفتاحية، تُذكر رتبة المقدار برمزها والوحدة بكلماتها، مثلًا tn USD سنويًا"
+        }
+      }
     },
     {
       "name": "calculator unit short",
@@ -658,7 +2738,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "short unit",
-      "code_id": "system_calculator_unit_short"
+      "code_id": "system_calculator_unit_short",
+      "translations": {
+        "de": {
+          "name": "calculator unit short",
+          "description": "Flag: eine Zeile der Ergebnistabelle, ihre Zeilengruppe oder die Seitenphrase mit einem Tripel zu diesem Schlüsselwort nennt die Skalierung und die Einheit mit ihren Symbolen, z. B. tn USD/a; eine Einheit mit dem Verb „per“ ohne Symbol besteht aus den Symbolen ihrer Teile mit einem Schrägstrich"
+        },
+        "it": {
+          "name": "calculator unit short",
+          "description": "flag: una riga della tabella dei risultati, il suo gruppo di righe o la frase della pagina con una tripla verso questa parola chiave indica la scala e l'unità con i loro simboli, ad es. tn USD/a; un'unità con il verbo «per» senza simbolo è formata dai simboli delle sue parti con una barra"
+        },
+        "fr": {
+          "name": "calculator unit short",
+          "description": "indicateur : une ligne du tableau de résultats, son groupe de lignes ou la phrase de la page ayant un triplet vers ce mot-clé nomme l'échelle et l'unité par leurs symboles, p. ex. tn USD/a ; une unité du verbe « per » sans symbole est formée des symboles de ses parties avec une barre oblique"
+        },
+        "es": {
+          "name": "calculator unit short",
+          "description": "indicador: una fila de la tabla de resultados, su grupo de filas o la frase de la página con un triple hacia esta palabra clave nombra la escala y la unidad con sus símbolos, p. ej. tn USD/a; una unidad del verbo «per» sin símbolo se compone de los símbolos de sus partes con una barra"
+        },
+        "zh": {
+          "name": "calculator unit short",
+          "description": "标志：若结果表的某一行、其行组或页面短语带有指向此关键词的三元组，则用符号表示数量级和单位，例如 tn USD/a；以动词“per”构成且没有符号的单位由其各部分的符号加斜杠组成"
+        },
+        "ar": {
+          "name": "calculator unit short",
+          "description": "علامة: إذا كانت لصف في جدول النتائج أو لمجموعة صفوفه أو لعبارة الصفحة ثلاثية إلى هذه الكلمة المفتاحية، تُذكر رتبة المقدار والوحدة برمزيهما، مثلًا tn USD/a؛ والوحدة المكوّنة بالفعل «per» من دون رمز تتألف من رموز أجزائها مع شرطة مائلة"
+        }
+      }
     },
     {
       "name": "calculator unit link",
@@ -666,13 +2772,59 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "unit link",
-      "code_id": "system_calculator_unit_link"
+      "code_id": "system_calculator_unit_link",
+      "translations": {
+        "de": {
+          "name": "calculator unit link",
+          "description": "Flag: eine Zeile der Ergebnistabelle, ihre Zeilengruppe oder die Seitenphrase mit einem Tripel zu diesem Schlüsselwort zeigt die Einheit als Link auf die Seite der Einheitenphrase"
+        },
+        "it": {
+          "name": "calculator unit link",
+          "description": "flag: una riga della tabella dei risultati, il suo gruppo di righe o la frase della pagina con una tripla verso questa parola chiave mostra l'unità come link alla pagina della frase dell'unità"
+        },
+        "fr": {
+          "name": "calculator unit link",
+          "description": "indicateur : une ligne du tableau de résultats, son groupe de lignes ou la phrase de la page ayant un triplet vers ce mot-clé affiche l'unité comme lien vers la page de la phrase de l'unité"
+        },
+        "es": {
+          "name": "calculator unit link",
+          "description": "indicador: una fila de la tabla de resultados, su grupo de filas o la frase de la página con un triple hacia esta palabra clave muestra la unidad como enlace a la página de la frase de la unidad"
+        },
+        "zh": {
+          "name": "calculator unit link",
+          "description": "标志：若结果表的某一行、其行组或页面短语带有指向此关键词的三元组，则将单位显示为指向该单位短语页面的链接"
+        },
+        "ar": {
+          "name": "calculator unit link",
+          "description": "علامة: إذا كانت لصف في جدول النتائج أو لمجموعة صفوفه أو لعبارة الصفحة ثلاثية إلى هذه الكلمة المفتاحية، تُعرض الوحدة كرابط إلى صفحة عبارة الوحدة"
+        }
+      }
     },
     {
       "name": "right panel",
       "from": "panel",
       "verb": "kind of",
-      "to": "right"
+      "to": "right",
+      "translations": {
+        "de": {
+          "name": "right panel"
+        },
+        "it": {
+          "name": "right panel"
+        },
+        "fr": {
+          "name": "right panel"
+        },
+        "es": {
+          "name": "right panel"
+        },
+        "zh": {
+          "name": "right panel"
+        },
+        "ar": {
+          "name": "right panel"
+        }
+      }
     },
     {
       "name": "calculator panel right",
@@ -680,7 +2832,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "right panel",
-      "code_id": "system_calculator_panel_right"
+      "code_id": "system_calculator_panel_right",
+      "translations": {
+        "de": {
+          "name": "calculator panel right",
+          "description": "Flag: die Seitenphrase mit einem Tripel zu diesem Schlüsselwort zeigt den Bereich mit den Annahmen rechts vom Ergebnisfeld statt links"
+        },
+        "it": {
+          "name": "calculator panel right",
+          "description": "flag: la frase della pagina con una tripla verso questa parola chiave mostra il pannello con le ipotesi sul lato destro del riquadro dei risultati invece che a sinistra"
+        },
+        "fr": {
+          "name": "calculator panel right",
+          "description": "indicateur : la phrase de la page ayant un triplet vers ce mot-clé affiche le panneau des hypothèses à droite du cadre de résultats au lieu de la gauche"
+        },
+        "es": {
+          "name": "calculator panel right",
+          "description": "indicador: la frase de la página con un triple hacia esta palabra clave muestra el panel con los supuestos en el lado derecho del recuadro de resultados en lugar del izquierdo"
+        },
+        "zh": {
+          "name": "calculator panel right",
+          "description": "标志：带有指向此关键词的三元组的页面短语将包含假设的面板显示在结果框的右侧而非左侧"
+        },
+        "ar": {
+          "name": "calculator panel right",
+          "description": "علامة: عبارة الصفحة التي لها ثلاثية إلى هذه الكلمة المفتاحية تعرض اللوحة التي تحتوي على الافتراضات على الجانب الأيمن من مربع النتائج بدلًا من الأيسر"
+        }
+      }
     },
     {
       "name": "calculator slider",
@@ -688,7 +2866,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "slider",
-      "code_id": "system_calculator_slider"
+      "code_id": "system_calculator_slider",
+      "translations": {
+        "de": {
+          "name": "calculator slider",
+          "description": "VORGESCHLAGENES NEUES ELEMENT: Flag: eine Eingabe mit einem Tripel zu diesem Schlüsselwort zeigt zusätzlich einen mit ihrem Zahlenfeld gekoppelten Bereichsschieberegler, mit „field limit down“, „field limit up“ und „field step“ ihrer Phrase; ein „field step“-Wert des Tripels selbst ist die Schrittweite des Schiebereglers"
+        },
+        "it": {
+          "name": "calculator slider",
+          "description": "NUOVO ELEMENTO PROPOSTO: flag: un input con una tripla verso questa parola chiave mostra anche un cursore di intervallo collegato al suo campo numerico, con «field limit down», «field limit up» e «field step» della sua frase; un valore «field step» della tripla stessa è il passo del cursore"
+        },
+        "fr": {
+          "name": "calculator slider",
+          "description": "NOUVEL ÉLÉMENT PROPOSÉ : indicateur : une saisie ayant un triplet vers ce mot-clé affiche aussi un curseur de plage couplé à son champ numérique, avec « field limit down », « field limit up » et « field step » de sa phrase ; une valeur « field step » du triplet lui-même est le pas du curseur"
+        },
+        "es": {
+          "name": "calculator slider",
+          "description": "NUEVO ELEMENTO PROPUESTO: indicador: una entrada con un triple hacia esta palabra clave muestra también un control deslizante de rango acoplado a su campo numérico, con «field limit down», «field limit up» y «field step» de su frase; un valor «field step» del propio triple es el paso del control deslizante"
+        },
+        "zh": {
+          "name": "calculator slider",
+          "description": "拟议新元素：标志：带有指向此关键词的三元组的输入还会显示一个与其数字字段联动的范围滑块，使用其短语的“field limit down”“field limit up”和“field step”；三元组本身的“field step”数值即为滑块的步长"
+        },
+        "ar": {
+          "name": "calculator slider",
+          "description": "عنصر جديد مقترح: علامة: المُدخل الذي له ثلاثية إلى هذه الكلمة المفتاحية يعرض أيضًا شريط تمرير للنطاق مقترنًا بحقل الرقم الخاص به، مع «field limit down» و«field limit up» و«field step» لعبارته؛ وقيمة «field step» للثلاثية نفسها هي خطوة شريط التمرير"
+        }
+      }
     },
     {
       "name": "calculator preset",
@@ -696,7 +2900,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "preset",
-      "code_id": "system_calculator_preset"
+      "code_id": "system_calculator_preset",
+      "translations": {
+        "de": {
+          "name": "calculator preset",
+          "description": "VORGESCHLAGENES NEUES ELEMENT: Liste: jedes Element ist eine Schaltfläche mit der Beschriftung und dem Hinweis des Elements, die die Eingaben auf die Werte der Elementphrase setzt"
+        },
+        "it": {
+          "name": "calculator preset",
+          "description": "NUOVO ELEMENTO PROPOSTO: elenco: ogni elemento è un pulsante con l'etichetta e il suggerimento dell'elemento che imposta i dati inseriti sui valori della frase dell'elemento"
+        },
+        "fr": {
+          "name": "calculator preset",
+          "description": "NOUVEL ÉLÉMENT PROPOSÉ : liste : chaque élément est un bouton avec le libellé et l'indication de l'élément, qui règle les saisies sur les valeurs de la phrase de l'élément"
+        },
+        "es": {
+          "name": "calculator preset",
+          "description": "NUEVO ELEMENTO PROPUESTO: lista: cada elemento es un botón con la etiqueta y la indicación del elemento que fija las entradas en los valores de la frase del elemento"
+        },
+        "zh": {
+          "name": "calculator preset",
+          "description": "拟议新元素：列表：每一项都是一个带有该项标签和提示的按钮，用于将输入设为该项短语的数值"
+        },
+        "ar": {
+          "name": "calculator preset",
+          "description": "عنصر جديد مقترح: قائمة: كل عنصر هو زر يحمل تسمية العنصر وتلميحه، ويضبط المدخلات على قيم عبارة العنصر"
+        }
+      }
     },
     {
       "name": "calculator tag",
@@ -704,7 +2934,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "tag",
-      "code_id": "system_calculator_tag"
+      "code_id": "system_calculator_tag",
+      "translations": {
+        "de": {
+          "name": "calculator tag",
+          "description": "VORGESCHLAGENES NEUES ELEMENT: Texteigenschaft: die Beschreibung eines Tripels von einer Eingabe zu diesem Schlüsselwort ersetzt das erzeugte Etikett „gemessen“ oder „angenommen“, z. B. gemessen 5-8 %"
+        },
+        "it": {
+          "name": "calculator tag",
+          "description": "NUOVO ELEMENTO PROPOSTO: proprietà di testo: la descrizione di una tripla da un input verso questa parola chiave sostituisce il tag generato «misurato» o «presunto», ad es. misurato 5-8 %"
+        },
+        "fr": {
+          "name": "calculator tag",
+          "description": "NOUVEL ÉLÉMENT PROPOSÉ : propriété de texte : la description d'un triplet d'une saisie vers ce mot-clé remplace l'étiquette générée « mesuré » ou « supposé », p. ex. mesuré 5-8 %"
+        },
+        "es": {
+          "name": "calculator tag",
+          "description": "NUEVO ELEMENTO PROPUESTO: propiedad de texto: la descripción de un triple de una entrada hacia esta palabra clave sustituye la marca generada «medido» o «supuesto», p. ej. medido 5-8 %"
+        },
+        "zh": {
+          "name": "calculator tag",
+          "description": "拟议新元素：文本属性：从某个输入指向此关键词的三元组的描述将替换自动生成的“实测”或“假定”标记，例如实测 5-8 %"
+        },
+        "ar": {
+          "name": "calculator tag",
+          "description": "عنصر جديد مقترح: خاصية نصية: وصف الثلاثية من مُدخل إلى هذه الكلمة المفتاحية يحل محل الوسم المولَّد «مقيس» أو «مفترض»، مثلًا مقيس 5-8 %"
+        }
+      }
     },
     {
       "name": "calculator more",
@@ -712,7 +2968,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "more",
-      "code_id": "system_calculator_more"
+      "code_id": "system_calculator_more",
+      "translations": {
+        "de": {
+          "name": "calculator more",
+          "description": "VORGESCHLAGENES NEUES ELEMENT: Texteigenschaft: die Beschreibung eines Tripels von der Basisphrase zu diesem Schlüsselwort ist der Einleitungstext hinter dem eingeklappten Abschnitt „mehr“ unter dem Hinweis"
+        },
+        "it": {
+          "name": "calculator more",
+          "description": "NUOVO ELEMENTO PROPOSTO: proprietà di testo: la descrizione di una tripla dalla frase di base verso questa parola chiave è il testo introduttivo dietro la sezione chiusa «altro» sotto il suggerimento"
+        },
+        "fr": {
+          "name": "calculator more",
+          "description": "NOUVEL ÉLÉMENT PROPOSÉ : propriété de texte : la description d'un triplet de la phrase de base vers ce mot-clé est le texte d'introduction derrière la section repliée « plus » sous l'indication"
+        },
+        "es": {
+          "name": "calculator more",
+          "description": "NUEVO ELEMENTO PROPUESTO: propiedad de texto: la descripción de un triple de la frase base hacia esta palabra clave es el texto introductorio detrás de la sección plegada «más» debajo de la indicación"
+        },
+        "zh": {
+          "name": "calculator more",
+          "description": "拟议新元素：文本属性：从基础短语指向此关键词的三元组的描述是提示下方折叠的“更多”分区背后的导语"
+        },
+        "ar": {
+          "name": "calculator more",
+          "description": "عنصر جديد مقترح: خاصية نصية: وصف الثلاثية من العبارة الأساسية إلى هذه الكلمة المفتاحية هو النص التمهيدي خلف قسم «المزيد» المطوي أسفل التلميح"
+        }
+      }
     },
     {
       "name": "calculator sources",
@@ -720,7 +3002,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "sources",
-      "code_id": "system_calculator_sources"
+      "code_id": "system_calculator_sources",
+      "translations": {
+        "de": {
+          "name": "calculator sources",
+          "description": "Texteigenschaft: die Beschreibung eines Tripels von der Basisphrase zu diesem Schlüsselwort nennt die Quellen der Seite über ihre Quellen-Platzhalter in der Reihenfolge ihrer Nummern, z. B. die Reihenfolge eines handgemachten Beispiels; sie wird nicht angezeigt, und eine Quelle, die sie nicht nennt, folgt in der Reihenfolge der übrigen Texte"
+        },
+        "it": {
+          "name": "calculator sources",
+          "description": "proprietà di testo: la descrizione di una tripla dalla frase di base verso questa parola chiave nomina le fonti della pagina tramite i loro segnaposto di fonte nell'ordine dei loro numeri, ad es. l'ordine di un esempio fatto a mano; non viene mostrata, e una fonte che essa non nomina segue nell'ordine degli altri testi"
+        },
+        "fr": {
+          "name": "calculator sources",
+          "description": "propriété de texte : la description d'un triplet de la phrase de base vers ce mot-clé nomme les sources de la page par leurs espaces réservés de source dans l'ordre de leurs numéros, p. ex. l'ordre d'un exemple fait à la main ; elle n'est pas affichée, et une source qu'elle ne nomme pas suit dans l'ordre des autres textes"
+        },
+        "es": {
+          "name": "calculator sources",
+          "description": "propiedad de texto: la descripción de un triple de la frase base hacia esta palabra clave nombra las fuentes de la página mediante sus marcadores de fuente en el orden de sus números, p. ej. el orden de un ejemplo hecho a mano; no se muestra, y una fuente que no nombra sigue en el orden de los demás textos"
+        },
+        "zh": {
+          "name": "calculator sources",
+          "description": "文本属性：从基础短语指向此关键词的三元组的描述通过来源占位符按其编号顺序列出页面的来源，例如手工制作的示例的顺序；该描述不显示，未被其列出的来源按其他文本的顺序排在后面"
+        },
+        "ar": {
+          "name": "calculator sources",
+          "description": "خاصية نصية: وصف الثلاثية من العبارة الأساسية إلى هذه الكلمة المفتاحية يسمّي مصادر الصفحة عبر العناصر النائبة للمصادر بترتيب أرقامها، مثلًا ترتيب مثال مُعدّ يدويًا؛ ولا يُعرض هذا الوصف، والمصدر الذي لا يسمّيه يأتي بترتيب النصوص الأخرى"
+        }
+      }
     },
     {
       "name": "calculator argument",
@@ -728,7 +3036,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "argument",
-      "code_id": "system_calculator_argument"
+      "code_id": "system_calculator_argument",
+      "translations": {
+        "de": {
+          "name": "calculator argument",
+          "description": "VORGESCHLAGENES NEUES ELEMENT: Liste: die „supports“-Tripel zur Phrase ihres „with“-Tripels sind die Argumente dafür und die „limits“-Tripel die Argumente dagegen, jedes mit seiner Beschriftung in Fettschrift und seiner Beschreibung als Text; die Beschriftung der Liste ist die Überschrift beider Seiten, getrennt durch einen senkrechten Strich; das erste Argument einer Seite wird angezeigt, die übrigen sind eingeklappt"
+        },
+        "it": {
+          "name": "calculator argument",
+          "description": "NUOVO ELEMENTO PROPOSTO: elenco: le triple «supports» verso la frase della sua tripla «with» sono gli argomenti a favore e le triple «limits» gli argomenti contro, ciascuno con la sua etichetta in grassetto e la sua descrizione come testo; l'etichetta dell'elenco è il titolo di entrambi i lati separati da una barra verticale; il primo argomento di un lato viene mostrato e gli altri sono chiusi"
+        },
+        "fr": {
+          "name": "calculator argument",
+          "description": "NOUVEL ÉLÉMENT PROPOSÉ : liste : les triplets « supports » vers la phrase de son triplet « with » sont les arguments pour et les triplets « limits » les arguments contre, chacun avec son libellé en gras et sa description comme texte ; le libellé de la liste est l'intitulé des deux côtés séparés par une barre verticale ; le premier argument d'un côté est affiché et les autres sont repliés"
+        },
+        "es": {
+          "name": "calculator argument",
+          "description": "NUEVO ELEMENTO PROPUESTO: lista: los triples «supports» hacia la frase de su triple «with» son los argumentos a favor y los triples «limits» los argumentos en contra, cada uno con su etiqueta en negrita y su descripción como texto; la etiqueta de la lista es el encabezado de ambos lados separados por una barra vertical; el primer argumento de un lado se muestra y los demás quedan plegados"
+        },
+        "zh": {
+          "name": "calculator argument",
+          "description": "拟议新元素：列表：指向其“with”三元组之短语的“supports”三元组是支持论据，“limits”三元组是反对论据，每个论据以粗体显示其标签，并以其描述作为正文；列表的标签是两侧的标题，以竖线分隔；每侧显示第一个论据，其余论据折叠"
+        },
+        "ar": {
+          "name": "calculator argument",
+          "description": "عنصر جديد مقترح: قائمة: ثلاثيات «supports» المتجهة إلى عبارة ثلاثية «with» الخاصة بها هي الحجج المؤيِّدة، وثلاثيات «limits» هي الحجج المعارِضة، كل منها مع تسميته بخط عريض ووصفه كنص؛ وتسمية القائمة هي عنوان الجانبين مفصولين بخط عمودي؛ وتُعرض الحجة الأولى من كل جانب وتُطوى الأخرى"
+        }
+      }
     },
     {
       "name": "calculator verdict",
@@ -736,7 +3070,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "verdict",
-      "code_id": "system_calculator_verdict"
+      "code_id": "system_calculator_verdict",
+      "translations": {
+        "de": {
+          "name": "calculator verdict",
+          "description": "VORGESCHLAGENES NEUES ELEMENT: Block: vergleicht die Zahl seines ersten „with“-Tripels mit der Zahl seines zweiten „with“-Tripels als Schwelle; seine drei Elemente sind in ihrer Reihenfolge die Zustände unter minus der Schwelle, über der Schwelle und dazwischen, jeder mit der Beschriftung als Schlagzeile und dem Hinweis als Text"
+        },
+        "it": {
+          "name": "calculator verdict",
+          "description": "NUOVO ELEMENTO PROPOSTO: blocco: confronta il numero della sua prima tripla «with» con il numero della sua seconda tripla «with» come soglia; i suoi tre elementi, nel loro ordine, sono gli stati al di sotto di meno la soglia, al di sopra della soglia e nel mezzo, ciascuno con l'etichetta come titolo e il suggerimento come testo"
+        },
+        "fr": {
+          "name": "calculator verdict",
+          "description": "NOUVEL ÉLÉMENT PROPOSÉ : bloc : compare le nombre de son premier triplet « with » au nombre de son second triplet « with » comme seuil ; ses trois éléments, dans leur ordre, sont les états en dessous de moins le seuil, au-dessus du seuil et entre les deux, chacun avec le libellé comme titre et l'indication comme texte"
+        },
+        "es": {
+          "name": "calculator verdict",
+          "description": "NUEVO ELEMENTO PROPUESTO: bloque: compara el número de su primer triple «with» con el número de su segundo triple «with» como umbral; sus tres elementos, en su orden, son los estados por debajo de menos el umbral, por encima del umbral y entre ambos, cada uno con la etiqueta como titular y la indicación como texto"
+        },
+        "zh": {
+          "name": "calculator verdict",
+          "description": "拟议新元素：区块：将其第一个“with”三元组的数字与作为阈值的第二个“with”三元组的数字进行比较；其三项依次为低于负阈值、高于阈值以及介于两者之间的状态，每项以标签作为标题、以提示作为正文"
+        },
+        "ar": {
+          "name": "calculator verdict",
+          "description": "عنصر جديد مقترح: كتلة: تقارن رقم ثلاثية «with» الأولى الخاصة بها برقم ثلاثية «with» الثانية بوصفه العتبة؛ وعناصرها الثلاثة بترتيبها هي الحالات: أدنى من سالب العتبة، وأعلى من العتبة، وما بينهما، كل منها مع التسمية كعنوان رئيسي والتلميح كنص"
+        }
+      }
     },
     {
       "name": "calculator scale",
@@ -744,7 +3104,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "scale",
-      "code_id": "system_calculator_scale"
+      "code_id": "system_calculator_scale",
+      "translations": {
+        "de": {
+          "name": "calculator scale",
+          "description": "VORGESCHLAGENES NEUES ELEMENT: Texteigenschaft: ein Tripel von einem Urteil zu diesem Schlüsselwort zeichnet die Anzeige; die Beschreibung ist der Text darunter, dessen Teile durch einen senkrechten Strich getrennt sind, und „field limit down“ und „field limit up“ des Tripels sind die Enden der Anzeige"
+        },
+        "it": {
+          "name": "calculator scale",
+          "description": "NUOVO ELEMENTO PROPOSTO: proprietà di testo: una tripla da un verdetto verso questa parola chiave disegna l'indicatore; la descrizione è il testo sotto di esso con le parti separate da una barra verticale, e «field limit down» e «field limit up» della tripla sono le estremità dell'indicatore"
+        },
+        "fr": {
+          "name": "calculator scale",
+          "description": "NOUVEL ÉLÉMENT PROPOSÉ : propriété de texte : un triplet d'un verdict vers ce mot-clé dessine la jauge ; la description est le texte situé en dessous, dont les parties sont séparées par une barre verticale, et « field limit down » et « field limit up » du triplet sont les extrémités de la jauge"
+        },
+        "es": {
+          "name": "calculator scale",
+          "description": "NUEVO ELEMENTO PROPUESTO: propiedad de texto: un triple de un veredicto hacia esta palabra clave dibuja el indicador; la descripción es el texto debajo de él con las partes separadas por una barra vertical, y «field limit down» y «field limit up» del triple son los extremos del indicador"
+        },
+        "zh": {
+          "name": "calculator scale",
+          "description": "拟议新元素：文本属性：从某个结论指向此关键词的三元组会绘制指示器；描述是其下方的文本，各部分以竖线分隔，三元组的“field limit down”和“field limit up”是指示器的两端"
+        },
+        "ar": {
+          "name": "calculator scale",
+          "description": "عنصر جديد مقترح: خاصية نصية: الثلاثية من حكم إلى هذه الكلمة المفتاحية ترسم المؤشر؛ والوصف هو النص الذي أسفله وأجزاؤه مفصولة بخط عمودي، و«field limit down» و«field limit up» للثلاثية هما طرفا المؤشر"
+        }
+      }
     },
     {
       "name": "calculator difference",
@@ -752,7 +3138,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "difference",
-      "code_id": "system_calculator_difference"
+      "code_id": "system_calculator_difference",
+      "translations": {
+        "de": {
+          "name": "calculator difference",
+          "description": "VORGESCHLAGENES NEUES ELEMENT: Flag: eine Ergebnisspalte mit einem Tripel zu diesem Schlüsselwort zeigt die erste Spalte minus die zweite Spalte ihrer Zeile und bleibt leer, wenn eine von beiden keine Zahl hat"
+        },
+        "it": {
+          "name": "calculator difference",
+          "description": "NUOVO ELEMENTO PROPOSTO: flag: una colonna dei risultati con una tripla verso questa parola chiave mostra la prima colonna meno la seconda colonna della sua riga e resta vuota se una delle due non ha un numero"
+        },
+        "fr": {
+          "name": "calculator difference",
+          "description": "NOUVEL ÉLÉMENT PROPOSÉ : indicateur : une colonne de résultat ayant un triplet vers ce mot-clé affiche la première colonne moins la deuxième colonne de sa ligne et reste vide si l'une d'elles n'a pas de nombre"
+        },
+        "es": {
+          "name": "calculator difference",
+          "description": "NUEVO ELEMENTO PROPUESTO: indicador: una columna de resultados con un triple hacia esta palabra clave muestra la primera columna menos la segunda columna de su fila y queda vacía si una de ellas no tiene número"
+        },
+        "zh": {
+          "name": "calculator difference",
+          "description": "拟议新元素：标志：带有指向此关键词的三元组的结果列显示其所在行的第一列减去第二列，若其中一列没有数字则保持为空"
+        },
+        "ar": {
+          "name": "calculator difference",
+          "description": "عنصر جديد مقترح: علامة: عمود النتائج الذي له ثلاثية إلى هذه الكلمة المفتاحية يعرض العمود الأول ناقص العمود الثاني في صفه، ويبقى فارغًا إذا لم يكن لأحدهما رقم"
+        }
+      }
     },
     {
       "name": "calculator cell",
@@ -760,7 +3172,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "cell",
-      "code_id": "system_calculator_cell"
+      "code_id": "system_calculator_cell",
+      "translations": {
+        "de": {
+          "name": "calculator cell",
+          "description": "VORGESCHLAGENES NEUES ELEMENT: Liste: die Elemente einer Zeile sind die Phrasen ihrer Zelle in der Spalte ihres „with“-Tripels anstelle der Zeilenphrase; die Elemente einer Sensitivitätstabelle sind die Zahlen jeder ihrer Zellen"
+        },
+        "it": {
+          "name": "calculator cell",
+          "description": "NUOVO ELEMENTO PROPOSTO: elenco: gli elementi di una riga sono le frasi della sua cella nella colonna della loro tripla «with» al posto della frase della riga; gli elementi di una tabella di sensitività sono i numeri di ciascuna delle sue celle"
+        },
+        "fr": {
+          "name": "calculator cell",
+          "description": "NOUVEL ÉLÉMENT PROPOSÉ : liste : les éléments d'une ligne sont les phrases de sa cellule dans la colonne de leur triplet « with » au lieu de la phrase de la ligne ; les éléments d'un tableau de sensibilité sont les nombres de chacune de ses cellules"
+        },
+        "es": {
+          "name": "calculator cell",
+          "description": "NUEVO ELEMENTO PROPUESTO: lista: los elementos de una fila son las frases de su celda en la columna de su triple «with» en lugar de la frase de la fila; los elementos de una tabla de sensibilidad son los números de cada una de sus celdas"
+        },
+        "zh": {
+          "name": "calculator cell",
+          "description": "拟议新元素：列表：一行的各项是该行在其“with”三元组所指列中的单元格的短语，而不是行短语；敏感性表的各项是其每个单元格的数字"
+        },
+        "ar": {
+          "name": "calculator cell",
+          "description": "عنصر جديد مقترح: قائمة: عناصر الصف هي عبارات خليته في عمود ثلاثية «with» الخاصة بها بدلًا من عبارة الصف؛ وعناصر جدول الحساسية هي أرقام كل خلية من خلاياه"
+        }
+      }
     },
     {
       "name": "calculator sensitivity",
@@ -768,13 +3206,59 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "sensitivity",
-      "code_id": "system_calculator_sensitivity"
+      "code_id": "system_calculator_sensitivity",
+      "translations": {
+        "de": {
+          "name": "calculator sensitivity",
+          "description": "VORGESCHLAGENES NEUES ELEMENT: Block: eine Tabelle, die die Seite für jede Zelle neu berechnet; ihr erstes „has a“-Element nennt die Eingabe der Zeilen und das zweite die Eingabe der Spalten; deren „has a“-Elemente sind die Stufen, deren Wert die Zahl der Eingabe ersetzt; das Urteil der Seite färbt die Zelle"
+        },
+        "it": {
+          "name": "calculator sensitivity",
+          "description": "NUOVO ELEMENTO PROPOSTO: blocco: una tabella che ricalcola la pagina per ogni cella; il suo primo elemento «has a» indica l'input delle righe e il secondo l'input delle colonne; i loro elementi «has a» sono i livelli, il cui valore sostituisce il numero dell'input; il verdetto della pagina colora la cella"
+        },
+        "fr": {
+          "name": "calculator sensitivity",
+          "description": "NOUVEL ÉLÉMENT PROPOSÉ : bloc : un tableau qui recalcule la page pour chaque cellule ; son premier élément « has a » nomme la saisie des lignes et le second la saisie des colonnes ; leurs éléments « has a » sont les niveaux, dont la valeur remplace le nombre de la saisie ; le verdict de la page colore la cellule"
+        },
+        "es": {
+          "name": "calculator sensitivity",
+          "description": "NUEVO ELEMENTO PROPUESTO: bloque: una tabla que vuelve a calcular la página para cada celda; su primer elemento «has a» nombra la entrada de las filas y el segundo la entrada de las columnas; sus elementos «has a» son los niveles, cuyo valor sustituye el número de la entrada; el veredicto de la página colorea la celda"
+        },
+        "zh": {
+          "name": "calculator sensitivity",
+          "description": "拟议新元素：区块：为每个单元格重新计算页面的表格；其第一个“has a”项指定行的输入，第二个指定列的输入；它们的“has a”项是各个水平，其数值替换该输入的数字；页面的结论为单元格着色"
+        },
+        "ar": {
+          "name": "calculator sensitivity",
+          "description": "عنصر جديد مقترح: كتلة: جدول يعيد حساب الصفحة لكل خلية؛ عنصره «has a» الأول يسمّي مُدخل الصفوف والثاني مُدخل الأعمدة؛ وعناصرهما «has a» هي المستويات، التي تحل قيمتها محل رقم المُدخل؛ ويلوّن حكمُ الصفحة الخلية"
+        }
+      }
     },
     {
       "name": "alternative order",
       "from": "order",
       "verb": "kind of",
-      "to": "alternative"
+      "to": "alternative",
+      "translations": {
+        "de": {
+          "name": "alternative order"
+        },
+        "it": {
+          "name": "alternative order"
+        },
+        "fr": {
+          "name": "alternative order"
+        },
+        "es": {
+          "name": "alternative order"
+        },
+        "zh": {
+          "name": "alternative order"
+        },
+        "ar": {
+          "name": "alternative order"
+        }
+      }
     },
     {
       "name": "calculator alternative order",
@@ -782,7 +3266,33 @@
       "from": "calculator (system)",
       "verb": "has a",
       "to": "alternative order",
-      "code_id": "system_calculator_alternative_order"
+      "code_id": "system_calculator_alternative_order",
+      "translations": {
+        "de": {
+          "name": "calculator alternative order",
+          "description": "Flag: eine Auswahloption mit einem Tripel zu diesem Schlüsselwort durchläuft die Zeilen einer Detailtabelle und den vorherigen Operanden über die „is alternative follower of“-Tripel, solange der Benutzer sie gewählt hat, z. B. die Reihenfolge der Bestände im Bankbericht; eine Phrase ohne ein solches Tripel behält ihr „is follower of“-Tripel, und die Tabelle wird nicht nach ihrer „is ranked by“-Phrase gereiht, weil die Reihung die Hauptkette ordnet"
+        },
+        "it": {
+          "name": "calculator alternative order",
+          "description": "flag: un'opzione di selezione con una tripla verso questa parola chiave percorre le righe di una tabella di dettaglio e l'operando precedente tramite le triple «is alternative follower of» finché l'utente l'ha scelta, ad es. l'ordine delle posizioni nel rapporto bancario; una frase senza una tale tripla mantiene la sua tripla «is follower of», e la tabella non viene classificata secondo la sua frase «is ranked by», perché la classificazione ordina la catena principale"
+        },
+        "fr": {
+          "name": "calculator alternative order",
+          "description": "indicateur : une option de sélection ayant un triplet vers ce mot-clé parcourt les lignes d'un tableau de détail et l'opérande précédent par les triplets « is alternative follower of » tant que l'utilisateur l'a choisie, p. ex. l'ordre des positions du rapport bancaire ; une phrase sans un tel triplet garde son triplet « is follower of », et le tableau n'est pas classé selon sa phrase « is ranked by », car le classement ordonne la chaîne principale"
+        },
+        "es": {
+          "name": "calculator alternative order",
+          "description": "indicador: una opción de selección con un triple hacia esta palabra clave recorre las filas de una tabla de detalle y el operando anterior mediante los triples «is alternative follower of» mientras el usuario la tenga elegida, p. ej. el orden de las posiciones del informe bancario; una frase sin un triple así conserva su triple «is follower of», y la tabla no se clasifica según su frase «is ranked by», porque la clasificación ordena la cadena principal"
+        },
+        "zh": {
+          "name": "calculator alternative order",
+          "description": "标志：带有指向此关键词的三元组的选择项，在用户选中它期间，通过“is alternative follower of”三元组遍历明细表的各行和前一个操作数，例如持仓在银行报告中的顺序；没有此类三元组的短语保留其“is follower of”三元组，且该表不按其“is ranked by”短语排名，因为排名决定主链的顺序"
+        },
+        "ar": {
+          "name": "calculator alternative order",
+          "description": "علامة: خيار المحدِّد الذي له ثلاثية إلى هذه الكلمة المفتاحية يمر على صفوف جدول التفاصيل وعلى المعامل السابق عبر ثلاثيات «is alternative follower of» ما دام المستخدم قد اختاره، مثلًا ترتيب الحيازات في تقرير المصرف؛ والعبارة التي ليس لها مثل هذه الثلاثية تحتفظ بثلاثية «is follower of» الخاصة بها، ولا يُرتَّب الجدول حسب عبارة «is ranked by» الخاصة به، لأن الترتيب يحدد تسلسل السلسلة الرئيسية"
+        }
+      }
     }
   ]
 }

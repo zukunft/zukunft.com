@@ -74,9 +74,6 @@ class formula_link extends sandbox_link
     const string VIEW_ADD = views::FORMULA_LINK_ADD;
     const string VIEW_EDIT = views::FORMULA_LINK_EDIT;
     const string VIEW_DEL = views::FORMULA_LINK_DEL;
-    const int VIEW_ADD_ID = views::FORMULA_LINK_ADD_ID;
-    const int VIEW_EDIT_ID = views::FORMULA_LINK_EDIT_ID;
-    const int VIEW_DEL_ID = views::FORMULA_LINK_DEL_ID;
 
     // crud message id
     const msg_id MSG_ADD = msg_id::FORMULA_LINK_ADD;

@@ -66,6 +66,19 @@ The apache rules go to `conf-available/zukunft.conf`, so they apply to every vho
 `zukunft_www_root`, also to an https vhost of the provider; the docroot of that vhost must be
 `zukunft_www_root`, because the program uses absolute urls.
 
+## web application firewall
+
+`zukunft_waf` sets the mode of ModSecurity with the OWASP core rule set, which the role adds to apache:
+
+- `detect` (default): each request that looks like an attack is only written to `/var/log/apache2/error.log` with the
+  id of the rule and the field
+- `block`: such a request is refused with the http status 403; `bin/pod_check.php` checks this with a harmless request
+- `'off'` with the quotes, because yaml reads `off` as `false`
+
+Use a pod with `detect` for a week and add an exception for each false positive of the log, one field and one rule each,
+to `templates/modsecurity_zukunft.conf.j2` before the switch to `block`, first in test, then in prod.
+`--tags zukunft_waf` changes only the firewall. With `zukunft_manage_apache: false` the role does not touch it.
+
 ## https certificate with certbot
 
 With `zukunft_manage_certbot: true` (e.g. in the inventory) the role installs `certbot` with the apache plugin,
@@ -90,6 +103,16 @@ systemd `certbot.timer` of the Debian package.
 
 `inventory.ini` and the `vault.yml` files are ignored by git.
 
+## install by script/install.sh
+
+`script/install.sh ansible`, started as root in the parent folder of the clone, installs ansible and the collections,
+asks with `script/set_env.sh` for the placeholders of a new `.env` e.g. `THIS_URL`, writes `install_inventory.ini`,
+`install_vars.yml` and `install_vault.yml` (ignored by git) from the `.env` and runs `test.yml` (`prod.yml` for
+`ENV=prod`) as a first install, which recreates an existing database only with `ENV=dev` and else stops if the database
+has tables, with the tests and the full load except on prod.
+Without a host it installs the pod on this server; with e.g. `--host=pod.example.org` on that server by ssh as root.
+The passwords are only in `install_vault.yml` (mode 0600), never in the inventory.
+
 ## first install
 
 ```bash
@@ -99,11 +122,24 @@ ansible-playbook -i inventory.ini test.yml --ask-vault-pass -e zukunft_initial_i
 With `zukunft_initial_install` the role writes the `.env` one level above the docroot
 (`/var/www/.env`), creates the tables and the initial users with `test/reset_db.php` and blanks
 the one-time login passwords in the `.env` again. It stops if the database already has tables,
-because `reset_db.php` recreates them; add `-e zukunft_reset_existing_db=true` only to recreate
-a database on purpose. As the last step it writes the start pages e.g. `index_de.html` and the
-short urls e.g. `/pv` of the pinned views with the ids of the new database
-(`script/server_admin.sh update-pinned-pages`); a program update via the server admin page
-writes them again. `script/install.sh` does the same steps on the server itself.
+because a recreate removes all its data; with `zukunft_env: dev` add `-e zukunft_reset_existing_db=true` to recreate
+a database on purpose (the role refuses it for prod and test), which then drops all tables (postgres)
+or the database (mariadb) before `reset_db.php` lets the db check set it up again. As the last step
+that changes the pod it writes the start pages e.g. `index_de.html` and the short urls
+e.g. `/pv` of the pinned views with the ids of the new database (`script/server_admin.sh
+update-pinned-pages`); a program update via the server admin page writes them again. `script/install.sh` does the same steps on the server itself.
+
+Every run, also on prod and without `zukunft_initial_install`, ends with `test/test_installation.php`, which checks
+the installed pod without a change of its database: the pinned ids and the rows with a code id, the unit tests and
+the database read tests that need no test row, and then with `bin/pod_check.php` of `zukunft_this_url`, which calls
+the pages of the pod by http GET without a form and names each wrong page: the views by their code id and by their
+id, the start pages and the short urls of the pinned views. `--tags zukunft_check` runs only these checks e.g. after
+a program update via the server admin page.
+
+The run ends with the result of the install: "zukunft.com installation finished successfully", "finished with x
+error(s)", which are the "test errors" and "internal errors" of the summary of `reset_db.php`, `test.php`,
+`test_full_load.php`, `test_installation.php` and `pod_check.php`, or, if a task fails, "stopped with x error(s)" with
+the name of the failed task, e.g. the check of the installed pod if the admin is missing.
 
 ## later runs
 
@@ -112,15 +148,16 @@ ansible-playbook -i inventory.ini prod.yml --ask-vault-pass
 ```
 
 A run without `zukunft_initial_install` keeps the `.env` and the database and only brings the
-packages, the apache rules, the server admin rules and the job scheduler up to date. The program
+packages, the apache rules, the server admin rules and the job scheduler up to date and checks the pod with
+`test/test_installation.php` and `bin/pod_check.php`. The program
 itself is updated via the server admin page (`script/update.sh`), which also upgrades the database.
 
 ## tests
 
-`-e zukunft_run_tests=true` runs `test/test.php` on a test pod. It recreates the database and
-takes about an hour; `prod.yml` never runs it. Together with `zukunft_initial_install` the role
-then runs `test/test_full_load.php`, which runs the tests without the database read and write
-tests again and imports the full initial setup data, which takes about another hour, before it
+`-e zukunft_run_tests=true` runs `test/test.php` on a test pod. It writes test rows, recreates
+the database only in dev and takes about an hour; `prod.yml` never runs it. Together with
+`zukunft_initial_install` the role then runs `test/test_full_load.php`, which runs the tests without the
+database read and write tests again and imports the full initial setup data, which takes about another hour, before it
 writes the pages of the pinned views.
 
 ## not included

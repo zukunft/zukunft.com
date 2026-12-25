@@ -39,44 +39,95 @@ the logical order of the main objects is
 
 More in the detailed [object description](docs/code_objects.md) and [functions](docs/main_functions.md)
 
-## Development installation
+## Installation
 
-To install this version 0.0.3 on a [debian](https://wiki.debian.org/) system do as root e.g. in /home/your_user/:
+To install this version 0.0.3 on a [debian](https://wiki.debian.org/) 13 system (needed for PHP 8.4) do as root
+e.g. in /home/your_user/:
 
-1. Clone the repository:
+1. Clone the repository with the branch of the environment: `develop` for dev, `release` for test, `master` for prod:
    ```bash
    git clone -b develop https://github.com/zukunft/zukunft.com.git
    ```
-   ```bash
-   chmod 777 zukunft.com/script/install.sh
-   ```
 
-2. Create the `.env` file based on the `.env.example` file and set at least the database
-   password, because for security reasons there is no default password:
+2. Create the `.env` with the passwords:
    ```bash
-   cp zukunft.com/.env.example zukunft.com/.env
-   nano zukunft.com/.env
+   bash zukunft.com/script/set_env.sh
    ```
+   It starts from `.env.example`, asks for each placeholder e.g. `THIS_URL`, creates a password or the pod secret for
+   an empty answer and writes the `.env` only readable for root. Set the environment and its branch in the `.env`
+   e.g. with `nano zukunft.com/.env` (samples below).
 
-   ```env
-   OS=debian (or "docker")
-   ENV=dev (or "test", "prod")
-   BRANCH=develop (or "release", "master")
-   DB=postgres (or "mysql")
-   PGSQL_USERNAME=zukunft
-   PGSQL_DATABASE=zukunft
-   PGSQL_PASSWORD=your_password_here
-   PGSQL_ADMIN_USERNAME=postgres
-   PGSQL_ADMIN_PASSWORD=admin_password_here
-   PGSQL_HOST=localhost (or "db")
-   ```
-   
-3. Start the application:
+3. Install the pod, either with the steps of `install.sh`:
    ```bash
    sudo ./zukunft.com/script/install.sh
    ```
+   or with the [ansible role](deploy/ansible/README.md), which uses the playbook `test.yml` for `ENV=test` and
+   `prod.yml` for `ENV=prod`, on this server:
+   ```bash
+   sudo ./zukunft.com/script/install.sh ansible
+   ```
+   or from this computer by ssh on another server:
+   ```bash
+   sudo ./zukunft.com/script/install.sh ansible --host=pod.example.org
+   ```
 
-If fine you should see the frontpage at [localhost/http/view.php](http://localhost/http/view.php)
+The install ends with e.g. "zukunft.com installation finished with 0 error(s)". On a dev pod the start page is at
+[localhost/http/view.php](http://localhost/http/view.php). More in [install](docs/install.md), also for docker.
+
+### Upgrade from 0.0.2
+
+Only once, for the release 0.0.3: the last step of `install.sh` that changes the pod imports the users and their data
+of zukunft.com 0.0.2 from `/var/lib/zukunft/import_v0.0.2/`, the users json before the data json of each user. Before
+step 3, copy the files of `php bin/convert_v0.0.2.php --out=...` e.g. `zukunft_v0.0.2_users.json` and
+`zukunft_v0.0.2_data_justus.json` there:
+```bash
+install -d -m 0750 -o root -g www-data /var/lib/zukunft/import_v0.0.2
+install -m 0640 -o root -g www-data zukunft_v0.0.2_*.json /var/lib/zukunft/import_v0.0.2/
+```
+The folder is outside the docroot, because the users json holds personal data, so delete the files after the install.
+The install in docker has no such step. Each later release upgrades the database by a script instead.
+
+### Samples of the .env
+
+A development pod on the own computer:
+```env
+OS=debian
+ENV=dev
+BRANCH=develop
+DB=postgres
+THIS_URL=http://localhost/
+PGSQL_HOST=localhost
+```
+
+A test pod with the release branch:
+```env
+OS=debian
+ENV=test
+BRANCH=release
+DB=postgres
+POD_NAME=test.example.org
+THIS_URL=https://test.example.org/
+PGSQL_HOST=localhost
+SERVER_ADMIN_IP=203.0.113.10
+```
+
+A production pod with the master branch:
+```env
+OS=debian
+ENV=prod
+BRANCH=master
+DB=postgres
+POD_NAME=example.org
+THIS_URL=https://www.example.org/
+PGSQL_HOST=localhost
+SERVER_ADMIN_IP=203.0.113.10
+SERVER_ADMIN_MAIL=admin@example.org
+```
+
+The passwords e.g. `PGSQL_PASSWORD`, `POD_SECRET` and `ADMIN_PW` come from `set_env.sh`. The login passwords are used only for
+the setup, so the install removes them from the deployed `.env`; the database admin password stays for a later
+setup of the database.
+`SERVER_ADMIN_IP` is the fixed ip of the admin who may open the server admin page.
 
 ## Planned changes
 

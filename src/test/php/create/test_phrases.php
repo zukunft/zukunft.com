@@ -1440,7 +1440,7 @@ class test_phrases
 
     /**
      * @return phrase_list_ui the table editor example: "populism solution" with the link up to
-     *         "global problem", the mayor and the minor column tier of "column (system)" and one
+     *         "global problem", the major and the minor column tier of "column (system)" and one
      *         column of each tier that is related to "populism solution" and one that is not
      */
     function list_column_tiers_ui(): phrase_list_ui
@@ -1451,7 +1451,7 @@ class test_phrases
         $lst->add($t_trp->populism_problem()->phrase());
         $lst->add($t_trp->global_problem()->phrase());
         $lst->add($t_trp->column_system()->phrase());
-        $lst->add($t_trp->column_tier_mayor()->phrase());
+        $lst->add($t_trp->column_tier_major()->phrase());
         $lst->add($t_trp->column_tier_minor()->phrase());
         $lst->add($t_trp->column_problem()->phrase());
         $lst->add($t_trp->column_solution()->phrase());
@@ -1515,7 +1515,7 @@ class test_phrases
      * @return phrase_list_ui the start page definitions with every problem of solution_prio.json
      *         linked to "global problem", so that a longer list of the ranking shows more rows,
      *         and with the minor and the marginal columns, so that each column selection shows
-     *         its own columns, and with the leverage plot, the chart of the mayor columns only
+     *         its own columns, and with the leverage plot, the chart of the major columns only
      */
     function list_global_problems_all_ui(): phrase_list_ui
     {
@@ -1526,12 +1526,26 @@ class test_phrases
         foreach ($links as $trp) {
             $lst->add($trp->phrase());
         }
-        // the mayor chart like phrase_list::load_chart_definitions loads it
+        // the major chart like phrase_list::load_chart_definitions loads it
         $lst->add($t_trp->leverage_plot()->phrase());
-        $lst->add($t_trp->chart_type_mayor()->phrase());
+        $lst->add($t_trp->chart_type_major()->phrase());
         $lst->add($t_trp->gain_and_loss()->phrase());
         $lst->add($t_trp->leverage_of_gain_and_loss()->phrase());
         $lst->add($t_trp->chart_leverage_of_gain_and_loss()->phrase());
+        return $this->ui_list($lst);
+    }
+
+    /**
+     * @return phrase_list_ui the global problems with the minor and the marginal columns, so that the default scatter
+     *         plot finds its initial effort column, but without the major chart, which would replace the default charts
+     */
+    function list_global_problems_columns_ui(): phrase_list_ui
+    {
+        $t_trp = new test_triples($this->env);
+        $lst = $this->list_global_problems();
+        foreach ($t_trp->column_minor_and_marginal_definitions() as $trp) {
+            $lst->add($trp->phrase());
+        }
         return $this->ui_list($lst);
     }
 
@@ -1700,14 +1714,17 @@ class test_phrases
     }
 
     /**
+     * @param string|null $plural the plural of the page phrase in the language of the page or null without plural
      * @return phrase_list_ui the page phrase of the global issues table, which is the context
      *         that every row of that table is assumed to be about
      */
-    function list_global_problem_context_ui(): phrase_list_ui
+    function list_global_problem_context_ui(?string $plural = null): phrase_list_ui
     {
         $t_trp = new test_triples($this->env);
         $lst = new phrase_list($this->env->usr1);
-        $lst->add($t_trp->global_problem()->phrase());
+        $trp = $t_trp->global_problem();
+        $trp->plural = $plural;
+        $lst->add($trp->phrase());
         return $this->ui_list($lst);
     }
 
@@ -1934,7 +1951,7 @@ class test_phrases
     {
         $t_trp = new test_triples($this->env);
         $trp = $t_trp->column_loss();
-        $trp->get_to()->obj()->set_name(triple_names::SYSTEM_COLUMN_MAYOR_DE);
+        $trp->get_to()->obj()->set_name(triple_names::SYSTEM_COLUMN_MAJOR_DE);
         $lst = new phrase_list($this->env->usr1);
         $lst->add($trp->phrase());
         return $this->ui_list($lst);
@@ -1962,7 +1979,7 @@ class test_phrases
     {
         $t_trp = new test_triples($this->env);
         $trp = $t_trp->column_loss();
-        $trp->get_to()->obj()->set_name(triple_names::SYSTEM_COLUMN_MAYOR_DE);
+        $trp->get_to()->obj()->set_name(triple_names::SYSTEM_COLUMN_MAJOR_DE);
         $trp->get_to()->obj()->set_code_id_db(null);
         $lst = new phrase_list($this->env->usr1);
         $lst->add($trp->phrase());
@@ -1984,7 +2001,7 @@ class test_phrases
 
     /**
      * @return phrase_list_ui the "potential gain" column defined per unit like in solution_prio.json:
-     *         in EUR as a mayor and in htp as a minor column, without a definition for any unit
+     *         in EUR as a major and in HTP as a minor column, without a definition for any unit
      */
     function list_columns_gain_units_ui(): phrase_list_ui
     {
@@ -2258,7 +2275,7 @@ class test_phrases
     }
 
     /**
-     * @param array $columns the own columns as triples in their order e.g. potential gain in htp
+     * @param array $columns the own columns as triples in their order e.g. potential gain in HTP
      * @return phrase_list_ui the related phrases of a table of Zurich (city) with own columns that name their unit
      */
     function list_table_definition_units_ui(array $columns): phrase_list_ui

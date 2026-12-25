@@ -1,15 +1,12 @@
 # häufige Fragen
 
-[in English](faq.md)
-
 ## Was ist zukunft.com?
 
 Ein Programm, um mit Wörtern zu rechnen. Jede Zahl wird durch eine Menge von Wörtern beschrieben,
 z.B. "Schweiz, Bevölkerung, 2020" für 8,7 Millionen, und jede Formel wird mit Wörtern statt mit
 Zellbezügen geschrieben, z.B. "Bevölkerungsdichte = Bevölkerung / Fläche". Das Ergebnis einer
 Formel ist wieder eine Zahl mit ihren Wörtern, so dass jeder nachvollziehen kann, woher es kommt.
-Die einfache Einführung ist [Die Idee von zukunft.com](idee_und_einstieg.md)
-([in English](idea_and_intro.md)).
+Die einfache Einführung ist [Die Idee von zukunft.com](idee_und_einstieg.md).
 
 ## Kann das nicht ein LLM-KI-Chatbot erledigen?
 

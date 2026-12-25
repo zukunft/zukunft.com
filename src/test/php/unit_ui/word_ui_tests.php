@@ -111,10 +111,30 @@ class word_ui_tests
         $wrd_map = new word();
         $wrd_map->url_mapper([url_var::ID => word_names::MATH_ID, url_var::PLURAL => word_names::TEST_ADD_PLURAL], $map_err_msg);
         $t->assert($test_name, $wrd_map->plural, word_names::TEST_ADD_PLURAL);
-        $test_name = '... but not if the mapping of the word itself fails e.g. because the id is missing';
+        // only a change or a delete needs the id (see db_object::url_is_change_action)
+        $test_name = '... but not if the mapping of the word itself fails e.g. because the id of its change is missing';
+        $no_id_url = [url_var::ACTION => url_var::CRUD_UPDATE, url_var::PLURAL => word_names::TEST_ADD_PLURAL];
         $wrd_no_id = new word();
-        $wrd_no_id->url_mapper([url_var::PLURAL => word_names::TEST_ADD_PLURAL], new user_message());
+        $wrd_no_id->url_mapper($no_id_url, new user_message());
         $t->assert_true($test_name, $wrd_no_id->plural === null);
+        // an existing word is named by its id, so only its change or delete needs the id
+        $test_name = 'the update of a word is a change';
+        $wrd = $t_wrd->word_dsp();
+        $chg_url = [url_var::ACTION => url_var::CRUD_UPDATE];
+        $t->assert_true($test_name, $wrd->url_is_change_action($chg_url));
+        $test_name = '... like the delete';
+        $chg_url = [url_var::ACTION => url_var::CRUD_DELETE];
+        $t->assert_true($test_name, $wrd->url_is_change_action($chg_url));
+        $test_name = '... and the edit view without a crud action';
+        $chg_url = [url_var::MASK => views::WORD_EDIT_ID];
+        $t->assert_true($test_name, $wrd->url_is_change_action($chg_url));
+        // negative: the page of a word shows it and an add creates a word that has no id yet
+        $test_name = 'the page of a word is no change';
+        $chg_url = [url_var::MASK => views::WORD_ID];
+        $t->assert_false($test_name, $wrd->url_is_change_action($chg_url));
+        $test_name = '... and the crud action overrules the view e.g. the create posted with the edit view';
+        $chg_url = [url_var::ACTION => url_var::CRUD_CREATE, url_var::MASK => views::WORD_EDIT_ID];
+        $t->assert_false($test_name, $wrd->url_is_change_action($chg_url));
 
         $t->subheader($ts . 'crud guard');
         $test_name = 'add without a message user reports the missing user';

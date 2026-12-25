@@ -154,9 +154,9 @@ class word_list_write_tests
         $wrd_lst = new word_list($t->usr1);
         $wrd_lst->load_by_names(array(word_names::ZH), $msg);
         $wrd_lst_linked = $wrd_lst->load_linked_words($sys->verb(verbs::IS), foaf_direction::UP, $msg);
-        $result = $lib->dsp_array($wrd_lst_linked->names());
-        $target = word_names::CANTON . "," . word_names::CITY . "," . word_names::COMPANY; // order adjusted based on the number of usage
-        $t->assert_text_contains('word_list->load_linked_words for "' . word_names::ZH . '" "' . verbs::IS . '" up', $result, $target);
+        // the complete names, because the display of more than six e.g. with the "Canton" of the 0.0.2 sample is cut
+        $target = [word_names::CANTON, word_names::CITY, word_names::COMPANY];
+        $t->assert_contains('word_list->load_linked_words for "' . word_names::ZH . '" "' . verbs::IS . '" up', $wrd_lst_linked->names(), $target);
 
         // test getting all parents e.g. "Cash" is part of "Current Assets" and "Assets"
         $wrd_lst = new word_list($t->usr1);
@@ -165,6 +165,16 @@ class word_list_write_tests
         $result = $lib->dsp_array($parents->names());
         $target = word_names::TEST_ASSETS_CURRENT . "," . word_names::TEST_ASSETS;
         $t->assert('word_list->foaf_parent for "' . word_names::ZH . '" "' . verbs::IS . '" up', $result, $target);
+        // negative: an empty word list e.g. the words of a phrase list with only triples has no parents and is not
+        // reported as a search without words
+        $test_name = 'an empty word list has no parents';
+        $empty_lst = new word_list($t->usr1);
+        $empty_txt = word_list::EMPTY_SEARCH;
+        $empty_before = count($t->open_log_ids($empty_txt, $msg));
+        $empty_parents = $empty_lst->foaf_parents($sys->verb(verbs::PART_NAME), $msg);
+        $t->assert($test_name, $empty_parents->count(), 0);
+        $test_name = '... without an entry in the system log';
+        $t->assert($test_name, count($t->open_log_ids($empty_txt, $msg)) - $empty_before, 0);
 
         // test add parent step 1
         $wrd_lst = new word_list($t->usr1);
@@ -202,9 +212,8 @@ class word_list_write_tests
         $wrd_lst = new word_list($t->usr1);
         $wrd_lst->load_by_names(array(word_names::ZH), $msg);
         $lst_is = $wrd_lst->is($msg);
-        $result = $lib->dsp_array($lst_is->names());
-        $target = $lib->dsp_array(array(word_names::CANTON, word_names::CITY, word_names::COMPANY)); // order adjusted based on the number of usage
-        $t->assert_text_contains('word_list->is for ' . $wrd_lst->name() . ' up', $result, $target);
+        $target = [word_names::CANTON, word_names::CITY, word_names::COMPANY];
+        $t->assert_contains('word_list->is for ' . $wrd_lst->name() . ' up', $lst_is->names(), $target);
 
         // test "are" e.g. "cantons are Zurich and ..."
         $wrd_lst = new word_list($t->usr1);
@@ -431,7 +440,7 @@ class word_list_write_tests
         $t->assert('word_list->diff of ' . $wrd_lst->dsp_id() . ' with ' . $del_wrd_lst->dsp_id(), $result, $target, $t::TIMEOUT_LIMIT_DB);
 
         // the translations of the words of a list are saved by sandbox_list_named::save_translations, each word with
-        // an own message, so that a refused translation does not stop the others (docs/llm/log/2026-12-09_language_L4d.md)
+        // an own message, so that a refused translation does not stop the others (docs/llm/dev-log/2026-12-09_language_L4d.md)
         $t->subheader($ts . 'translations');
         $msg_de = new user_message($t->usr1);
         $msg_de->lan_id = languages::TRANSLATE_ID;
@@ -459,7 +468,7 @@ class word_list_write_tests
 
         // a name in a language selects the word with a translation of this name and only if no word has one the word
         // with this name in the default language, e.g. a German user who types an English name
-        // (docs/llm/log/2026-12-09_language_L4d.md, follow-up)
+        // (docs/llm/dev-log/2026-12-09_language_L4d.md, follow-up)
         $test_name = 'a word is found by its name in the language';
         $wrd_by_name = new word($t->usr1);
         $t->assert($test_name, $wrd_by_name->load_by_name($canton_de, $msg_de), $wrd_canton->id());

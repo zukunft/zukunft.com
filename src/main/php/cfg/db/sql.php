@@ -46,8 +46,8 @@ class sql
 
     // setup roles
     const string ROLE_CREATE = 'CREATE ROLE';
-    const string ROLE_WITH = 'WITH LOGIN CREATEDB NOSUPERUSER NOCREATEROLE INHERIT NOREPLICATION CONNECTION LIMIT -1';
-    const string ROLE_WITH_MYSQL = 'WITH LOGIN CREATEDB NOSUPERUSER NOCREATEROLE INHERIT NOREPLICATION CONNECTION LIMIT -1';
+    const string ROLE_WITH = 'WITH LOGIN NOCREATEDB NOSUPERUSER NOCREATEROLE INHERIT NOREPLICATION CONNECTION LIMIT -1';
+    const string ROLE_WITH_MYSQL = 'WITH LOGIN NOCREATEDB NOSUPERUSER NOCREATEROLE INHERIT NOREPLICATION CONNECTION LIMIT -1';
     const string PASSWORD = "PASSWORD '";
     const string PASSWORD_END = "'";
 
@@ -68,6 +68,7 @@ class sql
 
     // grouping
     const string GROUP_BY = 'GROUP BY';
+    const string HAVING = 'HAVING';
 
     // sorting
     const string ORDER_BY = 'ORDER BY';
@@ -77,6 +78,8 @@ class sql
     // not yet checked in sql_creator
     const string NULL_VALUE = 'NULL';
     const string DROP_MYSQL = 'DROP PROCEDURE IF EXISTS';
+    // followed by the signature, because the drop of a name used with other parameters too fails without it
+    const string DROP_FUNCTION = 'DROP FUNCTION IF EXISTS';
     const string TRUNCATE = 'TRUNCATE';
     const string CASCADE = 'CASCADE';
     const string FUNCTION = 'FUNCTION';
@@ -94,6 +97,10 @@ class sql
     const string FUNCTION_COUNT = 'COUNT';
     const string FUNCTION_SUM = 'SUM';
     const string FUNCTION_NO_RETURN_MYSQL = '';
+    // the statement to get the size of the open database in bytes
+    const string DATABASE_SIZE = 'SELECT pg_database_size(current_database())';
+    const string DATABASE_SIZE_MYSQL = 'SELECT SUM(data_length + index_length) FROM information_schema.tables'
+        . ' WHERE table_schema = DATABASE()';
     const string RETURNING = 'RETURNING';
     const string RETURN = 'RETURN';
     const string VIEW = 'VIEW';
@@ -107,6 +114,8 @@ class sql
     const string THEN = 'THEN';
     const string THEN_MYSQL = ',';
     const string IS_NULL = 'IS NULL';
+    // FALSE and not NULL for an unknown condition, so that a following AND is skipped (sql_creator::where_language)
+    const string IS_TRUE = 'IS TRUE';
     // "= NULL" never matches, so a key part that may be null is compared with these
     const string NULL_SAFE_EQUAL = 'IS NOT DISTINCT FROM';
     const string NULL_SAFE_EQUAL_MYSQL = '<=>';

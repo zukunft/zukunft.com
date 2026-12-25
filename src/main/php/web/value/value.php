@@ -114,9 +114,6 @@ class value extends sandbox_value
     const string VIEW_ADD = views::VALUE_ADD_DETAIL;
     const string VIEW_EDIT = views::VALUE_EDIT;
     const string VIEW_DEL = views::VALUE_DEL;
-    const int VIEW_ADD_ID = views::VALUE_ADD_DETAIL_ID;
-    const int VIEW_EDIT_ID = views::VALUE_EDIT_ID;
-    const int VIEW_DEL_ID = views::VALUE_DEL_ID;
 
     // curl message id
     const msg_id MSG_ADD = msg_id::VALUE_ADD;
@@ -494,7 +491,7 @@ class value extends sandbox_value
     {
         $html = new html_base();
         $lib = new library();
-        $url = $html->url_back($lib->class_to_name($this::class), $this->id(), $url_arr);
+        $url = $html->url_back_as_named($lib->class_to_name($this::class), $this->id(), $url_arr);
         $txt = $this->value($msg);
         // value() already returns escaped/safe html, so ref() must not escape it again
         return $html->ref($url, $txt, '', '', true);
@@ -563,7 +560,7 @@ class value extends sandbox_value
         // the number links to the value edit page with the calling page as the return path;
         // the information only phrases explain the number as its tooltip
         $url = $html->url_with_back(
-            $html->url_back(views::VALUE_DEFAULT_ID, $this->id()),
+            $html->url_back(views::VALUE, $this->id()),
             $url_arr);
         // value() already returns escaped/safe html, so ref() must not escape it again
         $val_txt = $html->ref($url, $this->value($msg), $info_lst->name_pur(), '', true) . $this->quality_mark();
@@ -635,7 +632,7 @@ class value extends sandbox_value
         if ($unit_phr_lst->count() > 1) {
             log_err($this->dsp_id() . ' is not expected to have more than one unit');
         }
-        $url = $html->url_back($lib->class_to_name($this::class), $this->id(), $url_arr);
+        $url = $html->url_back_as_named($lib->class_to_name($this::class), $this->id(), $url_arr);
         $name_txt = $phr_lst->name_link_list();
         $val_txt = $this->value($msg);
         if (!$info_phr_lst->is_empty()) {
@@ -742,8 +739,8 @@ class value extends sandbox_value
             $selected = $msg->usr?->src?->id() ?? 0;
         }
         $sel_html = $src_lst->selector($form, $selected, url_var::SOURCE, msg_id::FORM_SELECT_SOURCE, view_styles::COL_SM_11);
-        $sel_html .= $this->crud_icons(views::SOURCE_ADD_ID, msg_id::SOURCE_ADD,
-            views::SOURCE_EDIT_ID, msg_id::SOURCE_EDIT, $selected);
+        $sel_html .= $this->crud_icons(views::SOURCE_ADD, msg_id::SOURCE_ADD,
+            views::SOURCE_EDIT, msg_id::SOURCE_EDIT, $selected);
         // the opening source of the value is sent as the pre value, so the confirm view shows the
         // existing source and a preselected last used source as a new one
         return $this->add_pre_value($sel_html, url_var::SOURCE, (string)$own_id);
@@ -769,8 +766,8 @@ class value extends sandbox_value
         // a value has no reference of its own, so the reference of one of its phrases is preselected
         $selected = $this->phrase_ref_id($ref_lst);
         $sel_html = $ref_lst->selector($form, $selected, url_var::REF, msg_id::FORM_SELECT_REF, view_styles::COL_SM_11);
-        return $sel_html . $this->crud_icons(views::REF_ADD_ID, msg_id::REF_ADD,
-                views::REF_EDIT_ID, msg_id::REF_EDIT, $selected);
+        return $sel_html . $this->crud_icons(views::REF_ADD, msg_id::REF_ADD,
+                views::REF_EDIT, msg_id::REF_EDIT, $selected);
     }
 
     /**
@@ -793,14 +790,14 @@ class value extends sandbox_value
      * the add and change icons behind a selector of the value form in the last 1/12 of the line, so the user
      * can create a missing source or reference without leaving the value form
      *
-     * @param int $add_msk the view that adds a new object e.g. views::SOURCE_ADD_ID
+     * @param string $add_msk the code id of the view that adds a new object e.g. views::SOURCE_ADD
      * @param msg_id $add_tip the tooltip of the add icon
-     * @param int $edit_msk the view that changes the selected object e.g. views::SOURCE_EDIT_ID
+     * @param string $edit_msk the code id of the view that changes the selected object e.g. views::SOURCE_EDIT
      * @param msg_id $edit_tip the tooltip of the change icon
      * @param int $selected_id the database id of the selected object, 0 if none is selected
      * @return string the html code of the add icon and, for a selected object, of the change icon
      */
-    private function crud_icons(int $add_msk, msg_id $add_tip, int $edit_msk, msg_id $edit_tip, int $selected_id): string
+    private function crud_icons(string $add_msk, msg_id $add_tip, string $edit_msk, msg_id $edit_tip, int $selected_id): string
     {
         global $mtr;
 
@@ -848,7 +845,7 @@ class value extends sandbox_value
         }
 
         return parent::btn_add_sbx(
-            views::VALUE_ADD_DETAIL_ID,
+            views::VALUE_ADD_DETAIL,
             $msg_code_id,
             $url_arr, $explain, $base_url);
     }
@@ -866,7 +863,7 @@ class value extends sandbox_value
         $explain = '';
 
         return parent::btn_edit_sbx(
-            views::VALUE_EDIT_ID,
+            views::VALUE_EDIT,
             $msg_code_id,
             $url_arr, $explain, $base_url);
     }
@@ -884,7 +881,7 @@ class value extends sandbox_value
         $explain = '';
 
         return parent::btn_del_sbx(
-            views::VALUE_DEL_ID,
+            views::VALUE_DEL,
             $msg_code_id,
             $url_arr, $explain, $base_url);
     }
@@ -945,7 +942,7 @@ class value extends sandbox_value
     function btn_undo_add_value(array $url_arr = []): string
     {
         return \Zukunft\ZukunftCom\main\php\web\html\btn_undo('delete this value',
-            new html_base()->url_back(views::VALUE_DEL_ID, $this->id(), $url_arr));
+            new html_base()->url_back(views::VALUE_DEL, $this->id(), $url_arr));
     }
 
     // display a value, means create the HTML code that allows to edit the value
@@ -954,7 +951,7 @@ class value extends sandbox_value
         log_debug('value->dsp_tbl_std ');
         $html = new html_base();
         $result = '    <td>' . "\n";
-        $result .= '      <div class="' . styles::STYLE_RIGHT . '">' . $html->ref($html->url_back(views::VALUE_EDIT_ID, $this->id(), $url_arr), $this->val_formatted($msg)) . '</div>' . "\n";
+        $result .= '      <div class="' . styles::STYLE_RIGHT . '">' . $html->ref($html->url_back(views::VALUE_EDIT, $this->id(), $url_arr), $this->val_formatted($msg)) . '</div>' . "\n";
         $result .= '    </td>' . "\n";
         return $result;
     }
@@ -966,7 +963,7 @@ class value extends sandbox_value
         $html = new html_base();
         $result = '';
         $result .= '    <td>' . "\n";
-        $result .= '      <div class="' . styles::STYLE_RIGHT . '">' . $html->ref($html->url_back(views::VALUE_EDIT_ID, $this->id(), $url_arr), $this->val_formatted($msg), '', styles::STYLE_USER) . '</div>' . "\n";
+        $result .= '      <div class="' . styles::STYLE_RIGHT . '">' . $html->ref($html->url_back(views::VALUE_EDIT, $this->id(), $url_arr), $this->val_formatted($msg), '', styles::STYLE_USER) . '</div>' . "\n";
         $result .= '    </td>' . "\n";
         return $result;
     }

@@ -6,7 +6,6 @@ CREATE PROCEDURE word_delete_log
      _word_name               text,
      _word_id                 bigint,
      _field_id_word_name_user smallint)
-
 BEGIN
 
     INSERT INTO changes ( user_id, change_action_id, change_field_id,         old_value,         row_id)
@@ -29,6 +28,9 @@ BEGIN
      WHERE word_id = _word_id;
 
 END;
+
+PREPARE word_delete_log_call FROM
+    'SELECT word_delete_log (?,?,?,?,?,?)';
 
 SELECT word_delete_log
        (3,

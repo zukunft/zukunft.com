@@ -68,8 +68,8 @@ class language_list extends type_list
     }
 
     /**
-     * the major languages for the footer of the static start page: every language but a regional variant e.g. en_us
-     * for US English, in the order of the database
+     * the major languages for the footer of the static start page: the languages of the language menu
+     * (languages::MENU_LANGUAGES) but a regional variant e.g. en_us for US English, in the order of the database
      *
      * @return array the local names of the major languages by their code id e.g. ["ar" => "العربية"]
      */
@@ -78,7 +78,7 @@ class language_list extends type_list
         $result = [];
         foreach ($this->lst() as $lan) {
             $code_id = $lan->code_id ?? '';
-            if ($code_id != '' and !str_contains($code_id, self::REGION_SEP)) {
+            if (in_array($code_id, languages::MENU_LANGUAGES) and !str_contains($code_id, self::REGION_SEP)) {
                 // a language without local name in the database is shown by its English name
                 $result[$code_id] = $lan->local_name ?? $lan->name();
             }

@@ -8,7 +8,8 @@ PREPARE result_prime_p1_by_usr_cfg (smallint, smallint, smallint, smallint, smal
                last_update,
                excluded,
                share_type_id,
-               protect_id
+               protect_id,
+               outdated
           FROM user_results_prime
          WHERE formula_id = $1
            AND phrase_id_1 = $2

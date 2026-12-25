@@ -282,8 +282,10 @@ class import_convert_xbrl
     ];
 
     // the measure whose word is not its local name: the singular share like "earnings per share" of accounting.json
+    // and the unit "tonne" of units.json, which the values of the main data use, never a second word e.g. "Tonne"
     const array MEASURE_WORDS = [
         xbrl::MEASURE_SHARES => word_names::SHARE,
+        xbrl::MEASURE_TONNE => word_names::TONNE,
     ];
     // the plain units whose id is no single word with the word or the triple that is written instead
     // e.g. the unit symbol MWh of units.json for "Megawatt-Hour"

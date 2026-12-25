@@ -16,6 +16,7 @@ PREPARE result_list_by_phr_lst_p1 FROM
                now() AS last_update,
                0 AS excluded,
                0 AS protect_id,
+               0 AS outdated,
                0 AS change_user_id,
                0 AS share_type_id
           FROM results_standard_prime
@@ -40,6 +41,7 @@ PREPARE result_list_by_phr_lst_p1 FROM
                now() AS last_update,
                0 AS excluded,
                0 AS protect_id,
+               0 AS outdated,
                0 AS change_user_id,
                0 AS share_type_id
           FROM results_standard_main
@@ -68,6 +70,7 @@ PREPARE result_list_by_phr_lst_p1 FROM
                now() AS last_update,
                0 AS excluded,
                0 AS protect_id,
+               0 AS outdated,
                0 AS change_user_id,
                0 AS share_type_id
           FROM results_standard
@@ -90,6 +93,7 @@ PREPARE result_list_by_phr_lst_p1 FROM
                IF(u.last_update   IS NULL, s.last_update,   u.last_update)   AS last_update,
                IF(u.excluded      IS NULL, s.excluded,      u.excluded)      AS excluded,
                IF(u.protect_id    IS NULL, s.protect_id,    u.protect_id)    AS protect_id,
+               IF(u.outdated      IS NULL, s.outdated,      u.outdated)      AS outdated,
                u.user_id AS change_user_id,
                u.share_type_id
           FROM results s
@@ -114,6 +118,7 @@ PREPARE result_list_by_phr_lst_p1 FROM
                IF(u.last_update   IS NULL, s.last_update,   u.last_update)   AS last_update,
                IF(u.excluded      IS NULL, s.excluded,      u.excluded)      AS excluded,
                IF(u.protect_id    IS NULL, s.protect_id,    u.protect_id)    AS protect_id,
+               IF(u.outdated      IS NULL, s.outdated,      u.outdated)      AS outdated,
                u.user_id AS change_user_id,
                u.share_type_id
           FROM results_prime s
@@ -144,6 +149,7 @@ PREPARE result_list_by_phr_lst_p1 FROM
                IF(u.last_update   IS NULL, s.last_update,   u.last_update)   AS last_update,
                IF(u.excluded      IS NULL, s.excluded,      u.excluded)      AS excluded,
                IF(u.protect_id    IS NULL, s.protect_id,    u.protect_id)    AS protect_id,
+               IF(u.outdated      IS NULL, s.outdated,      u.outdated)      AS outdated,
                u.user_id AS change_user_id,
                u.share_type_id
           FROM results_main s
@@ -182,6 +188,7 @@ PREPARE result_list_by_phr_lst_p1 FROM
                IF(u.last_update   IS NULL, s.last_update,   u.last_update)   AS last_update,
                IF(u.excluded      IS NULL, s.excluded,      u.excluded)      AS excluded,
                IF(u.protect_id    IS NULL, s.protect_id,    u.protect_id)    AS protect_id,
+               IF(u.outdated      IS NULL, s.outdated,      u.outdated)      AS outdated,
                u.user_id AS change_user_id,
                u.share_type_id
           FROM results_big s

@@ -21,19 +21,125 @@
       "name": "democracy"
     },
     {
-      "name": "solidarity"
+      "name": "solidarity",
+      "translations": {
+        "de": {
+          "name": "Solidarität",
+          "description": "Einigkeit im Fühlen oder Handeln für ein gemeinsames Interesse (für die soziale Bewegung siehe Q1003)"
+        },
+        "it": {
+          "name": "solidarietà",
+          "description": "unità di sentimento o di azione su un interesse comune (per il movimento sociale vedi Q1003)"
+        },
+        "fr": {
+          "name": "solidarité",
+          "description": "unité de sentiment ou d'action autour d'un intérêt commun (pour le mouvement social, voir Q1003)"
+        },
+        "es": {
+          "name": "solidaridad",
+          "description": "unidad de sentimiento o de acción en torno a un interés común (para el movimiento social, véase Q1003)"
+        },
+        "zh": {
+          "name": "团结",
+          "description": "在共同利益上感情或行动的一致（关于社会运动参见 Q1003）"
+        },
+        "ar": {
+          "name": "تضامن",
+          "description": "وحدة الشعور أو العمل حول مصلحة مشتركة (للحركة الاجتماعية انظر Q1003)"
+        }
+      }
     },
     {
-      "name": "compass"
+      "name": "compass",
+      "translations": {
+        "de": {
+          "name": "Kompass"
+        },
+        "it": {
+          "name": "bussola"
+        },
+        "fr": {
+          "name": "boussole"
+        },
+        "es": {
+          "name": "brújula"
+        },
+        "zh": {
+          "name": "罗盘"
+        },
+        "ar": {
+          "name": "بوصلة"
+        }
+      }
     },
     {
-      "name": "position"
+      "name": "position",
+      "translations": {
+        "de": {
+          "name": "Position"
+        },
+        "it": {
+          "name": "posizione"
+        },
+        "fr": {
+          "name": "position"
+        },
+        "es": {
+          "name": "posición"
+        },
+        "zh": {
+          "name": "立场"
+        },
+        "ar": {
+          "name": "موقف"
+        }
+      }
     },
     {
-      "name": "referendum"
+      "name": "referendum",
+      "translations": {
+        "de": {
+          "name": "Referendum"
+        },
+        "it": {
+          "name": "referendum"
+        },
+        "fr": {
+          "name": "référendum"
+        },
+        "es": {
+          "name": "referéndum"
+        },
+        "zh": {
+          "name": "全民公投"
+        },
+        "ar": {
+          "name": "استفتاء"
+        }
+      }
     },
     {
-      "name": "argument"
+      "name": "argument",
+      "translations": {
+        "de": {
+          "name": "Argument"
+        },
+        "it": {
+          "name": "argomento"
+        },
+        "fr": {
+          "name": "argument"
+        },
+        "es": {
+          "name": "argumento"
+        },
+        "zh": {
+          "name": "论据"
+        },
+        "ar": {
+          "name": "حجة"
+        }
+      }
     },
     {
       "name": "count"
@@ -72,7 +178,7 @@
       "name": "annual"
     },
     {
-      "name": "htp"
+      "name": "HTP"
     },
     {
       "name": "GDP"
@@ -164,25 +270,111 @@
       "description": "a voting advice application for initiatives that shows who benefits, who bears the costs and which trade-offs are involved (concept paper section 10)",
       "from": "compass",
       "verb": "of",
-      "to": "solidarity"
+      "to": "solidarity",
+      "translations": {
+        "de": {
+          "name": "Solidaritätskompass",
+          "description": "eine Abstimmungshilfe für Initiativen, die zeigt, wer profitiert, wer die Kosten trägt und welche Zielkonflikte bestehen (Konzeptpapier Abschnitt 10)"
+        },
+        "it": {
+          "name": "bussola della solidarietà",
+          "description": "uno strumento di consulenza di voto per le iniziative che mostra chi ne beneficia, chi ne sostiene i costi e quali compromessi comportano (documento concettuale, sezione 10)"
+        },
+        "fr": {
+          "name": "boussole de solidarité",
+          "description": "une aide au vote pour les initiatives qui montre qui en profite, qui en supporte les coûts et quels arbitrages sont en jeu (note conceptuelle, section 10)"
+        },
+        "es": {
+          "name": "brújula de solidaridad",
+          "description": "una aplicación de orientación del voto para iniciativas que muestra quién se beneficia, quién soporta los costes y qué compromisos implican (documento conceptual, sección 10)"
+        },
+        "zh": {
+          "name": "团结罗盘",
+          "description": "一种针对倡议的投票建议应用，显示谁受益、谁承担成本以及涉及哪些权衡（概念文件第 10 节）"
+        },
+        "ar": {
+          "name": "بوصلة التضامن",
+          "description": "تطبيق لإرشاد الناخبين بشأن المبادرات يبيّن من يستفيد ومن يتحمل التكاليف وما المفاضلات المعنية (الورقة المفاهيمية، القسم 10)"
+        }
+      }
     },
     {
       "name": "position count",
       "from": "count",
       "verb": "of",
-      "to": "position"
+      "to": "position",
+      "translations": {
+        "de": {
+          "name": "Positionsanzahl"
+        },
+        "it": {
+          "name": "numero di posizioni"
+        },
+        "fr": {
+          "name": "nombre de positions"
+        },
+        "es": {
+          "name": "número de posiciones"
+        },
+        "zh": {
+          "name": "立场数"
+        },
+        "ar": {
+          "name": "عدد المواقف"
+        }
+      }
     },
     {
       "name": "referendum position count",
       "from": "position count",
       "verb": "of",
-      "to": "referendum"
+      "to": "referendum",
+      "translations": {
+        "de": {
+          "name": "Positionsanzahl eines Referendums"
+        },
+        "it": {
+          "name": "numero di posizioni del referendum"
+        },
+        "fr": {
+          "name": "nombre de positions du référendum"
+        },
+        "es": {
+          "name": "número de posiciones del referéndum"
+        },
+        "zh": {
+          "name": "公投立场数"
+        },
+        "ar": {
+          "name": "عدد المواقف في الاستفتاء"
+        }
+      }
     },
     {
       "name": "argument position count",
       "from": "position count",
       "verb": "of",
-      "to": "argument"
+      "to": "argument",
+      "translations": {
+        "de": {
+          "name": "Positionsanzahl der Argumente"
+        },
+        "it": {
+          "name": "numero di posizioni degli argomenti"
+        },
+        "fr": {
+          "name": "nombre de positions des arguments"
+        },
+        "es": {
+          "name": "número de posiciones de los argumentos"
+        },
+        "zh": {
+          "name": "论据立场数"
+        },
+        "ar": {
+          "name": "عدد المواقف في الحجج"
+        }
+      }
     },
     {
       "name": "loss reduction",
@@ -240,10 +432,10 @@
       "to": "potential"
     },
     {
-      "name": "percent htp",
+      "name": "percent HTP",
       "from": "percent",
       "verb": "of",
-      "to": "htp",
+      "to": "HTP",
       "type": "percent"
     },
     {
@@ -298,7 +490,33 @@
       "description": "the share of the potential loss that the solution avoids, the share of the positions lost in a binary referendum that the argument level voting of fluid democracy restores",
       "expression": "\"loss reduction\",\"percent\" = \"fluid democracy\",\"position\",\"percent\"",
       "latex": "r = q",
-      "assigned_word": "position"
+      "assigned_word": "position",
+      "translations": {
+        "de": {
+          "name": "Verlustreduktion durch fließende Demokratie",
+          "description": "der Anteil des potenziellen Verlusts, den die Lösung vermeidet, der Anteil der in einem binären Referendum verlorenen Positionen, den die Abstimmung auf Argumentebene der fließenden Demokratie wiederherstellt"
+        },
+        "it": {
+          "name": "riduzione della perdita tramite democrazia fluida",
+          "description": "la quota della perdita potenziale che la soluzione evita, la quota delle posizioni perse in un referendum binario che il voto a livello di argomenti della democrazia fluida ripristina"
+        },
+        "fr": {
+          "name": "réduction de la perte par la démocratie fluide",
+          "description": "la part de la perte potentielle que la solution évite, la part des positions perdues dans un référendum binaire que le vote au niveau des arguments de la démocratie fluide rétablit"
+        },
+        "es": {
+          "name": "reducción de la pérdida mediante la democracia fluida",
+          "description": "la proporción de la pérdida potencial que evita la solución, la proporción de las posiciones perdidas en un referéndum binario que restablece la votación a nivel de argumentos de la democracia fluida"
+        },
+        "zh": {
+          "name": "通过流动民主实现的损失削减",
+          "description": "该解决方案所避免的潜在损失份额，即流动民主的论据层面投票所恢复的、在二元公投中丧失的立场份额"
+        },
+        "ar": {
+          "name": "تخفيض الخسارة عبر الديمقراطية السائلة",
+          "description": "حصة الخسارة المحتملة التي يتجنبها الحل، أي حصة المواقف المفقودة في استفتاء ثنائي التي يستعيدها التصويت على مستوى الحجج في الديمقراطية السائلة"
+        }
+      }
     },
     {
       "name": "long run damage share of the GDP",
@@ -309,9 +527,9 @@
     },
     {
       "name": "welfare damage share",
-      "description": "the share of the global happy time points that a problem costs, the share of the GDP it costs multiplied by the factor by which the welfare damage exceeds the money damage, because htp counts the healthy life years that the GDP does not (concept paper introduction)",
-      "expression": "\"potential loss\",\"percent htp\" = \"potential loss\",\"percent\",\"GDP\" * \"welfare weight\",\"factor\"",
-      "latex": "d_{htp} = d_{GDP} \\cdot w",
+      "description": "the share of the global happy time points that a problem costs, the share of the GDP it costs multiplied by the factor by which the welfare damage exceeds the money damage, because HTP counts the healthy life years that the GDP does not (concept paper introduction)",
+      "expression": "\"potential loss\",\"percent HTP\" = \"potential loss\",\"percent\",\"GDP\" * \"welfare weight\",\"factor\"",
+      "latex": "d_{HTP} = d_{GDP} \\cdot w",
       "assigned_word": "welfare weight"
     },
     {
@@ -323,9 +541,9 @@
     },
     {
       "name": "avoided welfare loss with a gain factor",
-      "description": "the happy time points that a solution saves, the world htp multiplied by the share of them that the problem costs, by the share of that loss which the solution avoids and by the gain share of the problem, which is 1 for every problem; the result is stated positive, because it is a gain",
-      "expression": "\"potential gain\",\"billion\",\"htp\" = 0 - \"potential loss\",\"percent htp\" * \"world\",\"htp\",\"billion\" * \"loss reduction\",\"percent\" * \"gain share\",\"factor\"",
-      "latex": "G = -d_{htp} \\cdot HTP_{world} \\cdot r \\cdot k",
+      "description": "the happy time points that a solution saves, the world HTP multiplied by the share of them that the problem costs, by the share of that loss which the solution avoids and by the gain share of the problem, which is 1 for every problem; the result is stated positive, because it is a gain",
+      "expression": "\"potential gain\",\"billion\",\"HTP\" = 0 - \"potential loss\",\"percent HTP\" * \"world\",\"HTP\",\"billion\" * \"loss reduction\",\"percent\" * \"gain share\",\"factor\"",
+      "latex": "G = -d_{HTP} \\cdot HTP_{world} \\cdot r \\cdot k",
       "assigned_word": "loss reduction"
     },
     {
@@ -341,13 +559,65 @@
       "name": "Walder, Fivaz & Schwarz (2026)",
       "description": "Walder, M., Fivaz, J. & Schwarz, D. (2026): Voting Advice Applications and Their Impact on Ideological and Affective Polarization. Politics and Governance, 14.",
       "url": "https://www.cogitatiopress.com/politicsandgovernance/article/view/11236/4917",
-      "type": "PDF"
+      "type": "PDF",
+      "translations": {
+        "de": {
+          "name": "Walder, Fivaz & Schwarz (2026)",
+          "description": "Walder, M., Fivaz, J. und Schwarz, D. (2026): Voting Advice Applications and Their Impact on Ideological and Affective Polarization. Politics and Governance, 14."
+        },
+        "it": {
+          "name": "Walder, Fivaz & Schwarz (2026)",
+          "description": "Walder, M., Fivaz, J. e Schwarz, D. (2026): Voting Advice Applications and Their Impact on Ideological and Affective Polarization. Politics and Governance, 14."
+        },
+        "fr": {
+          "name": "Walder, Fivaz & Schwarz (2026)",
+          "description": "Walder, M., Fivaz, J. et Schwarz, D. (2026) : Voting Advice Applications and Their Impact on Ideological and Affective Polarization. Politics and Governance, 14."
+        },
+        "es": {
+          "name": "Walder, Fivaz & Schwarz (2026)",
+          "description": "Walder, M., Fivaz, J. y Schwarz, D. (2026): Voting Advice Applications and Their Impact on Ideological and Affective Polarization. Politics and Governance, 14."
+        },
+        "zh": {
+          "name": "Walder, Fivaz & Schwarz (2026)",
+          "description": "Walder, M.、Fivaz, J. 和 Schwarz, D. (2026)：Voting Advice Applications and Their Impact on Ideological and Affective Polarization。Politics and Governance, 14。"
+        },
+        "ar": {
+          "name": "Walder, Fivaz & Schwarz (2026)",
+          "description": "Walder, M. وFivaz, J. وSchwarz, D. (2026): Voting Advice Applications and Their Impact on Ideological and Affective Polarization. Politics and Governance, 14."
+        }
+      }
     },
     {
       "name": "Referendum (Wikipedia)",
       "description": "A referendum is a direct vote in which the electorate accepts or rejects one proposal, so a voter can express exactly two positions on it.",
       "url": "https://en.wikipedia.org/wiki/Referendum",
-      "type": "api"
+      "type": "api",
+      "translations": {
+        "de": {
+          "name": "Referendum (Wikipedia)",
+          "description": "Ein Referendum ist eine direkte Abstimmung, in der die Stimmberechtigten einen Vorschlag annehmen oder ablehnen, sodass Stimmende dazu genau zwei Positionen ausdrücken können."
+        },
+        "it": {
+          "name": "Referendum (Wikipedia)",
+          "description": "Un referendum è un voto diretto in cui l'elettorato accetta o respinge una proposta, perciò un elettore può esprimere esattamente due posizioni su di essa."
+        },
+        "fr": {
+          "name": "Referendum (Wikipedia)",
+          "description": "Un référendum est un vote direct dans lequel le corps électoral accepte ou rejette une proposition, de sorte qu'un électeur peut exprimer exactement deux positions à son sujet."
+        },
+        "es": {
+          "name": "Referendum (Wikipedia)",
+          "description": "Un referéndum es una votación directa en la que el electorado acepta o rechaza una propuesta, de modo que un votante puede expresar exactamente dos posiciones sobre ella."
+        },
+        "zh": {
+          "name": "Referendum (Wikipedia)",
+          "description": "全民公投是一种直接投票，由选民接受或否决一项提案，因此选民对此恰好只能表达两种立场。"
+        },
+        "ar": {
+          "name": "Referendum (Wikipedia)",
+          "description": "الاستفتاء تصويت مباشر يقبل فيه الناخبون اقتراحًا واحدًا أو يرفضونه، ولذلك يستطيع الناخب أن يعبّر بشأنه عن موقفين اثنين بالضبط."
+        }
+      }
     },
     {
       "name": "IMF World Economic Outlook 2024"
@@ -378,7 +648,15 @@
         "assumed"
       ],
       "number": "10",
-      "description": "the number of positions a voter can express with the solidarity compass, which shows per initiative who benefits, who bears the costs and which trade-offs are involved: assumed between the 2 positions of a referendum and the assumed 20 of the argument level voting of fluid democracy, because the compass explains the trade-offs but the vote stays yes or no; no source states it and no formula uses it yet"
+      "description": "the number of positions a voter can express with the solidarity compass, which shows per initiative who benefits, who bears the costs and which trade-offs are involved: assumed between the 2 positions of a referendum and the assumed 20 of the argument level voting of fluid democracy, because the compass explains the trade-offs but the vote stays yes or no; no source states it and no formula uses it yet",
+      "translations": {
+        "de": {"description": "die Anzahl der Positionen, die eine stimmberechtigte Person mit dem Solidaritätskompass ausdrücken kann, der je Initiative zeigt, wer profitiert, wer die Kosten trägt und welche Zielkonflikte bestehen: angenommen zwischen den 2 Positionen eines Referendums und den angenommenen 20 der Abstimmung auf Argumentebene der fließenden Demokratie, weil der Kompass die Zielkonflikte erklärt, die Abstimmung aber bei Ja oder Nein bleibt; keine Quelle gibt den Wert an und noch keine Formel verwendet ihn"},
+        "it": {"description": "il numero di posizioni che un votante può esprimere con la bussola della solidarietà, che mostra per ogni iniziativa chi ne beneficia, chi ne sostiene i costi e quali compromessi comporta: ipotizzato tra le 2 posizioni di un referendum e le 20 ipotizzate del voto a livello di argomenti della democrazia fluida, perché la bussola spiega i compromessi ma il voto resta sì o no; nessuna fonte lo indica e nessuna formula lo usa ancora"},
+        "fr": {"description": "le nombre de positions qu'un votant peut exprimer avec la boussole de solidarité, qui montre pour chaque initiative qui en profite, qui en supporte les coûts et quels arbitrages sont en jeu : supposé entre les 2 positions d'un référendum et les 20 supposées du vote au niveau des arguments de la démocratie fluide, car la boussole explique les arbitrages mais le vote reste oui ou non ; aucune source ne l'indique et aucune formule ne l'utilise encore"},
+        "es": {"description": "el número de posiciones que un votante puede expresar con la brújula de solidaridad, que muestra para cada iniciativa quién se beneficia, quién soporta los costes y qué compromisos implica: supuesto entre las 2 posiciones de un referéndum y las 20 supuestas de la votación a nivel de argumentos de la democracia fluida, porque la brújula explica los compromisos pero el voto sigue siendo sí o no; ninguna fuente lo indica y ninguna fórmula lo usa todavía"},
+        "zh": {"description": "选民借助团结罗盘可以表达的立场数，该罗盘针对每项倡议显示谁受益、谁承担成本以及涉及哪些权衡：假设介于全民公投的 2 个立场与流动民主论据层面投票所假设的 20 个立场之间，因为罗盘解释了权衡，但投票仍然只有赞成或反对；没有来源给出该数值，也还没有公式使用它"},
+        "ar": {"description": "عدد المواقف التي يمكن للناخب التعبير عنها باستخدام بوصلة التضامن، التي تبيّن لكل مبادرة من يستفيد ومن يتحمل التكاليف وما المفاضلات المعنية: يُفترض أنه يقع بين موقفَي الاستفتاء (2) والمواقف المفترضة (20) في التصويت على مستوى الحجج في الديمقراطية السائلة، لأن البوصلة تشرح المفاضلات لكن التصويت يبقى بنعم أو لا؛ لا يذكره أي مصدر ولا تستخدمه أي صيغة بعد"}
+      }
     },
     {
       "words": [
@@ -389,7 +667,15 @@
         "assumed"
       ],
       "number": "0.5",
-      "description": "the share of the positions lost in a binary referendum that the argument level voting of fluid democracy restores; no source states it, so the share is an own assumption with low confidence"
+      "description": "the share of the positions lost in a binary referendum that the argument level voting of fluid democracy restores; no source states it, so the share is an own assumption with low confidence",
+      "translations": {
+        "de": {"description": "der Anteil der in einem binären Referendum verlorenen Positionen, den die Abstimmung auf Argumentebene der fließenden Demokratie wiederherstellt; keine Quelle gibt ihn an, daher ist der Anteil eine eigene Annahme mit geringer Konfidenz"},
+        "it": {"description": "la quota delle posizioni perse in un referendum binario che il voto a livello di argomenti della democrazia fluida ripristina; nessuna fonte la indica, quindi la quota è un'ipotesi propria con bassa confidenza"},
+        "fr": {"description": "la part des positions perdues dans un référendum binaire que le vote au niveau des arguments de la démocratie fluide rétablit ; aucune source ne l'indique, la part est donc une hypothèse propre avec une faible confiance"},
+        "es": {"description": "la proporción de las posiciones perdidas en un referéndum binario que restablece la votación a nivel de argumentos de la democracia fluida; ninguna fuente la indica, por lo que la proporción es un supuesto propio con baja confianza"},
+        "zh": {"description": "在二元公投中丧失的立场中，由流动民主的论据层面投票所恢复的份额；没有来源给出该数值，因此该份额是置信度较低的自行假设"},
+        "ar": {"description": "حصة المواقف المفقودة في استفتاء ثنائي التي يستعيدها التصويت على مستوى الحجج في الديمقراطية السائلة؛ لا يذكرها أي مصدر، ولذلك فالحصة افتراض خاص بدرجة ثقة منخفضة"}
+      }
     },
     {
       "words": [
@@ -401,7 +687,15 @@
       ],
       "number": "110.047109",
       "source": "IMF World Economic Outlook 2024",
-      "description": "the world GDP of solution_prio.json in trillion instead of million EUR, so that the annual damage of a problem can be calculated within this file"
+      "description": "the world GDP of solution_prio.json in trillion instead of million EUR, so that the annual damage of a problem can be calculated within this file",
+      "translations": {
+        "de": {"description": "das Welt-BIP aus solution_prio.json in Billionen statt Millionen EUR, damit der jährliche Schaden eines Problems innerhalb dieser Datei berechnet werden kann"},
+        "it": {"description": "il PIL mondiale di solution_prio.json in migliaia di miliardi anziché in milioni di EUR, in modo che il danno annuo di un problema possa essere calcolato all'interno di questo file"},
+        "fr": {"description": "le PIB mondial de solution_prio.json en billions au lieu de millions d'EUR, afin que le dommage annuel d'un problème puisse être calculé dans ce fichier"},
+        "es": {"description": "el PIB mundial de solution_prio.json en billones en lugar de millones de EUR, para que el daño anual de un problema pueda calcularse dentro de este archivo"},
+        "zh": {"description": "solution_prio.json 中的世界 GDP，以万亿而不是百万 EUR 为单位，以便在本文件内计算一个问题的年度损害"},
+        "ar": {"description": "الناتج المحلي الإجمالي العالمي من solution_prio.json بتريليونات EUR بدلًا من الملايين، حتى يمكن حساب الضرر السنوي لمشكلة ما داخل هذا الملف"}
+      }
     },
     {
       "words": [
@@ -412,7 +706,15 @@
         "assumed"
       ],
       "number": "0.00222",
-      "description": "the share of the world GDP lost per year because the public money is not spent where the citizens would spend it, as calculated by the citizen participation loss calculator: the government spending of 37 percent of the world GDP (IMF Fiscal Monitor October 2025) times the 2.5 percent of a public budget that is spent otherwise than the citizens would choose (the shift to health and sanitation with participatory budgeting in Brazil, Gonçalves 2014) times the 24 percent of the value that a misallocated euro loses; the missing expenditure of the village road projects is the proxy for this lost value, because about 24 percent of the road expenditure in Indonesian villages went missing (Olken 2007, Journal of Political Economy 115(2))"
+      "description": "the share of the world GDP lost per year because the public money is not spent where the citizens would spend it, as calculated by the citizen participation loss calculator: the government spending of 37 percent of the world GDP (IMF Fiscal Monitor October 2025) times the 2.5 percent of a public budget that is spent otherwise than the citizens would choose (the shift to health and sanitation with participatory budgeting in Brazil, Gonçalves 2014) times the 24 percent of the value that a misallocated euro loses; the missing expenditure of the village road projects is the proxy for this lost value, because about 24 percent of the road expenditure in Indonesian villages went missing (Olken 2007, Journal of Political Economy 115(2))",
+      "translations": {
+        "de": {"description": "der Anteil des Welt-BIP, der pro Jahr verloren geht, weil das öffentliche Geld nicht dort ausgegeben wird, wo die Bürger es ausgeben würden, wie vom Verlustrechner zur Bürgerbeteiligung berechnet: die Staatsausgaben von 37 Prozent des Welt-BIP (IMF Fiscal Monitor October 2025) mal die 2,5 Prozent eines öffentlichen Haushalts, die anders ausgegeben werden, als die Bürger es wählen würden (die Verschiebung zu Gesundheit und Sanitärversorgung durch Bürgerhaushalte in Brasilien, Gonçalves 2014), mal die 24 Prozent des Werts, die ein fehlallokierter Euro verliert; die fehlenden Ausgaben der dörflichen Straßenprojekte sind der Näherungswert für diesen verlorenen Wert, weil etwa 24 Prozent der Straßenausgaben in indonesischen Dörfern verschwanden (Olken 2007, Journal of Political Economy 115(2))"},
+        "it": {"description": "la quota del PIL mondiale persa ogni anno perché il denaro pubblico non viene speso dove lo spenderebbero i cittadini, come calcolata dal calcolatore della perdita da mancata partecipazione dei cittadini: la spesa pubblica del 37 per cento del PIL mondiale (IMF Fiscal Monitor October 2025) moltiplicata per il 2,5 per cento di un bilancio pubblico che viene speso diversamente da come sceglierebbero i cittadini (lo spostamento verso sanità e servizi igienico-sanitari con il bilancio partecipativo in Brasile, Gonçalves 2014) e per il 24 per cento del valore che un euro mal allocato perde; la spesa mancante dei progetti stradali dei villaggi è l'approssimazione di questo valore perso, perché circa il 24 per cento della spesa stradale nei villaggi indonesiani è scomparso (Olken 2007, Journal of Political Economy 115(2))"},
+        "fr": {"description": "la part du PIB mondial perdue par an parce que l'argent public n'est pas dépensé là où les citoyens le dépenseraient, telle que calculée par le calculateur de la perte due au manque de participation citoyenne : les dépenses publiques de 37 pour cent du PIB mondial (IMF Fiscal Monitor October 2025) multipliées par les 2,5 pour cent d'un budget public dépensés autrement que les citoyens ne le choisiraient (le déplacement vers la santé et l'assainissement avec le budget participatif au Brésil, Gonçalves 2014) et par les 24 pour cent de la valeur que perd un euro mal alloué ; les dépenses manquantes des projets routiers villageois servent d'approximation de cette valeur perdue, car environ 24 pour cent des dépenses routières dans des villages indonésiens ont disparu (Olken 2007, Journal of Political Economy 115(2))"},
+        "es": {"description": "la proporción del PIB mundial que se pierde cada año porque el dinero público no se gasta donde lo gastarían los ciudadanos, según el cálculo de la calculadora de la pérdida por falta de participación ciudadana: el gasto público del 37 por ciento del PIB mundial (IMF Fiscal Monitor October 2025) multiplicado por el 2,5 por ciento de un presupuesto público que se gasta de forma distinta a como elegirían los ciudadanos (el desplazamiento hacia la salud y el saneamiento con el presupuesto participativo en Brasil, Gonçalves 2014) y por el 24 por ciento del valor que pierde un euro mal asignado; el gasto desaparecido de los proyectos de caminos de las aldeas es la aproximación de este valor perdido, porque alrededor del 24 por ciento del gasto en caminos en aldeas indonesias desapareció (Olken 2007, Journal of Political Economy 115(2))"},
+        "zh": {"description": "由于公共资金没有花在公民愿意花的地方而每年损失的世界 GDP 份额，由公民参与损失计算器计算得出：占世界 GDP 37% 的政府支出（IMF Fiscal Monitor October 2025），乘以公共预算中未按公民选择支出的 2.5%（巴西参与式预算带来的向卫生保健和卫生设施的转移，Gonçalves 2014），再乘以错配的一欧元所损失的 24% 价值；乡村道路项目中消失的支出是这一损失价值的替代指标，因为印度尼西亚村庄约 24% 的道路支出不知去向（Olken 2007, Journal of Political Economy 115(2)）"},
+        "ar": {"description": "حصة الناتج المحلي الإجمالي العالمي المفقودة سنويًا لأن المال العام لا يُنفق حيث كان المواطنون سينفقونه، كما تحسبها حاسبة الخسارة الناتجة عن نقص مشاركة المواطنين: الإنفاق الحكومي البالغ 37 في المئة من الناتج المحلي الإجمالي العالمي (IMF Fiscal Monitor October 2025) مضروبًا في نسبة 2.5 في المئة من الميزانية العامة التي تُنفق على غير ما يختاره المواطنون (التحول نحو الصحة والصرف الصحي مع الموازنة التشاركية في البرازيل، Gonçalves 2014) ومضروبًا في نسبة 24 في المئة من القيمة التي يفقدها اليورو الذي أسيء تخصيصه؛ والنفقات المفقودة في مشاريع طرق القرى هي المؤشر التقريبي لهذه القيمة المفقودة، لأن نحو 24 في المئة من نفقات الطرق في قرى إندونيسية اختفت (Olken 2007, Journal of Political Economy 115(2))"}
+      }
     },
     {
       "words": [
@@ -423,7 +725,15 @@
         "assumed"
       ],
       "number": "16",
-      "description": "how many times bigger the long run loss is than the loss per year; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
+      "description": "how many times bigger the long run loss is than the loss per year; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world HTP that is based on global warming",
+      "translations": {
+        "de": {"description": "um wie viel größer der langfristige Verlust ist als der Verlust pro Jahr; der Faktor der Erderwärmung, den jedes Problem verwendet, damit die Gewinne in Happy Time Points mit den Welt-HTP vergleichbar sind, die auf der Erderwärmung beruhen"},
+        "it": {"description": "quante volte la perdita a lungo termine è maggiore della perdita annua; il fattore del riscaldamento globale, usato da ogni problema, affinché i guadagni in happy time points siano confrontabili con gli HTP mondiali basati sul riscaldamento globale"},
+        "fr": {"description": "combien de fois la perte à long terme est plus grande que la perte par an ; le facteur du réchauffement climatique, que chaque problème utilise, afin que les gains en happy time points soient comparables aux HTP mondiaux fondés sur le réchauffement climatique"},
+        "es": {"description": "cuántas veces mayor es la pérdida a largo plazo que la pérdida anual; el factor del calentamiento global, que usa cada problema, para que las ganancias en happy time points sean comparables con los HTP mundiales basados en el calentamiento global"},
+        "zh": {"description": "长期损失是年度损失的多少倍；采用每个问题都使用的全球变暖因子，使以 happy time points 计的收益可与基于全球变暖的世界 HTP 相比较"},
+        "ar": {"description": "كم مرة تفوق الخسارة طويلة الأجل الخسارة السنوية؛ وهو معامل الاحترار العالمي الذي تستخدمه كل مشكلة، حتى تكون المكاسب بنقاط happy time points قابلة للمقارنة مع HTP العالمي المبني على الاحترار العالمي"}
+      }
     },
     {
       "words": [
@@ -433,7 +743,15 @@
         "assumed"
       ],
       "number": "1.15625",
-      "description": "how much bigger the loss in happy time points is than the loss in GDP; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
+      "description": "how much bigger the loss in happy time points is than the loss in GDP; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world HTP that is based on global warming",
+      "translations": {
+        "de": {"description": "um wie viel größer der Verlust in Happy Time Points ist als der Verlust an BIP; der Faktor der Erderwärmung, den jedes Problem verwendet, damit die Gewinne in Happy Time Points mit den Welt-HTP vergleichbar sind, die auf der Erderwärmung beruhen"},
+        "it": {"description": "quanto la perdita in happy time points è maggiore della perdita di PIL; il fattore del riscaldamento globale, usato da ogni problema, affinché i guadagni in happy time points siano confrontabili con gli HTP mondiali basati sul riscaldamento globale"},
+        "fr": {"description": "de combien la perte en happy time points est plus grande que la perte de PIB ; le facteur du réchauffement climatique, que chaque problème utilise, afin que les gains en happy time points soient comparables aux HTP mondiaux fondés sur le réchauffement climatique"},
+        "es": {"description": "cuánto mayor es la pérdida en happy time points que la pérdida de PIB; el factor del calentamiento global, que usa cada problema, para que las ganancias en happy time points sean comparables con los HTP mundiales basados en el calentamiento global"},
+        "zh": {"description": "以 happy time points 计的损失比 GDP 损失大多少；采用每个问题都使用的全球变暖因子，使以 happy time points 计的收益可与基于全球变暖的世界 HTP 相比较"},
+        "ar": {"description": "بكم تفوق الخسارة بنقاط happy time points الخسارة في الناتج المحلي الإجمالي؛ وهو معامل الاحترار العالمي الذي تستخدمه كل مشكلة، حتى تكون المكاسب بنقاط happy time points قابلة للمقارنة مع HTP العالمي المبني على الاحترار العالمي"}
+      }
     },
     {
       "words": [
@@ -442,17 +760,33 @@
         "assumed"
       ],
       "number": "5548392.378379",
-      "description": "the person years per trillion EUR of annual damage that the solution parts of problem_citizen_participation_solutions.json need: their 1355500 person years, each of the 31 parts weighted with its fulfillment probability, divided by the potential loss of 0.244305 trillion EUR"
+      "description": "the person years per trillion EUR of annual damage that the solution parts of problem_citizen_participation_solutions.json need: their 1355500 person years, each of the 31 parts weighted with its fulfillment probability, divided by the potential loss of 0.244305 trillion EUR",
+      "translations": {
+        "de": {"description": "die Personenjahre pro Billion EUR jährlichen Schadens, die die Lösungsteile von problem_citizen_participation_solutions.json benötigen: ihre 1355500 Personenjahre, jeder der 31 Teile mit seiner Erfüllungswahrscheinlichkeit gewichtet, geteilt durch den potenziellen Verlust von 0,244305 Billionen EUR"},
+        "it": {"description": "gli anni-persona per mille miliardi di EUR di danno annuo di cui hanno bisogno le parti della soluzione di problem_citizen_participation_solutions.json: i loro 1355500 anni-persona, con ciascuna delle 31 parti ponderata con la sua probabilità di realizzazione, divisi per la perdita potenziale di 0,244305 migliaia di miliardi di EUR"},
+        "fr": {"description": "les années-personnes par billion d'EUR de dommage annuel dont ont besoin les parties de la solution de problem_citizen_participation_solutions.json : leurs 1355500 années-personnes, chacune des 31 parties étant pondérée par sa probabilité de réalisation, divisées par la perte potentielle de 0,244305 billion d'EUR"},
+        "es": {"description": "los años-persona por billón de EUR de daño anual que necesitan las partes de la solución de problem_citizen_participation_solutions.json: sus 1355500 años-persona, con cada una de las 31 partes ponderada con su probabilidad de realización, divididos por la pérdida potencial de 0,244305 billones de EUR"},
+        "zh": {"description": "problem_citizen_participation_solutions.json 的各解决方案部分针对每万亿 EUR 年度损害所需的人年：其 1355500 人年（31 个部分各按其实现概率加权）除以 0.244305 万亿 EUR 的潜在损失"},
+        "ar": {"description": "عدد وحدات شخص-سنة لكل تريليون EUR من الضرر السنوي التي تحتاجها أجزاء الحل في problem_citizen_participation_solutions.json: مجموعها البالغ 1355500 شخص-سنة، مع ترجيح كل جزء من الأجزاء البالغ عددها 31 باحتمال تحقيقه، مقسومًا على الخسارة المحتملة البالغة 0.244305 تريليون EUR"}
+      }
     },
     {
       "words": [
         "world",
-        "htp",
+        "HTP",
         "billion",
         "assumed"
       ],
       "number": "1189.19",
-      "description": "the happy time points of the whole world over the horizon of the ranking, the same placeholder as in problem_global_warming.json, where it sets the scale of the htp gains of every problem"
+      "description": "the happy time points of the whole world over the horizon of the ranking, the same placeholder as in problem_global_warming.json, where it sets the scale of the HTP gains of every problem",
+      "translations": {
+        "de": {"description": "die Happy Time Points der ganzen Welt über den Horizont der Rangfolge, derselbe Platzhalter wie in problem_global_warming.json, wo er die Skala der HTP-Gewinne jedes Problems festlegt"},
+        "it": {"description": "gli happy time points del mondo intero sull'orizzonte della classifica, lo stesso segnaposto di problem_global_warming.json, dove fissa la scala dei guadagni in HTP di ogni problema"},
+        "fr": {"description": "les happy time points du monde entier sur l'horizon du classement, la même valeur provisoire que dans problem_global_warming.json, où elle fixe l'échelle des gains en HTP de chaque problème"},
+        "es": {"description": "los happy time points de todo el mundo en el horizonte de la clasificación, el mismo valor provisional que en problem_global_warming.json, donde fija la escala de las ganancias en HTP de cada problema"},
+        "zh": {"description": "整个世界在排名期限内的 happy time points，与 problem_global_warming.json 中相同的占位值，它在那里确定每个问题的 HTP 收益的尺度"},
+        "ar": {"description": "نقاط happy time points للعالم بأسره على مدى أفق الترتيب، وهي القيمة المؤقتة نفسها كما في problem_global_warming.json، حيث تحدد مقياس مكاسب HTP لكل مشكلة"}
+      }
     },
     {
       "words": [
@@ -463,7 +797,15 @@
         "assumed"
       ],
       "number": "1",
-      "description": "1 for every problem: the gain is the share of the world htp that the loss reduction avoids, without a factor of its own"
+      "description": "1 for every problem: the gain is the share of the world HTP that the loss reduction avoids, without a factor of its own",
+      "translations": {
+        "de": {"description": "1 für jedes Problem: der Gewinn ist der Anteil der Welt-HTP, den die Verlustminderung vermeidet, ohne eigenen Faktor"},
+        "it": {"description": "1 per ogni problema: il guadagno è la quota degli HTP mondiali che la riduzione della perdita evita, senza un fattore proprio"},
+        "fr": {"description": "1 pour chaque problème : le gain est la part des HTP mondiaux que la réduction de la perte évite, sans facteur propre"},
+        "es": {"description": "1 para cada problema: la ganancia es la parte de los HTP mundiales que evita la reducción de la pérdida, sin un factor propio"},
+        "zh": {"description": "每个问题均为 1：收益是减少损失所避免的世界 HTP 份额，没有自己的因子"},
+        "ar": {"description": "1 لكل مشكلة: المكسب هو حصة HTP العالمي التي يتجنبها خفض الخسارة، دون معامل خاص بها"}
+      }
     },
     {
       "words": [
@@ -474,7 +816,15 @@
         "variance low (system)"
       ],
       "number": "0.3333",
-      "description": "the centre divided by 3.0 for the 80 percent probability range of an estimate with a confidence below 15 percent (see the view-validation of solution_prio.json)"
+      "description": "the centre divided by 3.0 for the 80 percent probability range of an estimate with a confidence below 15 percent (see the view-validation of solution_prio.json)",
+      "translations": {
+        "de": {"description": "der Mittelwert geteilt durch 3,0 für den 80-Prozent-Wahrscheinlichkeitsbereich einer Schätzung mit einer Konfidenz unter 15 Prozent (siehe die view-validation von solution_prio.json)"},
+        "it": {"description": "il valore centrale diviso per 3,0 per l'intervallo di probabilità dell'80 per cento di una stima con una confidenza inferiore al 15 per cento (vedi la view-validation di solution_prio.json)"},
+        "fr": {"description": "la valeur centrale divisée par 3,0 pour l'intervalle de probabilité de 80 pour cent d'une estimation avec une confiance inférieure à 15 pour cent (voir la view-validation de solution_prio.json)"},
+        "es": {"description": "el valor central dividido por 3,0 para el intervalo de probabilidad del 80 por ciento de una estimación con una confianza inferior al 15 por ciento (véase la view-validation de solution_prio.json)"},
+        "zh": {"description": "中心值除以 3.0，对应置信度低于 15% 的估计的 80% 概率区间（见 solution_prio.json 的 view-validation）"},
+        "ar": {"description": "القيمة المركزية مقسومة على 3.0 لنطاق الاحتمال البالغ 80 في المئة لتقدير بدرجة ثقة أقل من 15 في المئة (انظر view-validation في solution_prio.json)"}
+      }
     },
     {
       "words": [
@@ -485,7 +835,15 @@
         "variance high (system)"
       ],
       "number": "3.0",
-      "description": "the centre times 3.0 for the 80 percent probability range of an estimate with a confidence below 15 percent"
+      "description": "the centre times 3.0 for the 80 percent probability range of an estimate with a confidence below 15 percent",
+      "translations": {
+        "de": {"description": "der Mittelwert mal 3,0 für den 80-Prozent-Wahrscheinlichkeitsbereich einer Schätzung mit einer Konfidenz unter 15 Prozent"},
+        "it": {"description": "il valore centrale moltiplicato per 3,0 per l'intervallo di probabilità dell'80 per cento di una stima con una confidenza inferiore al 15 per cento"},
+        "fr": {"description": "la valeur centrale multipliée par 3,0 pour l'intervalle de probabilité de 80 pour cent d'une estimation avec une confiance inférieure à 15 pour cent"},
+        "es": {"description": "el valor central multiplicado por 3,0 para el intervalo de probabilidad del 80 por ciento de una estimación con una confianza inferior al 15 por ciento"},
+        "zh": {"description": "中心值乘以 3.0，对应置信度低于 15% 的估计的 80% 概率区间"},
+        "ar": {"description": "القيمة المركزية مضروبة في 3.0 لنطاق الاحتمال البالغ 80 في المئة لتقدير بدرجة ثقة أقل من 15 في المئة"}
+      }
     },
     {
       "words": [
@@ -495,7 +853,15 @@
         "variance low (system)"
       ],
       "number": "2.5",
-      "description": "the loss is stated as a negative share, so the bigger share is the numerically lower bound"
+      "description": "the loss is stated as a negative share, so the bigger share is the numerically lower bound",
+      "translations": {
+        "de": {"description": "der Verlust ist als negativer Anteil angegeben, daher ist der größere Anteil die zahlenmäßig untere Grenze"},
+        "it": {"description": "la perdita è indicata come quota negativa, quindi la quota maggiore è il limite numericamente inferiore"},
+        "fr": {"description": "la perte est indiquée comme une part négative, la plus grande part est donc la borne numériquement inférieure"},
+        "es": {"description": "la pérdida se indica como una proporción negativa, por lo que la proporción mayor es el límite numéricamente inferior"},
+        "zh": {"description": "损失以负份额表示，因此较大的份额是数值上的下限"},
+        "ar": {"description": "الخسارة مذكورة كحصة سالبة، ولذلك تكون الحصة الأكبر هي الحد الأدنى عدديًا"}
+      }
     },
     {
       "words": [
@@ -505,51 +871,91 @@
         "variance high (system)"
       ],
       "number": "0.4",
-      "description": "the loss is stated as a negative share, so the smaller share is the numerically higher bound"
+      "description": "the loss is stated as a negative share, so the smaller share is the numerically higher bound",
+      "translations": {
+        "de": {"description": "der Verlust ist als negativer Anteil angegeben, daher ist der kleinere Anteil die zahlenmäßig obere Grenze"},
+        "it": {"description": "la perdita è indicata come quota negativa, quindi la quota minore è il limite numericamente superiore"},
+        "fr": {"description": "la perte est indiquée comme une part négative, la plus petite part est donc la borne numériquement supérieure"},
+        "es": {"description": "la pérdida se indica como una proporción negativa, por lo que la proporción menor es el límite numéricamente superior"},
+        "zh": {"description": "损失以负份额表示，因此较小的份额是数值上的上限"},
+        "ar": {"description": "الخسارة مذكورة كحصة سالبة، ولذلك تكون الحصة الأصغر هي الحد الأعلى عدديًا"}
+      }
     },
     {
       "words": [
         "citizen participation",
-        "percent htp",
+        "percent HTP",
         "probability range factor",
         "variance low (system)"
       ],
       "number": "2.5",
-      "description": "the loss is stated as a negative share, so the bigger share is the numerically lower bound"
+      "description": "the loss is stated as a negative share, so the bigger share is the numerically lower bound",
+      "translations": {
+        "de": {"description": "der Verlust ist als negativer Anteil angegeben, daher ist der größere Anteil die zahlenmäßig untere Grenze"},
+        "it": {"description": "la perdita è indicata come quota negativa, quindi la quota maggiore è il limite numericamente inferiore"},
+        "fr": {"description": "la perte est indiquée comme une part négative, la plus grande part est donc la borne numériquement inférieure"},
+        "es": {"description": "la pérdida se indica como una proporción negativa, por lo que la proporción mayor es el límite numéricamente inferior"},
+        "zh": {"description": "损失以负份额表示，因此较大的份额是数值上的下限"},
+        "ar": {"description": "الخسارة مذكورة كحصة سالبة، ولذلك تكون الحصة الأكبر هي الحد الأدنى عدديًا"}
+      }
     },
     {
       "words": [
         "citizen participation",
-        "percent htp",
+        "percent HTP",
         "probability range factor",
         "variance high (system)"
       ],
       "number": "0.4",
-      "description": "the loss is stated as a negative share, so the smaller share is the numerically higher bound"
+      "description": "the loss is stated as a negative share, so the smaller share is the numerically higher bound",
+      "translations": {
+        "de": {"description": "der Verlust ist als negativer Anteil angegeben, daher ist der kleinere Anteil die zahlenmäßig obere Grenze"},
+        "it": {"description": "la perdita è indicata come quota negativa, quindi la quota minore è il limite numericamente superiore"},
+        "fr": {"description": "la perte est indiquée comme une part négative, la plus petite part est donc la borne numériquement supérieure"},
+        "es": {"description": "la pérdida se indica como una proporción negativa, por lo que la proporción menor es el límite numéricamente superior"},
+        "zh": {"description": "损失以负份额表示，因此较小的份额是数值上的上限"},
+        "ar": {"description": "الخسارة مذكورة كحصة سالبة، ولذلك تكون الحصة الأصغر هي الحد الأعلى عدديًا"}
+      }
     },
     {
       "words": [
         "citizen participation",
         "fluid democracy",
         "billion",
-        "htp",
+        "HTP",
         "probability range factor",
         "variance low (system)"
       ],
       "number": "0.4",
-      "description": "the centre divided by 2.5, the range factor of an estimate, because the gain rests on the assumed loss reduction"
+      "description": "the centre divided by 2.5, the range factor of an estimate, because the gain rests on the assumed loss reduction",
+      "translations": {
+        "de": {"description": "der Mittelwert geteilt durch 2,5, den Bereichsfaktor einer Schätzung, weil der Gewinn auf der angenommenen Verlustminderung beruht"},
+        "it": {"description": "il valore centrale diviso per 2,5, il fattore di intervallo di una stima, perché il guadagno si basa sulla riduzione della perdita ipotizzata"},
+        "fr": {"description": "la valeur centrale divisée par 2,5, le facteur d'intervalle d'une estimation, car le gain repose sur la réduction de la perte supposée"},
+        "es": {"description": "el valor central dividido por 2,5, el factor de intervalo de una estimación, porque la ganancia se basa en la reducción de la pérdida supuesta"},
+        "zh": {"description": "中心值除以 2.5，即估计的区间因子，因为收益基于假设的损失减少"},
+        "ar": {"description": "القيمة المركزية مقسومة على 2.5، وهو معامل نطاق التقدير، لأن المكسب يستند إلى خفض الخسارة المفترض"}
+      }
     },
     {
       "words": [
         "citizen participation",
         "fluid democracy",
         "billion",
-        "htp",
+        "HTP",
         "probability range factor",
         "variance high (system)"
       ],
       "number": "2.5",
-      "description": "the centre times 2.5, the range factor of an estimate"
+      "description": "the centre times 2.5, the range factor of an estimate",
+      "translations": {
+        "de": {"description": "der Mittelwert mal 2,5, der Bereichsfaktor einer Schätzung"},
+        "it": {"description": "il valore centrale moltiplicato per 2,5, il fattore di intervallo di una stima"},
+        "fr": {"description": "la valeur centrale multipliée par 2,5, le facteur d'intervalle d'une estimation"},
+        "es": {"description": "el valor central multiplicado por 2,5, el factor de intervalo de una estimación"},
+        "zh": {"description": "中心值乘以 2.5，即估计的区间因子"},
+        "ar": {"description": "القيمة المركزية مضروبة في 2.5، وهو معامل نطاق التقدير"}
+      }
     },
     {
       "words": [
@@ -560,7 +966,15 @@
         "variance low (system)"
       ],
       "number": "0.4",
-      "description": "the centre divided by 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent"
+      "description": "the centre divided by 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent",
+      "translations": {
+        "de": {"description": "der Mittelwert geteilt durch 2,5 für den 80-Prozent-Wahrscheinlichkeitsbereich einer Schätzung mit einer Konfidenz von 20 Prozent"},
+        "it": {"description": "il valore centrale diviso per 2,5 per l'intervallo di probabilità dell'80 per cento di una stima con una confidenza del 20 per cento"},
+        "fr": {"description": "la valeur centrale divisée par 2,5 pour l'intervalle de probabilité de 80 pour cent d'une estimation avec une confiance de 20 pour cent"},
+        "es": {"description": "el valor central dividido por 2,5 para el intervalo de probabilidad del 80 por ciento de una estimación con una confianza del 20 por ciento"},
+        "zh": {"description": "中心值除以 2.5，对应置信度为 20% 的估计的 80% 概率区间"},
+        "ar": {"description": "القيمة المركزية مقسومة على 2.5 لنطاق الاحتمال البالغ 80 في المئة لتقدير بدرجة ثقة 20 في المئة"}
+      }
     },
     {
       "words": [
@@ -571,7 +985,15 @@
         "variance high (system)"
       ],
       "number": "2.5",
-      "description": "the centre times 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent"
+      "description": "the centre times 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent",
+      "translations": {
+        "de": {"description": "der Mittelwert mal 2,5 für den 80-Prozent-Wahrscheinlichkeitsbereich einer Schätzung mit einer Konfidenz von 20 Prozent"},
+        "it": {"description": "il valore centrale moltiplicato per 2,5 per l'intervallo di probabilità dell'80 per cento di una stima con una confidenza del 20 per cento"},
+        "fr": {"description": "la valeur centrale multipliée par 2,5 pour l'intervalle de probabilité de 80 pour cent d'une estimation avec une confiance de 20 pour cent"},
+        "es": {"description": "el valor central multiplicado por 2,5 para el intervalo de probabilidad del 80 por ciento de una estimación con una confianza del 20 por ciento"},
+        "zh": {"description": "中心值乘以 2.5，对应置信度为 20% 的估计的 80% 概率区间"},
+        "ar": {"description": "القيمة المركزية مضروبة في 2.5 لنطاق الاحتمال البالغ 80 في المئة لتقدير بدرجة ثقة 20 في المئة"}
+      }
     },
     {
       "words": [
@@ -582,7 +1004,15 @@
         "variance low (system)"
       ],
       "number": "0.4",
-      "description": "the centre divided by 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent"
+      "description": "the centre divided by 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent",
+      "translations": {
+        "de": {"description": "der Mittelwert geteilt durch 2,5 für den 80-Prozent-Wahrscheinlichkeitsbereich einer Schätzung mit einer Konfidenz von 20 Prozent"},
+        "it": {"description": "il valore centrale diviso per 2,5 per l'intervallo di probabilità dell'80 per cento di una stima con una confidenza del 20 per cento"},
+        "fr": {"description": "la valeur centrale divisée par 2,5 pour l'intervalle de probabilité de 80 pour cent d'une estimation avec une confiance de 20 pour cent"},
+        "es": {"description": "el valor central dividido por 2,5 para el intervalo de probabilidad del 80 por ciento de una estimación con una confianza del 20 por ciento"},
+        "zh": {"description": "中心值除以 2.5，对应置信度为 20% 的估计的 80% 概率区间"},
+        "ar": {"description": "القيمة المركزية مقسومة على 2.5 لنطاق الاحتمال البالغ 80 في المئة لتقدير بدرجة ثقة 20 في المئة"}
+      }
     },
     {
       "words": [
@@ -593,7 +1023,15 @@
         "variance high (system)"
       ],
       "number": "2.0",
-      "description": "the centre times 2.5 would exceed the share limit, so the upper bound is clamped at 100 percent, which is the centre times 2.0"
+      "description": "the centre times 2.5 would exceed the share limit, so the upper bound is clamped at 100 percent, which is the centre times 2.0",
+      "translations": {
+        "de": {"description": "der Mittelwert mal 2,5 würde die Anteilsgrenze überschreiten, daher ist die Obergrenze auf 100 Prozent begrenzt, was dem Mittelwert mal 2,0 entspricht"},
+        "it": {"description": "il valore centrale moltiplicato per 2,5 supererebbe il limite della quota, quindi il limite superiore è fissato al 100 per cento, cioè il valore centrale moltiplicato per 2,0"},
+        "fr": {"description": "la valeur centrale multipliée par 2,5 dépasserait la limite de la part, la borne supérieure est donc plafonnée à 100 pour cent, soit la valeur centrale multipliée par 2,0"},
+        "es": {"description": "el valor central multiplicado por 2,5 superaría el límite de la proporción, por lo que el límite superior se fija en el 100 por ciento, que es el valor central multiplicado por 2,0"},
+        "zh": {"description": "中心值乘以 2.5 会超过份额上限，因此上界限定为 100%，即中心值乘以 2.0"},
+        "ar": {"description": "القيمة المركزية مضروبة في 2.5 ستتجاوز حد الحصة، ولذلك يُثبَّت الحد الأعلى عند 100 في المئة، أي القيمة المركزية مضروبة في 2.0"}
+      }
     }
   ],
   "calc-validation": [
@@ -674,7 +1112,7 @@
       "words": [
         "citizen participation",
         "potential loss",
-        "percent htp",
+        "percent HTP",
         "assumed"
       ],
       "number": "-0.04107",
@@ -707,13 +1145,13 @@
         "fluid democracy",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -722,11 +1160,11 @@
         "fluid democracy",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "24.42",
-      "note": "0 - -0.04107 * 1189.19 billion htp * 50 percent * 1"
+      "note": "0 - -0.04107 * 1189.19 billion HTP * 50 percent * 1"
     },
     {
       "context": [
@@ -843,7 +1281,7 @@
       "context": [
         "citizen participation",
         "potential loss",
-        "percent htp",
+        "percent HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -852,7 +1290,7 @@
       "words": [
         "citizen participation",
         "potential loss",
-        "percent htp",
+        "percent HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -863,7 +1301,7 @@
       "context": [
         "citizen participation",
         "potential loss",
-        "percent htp",
+        "percent HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -872,7 +1310,7 @@
       "words": [
         "citizen participation",
         "potential loss",
-        "percent htp",
+        "percent HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -885,7 +1323,7 @@
         "fluid democracy",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -896,7 +1334,7 @@
         "fluid democracy",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -909,7 +1347,7 @@
         "fluid democracy",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -920,7 +1358,7 @@
         "fluid democracy",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],

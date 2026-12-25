@@ -1,4 +1,4 @@
-PREPARE value_list_by_phr_lst_all_p2 (bigint, bigint, text, text, bigint, bigint, bigint) AS
+PREPARE value_list_by_phr_lst_all_p2 (bigint, bigint, text, bigint, bigint, bigint) AS
     SELECT     '' AS group_id,
                '' AS user_group_id,
                phrase_id_1,
@@ -38,8 +38,7 @@ PREPARE value_list_by_phr_lst_all_p2 (bigint, bigint, text, text, bigint, bigint
                0 AS change_user_id,
                0 AS share_type_id
           FROM values_standard
-         WHERE ( group_id ~ $3
-            OR   group_id ~ $4 )
+         WHERE ( group_id ~ $3 )
 
   UNION SELECT s.group_id,
                u.group_id AS user_group_id,
@@ -57,9 +56,8 @@ PREPARE value_list_by_phr_lst_all_p2 (bigint, bigint, text, text, bigint, bigint
                u.share_type_id
           FROM values s
      LEFT JOIN user_values u ON s.group_id = u.group_id
-                            AND u.user_id = $5
-         WHERE ( s.group_id ~ $3
-            OR   s.group_id ~ $4 )
+                            AND u.user_id = $4
+         WHERE ( s.group_id ~ $3 )
 
   UNION SELECT '' AS group_id,
                '' AS user_group_id,
@@ -80,7 +78,7 @@ PREPARE value_list_by_phr_lst_all_p2 (bigint, bigint, text, text, bigint, bigint
                                   AND s.phrase_id_2 = u.phrase_id_2
                                   AND s.phrase_id_3 = u.phrase_id_3
                                   AND s.phrase_id_4 = u.phrase_id_4
-                                  AND u.user_id = $5
+                                  AND u.user_id = $4
          WHERE ( s.phrase_id_1 = $1
             OR   s.phrase_id_2 = $1
             OR   s.phrase_id_3 = $1
@@ -106,13 +104,12 @@ PREPARE value_list_by_phr_lst_all_p2 (bigint, bigint, text, text, bigint, bigint
                u.share_type_id
           FROM values_big s
      LEFT JOIN user_values_big u ON s.group_id = u.group_id
-                                AND u.user_id = $5
-         WHERE ( s.group_id ~ $3
-            OR   s.group_id ~ $4 )
+                                AND u.user_id = $4
+         WHERE ( s.group_id ~ $3 )
       ORDER BY group_id,
                phrase_id_1,
                phrase_id_2,
                phrase_id_3,
                phrase_id_4
-         LIMIT $6
-        OFFSET $7;
+         LIMIT $5
+        OFFSET $6;

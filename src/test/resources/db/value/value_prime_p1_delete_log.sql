@@ -24,6 +24,11 @@ BEGIN
 END
 $$ LANGUAGE plpgsql;
 
+PREPARE value_prime_p1_delete_log_call
+        (bigint, smallint, smallint, numeric, bigint, smallint, smallint, smallint, smallint) AS
+SELECT value_prime_p1_delete_log
+        ($1,$2,$3,$4,$5,$6,$7,$8,$9);
+
 SELECT value_prime_p1_delete_log
        (3::bigint,
         3::smallint,

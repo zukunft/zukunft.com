@@ -39,15 +39,20 @@ use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 include_once paths::API_OBJECT . 'ui_config.php';
 include_once paths::MODEL_IMPORT . 'import.php';
 include_once paths::MODEL_IMPORT . 'convert_wikipedia_table.php';
+include_once paths::MODEL_SYSTEM . 'ip_range.php';
+include_once paths::SHARED_CONST . 'ip_ranges.php';
 include_once paths::MODEL_CONST . 'files.php';
 include_once paths::MODEL_HELPER . 'config_numbers.php';
 include_once paths::MODEL_HELPER . 'db_cache.php';
+include_once paths::MODEL_HELPER . 'db_cache_page.php';
+include_once paths::MODEL_IMPORT . 'import_v002_files.php';
 include_once paths::SHARED_TYPES . 'db_cache_types.php';
 include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::MODEL_SANDBOX . 'sandbox_named.php';
 include_once paths::MODEL_SANDBOX . 'sandbox_link_named.php';
 include_once test_paths::CONST . 'files.php';
 include_once test_paths::UNIT . 'db_cache_tests.php';
+include_once test_paths::UTILS . 'convert_v002_sample.php';
 
 use DateTime;
 use Zukunft\ZukunftCom\main\php\api\ui_config;
@@ -59,31 +64,40 @@ use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\web\html\html_base;
 use Zukunft\ZukunftCom\main\php\cfg\component\component;
+use Zukunft\ZukunftCom\main\php\cfg\export\phrase_data;
 use Zukunft\ZukunftCom\main\php\cfg\formula\formula;
 use Zukunft\ZukunftCom\main\php\cfg\helper\config_numbers;
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache;
+use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache_page;
 use Zukunft\ZukunftCom\main\php\cfg\helper\type_object;
+use Zukunft\ZukunftCom\main\php\cfg\import\import;
 use Zukunft\ZukunftCom\main\php\cfg\import\import_file;
+use Zukunft\ZukunftCom\main\php\cfg\import\import_v002_files;
 use Zukunft\ZukunftCom\main\php\cfg\ref\source;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_link_named;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_named;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_value;
+use Zukunft\ZukunftCom\main\php\cfg\system\ip_range;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\verb\verb;
 use Zukunft\ZukunftCom\main\php\cfg\view\view;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\shared\const\components;
+use Zukunft\ZukunftCom\main\php\shared\const\ip_ranges;
 use Zukunft\ZukunftCom\main\php\shared\const\sources;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
+use Zukunft\ZukunftCom\main\php\shared\api;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\db_cache_types;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
+use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\test\php\const\formula_names;
 use Zukunft\ZukunftCom\test\php\const\triple_names;
 use Zukunft\ZukunftCom\test\php\const\word_names;
 use Zukunft\ZukunftCom\test\php\create\test_users;
+use Zukunft\ZukunftCom\test\php\utils\convert_v002_sample;
 use Zukunft\ZukunftCom\test\php\utils\test_base;
 use Zukunft\ZukunftCom\test\php\unit\db_cache_tests;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
@@ -93,6 +107,13 @@ class import_write_tests
 {
     // the type of the phraseData answer e.g. of the export of the calculator editor, which is no import data
     const string EXPORT_TYPE = 'phraseData';
+    // a cached answer of the config api, which only needs to be found again
+    const string CONFIG_ANSWER = '{"config_cache_test":[1]}';
+    // the seconds that the import of one object of the 0.0.2 sample may take, because the data json of timon has
+    // about 2600 objects, while the data json of the other users has less than 50
+    const float V002_IMPORT_SEC_PER_OBJECT = 0.02;
+    // the end of the description that another user imports e.g. for the user sandbox of an import
+    const string OTHER_USER_EXT = ' of another user';
 
     function run(test_cleanup $t): void
     {
@@ -209,6 +230,15 @@ class import_write_tests
         $trp->load_by_name(triple_names::SYSTEM_TEST_ADD, $msg);
         $t->assert_greater_zero($test_name, $trp->id(), test_base::TIMEOUT_LIMIT_DB);
         $org_id = $trp->id();
+
+        // negative: the same file again finds the triple by its name and link, so nothing is renamed
+        $test_name = 'the same import again keeps the triple';
+        $imp_msg = new user_message($t->usr1);
+        $imf->json_file(test_files::IMPORT_TRIPLE_LINK_RENAME_1 . test_files::JSON, $t->usr1, $imp_msg, false);
+        $t->assert_true($test_name . ' ' . $imp_msg->all_message_text(), $imp_msg->is_ok());
+        $trp = new triple($t->usr1);
+        $trp->load_by_name(triple_names::SYSTEM_TEST_ADD, $msg);
+        $t->assert($test_name, $trp->id(), $org_id, test_base::TIMEOUT_LIMIT_DB);
 
         // a second import that declares the same link with a different name selects and renames the
         // original triple instead of creating a duplicate link (see triple::get_similar)
@@ -397,8 +427,215 @@ class import_write_tests
         $this->assert_config_cache_drop($t, $ts, $imf);
 
         $this->run_api_json($t);
+        $this->run_import_rights($t);
 
         $db_con->check_sequences();
+    }
+
+    /**
+     * import the sample of bin/convert_v0.0.2.php --sample like bin/import_v0.0.2.php by the normal import: the system
+     * user imports the users and then each user its own data json, so that each new object is owned by the user who has
+     * created it in 0.0.2 and the user sandbox keeps an own version of an object that exists already; the rows stay
+     * e.g. as the sample data of the start page, so each database reset imports it (all_unit_write_tests::run_db_recreate)
+     *
+     * @param test_cleanup $t the test environment with the admin and the system user
+     * @return void
+     */
+    function run_v002_sample(test_cleanup $t): void
+    {
+        $smp = new convert_v002_sample();
+        $t->header('db write import of the 0.0.2 sample');
+        $names = array_column($smp->sample_users(), json_fields::NAME);
+        if ($names == []) {
+            $t->subheader('the 0.0.2 sample is not imported, because ' . test_files::IMPORT_V002_SAMPLE_USERS
+                . ' does not exist yet; create it by php bin/convert_v0.0.2.php --sample');
+        } else {
+            $test_name = 'the system user imports the users of the 0.0.2 sample';
+            $sys_usr = user::system();
+            $imp_msg = new user_message($sys_usr);
+            $imported = new import_file()->json_file(
+                test_files::IMPORT_V002_SAMPLE_USERS, $sys_usr, $imp_msg, false);
+            $t->assert($test_name, $imported, true, $t::TIMEOUT_LIMIT_IMPORT, $imp_msg->all_message_text());
+            $ivf = new import_v002_files();
+            $data_files = $ivf->data_files(test_paths::IMPORT_V002);
+            foreach ($names as $usr_name) {
+                $this->assert_v002_user_import($t, $usr_name, $data_files);
+            }
+            $test_name = 'each file of the 0.0.2 sample is imported';
+            $not_imported = $ivf->files_not_imported(test_paths::IMPORT_V002);
+            $t->assert($test_name, $not_imported, []);
+        }
+    }
+
+    /**
+     * check the imported user of the 0.0.2 sample and import its data json as this user
+     *
+     * @param test_cleanup $t the test environment with the system user
+     * @param string $usr_name the name of the user of the sample e.g. timon
+     * @param array $data_files the name of the user who imports each data json by its path
+     * @return void
+     */
+    private function assert_v002_user_import(test_cleanup $t, string $usr_name, array $data_files): void
+    {
+        $usr = new user();
+        $usr->load_by_name($usr_name, new user_message($t->usr_system));
+        $test_name = 'the user ' . $usr_name . ' of the 0.0.2 sample exists';
+        $t->assert_greater_zero($test_name, $usr->id(), test_base::TIMEOUT_LIMIT_DB);
+        // a user who has created no object has no data json
+        foreach (array_keys($data_files, $usr_name, true) as $file) {
+            $this->assert_v002_data_import($t, $file, $usr);
+        }
+    }
+
+    /**
+     * import the data json of one user of the 0.0.2 sample as this user
+     *
+     * @param test_cleanup $t the test environment
+     * @param string $file the data json of the user
+     * @param user $usr the user of the 0.0.2 sample who imports its data json
+     * @return void
+     */
+    private function assert_v002_data_import(test_cleanup $t, string $file, user $usr): void
+    {
+        $json = json_decode(file_get_contents($file), true) ?? [];
+        $wrd_names = array_column($json[json_fields::WORDS] ?? [], json_fields::NAME);
+        $new_names = array_values(array_filter($wrd_names, fn(string $nam) => $this->word_id($nam, $usr) == 0));
+        $test_name = '... and imports its data ' . basename($file) . ' as this user';
+        $imp_msg = new user_message($usr);
+        $imported = new import_file()->json_file($file, $usr, $imp_msg, false);
+        $max_sec = max($t::TIMEOUT_LIMIT_IMPORT, $this->v002_objects($json) * self::V002_IMPORT_SEC_PER_OBJECT);
+        $t->assert($test_name, $imported, true, $max_sec, $imp_msg->all_message_text());
+        $test_name = '... and owns each word of it that has not existed before';
+        $foreign = array_values(array_filter($new_names, fn(string $nam) => !$this->is_owner($nam, $usr)));
+        $t->assert($test_name, $foreign, [], test_base::TIMEOUT_LIMIT_IMPORT);
+    }
+
+    /**
+     * @param array $json the import json of a user of the 0.0.2 sample
+     * @return int the number of objects of the json e.g. of the words and values
+     */
+    private function v002_objects(array $json): int
+    {
+        $lists = array_filter($json, fn(mixed $val) => is_array($val));
+        return array_sum(array_map(count(...), $lists));
+    }
+
+    /**
+     * @param string $wrd_name the name of the word
+     * @param user $usr the user who sees the word
+     * @return int the database id of the word or 0 if it does not exist
+     */
+    private function word_id(string $wrd_name, user $usr): int
+    {
+        return new word($usr)->load_by_name($wrd_name, new user_message($usr));
+    }
+
+    /**
+     * @param string $wrd_name the name of the word
+     * @param user $usr the user who should own the word
+     * @return bool true if the word exists and is owned by the user
+     */
+    private function is_owner(string $wrd_name, user $usr): bool
+    {
+        $wrd = new word($usr);
+        $wrd->load_by_name($wrd_name, new user_message($usr));
+        return ($wrd->id() > 0 and $wrd->owner_id() == $usr->id());
+    }
+
+    /**
+     * an import can add an ip range that blocks every request and a user, so the save refuses the ip range and the
+     * user of a normal user (security finding 3), who may import a json by the api and the upload (put_permitted);
+     * what the admin has imported is removed by the logged delete
+     *
+     * @param test_cleanup $t the test environment with the normal and the admin user
+     * @return void
+     */
+    function run_import_rights(test_cleanup $t): void
+    {
+        $t->subheader('db write import rights of the ip blacklist and the users');
+        $ip_json = [
+            json_fields::IP_FROM => ip_ranges::TEST_IMPORT,
+            json_fields::IP_TO => ip_ranges::TEST_IMPORT,
+            json_fields::REASON => ip_ranges::TEST_REASON
+        ];
+        $usr_json = [json_fields::NAME => users::TEST_IMPORT_NAME];
+        $ip_only = json_encode([json_fields::IP_BLACKLIST => [$ip_json]]);
+        $json_str = json_encode([json_fields::IP_BLACKLIST => [$ip_json], json_fields::USERS => [$usr_json]]);
+
+        // a normal user may import a json, so the save is the barrier against its ip range and user
+        $msg_normal = new user_message($t->usr_normal);
+        $test_name = 'a normal user may import a json by the api';
+        $t->assert_true($test_name, new import()->put_permitted($msg_normal));
+        // negative: an ip range of a normal user
+        $test_name = '... but the save refuses the ip range of a normal user';
+        $t->assert_false($test_name, $this->import_as($ip_only, $msg_normal));
+        $test_name = '... and names the ip range';
+        $t->assert_text_contains($test_name, $msg_normal->all_message_text(), ip_ranges::TEST_IMPORT);
+        $test_name = '... and nothing is saved';
+        $t->assert($test_name, $this->imported_ids($t), [0, 0]);
+        // negative: the user mass import of a normal user (user::import_permitted)
+        $test_name = '... and the save refuses the user of a normal user';
+        $usr_only = json_encode([json_fields::USERS => [$usr_json]]);
+        $t->assert_false($test_name, $this->import_as($usr_only, $msg_normal));
+        $test_name = '... and names the user';
+        $t->assert_text_contains($test_name, $msg_normal->all_message_text(), users::TEST_IMPORT_NAME);
+        $test_name = '... and saves no user';
+        $t->assert($test_name, $this->imported_ids($t), [0, 0]);
+
+        $msg_admin = new user_message($t->usr_admin);
+        $test_name = 'an admin may import an ip range and a user by the api';
+        $t->assert_true($test_name, new import()->put_permitted($msg_admin));
+        $this->import_as($json_str, $msg_admin);
+        [$ip_id, $usr_id] = $this->imported_ids($t);
+        $imp_txt = $msg_admin->all_message_text();
+        $test_name = '... and the ip range is saved';
+        $t->assert($test_name, $ip_id > 0, true, $t::TIMEOUT_LIMIT_IMPORT, $imp_txt);
+        $test_name = '... and the user is saved';
+        $t->assert($test_name, $usr_id > 0, true, $t::TIMEOUT_LIMIT_DB, $imp_txt);
+
+        $ipr = new ip_range();
+        $ipr->load_by_id($ip_id, $msg_admin);
+        // negative: a normal user may not remove the block of an ip
+        $test_name = 'a normal user may not delete the imported ip range';
+        $del_msg_normal = new user_message($t->usr_normal);
+        $t->assert_false($test_name, $ipr->del($del_msg_normal));
+        $test_name = '... and is told';
+        $t->assert_text_contains($test_name, $del_msg_normal->all_message_text(), ip_ranges::TEST_IMPORT);
+        $test_name = '... but the admin';
+        $del_msg = new user_message($t->usr_admin);
+        $is_deleted = $ipr->del($del_msg);
+        $t->assert($test_name, $is_deleted, true, $t::TIMEOUT_LIMIT_DB, $del_msg->text());
+        $t->cleanup_change_log_of_deleted([$ipr]);
+        $t->cleanup_test_user(users::TEST_IMPORT_NAME);
+        $test_name = '... and nothing imported is left';
+        $t->assert($test_name, $this->imported_ids($t), [0, 0]);
+    }
+
+    /**
+     * @param string $json_str the import json
+     * @param user_message $msg with the user who imports and to collect the problems
+     * @return bool true if the json has been imported without a problem
+     */
+    private function import_as(string $json_str, user_message $msg): bool
+    {
+        $imp = new import();
+        $imp->usr = $msg->usr;
+        return $imp->put_json($json_str, $msg);
+    }
+
+    /**
+     * @param test_cleanup $t the test environment with the system user
+     * @return array the database id of the ip range and of the user of the import rights test, 0 if not saved
+     */
+    private function imported_ids(test_cleanup $t): array
+    {
+        $msg = new user_message($t->usr_system);
+        $ipr = new ip_range();
+        $usr = new user();
+        return [
+            $ipr->load_by_ip_addresses(ip_ranges::TEST_IMPORT, ip_ranges::TEST_IMPORT, $msg),
+            $usr->load_by_name(users::TEST_IMPORT_NAME, $msg)
+        ];
     }
 
     /**
@@ -491,11 +728,42 @@ class import_write_tests
             $cac_id = $cac->load_by_type_and_user(db_cache_types::SYSTEM_CONFIG, $msg);
             $t->assert_greater($test_name, 0, $cac_id);
             $msg->reset();
+            // the age of an answer built from the config is the age of the config values
+            $test_name = '... and a load from the cache has the age of the cached config';
+            $cfg = new config_numbers($t->usr1);
+            $cfg->load_cfg($msg, null, $t->usr1);
+            $snap = $cfg->snap_time?->format(DATE_ATOM);
+            $cac_time = $cac->last_update?->format(DATE_ATOM);
+            $t->assert($test_name, $snap, $cac_time);
+            $msg->reset();
+            // e.g. two requests of one user at the same time: the second updates the row that the first has added
+            $test_name = 'an update of the cached config is saved';
+            $cac->last_update = new DateTime();
+            $sys_msg = new user_message(user::system());
+            $sys_msg->log_test_only = true;
+            $t->assert_true($test_name, $cac->save($sys_msg));
+            $test_name = '... without a warning that the user ids do not match';
+            $t->assert($test_name, $sys_msg->log_test_txt, '');
+            $test_name = 'the answer of the config api is cached';
+            $cac_page = new db_cache_page();
+            $cfg_par = [url_var::CONFIG_PART => api::CONFIG_FRONTEND];
+            $cfg_key = db_cache_page::api_key(config_numbers::class, $cfg_par, $t->usr1->id(), languages::DEFAULT_ID);
+            $cac_page->save_json($cfg_key, self::CONFIG_ANSWER, new DateTime(), $msg);
+            $t->assert($test_name, $cac_page->json_by_key($cfg_key, $msg), self::CONFIG_ANSWER);
+            $msg->reset();
             $test_name = 'the drop of the config cache removes the cached config';
+            $data_key = db_cache_page::api_key(phrase_data::class, [url_var::ID => word_names::TEST_ADD_ID], $t->usr1->id(), languages::DEFAULT_ID);
+            $cac_page->save_json($data_key, self::CONFIG_ANSWER, new DateTime(), $msg);
             $imf->drop_config_cache($t->usr1, $msg);
             $cac = new db_cache($t->usr1);
             $cac_id = $cac->load_by_type_and_user(db_cache_types::SYSTEM_CONFIG, $msg);
             $t->assert($test_name, $cac_id, 0);
+            $test_name = '... and the cached answer of the config api';
+            $t->assert_null($test_name, $cac_page->json_by_key($cfg_key, $msg));
+            // negative: the answer of a data api does not depend on the config
+            $test_name = '... but keeps the answer of a data api';
+            $t->assert($test_name, $cac_page->json_by_key($data_key, $msg), self::CONFIG_ANSWER);
+            $cac_page->del_api(phrase_data::class, $msg, $t->usr1->id());
             $msg->reset();
             // negative: a drop without a cached config finds nothing to remove and reports no error
             $test_name = '... and a second drop without a cached config reports no error';
@@ -611,6 +879,9 @@ class import_write_tests
         $test_name = 'test if the description has been added in the database';
         $sbx->load_by_name($add_name, $msg);
         $t->assert($test_name, $sbx->description, $description, test_base::TIMEOUT_LIMIT_DB);
+        if ($sbx instanceof sandbox_named or $sbx instanceof sandbox_link_named) {
+            $this->assert_import_json_user_only($t, $sbx, $add_name, $description, $filename);
+        }
 
         // the undo file sets "excluded": true, which the import handles like a del() of the object
         // (docs/llm/delete.md): an object that nobody else uses is deleted, a used one only excluded
@@ -665,6 +936,104 @@ class import_write_tests
         if ($db_con !== null) {
             $db_con->usr_req = $prev_usr_req;
         }
+    }
+
+    /**
+     * test that the import of a user who is not the owner changes the object only for this user, e.g. so that the
+     * import of the 0.0.2 sample does not change the base data, and that the import of the standard again removes
+     * the row of this user, so that the object is not used by someone else for the undo test
+     *
+     * @param test_cleanup $t the test object with the second test user
+     * @param sandbox_named|sandbox_link_named $sbx the object of the owner with the description of the update file
+     * @param string $add_name the name of the test object
+     * @param string $description the description of the update file
+     * @param string $filename base file name of the update json message file
+     */
+    private function assert_import_json_user_only(
+        test_cleanup                     $t,
+        sandbox_named|sandbox_link_named $sbx,
+        string                           $add_name,
+        string                           $description,
+        string                           $filename
+    ): void
+    {
+        global $db_con;
+
+        $prev_usr_req = $db_con?->usr_req;
+        if ($db_con !== null) {
+            $db_con->usr_req = $t->usr2;
+        }
+        $upd_json = file_get_contents($filename . test_files::IMPORT_UPDATE_EXT . test_files::JSON);
+        $other = $description . self::OTHER_USER_EXT;
+        $msg = new user_message($t->usr2);
+        $sbx_other = new ($sbx::class)($t->usr2);
+
+        $test_name = 'another user imports another description';
+        $imp_msg = new user_message($t->usr2);
+        $imported = $this->import_as(str_replace($description, $other, $upd_json), $imp_msg);
+        $t->assert_true($test_name . ' ' . $imp_msg->all_message_text(), $imported);
+        $test_name = '... which this user sees';
+        $sbx_other->load_by_name($add_name, $msg);
+        $t->assert($test_name, $sbx_other->description, $other, test_base::TIMEOUT_LIMIT_DB);
+        $test_name = '... but not the owner';
+        $sbx->load_by_name($add_name, $msg);
+        $t->assert($test_name, $sbx->description, $description, test_base::TIMEOUT_LIMIT_DB);
+        $test_name = '... and the import of the standard by this user removes the row of this user';
+        $imp_msg = new user_message($t->usr2);
+        $this->import_as($upd_json, $imp_msg);
+        $sbx_other->load_by_name($add_name, $msg);
+        $t->assert($test_name, $sbx_other->has_usr_cfg(), false, test_base::TIMEOUT_LIMIT_DB,
+            $imp_msg->all_message_text());
+        if ($sbx instanceof formula) {
+            $this->assert_import_formula_elements($t, $sbx, $sbx_other, $upd_json, $description);
+        }
+
+        if ($db_con !== null) {
+            $db_con->usr_req = $prev_usr_req;
+        }
+    }
+
+    /**
+     * test that the import of the standard formula by a user who is not the owner removes the formula elements of this
+     * user, but only if the owner has elements, because without any element no search finds the formula by its terms;
+     * the test formula is left without elements of the owner, because the caller deletes it
+     *
+     * @param test_cleanup $t the test object with the second test user
+     * @param formula $frm the formula as seen by the owner
+     * @param formula $frm_other the formula as seen by the second test user
+     * @param string $upd_json the import json with the standard description
+     * @param string $description the standard description
+     */
+    private function assert_import_formula_elements(
+        test_cleanup $t,
+        formula      $frm,
+        formula      $frm_other,
+        string       $upd_json,
+        string       $description
+    ): void
+    {
+        $msg = new user_message($t->usr2);
+        $other_json = str_replace($description, $description . self::OTHER_USER_EXT, $upd_json);
+
+        $test_name = 'the import of an own description adds the formula elements of this user';
+        $this->import_as($other_json, new user_message($t->usr2));
+        $elm_nbr = $frm_other->load_element_list($msg)->count();
+        $t->assert_greater_zero($test_name, $elm_nbr, test_base::TIMEOUT_LIMIT_IMPORT);
+        $test_name = '... and the import of the standard removes them';
+        $this->import_as($upd_json, new user_message($t->usr2));
+        $elm_nbr = $frm_other->load_element_list($msg)->count();
+        $t->assert($test_name, $elm_nbr, 0, test_base::TIMEOUT_LIMIT_IMPORT);
+        $test_name = '... but not the elements of the owner';
+        $elm_nbr = $frm->load_element_list($msg)->count();
+        $t->assert_greater_zero($test_name, $elm_nbr, test_base::TIMEOUT_LIMIT_DB);
+
+        // negative: e.g. a formula that the owner has created without an import has no elements of the owner
+        $test_name = '... and keeps the elements of this user if the owner has none';
+        $frm->delete_elements($msg);
+        $this->import_as($other_json, new user_message($t->usr2));
+        $this->import_as($upd_json, new user_message($t->usr2));
+        $elm_nbr = $frm_other->load_element_list($msg)->count();
+        $t->assert_greater_zero($test_name, $elm_nbr, test_base::TIMEOUT_LIMIT_IMPORT);
     }
 
     /**

@@ -74,6 +74,10 @@ class system_time_slow_list extends list_db_read
     const int SECONDS_PER_DAY = 86400;
     // the selection of the slow requests by the configured period, which names the prepared statement
     const string QUERY_NAME = 'period';
+    // the config.yaml path of the period (pod > hardware > usage > response time > period)
+    const array PERIOD_PATH = [words::PERIOD, triples::RESPONSE_TIME, words::USAGE, words::HARDWARE, words::POD];
+    // the config.yaml path of the milliseconds from which a request is critical
+    const array WARNING_PATH = [words::WARNING, words::MILLISECOND, triples::RESPONSE_TIME, words::USAGE, words::HARDWARE, words::POD];
 
 
     /*
@@ -137,13 +141,12 @@ class system_time_slow_list extends list_db_read
 
     /**
      * @param int $now the unix time of the request
-     * @return DateTime the start of the configured period (config.yaml pod > limits > usage > response time > period)
+     * @return DateTime the start of the configured period
      */
     static function since(int $now): DateTime
     {
         global $cfg;
-        $names = [words::PERIOD, triples::RESPONSE_TIME, words::USAGE, words::LIMITS, words::POD];
-        $days = (int)($cfg?->get_by($names, def::FALLBACK_SLOW_REQUEST_DAYS) ?? def::FALLBACK_SLOW_REQUEST_DAYS);
+        $days = (int)($cfg?->get_by(self::PERIOD_PATH, def::FALLBACK_SLOW_REQUEST_DAYS) ?? def::FALLBACK_SLOW_REQUEST_DAYS);
         return new DateTime()->setTimestamp($now - $days * self::SECONDS_PER_DAY);
     }
 

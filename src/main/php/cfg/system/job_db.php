@@ -91,6 +91,8 @@ class job_db
     const string FLD_CHANGE_FIELD = 'change_field_id';
     const string FLD_ROW_COM = 'e.g. for undo jobs the id of the row that should be changed';
     const string FLD_ROW = 'row_id';
+    const string FLD_ROW_IDS_COM = 'the ids of the rows of a job for several rows as a json list e.g. the values of an import';
+    const string FLD_ROW_IDS = 'row_ids';
     const string FLD_SOURCE_COM = 'used for import to link the source';
     const string FLD_REF_COM = 'used for import to link the reference';
     const string FLD_PRIO_COM = 'the base priority of the job';
@@ -106,6 +108,7 @@ class job_db
         self::FLD_PARAMETER,
         self::FLD_CHANGE_FIELD,
         self::FLD_ROW,
+        self::FLD_ROW_IDS,
         source_fields::FLD_ID,
         ref_fields::FLD_ID,
         self::FLD_PRIO
@@ -123,6 +126,7 @@ class job_db
         [self::FLD_CHANGE_FIELD, type_object::FLD_ID_SQL_TYP, sql_field_default::NULL, sql::INDEX, '', self::FLD_CHANGE_FIELD_COM],
         // text, because the row may also be a value with a text group id
         [self::FLD_ROW, sql_field_type::TEXT, sql_field_default::NULL, sql::INDEX, '', self::FLD_ROW_COM],
+        [self::FLD_ROW_IDS, sql_field_type::TEXT, sql_field_default::NULL, '', '', self::FLD_ROW_IDS_COM],
         [source_fields::FLD_ID, sql_field_type::INT, sql_field_default::NULL, sql::INDEX, source::class, self::FLD_SOURCE_COM],
         [ref_fields::FLD_ID, sql_field_type::INT, sql_field_default::NULL, sql::INDEX, ref::class, self::FLD_REF_COM],
         [self::FLD_PRIO, sql_field_type::INT_SMALL, sql_field_default::NULL, '', '', self::FLD_PRIO_COM],

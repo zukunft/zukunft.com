@@ -6,7 +6,7 @@
   "selection": [
     "the charts of the start page ranking added after solution_prio.json"
   ],
-  "description": "The leverage plot as a chart type and as the chart of the start page ranking that shows the mayor columns only: one labelled point per problem with the potential gain of its solution up and its potential loss to the right, the quadrants of the big and the small numbers and the dashed lines of an equal gain per loss, like global-problems-top4_scatter.svg. A chart of the mayor chart type tier is shown instead of the default charts if the table shows the mayor columns only, because a default chart may plot a column that the table does not show. The borrowed system phrases are repeated without their code id; this file is imported as the last step of the db setup, so that no database id of a tested phrase moves.",
+  "description": "The leverage plot as a chart type and as the chart of the start page ranking that shows the major columns only: one labelled point per problem with the potential gain of its solution up and its potential loss to the right, the quadrants of the big and the small numbers and the dashed lines of an equal gain per loss, like global-problems-top4_scatter.svg. A chart of the major chart type tier is shown instead of the default charts if the table shows the major columns only, because a default chart may plot a column that the table does not show. The borrowed system phrases are repeated without their code id; this file is imported as the last step of the db setup, so that no database id of a tested phrase moves.",
   "words": [
     {
       "name": "chart"
@@ -18,7 +18,33 @@
       "name": "plot"
     },
     {
-      "name": "leverage"
+      "name": "leverage",
+      "translations": {
+        "de": {
+          "name": "Hebelwirkung",
+          "description": "der Einsatz von Fremdkapital statt neuem Eigenkapital beim Kauf eines Vermögenswerts"
+        },
+        "it": {
+          "name": "leva finanziaria",
+          "description": "l'uso di fondi presi in prestito anziché di nuovo capitale proprio per l'acquisto di un'attività"
+        },
+        "fr": {
+          "name": "effet de levier",
+          "description": "l'utilisation de fonds empruntés plutôt que de nouveaux fonds propres pour l'achat d'un actif"
+        },
+        "es": {
+          "name": "apalancamiento",
+          "description": "el uso de fondos prestados en lugar de capital propio nuevo en la compra de un activo"
+        },
+        "zh": {
+          "name": "杠杆",
+          "description": "在购买资产时使用借入资金而非新的股本"
+        },
+        "ar": {
+          "name": "رافعة مالية",
+          "description": "استخدام أموال مقترضة بدلًا من رأس مال جديد عند شراء أصل"
+        }
+      }
     },
     {
       "name": "zukunft.com"
@@ -27,7 +53,7 @@
       "name": "system"
     },
     {
-      "name": "mayor"
+      "name": "major"
     },
     {
       "name": "potential"
@@ -52,7 +78,33 @@
       "from": "plot",
       "verb": "kind of",
       "to": "leverage",
-      "code_id": "leverage_plot"
+      "code_id": "leverage_plot",
+      "translations": {
+        "de": {
+          "name": "Hebelwirkungs-Plot",
+          "description": "Diagramm mit einem beschrifteten Punkt pro Tabellenzeile, platziert nach zwei Zahlen der Zeile, die erste Zahl nach oben und die zweite nach rechts, mit den gestrichelten Linien eines gleichen Verhältnisses der beiden Zahlen"
+        },
+        "it": {
+          "name": "tracciato della leva",
+          "description": "grafico con un punto etichettato per ogni riga della tabella, posizionato in base a due numeri della riga, il primo numero verso l'alto e il secondo verso destra, con le linee tratteggiate di un uguale rapporto tra i due numeri"
+        },
+        "fr": {
+          "name": "tracé de levier",
+          "description": "graphique avec un point étiqueté par ligne de tableau, placé selon deux nombres de la ligne, le premier nombre vers le haut et le second vers la droite, avec les lignes pointillées d'un rapport égal entre les deux nombres"
+        },
+        "es": {
+          "name": "trazado de apalancamiento",
+          "description": "gráfico con un punto etiquetado por cada fila de la tabla, situado según dos números de la fila, el primer número hacia arriba y el segundo hacia la derecha, con las líneas discontinuas de una misma razón entre los dos números"
+        },
+        "zh": {
+          "name": "杠杆图",
+          "description": "每个表格行对应一个带标签的点的图表，点的位置由该行的两个数字决定，第一个数字向上，第二个数字向右，并带有两个数字比值相等的虚线"
+        },
+        "ar": {
+          "name": "رسم بياني للرافعة",
+          "description": "مخطط بنقطة معنونة لكل صف من صفوف الجدول، توضع بحسب رقمين من الصف، الرقم الأول نحو الأعلى والثاني نحو اليمين، مع الخطوط المتقطعة لنسبة متساوية بين الرقمين"
+        }
+      }
     },
     {
       "name": "zukunft.com system",
@@ -67,12 +119,38 @@
       "to": "zukunft.com system"
     },
     {
-      "name": "mayor chart type (system)",
-      "description": "keyword for the charts that are shown instead of the default charts if a table shows the mayor columns only",
+      "name": "major chart type (system)",
+      "description": "keyword for the charts that are shown instead of the default charts if a table shows the major columns only",
       "from": "chart type (system)",
       "verb": "can be",
-      "to": "mayor",
-      "code_id": "system_chart_type_mayor"
+      "to": "major",
+      "code_id": "system_chart_type_major",
+      "translations": {
+        "de": {
+          "name": "wichtiger Diagrammtyp (System)",
+          "description": "Schlüsselwort für die Diagramme, die anstelle der Standarddiagramme gezeigt werden, wenn eine Tabelle nur die wichtigen Spalten zeigt"
+        },
+        "it": {
+          "name": "tipo di grafico importante (sistema)",
+          "description": "parola chiave per i grafici che vengono mostrati al posto dei grafici predefiniti se una tabella mostra solo le colonne importanti"
+        },
+        "fr": {
+          "name": "type de graphique important (système)",
+          "description": "mot-clé pour les graphiques qui sont affichés à la place des graphiques par défaut si un tableau n'affiche que les colonnes importantes"
+        },
+        "es": {
+          "name": "tipo de gráfico importante (sistema)",
+          "description": "palabra clave para los gráficos que se muestran en lugar de los gráficos predeterminados si una tabla muestra solo las columnas importantes"
+        },
+        "zh": {
+          "name": "重要图表类型（系统）",
+          "description": "当表格只显示重要列时，代替默认图表显示的图表的关键词"
+        },
+        "ar": {
+          "name": "نوع مخطط مهم (نظام)",
+          "description": "كلمة مفتاحية للمخططات التي تُعرض بدلًا من المخططات الافتراضية إذا كان الجدول يعرض الأعمدة المهمة فقط"
+        }
+      }
     },
     {
       "name": "potential gain",
@@ -91,21 +169,99 @@
       "description": "the two numbers of a problem row that the leverage plot plots against each other, the gain of the solution up and the loss of the problem to the right",
       "from": "potential gain",
       "verb": "and",
-      "to": "potential loss"
+      "to": "potential loss",
+      "translations": {
+        "de": {
+          "name": "potenzieller Gewinn und potenzieller Verlust",
+          "description": "die beiden Zahlen einer Problemzeile, die der Hebelwirkungs-Plot gegeneinander aufträgt, der Gewinn der Lösung nach oben und der Verlust des Problems nach rechts"
+        },
+        "it": {
+          "name": "guadagno potenziale e perdita potenziale",
+          "description": "i due numeri di una riga di problema che il tracciato della leva rappresenta l'uno rispetto all'altro, il guadagno della soluzione verso l'alto e la perdita del problema verso destra"
+        },
+        "fr": {
+          "name": "gain potentiel et perte potentielle",
+          "description": "les deux nombres d'une ligne de problème que le tracé de levier représente l'un par rapport à l'autre, le gain de la solution vers le haut et la perte du problème vers la droite"
+        },
+        "es": {
+          "name": "ganancia potencial y pérdida potencial",
+          "description": "los dos números de una fila de problema que el trazado de apalancamiento representa uno frente al otro, la ganancia de la solución hacia arriba y la pérdida del problema hacia la derecha"
+        },
+        "zh": {
+          "name": "潜在增益和潜在损失",
+          "description": "杠杆图相互对照绘制的问题行的两个数字，解决方案的增益向上，问题的损失向右"
+        },
+        "ar": {
+          "name": "كسب محتمل وخسارة محتملة",
+          "description": "الرقمان في صف المشكلة اللذان يرسمهما الرسم البياني للرافعة أحدهما مقابل الآخر، كسب الحل نحو الأعلى وخسارة المشكلة نحو اليمين"
+        }
+      }
     },
     {
       "name": "leverage plot of potential gain and potential loss",
       "description": "each problem as a labelled point by the potential gain of its solution and its potential loss, like global-problems-top4_scatter.svg",
       "from": "leverage plot",
       "verb": "of",
-      "to": "potential gain and potential loss"
+      "to": "potential gain and potential loss",
+      "translations": {
+        "de": {
+          "name": "Hebelwirkungs-Plot von potenziellem Gewinn und potenziellem Verlust",
+          "description": "jedes Problem als beschrifteter Punkt nach dem potenziellen Gewinn seiner Lösung und seinem potenziellen Verlust, wie global-problems-top4_scatter.svg"
+        },
+        "it": {
+          "name": "tracciato della leva di guadagno potenziale e perdita potenziale",
+          "description": "ogni problema come punto etichettato in base al guadagno potenziale della sua soluzione e alla sua perdita potenziale, come global-problems-top4_scatter.svg"
+        },
+        "fr": {
+          "name": "tracé de levier du gain potentiel et de la perte potentielle",
+          "description": "chaque problème sous forme de point étiqueté selon le gain potentiel de sa solution et sa perte potentielle, comme global-problems-top4_scatter.svg"
+        },
+        "es": {
+          "name": "trazado de apalancamiento de ganancia potencial y pérdida potencial",
+          "description": "cada problema como un punto etiquetado según la ganancia potencial de su solución y su pérdida potencial, como global-problems-top4_scatter.svg"
+        },
+        "zh": {
+          "name": "潜在增益和潜在损失的杠杆图",
+          "description": "每个问题按其解决方案的潜在增益和自身的潜在损失显示为一个带标签的点，如 global-problems-top4_scatter.svg"
+        },
+        "ar": {
+          "name": "رسم بياني للرافعة للكسب المحتمل والخسارة المحتملة",
+          "description": "كل مشكلة كنقطة معنونة بحسب الكسب المحتمل لحلها وخسارتها المحتملة، مثل global-problems-top4_scatter.svg"
+        }
+      }
     },
     {
       "name": "chart leverage plot of potential gain and potential loss",
-      "description": "the leverage plot is the chart of the global problems table that shows the mayor columns only",
+      "description": "the leverage plot is the chart of the global problems table that shows the major columns only",
       "from": "leverage plot of potential gain and potential loss",
       "verb": "can be",
-      "to": "mayor chart type (system)"
+      "to": "major chart type (system)",
+      "translations": {
+        "de": {
+          "name": "Diagramm Hebelwirkungs-Plot von potenziellem Gewinn und potenziellem Verlust",
+          "description": "der Hebelwirkungs-Plot ist das Diagramm der Tabelle der globalen Probleme, die nur die wichtigen Spalten zeigt"
+        },
+        "it": {
+          "name": "grafico tracciato della leva di guadagno potenziale e perdita potenziale",
+          "description": "il tracciato della leva è il grafico della tabella dei problemi globali che mostra solo le colonne importanti"
+        },
+        "fr": {
+          "name": "graphique tracé de levier du gain potentiel et de la perte potentielle",
+          "description": "le tracé de levier est le graphique du tableau des problèmes mondiaux qui n'affiche que les colonnes importantes"
+        },
+        "es": {
+          "name": "gráfico trazado de apalancamiento de ganancia potencial y pérdida potencial",
+          "description": "el trazado de apalancamiento es el gráfico de la tabla de los problemas globales que muestra solo las columnas importantes"
+        },
+        "zh": {
+          "name": "潜在增益和潜在损失的杠杆图图表",
+          "description": "杠杆图是只显示重要列的全球性问题表格的图表"
+        },
+        "ar": {
+          "name": "مخطط الرسم البياني للرافعة للكسب المحتمل والخسارة المحتملة",
+          "description": "الرسم البياني للرافعة هو مخطط جدول المشكلات العالمية الذي يعرض الأعمدة المهمة فقط"
+        }
+      }
     }
   ]
 }

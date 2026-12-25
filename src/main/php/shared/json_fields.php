@@ -109,6 +109,7 @@ class json_fields
 
     // object specific fields
     const string NUMBER = 'number'; // a float number used for values and results
+    const string OUTDATED = 'outdated'; // true for a result whose number is from before an input has been deleted
     const string TIME_VALUE = 'time_value'; // a date and time value or result
     const string TEXT_VALUE = 'text_value'; // a text value that should not be used for searching
     const string GEO_VALUE = 'geo_value'; // a geolocation value or result

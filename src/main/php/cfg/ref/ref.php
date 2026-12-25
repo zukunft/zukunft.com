@@ -269,12 +269,19 @@ class ref extends sandbox_link
     {
         $result = parent::row_mapper_sandbox($db_row, $msg, $load_std, $allow_usr_protect, $id_fld);
         if ($result) {
-            $this->set_phrase_by_id($db_row[phrase::FLD_ID], $msg);
+            // the user row has only the fields of ref_fields::ALL_NAMES (sandbox::load_user_changes)
+            if (array_key_exists(phrase::FLD_ID, $db_row)) {
+                $this->set_phrase_by_id($db_row[phrase::FLD_ID], $msg);
+            }
             $this->set_external_key($db_row[ref_fields::FLD_EX_KEY]);
-            $this->set_predicate_id($db_row[ref_fields::FLD_TYPE]);
+            if (array_key_exists(ref_fields::FLD_TYPE, $db_row)) {
+                $this->set_predicate_id($db_row[ref_fields::FLD_TYPE]);
+            }
             $this->set_url($db_row[fields::FLD_URL]);
             $this->description = $db_row[fields::FLD_DESCRIPTION];
-            $this->set_source_by_id($db_row[source_fields::FLD_ID], $msg);
+            if (array_key_exists(source_fields::FLD_ID, $db_row)) {
+                $this->set_source_by_id($db_row[source_fields::FLD_ID], $msg);
+            }
             if (array_key_exists(fields::FLD_IMPACT, $db_row)) {
                 $this->impact = $db_row[fields::FLD_IMPACT];
             }

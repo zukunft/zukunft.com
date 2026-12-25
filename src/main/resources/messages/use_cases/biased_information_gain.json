@@ -338,7 +338,33 @@
       "description": "the potential gain of the Delphi method as the solution of the biased information row of the start page; the base phrase of the gain calculator with its lists and texts",
       "from": "potential gain",
       "verb": "of",
-      "to": "Delphi method (biased information solution)"
+      "to": "Delphi method (biased information solution)",
+      "translations": {
+        "de": {
+          "name": "Gewinn durch Delphi-Methode bei einseitiger Information",
+          "description": "der potenzielle Gewinn der Delphi-Methode als Lösung der Zeile einseitige Information der Startseite; die Basisphrase des Gewinnrechners mit seinen Listen und Texten"
+        },
+        "it": {
+          "name": "guadagno da metodo Delphi per informazione distorta",
+          "description": "il guadagno potenziale del metodo Delphi come soluzione della riga dell'informazione distorta della pagina iniziale; la frase base del calcolatore del guadagno con le sue liste e i suoi testi"
+        },
+        "fr": {
+          "name": "gain par méthode Delphi pour information biaisée",
+          "description": "le gain potentiel de la méthode Delphi comme solution de la ligne information biaisée de la page d'accueil ; la phrase de base du calculateur de gain avec ses listes et ses textes"
+        },
+        "es": {
+          "name": "ganancia por método Delphi para información sesgada",
+          "description": "la ganancia potencial del método Delphi como solución de la fila de la información sesgada de la página de inicio; la frase base de la calculadora de ganancia con sus listas y textos"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益",
+          "description": "德尔菲法作为首页有偏信息行解决方案的潜在增益；增益计算器及其列表和文本的基础短语"
+        },
+        "ar": {
+          "name": "كسب طريقة دلفي في معلومات متحيزة",
+          "description": "الكسب المحتمل لطريقة دلفي بوصفها حلًّا لصف المعلومات المتحيزة في الصفحة الرئيسية؛ العبارة الأساسية لحاسبة الكسب مع قوائمها ونصوصها"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information 2026",
@@ -346,432 +372,1968 @@
       "from": "Delphi method gain for biased information",
       "verb": "kind of",
       "to": "example",
-      "view": "Calculator"
+      "view": "Calculator",
+      "translations": {
+        "de": {
+          "name": "Gewinn durch Delphi-Methode bei einseitiger Information 2026",
+          "description": "die Seitenphrase des Gewinnrechners der Delphi-Methode bei einseitiger Information, die die Listen und die Texte der Seite über „Gewinn durch Delphi-Methode bei einseitiger Information“ findet"
+        },
+        "it": {
+          "name": "guadagno da metodo Delphi per informazione distorta 2026",
+          "description": "la frase della pagina del calcolatore del guadagno del metodo Delphi per l'informazione distorta, che trova le liste e i testi della pagina tramite «guadagno da metodo Delphi per informazione distorta»"
+        },
+        "fr": {
+          "name": "gain par méthode Delphi pour information biaisée 2026",
+          "description": "la phrase de page du calculateur de gain de la méthode Delphi pour l'information biaisée, qui trouve les listes et les textes de la page par « gain par méthode Delphi pour information biaisée »"
+        },
+        "es": {
+          "name": "ganancia por método Delphi para información sesgada 2026",
+          "description": "la frase de página de la calculadora de ganancia del método Delphi para la información sesgada, que encuentra las listas y los textos de la página a través de «ganancia por método Delphi para información sesgada»"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益 2026",
+          "description": "德尔菲法对有偏信息的增益计算器的页面短语，它通过“德尔菲法对有偏信息的增益”找到页面的列表和文本"
+        },
+        "ar": {
+          "name": "كسب طريقة دلفي في معلومات متحيزة 2026",
+          "description": "عبارة الصفحة لحاسبة كسب طريقة دلفي في المعلومات المتحيزة، التي تجد قوائم الصفحة ونصوصها عبر «كسب طريقة دلفي في معلومات متحيزة»"
+        }
+      }
     },
     {
       "name": "biased information gain calculator",
       "description": "the gain calculator makes the biased information row of the start page more precise by the drivers of the loss reduction of the Delphi method",
       "from": "Delphi method gain for biased information 2026",
       "verb": "refines",
-      "to": "biased information"
+      "to": "biased information",
+      "translations": {
+        "de": {
+          "name": "Rechner für den Gewinn bei einseitiger Information",
+          "description": "der Gewinnrechner präzisiert die Zeile einseitige Information der Startseite durch die Treiber der Verlustreduktion der Delphi-Methode"
+        },
+        "it": {
+          "name": "calcolatore del guadagno per informazione distorta",
+          "description": "il calcolatore del guadagno precisa la riga dell'informazione distorta della pagina iniziale con i fattori della riduzione della perdita del metodo Delphi"
+        },
+        "fr": {
+          "name": "calculateur du gain pour information biaisée",
+          "description": "le calculateur de gain précise la ligne information biaisée de la page d'accueil par les facteurs de la réduction de la perte de la méthode Delphi"
+        },
+        "es": {
+          "name": "calculadora de la ganancia para información sesgada",
+          "description": "la calculadora de ganancia precisa la fila de la información sesgada de la página de inicio mediante los factores de la reducción de la pérdida por el método Delphi"
+        },
+        "zh": {
+          "name": "有偏信息增益计算器",
+          "description": "增益计算器通过德尔菲法损失削减的驱动因素，使首页的有偏信息行更加精确"
+        },
+        "ar": {
+          "name": "حاسبة الكسب في معلومات متحيزة",
+          "description": "تجعل حاسبة الكسب صف المعلومات المتحيزة في الصفحة الرئيسية أكثر دقة من خلال عوامل تخفيض الخسارة بطريقة دلفي"
+        }
+      }
     },
     {
       "name": "biased information gain calculator measure",
       "description": "the gain calculator explains the potential gain of the biased information row of the start page and not its potential loss",
       "from": "Delphi method gain for biased information 2026",
       "verb": "refines",
-      "to": "potential gain"
+      "to": "potential gain",
+      "translations": {
+        "de": {
+          "name": "Messgröße des Rechners für den Gewinn bei einseitiger Information",
+          "description": "der Gewinnrechner erklärt den potenziellen Gewinn der Zeile einseitige Information der Startseite und nicht ihren potenziellen Verlust"
+        },
+        "it": {
+          "name": "grandezza del calcolatore del guadagno per informazione distorta",
+          "description": "il calcolatore del guadagno spiega il guadagno potenziale della riga dell'informazione distorta della pagina iniziale e non la sua perdita potenziale"
+        },
+        "fr": {
+          "name": "grandeur du calculateur du gain pour information biaisée",
+          "description": "le calculateur de gain explique le gain potentiel de la ligne information biaisée de la page d'accueil et non sa perte potentielle"
+        },
+        "es": {
+          "name": "magnitud de la calculadora de la ganancia para información sesgada",
+          "description": "la calculadora de ganancia explica la ganancia potencial de la fila de la información sesgada de la página de inicio y no su pérdida potencial"
+        },
+        "zh": {
+          "name": "有偏信息增益计算器度量",
+          "description": "增益计算器解释首页有偏信息行的潜在增益，而不是其潜在损失"
+        },
+        "ar": {
+          "name": "مقياس حاسبة الكسب في معلومات متحيزة",
+          "description": "تشرح حاسبة الكسب الكسب المحتمل لصف المعلومات المتحيزة في الصفحة الرئيسية لا خسارته المحتملة"
+        }
+      }
     },
     {
       "name": "Delphi method reach",
       "description": "the share of the loss of biased information that comes from decisions on questions that a panel of experts can judge and that are big enough for a consultation over several rounds, so that the Delphi method can reach it at all",
       "from": "reach",
       "verb": "of",
-      "to": "Delphi method"
+      "to": "Delphi method",
+      "translations": {
+        "de": {
+          "name": "Reichweite der Delphi-Methode",
+          "description": "der Anteil des Verlusts durch einseitige Information, der aus Entscheidungen zu Fragen kommt, die ein Gremium von Fachleuten beurteilen kann und die groß genug für eine Befragung über mehrere Runden sind, sodass die Delphi-Methode ihn überhaupt erreichen kann"
+        },
+        "it": {
+          "name": "portata del metodo Delphi",
+          "description": "la quota della perdita dell'informazione distorta che deriva da decisioni su questioni che un panel di esperti può valutare e che sono abbastanza grandi per una consultazione in più round, così che il metodo Delphi possa raggiungerla"
+        },
+        "fr": {
+          "name": "portée de la méthode Delphi",
+          "description": "la part de la perte de l'information biaisée qui provient de décisions sur des questions qu'un panel d'experts peut juger et qui sont assez importantes pour une consultation en plusieurs tours, de sorte que la méthode Delphi puisse l'atteindre"
+        },
+        "es": {
+          "name": "alcance del método Delphi",
+          "description": "la parte de la pérdida de la información sesgada que procede de decisiones sobre cuestiones que un panel de expertos puede juzgar y que son lo bastante grandes para una consulta en varias rondas, de modo que el método Delphi pueda alcanzarla"
+        },
+        "zh": {
+          "name": "德尔菲法实施范围",
+          "description": "有偏信息损失中来自这样一些决策的份额：其问题可由专家小组判断，且规模足以进行多轮咨询，只有这部分才可能被德尔菲法触及"
+        },
+        "ar": {
+          "name": "نطاق تطبيق طريقة دلفي",
+          "description": "حصة خسارة المعلومات المتحيزة التي تأتي من قرارات بشأن مسائل يستطيع فريق من الخبراء الحكم عليها وتكون كبيرة بما يكفي لاستشارة على عدة جولات، بحيث يمكن لطريقة دلفي أن تصل إليها أصلًا"
+        }
+      }
     },
     {
       "name": "Delphi method effect",
       "description": "the share of the reached loss that a Delphi consultation avoids where it is used, because the anonymous rounds with feedback replace the one sided view of a single expert or of an open meeting",
       "from": "effect",
       "verb": "of",
-      "to": "Delphi method"
+      "to": "Delphi method",
+      "translations": {
+        "de": {
+          "name": "Effekt der Delphi-Methode",
+          "description": "der Anteil des erreichten Verlusts, den eine Delphi-Befragung dort vermeidet, wo sie eingesetzt wird, weil die anonymen Runden mit Rückmeldung die einseitige Sicht einer einzelnen Fachperson oder einer offenen Sitzung ersetzen"
+        },
+        "it": {
+          "name": "effetto del metodo Delphi",
+          "description": "la quota della perdita raggiunta che una consultazione Delphi evita dove viene usata, perché i round anonimi con riscontro sostituiscono la visione unilaterale di un singolo esperto o di una riunione aperta"
+        },
+        "fr": {
+          "name": "effet de la méthode Delphi",
+          "description": "la part de la perte atteinte qu'une consultation Delphi évite là où elle est utilisée, parce que les tours anonymes avec retour d'information remplacent le point de vue partial d'un seul expert ou d'une réunion ouverte"
+        },
+        "es": {
+          "name": "efecto del método Delphi",
+          "description": "la parte de la pérdida alcanzada que una consulta Delphi evita donde se usa, porque las rondas anónimas con retroalimentación sustituyen la visión parcial de un único experto o de una reunión abierta"
+        },
+        "zh": {
+          "name": "德尔菲法效应",
+          "description": "德尔菲咨询在使用之处所避免的已触及损失的份额，因为带反馈的匿名多轮咨询取代了单个专家或公开会议的片面观点"
+        },
+        "ar": {
+          "name": "أثر طريقة دلفي",
+          "description": "حصة الخسارة المشمولة التي تتجنبها استشارة دلفي حيث تُستخدم، لأن الجولات المجهولة الهوية مع التغذية الراجعة تحل محل الرأي الأحادي الجانب لخبير واحد أو لاجتماع مفتوح"
+        }
+      }
     },
     {
       "name": "Delphi method usage",
       "description": "the share of the reachable decisions that are really prepared by a Delphi consultation",
       "from": "usage",
       "verb": "of",
-      "to": "Delphi method"
+      "to": "Delphi method",
+      "translations": {
+        "de": {
+          "name": "Nutzung der Delphi-Methode",
+          "description": "der Anteil der erreichbaren Entscheidungen, die tatsächlich durch eine Delphi-Befragung vorbereitet werden"
+        },
+        "it": {
+          "name": "utilizzo del metodo Delphi",
+          "description": "la quota delle decisioni raggiungibili che sono davvero preparate da una consultazione Delphi"
+        },
+        "fr": {
+          "name": "utilisation de la méthode Delphi",
+          "description": "la part des décisions atteignables qui sont réellement préparées par une consultation Delphi"
+        },
+        "es": {
+          "name": "uso del método Delphi",
+          "description": "la parte de las decisiones alcanzables que realmente se preparan mediante una consulta Delphi"
+        },
+        "zh": {
+          "name": "德尔菲法使用率",
+          "description": "可触及的决策中真正经由德尔菲咨询准备的份额"
+        },
+        "ar": {
+          "name": "استخدام طريقة دلفي",
+          "description": "حصة القرارات التي يمكن الوصول إليها والتي تُعَدّ فعلًا عبر استشارة دلفي"
+        }
+      }
     },
     {
       "name": "Delphi method loss reduction",
       "description": "the share of the potential loss of biased information that the Delphi method avoids: the reach times the effect times the usage",
       "from": "loss reduction",
       "verb": "of",
-      "to": "Delphi method"
+      "to": "Delphi method",
+      "translations": {
+        "de": {
+          "name": "Verlustreduktion der Delphi-Methode",
+          "description": "der Anteil des potenziellen Verlusts durch einseitige Information, den die Delphi-Methode vermeidet: die Reichweite mal der Effekt mal die Nutzung"
+        },
+        "it": {
+          "name": "riduzione della perdita del metodo Delphi",
+          "description": "la quota della perdita potenziale dell'informazione distorta che il metodo Delphi evita: la portata per l'effetto per l'utilizzo"
+        },
+        "fr": {
+          "name": "réduction de la perte de la méthode Delphi",
+          "description": "la part de la perte potentielle de l'information biaisée que la méthode Delphi évite : la portée fois l'effet fois l'utilisation"
+        },
+        "es": {
+          "name": "reducción de la pérdida por el método Delphi",
+          "description": "la parte de la pérdida potencial de la información sesgada que el método Delphi evita: el alcance por el efecto por el uso"
+        },
+        "zh": {
+          "name": "德尔菲法损失削减",
+          "description": "德尔菲法所避免的有偏信息潜在损失的份额：实施范围乘以效应乘以使用率"
+        },
+        "ar": {
+          "name": "تخفيض الخسارة بطريقة دلفي",
+          "description": "حصة الخسارة المحتملة للمعلومات المتحيزة التي تتجنبها طريقة دلفي: نطاق التطبيق مضروبًا في الأثر مضروبًا في الاستخدام"
+        }
+      }
     },
     {
       "name": "field Delphi method reach",
       "from": "Delphi method reach",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Reichweite der Delphi-Methode"
+        },
+        "it": {
+          "name": "campo portata del metodo Delphi"
+        },
+        "fr": {
+          "name": "champ portée de la méthode Delphi"
+        },
+        "es": {
+          "name": "campo alcance del método Delphi"
+        },
+        "zh": {
+          "name": "德尔菲法实施范围字段"
+        },
+        "ar": {
+          "name": "حقل نطاق تطبيق طريقة دلفي"
+        }
+      }
     },
     {
       "name": "field Delphi method effect",
       "from": "Delphi method effect",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Effekt der Delphi-Methode"
+        },
+        "it": {
+          "name": "campo effetto del metodo Delphi"
+        },
+        "fr": {
+          "name": "champ effet de la méthode Delphi"
+        },
+        "es": {
+          "name": "campo efecto del método Delphi"
+        },
+        "zh": {
+          "name": "德尔菲法效应字段"
+        },
+        "ar": {
+          "name": "حقل أثر طريقة دلفي"
+        }
+      }
     },
     {
       "name": "field Delphi method usage",
       "from": "Delphi method usage",
       "verb": "can be",
-      "to": "number with limits"
+      "to": "number with limits",
+      "translations": {
+        "de": {
+          "name": "Feld Nutzung der Delphi-Methode"
+        },
+        "it": {
+          "name": "campo utilizzo del metodo Delphi"
+        },
+        "fr": {
+          "name": "champ utilisation de la méthode Delphi"
+        },
+        "es": {
+          "name": "campo uso del método Delphi"
+        },
+        "zh": {
+          "name": "德尔菲法使用率字段"
+        },
+        "ar": {
+          "name": "حقل استخدام طريقة دلفي"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information label",
       "description": "Gain of the Delphi method for biased information",
       "from": "Delphi method gain for biased information",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung des Gewinns durch Delphi-Methode bei einseitiger Information",
+          "description": "Gewinn durch die Delphi-Methode bei einseitiger Information"
+        },
+        "it": {
+          "name": "etichetta del guadagno da metodo Delphi per informazione distorta",
+          "description": "Guadagno del metodo Delphi per l'informazione distorta"
+        },
+        "fr": {
+          "name": "libellé du gain par méthode Delphi pour information biaisée",
+          "description": "Gain de la méthode Delphi pour l'information biaisée"
+        },
+        "es": {
+          "name": "etiqueta de la ganancia por método Delphi para información sesgada",
+          "description": "Ganancia del método Delphi para la información sesgada"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益标签",
+          "description": "德尔菲法对有偏信息的增益"
+        },
+        "ar": {
+          "name": "تسمية كسب طريقة دلفي في معلومات متحيزة",
+          "description": "كسب طريقة دلفي في المعلومات المتحيزة"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information hint",
       "description": "How much of the yearly loss of decisions taken on biased information does the Delphi method avoid, the structured consultation of anonymous experts over several rounds with feedback? The gain is the potential loss of biased information times the loss reduction, and the loss reduction is the reach of the method times the effect of a Delphi consultation where it is used times the usage of the method. The default drivers give the loss reduction of 15 % and the gain of 0.13 trillion EUR per year of the start page table. Set the three drivers with the sliders.",
       "from": "Delphi method gain for biased information",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis des Gewinns durch Delphi-Methode bei einseitiger Information",
+          "description": "Wie viel des jährlichen Verlusts durch Entscheidungen auf Grundlage einseitiger Information vermeidet die Delphi-Methode, die strukturierte Befragung anonymer Fachleute über mehrere Runden mit Rückmeldung? Der Gewinn ist der potenzielle Verlust durch einseitige Information mal die Verlustreduktion, und die Verlustreduktion ist die Reichweite der Methode mal der Effekt einer Delphi-Befragung dort, wo sie eingesetzt wird, mal die Nutzung der Methode. Die Standardwerte der Treiber ergeben die Verlustreduktion von 15 % und den Gewinn von 0,13 Billionen EUR pro Jahr der Tabelle der Startseite. Stellen Sie die drei Treiber mit den Schiebereglern ein."
+        },
+        "it": {
+          "name": "suggerimento del guadagno da metodo Delphi per informazione distorta",
+          "description": "Quanta parte della perdita annua delle decisioni prese sulla base di informazione distorta evita il metodo Delphi, la consultazione strutturata di esperti anonimi in più round con riscontro? Il guadagno è la perdita potenziale dell'informazione distorta per la riduzione della perdita, e la riduzione della perdita è la portata del metodo per l'effetto di una consultazione Delphi dove viene usata per l'utilizzo del metodo. I fattori predefiniti danno la riduzione della perdita del 15 % e il guadagno di 0,13 mila miliardi di EUR all'anno della tabella della pagina iniziale. Imposti i tre fattori con i cursori."
+        },
+        "fr": {
+          "name": "indication du gain par méthode Delphi pour information biaisée",
+          "description": "Quelle part de la perte annuelle des décisions prises sur la base d'une information biaisée la méthode Delphi évite-t-elle, la consultation structurée d'experts anonymes en plusieurs tours avec retour d'information ? Le gain est la perte potentielle de l'information biaisée fois la réduction de la perte, et la réduction de la perte est la portée de la méthode fois l'effet d'une consultation Delphi là où elle est utilisée fois l'utilisation de la méthode. Les facteurs par défaut donnent la réduction de la perte de 15 % et le gain de 0,13 billion d'EUR par an du tableau de la page d'accueil. Réglez les trois facteurs avec les curseurs."
+        },
+        "es": {
+          "name": "indicación de la ganancia por método Delphi para información sesgada",
+          "description": "¿Cuánto de la pérdida anual de las decisiones tomadas con información sesgada evita el método Delphi, la consulta estructurada de expertos anónimos en varias rondas con retroalimentación? La ganancia es la pérdida potencial de la información sesgada por la reducción de la pérdida, y la reducción de la pérdida es el alcance del método por el efecto de una consulta Delphi donde se usa por el uso del método. Los factores predeterminados dan la reducción de la pérdida del 15 % y la ganancia de 0,13 billones de EUR al año de la tabla de la página de inicio. Ajuste los tres factores con los controles deslizantes."
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益提示",
+          "description": "德尔菲法，即对匿名专家进行的多轮带反馈的结构化咨询，能避免基于有偏信息所作决策的年度损失中的多少？增益等于有偏信息的潜在损失乘以损失削减，而损失削减等于该方法的实施范围乘以德尔菲咨询在使用之处的效应再乘以该方法的使用率。默认驱动因素得出首页表格中 15% 的损失削减和每年 0.13 万亿 EUR 的增益。请您用滑块设置这三个驱动因素。"
+        },
+        "ar": {
+          "name": "تلميح كسب طريقة دلفي في معلومات متحيزة",
+          "description": "ما مقدار الخسارة السنوية للقرارات المتخذة على أساس معلومات متحيزة الذي تتجنبه طريقة دلفي، أي الاستشارة المنظمة لخبراء مجهولي الهوية على عدة جولات مع تغذية راجعة؟ الكسب هو الخسارة المحتملة للمعلومات المتحيزة مضروبةً في تخفيض الخسارة، وتخفيض الخسارة هو نطاق تطبيق الطريقة مضروبًا في أثر استشارة دلفي حيث تُستخدم مضروبًا في استخدام الطريقة. تعطي العوامل الافتراضية تخفيض الخسارة البالغ 15 % والكسب البالغ 0.13 تريليون EUR سنويًا كما في جدول الصفحة الرئيسية. يُرجى ضبط العوامل الثلاثة بالمنزلقات."
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information inputs",
       "from": "Delphi method gain for biased information",
       "verb": "has a",
-      "to": "calculator input"
+      "to": "calculator input",
+      "translations": {
+        "de": {
+          "name": "Eingaben des Gewinns durch Delphi-Methode bei einseitiger Information"
+        },
+        "it": {
+          "name": "input del guadagno da metodo Delphi per informazione distorta"
+        },
+        "fr": {
+          "name": "saisies du gain par méthode Delphi pour information biaisée"
+        },
+        "es": {
+          "name": "entradas de la ganancia por método Delphi para información sesgada"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益输入项"
+        },
+        "ar": {
+          "name": "مدخلات كسب طريقة دلفي في معلومات متحيزة"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information inputs label",
       "description": "Drivers of the loss reduction",
       "from": "Delphi method gain for biased information inputs",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingaben des Gewinns durch Delphi-Methode bei einseitiger Information",
+          "description": "Treiber der Verlustreduktion"
+        },
+        "it": {
+          "name": "etichetta degli input del guadagno da metodo Delphi per informazione distorta",
+          "description": "Fattori della riduzione della perdita"
+        },
+        "fr": {
+          "name": "libellé des saisies du gain par méthode Delphi pour information biaisée",
+          "description": "Facteurs de la réduction de la perte"
+        },
+        "es": {
+          "name": "etiqueta de las entradas de la ganancia por método Delphi para información sesgada",
+          "description": "Factores de la reducción de la pérdida"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益输入项标签",
+          "description": "损失削减的驱动因素"
+        },
+        "ar": {
+          "name": "تسمية مدخلات كسب طريقة دلفي في معلومات متحيزة",
+          "description": "عوامل تخفيض الخسارة"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information input reach",
       "from": "Delphi method gain for biased information inputs",
       "verb": "has a",
-      "to": "Delphi method reach"
+      "to": "Delphi method reach",
+      "translations": {
+        "de": {
+          "name": "Eingabe Reichweite des Gewinns durch Delphi-Methode bei einseitiger Information"
+        },
+        "it": {
+          "name": "input copertura del guadagno da metodo Delphi per informazione distorta"
+        },
+        "fr": {
+          "name": "saisie portée du gain par méthode Delphi pour information biaisée"
+        },
+        "es": {
+          "name": "entrada alcance de la ganancia por método Delphi para información sesgada"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益覆盖面输入项"
+        },
+        "ar": {
+          "name": "مدخل مدى الوصول لكسب طريقة دلفي في معلومات متحيزة"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information input reach label",
       "description": "Reach: part of the loss that experts can judge",
       "from": "Delphi method gain for biased information input reach",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Reichweite des Gewinns durch Delphi-Methode bei einseitiger Information",
+          "description": "Reichweite: Teil des Verlusts, den Fachleute beurteilen können"
+        },
+        "it": {
+          "name": "etichetta dell'input copertura del guadagno da metodo Delphi per informazione distorta",
+          "description": "Portata: parte della perdita che gli esperti possono valutare"
+        },
+        "fr": {
+          "name": "libellé de la saisie portée du gain par méthode Delphi pour information biaisée",
+          "description": "Portée : part de la perte que des experts peuvent juger"
+        },
+        "es": {
+          "name": "etiqueta de la entrada alcance de la ganancia por método Delphi para información sesgada",
+          "description": "Alcance: parte de la pérdida que los expertos pueden juzgar"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益覆盖面输入项标签",
+          "description": "实施范围：专家能够判断的那部分损失"
+        },
+        "ar": {
+          "name": "تسمية مدخل مدى الوصول لكسب طريقة دلفي في معلومات متحيزة",
+          "description": "نطاق التطبيق: جزء الخسارة الذي يستطيع الخبراء الحكم عليه"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information input reach hint",
       "description": "Share of the loss of biased information that comes from decisions on questions that a panel of experts can judge and that are big enough for a consultation over several rounds, e.g. budgets, forecasts and policy options; an assumed 60 %, because no measured share is known",
       "from": "Delphi method gain for biased information input reach",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Reichweite des Gewinns durch Delphi-Methode bei einseitiger Information",
+          "description": "Anteil des Verlusts durch einseitige Information, der aus Entscheidungen zu Fragen kommt, die ein Gremium von Fachleuten beurteilen kann und die groß genug für eine Befragung über mehrere Runden sind, z. B. Budgets, Prognosen und politische Optionen; angenommen werden 60 %, weil kein gemessener Anteil bekannt ist"
+        },
+        "it": {
+          "name": "suggerimento dell'input copertura del guadagno da metodo Delphi per informazione distorta",
+          "description": "Quota della perdita dell'informazione distorta che deriva da decisioni su questioni che un panel di esperti può valutare e che sono abbastanza grandi per una consultazione in più round, ad es. bilanci, previsioni e opzioni politiche; si ipotizza il 60 %, perché non è nota alcuna quota misurata"
+        },
+        "fr": {
+          "name": "indication de la saisie portée du gain par méthode Delphi pour information biaisée",
+          "description": "Part de la perte de l'information biaisée qui provient de décisions sur des questions qu'un panel d'experts peut juger et qui sont assez importantes pour une consultation en plusieurs tours, par ex. des budgets, des prévisions et des options politiques ; 60 % sont supposés, car aucune part mesurée n'est connue"
+        },
+        "es": {
+          "name": "indicación de la entrada alcance de la ganancia por método Delphi para información sesgada",
+          "description": "Parte de la pérdida de la información sesgada que procede de decisiones sobre cuestiones que un panel de expertos puede juzgar y que son lo bastante grandes para una consulta en varias rondas, p. ej. presupuestos, pronósticos y opciones políticas; se supone un 60 %, porque no se conoce ninguna parte medida"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益覆盖面输入项提示",
+          "description": "有偏信息损失中来自这样一些决策的份额：其问题可由专家小组判断，且规模足以进行多轮咨询，例如预算、预测和政策选项；假设为 60%，因为没有已知的实测份额"
+        },
+        "ar": {
+          "name": "تلميح مدخل مدى الوصول لكسب طريقة دلفي في معلومات متحيزة",
+          "description": "حصة خسارة المعلومات المتحيزة التي تأتي من قرارات بشأن مسائل يستطيع فريق من الخبراء الحكم عليها وتكون كبيرة بما يكفي لاستشارة على عدة جولات، مثل الميزانيات والتنبؤات وخيارات السياسات؛ ويُفترض 60 %، لأنه لا تُعرف أي حصة مقيسة"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information input reach slider",
       "from": "Delphi method gain for biased information input reach",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Reichweite des Gewinns durch Delphi-Methode bei einseitiger Information"
+        },
+        "it": {
+          "name": "cursore dell'input copertura del guadagno da metodo Delphi per informazione distorta"
+        },
+        "fr": {
+          "name": "curseur de la saisie portée du gain par méthode Delphi pour information biaisée"
+        },
+        "es": {
+          "name": "control deslizante de la entrada alcance de la ganancia por método Delphi para información sesgada"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益覆盖面输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل مدى الوصول لكسب طريقة دلفي في معلومات متحيزة"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information input effect",
       "from": "Delphi method gain for biased information inputs",
       "verb": "has a",
-      "to": "Delphi method effect"
+      "to": "Delphi method effect",
+      "translations": {
+        "de": {
+          "name": "Eingabe Effekt des Gewinns durch Delphi-Methode bei einseitiger Information"
+        },
+        "it": {
+          "name": "input effetto del guadagno da metodo Delphi per informazione distorta"
+        },
+        "fr": {
+          "name": "saisie effet du gain par méthode Delphi pour information biaisée"
+        },
+        "es": {
+          "name": "entrada efecto de la ganancia por método Delphi para información sesgada"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益效应输入项"
+        },
+        "ar": {
+          "name": "مدخل الأثر لكسب طريقة دلفي في معلومات متحيزة"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information input effect label",
       "description": "Effect of a Delphi consultation",
       "from": "Delphi method gain for biased information input effect",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Effekt des Gewinns durch Delphi-Methode bei einseitiger Information",
+          "description": "Effekt einer Delphi-Befragung"
+        },
+        "it": {
+          "name": "etichetta dell'input effetto del guadagno da metodo Delphi per informazione distorta",
+          "description": "Effetto di una consultazione Delphi"
+        },
+        "fr": {
+          "name": "libellé de la saisie effet du gain par méthode Delphi pour information biaisée",
+          "description": "Effet d'une consultation Delphi"
+        },
+        "es": {
+          "name": "etiqueta de la entrada efecto de la ganancia por método Delphi para información sesgada",
+          "description": "Efecto de una consulta Delphi"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益效应输入项标签",
+          "description": "德尔菲咨询的效应"
+        },
+        "ar": {
+          "name": "تسمية مدخل الأثر لكسب طريقة دلفي في معلومات متحيزة",
+          "description": "أثر استشارة دلفي"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information input effect hint",
-      "description": "Share of the reached loss that a Delphi consultation avoids where it is used; an assumed 50 %. The reviews give no effect size in percent but a tally: Delphi groups were more accurate than traditional groups in five studies to one with two ties, and more accurate than the averaged first round or statistical groups in 12 studies to two with two ties {source:Rowe & Wright 1999} {source:Rowe & Wright 2001}",
+      "description": "Share of the reached loss that a Delphi consultation avoids where it is used; an assumed 50 %. The reviews give no effect size in percent but a tally: Delphi groups were more accurate than traditional groups in five studies to one with one or two ties, and more accurate than the averaged first round or statistical groups in 12 studies to two with two ties {source:Rowe & Wright 1999} {source:Rowe & Wright 2001}",
       "from": "Delphi method gain for biased information input effect",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Effekt des Gewinns durch Delphi-Methode bei einseitiger Information",
+          "description": "Anteil des erreichten Verlusts, den eine Delphi-Befragung dort vermeidet, wo sie eingesetzt wird; angenommen werden 50 %. Die Übersichtsarbeiten geben keine Effektgröße in Prozent an, sondern eine Auszählung: Delphi-Gruppen waren genauer als traditionelle Gruppen in fünf Studien zu einer bei einem oder zwei Unentschieden und genauer als die gemittelte erste Runde oder statistische Gruppen in 12 Studien zu zwei bei zwei Unentschieden {source:Rowe & Wright 1999} {source:Rowe & Wright 2001}"
+        },
+        "it": {
+          "name": "suggerimento dell'input effetto del guadagno da metodo Delphi per informazione distorta",
+          "description": "Quota della perdita raggiunta che una consultazione Delphi evita dove viene usata; si ipotizza il 50 %. Le rassegne non danno una dimensione dell'effetto in percentuale ma un conteggio: i gruppi Delphi sono stati più accurati dei gruppi tradizionali in cinque studi contro uno con uno o due pareggi, e più accurati della media del primo round o dei gruppi statistici in 12 studi contro due con due pareggi {source:Rowe & Wright 1999} {source:Rowe & Wright 2001}"
+        },
+        "fr": {
+          "name": "indication de la saisie effet du gain par méthode Delphi pour information biaisée",
+          "description": "Part de la perte atteinte qu'une consultation Delphi évite là où elle est utilisée ; 50 % sont supposés. Les revues ne donnent pas de taille d'effet en pourcentage mais un décompte : les groupes Delphi ont été plus précis que les groupes traditionnels dans cinq études contre une avec une ou deux égalités, et plus précis que la moyenne du premier tour ou les groupes statistiques dans 12 études contre deux avec deux égalités {source:Rowe & Wright 1999} {source:Rowe & Wright 2001}"
+        },
+        "es": {
+          "name": "indicación de la entrada efecto de la ganancia por método Delphi para información sesgada",
+          "description": "Parte de la pérdida alcanzada que una consulta Delphi evita donde se usa; se supone un 50 %. Las revisiones no dan un tamaño del efecto en porcentaje sino un recuento: los grupos Delphi fueron más precisos que los grupos tradicionales en cinco estudios contra uno con uno o dos empates, y más precisos que la media de la primera ronda o que los grupos estadísticos en 12 estudios contra dos con dos empates {source:Rowe & Wright 1999} {source:Rowe & Wright 2001}"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益效应输入项提示",
+          "description": "德尔菲咨询在使用之处所避免的已触及损失的份额；假设为 50%。综述没有给出以百分比表示的效应量，而是给出计数：德尔菲小组比传统小组更准确的研究为五项对一项（另有一项或两项持平），比第一轮平均值或统计小组更准确的研究为 12 项对两项（另有两项持平）{source:Rowe & Wright 1999} {source:Rowe & Wright 2001}"
+        },
+        "ar": {
+          "name": "تلميح مدخل الأثر لكسب طريقة دلفي في معلومات متحيزة",
+          "description": "حصة الخسارة المشمولة التي تتجنبها استشارة دلفي حيث تُستخدم؛ ويُفترض 50 %. لا تعطي المراجعات حجم أثر بالنسبة المئوية بل إحصاءً: كانت مجموعات دلفي أدق من المجموعات التقليدية في خمس دراسات مقابل دراسة واحدة مع تعادل واحد أو تعادلين، وأدق من متوسط الجولة الأولى أو المجموعات الإحصائية في 12 دراسة مقابل دراستين مع تعادلين {source:Rowe & Wright 1999} {source:Rowe & Wright 2001}"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information input effect slider",
       "from": "Delphi method gain for biased information input effect",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Effekt des Gewinns durch Delphi-Methode bei einseitiger Information"
+        },
+        "it": {
+          "name": "cursore dell'input effetto del guadagno da metodo Delphi per informazione distorta"
+        },
+        "fr": {
+          "name": "curseur de la saisie effet du gain par méthode Delphi pour information biaisée"
+        },
+        "es": {
+          "name": "control deslizante de la entrada efecto de la ganancia por método Delphi para información sesgada"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益效应输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل الأثر لكسب طريقة دلفي في معلومات متحيزة"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information input effect order",
       "from": "Delphi method gain for biased information input effect",
       "verb": "is follower of",
-      "to": "Delphi method gain for biased information input reach"
+      "to": "Delphi method gain for biased information input reach",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Eingabe Effekt des Gewinns durch Delphi-Methode bei einseitiger Information"
+        },
+        "it": {
+          "name": "ordine dell'input effetto del guadagno da metodo Delphi per informazione distorta"
+        },
+        "fr": {
+          "name": "ordre de la saisie effet du gain par méthode Delphi pour information biaisée"
+        },
+        "es": {
+          "name": "orden de la entrada efecto de la ganancia por método Delphi para información sesgada"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益效应输入项顺序"
+        },
+        "ar": {
+          "name": "ترتيب مدخل الأثر لكسب طريقة دلفي في معلومات متحيزة"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information input usage",
       "from": "Delphi method gain for biased information inputs",
       "verb": "has a",
-      "to": "Delphi method usage"
+      "to": "Delphi method usage",
+      "translations": {
+        "de": {
+          "name": "Eingabe Nutzung des Gewinns durch Delphi-Methode bei einseitiger Information"
+        },
+        "it": {
+          "name": "input utilizzo del guadagno da metodo Delphi per informazione distorta"
+        },
+        "fr": {
+          "name": "saisie utilisation du gain par méthode Delphi pour information biaisée"
+        },
+        "es": {
+          "name": "entrada uso de la ganancia por método Delphi para información sesgada"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益使用率输入项"
+        },
+        "ar": {
+          "name": "مدخل الاستخدام لكسب طريقة دلفي في معلومات متحيزة"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information input usage label",
       "description": "Usage of the method",
       "from": "Delphi method gain for biased information input usage",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Eingabe Nutzung des Gewinns durch Delphi-Methode bei einseitiger Information",
+          "description": "Nutzung der Methode"
+        },
+        "it": {
+          "name": "etichetta dell'input utilizzo del guadagno da metodo Delphi per informazione distorta",
+          "description": "Utilizzo del metodo"
+        },
+        "fr": {
+          "name": "libellé de la saisie utilisation du gain par méthode Delphi pour information biaisée",
+          "description": "Utilisation de la méthode"
+        },
+        "es": {
+          "name": "etiqueta de la entrada uso de la ganancia por método Delphi para información sesgada",
+          "description": "Uso del método"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益使用率输入项标签",
+          "description": "该方法的使用率"
+        },
+        "ar": {
+          "name": "تسمية مدخل الاستخدام لكسب طريقة دلفي في معلومات متحيزة",
+          "description": "استخدام الطريقة"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information input usage hint",
       "description": "Share of the reachable decisions that are really prepared by a Delphi consultation; an assumed 50 %, because the method is known for decades but a consultation over several rounds takes time, and no measured usage is known",
       "from": "Delphi method gain for biased information input usage",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Eingabe Nutzung des Gewinns durch Delphi-Methode bei einseitiger Information",
+          "description": "Anteil der erreichbaren Entscheidungen, die tatsächlich durch eine Delphi-Befragung vorbereitet werden; angenommen werden 50 %, weil die Methode seit Jahrzehnten bekannt ist, eine Befragung über mehrere Runden aber Zeit braucht und keine gemessene Nutzung bekannt ist"
+        },
+        "it": {
+          "name": "suggerimento dell'input utilizzo del guadagno da metodo Delphi per informazione distorta",
+          "description": "Quota delle decisioni raggiungibili che sono davvero preparate da una consultazione Delphi; si ipotizza il 50 %, perché il metodo è noto da decenni ma una consultazione in più round richiede tempo, e non è noto alcun utilizzo misurato"
+        },
+        "fr": {
+          "name": "indication de la saisie utilisation du gain par méthode Delphi pour information biaisée",
+          "description": "Part des décisions atteignables qui sont réellement préparées par une consultation Delphi ; 50 % sont supposés, car la méthode est connue depuis des décennies mais une consultation en plusieurs tours prend du temps, et aucune utilisation mesurée n'est connue"
+        },
+        "es": {
+          "name": "indicación de la entrada uso de la ganancia por método Delphi para información sesgada",
+          "description": "Parte de las decisiones alcanzables que realmente se preparan mediante una consulta Delphi; se supone un 50 %, porque el método se conoce desde hace décadas pero una consulta en varias rondas lleva tiempo, y no se conoce ningún uso medido"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益使用率输入项提示",
+          "description": "可触及的决策中真正经由德尔菲咨询准备的份额；假设为 50%，因为该方法已为人所知数十年，但多轮咨询需要时间，且没有已知的实测使用率"
+        },
+        "ar": {
+          "name": "تلميح مدخل الاستخدام لكسب طريقة دلفي في معلومات متحيزة",
+          "description": "حصة القرارات التي يمكن الوصول إليها والتي تُعَدّ فعلًا عبر استشارة دلفي؛ ويُفترض 50 %، لأن الطريقة معروفة منذ عقود لكن الاستشارة على عدة جولات تستغرق وقتًا، ولا يُعرف أي استخدام مقيس"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information input usage slider",
       "from": "Delphi method gain for biased information input usage",
       "verb": "has a",
-      "to": "calculator slider"
+      "to": "calculator slider",
+      "translations": {
+        "de": {
+          "name": "Schieberegler der Eingabe Nutzung des Gewinns durch Delphi-Methode bei einseitiger Information"
+        },
+        "it": {
+          "name": "cursore dell'input utilizzo del guadagno da metodo Delphi per informazione distorta"
+        },
+        "fr": {
+          "name": "curseur de la saisie utilisation du gain par méthode Delphi pour information biaisée"
+        },
+        "es": {
+          "name": "control deslizante de la entrada uso de la ganancia por método Delphi para información sesgada"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益使用率输入项滑块"
+        },
+        "ar": {
+          "name": "منزلق مدخل الاستخدام لكسب طريقة دلفي في معلومات متحيزة"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information input usage order",
       "from": "Delphi method gain for biased information input usage",
       "verb": "is follower of",
-      "to": "Delphi method gain for biased information input effect"
+      "to": "Delphi method gain for biased information input effect",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Eingabe Nutzung des Gewinns durch Delphi-Methode bei einseitiger Information"
+        },
+        "it": {
+          "name": "ordine dell'input utilizzo del guadagno da metodo Delphi per informazione distorta"
+        },
+        "fr": {
+          "name": "ordre de la saisie utilisation du gain par méthode Delphi pour information biaisée"
+        },
+        "es": {
+          "name": "orden de la entrada uso de la ganancia por método Delphi para información sesgada"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益使用率输入项顺序"
+        },
+        "ar": {
+          "name": "ترتيب مدخل الاستخدام لكسب طريقة دلفي في معلومات متحيزة"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information assumptions",
       "from": "Delphi method gain for biased information",
       "verb": "has a",
-      "to": "calculator assumption"
+      "to": "calculator assumption",
+      "translations": {
+        "de": {
+          "name": "Annahmen des Gewinns durch Delphi-Methode bei einseitiger Information"
+        },
+        "it": {
+          "name": "ipotesi del guadagno da metodo Delphi per informazione distorta"
+        },
+        "fr": {
+          "name": "hypothèses du gain par méthode Delphi pour information biaisée"
+        },
+        "es": {
+          "name": "supuestos de la ganancia por método Delphi para información sesgada"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益假设"
+        },
+        "ar": {
+          "name": "افتراضات كسب طريقة دلفي في معلومات متحيزة"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information assumption potential loss",
       "from": "Delphi method gain for biased information assumptions",
       "verb": "has a",
-      "to": "potential loss"
+      "to": "potential loss",
+      "translations": {
+        "de": {
+          "name": "Annahme potenzieller Verlust des Gewinns durch Delphi-Methode bei einseitiger Information"
+        },
+        "it": {
+          "name": "ipotesi perdita potenziale del guadagno da metodo Delphi per informazione distorta"
+        },
+        "fr": {
+          "name": "hypothèse perte potentielle du gain par méthode Delphi pour information biaisée"
+        },
+        "es": {
+          "name": "supuesto pérdida potencial de la ganancia por método Delphi para información sesgada"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益潜在损失假设"
+        },
+        "ar": {
+          "name": "افتراض الخسارة المحتملة لكسب طريقة دلفي في معلومات متحيزة"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information assumption potential loss label",
       "description": "Potential loss of biased information",
       "from": "Delphi method gain for biased information assumption potential loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Annahme potenzieller Verlust des Gewinns durch Delphi-Methode bei einseitiger Information",
+          "description": "Potenzieller Verlust durch einseitige Information"
+        },
+        "it": {
+          "name": "etichetta dell'ipotesi perdita potenziale del guadagno da metodo Delphi per informazione distorta",
+          "description": "Perdita potenziale dell'informazione distorta"
+        },
+        "fr": {
+          "name": "libellé de l'hypothèse perte potentielle du gain par méthode Delphi pour information biaisée",
+          "description": "Perte potentielle de l'information biaisée"
+        },
+        "es": {
+          "name": "etiqueta del supuesto pérdida potencial de la ganancia por método Delphi para información sesgada",
+          "description": "Pérdida potencial de la información sesgada"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益潜在损失假设标签",
+          "description": "有偏信息的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية افتراض الخسارة المحتملة لكسب طريقة دلفي في معلومات متحيزة",
+          "description": "الخسارة المحتملة للمعلومات المتحيزة"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information assumption potential loss hint",
       "description": "Trillion EUR per year, the loss of the biased information row of the start page table: 0.79 % of the world GDP of 110 trillion EUR, built on the assumption that 30 % of the decisions are taken on incomplete or one sided information; the loss calculator of biased information explains it",
       "from": "Delphi method gain for biased information assumption potential loss",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Annahme potenzieller Verlust des Gewinns durch Delphi-Methode bei einseitiger Information",
+          "description": "Billionen EUR pro Jahr, der Verlust der Zeile einseitige Information der Tabelle der Startseite: 0,79 % des Welt-BIP von 110 Billionen EUR, gestützt auf die Annahme, dass 30 % der Entscheidungen auf Grundlage unvollständiger oder einseitiger Information getroffen werden; der Rechner für den Verlust durch einseitige Information erklärt ihn"
+        },
+        "it": {
+          "name": "suggerimento dell'ipotesi perdita potenziale del guadagno da metodo Delphi per informazione distorta",
+          "description": "Mila miliardi di EUR all'anno, la perdita della riga dell'informazione distorta della tabella della pagina iniziale: lo 0,79 % del PIL mondiale di 110 mila miliardi di EUR, basata sull'ipotesi che il 30 % delle decisioni sia preso sulla base di informazioni incomplete o unilaterali; il calcolatore della perdita da informazione distorta la spiega"
+        },
+        "fr": {
+          "name": "indication de l'hypothèse perte potentielle du gain par méthode Delphi pour information biaisée",
+          "description": "Billions d'EUR par an, la perte de la ligne information biaisée du tableau de la page d'accueil : 0,79 % du PIB mondial de 110 billions d'EUR, fondée sur l'hypothèse que 30 % des décisions sont prises sur la base d'informations incomplètes ou partiales ; le calculateur de la perte due à l'information biaisée l'explique"
+        },
+        "es": {
+          "name": "indicación del supuesto pérdida potencial de la ganancia por método Delphi para información sesgada",
+          "description": "Billones de EUR al año, la pérdida de la fila de la información sesgada de la tabla de la página de inicio: el 0,79 % del PIB mundial de 110 billones de EUR, basada en el supuesto de que el 30 % de las decisiones se toman con información incompleta o parcial; la calculadora de la pérdida por información sesgada la explica"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益潜在损失假设提示",
+          "description": "每年万亿 EUR，首页表格中有偏信息行的损失：110 万亿 EUR 世界国内生产总值的 0.79%，依据的假设是 30% 的决策基于不完整或片面的信息作出；有偏信息损失计算器对此作了解释"
+        },
+        "ar": {
+          "name": "تلميح افتراض الخسارة المحتملة لكسب طريقة دلفي في معلومات متحيزة",
+          "description": "تريليون EUR سنويًا، خسارة صف المعلومات المتحيزة في جدول الصفحة الرئيسية: 0.79 % من الناتج المحلي الإجمالي العالمي البالغ 110 تريليون EUR، استنادًا إلى افتراض أن 30 % من القرارات تُتخذ على أساس معلومات ناقصة أو أحادية الجانب؛ وتشرحها حاسبة الخسارة بسبب المعلومات المتحيزة"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information headline",
       "from": "Delphi method gain for biased information",
       "verb": "has a",
-      "to": "calculator headline"
+      "to": "calculator headline",
+      "translations": {
+        "de": {
+          "name": "Überschrift des Gewinns durch Delphi-Methode bei einseitiger Information"
+        },
+        "it": {
+          "name": "titolo del guadagno da metodo Delphi per informazione distorta"
+        },
+        "fr": {
+          "name": "titre du gain par méthode Delphi pour information biaisée"
+        },
+        "es": {
+          "name": "titular de la ganancia por método Delphi para información sesgada"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益标题"
+        },
+        "ar": {
+          "name": "العنوان الرئيسي لكسب طريقة دلفي في معلومات متحيزة"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information headline label",
       "description": "Gain of the Delphi method per year",
       "from": "Delphi method gain for biased information headline",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift des Gewinns durch Delphi-Methode bei einseitiger Information",
+          "description": "Gewinn durch die Delphi-Methode pro Jahr"
+        },
+        "it": {
+          "name": "etichetta del titolo del guadagno da metodo Delphi per informazione distorta",
+          "description": "Guadagno del metodo Delphi all'anno"
+        },
+        "fr": {
+          "name": "libellé du titre du gain par méthode Delphi pour information biaisée",
+          "description": "Gain de la méthode Delphi par an"
+        },
+        "es": {
+          "name": "etiqueta del titular de la ganancia por método Delphi para información sesgada",
+          "description": "Ganancia del método Delphi al año"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益标题标签",
+          "description": "德尔菲法的年度增益"
+        },
+        "ar": {
+          "name": "تسمية العنوان الرئيسي لكسب طريقة دلفي في معلومات متحيزة",
+          "description": "كسب طريقة دلفي سنويًا"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information headline hint",
       "description": "The Delphi method avoids {result:Delphi method loss reduction:1} % of the potential loss of biased information of {result:potential loss:2} trillion EUR per year, a gain of {result:potential gain:2} trillion EUR per year. With the default drivers (reach 60 %, effect 50 %, usage 50 %) this is the loss reduction of 15 % and the 0.13 trillion EUR per year of the start page table.",
       "from": "Delphi method gain for biased information headline",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Überschrift des Gewinns durch Delphi-Methode bei einseitiger Information",
+          "description": "Die Delphi-Methode vermeidet {result:Verlustreduktion der Delphi-Methode:1} % des potenziellen Verlusts durch einseitige Information von {result:potenzieller Verlust:2} Billionen EUR pro Jahr, ein Gewinn von {result:potenzieller Gewinn:2} Billionen EUR pro Jahr. Mit den Standardwerten der Treiber (Reichweite 60 %, Effekt 50 %, Nutzung 50 %) sind das die Verlustreduktion von 15 % und die 0,13 Billionen EUR pro Jahr der Tabelle der Startseite."
+        },
+        "it": {
+          "name": "suggerimento del titolo del guadagno da metodo Delphi per informazione distorta",
+          "description": "Il metodo Delphi evita il {result:riduzione della perdita del metodo Delphi:1} % della perdita potenziale dell'informazione distorta di {result:perdita potenziale:2} mila miliardi di EUR all'anno, un guadagno di {result:guadagno potenziale:2} mila miliardi di EUR all'anno. Con i fattori predefiniti (portata 60 %, effetto 50 %, utilizzo 50 %) si tratta della riduzione della perdita del 15 % e degli 0,13 mila miliardi di EUR all'anno della tabella della pagina iniziale."
+        },
+        "fr": {
+          "name": "indication du titre du gain par méthode Delphi pour information biaisée",
+          "description": "La méthode Delphi évite {result:réduction de la perte de la méthode Delphi:1} % de la perte potentielle de l'information biaisée de {result:perte potentielle:2} billions d'EUR par an, soit un gain de {result:gain potentiel:2} billions d'EUR par an. Avec les facteurs par défaut (portée 60 %, effet 50 %, utilisation 50 %), ce sont la réduction de la perte de 15 % et les 0,13 billion d'EUR par an du tableau de la page d'accueil."
+        },
+        "es": {
+          "name": "indicación del titular de la ganancia por método Delphi para información sesgada",
+          "description": "El método Delphi evita el {result:reducción de la pérdida por el método Delphi:1} % de la pérdida potencial de la información sesgada de {result:pérdida potencial:2} billones de EUR al año, una ganancia de {result:ganancia potencial:2} billones de EUR al año. Con los factores predeterminados (alcance 60 %, efecto 50 %, uso 50 %) son la reducción de la pérdida del 15 % y los 0,13 billones de EUR al año de la tabla de la página de inicio."
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益标题提示",
+          "description": "德尔菲法避免了有偏信息每年 {result:潜在损失:2} 万亿 EUR 潜在损失中的 {result:德尔菲法损失削减:1}%，即每年 {result:潜在增益:2} 万亿 EUR 的增益。采用默认驱动因素（实施范围 60%、效应 50%、使用率 50%）时，即为首页表格中 15% 的损失削减和每年 0.13 万亿 EUR。"
+        },
+        "ar": {
+          "name": "تلميح العنوان الرئيسي لكسب طريقة دلفي في معلومات متحيزة",
+          "description": "تتجنب طريقة دلفي {result:تخفيض الخسارة بطريقة دلفي:1} % من الخسارة المحتملة للمعلومات المتحيزة البالغة {result:خسارة محتملة:2} تريليون EUR سنويًا، أي كسبًا قدره {result:كسب محتمل:2} تريليون EUR سنويًا. ومع العوامل الافتراضية (نطاق التطبيق 60 %، الأثر 50 %، الاستخدام 50 %) يكون ذلك تخفيض الخسارة البالغ 15 % و0.13 تريليون EUR سنويًا كما في جدول الصفحة الرئيسية."
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information headline gain",
       "from": "Delphi method gain for biased information headline",
       "verb": "with",
-      "to": "potential gain"
+      "to": "potential gain",
+      "translations": {
+        "de": {
+          "name": "Überschrift Gewinn des Gewinns durch Delphi-Methode bei einseitiger Information"
+        },
+        "it": {
+          "name": "titolo guadagno del guadagno da metodo Delphi per informazione distorta"
+        },
+        "fr": {
+          "name": "titre gain du gain par méthode Delphi pour information biaisée"
+        },
+        "es": {
+          "name": "titular ganancia de la ganancia por método Delphi para información sesgada"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益标题增益"
+        },
+        "ar": {
+          "name": "الكسب في العنوان الرئيسي لكسب طريقة دلفي في معلومات متحيزة"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information headline gain label",
       "description": "Potential gain in trillion EUR per year",
       "from": "Delphi method gain for biased information headline gain",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift Gewinn des Gewinns durch Delphi-Methode bei einseitiger Information",
+          "description": "Potenzieller Gewinn in Billionen EUR pro Jahr"
+        },
+        "it": {
+          "name": "etichetta del titolo guadagno del guadagno da metodo Delphi per informazione distorta",
+          "description": "Guadagno potenziale in mila miliardi di EUR all'anno"
+        },
+        "fr": {
+          "name": "libellé du titre gain du gain par méthode Delphi pour information biaisée",
+          "description": "Gain potentiel en billions d'EUR par an"
+        },
+        "es": {
+          "name": "etiqueta del titular ganancia de la ganancia por método Delphi para información sesgada",
+          "description": "Ganancia potencial en billones de EUR al año"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益标题增益标签",
+          "description": "潜在增益（每年万亿 EUR）"
+        },
+        "ar": {
+          "name": "تسمية الكسب في العنوان الرئيسي لكسب طريقة دلفي في معلومات متحيزة",
+          "description": "الكسب المحتمل بتريليون EUR سنويًا"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information headline loss reduction",
       "from": "Delphi method gain for biased information headline",
       "verb": "with",
-      "to": "Delphi method loss reduction"
+      "to": "Delphi method loss reduction",
+      "translations": {
+        "de": {
+          "name": "Überschrift Verlustreduktion des Gewinns durch Delphi-Methode bei einseitiger Information"
+        },
+        "it": {
+          "name": "titolo riduzione della perdita del guadagno da metodo Delphi per informazione distorta"
+        },
+        "fr": {
+          "name": "titre réduction de la perte du gain par méthode Delphi pour information biaisée"
+        },
+        "es": {
+          "name": "titular reducción de la pérdida de la ganancia por método Delphi para información sesgada"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益标题损失削减"
+        },
+        "ar": {
+          "name": "تخفيض الخسارة في العنوان الرئيسي لكسب طريقة دلفي في معلومات متحيزة"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information headline loss reduction label",
       "description": "Share of the loss avoided",
       "from": "Delphi method gain for biased information headline loss reduction",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Überschrift Verlustreduktion des Gewinns durch Delphi-Methode bei einseitiger Information",
+          "description": "Anteil des vermiedenen Verlusts"
+        },
+        "it": {
+          "name": "etichetta del titolo riduzione della perdita del guadagno da metodo Delphi per informazione distorta",
+          "description": "Quota della perdita evitata"
+        },
+        "fr": {
+          "name": "libellé du titre réduction de la perte du gain par méthode Delphi pour information biaisée",
+          "description": "Part de la perte évitée"
+        },
+        "es": {
+          "name": "etiqueta del titular reducción de la pérdida de la ganancia por método Delphi para información sesgada",
+          "description": "Parte de la pérdida evitada"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益标题损失削减标签",
+          "description": "避免的损失份额"
+        },
+        "ar": {
+          "name": "تسمية تخفيض الخسارة في العنوان الرئيسي لكسب طريقة دلفي في معلومات متحيزة",
+          "description": "حصة الخسارة المتجنَّبة"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information headline loss reduction order",
       "from": "Delphi method gain for biased information headline loss reduction",
       "verb": "is follower of",
-      "to": "Delphi method gain for biased information headline gain"
+      "to": "Delphi method gain for biased information headline gain",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Überschrift Verlustreduktion des Gewinns durch Delphi-Methode bei einseitiger Information"
+        },
+        "it": {
+          "name": "ordine del titolo riduzione della perdita del guadagno da metodo Delphi per informazione distorta"
+        },
+        "fr": {
+          "name": "ordre du titre réduction de la perte du gain par méthode Delphi pour information biaisée"
+        },
+        "es": {
+          "name": "orden del titular reducción de la pérdida de la ganancia por método Delphi para información sesgada"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益标题损失削减顺序"
+        },
+        "ar": {
+          "name": "ترتيب تخفيض الخسارة في العنوان الرئيسي لكسب طريقة دلفي في معلومات متحيزة"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information columns",
       "from": "Delphi method gain for biased information",
       "verb": "has a",
-      "to": "calculator result column"
+      "to": "calculator result column",
+      "translations": {
+        "de": {
+          "name": "Spalten des Gewinns durch Delphi-Methode bei einseitiger Information"
+        },
+        "it": {
+          "name": "colonne del guadagno da metodo Delphi per informazione distorta"
+        },
+        "fr": {
+          "name": "colonnes du gain par méthode Delphi pour information biaisée"
+        },
+        "es": {
+          "name": "columnas de la ganancia por método Delphi para información sesgada"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益列"
+        },
+        "ar": {
+          "name": "أعمدة كسب طريقة دلفي في معلومات متحيزة"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information columns label",
       "description": "From the drivers to the gain",
       "from": "Delphi method gain for biased information columns",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Spalten des Gewinns durch Delphi-Methode bei einseitiger Information",
+          "description": "Von den Treibern zum Gewinn"
+        },
+        "it": {
+          "name": "etichetta delle colonne del guadagno da metodo Delphi per informazione distorta",
+          "description": "Dai fattori al guadagno"
+        },
+        "fr": {
+          "name": "libellé des colonnes du gain par méthode Delphi pour information biaisée",
+          "description": "Des facteurs au gain"
+        },
+        "es": {
+          "name": "etiqueta de las columnas de la ganancia por método Delphi para información sesgada",
+          "description": "De los factores a la ganancia"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益列标签",
+          "description": "从驱动因素到增益"
+        },
+        "ar": {
+          "name": "تسمية أعمدة كسب طريقة دلفي في معلومات متحيزة",
+          "description": "من العوامل إلى الكسب"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information column annual",
       "from": "Delphi method gain for biased information columns",
       "verb": "has a",
-      "to": "annual"
+      "to": "annual",
+      "translations": {
+        "de": {
+          "name": "Spalte jährlich des Gewinns durch Delphi-Methode bei einseitiger Information"
+        },
+        "it": {
+          "name": "colonna annuale del guadagno da metodo Delphi per informazione distorta"
+        },
+        "fr": {
+          "name": "colonne annuelle du gain par méthode Delphi pour information biaisée"
+        },
+        "es": {
+          "name": "columna anual de la ganancia por método Delphi para información sesgada"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益年度列"
+        },
+        "ar": {
+          "name": "العمود السنوي لكسب طريقة دلفي في معلومات متحيزة"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information column annual label",
       "description": "Per year",
       "from": "Delphi method gain for biased information column annual",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Spalte jährlich des Gewinns durch Delphi-Methode bei einseitiger Information",
+          "description": "Pro Jahr"
+        },
+        "it": {
+          "name": "etichetta della colonna annuale del guadagno da metodo Delphi per informazione distorta",
+          "description": "All'anno"
+        },
+        "fr": {
+          "name": "libellé de la colonne annuelle du gain par méthode Delphi pour information biaisée",
+          "description": "Par an"
+        },
+        "es": {
+          "name": "etiqueta de la columna anual de la ganancia por método Delphi para información sesgada",
+          "description": "Al año"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益年度列标签",
+          "description": "每年"
+        },
+        "ar": {
+          "name": "تسمية العمود السنوي لكسب طريقة دلفي في معلومات متحيزة",
+          "description": "سنويًا"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information row groups",
       "from": "Delphi method gain for biased information",
       "verb": "has a",
-      "to": "calculator row group"
+      "to": "calculator row group",
+      "translations": {
+        "de": {
+          "name": "Zeilengruppen des Gewinns durch Delphi-Methode bei einseitiger Information"
+        },
+        "it": {
+          "name": "gruppi di righe del guadagno da metodo Delphi per informazione distorta"
+        },
+        "fr": {
+          "name": "groupes de lignes du gain par méthode Delphi pour information biaisée"
+        },
+        "es": {
+          "name": "grupos de filas de la ganancia por método Delphi para información sesgada"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益行组"
+        },
+        "ar": {
+          "name": "مجموعات الصفوف لكسب طريقة دلفي في معلومات متحيزة"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information rows gain",
       "from": "Delphi method gain for biased information row groups",
       "verb": "has a",
-      "to": "potential gain"
+      "to": "potential gain",
+      "translations": {
+        "de": {
+          "name": "Zeilen Gewinn des Gewinns durch Delphi-Methode bei einseitiger Information"
+        },
+        "it": {
+          "name": "righe guadagno del guadagno da metodo Delphi per informazione distorta"
+        },
+        "fr": {
+          "name": "lignes gain du gain par méthode Delphi pour information biaisée"
+        },
+        "es": {
+          "name": "filas ganancia de la ganancia por método Delphi para información sesgada"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益增益行"
+        },
+        "ar": {
+          "name": "صفوف الكسب لكسب طريقة دلفي في معلومات متحيزة"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information rows gain label",
       "description": "Gain of the Delphi method",
       "from": "Delphi method gain for biased information rows gain",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeilen Gewinn des Gewinns durch Delphi-Methode bei einseitiger Information",
+          "description": "Gewinn durch die Delphi-Methode"
+        },
+        "it": {
+          "name": "etichetta delle righe guadagno del guadagno da metodo Delphi per informazione distorta",
+          "description": "Guadagno del metodo Delphi"
+        },
+        "fr": {
+          "name": "libellé des lignes gain du gain par méthode Delphi pour information biaisée",
+          "description": "Gain de la méthode Delphi"
+        },
+        "es": {
+          "name": "etiqueta de las filas ganancia de la ganancia por método Delphi para información sesgada",
+          "description": "Ganancia del método Delphi"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益增益行标签",
+          "description": "德尔菲法的增益"
+        },
+        "ar": {
+          "name": "تسمية صفوف الكسب لكسب طريقة دلفي في معلومات متحيزة",
+          "description": "كسب طريقة دلفي"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information row loss reduction",
       "from": "Delphi method gain for biased information rows gain",
       "verb": "has a",
-      "to": "Delphi method loss reduction"
+      "to": "Delphi method loss reduction",
+      "translations": {
+        "de": {
+          "name": "Zeile Verlustreduktion des Gewinns durch Delphi-Methode bei einseitiger Information"
+        },
+        "it": {
+          "name": "riga riduzione della perdita del guadagno da metodo Delphi per informazione distorta"
+        },
+        "fr": {
+          "name": "ligne réduction de la perte du gain par méthode Delphi pour information biaisée"
+        },
+        "es": {
+          "name": "fila reducción de la pérdida de la ganancia por método Delphi para información sesgada"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益损失削减行"
+        },
+        "ar": {
+          "name": "صف تخفيض الخسارة لكسب طريقة دلفي في معلومات متحيزة"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information row loss reduction label",
       "description": "Loss reduction",
       "from": "Delphi method gain for biased information row loss reduction",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile Verlustreduktion des Gewinns durch Delphi-Methode bei einseitiger Information",
+          "description": "Verlustreduktion"
+        },
+        "it": {
+          "name": "etichetta della riga riduzione della perdita del guadagno da metodo Delphi per informazione distorta",
+          "description": "Riduzione della perdita"
+        },
+        "fr": {
+          "name": "libellé de la ligne réduction de la perte du gain par méthode Delphi pour information biaisée",
+          "description": "Réduction de la perte"
+        },
+        "es": {
+          "name": "etiqueta de la fila reducción de la pérdida de la ganancia por método Delphi para información sesgada",
+          "description": "Reducción de la pérdida"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益损失削减行标签",
+          "description": "损失削减"
+        },
+        "ar": {
+          "name": "تسمية صف تخفيض الخسارة لكسب طريقة دلفي في معلومات متحيزة",
+          "description": "تخفيض الخسارة"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information row loss reduction hint",
       "description": "reach times effect times usage; 15 % in the start page table",
       "from": "Delphi method gain for biased information row loss reduction",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile Verlustreduktion des Gewinns durch Delphi-Methode bei einseitiger Information",
+          "description": "Reichweite mal Effekt mal Nutzung; 15 % in der Tabelle der Startseite"
+        },
+        "it": {
+          "name": "suggerimento della riga riduzione della perdita del guadagno da metodo Delphi per informazione distorta",
+          "description": "portata per effetto per utilizzo; 15 % nella tabella della pagina iniziale"
+        },
+        "fr": {
+          "name": "indication de la ligne réduction de la perte du gain par méthode Delphi pour information biaisée",
+          "description": "portée fois effet fois utilisation ; 15 % dans le tableau de la page d'accueil"
+        },
+        "es": {
+          "name": "indicación de la fila reducción de la pérdida de la ganancia por método Delphi para información sesgada",
+          "description": "alcance por efecto por uso; 15 % en la tabla de la página de inicio"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益损失削减行提示",
+          "description": "实施范围乘以效应乘以使用率；首页表格中为 15%"
+        },
+        "ar": {
+          "name": "تلميح صف تخفيض الخسارة لكسب طريقة دلفي في معلومات متحيزة",
+          "description": "نطاق التطبيق مضروبًا في الأثر مضروبًا في الاستخدام؛ 15 % في جدول الصفحة الرئيسية"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information row potential loss",
       "from": "Delphi method gain for biased information rows gain",
       "verb": "has a",
-      "to": "potential loss"
+      "to": "potential loss",
+      "translations": {
+        "de": {
+          "name": "Zeile potenzieller Verlust des Gewinns durch Delphi-Methode bei einseitiger Information"
+        },
+        "it": {
+          "name": "riga perdita potenziale del guadagno da metodo Delphi per informazione distorta"
+        },
+        "fr": {
+          "name": "ligne perte potentielle du gain par méthode Delphi pour information biaisée"
+        },
+        "es": {
+          "name": "fila pérdida potencial de la ganancia por método Delphi para información sesgada"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益潜在损失行"
+        },
+        "ar": {
+          "name": "صف الخسارة المحتملة لكسب طريقة دلفي في معلومات متحيزة"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information row potential loss label",
       "description": "Potential loss of biased information",
       "from": "Delphi method gain for biased information row potential loss",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile potenzieller Verlust des Gewinns durch Delphi-Methode bei einseitiger Information",
+          "description": "Potenzieller Verlust durch einseitige Information"
+        },
+        "it": {
+          "name": "etichetta della riga perdita potenziale del guadagno da metodo Delphi per informazione distorta",
+          "description": "Perdita potenziale dell'informazione distorta"
+        },
+        "fr": {
+          "name": "libellé de la ligne perte potentielle du gain par méthode Delphi pour information biaisée",
+          "description": "Perte potentielle de l'information biaisée"
+        },
+        "es": {
+          "name": "etiqueta de la fila pérdida potencial de la ganancia por método Delphi para información sesgada",
+          "description": "Pérdida potencial de la información sesgada"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益潜在损失行标签",
+          "description": "有偏信息的潜在损失"
+        },
+        "ar": {
+          "name": "تسمية صف الخسارة المحتملة لكسب طريقة دلفي في معلومات متحيزة",
+          "description": "الخسارة المحتملة للمعلومات المتحيزة"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information row potential loss hint",
       "description": "trillion EUR per year as in the start page table",
       "from": "Delphi method gain for biased information row potential loss",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile potenzieller Verlust des Gewinns durch Delphi-Methode bei einseitiger Information",
+          "description": "Billionen EUR pro Jahr wie in der Tabelle der Startseite"
+        },
+        "it": {
+          "name": "suggerimento della riga perdita potenziale del guadagno da metodo Delphi per informazione distorta",
+          "description": "mila miliardi di EUR all'anno come nella tabella della pagina iniziale"
+        },
+        "fr": {
+          "name": "indication de la ligne perte potentielle du gain par méthode Delphi pour information biaisée",
+          "description": "billions d'EUR par an comme dans le tableau de la page d'accueil"
+        },
+        "es": {
+          "name": "indicación de la fila pérdida potencial de la ganancia por método Delphi para información sesgada",
+          "description": "billones de EUR al año como en la tabla de la página de inicio"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益潜在损失行提示",
+          "description": "每年万亿 EUR，与首页表格相同"
+        },
+        "ar": {
+          "name": "تلميح صف الخسارة المحتملة لكسب طريقة دلفي في معلومات متحيزة",
+          "description": "تريليون EUR سنويًا كما في جدول الصفحة الرئيسية"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information row potential loss order",
       "from": "Delphi method gain for biased information row potential loss",
       "verb": "is follower of",
-      "to": "Delphi method gain for biased information row loss reduction"
+      "to": "Delphi method gain for biased information row loss reduction",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeile potenzieller Verlust des Gewinns durch Delphi-Methode bei einseitiger Information"
+        },
+        "it": {
+          "name": "ordine della riga perdita potenziale del guadagno da metodo Delphi per informazione distorta"
+        },
+        "fr": {
+          "name": "ordre de la ligne perte potentielle du gain par méthode Delphi pour information biaisée"
+        },
+        "es": {
+          "name": "orden de la fila pérdida potencial de la ganancia por método Delphi para información sesgada"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益潜在损失行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صف الخسارة المحتملة لكسب طريقة دلفي في معلومات متحيزة"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information row potential gain",
       "from": "Delphi method gain for biased information rows gain",
       "verb": "has a",
-      "to": "potential gain"
+      "to": "potential gain",
+      "translations": {
+        "de": {
+          "name": "Zeile potenzieller Gewinn des Gewinns durch Delphi-Methode bei einseitiger Information"
+        },
+        "it": {
+          "name": "riga guadagno potenziale del guadagno da metodo Delphi per informazione distorta"
+        },
+        "fr": {
+          "name": "ligne gain potentiel du gain par méthode Delphi pour information biaisée"
+        },
+        "es": {
+          "name": "fila ganancia potencial de la ganancia por método Delphi para información sesgada"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益潜在增益行"
+        },
+        "ar": {
+          "name": "صف الكسب المحتمل لكسب طريقة دلفي في معلومات متحيزة"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information row potential gain label",
       "description": "Potential gain",
       "from": "Delphi method gain for biased information row potential gain",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Zeile potenzieller Gewinn des Gewinns durch Delphi-Methode bei einseitiger Information",
+          "description": "Potenzieller Gewinn"
+        },
+        "it": {
+          "name": "etichetta della riga guadagno potenziale del guadagno da metodo Delphi per informazione distorta",
+          "description": "Guadagno potenziale"
+        },
+        "fr": {
+          "name": "libellé de la ligne gain potentiel du gain par méthode Delphi pour information biaisée",
+          "description": "Gain potentiel"
+        },
+        "es": {
+          "name": "etiqueta de la fila ganancia potencial de la ganancia por método Delphi para información sesgada",
+          "description": "Ganancia potencial"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益潜在增益行标签",
+          "description": "潜在增益"
+        },
+        "ar": {
+          "name": "تسمية صف الكسب المحتمل لكسب طريقة دلفي في معلومات متحيزة",
+          "description": "الكسب المحتمل"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information row potential gain hint",
       "description": "trillion EUR per year, the loss times the loss reduction; 0.13 in the start page table",
       "from": "Delphi method gain for biased information row potential gain",
       "verb": "has a",
-      "to": "calculator hint"
+      "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis der Zeile potenzieller Gewinn des Gewinns durch Delphi-Methode bei einseitiger Information",
+          "description": "Billionen EUR pro Jahr, der Verlust mal die Verlustreduktion; 0,13 in der Tabelle der Startseite"
+        },
+        "it": {
+          "name": "suggerimento della riga guadagno potenziale del guadagno da metodo Delphi per informazione distorta",
+          "description": "mila miliardi di EUR all'anno, la perdita per la riduzione della perdita; 0,13 nella tabella della pagina iniziale"
+        },
+        "fr": {
+          "name": "indication de la ligne gain potentiel du gain par méthode Delphi pour information biaisée",
+          "description": "billions d'EUR par an, la perte fois la réduction de la perte ; 0,13 dans le tableau de la page d'accueil"
+        },
+        "es": {
+          "name": "indicación de la fila ganancia potencial de la ganancia por método Delphi para información sesgada",
+          "description": "billones de EUR al año, la pérdida por la reducción de la pérdida; 0,13 en la tabla de la página de inicio"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益潜在增益行提示",
+          "description": "每年万亿 EUR，损失乘以损失削减；首页表格中为 0.13"
+        },
+        "ar": {
+          "name": "تلميح صف الكسب المحتمل لكسب طريقة دلفي في معلومات متحيزة",
+          "description": "تريليون EUR سنويًا، الخسارة مضروبةً في تخفيض الخسارة؛ 0.13 في جدول الصفحة الرئيسية"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information row potential gain highlight",
       "from": "Delphi method gain for biased information row potential gain",
       "verb": "has a",
-      "to": "calculator highlight"
+      "to": "calculator highlight",
+      "translations": {
+        "de": {
+          "name": "Hervorhebung der Zeile potenzieller Gewinn des Gewinns durch Delphi-Methode bei einseitiger Information"
+        },
+        "it": {
+          "name": "evidenziazione della riga guadagno potenziale del guadagno da metodo Delphi per informazione distorta"
+        },
+        "fr": {
+          "name": "mise en évidence de la ligne gain potentiel du gain par méthode Delphi pour information biaisée"
+        },
+        "es": {
+          "name": "resaltado de la fila ganancia potencial de la ganancia por método Delphi para información sesgada"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益潜在增益行突出显示"
+        },
+        "ar": {
+          "name": "إبراز صف الكسب المحتمل لكسب طريقة دلفي في معلومات متحيزة"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information row potential gain order",
       "from": "Delphi method gain for biased information row potential gain",
       "verb": "is follower of",
-      "to": "Delphi method gain for biased information row potential loss"
+      "to": "Delphi method gain for biased information row potential loss",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Zeile potenzieller Gewinn des Gewinns durch Delphi-Methode bei einseitiger Information"
+        },
+        "it": {
+          "name": "ordine della riga guadagno potenziale del guadagno da metodo Delphi per informazione distorta"
+        },
+        "fr": {
+          "name": "ordre de la ligne gain potentiel du gain par méthode Delphi pour information biaisée"
+        },
+        "es": {
+          "name": "orden de la fila ganancia potencial de la ganancia por método Delphi para información sesgada"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益潜在增益行顺序"
+        },
+        "ar": {
+          "name": "ترتيب صف الكسب المحتمل لكسب طريقة دلفي في معلومات متحيزة"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information notes",
       "from": "Delphi method gain for biased information",
       "verb": "has a",
-      "to": "calculator note"
+      "to": "calculator note",
+      "translations": {
+        "de": {
+          "name": "Anmerkungen des Gewinns durch Delphi-Methode bei einseitiger Information"
+        },
+        "it": {
+          "name": "note del guadagno da metodo Delphi per informazione distorta"
+        },
+        "fr": {
+          "name": "notes du gain par méthode Delphi pour information biaisée"
+        },
+        "es": {
+          "name": "notas de la ganancia por método Delphi para información sesgada"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益注释"
+        },
+        "ar": {
+          "name": "ملاحظات كسب طريقة دلفي في معلومات متحيزة"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information notes label",
       "description": "Notes",
       "from": "Delphi method gain for biased information notes",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkungen des Gewinns durch Delphi-Methode bei einseitiger Information",
+          "description": "Anmerkungen"
+        },
+        "it": {
+          "name": "etichetta delle note del guadagno da metodo Delphi per informazione distorta",
+          "description": "Note"
+        },
+        "fr": {
+          "name": "libellé des notes du gain par méthode Delphi pour information biaisée",
+          "description": "Notes"
+        },
+        "es": {
+          "name": "etiqueta de las notas de la ganancia por método Delphi para información sesgada",
+          "description": "Notas"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益注释标签",
+          "description": "注释"
+        },
+        "ar": {
+          "name": "تسمية ملاحظات كسب طريقة دلفي في معلومات متحيزة",
+          "description": "ملاحظات"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information note literature",
-      "description": "The start page table assumes that the Delphi method reduces the decisions taken on biased information by 15 %. The method lets a panel of anonymous experts answer in several rounds and shows them the answers and reasons of the others between the rounds {source:Linstone & Turoff (1975) Delphi method}. The reviews find that Delphi groups are more accurate than traditional groups in five studies to one with two ties, and more accurate than the averaged first round or statistical groups in 12 studies to two with two ties {source:Rowe & Wright 1999} {source:Rowe & Wright 2001}. So the direction of the effect is supported, but its size is not: the studies mostly compare estimates of almanac questions and short term forecasts, not the loss of public decisions, and no study measures how many decisions use the method. Therefore reach, effect and usage are assumed values that only reproduce the 15 % of the table.",
+      "description": "The start page table assumes that the Delphi method reduces the decisions taken on biased information by 15 %. The method lets a panel of anonymous experts answer in several rounds and shows them the answers and reasons of the others between the rounds {source:Linstone & Turoff (1975) Delphi method}. The reviews find that Delphi groups are more accurate than traditional groups in five studies to one with one or two ties, and more accurate than the averaged first round or statistical groups in 12 studies to two with two ties {source:Rowe & Wright 1999} {source:Rowe & Wright 2001}. So the direction of the effect is supported, but its size is not: the studies mostly compare estimates of almanac questions and short term forecasts, not the loss of public decisions, and no study measures how many decisions use the method. Therefore reach, effect and usage are assumed values that only reproduce the 15 % of the table.",
       "from": "Delphi method gain for biased information notes",
       "verb": "has a",
-      "to": "Delphi method loss reduction"
+      "to": "Delphi method loss reduction",
+      "translations": {
+        "de": {
+          "name": "Anmerkung Literatur des Gewinns durch Delphi-Methode bei einseitiger Information",
+          "description": "Die Tabelle der Startseite nimmt an, dass die Delphi-Methode die auf Grundlage einseitiger Information getroffenen Entscheidungen um 15 % verringert. Die Methode lässt ein Gremium anonymer Fachleute in mehreren Runden antworten und zeigt ihnen zwischen den Runden die Antworten und Begründungen der anderen {source:Linstone & Turoff (1975) Delphi method}. Die Übersichtsarbeiten finden, dass Delphi-Gruppen genauer sind als traditionelle Gruppen in fünf Studien zu einer bei einem oder zwei Unentschieden und genauer als die gemittelte erste Runde oder statistische Gruppen in 12 Studien zu zwei bei zwei Unentschieden {source:Rowe & Wright 1999} {source:Rowe & Wright 2001}. Die Richtung des Effekts ist also gestützt, seine Größe aber nicht: Die Studien vergleichen meist Schätzungen von Almanachfragen und kurzfristige Prognosen, nicht den Verlust öffentlicher Entscheidungen, und keine Studie misst, wie viele Entscheidungen die Methode nutzen. Daher sind Reichweite, Effekt und Nutzung angenommene Werte, die nur die 15 % der Tabelle nachbilden."
+        },
+        "it": {
+          "name": "nota letteratura del guadagno da metodo Delphi per informazione distorta",
+          "description": "La tabella della pagina iniziale ipotizza che il metodo Delphi riduca del 15 % le decisioni prese sulla base di informazione distorta. Il metodo fa rispondere un panel di esperti anonimi in più round e mostra loro tra un round e l'altro le risposte e le motivazioni degli altri {source:Linstone & Turoff (1975) Delphi method}. Le rassegne rilevano che i gruppi Delphi sono più accurati dei gruppi tradizionali in cinque studi contro uno con uno o due pareggi, e più accurati della media del primo round o dei gruppi statistici in 12 studi contro due con due pareggi {source:Rowe & Wright 1999} {source:Rowe & Wright 2001}. La direzione dell'effetto è quindi supportata, ma non la sua entità: gli studi confrontano per lo più stime di domande da almanacco e previsioni a breve termine, non la perdita delle decisioni pubbliche, e nessuno studio misura quante decisioni usano il metodo. Perciò portata, effetto e utilizzo sono valori ipotizzati che riproducono soltanto il 15 % della tabella."
+        },
+        "fr": {
+          "name": "note littérature du gain par méthode Delphi pour information biaisée",
+          "description": "Le tableau de la page d'accueil suppose que la méthode Delphi réduit de 15 % les décisions prises sur la base d'une information biaisée. La méthode fait répondre un panel d'experts anonymes en plusieurs tours et leur montre entre les tours les réponses et les justifications des autres {source:Linstone & Turoff (1975) Delphi method}. Les revues constatent que les groupes Delphi sont plus précis que les groupes traditionnels dans cinq études contre une avec une ou deux égalités, et plus précis que la moyenne du premier tour ou les groupes statistiques dans 12 études contre deux avec deux égalités {source:Rowe & Wright 1999} {source:Rowe & Wright 2001}. Le sens de l'effet est donc étayé, mais pas son ampleur : les études comparent surtout des estimations de questions d'almanach et des prévisions à court terme, non la perte des décisions publiques, et aucune étude ne mesure combien de décisions utilisent la méthode. C'est pourquoi la portée, l'effet et l'utilisation sont des valeurs supposées qui ne font que reproduire les 15 % du tableau."
+        },
+        "es": {
+          "name": "nota literatura de la ganancia por método Delphi para información sesgada",
+          "description": "La tabla de la página de inicio supone que el método Delphi reduce en un 15 % las decisiones tomadas con información sesgada. El método hace que un panel de expertos anónimos responda en varias rondas y les muestra entre las rondas las respuestas y los motivos de los demás {source:Linstone & Turoff (1975) Delphi method}. Las revisiones encuentran que los grupos Delphi son más precisos que los grupos tradicionales en cinco estudios contra uno con uno o dos empates, y más precisos que la media de la primera ronda o que los grupos estadísticos en 12 estudios contra dos con dos empates {source:Rowe & Wright 1999} {source:Rowe & Wright 2001}. Así pues, la dirección del efecto está respaldada, pero no su magnitud: los estudios comparan sobre todo estimaciones de preguntas de almanaque y pronósticos a corto plazo, no la pérdida de las decisiones públicas, y ningún estudio mide cuántas decisiones usan el método. Por ello, el alcance, el efecto y el uso son valores supuestos que solo reproducen el 15 % de la tabla."
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益文献注释",
+          "description": "首页表格假设德尔菲法使基于有偏信息作出的决策减少 15%。该方法让一组匿名专家分多轮作答，并在各轮之间向他们展示其他人的答案和理由{source:Linstone & Turoff (1975) Delphi method}。综述发现，德尔菲小组比传统小组更准确的研究为五项对一项（另有一项或两项持平），比第一轮平均值或统计小组更准确的研究为 12 项对两项（另有两项持平）{source:Rowe & Wright 1999} {source:Rowe & Wright 2001}。因此，效应的方向得到了支持，但其大小没有：这些研究大多比较的是年鉴类问题的估计和短期预测，而非公共决策的损失，也没有研究测量有多少决策使用该方法。因此，实施范围、效应和使用率都是假设值，仅用于重现表格中的 15%。"
+        },
+        "ar": {
+          "name": "ملاحظة الأدبيات لكسب طريقة دلفي في معلومات متحيزة",
+          "description": "يفترض جدول الصفحة الرئيسية أن طريقة دلفي تقلل القرارات المتخذة على أساس معلومات متحيزة بنسبة 15 %. تجعل الطريقة فريقًا من الخبراء المجهولي الهوية يجيبون على عدة جولات وتعرض عليهم بين الجولات إجابات الآخرين وأسبابهم {source:Linstone & Turoff (1975) Delphi method}. وتجد المراجعات أن مجموعات دلفي أدق من المجموعات التقليدية في خمس دراسات مقابل دراسة واحدة مع تعادل واحد أو تعادلين، وأدق من متوسط الجولة الأولى أو المجموعات الإحصائية في 12 دراسة مقابل دراستين مع تعادلين {source:Rowe & Wright 1999} {source:Rowe & Wright 2001}. وبذلك فإن اتجاه الأثر مدعوم، أما حجمه فلا: إذ تقارن الدراسات في الغالب تقديرات لأسئلة من نوع التقاويم السنوية وتنبؤات قصيرة الأجل، لا خسارة القرارات العامة، ولا تقيس أي دراسة عدد القرارات التي تستخدم الطريقة. لذلك فإن نطاق التطبيق والأثر والاستخدام قيم مفترضة لا تفعل سوى إعادة إنتاج نسبة 15 % في الجدول."
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information note literature label",
       "description": "What the literature supports",
       "from": "Delphi method gain for biased information note literature",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkung Literatur des Gewinns durch Delphi-Methode bei einseitiger Information",
+          "description": "Was die Literatur stützt"
+        },
+        "it": {
+          "name": "etichetta della nota letteratura del guadagno da metodo Delphi per informazione distorta",
+          "description": "Cosa sostiene la letteratura"
+        },
+        "fr": {
+          "name": "libellé de la note littérature du gain par méthode Delphi pour information biaisée",
+          "description": "Ce que la littérature étaye"
+        },
+        "es": {
+          "name": "etiqueta de la nota literatura de la ganancia por método Delphi para información sesgada",
+          "description": "Lo que respalda la literatura"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益文献注释标签",
+          "description": "文献支持的内容"
+        },
+        "ar": {
+          "name": "تسمية ملاحظة الأدبيات لكسب طريقة دلفي في معلومات متحيزة",
+          "description": "ما تدعمه الأدبيات"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information note model limits",
       "description": "one chain of three shares that are taken as independent; the gain is the yearly gain once the method is used and does not count the years until it is; the higher accuracy of the panel estimates is taken as the share of the loss that is avoided; no cost of the consultations, no delay of urgent decisions and no bias of a panel whose experts share the same view; the potential loss of biased information is taken from the start page table as given",
       "from": "Delphi method gain for biased information notes",
       "verb": "has a",
-      "to": "model limits"
+      "to": "model limits",
+      "translations": {
+        "de": {
+          "name": "Anmerkung Grenzen des Modells des Gewinns durch Delphi-Methode bei einseitiger Information",
+          "description": "eine Kette aus drei Anteilen, die als unabhängig angenommen werden; der Gewinn ist der jährliche Gewinn, sobald die Methode genutzt wird, und zählt die Jahre bis dahin nicht; die höhere Genauigkeit der Schätzungen des Gremiums wird als der Anteil des vermiedenen Verlusts genommen; keine Kosten der Befragungen, keine Verzögerung dringender Entscheidungen und keine Verzerrung eines Gremiums, dessen Fachleute dieselbe Sicht teilen; der potenzielle Verlust durch einseitige Information wird aus der Tabelle der Startseite als gegeben übernommen"
+        },
+        "it": {
+          "name": "nota limiti del modello del guadagno da metodo Delphi per informazione distorta",
+          "description": "una catena di tre quote considerate indipendenti; il guadagno è il guadagno annuo una volta che il metodo è usato e non conta gli anni fino ad allora; la maggiore accuratezza delle stime del panel è presa come la quota della perdita evitata; nessun costo delle consultazioni, nessun ritardo delle decisioni urgenti e nessuna distorsione di un panel i cui esperti condividono la stessa visione; la perdita potenziale dell'informazione distorta è presa così com'è dalla tabella della pagina iniziale"
+        },
+        "fr": {
+          "name": "note limites du modèle du gain par méthode Delphi pour information biaisée",
+          "description": "une chaîne de trois parts considérées comme indépendantes ; le gain est le gain annuel une fois la méthode utilisée et ne compte pas les années jusque-là ; la plus grande précision des estimations du panel est prise comme la part de la perte évitée ; aucun coût des consultations, aucun retard des décisions urgentes et aucun biais d'un panel dont les experts partagent le même point de vue ; la perte potentielle de l'information biaisée est reprise telle quelle du tableau de la page d'accueil"
+        },
+        "es": {
+          "name": "nota límites del modelo de la ganancia por método Delphi para información sesgada",
+          "description": "una cadena de tres partes que se consideran independientes; la ganancia es la ganancia anual una vez que se usa el método y no cuenta los años hasta entonces; la mayor precisión de las estimaciones del panel se toma como la parte de la pérdida que se evita; sin coste de las consultas, sin retraso de las decisiones urgentes y sin sesgo de un panel cuyos expertos comparten la misma visión; la pérdida potencial de la información sesgada se toma tal cual de la tabla de la página de inicio"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益模型局限注释",
+          "description": "一条由三个份额组成的链，三者被视为相互独立；增益是该方法投入使用后的年度增益，不计算此前的年份；专家小组估计的更高准确性被视为所避免损失的份额；未计入咨询的成本、紧急决策的延误以及专家观点相同的小组的偏差；有偏信息的潜在损失直接取自首页表格"
+        },
+        "ar": {
+          "name": "ملاحظة حدود النموذج لكسب طريقة دلفي في معلومات متحيزة",
+          "description": "سلسلة واحدة من ثلاث حصص تُعدّ مستقلة؛ الكسب هو الكسب السنوي بعد استخدام الطريقة ولا يحتسب السنوات حتى ذلك الحين؛ تُعدّ الدقة الأعلى لتقديرات الفريق حصةَ الخسارة المتجنَّبة؛ لا تُحتسب تكلفة الاستشارات ولا تأخير القرارات العاجلة ولا تحيز فريق يتشارك خبراؤه الرأي نفسه؛ تؤخذ الخسارة المحتملة للمعلومات المتحيزة من جدول الصفحة الرئيسية كما هي"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information note model limits label",
       "description": "Model limits",
       "from": "Delphi method gain for biased information note model limits",
       "verb": "has a",
-      "to": "calculator label"
+      "to": "calculator label",
+      "translations": {
+        "de": {
+          "name": "Beschriftung der Anmerkung Grenzen des Modells des Gewinns durch Delphi-Methode bei einseitiger Information",
+          "description": "Grenzen des Modells"
+        },
+        "it": {
+          "name": "etichetta della nota limiti del modello del guadagno da metodo Delphi per informazione distorta",
+          "description": "Limiti del modello"
+        },
+        "fr": {
+          "name": "libellé de la note limites du modèle du gain par méthode Delphi pour information biaisée",
+          "description": "Limites du modèle"
+        },
+        "es": {
+          "name": "etiqueta de la nota límites del modelo de la ganancia por método Delphi para información sesgada",
+          "description": "Límites del modelo"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益模型局限注释标签",
+          "description": "模型局限"
+        },
+        "ar": {
+          "name": "تسمية ملاحظة حدود النموذج لكسب طريقة دلفي في معلومات متحيزة",
+          "description": "حدود النموذج"
+        }
+      }
     },
     {
       "name": "Delphi method gain for biased information note model limits order",
       "from": "Delphi method gain for biased information note model limits",
       "verb": "is follower of",
-      "to": "Delphi method gain for biased information note literature"
+      "to": "Delphi method gain for biased information note literature",
+      "translations": {
+        "de": {
+          "name": "Reihenfolge der Anmerkung Grenzen des Modells des Gewinns durch Delphi-Methode bei einseitiger Information"
+        },
+        "it": {
+          "name": "ordine della nota limiti del modello del guadagno da metodo Delphi per informazione distorta"
+        },
+        "fr": {
+          "name": "ordre de la note limites du modèle du gain par méthode Delphi pour information biaisée"
+        },
+        "es": {
+          "name": "orden de la nota límites del modelo de la ganancia por método Delphi para información sesgada"
+        },
+        "zh": {
+          "name": "德尔菲法对有偏信息的增益模型局限注释顺序"
+        },
+        "ar": {
+          "name": "ترتيب ملاحظة حدود النموذج لكسب طريقة دلفي في معلومات متحيزة"
+        }
+      }
     }
   ],
   "formulas": [
@@ -784,14 +2346,66 @@
         "Delphi method effect",
         "Delphi method reach",
         "Delphi method usage"
-      ]
+      ],
+      "translations": {
+        "de": {
+          "name": "Formel der Verlustreduktion der Delphi-Methode",
+          "description": "der Anteil des potenziellen Verlusts durch einseitige Information, den die Delphi-Methode vermeidet: der Teil des Verlusts aus Entscheidungen, die Fachleute beurteilen können, mal der Anteil davon, den eine Delphi-Befragung vermeidet, mal der Anteil dieser Entscheidungen, die die Methode nutzen"
+        },
+        "it": {
+          "name": "formula della riduzione della perdita del metodo Delphi",
+          "description": "la quota della perdita potenziale dell'informazione distorta che il metodo Delphi evita: la parte della perdita derivante da decisioni che gli esperti possono valutare per la quota di essa che una consultazione Delphi evita per la quota di queste decisioni che usano il metodo"
+        },
+        "fr": {
+          "name": "formule de la réduction de la perte de la méthode Delphi",
+          "description": "la part de la perte potentielle de l'information biaisée que la méthode Delphi évite : la part de la perte issue de décisions que des experts peuvent juger fois la part de celle-ci qu'une consultation Delphi évite fois la part de ces décisions qui utilisent la méthode"
+        },
+        "es": {
+          "name": "fórmula de la reducción de la pérdida por el método Delphi",
+          "description": "la parte de la pérdida potencial de la información sesgada que el método Delphi evita: la parte de la pérdida procedente de decisiones que los expertos pueden juzgar por la parte de ella que una consulta Delphi evita por la parte de estas decisiones que usan el método"
+        },
+        "zh": {
+          "name": "德尔菲法损失削减公式",
+          "description": "德尔菲法所避免的有偏信息潜在损失的份额：来自专家能够判断的决策的那部分损失，乘以德尔菲咨询所避免的其中份额，再乘以使用该方法的这些决策的份额"
+        },
+        "ar": {
+          "name": "صيغة تخفيض الخسارة بطريقة دلفي",
+          "description": "حصة الخسارة المحتملة للمعلومات المتحيزة التي تتجنبها طريقة دلفي: جزء الخسارة الناتج عن قرارات يستطيع الخبراء الحكم عليها مضروبًا في الحصة منه التي تتجنبها استشارة دلفي مضروبةً في حصة هذه القرارات التي تستخدم الطريقة"
+        }
+      }
     },
     {
       "name": "Delphi method gain formula",
       "description": "the potential gain of the Delphi method in trillion EUR per year: the potential loss of biased information times the share of it that the Delphi method avoids, so that the gain is never bigger than the loss",
       "expression": "\"potential gain\",\"trillion\",\"EUR\" = \"potential loss\" * \"Delphi method loss reduction\"",
       "latex": "\\text{potential gain} = \\text{potential loss} \\cdot \\text{Delphi method loss reduction}",
-      "assigned_word": "Delphi method loss reduction"
+      "assigned_word": "Delphi method loss reduction",
+      "translations": {
+        "de": {
+          "name": "Formel des Gewinns der Delphi-Methode",
+          "description": "der potenzielle Gewinn der Delphi-Methode in Billionen EUR pro Jahr: der potenzielle Verlust durch einseitige Information mal der Anteil davon, den die Delphi-Methode vermeidet, sodass der Gewinn nie größer ist als der Verlust"
+        },
+        "it": {
+          "name": "formula del guadagno del metodo Delphi",
+          "description": "il guadagno potenziale del metodo Delphi in mila miliardi di EUR all'anno: la perdita potenziale dell'informazione distorta moltiplicata per la quota che il metodo Delphi ne evita, così che il guadagno non è mai maggiore della perdita"
+        },
+        "fr": {
+          "name": "formule du gain de la méthode Delphi",
+          "description": "le gain potentiel de la méthode Delphi en billions d'EUR par an : la perte potentielle de l'information biaisée multipliée par la part de celle-ci que la méthode Delphi évite, de sorte que le gain n'est jamais supérieur à la perte"
+        },
+        "es": {
+          "name": "fórmula de la ganancia del método Delphi",
+          "description": "la ganancia potencial del método Delphi en billones de EUR al año: la pérdida potencial de la información sesgada por la parte de ella que el método Delphi evita, de modo que la ganancia nunca es mayor que la pérdida"
+        },
+        "zh": {
+          "name": "德尔菲法增益公式",
+          "description": "德尔菲法的潜在增益，单位为每年万亿 EUR：有偏信息的潜在损失乘以德尔菲法所避免的份额，因此增益永远不会大于损失"
+        },
+        "ar": {
+          "name": "صيغة كسب طريقة دلفي",
+          "description": "الكسب المحتمل لطريقة دلفي بتريليون EUR سنويًا: الخسارة المحتملة للمعلومات المتحيزة مضروبةً في الحصة التي تتجنبها طريقة دلفي منها، بحيث لا يتجاوز الكسب الخسارة أبدًا"
+        }
+      }
     }
   ],
   "sources": [
@@ -813,8 +2427,34 @@
     },
     {
       "name": "Rowe & Wright 2001",
-      "description": "Rowe, G., Wright, G. (2001) Expert Opinions in Forecasting: The Role of the Delphi Technique. In: Armstrong, J. S. (ed.) Principles of Forecasting, Springer. Summarizes the review of Rowe & Wright 1999: Delphi groups outperformed traditional groups by five studies to one with two ties, and the averaged first round or statistical groups by 12 studies to two with two ties.",
-      "doi": "10.1007/978-0-306-47630-3_7"
+      "description": "Rowe, G., Wright, G. (2001) Expert Opinions in Forecasting: The Role of the Delphi Technique. In: Armstrong, J. S. (ed.) Principles of Forecasting, Springer. Summarizes the review of Rowe & Wright 1999: Delphi groups outperformed traditional groups by five studies to one with one tie, and the averaged first round or statistical groups by 12 studies to two with two ties.",
+      "doi": "10.1007/978-0-306-47630-3_7",
+      "translations": {
+        "de": {
+          "name": "Rowe & Wright 2001",
+          "description": "Rowe, G., Wright, G. (2001) Expert Opinions in Forecasting: The Role of the Delphi Technique. In: Armstrong, J. S. (ed.) Principles of Forecasting, Springer. Fasst die Übersichtsarbeit von Rowe & Wright 1999 zusammen: Delphi-Gruppen schnitten besser ab als traditionelle Gruppen mit fünf Studien zu einer bei einem Unentschieden und besser als die gemittelte erste Runde oder statistische Gruppen mit 12 Studien zu zwei bei zwei Unentschieden."
+        },
+        "it": {
+          "name": "Rowe & Wright 2001",
+          "description": "Rowe, G., Wright, G. (2001) Expert Opinions in Forecasting: The Role of the Delphi Technique. In: Armstrong, J. S. (ed.) Principles of Forecasting, Springer. Riassume la rassegna di Rowe & Wright 1999: i gruppi Delphi hanno superato i gruppi tradizionali per cinque studi a uno con un pareggio, e la media del primo round o i gruppi statistici per 12 studi a due con due pareggi."
+        },
+        "fr": {
+          "name": "Rowe & Wright 2001",
+          "description": "Rowe, G., Wright, G. (2001) Expert Opinions in Forecasting: The Role of the Delphi Technique. In: Armstrong, J. S. (ed.) Principles of Forecasting, Springer. Résume la revue de Rowe & Wright 1999 : les groupes Delphi ont surpassé les groupes traditionnels par cinq études contre une avec une égalité, et la moyenne du premier tour ou les groupes statistiques par 12 études contre deux avec deux égalités."
+        },
+        "es": {
+          "name": "Rowe & Wright 2001",
+          "description": "Rowe, G., Wright, G. (2001) Expert Opinions in Forecasting: The Role of the Delphi Technique. In: Armstrong, J. S. (ed.) Principles of Forecasting, Springer. Resume la revisión de Rowe & Wright 1999: los grupos Delphi superaron a los grupos tradicionales por cinco estudios a uno con un empate, y a la media de la primera ronda o a los grupos estadísticos por 12 estudios a dos con dos empates."
+        },
+        "zh": {
+          "name": "Rowe & Wright 2001",
+          "description": "Rowe, G., Wright, G. (2001) Expert Opinions in Forecasting: The Role of the Delphi Technique. In: Armstrong, J. S. (ed.) Principles of Forecasting, Springer. 总结了 Rowe & Wright 1999 的综述：德尔菲小组优于传统小组的研究为五项对一项（另有一项持平），优于第一轮平均值或统计小组的研究为 12 项对两项（另有两项持平）。"
+        },
+        "ar": {
+          "name": "Rowe & Wright 2001",
+          "description": "Rowe, G., Wright, G. (2001) Expert Opinions in Forecasting: The Role of the Delphi Technique. In: Armstrong, J. S. (ed.) Principles of Forecasting, Springer. يلخص مراجعة Rowe & Wright 1999: تفوقت مجموعات دلفي على المجموعات التقليدية بخمس دراسات مقابل دراسة واحدة مع تعادل واحد، وعلى متوسط الجولة الأولى أو المجموعات الإحصائية بـ12 دراسة مقابل دراستين مع تعادلين."
+        }
+      }
     }
   ],
   "values": [
@@ -889,6 +2529,14 @@
         "Delphi method gain for biased information 2026"
       ],
       "description": "the assumed share of the loss of biased information that comes from decisions on questions that a panel of experts can judge; no measured share is known",
+      "translations": {
+        "de": {"description": "der angenommene Anteil des Verlusts durch einseitige Information, der aus Entscheidungen über Fragen stammt, die eine Expertengruppe beurteilen kann; ein gemessener Anteil ist nicht bekannt"},
+        "it": {"description": "la quota ipotizzata della perdita da informazione distorta che deriva da decisioni su questioni che un gruppo di esperti può giudicare; non è nota alcuna quota misurata"},
+        "fr": {"description": "la part supposée de la perte due à l'information biaisée qui provient de décisions sur des questions qu'un groupe d'experts peut juger ; aucune part mesurée n'est connue"},
+        "es": {"description": "la parte supuesta de la pérdida por información sesgada que procede de decisiones sobre cuestiones que un panel de expertos puede juzgar; no se conoce ninguna proporción medida"},
+        "zh": {"description": "有偏信息损失中来自专家小组能够判断的问题的决策的假设份额；没有已知的测量份额"},
+        "ar": {"description": "الحصة المفترضة من خسارة المعلومات المتحيزة الناتجة عن قرارات بشأن مسائل يمكن لفريق من الخبراء الحكم عليها؛ ولا تُعرف حصة مقيسة"}
+      },
       "number": 0.6
     },
     {
@@ -900,6 +2548,14 @@
       ],
       "source": "Rowe & Wright 1999",
       "description": "the assumed share of the reached loss that a Delphi consultation avoids; the review supports that Delphi groups are more accurate than traditional and statistical groups, but gives no effect size in percent",
+      "translations": {
+        "de": {"description": "der angenommene Anteil des erreichten Verlusts, den eine Delphi-Befragung vermeidet; die Übersichtsarbeit stützt, dass Delphi-Gruppen genauer sind als herkömmliche und statistische Gruppen, nennt aber keine Effektstärke in Prozent"},
+        "it": {"description": "la quota ipotizzata della perdita raggiunta che una consultazione Delphi evita; la rassegna conferma che i gruppi Delphi sono più accurati dei gruppi tradizionali e statistici, ma non indica alcuna dimensione dell'effetto in per cento"},
+        "fr": {"description": "la part supposée de la perte atteinte qu'une consultation Delphi évite ; la revue confirme que les groupes Delphi sont plus précis que les groupes traditionnels et statistiques, mais n'indique aucune taille d'effet en pour cent"},
+        "es": {"description": "la parte supuesta de la pérdida alcanzada que evita una consulta Delphi; la revisión respalda que los grupos Delphi son más precisos que los grupos tradicionales y estadísticos, pero no indica ningún tamaño del efecto en por ciento"},
+        "zh": {"description": "在可触及的损失中，德尔菲咨询所避免的假设份额；该综述支持德尔菲小组比传统小组和统计小组更准确，但没有给出以百分比表示的效应量"},
+        "ar": {"description": "الحصة المفترضة من الخسارة المشمولة التي تتجنبها استشارة دلفي؛ وتدعم المراجعة أن مجموعات دلفي أدق من المجموعات التقليدية والإحصائية، لكنها لا تذكر حجم أثر بالنسبة المئوية"}
+      },
       "number": 0.5
     },
     {
@@ -910,6 +2566,14 @@
         "Delphi method gain for biased information 2026"
       ],
       "description": "the assumed share of the reachable decisions that are prepared by a Delphi consultation; no measured usage is known",
+      "translations": {
+        "de": {"description": "der angenommene Anteil der erreichbaren Entscheidungen, die durch eine Delphi-Befragung vorbereitet werden; eine gemessene Nutzung ist nicht bekannt"},
+        "it": {"description": "la quota ipotizzata delle decisioni raggiungibili che sono preparate da una consultazione Delphi; non è noto alcun utilizzo misurato"},
+        "fr": {"description": "la part supposée des décisions atteignables qui sont préparées par une consultation Delphi ; aucune utilisation mesurée n'est connue"},
+        "es": {"description": "la parte supuesta de las decisiones alcanzables que se preparan mediante una consulta Delphi; no se conoce ningún uso medido"},
+        "zh": {"description": "在可触及的决策中，经德尔菲咨询准备的假设份额；没有已知的实测使用率"},
+        "ar": {"description": "الحصة المفترضة من القرارات الممكن شمولها التي يجري التحضير لها باستشارة دلفي؛ ولا يُعرف استخدام مقيس"}
+      },
       "number": 0.5
     },
     {
@@ -921,6 +2585,14 @@
         "Delphi method gain for biased information 2026"
       ],
       "description": "the potential loss of the biased information row of the start page table: the world GDP of 110.047109 trillion EUR times the annual loss share of 0.7884 percent of the loss calculator of biased information (problem_biased_information.json)",
+      "translations": {
+        "de": {"description": "der potenzielle Verlust der Zeile einseitige Information in der Tabelle der Startseite: das Welt-BIP von 110,047109 Billionen EUR mal den jährlichen Verlustanteil von 0,7884 Prozent des Verlustrechners der einseitigen Information (problem_biased_information.json)"},
+        "it": {"description": "la perdita potenziale della riga informazione distorta della tabella della pagina iniziale: il PIL mondiale di 110,047109 migliaia di miliardi di EUR moltiplicato per la quota di perdita annua dello 0,7884 per cento del calcolatore della perdita da informazione distorta (problem_biased_information.json)"},
+        "fr": {"description": "la perte potentielle de la ligne information biaisée du tableau de la page d'accueil : le PIB mondial de 110,047109 billions d'EUR multiplié par la part de perte annuelle de 0,7884 pour cent du calculateur de la perte due à l'information biaisée (problem_biased_information.json)"},
+        "es": {"description": "la pérdida potencial de la fila información sesgada de la tabla de la página de inicio: el PIB mundial de 110,047109 billones de EUR multiplicado por la proporción de pérdida anual del 0,7884 por ciento de la calculadora de la pérdida por información sesgada (problem_biased_information.json)"},
+        "zh": {"description": "首页表格中有偏信息一行的潜在损失：世界 GDP 110.047109 万亿 EUR 乘以有偏信息损失计算器得出的 0.7884% 年度损失份额（problem_biased_information.json）"},
+        "ar": {"description": "الخسارة المحتملة لصف المعلومات المتحيزة في جدول الصفحة الرئيسية: الناتج المحلي الإجمالي العالمي البالغ 110.047109 تريليون EUR مضروبًا في حصة الخسارة السنوية البالغة 0.7884 في المئة من حاسبة خسارة المعلومات المتحيزة (problem_biased_information.json)"}
+      },
       "number": 0.867611
     }
   ],

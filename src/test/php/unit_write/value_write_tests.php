@@ -46,10 +46,12 @@ include_once paths::SHARED . 'json_fields.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\group\group;
 use Zukunft\ZukunftCom\main\php\cfg\import\import;
+use Zukunft\ZukunftCom\main\php\cfg\log\change_log_list;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_values_big;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_values_norm;
 use Zukunft\ZukunftCom\main\php\cfg\log\change_values_prime;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\value\value;
 use Zukunft\ZukunftCom\main\php\cfg\value\value_list;
@@ -538,6 +540,11 @@ class value_write_tests
         $target = self::NUMBER_ADD;
         $t->assert(', value->load the value previous updated for "' . $phr_grp->name() . '" by user "' . $t->usr2->name . '"', $result, $target, $t::TIMEOUT_LIMIT_DB_MULTI);
 
+        // the delete gives a value that another user has changed to this user
+        $own_val = new value($t->usr1);
+        $own_val->load_by_id($added_val_id, $msg);
+        $t->write_multi_owner($own_val, 'the value of ' . $phr_grp->name());
+
         // test adding a value
         // if the word is not used, the user can add or remove words
         // if a value is used adding another word should create a new value
@@ -701,6 +708,8 @@ class value_write_tests
         $t->assert($test_name, $known_val->number(), values::SAMPLE_INT);
         $msg->reset();
 
+        $this->run_del_owner_change($t);
+
         // cleanup - the values of this test first, because a test word that a value uses is only excluded and not
         // deleted by the word cleanup below (see word::used_by_data)
         $t->cleanup_test_values($val_ids, $msg);
@@ -711,6 +720,57 @@ class value_write_tests
         // test if there are any test leftovers in the database and report which
         $t->check_cleanup($msg, library::class_to_name(value::class));
 
+    }
+
+    /**
+     * the owner removes a value that another user has changed, so the other user becomes the owner with the own number
+     * as the standard; public to run it also alone from the selected tests
+     *
+     * @param test_cleanup $t the test environment with the test users
+     * @return void
+     */
+    function run_del_owner_change(test_cleanup $t): void
+    {
+        $t_db = new test_db_load($t);
+        $msg = new user_message($t->usr1);
+        $chk_msg = new user_message($t->usr1);
+        $usr2_msg = new user_message($t->usr2);
+        $t->subheader('db write value delete by the owner');
+
+        $t_db->test_word($msg, word_names::TEST_ADD);
+        $val = $t_db->test_value([word_names::TEST_ADD, word_names::INHABITANTS, word_names::YEAR_2020], self::NUMBER_ADD);
+        $val_id = $val->id();
+        $t->test_val_ids[] = $val_id;
+        $val_usr2 = new value($t->usr2);
+        $val_usr2->load_by_id($val_id, $usr2_msg);
+        $val_usr2->set_number(self::NUMBER_CHANGED);
+        $val_usr2->save($usr2_msg);
+
+        $test_name = 'the owner removes a value that another user has changed';
+        $val->del($msg);
+        $t->assert_msg($test_name, $msg, $t::TIMEOUT_LIMIT_DB_MULTI);
+        $test_name = '... is removed for the owner';
+        $val_chk = new value($t->usr1);
+        $removed = ($val_chk->load_by_id($val_id, $chk_msg) == 0 or $val_chk->is_excluded() === true);
+        $t->assert_true($test_name, $removed);
+        $test_name = '... and the second user is the owner';
+        $val_std = new value($t->usr1);
+        $val_std->load_standard($val_id, $chk_msg);
+        $t->assert($test_name, $val_std->owner_id(), $t->usr2->id, $t::TIMEOUT_LIMIT_DB, $msg->all_message_text());
+        $test_name = '... whose number is the standard';
+        $t->assert($test_name, $val_std->number(), self::NUMBER_CHANGED);
+        $test_name = '... and who still sees the number';
+        $val_left = new value($t->usr2);
+        $val_left->load_by_id($val_id, $usr2_msg);
+        $t->assert($test_name, $val_left->number(), self::NUMBER_CHANGED);
+
+        // negative: the first user has excluded the value, so no other user uses it any more
+        $test_name = 'the value is deleted if also the second user removes it';
+        $val_left->del($usr2_msg);
+        $val_gone = new value($t->usr_system);
+        $val_gone->load_by_id($val_id, $chk_msg);
+        $t->assert_false($test_name, $val_gone->is_saved());
+        $t->cleanup_change_log_of_deleted([$val]);
     }
 
     function create_test_values(test_cleanup|a_selected_test $t): void

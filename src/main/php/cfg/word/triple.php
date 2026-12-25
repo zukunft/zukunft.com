@@ -116,6 +116,7 @@ include_once paths::MODEL_WORD . 'word_db.php';
 //include_once paths::MODEL_WORD . 'word_list.php';
 include_once paths::SHARED_ENUM . 'change_actions.php';
 include_once paths::SHARED_ENUM . 'change_tables.php';
+include_once paths::SHARED_ENUM . 'foaf_direction.php';
 include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_HELPER . 'CombineObject.php';
@@ -180,6 +181,7 @@ use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\const\views as views_shared;
 use Zukunft\ZukunftCom\main\php\shared\enum\change_actions;
 use Zukunft\ZukunftCom\main\php\shared\enum\change_tables;
+use Zukunft\ZukunftCom\main\php\shared\enum\foaf_direction;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\helper\CombineObject;
@@ -231,6 +233,10 @@ class triple extends sandbox_link_named
     }
     // the generated name based on the linked objects and saved in the database for faster searching
     private ?string $name_generated;
+
+    // the plural of the name, like the plural of a word
+    // TODO Prio 2 move to language forms
+    public ?string $plural = null;
 
     // to select single triple used by the system without using the type that can potentially select more than one triple
     public ?string $code_id;
@@ -345,6 +351,7 @@ class triple extends sandbox_link_named
         $this->set_name(null);
         $this->name_given = null;
         $this->name_generated = null;
+        $this->plural = null;
         $this->weight = null;
         $this->condition_id = null;
         $this->code_id = null;
@@ -394,15 +401,17 @@ class triple extends sandbox_link_named
         // the mapping continues by the result of the parent and not by the id (rule "Explicit is better than implicit")
         $result = parent::row_mapper_sandbox($db_row, $msg, $load_std, $allow_usr_protect, $id_fld, $name_fld, $type_fld);
         if ($result) {
+            // the empty from phrase of a unit triple such as "m/s" comes as the string 0, which is no phrase id
+            // like a null (same as api_mapper)
             if (array_key_exists(triple_fields::FLD_FROM, $db_row)) {
                 $phr_id = $db_row[triple_fields::FLD_FROM];
-                if ($phr_id != null) {
+                if ($phr_id != null and $phr_id != 0) {
                     $this->get_from()->set_obj_from_id($phr_id);
                 }
             }
             if (array_key_exists(triple_fields::FLD_TO, $db_row)) {
                 $phr_id = $db_row[triple_fields::FLD_TO];
-                if ($phr_id != null) {
+                if ($phr_id != null and $phr_id != 0) {
                     $this->get_to()->set_obj_from_id($phr_id);
                 }
             }
@@ -421,6 +430,9 @@ class triple extends sandbox_link_named
             }
             if (array_key_exists(triple_fields::FLD_NAME_AUTO, $db_row)) {
                 $this->set_name_generated($db_row[triple_fields::FLD_NAME_AUTO]);
+            }
+            if (array_key_exists(triple_fields::FLD_PLURAL, $db_row)) {
+                $this->plural = $db_row[triple_fields::FLD_PLURAL];
             }
             if (array_key_exists(fields::FLD_CODE_ID, $db_row)) {
                 $this->set_code_id_db($db_row[fields::FLD_CODE_ID]);
@@ -486,13 +498,11 @@ class triple extends sandbox_link_named
         }
 
         // TODO Prio 2 move plural to language forms
-        /*
         if (array_key_exists(json_fields::PLURAL, $api_json)) {
             if ($api_json[json_fields::PLURAL] <> '') {
-                $this->set_plural($api_json[json_fields::PLURAL]);
+                $this->plural = $api_json[json_fields::PLURAL];
             }
         }
-        */
         if (array_key_exists(json_fields::VIEW, $api_json)) {
             $msk = new view($this->get_user());
             $id = $api_json[json_fields::VIEW];
@@ -532,6 +542,11 @@ class triple extends sandbox_link_named
         }
         if (key_exists(json_fields::TYPE_NAME, $in_ex_json)) {
             $this->type_id = $sys->typ_lst->phr_typ->id($in_ex_json[json_fields::TYPE_NAME]);
+        }
+        if (key_exists(json_fields::PLURAL, $in_ex_json)) {
+            if ($in_ex_json[json_fields::PLURAL] <> '') {
+                $this->plural = $in_ex_json[json_fields::PLURAL];
+            }
         }
         if (key_exists(json_fields::EX_FROM, $in_ex_json)) {
             $value = $in_ex_json[json_fields::EX_FROM];
@@ -934,6 +949,10 @@ class triple extends sandbox_link_named
                 } elseif ($vars[json_fields::NAME] == '') {
                     $vars[json_fields::NAME] = $this->generate_name();
                 }
+                // only sent if set, so that the frontend guesses the plural of the default language
+                if ($this->plural <> '') {
+                    $vars[json_fields::PLURAL] = $this->plural;
+                }
                 // the weight and the condition are only sent if set, because the triple default
                 // view shows a field of a triple only if the triple uses it (see show_weight)
                 if ($this->weight != null) {
@@ -1180,6 +1199,9 @@ class triple extends sandbox_link_named
 
         if ($this->name_ex_generated() <> '') {
             $vars[json_fields::NAME] = $this->name_ex_generated();
+        }
+        if ($this->plural <> '') {
+            $vars[json_fields::PLURAL] = $this->plural;
         }
         if ($this->description <> '') {
             $vars[json_fields::DESCRIPTION] = $this->description;
@@ -1506,6 +1528,34 @@ class triple extends sandbox_link_named
     {
         parent::set_translation($trl);
         $this->name_given = $trl->name;
+        $this->plural = $trl->plural;
+    }
+
+    /**
+     * @return array the json fields of the texts of a triple that can be translated, which includes the plural
+     */
+    function translation_fields(): array
+    {
+        return array_merge(parent::translation_fields(), [json_fields::PLURAL]);
+    }
+
+    /**
+     * @return array the database fields of the texts of a triple that can be translated, which includes the plural
+     */
+    function translation_db_fields(): array
+    {
+        return array_merge(parent::translation_db_fields(), [triple_fields::FLD_PLURAL]);
+    }
+
+    /**
+     * @param array $db_row a row of load_sql_translations
+     * @return translation the texts of the row including the plural
+     */
+    function translation_from_row(array $db_row): translation
+    {
+        $trl = parent::translation_from_row($db_row);
+        $trl->plural = $db_row[triple_fields::FLD_PLURAL];
+        return $trl;
     }
 
     /**
@@ -1519,9 +1569,13 @@ class triple extends sandbox_link_named
             // use the updated generated name or the generated name loaded from the database
             $this->name_generated = $name_generated;
         } else {
-            // worst case use null
             $this->name_generated = null;
-            log_warning('No name found for triple ' . $this->id());
+            // only an info, which the default log level does not write, because e.g. a triple with a given name
+            // is saved without a generated name;
+            // with the name and not dsp_id, whose user would split the gap in the data into one entry per user;
+            // the generated name of a list is not known here, because the list maps the phrase names after the triple
+            // TODO Prio 3 review: the info declares a missing generated name a normal case (coding.md "no exception")
+            log_info('No generated name found for triple "' . $this->name(true) . '" (' . $this->id() . ')');
         }
     }
 
@@ -1963,6 +2017,9 @@ class triple extends sandbox_link_named
         if ($std_obj->name_generated !== $this->name_generated) {
             $result->name_generated = $this->name_generated;
         }
+        if ($std_obj->plural !== $this->plural) {
+            $result->plural = $this->plural;
+        }
 
         if ($std_obj->weight !== $this->weight) {
             $result->weight = $this->weight;
@@ -2028,6 +2085,9 @@ class triple extends sandbox_link_named
             }
             if ($this->name_generated === null and $trp->name_generated != '') {
                 $this->name_generated = $trp->name_generated;
+            }
+            if ($this->plural === null and $trp->plural != null) {
+                $this->plural = $trp->plural;
             }
 
             // fill the parameters
@@ -2185,7 +2245,7 @@ class triple extends sandbox_link_named
     {
         // the name in the language of the request like a word (sandbox::load_by_name_in_language)
         $result = $this->load_by_name_in_language($name, $msg->lan_id, $msg);
-        // the generated name in a language is not in the database (docs/llm/log/2026-12-09_language_L4d.md)
+        // the generated name in a language is not in the database (docs/llm/dev-log/2026-12-09_language_L4d.md)
         if ($result == 0 and $msg->lan_id != languages::DEFAULT_ID) {
             $result = $this->load_by_name_generated_in_language($name, $msg);
         }
@@ -2305,7 +2365,7 @@ class triple extends sandbox_link_named
     /**
      * set the generated name in the language of the request, if the row of a statement in a language has no
      * given name, neither in the language nor in the default language, because a given name without translation
-     * is shown as it is and reported by row_mapper_sandbox (docs/llm/log/2026-12-08_language_L3b.md)
+     * is shown as it is and reported by row_mapper_sandbox (docs/llm/dev-log/2026-12-08_language_L3b.md)
      * a translated name always sets the given name of the row of the language (triple::set_translation), so a
      * row of the language that translates only the description still gets the generated name in the language
      * the from and to are in the language, because reload_generated_name has loaded them with the message of
@@ -2913,6 +2973,7 @@ class triple extends sandbox_link_named
         }
         $this->diff_field_msg($msg, verb_db::FLD_ID, $this->get_verb_id(), $obj->get_verb_id());
         $this->diff_field_msg($msg, triple_fields::FLD_NAME_GIVEN, $this->name_given(), $obj->name_given());
+        $this->diff_field_msg($msg, triple_fields::FLD_PLURAL, $this->plural, $obj->plural);
         $this->diff_field_msg($msg, triple_fields::FLD_WIGHT, $this->weight, $obj->weight);
         $this->diff_field_msg($msg, fields::FLD_USAGE, $this->get_usage(), $obj->get_usage());
         $this->diff_field_msg($msg, fields::FLD_IMPACT, $this->get_impact(), $obj->get_impact());
@@ -2937,6 +2998,11 @@ class triple extends sandbox_link_named
         }
         if ($this->name_given != null) {
             if ($this->name_given != $db_obj->name_given) {
+                $result = true;
+            }
+        }
+        if ($this->plural != null) {
+            if ($this->plural != $db_obj->plural) {
                 $result = true;
             }
         }
@@ -3187,6 +3253,7 @@ class triple extends sandbox_link_named
 
     /**
      * the values and results first, because they are lost by a delete
+     * the data that the deleting user has excluded counts too, because other users may still use it
      *
      * @param user_message $msg to enrich with problems and suggested solutions
      * @return bool true if a value, a result, a formula or another triple uses this triple, false for a triple without id
@@ -3199,7 +3266,7 @@ class triple extends sandbox_link_named
         }
         $phr = $this->phrase();
         $val_lst = new value_list($this->get_user());
-        $val_lst->load_by_phr($phr, $msg, 1);
+        $val_lst->load_by_phr($phr, $msg, 1, 0, true);
         $used = !$val_lst->is_empty();
         if (!$used) {
             $res_lst = new result_list($this->get_user());
@@ -3209,15 +3276,15 @@ class triple extends sandbox_link_named
         if (!$used) {
             // a formula linked to the triple or a formula expression that names it
             $frm_lst = new formula_list($this->get_user());
-            $frm_lst->load_by_phr($phr, $msg);
+            $frm_lst->load_by_phr($phr, $msg, true);
             $frm_ref_lst = new formula_list($this->get_user());
-            $frm_ref_lst->load_by_triple_ref($this, $msg);
+            $frm_ref_lst->load_by_triple_ref($this, $msg, true);
             $used = (!$frm_lst->is_empty() or !$frm_ref_lst->is_empty());
         }
         if (!$used) {
             // a triple with this triple as from or to
             $trp_lst = new triple_list($this->get_user());
-            $trp_lst->load_by_phr($phr, $msg);
+            $trp_lst->load_by_phr($phr, $msg, null, foaf_direction::BOTH, true);
             $used = !$trp_lst->is_empty();
         }
         return $used;
@@ -3414,8 +3481,9 @@ class triple extends sandbox_link_named
     {
         $sim = parent::get_similar($msg);
 
-        // check if the opposite triple already exists and if yes, ask for confirmation
-        if ($this->id() == 0 and $this->needs_reverse_check()) {
+        // check if the opposite triple already exists and if yes, ask for confirmation;
+        // a triple without verb has no opposite to check
+        if ($this->id() == 0 and $this->has_verb() and $this->needs_reverse_check()) {
             log_debug('check if a new triple for "' . $this->get_from()->name() . '" and "' . $this->get_to()->name() . '" needs to be created');
             // check if the reverse triple is already in the database
             $db_chk_rev = $this->clone_reset();
@@ -3528,6 +3596,7 @@ class triple extends sandbox_link_named
                 verb_db::FLD_ID,
                 triple_fields::FLD_NAME_GIVEN,
                 triple_fields::FLD_NAME_AUTO,
+                triple_fields::FLD_PLURAL,
                 triple_fields::FLD_WIGHT,
                 triple_fields::FLD_COND_ID,
                 fields::FLD_USAGE,
@@ -3761,6 +3830,7 @@ class triple extends sandbox_link_named
                 );
             }
         }
+        $lst->add_plural($this, $obj, $do_log, $table_id);
         if ($obj->weight !== $this->weight) {
             if ($do_log) {
                 $lst->add_field(

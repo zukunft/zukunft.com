@@ -189,7 +189,9 @@ class headless_browser
     }
 
     /**
-     * a copy of a page snapshot that loads the scripts of this checkout instead of the ones of the pod and the test scripts
+     * a copy of a page snapshot that loads the scripts, styles and images of this checkout instead of the ones of the pod
+     * and the test scripts, because the load event of the page, which starts a case, waits for every file of the page,
+     * so a slow pod would end a case before it has started
      *
      * @param string $html the html code of the page snapshot
      * @param string ...$scripts the paths of the scripts that act like a user in their order e.g. test_files::CALCULATOR_EDITOR_SCENARIOS
@@ -197,8 +199,9 @@ class headless_browser
      */
     function page_copy(string $html, string ...$scripts): string
     {
-        $local = preg_replace('#src="[^"]*' . preg_quote(files::SCRIPT_PATH, '#') . '#',
+        $scripted = preg_replace('#src="[^"]*' . preg_quote(files::SCRIPT_PATH, '#') . '#',
             'src="file://' . files::RESOURCE_PATH . 'script' . DIRECTORY_SEPARATOR, $html);
+        $local = preg_replace('#(src|href)="' . preg_quote(THIS_URL, '#') . '#', '$1="file://' . ROOT_PATH, $scripted);
         $tags = array_map(fn(string $script) => '<script src="file://' . $script . '"></script>', $scripts);
         $acted = str_replace('</body>', implode('', $tags) . '</body>', $local);
         $result = sys_get_temp_dir() . DIRECTORY_SEPARATOR . uniqid('headless_browser_page_') . test_files::HTML;

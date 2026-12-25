@@ -107,6 +107,14 @@
                                         add view
                                     </a>
                                 </li>
+                                <li class="menu-header">
+                                    import
+                                </li>
+                                <li>
+                                    <a href="http://localhost/http/view.php?m=145">
+                                        import json
+                                    </a>
+                                </li>
                             </ul>
                         </details>
                         <details class="lang-menu">
@@ -191,11 +199,11 @@
         </nav>
         <main class="main-container">
             <div class="row ">
-                <div class="col" style="min-width: 700px">
+                <div class="col" style="min-width: min(700px, 100%)">
                     <div class="formula-editor" id="formulaSelector">
                     </div>
                 </div>
-                <div class="col" style="min-width: 700px">
+                <div class="col" style="min-width: min(700px, 100%)">
                     <link rel="stylesheet" href="http://localhost/src/main/resources/style/formula_editor.css">
                     <div class="formula-editor" id="formulaEditor">
                     </div>
@@ -654,7 +662,8 @@
                                 },
                                 {
                                     "id": 352,
-                                    "name": "mayor",
+                                    "name": "major",
+                                    "description": "greater in importance, size or rank than others of the same kind; in the foreign exchange market the major currencies are the most traded ones",
                                     "type_code_id": "default"
                                 },
                                 {
@@ -671,7 +680,7 @@
                                 },
                                 {
                                     "id": 364,
-                                    "name": "htp",
+                                    "name": "HTP",
                                     "description": "the symbol used in formulas for happy time points",
                                     "type_code_id": "measure_unit",
                                     "type": "measure unit"
@@ -837,38 +846,38 @@
                                     "type": "time"
                                 },
                                 {
-                                    "id": 799,
+                                    "id": 798,
                                     "protection": "admin_protection",
                                     "name": "import",
                                     "description": "a good or service brought into one country from another."
                                 },
                                 {
-                                    "id": 806,
+                                    "id": 805,
                                     "protection": "admin_protection",
                                     "name": "phrase",
                                     "description": "a word or a triple, which selects or stores a value"
                                 },
                                 {
-                                    "id": 816,
+                                    "id": 815,
                                     "protection": "admin_protection",
                                     "name": "table"
                                 },
                                 {
-                                    "id": 820,
+                                    "id": 819,
                                     "protection": "admin_protection",
                                     "name": "value"
                                 },
                                 {
-                                    "id": 831,
+                                    "id": 830,
                                     "name": "storage"
                                 },
                                 {
-                                    "id": 888,
+                                    "id": 889,
                                     "name": "top",
                                     "description": "the highest part or group"
                                 },
                                 {
-                                    "id": 889,
+                                    "id": 890,
                                     "name": "bottom",
                                     "description": "the lowest part or group"
                                 },
@@ -2197,16 +2206,16 @@
                                 },
                                 {
                                     "id": 302,
-                                    "name": "mayor column (system)",
+                                    "name": "major column (system)",
                                     "description": "keyword for columns that should be shown in a table even if the screen is small",
                                     "from": "column (system)",
                                     "verb": "can be",
-                                    "to": "mayor"
+                                    "to": "major"
                                 },
                                 {
                                     "id": 348,
-                                    "name": "htp is symbol for happy time points",
-                                    "from": "htp",
+                                    "name": "HTP is symbol for happy time points",
+                                    "from": "HTP",
                                     "verb": "is symbol for",
                                     "to": "happy time points"
                                 },
@@ -2378,8 +2387,8 @@
                                 },
                                 {
                                     "id": 1388,
-                                    "name": "htp is an acronym for happy time point",
-                                    "from": "htp",
+                                    "name": "HTP is an acronym for happy time point",
+                                    "from": "HTP",
                                     "verb": "is an acronym for",
                                     "to": "happy time point"
                                 },
@@ -2402,9 +2411,9 @@
                                 },
                                 {
                                     "id": 1397,
-                                    "name": "htp per tonne",
+                                    "name": "HTP per tonne",
                                     "type": "measure unit",
-                                    "from": "htp",
+                                    "from": "HTP",
                                     "verb": "per",
                                     "to": "tonne"
                                 },
@@ -2469,7 +2478,7 @@
                                     "description": "the table column 'consumption mix' with the figures of the comparison without the displacement concept, shown on every screen",
                                     "from": "consumption mix",
                                     "verb": "can be",
-                                    "to": "mayor column (system)"
+                                    "to": "major column (system)"
                                 },
                                 {
                                     "id": 3039,
@@ -6008,6 +6017,20 @@
                                     "from": "PV installation detail column consumption mix",
                                     "verb": "with",
                                     "to": "gram per kWh"
+                                },
+                                {
+                                    "id": 12797,
+                                    "name": "China (country)",
+                                    "from": "China",
+                                    "verb": "is a",
+                                    "to": "country"
+                                },
+                                {
+                                    "id": 12798,
+                                    "name": "India (country)",
+                                    "from": "India",
+                                    "verb": "is a",
+                                    "to": "country"
                                 }
                             ],
                             "formulas": [
@@ -6088,8 +6111,8 @@
                                     "id": 169,
                                     "name": "welfare gain",
                                     "type_code_id": "default",
-                                    "expression": "\"potential gain\" = \"avoided emission\" * \"htp per tonne\"",
-                                    "latex": "\\text{potential gain} = \\text{avoided emission} \\cdot \\text{htp per tonne}",
+                                    "expression": "\"potential gain\" = \"avoided emission\" * \"HTP per tonne\"",
+                                    "latex": "\\text{potential gain} = \\text{avoided emission} \\cdot \\text{HTP per tonne}",
                                     "assigned_word": "avoided emission",
                                     "impact": null
                                 },
@@ -11891,7 +11914,7 @@
                     <script src="http://localhost/src/main/resources/script/formula_editor.js">
                     </script>
                 </div>
-                <div class="col" style="min-width: 700px">
+                <div class="col" style="min-width: min(700px, 100%)">
                     <div class="formula-editor" id="formulaCompare">
                     </div>
                 </div>
@@ -11904,7 +11927,7 @@
                     About
                 </a>
                 &middot;
-                <a href="http://localhost/http/privacy_policy.html">
+                <a href="http://localhost/http/docs.php?doc=privacy_policy">
                     Privacy Policy
                 </a>
                 &middot; 

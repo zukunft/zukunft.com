@@ -40,6 +40,7 @@ include_once paths::DB . 'sql_db.php';
 include_once paths::MODEL_HELPER . 'db_cache_db.php';
 include_once paths::MODEL_PHRASE . 'phrase_list.php';
 include_once paths::MODEL_RESULT . 'result_list.php';
+include_once paths::MODEL_USER . 'user_db.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::MODEL_VALUE . 'value_list.php';
 include_once paths::SHARED_TYPES . 'db_cache_statuum.php';
@@ -57,6 +58,7 @@ include_once paths::SHARED_TYPES . 'db_cache_types.php';
 include_once paths::SHARED_CONST . 'triples.php';
 include_once paths::SHARED_CONST . 'views.php';
 include_once paths::SHARED_ENUM . 'foaf_direction.php';
+include_once paths::SHARED_ENUM . 'languages.php';
 
 use Zukunft\ZukunftCom\main\php\api\ui_config;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
@@ -66,6 +68,7 @@ use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache_db;
 use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache_page;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\cfg\result\result_list;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\value\value_list;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple;
@@ -73,6 +76,7 @@ use Zukunft\ZukunftCom\main\php\shared\api;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\enum\foaf_direction;
+use Zukunft\ZukunftCom\main\php\shared\enum\languages;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
@@ -150,6 +154,19 @@ class db_cache_tests
         $cac_page = new db_cache_page();
         $t->assert_sql_by_id($sc, $cac_page);
 
+        // sql to load one cached html page by the url
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $cac_page->load_sql_by_url($sc, test_db_caches::PAGE_URL);
+        $t->assert_qp($qp, $sc->db_type);
+        $sc->reset(sql_db::MYSQL);
+        $qp = $cac_page->load_sql_by_url($sc, test_db_caches::PAGE_URL);
+        $t->assert_qp($qp, $sc->db_type);
+
+        // ... and by the cache user of the database, which only postgres has
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $cac_page->load_sql_by_url($sc, test_db_caches::PAGE_URL, db_cache_page::EXT_PUBLIC);
+        $t->assert_qp($qp, $sc->db_type);
+
         // sql to load the cache of one type e.g. the system types that are the same for all users
         $cac = new db_cache($t->usr1);
         $sc->reset(sql_db::POSTGRES);
@@ -203,6 +220,17 @@ class db_cache_tests
         $db_cache_db = $cac->clone_reset();
         $t->assert_sql_update($sc, $cac, $db_cache_db);
         $t->assert_sql_delete($sc, $cac);
+        $test_name = 'the user of a cache row is saved by the id and not by the name';
+        $cac_usr = clone $cac;
+        $cac_usr->usr = $t->usr1;
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $cac_usr->sql_update($sc, $cac, $msg);
+        $t->assert($test_name, json_encode($qp->par), json_encode([$cac->id(), $t->usr1->id(), $cac->id()]));
+        $test_name = '... but a cache row that is used for all users has no user';
+        $cac_usr->usr = null;
+        $sc->reset(sql_db::POSTGRES);
+        $qp = $cac_usr->sql_update($sc, $cac, $msg);
+        $t->assert($test_name, json_encode($qp->par), json_encode([$cac->id(), null, $cac->id()]));
 
         $t->subheader($ts . 'pages sql write');
         $cac_page = $t_db_cache->db_cache_page();
@@ -291,6 +319,8 @@ class db_cache_tests
         $test_name = 'an unchanged api message is not written again';
         $t->assert_null($test_name, $fvt_lst->get(db_cache_db::FLD_DATA, $msg, true)?->name);
 
+        $this->page_user_tests($t);
+
         $t->subheader($ts . 'age');
 
         // only a cache entry with data and a last update within the max cache age can be used
@@ -331,20 +361,20 @@ class db_cache_tests
         // the user is the end of the key like of a personal page, so del_by_user drops it
         $test_name = 'the api key names the api, every parameter and the user';
         $par = [api::JSON_LIST_PHRASE_IDS => self::TV_PHRASE_IDS];
-        $cac_key = db_cache_page::api_key(result_list::class, $par, $t->usr1->id());
+        $cac_key = db_cache_page::api_key(result_list::class, $par, $t->usr1->id(), languages::DEFAULT_ID);
         $t->assert($test_name, $cac_key, self::TV_API_KEY . $t->usr1->id());
 
         $test_name = 'the api key of another user differs';
-        $cac_key_usr2 = db_cache_page::api_key(result_list::class, $par, $t->usr2->id());
+        $cac_key_usr2 = db_cache_page::api_key(result_list::class, $par, $t->usr2->id(), languages::DEFAULT_ID);
         $t->assert_not($test_name, $cac_key_usr2, $cac_key);
 
         $test_name = 'the api key of the value list names the value list api';
-        $cac_key_val = db_cache_page::api_key(value_list::class, $par, $t->usr1->id());
+        $cac_key_val = db_cache_page::api_key(value_list::class, $par, $t->usr1->id(), languages::DEFAULT_ID);
         $t->assert($test_name, $cac_key_val, self::TV_API_KEY_VALUE . $t->usr1->id());
 
         $test_name = 'a parameter cannot name another user, because the values are url encoded';
         $par = [api::JSON_LIST_PHRASE_IDS => self::TV_PHRASE_IDS_WITH_USER];
-        $cac_key = db_cache_page::api_key(result_list::class, $par, $t->usr1->id());
+        $cac_key = db_cache_page::api_key(result_list::class, $par, $t->usr1->id(), languages::DEFAULT_ID);
         $t->assert($test_name, $cac_key, self::TV_API_KEY_WITH_USER . $t->usr1->id());
 
         // the phrase list api has many selection parameters of which a request uses only a few
@@ -359,19 +389,19 @@ class db_cache_tests
             url_var::PATTERN => '',
             url_var::VERB => ''
         ];
-        $cac_key = db_cache_page::api_key(phrase_list::class, $par, $t->usr1->id());
+        $cac_key = db_cache_page::api_key(phrase_list::class, $par, $t->usr1->id(), languages::DEFAULT_ID);
         $t->assert($test_name, $cac_key, self::TV_API_KEY_PHRASE . $t->usr1->id());
 
         // e.g. the start view selects the related phrases of a system phrase by its code id in every language
         $test_name = '... but a code id is a used parameter that changes the key';
         $par_code_id = $par;
         $par_code_id[url_var::CODE_ID] = triples::SYSTEM_SORT_ORDER_CODE_ID;
-        $cac_key_code_id = db_cache_page::api_key(phrase_list::class, $par_code_id, $t->usr1->id());
+        $cac_key_code_id = db_cache_page::api_key(phrase_list::class, $par_code_id, $t->usr1->id(), languages::DEFAULT_ID);
         $t->assert_not($test_name, $cac_key_code_id, $cac_key);
 
         $test_name = '... and a zero is a used parameter that changes the key';
         $par[url_var::VERB] = '0';
-        $cac_key_zero = db_cache_page::api_key(phrase_list::class, $par, $t->usr1->id());
+        $cac_key_zero = db_cache_page::api_key(phrase_list::class, $par, $t->usr1->id(), languages::DEFAULT_ID);
         $t->assert_not($test_name, $cac_key_zero, $cac_key);
 
         // the answer of a failed request is not cached, and the cache header names the message as the reason
@@ -393,7 +423,7 @@ class db_cache_tests
         $starts_like = fn(string $pattern, string $key): bool
             => preg_match('/^' . str_replace('%', '.*', preg_quote($pattern, '/')) . '/', $key) === 1;
         $par = [api::JSON_LIST_PHRASE_IDS => self::TV_PHRASE_IDS];
-        $res_key = db_cache_page::api_key(result_list::class, $par, $t->usr1->id());
+        $res_key = db_cache_page::api_key(result_list::class, $par, $t->usr1->id(), languages::DEFAULT_ID);
         $test_name = 'the cached result list of a user is dropped with the result lists of that user';
         $t->assert_true($test_name, $starts_like(db_cache_page::api_key_pattern(result_list::class, $t->usr1->id()), $res_key));
         $test_name = '... and with the result lists of all users';
@@ -562,6 +592,44 @@ class db_cache_tests
         $dsp = $cac_page->dsp_id();
         $t->assert_text_not_contains($test_name, $dsp, test_db_caches::PAGE_URL);
 
+    }
+
+    /**
+     * the cache user of the database reads only the pages without login, so each other page must not look like one
+     *
+     * @param test_cleanup $t the test harness used for the assertion
+     */
+    private function page_user_tests(test_cleanup $t): void
+    {
+        $t->subheader('unit db_cache user of a page');
+        $msg = new user_message($t->usr1);
+        $t_db_cache = new test_db_caches($t);
+        $cac_page = new db_cache_page();
+
+        $test_name = 'a page without login is public';
+        $t->assert($test_name, $cac_page->page_user(db_cache_page::NO_LOGIN, false), db_cache_page::NO_LOGIN);
+        // negative: a visitor with own changes must not get the page of the others
+        $test_name = '... but not if a visitor without login can have own changes';
+        $t->assert_null($test_name, $cac_page->page_user(db_cache_page::NO_LOGIN, true));
+        $test_name = 'the page of a user keeps its user';
+        $t->assert($test_name, $cac_page->page_user($t->usr1->id(), false), $t->usr1->id());
+        $test_name = 'the page of an unknown user is not public';
+        $t->assert_null($test_name, $cac_page->page_user(null, false));
+
+        $test_name = 'the zero of a page without login is written to the database';
+        $fvt_lst = $t_db_cache->db_cache_page_filled()->db_fields_changed($t_db_cache->db_cache_page(), $msg);
+        $t->assert($test_name, $fvt_lst->get(user_db::FLD_ID, $msg)?->value, db_cache_page::NO_LOGIN);
+        $test_name = '... but nothing for a page of an unknown user';
+        $fvt_lst = $t_db_cache->db_cache_page()->db_fields_changed($cac_page, $msg);
+        $t->assert_null($test_name, $fvt_lst->get(user_db::FLD_ID, $msg, true)?->name);
+
+        $test_name = 'the zero is read from the database as a number';
+        $cac_page->row_mapper([db_cache_page::FLD_ID => '1', user_db::FLD_ID => '0'], $msg);
+        $t->assert($test_name, $cac_page->usr_id, db_cache_page::NO_LOGIN);
+        $test_name = '... and an unknown user is not read as zero';
+        $cac_page->row_mapper([db_cache_page::FLD_ID => '1', user_db::FLD_ID => null], $msg);
+        $t->assert_null($test_name, $cac_page->usr_id);
+        $t->assert_msg('the user of a page causes no problem', $msg);
     }
 
 }

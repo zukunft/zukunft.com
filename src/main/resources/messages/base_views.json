@@ -844,9 +844,6 @@
           "name": "ranking list"
         }
       ],
-      "assigned": [
-        "country"
-      ],
       "translations": {
         "de": {
           "name": "Rangfolge",
@@ -949,9 +946,6 @@
       "description": "show what is relevant from the biological point of view",
       "code_id": "bio",
       "type": "phrase",
-      "assigned": [
-        "Tomatoes"
-      ],
       "translations": {
         "de": {
           "name": "biologisch",
@@ -1248,9 +1242,6 @@
           "position": "4",
           "name": "currency formulas"
         }
-      ],
-      "assigned": [
-        "currency"
       ],
       "translations": {
         "de": {

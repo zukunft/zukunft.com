@@ -369,7 +369,7 @@ class value_list_ui_tests
         $t->assert_text_contains($test_name, $col_html, 'class="row');
         $test_name = 'each column gets the min width that lets four columns fit on the widest screen';
         $t->assert_text_contains($test_name, $col_html,
-            'min-width: ' . (int)round(def::FALLBACK_WIDE_SIDE_WIDTH / position_types::MAX_SIDE_COLUMNS) . 'px');
+            'min-width: min(' . (int)round(def::FALLBACK_WIDE_SIDE_WIDTH / position_types::MAX_SIDE_COLUMNS) . 'px, 100%)');
         $test_name = 'the phrase used by most values heads the first column';
         $t->assert_text_contains($test_name, $col_html, styles::VALUE_GROUP_TITLE);
         $test_name = 'the column phrase is shown before its values';
@@ -547,27 +547,27 @@ class value_list_ui_tests
         $test_name = '... and a cell holds the values of its unit only';
         $t->assert_text_not_contains($test_name, $lib->html_to_text($tbl_units), '2.2, ');
 
-        // only the table of the mayor tier alone keeps one number per column, so the second
+        // only the table of the major tier alone keeps one number per column, so the second
         // unit is shown as soon as the main columns are shown too
-        $tbl_unit_mayor = $t_val->value_list_two_units_ui()->table_by_related_columns(
+        $tbl_unit_major = $t_val->value_list_two_units_ui()->table_by_related_columns(
             $msg_ui, new phrase_list_ui(), $loss_lst->column_ids(), false, true, $loss_lst,
             null, [], false, value_list_ui::COLUMN_TIERS_EX_MAIN);
-        $hdr_unit_mayor = $lib->html_to_text($lib->str_left_of($tbl_unit_mayor, '</tr>'));
-        $test_name = 'the mayor columns show one unit per column';
-        $t->assert($test_name, substr_count($hdr_unit_mayor, word_names::LOSS . $unit_sep), 1);
+        $hdr_unit_major = $lib->html_to_text($lib->str_left_of($tbl_unit_major, '</tr>'));
+        $test_name = 'the major columns show one unit per column';
+        $t->assert($test_name, substr_count($hdr_unit_major, word_names::LOSS . $unit_sep), 1);
         // the unit of most values leads, so the start page shows the potential loss in trillion
-        // EUR of every problem and not the one bigger potential loss in htp of a single problem
+        // EUR of every problem and not the one bigger potential loss in HTP of a single problem
         $tbl_unit_most = $t_val->value_list_unit_majority_ui()->table_by_related_columns(
             $msg_ui, new phrase_list_ui(), $loss_lst->column_ids(), false, true, $loss_lst,
             null, [], false, value_list_ui::COLUMN_TIERS_EX_MAIN);
         $hdr_unit_most = $lib->html_to_text($lib->str_left_of($tbl_unit_most, '</tr>'));
-        $test_name = 'the mayor column shows the unit of most values';
+        $test_name = 'the major column shows the unit of most values';
         $t->assert_text_contains($test_name, $hdr_unit_most, word_names::EUR);
         // negative: the unit of the single bigger number is left to the full table
         $test_name = '... and not the unit of the single biggest number';
         $t->assert_text_not_contains($test_name, $hdr_unit_most, word_names::HTP);
         // with the minor columns a further unit is shown only if it has a number in every row,
-        // so the potential loss in htp of global warming alone is left to the full table
+        // so the potential loss in HTP of global warming alone is left to the full table
         $tbl_unit_part = $t_val->value_list_unit_majority_ui()->table_by_related_columns(
             $msg_ui, new phrase_list_ui(), $loss_lst->column_ids(), false, true, $loss_lst,
             null, [], false, value_list_ui::COLUMN_TIERS_EX_MARGINAL);
@@ -600,23 +600,23 @@ class value_list_ui_tests
 
         // a column defined per unit shows the unit of the higher tier first, even if another unit
         // has more values, e.g. the start page shows the potential gain in trillion EUR, which
-        // has the unit of the loss, and not the gain in billion htp
+        // has the unit of the loss, and not the gain in billion HTP
         $gain_lst = $t_phr->list_columns_gain_units_ui();
-        $tbl_gain_mayor = $t_val->value_list_gain_units_ui()->table_by_related_columns(
+        $tbl_gain_major = $t_val->value_list_gain_units_ui()->table_by_related_columns(
             $msg_ui, new phrase_list_ui(), $gain_lst->column_ids(), false, true, $gain_lst,
             null, [], false, value_list_ui::COLUMN_TIERS_EX_MAIN);
-        $hdr_gain_mayor = $lib->html_to_text($lib->str_left_of($tbl_gain_mayor, '</tr>'));
-        $test_name = 'the mayor column shows the unit that its definition names';
-        $t->assert_text_contains($test_name, $hdr_gain_mayor, word_names::EUR);
+        $hdr_gain_major = $lib->html_to_text($lib->str_left_of($tbl_gain_major, '</tr>'));
+        $test_name = 'the major column shows the unit that its definition names';
+        $t->assert_text_contains($test_name, $hdr_gain_major, word_names::EUR);
         $test_name = '... and not the unit of the most values, which is a minor column';
-        $t->assert_text_not_contains($test_name, $hdr_gain_mayor, word_names::HTP);
+        $t->assert_text_not_contains($test_name, $hdr_gain_major, word_names::HTP);
         // negative: without a definition per unit the unit of the most values fills the column
         $any_lst = $t_phr->list_columns_potential_gain_ui();
         $tbl_gain_any = $t_val->value_list_gain_units_ui()->table_by_related_columns(
             $msg_ui, new phrase_list_ui(), $any_lst->column_ids(), false, true, $any_lst,
             null, [], false, value_list_ui::COLUMN_TIERS_EX_MAIN);
         $hdr_gain_any = $lib->html_to_text($lib->str_left_of($tbl_gain_any, '</tr>'));
-        $test_name = 'without a unit definition the mayor column shows the unit of the most values';
+        $test_name = 'without a unit definition the major column shows the unit of the most values';
         $t->assert_text_contains($test_name, $hdr_gain_any, word_names::HTP);
 
         $this->table_own_columns_tests($t);
@@ -687,32 +687,32 @@ class value_list_ui_tests
         $t->assert($test_name, $th_count, $th_expected);
 
         // the tier of a defined column says on which screens it is shown: a minor column carries
-        // the class that hides it below a wide screen, a mayor column has no class and is shown
-        // on every screen; "cost" is a minor and "loss" a mayor column
+        // the class that hides it below a wide screen, a major column has no class and is shown
+        // on every screen; "cost" is a minor and "loss" a major column
         $test_name = 'a minor column is hidden below a wide screen';
         $t->assert_text_contains($test_name, $tbl_def, '<th class="' . styles::COL_MINOR . '">');
-        $test_name = 'a mayor column is shown on every screen';
+        $test_name = 'a major column is shown on every screen';
         $t->assert_text_not_contains($test_name, $tbl_one, styles::COL_MINOR);
         // negative: a column that the data suggests has no tier and therefore no class
         $test_name = 'a column without a definition is shown on every screen';
         $t->assert_text_not_contains($test_name, $tbl_html, styles::COL_MINOR);
 
-        // a simple table shows the mayor columns only, so the minor column "cost" is left to the
+        // a simple table shows the major columns only, so the minor column "cost" is left to the
         // full table; the columns are selected in the edit menu of the navbar, so no header cell
         // is the "..." menu
-        $tbl_mayor = $t_val->value_list_defined_columns_ui()->table_by_related_columns(
+        $tbl_major = $t_val->value_list_defined_columns_ui()->table_by_related_columns(
             $msg_ui, new phrase_list_ui(), $rel_lst->column_ids(), false, true, $rel_lst,
             null, [], false, value_list_ui::COLUMN_TIERS_EX_MAIN);
-        $hdr_mayor = $lib->html_to_text($lib->str_left_of($tbl_mayor, '</tr>'));
+        $hdr_major = $lib->html_to_text($lib->str_left_of($tbl_major, '</tr>'));
         $hdr_def = $lib->html_to_text($lib->str_left_of($tbl_def, '</tr>'));
         $test_name = 'a simple table leaves out the minor column';
-        $t->assert_text_not_contains($test_name, $hdr_mayor, word_names::COST);
-        $test_name = '... but keeps the mayor columns';
-        $t->assert_text_contains($test_name, $hdr_mayor, word_names::LOSS);
+        $t->assert_text_not_contains($test_name, $hdr_major, word_names::COST);
+        $test_name = '... but keeps the major columns';
+        $t->assert_text_contains($test_name, $hdr_major, word_names::LOSS);
         // negative: the menu to show more columns is in the navbar, not in the header
         $test_name = '... and has no "..." header';
         $dots = msg_id::THREE_POINTS->text();
-        $t->assert_text_not_contains($test_name, $hdr_mayor, $dots);
+        $t->assert_text_not_contains($test_name, $hdr_major, $dots);
         $test_name = 'the full table shows the minor column';
         $t->assert_text_contains($test_name, $hdr_def, word_names::COST);
         // negative: the way back to fewer columns is the edit menu of the navbar
@@ -724,7 +724,7 @@ class value_list_ui_tests
         // "reason", the reason and the potential loss, so the defined column "potential loss of
         // reason" takes it before the "potential loss" column of the problem (see
         // value_list::column_parts); both are main columns, so the table with the main tier
-        // shows them and the simple table of the mayor columns leaves them out
+        // shows them and the simple table of the major columns leaves them out
         // every value carries "potential", so the table header names it once and the column
         // of the problem is headed "loss" like in the ranking without a reason (see column_head)
         $tbl_reason = $t_val->value_list_solution_prio_reason_ui()->table_by_related_columns(
@@ -744,12 +744,12 @@ class value_list_ui_tests
             '31.5' . sandbox_value_ui::QUALITY_MARK_NO_SOURCE . ', ');
         $test_name = 'a main column is hidden on a small screen';
         $t->assert_text_contains($test_name, $tbl_reason, '<th class="' . styles::COL_MAIN . '">');
-        $tbl_reason_mayor = $t_val->value_list_solution_prio_reason_ui()->table_by_related_columns(
+        $tbl_reason_major = $t_val->value_list_solution_prio_reason_ui()->table_by_related_columns(
             $msg_ui, $rank_ctx, $rank_lst->column_ids(), false, true, $rank_lst,
             value_list_ui::LIMIT_ALL, [], false, value_list_ui::COLUMN_TIERS_EX_MAIN);
         $test_name = 'the simple table leaves out the reason and its loss';
         $t->assert_text_not_contains($test_name,
-            $lib->html_to_text($lib->str_left_of($tbl_reason_mayor, '</tr>')), word_names::REASON);
+            $lib->html_to_text($lib->str_left_of($tbl_reason_major, '</tr>')), word_names::REASON);
         // negative: without a value that names a reason the loss of the reason has no column,
         // while the reason column is defined and therefore shown although it is empty
         $tbl_no_reason = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
@@ -990,16 +990,16 @@ class value_list_ui_tests
         $test_name = 'the column entries are below the sub header columns and values';
         $t->assert_text_order($test_name, $tbl_menu,
             'class="' . styles::MENU_HEADER . '">' . msg_id::TABLE_MENU_COLUMNS->text(),
-            msg_id::TABLE_COLUMNS_MAYOR->text());
+            msg_id::TABLE_COLUMNS_MAJOR->text());
         $test_name = 'the form entries are below the sub header as';
         $t->assert_text_order($test_name, $tbl_menu,
             'class="' . styles::MENU_HEADER . '">' . msg_id::TABLE_MENU_AS->text(),
             msg_id::TABLE_AS_TABLE_CHART->text());
         // the tooltip of a column entry says what it shows and names the columns of the table
-        $test_name = 'the tooltip of the mayor entry says that it shows only the mayor columns';
-        $t->assert_text_contains($test_name, $tbl_menu, msg_id::TABLE_COLUMNS_MAYOR_TIP->text());
+        $test_name = 'the tooltip of the major entry says that it shows only the major columns';
+        $t->assert_text_contains($test_name, $tbl_menu, msg_id::TABLE_COLUMNS_MAJOR_TIP->text());
         $test_name = '... and the one with the variance that it adds the variance';
-        $t->assert_text_contains($test_name, $tbl_menu, msg_id::TABLE_COLUMNS_MAYOR_VARIANCE_TIP->text());
+        $t->assert_text_contains($test_name, $tbl_menu, msg_id::TABLE_COLUMNS_MAJOR_VARIANCE_TIP->text());
         // negative: without the column names of a table the tooltip names no columns
         $names_tip = $lib->msg_var_replace(msg_id::TABLE_COLUMNS_NAMES_TIP->text(), msg_id::VAR_NAME_LIST, '');
         $test_name = '... but without a table on the page no column names';
@@ -1008,19 +1008,19 @@ class value_list_ui_tests
         $tbl_lst->table_by_related_columns(
             $msg_ui, new phrase_list_ui(), $rel_lst->column_ids(), false, true, $rel_lst,
             null, $page_url, false, value_list_ui::COLUMN_TIERS_EX_MAIN);
-        $mayor_names = $tbl_lst->tier_names[value_list_ui::COLUMN_TIERS_EX_MAIN] ?? [];
+        $major_names = $tbl_lst->tier_names[value_list_ui::COLUMN_TIERS_EX_MAIN] ?? [];
         $all_names = $tbl_lst->tier_names[value_list_ui::COLUMN_TIERS_ALL] ?? [];
-        $test_name = 'the table keeps the names of the mayor columns';
-        $t->assert_contains($test_name, $mayor_names, word_names::LOSS);
-        // negative: the minor column is no mayor column
+        $test_name = 'the table keeps the names of the major columns';
+        $t->assert_contains($test_name, $major_names, word_names::LOSS);
+        // negative: the minor column is no major column
         $test_name = '... without the minor column';
-        $t->assert_contains_not($test_name, $mayor_names, word_names::COST);
+        $t->assert_contains_not($test_name, $major_names, word_names::COST);
         $test_name = '... which all columns include';
         $t->assert_contains($test_name, $all_names, word_names::COST);
         $names_menu = $tbl_lst->columns_menu_items($page_url, $tbl_lst->tier_names);
-        $mayor_tip = msg_id::TABLE_COLUMNS_MAYOR_TIP->text() . ' ' . $names_tip;
-        $test_name = 'the tooltip of the mayor entry names the mayor columns of the table';
-        $t->assert_text_order($test_name, $names_menu, $mayor_tip, word_names::LOSS);
+        $major_tip = msg_id::TABLE_COLUMNS_MAJOR_TIP->text() . ' ' . $names_tip;
+        $test_name = 'the tooltip of the major entry names the major columns of the table';
+        $t->assert_text_order($test_name, $names_menu, $major_tip, word_names::LOSS);
         // the form shown is not offered again: the table page offers the chart and the table
         // with the chart, the chart page the table and the table with the chart
         // negative: without the url of the page no version can be linked, so there are no entries
@@ -1072,9 +1072,9 @@ class value_list_ui_tests
         $msg_ui->reset();
         $test_name = 'a list without chart definitions defines no chart';
         $t->assert($test_name, $rel_lst->chart_definitions($msg_ui), []);
-        // a table with the mayor columns only shows the charts of the mayor tier instead, e.g. the
+        // a table with the major columns only shows the charts of the major tier instead, e.g. the
         // leverage plot of the gain against the loss of the initial start page
-        $test_name = 'the table with the mayor columns only shows the leverage plot of the gain against the loss';
+        $test_name = 'the table with the major columns only shows the leverage plot of the gain against the loss';
         $all_lst = $t_phr->list_global_problems_all_ui();
         $charts = $all_lst->chart_definitions($msg_ui, true);
         $t->assert($test_name, $this->chart_names($charts),
@@ -1083,13 +1083,13 @@ class value_list_ui_tests
         $test_name = '... and a table with more columns the default charts';
         $charts = $all_lst->chart_definitions($msg_ui);
         $t->assert($test_name, $this->chart_names($charts), $ranking_charts);
-        // negative: without a mayor chart the mayor columns keep the default charts
-        $test_name = '... and without a mayor chart the mayor columns keep the default charts';
+        // negative: without a major chart the major columns keep the default charts
+        $test_name = '... and without a major chart the major columns keep the default charts';
         $charts = $t_phr->list_global_problems_ui()->chart_definitions($msg_ui, true);
         $t->assert($test_name, $this->chart_names($charts), $ranking_charts);
         // the chart triple "potential gain and potential loss" links the gain to the loss column,
         // but a defined column names no row phrase, so the gain of a solution stays in its row
-        $test_name = 'with the mayor chart definitions the table keeps the gain of the solution';
+        $test_name = 'with the major chart definitions the table keeps the gain of the solution';
         $tbl_all = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
             $msg_ui, $rank_ctx, $all_lst->column_ids(), false, true, $all_lst, value_list_ui::LIMIT_ALL);
         $t->assert_text_contains($test_name, $lib->html_to_text($tbl_all), '35.2' . sandbox_value_ui::QUALITY_MARK_NO_SOURCE);
@@ -1704,12 +1704,34 @@ class value_list_ui_tests
             $msg_de, $rank_ctx, $rank_lst->column_ids(), true, true, $rank_lst, value_list_ui::LIMIT_ALL);
         $head_de = $lib->html_to_text($lib->str_left_of($tbl_de, '<table'));
         $t->assert_text_not_contains($test_name, $head_de, triple_names::GLOBAL_PROBLEM . languages::DEFAULT_PLURAL_SUFFIX);
+        // e.g. the api sends the plural of solution_prio.json in the language of the page
+        $test_name = '... but shows the plural of the triple in the language of the page';
+        $ctx_de = $t_phr->list_global_problem_context_ui(triple_names::GLOBAL_PROBLEM_PLURAL_DE);
+        $tbl_de = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
+            $msg_de, $ctx_de, $rank_lst->column_ids(), true, true, $rank_lst, value_list_ui::LIMIT_ALL);
+        $head_de = $lib->html_to_text($lib->str_left_of($tbl_de, '<table'));
+        $t->assert_text_contains($test_name, $head_de, triple_names::GLOBAL_PROBLEM_PLURAL_DE);
+        $test_name = '... also in the title of the chart';
+        $de_model = $t_val->value_list_solution_prio_ui()->chart_model(
+            $msg_de, $ctx_de, $rank_lst->column_ids(), $rank_lst, value_list_ui::LIMIT_ALL);
+        $svg_de = value_list_ui::model_to_svg($de_model, chart_types::RANGE_BARS, $msg_de, $ctx_de);
+        $t->assert_text_contains($test_name, $svg_de, triple_names::GLOBAL_PROBLEM_PLURAL_DE);
+        // negative: a triple without plural has no plural in the title of another language
+        $test_name = '... but not for a triple without plural';
+        $svg_de = value_list_ui::model_to_svg($de_model, chart_types::RANGE_BARS, $msg_de, $rank_ctx);
+        $t->assert_text_not_contains($test_name, $svg_de, triple_names::GLOBAL_PROBLEM . languages::DEFAULT_PLURAL_SUFFIX);
         // negative: the header of a page in the default language has the guessed plural
         $test_name = '... but in the default language it has';
         $tbl_head = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
             $msg_ui, $rank_ctx, $rank_lst->column_ids(), true, true, $rank_lst, value_list_ui::LIMIT_ALL);
         $head_en = $lib->html_to_text($lib->str_left_of($tbl_head, '<table'));
         $t->assert_text_contains($test_name, $head_en, triple_names::GLOBAL_PROBLEM . languages::DEFAULT_PLURAL_SUFFIX);
+        // the plural of solution_prio.json is the guessed one, so the page in the default language does not change
+        $test_name = '... which is the same table as with the plural of the triple';
+        $ctx_en = $t_phr->list_global_problem_context_ui(triple_names::GLOBAL_PROBLEM_PLURAL);
+        $tbl_plural = $t_val->value_list_solution_prio_ui()->table_by_related_columns(
+            $msg_ui, $ctx_en, $rank_lst->column_ids(), true, true, $rank_lst, value_list_ui::LIMIT_ALL);
+        $t->assert($test_name, $tbl_plural, $tbl_head);
     }
 
     /**

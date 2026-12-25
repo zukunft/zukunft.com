@@ -16,15 +16,93 @@
     },
     {
       "name": "process",
-      "description": "a series of steps that leads to a result e.g. the guided input of the numbers of a calculation"
+      "description": "a series of steps that leads to a result e.g. the guided input of the numbers of a calculation",
+      "translations": {
+        "de": {
+          "name": "process",
+          "description": "eine Folge von Schritten, die zu einem Ergebnis führt, z. B. die geführte Eingabe der Zahlen einer Berechnung"
+        },
+        "it": {
+          "name": "process",
+          "description": "una serie di passi che porta a un risultato, ad es. l'inserimento guidato dei numeri di un calcolo"
+        },
+        "fr": {
+          "name": "process",
+          "description": "une suite d'étapes qui mène à un résultat, p. ex. la saisie guidée des nombres d'un calcul"
+        },
+        "es": {
+          "name": "process",
+          "description": "una serie de pasos que conduce a un resultado, p. ej. la introducción guiada de los números de un cálculo"
+        },
+        "zh": {
+          "name": "process",
+          "description": "通向结果的一系列步骤，例如以引导方式输入计算所需的数字"
+        },
+        "ar": {
+          "name": "process",
+          "description": "سلسلة من الخطوات تؤدي إلى نتيجة، مثل الإدخال الموجَّه لأرقام عملية حسابية"
+        }
+      }
     },
     {
       "name": "catch",
-      "description": "the guided collection of the input of a calculation step by step, from one easy question on the start page to the result"
+      "description": "the guided collection of the input of a calculation step by step, from one easy question on the start page to the result",
+      "translations": {
+        "de": {
+          "name": "catch",
+          "description": "die geführte Erfassung der Eingaben einer Berechnung Schritt für Schritt, von einer einfachen Frage auf der Startseite bis zum Ergebnis"
+        },
+        "it": {
+          "name": "catch",
+          "description": "la raccolta guidata dei dati di un calcolo passo dopo passo, da una semplice domanda nella pagina iniziale fino al risultato"
+        },
+        "fr": {
+          "name": "catch",
+          "description": "la collecte guidée des données d'un calcul étape par étape, d'une question simple sur la page de démarrage jusqu'au résultat"
+        },
+        "es": {
+          "name": "catch",
+          "description": "la recogida guiada de los datos de un cálculo paso a paso, desde una pregunta sencilla en la página de inicio hasta el resultado"
+        },
+        "zh": {
+          "name": "catch",
+          "description": "逐步引导收集计算所需的输入，从开始页上的一个简单问题直到结果"
+        },
+        "ar": {
+          "name": "catch",
+          "description": "الجمع الموجَّه لمدخلات عملية حسابية خطوة بخطوة، من سؤال بسيط واحد في صفحة البداية حتى النتيجة"
+        }
+      }
     },
     {
       "name": "input",
-      "description": "the data that the user enters for a calculation"
+      "description": "the data that the user enters for a calculation",
+      "translations": {
+        "de": {
+          "name": "input",
+          "description": "die Daten, die der Benutzer für eine Berechnung eingibt"
+        },
+        "it": {
+          "name": "input",
+          "description": "i dati che l'utente inserisce per un calcolo"
+        },
+        "fr": {
+          "name": "input",
+          "description": "les données que l'utilisateur saisit pour un calcul"
+        },
+        "es": {
+          "name": "input",
+          "description": "los datos que el usuario introduce para un cálculo"
+        },
+        "zh": {
+          "name": "input",
+          "description": "用户为计算输入的数据"
+        },
+        "ar": {
+          "name": "input",
+          "description": "البيانات التي يُدخلها المستخدم لعملية حسابية"
+        }
+      }
     },
     {
       "name": "label",
@@ -52,11 +130,63 @@
     },
     {
       "name": "suggestion",
-      "description": "the value that an input field shows before the user has entered one"
+      "description": "the value that an input field shows before the user has entered one",
+      "translations": {
+        "de": {
+          "name": "suggestion",
+          "description": "der Wert, den ein Eingabefeld anzeigt, bevor der Benutzer einen eingegeben hat"
+        },
+        "it": {
+          "name": "suggestion",
+          "description": "il valore che un campo di immissione mostra prima che l'utente ne abbia inserito uno"
+        },
+        "fr": {
+          "name": "suggestion",
+          "description": "la valeur qu'un champ de saisie affiche avant que l'utilisateur en ait saisi une"
+        },
+        "es": {
+          "name": "suggestion",
+          "description": "el valor que muestra un campo de entrada antes de que el usuario haya introducido uno"
+        },
+        "zh": {
+          "name": "suggestion",
+          "description": "用户输入之前输入字段显示的数值"
+        },
+        "ar": {
+          "name": "suggestion",
+          "description": "القيمة التي يعرضها حقل الإدخال قبل أن يُدخل المستخدم قيمة"
+        }
+      }
     },
     {
       "name": "location",
-      "description": "a place on the earth e.g. given by a postal code"
+      "description": "a place on the earth e.g. given by a postal code",
+      "translations": {
+        "de": {
+          "name": "location",
+          "description": "ein Ort auf der Erde, z. B. angegeben durch eine Postleitzahl"
+        },
+        "it": {
+          "name": "location",
+          "description": "un luogo sulla Terra, ad es. indicato da un codice postale"
+        },
+        "fr": {
+          "name": "location",
+          "description": "un lieu sur la Terre, p. ex. indiqué par un code postal"
+        },
+        "es": {
+          "name": "location",
+          "description": "un lugar en la Tierra, p. ej. indicado por un código postal"
+        },
+        "zh": {
+          "name": "location",
+          "description": "地球上的一个地点，例如由邮政编码给出"
+        },
+        "ar": {
+          "name": "location",
+          "description": "مكان على الأرض، مثل مكان يُحدَّد برمز بريدي"
+        }
+      }
     },
     {
       "name": "number"
@@ -67,11 +197,63 @@
     },
     {
       "name": "selector",
-      "description": "an input field to select one phrase of a list of phrases"
+      "description": "an input field to select one phrase of a list of phrases",
+      "translations": {
+        "de": {
+          "name": "selector",
+          "description": "ein Eingabefeld, um eine Phrase aus einer Liste von Phrasen auszuwählen"
+        },
+        "it": {
+          "name": "selector",
+          "description": "un campo di immissione per selezionare una frase da un elenco di frasi"
+        },
+        "fr": {
+          "name": "selector",
+          "description": "un champ de saisie pour sélectionner une phrase dans une liste de phrases"
+        },
+        "es": {
+          "name": "selector",
+          "description": "un campo de entrada para seleccionar una frase de una lista de frases"
+        },
+        "zh": {
+          "name": "selector",
+          "description": "从短语列表中选择一个短语的输入字段"
+        },
+        "ar": {
+          "name": "selector",
+          "description": "حقل إدخال لاختيار عبارة واحدة من قائمة عبارات"
+        }
+      }
     },
     {
       "name": "list",
-      "description": "phrases in a sorted order e.g. the columns of a table"
+      "description": "phrases in a sorted order e.g. the columns of a table",
+      "translations": {
+        "de": {
+          "name": "list",
+          "description": "Phrasen in einer sortierten Reihenfolge, z. B. die Spalten einer Tabelle"
+        },
+        "it": {
+          "name": "list",
+          "description": "frasi in un ordine definito, ad es. le colonne di una tabella"
+        },
+        "fr": {
+          "name": "list",
+          "description": "des phrases dans un ordre défini, p. ex. les colonnes d'un tableau"
+        },
+        "es": {
+          "name": "list",
+          "description": "frases en un orden determinado, p. ej. las columnas de una tabla"
+        },
+        "zh": {
+          "name": "list",
+          "description": "按顺序排列的短语，例如表格的列"
+        },
+        "ar": {
+          "name": "list",
+          "description": "عبارات بترتيب محدد، مثل أعمدة جدول"
+        }
+      }
     },
     {
       "name": "parent"
@@ -84,21 +266,99 @@
     },
     {
       "name": "start",
-      "description": "the first step of a process"
+      "description": "the first step of a process",
+      "translations": {
+        "de": {
+          "name": "start",
+          "description": "der erste Schritt eines Prozesses"
+        },
+        "it": {
+          "name": "start",
+          "description": "il primo passo di un processo"
+        },
+        "fr": {
+          "name": "start",
+          "description": "la première étape d'un processus"
+        },
+        "es": {
+          "name": "start",
+          "description": "el primer paso de un proceso"
+        },
+        "zh": {
+          "name": "start",
+          "description": "流程的第一步"
+        },
+        "ar": {
+          "name": "start",
+          "description": "الخطوة الأولى من عملية"
+        }
+      }
     },
     {
       "name": "main"
     },
     {
       "name": "detail",
-      "description": "the step of a process with the fine tuning of the assumptions"
+      "description": "the step of a process with the fine tuning of the assumptions",
+      "translations": {
+        "de": {
+          "name": "detail",
+          "description": "der Schritt eines Prozesses mit der Feinabstimmung der Annahmen"
+        },
+        "it": {
+          "name": "detail",
+          "description": "il passo di un processo con la regolazione fine delle ipotesi"
+        },
+        "fr": {
+          "name": "detail",
+          "description": "l'étape d'un processus avec le réglage fin des hypothèses"
+        },
+        "es": {
+          "name": "detail",
+          "description": "el paso de un proceso con el ajuste fino de los supuestos"
+        },
+        "zh": {
+          "name": "detail",
+          "description": "流程中微调假设的步骤"
+        },
+        "ar": {
+          "name": "detail",
+          "description": "خطوة العملية التي يتم فيها الضبط الدقيق للافتراضات"
+        }
+      }
     },
     {
       "name": "result"
     },
     {
       "name": "button",
-      "description": "a control that the user presses to start an action e.g. to go to the next page"
+      "description": "a control that the user presses to start an action e.g. to go to the next page",
+      "translations": {
+        "de": {
+          "name": "button",
+          "description": "ein Bedienelement, das der Benutzer drückt, um eine Aktion zu starten, z. B. um zur nächsten Seite zu gehen"
+        },
+        "it": {
+          "name": "button",
+          "description": "un controllo che l'utente preme per avviare un'azione, ad es. per passare alla pagina successiva"
+        },
+        "fr": {
+          "name": "button",
+          "description": "un contrôle sur lequel l'utilisateur appuie pour lancer une action, p. ex. pour passer à la page suivante"
+        },
+        "es": {
+          "name": "button",
+          "description": "un control que el usuario pulsa para iniciar una acción, p. ej. para ir a la página siguiente"
+        },
+        "zh": {
+          "name": "button",
+          "description": "用户按下以启动操作的控件，例如转到下一页"
+        },
+        "ar": {
+          "name": "button",
+          "description": "عنصر تحكم يضغط عليه المستخدم لبدء إجراء، مثل الانتقال إلى الصفحة التالية"
+        }
+      }
     },
     {
       "name": "tooltip",
@@ -106,11 +366,63 @@
     },
     {
       "name": "view",
-      "description": "the page that is shown to the user e.g. the next page of a process catch"
+      "description": "the page that is shown to the user e.g. the next page of a process catch",
+      "translations": {
+        "de": {
+          "name": "view",
+          "description": "die Seite, die dem Benutzer angezeigt wird, z. B. die nächste Seite einer geführten Erfassung"
+        },
+        "it": {
+          "name": "view",
+          "description": "la pagina che viene mostrata all'utente, ad es. la pagina successiva di un'acquisizione guidata"
+        },
+        "fr": {
+          "name": "view",
+          "description": "la page affichée à l'utilisateur, p. ex. la page suivante d'une saisie guidée"
+        },
+        "es": {
+          "name": "view",
+          "description": "la página que se muestra al usuario, p. ej. la página siguiente de una captura guiada"
+        },
+        "zh": {
+          "name": "view",
+          "description": "向用户显示的页面，例如引导式录入的下一页"
+        },
+        "ar": {
+          "name": "view",
+          "description": "الصفحة التي تُعرض للمستخدم، مثل الصفحة التالية من الإدخال الموجَّه"
+        }
+      }
     },
     {
       "name": "proceed",
-      "description": "to continue with the step that follows the current one"
+      "description": "to continue with the step that follows the current one",
+      "translations": {
+        "de": {
+          "name": "proceed",
+          "description": "mit dem Schritt fortfahren, der auf den aktuellen folgt"
+        },
+        "it": {
+          "name": "proceed",
+          "description": "proseguire con il passo che segue quello attuale"
+        },
+        "fr": {
+          "name": "proceed",
+          "description": "continuer avec l'étape qui suit l'étape actuelle"
+        },
+        "es": {
+          "name": "proceed",
+          "description": "continuar con el paso que sigue al actual"
+        },
+        "zh": {
+          "name": "proceed",
+          "description": "继续进行当前步骤之后的步骤"
+        },
+        "ar": {
+          "name": "proceed",
+          "description": "المتابعة إلى الخطوة التي تلي الخطوة الحالية"
+        }
+      }
     },
     {
       "name": "refresh",
@@ -118,7 +430,33 @@
     },
     {
       "name": "back",
-      "description": "the step before the current one"
+      "description": "the step before the current one",
+      "translations": {
+        "de": {
+          "name": "back",
+          "description": "der Schritt vor dem aktuellen"
+        },
+        "it": {
+          "name": "back",
+          "description": "il passo precedente a quello attuale"
+        },
+        "fr": {
+          "name": "back",
+          "description": "l'étape qui précède l'étape actuelle"
+        },
+        "es": {
+          "name": "back",
+          "description": "el paso anterior al actual"
+        },
+        "zh": {
+          "name": "back",
+          "description": "当前步骤之前的步骤"
+        },
+        "ar": {
+          "name": "back",
+          "description": "الخطوة السابقة للخطوة الحالية"
+        }
+      }
     },
     {
       "name": "place"
@@ -141,14 +479,66 @@
       "description": "the guided input of a calculation in four steps: one easy question, the most relevant inputs, the fine tuning and the result",
       "from": "catch",
       "verb": "kind of",
-      "to": "process"
+      "to": "process",
+      "translations": {
+        "de": {
+          "name": "process catch",
+          "description": "die geführte Eingabe einer Berechnung in vier Schritten: eine einfache Frage, die wichtigsten Eingaben, die Feinabstimmung und das Ergebnis"
+        },
+        "it": {
+          "name": "process catch",
+          "description": "l'inserimento guidato di un calcolo in quattro passi: una semplice domanda, i dati più rilevanti, la regolazione fine e il risultato"
+        },
+        "fr": {
+          "name": "process catch",
+          "description": "la saisie guidée d'un calcul en quatre étapes : une question simple, les données les plus pertinentes, le réglage fin et le résultat"
+        },
+        "es": {
+          "name": "process catch",
+          "description": "la introducción guiada de un cálculo en cuatro pasos: una pregunta sencilla, los datos más relevantes, el ajuste fino y el resultado"
+        },
+        "zh": {
+          "name": "process catch",
+          "description": "分四步引导输入计算：一个简单问题、最相关的输入、微调和结果"
+        },
+        "ar": {
+          "name": "process catch",
+          "description": "الإدخال الموجَّه لعملية حسابية في أربع خطوات: سؤال بسيط واحد، والمدخلات الأكثر أهمية، والضبط الدقيق، والنتيجة"
+        }
+      }
     },
     {
       "name": "process catch field",
       "description": "an input field of a process catch view",
       "from": "input",
       "verb": "of",
-      "to": "process catch"
+      "to": "process catch",
+      "translations": {
+        "de": {
+          "name": "process catch field",
+          "description": "ein Eingabefeld einer Ansicht der geführten Erfassung"
+        },
+        "it": {
+          "name": "process catch field",
+          "description": "un campo di immissione di una vista dell'acquisizione guidata"
+        },
+        "fr": {
+          "name": "process catch field",
+          "description": "un champ de saisie d'une vue de la saisie guidée"
+        },
+        "es": {
+          "name": "process catch field",
+          "description": "un campo de entrada de una vista de la captura guiada"
+        },
+        "zh": {
+          "name": "process catch field",
+          "description": "引导式录入视图的输入字段"
+        },
+        "ar": {
+          "name": "process catch field",
+          "description": "حقل إدخال في عرض من عروض الإدخال الموجَّه"
+        }
+      }
     },
     {
       "name": "process catch field (system)",
@@ -156,7 +546,33 @@
       "from": "process catch field",
       "verb": "can be",
       "to": "zukunft.com system",
-      "code_id": "system_process_catch_field"
+      "code_id": "system_process_catch_field",
+      "translations": {
+        "de": {
+          "name": "process catch field (system)",
+          "description": "Schlüsselwort für die Eingabefelder der Ansichten der geführten Erfassung; ein Feld einer Fragephrase wird durch die Tripel der unten stehenden Eigenschaften definiert"
+        },
+        "it": {
+          "name": "process catch field (system)",
+          "description": "parola chiave per i campi di immissione delle viste dell'acquisizione guidata; un campo di una frase domanda è definito dalle triple delle proprietà seguenti"
+        },
+        "fr": {
+          "name": "process catch field (system)",
+          "description": "mot-clé pour les champs de saisie des vues de la saisie guidée ; un champ d'une phrase de question est défini par les triplets des propriétés ci-dessous"
+        },
+        "es": {
+          "name": "process catch field (system)",
+          "description": "palabra clave para los campos de entrada de las vistas de la captura guiada; un campo de una frase de pregunta se define mediante los triples de las propiedades siguientes"
+        },
+        "zh": {
+          "name": "process catch field (system)",
+          "description": "引导式录入视图输入字段的关键词；问题短语的字段由下列属性的三元组定义"
+        },
+        "ar": {
+          "name": "process catch field (system)",
+          "description": "كلمة مفتاحية لحقول الإدخال في عروض الإدخال الموجَّه؛ يُعرَّف حقل عبارة السؤال بثلاثيات الخصائص الواردة أدناه"
+        }
+      }
     },
     {
       "name": "field label",
@@ -164,7 +580,33 @@
       "from": "process catch field (system)",
       "verb": "has a",
       "to": "label",
-      "code_id": "system_field_label"
+      "code_id": "system_field_label",
+      "translations": {
+        "de": {
+          "name": "field label",
+          "description": "die Phrase, deren Name dem Benutzer als Beschriftung des Feldes angezeigt wird, z. B. Ort der PV-Anlage"
+        },
+        "it": {
+          "name": "field label",
+          "description": "la frase il cui nome viene mostrato all'utente come etichetta del campo, ad es. luogo dell'impianto fotovoltaico"
+        },
+        "fr": {
+          "name": "field label",
+          "description": "la phrase dont le nom est affiché à l'utilisateur comme libellé du champ, p. ex. lieu de l'installation photovoltaïque"
+        },
+        "es": {
+          "name": "field label",
+          "description": "la frase cuyo nombre se muestra al usuario como etiqueta del campo, p. ej. lugar de la instalación fotovoltaica"
+        },
+        "zh": {
+          "name": "field label",
+          "description": "其名称作为字段标签向用户显示的短语，例如光伏系统的地点"
+        },
+        "ar": {
+          "name": "field label",
+          "description": "العبارة التي يُعرض اسمها للمستخدم كتسمية للحقل، مثل مكان المنظومة الكهروضوئية"
+        }
+      }
     },
     {
       "name": "field value phrases",
@@ -172,7 +614,33 @@
       "from": "process catch field (system)",
       "verb": "has a",
       "to": "phrase",
-      "code_id": "system_field_value_phrases"
+      "code_id": "system_field_value_phrases",
+      "translations": {
+        "de": {
+          "name": "field value phrases",
+          "description": "die Phrasen, die die eingegebene Zahl als Wert speichern, z. B. Standort der PV-Anlage"
+        },
+        "it": {
+          "name": "field value phrases",
+          "description": "le frasi che memorizzano il numero inserito come valore, ad es. ubicazione dell'impianto fotovoltaico"
+        },
+        "fr": {
+          "name": "field value phrases",
+          "description": "les phrases qui enregistrent le nombre saisi comme valeur, p. ex. emplacement de l'installation photovoltaïque"
+        },
+        "es": {
+          "name": "field value phrases",
+          "description": "las frases que guardan el número introducido como valor, p. ej. ubicación de la instalación fotovoltaica"
+        },
+        "zh": {
+          "name": "field value phrases",
+          "description": "将输入的数字存储为数值的短语，例如光伏系统位置"
+        },
+        "ar": {
+          "name": "field value phrases",
+          "description": "العبارات التي تحفظ الرقم المُدخل كقيمة، مثل موقع المنظومة الكهروضوئية"
+        }
+      }
     },
     {
       "name": "field type",
@@ -180,7 +648,33 @@
       "from": "process catch field (system)",
       "verb": "has a",
       "to": "type",
-      "code_id": "system_field_type"
+      "code_id": "system_field_type",
+      "translations": {
+        "de": {
+          "name": "field type",
+          "description": "der Typ, der bestimmt, wie das Feld angezeigt wird, z. B. als Ortsauswahl"
+        },
+        "it": {
+          "name": "field type",
+          "description": "il tipo che decide come viene mostrato il campo, ad es. come selettore di località"
+        },
+        "fr": {
+          "name": "field type",
+          "description": "le type qui détermine comment le champ est affiché, p. ex. comme sélecteur de lieu"
+        },
+        "es": {
+          "name": "field type",
+          "description": "el tipo que decide cómo se muestra el campo, p. ej. como selector de ubicación"
+        },
+        "zh": {
+          "name": "field type",
+          "description": "决定字段显示方式的类型，例如显示为地点选择器"
+        },
+        "ar": {
+          "name": "field type",
+          "description": "النوع الذي يحدد طريقة عرض الحقل، مثل عرضه كمحدِّد للموقع"
+        }
+      }
     },
     {
       "name": "field unit",
@@ -188,7 +682,33 @@
       "from": "process catch field (system)",
       "verb": "has a",
       "to": "unit",
-      "code_id": "system_field_unit"
+      "code_id": "system_field_unit",
+      "translations": {
+        "de": {
+          "name": "field unit",
+          "description": "die Einheit der Zahl des Feldes, z. B. kWh"
+        },
+        "it": {
+          "name": "field unit",
+          "description": "l'unità del numero del campo, ad es. kWh"
+        },
+        "fr": {
+          "name": "field unit",
+          "description": "l'unité du nombre du champ, p. ex. kWh"
+        },
+        "es": {
+          "name": "field unit",
+          "description": "la unidad del número del campo, p. ej. kWh"
+        },
+        "zh": {
+          "name": "field unit",
+          "description": "字段数字的单位，例如 kWh"
+        },
+        "ar": {
+          "name": "field unit",
+          "description": "وحدة رقم الحقل، مثل kWh"
+        }
+      }
     },
     {
       "name": "field limit up",
@@ -196,7 +716,33 @@
       "from": "process catch field (system)",
       "verb": "has a",
       "to": "maximum",
-      "code_id": "system_field_limit_up"
+      "code_id": "system_field_limit_up",
+      "translations": {
+        "de": {
+          "name": "field limit up",
+          "description": "die höchste Zahl, die das Feld akzeptiert"
+        },
+        "it": {
+          "name": "field limit up",
+          "description": "il numero più alto che il campo accetta"
+        },
+        "fr": {
+          "name": "field limit up",
+          "description": "le nombre le plus élevé que le champ accepte"
+        },
+        "es": {
+          "name": "field limit up",
+          "description": "el número más alto que acepta el campo"
+        },
+        "zh": {
+          "name": "field limit up",
+          "description": "字段接受的最大数字"
+        },
+        "ar": {
+          "name": "field limit up",
+          "description": "أعلى رقم يقبله الحقل"
+        }
+      }
     },
     {
       "name": "field limit down",
@@ -204,7 +750,33 @@
       "from": "process catch field (system)",
       "verb": "has a",
       "to": "minimum",
-      "code_id": "system_field_limit_down"
+      "code_id": "system_field_limit_down",
+      "translations": {
+        "de": {
+          "name": "field limit down",
+          "description": "die niedrigste Zahl, die das Feld akzeptiert"
+        },
+        "it": {
+          "name": "field limit down",
+          "description": "il numero più basso che il campo accetta"
+        },
+        "fr": {
+          "name": "field limit down",
+          "description": "le nombre le plus bas que le champ accepte"
+        },
+        "es": {
+          "name": "field limit down",
+          "description": "el número más bajo que acepta el campo"
+        },
+        "zh": {
+          "name": "field limit down",
+          "description": "字段接受的最小数字"
+        },
+        "ar": {
+          "name": "field limit down",
+          "description": "أدنى رقم يقبله الحقل"
+        }
+      }
     },
     {
       "name": "field step",
@@ -212,7 +784,33 @@
       "from": "process catch field (system)",
       "verb": "has a",
       "to": "step",
-      "code_id": "system_field_step"
+      "code_id": "system_field_step",
+      "translations": {
+        "de": {
+          "name": "field step",
+          "description": "die Schrittweite der Zahl des Feldes"
+        },
+        "it": {
+          "name": "field step",
+          "description": "l'incremento del numero del campo"
+        },
+        "fr": {
+          "name": "field step",
+          "description": "l'incrément du nombre du champ"
+        },
+        "es": {
+          "name": "field step",
+          "description": "el incremento del número del campo"
+        },
+        "zh": {
+          "name": "field step",
+          "description": "字段数字的增量"
+        },
+        "ar": {
+          "name": "field step",
+          "description": "مقدار الزيادة في رقم الحقل"
+        }
+      }
     },
     {
       "name": "field suggestion",
@@ -220,7 +818,33 @@
       "from": "process catch field (system)",
       "verb": "has a",
       "to": "suggestion",
-      "code_id": "system_field_suggestion"
+      "code_id": "system_field_suggestion",
+      "translations": {
+        "de": {
+          "name": "field suggestion",
+          "description": "die Zahl, die das Feld anzeigt, bevor der Benutzer eine eingegeben hat"
+        },
+        "it": {
+          "name": "field suggestion",
+          "description": "il numero che il campo mostra prima che l'utente ne abbia inserito uno"
+        },
+        "fr": {
+          "name": "field suggestion",
+          "description": "le nombre que le champ affiche avant que l'utilisateur en ait saisi un"
+        },
+        "es": {
+          "name": "field suggestion",
+          "description": "el número que muestra el campo antes de que el usuario haya introducido uno"
+        },
+        "zh": {
+          "name": "field suggestion",
+          "description": "用户输入之前字段显示的数字"
+        },
+        "ar": {
+          "name": "field suggestion",
+          "description": "الرقم الذي يعرضه الحقل قبل أن يُدخل المستخدم رقمًا"
+        }
+      }
     },
     {
       "name": "location selector",
@@ -228,7 +852,33 @@
       "from": "field type",
       "verb": "can be",
       "to": "location",
-      "code_id": "system_field_location_selector"
+      "code_id": "system_field_location_selector",
+      "translations": {
+        "de": {
+          "name": "location selector",
+          "description": "Feldtyp, um einen Ort über seinen Namen oder seine Postleitzahl auszuwählen"
+        },
+        "it": {
+          "name": "location selector",
+          "description": "tipo di campo per selezionare un luogo tramite il suo nome o il suo codice postale"
+        },
+        "fr": {
+          "name": "location selector",
+          "description": "type de champ pour sélectionner un lieu par son nom ou son code postal"
+        },
+        "es": {
+          "name": "location selector",
+          "description": "tipo de campo para seleccionar un lugar por su nombre o su código postal"
+        },
+        "zh": {
+          "name": "location selector",
+          "description": "按名称或邮政编码选择地点的字段类型"
+        },
+        "ar": {
+          "name": "location selector",
+          "description": "نوع حقل لاختيار مكان باسمه أو برمزه البريدي"
+        }
+      }
     },
     {
       "name": "number with limits",
@@ -236,7 +886,33 @@
       "from": "field type",
       "verb": "can be",
       "to": "number",
-      "code_id": "system_field_number_with_limits"
+      "code_id": "system_field_number_with_limits",
+      "translations": {
+        "de": {
+          "name": "number with limits",
+          "description": "Feldtyp, um eine Zahl zwischen den Feldgrenzen in den Schritten des Feldes einzugeben"
+        },
+        "it": {
+          "name": "number with limits",
+          "description": "tipo di campo per inserire un numero compreso tra i limiti del campo secondo i passi del campo"
+        },
+        "fr": {
+          "name": "number with limits",
+          "description": "type de champ pour saisir un nombre entre les limites du champ selon les pas du champ"
+        },
+        "es": {
+          "name": "number with limits",
+          "description": "tipo de campo para introducir un número entre los límites del campo según los pasos del campo"
+        },
+        "zh": {
+          "name": "number with limits",
+          "description": "在字段上下限之间按字段步长输入数字的字段类型"
+        },
+        "ar": {
+          "name": "number with limits",
+          "description": "نوع حقل لإدخال رقم بين حدود الحقل وفق خطوات الحقل"
+        }
+      }
     },
     {
       "name": "pre-selection",
@@ -244,7 +920,33 @@
       "from": "field type",
       "verb": "can be",
       "to": "choice",
-      "code_id": "system_field_pre_selection"
+      "code_id": "system_field_pre_selection",
+      "translations": {
+        "de": {
+          "name": "pre-selection",
+          "description": "Feldtyp, um eine aus einer begrenzten Anzahl von Antworten auszuwählen"
+        },
+        "it": {
+          "name": "pre-selection",
+          "description": "tipo di campo per selezionare una tra un numero limitato di risposte"
+        },
+        "fr": {
+          "name": "pre-selection",
+          "description": "type de champ pour sélectionner une réponse parmi un nombre limité de réponses"
+        },
+        "es": {
+          "name": "pre-selection",
+          "description": "tipo de campo para seleccionar una de un número limitado de respuestas"
+        },
+        "zh": {
+          "name": "pre-selection",
+          "description": "从有限数量的答案中选择一个的字段类型"
+        },
+        "ar": {
+          "name": "pre-selection",
+          "description": "نوع حقل لاختيار إجابة واحدة من عدد محدود من الإجابات"
+        }
+      }
     },
     {
       "name": "phrase selector",
@@ -252,7 +954,33 @@
       "from": "field type",
       "verb": "can be",
       "to": "selector",
-      "code_id": "system_field_phrase_selector_type"
+      "code_id": "system_field_phrase_selector_type",
+      "translations": {
+        "de": {
+          "name": "phrase selector",
+          "description": "Feldtyp, um eine Phrase aus den Phrasen auszuwählen, die durch die Phrasenauswahl des Feldes definiert sind"
+        },
+        "it": {
+          "name": "phrase selector",
+          "description": "tipo di campo per selezionare una frase tra le frasi definite dal selettore di frasi del campo"
+        },
+        "fr": {
+          "name": "phrase selector",
+          "description": "type de champ pour sélectionner une phrase parmi les phrases définies par le sélecteur de phrases du champ"
+        },
+        "es": {
+          "name": "phrase selector",
+          "description": "tipo de campo para seleccionar una frase de las frases definidas por el selector de frases del campo"
+        },
+        "zh": {
+          "name": "phrase selector",
+          "description": "从字段短语选择器所定义的短语中选择一个短语的字段类型"
+        },
+        "ar": {
+          "name": "phrase selector",
+          "description": "نوع حقل لاختيار عبارة واحدة من العبارات التي يحددها محدِّد عبارات الحقل"
+        }
+      }
     },
     {
       "name": "phrase selection",
@@ -260,7 +988,33 @@
       "from": "field type",
       "verb": "can be",
       "to": "list",
-      "code_id": "system_field_phrase_selection_type"
+      "code_id": "system_field_phrase_selection_type",
+      "translations": {
+        "de": {
+          "name": "phrase selection",
+          "description": "Feldtyp, um eine Liste von Phrasen zu sortieren, z. B. die Hauptspalten einer Tabelle"
+        },
+        "it": {
+          "name": "phrase selection",
+          "description": "tipo di campo per ordinare un elenco di frasi, ad es. le colonne principali di una tabella"
+        },
+        "fr": {
+          "name": "phrase selection",
+          "description": "type de champ pour trier une liste de phrases, p. ex. les colonnes principales d'un tableau"
+        },
+        "es": {
+          "name": "phrase selection",
+          "description": "tipo de campo para ordenar una lista de frases, p. ej. las columnas principales de una tabla"
+        },
+        "zh": {
+          "name": "phrase selection",
+          "description": "对短语列表排序的字段类型，例如表格的主列"
+        },
+        "ar": {
+          "name": "phrase selection",
+          "description": "نوع حقل لترتيب قائمة عبارات، مثل الأعمدة الرئيسية لجدول"
+        }
+      }
     },
     {
       "name": "field phrase selector",
@@ -268,7 +1022,33 @@
       "from": "process catch field (system)",
       "verb": "has a",
       "to": "selector",
-      "code_id": "system_field_phrase_selector"
+      "code_id": "system_field_phrase_selector",
+      "translations": {
+        "de": {
+          "name": "field phrase selector",
+          "description": "die Phrasen, die ein Phrasenauswahlfeld anbietet"
+        },
+        "it": {
+          "name": "field phrase selector",
+          "description": "le frasi che un campo selettore di frasi offre"
+        },
+        "fr": {
+          "name": "field phrase selector",
+          "description": "les phrases qu'un champ sélecteur de phrases propose"
+        },
+        "es": {
+          "name": "field phrase selector",
+          "description": "las frases que ofrece un campo selector de frases"
+        },
+        "zh": {
+          "name": "field phrase selector",
+          "description": "短语选择器字段提供的短语"
+        },
+        "ar": {
+          "name": "field phrase selector",
+          "description": "العبارات التي يعرضها حقل محدِّد العبارات"
+        }
+      }
     },
     {
       "name": "field phrase selector label",
@@ -276,7 +1056,33 @@
       "from": "field phrase selector",
       "verb": "has a",
       "to": "label",
-      "code_id": "system_field_phrase_selector_label"
+      "code_id": "system_field_phrase_selector_label",
+      "translations": {
+        "de": {
+          "name": "field phrase selector label",
+          "description": "die Phrase, die beschreibt, wofür die ausgewählte Phrase verwendet wird, z. B. Hauptspalten der Tabelle"
+        },
+        "it": {
+          "name": "field phrase selector label",
+          "description": "la frase che descrive a che cosa serve la frase selezionata, ad es. Colonne principali della tabella"
+        },
+        "fr": {
+          "name": "field phrase selector label",
+          "description": "la phrase qui décrit à quoi sert la phrase sélectionnée, p. ex. Colonnes principales du tableau"
+        },
+        "es": {
+          "name": "field phrase selector label",
+          "description": "la frase que describe para qué se usa la frase seleccionada, p. ej. Columnas principales de la tabla"
+        },
+        "zh": {
+          "name": "field phrase selector label",
+          "description": "描述所选短语用途的短语，例如表格主列"
+        },
+        "ar": {
+          "name": "field phrase selector label",
+          "description": "العبارة التي تصف الغرض من استخدام العبارة المختارة، مثل الأعمدة الرئيسية للجدول"
+        }
+      }
     },
     {
       "name": "field phrase selector parent",
@@ -284,7 +1090,33 @@
       "from": "field phrase selector",
       "verb": "has a",
       "to": "parent",
-      "code_id": "system_field_phrase_selector_parent"
+      "code_id": "system_field_phrase_selector_parent",
+      "translations": {
+        "de": {
+          "name": "field phrase selector parent",
+          "description": "die Phrase, deren Kinder ausgewählt werden können, z. B. Spalte (System), um eine Spalte der Tabelle auszuwählen"
+        },
+        "it": {
+          "name": "field phrase selector parent",
+          "description": "la frase i cui figli possono essere selezionati, ad es. colonna (sistema) per selezionare una colonna della tabella"
+        },
+        "fr": {
+          "name": "field phrase selector parent",
+          "description": "la phrase dont les enfants peuvent être sélectionnés, p. ex. colonne (système) pour sélectionner une colonne du tableau"
+        },
+        "es": {
+          "name": "field phrase selector parent",
+          "description": "la frase cuyos hijos se pueden seleccionar, p. ej. columna (sistema) para seleccionar una columna de la tabla"
+        },
+        "zh": {
+          "name": "field phrase selector parent",
+          "description": "其子项可供选择的短语，例如用于选择表格某一列的列（系统）"
+        },
+        "ar": {
+          "name": "field phrase selector parent",
+          "description": "العبارة التي يمكن اختيار أبنائها، مثل عمود (نظام) لاختيار عمود واحد من الجدول"
+        }
+      }
     },
     {
       "name": "field phrase selector value based",
@@ -292,7 +1124,33 @@
       "from": "field phrase selector",
       "verb": "has a",
       "to": "value",
-      "code_id": "system_field_phrase_selector_value_based"
+      "code_id": "system_field_phrase_selector_value_based",
+      "translations": {
+        "de": {
+          "name": "field phrase selector value based",
+          "description": "die Phrase, deren Werte ihre Phrasen zur Auswahl anbieten, z. B. Lösung gegen die globale Erwärmung"
+        },
+        "it": {
+          "name": "field phrase selector value based",
+          "description": "la frase i cui valori offrono le loro frasi per la selezione, ad es. soluzione al riscaldamento globale"
+        },
+        "fr": {
+          "name": "field phrase selector value based",
+          "description": "la phrase dont les valeurs proposent leurs phrases pour la sélection, p. ex. solution au réchauffement climatique"
+        },
+        "es": {
+          "name": "field phrase selector value based",
+          "description": "la frase cuyos valores ofrecen sus frases para la selección, p. ej. solución al calentamiento global"
+        },
+        "zh": {
+          "name": "field phrase selector value based",
+          "description": "其数值提供各自短语以供选择的短语，例如全球变暖解决方案"
+        },
+        "ar": {
+          "name": "field phrase selector value based",
+          "description": "العبارة التي تعرض قيمُها عباراتِها للاختيار، مثل حل الاحترار العالمي"
+        }
+      }
     },
     {
       "name": "field selection",
@@ -300,7 +1158,33 @@
       "from": "process catch field (system)",
       "verb": "has a",
       "to": "list",
-      "code_id": "system_field_selection"
+      "code_id": "system_field_selection",
+      "translations": {
+        "de": {
+          "name": "field selection",
+          "description": "die sortierte Liste von Phrasen, die ein Feld zur Phrasensortierung anzeigt"
+        },
+        "it": {
+          "name": "field selection",
+          "description": "l'elenco ordinato di frasi che un campo di selezione di frasi mostra"
+        },
+        "fr": {
+          "name": "field selection",
+          "description": "la liste triée de phrases qu'un champ de sélection de phrases affiche"
+        },
+        "es": {
+          "name": "field selection",
+          "description": "la lista ordenada de frases que muestra un campo de selección de frases"
+        },
+        "zh": {
+          "name": "field selection",
+          "description": "短语选择字段显示的已排序短语列表"
+        },
+        "ar": {
+          "name": "field selection",
+          "description": "القائمة المرتبة من العبارات التي يعرضها حقل اختيار العبارات"
+        }
+      }
     },
     {
       "name": "field selection label",
@@ -308,7 +1192,33 @@
       "from": "field selection",
       "verb": "has a",
       "to": "label",
-      "code_id": "system_field_selection_label"
+      "code_id": "system_field_selection_label",
+      "translations": {
+        "de": {
+          "name": "field selection label",
+          "description": "die Phrase, die beschreibt, was die sortierte Liste bedeutet, z. B. Hauptspalten der Tabelle"
+        },
+        "it": {
+          "name": "field selection label",
+          "description": "la frase che descrive il significato dell'elenco ordinato, ad es. Colonne principali della tabella"
+        },
+        "fr": {
+          "name": "field selection label",
+          "description": "la phrase qui décrit ce que signifie la liste triée, p. ex. Colonnes principales du tableau"
+        },
+        "es": {
+          "name": "field selection label",
+          "description": "la frase que describe lo que significa la lista ordenada, p. ej. Columnas principales de la tabla"
+        },
+        "zh": {
+          "name": "field selection label",
+          "description": "描述已排序列表含义的短语，例如表格主列"
+        },
+        "ar": {
+          "name": "field selection label",
+          "description": "العبارة التي تصف معنى القائمة المرتبة، مثل الأعمدة الرئيسية للجدول"
+        }
+      }
     },
     {
       "name": "field selection parent",
@@ -316,14 +1226,66 @@
       "from": "field selection",
       "verb": "has a",
       "to": "parent",
-      "code_id": "system_field_selection_parent"
+      "code_id": "system_field_selection_parent",
+      "translations": {
+        "de": {
+          "name": "field selection parent",
+          "description": "die Phrase, deren Kinder aufgelistet werden, z. B. Hauptspalte (System) für die Hauptspalten einer Tabelle"
+        },
+        "it": {
+          "name": "field selection parent",
+          "description": "la frase i cui figli vengono elencati, ad es. colonna principale (sistema) per le colonne principali di una tabella"
+        },
+        "fr": {
+          "name": "field selection parent",
+          "description": "la phrase dont les enfants sont listés, p. ex. colonne principale (système) pour les colonnes principales d'un tableau"
+        },
+        "es": {
+          "name": "field selection parent",
+          "description": "la frase cuyos hijos se enumeran, p. ej. columna principal (sistema) para las columnas principales de una tabla"
+        },
+        "zh": {
+          "name": "field selection parent",
+          "description": "其子项被列出的短语，例如用于表格主列的主列（系统）"
+        },
+        "ar": {
+          "name": "field selection parent",
+          "description": "العبارة التي تُدرَج أبناؤها، مثل عمود رئيسي (نظام) للأعمدة الرئيسية لجدول"
+        }
+      }
     },
     {
       "name": "process catch page",
       "description": "one of the four pages of a process catch",
       "from": "page",
       "verb": "of",
-      "to": "process catch"
+      "to": "process catch",
+      "translations": {
+        "de": {
+          "name": "process catch page",
+          "description": "eine der vier Seiten einer geführten Erfassung"
+        },
+        "it": {
+          "name": "process catch page",
+          "description": "una delle quattro pagine di un'acquisizione guidata"
+        },
+        "fr": {
+          "name": "process catch page",
+          "description": "l'une des quatre pages d'une saisie guidée"
+        },
+        "es": {
+          "name": "process catch page",
+          "description": "una de las cuatro páginas de una captura guiada"
+        },
+        "zh": {
+          "name": "process catch page",
+          "description": "引导式录入的四个页面之一"
+        },
+        "ar": {
+          "name": "process catch page",
+          "description": "إحدى الصفحات الأربع للإدخال الموجَّه"
+        }
+      }
     },
     {
       "name": "process catch page (system)",
@@ -331,7 +1293,33 @@
       "from": "process catch page",
       "verb": "can be",
       "to": "zukunft.com system",
-      "code_id": "system_process_catch_page"
+      "code_id": "system_process_catch_page",
+      "translations": {
+        "de": {
+          "name": "process catch page (system)",
+          "description": "Schlüsselwort für die Seiten einer geführten Erfassung, denen die Felder und die Schaltflächen einer Fragephrase zugeordnet werden"
+        },
+        "it": {
+          "name": "process catch page (system)",
+          "description": "parola chiave per le pagine di un'acquisizione guidata, alle quali vengono assegnati i campi e i pulsanti di una frase domanda"
+        },
+        "fr": {
+          "name": "process catch page (system)",
+          "description": "mot-clé pour les pages d'une saisie guidée, auxquelles les champs et les boutons d'une phrase de question sont attribués"
+        },
+        "es": {
+          "name": "process catch page (system)",
+          "description": "palabra clave para las páginas de una captura guiada, a las que se asignan los campos y los botones de una frase de pregunta"
+        },
+        "zh": {
+          "name": "process catch page (system)",
+          "description": "引导式录入页面的关键词，问题短语的字段和按钮被分配到这些页面"
+        },
+        "ar": {
+          "name": "process catch page (system)",
+          "description": "كلمة مفتاحية لصفحات الإدخال الموجَّه، التي تُسنَد إليها حقول عبارة السؤال وأزرارها"
+        }
+      }
     },
     {
       "name": "process catch start page",
@@ -339,7 +1327,33 @@
       "from": "process catch page (system)",
       "verb": "can be",
       "to": "start",
-      "code_id": "system_process_catch_start_page"
+      "code_id": "system_process_catch_start_page",
+      "translations": {
+        "de": {
+          "name": "process catch start page",
+          "description": "die erste Seite einer geführten Erfassung mit einer einfach zu beantwortenden Frage"
+        },
+        "it": {
+          "name": "process catch start page",
+          "description": "la prima pagina di un'acquisizione guidata con una domanda a cui è facile rispondere"
+        },
+        "fr": {
+          "name": "process catch start page",
+          "description": "la première page d'une saisie guidée avec une question à laquelle il est facile de répondre"
+        },
+        "es": {
+          "name": "process catch start page",
+          "description": "la primera página de una captura guiada con una pregunta fácil de responder"
+        },
+        "zh": {
+          "name": "process catch start page",
+          "description": "引导式录入的第一页，包含一个容易回答的问题"
+        },
+        "ar": {
+          "name": "process catch start page",
+          "description": "الصفحة الأولى من الإدخال الموجَّه مع سؤال واحد سهل الإجابة"
+        }
+      }
     },
     {
       "name": "process catch main page",
@@ -347,7 +1361,33 @@
       "from": "process catch page (system)",
       "verb": "can be",
       "to": "main",
-      "code_id": "system_process_catch_main_page"
+      "code_id": "system_process_catch_main_page",
+      "translations": {
+        "de": {
+          "name": "process catch main page",
+          "description": "die Seite einer geführten Erfassung mit den etwa drei Eingaben, die für das Ergebnis am wichtigsten sind"
+        },
+        "it": {
+          "name": "process catch main page",
+          "description": "la pagina di un'acquisizione guidata con i circa tre dati più rilevanti per il risultato"
+        },
+        "fr": {
+          "name": "process catch main page",
+          "description": "la page d'une saisie guidée avec les trois données environ qui sont les plus pertinentes pour le résultat"
+        },
+        "es": {
+          "name": "process catch main page",
+          "description": "la página de una captura guiada con los aproximadamente tres datos más relevantes para el resultado"
+        },
+        "zh": {
+          "name": "process catch main page",
+          "description": "引导式录入中包含与结果最相关的约三项输入的页面"
+        },
+        "ar": {
+          "name": "process catch main page",
+          "description": "صفحة الإدخال الموجَّه التي تضم المدخلات الثلاثة تقريبًا الأكثر أهمية للنتيجة"
+        }
+      }
     },
     {
       "name": "process catch detail page",
@@ -355,7 +1395,33 @@
       "from": "process catch page (system)",
       "verb": "can be",
       "to": "detail",
-      "code_id": "system_process_catch_detail_page"
+      "code_id": "system_process_catch_detail_page",
+      "translations": {
+        "de": {
+          "name": "process catch detail page",
+          "description": "die Seite einer geführten Erfassung mit der Feinabstimmung der Annahmen in Registern"
+        },
+        "it": {
+          "name": "process catch detail page",
+          "description": "la pagina di un'acquisizione guidata con la regolazione fine delle ipotesi in schede"
+        },
+        "fr": {
+          "name": "process catch detail page",
+          "description": "la page d'une saisie guidée avec le réglage fin des hypothèses dans des onglets"
+        },
+        "es": {
+          "name": "process catch detail page",
+          "description": "la página de una captura guiada con el ajuste fino de los supuestos en pestañas"
+        },
+        "zh": {
+          "name": "process catch detail page",
+          "description": "引导式录入中在选项卡里微调假设的页面"
+        },
+        "ar": {
+          "name": "process catch detail page",
+          "description": "صفحة الإدخال الموجَّه التي يتم فيها الضبط الدقيق للافتراضات في علامات تبويب"
+        }
+      }
     },
     {
       "name": "process catch result page",
@@ -363,7 +1429,33 @@
       "from": "process catch page (system)",
       "verb": "can be",
       "to": "result",
-      "code_id": "system_process_catch_result_page"
+      "code_id": "system_process_catch_result_page",
+      "translations": {
+        "de": {
+          "name": "process catch result page",
+          "description": "die letzte Seite einer geführten Erfassung mit dem berechneten Ergebnis in Registern"
+        },
+        "it": {
+          "name": "process catch result page",
+          "description": "l'ultima pagina di un'acquisizione guidata con il risultato calcolato in schede"
+        },
+        "fr": {
+          "name": "process catch result page",
+          "description": "la dernière page d'une saisie guidée avec le résultat calculé dans des onglets"
+        },
+        "es": {
+          "name": "process catch result page",
+          "description": "la última página de una captura guiada con el resultado calculado en pestañas"
+        },
+        "zh": {
+          "name": "process catch result page",
+          "description": "引导式录入的最后一页，在选项卡中显示计算结果"
+        },
+        "ar": {
+          "name": "process catch result page",
+          "description": "الصفحة الأخيرة من الإدخال الموجَّه مع النتيجة المحسوبة في علامات تبويب"
+        }
+      }
     },
     {
       "name": "field page",
@@ -371,14 +1463,66 @@
       "from": "process catch field (system)",
       "verb": "has a",
       "to": "page",
-      "code_id": "system_field_page"
+      "code_id": "system_field_page",
+      "translations": {
+        "de": {
+          "name": "field page",
+          "description": "die Seite der geführten Erfassung, die das Feld anzeigt, z. B. die Hauptseite der geführten Erfassung"
+        },
+        "it": {
+          "name": "field page",
+          "description": "la pagina dell'acquisizione guidata che mostra il campo, ad es. la pagina principale dell'acquisizione guidata"
+        },
+        "fr": {
+          "name": "field page",
+          "description": "la page de la saisie guidée qui affiche le champ, p. ex. la page principale de la saisie guidée"
+        },
+        "es": {
+          "name": "field page",
+          "description": "la página de la captura guiada que muestra el campo, p. ej. la página principal de la captura guiada"
+        },
+        "zh": {
+          "name": "field page",
+          "description": "显示该字段的引导式录入页面，例如引导式录入主页面"
+        },
+        "ar": {
+          "name": "field page",
+          "description": "صفحة الإدخال الموجَّه التي تعرض الحقل، مثل الصفحة الرئيسية للإدخال الموجَّه"
+        }
+      }
     },
     {
       "name": "process catch button",
       "description": "a button of a process catch page",
       "from": "button",
       "verb": "of",
-      "to": "process catch"
+      "to": "process catch",
+      "translations": {
+        "de": {
+          "name": "process catch button",
+          "description": "eine Schaltfläche einer Seite der geführten Erfassung"
+        },
+        "it": {
+          "name": "process catch button",
+          "description": "un pulsante di una pagina dell'acquisizione guidata"
+        },
+        "fr": {
+          "name": "process catch button",
+          "description": "un bouton d'une page de la saisie guidée"
+        },
+        "es": {
+          "name": "process catch button",
+          "description": "un botón de una página de la captura guiada"
+        },
+        "zh": {
+          "name": "process catch button",
+          "description": "引导式录入页面的按钮"
+        },
+        "ar": {
+          "name": "process catch button",
+          "description": "زر في صفحة من صفحات الإدخال الموجَّه"
+        }
+      }
     },
     {
       "name": "process catch button (system)",
@@ -386,7 +1530,33 @@
       "from": "process catch button",
       "verb": "can be",
       "to": "zukunft.com system",
-      "code_id": "system_process_catch_button"
+      "code_id": "system_process_catch_button",
+      "translations": {
+        "de": {
+          "name": "process catch button (system)",
+          "description": "Schlüsselwort für die Schaltflächen der Seiten der geführten Erfassung; der Text in der Schaltfläche wird durch die Komponente definiert, der Tooltip und das Ziel durch die Eigenschaften jedes Schaltflächentyps"
+        },
+        "it": {
+          "name": "process catch button (system)",
+          "description": "parola chiave per i pulsanti delle pagine dell'acquisizione guidata; il testo nel pulsante è definito dal componente, il tooltip e la destinazione dalle proprietà di ciascun tipo di pulsante"
+        },
+        "fr": {
+          "name": "process catch button (system)",
+          "description": "mot-clé pour les boutons des pages de la saisie guidée ; le texte du bouton est défini par le composant, l'infobulle et la cible par les propriétés de chaque type de bouton"
+        },
+        "es": {
+          "name": "process catch button (system)",
+          "description": "palabra clave para los botones de las páginas de la captura guiada; el texto del botón lo define el componente, y la información sobre herramientas y el destino, las propiedades de cada tipo de botón"
+        },
+        "zh": {
+          "name": "process catch button (system)",
+          "description": "引导式录入页面按钮的关键词；按钮中的文字由组件定义，工具提示和目标由各按钮类型的属性定义"
+        },
+        "ar": {
+          "name": "process catch button (system)",
+          "description": "كلمة مفتاحية لأزرار صفحات الإدخال الموجَّه؛ يُعرَّف النص داخل الزر بالمكوّن، وتُعرَّف تلميحة الأداة والهدف بخصائص كل نوع من أنواع الأزرار"
+        }
+      }
     },
     {
       "name": "next button",
@@ -394,7 +1564,33 @@
       "from": "process catch button (system)",
       "verb": "can be",
       "to": "proceed",
-      "code_id": "system_button_next"
+      "code_id": "system_button_next",
+      "translations": {
+        "de": {
+          "name": "next button",
+          "description": "Schaltflächentyp, um die Eingaben zu speichern und die nächste Seite zu öffnen"
+        },
+        "it": {
+          "name": "next button",
+          "description": "tipo di pulsante per salvare i dati inseriti e aprire la pagina successiva"
+        },
+        "fr": {
+          "name": "next button",
+          "description": "type de bouton pour enregistrer les données saisies et ouvrir la page suivante"
+        },
+        "es": {
+          "name": "next button",
+          "description": "tipo de botón para guardar los datos introducidos y abrir la página siguiente"
+        },
+        "zh": {
+          "name": "next button",
+          "description": "保存输入并打开下一页的按钮类型"
+        },
+        "ar": {
+          "name": "next button",
+          "description": "نوع زر لحفظ المدخلات وفتح الصفحة التالية"
+        }
+      }
     },
     {
       "name": "refresh button",
@@ -402,7 +1598,33 @@
       "from": "process catch button (system)",
       "verb": "can be",
       "to": "refresh",
-      "code_id": "system_button_refresh"
+      "code_id": "system_button_refresh",
+      "translations": {
+        "de": {
+          "name": "refresh button",
+          "description": "Schaltflächentyp, um die Seite mit den geänderten Eingaben erneut anzuzeigen"
+        },
+        "it": {
+          "name": "refresh button",
+          "description": "tipo di pulsante per mostrare di nuovo la pagina con i dati modificati"
+        },
+        "fr": {
+          "name": "refresh button",
+          "description": "type de bouton pour afficher à nouveau la page avec les données modifiées"
+        },
+        "es": {
+          "name": "refresh button",
+          "description": "tipo de botón para mostrar de nuevo la página con los datos modificados"
+        },
+        "zh": {
+          "name": "refresh button",
+          "description": "使用更改后的输入重新显示页面的按钮类型"
+        },
+        "ar": {
+          "name": "refresh button",
+          "description": "نوع زر لعرض الصفحة مجددًا بالمدخلات المعدَّلة"
+        }
+      }
     },
     {
       "name": "back button",
@@ -410,7 +1632,33 @@
       "from": "process catch button (system)",
       "verb": "can be",
       "to": "back",
-      "code_id": "system_button_back"
+      "code_id": "system_button_back",
+      "translations": {
+        "de": {
+          "name": "back button",
+          "description": "Schaltflächentyp, um die vorherige Seite zu öffnen"
+        },
+        "it": {
+          "name": "back button",
+          "description": "tipo di pulsante per aprire la pagina precedente"
+        },
+        "fr": {
+          "name": "back button",
+          "description": "type de bouton pour ouvrir la page précédente"
+        },
+        "es": {
+          "name": "back button",
+          "description": "tipo de botón para abrir la página anterior"
+        },
+        "zh": {
+          "name": "back button",
+          "description": "打开上一页的按钮类型"
+        },
+        "ar": {
+          "name": "back button",
+          "description": "نوع زر لفتح الصفحة السابقة"
+        }
+      }
     },
     {
       "name": "button next tooltip",
@@ -418,7 +1666,33 @@
       "from": "next button",
       "verb": "has a",
       "to": "tooltip",
-      "code_id": "system_button_next_tooltip"
+      "code_id": "system_button_next_tooltip",
+      "translations": {
+        "de": {
+          "name": "button next tooltip",
+          "description": "die Phrase, deren Name als Tooltip der Weiter-Schaltfläche angezeigt wird; der Text in der Schaltfläche ist die UI-Meldung der Komponente"
+        },
+        "it": {
+          "name": "button next tooltip",
+          "description": "la frase il cui nome viene mostrato come tooltip del pulsante avanti; il testo nel pulsante è il messaggio dell'interfaccia del componente"
+        },
+        "fr": {
+          "name": "button next tooltip",
+          "description": "la phrase dont le nom est affiché comme infobulle du bouton suivant ; le texte du bouton est le message d'interface du composant"
+        },
+        "es": {
+          "name": "button next tooltip",
+          "description": "la frase cuyo nombre se muestra como información sobre herramientas del botón siguiente; el texto del botón es el mensaje de la interfaz del componente"
+        },
+        "zh": {
+          "name": "button next tooltip",
+          "description": "其名称作为下一步按钮的工具提示显示的短语；按钮中的文字是组件的界面消息"
+        },
+        "ar": {
+          "name": "button next tooltip",
+          "description": "العبارة التي يُعرض اسمها كتلميحة أداة لزر التالي؛ والنص داخل الزر هو رسالة واجهة المستخدم الخاصة بالمكوّن"
+        }
+      }
     },
     {
       "name": "button next view",
@@ -426,7 +1700,33 @@
       "from": "next button",
       "verb": "has a",
       "to": "view",
-      "code_id": "system_button_next_view"
+      "code_id": "system_button_next_view",
+      "translations": {
+        "de": {
+          "name": "button next view",
+          "description": "die Seite der geführten Erfassung, die die Weiter-Schaltfläche öffnet, z. B. die Hauptseite der geführten Erfassung"
+        },
+        "it": {
+          "name": "button next view",
+          "description": "la pagina dell'acquisizione guidata che il pulsante avanti apre, ad es. la pagina principale dell'acquisizione guidata"
+        },
+        "fr": {
+          "name": "button next view",
+          "description": "la page de la saisie guidée que le bouton suivant ouvre, p. ex. la page principale de la saisie guidée"
+        },
+        "es": {
+          "name": "button next view",
+          "description": "la página de la captura guiada que abre el botón siguiente, p. ej. la página principal de la captura guiada"
+        },
+        "zh": {
+          "name": "button next view",
+          "description": "下一步按钮打开的引导式录入页面，例如引导式录入主页面"
+        },
+        "ar": {
+          "name": "button next view",
+          "description": "صفحة الإدخال الموجَّه التي يفتحها زر التالي، مثل الصفحة الرئيسية للإدخال الموجَّه"
+        }
+      }
     },
     {
       "name": "button refresh tooltip",
@@ -434,7 +1734,33 @@
       "from": "refresh button",
       "verb": "has a",
       "to": "tooltip",
-      "code_id": "system_button_refresh_tooltip"
+      "code_id": "system_button_refresh_tooltip",
+      "translations": {
+        "de": {
+          "name": "button refresh tooltip",
+          "description": "die Phrase, deren Name als Tooltip der Aktualisieren-Schaltfläche angezeigt wird"
+        },
+        "it": {
+          "name": "button refresh tooltip",
+          "description": "la frase il cui nome viene mostrato come tooltip del pulsante aggiorna"
+        },
+        "fr": {
+          "name": "button refresh tooltip",
+          "description": "la phrase dont le nom est affiché comme infobulle du bouton actualiser"
+        },
+        "es": {
+          "name": "button refresh tooltip",
+          "description": "la frase cuyo nombre se muestra como información sobre herramientas del botón actualizar"
+        },
+        "zh": {
+          "name": "button refresh tooltip",
+          "description": "其名称作为刷新按钮的工具提示显示的短语"
+        },
+        "ar": {
+          "name": "button refresh tooltip",
+          "description": "العبارة التي يُعرض اسمها كتلميحة أداة لزر التحديث"
+        }
+      }
     },
     {
       "name": "button refresh label",
@@ -442,7 +1768,33 @@
       "from": "refresh button",
       "verb": "has a",
       "to": "label",
-      "code_id": "system_button_refresh_label"
+      "code_id": "system_button_refresh_label",
+      "translations": {
+        "de": {
+          "name": "button refresh label",
+          "description": "die Phrase, deren Name in der Aktualisieren-Schaltfläche angezeigt wird, z. B. berechnen"
+        },
+        "it": {
+          "name": "button refresh label",
+          "description": "la frase il cui nome viene mostrato nel pulsante aggiorna, ad es. calcola"
+        },
+        "fr": {
+          "name": "button refresh label",
+          "description": "la phrase dont le nom est affiché dans le bouton actualiser, p. ex. calculer"
+        },
+        "es": {
+          "name": "button refresh label",
+          "description": "la frase cuyo nombre se muestra en el botón actualizar, p. ej. calcular"
+        },
+        "zh": {
+          "name": "button refresh label",
+          "description": "其名称显示在刷新按钮中的短语，例如计算"
+        },
+        "ar": {
+          "name": "button refresh label",
+          "description": "العبارة التي يُعرض اسمها في زر التحديث، مثل حساب"
+        }
+      }
     },
     {
       "name": "button refresh view",
@@ -450,7 +1802,33 @@
       "from": "refresh button",
       "verb": "has a",
       "to": "view",
-      "code_id": "system_button_refresh_view"
+      "code_id": "system_button_refresh_view",
+      "translations": {
+        "de": {
+          "name": "button refresh view",
+          "description": "die Seite der geführten Erfassung, die die Aktualisieren-Schaltfläche mit den geänderten Eingaben erneut anzeigt"
+        },
+        "it": {
+          "name": "button refresh view",
+          "description": "la pagina dell'acquisizione guidata che il pulsante aggiorna mostra di nuovo con i dati modificati"
+        },
+        "fr": {
+          "name": "button refresh view",
+          "description": "la page de la saisie guidée que le bouton actualiser affiche à nouveau avec les données modifiées"
+        },
+        "es": {
+          "name": "button refresh view",
+          "description": "la página de la captura guiada que el botón actualizar muestra de nuevo con los datos modificados"
+        },
+        "zh": {
+          "name": "button refresh view",
+          "description": "刷新按钮使用更改后的输入重新显示的引导式录入页面"
+        },
+        "ar": {
+          "name": "button refresh view",
+          "description": "صفحة الإدخال الموجَّه التي يعرضها زر التحديث مجددًا بالمدخلات المعدَّلة"
+        }
+      }
     },
     {
       "name": "button back tooltip",
@@ -458,7 +1836,33 @@
       "from": "back button",
       "verb": "has a",
       "to": "tooltip",
-      "code_id": "system_button_back_tooltip"
+      "code_id": "system_button_back_tooltip",
+      "translations": {
+        "de": {
+          "name": "button back tooltip",
+          "description": "die Phrase, deren Name als Tooltip der Zurück-Schaltfläche angezeigt wird"
+        },
+        "it": {
+          "name": "button back tooltip",
+          "description": "la frase il cui nome viene mostrato come tooltip del pulsante indietro"
+        },
+        "fr": {
+          "name": "button back tooltip",
+          "description": "la phrase dont le nom est affiché comme infobulle du bouton retour"
+        },
+        "es": {
+          "name": "button back tooltip",
+          "description": "la frase cuyo nombre se muestra como información sobre herramientas del botón atrás"
+        },
+        "zh": {
+          "name": "button back tooltip",
+          "description": "其名称作为返回按钮的工具提示显示的短语"
+        },
+        "ar": {
+          "name": "button back tooltip",
+          "description": "العبارة التي يُعرض اسمها كتلميحة أداة لزر الرجوع"
+        }
+      }
     },
     {
       "name": "button back view",
@@ -466,13 +1870,59 @@
       "from": "back button",
       "verb": "has a",
       "to": "view",
-      "code_id": "system_button_back_view"
+      "code_id": "system_button_back_view",
+      "translations": {
+        "de": {
+          "name": "button back view",
+          "description": "die Seite der geführten Erfassung, die die Zurück-Schaltfläche öffnet, z. B. die Detailseite der geführten Erfassung"
+        },
+        "it": {
+          "name": "button back view",
+          "description": "la pagina dell'acquisizione guidata che il pulsante indietro apre, ad es. la pagina di dettaglio dell'acquisizione guidata"
+        },
+        "fr": {
+          "name": "button back view",
+          "description": "la page de la saisie guidée que le bouton retour ouvre, p. ex. la page de détail de la saisie guidée"
+        },
+        "es": {
+          "name": "button back view",
+          "description": "la página de la captura guiada que abre el botón atrás, p. ej. la página de detalle de la captura guiada"
+        },
+        "zh": {
+          "name": "button back view",
+          "description": "返回按钮打开的引导式录入页面，例如引导式录入详情页"
+        },
+        "ar": {
+          "name": "button back view",
+          "description": "صفحة الإدخال الموجَّه التي يفتحها زر الرجوع، مثل صفحة تفاصيل الإدخال الموجَّه"
+        }
+      }
     },
     {
       "description": "the place that the user has entered in the geolocator e.g. to select the sun intensity of a PV calculator",
       "from": "place",
       "verb": "of",
-      "to": "user"
+      "to": "user",
+      "translations": {
+        "de": {
+          "description": "der Ort, den der Benutzer im Geolokalisierer eingegeben hat, z. B. um die Sonneneinstrahlung eines PV-Rechners auszuwählen"
+        },
+        "it": {
+          "description": "il luogo che l'utente ha inserito nel geolocalizzatore, ad es. per selezionare l'irraggiamento solare di un calcolatore fotovoltaico"
+        },
+        "fr": {
+          "description": "le lieu que l'utilisateur a saisi dans le géolocalisateur, p. ex. pour sélectionner l'ensoleillement d'un calculateur photovoltaïque"
+        },
+        "es": {
+          "description": "el lugar que el usuario ha introducido en el geolocalizador, p. ej. para seleccionar la irradiación solar de una calculadora fotovoltaica"
+        },
+        "zh": {
+          "description": "用户在地理定位器中输入的地点，例如用于选择光伏计算器的日照强度"
+        },
+        "ar": {
+          "description": "المكان الذي أدخله المستخدم في محدِّد الموقع الجغرافي، مثل اختيار شدة الإشعاع الشمسي لحاسبة كهروضوئية"
+        }
+      }
     }
   ]
 }

@@ -61,7 +61,7 @@
       "name": "annual"
     },
     {
-      "name": "htp"
+      "name": "HTP"
     },
     {
       "name": "GDP"
@@ -126,14 +126,54 @@
       "name": "USD per person",
       "from": "USD",
       "verb": "per",
-      "to": "person"
+      "to": "person",
+      "translations": {
+        "de": {
+          "name": "USD pro Person"
+        },
+        "it": {
+          "name": "USD per persona"
+        },
+        "fr": {
+          "name": "USD par personne"
+        },
+        "es": {
+          "name": "USD por persona"
+        },
+        "zh": {
+          "name": "USD/人"
+        },
+        "ar": {
+          "name": "USD لكل شخص"
+        }
+      }
     },
     {
       "name": "USD per person per day",
       "from": "USD per person",
       "verb": "per",
       "to": "day",
-      "type": "measure_unit"
+      "type": "measure_unit",
+      "translations": {
+        "de": {
+          "name": "USD pro Person pro Tag"
+        },
+        "it": {
+          "name": "USD per persona al giorno"
+        },
+        "fr": {
+          "name": "USD par personne par jour"
+        },
+        "es": {
+          "name": "USD por persona por día"
+        },
+        "zh": {
+          "name": "USD/人/天"
+        },
+        "ar": {
+          "name": "USD لكل شخص في اليوم"
+        }
+      }
     },
     {
       "name": "variance low (system)",
@@ -222,10 +262,10 @@
       "to": "potential"
     },
     {
-      "name": "percent htp",
+      "name": "percent HTP",
       "from": "percent",
       "verb": "of",
-      "to": "htp",
+      "to": "HTP",
       "type": "percent"
     },
     {
@@ -280,7 +320,33 @@
       "description": "the share of the potential loss that the solution avoids, the share by which the poverty research reduces the extreme poverty; the change of the extreme poverty is negative, because it is a reduction, while the avoided share of the loss is stated positive",
       "expression": "\"loss reduction\",\"percent\" = 0 - \"poverty research\",\"extreme poverty\"",
       "latex": "r = -\\Delta p",
-      "assigned_word": "extreme poverty"
+      "assigned_word": "extreme poverty",
+      "translations": {
+        "de": {
+          "name": "Verlustreduktion durch Armutsforschung",
+          "description": "der Anteil des potenziellen Verlusts, den die Lösung vermeidet, der Anteil, um den die Armutsforschung die extreme Armut verringert; die Veränderung der extremen Armut ist negativ, weil sie eine Reduktion ist, während der vermiedene Anteil des Verlusts positiv angegeben wird"
+        },
+        "it": {
+          "name": "riduzione della perdita tramite ricerca sulla povertà",
+          "description": "la quota della perdita potenziale che la soluzione evita, la quota di cui la ricerca sulla povertà riduce la povertà estrema; la variazione della povertà estrema è negativa, perché è una riduzione, mentre la quota evitata della perdita è indicata come positiva"
+        },
+        "fr": {
+          "name": "réduction de la perte par la recherche sur la pauvreté",
+          "description": "la part de la perte potentielle que la solution évite, la part dont la recherche sur la pauvreté réduit l'extrême pauvreté ; la variation de l'extrême pauvreté est négative, car c'est une réduction, tandis que la part évitée de la perte est indiquée positive"
+        },
+        "es": {
+          "name": "reducción de la pérdida mediante la investigación sobre la pobreza",
+          "description": "la proporción de la pérdida potencial que evita la solución, la proporción en que la investigación sobre la pobreza reduce la pobreza extrema; el cambio de la pobreza extrema es negativo, porque es una reducción, mientras que la proporción evitada de la pérdida se indica como positiva"
+        },
+        "zh": {
+          "name": "通过贫困研究实现的损失削减",
+          "description": "该解决方案所避免的潜在损失份额，即贫困研究使极端贫困减少的份额；极端贫困的变化为负值，因为它是一种削减，而所避免的损失份额以正值表示"
+        },
+        "ar": {
+          "name": "تخفيض الخسارة عبر أبحاث الفقر",
+          "description": "حصة الخسارة المحتملة التي يتجنبها الحل، أي الحصة التي تخفض بها أبحاث الفقر الفقر المدقع؛ والتغير في الفقر المدقع سالب لأنه تخفيض، بينما تُذكر الحصة المتجنبة من الخسارة موجبة"
+        }
+      }
     },
     {
       "name": "long run damage share of the GDP",
@@ -291,9 +357,9 @@
     },
     {
       "name": "welfare damage share",
-      "description": "the share of the global happy time points that a problem costs, the share of the GDP it costs multiplied by the factor by which the welfare damage exceeds the money damage, because htp counts the healthy life years that the GDP does not (concept paper introduction)",
-      "expression": "\"potential loss\",\"percent htp\" = \"potential loss\",\"percent\",\"GDP\" * \"welfare weight\",\"factor\"",
-      "latex": "d_{htp} = d_{GDP} \\cdot w",
+      "description": "the share of the global happy time points that a problem costs, the share of the GDP it costs multiplied by the factor by which the welfare damage exceeds the money damage, because HTP counts the healthy life years that the GDP does not (concept paper introduction)",
+      "expression": "\"potential loss\",\"percent HTP\" = \"potential loss\",\"percent\",\"GDP\" * \"welfare weight\",\"factor\"",
+      "latex": "d_{HTP} = d_{GDP} \\cdot w",
       "assigned_word": "welfare weight"
     },
     {
@@ -305,9 +371,9 @@
     },
     {
       "name": "avoided welfare loss with a gain factor",
-      "description": "the happy time points that a solution saves, the world htp multiplied by the share of them that the problem costs, by the share of that loss which the solution avoids and by the gain share of the problem, which is 1 for every problem; the result is stated positive, because it is a gain",
-      "expression": "\"potential gain\",\"billion\",\"htp\" = 0 - \"potential loss\",\"percent htp\" * \"world\",\"htp\",\"billion\" * \"loss reduction\",\"percent\" * \"gain share\",\"factor\"",
-      "latex": "G = -d_{htp} \\cdot HTP_{world} \\cdot r \\cdot k",
+      "description": "the happy time points that a solution saves, the world HTP multiplied by the share of them that the problem costs, by the share of that loss which the solution avoids and by the gain share of the problem, which is 1 for every problem; the result is stated positive, because it is a gain",
+      "expression": "\"potential gain\",\"billion\",\"HTP\" = 0 - \"potential loss\",\"percent HTP\" * \"world\",\"HTP\",\"billion\" * \"loss reduction\",\"percent\" * \"gain share\",\"factor\"",
+      "latex": "G = -d_{HTP} \\cdot HTP_{world} \\cdot r \\cdot k",
       "assigned_word": "loss reduction"
     },
     {
@@ -323,7 +389,33 @@
       "name": "World Bank international poverty line",
       "description": "World Bank: the international extreme poverty line of 2.15 USD per person and day in 2017 purchasing power parity, used to count the people in extreme poverty.",
       "url": "https://www.worldbank.org/en/topic/poverty",
-      "type": "api"
+      "type": "api",
+      "translations": {
+        "de": {
+          "name": "internationale Armutsgrenze der Weltbank",
+          "description": "Weltbank: die internationale Grenze der extremen Armut von 2,15 USD pro Person und Tag in Kaufkraftparität von 2017, mit der die Menschen in extremer Armut gezählt werden."
+        },
+        "it": {
+          "name": "soglia internazionale di povertà della Banca Mondiale",
+          "description": "Banca Mondiale: la soglia internazionale di povertà estrema di 2,15 USD per persona al giorno a parità del potere d'acquisto del 2017, usata per contare le persone in povertà estrema."
+        },
+        "fr": {
+          "name": "seuil international de pauvreté de la Banque mondiale",
+          "description": "Banque mondiale : le seuil international d'extrême pauvreté de 2,15 USD par personne et par jour en parité de pouvoir d'achat de 2017, utilisé pour compter les personnes en situation d'extrême pauvreté."
+        },
+        "es": {
+          "name": "línea internacional de pobreza del Banco Mundial",
+          "description": "Banco Mundial: la línea internacional de pobreza extrema de 2,15 USD por persona y día en paridad del poder adquisitivo de 2017, utilizada para contar a las personas en pobreza extrema."
+        },
+        "zh": {
+          "name": "世界银行国际贫困线",
+          "description": "世界银行：按2017年购买力平价计算每人每天2.15 USD的国际极端贫困线，用于统计处于极端贫困中的人数。"
+        },
+        "ar": {
+          "name": "خط الفقر الدولي للبنك الدولي",
+          "description": "البنك الدولي: خط الفقر المدقع الدولي البالغ 2.15 USD للشخص في اليوم بتعادل القوة الشرائية لعام 2017، ويُستخدم لإحصاء الأشخاص الذين يعيشون في فقر مدقع."
+        }
+      }
     },
     {
       "name": "IMF World Economic Outlook 2024"
@@ -358,7 +450,15 @@
       ],
       "number": "110.047109",
       "source": "IMF World Economic Outlook 2024",
-      "description": "the world GDP of solution_prio.json in trillion instead of million EUR, so that the annual damage of a problem can be calculated within this file"
+      "description": "the world GDP of solution_prio.json in trillion instead of million EUR, so that the annual damage of a problem can be calculated within this file",
+      "translations": {
+        "de": {"description": "das Welt-BIP aus solution_prio.json in Billionen statt Millionen EUR, damit der jährliche Schaden eines Problems innerhalb dieser Datei berechnet werden kann"},
+        "it": {"description": "il PIL mondiale di solution_prio.json in migliaia di miliardi anziché in milioni di EUR, in modo che il danno annuo di un problema possa essere calcolato all'interno di questo file"},
+        "fr": {"description": "le PIB mondial de solution_prio.json en billions au lieu de millions d'EUR, afin que le dommage annuel d'un problème puisse être calculé dans ce fichier"},
+        "es": {"description": "el PIB mundial de solution_prio.json en billones en lugar de millones de EUR, para que el daño anual de un problema pueda calcularse dentro de este archivo"},
+        "zh": {"description": "solution_prio.json 中的世界 GDP，以万亿而不是百万 EUR 为单位，以便在本文件内计算一个问题的年度损害"},
+        "ar": {"description": "الناتج المحلي الإجمالي العالمي من solution_prio.json بتريليونات EUR بدلًا من الملايين، حتى يمكن حساب الضرر السنوي لمشكلة ما داخل هذا الملف"}
+      }
     },
     {
       "words": [
@@ -369,7 +469,15 @@
         "assumed"
       ],
       "number": "0.018174",
-      "description": "the share of the world GDP that poverty costs per year: roughly 700 million people below the 2.15 USD line and the gap to a level at which basic needs are met, about 8 USD per person and day; the loss calculator of poverty (use_cases/poverty_loss.json) derives 1.816 percent from its sources"
+      "description": "the share of the world GDP that poverty costs per year: roughly 700 million people below the 2.15 USD line and the gap to a level at which basic needs are met, about 8 USD per person and day; the loss calculator of poverty (use_cases/poverty_loss.json) derives 1.816 percent from its sources",
+      "translations": {
+        "de": {"description": "der Anteil des Welt-BIP, den Armut pro Jahr kostet: rund 700 Millionen Menschen unter der Grenze von 2,15 USD und die Lücke zu einem Niveau, auf dem die Grundbedürfnisse gedeckt sind, etwa 8 USD pro Person und Tag; der Verlustrechner der Armut (use_cases/poverty_loss.json) leitet aus seinen Quellen 1,816 Prozent ab"},
+        "it": {"description": "la quota del PIL mondiale che la povertà costa all'anno: circa 700 milioni di persone al di sotto della linea di 2,15 USD e il divario rispetto a un livello al quale i bisogni di base sono soddisfatti, circa 8 USD per persona al giorno; il calcolatore della perdita della povertà (use_cases/poverty_loss.json) ricava dalle sue fonti l'1,816 per cento"},
+        "fr": {"description": "la part du PIB mondial que la pauvreté coûte par an : environ 700 millions de personnes sous le seuil de 2,15 USD et l'écart par rapport à un niveau auquel les besoins de base sont couverts, environ 8 USD par personne et par jour ; le calculateur de la perte de la pauvreté (use_cases/poverty_loss.json) déduit 1,816 pour cent de ses sources"},
+        "es": {"description": "la parte del PIB mundial que cuesta la pobreza al año: unos 700 millones de personas por debajo de la línea de 2,15 USD y la brecha hasta un nivel en el que se cubren las necesidades básicas, unos 8 USD por persona y día; la calculadora de la pérdida de la pobreza (use_cases/poverty_loss.json) obtiene de sus fuentes un 1,816 por ciento"},
+        "zh": {"description": "贫困每年造成的成本占世界 GDP 的份额：约 7 亿人生活在 2.15 USD 贫困线以下，以及他们与满足基本需求水平之间的差距，约为每人每天 8 USD；贫困损失计算器（use_cases/poverty_loss.json）根据其来源得出 1.816%"},
+        "ar": {"description": "حصة الناتج المحلي الإجمالي العالمي التي يكلفها الفقر سنويًا: نحو 700 مليون شخص دون خط 2.15 USD والفجوة حتى مستوى تُلبّى عنده الاحتياجات الأساسية، أي نحو 8 USD للشخص في اليوم؛ وتستنتج حاسبة خسارة الفقر (use_cases/poverty_loss.json) من مصادرها 1.816 في المئة"}
+      }
     },
     {
       "words": [
@@ -380,7 +488,15 @@
         "assumed"
       ],
       "number": "16",
-      "description": "how many times bigger the long run loss is than the loss per year; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
+      "description": "how many times bigger the long run loss is than the loss per year; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world HTP that is based on global warming",
+      "translations": {
+        "de": {"description": "um wie viel größer der langfristige Verlust ist als der Verlust pro Jahr; der Faktor der Erderwärmung, den jedes Problem verwendet, damit die Gewinne in Happy Time Points mit den Welt-HTP vergleichbar sind, die auf der Erderwärmung beruhen"},
+        "it": {"description": "quante volte la perdita a lungo termine è maggiore della perdita annua; il fattore del riscaldamento globale, usato da ogni problema, affinché i guadagni in happy time points siano confrontabili con gli HTP mondiali basati sul riscaldamento globale"},
+        "fr": {"description": "combien de fois la perte à long terme est plus grande que la perte par an ; le facteur du réchauffement climatique, que chaque problème utilise, afin que les gains en happy time points soient comparables aux HTP mondiaux fondés sur le réchauffement climatique"},
+        "es": {"description": "cuántas veces mayor es la pérdida a largo plazo que la pérdida anual; el factor del calentamiento global, que usa cada problema, para que las ganancias en happy time points sean comparables con los HTP mundiales basados en el calentamiento global"},
+        "zh": {"description": "长期损失是年度损失的多少倍；采用每个问题都使用的全球变暖因子，使以 happy time points 计的收益可与基于全球变暖的世界 HTP 相比较"},
+        "ar": {"description": "كم مرة تفوق الخسارة طويلة الأجل الخسارة السنوية؛ وهو معامل الاحترار العالمي الذي تستخدمه كل مشكلة، حتى تكون المكاسب بنقاط happy time points قابلة للمقارنة مع HTP العالمي المبني على الاحترار العالمي"}
+      }
     },
     {
       "words": [
@@ -390,7 +506,15 @@
         "assumed"
       ],
       "number": "1.15625",
-      "description": "how much bigger the loss in happy time points is than the loss in GDP; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world htp that is based on global warming"
+      "description": "how much bigger the loss in happy time points is than the loss in GDP; the factor of global warming, which every problem uses, so that the gains in happy time points are comparable with the world HTP that is based on global warming",
+      "translations": {
+        "de": {"description": "um wie viel größer der Verlust in Happy Time Points ist als der Verlust an BIP; der Faktor der Erderwärmung, den jedes Problem verwendet, damit die Gewinne in Happy Time Points mit den Welt-HTP vergleichbar sind, die auf der Erderwärmung beruhen"},
+        "it": {"description": "quanto la perdita in happy time points è maggiore della perdita di PIL; il fattore del riscaldamento globale, usato da ogni problema, affinché i guadagni in happy time points siano confrontabili con gli HTP mondiali basati sul riscaldamento globale"},
+        "fr": {"description": "de combien la perte en happy time points est plus grande que la perte de PIB ; le facteur du réchauffement climatique, que chaque problème utilise, afin que les gains en happy time points soient comparables aux HTP mondiaux fondés sur le réchauffement climatique"},
+        "es": {"description": "cuánto mayor es la pérdida en happy time points que la pérdida de PIB; el factor del calentamiento global, que usa cada problema, para que las ganancias en happy time points sean comparables con los HTP mundiales basados en el calentamiento global"},
+        "zh": {"description": "以 happy time points 计的损失比 GDP 损失大多少；采用每个问题都使用的全球变暖因子，使以 happy time points 计的收益可与基于全球变暖的世界 HTP 相比较"},
+        "ar": {"description": "بكم تفوق الخسارة بنقاط happy time points الخسارة في الناتج المحلي الإجمالي؛ وهو معامل الاحترار العالمي الذي تستخدمه كل مشكلة، حتى تكون المكاسب بنقاط happy time points قابلة للمقارنة مع HTP العالمي المبني على الاحترار العالمي"}
+      }
     },
     {
       "words": [
@@ -399,17 +523,33 @@
         "assumed"
       ],
       "number": "11535500",
-      "description": "the person years per trillion EUR of annual damage that the solution parts of problem_poverty_solutions.json need: their 23071000 person years, each of the 34 parts weighted with its fulfillment probability, divided by the potential loss of 2 trillion EUR"
+      "description": "the person years per trillion EUR of annual damage that the solution parts of problem_poverty_solutions.json need: their 23071000 person years, each of the 34 parts weighted with its fulfillment probability, divided by the potential loss of 2 trillion EUR",
+      "translations": {
+        "de": {"description": "die Personenjahre pro Billion EUR jährlichen Schadens, die die Lösungsteile aus problem_poverty_solutions.json benötigen: ihre 23071000 Personenjahre, wobei jeder der 34 Teile mit seiner Erfüllungswahrscheinlichkeit gewichtet ist, geteilt durch den potenziellen Verlust von 2 Billionen EUR"},
+        "it": {"description": "gli anni-persona per mille miliardi di EUR di danno annuo di cui hanno bisogno le parti della soluzione di problem_poverty_solutions.json: i loro 23071000 anni-persona, con ciascuna delle 34 parti ponderata con la sua probabilità di realizzazione, divisi per la perdita potenziale di 2 mila miliardi di EUR"},
+        "fr": {"description": "les années-personnes par billion d'EUR de dommage annuel dont les parties de la solution de problem_poverty_solutions.json ont besoin : leurs 23071000 années-personnes, chacune des 34 parties étant pondérée par sa probabilité de réalisation, divisées par la perte potentielle de 2 billions d'EUR"},
+        "es": {"description": "los años-persona por billón de EUR de daño anual que necesitan las partes de la solución de problem_poverty_solutions.json: sus 23071000 años-persona, con cada una de las 34 partes ponderada por su probabilidad de realización, divididos por la pérdida potencial de 2 billones de EUR"},
+        "zh": {"description": "problem_poverty_solutions.json 中各解决方案部分对每万亿 EUR 年度损害所需的人年：其 23071000 人年（34 个部分各按其实现概率加权）除以 2 万亿 EUR 的潜在损失"},
+        "ar": {"description": "عدد وحدات شخص-سنة لكل تريليون EUR من الضرر السنوي التي تحتاج إليها أجزاء الحل في problem_poverty_solutions.json: مجموعها البالغ 23071000 شخص-سنة، مع ترجيح كل جزء من الأجزاء الـ 34 باحتمال تحقيقه، مقسومًا على الخسارة المحتملة البالغة 2 تريليون EUR"}
+      }
     },
     {
       "words": [
         "world",
-        "htp",
+        "HTP",
         "billion",
         "assumed"
       ],
       "number": "1189.19",
-      "description": "the happy time points of the whole world over the horizon of the ranking, the same placeholder as in problem_global_warming.json, where it sets the scale of the htp gains of every problem"
+      "description": "the happy time points of the whole world over the horizon of the ranking, the same placeholder as in problem_global_warming.json, where it sets the scale of the HTP gains of every problem",
+      "translations": {
+        "de": {"description": "die Happy Time Points der ganzen Welt über den Horizont der Rangfolge, derselbe Platzhalter wie in problem_global_warming.json, wo er die Skala der HTP-Gewinne jedes Problems festlegt"},
+        "it": {"description": "gli happy time points del mondo intero sull'orizzonte della classifica, lo stesso segnaposto di problem_global_warming.json, dove fissa la scala dei guadagni in HTP di ogni problema"},
+        "fr": {"description": "les happy time points du monde entier sur l'horizon du classement, la même valeur provisoire que dans problem_global_warming.json, où elle fixe l'échelle des gains en HTP de chaque problème"},
+        "es": {"description": "los happy time points de todo el mundo en el horizonte de la clasificación, el mismo valor provisional que en problem_global_warming.json, donde fija la escala de las ganancias en HTP de cada problema"},
+        "zh": {"description": "整个世界在排名期限内的 happy time points，与 problem_global_warming.json 中相同的占位值，它在那里确定每个问题的 HTP 收益的尺度"},
+        "ar": {"description": "نقاط happy time points للعالم بأسره على مدى أفق الترتيب، وهي القيمة المؤقتة نفسها كما في problem_global_warming.json، حيث تحدد مقياس مكاسب HTP لكل مشكلة"}
+      }
     },
     {
       "words": [
@@ -419,7 +559,15 @@
         "assumed"
       ],
       "number": "1",
-      "description": "1 for every problem: the gain is the share of the world htp that the loss reduction avoids, without a factor of its own"
+      "description": "1 for every problem: the gain is the share of the world HTP that the loss reduction avoids, without a factor of its own",
+      "translations": {
+        "de": {"description": "1 für jedes Problem: der Gewinn ist der Anteil der Welt-HTP, den die Verlustminderung vermeidet, ohne eigenen Faktor"},
+        "it": {"description": "1 per ogni problema: il guadagno è la quota degli HTP mondiali che la riduzione della perdita evita, senza un fattore proprio"},
+        "fr": {"description": "1 pour chaque problème : le gain est la part des HTP mondiaux que la réduction de la perte évite, sans facteur propre"},
+        "es": {"description": "1 para cada problema: la ganancia es la parte de los HTP mundiales que evita la reducción de la pérdida, sin un factor propio"},
+        "zh": {"description": "每个问题均为 1：收益是减少损失所避免的世界 HTP 份额，没有自己的因子"},
+        "ar": {"description": "1 لكل مشكلة: المكسب هو حصة HTP العالمي التي يتجنبها خفض الخسارة، دون معامل خاص بها"}
+      }
     },
     {
       "words": [
@@ -430,7 +578,15 @@
         "variance low (system)"
       ],
       "number": "0.5",
-      "description": "the centre divided by 2.0 for the 80 percent probability range of an estimate with a confidence of 25 percent (see the view-validation of solution_prio.json)"
+      "description": "the centre divided by 2.0 for the 80 percent probability range of an estimate with a confidence of 25 percent (see the view-validation of solution_prio.json)",
+      "translations": {
+        "de": {"description": "der Mittelwert geteilt durch 2,0 für den 80-Prozent-Wahrscheinlichkeitsbereich einer Schätzung mit einer Konfidenz von 25 Prozent (siehe die view-validation von solution_prio.json)"},
+        "it": {"description": "il valore centrale diviso per 2,0 per l'intervallo di probabilità dell'80 per cento di una stima con una confidenza del 25 per cento (vedi la view-validation di solution_prio.json)"},
+        "fr": {"description": "la valeur centrale divisée par 2,0 pour l'intervalle de probabilité de 80 pour cent d'une estimation avec une confiance de 25 pour cent (voir la view-validation de solution_prio.json)"},
+        "es": {"description": "el valor central dividido por 2,0 para el intervalo de probabilidad del 80 por ciento de una estimación con una confianza del 25 por ciento (véase la view-validation de solution_prio.json)"},
+        "zh": {"description": "中心值除以 2.0，对应置信度为 25% 的估计的 80% 概率区间（见 solution_prio.json 的 view-validation）"},
+        "ar": {"description": "القيمة المركزية مقسومة على 2.0 لنطاق الاحتمال البالغ 80 في المئة لتقدير بدرجة ثقة 25 في المئة (انظر view-validation في solution_prio.json)"}
+      }
     },
     {
       "words": [
@@ -441,7 +597,15 @@
         "variance high (system)"
       ],
       "number": "2.0",
-      "description": "the centre times 2.0 for the 80 percent probability range of an estimate with a confidence of 25 percent"
+      "description": "the centre times 2.0 for the 80 percent probability range of an estimate with a confidence of 25 percent",
+      "translations": {
+        "de": {"description": "der Mittelwert mal 2,0 für den 80-Prozent-Wahrscheinlichkeitsbereich einer Schätzung mit einer Konfidenz von 25 Prozent"},
+        "it": {"description": "il valore centrale moltiplicato per 2,0 per l'intervallo di probabilità dell'80 per cento di una stima con una confidenza del 25 per cento"},
+        "fr": {"description": "la valeur centrale multipliée par 2,0 pour l'intervalle de probabilité de 80 pour cent d'une estimation avec une confiance de 25 pour cent"},
+        "es": {"description": "el valor central multiplicado por 2,0 para el intervalo de probabilidad del 80 por ciento de una estimación con una confianza del 25 por ciento"},
+        "zh": {"description": "中心值乘以 2.0，对应置信度为 25% 的估计的 80% 概率区间"},
+        "ar": {"description": "القيمة المركزية مضروبة في 2.0 لنطاق الاحتمال البالغ 80 في المئة لتقدير بدرجة ثقة 25 في المئة"}
+      }
     },
     {
       "words": [
@@ -451,7 +615,15 @@
         "variance low (system)"
       ],
       "number": "2.0",
-      "description": "the loss is stated as a negative share, so the bigger share is the numerically lower bound"
+      "description": "the loss is stated as a negative share, so the bigger share is the numerically lower bound",
+      "translations": {
+        "de": {"description": "der Verlust ist als negativer Anteil angegeben, daher ist der größere Anteil die zahlenmäßig untere Grenze"},
+        "it": {"description": "la perdita è indicata come quota negativa, quindi la quota maggiore è il limite numericamente inferiore"},
+        "fr": {"description": "la perte est indiquée comme une part négative, la plus grande part est donc la borne numériquement inférieure"},
+        "es": {"description": "la pérdida se indica como una proporción negativa, por lo que la proporción mayor es el límite numéricamente inferior"},
+        "zh": {"description": "损失以负份额表示，因此较大的份额是数值上的下限"},
+        "ar": {"description": "الخسارة مذكورة كحصة سالبة، ولذلك تكون الحصة الأكبر هي الحد الأدنى عدديًا"}
+      }
     },
     {
       "words": [
@@ -461,51 +633,91 @@
         "variance high (system)"
       ],
       "number": "0.5",
-      "description": "the loss is stated as a negative share, so the smaller share is the numerically higher bound"
+      "description": "the loss is stated as a negative share, so the smaller share is the numerically higher bound",
+      "translations": {
+        "de": {"description": "der Verlust ist als negativer Anteil angegeben, daher ist der kleinere Anteil die zahlenmäßig obere Grenze"},
+        "it": {"description": "la perdita è indicata come quota negativa, quindi la quota minore è il limite numericamente superiore"},
+        "fr": {"description": "la perte est indiquée comme une part négative, la plus petite part est donc la borne numériquement supérieure"},
+        "es": {"description": "la pérdida se indica como una proporción negativa, por lo que la proporción menor es el límite numéricamente superior"},
+        "zh": {"description": "损失以负份额表示，因此较小的份额是数值上的上限"},
+        "ar": {"description": "الخسارة مذكورة كحصة سالبة، ولذلك تكون الحصة الأصغر هي الحد الأعلى عدديًا"}
+      }
     },
     {
       "words": [
         "poverty",
-        "percent htp",
+        "percent HTP",
         "probability range factor",
         "variance low (system)"
       ],
       "number": "2.0",
-      "description": "the loss is stated as a negative share, so the bigger share is the numerically lower bound"
+      "description": "the loss is stated as a negative share, so the bigger share is the numerically lower bound",
+      "translations": {
+        "de": {"description": "der Verlust ist als negativer Anteil angegeben, daher ist der größere Anteil die zahlenmäßig untere Grenze"},
+        "it": {"description": "la perdita è indicata come quota negativa, quindi la quota maggiore è il limite numericamente inferiore"},
+        "fr": {"description": "la perte est indiquée comme une part négative, la plus grande part est donc la borne numériquement inférieure"},
+        "es": {"description": "la pérdida se indica como una proporción negativa, por lo que la proporción mayor es el límite numéricamente inferior"},
+        "zh": {"description": "损失以负份额表示，因此较大的份额是数值上的下限"},
+        "ar": {"description": "الخسارة مذكورة كحصة سالبة، ولذلك تكون الحصة الأكبر هي الحد الأدنى عدديًا"}
+      }
     },
     {
       "words": [
         "poverty",
-        "percent htp",
+        "percent HTP",
         "probability range factor",
         "variance high (system)"
       ],
       "number": "0.5",
-      "description": "the loss is stated as a negative share, so the smaller share is the numerically higher bound"
+      "description": "the loss is stated as a negative share, so the smaller share is the numerically higher bound",
+      "translations": {
+        "de": {"description": "der Verlust ist als negativer Anteil angegeben, daher ist der kleinere Anteil die zahlenmäßig obere Grenze"},
+        "it": {"description": "la perdita è indicata come quota negativa, quindi la quota minore è il limite numericamente superiore"},
+        "fr": {"description": "la perte est indiquée comme une part négative, la plus petite part est donc la borne numériquement supérieure"},
+        "es": {"description": "la pérdida se indica como una proporción negativa, por lo que la proporción menor es el límite numéricamente superior"},
+        "zh": {"description": "损失以负份额表示，因此较小的份额是数值上的上限"},
+        "ar": {"description": "الخسارة مذكورة كحصة سالبة، ولذلك تكون الحصة الأصغر هي الحد الأعلى عدديًا"}
+      }
     },
     {
       "words": [
         "poverty",
         "poverty research",
         "billion",
-        "htp",
+        "HTP",
         "probability range factor",
         "variance low (system)"
       ],
       "number": "0.6667",
-      "description": "the centre divided by 1.5, the range factor of a structural number, which is narrower than the factor of an estimate"
+      "description": "the centre divided by 1.5, the range factor of a structural number, which is narrower than the factor of an estimate",
+      "translations": {
+        "de": {"description": "der Mittelwert geteilt durch 1,5, der Bereichsfaktor einer strukturellen Zahl, der enger ist als der Faktor einer Schätzung"},
+        "it": {"description": "il valore centrale diviso per 1,5, il fattore di intervallo di un numero strutturale, che è più stretto del fattore di una stima"},
+        "fr": {"description": "la valeur centrale divisée par 1,5, le facteur d'intervalle d'un nombre structurel, qui est plus étroit que le facteur d'une estimation"},
+        "es": {"description": "el valor central dividido por 1,5, el factor de intervalo de un número estructural, que es más estrecho que el factor de una estimación"},
+        "zh": {"description": "中心值除以 1.5，即结构性数字的区间因子，它比估计的因子更窄"},
+        "ar": {"description": "القيمة المركزية مقسومة على 1.5، وهو معامل نطاق رقم هيكلي، وهو أضيق من معامل التقدير"}
+      }
     },
     {
       "words": [
         "poverty",
         "poverty research",
         "billion",
-        "htp",
+        "HTP",
         "probability range factor",
         "variance high (system)"
       ],
       "number": "1.5",
-      "description": "the centre times 1.5, the range factor of a structural number"
+      "description": "the centre times 1.5, the range factor of a structural number",
+      "translations": {
+        "de": {"description": "der Mittelwert mal 1,5, der Bereichsfaktor einer strukturellen Zahl"},
+        "it": {"description": "il valore centrale moltiplicato per 1,5, il fattore di intervallo di un numero strutturale"},
+        "fr": {"description": "la valeur centrale multipliée par 1,5, le facteur d'intervalle d'un nombre structurel"},
+        "es": {"description": "el valor central multiplicado por 1,5, el factor de intervalo de un número estructural"},
+        "zh": {"description": "中心值乘以 1.5，即结构性数字的区间因子"},
+        "ar": {"description": "القيمة المركزية مضروبة في 1.5، وهو معامل نطاق رقم هيكلي"}
+      }
     },
     {
       "words": [
@@ -516,7 +728,15 @@
         "variance low (system)"
       ],
       "number": "0.4",
-      "description": "the centre divided by 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent"
+      "description": "the centre divided by 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent",
+      "translations": {
+        "de": {"description": "der Mittelwert geteilt durch 2,5 für den 80-Prozent-Wahrscheinlichkeitsbereich einer Schätzung mit einer Konfidenz von 20 Prozent"},
+        "it": {"description": "il valore centrale diviso per 2,5 per l'intervallo di probabilità dell'80 per cento di una stima con una confidenza del 20 per cento"},
+        "fr": {"description": "la valeur centrale divisée par 2,5 pour l'intervalle de probabilité de 80 pour cent d'une estimation avec une confiance de 20 pour cent"},
+        "es": {"description": "el valor central dividido por 2,5 para el intervalo de probabilidad del 80 por ciento de una estimación con una confianza del 20 por ciento"},
+        "zh": {"description": "中心值除以 2.5，对应置信度为 20% 的估计的 80% 概率区间"},
+        "ar": {"description": "القيمة المركزية مقسومة على 2.5 لنطاق الاحتمال البالغ 80 في المئة لتقدير بدرجة ثقة 20 في المئة"}
+      }
     },
     {
       "words": [
@@ -527,7 +747,15 @@
         "variance high (system)"
       ],
       "number": "2.5",
-      "description": "the centre times 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent"
+      "description": "the centre times 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent",
+      "translations": {
+        "de": {"description": "der Mittelwert mal 2,5 für den 80-Prozent-Wahrscheinlichkeitsbereich einer Schätzung mit einer Konfidenz von 20 Prozent"},
+        "it": {"description": "il valore centrale moltiplicato per 2,5 per l'intervallo di probabilità dell'80 per cento di una stima con una confidenza del 20 per cento"},
+        "fr": {"description": "la valeur centrale multipliée par 2,5 pour l'intervalle de probabilité de 80 pour cent d'une estimation avec une confiance de 20 pour cent"},
+        "es": {"description": "el valor central multiplicado por 2,5 para el intervalo de probabilidad del 80 por ciento de una estimación con una confianza del 20 por ciento"},
+        "zh": {"description": "中心值乘以 2.5，对应置信度为 20% 的估计的 80% 概率区间"},
+        "ar": {"description": "القيمة المركزية مضروبة في 2.5 لنطاق الاحتمال البالغ 80 في المئة لتقدير بدرجة ثقة 20 في المئة"}
+      }
     },
     {
       "words": [
@@ -538,7 +766,15 @@
         "variance low (system)"
       ],
       "number": "0.4",
-      "description": "the centre divided by 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent"
+      "description": "the centre divided by 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent",
+      "translations": {
+        "de": {"description": "der Mittelwert geteilt durch 2,5 für den 80-Prozent-Wahrscheinlichkeitsbereich einer Schätzung mit einer Konfidenz von 20 Prozent"},
+        "it": {"description": "il valore centrale diviso per 2,5 per l'intervallo di probabilità dell'80 per cento di una stima con una confidenza del 20 per cento"},
+        "fr": {"description": "la valeur centrale divisée par 2,5 pour l'intervalle de probabilité de 80 pour cent d'une estimation avec une confiance de 20 pour cent"},
+        "es": {"description": "el valor central dividido por 2,5 para el intervalo de probabilidad del 80 por ciento de una estimación con una confianza del 20 por ciento"},
+        "zh": {"description": "中心值除以 2.5，对应置信度为 20% 的估计的 80% 概率区间"},
+        "ar": {"description": "القيمة المركزية مقسومة على 2.5 لنطاق الاحتمال البالغ 80 في المئة لتقدير بدرجة ثقة 20 في المئة"}
+      }
     },
     {
       "words": [
@@ -549,7 +785,15 @@
         "variance high (system)"
       ],
       "number": "2.5",
-      "description": "the centre times 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent"
+      "description": "the centre times 2.5 for the 80 percent probability range of an estimate with a confidence of 20 percent",
+      "translations": {
+        "de": {"description": "der Mittelwert mal 2,5 für den 80-Prozent-Wahrscheinlichkeitsbereich einer Schätzung mit einer Konfidenz von 20 Prozent"},
+        "it": {"description": "il valore centrale moltiplicato per 2,5 per l'intervallo di probabilità dell'80 per cento di una stima con una confidenza del 20 per cento"},
+        "fr": {"description": "la valeur centrale multipliée par 2,5 pour l'intervalle de probabilité de 80 pour cent d'une estimation avec une confiance de 20 pour cent"},
+        "es": {"description": "el valor central multiplicado por 2,5 para el intervalo de probabilidad del 80 por ciento de una estimación con una confianza del 20 por ciento"},
+        "zh": {"description": "中心值乘以 2.5，对应置信度为 20% 的估计的 80% 概率区间"},
+        "ar": {"description": "القيمة المركزية مضروبة في 2.5 لنطاق الاحتمال البالغ 80 في المئة لتقدير بدرجة ثقة 20 في المئة"}
+      }
     }
   ],
   "calc-validation": [
@@ -629,7 +873,7 @@
       "words": [
         "poverty",
         "potential loss",
-        "percent htp",
+        "percent HTP",
         "assumed"
       ],
       "number": "-0.336219",
@@ -662,13 +906,13 @@
         "poverty research",
         "potential loss",
         "percent",
-        "htp",
+        "HTP",
         "world",
         "billion",
         "loss reduction",
         "factor",
         "assumed",
-        "percent htp",
+        "percent HTP",
         "gain share"
       ],
       "formula": "avoided welfare loss with a gain factor",
@@ -677,11 +921,11 @@
         "poverty research",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed"
       ],
       "number": "3.99828",
-      "note": "0 - -0.336219 * 1189.19 billion htp * 1 percent * 1"
+      "note": "0 - -0.336219 * 1189.19 billion HTP * 1 percent * 1"
     },
     {
       "context": [
@@ -798,7 +1042,7 @@
       "context": [
         "poverty",
         "potential loss",
-        "percent htp",
+        "percent HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -807,7 +1051,7 @@
       "words": [
         "poverty",
         "potential loss",
-        "percent htp",
+        "percent HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -818,7 +1062,7 @@
       "context": [
         "poverty",
         "potential loss",
-        "percent htp",
+        "percent HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -827,7 +1071,7 @@
       "words": [
         "poverty",
         "potential loss",
-        "percent htp",
+        "percent HTP",
         "assumed",
         "variance high (system)"
       ],
@@ -840,7 +1084,7 @@
         "poverty research",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance low (system)"
@@ -851,7 +1095,7 @@
         "poverty research",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance low (system)"
       ],
@@ -864,7 +1108,7 @@
         "poverty research",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "probability range factor",
         "variance high (system)"
@@ -875,7 +1119,7 @@
         "poverty research",
         "potential gain",
         "billion",
-        "htp",
+        "HTP",
         "assumed",
         "variance high (system)"
       ],
