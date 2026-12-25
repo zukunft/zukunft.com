@@ -66,6 +66,19 @@ The apache rules go to `conf-available/zukunft.conf`, so they apply to every vho
 `zukunft_www_root`, also to an https vhost of the provider; the docroot of that vhost must be
 `zukunft_www_root`, because the program uses absolute urls.
 
+## web application firewall
+
+`zukunft_waf` sets the mode of ModSecurity with the OWASP core rule set, which the role adds to apache:
+
+- `detect` (default): each request that looks like an attack is only written to `/var/log/apache2/error.log` with the
+  id of the rule and the field
+- `block`: such a request is refused with the http status 403; `bin/pod_check.php` checks this with a harmless request
+- `'off'` with the quotes, because yaml reads `off` as `false`
+
+Use a pod with `detect` for a week and add an exception for each false positive of the log, one field and one rule each,
+to `templates/modsecurity_zukunft.conf.j2` before the switch to `block`, first in test, then in prod.
+`--tags zukunft_waf` changes only the firewall. With `zukunft_manage_apache: false` the role does not touch it.
+
 ## https certificate with certbot
 
 With `zukunft_manage_certbot: true` (e.g. in the inventory) the role installs `certbot` with the apache plugin,

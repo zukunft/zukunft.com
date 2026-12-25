@@ -174,6 +174,7 @@ class words
     // config key: the number of digits shown of a number (config.yaml number format > digits)
     const string DIGITS = 'digits';
     const string ELEMENTS = 'elements';
+    const string EMAIL = 'email';
     const string ENTRIES = 'entries';
     const string ENTRY = 'entry';
     const string ERRORS = 'errors';
@@ -196,6 +197,7 @@ class words
     const string HAPPY = 'happy';
     const int HAPPY_ID = 359;
     const string HARDWARE = 'hardware';
+    const string HOUR = 'hour';
     const string HTML = 'html';
     const string IMPACT = 'impact';
     const string IMPORT = 'import';
@@ -217,6 +219,7 @@ class words
     const string LISTS_COM = 'general parameters for lists e.g. the number of default entries';
     const string LOAD = 'load';
     const string LOG = 'log';
+    const string LOGIN = 'login';
     // the key of config.yaml frontend > layout > logo > url, the page that the logo of every page links to
     const string LOGO = 'logo';
     // the frontend shows this word for the phrase type math const and offers it as the test mode
@@ -293,6 +296,7 @@ class words
     const string REFERENCES = 'references';
     const string RELATED = 'related';
     const string REMOVE = 'remove';
+    const string REPORT = 'report';
     const string REQUEST = 'request';
     const string REQUESTS = 'requests';
     const string RESULTS = 'results';

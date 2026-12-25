@@ -23,12 +23,81 @@
   no_log: "{{ not (zukunft_show_secrets | default(false) | bool) }}"
   when: zukunft_db == 'postgres'
 
+# outside dev the tables of a new database belong to an own user, whose password only root can read, so that a bug of the
+# program can never drop or change a table; the setup gives the user of the pod its rights (db_grants.sql)
+- name: Look for an existing zukunft postgres database, which keeps its owner
+  become: true
+  become_user: postgres
+  community.postgresql.postgresql_query:
+    login_db: postgres
+    query: "SELECT datname FROM pg_database WHERE datname = %s"
+    positional_args: ["{{ zukunft_db_name }}"]
+  register: zukunft_pg_database
+  when: zukunft_db == 'postgres'
+
+- name: Create the folder for the login of the owner of the tables
+  ansible.builtin.file:
+    path: "{{ zukunft_db_setup_env | dirname }}"
+    state: directory
+    owner: root
+    mode: "0755"
+  when: zukunft_db == 'postgres'
+
+- name: Create the login of the owner of the tables with a new password
+  vars:
+    zukunft_db_setup_pw: "{{ lookup('ansible.builtin.password', '/dev/null', chars=['ascii_letters', 'digits'], length=40) }}"
+  ansible.builtin.copy:
+    dest: "{{ zukunft_db_setup_env }}"
+    content: "PGSQL_SETUP_USERNAME={{ zukunft_db_user }}_setup\nPGSQL_SETUP_PASSWORD={{ zukunft_db_setup_pw }}\n"
+    owner: root
+    mode: "0600"
+    force: false
+  no_log: true
+  when: zukunft_db == 'postgres' and zukunft_env != 'dev' and zukunft_pg_database.rowcount == 0
+
+- name: Look for the login of the owner of the tables
+  ansible.builtin.stat:
+    path: "{{ zukunft_db_setup_env }}"
+  register: zukunft_db_setup_file
+
+- name: Read the login of the owner of the tables
+  ansible.builtin.slurp:
+    src: "{{ zukunft_db_setup_env }}"
+  register: zukunft_db_setup_login
+  no_log: true
+  when: zukunft_db == 'postgres' and zukunft_db_setup_file.stat.exists
+
+- name: Ensure the postgres user that owns the tables exists
+  become: true
+  become_user: postgres
+  community.postgresql.postgresql_user:
+    name: "{{ zukunft_db_user }}_setup"
+    password: "{{ zukunft_db_setup_login.content | b64decode | regex_search('PGSQL_SETUP_PASSWORD=(.+)', '\\1') | first }}"
+    role_attr_flags: LOGIN
+  no_log: true
+  when: zukunft_db == 'postgres' and zukunft_db_setup_file.stat.exists
+
+# the setup and the upgrade give them their rights (db_grants_cache.sql, db_grants_read.sql and db_grants_admin.sql)
+- name: Ensure the postgres users with less and with more rights exist if the vault has a password for them
+  become: true
+  become_user: postgres
+  community.postgresql.postgresql_user:
+    name: "{{ zukunft_db_user }}_{{ item.ext }}"
+    password: "{{ item.password }}"
+    role_attr_flags: LOGIN
+  loop:
+    - {ext: cache, password: "{{ vault_db_cache_password | default('') }}"}
+    - {ext: read, password: "{{ vault_db_read_password | default('') }}"}
+    - {ext: admin, password: "{{ vault_db_pod_admin_password | default('') }}"}
+  no_log: true
+  when: zukunft_db == 'postgres' and zukunft_db_setup_file.stat.exists and item.password != ''
+
 - name: Ensure the zukunft postgres database exists
   become: true
   become_user: postgres
   community.postgresql.postgresql_db:
     name: "{{ zukunft_db_name }}"
-    owner: "{{ zukunft_db_user }}"
+    owner: "{{ zukunft_db_user ~ ('_setup' if zukunft_db_setup_file.stat.exists else '') }}"
     encoding: UTF8
   when: zukunft_db == 'postgres'
 

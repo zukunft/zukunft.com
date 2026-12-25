@@ -410,6 +410,10 @@ class files
     // the .env of a pod by its placeholders, the template of the .env of the role, whose vars "install.sh ansible"
     // writes from the .env (set_env.sh), and the services of the docker install
     CONST string SET_ENV_SCRIPT = test_paths::SHELL_SCRIPTS . 'set_env.sh';
+    // the copy of the prod database to a test pod and its sql that removes the personal data
+    CONST string COPY_PROD_DB_SCRIPT = test_paths::SHELL_SCRIPTS . 'copy_prod_db.sh';
+    CONST string COPY_PROD_DB_SQL = paths::RES . paths::DB_RES_SUB . 'copy' . DIRECTORY_SEPARATOR . 'postgres'
+        . DIRECTORY_SEPARATOR . 'clean_prod_copy.sql';
     CONST string ENV_EXAMPLE = test_paths::DOCROOT . DIRECTORY_SEPARATOR . '.env.example';
     CONST string ANSIBLE_ENV_TEMPLATE = test_paths::ANSIBLE_TASKS . '..' . DIRECTORY_SEPARATOR . 'templates'
         . DIRECTORY_SEPARATOR . 'env.j2';
@@ -419,6 +423,12 @@ class files
     // the apache rules of the role, which install.sh writes too
     CONST string ANSIBLE_APACHE_TEMPLATE = test_paths::ANSIBLE_TASKS . '..' . DIRECTORY_SEPARATOR . 'templates'
         . DIRECTORY_SEPARATOR . 'apache_zukunft.conf.j2';
+    // the rules of the web application firewall of the role
+    CONST string ANSIBLE_WAF_TEMPLATE = test_paths::ANSIBLE_TASKS . '..' . DIRECTORY_SEPARATOR . 'templates'
+        . DIRECTORY_SEPARATOR . 'modsecurity_zukunft.conf.j2';
+    // the unit of the job runner, which install.sh and the role copy to systemd
+    CONST string JOB_SERVICE = test_paths::DOCROOT . DIRECTORY_SEPARATOR . 'deploy' . DIRECTORY_SEPARATOR
+        . 'systemd' . DIRECTORY_SEPARATOR . 'zukunft-jobs.service';
     CONST string DOCKER_COMPOSE = test_paths::DOCROOT . DIRECTORY_SEPARATOR . 'docker-compose.yaml';
     CONST string DOCKERFILE = test_paths::DOCROOT . DIRECTORY_SEPARATOR . 'docker' . DIRECTORY_SEPARATOR . 'Dockerfile';
 

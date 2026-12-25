@@ -2857,7 +2857,8 @@ class coding_rule_tests
             foreach ($hits as $hit) {
                 $var = $hit[1];
                 $token = $hit[2];
-                if (in_array($token, ['self', 'static', 'parent'])) {
+                // "class" is an anonymous class e.g. a database stub, which has no name to suggest a var name for
+                if (in_array($token, ['self', 'static', 'parent', 'class'])) {
                     continue;
                 }
                 $class = array_key_exists($token, $aliases) ? $aliases[$token] : $token;

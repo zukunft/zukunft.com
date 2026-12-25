@@ -132,6 +132,14 @@ class pod_check_tests
         $test_name = '... and a page without answer';
         $issue = $pod_chk->page_issue(pod_check::NO_ANSWER, '', views::CALCULATOR_NAME);
         $t->assert($test_name, $issue, pod_check::ISSUE_NO_ANSWER);
+        $test_name = 'an attack that the web application firewall refuses is fine';
+        $t->assert($test_name, $pod_chk->waf_issue(pod_check::HTTP_FORBIDDEN), '');
+        // negative: e.g. the firewall only detects or is not loaded
+        $test_name = '... but not an attack that gets a page';
+        $expected = sprintf(pod_check::ISSUE_WAF, pod_check::HTTP_OK);
+        $t->assert($test_name, $pod_chk->waf_issue(pod_check::HTTP_OK), $expected);
+        $test_name = '... or no answer';
+        $t->assert($test_name, $pod_chk->waf_issue(pod_check::NO_ANSWER), pod_check::ISSUE_NO_ANSWER);
         // e.g. outside ENV=prod a visitor of https://www.zukunft.com/http/view.php?m=8 sees the error with its sql
         $test_name = 'an internal error on the page is named with its text';
         $error_page = $page . internal_error_line(self::ERROR_FUNCTION, self::ERROR_TEXT, true);

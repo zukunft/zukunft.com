@@ -408,6 +408,7 @@ group_id,user_id,group_name,description
 14-2S+2a+2c+5A+AP+Am+Ct+D1+DI+,1,,a point of a scatter chart in the dark mode
 14-2V+2a+2c+Am+Bx+,1,,either 'technical' for a shortest possible url which is not human readable or 'readable' for an url which is easier to understand for humans or 'moveable' for a pod independent url
 14-2V+2a+2c+AP+Am+Ct+Cw+,1,,the home page that the logo links to e.g. /index.html for the static start page or /http/view.php for the start view; if it is empty the logo links to the static start page
+14-I+1a+2R+2a+C2+CK+CQ+,1,,a mail is sent if the requests of an hour reach this multiple of the average of the same hour of the last days
 14-I+1X+2a+Bv+Bz+,1,,"the max share of objects that an api answer may have more than its expected minimal sample e.g. 1 for twice the objects of api/phrase_data/phrase_data_pv_install.json, because other use cases add values to the shared triples of the sample e.g. the PV yield of each postal code"
 14-I+2a+5B+A8+AC+AI+,1,,if false the json message with the system types and views is not cached in the database (db_cache type types)
 14-I+2a+5B+AC+AF+AI+B/+,1,,if 'names' the phrase names are included in the cache for better readability. if 'full' all phrase parameters are included or 'none' if only the group id of the value is used
@@ -423,17 +424,24 @@ group_id,user_id,group_name,description
 14-I+2a+Bq+Br+Bs+Bu+,1,,the number of phrases shown in a ranked list with the lowest ranking for an indication of the range
 14-I+2a+Bv+By+,1,,"to define what should be shown: 4: all, 3: timeouts, 2: warnings or 1: only errors"
 14-I+2R+2a+9c+Am+Ax+C6+CE+,1,,the max number of seconds between two api requests of a user that still belong to the same session in the user log
+14-I+2R+2a+9c+BV+C2+CQ+,1,,a mail is sent from this number of failed logins within the period
+14-I+2R+2a+9c+C2+CK+CQ+,1,,a mail is sent from this number of requests to the web server within an hour
 14-I+2R+2a+A8+Am+Ax+C6+,1,,if false no session is written to the user log for any user
 14-I+2R+2a+Am+Ax+Bt+C6+CI+,1,,the number of users with the most server time that the admin dashboard shows
 14-I+2R+2a+Am+Ax+C6+CG+CH+,1,,the directory where the user log entries older than the max age are exported as csv files
 14-I+2R+2a+Am+Ax+C6+CI+CJ+CK+,1,,a user with at least this number of api requests in the dashboard days is shown as critical
 14-I+2R+2a+Am+Ax+C6+CI+CJ+CL+,1,,a user with at least this number of data changing api requests in the dashboard days is shown as critical
+14-I+2R+2a+AW+C2+CK+CQ+,1,,fewer requests within an hour are never seen as unusual
 14-I+2R+2a+Bx+C/+C0+,1,,"json for human friendly api message, yaml for as short as possible messages without compression and compressed to activate additional the compression on yaml messages; to sync the api message format between front end backend an upfront handshake message should be used; fallback is json"
+14-I+2R+2a+C2+CH+CK+CQ+,1,,"the access log of the web server in which the job runner counts the requests, so its user needs the right to read the file"
 14-I+2R+2S+2a+,1,,the geo location of the main pod to estimate the time delays
 14-I+2R+2V+2a+,1,,the url name of this pod
+14-I+/a+2R+2a+4d+61+C2+,1,,"the hour of the day in the time zone of the php.ini, by default UTC, from which the job runner sends the daily status report to the ADMIN_MAIL of the .env"
+14-I+/a+2R+2a+C2+CE+CQ+,1,,the number of last hours whose critical events are sent to the ADMIN_MAIL of the .env and until a mail with the same event is sent again
 14-I+/b+2a+AC+AF+AI+Av+,1,,if the cache is older than e.g. 150 days it will be recreated prevent issues due to potential refresh bugs
 14-I+/b+2R+2a+9c+Am+Ax+C6+CF+,1,,the max number of days that a user log entry is kept in the database before it is exported to the archive and removed
 14-I+/b+2R+2a+Am+Ax+C6+CI+,1,,the number of last days whose user log sessions are summed per user for the admin dashboard
+14-I+/b+2R+2a+C2+CE+CK+CQ+,1,,the number of last days used for the average of the same hour
 14-I+M+2R+2a+Al+Am+Ax+C6+CI+CJ+,1,,a user whose data changing api requests have taken at least these milliseconds in the dashboard days is shown as critical
 14-I+M+2R+2a+Am+Ax+C6+CI+CJ+CM+,1,,a user whose api requests have taken at least these milliseconds in the dashboard days is shown as critical
 14-I+/Y+2a+AI+Av+Aw+Ax+B.+,1,,if the log type is round robin older log entries are automatically deleted

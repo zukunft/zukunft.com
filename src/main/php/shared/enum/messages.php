@@ -3159,6 +3159,35 @@ enum messages: string
     case ADMIN_HEAD_UPDATES = 'admin_head_updates';
     case ADMIN_HEAD_REQUEST_MS = 'admin_head_request_ms';
     case ADMIN_HEAD_UPDATE_MS = 'admin_head_update_ms';
+    // the daily status report and the mail at critical events to the admin (see job_mail)
+    case STATUS_REPORT_SUBJECT = 'status_report_subject';
+    case STATUS_CRITICAL_SUBJECT = 'status_critical_subject';
+    case STATUS_MAIL_TITLE = 'status_mail_title';
+    case STATUS_MAIL_VERSION = 'status_mail_version';
+    case STATUS_MAIL_CHECK = 'status_mail_check';
+    case STATUS_MAIL_NUMBER = 'status_mail_number';
+    case STATUS_MAIL_LIMIT = 'status_mail_limit';
+    case STATUS_MAIL_NOT_SENT = 'status_mail_not_sent';
+    // the numbers of these mails (see pod_numbers)
+    case STATUS_CHECKS_FAILED = 'status_checks_failed';
+    case STATUS_REPAIRED_ROWS = 'status_repaired_rows';
+    case STATUS_NEW_ERRORS = 'status_new_errors';
+    case STATUS_FATAL_ERRORS = 'status_fatal_errors';
+    case STATUS_OPEN_ERRORS = 'status_open_errors';
+    case STATUS_FAILED_JOBS = 'status_failed_jobs';
+    case STATUS_DELAYED_JOBS = 'status_delayed_jobs';
+    case STATUS_WAITING_JOBS = 'status_waiting_jobs';
+    case STATUS_CRITICAL_USERS = 'status_critical_users';
+    case STATUS_SLOW_REQUESTS = 'status_slow_requests';
+    case STATUS_DATABASE_SIZE = 'status_database_size';
+    case STATUS_DISK_USED = 'status_disk_used';
+    case STATUS_MEMORY_USED = 'status_memory_used';
+    case STATUS_HOUR_REQUESTS = 'status_hour_requests';
+    case STATUS_LOG_SUPPRESSED = 'status_log_suppressed';
+    case STATUS_WHITELISTS_ON = 'status_whitelists_on';
+    case STATUS_DB_SETUP_ON = 'status_db_setup_on';
+    case STATUS_DB_CLOSED = 'status_db_closed';
+    case STATUS_ACCESS_LOG_CLOSED = 'status_access_log_closed';
     case INFO_NO_JOBS = 'info_no_jobs';
     case JOB_CHANGE_NOT_PERMITTED = 'job_change_not_permitted';
     case JOB_UPGRADE_ONLY_ADMIN = 'job_upgrade_only_admin';

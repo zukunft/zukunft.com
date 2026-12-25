@@ -108,8 +108,7 @@ if ($db_con->is_open()) {
 
             if (getenv(ENVIRONMENT) == ENV_DEV and !new db_check()->check_reset($db_con, $msg)) {
                 // e.g. a wrong ENV in the .env of a prod pod
-                echo $msg->all_message_text() . "\n";
-                $t->dsp_internal_errors();
+                test_app::stop_refused_reset($msg);
             } elseif (getenv(ENVIRONMENT) == ENV_DEV) {
 
                 // run the unit tests and reset the database
@@ -164,7 +163,7 @@ if ($db_con->is_open()) {
                     $t->dsp_result();
                 }
             } elseif (getenv(ENVIRONMENT) == ENV_UA) {
-                echo 'planned is an automatic copy from the corresponding production database to this user acceptance test database, but it is not yet implemented' . "\n";
+                echo 'a user acceptance test database is not reset, but replaced by a copy of the related production database with script/copy_prod_db.sh' . "\n";
                 // the errors of the setup by the db check, which the install counts
                 $t->dsp_internal_errors();
             } else {

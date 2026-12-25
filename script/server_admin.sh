@@ -10,8 +10,8 @@
 # Subcommands:
 #   maintenance-on  <page.html>   copy optional/<page.html> over index.html (backup first)
 #   maintenance-off               restore index.html from the backup
-#   update-program  [git args]    show program_upgrade page, git update, restore,
-#                                 then update-pinned-pages
+#   update-program  [git args]    show program_upgrade page, git update, run db upgrade,
+#                                 restore, then update-pinned-pages
 #   upgrade-database              show database_upgrade page, run db upgrade, restore,
 #                                 then update-pinned-pages
 #   update-pinned-pages           write the start pages e.g. index_de.html and the short
@@ -45,6 +45,10 @@ PINNED_PAGE_FORMAT='^([a-z][a-z0-9_-]*|index(_[a-z]+)?\.html)$'
 # the names of the outdated pages in the stage folder of bin/pinned_pages.php (pinned_pages::OUTDATED_LIST)
 OUTDATED_LIST=".outdated_pages"
 
+# the login of the owner of the tables, which only root can read (docs/install.md); without it the user of the pod is
+# the owner
+DB_SETUP_ENV="/etc/zukunft/db_setup.env"
+
 log() { echo "[server_admin] $*"; }
 error() { echo "[server_admin] ERROR: $*" >&2; }
 die() { error "$*"; exit 1; }
@@ -61,6 +65,16 @@ web_user() {
 run_php() {
     runuser -u "$WEB_USER" -- php "$@"
 }
+
+# in a sub shell, so that no other script gets the login of the owner of the tables
+run_db_upgrade() (
+    if [[ -f "$DB_SETUP_ENV" ]]; then
+        set -a
+        source "$DB_SETUP_ENV"
+        set +a
+    fi
+    run_php "$ADMIN_DIR/db_upgrade.php"
+)
 
 maintenance_on() {
     local page="$1"
@@ -126,6 +140,10 @@ update_program() {
         # as root, so that the web user cannot change the code of vendor, but without the plugins and scripts of the packages
         composer install --no-dev --no-interaction --prefer-dist --no-plugins --no-scripts
     fi
+    # the new program may need changed tables, which no page request creates
+    web_user
+    log "upgrading database ..."
+    run_db_upgrade
     log "program update done"
     # the restore of the site writes the index.html of the repository, so the pinned
     # views with the ids of this pod are written afterwards and not undone at the exit
@@ -192,7 +210,7 @@ upgrade_database() {
     trap 'maintenance_off' EXIT
     cd "$ROOT"
     log "upgrading database ..."
-    run_php "$ADMIN_DIR/db_upgrade.php"
+    run_db_upgrade
     log "database upgrade done"
     # like after the program update, because the restored index.html has the ids of the repository
     maintenance_off

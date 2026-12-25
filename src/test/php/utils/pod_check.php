@@ -93,6 +93,15 @@ use Zukunft\ZukunftCom\main\php\shared\url_var;
 class pod_check
 {
 
+    // the mode of the web application firewall that refuses an attack (zukunft_waf of the ansible role), the harmless
+    // request that looks like one, with an ip of the documentation as the client, because the firewall skips the calls
+    // of the own pod, and the status of a refused request
+    const string WAF_BLOCK = 'block';
+    const string WAF_ATTACK = '/?waf_check=%3Cscript%3Ealert(1)%3C/script%3E';
+    const array WAF_HEADERS = ['X-Forwarded-For: 192.0.2.1'];
+    const int HTTP_FORBIDDEN = 403;
+    const string ISSUE_WAF = 'is not refused by the web application firewall, the http status is %d instead of '
+        . self::HTTP_FORBIDDEN;
     // the status of a page that the pod has created and of a request that has got no answer
     const int HTTP_OK = 200;
     const int NO_ANSWER = 0;
@@ -147,9 +156,10 @@ class pod_check
      * first call of a page that is not cached can take long
      *
      * @param string $pod_url the url of the pod e.g. http://localhost/ or https://www.zukunft.com/
+     * @param string $waf the mode of the web application firewall, only with self::WAF_BLOCK it is checked
      * @return int the number of the errors: each wrong page and each test view without name in the list.csv
      */
-    function run(string $pod_url): int
+    function run(string $pod_url, string $waf = ''): int
     {
         $this->progress_sec = $this->response_time_target();
         $this->line(self::START . $pod_url);
@@ -171,6 +181,10 @@ class pod_check
         foreach ($fwd_lst as $path => $title) {
             $url = $this->url($pod_url, $path);
             $errors += $this->report($url, $this->forward_check($pod_url, $url, $title));
+        }
+        if ($waf == self::WAF_BLOCK) {
+            $url = $this->url($pod_url, self::WAF_ATTACK);
+            $errors += $this->report($url, $this->waf_issue($this->get($url, self::WAF_HEADERS)[0]));
         }
         $checked = count($pages) + count($fwd_lst);
         $this->line($checked . self::PAGES_CHECKED . $pod_url);
@@ -236,6 +250,21 @@ class pod_check
     /*
      * check
      */
+
+    /**
+     * @param int $status the http status of the answer to a request that looks like an attack
+     * @return string what is wrong, '' if the web application firewall has refused the request
+     */
+    function waf_issue(int $status): string
+    {
+        $result = '';
+        if ($status == self::NO_ANSWER) {
+            $result = self::ISSUE_NO_ANSWER;
+        } elseif ($status != self::HTTP_FORBIDDEN) {
+            $result = sprintf(self::ISSUE_WAF, $status);
+        }
+        return $result;
+    }
 
     /**
      * the check of one answer of the pod
@@ -437,13 +466,15 @@ class pod_check
 
     /**
      * @param string $url the url of a page of the pod
+     * @param array $request_headers the additional http headers of the request
      * @return array the http status (self::NO_ANSWER without answer) and the html code of the answer
      */
-    private function get(string $url): array
+    private function get(string $url, array $request_headers = []): array
     {
         $start = microtime(true);
         $headers = [];
         $curl = curl_init($url);
+        curl_setopt($curl, CURLOPT_HTTPHEADER, $request_headers);
         curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
         // the page after a redirect e.g. to https, whose status is the last of the headers (see status)
         curl_setopt($curl, CURLOPT_FOLLOWLOCATION, true);

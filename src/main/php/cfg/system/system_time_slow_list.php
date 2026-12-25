@@ -76,6 +76,8 @@ class system_time_slow_list extends list_db_read
     const string QUERY_NAME = 'period';
     // the config.yaml path of the period (pod > hardware > usage > response time > period)
     const array PERIOD_PATH = [words::PERIOD, triples::RESPONSE_TIME, words::USAGE, words::HARDWARE, words::POD];
+    // the config.yaml path of the milliseconds from which a request is critical
+    const array WARNING_PATH = [words::WARNING, words::MILLISECOND, triples::RESPONSE_TIME, words::USAGE, words::HARDWARE, words::POD];
 
 
     /*

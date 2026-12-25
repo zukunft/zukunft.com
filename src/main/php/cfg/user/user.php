@@ -255,6 +255,8 @@ class user extends db_id_object_non_sandbox
     private ?string $password = null;      // only used for the login and password change process
     public ?string $activation_key = null; // var used for the registration and logon process
     public ?DateTime $activation_timeout = null;
+    // false if loaded without user_db::FLD_NAMES_CRITICAL, so that a save never overwrites these fields
+    private bool $has_critical = true;
     public ?DateTime $db_now = null;       // timestamp of the database server to have a reference with time zone e.g. for the activation timeout
     public ?DateTime $last_login = null;
     public ?DateTime $last_logoff = null;
@@ -352,6 +354,7 @@ class user extends db_id_object_non_sandbox
         $this->password = null;
         $this->activation_key = null;
         $this->activation_timeout = null;
+        $this->has_critical = true;
         $this->db_now = null;
         $this->last_login = null;
         $this->last_logoff = null;
@@ -428,9 +431,12 @@ class user extends db_id_object_non_sandbox
         $result = parent::row_mapper($db_row, $msg, self::FLD_ID);
         if ($result) {
             $this->name = $db_row[user_db::FLD_NAME];
-            $this->ip_addr = $db_row[user_db::FLD_IP_ADDR];
-            $this->email = $db_row[user_db::FLD_EMAIL];
-
+            if (array_key_exists(user_db::FLD_IP_ADDR, $db_row)) {
+                $this->ip_addr = $db_row[user_db::FLD_IP_ADDR];
+            }
+            if (array_key_exists(user_db::FLD_EMAIL, $db_row)) {
+                $this->email = $db_row[user_db::FLD_EMAIL];
+            }
             if (array_key_exists(user_db::FLD_PASSWORD, $db_row)) {
                 $this->password = $db_row[user_db::FLD_PASSWORD];
             }
@@ -1450,6 +1456,95 @@ class user extends db_id_object_non_sandbox
     {
         global $db_con;
 
+        // the read user cannot read the critical fields; requested here and not by the text of the sql, because
+        // injected sql could name such a field
+        $db_con->use_role(sql_db::ROLE_WRITE);
+        $this->has_critical = true;
+        return $this->load_row($qp, $msg);
+    }
+
+    /**
+     * load the user of a request without the critical fields, which the read user of the database cannot read
+     * @param int $id the id of the user
+     * @param string|null $ip the ip of the user if it is known, else null
+     * @param user_message $msg to report a failed query to the requesting user
+     * @return void
+     */
+    private function load_without_critical(int $id, ?string $ip, user_message $msg): void
+    {
+        global $db_con;
+
+        // without a row the ip of the request is still needed to find the anonymous user
+        if ($this->load_row($this->load_sql_without_critical($db_con->sql_creator(), $id), $msg) > 0) {
+            $this->has_critical = false;
+            $this->ip_addr = $ip;
+        }
+    }
+
+    /**
+     * the ids of the users with the given ip, found by a function of the database, because the read user cannot read
+     * the ip of a user
+     * @param string|null $ip the ip of the request
+     * @param user_message $msg to report a failed query to the requesting user
+     * @return array the ids as int, the oldest user first
+     */
+    private function ids_by_ip(?string $ip, user_message $msg): array
+    {
+        global $db_con;
+
+        $db_rows = $db_con->get($this->load_sql_ids_by_ip((string)$ip), $msg, 'user ids by ip');
+        return array_map(intval(...), array_column($db_rows ?: [], self::FLD_ID));
+    }
+
+    /**
+     * load the logged-in user of a request
+     * @param int $id the id of the user of the session
+     * @param string|null $req_ip the ip of the request
+     * @param user_message $msg to report a failed query to the requesting user
+     * @return void
+     */
+    private function load_session_user(int $id, ?string $req_ip, user_message $msg): void
+    {
+        global $db_con;
+
+        // a new ip is saved, which needs the complete user
+        if ($db_con->is_read_user() and in_array($id, $this->ids_by_ip($req_ip, $msg), true)) {
+            $this->load_without_critical($id, $req_ip, $msg);
+        } else {
+            $this->load_by_id($id, $msg);
+        }
+    }
+
+    /**
+     * load the first user with the ip of a request
+     * @param string $req_ip the ip of the request
+     * @param user_message $msg to report a failed query to the requesting user
+     * @return void
+     */
+    private function load_by_request_ip(string $req_ip, user_message $msg): void
+    {
+        global $db_con;
+
+        if ($db_con->is_read_user()) {
+            $id = $this->ids_by_ip($req_ip, $msg)[0] ?? 0;
+            if ($id > 0) {
+                $this->load_without_critical($id, $req_ip, $msg);
+            }
+        } else {
+            $this->load_by_ip($req_ip, $msg);
+        }
+    }
+
+    /**
+     * load a user with the fields of the given query
+     * @param sql_par $qp the query parameters created by the calling function
+     * @param user_message $msg to report a failed query to the requesting user
+     * @return int the id of the object found and zero if nothing is found
+     */
+    private function load_row(sql_par $qp, user_message $msg): int
+    {
+        global $db_con;
+
         // reset the id first so that a missing database row is reported with id 0
         // also within the object and never with a stale id (see db_object_seq_id::load)
         $this->id = 0;
@@ -1511,6 +1606,39 @@ class user extends db_id_object_non_sandbox
         $sc->add_where(self::FLD_ID, $id);
         $qp->sql = $sc->sql();
         $qp->par = $sc->get_par();
+
+        return $qp;
+    }
+
+    /**
+     * public only for the unit test
+     * @param sql_creator $sc with the target db_type set
+     * @param int $id the id of the user
+     * @return sql_par the sql to load a user without the fields that the read user of the database cannot read
+     */
+    function load_sql_without_critical(sql_creator $sc, int $id): sql_par
+    {
+        $qp = $this->load_sql($sc, 'id_without_critical');
+        $sc->set_fields(array_values(array_diff(user_db::FLD_NAMES, user_db::FLD_NAMES_CRITICAL)));
+        $sc->add_where(self::FLD_ID, $id);
+        $qp->sql = $sc->sql();
+        $qp->par = $sc->get_par();
+
+        return $qp;
+    }
+
+    /**
+     * public only for the unit test
+     * @param string $ip the ip of the request
+     * @return sql_par the sql to get the ids of the users with the ip, only for postgres (db_grants_read.sql)
+     */
+    function load_sql_ids_by_ip(string $ip): sql_par
+    {
+        $qp = new sql_par(self::class);
+        $qp->name .= 'ip_ids';
+        $qp->sql = sql::PREPARE . ' ' . $qp->name . ' (text) ' . sql::AS . ' '
+            . sql::SELECT . ' user_ids_by_ip($1) ' . sql::AS . ' ' . self::FLD_ID . ';';
+        $qp->par = [$ip];
 
         return $qp;
     }
@@ -1783,7 +1911,7 @@ class user extends db_id_object_non_sandbox
                     // keep the request ip before load_by_id overwrites it with the stored ip, so the
                     // user table always keeps the last used ip of the logged in user (see save_last_ip)
                     $req_ip = $this->ip_addr;
-                    $this->load_by_id($_SESSION[url_var::SESSION_USER_ID], $msg);
+                    $this->load_session_user((int)$_SESSION[url_var::SESSION_USER_ID], $req_ip, $msg);
                     log_debug('use session id ' . $this->id);
                     $this->save_last_ip($req_ip);
                 }
@@ -1798,7 +1926,7 @@ class user extends db_id_object_non_sandbox
             // else use the IP address (for testing don't overwrite any testing ip)
             log_debug('load by ip addr ' . $this->ip_addr);
             $req_ip = $this->ip_addr;
-            $this->load_by_ip($req_ip, $msg);
+            $this->load_by_request_ip($req_ip, $msg);
             // ip equality must never authenticate an account that has a login: a user with a login
             // is identified by the session (checked above), and the last ip of a logged in user is
             // kept in the user row (see save_last_ip), so matching it here would keep that user
@@ -1828,6 +1956,10 @@ class user extends db_id_object_non_sandbox
                 $result = $msg->get_last_message();
             }
         }
+        // only an admin changes e.g. the types; by the id, because the types may not yet be loaded
+        if ($this->id > 0 and $result == '' and $this->profile_id == user_profiles::ADMIN_ID) {
+            $db_con->use_role(sql_db::ROLE_ADMIN);
+        }
         log_debug(' done with "' . $this->name . '" (' . $this->id . ')');
         return $result;
     }
@@ -1841,8 +1973,12 @@ class user extends db_id_object_non_sandbox
      */
     private function load_frontend_visitor(user_message $msg): void
     {
+        global $db_con;
+
         $usr_id = server_guard::frontend_user_id();
-        if ($usr_id > 0) {
+        if ($usr_id > 0 and $db_con->is_read_user()) {
+            $this->load_without_critical($usr_id, null, $msg);
+        } elseif ($usr_id > 0) {
             $this->load_by_id($usr_id, $msg);
         }
     }
@@ -4214,7 +4350,7 @@ class user extends db_id_object_non_sandbox
             );
         }
         // the ip address should always be included
-        if ($obj->ip_addr !== $this->ip_addr) {
+        if ($this->has_critical and $obj->ip_addr !== $this->ip_addr) {
             if ($do_log) {
                 $lst->add_field(
                     sql::FLD_LOG_FIELD_PREFIX . user_db::FLD_IP_ADDR,
@@ -4288,7 +4424,7 @@ class user extends db_id_object_non_sandbox
             );
         }
         // the activation_timeout is used during the signup process and is not logged
-        if ($obj->activation_timeout <> $this->activation_timeout) {
+        if ($this->has_critical and $obj->activation_timeout <> $this->activation_timeout) {
             // the change of the activation_timeout if logged e.g. to be able to limit the number of login attempts
             if ($do_log) {
                 $lst->add_field(

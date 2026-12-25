@@ -60,6 +60,7 @@ include_once test_paths::UNIT . 'coding_rule_tests.php';
 include_once test_paths::UNIT . 'formula_tests.php';
 include_once test_paths::UNIT . 'formula_list_tests.php';
 include_once test_paths::UNIT . 'pod_check_tests.php';
+include_once test_paths::UNIT . 'status_mail_tests.php';
 include_once test_paths::UNIT . 'test_processes_tests.php';
 include_once test_paths::UNIT . 'result_list_tests.php';
 include_once test_paths::UNIT . 'triple_tests.php';
@@ -174,6 +175,7 @@ use Zukunft\ZukunftCom\test\php\unit\result_tests;
 use Zukunft\ZukunftCom\test\php\unit\source_list_tests;
 use Zukunft\ZukunftCom\test\php\unit\source_tests;
 use Zukunft\ZukunftCom\test\php\unit\sql_tests;
+use Zukunft\ZukunftCom\test\php\unit\status_mail_tests;
 use Zukunft\ZukunftCom\test\php\unit\sys_log_tests;
 use Zukunft\ZukunftCom\test\php\unit\system_tests;
 use Zukunft\ZukunftCom\test\php\unit\pinned_pages_tests;
@@ -432,12 +434,13 @@ class a_selected_test extends all_unit_tests
         //new pinned_pages_tests()->run($this);
         // the ansible role and install.sh run the same scripts, ending with the check of the installed pod and its pages
         // and the role writes the pages of the pinned views in every initial install
+        // and the copy of the prod database to test and the rules of the web application firewall
         new install_steps_tests()->run($this);
         // the server admin page and its script, which refuses the write of the pinned pages during a maintenance
         //new server_admin_tests()->run($this);
         // the check of one answer of a page and the pages that bin/pod_check.php calls, the admin views with the
-        // title of the start view
-        //new pod_check_tests()->run($this);
+        // title of the start view, and the request that the web application firewall must refuse
+        new pod_check_tests()->run($this);
         // the results of the test groups that run beside the unit tests and the view tests of each group
         // and the timeout limit times the parallel groups
         // and the detail of a calculator step in the progress line, built only if the line is written
@@ -448,6 +451,8 @@ class a_selected_test extends all_unit_tests
         // the row_id of a job as text
         // and the normal test user with the email profile of users.json (log 2026-12-22_import_menu.md)
         new job_tests()->run($this);
+        // the daily status report and the mail at critical events without sending a mail
+        new status_mail_tests()->run($this);
         //new pod_tests()->run($this);
         // the delete of a user by can_change, the activation key of an import and the critical fields of an edit
         // and the data user of the api only by the pod secret (security findings 3, 7, 12 and 15)
@@ -467,7 +472,8 @@ class a_selected_test extends all_unit_tests
         //new permission_tests()->run($this);
         // the explanation of the start view by the description of its pinned view; the closed warning of a blocked link (task 9)
         // and the view of a url by its code id for the block of an ip user
-        //new system_view_ui_tests()->run($this);
+        // and the button of the signup, activation and password reset
+        new system_view_ui_tests()->run($this);
         // the sql of a name in a language with IS TRUE before the sub-select of the translations (L4d follow-up 3)
         //new word_tests()->run($this, $ui_unit->dto->typ_lst_cache);
         // each word of an update written once, also without any sql function in the database;
@@ -1076,6 +1082,8 @@ class a_selected_test extends all_unit_tests
             //new job_write_tests()->run_list($this);
             // the value update job of a user value as the job runner executes it, with the user results
             //new job_write_tests()->run_value_chain($this);
+            // the daily status report with the consistency check, but without sending a mail
+            //new job_write_tests()->run_status_report($this);
             //new view_write_tests()->run($this);
             //new view_relation_write_tests()->run($this);
             //new view_link_write_tests()->run($this);

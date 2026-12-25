@@ -50,12 +50,14 @@ include_once 'test_const.php';
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
 include_once paths::DB . 'db_check.php';
+include_once TEST_PHP_PATH . 'test_app.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\db\db_check;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
+use Zukunft\ZukunftCom\test\php\test_app;
 
 // open a minimal database connection without loading the (possibly incompatible) config
 $db_con = new sql_db();
@@ -83,7 +85,7 @@ if ($db_con->is_open()) {
             // from scratch together with all other tables and the unit test base data
             include __DIR__ . DIRECTORY_SEPARATOR . 'reset_db.php';
         } else {
-            echo 'forced reset: ' . $msg->var_message_text() . "\n";
+            test_app::stop_refused_reset($msg);
         }
     }
 } else {

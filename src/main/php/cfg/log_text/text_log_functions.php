@@ -475,10 +475,10 @@ function log_take_reported(int $link_count): void
  * TODO Prio 1 use this if even possible
  * TODO Prio 1 limit the number of error message
  * @param string $msg_txt the error message text
- * @param user_message $msg the user message object that collect the messages for the user
+ * @param Message $msg the message object that collect the messages for the user e.g. of the backend
  * @return void
  */
-function log_err_msg(string $msg_txt, user_message $msg): void
+function log_err_msg(string $msg_txt, Message $msg): void
 {
     $log_lnk = log_err_on_msg($msg_txt, $msg);
     $msg->add(msg_id::INTERNAL, [msg_id::VAR_LOG_LINK => $log_lnk]);
@@ -812,6 +812,21 @@ function sys_log_throttle_reset(string $state_file = files::SYS_LOG_THROTTLE): b
 }
 
 /**
+ * @param int $since the unix time from which a time window is relevant
+ * @param string $state_file the json file with the window start time and the insert count
+ * @return int the number of entries of the last time window that have not been written due to the insert limit
+ */
+function sys_log_suppressed(int $since, string $state_file = files::SYS_LOG_THROTTLE): int
+{
+    $result = 0;
+    $state = cache_state($state_file);
+    if (($state[text_log::THROTTLE_START] ?? 0) >= $since) {
+        $result = max(0, ($state[text_log::THROTTLE_COUNT] ?? 0) - text_log::INSERT_LIMIT);
+    }
+    return $result;
+}
+
+/**
  * the cache belongs to the web user, but a php script of the install may write it as root, who would follow a link
  * of the web user e.g. to /etc/sudoers.d
  *
@@ -823,6 +838,40 @@ function is_safe_cache_file(string $path): bool
     $result = !is_link($path);
     if ($result and file_exists($path)) {
         $result = is_file($path);
+    }
+    return $result;
+}
+
+/**
+ * @param string $path the path of a json state file in the cache folder e.g. files::CRITICAL_MAILS
+ * @return array the saved state or an empty array if the file is missing or broken
+ */
+function cache_state(string $path): array
+{
+    $result = [];
+    if (is_safe_cache_file($path) and is_file($path)) {
+        $state = json_decode((string)file_get_contents($path), true);
+        if (is_array($state)) {
+            $result = $state;
+        }
+    }
+    return $result;
+}
+
+/**
+ * @param string $path the path of a json state file in the cache folder e.g. files::CRITICAL_MAILS
+ * @param array $state the state that the next run needs
+ * @param Message $msg to report a file that cannot be written
+ * @return bool true if the state has been saved
+ */
+function save_cache_state(string $path, array $state, Message $msg): bool
+{
+    $result = is_safe_cache_file($path);
+    if ($result) {
+        $result = (file_put_contents($path, json_encode($state), LOCK_EX) !== false);
+    }
+    if (!$result) {
+        log_err_msg($path . ' cannot be written; give the file to the web user', $msg);
     }
     return $result;
 }

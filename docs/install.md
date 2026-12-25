@@ -57,8 +57,7 @@ To install this version 0.0.3 use a LAPP or (LAMP for MySQL) server (https://wik
 4) create a user "zukunft_db_root" in Postgres (or MySQL) and remember the password
 5) change the password "xxx" in .env with the password used in 2)
 6) run the script "src/test/reset_db.php" local on the server and if the result is 0 test errors 0 internal errors delete the script
-7) test if the installation is running fine by calling http://yourserver.com/test/test.php
-   (until this version 0.0.3 is finished try to run test.php in a terminal in case of errors)
+7) test if the installation is running fine by running "test/test_installation.php" in a terminal on the server
 
 ## Environment file (.env) location
 
@@ -97,6 +96,107 @@ The program-update script `script/update.sh` (run by the server-admin page to pu
 `SOURCE_REPO_URL` and `BRANCH` from the `.env` using the **same** parent-first, docroot-fallback
 lookup, so it keeps working after `.env` has moved above the web root. Any other reader of `.env`
 must use the same order; do not hard-code `<web root>/.env`.
+
+## Database users
+
+On a test or prod pod with postgres the tables belong to an own database user:
+
+| database user | rights | used by |
+|---|---|---|
+| `zukunft_setup` | owner of the database and of all tables | the setup and the database upgrade |
+| `zukunft` (`PGSQL_USERNAME`) | read, insert, update and delete of rows | everything else |
+
+So a bug of the program can never drop, empty or change a table. `script/install.sh` and the ansible role create both
+users. The login of `zukunft_setup` is only in `/etc/zukunft/db_setup.env`, which only root can read, and never in the
+`.env`. The rights are in `src/main/resources/db/setup/postgres/db_grants.sql` and set by each setup and upgrade.
+
+Without `/etc/zukunft/db_setup.env` the user of the `.env` is the owner of the tables, e.g. on a dev pod, with docker
+and with mariadb.
+
+A page request never upgrades the database. This is done by `script/server_admin.sh upgrade-database` and at the end of
+`script/server_admin.sh update-program`, on a dev pod by `php server_admin/db_upgrade.php`.
+
+Change an existing pod first in test, then in prod. A database without the user of the cached pages needs this column
+before all other steps, as root:
+
+```bash
+runuser -u postgres -- psql -d zukunft -c "ALTER TABLE db_cache_pages ADD COLUMN IF NOT EXISTS user_id bigint DEFAULT NULL"
+```
+
+To add the setup user to an existing pod, as root after a backup of the database:
+
+```bash
+install -d -m 0755 /etc/zukunft
+install -m 0600 /dev/null /etc/zukunft/db_setup.env
+pw=$(openssl rand -hex 32)
+printf 'PGSQL_SETUP_USERNAME=zukunft_setup\nPGSQL_SETUP_PASSWORD=%s\n' "$pw" > /etc/zukunft/db_setup.env
+runuser -u postgres -- psql -d zukunft -v ON_ERROR_STOP=1 --single-transaction <<EOF
+CREATE USER zukunft_setup WITH PASSWORD '$pw';
+ALTER DATABASE zukunft OWNER TO zukunft_setup;
+REASSIGN OWNED BY zukunft TO zukunft_setup;
+ALTER ROLE zukunft NOCREATEDB;
+EOF
+/var/www/html/script/server_admin.sh upgrade-database
+```
+
+Until the upgrade is done, the pod cannot read its database. The way back is `REASSIGN OWNED BY zukunft_setup TO zukunft`
+and the removal of `/etc/zukunft/db_setup.env`.
+
+### Cache, read and admin user
+
+A pod with a setup user can have three more database users. Each is used only if the `.env` has a password for it:
+
+| database user | password in the `.env` | rights | used by |
+|---|---|---|---|
+| `zukunft_cache` | `PGSQL_CACHE_PASSWORD` | read the cached pages without login, the ids of the views and `ip_ranges` | each page request without login, if the page is cached |
+| `zukunft_read` | `PGSQL_READ_PASSWORD` | read without the sessions and the ip, email, mobile number, official id and logon fields of the users | each page and api request until its first write |
+| `zukunft_admin` | `PGSQL_POD_ADMIN_PASSWORD` | as `zukunft`, plus the types, `config`, `ip_ranges` and the user profiles admin and system | requests of an admin, scripts and the job runner |
+
+A statement that is not only reading connects again as `zukunft`. A user is found by the ip with the sql function
+`user_ids_by_ip`, which has the rights of the owner. A trigger on `users` refuses the profiles admin and system for all
+other database users. The rights are in `db_grants_cache.sql`, `db_grants_read.sql` and `db_grants_admin.sql`.
+
+The cached pages without login are in the view `db_cache_pages_public`. It is empty as long as visitors may change data
+(`config.yaml`, pod > permissions > database change > ip user > allowed). A page that is read by `zukunft_cache` is part
+of the access log of the web server, but not of the user log and the system times.
+
+A visitor cannot change data, with one exception: the first request of a new ip that is not answered by `zukunft_cache`
+adds a row to `users` with its change log, because the limits and the user log are counted per ip.
+
+`script/install.sh` and the ansible role (`vault_db_cache_password`, `vault_db_read_password`,
+`vault_db_pod_admin_password`) create the users that have a password. To add them to an existing pod with a setup user,
+as root:
+
+```bash
+cache_pw=$(openssl rand -hex 32)
+read_pw=$(openssl rand -hex 32)
+admin_pw=$(openssl rand -hex 32)
+runuser -u postgres -- psql -v ON_ERROR_STOP=1 --single-transaction <<EOF
+CREATE USER zukunft_cache WITH PASSWORD '$cache_pw';
+CREATE USER zukunft_read WITH PASSWORD '$read_pw';
+CREATE USER zukunft_admin WITH PASSWORD '$admin_pw';
+EOF
+printf 'PGSQL_CACHE_PASSWORD=%s\nPGSQL_READ_PASSWORD=%s\n' "$cache_pw" "$read_pw"
+printf 'PGSQL_POD_ADMIN_PASSWORD=%s\n' "$admin_pw"
+```
+
+Set the three lines in the `.env` of the pod and run at once `script/server_admin.sh upgrade-database`, because the users
+have no rights before. A changed `POD_NAME` is saved by the next run of the job runner, because a page request cannot
+change `config`.
+
+To check the users of a pod:
+
+1. on a test pod run `test/test.php`: "rights of the database users" must name no missing user
+2. open some pages without login, as a normal user and as an admin
+3. check that the `sys_log` has no "permission denied"
+
+A change of these rights is tested with `test/test_unit.php` and `test/test.php`, once without and once with the three
+passwords.
+
+A missing right is written to the system log with the database user and the table. The way back is to empty the three
+passwords in the `.env` and to run `script/server_admin.sh upgrade-database`.
+
+The change log and the system log can contain an email or an ip and are readable for `zukunft_read`.
 
 ## Docker Installation
 

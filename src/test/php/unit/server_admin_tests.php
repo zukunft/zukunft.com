@@ -123,7 +123,7 @@ class server_admin_tests
     const string PHP_CODE = <<<'SH'
         #!/bin/sh
         read -r page < "$INDEX"
-        echo "${1##*/} as $RUN_AS: $page" >> "$PHP_LOG"
+        echo "${1##*/}$PGSQL_SETUP_USERNAME as $RUN_AS: $page" >> "$PHP_LOG"
         case "$1" in */"$PHP_FAILS") exit 1 ;; esac
         case "$1" in */pinned_pages.php)
             echo "$PINNED_TEXT" > "${2}pv"
@@ -157,6 +157,10 @@ class server_admin_tests
     const string RUN_PHP = 'runuser -u "$WEB_USER" -- php "$@"';
     const string DB_UPGRADE = 'db_upgrade.php';
     const string PINNED_PAGES = 'pinned_pages.php';
+    // the login of the owner of the tables, in the test in the copy of the script and never the real one
+    const string DB_SETUP_ENV = '/etc/zukunft/db_setup.env';
+    const string DB_SETUP_FILE = 'db_setup.env';
+    const string DB_SETUP_USER = 'zukunft_setup';
 
     function run(test_cleanup $t): void
     {
@@ -346,11 +350,25 @@ class server_admin_tests
         $t->assert($test_name, $calls, $db_upgrade . "\n" . $pinned_pages);
         $test_name = '... and reports no error';
         $t->assert_true($test_name, $is_ok);
-        $test_name = 'the program update writes the pinned pages after the maintenance page';
+        $test_name = 'the program update upgrades the database and writes the pinned pages after the maintenance page';
         [$is_ok, $calls] = $this->call_script($folder, ['update-program']);
-        $t->assert($test_name, $calls, $pinned_pages);
+        $t->assert($test_name, $calls, $db_upgrade . "\n" . $pinned_pages);
         $test_name = '... and reports no error';
         $t->assert_true($test_name, $is_ok);
+        // the pinned pages do not change a table, so they never get the login of the owner
+        $test_name = 'only the database upgrade gets the login of the owner of the tables';
+        $login = ENV_PGSQL_SETUP_USERNAME . '=' . self::DB_SETUP_USER . "\n";
+        file_put_contents($folder . self::DB_SETUP_FILE, $login);
+        $db_upgrade_setup = self::DB_UPGRADE . self::DB_SETUP_USER . $as_web_user . self::MAINTENANCE_TEXT;
+        [, $calls] = $this->call_script($folder, ['upgrade-database']);
+        $t->assert($test_name, $calls, $db_upgrade_setup . "\n" . $pinned_pages);
+        unlink($folder . self::DB_SETUP_FILE);
+        // negative: the site is restored, but no page is written with a database of the old version
+        $test_name = 'a program update with a failed database upgrade is reported';
+        [$is_ok, $calls] = $this->call_script($folder, ['update-program'], self::DB_UPGRADE);
+        $t->assert_false($test_name, $is_ok);
+        $test_name = '... and does not write the pinned pages';
+        $t->assert($test_name, $calls, $db_upgrade);
 
         // negative: a failed upgrade restores the site, but the pages are not written with a half upgraded database
         $test_name = 'a failed database upgrade does not write the pinned pages';
@@ -467,7 +485,9 @@ class server_admin_tests
         foreach ([dirname(self::SCRIPT), dirname(self::PHP), 'optional', 'server_admin'] as $sub_folder) {
             mkdir($folder . $sub_folder);
         }
-        copy(test_files::SERVER_ADMIN_SCRIPT, $folder . self::SCRIPT);
+        $script = (string)file_get_contents(test_files::SERVER_ADMIN_SCRIPT);
+        $script = str_replace(self::DB_SETUP_ENV, $folder . self::DB_SETUP_FILE, $script);
+        file_put_contents($folder . self::SCRIPT, $script);
         file_put_contents($folder . self::UPDATE_SCRIPT, "#!/bin/sh\n");
         file_put_contents($folder . self::SUDOERS_SCRIPT, self::SUDOERS_CODE);
         file_put_contents($folder . self::PHP, self::PHP_CODE);

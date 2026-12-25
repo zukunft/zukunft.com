@@ -56,6 +56,14 @@ const ENV_PGSQL_HOST = 'PGSQL_HOST';
 const ENV_PGSQL_PORT = 'PGSQL_PORT';
 // the libpq sslmode e.g. "require" for a database on another server (see SQL_DB_SSLMODE)
 const ENV_PGSQL_SSLMODE = 'PGSQL_SSLMODE';
+// the owner of the tables, given only to the process of a setup or an upgrade by a script of root and never by the
+// .env, which the web user can read (docs/install.md)
+const ENV_PGSQL_SETUP_USERNAME = 'PGSQL_SETUP_USERNAME';
+const ENV_PGSQL_SETUP_PASSWORD = 'PGSQL_SETUP_PASSWORD';
+// the passwords of the cache, read and admin user of the pod; empty uses the user of the pod instead (docs/install.md)
+const ENV_PGSQL_CACHE_PASSWORD = 'PGSQL_CACHE_PASSWORD';
+const ENV_PGSQL_READ_PASSWORD = 'PGSQL_READ_PASSWORD';
+const ENV_PGSQL_POD_ADMIN_PASSWORD = 'PGSQL_POD_ADMIN_PASSWORD';
 const ENV_MYSQL_DATABASE = 'MYSQL_DATABASE';
 const ENV_MYSQL_USERNAME = 'MYSQL_USERNAME';
 const ENV_MYSQL_PASSWORD = 'MYSQL_PASSWORD';
@@ -99,7 +107,7 @@ const ENV_CACHE_MAX_AGE = 'CACHE_TIME';
 const ENV_CACHE_MAX_AGE_FALLBACK = '-1 day';
 const ENV_ADMIN_USER = 'ADMIN_USER';  // can be set for a ui free setup
 const ENV_ADMIN_PW = 'ADMIN_PW'; // can be set for a ui free setup; in test and prod should be taken from the secret store
-const ENV_ADMIN_MAIL = 'ADMIN_MAIL';
+const ENV_ADMIN_MAIL = 'ADMIN_MAIL'; // also the receiver of the status report and the mails at critical events
 // public admin contact email shown to rejected visitors (whitelist reject pages); defaults to ADMIN_MAIL
 const ENV_SERVER_ADMIN_MAIL = 'SERVER_ADMIN_MAIL';
 const ENV_CO_ADMIN_USER = 'CO_ADMIN_USER'; // the suggestion is to have always a deputy admin as fallback
@@ -112,7 +120,7 @@ const ENV_CO_USER_NAME = 'CO_USER_NAME'; // the suggestion is to have always a d
 const ENV_CO_USER_PW = 'CO_USER_PW'; // if empty requested on initial startup
 const ENV_CO_USER_MAIL = 'CO_USER_MAIL';
 // the email account that sends the signup confirmation and the password reset mails via smtp;
-// without a host the mails are sent via the local sendmail of php mail() (see web/helper/mail_sender)
+// without a host the mails are sent via the local sendmail of php mail() (see shared/helper/mail_sender)
 const ENV_SIGNUP_MAIL = 'SIGNUP_MAIL'; // the sender address of the mails
 const ENV_SIGNUP_MAIL_HOST = 'SIGNUP_MAIL_HOST'; // the smtp server e.g. smtp.example.com
 const ENV_SIGNUP_MAIL_PORT = 'SIGNUP_MAIL_PORT'; // 587 for starttls or 465 for implicit tls
@@ -124,9 +132,14 @@ const ENV_DB_SETUP = 'DB_SETUP';
 const ENV_DB_SETUP_ON = 'true';
 const ENV_DB_SETUP_OFF = 'false';
 const ENV_DB_SETUP_VALUES = [ENV_DB_SETUP_ON, ENV_DB_SETUP_OFF];
+// set only by the process of server_admin/db_upgrade.php, so that a page request never changes a table
+const ENV_DB_UPGRADE = 'DB_UPGRADE';
+const ENV_DB_UPGRADE_ON = 'true';
 // the secret with which the own html frontend names the visitor of its api calls (see server_guard::from_own_frontend);
 // created by the install per pod; empty switches these calls off
 const ENV_POD_SECRET = 'POD_SECRET';
+// only for a test pod: the ssh target of the prod server whose database script/copy_prod_db.sh copies
+const ENV_PROD_DB_SSH = 'PROD_DB_SSH';
 const SIGNUP_MAIL_PORT_FALLBACK = 587;
 const POD_NAME_FALLBACK = 'zukunft.com';  // the default pod name if not defined
 const THIS_URL_FALLBACK = 'http://localhost/';  // the default pod url if not defined
@@ -146,6 +159,9 @@ const ENV_VARS = [
     ENV_PGSQL_DATABASE,
     ENV_PGSQL_USERNAME,
     ENV_PGSQL_PASSWORD,
+    ENV_PGSQL_CACHE_PASSWORD,
+    ENV_PGSQL_READ_PASSWORD,
+    ENV_PGSQL_POD_ADMIN_PASSWORD,
     ENV_PGSQL_ADMIN_DATABASE,
     ENV_PGSQL_ADMIN_USERNAME,
     ENV_PGSQL_ADMIN_PASSWORD,
@@ -195,11 +211,15 @@ const ENV_VARS = [
     ENV_SIGNUP_MAIL_PW,
     ENV_DB_SETUP,
     ENV_POD_SECRET,
+    ENV_PROD_DB_SSH,
 ];
 
 const ENV_SECRETS = [
     ENV_SIGNUP_MAIL_PW,
     ENV_PGSQL_PASSWORD,
+    ENV_PGSQL_CACHE_PASSWORD,
+    ENV_PGSQL_READ_PASSWORD,
+    ENV_PGSQL_POD_ADMIN_PASSWORD,
     ENV_PGSQL_ADMIN_PASSWORD,
     ENV_MYSQL_PASSWORD,
     ENV_MYSQL_ADMIN_PASSWORD,
@@ -250,6 +270,10 @@ const SQL_DB_PORT_DEFAULT = 5432;
 const SQL_DB_PORT_MYSQL_DEFAULT = 3306;
 const SQL_DB_USER_DEFAULT = 'zukunft';
 const SQL_DB_PASSWD_FALLBACK = 'change_me';
+// added to the name of the user of the pod e.g. zukunft_read
+const SQL_DB_CACHE_EXT = '_cache';
+const SQL_DB_READ_EXT = '_read';
+const SQL_DB_POD_ADMIN_EXT = '_admin';
 // a database on the same host is reached without ssl, because ssl protects nothing on the loopback
 // and libpq and curl sharing openssl in one php process can break the ssl stream with
 // "SSL error: decryption failed or bad record mac"; any other host keeps the libpq default
@@ -386,9 +410,19 @@ define('SQL_DB_HOST', getenv(ENV_PGSQL_HOST) ?: SQL_DB_HOST_DEFAULT);
 define('SQL_DB_PORT', (int)(getenv(ENV_PGSQL_PORT) ?: SQL_DB_PORT_DEFAULT));
 $sql_db_is_local = in_array(SQL_DB_HOST, SQL_DB_LOCAL_HOSTS, true);
 define('SQL_DB_SSLMODE', getenv(ENV_PGSQL_SSLMODE) ?: ($sql_db_is_local ? SQL_DB_SSLMODE_LOCAL : SQL_DB_SSLMODE_DEFAULT));
-// the technical postgres user that is owner of the zukunft database
-define('SQL_DB_USER', getenv(ENV_PGSQL_USERNAME) ?: SQL_DB_USER_DEFAULT);
-define('SQL_DB_PASSWD', getenv(ENV_PGSQL_PASSWORD) ?: SQL_DB_PASSWD_FALLBACK);
+// the technical postgres user of the pod, which is also the owner of the tables if the pod has no setup user
+define('SQL_DB_APP_USER', getenv(ENV_PGSQL_USERNAME) ?: SQL_DB_USER_DEFAULT);
+// the user of this process: the setup user during a setup or an upgrade, else the user of the pod
+define('SQL_DB_USER', getenv(ENV_PGSQL_SETUP_USERNAME) ?: SQL_DB_APP_USER);
+$sql_db_passwd = getenv(ENV_PGSQL_SETUP_USERNAME) ? getenv(ENV_PGSQL_SETUP_PASSWORD) : getenv(ENV_PGSQL_PASSWORD);
+define('SQL_DB_PASSWD', $sql_db_passwd ?: SQL_DB_PASSWD_FALLBACK);
+// the users of the pod with less and with more rights, which are used only if they have a password
+define('SQL_DB_CACHE_USER', SQL_DB_APP_USER . SQL_DB_CACHE_EXT);
+define('SQL_DB_CACHE_PASSWD', getenv(ENV_PGSQL_CACHE_PASSWORD) ?: '');
+define('SQL_DB_READ_USER', SQL_DB_APP_USER . SQL_DB_READ_EXT);
+define('SQL_DB_READ_PASSWD', getenv(ENV_PGSQL_READ_PASSWORD) ?: '');
+define('SQL_DB_POD_ADMIN_USER', SQL_DB_APP_USER . SQL_DB_POD_ADMIN_EXT);
+define('SQL_DB_POD_ADMIN_PASSWD', getenv(ENV_PGSQL_POD_ADMIN_PASSWORD) ?: '');
 // the default database for the general postgres server admin user
 define('SQL_DB_ADMIN_DB', getenv(ENV_PGSQL_ADMIN_DATABASE) ?: 'postgres');
 // the postgres admin user e.g. if several databases are running on the server to recreate the zukunft database and user

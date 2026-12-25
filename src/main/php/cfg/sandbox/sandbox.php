@@ -2030,8 +2030,9 @@ class sandbox extends db_object_seq_id_user
         $sc->set_class($this::class, new sql_type_list([sql_type::USER]));
         $sc->set_name($qp->name);
         $sc->set_usr($this->get_user()->id);
+        // not e.g. the email of the user, which the read user of the database cannot read (db_grants_read.sql)
         $sc->set_join_fields(
-            array_merge(array(user_db::FLD_ID, user_db::FLD_NAME), user_db::FLD_NAMES_LIST),
+            array(user_db::FLD_ID, user_db::FLD_NAME),
             user::class,
             user_db::FLD_ID,
             user_db::FLD_ID);
@@ -2066,8 +2067,8 @@ class sandbox extends db_object_seq_id_user
         $sc->set_class($this::class, new sql_type_list([sql_type::USER]));
         $sc->set_name($qp->name);
         $sc->set_usr($this->get_user()->id);
-        // only the id and the name of the user are joined and not user_db::FLD_NAMES_LIST like in
-        // load_sql_of_users_that_changed, because the user has a view_id and a source_id of its own
+        // only the id and the name of the user are joined and not user_db::FLD_NAMES_LIST,
+        // because the user has a view_id and a source_id of its own
         // and a joined field of the same name would overwrite the id of the changed object
         $sc->set_join_fields(
             array(user_db::FLD_ID, user_db::FLD_NAME),

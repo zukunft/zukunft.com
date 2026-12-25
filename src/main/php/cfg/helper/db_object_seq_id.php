@@ -1451,9 +1451,9 @@ class db_object_seq_id extends db_object
         } else {
             $qp->sql = $sc->create_sql_update(
                 $this->id_field(), $this->id(), $fvt_lst);
-            // use the sql creator parameters because create_sql_update
-            // has added the where id at the end of the parameter list
-            $qp->par = $sc->get_par();
+            // the ids of the types like for the insert and not their names e.g. of the job status, and at the end
+            // the where id that create_sql_update has added
+            $qp->par = [...$fvt_lst->db_values(), $this->id()];
         }
 
         return $qp;

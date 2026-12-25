@@ -100,8 +100,15 @@ if ($debug > 10) {
 // TODO Prio 2 llm: create a process to refresh the static pages for via /http/update_static.php script that cal also be called by an admin user or a scheduled batch job (make sure that no other files are overwritten and that this cannot be user for code injections)
 
 
-// open database
 $app = new frontend();
+
+// a visitor without login gets an already cached page without a database user that can read more than these pages
+$public_page = $app->public_page_or_null($url_array, $_SERVER[rest_ctrl::REMOTE_ADDR] ?? '');
+if ($public_page !== null) {
+    exit($public_page);
+}
+
+// open database
 $db_con = $app->start("view", $msg_ui, $url_array);
 
 // the message of the action that has redirected to this page, shown once (see frontend::redirect_url)

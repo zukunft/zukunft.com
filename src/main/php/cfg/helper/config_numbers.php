@@ -36,6 +36,7 @@ namespace Zukunft\ZukunftCom\main\php\cfg\helper;
 use DateTime;
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 
+include_once paths::MODEL_CONST . 'def.php';
 include_once paths::MODEL_CONST . 'files.php';
 include_once paths::MODEL_HELPER . 'config_tree.php';
 include_once paths::MODEL_HELPER . 'db_cache.php';
@@ -59,6 +60,7 @@ include_once paths::SHARED_TYPES . 'db_cache_statuum.php';
 include_once paths::SHARED_TYPES . 'db_cache_types.php';
 include_once paths::SHARED_TYPES . 'system_time_type.php';
 
+use Zukunft\ZukunftCom\main\php\cfg\const\def;
 use Zukunft\ZukunftCom\main\php\cfg\const\files;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
@@ -146,6 +148,16 @@ class config_numbers extends value_list
     const array USER_LOG_PATH = [...triples::CONFIG_SYSTEM_PATH, words::POD, words::LIMITS, words::USER, words::LOG];
     const array USER_LOG_ALLOWED_NAMES = [...config_numbers::USER_LOG_PATH, words::ALLOWED];
     const array IP_USER_LOG_ALLOWED_NAMES = [...config_numbers::USER_LOG_PATH, triples::IP_USER, words::ALLOWED];
+
+    // the complete phrase set of the hour of the daily status report (config.yaml pod > email > report > daily > hour)
+    const array REPORT_HOUR_NAMES = [
+        ...triples::CONFIG_SYSTEM_PATH,
+        words::POD,
+        words::EMAIL,
+        words::REPORT,
+        words::DAILY,
+        words::HOUR,
+    ];
 
     // list of word that should be hidden be default for normal selections
     // TODO Prio 2 check on pod start that these words exists and are of hidden type
@@ -1055,6 +1067,16 @@ class config_numbers extends value_list
     function ip_user_log_allowed(): bool
     {
         return $this->pod_switch(self::IP_USER_LOG_ALLOWED_NAMES);
+    }
+
+    /**
+     * not by get_by, because midnight is the number zero, for which get_by returns the fallback
+     * @return int the hour of the day from which the daily status report is sent
+     */
+    function report_hour(): int
+    {
+        $val = $this->exact_lookup()[self::names_key(self::REPORT_HOUR_NAMES)] ?? null;
+        return (int)($val?->number() ?? def::FALLBACK_REPORT_HOUR);
     }
 
 }

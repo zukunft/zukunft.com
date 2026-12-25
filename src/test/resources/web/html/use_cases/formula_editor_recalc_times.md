@@ -9,9 +9,9 @@ browser: librewolf, timer resolution: 0.02 ms
 | | sample | generated page |
 |---|---:|---:|
 | html size (kB) | 120 | 715 |
-| load until the test script (ms) | 50.40 | 165.98 |
-| test call of the page load (ms) | 78.18 | 181.61 |
-| test call of the edits (ms) | 59.44 | 157.99 |
+| load until the test script (ms) | 51.72 | 150.66 |
+| test call of the page load (ms) | 77.07 | 185.18 |
+| test call of the edits (ms) | 76.26 | 193.41 |
 | test call of the parts of an edit (ms) |  |  |
 | fields measured | 0 | 0 |
 | fields not measured | 0 | 0 |

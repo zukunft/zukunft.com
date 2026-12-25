@@ -42,6 +42,7 @@ use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
 include_once paths::SHARED_CONST . 'env.php';
+include_once paths::SERVICE . 'config.php';
 include_once paths::MODEL_COMPONENT . 'component_type.php';
 include_once paths::MODEL_VIEW . 'view.php';
 include_once paths::SHARED_CONST . 'views.php';
@@ -50,6 +51,7 @@ include_once paths::SHARED_CONST_FIELDS . 'fields.php';
 include_once paths::SHARED_CONST_FIELDS . 'view_fields.php';
 include_once paths::SHARED_TYPES . 'component_types.php';
 include_once paths::SHARED . 'library.php';
+include_once paths::SHARED . 'url_var.php';
 include_once test_paths::CREATE . 'test_pinned_ids.php';
 
 use FilesystemIterator;
@@ -57,12 +59,14 @@ use RecursiveDirectoryIterator;
 use RecursiveIteratorIterator;
 use Zukunft\ZukunftCom\main\php\cfg\component\component_type;
 use Zukunft\ZukunftCom\main\php\cfg\view\view;
+use Zukunft\ZukunftCom\main\php\service\config;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\component_fields;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\view_fields;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\component_types;
+use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\test\php\const\files as test_files;
 use Zukunft\ZukunftCom\test\php\create\test_pinned_ids;
 use Zukunft\ZukunftCom\test\php\utils\test_base;
@@ -144,6 +148,13 @@ class install_steps_tests
     const string INSTALL_POSTGRES = 'installAndConfigurePostgresql';
     const string INSTALL_POSTGRES_STUBS = 'apt-get() { :; }; sleep() { :; }; psql() { :; }' . "\n"
         . 'sudo() { echo "$*" >&2; if [[ "$*" == *pg_database* ]]; then echo "$DB_COUNT"; fi; }' . "\n";
+    const array INSTALL_POSTGRES_FUNCTIONS = ['setPostgresUser', 'writeDbSetupEnv', self::INSTALL_POSTGRES];
+    const string SAMPLE_APP_PASSWORD = 'dummy-password-of-the-pod-user';
+    // the owner of the tables and its login file, which the scripts of root and the role share
+    const string DB_OWNER_APP = 'WITH OWNER zukunft ENCODING';
+    const string DB_OWNER_SETUP = 'WITH OWNER zukunft_setup ENCODING';
+    const string DB_SETUP_ENV_PATTERN = '/^PGSQL_SETUP_USERNAME=zukunft_setup\nPGSQL_SETUP_PASSWORD=([0-9a-f]{64})\n$/';
+    const string DB_SETUP_ENV_PATH = '/etc/zukunft/db_setup.env';
     const string SQL_DROP_DATABASE = 'DROP DATABASE';
     const string SQL_CREATE_DATABASE = 'CREATE DATABASE';
     const string DB_FOUND = '1';
@@ -154,6 +165,68 @@ class install_steps_tests
     // the switch of the role as install.sh ansible writes it
     const string VARS_RESET_ON = 'zukunft_reset_existing_db: true';
     const string VARS_RESET_OFF = 'zukunft_reset_existing_db: false';
+    // the copy of the prod database to test, run with commands that only write their parameters: runuser answers the
+    // installation check with the given summary and the question for a database with one
+    const string COPY_PROD_DB = 'script' . DIRECTORY_SEPARATOR . 'copy_prod_db.sh';
+    const string COPY_PROD_DB_ADMIN = 'script' . DIRECTORY_SEPARATOR . 'server_admin.sh';
+    const string COPY_PROD_DB_STUBS = 'id() { echo 0; }; find() { :; }; systemctl() { :; }' . "\n"
+        . 'ssh() { echo "ssh $*" >&2; }; psql() { echo "psql $*"; }; pg_restore() { :; }' . "\n"
+        . 'runuser() { echo "runuser $*" >&2; case "$*" in *test_installation*) echo "$CHECK" ;;'
+        . ' *pg_database*) echo 1 ;; esac; }' . "\n";
+    const string SAMPLE_PROD_SSH = 'copy@prod.example.org';
+    // a complete .env of a test pod with a dummy password
+    const array SAMPLE_COPY_ENV = [
+        ENVIRONMENT => ENV_UA,
+        ENV_DB => 'postgres',
+        ENV_PROD_DB_SSH => self::SAMPLE_PROD_SSH,
+        ENV_PGSQL_DATABASE => 'zukunft',
+        ENV_PGSQL_USERNAME => 'zukunft',
+        ENV_PGSQL_PASSWORD => 'dummy-password-of-the-test-only',
+        ENV_PGSQL_HOST => 'localhost'
+    ];
+    // the .env values with which no copy is allowed
+    const array SAMPLE_COPY_REFUSED = [
+        [ENVIRONMENT => ENV_PROD],
+        [ENVIRONMENT => ENV_DEV],
+        [ENVIRONMENT => ''],
+        [ENV_DB => 'MySQL'],
+        [ENV_PROD_DB_SSH => ''],
+        [ENV_PGSQL_DATABASE => 'zukunft; DROP DATABASE postgres'],
+        [ENV_PGSQL_HOST => 'db.example.org']
+    ];
+    // the only command for the prod server
+    const string COPY_SSH_PATTERN = '/^ssh .*$/m';
+    const string COPY_SSH_CALL = 'ssh -T -o BatchMode=yes -- ' . self::SAMPLE_PROD_SSH
+        . ' pg_dump --format=custom --no-owner --no-acl'
+        . ' --exclude-schema=zukunft --exclude-schema=zukunft_admin zukunft';
+    const string COPY_CLEAN = 'clean_prod_copy.sql';
+    const string COPY_SWITCH = 'RENAME TO zukunft_old';
+    const string COPY_SWITCH_BACK = 'ALTER DATABASE zukunft_old RENAME TO zukunft;';
+    const string CHECK_FINE = "0 test errors\n0 internal errors";
+    const string CHECK_ERRORS = "0 test errors\n1 internal errors";
+    const string CHECK_STOPPED = 'The system admin is missing';
+    // what the clean-up of the copy has to change
+    const array COPY_CLEAN_PARTS = ['email ', 'email_alternative ', 'ip_address ', 'password ', 'activation_key ',
+        'official_id ', "'official_id'",
+        'UPDATE changes', 'sessions', 'sys_log', 'db_caches', 'db_cache_pages', 'DELETE FROM jobs',
+        "SET value = '" . ENV_UA . "' WHERE code_id = '" . config::ENVIRONMENT . "'"];
+    const string SAMPLE_CLEAN_NO_JOBS = "UPDATE users SET email = NULL;\n";
+    // the setting of the web application firewall, which without a change only writes to the log
+    const string WAF_VAR = 'zukunft_waf';
+    const string WAF_DEFAULT = 'detect';
+    // a rule of the firewall that is switched off for all fields and one that is switched off for one field
+    const string WAF_ALL_FIELDS_PATTERN = '/SecRuleRemoveBy\w+|ctl:ruleRemoveBy\w+/';
+    const string WAF_FIELD_RULE = 'ctl:ruleRemoveTargetById=%s;ARGS:%s';
+    const string WAF_FIELD_ALL = 'ctl:ruleRemoveTargetByTag=OWASP_CRS;ARGS:%s';
+    const string WAF_RULE_SQL = '942100';
+    const array WAF_SQL_FIELDS = [url_var::USER_EXPRESSION, url_var::USER_EXPRESSION_HUMAN, url_var::DESCRIPTION,
+        url_var::DESCRIPTION_HUMAN];
+    const array WAF_PASSWORD_FIELDS = [url_var::USER_PASSWORD, url_var::USER_PASSWORD_HUMAN,
+        url_var::USER_PASSWORD_RETYPE, url_var::USER_PASSWORD_RETYPE_HUMAN];
+    // no request body in a log, the methods of the api and both forward headers of server_guard::from_own_pod
+    const array WAF_RULES = ['SecAuditEngine Off', 'PUT DELETE', '&REQUEST_HEADERS:X-Forwarded-For "@eq 0"',
+        '&REQUEST_HEADERS:X-Real-IP "@eq 0"'];
+    const string SAMPLE_WAF_ALL_FIELDS = 'SecRuleRemoveById 942100';
     // a call in install.sh that is switched off
     const string INSTALL_CALL_COMMENTED = '# php "$WWW_ROOT/test/test.php"';
     // a function of install.sh e.g. "testZukunft() {" with its lines up to the "}" at the start of a line
@@ -376,6 +449,10 @@ class install_steps_tests
     // the archive folder of the user sessions (paths::USER_LOG_ARCHIVE) for the web user, its parent for root
     const string ARCHIVE_STEP = 'install -d -o "$WEB_USER" -g "$WEB_USER" -m 0750 ';
     const string ARCHIVE_PARENT_MODE = '0755';
+    // the group that may read all logs of the server, which only the job runner gets
+    const string JOB_LOG_RIGHT = "\nSupplementaryGroups=adm\n";
+    const string LOG_GROUP_PATTERN = '/\badm\b/';
+    const string SAMPLE_WEB_USER_LOG_RIGHT = 'usermod -aG adm "$WEB_USER"';
     // all rights for every user of the server, which no doc or script of an admin may suggest
     const string ALL_RIGHTS_PATTERN = '/\bchmod\s+(?:-R\s+)?0?777\b/';
     const string SAMPLE_ALL_RIGHTS = 'chmod -R 777 cache';
@@ -558,10 +635,12 @@ class install_steps_tests
         $t->assert($test_name, $diff, '');
 
         $this->run_no_reset($t, $ts);
+        $this->run_copy_prod_db($t, $ts);
         $this->run_set_env($t, $ts);
         $this->run_ansible($t, $ts);
         $this->run_docker($t, $ts);
         $this->run_apache($t, $ts);
+        $this->run_waf($t, $ts);
         $this->run_env_secrets($t, $ts);
         $this->run_file_rights($t, $ts);
         $this->run_log_files($t, $ts);
@@ -582,11 +661,33 @@ class install_steps_tests
         [$exit_code, $calls] = $this->run_install_postgres($install_text, ENV_DEV, self::DB_FOUND);
         $t->assert($test_name, $exit_code, 0);
         $t->assert_text_contains($test_name, $calls, self::SQL_DROP_DATABASE);
+        $test_name = '... whose user stays the owner of the tables';
+        $t->assert_text_contains($test_name, $calls, self::DB_OWNER_APP);
         $test_name = '... and creates a missing one in prod without a drop';
-        [$exit_code, $calls] = $this->run_install_postgres($install_text, ENV_PROD, self::DB_MISSING);
+        [$exit_code, $calls, $login, $mode] = $this->run_install_postgres($install_text, ENV_PROD, self::DB_MISSING);
         $t->assert($test_name, $exit_code, 0);
         $t->assert_text_contains($test_name, $calls, self::SQL_CREATE_DATABASE);
         $t->assert_text_not_contains($test_name, $calls, self::SQL_DROP_DATABASE);
+        $test_name = '... whose tables belong to the setup user';
+        $t->assert_text_contains($test_name, $calls, self::DB_OWNER_SETUP);
+        $test_name = '... with an own password';
+        $t->assert($test_name, preg_match(self::DB_SETUP_ENV_PATTERN, $login, $matches), 1);
+        $test_name = '... that only root can read';
+        $t->assert($test_name, $mode, '0600');
+        // negative: the parameters of a command are visible for every user in ps
+        $test_name = '... and that is never a parameter of a command';
+        $t->assert_text_not_contains($test_name, $calls, $matches[1] ?? $login);
+        $test_name = '... like the password of the user of the pod';
+        $t->assert_text_not_contains($test_name, $calls, self::SAMPLE_APP_PASSWORD);
+        $test_name = 'the scripts of root and the role use the same login file of the setup user';
+        $login_files = [
+            $install_text,
+            (string)file_get_contents(test_files::SERVER_ADMIN_SCRIPT),
+            (string)file_get_contents(test_files::COPY_PROD_DB_SCRIPT),
+            (string)file_get_contents(test_files::ANSIBLE_DEFAULTS),
+        ];
+        $without = array_filter($login_files, fn(string $text) => !str_contains($text, self::DB_SETUP_ENV_PATH));
+        $t->assert($test_name, $without, []);
         // negative: the user data of a pod would else be lost by a second install
         foreach ([ENV_PROD, ENV_UA, ''] as $env) {
             foreach ([self::DB_FOUND, self::DB_UNKNOWN] as $db_count) {
@@ -615,6 +716,49 @@ class install_steps_tests
         $t->assert_text_contains($test_name, $this->ansible_vars(ENV_PROD), self::VARS_RESET_OFF);
         $test_name = '... nor in test';
         $t->assert_text_contains($test_name, $this->ansible_vars(ENV_UA), self::VARS_RESET_OFF);
+    }
+
+    /**
+     * the copy of the prod database only reads from prod and never leaves test without a database
+     * @param test_cleanup $t the test environment
+     * @param string $ts the name of the test section
+     * @return void
+     */
+    private function run_copy_prod_db(test_cleanup $t, string $ts): void
+    {
+        $t->subheader($ts . 'copy of the prod database');
+        $test_name = 'the prod database is copied to a test pod';
+        [$exit_code, $calls] = $this->copy_prod_db([], self::CHECK_FINE);
+        $t->assert($test_name, $exit_code, 0);
+        $test_name = '... with a dump as the only command for the prod server';
+        preg_match_all(self::COPY_SSH_PATTERN, $calls, $matches);
+        $t->assert($test_name, $matches[0], [self::COPY_SSH_CALL]);
+        $test_name = '... and without the personal data before it is used';
+        $before_switch = explode(self::COPY_SWITCH, $calls, 2)[0];
+        $t->assert_text_contains($test_name, $before_switch, self::COPY_CLEAN);
+        $test_name = '... and stays in use after a check without errors';
+        $t->assert_text_not_contains($test_name, $calls, self::COPY_SWITCH_BACK);
+        // negative: a failed check or one without a summary must not leave a broken database
+        foreach ([self::CHECK_ERRORS, self::CHECK_STOPPED] as $check) {
+            $test_name = 'the database of before is used again after the check "' . $check . '"';
+            [$exit_code, $calls] = $this->copy_prod_db([], $check);
+            $t->assert($test_name, $exit_code, self::EXIT_STOPPED);
+            $t->assert_text_contains($test_name, $calls, self::COPY_SWITCH_BACK);
+        }
+        // negative: e.g. a copy started on the prod server would else replace the user data
+        foreach (self::SAMPLE_COPY_REFUSED as $env) {
+            $test_name = 'no copy with ' . key($env) . ' "' . current($env) . '"';
+            [$exit_code, $calls] = $this->copy_prod_db($env, self::CHECK_FINE);
+            $t->assert($test_name, $exit_code, self::EXIT_STOPPED);
+            $t->assert_text_not_contains($test_name, $calls, self::SQL_CREATE_DATABASE);
+        }
+
+        $test_name = 'the clean-up covers all personal data, the open jobs and the environment';
+        $clean_sql = (string)file_get_contents(test_files::COPY_PROD_DB_SQL);
+        $t->assert($test_name, $this->missing_texts($clean_sql, self::COPY_CLEAN_PARTS), []);
+        $test_name = '... but not a clean-up that only removes the emails';
+        $missing = $this->missing_texts(self::SAMPLE_CLEAN_NO_JOBS, self::COPY_CLEAN_PARTS);
+        $t->assert($test_name, $missing, array_slice(self::COPY_CLEAN_PARTS, 1));
     }
 
     /**
@@ -787,6 +931,35 @@ class install_steps_tests
     }
 
     /**
+     * the web application firewall of the ansible role
+     * @param test_cleanup $t the test environment
+     * @param string $ts the name of the test section
+     * @return void
+     */
+    private function run_waf(test_cleanup $t, string $ts): void
+    {
+        $t->subheader($ts . 'web application firewall');
+        // e.g. a false positive would else refuse the change of a user without a look at the log before
+        $test_name = 'the web application firewall only writes to the log by default';
+        $defaults = yaml_parse_file(test_files::ANSIBLE_DEFAULTS);
+        $t->assert($test_name, $defaults[self::WAF_VAR] ?? '', self::WAF_DEFAULT);
+        $template = (string)file_get_contents(test_files::ANSIBLE_WAF_TEMPLATE);
+        $test_name = '... and its rules allow the api and keep the request out of the log';
+        $t->assert($test_name, $this->missing_texts($template, self::WAF_RULES), []);
+        $test_name = '... and allow a formula and a description that look like sql';
+        $exceptions = array_map(fn(string $field) => sprintf(self::WAF_FIELD_RULE, self::WAF_RULE_SQL, $field),
+            self::WAF_SQL_FIELDS);
+        $t->assert($test_name, $this->missing_texts($template, $exceptions), []);
+        $test_name = '... and never write a password to the log';
+        $exceptions = array_map(fn(string $field) => sprintf(self::WAF_FIELD_ALL, $field), self::WAF_PASSWORD_FIELDS);
+        $t->assert($test_name, $this->missing_texts($template, $exceptions), []);
+        $test_name = '... and never switch a rule off for all fields';
+        $t->assert($test_name, preg_match(self::WAF_ALL_FIELDS_PATTERN, $template), 0);
+        $test_name = '... which the check finds';
+        $t->assert($test_name, preg_match(self::WAF_ALL_FIELDS_PATTERN, self::SAMPLE_WAF_ALL_FIELDS), 1);
+    }
+
+    /**
      * @param test_cleanup $t the test environment
      * @param string $ts the name of the test section
      * @return void
@@ -946,6 +1119,13 @@ class install_steps_tests
         $test_name = '... but not a composer install with them';
         $lines = $this->root_composer_lines(self::ROLE_COMMAND_COMPOSER);
         $t->assert($test_name, $lines, [self::ROLE_COMMAND_COMPOSER]);
+        $test_name = 'the job runner can read the access log of the web server';
+        $unit_text = (string)file_get_contents(test_files::JOB_SERVICE);
+        $t->assert($test_name, $this->missing_texts($unit_text, [self::JOB_LOG_RIGHT]), []);
+        $test_name = '... but install.sh and the role do not give the web user this right';
+        $t->assert($test_name, preg_match(self::LOG_GROUP_PATTERN, $install_text . $role_text), 0);
+        $test_name = '... which would be found';
+        $t->assert($test_name, preg_match(self::LOG_GROUP_PATTERN, self::SAMPLE_WEB_USER_LOG_RIGHT), 1);
     }
 
     /**
@@ -1183,14 +1363,50 @@ class install_steps_tests
      * @param string $script the text of install.sh
      * @param string $env the environment of the .env e.g. ENV_PROD
      * @param string $db_count the answer to the question for the number of databases with the name of the .env
-     * @return array the exit code and the output with the parameters of each sudo call
+     * @return array the exit code, the output with the parameters of each sudo call and the text and the mode of the
+     *               file with the login of the owner of the tables, both empty without the file
      */
     private function run_install_postgres(string $script, string $env, string $db_count): array
     {
         $code = self::INSTALL_POSTGRES_STUBS . 'ENV="$1"; DB_COUNT="$2"; PGSQL_DATABASE=zukunft' . "\n"
-            . self::INSTALL_POSTGRES . "() {\n" . $this->install_function($script, self::INSTALL_POSTGRES) . "}\n"
-            . self::INSTALL_POSTGRES;
-        return $this->run_bash(sys_get_temp_dir(), ['-c', $code, 'bash', $env, $db_count]);
+            . 'PGSQL_USERNAME=zukunft; PGSQL_PASSWORD=' . self::SAMPLE_APP_PASSWORD . '; DB_SETUP_ENV="$3"' . "\n";
+        foreach (self::INSTALL_POSTGRES_FUNCTIONS as $function) {
+            $code .= $function . "() {\n" . $this->install_function($script, $function) . "}\n";
+        }
+        $code .= self::INSTALL_POSTGRES;
+        // never the file of a real pod
+        $folder = sys_get_temp_dir() . DIRECTORY_SEPARATOR . uniqid('zukunft_db_setup_') . DIRECTORY_SEPARATOR;
+        mkdir($folder);
+        $setup_env = $folder . 'db_setup.env';
+        $result = $this->run_bash($folder, ['-c', $code, 'bash', $env, $db_count, $setup_env]);
+        $result[] = file_exists($setup_env) ? (string)file_get_contents($setup_env) : '';
+        $result[] = file_exists($setup_env) ? substr(sprintf('%o', fileperms($setup_env)), -4) : '';
+        $this->remove_folder($folder);
+        return $result;
+    }
+
+    /**
+     * run copy_prod_db.sh in a temp folder, but with commands that change nothing
+     * @param array $env the values that differ from the .env of a test pod
+     * @param string $check the output of the installation check of the copy
+     * @return array the exit code and the output with the parameters of the calls
+     */
+    private function copy_prod_db(array $env, string $check): array
+    {
+        $folder = $this->set_env_copy();
+        copy(test_files::COPY_PROD_DB_SCRIPT, $folder . self::COPY_PROD_DB);
+        file_put_contents($folder . self::COPY_PROD_DB_ADMIN, "#!/bin/bash\n");
+        chmod($folder . self::COPY_PROD_DB_ADMIN, 0700);
+        $env_text = '';
+        foreach (array_merge(self::SAMPLE_COPY_ENV, $env) as $key => $value) {
+            $env_text .= $key . '=' . $value . "\n";
+        }
+        file_put_contents($folder . self::ENV_FILE, $env_text);
+        // sourced, so that the commands can be replaced before the start
+        $code = 'source ' . self::COPY_PROD_DB . "\n" . self::COPY_PROD_DB_STUBS . 'CHECK="$1"; copyProdDb';
+        $result = $this->run_bash($folder, ['-c', $code, 'bash', $check]);
+        $this->remove_folder($folder);
+        return $result;
     }
 
     /**

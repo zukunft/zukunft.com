@@ -139,8 +139,7 @@ if ($start_usr->id() > 0) {
             // end the admin session used for the api calls of the test scripts
             $t->api_logout();
         } else {
-            echo 'The database recreation is only allowed on a development pod. '
-                . $msg->all_message_text() . "\n";
+            test_app::stop_refused_reset($msg);
         }
 
         // display the test results

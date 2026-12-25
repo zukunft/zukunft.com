@@ -17,6 +17,8 @@ FINISHED=false
 # the last counted failed command and the depth of its function, so that it is counted only once
 FAILED_COMMAND=""
 FAILED_DEPTH=0
+# the login of the owner of the tables (docs/install.md), the same file as in server_admin.sh and in the ansible role
+DB_SETUP_ENV="/etc/zukunft/db_setup.env"
 
 
 # ------------------------------------------
@@ -274,6 +276,31 @@ updateDebian() {
     apt-get install -y git
 }
 
+# $1 the postgres user, its password by stdin; creates the user only on the first install, because a second install keeps
+# it, so creating it again would fail; else sets the password, so that the pod can log in also if it has changed, like
+# the ansible role does
+setPostgresUser() {
+    local password
+    read -r password
+    local user_query="SELECT 1 FROM pg_roles WHERE rolname = '$1'"
+    local user_found
+    user_found=$(sudo -u postgres psql -d postgres -U postgres -tAc "$user_query")
+    # the password by stdin, because the parameters of a command are visible for every user in ps; ON_ERROR_STOP for
+    # the exit code 1 on an error like -c
+    if [[ "$user_found" != "1" ]]; then
+        sudo -u postgres psql -d postgres -U postgres -v ON_ERROR_STOP=1 <<< "CREATE USER $1 WITH PASSWORD '$password';"
+    else
+        sudo -u postgres psql -d postgres -U postgres -v ON_ERROR_STOP=1 <<< "ALTER USER $1 WITH PASSWORD '$password';"
+    fi
+}
+
+# $1 the postgres user that owns the tables; its login with a new password in a file that only root can read
+writeDbSetupEnv() {
+    install -d -m 0755 "$(dirname "$DB_SETUP_ENV")"
+    install -m 0600 /dev/null "$DB_SETUP_ENV"
+    printf 'PGSQL_SETUP_USERNAME=%s\nPGSQL_SETUP_PASSWORD=%s\n' "$1" "$(openssl rand -hex 32)" > "$DB_SETUP_ENV"
+}
+
 installAndConfigurePostgresql() {
     echo -e "\n${GREEN}Installing postgres ...${NC}"
 
@@ -300,24 +327,31 @@ installAndConfigurePostgresql() {
         fi
     fi
 
-    # create the user only on the first install, because a second install keeps it, so creating it again would fail;
-    # else the password of the .env, so that the pod can log in also if it has changed, like the ansible role does
-    local user_query="SELECT 1 FROM pg_roles WHERE rolname = '$PGSQL_USERNAME'"
-    local user_found
-    user_found=$(sudo -u postgres psql -d postgres -U postgres -tAc "$user_query")
-    # the password by stdin, because the parameters of a command are visible for every user in ps; ON_ERROR_STOP for
-    # the exit code 1 on an error like -c
-    if [[ "$user_found" != "1" ]]; then
-        sudo -u postgres psql -d postgres -U postgres -v ON_ERROR_STOP=1 <<< "CREATE USER $PGSQL_USERNAME WITH PASSWORD '$PGSQL_PASSWORD';"
-    else
-        sudo -u postgres psql -d postgres -U postgres -v ON_ERROR_STOP=1 <<< "ALTER USER $PGSQL_USERNAME WITH PASSWORD '$PGSQL_PASSWORD';"
+    setPostgresUser "$PGSQL_USERNAME" <<< "$PGSQL_PASSWORD"
+    # outside dev the tables belong to an own user, whose password only root can read, so that a bug of the program can
+    # never drop or change a table; the setup gives the user of the pod its rights (db_grants.sql)
+    local db_owner="$PGSQL_USERNAME"
+    if [[ "$ENV" != "dev" ]]; then
+        db_owner="${PGSQL_USERNAME}_setup"
+        writeDbSetupEnv "$db_owner"
+        sed -n 's/^PGSQL_SETUP_PASSWORD=//p' "$DB_SETUP_ENV" | setPostgresUser "$db_owner"
+        # the users with less and with more rights are only used if the .env has a password for them
+        if [[ -n "${PGSQL_CACHE_PASSWORD:-}" ]]; then
+            setPostgresUser "${PGSQL_USERNAME}_cache" <<< "$PGSQL_CACHE_PASSWORD"
+        fi
+        if [[ -n "${PGSQL_READ_PASSWORD:-}" ]]; then
+            setPostgresUser "${PGSQL_USERNAME}_read" <<< "$PGSQL_READ_PASSWORD"
+        fi
+        if [[ -n "${PGSQL_POD_ADMIN_PASSWORD:-}" ]]; then
+            setPostgresUser "${PGSQL_USERNAME}_admin" <<< "$PGSQL_POD_ADMIN_PASSWORD"
+        fi
     fi
     # drop any old database with the same name; if exists, because a new server has none, which is no error
     if [[ "$ENV" == "dev" ]]; then
         sudo -u postgres psql -d postgres -U postgres -c "DROP DATABASE IF EXISTS $PGSQL_DATABASE"
     fi
     # create the database
-    sudo -u postgres psql -d postgres -U postgres -c "CREATE DATABASE $PGSQL_DATABASE WITH OWNER $PGSQL_USERNAME ENCODING 'UTF8';"
+    sudo -u postgres psql -d postgres -U postgres -c "CREATE DATABASE $PGSQL_DATABASE WITH OWNER $db_owner ENCODING 'UTF8';"
     # TODO Prio 2 if the database existed change the owner of the tables or drop all tables
 
     echo -e "Installed postgres: \n$(psql --version)"
@@ -408,8 +442,15 @@ installZukunft() {
     # force to reread to www root ?
     systemctl restart apache2
 
-    # create the zukunft.com database tables; outside dev the script never changes a database that has tables
+    # create the zukunft.com database tables; outside dev the script never changes a database that has tables;
+    # only this script gets the login of the owner of the tables
+    if [[ "$ENV" != "dev" && -f "$DB_SETUP_ENV" ]]; then
+        set -a
+        source "$DB_SETUP_ENV"
+        set +a
+    fi
     runAndCountErrors runPhp "$WWW_ROOT/test/reset_db.php"
+    unset PGSQL_SETUP_USERNAME PGSQL_SETUP_PASSWORD
 
     # the initial users now exist in the database with a bcrypt-hashed password, so the cleartext
     # login passwords in the deployed .env are no longer needed; blank them so that reading the .env

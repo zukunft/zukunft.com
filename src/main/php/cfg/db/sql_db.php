@@ -328,6 +328,21 @@ class sql_db
     const string MYSQL = "MySQL";
     // the server api of php for a script e.g. an install or a test (PHP_SAPI), the only one that may set up the database
     const string SAPI_CLI = "cli";
+    // the names in db_grants.sql that are replaced by those of the pod
+    const string GRANTS_APP_USER = '{app_user}';
+    const string GRANTS_DB_NAME = '{db_name}';
+    const string GRANTS_CACHE_USER = '{cache_user}';
+    const string GRANTS_READ_USER = '{read_user}';
+    const string GRANTS_ADMIN_USER = '{admin_user}';
+    const string GRANTS_ADMIN_NAME = '{admin_name}';
+    // the rights that a connection needs, ordered from the fewest to the most (see use_role)
+    const string ROLE_CACHE = 'cache';
+    const string ROLE_READ = 'read';
+    const string ROLE_WRITE = 'write';
+    const string ROLE_ADMIN = 'admin';
+    const array ROLE_ORDER = [self::ROLE_CACHE, self::ROLE_READ, self::ROLE_WRITE, self::ROLE_ADMIN];
+    // a statement that only reads; any other, also an unknown one, is executed by the write user
+    const string READ_PATTERN = '/^\s*(PREPARE\s+\S+\s*(\([^)]*\)\s*)?AS\s+)?SELECT\b/i';
     // the text that the user sees if the database cannot be connected, without the connection details
     const string MSG_NO_CONNECTION = "Cannot connect to the database";
     // the lock of the database that allows only one setup at a time: the id for postgres, the name for mysql and the
@@ -677,10 +692,13 @@ class sql_db
     public connection|bool $postgres_link;          // the link object to the database
     public mysqli|bool $mysql;                      // the MySQL object to the database
 
+    private string $role = self::ROLE_WRITE;        // the rights of the open connection
+    private bool $role_failed = false;              // true after a failed change of the role, so that it is reported only once
     private int $reconnect_delay = 0;               // number of seconds of the last reconnect retry delay
     private int $block_depth = 0;                   // the number of open write blocks, so that an inner block uses the transaction of the outer one
     private bool $in_block = false;                 // true while the transaction of a write block is open (exe_block)
     private array $block_created = [];              // the prepared names whose function the running statement of a write block has created, which a rollback of the statement removes again
+    public int $repaired_rows = 0;                  // the number of rows that the consistency checks of this connection have added or corrected (see db_check::consistency_check)
 
     public ?int $usr_id = null;                     // the user id of the person who request the database changes
     public ?user $usr_req = null;                   // the user requesting the current changes on this connection, set once by the entry point; read by set_class as the default query user (moved off the retired $sys->usr_req)
@@ -888,10 +906,15 @@ class sql_db
 
     /**
      * open the database link
+     * @param string $db_name the name of the database
+     * @param string $role the rights that the connection needs, empty for the rights at the start of this process
      * @return bool true if the database has successfully been connected
      */
-    function open(string $db_name = SQL_DB_NAME): bool
+    function open(string $db_name = SQL_DB_NAME, string $role = ''): bool
     {
+        if ($role == '') {
+            $role = $this->role_at_start(PHP_SAPI);
+        }
         // show the main processing steps from '&debug=9' upward (url_var::DEBUG_LEVEL_MAIN_STEP)
         // to see the request lifecycle without the message flood of the levels above
         log_debug('open database ' . $db_name, url_var::DEBUG_LEVEL_MAIN_STEP);
@@ -899,17 +922,16 @@ class sql_db
         $result = false;
         if ($this->db_type == sql_db::POSTGRES) {
             try {
-                $conn_str = $this->pg_conn_str($db_name);
+                $conn_str = $this->pg_conn_str($db_name, $this->role_user($role));
                 $this->postgres_link = pg_connect($conn_str);
                 if ($this->postgres_link !== false) {
+                    $this->role = $role;
                     $result = true;
                 } else {
-                    // the connection details e.g. the db user go only to the file log, never to the visitor
-                    log_fatal(self::MSG_NO_CONNECTION, 'sql_db->open', $this->pg_conn_desc($db_name));
+                    $this->log_no_connection($db_name, $role);
                 }
             } catch (Exception $e) {
-                log_fatal(self::MSG_NO_CONNECTION, 'sql_db->open',
-                    $this->pg_conn_desc($db_name) . ' due to ' . $e->getMessage());
+                $this->log_no_connection($db_name, $role, ' due to ' . $e->getMessage());
             }
         } elseif ($this->db_type == sql_db::MYSQL) {
             // since php 8.1 a failed connect throws a mysqli_sql_exception instead of returning false
@@ -931,6 +953,36 @@ class sql_db
         }
 
         return $result;
+    }
+
+    /**
+     * connect as the user that can only read the cached pages without login
+     * @return bool true if connected, false if the pod has no such user or it cannot connect
+     */
+    function open_as_cache_user(): bool
+    {
+        $result = false;
+        if ($this->db_type == sql_db::POSTGRES and $this->role_user(self::ROLE_CACHE) == SQL_DB_CACHE_USER) {
+            $result = $this->open(SQL_DB_NAME, self::ROLE_CACHE);
+        }
+        return $result;
+    }
+
+    /**
+     * report a failed connection; the connection details e.g. the db user go only to the file log, never to the visitor
+     * @param string $db_name the name of the database
+     * @param string $role the rights that the connection needs
+     * @param string $reason the text of the exception
+     * @return void without a message for the visitor if the cache user fails, because the request uses the next user
+     */
+    private function log_no_connection(string $db_name, string $role, string $reason = ''): void
+    {
+        $desc = $this->pg_conn_desc($db_name, $this->role_user($role)) . $reason;
+        if ($role == self::ROLE_CACHE) {
+            log_text_note_per_window(self::MSG_NO_CONNECTION . ' as ' . $desc, time());
+        } else {
+            log_fatal(self::MSG_NO_CONNECTION, 'sql_db->open', $desc);
+        }
     }
 
     /**
@@ -997,28 +1049,149 @@ class sql_db
     }
 
     /**
-     * @return string the postgres connection string for the technical zukunft user
+     * public, because it decides about the rights, so it is unit tested
+     * @param string $sapi the server api of php e.g. PHP_SAPI, which is "cli" for a script or the job runner
+     * @return string the rights at the start: a request only reads until its first write
      */
-    private function pg_conn_str(string $db_name = SQL_DB_NAME): string
+    function role_at_start(string $sapi): string
+    {
+        return ($sapi == self::SAPI_CLI) ? self::ROLE_ADMIN : self::ROLE_READ;
+    }
+
+    /**
+     * the database user of a role; public, because it decides about the rights, so it is unit tested
+     * @param string $role the rights that the connection needs e.g. ROLE_READ
+     * @param string $user the user of this process, which is the setup user during a setup or an upgrade
+     * @param string $read_pw the password of the read user
+     * @param string $admin_pw the password of the admin user
+     * @param string $cache_pw the password of the cache user
+     * @return string the user of the role or the user of this process if the role has no password
+     */
+    function role_user(
+        string $role,
+        string $user = SQL_DB_USER,
+        string $read_pw = SQL_DB_READ_PASSWD,
+        string $admin_pw = SQL_DB_POD_ADMIN_PASSWD,
+        string $cache_pw = SQL_DB_CACHE_PASSWD
+    ): string
+    {
+        $result = $user;
+        // the setup user owns the tables, so its process never uses another user
+        if ($user == SQL_DB_APP_USER) {
+            if ($role == self::ROLE_CACHE and $cache_pw != '') {
+                $result = SQL_DB_CACHE_USER;
+            } elseif ($role == self::ROLE_READ and $read_pw != '') {
+                $result = SQL_DB_READ_USER;
+            } elseif ($role == self::ROLE_ADMIN and $admin_pw != '') {
+                $result = SQL_DB_POD_ADMIN_USER;
+            }
+        }
+        return $result;
+    }
+
+    /**
+     * @param string $user the name of the database user
+     * @return string the password of the user
+     */
+    private function user_passwd(string $user): string
+    {
+        return match ($user) {
+            SQL_DB_CACHE_USER => SQL_DB_CACHE_PASSWD,
+            SQL_DB_READ_USER => SQL_DB_READ_PASSWD,
+            SQL_DB_POD_ADMIN_USER => SQL_DB_POD_ADMIN_PASSWD,
+            default => SQL_DB_PASSWD
+        };
+    }
+
+    /**
+     * @return bool true if the connection can only read the cached pages without login
+     */
+    function is_cache_user(): bool
+    {
+        return ($this->db_type == sql_db::POSTGRES and $this->role_user($this->role) == SQL_DB_CACHE_USER);
+    }
+
+    /**
+     * @return bool true if the connection may not read the critical fields of a user
+     */
+    function is_read_user(): bool
+    {
+        return ($this->db_type == sql_db::POSTGRES and $this->role_user($this->role) == SQL_DB_READ_USER);
+    }
+
+    /**
+     * connect again if the open connection has not the needed rights; the rights are never reduced and "SET ROLE" is
+     * not used, because injected sql could switch back; without an own user for the role nothing is changed
+     * @param string $role the rights that the next statement needs e.g. ROLE_WRITE
+     * @return void after a failed change the statement is refused by the database
+     */
+    function use_role(string $role): void
+    {
+        $has_less = (array_search($this->role, self::ROLE_ORDER) < array_search($role, self::ROLE_ORDER));
+        $is_other_user = ($this->role_user($role) != $this->role_user($this->role));
+        $is_possible = ($this->db_type == sql_db::POSTGRES and $this->postgres_link and !$this->in_block);
+        if ($has_less and $is_other_user and $is_possible and !$this->role_failed) {
+            $old_link = $this->postgres_link;
+            if ($this->open(SQL_DB_NAME, $role)) {
+                pg_close($old_link);
+                // the statements are prepared per connection
+                $this->prepared_sql_names = [];
+            } else {
+                $this->postgres_link = $old_link;
+                $this->role_failed = true;
+            }
+        }
+    }
+
+    /**
+     * public, because it decides about the rights, so it is unit tested
+     * @param string $sql the statement to be executed
+     * @return bool true if the read user can execute the statement
+     */
+    function is_read_sql(string $sql): bool
+    {
+        return preg_match(self::READ_PATTERN, $sql) === 1;
+    }
+
+    /**
+     * use the write user for a statement that is not only reading
+     * @param string $sql the statement to be executed
+     * @return void
+     */
+    private function use_role_for(string $sql): void
+    {
+        if (!$this->is_read_sql($sql)) {
+            $this->use_role(self::ROLE_WRITE);
+        }
+    }
+
+    /**
+     * @param string $db_name the name of the database
+     * @param string $user the name of the database user
+     * @return string the postgres connection string for a technical user of the pod
+     */
+    private function pg_conn_str(string $db_name, string $user): string
     {
         return
             'host=' . SQL_DB_HOST .
             ' port=' . SQL_DB_PORT .
             ' dbname=' . $db_name .
-            ' user=' . SQL_DB_USER .
-            ' password=' . SQL_DB_PASSWD .
+            ' user=' . $user .
+            ' password=' . $this->user_passwd($user) .
             ' sslmode=' . SQL_DB_SSLMODE;
     }
 
     /**
-     * @return string the postgres connection description for the technical zukunft user
+     * @param string $db_name the name of the database
+     * @param string $user the name of the database user
+     * @return string the postgres connection description for a technical user of the pod
      *                without the full password for logging
      */
-    private function pg_conn_desc(string $db_name = SQL_DB_NAME): string
+    private function pg_conn_desc(string $db_name, string $user): string
     {
         return
-            'user ' . SQL_DB_USER .
-            ' (' . substr(SQL_DB_PASSWD, 0, 1) . '...)' .
+            'user ' . $user .
+            ' (' . substr($this->user_passwd($user), 0, 1) . '...)' .
             ' to database ' . $db_name .
             '@' . SQL_DB_HOST . ':' . SQL_DB_PORT;
     }
@@ -1149,22 +1322,24 @@ class sql_db
 
         $result = false;
         $sys->times->switch(system_time_type::DB_WRITE);
+        // the database of the db admin has no sys_log
+        $sys->sys_log_ready = false;
 
         // try to connect with the db admin user to recreate the zukunft user
         // that should have been created by the installation script
         if ($this->setup_db_zukunft_user_via_db_admin()) {
-            // retry to connect with zukunft user but with the standard database
-            if ($this->open($this->database_name_of_the_db_admin_user())) {
+            // connect again with the db admin user, because the zukunft user may not create a database
+            if ($this->open_via_db_admin()) {
                 log_warning('database user has unexpected been recreated');
             } else {
-                log_fatal('database user cannot be created', 'sql_db->setup');
+                log_fatal('database user created, but the db admin user cannot connect again', 'sql_db->setup');
             }
         }
 
         // try to create the database
         // that should have been created by the installation script
         if (!$this->is_open()) {
-            log_fatal('cannot create database with the zukunft user because reopen failed', 'sql_db->setup');
+            log_fatal('cannot create database because the db admin user is not connected', 'sql_db->setup');
         } else {
             $sql = $this->sql_to_create_database();
             try {
@@ -1181,6 +1356,7 @@ class sql_db
             }
             $this->close();
         }
+        $sys->sys_log_ready = true;
 
         // reopen the database connection with the zukunft user and the zukunft database
         // and try to create the database structure as the virtual system user, because this is a system call
@@ -1252,6 +1428,7 @@ class sql_db
                 $msg->add(msg_id::DB_SETUP_REFUSED, []);
             } else {
                 $result = $this->setup_db_empty($msg);
+                $this->grant_app_user($msg);
             }
             $this->setup_unlock($msg);
         }
@@ -1638,6 +1815,9 @@ class sql_db
             $db_lst = $this->missing_owner($msg);
             if ($db_lst != null) {
                 $result = $this->set_default_owner($msg);
+                if ($result) {
+                    $this->repaired_rows += count($db_lst);
+                }
             }
         }
 
@@ -1775,7 +1955,9 @@ class sql_db
                                 $add_row[$col_names[$i]] = trim($data[$i]);
                             }
                             if ($typ_obj->row_mapper_typ_obj($add_row, $msg, $class)) {
-                                $typ_obj->db_add($msg, $this, $sc_par_lst);
+                                if ($typ_obj->db_add($msg, $this, $sc_par_lst)) {
+                                    $this->repaired_rows++;
+                                }
                             } else {
                                 log_err('csv code link row ' . $row . ' of ' . $table_name
                                     . ' does not match the id field of ' . $class);
@@ -1808,8 +1990,8 @@ class sql_db
                                 } elseif (!$db_mapped) {
                                     log_err('the database row of csv code link row ' . $row . ' of ' . $table_name
                                         . ' cannot be mapped to ' . $class);
-                                } else {
-                                    $typ_obj->db_update_row($db_obj, $msg, $this, $sc_par_lst);
+                                } elseif ($typ_obj->db_update_row($db_obj, $msg, $this, $sc_par_lst)) {
+                                    $this->repaired_rows++;
                                 }
                             }
                         }
@@ -3026,6 +3208,7 @@ class sql_db
         */
 
 
+        $this->use_role_for($qp->sql);
         try {
             // TODO Prio 2 check if this check is also needed for MySQL
             if (str_starts_with($qp->sql, sql::PREPARE)) {
@@ -3244,6 +3427,7 @@ class sql_db
         // sql db selector
         if ($this->db_type == sql_db::POSTGRES) {
             // Postgres part
+            $this->use_role_for($sql);
             $this->block_savepoint();
             try {
                 $result = $this->exe_postgres($sql, $sql_name, $sql_array, $sql_call, $sql_call_name, $log_level);
@@ -3296,6 +3480,7 @@ class sql_db
      */
     private function block_start(): void
     {
+        $this->use_role(self::ROLE_WRITE);
         if ($this->db_type == sql_db::POSTGRES and $this->postgres_link) {
             $this->in_block = (pg_query($this->postgres_link, self::BLOCK_BEGIN) !== false);
         } elseif ($this->db_type == sql_db::MYSQL and $this->mysql) {
@@ -3573,6 +3758,11 @@ class sql_db
         int    $log_level = sys_log_levels::ERROR_ID
     ): string
     {
+        // e.g. a missing right is fixed in the grants of this user
+        $db_user = $this->role_user($this->role);
+        if ($this->db_type == sql_db::POSTGRES and $db_user != SQL_DB_USER) {
+            $msg .= ' as ' . $db_user;
+        }
         $msg .= ' ' . log::MSG_ERR_USING . $sql . log::MSG_ERR_BECAUSE . $err;
         if ($log_level == sys_log_levels::FATAL) {
             log_fatal($msg, 'exe_postgres');
@@ -3963,7 +4153,8 @@ class sql_db
                                 $result[] = $sql_row;
                             }
                         } else {
-                            $result = mysqli_fetch_array($exe_result, MYSQLI_BOTH);
+                            // null if no row is found, which is an empty array like with postgres
+                            $result = $exe_result->fetch_array(MYSQLI_BOTH) ?? [];
                         }
                     } catch (Exception $e) {
                         $msg = 'Select';
@@ -4073,7 +4264,7 @@ class sql_db
      * @param string $sql the sql statement to get the db row
      * @param user_message $msg to enrich the message object with the messages that should be shown to the user
      * @param string $debug_txt the text that should be shown in the debug message
-     * @return array|false|null the database row, false if the read has failed or null if the result is empty
+     * @return array|false|null the database row, false if the read has failed or an empty array if no row is found
      */
     function get1_internal(
         string       $sql,
@@ -5560,7 +5751,8 @@ class sql_db
                 $sql = '';
                 if ($this->db_type == sql_db::POSTGRES) {
                     $seq_name = $this->table . '_' . $this->id_field . '_seq';
-                    $sql = 'ALTER SEQUENCE ' . $seq_name . ' RESTART ' . $next_id . ';';
+                    // not by ALTER SEQUENCE, which only the owner may do and not the user of the pod (db_grants.sql)
+                    $sql = sql::SELECT . " setval('" . $seq_name . "', " . $next_id . ', false);';
                 } elseif ($this->db_type == sql_db::MYSQL) {
                     $sql = 'ALTER TABLE ' . $this->name_sql_esc($this->table) . ' auto_increment = ' . $next_id . ';';
                 } else {
@@ -5584,11 +5776,14 @@ class sql_db
     function has_table(string $table_name, user_message $msg, string $debug_txt = ''): bool
     {
         $result = false;
-        $sql_check = 'SELECT' . ' TRUE FROM INFORMATION_SCHEMA.COLUMNS WHERE ';
+        $sql_check = '';
         if ($this->db_type == sql_db::POSTGRES) {
-            $sql_check .= "TABLE_NAME = '" . $table_name . "';";
+            // not the information_schema, which hides a table without rights, so that it looks like a missing one
+            $sql_check = 'SELECT' . " TRUE FROM pg_tables WHERE schemaname = 'public' AND tablename = '"
+                . $table_name . "';";
         } elseif ($this->db_type == sql_db::MYSQL) {
-            $sql_check .= "TABLE_SCHEMA = '" . SQL_DB_NAME_MYSQL . "' AND TABLE_NAME = '" . $table_name . "';";
+            $sql_check = 'SELECT' . " TRUE FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = '"
+                . SQL_DB_NAME_MYSQL . "' AND TABLE_NAME = '" . $table_name . "';";
         } else {
             $msg = 'Unknown database type "' . $this->db_type . '"';
             log_err($msg, 'sql_db->has_column');
@@ -5604,9 +5799,10 @@ class sql_db
     }
 
     /**
-     * check if the database has any table, also one that the db user may not read
+     * check if the database has any table, with postgres also one that the db user may not read;
+     * mariadb hides the tables without any right of the db user, so there they are not found
      * @param user_message $msg to report a failed read
-     * @return bool false only if the database has no table for sure, so true also if the read has failed
+     * @return bool false only if no table is found, so true also if the read has failed
      */
     function has_any_table(user_message $msg): bool
     {
@@ -5616,8 +5812,8 @@ class sql_db
             $sql = 'SELECT' . " TRUE FROM pg_tables WHERE schemaname = 'public';";
         }
         $row = $this->get1_internal($sql, $msg, 'check if the database has any table');
-        // postgres returns an empty array and mysql null if no row is found, but both false if the read has failed
-        return ($row !== [] and $row !== null);
+        // an empty array if no row is found, but false if the read has failed
+        return ($row !== []);
     }
 
     /**
@@ -6750,24 +6946,6 @@ class sql_db
 
     /**
      * depending on the used database type
-     * the name of the database that is always been expected in the database
-     * @return string with the database name e.g. postgres for postgres
-     */
-    private function database_name_of_the_db_admin_user(): string
-    {
-        if ($this->db_type == sql_db::POSTGRES) {
-            $db_name = SQL_DB_ADMIN_DB;
-        } elseif ($this->db_type == sql_db::MYSQL) {
-            $db_name = SQL_DB_ADMIN_DB_MYSQL;
-        } else {
-            $db_name = SQL_DB_ADMIN_DB;
-            log_fatal('Database type ' . $this->db_type . ' not yet implemented', 'sql_db open');
-        }
-        return $db_name;
-    }
-
-    /**
-     * depending on the used database type
      * the sql statement to create a database role
      * @return string with the sql e.g. CREATE ROLE zukunft
      */
@@ -6794,6 +6972,71 @@ class sql_db
     public function sql_to_create_database_structure(): string
     {
         return $this->sql_setup_file(files::DB_STRUCTURE_FILE);
+    }
+
+    /**
+     * the sql with the rights of the user of the pod; public, because it decides about the rights, so it is unit tested
+     * @param string $app_user the name of the user of the pod
+     * @param string $db_name the name of the database
+     * @param string $file_name the file with the rights of the user of the pod, the cache, the read or the admin user
+     * @return string the sql statements to be executed by the setup user
+     */
+    function sql_grants(string $app_user, string $db_name, string $file_name = files::DB_GRANTS_FILE): string
+    {
+        $admin_user = $app_user . SQL_DB_POD_ADMIN_EXT;
+        $names = [
+            self::GRANTS_APP_USER => $app_user,
+            self::GRANTS_CACHE_USER => $app_user . SQL_DB_CACHE_EXT,
+            self::GRANTS_READ_USER => $app_user . SQL_DB_READ_EXT,
+            self::GRANTS_ADMIN_USER => $admin_user,
+            self::GRANTS_DB_NAME => $db_name
+        ];
+        $names = array_map(fn(string $name) => '"' . str_replace('"', '""', $name) . '"', $names);
+        // the trigger compares the name as a text
+        $names[self::GRANTS_ADMIN_NAME] = "'" . str_replace("'", "''", $admin_user) . "'";
+        return strtr($this->sql_setup_file($file_name), $names);
+    }
+
+    /**
+     * the files with the rights to set; public, because it decides about the rights, so it is unit tested
+     * @param string $read_pw the password of the read user, empty if the pod has none
+     * @param string $admin_pw the password of the admin user, empty if the pod has none
+     * @param string $cache_pw the password of the cache user, empty if the pod has none
+     * @return array the file names in the order of the execution
+     */
+    function grant_files(string $read_pw, string $admin_pw, string $cache_pw): array
+    {
+        $result = [files::DB_GRANTS_FILE];
+        if ($cache_pw != '') {
+            $result[] = files::DB_GRANTS_CACHE_FILE;
+        }
+        if ($read_pw != '') {
+            $result[] = files::DB_GRANTS_READ_FILE;
+        }
+        if ($admin_pw != '') {
+            $result[] = files::DB_GRANTS_ADMIN_FILE;
+        }
+        return $result;
+    }
+
+    /**
+     * give the users of the pod their rights on the tables, if the tables belong to an own setup user
+     * @param user_message $msg to report that the rights cannot be set
+     * @return void
+     */
+    function grant_app_user(user_message $msg): void
+    {
+        if ($this->db_type == sql_db::POSTGRES and SQL_DB_USER != SQL_DB_APP_USER) {
+            try {
+                $files = $this->grant_files(SQL_DB_READ_PASSWD, SQL_DB_POD_ADMIN_PASSWD, SQL_DB_CACHE_PASSWD);
+                foreach ($files as $file_name) {
+                    $this->exe($this->sql_grants(SQL_DB_APP_USER, SQL_DB_NAME, $file_name));
+                }
+            } catch (Exception $e) {
+                log_err_msg('Cannot set the rights of the database user ' . SQL_DB_APP_USER
+                    . ' because: ' . $e->getMessage(), $msg);
+            }
+        }
     }
 
     /**

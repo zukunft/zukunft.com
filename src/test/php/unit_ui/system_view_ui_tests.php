@@ -851,6 +851,20 @@ class system_view_ui_tests
         $test_name = 'login reset page matches snapshot';
         $t->assert_html_page($test_name, $reset_form_html, $file_path);
 
+        // a submit without this name only shows the form again (see frontend::request_triggers_action)
+        $submit_name = html_base::NAME . '="' . url_var::POST_SUBMIT . '"';
+        $form_pages = [
+            views::SIGNUP => $signup_html,
+            views::LOGIN_ACTIVATE => $reset_sent_html,
+            views::LOGIN_RESET => $reset_form_html
+        ];
+        foreach ($form_pages as $view_code_id => $form_html) {
+            $test_name = 'the button of ' . $view_code_id . ' starts the action';
+            $t->assert($test_name, substr_count($form_html, $submit_name), 1);
+        }
+        $test_name = '... but an activation without a user has no button';
+        $t->assert_text_not_contains($test_name, new user_ui()->form_activate(), $submit_name);
+
         // test the system views by id
         // similar to horizontal_ui_tests which tests the curl view for the main objects
         $t->subheader($ts . 'by id');

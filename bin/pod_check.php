@@ -85,7 +85,8 @@ if ($pod_url == '') {
     fwrite(STDERR, 'the url of the pod is missing e.g. php bin/pod_check.php http://localhost/' . PHP_EOL);
     $exit_code = job_runner::EXIT_ERROR;
 } else {
-    $errors = new pod_check()->run($pod_url);
+    // the mode of the web application firewall as the second argument, written by the ansible role (zukunft_waf)
+    $errors = new pod_check()->run($pod_url, $argv[2] ?? '');
     echo $errors . pod_check::SUMMARY_ERRORS . PHP_EOL;
     $exit_code = job_runner::EXIT_OK;
 }

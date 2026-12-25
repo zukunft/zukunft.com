@@ -7479,6 +7479,13 @@
                 "description": "",
                 "id": 922,
                 "table_id": 94
+            },
+            {
+                "name": "124user_id",
+                "code_id": "124user_id",
+                "description": "",
+                "id": 923,
+                "table_id": 124
             }
         ],
         "db_cache_types": [
@@ -7719,6 +7726,18 @@
                 "code_id": "db_cleanup",
                 "description": "remove the old completed jobs to keep the database small",
                 "id": 27
+            },
+            {
+                "name": "status report",
+                "code_id": "status_report",
+                "description": "check the consistency of the database and send the daily status report to the admin",
+                "id": 28
+            },
+            {
+                "name": "critical check",
+                "code_id": "critical_check",
+                "description": "check the pod for critical events e.g. many failed logins and send a mail to the admin",
+                "id": 29
             }
         ],
         "job_statuum": [

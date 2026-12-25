@@ -866,7 +866,7 @@ class user extends db_object
             label: $mtr->txt(msg_id::FORM_NAME_PASSWORD_RE)));
         $form_str .= $html->form_session_token();
         $form_str .= $extra_hidden;
-        $form_str .= $html->button_submit($mtr->txt(msg_id::SIGN_UP));
+        $form_str .= $html->button($mtr->txt(msg_id::SIGN_UP), html_base::INPUT_SUBMIT, name: url_var::POST_SUBMIT);
         return $html->form_simple(api::MAIN_SCRIPT, html_base::METHOD_POST, $form_str);
     }
 
@@ -904,7 +904,8 @@ class user extends db_object
             label: $mtr->txt(msg_id::FORM_NAME_PASSWORD_RE)));
         $form_str .= $html->form_session_token();
         $form_str .= $extra_hidden;
-        $form_str .= $html->button_submit($mtr->txt(msg_id::ACTIVATE_SUBMIT));
+        $form_str .= $html->button($mtr->txt(msg_id::ACTIVATE_SUBMIT), html_base::INPUT_SUBMIT,
+            name: url_var::POST_SUBMIT);
         return $html->form_simple(api::MAIN_SCRIPT, html_base::METHOD_POST, $form_str);
     }
 
@@ -927,7 +928,8 @@ class user extends db_object
             label: $mtr->txt(msg_id::FORM_NAME_USER_EMAIL)));
         $form_str .= $html->form_session_token();
         $form_str .= $extra_hidden;
-        $form_str .= $html->button_submit($mtr->txt(msg_id::RESET_SUBMIT));
+        $form_str .= $html->button($mtr->txt(msg_id::RESET_SUBMIT), html_base::INPUT_SUBMIT,
+            name: url_var::POST_SUBMIT);
         $cancel_url = $back_url !== '' ? $back_url : api::MAIN_SCRIPT;
         $or_cancel = ' ' . $mtr->txt(msg_id::OR) . ' ' . $mtr->txt(msg_id::CANCEL_AND_GO) . ' ' . $html->ref($cancel_url, $mtr->txt(msg_id::BACK_LINK));
         return $html->form_simple(api::MAIN_SCRIPT, html_base::METHOD_POST, $form_str) . $or_cancel;

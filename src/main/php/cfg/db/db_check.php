@@ -108,6 +108,9 @@ class db_check
 
     // the start of the name of the new environment file before it replaces the old one (see switch_setup_off)
     const string ENV_TMP_PREFIX = '.env_setup_';
+    // the age from which a script start repeats the consistency check: more than a day, because the daily check is part
+    // of the status report (job_status_report), which names the repaired rows
+    const string CHECK_MAX_AGE = '-25 hours';
 
     /*
      * upgrade
@@ -566,10 +569,7 @@ class db_check
             $sys->log_txt->echo_text_log('zukunft.com: empty database detected');
             $db_con->setup_db($sys_msg);
             if ($sys_msg->is_ok()) {
-                $db_con->db_fill_code_links($sys_msg);
-                $db_con->db_check_missing_owner($sys_msg);
-                $cfg = new config();
-                $cfg->set(config::LAST_CONSISTENCY_CHECK, gmdate(DATE_ATOM), $db_con, $msg);
+                $this->consistency_check($db_con, $sys_msg);
             }
             // the flag allows one setup only, so that a later empty database e.g. of a wrong connection is not filled
             if ($sys_msg->is_ok() and $setup_flag == ENV_DB_SETUP_ON) {
@@ -603,11 +603,15 @@ class db_check
         if ($db_version == '') {
             $cfg->set(config::VERSION_DB, def::FIRST_VERSION, $db_con, $msg);
         } elseif ($db_version != def::PRG_VERSION) {
-            $do_consistency_check = true;
             if ($lib->prg_version_is_newer($db_version)) {
+                $do_consistency_check = true;
                 // tell the admin to upgrade (and log it) without aborting the startup check
                 $msg->add_warning_with_vars(msg_id::BACKEND_OLDER_THAN_DB, []);
+            } elseif (!$this->upgrade_allowed((string)getenv(ENV_DB_UPGRADE))) {
+                log_err('The database version ' . $db_version . ' is older than the program version '
+                    . def::PRG_VERSION . ', please run as root: script/server_admin.sh upgrade-database');
             } else {
+                $do_consistency_check = true;
                 $diff_txt = match ($db_version) {
                     def::NEXT_VERSION => $this->db_upgrade_0_0_4($db_con, $msg),
                     def::FIRST_VERSION => $this->db_upgrade_0_0_3($db_con, $msg),
@@ -616,10 +620,11 @@ class db_check
             }
         } else {
             $last_consistency_check = $cfg->get_db(config::LAST_CONSISTENCY_CHECK, $db_con, $msg, 'get last consistency check');
-            // run a database consistency check once every 24h if the database is the least busy
+            // run a database consistency check if the status report has not done it e.g. on a pod without job runner
             $last_check = strtotime($last_consistency_check);
-            $check_limit = strtotime("now -1 day");
-            if ($last_check < $check_limit) {
+            $check_limit = strtotime(self::CHECK_MAX_AGE);
+            // by a script e.g. the job runner and never by a page request, which would wait for it
+            if ($last_check < $check_limit and PHP_SAPI == sql_db::SAPI_CLI) {
                 // TODO Prio 2 open a simple db connection just to write the log entry
                 /*
                 log_info('Last database consistency check has been at ' . date('Y-m-d H:i:s', $last_check)
@@ -637,15 +642,45 @@ class db_check
         if ($do_consistency_check) {
             // if tbe database needs to be check it is a system task independent of the calling user
             $sys_msg = new user_message(user::system());
-            $db_con->db_fill_code_links($sys_msg);
-            $db_con->db_check_missing_owner($sys_msg);
-            // only a complete check is remembered, so that a failed one is repeated at the next start
-            // instead of leaving e.g. the missing phrase types of a failed code link fill for a day
-            if ($sys_msg->is_ok()) {
-                $cfg->set(config::LAST_CONSISTENCY_CHECK, gmdate(DATE_ATOM), $db_con, $sys_msg);
-            }
+            $this->consistency_check($db_con, $sys_msg);
             $msg->merge($sys_msg);
         }
+
+        // also without a new version, because e.g. the copy of a database has no rights
+        if ($this->upgrade_allowed((string)getenv(ENV_DB_UPGRADE))) {
+            $db_con->grant_app_user($msg);
+        }
+    }
+
+    /**
+     * add or correct the rows of the code links and set the missing owners
+     * only for a database of the program version, because it writes the code links and the version of the program
+     * @param sql_db $db_con the database connection object to the database with its tables
+     * @param user_message $msg with the virtual system user to report a failed repair
+     * @return int the number of rows that the consistency checks of this connection have repaired
+     */
+    function consistency_check(sql_db $db_con, user_message $msg): int
+    {
+        $db_con->db_fill_code_links($msg);
+        $db_con->db_check_missing_owner($msg);
+        // only a complete check is remembered, so that a failed one is repeated at the next start
+        // instead of leaving e.g. the missing phrase types of a failed code link fill for a day
+        if ($msg->is_ok()) {
+            $cfg = new config();
+            $cfg->set(config::LAST_CONSISTENCY_CHECK, gmdate(DATE_ATOM), $db_con, $msg);
+        }
+        return $db_con->repaired_rows;
+    }
+
+    /**
+     * public, because it protects the tables, so it is unit tested
+     * @param string $flag the DB_UPGRADE flag of the process
+     * @return bool true only in the process of server_admin/db_upgrade.php, because the user of the pod may not change
+     *              a table
+     */
+    function upgrade_allowed(string $flag): bool
+    {
+        return $flag == ENV_DB_UPGRADE_ON;
     }
 
     /**

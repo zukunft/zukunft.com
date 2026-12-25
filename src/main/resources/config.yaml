@@ -698,6 +698,38 @@ zukunft.com:
               period:
                 days: 10
                 tooltip-comment: "the admin dashboard shows the slow requests of the system times of this number of last days"
+        email:
+          report:
+            daily:
+              hour:
+                sys-conf-value: 6
+                tooltip-comment: "the hour of the day in the time zone of the php.ini, by default UTC, from which the job runner sends the daily status report to the ADMIN_MAIL of the .env"
+          warning:
+            period:
+              hour:
+                sys-conf-value: 6
+                tooltip-comment: "the number of last hours whose critical events are sent to the ADMIN_MAIL of the .env and until a mail with the same event is sent again"
+            login:
+              max:
+                sys-conf-value: 100
+                tooltip-comment: "a mail is sent from this number of failed logins within the period"
+            requests:
+              max:
+                sys-conf-value: 100000
+                tooltip-comment: "a mail is sent from this number of requests to the web server within an hour"
+              factor:
+                sys-conf-value: 5
+                tooltip-comment: "a mail is sent if the requests of an hour reach this multiple of the average of the same hour of the last days"
+              period:
+                days:
+                  sys-conf-value: 7
+                  tooltip-comment: "the number of last days used for the average of the same hour"
+              min:
+                sys-conf-value: 1000
+                tooltip-comment: "fewer requests within an hour are never seen as unusual"
+              path:
+                sys-conf-value: "/var/log/apache2/access.log"
+                tooltip-comment: "the access log of the web server in which the job runner counts the requests, so its user needs the right to read the file"
     user:
       tooltip-comment: "settings that each user can set individually"
       default:
