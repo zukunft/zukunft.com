@@ -3,12 +3,12 @@
 # set_env.sh - the .env of a pod and the files of the ansible install that are made from it
 # --------------------------------------------------------------------------
 #
-# Starts from the .env of the repository, else from .env.example, and asks for each key that still has a placeholder
+# Adds the missing keys of .env.example to the .env of the repository and asks for each key that still has a placeholder
 # value e.g. THIS_URL=http://your-server-name/, PGSQL_PASSWORD=change_me or an empty POD_SECRET; a key with a real
 # value e.g. a password of the existing .env is kept and not asked. An empty answer creates a new password or pod
 # secret and keeps any other placeholder. Writes the .env with the mode 0600 and the vault of the ansible install with
 # the same passwords.
-# install.sh sources it for "install.sh ansible", which writes the inventory, the vars and the vault from the .env.
+# install.sh sources it for its functions and creates the .env of a new pod with createEnv.
 #
 # This file is part of zukunft.com - calc with words, GNU AGPL v3.
 
@@ -28,6 +28,11 @@ EMPTY_KEYS=" SERVER_ADMIN_2_PW SERVER_ADMIN_3_PW "
 HASHED_KEYS=" SERVER_ADMIN_PW SERVER_ADMIN_2_PW SERVER_ADMIN_3_PW "
 # the keys whose empty value is a placeholder, because the install needs them
 REQUIRED_KEYS=" THIS_URL POD_SECRET ADMIN_PW CO_ADMIN_PW "
+# the keys that are never added to an older .env, because e.g. ENV=dev of .env.example would recreate the database of a
+# prod pod and ZUKUNFT_ALLOW_SETUP=1 would open http/setup.php
+NOT_ADDED_KEYS=" OS DB ENV BRANCH ZUKUNFT_ALLOW_SETUP "
+# the database service of docker-compose.yaml
+DOCKER_DB_HOST="db"
 # the chars of a new password as in test/create_passwords.php: no lookalikes, no # and no quote
 PW_CHARS="ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz23456789"
 PW_LEN=20
@@ -54,13 +59,19 @@ VAULT_KEYS=(vault_server_admin_pw=SERVER_ADMIN_PW vault_server_admin_2_pw=SERVER
     vault_server_admin_3_pw=SERVER_ADMIN_3_PW vault_admin_pw=ADMIN_PW vault_co_admin_pw=CO_ADMIN_PW
     vault_user_pw=USER_PW vault_co_user_pw=CO_USER_PW vault_signup_mail_pw=SIGNUP_MAIL_PW vault_pod_secret=POD_SECRET)
 
-# the login passwords that this run has created, shown once at the end
-CREATED_LOGINS=""
+# the answers of this run, shown once at the end; the created passwords in clear text, because the .env has only the hash
+# of the server admin password and the install blanks the other logins
+SELECTED_SETTINGS=""
 
 # $1 the .env, $2 a key e.g. THIS_URL
 # the value up to a # like the program reads it (src/main/php/shared/const/env.php), the last if the key is repeated
 envValue() {
     sed -n "s/^$2=\([^#]*\).*/\1/p" "$1" | tail -n 1
+}
+
+# $1 the .env; its keys in the order of the file
+envKeys() {
+    sed -n 's/^\([A-Z0-9_][A-Z0-9_]*\)=.*/\1/p' "$1"
 }
 
 # $1 the .env, $2 a key
@@ -122,13 +133,76 @@ hashPassword() {
     printf '%s' "$1" | php -r 'echo password_hash(stream_get_contents(STDIN), PASSWORD_BCRYPT);'
 }
 
+# $1 the .env.example, $2 the .env of a new pod, then its OS, DB, ENV and BRANCH
+createEnv() {
+    install -m 0600 "$1" "$2" || return 1
+    setEnvValue "$2" OS "$3"
+    setEnvValue "$2" DB "$4"
+    setEnvValue "$2" ENV "$5"
+    setEnvValue "$2" BRANCH "$6"
+    if [[ "$3" == "docker" ]]; then
+        setEnvValue "$2" PGSQL_HOST "$DOCKER_DB_HOST"
+    fi
+}
+
+# $1 the .env, $2 the .env.example; adds the keys that an older .env does not have with the value of .env.example, whose
+# placeholders are asked afterwards
+addMissingKeys() {
+    local env_file="$1" example_file="$2" key value title="\n# added from .env.example\n"
+    for key in $(envKeys "$example_file"); do
+        if envHasKey "$env_file" "$key"; then
+            continue
+        fi
+        if isListed "$NOT_ADDED_KEYS" "$key"; then
+            echo "$key is missing in the .env and not added, because its value depends on the pod"
+            continue
+        fi
+        value=$(envValue "$example_file" "$key")
+        if [[ "$key" == "PGSQL_HOST" && "$(envValue "$env_file" OS)" == "docker" ]]; then
+            value="$DOCKER_DB_HOST"
+        fi
+        # the title starts with a line break, because the last line of the .env may have none
+        printf "$title%s=%s\n" "$key" "$value" >> "$env_file" || return 1
+        title=""
+        echo "$key added to the .env"
+    done
+}
+
+# $1 the .env, $2 a key; the suggested value of a placeholder, empty if only the admin can know it
+defaultValue() {
+    if [[ "$2" == "THIS_URL" && "$(envValue "$1" ENV)" == "dev" ]]; then
+        if [[ "$(envValue "$1" OS)" == "docker" ]]; then
+            # the default port of docker-compose.yaml
+            echo "http://localhost:8080/"
+        else
+            echo "http://localhost/"
+        fi
+    fi
+}
+
+# $1 the .env, $2 a key; true for a key of the other database and for the ip range of a server admin without login
+isUnused() {
+    local other_prefix="MYSQL_" login="${2%%_IP_*}_PW"
+    if [[ "$(dbPrefix "$1")" == "MYSQL_" ]]; then
+        other_prefix="PGSQL_"
+    fi
+    if [[ "$2" == SERVER_ADMIN_[23]_IP_* ]]; then
+        [[ -z "$(envValue "$1" "$login")" ]]
+    else
+        [[ "$2" == "$other_prefix"* ]]
+    fi
+}
+
 # $1 the .env, $2 the key, $3 its placeholder value
 askValue() {
-    local env_file="$1" key="$2" answer="#" empty_does="keeps it"
+    local env_file="$1" key="$2" answer="#" empty_does="keeps it" default shown
+    default=$(defaultValue "$env_file" "$key")
     if isListed "$GENERATED_KEYS" "$key"; then
         empty_does="creates a new one"
     elif isListed "$EMPTY_KEYS" "$key"; then
         empty_does="leaves it empty"
+    elif [[ -n "$default" ]]; then
+        empty_does="sets $default"
     fi
     echo "$key has the placeholder \"$3\", an empty answer $empty_does"
     # the .env reads everything from a # as a comment
@@ -141,13 +215,24 @@ askValue() {
             read -r answer || answer=""
         fi
     done
+    answer="${answer:-$default}"
+    shown="$key=${answer:-$3}"
     if [[ -z "$answer" ]] && isListed "$GENERATED_KEYS" "$key"; then
         answer=$(newSecret "$key")
-        # only the logins, because the program reads the other secrets from the .env
-        if [[ "$key" == *_PW ]]; then
-            CREATED_LOGINS+="$key=$answer"$'\n'
+        shown="$key=$answer"
+        if [[ "$key" == "POD_SECRET" ]]; then
+            # never typed in by the admin
+            shown="$key created, see the .env"
+        elif envHasKey "$env_file" "${key%_PW}_USER"; then
+            shown="${key%_PW}_USER=$(envValue "$env_file" "${key%_PW}_USER")"$'\n'"$shown"
         fi
+    elif [[ -z "$answer" ]] && isListed "$EMPTY_KEYS" "$key"; then
+        shown="$key empty, so this login is off"
+    elif [[ -n "$answer" ]] && isSecret "$key"; then
+        # the admin knows it already
+        shown="$key as entered"
     fi
+    SELECTED_SETTINGS+="$shown"$'\n'
     if [[ -n "$answer" ]] && isListed "$HASHED_KEYS" "$key"; then
         answer=$(hashPassword "$answer") || return 1
     fi
@@ -156,12 +241,12 @@ askValue() {
     fi
 }
 
-# $1 the .env; asks for each key with a placeholder in the order of the .env
+# $1 the .env; asks for each key with a placeholder that the pod uses, in the order of the .env
 askPlaceholders() {
     local env_file="$1" key value
-    for key in $(sed -n 's/^\([A-Z0-9_][A-Z0-9_]*\)=.*/\1/p' "$env_file"); do
+    for key in $(envKeys "$env_file"); do
         value=$(envValue "$env_file" "$key")
-        if isPlaceholder "$key" "$value"; then
+        if isPlaceholder "$key" "$value" && ! isUnused "$env_file" "$key"; then
             askValue "$env_file" "$key" "$value" || return 1
         fi
     done
@@ -256,17 +341,26 @@ checkAnsibleEnv() {
     fi
 }
 
+# $1 the .env, $2 the .env.example
+completeEnv() {
+    chmod 0600 "$1"
+    if [[ -f "$2" ]]; then
+        addMissingKeys "$1" "$2" || return 1
+    fi
+    askPlaceholders "$1"
+}
+
 main() {
     cd "$(dirname "${BASH_SOURCE[0]}")/.." || exit 1
     if [[ ! -f .env ]]; then
-        install -m 0600 .env.example .env || exit 1
+        echo "The .env does not exist, script/install.sh creates it."
+        exit 1
     fi
-    chmod 0600 .env
-    askPlaceholders .env || exit 1
+    completeEnv .env .env.example || exit 1
     writeVault .env "$ANSIBLE_VAULT"
-    if [[ -n "$CREATED_LOGINS" ]]; then
-        echo "the created login passwords, shown only now:"
-        printf '%s' "$CREATED_LOGINS"
+    if [[ -n "$SELECTED_SETTINGS" ]]; then
+        echo "the selected settings, the created passwords are shown only now:"
+        printf '%s' "$SELECTED_SETTINGS"
     fi
 }
 

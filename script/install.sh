@@ -3,6 +3,7 @@
 # ------------------------------------------
 # zukunft.com pod install script
 # for direct installation on a debian system
+# needs no other file, because it downloads the program itself
 # ------------------------------------------
 
 # Color variables
@@ -14,11 +15,41 @@ NC="\033[0m"
 ERRORS=0
 # set by the last step, so that the last message tells a finished install from a stopped one
 FINISHED=false
+# the failed commands and steps, which the last message repeats
+FAILURES=""
+# the complete output, only readable for root; the terminal shows only the steps, the questions and the errors
+LOG_FILE="/var/log/zukunft/install.log"
+# the file descriptor of the terminal for the questions, 3 as soon as the output goes to the log (startLog)
+TERMINAL=2
+# the lines of the log up to the last message on the terminal
+SHOWN_LINES=0
 # the last counted failed command and the depth of its function, so that it is counted only once
 FAILED_COMMAND=""
 FAILED_DEPTH=0
 # the login of the owner of the tables (docs/install.md), the same file as in server_admin.sh and in the ansible role
 DB_SETUP_ENV="/etc/zukunft/db_setup.env"
+# the source of the index.html that the apache package of debian adds to the web root
+APACHE_DEFAULT_PAGE="/usr/share/apache2/default-site/index.html"
+# the exit code of the last script of runAndCountErrors
+LAST_EXIT_CODE=0
+# the program and the values of .env.example that are needed before the download
+REPO_URL="https://github.com/zukunft/zukunft.com"
+DEFAULT_WWW_ROOT="/var/www/html"
+DEFAULT_GIT_DIR="/var/lib/zukunft.git"
+DEFAULT_DATABASE="zukunft"
+# the .env of an earlier install, empty for a new pod
+BASE_ENV=""
+# the .env of this install and its folder that only root can read
+ENV_FILE=""
+ENV_DIR=""
+# the answers and the created passwords for the last message (set_env.sh)
+SELECTED_SETTINGS=""
+# what script/uninstall.sh may remove; the ansible role writes the same files (tasks/remember_*.yml)
+STATE_DIR="/var/lib/zukunft"
+PACKAGES_FILE="$STATE_DIR/installed_packages"
+POD_FILE="$STATE_DIR/installed_pod"
+# the packages of the server before the first change
+PACKAGES_BEFORE=""
 
 
 # ------------------------------------------
@@ -30,31 +61,33 @@ main() {
     # Set current directory
     CURRENT_DIR=$(pwd)
 
-    cd zukunft.com || exit
-
     displayIntro
     # from the confirm of the intro on, because the CTRL+C of the intro keeps the database and is no error
     countErrors
     parseArguments "$@"
-    # before the .env, because set_env.sh needs php for the hash of the server admin password
-    if [[ "$ANSIBLE" == true ]]; then
-        installAnsible
-    fi
-    initEnvironment
-    readVar
+    findExistingEnv
+    askSettings
 
     checkEnv
     checkOs
     checkDb
 
     if [[ "$ANSIBLE" == true ]]; then
+        downloadProgram
+        installAnsible
+        initEnvironment
         runAnsible
     elif [[ "$OS" == "debian" ]]; then
+        checkWwwRoot
+        checkRunningDatabase
+        downloadProgram
+        # directly after the download, because its rules protect the files of the web root
+        installAndConfigureApache
+        initEnvironment
         updateDebian
         installAndConfigurePostgresql
-        installAndConfigureApache
         installAndConfigurePhp
-        downloadZukunft
+        prepareWwwRoot
         installZukunft
         configureServerAdmin
         testZukunft
@@ -63,6 +96,9 @@ main() {
         testInstallation
     else
         if [[ "$OS" == "docker" ]]; then
+            checkWwwRoot
+            downloadProgram
+            initEnvironment
             installZukunftInDocker
             testInstallation
         fi
@@ -97,7 +133,7 @@ displayIntro() {
     printf "\n"
     echo "This script will install a debian based LAPP stack and a zukunft.com pod"
     printf "\n"
-    echo "and only with ENV=dev in the .env it will recreate the zukunft database if it exists, else it stops then"
+    echo "and only for the environment dev it will recreate the zukunft database if it exists, else it stops then"
     printf "\n\n"
     read -rp "Press enter to continue or CTRL+C to exit and keep the database named zukunft"
 }
@@ -109,42 +145,106 @@ countErrors() {
     trap showResult EXIT
 }
 
+# from now on the output goes to the log; called before the first change, so after the questions of the settings
+startLog() {
+    install -d -m 0755 "$(dirname "$LOG_FILE")"
+    # the mode also for the log of an earlier install, which is continued
+    if ! touch "$LOG_FILE" || ! chmod 0600 "$LOG_FILE"; then
+        stopInstall "the log $LOG_FILE cannot be written"
+    fi
+    echo -e "\nThe complete output is in $LOG_FILE, to follow it use in another terminal: sudo tail -f $LOG_FILE"
+    echo "Except on prod each run of the tests and the load of the data take about an hour."
+    exec 3>&1 >> "$LOG_FILE" 2>&1
+    TERMINAL=3
+    echo -e "\ninstall.sh started at $(date)"
+    SHOWN_LINES=$(wc -l < "$LOG_FILE")
+}
+
+# $1 a step or a message that the admin should see, written to the terminal and to the log
+show() {
+    echo -e "$1"
+    if [[ "$TERMINAL" == 3 ]]; then
+        echo -e "$1" >&3
+        SHOWN_LINES=$(wc -l < "$LOG_FILE")
+    fi
+}
+
+# $@ a command that asks the admin; never in the log, because it may show a setting of the .env
+onTerminal() {
+    if [[ "$TERMINAL" == 3 ]]; then
+        "$@" >&3 2>&3
+    else
+        "$@"
+    fi
+}
+
+# the last lines of the log since the last step on the terminal, because they name the reason of an error
+showLogEnd() {
+    if [[ "$TERMINAL" == 3 ]]; then
+        tail -n "+$((SHOWN_LINES + 1))" "$LOG_FILE" | tail -n 10 >&3
+    fi
+}
+
 # a failed command is counted once: if it is the last command of a step, bash reports the same command again for the
 # call of the step one level higher, which is not counted again
 countFailedCommand() {
     local depth=${#FUNCNAME[@]}
+    # within $( ) the count would be lost; the command with the $( ) fails too and is counted
+    if [[ "$BASH_SUBSHELL" -gt 0 ]]; then
+        return 0
+    fi
     if [[ "$BASH_COMMAND" != "$FAILED_COMMAND" ]] || [[ "$depth" -ge "$FAILED_DEPTH" ]]; then
-        ERRORS=$((ERRORS + 1))
+        showLogEnd
+        local place="${BASH_SOURCE[1]##*/} line ${BASH_LINENO[0]}"
+        if [[ "$BASH_COMMAND" == *'"$@"'* ]]; then
+            # e.g. of runPhp
+            place+=" called in line ${BASH_LINENO[1]}"
+        fi
+        # the command as in the script, so with the name of a password variable and never its value
+        showError "$place: ${BASH_COMMAND//\\/\\\\}"
     fi
     FAILED_COMMAND=$BASH_COMMAND
     FAILED_DEPTH=$depth
 }
 
-# a red message after which the install goes on, so the result counts it; a message before an exit stays a plain
-# echo, because showResult counts the stop
+# $1 a red message after which the install goes on, so the result counts and repeats it, $2 the number of errors if more
+# than one
 showError() {
-    echo -e "${RED}$1${NC}"
-    ERRORS=$((ERRORS + 1))
+    show "${RED}$1${NC}"
+    FAILURES+="- ${1#\\n}\n"
+    ERRORS=$((ERRORS + ${2:-1}))
+}
+
+# a red message for an error without which the next steps cannot work; showResult counts the stop
+stopInstall() {
+    show "${RED}$1${NC}"
+    FAILURES+="- ${1#\\n}\n"
+    exit 1
 }
 
 # run a php script of the program e.g. test.php or the ansible playbook and add the errors that its summary names e.g.
-# "3 test errors", because the scripts end with the exit code 0 also after an error; the output is still shown while the
-# script runs
+# "3 test errors", because the scripts end with the exit code 0 also after an error; the terminal shows the first errors
 runAndCountErrors() {
     local php_log
     php_log=$(mktemp)
     "$@" | tee "$php_log"
     # the exit code of the script and not of tee, e.g. 1 if the full load cannot open the database
-    local exit_code=${PIPESTATUS[0]}
-    if [[ "$exit_code" -ne 0 ]]; then
-        ERRORS=$((ERRORS + 1))
+    LAST_EXIT_CODE=${PIPESTATUS[0]}
+    if [[ "$LAST_EXIT_CODE" -ne 0 ]]; then
+        showLogEnd
+        showError "exit code $LAST_EXIT_CODE of $*"
     fi
     local reported
     # [[:space:]] also for the \r of the terminal of docker compose exec; the result of the ansible role e.g.
     # "zukunft.com installation finished with 3 error(s)" has the errors of the php scripts that the role has run
     reported=$(awk '/^[0-9]+ (test|internal) errors[[:space:]]*$/ {sum += $1}
         /installation finished with [0-9]+ error/ {sum += $(NF - 1)} END {print sum + 0}' "$php_log")
-    ERRORS=$((ERRORS + reported))
+    if [[ "$reported" -gt 0 ]]; then
+        if [[ "$TERMINAL" == 3 ]]; then
+            grep -m 10 '^ERROR' "$php_log" >&3 || true
+        fi
+        showError "$reported error(s) in the output of $*" "$reported"
+    fi
     rm -f "$php_log"
 }
 
@@ -154,17 +254,58 @@ runPhp() {
     runuser -u "$WEB_USER" -- php "$@"
 }
 
+# the selected settings with the created passwords in clear text, because the .env has only the hash of the server admin
+# password and, after the setup of the database, none of the other logins; also after a stop, because the logins may exist
+showSettings() {
+    if [[ "$FINISHED" != true && -z "$SELECTED_SETTINGS" ]]; then
+        # with the 0, because return would else end with the exit code of the stop, which counts as a second error
+        return 0
+    fi
+    echo -e "\n${GREEN}The settings of this install:${NC}"
+    echo "how to install: ${INSTALL_TYPE}${TARGET_HOST:+ on $TARGET_HOST}"
+    echo "database: $DB"
+    echo "environment: $ENV with the branch $BRANCH"
+    if [[ -n "$BASE_ENV" ]]; then
+        echo "all other settings and passwords: as in the existing $BASE_ENV"
+    fi
+    printf '%s' "$SELECTED_SETTINGS"
+    if [[ -n "$SELECTED_SETTINGS" ]]; then
+        echo "Save the created passwords now, because they are shown only here."
+    fi
+    if [[ "$FINISHED" != true ]]; then
+        echo "The install has stopped, so a login works only if the database has been set up before."
+    fi
+}
+
 # the last message of the install, also after a stop, so that the admin knows whether to look for an error above
 showResult() {
+    if [[ -n "$ENV_DIR" ]]; then
+        rm -rf "$ENV_DIR"
+    fi
+    # e.g. after a CTRL+C during an apt-get install
+    rememberPackages
+    local result
     if [[ "$FINISHED" != true ]]; then
         # e.g. the exit without PHP 8.4 or a CTRL+C
         ERRORS=$((ERRORS + 1))
-        echo -e "\n${RED}zukunft.com installation stopped with $ERRORS error(s)${NC}"
+        result="${RED}zukunft.com installation stopped with $ERRORS error(s)${NC}"
     elif [[ "$ERRORS" -eq 0 ]]; then
-        echo -e "\n${GREEN}zukunft.com installation finished successfully${NC}"
+        result="${GREEN}zukunft.com installation finished successfully${NC}"
     else
-        echo -e "\n${RED}zukunft.com installation finished with $ERRORS error(s)${NC}"
+        result="${RED}zukunft.com installation finished with $ERRORS error(s)${NC}"
     fi
+    if [[ "$TERMINAL" == 3 ]]; then
+        echo -e "\n$result"
+        # the log ends here, because the settings have the created passwords in clear text
+        exec >&3 2>&3
+        TERMINAL=2
+        result+="\nThe complete output is in $LOG_FILE"
+    fi
+    showSettings
+    if [[ -n "$FAILURES" ]]; then
+        echo -e "\n${RED}The errors of this install:${NC}\n${FAILURES%\\n}"
+    fi
+    echo -e "\n$result"
 }
 
 # Parse arguments
@@ -182,31 +323,212 @@ parseArguments() {
     done
 }
 
-initEnvironment() {
-    # TODO Prio 2 modify to environment base on the given parameters e.g. -docker
-    echo -e "\n${GREEN}Create environment...${NC}"
-    if [ ! -f .env ]; then
-        if [[ "$ANSIBLE" == true ]]; then
-            # asks for the placeholders e.g. the url of the pod and creates the passwords
-            bash script/set_env.sh
-        elif [ -f .env.example ]; then
-            # only for root, like set_env.sh, because the admin adds the passwords
-            install -m 0600 .env.example .env
-            echo -e "\n${GREEN}Environment created ...${NC}"
-        else
-            showError "\nSample environment .env.example file does not exist."
+# $1 the .env that is about to be replaced, $2 the start of the path of the copy, $3 the new .env; keeps a copy that only
+# root can read, because the .env has the only password of the database
+keepEnv() {
+    local copy
+    if [[ -f "$1" ]] && ! cmp -s "$1" "$3"; then
+        copy="$2.$(date +%Y-%m-%d_%H%M%S)"
+        if ! install -m 0600 "$1" "$copy"; then
+            stopInstall "$1 cannot be copied to $copy, so it is not replaced"
         fi
-    else
-        echo -e "\n${GREEN}Environment already exists.${NC}"
+        show "copy of the replaced $1: $copy"
     fi
+}
+
+# $@ the parameters of apt-get; in english on each server, without the repeated list of the packages that are no longer
+# required and, like the apt module of ansible, without a question of a package, which the log would hide; so a changed
+# config file is kept
+aptGet() {
+    if ! LC_ALL=C.UTF-8 DEBIAN_FRONTEND=noninteractive apt-get -o APT::Get::HideAutoRemove=1 \
+        -o Dpkg::Options::=--force-confdef -o Dpkg::Options::=--force-confold "$@"; then
+        showLogEnd
+        showError "install.sh line ${BASH_LINENO[0]}: apt-get $*"
+    fi
+}
+
+# the names of all installed packages, but not of a removed one with a config file; the same function as in uninstall.sh
+installedPackages() {
+    dpkg-query -W -f '${db:Status-Abbrev} ${Package}\n' | awk '/^.[^nc]/ {print $2}' | LC_ALL=C sort -u
+}
+
+# add the packages that are new since the first change to the list of the uninstall
+rememberPackages() {
+    if [[ -n "$PACKAGES_BEFORE" ]]; then
+        mkdir -p "$STATE_DIR"
+        LC_ALL=C comm -13 <(echo "$PACKAGES_BEFORE") <(installedPackages) >> "$PACKAGES_FILE"
+        LC_ALL=C sort -u -o "$PACKAGES_FILE" "$PACKAGES_FILE"
+    fi
+}
+
+# $@ the settings for the uninstall e.g. WWW_ROOT=/var/www/html; the last line of a key is used; never a password
+rememberPod() {
+    mkdir -p "$STATE_DIR"
+    printf '%s\n' "$@" >> "$POD_FILE"
+}
+
+# $1 the .env, $2 a key e.g. THIS_URL; the same functions as in set_env.sh, because an existing .env is read before the
+# download
+envValue() {
+    sed -n "s/^$2=\([^#]*\).*/\1/p" "$1" | tail -n 1
+}
+envHasKey() {
+    grep -q "^$2=" "$1"
+}
+
+# the first .env found is the base of the install: the one above the web root, the one in it or the one of a checkout
+# beside install.sh; with a host only the one of the checkout, because the pod of this server has other passwords
+findExistingEnv() {
+    local www_root="$DEFAULT_WWW_ROOT" env_file checkout_env="$CURRENT_DIR/zukunft.com/.env"
+    if [ -f "$checkout_env" ] && envHasKey "$checkout_env" WWW_ROOT; then
+        read -r www_root <<< "$(envValue "$checkout_env" WWW_ROOT)"
+    fi
+    local env_files=("$checkout_env")
+    if [[ -z "$TARGET_HOST" ]]; then
+        # dirname and not /.., because the web root may be missing
+        env_files=("$(dirname "$www_root")/.env" "${www_root%/}/.env" "$checkout_env")
+    fi
+    for env_file in "${env_files[@]}"; do
+        if [[ -f "$env_file" ]]; then
+            BASE_ENV="$env_file"
+            echo -e "\n${GREEN}Use the settings of $BASE_ENV, for other settings move it to another folder${NC}"
+            return
+        fi
+    done
+}
+
+# $1 the question, $2 the default, which an empty answer selects, then the other choices; asks until the answer is one of
+# them and writes it e.g. MySQL also for mysql; the question goes to the terminal, because the caller reads the output
+askChoice() {
+    local question="$1" default="$2" answer="" choices
+    shift
+    choices=$(printf ', %s' "$@")
+    while [[ -z "$answer" ]]; do
+        printf '%s (%s) [%s]: ' "$question" "${choices:2}" "$default" >&"$TERMINAL"
+        read -r answer || answer=""
+        answer=$(printf '%s\n' "$@" | grep -ixF -- "${answer:-$default}" || true)
+    done
+    echo "$answer"
+}
+
+# the type of the install, the database and the environment, each asked only if the parameters and an existing .env do
+# not have the answer; asked before the download, because the environment selects the branch
+askSettings() {
+    if [[ -n "$BASE_ENV" ]]; then
+        readVar "$BASE_ENV"
+    fi
+    if [[ "$ANSIBLE" == true ]]; then
+        INSTALL_TYPE="ansible"
+    elif [[ "$OS" == "docker" ]]; then
+        INSTALL_TYPE="docker"
+    elif [[ "$OS" == "debian" || -n "$BASE_ENV" ]]; then
+        INSTALL_TYPE="direct"
+    elif [[ -z "$OS" ]]; then
+        INSTALL_TYPE=$(askChoice "how to install" direct docker ansible)
+    fi
+    if [[ -z "$BASE_ENV" ]]; then
+        case "$INSTALL_TYPE" in
+            docker) OS="docker" ;;
+            ansible) ANSIBLE=true; OS="debian" ;;
+            direct) OS="debian" ;;
+        esac
+        DB="postgres"
+        # only the ansible role can install another database
+        if [[ "$INSTALL_TYPE" == "ansible" ]]; then
+            DB=$(askChoice "database" postgres MySQL)
+        else
+            echo "database postgres, MySQL only with ansible"
+        fi
+        ENV=$(askChoice "environment" dev test prod)
+        case "$ENV" in
+            dev) BRANCH="develop" ;;
+            test) BRANCH="release" ;;
+            prod) BRANCH="master" ;;
+        esac
+    fi
+    WWW_ROOT="${WWW_ROOT:-$DEFAULT_WWW_ROOT}"
+    ZUKUNFT_GIT_DIR="${ZUKUNFT_GIT_DIR:-$DEFAULT_GIT_DIR}"
+    PGSQL_DATABASE="${PGSQL_DATABASE:-$DEFAULT_DATABASE}"
+}
+
+# the web root is the only checkout; only ansible has one beside install.sh, because the role clones the program itself to
+# the web root of its host
+downloadProgram() {
+    startLog
+    PACKAGES_BEFORE=$(installedPackages)
+    aptGet update
+    aptGet install -y git
+    rememberPackages
+    if [[ "$ANSIBLE" != true ]]; then
+        local deployed_env
+        deployed_env="$(dirname "$WWW_ROOT")/.env"
+        if [[ "$INSTALL_TYPE" == "docker" ]]; then
+            deployed_env="${WWW_ROOT%/}/.env"
+        fi
+        rememberPod "INSTALL_TYPE=$INSTALL_TYPE" "WWW_ROOT=$WWW_ROOT" "ZUKUNFT_GIT_DIR=$ZUKUNFT_GIT_DIR" \
+            "ENV_FILE=$deployed_env"
+        cloneZukunft
+        cd "$WWW_ROOT" || exit
+    else
+        if [[ ! -d "$CURRENT_DIR/zukunft.com" ]] \
+            && ! LC_ALL=C.UTF-8 git clone -b "$BRANCH" "$REPO_URL" "$CURRENT_DIR/zukunft.com"; then
+            showLogEnd
+            stopInstall "\nbranch $BRANCH of zukunft.com cannot be cloned, see the message of git above"
+        fi
+        cd "$CURRENT_DIR/zukunft.com" || exit
+    fi
+    source script/set_env.sh
+    # e.g. an older branch
+    if ! declare -F completeEnv > /dev/null; then
+        stopInstall "this install.sh does not fit to the branch $BRANCH, use script/install.sh of this branch"
+    fi
+}
+
+# the .env of this install with the settings and the created passwords
+initEnvironment() {
+    show "\n${GREEN}Create environment...${NC}"
+    # for the hash of the server admin password
+    if ! command -v php > /dev/null; then
+        aptGet install -y php-cli
+        rememberPackages
+    fi
+    if [[ "$ANSIBLE" == true ]]; then
+        # kept, because for another host it has the only password of the database
+        ENV_FILE="$(pwd)/.env"
+    else
+        # never in the web root and never the deployed one, which is replaced only by prepareWwwRoot
+        ENV_DIR=$(mktemp -d)
+        ENV_FILE="$ENV_DIR/.env"
+    fi
+    if [[ -z "$BASE_ENV" ]]; then
+        if ! onTerminal createEnv .env.example "$ENV_FILE" "$OS" "$DB" "$ENV" "$BRANCH"; then
+            stopInstall "\nthe .env cannot be created from .env.example"
+        fi
+    elif [[ "$BASE_ENV" != "$ENV_FILE" ]]; then
+        keepEnv "$ENV_FILE" "$CURRENT_DIR/.env" "$BASE_ENV"
+        if ! install -m 0600 "$BASE_ENV" "$ENV_FILE"; then
+            stopInstall "$BASE_ENV cannot be copied to $ENV_FILE"
+        fi
+    fi
+    # adds the missing keys of an older .env, asks for the placeholders e.g. the url of the pod and creates the passwords
+    if ! onTerminal completeEnv "$ENV_FILE" .env.example; then
+        stopInstall "\nthe .env is not complete, see the message above"
+    fi
+    readVar "$ENV_FILE"
     sleep 3
 }
 
+# $1 the .env
 readVar() {
-    set -o allexport; source .env; set +o allexport
-    # fallback for an older .env that predates the separate git dir: keep the git
-    # repository next to, but outside, the web root so /.git/* stays unreachable
-    ZUKUNFT_GIT_DIR="${ZUKUNFT_GIT_DIR:-${WWW_ROOT%/}.git}"
+    # by envValue and not by source, because bash would run a comment directly behind a value as a command
+    local key
+    for key in OS ENV BRANCH DB WWW_ROOT ZUKUNFT_GIT_DIR WEB_USER THIS_URL PGSQL_DATABASE PGSQL_USERNAME \
+        PGSQL_PASSWORD PGSQL_CACHE_PASSWORD PGSQL_READ_PASSWORD PGSQL_POD_ADMIN_PASSWORD; do
+        if envHasKey "$1" "$key"; then
+            # read removes the spaces around the value e.g. before a comment
+            read -r "$key" <<< "$(envValue "$1" "$key")"
+        fi
+    done
     # the group of the deployed .env, which the web user must read
     WEB_USER="${WEB_USER:-www-data}"
 }
@@ -216,22 +538,22 @@ checkEnv() {
     if [[ "$ENV" == "prod" ]]; then
         echo -e "${GREEN}install a production instance of zukunft.com${NC}"
         if [[ "$BRANCH" != "master" ]]; then
-            showError "branch $BRANCH not expected for a production instance"
+            stopInstall "branch $BRANCH not expected for a production instance"
         fi
     else
         if [[ "$ENV" == "test" ]]; then
             echo -e "${GREEN}install a zukunft.com for user acceptance testing${NC}"
             if [[ "$BRANCH" != "release" ]]; then
-               showError "branch $BRANCH not expected for a production instance"
+               stopInstall "branch $BRANCH not expected for a production instance"
             fi
         else
             if [[ "$ENV" == "dev" ]]; then
                 echo -e "${GREEN}install a zukunft.com for development${NC}"
                 if [[ "$BRANCH" != "develop" ]]; then
-                    showError "branch $BRANCH not expected for a production instance"
+                    stopInstall "branch $BRANCH not expected for a production instance"
                 fi
             else
-                showError "\nenvironment $ENV not yet supported by zukunft.com"
+                stopInstall "\nenvironment $ENV not yet supported by zukunft.com"
             fi
         fi
     fi
@@ -245,7 +567,7 @@ checkOs() {
         if [[ "$OS" == "docker" ]]; then
             echo -e "${GREEN}install using docker${NC}"
         else
-            showError "\ninstall for $OS not yet possible."
+            stopInstall "\ninstall for $OS not yet possible."
         fi
     fi
 }
@@ -255,42 +577,74 @@ checkDb() {
     if [[ "$DB" == "postgres" ]]; then
         echo -e "${GREEN}using postgres database${NC}"
     else
-        # the same spelling as env.php expects
-        if [[ "$DB" == "MySQL" ]]; then
+        # the same spelling as env.php expects; only the ansible role installs it
+        if [[ "$DB" == "MySQL" && "$ANSIBLE" == true ]]; then
         echo -e "${GREEN}using mysql database${NC}"
         else
-            showError "\ndatabase $DB not yet possible."
+            stopInstall "\ndatabase $DB not yet possible, MySQL only with \"install.sh ansible\"."
         fi
+    fi
+}
+
+# git clones only into an empty folder, so stop before the first change e.g. of the database; only the default page of
+# apache is allowed, because cloneZukunft removes it
+checkWwwRoot() {
+    local files=""
+    if [[ "$WWW_ROOT" != /* ]]; then
+        stopInstall "WWW_ROOT \"$WWW_ROOT\" of the .env is not a path from the root folder e.g. /var/www/html"
+    fi
+    if [[ -d "$WWW_ROOT" ]]; then
+        files=$(ls -A "$WWW_ROOT")
+    fi
+    if [[ "$files" == "index.html" ]] && cmp -s "${WWW_ROOT%/}/index.html" "$APACHE_DEFAULT_PAGE"; then
+        files=""
+    fi
+    if [[ -n "$files" || -e "$ZUKUNFT_GIT_DIR" ]]; then
+        echo "To update an existing pod use $WWW_ROOT/script/server_admin.sh update-program;"
+        echo "for a new pod remove the files in $WWW_ROOT and the folder $ZUKUNFT_GIT_DIR by hand if they are not needed any more."
+        stopInstall "$WWW_ROOT is not empty or $ZUKUNFT_GIT_DIR exists, so nothing is changed."
     fi
 }
 
 # TODO Prio 3 add other linux distributions such as Fedora
 updateDebian() {
-    echo -e "\n${GREEN}Updating debian...${NC}"
+    show "\n${GREEN}Updating debian...${NC}"
 
     # Update Debian; two commands, because bash counts no failed command before &&
-    apt-get update
-    apt-get upgrade
-
-    # make sure that git is installed
-    apt-get install -y git
+    aptGet update
+    local plan upgrades
+    # not by aptGet, because its error would not be counted within $( )
+    if ! plan=$(LC_ALL=C.UTF-8 apt-get -s upgrade); then
+        showLogEnd
+        showError "apt-get -s upgrade cannot list the upgrades, so the installed packages of debian are not upgraded"
+        return
+    fi
+    upgrades=$(awk '/^Inst / {sum++} END {print sum + 0}' <<< "$plan")
+    # asked here, because the log would hide the question of apt-get
+    if [[ "$upgrades" -gt 0 && "$(askChoice "upgrade $upgrades installed packages of debian" yes no)" == "yes" ]]; then
+        aptGet upgrade -y
+    fi
 }
 
 # $1 the postgres user, its password by stdin; creates the user only on the first install, because a second install keeps
 # it, so creating it again would fail; else sets the password, so that the pod can log in also if it has changed, like
 # the ansible role does
 setPostgresUser() {
-    local password
+    local password quote="'"
     read -r password
+    # sql reads a doubled quote as one
+    password="${password//$quote/$quote$quote}"
     local user_query="SELECT 1 FROM pg_roles WHERE rolname = '$1'"
     local user_found
     user_found=$(sudo -u postgres psql -d postgres -U postgres -tAc "$user_query")
     # the password by stdin, because the parameters of a command are visible for every user in ps; ON_ERROR_STOP for
-    # the exit code 1 on an error like -c
+    # the exit code 1 on an error like -c; terse, because psql would else repeat the line with the password in the log
     if [[ "$user_found" != "1" ]]; then
-        sudo -u postgres psql -d postgres -U postgres -v ON_ERROR_STOP=1 <<< "CREATE USER $1 WITH PASSWORD '$password';"
+        sudo -u postgres psql -d postgres -U postgres -v ON_ERROR_STOP=1 -v VERBOSITY=terse \
+            <<< "CREATE USER $1 WITH PASSWORD '$password';"
     else
-        sudo -u postgres psql -d postgres -U postgres -v ON_ERROR_STOP=1 <<< "ALTER USER $1 WITH PASSWORD '$password';"
+        sudo -u postgres psql -d postgres -U postgres -v ON_ERROR_STOP=1 -v VERBOSITY=terse \
+            <<< "ALTER USER $1 WITH PASSWORD '$password';"
     fi
 }
 
@@ -301,12 +655,35 @@ writeDbSetupEnv() {
     printf 'PGSQL_SETUP_USERNAME=%s\nPGSQL_SETUP_PASSWORD=%s\n' "$1" "$(openssl rand -hex 32)" > "$DB_SETUP_ENV"
 }
 
+# an existing database may have user data, so only dev recreates it; else stop before any change of the database server,
+# also if the question fails
+checkDatabase() {
+    if [[ "$ENV" != "dev" ]]; then
+        local db_query="SELECT count(*) FROM pg_database WHERE datname = '$PGSQL_DATABASE'"
+        local db_count
+        db_count=$(sudo -u postgres psql -d postgres -U postgres -tAc "$db_query")
+        if [[ "$db_count" != "0" ]]; then
+            show "Only with ENV=dev the database is recreated; remove it by hand if it is really not needed any more."
+            stopInstall "The database $PGSQL_DATABASE exists or cannot be checked, so the database server is not changed."
+        fi
+    fi
+}
+
+# already before the download, so that the web root stays empty for the next try; installAndConfigurePostgresql checks
+# also a database server that is not yet installed or started
+checkRunningDatabase() {
+    if systemctl is-active --quiet postgresql; then
+        checkDatabase
+    fi
+}
+
 installAndConfigurePostgresql() {
-    echo -e "\n${GREEN}Installing postgres ...${NC}"
+    show "\n${GREEN}Installing postgres ...${NC}"
 
     # Install postgres
     # TODO Prio 2 check if postgres is already installed and if yes request the user and password once to create a zukunft user and a db
-    apt-get install -y postgresql postgresql-contrib
+    aptGet install -y postgresql postgresql-contrib
+    rememberPackages
 
     # Initialize database
     # TODO Prio 1 if no password is given just create on and write it to the .env secrets
@@ -314,19 +691,9 @@ installAndConfigurePostgresql() {
     # TODO Prio 2 add postgres admin username and password if postgres is ready running and the standard user name is changed
     # TODO Prio 1 secure the standard postgres user name after install
 
-    # an existing database may have user data, so only dev recreates it; else stop before any change of the database
-    # server, also if the question fails
-    if [[ "$ENV" != "dev" ]]; then
-        local db_query="SELECT count(*) FROM pg_database WHERE datname = '$PGSQL_DATABASE'"
-        local db_count
-        db_count=$(sudo -u postgres psql -d postgres -U postgres -tAc "$db_query")
-        if [[ "$db_count" != "0" ]]; then
-            echo -e "${RED}The database $PGSQL_DATABASE exists or cannot be checked, so nothing is changed.${NC}"
-            echo "Only with ENV=dev it is recreated; remove the database by hand if it is really not needed any more."
-            exit 1
-        fi
-    fi
+    checkDatabase
 
+    rememberPod "DB=postgres" "DATABASE=$PGSQL_DATABASE" "DB_USER=$PGSQL_USERNAME"
     setPostgresUser "$PGSQL_USERNAME" <<< "$PGSQL_PASSWORD"
     # outside dev the tables belong to an own user, whose password only root can read, so that a bug of the program can
     # never drop or change a table; the setup gives the user of the pod its rights (db_grants.sql)
@@ -361,13 +728,14 @@ installAndConfigurePostgresql() {
 
 # TODO Prio 3 add a nginx based installation
 installAndConfigureApache() {
-    echo -e "\n${GREEN}Installing Apache...${NC}"
+    show "\n${GREEN}Installing Apache...${NC}"
 
     # Install Apache
-    apt-get install -y apache2
+    aptGet install -y apache2
+    rememberPackages
 
     # the rules of the ansible role, because with the AllowOverride None of Debian apache ignores the .htaccess files
-    # e.g. the 404 of /cache/ and /server_admin/; the template is in the checkout from which install.sh runs
+    # e.g. the 404 of /cache/ and /server_admin/; the template is in the web root, the current folder since downloadProgram
     sed "s#{{ zukunft_www_root }}#${WWW_ROOT%/}#g" deploy/ansible/roles/zukunft/templates/apache_zukunft.conf.j2 \
         > /etc/apache2/conf-available/zukunft.conf
     a2enconf zukunft
@@ -380,32 +748,27 @@ installAndConfigureApache() {
 }
 
 installAndConfigurePhp() {
-    echo -e "\n${GREEN}Installing PHP ...${NC}"
+    show "\n${GREEN}Installing PHP ...${NC}"
 
-    # Install PHP
-    apt-get install -y php
-    apt-get install -y php-pgsql
-    apt-get install -y php-yaml
-    apt-get install -y php-curl
-    apt-get install -y php-xml
-    apt-get install -y php-json
-    # the others of the ansible role (zukunft_packages), e.g. the mb_ functions and the zip of the XBRL import
-    apt-get install -y php-cli
-    apt-get install -y php-mysql
-    apt-get install -y php-mbstring
-    apt-get install -y php-zip
+    # the php packages of the ansible role (zukunft_packages)
+    aptGet install -y libapache2-mod-php php-cli php-pgsql php-mysql php-yaml php-curl php-xml php-mbstring php-zip
+    rememberPackages
 
     PHP_VERSION=$(php -r 'echo PHP_VERSION;' | cut -d. -f1,2)
     if [[ "$PHP_VERSION" != "8.4" ]]; then
-        echo -e "${RED}PHP 8.4 is required, found $PHP_VERSION${NC}"
-        exit 1
+        stopInstall "PHP 8.4 is required, found $PHP_VERSION"
     fi
     echo -e "Installed PHP: \n$(php --version)"
     sleep 3
 }
 
-downloadZukunft() {
-    echo -e "\n${GREEN}Download selected zukunft.com branch ...${NC}"
+cloneZukunft() {
+    show "\n${GREEN}Download selected zukunft.com branch ...${NC}"
+
+    # the page of the apache package, because git clones only into an empty folder
+    if cmp -s "${WWW_ROOT%/}/index.html" "$APACHE_DEFAULT_PAGE"; then
+        rm "${WWW_ROOT%/}/index.html"
+    fi
 
     # switch later to something like git://git.zukunft.com/zukunft.git
     # keep the git repository (objects + full history) OUT of the web root: with
@@ -413,12 +776,43 @@ downloadZukunft() {
     # one-line file pointing at $ZUKUNFT_GIT_DIR, so /.git/* cannot be downloaded
     # while "git -C $WWW_ROOT pull|checkout" (used by the update-program flow)
     # still works
-    git clone -b "$BRANCH" --separate-git-dir="$ZUKUNFT_GIT_DIR" https://github.com/zukunft/zukunft.com "$WWW_ROOT/"
+    if ! LC_ALL=C.UTF-8 git clone -b "$BRANCH" --separate-git-dir="$ZUKUNFT_GIT_DIR" "$REPO_URL" "$WWW_ROOT/"; then
+        showLogEnd
+        stopInstall "\nbranch $BRANCH of zukunft.com cannot be cloned to $WWW_ROOT, see the message of git above"
+    fi
+}
+
+# before the login passwords of the .env are blanked and before the steps that need the database
+stopAfterFailedReset() {
+    if [[ "$LAST_EXIT_CODE" -ne 0 ]]; then
+        stopInstall "\nthe database $PGSQL_DATABASE has not been set up, see the message of reset_db.php above"
+    fi
+}
+
+# $1 the .env of a pod whose initial users exist in the database with a bcrypt-hashed password, so the cleartext login
+# passwords are no longer needed; blank them so that reading the .env cannot recover a working login. the db connection
+# passwords are kept - the app needs them - and the passwords of the database admin, which a later setup of the database
+# e.g. with DB_SETUP=true needs.
+# ZUKUNFT_ALLOW_SETUP is blanked too so that http/setup.php refuses after the initial setup and DB_SETUP is switched off,
+# because the setup of the web user cannot do it: only root writes the folder of the .env
+blankLogins() {
+    local blanked
+    blanked=$(sed -E -e 's/^(ADMIN_PW|CO_ADMIN_PW|USER_PW|CO_USER_PW|ZUKUNFT_ALLOW_SETUP)=.*/\1=/' \
+        -e 's/^DB_SETUP=.*/DB_SETUP=false/' "$1")
+    # into the same file and not by sed -i, because docker has mounted the file and would else keep the old one
+    if [[ -z "$blanked" ]] || ! printf '%s\n' "$blanked" > "$1"; then
+        showError "the login passwords cannot be removed from $1, so remove them by hand"
+    fi
+}
+
+# the .env above the web root and the files that the web user may write
+prepareWwwRoot() {
+    keepEnv "${WWW_ROOT%/}/../.env" "${WWW_ROOT%/}/../.env" "$ENV_FILE"
     # copy the .env with the secrets to one level above the web root, not into it, so it can never
     # be served even if the web server ever ignores the .htaccess rules; env.php reads it from there
     # (see env.php). being outside the git working tree it also survives the git-based program update
     # readable for the web user, but not for the other users of the server
-    install -m 0640 -o root -g "$WEB_USER" "$CURRENT_DIR/zukunft.com/.env" "${WWW_ROOT%/}/../.env"
+    install -m 0640 -o root -g "$WEB_USER" "$ENV_FILE" "${WWW_ROOT%/}/../.env"
     # like the ansible role, because the clone of root leaves the cache folder (paths::CACHE) to root, so the web user
     # could not write e.g. the config and the known phrases; install -d also sets the owner of the existing folder
     install -d -o "$WEB_USER" -g "$WEB_USER" -m 0750 "${WWW_ROOT%/}/cache"
@@ -437,7 +831,7 @@ downloadZukunft() {
 }
 
 installZukunft() {
-    echo -e "\n${GREEN}Installing zukunft.com ...${NC}"
+    show "\n${GREEN}Installing zukunft.com ...${NC}"
 
     # force to reread to www root ?
     systemctl restart apache2
@@ -451,31 +845,26 @@ installZukunft() {
     fi
     runAndCountErrors runPhp "$WWW_ROOT/test/reset_db.php"
     unset PGSQL_SETUP_USERNAME PGSQL_SETUP_PASSWORD
+    stopAfterFailedReset
 
-    # the initial users now exist in the database with a bcrypt-hashed password, so the cleartext
-    # login passwords in the deployed .env are no longer needed; blank them so that reading the .env
-    # cannot recover a working login. the db connection passwords are kept - the app needs them - and the
-    # passwords of the database admin, which a later setup of the database e.g. with DB_SETUP=true needs.
-    # ZUKUNFT_ALLOW_SETUP is blanked too so that http/setup.php refuses after the initial setup
-    sed -i -E 's/^(ADMIN_PW|CO_ADMIN_PW|USER_PW|CO_USER_PW|ZUKUNFT_ALLOW_SETUP)=.*/\1=/' "${WWW_ROOT%/}/../.env"
-    # the setup of the web user cannot switch its flag off, because only root writes the folder of the .env
-    sed -i 's/^DB_SETUP=.*/DB_SETUP=false/' "${WWW_ROOT%/}/../.env"
+    blankLogins "${WWW_ROOT%/}/../.env"
 
     # TODO Prio 1 fix the errors on the first run that are caused e.g. by the missing db rows
-
-    cd "$CURRENT_DIR" || exit
-
-    # TODO Prio 3 maybe remove to git clone in the local folder to avoid confusion
-    #      this maybe depending on the update and upgrade process
-    #      e.g. if this is done via git clone to the webserver folder
-    #      and how the .env file can be kept
-    rm -rf zukunft.com
 
     sleep 3
 }
 
+# $1 a file of the server admin page, $2 what the web user may do with it e.g. "edit the IP whitelist in"
+giveToWebUser() {
+    if chown "$WEB_USER":"$WEB_USER" "$1" && chmod 0644 "$1"; then
+        echo -e "${GREEN}$WEB_USER may now $2 $1${NC}"
+    else
+        showError "$WEB_USER cannot $2 $1"
+    fi
+}
+
 configureServerAdmin() {
-    echo -e "\n${GREEN}Configuring the server admin page ...${NC}"
+    show "\n${GREEN}Configuring the server admin page ...${NC}"
 
     WEB_USER="${WEB_USER:-www-data}"
     ADMIN_SCRIPT="$WWW_ROOT/script/server_admin.sh"
@@ -487,7 +876,9 @@ configureServerAdmin() {
     # the admin page runs the update as root, but the web root belongs to another user,
     # so without this git would reject the repo with "detected dubious ownership"
     # --system (/etc/gitconfig) not --global, because sudo may keep the caller HOME
-    git config --system --add safe.directory "$WWW_ROOT"
+    if ! git config --system --get-all safe.directory | grep -qxF "$WWW_ROOT"; then
+        git config --system --add safe.directory "$WWW_ROOT"
+    fi
 
     # the same rule as update.sh renews on each update of the program
     source "$WWW_ROOT/script/admin_sudoers.sh"
@@ -509,9 +900,7 @@ configureServerAdmin() {
     if [ ! -f "$STATE_FILE" ]; then
         cp "$WWW_ROOT/server_admin/state.json.example" "$STATE_FILE"
     fi
-    chown "$WEB_USER":"$WEB_USER" "$STATE_FILE"
-    chmod 0644 "$STATE_FILE"
-    echo -e "${GREEN}$WEB_USER may now toggle the whitelist state in $STATE_FILE${NC}"
+    giveToWebUser "$STATE_FILE" "toggle the whitelist state in"
 
     # the admin page also edits the IP whitelist (server_admin/ip_whitelist.txt) via a text field; it
     # is only a DDoS pre-filter, not a hard security boundary (see server_admin/README.md), so hand the
@@ -521,15 +910,13 @@ configureServerAdmin() {
     if [ ! -f "$IP_WL_FILE" ]; then
         cp "$WWW_ROOT/server_admin/ip_whitelist.txt.example" "$IP_WL_FILE"
     fi
-    chown "$WEB_USER":"$WEB_USER" "$IP_WL_FILE"
-    chmod 0644 "$IP_WL_FILE"
-    echo -e "${GREEN}$WEB_USER may now edit the IP whitelist in $IP_WL_FILE${NC}"
+    giveToWebUser "$IP_WL_FILE" "edit the IP whitelist in"
 
     sleep 3
 }
 
 testZukunft() {
-    echo -e "\n${GREEN}Test zukunft.com ...${NC}"
+    show "\n${GREEN}Test zukunft.com ...${NC}"
 
     # like the ansible role never on prod, because the tests write test rows
     if [[ "$ENV" != "prod" ]]; then
@@ -548,7 +935,7 @@ testZukunft() {
 
 # the same steps as the end of the ansible role (deploy/ansible/roles/zukunft/tasks/main.yml)
 loadZukunft() {
-    echo -e "\n${GREEN}Load the full initial setup data of zukunft.com ...${NC}"
+    show "\n${GREEN}Load the full initial setup data of zukunft.com ...${NC}"
 
     # the full load runs the tests without the database read and write tests again and imports
     # the sample data e.g. the base data of the start page, so like the ansible role never on prod
@@ -570,18 +957,23 @@ loadZukunft() {
 # install the systemd service and timer that run the backend jobs (cache refresh sweep and
 # database cleanup) once per minute; run after testZukunft so the first job hits a stable database
 installBackendJobScheduler() {
-    echo -e "\n${GREEN}Installing the backend job scheduler ...${NC}"
+    show "\n${GREEN}Installing the backend job scheduler ...${NC}"
 
     # the scheduler needs a booted systemd; fail clearly instead of silently skipping
     # (e.g. inside a container that has systemctl but no running systemd)
     if ! command -v systemctl > /dev/null 2>&1 || [ ! -d /run/systemd/system ]; then
-        echo -e "\n${RED}systemd is not available (e.g. inside a container); cannot install the zukunft-jobs timer${NC}"
-        exit 1
+        stopInstall "\nsystemd is not available (e.g. inside a container); cannot install the zukunft-jobs timer"
     fi
 
     WEB_USER="${WEB_USER:-www-data}"
     UNIT_SRC="$WWW_ROOT/deploy/systemd"
     UNIT_DST="/etc/systemd/system"
+
+    # sed would else leave an empty unit
+    if [[ ! -f "$UNIT_SRC/zukunft-jobs.service" ]]; then
+        showError "$UNIT_SRC/zukunft-jobs.service is missing, so the backend jobs do not run"
+        return
+    fi
 
     # copy the units, substituting the web root and the web user of this pod so a non-default
     # WWW_ROOT / WEB_USER still matches; overwriting an existing unit keeps the step idempotent
@@ -593,9 +985,11 @@ installBackendJobScheduler() {
 
     # load the new units and enable and start the timer; both commands are safe to repeat
     systemctl daemon-reload
-    systemctl enable --now zukunft-jobs.timer
-
-    echo -e "${GREEN}zukunft-jobs.timer enabled; check with 'systemctl status zukunft-jobs.timer' and 'journalctl -u zukunft-jobs'${NC}"
+    if systemctl enable --now zukunft-jobs.timer; then
+        echo -e "${GREEN}zukunft-jobs.timer enabled; check with 'systemctl status zukunft-jobs.timer' and 'journalctl -u zukunft-jobs'${NC}"
+    else
+        showError "zukunft-jobs.timer cannot be enabled, so the backend jobs do not run"
+    fi
 
     sleep 3
 }
@@ -604,9 +998,9 @@ installBackendJobScheduler() {
 # so that the result of the install names e.g. a view with another id than the pinned one, and then the check of its
 # pages by http GET without a form, after the check of the database, because a page call may write e.g. the page cache
 testInstallation() {
-    echo -e "\n${GREEN}Check the installed zukunft.com ...${NC}"
+    show "\n${GREEN}Check the installed zukunft.com ...${NC}"
 
-    # in docker like the reset of the database; installZukunftInDocker has changed to the web root for docker compose
+    # in docker like the reset of the database; downloadProgram has changed to the web root for docker compose
     if [[ "$OS" == "docker" ]]; then
         runAndCountErrors docker compose exec -u www-data app php test/test_installation.php
         # inside the container the pod answers on localhost and not on the port of the host of THIS_URL
@@ -620,35 +1014,33 @@ testInstallation() {
 }
 
 installZukunftInDocker() {
-    echo -e "\n${GREEN}Installing zukunft.com in docker ...${NC}"
-
-    # switch later to something like git://git.zukunft.com/zukunft.git
-    # keep .git out of the web root, see downloadZukunft above
-    git clone -b "$BRANCH" --separate-git-dir="$ZUKUNFT_GIT_DIR" https://github.com/zukunft/zukunft.com "$WWW_ROOT/"
-
-    cd "$WWW_ROOT" || exit
+    show "\n${GREEN}Installing zukunft.com in docker ...${NC}"
 
     # before the start, because docker would else create a folder for the mount of the missing .env
-    local env_file="$CURRENT_DIR/zukunft.com/.env"
+    local env_file="$ENV_FILE"
     if [ ! -f "$env_file" ]; then
-        echo -e "${RED}$env_file is missing, so the container cannot read its settings${NC}"
-        exit 1
+        stopInstall "$env_file is missing, so the container cannot read its settings"
     fi
     # read-only mounted for the php of the container, which runs as its www-data with the group id 33
     install -m 0640 -o root -g 33 "$env_file" .env
 
-    echo -e "\n${GREEN}Building docker images ...${NC}"
+    show "\n${GREEN}Building docker images ...${NC}"
 
+    rememberPod "DB=postgres" "DATABASE=$PGSQL_DATABASE" "DB_USER=$PGSQL_USERNAME"
     # without the job runner, which starts after the setup of the database like the timer of installBackendJobScheduler
     docker compose up -d --build --scale jobs=0
 
-    # like downloadZukunft, in the container, because the php of the container runs as its www-data
+    # like prepareWwwRoot, in the container, because the php of the container runs as its www-data
     docker compose exec app install -d -o www-data -g www-data -m 0750 cache
     docker compose exec app install -m 0640 -o www-data -g www-data /dev/null error.log
 
-    echo -e "\n${GREEN}Resetting database ...${NC}"
+    show "\n${GREEN}Resetting database ...${NC}"
 
+    # the first start of postgres takes some seconds; by localhost, because its setup answers only on the socket
+    docker compose exec db timeout 60 sh -c 'until pg_isready -q -h localhost; do sleep 1; done'
     runAndCountErrors docker compose exec -u www-data app php test/reset_db.php
+    stopAfterFailedReset
+    blankLogins .env
 
     # like loadZukunft: the full load runs the tests again, so never on prod, and the pinned pages as the last change
     if [[ "$ENV" != "prod" ]]; then
@@ -663,20 +1055,19 @@ installZukunftInDocker() {
 # the ansible of Debian with the collections in the versions that the role needs (deploy/ansible/requirements.yml)
 # and php for the hash of the server admin password of set_env.sh
 installAnsible() {
-    echo -e "\n${GREEN}Installing ansible ...${NC}"
+    show "\n${GREEN}Installing ansible ...${NC}"
 
-    apt-get update
-    apt-get install -y ansible php-cli
+    aptGet install -y ansible php-cli
+    rememberPackages
     ansible-galaxy collection install -r deploy/ansible/requirements.yml
 }
 
 # the ansible role installs the pod with the values of the .env: on this server without a host parameter, else from
 # this server by ssh on the given host; the passwords go only to the vault, never to the inventory
 runAnsible() {
-    echo -e "\n${GREEN}Installing zukunft.com with ansible ...${NC}"
+    show "\n${GREEN}Installing zukunft.com with ansible ...${NC}"
 
-    source script/set_env.sh
-    if ! checkAnsibleEnv .env; then
+    if ! onTerminal checkAnsibleEnv .env; then
         exit 1
     fi
     local playbook
@@ -686,6 +1077,11 @@ runAnsible() {
     writeVault .env "$ANSIBLE_VAULT"
     runAndCountErrors ansible-playbook -i "$ANSIBLE_INVENTORY" -e "@$ANSIBLE_VARS" -e "@$ANSIBLE_VAULT" \
         "$ANSIBLE_DIR/$playbook.yml"
+    # like the role in the .env of the pod; after an error both files keep the logins for the next try
+    if [[ "$LAST_EXIT_CODE" -eq 0 ]]; then
+        blankLogins .env
+        writeVault .env "$ANSIBLE_VAULT"
+    fi
 }
 
 # ------------------------------------------

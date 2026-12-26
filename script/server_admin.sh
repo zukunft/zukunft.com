@@ -135,11 +135,6 @@ update_program() {
     else
         die "update.sh not found or not executable"
     fi
-    if command -v composer >/dev/null 2>&1; then
-        log "installing composer dependencies ..."
-        # as root, so that the web user cannot change the code of vendor, but without the plugins and scripts of the packages
-        composer install --no-dev --no-interaction --prefer-dist --no-plugins --no-scripts
-    fi
     # the new program may need changed tables, which no page request creates
     web_user
     log "upgrading database ..."

@@ -105,13 +105,22 @@ systemd `certbot.timer` of the Debian package.
 
 ## install by script/install.sh
 
-`script/install.sh ansible`, started as root in the parent folder of the clone, installs ansible and the collections,
-asks with `script/set_env.sh` for the placeholders of a new `.env` e.g. `THIS_URL`, writes `install_inventory.ini`,
+`script/install.sh ansible`, started as root, clones the program to the folder `zukunft.com` beside it if this folder does
+not exist, installs ansible and the collections, asks for the settings of a new `.env` e.g. `THIS_URL`, writes `install_inventory.ini`,
 `install_vars.yml` and `install_vault.yml` (ignored by git) from the `.env` and runs `test.yml` (`prod.yml` for
 `ENV=prod`) as a first install, which recreates an existing database only with `ENV=dev` and else stops if the database
 has tables, with the tests and the full load except on prod.
 Without a host it installs the pod on this server; with e.g. `--host=pod.example.org` on that server by ssh as root.
-The passwords are only in `install_vault.yml` (mode 0600), never in the inventory.
+The passwords are only in `zukunft.com/.env` and `install_vault.yml` (mode 0600), never in the inventory. After an install
+without error both keep no login password, only the hash of the server admin password.
+
+## uninstall
+
+The role writes the same lists as `script/install.sh`, so `script/uninstall.sh`, started on the server of the pod, removes
+its packages and files ([uninstall](../../docs/install.md#uninstall)). It keeps the certificate of certbot and the `ServerName`
+and the redirect in `/etc/apache2/sites-available/000-default.conf`. On the computer that has run
+`script/install.sh ansible` for another server it removes only the packages that this install has added there e.g. ansible
+and its `install.log`.
 
 ## first install
 
@@ -120,9 +129,10 @@ ansible-playbook -i inventory.ini test.yml --ask-vault-pass -e zukunft_initial_i
 ```
 
 With `zukunft_initial_install` the role writes the `.env` one level above the docroot
-(`/var/www/.env`), creates the tables and the initial users with `test/reset_db.php` and blanks
-the one-time login passwords in the `.env` again. It stops if the database already has tables,
-because a recreate removes all its data; with `zukunft_env: dev` add `-e zukunft_reset_existing_db=true` to recreate
+(`/var/www/.env`, a replaced one is kept beside it as a copy that only root can read), creates the tables and
+the initial users with `test/reset_db.php` and blanks the one-time login passwords in the `.env` again.
+It stops if the database already has tables, because a recreate removes all its data; with
+`zukunft_env: dev` add `-e zukunft_reset_existing_db=true` to recreate
 a database on purpose (the role refuses it for prod and test), which then drops all tables (postgres)
 or the database (mariadb) before `reset_db.php` lets the db check set it up again. As the last step
 that changes the pod it writes the start pages e.g. `index_de.html` and the short urls
