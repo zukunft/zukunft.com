@@ -46,7 +46,9 @@ with 3 error(s)", which counts the failed steps and the "test errors" and "inter
 the tests, because the test scripts end without an error code; the lines with ERROR or in red above name them.
 
 `script/install.sh` shows only its steps, the questions and the errors with the last lines of their output and repeats the
-errors in its last message, a failed command with its line in the script. The complete output is in
+errors in its last message, a failed command with its line in the script. Every 10 seconds it updates one line with the time
+since the last message and the last line of the output; ansible writes the output of a script only at its end, so until then
+this line has the name of the task. The complete output is in
 `/var/log/zukunft/install.log`, which only root can read and which a further install continues.
 
 Only a dev pod can reset its database: a reset needs `ENV=dev` in the `.env` and `dev` in the row `environment` of the
@@ -56,6 +58,18 @@ prod pod no test script runs that writes test rows.
 
 `script/install.sh` also stops before any change if `WWW_ROOT` has other files than the default page of apache or if
 `ZUKUNFT_GIT_DIR` exists, also on a dev pod.
+
+If it finds the `.env` and the program of an installed pod, it asks first:
+
+- `upgrade` (default): runs `script/server_admin.sh update-program`, in docker the steps of
+  [Docker](#docker-installation), and then the check of the pod. All data and settings are kept. A pod whose install has
+  stopped needs a `reinstall`
+- `reinstall`: asks all questions of a new install with the values of the `.env` as default, an empty answer also keeps an
+  existing password. Then it starts `uninstall.sh --with-data`, which asks for the name of the database before it removes
+  the pod with all its data, and installs the pod again. The `.env` is kept. Without
+  `/var/lib/zukunft/installed_pod` it stops, because it does not know what to remove
+
+With `--host` there is no such question and the `.env` of the checkout beside `install.sh` is used as it is.
 
 To install this version 0.0.3 use a LAPP or (LAMP for MySQL) server (https://wiki.debian.org/LaMp) and
 1) copy all files to the www root path (e.g. /var/www/html/)
@@ -95,8 +109,9 @@ The install writes from its first step on what may be removed:
 | the database (in docker its volume), `<name>_old` of `copy_prod_db.sh` and the database users | kept | removed |
 | the `.env` and `/etc/zukunft/db_setup.env` | kept | removed |
 
-`--with-data` needs the name of the database as confirmation and cannot be undone without a backup. The next install uses a
-kept `.env`; with `ENV=dev` it recreates the kept database, else it stops because the database exists.
+`--with-data` needs the name of the database as confirmation and cannot be undone without a backup. The next install uses the
+values of a kept `.env` as default; from a dev to a dev pod it recreates the kept database, else it stops because the
+database exists.
 
 Always kept are `sudo`, a web root that is not the program of the install, the copies of a replaced `.env`, the files of the
 import of 0.0.2 and the settings of the removed packages in `/etc`.
@@ -121,11 +136,13 @@ initial users have been created (they are stored bcrypt-hashed in the database);
 connection passwords are kept because the app needs them, and the database admin passwords for a later setup
 of the database e.g. with `DB_SETUP=true`.
 
-`install.sh` starts with the first `.env` that it finds and names it: the one above the web root, the one in the web root,
-then the one of a checkout beside `install.sh` (`zukunft.com/.env`); with `--host` only the one of the checkout. The missing keys are added from `.env.example`,
-but never `OS`, `DB`, `ENV`, `BRANCH` and `ZUKUNFT_ALLOW_SETUP`, because e.g. `ENV=dev` would recreate the database of a
-prod pod. Before a `.env` is replaced it is copied to e.g. `/var/www/.env.2026-12-31_235959`, which only root can read;
-remove the copy by hand if its passwords are not needed any more.
+`install.sh` starts with the first `.env` that it finds and names it: the one of the installed pod
+(`/var/lib/zukunft/installed_pod`), the one above the web root, the one in the web root, then the one of a checkout beside
+`install.sh` (`zukunft.com/.env`); with `--host` only the one of the checkout. The missing keys are added from
+`.env.example`, but by `set_env.sh` never `OS`, `DB`, `ENV`, `BRANCH` and `ZUKUNFT_ALLOW_SETUP`, because e.g. `ENV=dev`
+would recreate the database of a prod pod. Before a `.env` is replaced it is copied to e.g.
+`/var/www/.env.2026-12-31_235959`, which only root can read; remove the copy by hand if its passwords are not needed any
+more.
 
 `install.sh` needs no other file: it clones the program directly to `WWW_ROOT`, for `ansible` to the folder `zukunft.com`
 beside it. As its last message it repeats the settings with the created passwords in clear text, also after a stop. The

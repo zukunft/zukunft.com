@@ -17,8 +17,12 @@ ERRORS=0
 FINISHED=false
 # the failed commands and steps, which the last message repeats
 FAILURES=""
-# the complete output, only readable for root; the terminal shows only the steps, the questions and the errors
+# the complete output, only readable for root; the terminal shows only the steps, their progress, the questions and the
+# errors
 LOG_FILE="/var/log/zukunft/install.log"
+# the seconds between two updates of the progress and the process that shows it
+PROGRESS_SECONDS=10
+PROGRESS_PID=""
 # the file descriptor of the terminal for the questions, 3 as soon as the output goes to the log (startLog)
 TERMINAL=2
 # the lines of the log up to the last message on the terminal
@@ -37,8 +41,13 @@ REPO_URL="https://github.com/zukunft/zukunft.com"
 DEFAULT_WWW_ROOT="/var/www/html"
 DEFAULT_GIT_DIR="/var/lib/zukunft.git"
 DEFAULT_DATABASE="zukunft"
-# the .env of an earlier install, empty for a new pod
+# "upgrade" if the admin selects it for an installed pod
+ACTION="installation"
+# the .env of an earlier install, empty for a new pod, and its environment
 BASE_ENV=""
+INSTALLED_ENV=""
+# the copy of the .env during the uninstall of a reinstall
+ENV_COPY=""
 # the .env of this install and its folder that only root can read
 ENV_FILE=""
 ENV_DIR=""
@@ -66,11 +75,18 @@ main() {
     countErrors
     parseArguments "$@"
     findExistingEnv
+    askExistingPod
+    if [[ "$ACTION" == "upgrade" ]]; then
+        upgradePod
+        FINISHED=true
+        return
+    fi
     askSettings
 
     checkEnv
     checkOs
     checkDb
+    removeExistingPod
 
     if [[ "$ANSIBLE" == true ]]; then
         downloadProgram
@@ -134,6 +150,8 @@ displayIntro() {
     echo "This script will install a debian based LAPP stack and a zukunft.com pod"
     printf "\n"
     echo "and only for the environment dev it will recreate the zukunft database if it exists, else it stops then"
+    printf "\n"
+    echo "If a pod is installed already, it asks whether to upgrade or to reinstall it"
     printf "\n\n"
     read -rp "Press enter to continue or CTRL+C to exit and keep the database named zukunft"
 }
@@ -153,26 +171,64 @@ startLog() {
         stopInstall "the log $LOG_FILE cannot be written"
     fi
     echo -e "\nThe complete output is in $LOG_FILE, to follow it use in another terminal: sudo tail -f $LOG_FILE"
-    echo "Except on prod each run of the tests and the load of the data take about an hour."
     exec 3>&1 >> "$LOG_FILE" 2>&1
     TERMINAL=3
     echo -e "\ninstall.sh started at $(date)"
     SHOWN_LINES=$(wc -l < "$LOG_FILE")
+    startProgress
+}
+
+# from now on the progress on the terminal, until the next message or question
+startProgress() {
+    if [[ "$TERMINAL" == 3 ]]; then
+        showProgress &
+        PROGRESS_PID=$!
+    fi
+}
+
+stopProgress() {
+    if [[ -n "$PROGRESS_PID" ]]; then
+        kill "$PROGRESS_PID" 2> /dev/null || true
+        # so that no late update is behind the next message
+        wait "$PROGRESS_PID" 2> /dev/null || true
+        PROGRESS_PID=""
+        printf '\r\033[K' >&3
+    fi
+}
+
+# the time since the last message and the last line of the log, which each update overwrites
+showProgress() {
+    local start=$SECONDS took line
+    # not longer than install.sh; the sleep without the terminal, because it ends later than a stop
+    while command sleep "$PROGRESS_SECONDS" 3>&- && kill -0 $$ 2> /dev/null; do
+        took=$((SECONDS - start))
+        # the \r e.g. of the progress of apt as a line and without the colors
+        line=$(tail -n 5 "$LOG_FILE" | tr '\r' '\n' | sed 's/\x1b\[[0-9;?]*[A-Za-z]//g' | tr -d '\000-\011\013-\037' \
+            | grep . | tail -n 1)
+        # ?7l cuts the line at the width of the terminal, because only one line can be overwritten
+        printf '\r\033[K\033[?7l%d:%02d %s\033[?7h' $((took / 60)) $((took % 60)) "${line:0:200}" >&3
+    done
 }
 
 # $1 a step or a message that the admin should see, written to the terminal and to the log
 show() {
     echo -e "$1"
     if [[ "$TERMINAL" == 3 ]]; then
+        stopProgress
         echo -e "$1" >&3
         SHOWN_LINES=$(wc -l < "$LOG_FILE")
+        startProgress
     fi
 }
 
 # $@ a command that asks the admin; never in the log, because it may show a setting of the .env
 onTerminal() {
     if [[ "$TERMINAL" == 3 ]]; then
-        "$@" >&3 2>&3
+        local exit_code=0
+        stopProgress
+        "$@" >&3 2>&3 || exit_code=$?
+        startProgress
+        return "$exit_code"
     else
         "$@"
     fi
@@ -181,6 +237,7 @@ onTerminal() {
 # the last lines of the log since the last step on the terminal, because they name the reason of an error
 showLogEnd() {
     if [[ "$TERMINAL" == 3 ]]; then
+        stopProgress
         tail -n "+$((SHOWN_LINES + 1))" "$LOG_FILE" | tail -n 10 >&3
     fi
 }
@@ -241,6 +298,7 @@ runAndCountErrors() {
         /installation finished with [0-9]+ error/ {sum += $(NF - 1)} END {print sum + 0}' "$php_log")
     if [[ "$reported" -gt 0 ]]; then
         if [[ "$TERMINAL" == 3 ]]; then
+            stopProgress
             grep -m 10 '^ERROR' "$php_log" >&3 || true
         fi
         showError "$reported error(s) in the output of $*" "$reported"
@@ -279,20 +337,22 @@ showSettings() {
 
 # the last message of the install, also after a stop, so that the admin knows whether to look for an error above
 showResult() {
+    stopProgress
     if [[ -n "$ENV_DIR" ]]; then
         rm -rf "$ENV_DIR"
     fi
-    # e.g. after a CTRL+C during an apt-get install
+    # e.g. after a CTRL+C during the uninstall or an apt-get install
+    restoreEnv
     rememberPackages
     local result
     if [[ "$FINISHED" != true ]]; then
         # e.g. the exit without PHP 8.4 or a CTRL+C
         ERRORS=$((ERRORS + 1))
-        result="${RED}zukunft.com installation stopped with $ERRORS error(s)${NC}"
+        result="${RED}zukunft.com $ACTION stopped with $ERRORS error(s)${NC}"
     elif [[ "$ERRORS" -eq 0 ]]; then
-        result="${GREEN}zukunft.com installation finished successfully${NC}"
+        result="${GREEN}zukunft.com $ACTION finished successfully${NC}"
     else
-        result="${RED}zukunft.com installation finished with $ERRORS error(s)${NC}"
+        result="${RED}zukunft.com $ACTION finished with $ERRORS error(s)${NC}"
     fi
     if [[ "$TERMINAL" == 3 ]]; then
         echo -e "\n$result"
@@ -376,8 +436,9 @@ envHasKey() {
     grep -q "^$2=" "$1"
 }
 
-# the first .env found is the base of the install: the one above the web root, the one in it or the one of a checkout
-# beside install.sh; with a host only the one of the checkout, because the pod of this server has other passwords
+# the first .env found is the base of the install: the one of the installed pod, the one above the web root, the one in it
+# or the one of a checkout beside install.sh; with a host only the one of the checkout, because the pod of this server has
+# other passwords
 findExistingEnv() {
     local www_root="$DEFAULT_WWW_ROOT" env_file checkout_env="$CURRENT_DIR/zukunft.com/.env"
     if [ -f "$checkout_env" ] && envHasKey "$checkout_env" WWW_ROOT; then
@@ -387,21 +448,27 @@ findExistingEnv() {
     if [[ -z "$TARGET_HOST" ]]; then
         # dirname and not /.., because the web root may be missing
         env_files=("$(dirname "$www_root")/.env" "${www_root%/}/.env" "$checkout_env")
+        if [[ -f "$POD_FILE" ]]; then
+            # first, because e.g. a pod in docker may have the .env of an earlier install above its web root
+            env_files=("$(envValue "$POD_FILE" ENV_FILE)" "${env_files[@]}")
+        fi
     fi
     for env_file in "${env_files[@]}"; do
         if [[ -f "$env_file" ]]; then
             BASE_ENV="$env_file"
-            echo -e "\n${GREEN}Use the settings of $BASE_ENV, for other settings move it to another folder${NC}"
+            echo -e "\n${GREEN}Found the settings of $BASE_ENV${NC}"
             return
         fi
     done
 }
 
-# $1 the question, $2 the default, which an empty answer selects, then the other choices; asks until the answer is one of
-# them and writes it e.g. MySQL also for mysql; the question goes to the terminal, because the caller reads the output
+# $1 the question, $2 the default, which an empty answer selects, then all choices, of which the first is the default if
+# $2 is none of them; asks until the answer is one of them and writes it e.g. MySQL also for mysql; the question goes to
+# the terminal, because the caller reads the output
 askChoice() {
-    local question="$1" default="$2" answer="" choices
-    shift
+    local question="$1" default answer="" choices
+    default=$(printf '%s\n' "${@:3}" | grep -ixF -- "$2" || echo "$3")
+    shift 2
     choices=$(printf ', %s' "$@")
     while [[ -z "$answer" ]]; do
         printf '%s (%s) [%s]: ' "$question" "${choices:2}" "$default" >&"$TERMINAL"
@@ -411,35 +478,164 @@ askChoice() {
     echo "$answer"
 }
 
-# the type of the install, the database and the environment, each asked only if the parameters and an existing .env do
-# not have the answer; asked before the download, because the environment selects the branch
+# only the .env of another host is used without the questions, on this server its values are the default answers
+asksAll() {
+    [[ -z "$BASE_ENV" || -z "$TARGET_HOST" ]]
+}
+
+# the type of the installed pod; a pod without the list of the uninstall has only the OS of its .env (readVar)
+installedType() {
+    local type=""
+    if [[ -f "$POD_FILE" ]]; then
+        type=$(envValue "$POD_FILE" INSTALL_TYPE)
+    fi
+    if [[ -z "$type" && "$OS" == "docker" ]]; then
+        type="docker"
+    fi
+    echo "${type:-direct}"
+}
+
+# only with the program in the web root, because after an uninstall there is nothing to upgrade
+askExistingPod() {
+    local www_root answer
+    if [[ -z "$BASE_ENV" || -n "$TARGET_HOST" ]]; then
+        return 0
+    fi
+    read -r www_root <<< "$(envValue "$BASE_ENV" WWW_ROOT)"
+    www_root="${www_root:-$DEFAULT_WWW_ROOT}"
+    if [[ -f "$www_root/script/server_admin.sh" ]]; then
+        echo "zukunft.com is installed in $www_root. The upgrade keeps all data, the reinstall removes the pod with its database."
+        answer=$(askChoice "upgrade or uninstall and reinstall zukunft.com" upgrade upgrade reinstall)
+        if [[ "$answer" == "upgrade" ]]; then
+            ACTION="upgrade"
+        fi
+    fi
+}
+
+# the update of the server admin page; in docker by the steps of docs/install.md, because the container has no git
+upgradePod() {
+    readVar "$BASE_ENV"
+    WWW_ROOT="${WWW_ROOT:-$DEFAULT_WWW_ROOT}"
+    INSTALL_TYPE=$(installedType)
+    startLog
+    show "\n${GREEN}Upgrading zukunft.com ...${NC}"
+    cd "$WWW_ROOT" || exit
+    if [[ "$INSTALL_TYPE" == "docker" ]]; then
+        OS="docker"
+        runAndCountErrors script/update.sh --branch="$BRANCH"
+        stopAfterFailedUpgrade
+        # without the job runner until the database has the tables of the new program
+        docker compose up -d --build --scale jobs=0
+        docker compose exec db timeout 60 sh -c 'until pg_isready -q -h localhost; do sleep 1; done'
+        runAndCountErrors docker compose exec app bash script/server_admin.sh upgrade-database
+        stopAfterFailedUpgrade
+        docker compose up -d jobs
+    else
+        runAndCountErrors script/server_admin.sh update-program
+        stopAfterFailedUpgrade
+    fi
+    testInstallation
+}
+
+stopAfterFailedUpgrade() {
+    if [[ "$LAST_EXIT_CODE" -ne 0 ]]; then
+        stopInstall "\nthe pod is not upgraded, see the message above; a pod whose install has stopped needs a reinstall"
+    fi
+}
+
+# the uninstall for the reinstall, after the questions and before the first change; uninstall.sh asks for the name of the
+# database before it removes the data
+removeExistingPod() {
+    local database parameters=() is_removed=true
+    if [[ -z "$BASE_ENV" || -n "$TARGET_HOST" ]]; then
+        return 0
+    fi
+    if [[ ! -f "$POD_FILE" ]]; then
+        checkWwwRoot
+        return
+    fi
+    database=$(envValue "$POD_FILE" DATABASE)
+    if [[ ! -f "$WWW_ROOT/script/uninstall.sh" ]]; then
+        checkWwwRoot
+        # e.g. the answer dev would else recreate the kept database of a prod pod
+        if [[ -n "$database" && ("$INSTALLED_ENV" != "dev" || "$ENV" != "dev") ]]; then
+            stopInstall "the database $database of the earlier pod is kept, remove it with uninstall.sh --with-data (docs/install.md)"
+        fi
+        return 0
+    fi
+    if [[ "$CURRENT_DIR/" == "${WWW_ROOT%/}/"* ]]; then
+        stopInstall "$WWW_ROOT is removed by the reinstall, so start install.sh in another folder"
+    fi
+    if [[ -n "$database" ]]; then
+        parameters=(--with-data)
+    fi
+    # because the uninstall removes the .env
+    if ! ENV_COPY=$(mktemp "$(dirname "$WWW_ROOT")/.env.XXXXXX") || ! cat "$BASE_ENV" > "$ENV_COPY"; then
+        rm -f "$ENV_COPY"
+        stopInstall "$BASE_ENV cannot be copied, so nothing is changed"
+    fi
+    if ! bash "$WWW_ROOT/script/uninstall.sh" "${parameters[@]}"; then
+        is_removed=false
+    fi
+    restoreEnv
+    if [[ "$is_removed" != true ]]; then
+        stopInstall "the pod is not or not completely removed, see the message above, so it is not reinstalled"
+    fi
+}
+
+# the copy of a removed .env to the place where the next install looks for it, also if this one stops
+restoreEnv() {
+    local kept_env
+    if [[ ! -f "$ENV_COPY" ]]; then
+        return 0
+    fi
+    if [[ -f "$BASE_ENV" ]]; then
+        rm -f "$ENV_COPY"
+    else
+        kept_env="$(dirname "$WWW_ROOT")/.env"
+        keepEnv "$kept_env" "$kept_env" "$ENV_COPY"
+        mv -f "$ENV_COPY" "$kept_env"
+        BASE_ENV="$kept_env"
+        echo "Kept for the reinstall: $BASE_ENV"
+    fi
+}
+
+# the type of the install, the database and the environment with the values of an existing .env as default, the type only
+# if it is no parameter; asked before the download, because the environment selects the branch
 askSettings() {
+    local os="$OS" default_type=""
     if [[ -n "$BASE_ENV" ]]; then
         readVar "$BASE_ENV"
+        default_type=$(installedType)
+        INSTALLED_ENV="$ENV"
     fi
     if [[ "$ANSIBLE" == true ]]; then
         INSTALL_TYPE="ansible"
-    elif [[ "$OS" == "docker" ]]; then
+    elif ! asksAll; then
+        INSTALL_TYPE="$default_type"
+    elif [[ "$os" == "docker" ]]; then
         INSTALL_TYPE="docker"
-    elif [[ "$OS" == "debian" || -n "$BASE_ENV" ]]; then
+    elif [[ "$os" == "debian" ]]; then
         INSTALL_TYPE="direct"
-    elif [[ -z "$OS" ]]; then
-        INSTALL_TYPE=$(askChoice "how to install" direct docker ansible)
+    elif [[ -z "$os" ]]; then
+        INSTALL_TYPE=$(askChoice "how to install" "$default_type" direct docker ansible)
     fi
-    if [[ -z "$BASE_ENV" ]]; then
+    if asksAll; then
         case "$INSTALL_TYPE" in
             docker) OS="docker" ;;
             ansible) ANSIBLE=true; OS="debian" ;;
             direct) OS="debian" ;;
+            # for the message of checkOs
+            *) OS="$os" ;;
         esac
-        DB="postgres"
         # only the ansible role can install another database
         if [[ "$INSTALL_TYPE" == "ansible" ]]; then
-            DB=$(askChoice "database" postgres MySQL)
+            DB=$(askChoice "database" "$DB" postgres MySQL)
         else
+            DB="postgres"
             echo "database postgres, MySQL only with ansible"
         fi
-        ENV=$(askChoice "environment" dev test prod)
+        ENV=$(askChoice "environment" "$INSTALLED_ENV" dev test prod)
         case "$ENV" in
             dev) BRANCH="develop" ;;
             test) BRANCH="release" ;;
@@ -454,6 +650,7 @@ askSettings() {
 # the web root is the only checkout; only ansible has one beside install.sh, because the role clones the program itself to
 # the web root of its host
 downloadProgram() {
+    echo -e "\nExcept on prod each run of the tests and the load of the data take about an hour."
     startLog
     PACKAGES_BEFORE=$(installedPackages)
     aptGet update
@@ -470,17 +667,35 @@ downloadProgram() {
         cloneZukunft
         cd "$WWW_ROOT" || exit
     else
-        if [[ ! -d "$CURRENT_DIR/zukunft.com" ]] \
-            && ! LC_ALL=C.UTF-8 git clone -b "$BRANCH" "$REPO_URL" "$CURRENT_DIR/zukunft.com"; then
-            showLogEnd
-            stopInstall "\nbranch $BRANCH of zukunft.com cannot be cloned, see the message of git above"
-        fi
+        cloneCheckout
         cd "$CURRENT_DIR/zukunft.com" || exit
     fi
     source script/set_env.sh
     # e.g. an older branch
     if ! declare -F completeEnv > /dev/null; then
         stopInstall "this install.sh does not fit to the branch $BRANCH, use script/install.sh of this branch"
+    fi
+}
+
+# the checkout for ansible; the one of an earlier install on this server has an old role, so it is moved and never deleted,
+# because its .env may have the only password of another host
+cloneCheckout() {
+    local checkout="$CURRENT_DIR/zukunft.com" moved=""
+    if [[ -d "$checkout" && -n "$BASE_ENV" && -z "$TARGET_HOST" ]]; then
+        moved="$checkout.$(date +%Y-%m-%d_%H%M%S)"
+        if ! mv -T "$checkout" "$moved"; then
+            stopInstall "$checkout of an earlier install cannot be moved to $moved"
+        fi
+        BASE_ENV="${BASE_ENV/#"$checkout/"/"$moved/"}"
+        show "the checkout of an earlier install is moved to $moved"
+    fi
+    if [[ ! -d "$checkout" ]] && ! LC_ALL=C.UTF-8 git clone -b "$BRANCH" "$REPO_URL" "$checkout"; then
+        showLogEnd
+        if [[ -n "$moved" ]]; then
+            # so that the next install finds its .env
+            mv -T "$moved" "$checkout"
+        fi
+        stopInstall "\nbranch $BRANCH of zukunft.com cannot be cloned, see the message of git above"
     fi
 }
 
@@ -500,18 +715,19 @@ initEnvironment() {
         ENV_DIR=$(mktemp -d)
         ENV_FILE="$ENV_DIR/.env"
     fi
-    if [[ -z "$BASE_ENV" ]]; then
-        if ! onTerminal createEnv .env.example "$ENV_FILE" "$OS" "$DB" "$ENV" "$BRANCH"; then
-            stopInstall "\nthe .env cannot be created from .env.example"
-        fi
-    elif [[ "$BASE_ENV" != "$ENV_FILE" ]]; then
-        keepEnv "$ENV_FILE" "$CURRENT_DIR/.env" "$BASE_ENV"
-        if ! install -m 0600 "$BASE_ENV" "$ENV_FILE"; then
-            stopInstall "$BASE_ENV cannot be copied to $ENV_FILE"
-        fi
+    local source_env="${BASE_ENV:-.env.example}" asked_env=""
+    if [[ "$source_env" != "$ENV_FILE" ]]; then
+        keepEnv "$ENV_FILE" "$CURRENT_DIR/.env" "$source_env"
     fi
-    # adds the missing keys of an older .env, asks for the placeholders e.g. the url of the pod and creates the passwords
-    if ! onTerminal completeEnv "$ENV_FILE" .env.example; then
+    if ! onTerminal createEnv "$source_env" "$ENV_FILE" "$OS" "$DB" "$ENV" "$BRANCH"; then
+        stopInstall "\nthe .env cannot be created from $source_env"
+    fi
+    if asksAll; then
+        asked_env=".env.example"
+    fi
+    # adds the missing keys of an older .env, asks e.g. for the url of the pod with the existing value as default and
+    # creates the passwords
+    if ! onTerminal completeEnv "$ENV_FILE" .env.example "$asked_env"; then
         stopInstall "\nthe .env is not complete, see the message above"
     fi
     readVar "$ENV_FILE"
@@ -620,8 +836,10 @@ updateDebian() {
         return
     fi
     upgrades=$(awk '/^Inst / {sum++} END {print sum + 0}' <<< "$plan")
+    stopProgress
     # asked here, because the log would hide the question of apt-get
-    if [[ "$upgrades" -gt 0 && "$(askChoice "upgrade $upgrades installed packages of debian" yes no)" == "yes" ]]; then
+    if [[ "$upgrades" -gt 0 && "$(askChoice "upgrade $upgrades installed packages of debian" yes yes no)" == "yes" ]]; then
+        startProgress
         aptGet upgrade -y
     fi
 }

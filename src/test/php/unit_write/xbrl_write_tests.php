@@ -43,6 +43,7 @@ include_once paths::MODEL_CONST . 'files.php';
 include_once paths::MODEL_IMPORT . 'import_convert_xbrl.php';
 include_once paths::MODEL_IMPORT . 'import_file.php';
 include_once paths::SHARED_TYPES . 'verbs.php';
+include_once paths::SHARED . 'library.php';
 include_once test_paths::CONST . 'files.php';
 include_once test_paths::CONST . 'triple_names.php';
 include_once test_paths::CONST . 'word_names.php';
@@ -56,6 +57,7 @@ use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\cfg\value\value;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
+use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
 use Zukunft\ZukunftCom\test\php\const\files as test_files;
 use Zukunft\ZukunftCom\test\php\const\triple_names;
@@ -77,6 +79,9 @@ class xbrl_write_tests
     // the fields of the link of a triple, so that two declarations are compared without their description
     const array LINK_FIELDS = [json_fields::EX_FROM => 0, json_fields::EX_VERB => 1, json_fields::EX_TO => 2];
 
+    // the temp folder in which the fileset is unpacked and converted
+    const string TEMP_FOLDER_PREFIX = 'zukunft_xbrl_';
+
     function run(test_cleanup $t): void
     {
 
@@ -88,15 +93,17 @@ class xbrl_write_tests
         $t->header($ts);
 
         // unpack the fileset and create the import json in the fileset folder
+        // not in the test resources, because the web user, who runs the tests of the install, cannot write there
         $test_name = 'create the import json from the XBRL fileset';
         $conv_xbrl = new import_convert_xbrl;
+        $tmp_dir = sys_get_temp_dir() . DIRECTORY_SEPARATOR . uniqid(self::TEMP_FOLDER_PREFIX);
         $folder = $conv_xbrl->unzip(
             test_files::IMPORT_XBRL_ABB_2013_ZIP,
-            test_paths::IMPORT_XBRL,
+            $tmp_dir,
             ''
         );
         $json_path = $conv_xbrl->convert_folder_to_file($folder, $conv_xbrl->instance_file_name('2013'), $msg, test_base::TEST_TIMESTAMP);
-        $t->assert($test_name, $json_path, test_files::IMPORT_XBRL_ABB_2013);
+        $t->assert($test_name, basename($json_path), basename(test_files::IMPORT_XBRL_ABB_2013));
         $json_text = file_get_contents($json_path);
         $json_array = json_decode($json_text, true);
 
@@ -104,6 +111,8 @@ class xbrl_write_tests
         // so a converter change must also change this copy, which is then loaded by the next reset
         $test_name = 'the XBRL json of the db setup is the converted fileset';
         $t->assert_file($test_name, $json_text, files::XBRL_ABB_2013_FILE);
+        $test_name = '... and so is the copy of the test resources';
+        $t->assert_file($test_name, $json_text, test_files::IMPORT_XBRL_ABB_2013);
 
         // the ABB 2013 fileset has no conflicting facts, so that a conflict e.g. after a change of the
         // concept decomposition shows up; the facts in two currencies are no conflict (see facts_json)
@@ -152,6 +161,7 @@ class xbrl_write_tests
         $imp_msg = new user_message(user::system());
         $imf->json_file($json_path, user::system(), $imp_msg, false, false, true);
         $t->assert_msg($test_name, $imp_msg, $t::TIMEOUT_LIMIT_IMPORT);
+        new library()->dir_remove($tmp_dir);
 
         // check that the imported values can be loaded from the database
         $test_name = 'load the imported total sales value';

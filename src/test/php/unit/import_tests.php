@@ -2004,10 +2004,10 @@ class import_tests
         $lib = new library();
         $test_name = 'XBRL zip unpacker creates a unique extraction folder';
         $conv_xbrl = new import_convert_xbrl;
+        // not to the test resources, because the web user, who runs the tests of the install, cannot write there
         $folder = $conv_xbrl->unzip(
             test_files::IMPORT_XBRL_ABB_2013_ZIP,
-            test_paths::IMPORT_XBRL,
-            'unit_test'
+            sys_get_temp_dir()
         );
         // unpacking the xbrl zip archive is a file operation, so a file timeout is used to avoid a false timeout
         $t->assert($test_name, is_dir($folder), true, $t::TIMEOUT_LIMIT_FILE);
@@ -2016,7 +2016,6 @@ class import_tests
         $extracted = array_diff(scandir($folder), ['.', '..']);
         $t->assert($test_name, count($extracted) > 0, true);
 
-        // cleanup so the test stays repeatable without leaving the working tree dirty
         $lib->dir_remove($folder);
 
         $test_name = 'XBRL zip unpacker rejects a missing input file';

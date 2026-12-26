@@ -175,12 +175,17 @@ class install_steps_tests
         . 'APACHE_DEFAULT_PAGE=$PWD/default.html; DEFAULT_WWW_ROOT=$WWW_ROOT; DEFAULT_GIT_DIR=$ZUKUNFT_GIT_DIR' . "\n"
         . 'BASE_ENV=; ENV_DIR=; ENV_FILE=$PWD/zukunft.com/.env; FINISHED=false; DEFAULT_DATABASE=zukunft' . "\n"
         . 'TERMINAL=2; FAILURES=; LOG_FILE=$PWD/log/install.log; PACKAGES_BEFORE=; FAILED_COMMAND=; FAILED_DEPTH=0'
-        . "\n";
+        . "\n" . 'PROGRESS_SECONDS=10; PROGRESS_PID=; ACTION=installation; INSTALLED_ENV=; TARGET_HOST=; ANSIBLE=' . "\n"
+        . 'POD_FILE=$PWD/installed_pod; LAST_EXIT_CODE=0; ENV_COPY=; REPO_URL=' . "\n"
+        // the tests run with the .env of the pod of the developer
+        . 'OS=; DB=' . "\n";
     const array INSTALL_STOP_FUNCTIONS = ['stopInstall', 'showError', 'runAndCountErrors', 'showSettings', 'readVar',
         'checkEnv', 'checkDb', 'checkWwwRoot', self::INSTALL_CLONE, 'stopAfterFailedReset', self::INSTALL_BLANK, 'keepEnv',
         'findExistingEnv', 'askChoice', 'askSettings', 'initEnvironment', self::INSTALL_PREPARE, self::INSTALL_SETUP,
         'startLog', 'show', 'onTerminal', 'showLogEnd', 'countErrors', 'countFailedCommand', 'showResult',
-        'rememberPackages', 'aptGet', 'updateDebian', 'setPostgresUser'];
+        'rememberPackages', 'aptGet', 'updateDebian', 'setPostgresUser', 'startProgress', 'stopProgress',
+        'showProgress', 'asksAll', 'installedType', 'askExistingPod', 'upgradePod', 'stopAfterFailedUpgrade',
+        'removeExistingPod', 'restoreEnv', 'cloneCheckout'];
     const string INSTALL_CLONE = 'cloneZukunft';
     const string INSTALL_BLANK = 'blankLogins';
     const string INSTALL_ANSIBLE = 'runAnsible';
@@ -394,12 +399,52 @@ class install_steps_tests
     const array INSTALL_DEFAULTS = ['DEFAULT_WWW_ROOT' => 'WWW_ROOT', 'DEFAULT_GIT_DIR' => 'ZUKUNFT_GIT_DIR',
         'DEFAULT_DATABASE' => ENV_PGSQL_DATABASE, 'REPO_URL' => 'SOURCE_REPO_URL'];
     const string SAMPLE_PROD_ENV = "OS=debian\nDB=postgres\nENV=prod\nBRANCH=master\n";
+    // the .env of an installed prod pod is the default of the questions of a reinstall; the first line of the pod file,
+    // the answers and the selected type, environment, branch and database
+    const string ASK_SETTINGS_CALL = 'BASE_ENV=.env; askSettings; echo "$INSTALL_TYPE $ENV $BRANCH $DB"';
+    const array SAMPLE_REINSTALLS = [
+        ['', '', 'direct prod master postgres'],
+        ['INSTALL_TYPE=docker', '', 'docker prod master postgres'],
+        ['INSTALL_TYPE=ansible', "\nmysql\n\n", 'ansible prod master MySQL'],
+        ['INSTALL_TYPE=docker', "direct\ndev\n", 'direct dev develop postgres'],
+    ];
+    // a .env of a pod in docker without its environment, which an older .env may not have
+    const string SAMPLE_REINSTALL_ENV = "OS=docker\nPGSQL_HOST=db\nTHIS_URL=http://localhost:8080/\nPGSQL_PASSWORD="
+        . self::SAMPLE_KEPT_PW . "\nSERVER_ADMIN_PW=dummy-hash-of-the-test-only\nADMIN_PW=\n"
+        . "ADMIN_MAIL=admin@pod.example.org\n";
+    const array SAMPLE_REINSTALL_KEPT = [ENV_OS => 'debian', ENVIRONMENT => ENV_DEV, ENV_PGSQL_HOST => 'localhost',
+        ENV_THIS_URL => 'http://localhost/', ENV_PGSQL_PASSWORD => self::SAMPLE_KEPT_PW,
+        ENV_SERVER_ADMIN_PW => 'dummy-hash-of-the-test-only', 'ADMIN_MAIL' => 'admin@pod.example.org'];
+    // the question for an installed pod and the scripts of its web root, which only write their parameters
+    const string EXISTING_POD_CALL = 'BASE_ENV=$PWD/.env; askExistingPod; echo "$ACTION"';
+    const string EXISTING_POD_QUESTION = '(upgrade, reinstall) [upgrade]';
+    const string WWW_SCRIPTS = self::WWW_FOLDER . DIRECTORY_SEPARATOR . 'script' . DIRECTORY_SEPARATOR;
+    const string SAMPLE_POD_SCRIPT_START = '#!/bin/bash' . "\n" . 'echo "${0##*/} $*"' . "\n";
+    const string SAMPLE_POD_SCRIPT = self::SAMPLE_POD_SCRIPT_START . 'exit "${POD_EXIT:-0}"' . "\n";
+    const string POD_UPGRADE_CALL = 'docker() { echo "docker $*"; }; testInstallation() { echo "check $OS"; }; '
+        . 'startLog() { :; }; BASE_ENV=$PWD/.env; ACTION=upgrade; upgradePod';
+    const array UPGRADE_DIRECT = ['server_admin.sh update-program', 'check debian'];
+    const array UPGRADE_DOCKER = ['update.sh --branch=master', 'docker compose up -d --build --scale jobs=0',
+        'docker compose exec app bash script/server_admin.sh upgrade-database', 'docker compose up -d jobs',
+        'check docker'];
+    // the uninstall of the reinstall, which removes the .env above the web root like uninstall.sh --with-data
+    const string SAMPLE_UNINSTALL = self::SAMPLE_POD_SCRIPT_START . 'rm -f "$(dirname "$0")/../../.env"' . "\n";
+    const string SAMPLE_UNINSTALL_REFUSED = self::SAMPLE_POD_SCRIPT_START . "exit 1\n";
+    const string REINSTALL_CALL = 'unset -f install; CURRENT_DIR=/; BASE_ENV=$PWD/.env; INSTALLED_ENV=prod; '
+        . 'removeExistingPod; echo "next step with $BASE_ENV"';
+    const string REINSTALL_NEXT = 'next step with ';
+    // like a CTRL+C, which the terminal sends to both scripts
+    const string SAMPLE_UNINSTALL_INTERRUPTED = self::SAMPLE_UNINSTALL . 'trap - INT; kill -INT "$PPID" $$' . "\n";
+    const string CHECKOUT_CALL = 'BASE_ENV=$PWD/' . self::CHECKOUT_ENV . '; BRANCH=develop; cloneCheckout; echo "$BASE_ENV"';
+    const string CHECKOUT_MOVED = 'zukunft.com.*' . DIRECTORY_SEPARATOR . '.env';
     // the search for an existing .env
     const string EXISTING_ENV_CALL = 'findExistingEnv > /dev/null; echo "$BASE_ENV"';
     const string WWW_ENV = self::WWW_FOLDER . DIRECTORY_SEPARATOR . '.env';
     const string SAMPLE_CHECKOUT_ENV = "POD_NAME=checkout\n";
     const string SAMPLE_WWW_ENV = "POD_NAME=www\n";
     const string SAMPLE_ABOVE_ENV = "POD_NAME=above\n";
+    // the pod file of the uninstall in the temp folder
+    const string POD_FILE = 'installed_pod';
     const string ENV_COPIES = '.env.*';
     const string ENV_KEEP_COMMAND_START = 'install -m 0600';
     // an older .env without a line break at the end and the keys that set_env.sh adds and the ones that it only names
@@ -445,6 +490,11 @@ class install_steps_tests
         ': ls "/missing/$password"', 'ADMIN_PW=' . self::SAMPLE_KEPT_PW, 'finished with 3 error(s)'];
     const array INSTALL_LOG_WRITTEN = ['a step', 'a detail', 'ERROR a test', 'finished with 3 error(s)'];
     const string INSTALL_LOG_ONLY = 'a detail';
+    // a long step with a colored output, during which the terminal shows the progress, and a question without it
+    const string PROGRESS_CALL = 'unset -f install; PROGRESS_SECONDS=0.1; startLog; echo -e "\033[32ma detail\033[0m"; ';
+    const string PROGRESS_STEP_CALL = self::PROGRESS_CALL . 'command sleep 1; stopProgress';
+    const string PROGRESS_QUESTION_CALL = self::PROGRESS_CALL . 'onTerminal command sleep 1; stopProgress';
+    const string PROGRESS_PATTERN = '/\r\033\[K\033\[\?7l0:0\d a detail\033\[\?7h/';
     // the sql of a new and of an existing database user, whose password has a quote
     const string SQL_USER_CALL = 'sudo() { if [[ "$*" == *-tAc* ]]; then echo "$USER_FOUND"; else echo "$*"; cat; fi; }; '
         . 'setPostgresUser zukunft <<< "dummy\'password"';
@@ -787,6 +837,8 @@ class install_steps_tests
         $this->run_set_env($t, $ts);
         $this->run_install_questions($t, $ts);
         $this->run_existing_env($t, $ts);
+        $this->run_existing_pod($t, $ts);
+        $this->run_checkout($t, $ts);
         $this->run_ansible($t, $ts);
         $this->run_docker($t, $ts);
         $this->run_apache($t, $ts);
@@ -1108,10 +1160,148 @@ class install_steps_tests
         [, $output] = $this->run_install($folder, 'trap \'showSettings; echo "$?"\' EXIT; exit 1');
         $t->assert($test_name, $output, "0\n");
 
-        $test_name = 'install.sh asks nothing that an existing .env has already';
+        $test_name = 'install.sh asks nothing that the .env of another host has already';
         file_put_contents($folder . self::ENV_FILE, self::SAMPLE_PROD_ENV);
-        [, $output] = $this->run_install($folder, 'BASE_ENV=.env; askSettings; echo "$INSTALL_TYPE $ENV $BRANCH $DB"');
+        [, $output] = $this->run_install($folder, 'TARGET_HOST=' . self::SAMPLE_HOST . '; ' . self::ASK_SETTINGS_CALL);
         $t->assert($test_name, $output, "direct prod master postgres\n");
+        foreach (self::SAMPLE_REINSTALLS as [$pod_line, $answers, $expected]) {
+            $test_name = 'the reinstall of a prod pod with "' . $pod_line . '" and ' . json_encode($answers);
+            file_put_contents($folder . self::POD_FILE, $pod_line . "\n");
+            [, $output] = $this->run_install($folder, self::ASK_SETTINGS_CALL, 0, $answers);
+            // a script is started, so a file timeout is used to avoid a false timeout
+            $t->assert_text_contains($test_name, $output, $expected . "\n", $t::TIMEOUT_LIMIT_FILE);
+        }
+        unlink($folder . self::POD_FILE);
+
+        $test_name = 'the reinstall asks all questions of a new install again, but keeps each value for an empty answer';
+        file_put_contents($folder . self::ENV_FILE, self::SAMPLE_REINSTALL_ENV);
+        $call = 'BASE_ENV=$PWD/.env; ' . self::INSTALL_ENV_CALL;
+        [, $output] = $this->run_install($folder, $call, 0, "direct\ndev\n");
+        $env = $this->env_values((string)file_get_contents($folder . self::ENV_FILE));
+        $t->assert($test_name, array_diff_assoc(self::SAMPLE_REINSTALL_KEPT, $env), [], $t::TIMEOUT_LIMIT_LONG);
+        $t->assert_text_contains($test_name, $output, 'ADMIN_MAIL is "admin@pod.example.org"');
+        $test_name = '... without showing a password';
+        $t->assert_text_contains($test_name, $output, ENV_PGSQL_PASSWORD . ' is set');
+        $t->assert_text_not_contains($test_name, $output, self::SAMPLE_KEPT_PW);
+        $test_name = '... and creates a login that the earlier install has removed from the .env';
+        $created = strlen($env[ENV_ADMIN_PW]);
+        $t->assert($test_name, $created, self::SET_ENV_CREATED_LEN[0]);
+        $this->remove_folder($folder);
+    }
+
+    /**
+     * the choice between the upgrade and the reinstall of an installed pod
+     * @param test_cleanup $t the test environment
+     * @param string $ts the name of the test section
+     * @return void
+     */
+    private function run_existing_pod(test_cleanup $t, string $ts): void
+    {
+        $t->subheader($ts . 'an installed pod');
+        $folder = $this->set_env_copy();
+        mkdir($folder . self::WWW_SCRIPTS, 0700, true);
+        file_put_contents($folder . self::ENV_FILE, self::SAMPLE_PROD_ENV);
+        // negative: e.g. after an uninstall that has kept the .env
+        $test_name = 'without the program there is no question for the upgrade';
+        [, $output] = $this->run_install($folder, self::EXISTING_POD_CALL);
+        $t->assert($test_name, $output, "installation\n");
+        foreach (['server_admin.sh', 'update.sh'] as $script) {
+            file_put_contents($folder . self::WWW_SCRIPTS . $script, self::SAMPLE_POD_SCRIPT);
+            chmod($folder . self::WWW_SCRIPTS . $script, 0700);
+        }
+        foreach (['' => 'upgrade', "upgrade\n" => 'upgrade', "reinstall\n" => 'installation'] as $answer => $action) {
+            $test_name = 'the action for an installed pod with the answer ' . json_encode($answer);
+            [, $output] = $this->run_install($folder, self::EXISTING_POD_CALL, 0, $answer);
+            $t->assert_text_contains($test_name, $output, self::EXISTING_POD_QUESTION);
+            $t->assert_text_contains($test_name, $output, ': ' . $action . "\n");
+        }
+        $test_name = '... but no question for the install of another host';
+        [, $output] = $this->run_install($folder, 'TARGET_HOST=' . self::SAMPLE_HOST . '; ' . self::EXISTING_POD_CALL);
+        $t->assert($test_name, $output, "installation\n");
+
+        $test_name = 'the upgrade updates the program and the database and checks the pod';
+        [$exit_code, $output] = $this->run_install($folder, self::POD_UPGRADE_CALL);
+        $t->assert($test_name, $exit_code, 0, $t::TIMEOUT_LIMIT_FILE);
+        $t->assert($test_name, $this->missing_texts($output, self::UPGRADE_DIRECT), []);
+        $test_name = '... and stops after an error without the check';
+        [$exit_code, $output] = $this->run_install($folder, 'export POD_EXIT=1; ' . self::POD_UPGRADE_CALL);
+        $t->assert($test_name, $exit_code, self::EXIT_STOPPED, $t::TIMEOUT_LIMIT_FILE);
+        $t->assert($test_name, $this->missing_texts($output, self::UPGRADE_DIRECT), [self::UPGRADE_DIRECT[1]]);
+        $test_name = '... and in docker from the host';
+        file_put_contents($folder . self::POD_FILE, "INSTALL_TYPE=docker\n");
+        [, $output] = $this->run_install($folder, self::POD_UPGRADE_CALL);
+        $t->assert($test_name, $this->missing_texts($output, self::UPGRADE_DOCKER), [], $t::TIMEOUT_LIMIT_FILE);
+
+        $test_name = 'the reinstall stops without the list of the install';
+        unlink($folder . self::POD_FILE);
+        [$exit_code] = $this->run_install($folder, self::REINSTALL_CALL);
+        $t->assert($test_name, $exit_code, self::EXIT_STOPPED);
+        $test_name = 'a refused uninstall stops the reinstall and changes nothing';
+        file_put_contents($folder . self::POD_FILE, "DATABASE=zukunft\n");
+        file_put_contents($folder . self::WWW_SCRIPTS . 'uninstall.sh', self::SAMPLE_UNINSTALL_REFUSED);
+        [$exit_code, $output] = $this->run_install($folder, self::REINSTALL_CALL);
+        $t->assert($test_name, $exit_code, self::EXIT_STOPPED);
+        $t->assert_text_not_contains($test_name, $output, self::REINSTALL_NEXT);
+        $t->assert($test_name, file_get_contents($folder . self::ENV_FILE), self::SAMPLE_PROD_ENV);
+        $t->assert($test_name, glob($folder . self::ENV_COPIES), []);
+        $test_name = 'the reinstall removes the pod with its database, but keeps its settings';
+        file_put_contents($folder . self::WWW_SCRIPTS . 'uninstall.sh', self::SAMPLE_UNINSTALL);
+        [, $output] = $this->run_install($folder, self::REINSTALL_CALL);
+        $t->assert_text_contains($test_name, $output, 'uninstall.sh ' . self::UNINSTALL_WITH_DATA);
+        $t->assert_text_contains($test_name, $output, self::REINSTALL_NEXT . $folder . self::ENV_FILE);
+        $t->assert($test_name, file_get_contents($folder . self::ENV_FILE), self::SAMPLE_PROD_ENV);
+        $t->assert($test_name, glob($folder . self::ENV_COPIES), []);
+        $test_name = '... also if the uninstall is interrupted';
+        file_put_contents($folder . self::WWW_SCRIPTS . 'uninstall.sh', self::SAMPLE_UNINSTALL_INTERRUPTED);
+        [, $output] = $this->run_install($folder, 'countErrors; ' . self::REINSTALL_CALL);
+        $t->assert_text_not_contains($test_name, $output, self::REINSTALL_NEXT);
+        $t->assert($test_name, file_get_contents($folder . self::ENV_FILE), self::SAMPLE_PROD_ENV);
+        $t->assert($test_name, glob($folder . self::ENV_COPIES), []);
+        $test_name = '... but not from a folder that it removes';
+        $call = str_replace('CURRENT_DIR=/;', 'CURRENT_DIR=$WWW_ROOT;', self::REINSTALL_CALL);
+        [$exit_code] = $this->run_install($folder, $call);
+        $t->assert($test_name, $exit_code, self::EXIT_STOPPED);
+
+        // e.g. after uninstall.sh without --with-data
+        $this->remove_folder($folder . self::WWW_FOLDER . DIRECTORY_SEPARATOR);
+        $test_name = 'the kept database of a prod pod is not replaced by a dev pod';
+        [$exit_code] = $this->run_install($folder, self::REINSTALL_CALL);
+        $t->assert($test_name, $exit_code, self::EXIT_STOPPED);
+        $test_name = '... but the one of a dev pod is';
+        $call = str_replace('INSTALLED_ENV=prod', 'INSTALLED_ENV=dev', self::REINSTALL_CALL);
+        [$exit_code] = $this->run_install($folder, $call);
+        $t->assert($test_name, $exit_code, 0);
+        $this->remove_folder($folder);
+    }
+
+    /**
+     * the checkout beside install.sh, which only ansible uses
+     * @param test_cleanup $t the test environment
+     * @param string $ts the name of the test section
+     * @return void
+     */
+    private function run_checkout(test_cleanup $t, string $ts): void
+    {
+        $t->subheader($ts . 'the checkout for ansible');
+        $folder = $this->set_env_copy();
+        $checkout_env = $folder . self::CHECKOUT_ENV;
+        mkdir(dirname($checkout_env));
+        file_put_contents($checkout_env, self::SAMPLE_CHECKOUT_ENV);
+        // negative: its .env is the one of the other host
+        $test_name = 'the checkout for another host is used again';
+        [, $output] = $this->run_install($folder, 'TARGET_HOST=' . self::SAMPLE_HOST . '; ' . self::CHECKOUT_CALL);
+        $t->assert($test_name, $output, $checkout_env . "\n");
+        $test_name = 'the checkout of an earlier install is back if the new one cannot be cloned';
+        [$exit_code] = $this->run_install($folder, self::CHECKOUT_CALL, 1);
+        $t->assert($test_name, $exit_code, self::EXIT_STOPPED);
+        $t->assert($test_name, file_get_contents($checkout_env), self::SAMPLE_CHECKOUT_ENV);
+        $test_name = 'the checkout of an earlier install is moved with its .env, so that ansible uses the new role';
+        [, $output] = $this->run_install($folder, self::CHECKOUT_CALL);
+        $moved = glob($folder . self::CHECKOUT_MOVED);
+        $t->assert($test_name, array_map('file_get_contents', $moved), [self::SAMPLE_CHECKOUT_ENV]);
+        $t->assert($test_name, file_exists($checkout_env), false);
+        $test_name = '... which is still the base of the install';
+        $t->assert_text_contains($test_name, $output, "\n" . $moved[0] . "\n");
         $this->remove_folder($folder);
     }
 
@@ -1148,7 +1338,12 @@ class install_steps_tests
         file_put_contents($folder . self::ENV_FILE, self::SAMPLE_ABOVE_ENV);
         [, $output] = $this->run_install($folder, self::EXISTING_ENV_CALL);
         $t->assert($test_name, $output, $folder . self::ENV_FILE . "\n");
-        $test_name = '... and is not changed before the database is checked';
+        $test_name = '... but not before the one of the installed pod';
+        file_put_contents($folder . self::POD_FILE, 'ENV_FILE=' . $folder . self::WWW_ENV . "\n");
+        [, $output] = $this->run_install($folder, self::EXISTING_ENV_CALL);
+        $t->assert($test_name, $output, $folder . self::WWW_ENV . "\n");
+        unlink($folder . self::POD_FILE);
+        $test_name = 'the .env above the web root is not changed before the database is checked';
         [, $output] = $this->run_install($folder, 'BASE_ENV=$PWD/.env; unset -f install; initEnvironment; '
             . 'cat "$ENV_FILE"; rm -rf "$ENV_DIR"');
         $t->assert_text_contains($test_name, $output, self::SAMPLE_ABOVE_ENV);
@@ -1157,12 +1352,12 @@ class install_steps_tests
         $test_name = 'ansible keeps a copy of the replaced .env of the checkout that only the owner can read';
         $ansible_call = 'BASE_ENV=$PWD/.env; ANSIBLE=true; unset -f install; cd zukunft.com; initEnvironment';
         $this->run_install($folder, $ansible_call);
-        $t->assert($test_name, file_get_contents($checkout_env), self::SAMPLE_ABOVE_ENV);
+        $t->assert_text_contains($test_name, file_get_contents($checkout_env), self::SAMPLE_ABOVE_ENV);
         $copies = glob($folder . self::ENV_COPIES);
         $t->assert($test_name, array_map('file_get_contents', $copies), [self::SAMPLE_CHECKOUT_ENV]);
         $t->assert($test_name, array_map(fn(string $copy) => fileperms($copy) & 0777, $copies), [0600]);
-        $test_name = '... but no second copy without a change';
-        $this->run_install($folder, $ansible_call);
+        $test_name = '... but no copy if the .env of the checkout itself is used';
+        $this->run_install($folder, str_replace('$PWD/.env', '$PWD/' . self::CHECKOUT_ENV, $ansible_call));
         $t->assert($test_name, count(glob($folder . self::ENV_COPIES)), 1);
 
         $test_name = 'the install copies a deployed .env before it is replaced';
@@ -1545,6 +1740,14 @@ class install_steps_tests
         clearstatcache();
         $t->assert($test_name, fileperms($folder . self::INSTALL_LOG) & 0777, 0600);
         $t->assert($test_name, substr_count((string)file_get_contents($folder . self::INSTALL_LOG), 'install.sh started'), 2);
+
+        $test_name = 'the terminal shows the time and the last line of the log during a long step';
+        [, $output] = $this->run_install($folder, self::PROGRESS_STEP_CALL);
+        $t->assert_true($test_name, preg_match(self::PROGRESS_PATTERN, $output) == 1);
+        // negative: the update would else overwrite the question
+        $test_name = '... but not during a question';
+        [, $output] = $this->run_install($folder, self::PROGRESS_QUESTION_CALL);
+        $t->assert($test_name, preg_match(self::PROGRESS_PATTERN, $output), 0);
 
         foreach (self::SQL_USER_COMMANDS as $user_found => $command) {
             $test_name = $command . ' accepts a password with a quote';

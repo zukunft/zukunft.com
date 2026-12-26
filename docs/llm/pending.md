@@ -11,8 +11,9 @@ vm (`docs/deployment.md`, "new pod")
   only `install.sh` to a debian 13 vm and start it:
     - direct with all default answers; log in with the passwords of the last message, which must not be in
       `/var/log/zukunft/install.log`
-    - again on the same server, which must use `/var/www/.env` and stop before any change
-    - again after the web root and the git folder are removed, which must keep a copy of `/var/www/.env`
+    - again on the same server with `upgrade`, which must keep the data
+    - again with `reinstall` and all default answers, which must ask for the name of the database and keep the settings
+    - again with `reinstall` and `docker`, then `upgrade`
     - on a new server with `docker`
     - on a new server with `ansible` and `MySQL`
 - developer: on each of these vms, never on a server with real data, after the install:
