@@ -9,6 +9,9 @@ A proper issue ticket should be created for these TODOs notes:
 
     TODO test the converter for the 0.0.2 production database to a json for import and add sample
     TODO test the install script with and without Ansible
+    TODO define and fill the folders for the 0.0.2 data files so that are imported with the initial load
+    TODO add a hint to reset the passwords of 0.0.2 users
+    TODO check the .env.prod and .env.test files
 
     ->  launch
 

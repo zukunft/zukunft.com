@@ -9,10 +9,10 @@ browser: librewolf, timer resolution: 0.02 ms
 | | sample | generated page |
 |---|---:|---:|
 | html size (kB) | 550 | 831 |
-| load until the test script (ms) | 123.66 | 190.90 |
-| test call of the page load (ms) | 151.40 | 207.76 |
-| test call of the edits (ms) | 116.56 | 774.21 |
-| test call of the parts of an edit (ms) |  | 326.54 |
+| load until the test script (ms) | 112.38 | 196.80 |
+| test call of the page load (ms) | 136.36 | 218.43 |
+| test call of the edits (ms) | 99.75 | 844.80 |
+| test call of the parts of an edit (ms) |  | 340.69 |
 | fields measured | 0 | 10 |
 | fields not measured | 0 | 6 |
 
@@ -24,25 +24,25 @@ The steps that the page measures, each with the parts that it calls (4):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| calc result panel | step | 2.00 | 46.22 |
+| calc result panel | step | 2.00 | 48.80 |
 | calc recalculate | step | 2.00 | 6.06 |
 | calc read only fields | step | 2.00 | 0.26 |
-| calc warnings | step | 2.00 | 0.12 |
+| calc warnings | step | 2.00 | 0.10 |
 
 The functions and the html by their own time without the functions that they call (10 of 139):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| decimalsOf | function | 490.00 | 5.18 |
-| allKinds | function | 240.00 | 5.14 |
-| hasType | function | 21194.00 | 2.52 |
-| isPercent | function | 8608.00 | 2.36 |
-| unitOf | function | 1152.00 | 2.36 |
-| scaledUnit | function | 1328.00 | 2.06 |
-| sorted | function | 1740.00 | 2.02 |
-| calculated | function | 890.00 | 1.90 |
-| property | function | 4920.00 | 1.56 |
-| hasAll | function | 14690.00 | 1.54 |
+| decimalsOf | function | 490.00 | 5.42 |
+| allKinds | function | 240.00 | 5.22 |
+| isPercent | function | 8608.00 | 2.68 |
+| hasType | function | 21194.00 | 2.54 |
+| property | function | 4920.00 | 2.32 |
+| sorted | function | 1740.00 | 2.18 |
+| unitOf | function | 1152.00 | 2.10 |
+| scaledUnit | function | 1328.00 | 2.00 |
+| calculated | function | 890.00 | 1.84 |
+| generalEntry | function | 24.00 | 1.78 |
 
 ## Most time consuming parts of the sample
 
