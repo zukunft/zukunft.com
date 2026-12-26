@@ -106,7 +106,7 @@ systemd `certbot.timer` of the Debian package.
 ## install by script/install.sh
 
 `script/install.sh ansible`, started as root, clones the program to the folder `zukunft.com` beside it if this folder does
-not exist, installs ansible and the collections, asks for the settings of a new `.env` e.g. `THIS_URL`, writes `install_inventory.ini`,
+not exist (without a host the folder of an earlier install is moved to e.g. `zukunft.com.2026-12-31_235959`), installs ansible and the collections, asks for the settings of a new `.env` e.g. `THIS_URL`, writes `install_inventory.ini`,
 `install_vars.yml` and `install_vault.yml` (ignored by git) from the `.env` and runs `test.yml` (`prod.yml` for
 `ENV=prod`) as a first install, which recreates an existing database only with `ENV=dev` and else stops if the database
 has tables, with the tests and the full load except on prod.

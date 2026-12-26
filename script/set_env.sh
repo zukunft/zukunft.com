@@ -82,6 +82,11 @@ envHasKey() {
 # $1 the .env, $2 a key, $3 the new value, which replaces the whole line of the key e.g. also a comment after the value
 setEnvValue() {
     local env_file="$1" tmp_file
+    if ! envHasKey "$env_file" "$2"; then
+        # starts with a line break, because the last line of the .env may have none
+        printf '\n%s=%s\n' "$2" "$3" >> "$env_file"
+        return
+    fi
     # mktemp creates the file with the mode 0600
     tmp_file=$(mktemp "$env_file.XXXXXX") || return 1
     # by the environment, because awk would read a \ of a value given by -v as an escape
@@ -133,15 +138,25 @@ hashPassword() {
     printf '%s' "$1" | php -r 'echo password_hash(stream_get_contents(STDIN), PASSWORD_BCRYPT);'
 }
 
-# $1 the .env.example, $2 the .env of a new pod, then its OS, DB, ENV and BRANCH
+# $1 the .env.example or the .env of an earlier install, $2 the .env of a new pod, then its OS, DB, ENV and BRANCH
 createEnv() {
-    install -m 0600 "$1" "$2" || return 1
+    local url
+    if [[ ! "$1" -ef "$2" ]]; then
+        install -m 0600 "$1" "$2" || return 1
+    fi
     setEnvValue "$2" OS "$3"
     setEnvValue "$2" DB "$4"
     setEnvValue "$2" ENV "$5"
     setEnvValue "$2" BRANCH "$6"
     if [[ "$3" == "docker" ]]; then
         setEnvValue "$2" PGSQL_HOST "$DOCKER_DB_HOST"
+    elif [[ "$(envValue "$2" PGSQL_HOST)" == "$DOCKER_DB_HOST" ]]; then
+        setEnvValue "$2" PGSQL_HOST "localhost"
+    fi
+    # the suggested url of an earlier install (defaultValue) may be wrong now e.g. for docker, so it is suggested again
+    read -r url <<< "$(envValue "$2" THIS_URL)"
+    if [[ "$url" == "http://localhost/" || "$url" == "http://localhost:8080/" ]]; then
+        setEnvValue "$2" THIS_URL "http://your-server-name/"
     fi
 }
 
@@ -193,18 +208,25 @@ isUnused() {
     fi
 }
 
-# $1 the .env, $2 the key, $3 its placeholder value
+# $1 the .env, $2 the key, $3 its value: a placeholder or the value of an earlier install, which an empty answer keeps
 askValue() {
-    local env_file="$1" key="$2" answer="#" empty_does="keeps it" default shown
+    local env_file="$1" key="$2" answer="#" empty_does="keeps it" default shown is_set=false
+    local question="$key has the placeholder \"$3\""
     default=$(defaultValue "$env_file" "$key")
-    if isListed "$GENERATED_KEYS" "$key"; then
+    if [[ -n "$3" ]] && ! isPlaceholder "$key" "$3"; then
+        is_set=true
+        question="$key is \"$3\""
+        if isSecret "$key"; then
+            question="$key is set"
+        fi
+    elif isListed "$GENERATED_KEYS" "$key"; then
         empty_does="creates a new one"
     elif isListed "$EMPTY_KEYS" "$key"; then
         empty_does="leaves it empty"
     elif [[ -n "$default" ]]; then
         empty_does="sets $default"
     fi
-    echo "$key has the placeholder \"$3\", an empty answer $empty_does"
+    echo "$question, an empty answer $empty_does"
     # the .env reads everything from a # as a comment
     while [[ "$answer" == *"#"* ]]; do
         printf '%s=' "$key"
@@ -215,6 +237,9 @@ askValue() {
             read -r answer || answer=""
         fi
     done
+    if [[ -z "$answer" && "$is_set" == true ]]; then
+        return 0
+    fi
     answer="${answer:-$default}"
     shown="$key=${answer:-$3}"
     if [[ -z "$answer" ]] && isListed "$GENERATED_KEYS" "$key"; then
@@ -241,12 +266,20 @@ askValue() {
     fi
 }
 
-# $1 the .env; asks for each key with a placeholder that the pod uses, in the order of the .env
+# $1 the .env, $2 the .env.example to ask again for each key that a new pod asks for, else empty; asks for each key with a
+# placeholder that the pod uses, in the order of the .env
 askPlaceholders() {
-    local env_file="$1" key value
+    local env_file="$1" example_file="$2" key value asked
     for key in $(envKeys "$env_file"); do
         value=$(envValue "$env_file" "$key")
-        if isPlaceholder "$key" "$value" && ! isUnused "$env_file" "$key"; then
+        asked="$value"
+        if [[ -n "$example_file" ]] && envHasKey "$example_file" "$key"; then
+            asked=$(envValue "$example_file" "$key")
+        fi
+        if isUnused "$env_file" "$key"; then
+            continue
+        fi
+        if isPlaceholder "$key" "$value" || isPlaceholder "$key" "$asked"; then
             askValue "$env_file" "$key" "$value" || return 1
         fi
     done
@@ -341,13 +374,13 @@ checkAnsibleEnv() {
     fi
 }
 
-# $1 the .env, $2 the .env.example
+# $1 the .env, $2 the .env.example, $3 again the .env.example to ask also for the keys that are set, else empty
 completeEnv() {
     chmod 0600 "$1"
     if [[ -f "$2" ]]; then
         addMissingKeys "$1" "$2" || return 1
     fi
-    askPlaceholders "$1"
+    askPlaceholders "$1" "$3"
 }
 
 main() {

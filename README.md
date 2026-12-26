@@ -48,7 +48,6 @@ Download only `install.sh` from the branch of the environment (`develop` for dev
 read it and start it:
 ```bash
 wget https://raw.githubusercontent.com/zukunft/zukunft.com/develop/script/install.sh
-less install.sh
 sudo bash install.sh
 ```
 It asks for the settings and downloads the program. An empty answer selects the default, which is in brackets:
@@ -57,8 +56,9 @@ It asks for the settings and downloads the program. An empty answer selects the 
 - environment: `[dev]`, `test` or `prod`, which also sets the branch
 - each other setting that the pod needs e.g. `THIS_URL`; an empty answer creates a password
 
-An existing `.env` (samples below), e.g. `/var/www/.env` of an installed pod, is used instead. Its missing keys are added
-from `.env.example` and only its placeholders are asked.
+If a pod is installed already, `install.sh` asks whether to `[upgrade]` or to `reinstall` it. The reinstall removes the pod
+with its database and asks all questions again. The default answers are the values of the existing `.env` (samples below),
+e.g. of `/var/www/.env`.
 
 With the [ansible role](deploy/ansible/README.md) from this computer by ssh on another server:
 ```bash

@@ -163,8 +163,8 @@ fi
 if [[ "$ENV" == "docker" ]]; then
     echo "Updating docker env ..."
 
-    # Stop and remove containers, volumes, and networks
-    docker-compose down -v --remove-orphans
+    # Stop and remove containers and networks, but never the volumes (-v), because they have the database
+    docker-compose down --remove-orphans
 
     # delete not tagged images, appeared after rebuild
     docker image prune -f
