@@ -324,8 +324,8 @@ writeVault() {
     appendYamlVars "$env_file" "$vault_file" "!unsafe " "" "${VAULT_KEYS[@]}"
 }
 
-# $1 the .env, $2 the vars file; the install of a new pod, which recreates an existing database only in dev as the
-# intro of install.sh says, with the tests and the full load except on prod like install.sh
+# $1 the .env, $2 the vars file; the install of a new pod, which recreates an existing database only in dev
+# like install.sh, with the tests and the full load except on prod like install.sh
 writeAnsibleVars() {
     local env_file="$1" vars_file="$2" prefix db="postgres" run_tests=true reset_db=false
     prefix=$(dbPrefix "$env_file")

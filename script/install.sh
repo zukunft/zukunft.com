@@ -41,6 +41,12 @@ REPO_URL="https://github.com/zukunft/zukunft.com"
 DEFAULT_WWW_ROOT="/var/www/html"
 DEFAULT_GIT_DIR="/var/lib/zukunft.git"
 DEFAULT_DATABASE="zukunft"
+# only set by the parameters, the .env and the answers, because a variable of the server would skip a question
+OS=""
+ANSIBLE=""
+TARGET_HOST=""
+ENV=""
+DB=""
 # "upgrade" if the admin selects it for an installed pod
 ACTION="installation"
 # the .env of an earlier install, empty for a new pod, and its environment
@@ -87,6 +93,7 @@ main() {
     checkOs
     checkDb
     removeExistingPod
+    checkWwwRoot
 
     if [[ "$ANSIBLE" == true ]]; then
         downloadProgram
@@ -94,7 +101,6 @@ main() {
         initEnvironment
         runAnsible
     elif [[ "$OS" == "debian" ]]; then
-        checkWwwRoot
         checkRunningDatabase
         downloadProgram
         # directly after the download, because its rules protect the files of the web root
@@ -112,7 +118,6 @@ main() {
         testInstallation
     else
         if [[ "$OS" == "docker" ]]; then
-            checkWwwRoot
             downloadProgram
             initEnvironment
             installZukunftInDocker
@@ -149,11 +154,9 @@ displayIntro() {
     printf "\n"
     echo "This script will install a debian based LAPP stack and a zukunft.com pod"
     printf "\n"
-    echo "and only for the environment dev it will recreate the zukunft database if it exists, else it stops then"
-    printf "\n"
     echo "If a pod is installed already, it asks whether to upgrade or to reinstall it"
     printf "\n\n"
-    read -rp "Press enter to continue or CTRL+C to exit and keep the database named zukunft"
+    read -rp "Press enter to continue or CTRL+C to exit"
 }
 
 # count each failed command, also within the functions (errtrace), and name the result as the last message
@@ -456,7 +459,7 @@ findExistingEnv() {
     for env_file in "${env_files[@]}"; do
         if [[ -f "$env_file" ]]; then
             BASE_ENV="$env_file"
-            echo -e "\n${GREEN}Found the settings of $BASE_ENV${NC}"
+            echo -e "\n${GREEN}Use the settings of $BASE_ENV${NC}"
             return
         fi
     done
@@ -478,11 +481,6 @@ askChoice() {
     echo "$answer"
 }
 
-# only the .env of another host is used without the questions, on this server its values are the default answers
-asksAll() {
-    [[ -z "$BASE_ENV" || -z "$TARGET_HOST" ]]
-}
-
 # the type of the installed pod; a pod without the list of the uninstall has only the OS of its .env (readVar)
 installedType() {
     local type=""
@@ -495,19 +493,63 @@ installedType() {
     echo "${type:-direct}"
 }
 
-# only with the program in the web root, because after an uninstall there is nothing to upgrade
-askExistingPod() {
-    local www_root answer
-    if [[ -z "$BASE_ENV" || -n "$TARGET_HOST" ]]; then
+# true if the web root has the program and not e.g. another page of the admin
+hasProgram() {
+    [[ -f "${WWW_ROOT%/}/script/server_admin.sh" ]]
+}
+
+# true if the git folder is the one of cloneZukunft
+hasGitDir() {
+    grep -qsF "$REPO_URL" "${ZUKUNFT_GIT_DIR%/}/config"
+}
+
+# also true for the git folder alone, but never if the web root has other files
+isInstalled() {
+    if hasProgram; then
         return 0
     fi
-    read -r www_root <<< "$(envValue "$BASE_ENV" WWW_ROOT)"
-    www_root="${www_root:-$DEFAULT_WWW_ROOT}"
-    if [[ -f "$www_root/script/server_admin.sh" ]]; then
-        echo "zukunft.com is installed in $www_root. The upgrade keeps all data, the reinstall removes the pod with its database."
+    [[ -z "$(wwwRootFiles)" ]] && hasGitDir
+}
+
+# true if uninstall.sh can remove the pod with its database, because it has the list of the install
+hasUninstall() {
+    [[ -f "$POD_FILE" && -f "${WWW_ROOT%/}/script/uninstall.sh" ]]
+}
+
+# what to do with an installed pod; not after an uninstall, because there is nothing to upgrade or to remove
+askExistingPod() {
+    local answer data="the database of the pod"
+    if [[ -n "$TARGET_HOST" ]]; then
+        return 0
+    fi
+    WWW_ROOT=""
+    ZUKUNFT_GIT_DIR=""
+    if [[ -n "$BASE_ENV" ]]; then
+        read -r WWW_ROOT <<< "$(envValue "$BASE_ENV" WWW_ROOT)"
+        read -r ZUKUNFT_GIT_DIR <<< "$(envValue "$BASE_ENV" ZUKUNFT_GIT_DIR)"
+    fi
+    WWW_ROOT="${WWW_ROOT:-$DEFAULT_WWW_ROOT}"
+    ZUKUNFT_GIT_DIR="${ZUKUNFT_GIT_DIR:-$DEFAULT_GIT_DIR}"
+    if ! isInstalled; then
+        return 0
+    fi
+    if ! hasUninstall; then
+        data="the docker containers of the pod with their data.
+A postgres database on this server is only replaced by a dev install with postgres, but not by docker"
+    fi
+    if [[ -n "$BASE_ENV" ]] && hasProgram; then
+        echo "zukunft.com is installed in $WWW_ROOT. The upgrade keeps all data."
+        echo "The reinstall removes all files in $WWW_ROOT and $data."
         answer=$(askChoice "upgrade or uninstall and reinstall zukunft.com" upgrade upgrade reinstall)
         if [[ "$answer" == "upgrade" ]]; then
             ACTION="upgrade"
+        fi
+    else
+        echo "Found an old installation of zukunft.com that cannot be upgraded, e.g. because its install has stopped."
+        echo "The reinstall removes all files in $WWW_ROOT, the folder $ZUKUNFT_GIT_DIR and $data."
+        answer=$(askChoice "remove the old installation and reinstall zukunft.com" no yes no)
+        if [[ "$answer" == "no" ]]; then
+            stopInstall "The old installation is not removed, so nothing is changed."
         fi
     fi
 }
@@ -546,19 +588,24 @@ stopAfterFailedUpgrade() {
 # the uninstall for the reinstall, after the questions and before the first change; uninstall.sh asks for the name of the
 # database before it removes the data
 removeExistingPod() {
-    local database parameters=() is_removed=true
-    if [[ -z "$BASE_ENV" || -n "$TARGET_HOST" ]]; then
+    local database="" is_dev=false answer
+    if [[ -n "$TARGET_HOST" ]]; then
+        # the ansible role recreates the database for dev
+        if [[ "$ENV" == "dev" && -n "$BASE_ENV" && "$INSTALLED_ENV" != "dev" ]]; then
+            stopInstall "$BASE_ENV is not of a dev pod, so dev may remove the data of $TARGET_HOST; for a new pod move it to another folder"
+        fi
         return 0
     fi
-    if [[ ! -f "$POD_FILE" ]]; then
-        checkWwwRoot
-        return
+    if [[ -f "$POD_FILE" ]]; then
+        database=$(envValue "$POD_FILE" DATABASE)
     fi
-    database=$(envValue "$POD_FILE" DATABASE)
-    if [[ ! -f "$WWW_ROOT/script/uninstall.sh" ]]; then
-        checkWwwRoot
+    # without a .env the environment of the old pod is not known
+    if [[ "$ENV" == "dev" && ( -z "$BASE_ENV" || "$INSTALLED_ENV" == "dev" ) ]]; then
+        is_dev=true
+    fi
+    if ! isInstalled; then
         # e.g. the answer dev would else recreate the kept database of a prod pod
-        if [[ -n "$database" && ("$INSTALLED_ENV" != "dev" || "$ENV" != "dev") ]]; then
+        if [[ -n "$database" && "$is_dev" != true ]]; then
             stopInstall "the database $database of the earlier pod is kept, remove it with uninstall.sh --with-data (docs/install.md)"
         fi
         return 0
@@ -566,21 +613,77 @@ removeExistingPod() {
     if [[ "$CURRENT_DIR/" == "${WWW_ROOT%/}/"* ]]; then
         stopInstall "$WWW_ROOT is removed by the reinstall, so start install.sh in another folder"
     fi
-    if [[ -n "$database" ]]; then
-        parameters=(--with-data)
+    if ! hasUninstall && [[ "$is_dev" != true ]]; then
+        # stops, because only a dev pod is removed without the list of its install
+        checkWwwRoot
     fi
-    # because the uninstall removes the .env
+    copyEnv
+    if hasUninstall; then
+        runUninstall "$database"
+        if [[ "$is_dev" == true ]] && isInstalled; then
+            echo "uninstall.sh has kept the program in $WWW_ROOT, because it is not from the listed install, e.g. an own checkout."
+            answer=$(askChoice "remove all files in $WWW_ROOT and the folder $ZUKUNFT_GIT_DIR" no yes no)
+            if [[ "$answer" == "no" ]]; then
+                restoreEnv
+                stopInstall "$WWW_ROOT is kept, so zukunft.com is not reinstalled"
+            fi
+        fi
+    fi
+    if [[ "$is_dev" == true ]] && isInstalled; then
+        removeOldProgram
+    fi
+    restoreEnv
+}
+
+# because the uninstall removes the .env
+copyEnv() {
+    if [[ -z "$BASE_ENV" ]]; then
+        return 0
+    fi
     if ! ENV_COPY=$(mktemp "$(dirname "$WWW_ROOT")/.env.XXXXXX") || ! cat "$BASE_ENV" > "$ENV_COPY"; then
         rm -f "$ENV_COPY"
         stopInstall "$BASE_ENV cannot be copied, so nothing is changed"
     fi
-    if ! bash "$WWW_ROOT/script/uninstall.sh" "${parameters[@]}"; then
-        is_removed=false
+}
+
+# $1 the name of the database, empty if the install has stopped before
+runUninstall() {
+    local parameters=()
+    if [[ -n "$1" ]]; then
+        parameters=(--with-data)
     fi
-    restoreEnv
-    if [[ "$is_removed" != true ]]; then
+    if ! bash "${WWW_ROOT%/}/script/uninstall.sh" "${parameters[@]}"; then
+        restoreEnv
         stopInstall "the pod is not or not completely removed, see the message above, so it is not reinstalled"
     fi
+}
+
+# the program of a dev pod without the list of its install; a database outside of docker is only recreated by the install
+removeOldProgram() {
+    local containers=""
+    if [[ "$WWW_ROOT" != /*/* || "$ZUKUNFT_GIT_DIR" != /*/* ]]; then
+        stopInstall "WWW_ROOT \"$WWW_ROOT\" or ZUKUNFT_GIT_DIR \"$ZUKUNFT_GIT_DIR\" is no folder that can be removed"
+    fi
+    if [[ -e "$ZUKUNFT_GIT_DIR" ]] && ! hasGitDir; then
+        # stops, because the folder is not from zukunft.com
+        checkWwwRoot
+    fi
+    # compose needs any password; -v, because a new password does not fit to the old database
+    if [[ -f "${WWW_ROOT%/}/docker-compose.yaml" ]] && docker compose version > /dev/null 2>&1; then
+        if ! containers=$(cd "$WWW_ROOT" && PGSQL_PASSWORD=unused docker compose ps -aq); then
+            stopInstall "docker cannot list the containers of the old installation, so its files are kept; is docker running?"
+        fi
+    fi
+    if [[ -n "$containers" ]] && ! (cd "$WWW_ROOT" && PGSQL_PASSWORD=unused docker compose down -v); then
+        stopInstall "the containers of the old installation cannot be removed, so its files are kept"
+    fi
+    if [[ -e /etc/systemd/system/zukunft-jobs.timer ]]; then
+        systemctl disable --now zukunft-jobs.timer
+    fi
+    if ! rm -rf "$WWW_ROOT" "$ZUKUNFT_GIT_DIR"; then
+        stopInstall "$WWW_ROOT or $ZUKUNFT_GIT_DIR cannot be removed"
+    fi
+    echo "Removed the old installation in $WWW_ROOT and $ZUKUNFT_GIT_DIR"
 }
 
 # the copy of a removed .env to the place where the next install looks for it, also if this one stops
@@ -600,8 +703,8 @@ restoreEnv() {
     fi
 }
 
-# the type of the install, the database and the environment with the values of an existing .env as default, the type only
-# if it is no parameter; asked before the download, because the environment selects the branch
+# always asks for the type of the install, the database and the environment, with the values of an existing .env as
+# default; the type only if it is no parameter; before the download, because the environment selects the branch
 askSettings() {
     local os="$OS" default_type=""
     if [[ -n "$BASE_ENV" ]]; then
@@ -609,10 +712,9 @@ askSettings() {
         default_type=$(installedType)
         INSTALLED_ENV="$ENV"
     fi
-    if [[ "$ANSIBLE" == true ]]; then
+    # only ansible can install on another host
+    if [[ "$ANSIBLE" == true || -n "$TARGET_HOST" ]]; then
         INSTALL_TYPE="ansible"
-    elif ! asksAll; then
-        INSTALL_TYPE="$default_type"
     elif [[ "$os" == "docker" ]]; then
         INSTALL_TYPE="docker"
     elif [[ "$os" == "debian" ]]; then
@@ -620,28 +722,26 @@ askSettings() {
     elif [[ -z "$os" ]]; then
         INSTALL_TYPE=$(askChoice "how to install" "$default_type" direct docker ansible)
     fi
-    if asksAll; then
-        case "$INSTALL_TYPE" in
-            docker) OS="docker" ;;
-            ansible) ANSIBLE=true; OS="debian" ;;
-            direct) OS="debian" ;;
-            # for the message of checkOs
-            *) OS="$os" ;;
-        esac
-        # only the ansible role can install another database
-        if [[ "$INSTALL_TYPE" == "ansible" ]]; then
-            DB=$(askChoice "database" "$DB" postgres MySQL)
-        else
-            DB="postgres"
-            echo "database postgres, MySQL only with ansible"
-        fi
-        ENV=$(askChoice "environment" "$INSTALLED_ENV" dev test prod)
-        case "$ENV" in
-            dev) BRANCH="develop" ;;
-            test) BRANCH="release" ;;
-            prod) BRANCH="master" ;;
-        esac
+    case "$INSTALL_TYPE" in
+        docker) OS="docker" ;;
+        ansible) ANSIBLE=true; OS="debian" ;;
+        direct) OS="debian" ;;
+        # for the message of checkOs
+        *) OS="$os" ;;
+    esac
+    # only the ansible role can install another database
+    if [[ "$INSTALL_TYPE" == "ansible" ]]; then
+        DB=$(askChoice "database" "$DB" postgres MySQL)
+    else
+        DB="postgres"
+        echo "database postgres, MySQL only with ansible"
     fi
+    ENV=$(askChoice "environment" "$INSTALLED_ENV" dev test prod)
+    case "$ENV" in
+        dev) BRANCH="develop" ;;
+        test) BRANCH="release" ;;
+        prod) BRANCH="master" ;;
+    esac
     WWW_ROOT="${WWW_ROOT:-$DEFAULT_WWW_ROOT}"
     ZUKUNFT_GIT_DIR="${ZUKUNFT_GIT_DIR:-$DEFAULT_GIT_DIR}"
     PGSQL_DATABASE="${PGSQL_DATABASE:-$DEFAULT_DATABASE}"
@@ -722,7 +822,8 @@ initEnvironment() {
     if ! onTerminal createEnv "$source_env" "$ENV_FILE" "$OS" "$DB" "$ENV" "$BRANCH"; then
         stopInstall "\nthe .env cannot be created from $source_env"
     fi
-    if asksAll; then
+    # the other settings of another host are not asked again
+    if [[ -z "$BASE_ENV" || -z "$TARGET_HOST" ]]; then
         asked_env=".env.example"
     fi
     # adds the missing keys of an older .env, asks e.g. for the url of the pod with the existing value as default and
@@ -752,19 +853,19 @@ readVar() {
 checkEnv() {
     # reject unexpected environments
     if [[ "$ENV" == "prod" ]]; then
-        echo -e "${GREEN}install a production instance of zukunft.com${NC}"
+        echo -e "\n${GREEN}production install of zukunft.com on${NC}"
         if [[ "$BRANCH" != "master" ]]; then
             stopInstall "branch $BRANCH not expected for a production instance"
         fi
     else
         if [[ "$ENV" == "test" ]]; then
-            echo -e "${GREEN}install a zukunft.com for user acceptance testing${NC}"
+            echo -e "\n${GREEN}user acceptance test install of zukunft.com on${NC}"
             if [[ "$BRANCH" != "release" ]]; then
                stopInstall "branch $BRANCH not expected for a production instance"
             fi
         else
             if [[ "$ENV" == "dev" ]]; then
-                echo -e "${GREEN}install a zukunft.com for development${NC}"
+                echo -e "\n${GREEN}development install of zukunft.com on${NC}"
                 if [[ "$BRANCH" != "develop" ]]; then
                     stopInstall "branch $BRANCH not expected for a production instance"
                 fi
@@ -778,10 +879,10 @@ checkEnv() {
 checkOs() {
     # reject unexpected operating systems
     if [[ "$OS" == "debian" ]]; then
-        echo -e "${GREEN}install on debian${NC}"
+        echo -e "${GREEN}debian using${NC}"
     else
         if [[ "$OS" == "docker" ]]; then
-            echo -e "${GREEN}install using docker${NC}"
+            echo -e "${GREEN}docker using${NC}"
         else
             stopInstall "\ninstall for $OS not yet possible."
         fi
@@ -791,31 +892,39 @@ checkOs() {
 checkDb() {
     # reject unexpected operating systems
     if [[ "$DB" == "postgres" ]]; then
-        echo -e "${GREEN}using postgres database${NC}"
+        echo -e "${GREEN}postgres database${NC}"
     else
         # the same spelling as env.php expects; only the ansible role installs it
         if [[ "$DB" == "MySQL" && "$ANSIBLE" == true ]]; then
-        echo -e "${GREEN}using mysql database${NC}"
+            echo -e "${GREEN}mysql database${NC}"
         else
             stopInstall "\ndatabase $DB not yet possible, MySQL only with \"install.sh ansible\"."
         fi
     fi
 }
 
-# git clones only into an empty folder, so stop before the first change e.g. of the database; only the default page of
-# apache is allowed, because cloneZukunft removes it
-checkWwwRoot() {
+# the names of the files in the web root without the default page of apache, which cloneZukunft removes
+wwwRootFiles() {
     local files=""
-    if [[ "$WWW_ROOT" != /* ]]; then
-        stopInstall "WWW_ROOT \"$WWW_ROOT\" of the .env is not a path from the root folder e.g. /var/www/html"
-    fi
     if [[ -d "$WWW_ROOT" ]]; then
         files=$(ls -A "$WWW_ROOT")
     fi
     if [[ "$files" == "index.html" ]] && cmp -s "${WWW_ROOT%/}/index.html" "$APACHE_DEFAULT_PAGE"; then
         files=""
     fi
-    if [[ -n "$files" || -e "$ZUKUNFT_GIT_DIR" ]]; then
+    echo "$files"
+}
+
+# git clones only into an empty folder, so stop before the first change e.g. of the database
+checkWwwRoot() {
+    # the web root of another host cannot be read from here
+    if [[ -n "$TARGET_HOST" ]]; then
+        return 0
+    fi
+    if [[ "$WWW_ROOT" != /* ]]; then
+        stopInstall "WWW_ROOT \"$WWW_ROOT\" of the .env is not a path from the root folder e.g. /var/www/html"
+    fi
+    if [[ -n "$(wwwRootFiles)" || -e "$ZUKUNFT_GIT_DIR" ]]; then
         echo "To update an existing pod use $WWW_ROOT/script/server_admin.sh update-program;"
         echo "for a new pod remove the files in $WWW_ROOT and the folder $ZUKUNFT_GIT_DIR by hand if they are not needed any more."
         stopInstall "$WWW_ROOT is not empty or $ZUKUNFT_GIT_DIR exists, so nothing is changed."

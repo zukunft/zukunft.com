@@ -14,6 +14,7 @@ vm (`docs/deployment.md`, "new pod")
     - again on the same server with `upgrade`, which must keep the data
     - again with `reinstall` and all default answers, which must ask for the name of the database and keep the settings
     - again with `reinstall` and `docker`, then `upgrade`
+    - stop an install with CTRL+C after the download, start it again and confirm the removal of the old installation
     - on a new server with `docker`
     - on a new server with `ansible` and `MySQL`
 - developer: on each of these vms, never on a server with real data, after the install:

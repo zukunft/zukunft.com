@@ -57,7 +57,7 @@ ansible role and `test/reset_db.php` stop if it has any table, so the admin has 
 prod pod no test script runs that writes test rows.
 
 `script/install.sh` also stops before any change if `WWW_ROOT` has other files than the default page of apache or if
-`ZUKUNFT_GIT_DIR` exists, also on a dev pod.
+`ZUKUNFT_GIT_DIR` exists and they are not from zukunft.com, also on a dev pod.
 
 If it finds the `.env` and the program of an installed pod, it asks first:
 
@@ -67,9 +67,16 @@ If it finds the `.env` and the program of an installed pod, it asks first:
 - `reinstall`: asks all questions of a new install with the values of the `.env` as default, an empty answer also keeps an
   existing password. Then it starts `uninstall.sh --with-data`, which asks for the name of the database before it removes
   the pod with all its data, and installs the pod again. The `.env` is kept. Without
-  `/var/lib/zukunft/installed_pod` it stops, because it does not know what to remove
+  `/var/lib/zukunft/installed_pod` it removes only a dev pod: all files in `WWW_ROOT`, `ZUKUNFT_GIT_DIR` and the
+  containers with their data. A postgres database on the server is then only replaced by a dev install with postgres and
+  stays after an install with `docker`. A test or prod pod it does not remove
 
-With `--host` there is no such question and the `.env` of the checkout beside `install.sh` is used as it is.
+If it finds the program or its git folder, but no `.env`, e.g. after a stopped install, it asks whether to remove this old
+installation and reinstall it. The default is `no`, which stops without a change.
+
+With `--host` there is no such question. The install asks only for the database and the environment, with the values of
+the `.env` of the checkout beside `install.sh` as default, and uses its other settings as they are. It stops if `dev` is
+selected for the `.env` of a test or prod pod.
 
 To install this version 0.0.3 use a LAPP or (LAMP for MySQL) server (https://wiki.debian.org/LaMp) and
 1) copy all files to the www root path (e.g. /var/www/html/)

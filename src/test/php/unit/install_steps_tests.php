@@ -184,8 +184,9 @@ class install_steps_tests
         'findExistingEnv', 'askChoice', 'askSettings', 'initEnvironment', self::INSTALL_PREPARE, self::INSTALL_SETUP,
         'startLog', 'show', 'onTerminal', 'showLogEnd', 'countErrors', 'countFailedCommand', 'showResult',
         'rememberPackages', 'aptGet', 'updateDebian', 'setPostgresUser', 'startProgress', 'stopProgress',
-        'showProgress', 'asksAll', 'installedType', 'askExistingPod', 'upgradePod', 'stopAfterFailedUpgrade',
-        'removeExistingPod', 'restoreEnv', 'cloneCheckout'];
+        'showProgress', 'installedType', 'askExistingPod', 'upgradePod', 'stopAfterFailedUpgrade',
+        'removeExistingPod', 'restoreEnv', 'cloneCheckout', 'hasProgram', 'hasGitDir', 'isInstalled', 'wwwRootFiles',
+        'copyEnv', 'runUninstall', 'removeOldProgram', 'hasUninstall'];
     const string INSTALL_CLONE = 'cloneZukunft';
     const string INSTALL_BLANK = 'blankLogins';
     const string INSTALL_ANSIBLE = 'runAnsible';
@@ -408,6 +409,17 @@ class install_steps_tests
         ['INSTALL_TYPE=ansible', "\nmysql\n\n", 'ansible prod master MySQL'],
         ['INSTALL_TYPE=docker', "direct\ndev\n", 'direct dev develop postgres'],
     ];
+    // the answers for the database and the environment of another host
+    const array SAMPLE_HOST_INSTALLS = [
+        '' => 'ansible prod master postgres',
+        "\ntest\n" => 'ansible test release postgres',
+    ];
+    const string ENV_QUESTION = 'environment (dev, test, prod) [prod]';
+    // the environment of the .env and the selected one
+    const string HOST_ENV_CALL = 'TARGET_HOST=' . self::SAMPLE_HOST . '; BASE_ENV=.env; INSTALLED_ENV=%s; ENV=%s; '
+        . 'removeExistingPod';
+    // a variable of the server never answers a question
+    const array INSTALL_RESET_VARS = ["\nOS=\"\"\n", "\nANSIBLE=\"\"\n", "\nTARGET_HOST=\"\"\n", "\nENV=\"\"\n", "\nDB=\"\"\n"];
     // a .env of a pod in docker without its environment, which an older .env may not have
     const string SAMPLE_REINSTALL_ENV = "OS=docker\nPGSQL_HOST=db\nTHIS_URL=http://localhost:8080/\nPGSQL_PASSWORD="
         . self::SAMPLE_KEPT_PW . "\nSERVER_ADMIN_PW=dummy-hash-of-the-test-only\nADMIN_PW=\n"
@@ -433,6 +445,22 @@ class install_steps_tests
     const string REINSTALL_CALL = 'unset -f install; CURRENT_DIR=/; BASE_ENV=$PWD/.env; INSTALLED_ENV=prod; '
         . 'removeExistingPod; echo "next step with $BASE_ENV"';
     const string REINSTALL_NEXT = 'next step with ';
+    // an old installation without the list for the uninstall and without a .env, e.g. of a stopped install
+    const string OLD_POD_CALL = 'unset -f install; docker() { :; }; CURRENT_DIR=/; REPO_URL=https://example.org/pod; '
+        . 'askExistingPod; removeExistingPod; checkWwwRoot; echo "next step with $BASE_ENV"';
+    const string OLD_POD_QUESTION = '(yes, no) [no]';
+    // docker of the old installation: not running, with a container that is removed and without compose
+    const string OLD_DOCKER = 'docker() { [[ "$2" != ps ]] || %s; [[ "$2" != down ]] || echo "removed $*"; }; ';
+    const string OLD_DOCKER_STOPPED = 'return 1';
+    const string OLD_DOCKER_RUNNING = 'echo container-id';
+    const string OLD_DOCKER_MISSING = 'docker() { return 1; }; ';
+    const string OLD_DOCKER_DOWN = 'removed compose down -v';
+    const string COMPOSE_FILE = self::WWW_FOLDER . DIRECTORY_SEPARATOR . 'docker-compose.yaml';
+    const string KEPT_DATABASE = 'A postgres database on this server is only replaced by a dev install';
+    // before the first change of each type of the install
+    const string MAIN_CHECK_ROOT = "    removeExistingPod\n    checkWwwRoot\n\n    if";
+    const string GIT_CONFIG = 'html.git' . DIRECTORY_SEPARATOR . 'config';
+    const string SAMPLE_GIT_CONFIG = "[remote \"origin\"]\n\turl = https://example.org/pod\n";
     // like a CTRL+C, which the terminal sends to both scripts
     const string SAMPLE_UNINSTALL_INTERRUPTED = self::SAMPLE_UNINSTALL . 'trap - INT; kill -INT "$PPID" $$' . "\n";
     const string CHECKOUT_CALL = 'BASE_ENV=$PWD/' . self::CHECKOUT_ENV . '; BRANCH=develop; cloneCheckout; echo "$BASE_ENV"';
@@ -838,6 +866,7 @@ class install_steps_tests
         $this->run_install_questions($t, $ts);
         $this->run_existing_env($t, $ts);
         $this->run_existing_pod($t, $ts);
+        $this->run_old_pod($t, $ts);
         $this->run_checkout($t, $ts);
         $this->run_ansible($t, $ts);
         $this->run_docker($t, $ts);
@@ -968,6 +997,10 @@ class install_steps_tests
         file_put_contents($folder . self::WWW_PAGE, self::SAMPLE_OTHER_PAGE);
         [$exit_code] = $this->run_install($folder, self::INSTALL_CHECK_ROOT);
         $t->assert($test_name, $exit_code, self::EXIT_STOPPED);
+        $test_name = '... which is not checked for another host';
+        $call = 'TARGET_HOST=' . self::SAMPLE_HOST . '; ' . self::INSTALL_CHECK_ROOT;
+        [$exit_code] = $this->run_install($folder, $call);
+        $t->assert($test_name, $exit_code, 0);
         $test_name = '... nor the git folder of an earlier install';
         unlink($folder . self::WWW_PAGE);
         mkdir($folder . 'html.git');
@@ -1160,10 +1193,22 @@ class install_steps_tests
         [, $output] = $this->run_install($folder, 'trap \'showSettings; echo "$?"\' EXIT; exit 1');
         $t->assert($test_name, $output, "0\n");
 
-        $test_name = 'install.sh asks nothing that the .env of another host has already';
+        $test_name = 'a variable of the server skips no question of install.sh';
+        $t->assert($test_name, $this->missing_texts($install_text, self::INSTALL_RESET_VARS), []);
         file_put_contents($folder . self::ENV_FILE, self::SAMPLE_PROD_ENV);
-        [, $output] = $this->run_install($folder, 'TARGET_HOST=' . self::SAMPLE_HOST . '; ' . self::ASK_SETTINGS_CALL);
-        $t->assert($test_name, $output, "direct prod master postgres\n");
+        foreach (self::SAMPLE_HOST_INSTALLS as $answers => $expected) {
+            $test_name = 'the environment is also asked with the .env of another host and ' . json_encode($answers);
+            $call = 'TARGET_HOST=' . self::SAMPLE_HOST . '; ' . self::ASK_SETTINGS_CALL;
+            [, $output] = $this->run_install($folder, $call, 0, $answers);
+            $t->assert_text_contains($test_name, $output, self::ENV_QUESTION);
+            $t->assert_text_contains($test_name, $output, $expected . "\n");
+        }
+        $test_name = '... but dev never replaces a prod pod of another host';
+        [$exit_code] = $this->run_install($folder, sprintf(self::HOST_ENV_CALL, ENV_PROD, ENV_DEV));
+        $t->assert($test_name, $exit_code, self::EXIT_STOPPED);
+        $test_name = '... only a dev pod';
+        [$exit_code] = $this->run_install($folder, sprintf(self::HOST_ENV_CALL, ENV_DEV, ENV_DEV));
+        $t->assert($test_name, $exit_code, 0);
         foreach (self::SAMPLE_REINSTALLS as [$pod_line, $answers, $expected]) {
             $test_name = 'the reinstall of a prod pod with "' . $pod_line . '" and ' . json_encode($answers);
             file_put_contents($folder . self::POD_FILE, $pod_line . "\n");
@@ -1232,7 +1277,7 @@ class install_steps_tests
         [, $output] = $this->run_install($folder, self::POD_UPGRADE_CALL);
         $t->assert($test_name, $this->missing_texts($output, self::UPGRADE_DOCKER), [], $t::TIMEOUT_LIMIT_FILE);
 
-        $test_name = 'the reinstall stops without the list of the install';
+        $test_name = 'the reinstall of a prod pod stops without the list of the install';
         unlink($folder . self::POD_FILE);
         [$exit_code] = $this->run_install($folder, self::REINSTALL_CALL);
         $t->assert($test_name, $exit_code, self::EXIT_STOPPED);
@@ -1272,6 +1317,122 @@ class install_steps_tests
         [$exit_code] = $this->run_install($folder, $call);
         $t->assert($test_name, $exit_code, 0);
         $this->remove_folder($folder);
+    }
+
+    /**
+     * the removal of an old installation without the list for the uninstall
+     * @param test_cleanup $t the test environment
+     * @param string $ts the name of the test section
+     * @return void
+     */
+    private function run_old_pod(test_cleanup $t, string $ts): void
+    {
+        $t->subheader($ts . 'an old installation');
+        $folder = $this->set_env_copy();
+        $program = $folder . self::WWW_SCRIPTS . 'server_admin.sh';
+        // negative: nothing is removed without the request
+        foreach (['', "no\n"] as $answer) {
+            $test_name = 'an old installation without a .env is kept with the answer ' . json_encode($answer);
+            $this->old_pod($folder);
+            [$exit_code, $output] = $this->run_install($folder, self::OLD_POD_CALL, 0, $answer);
+            $t->assert($test_name, $exit_code, self::EXIT_STOPPED);
+            $t->assert_text_contains($test_name, $output, self::OLD_POD_QUESTION);
+            $t->assert($test_name, file_exists($program), true);
+        }
+        $test_name = '... and for another environment than dev';
+        [$exit_code] = $this->run_install($folder, 'ENV=test; ' . self::OLD_POD_CALL, 0, "yes\n");
+        $t->assert($test_name, $exit_code, self::EXIT_STOPPED);
+        $t->assert($test_name, file_exists($program), true);
+        $test_name = '... but removed for dev if requested';
+        [$exit_code, $output] = $this->run_install($folder, self::OLD_POD_CALL, 0, "yes\n");
+        $t->assert($test_name, $exit_code, 0);
+        $t->assert_text_contains($test_name, $output, self::REINSTALL_NEXT);
+        $test_name = '... also if only the git folder is left';
+        mkdir(dirname($folder . self::GIT_CONFIG));
+        file_put_contents($folder . self::GIT_CONFIG, self::SAMPLE_GIT_CONFIG);
+        [$exit_code] = $this->run_install($folder, self::OLD_POD_CALL, 0, "yes\n");
+        $t->assert($test_name, $exit_code, 0);
+
+        $test_name = 'the reinstall of a dev pod keeps the .env of the web root';
+        $this->old_pod($folder);
+        file_put_contents($folder . self::WWW_ENV, self::SAMPLE_WWW_ENV);
+        $call = 'BASE_ENV=$PWD/' . self::WWW_ENV . '; INSTALLED_ENV=dev; ' . self::OLD_POD_CALL;
+        [, $output] = $this->run_install($folder, $call, 0, "reinstall\n");
+        $t->assert_text_contains($test_name, $output, self::REINSTALL_NEXT . $folder . self::ENV_FILE);
+        $t->assert($test_name, file_get_contents($folder . self::ENV_FILE), self::SAMPLE_WWW_ENV);
+        $t->assert($test_name, glob($folder . self::ENV_COPIES), []);
+
+        $docker_stopped = str_replace('docker() { :; }; ', sprintf(self::OLD_DOCKER, self::OLD_DOCKER_STOPPED), self::OLD_POD_CALL);
+        $docker_running = str_replace('docker() { :; }; ', sprintf(self::OLD_DOCKER, self::OLD_DOCKER_RUNNING), self::OLD_POD_CALL);
+        $docker_missing = str_replace('docker() { :; }; ', self::OLD_DOCKER_MISSING, self::OLD_POD_CALL);
+        // negative: the containers and the volume with the old password would else stay without a message
+        $test_name = 'the old installation is kept if docker does not answer';
+        $this->old_pod($folder);
+        file_put_contents($folder . self::COMPOSE_FILE, '');
+        [$exit_code] = $this->run_install($folder, $docker_stopped, 0, "yes\n");
+        $t->assert($test_name, $exit_code, self::EXIT_STOPPED);
+        $t->assert($test_name, file_exists($program), true);
+        $test_name = '... and else removed with its containers and their data';
+        [$exit_code, $output] = $this->run_install($folder, $docker_running, 0, "yes\n");
+        $t->assert($test_name, $exit_code, 0);
+        $t->assert_text_contains($test_name, $output, self::OLD_DOCKER_DOWN);
+        $t->assert($test_name, file_exists($program), false);
+        $test_name = '... also without docker';
+        $this->old_pod($folder);
+        file_put_contents($folder . self::COMPOSE_FILE, '');
+        [$exit_code] = $this->run_install($folder, $docker_missing, 0, "yes\n");
+        $t->assert($test_name, $exit_code, 0);
+
+        // the sample of uninstall.sh keeps the program like uninstall.sh keeps an own checkout of the developer
+        foreach (["yes\n" => self::EXIT_STOPPED, "yes\nyes\n" => 0] as $answers => $expected) {
+            $test_name = 'a program that uninstall.sh keeps is only removed after a further yes: ' . json_encode($answers);
+            $this->old_pod($folder);
+            file_put_contents($folder . self::POD_FILE, "DATABASE=zukunft\n");
+            file_put_contents($folder . self::WWW_SCRIPTS . 'uninstall.sh', self::SAMPLE_POD_SCRIPT);
+            [$exit_code, $output] = $this->run_install($folder, self::OLD_POD_CALL, 0, $answers);
+            $t->assert($test_name, $exit_code, $expected);
+            $t->assert($test_name, file_exists($program), $expected != 0);
+            $t->assert_text_not_contains($test_name, $output, self::KEPT_DATABASE);
+        }
+        unlink($folder . self::POD_FILE);
+        $test_name = 'without the list of the install the question names the database that is kept';
+        $this->old_pod($folder);
+        [, $output] = $this->run_install($folder, self::OLD_POD_CALL, 0, "yes\n");
+        $t->assert_text_contains($test_name, $output, self::KEPT_DATABASE);
+
+        // negative: the files of the admin are never removed
+        $test_name = 'each type of the install stops before the first change if the web root has other files';
+        $main = $this->install_function((string)file_get_contents(test_files::INSTALL_SCRIPT), self::INSTALL_MAIN);
+        $t->assert_text_contains($test_name, $main, self::MAIN_CHECK_ROOT);
+        $test_name = 'a web root without zukunft.com is not removed';
+        mkdir($folder . self::WWW_FOLDER);
+        file_put_contents($folder . self::WWW_PAGE, self::SAMPLE_OTHER_PAGE);
+        [$exit_code, $output] = $this->run_install($folder, self::OLD_POD_CALL, 0, "yes\n");
+        $t->assert($test_name, $exit_code, self::EXIT_STOPPED);
+        $t->assert_text_not_contains($test_name, $output, self::OLD_POD_QUESTION);
+        $t->assert($test_name, file_get_contents($folder . self::WWW_PAGE), self::SAMPLE_OTHER_PAGE);
+        $test_name = '... nor a git folder of another program';
+        $this->old_pod($folder);
+        file_put_contents($folder . self::GIT_CONFIG, '');
+        [$exit_code] = $this->run_install($folder, self::OLD_POD_CALL, 0, "yes\n");
+        $t->assert($test_name, $exit_code, self::EXIT_STOPPED);
+        $t->assert($test_name, [file_exists($program), file_exists($folder . self::GIT_CONFIG)], [true, true]);
+        $this->remove_folder($folder);
+    }
+
+    /**
+     * create the files of an old installation without the list for the uninstall
+     * @param string $folder the temp folder of set_env_copy()
+     * @return void
+     */
+    private function old_pod(string $folder): void
+    {
+        foreach ([self::WWW_SCRIPTS . 'server_admin.sh' => '', self::GIT_CONFIG => self::SAMPLE_GIT_CONFIG] as $file => $text) {
+            if (!is_dir(dirname($folder . $file))) {
+                mkdir(dirname($folder . $file), 0700, true);
+            }
+            file_put_contents($folder . $file, $text);
+        }
     }
 
     /**
