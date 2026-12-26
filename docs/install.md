@@ -45,10 +45,17 @@ itself `script/install.sh` does the same steps. Both end with the result e.g. "z
 with 3 error(s)", which counts the failed steps and the "test errors" and "internal errors" of the summary of
 the tests, because the test scripts end without an error code; the lines with ERROR or in red above name them.
 
+`script/install.sh` shows only its steps, the questions and the errors with the last lines of their output and repeats the
+errors in its last message, a failed command with its line in the script. The complete output is in
+`/var/log/zukunft/install.log`, which only root can read and which a further install continues.
+
 Only a dev pod can reset its database: a reset needs `ENV=dev` in the `.env` and `dev` in the row `environment` of the
 `config` table, which the setup writes. On a test or prod pod `script/install.sh` stops if the database exists, and the
 ansible role and `test/reset_db.php` stop if it has any table, so the admin has to remove a broken setup by hand. On a
 prod pod no test script runs that writes test rows.
+
+`script/install.sh` also stops before any change if `WWW_ROOT` has other files than the default page of apache or if
+`ZUKUNFT_GIT_DIR` exists, also on a dev pod.
 
 To install this version 0.0.3 use a LAPP or (LAMP for MySQL) server (https://wiki.debian.org/LaMp) and
 1) copy all files to the www root path (e.g. /var/www/html/)
@@ -58,6 +65,41 @@ To install this version 0.0.3 use a LAPP or (LAMP for MySQL) server (https://wik
 5) change the password "xxx" in .env with the password used in 2)
 6) run the script "src/test/reset_db.php" local on the server and if the result is 0 test errors 0 internal errors delete the script
 7) test if the installation is running fine by running "test/test_installation.php" in a terminal on the server
+
+## Uninstall
+
+`script/uninstall.sh` removes a pod of `install.sh` or of the ansible role from the server on which it is started. It
+shows what it will remove and asks before the first change:
+
+```bash
+sudo /var/www/html/script/uninstall.sh
+sudo /var/www/html/script/uninstall.sh --with-data
+```
+
+After a stopped install without the script in the web root or for the kept data download only `uninstall.sh` like
+`install.sh` and start it with `sudo bash uninstall.sh`.
+
+The install writes from its first step on what may be removed:
+
+- `/var/lib/zukunft/installed_packages`: the packages that were not installed before. The uninstall stops before any change
+  if apt would also remove another package e.g. one that the admin has added and that needs `php-cli`; delete the needed
+  package from the list to keep both. A pod without this list keeps all packages
+- `/var/lib/zukunft/installed_pod`: the type of the install, the paths and the names of the database and its user
+
+| | `uninstall.sh` | `uninstall.sh --with-data` |
+|---|---|---|
+| `WWW_ROOT`, `ZUKUNFT_GIT_DIR`, `/var/log/zukunft` | removed | removed |
+| the rules of apache and sudo, the `zukunft-jobs` units, the `safe.directory` of git | removed | removed |
+| the docker containers of the pod | removed | removed |
+| the packages of the list | removed, but not the database server | removed, but not the server of another database |
+| the database (in docker its volume), `<name>_old` of `copy_prod_db.sh` and the database users | kept | removed |
+| the `.env` and `/etc/zukunft/db_setup.env` | kept | removed |
+
+`--with-data` needs the name of the database as confirmation and cannot be undone without a backup. The next install uses a
+kept `.env`; with `ENV=dev` it recreates the kept database, else it stops because the database exists.
+
+Always kept are `sudo`, a web root that is not the program of the install, the copies of a replaced `.env`, the files of the
+import of 0.0.2 and the settings of the removed packages in `/etc`.
 
 ## Environment file (.env) location
 
@@ -78,6 +120,17 @@ passwords (`ADMIN_PW`, `CO_ADMIN_PW`, `USER_PW`, `CO_USER_PW`) in that `.env` ri
 initial users have been created (they are stored bcrypt-hashed in the database); the database
 connection passwords are kept because the app needs them, and the database admin passwords for a later setup
 of the database e.g. with `DB_SETUP=true`.
+
+`install.sh` starts with the first `.env` that it finds and names it: the one above the web root, the one in the web root,
+then the one of a checkout beside `install.sh` (`zukunft.com/.env`); with `--host` only the one of the checkout. The missing keys are added from `.env.example`,
+but never `OS`, `DB`, `ENV`, `BRANCH` and `ZUKUNFT_ALLOW_SETUP`, because e.g. `ENV=dev` would recreate the database of a
+prod pod. Before a `.env` is replaced it is copied to e.g. `/var/www/.env.2026-12-31_235959`, which only root can read;
+remove the copy by hand if its passwords are not needed any more.
+
+`install.sh` needs no other file: it clones the program directly to `WWW_ROOT`, for `ansible` to the folder `zukunft.com`
+beside it. As its last message it repeats the settings with the created passwords in clear text, also after a stop. The
+passwords are only on the screen and not in `install.log`, so do not write the output of the terminal to a file that others
+can read.
 
 For **dev / docker** no parent `.env` is created, so the fallback applies and `.env` stays in the
 repo / docroot. Example resolution:
@@ -258,7 +311,7 @@ Steps:
     - Main application: http://localhost
     - Test page: http://localhost/test/test.php
 
-`script/install.sh` with `OS=docker` in the `.env` runs the steps 3 to 5.
+`script/install.sh` with the answer `docker` runs all these steps and removes the login passwords from the `.env`.
 
 The Docker setup includes:
 - PHP 8.4 with Apache

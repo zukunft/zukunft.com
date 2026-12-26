@@ -1,5 +1,25 @@
 # pending - list of planned llm prompts with prio 1
 
+## fix and simplify the install
+
+from the log of `script/install.sh` on a debian 13 with `ENV=dev`; one task after the other, each tested on a debian 13
+vm (`docs/deployment.md`, "new pod")
+
+### test the install
+
+- developer: run `test/test_unit.php`, merge to `develop`, because `install.sh` clones the branch from github, then copy
+  only `install.sh` to a debian 13 vm and start it:
+    - direct with all default answers; log in with the passwords of the last message, which must not be in
+      `/var/log/zukunft/install.log`
+    - again on the same server, which must use `/var/www/.env` and stop before any change
+    - again after the web root and the git folder are removed, which must keep a copy of `/var/www/.env`
+    - on a new server with `docker`
+    - on a new server with `ansible` and `MySQL`
+- developer: on each of these vms, never on a server with real data, after the install:
+    - `script/uninstall.sh`; compare `dpkg -l` with the list before the install; only the database server is left
+    - `uninstall.sh --with-data` (downloaded); the database, its users and `/var/www/.env` are removed
+    - stop an install with CTRL+C during the php packages and remove it with the downloaded `uninstall.sh`
+
 ## the installation on zukunft.com
 
 - llm: after the installation (`docs/deployment.md`, "new pod") run `bin/pod_check.php https://www.zukunft.com/` and fix
@@ -56,7 +76,6 @@ Possible sources of error:
 
 #### Populism
 
-
 €5.86 trillion in benefits equals 100% of the estimated damage. Assuming the entire damage can be eliminated is a very strong assumption.
 
 #### Health
@@ -76,11 +95,9 @@ The proposed solution is assumed to compensate for 10% of the damage. The justif
 
 #### GDP measurement errors
 
-
 €280 billion in benefits with only 590,000 person-years of effort. This implies very high productivity of the proposed measure.
 
 #### Proprietary software
-
 
 €50 billion in benefits with only 110,000 person-years of effort. The transition costs included in the calculation should be checked.
 

@@ -89,7 +89,7 @@ echo "Updating from $SOURCE_REPO_URL branch $TARGET_BRANCH"
 # server_admin.sh keeps a maintenance page live by copying it over index.html, but
 # index.html is under git control, so the changed file would block the checkout;
 # take the page down for the local git steps and put it back right after the merge
-# (the slow fetch above and the composer install afterwards still show the page)
+# (the slow fetch above and the database upgrade afterwards still show the page)
 MAINTENANCE_PAGE="${MAINTENANCE_PAGE:-}"
 if [[ -n "$MAINTENANCE_PAGE" ]]; then
     [[ -f "$ROOT/$MAINTENANCE_PAGE" ]] || die "maintenance page not found: $MAINTENANCE_PAGE"

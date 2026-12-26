@@ -29,9 +29,21 @@
         fail_msg: "{{ zukunft_env }} expects another branch than {{ zukunft_branch }}, prod is never tested, only a dev database is ever recreated and the database must be postgres or mariadb"
       tags: [zukunft]
 
+    # script/uninstall.sh removes only the packages that were not installed before
+    - name: Read the installed packages before the first change
+      ansible.builtin.shell:
+        cmd: dpkg-query -W -f '${db:Status-Abbrev} ${Package}\n' | awk '/^.[^nc]/ {print $2}'
+      register: zukunft_packages_before
+      changed_when: false
+      tags: [zukunft, zukunft_packages, zukunft_apache, zukunft_waf, zukunft_certbot]
+
     - name: Install the packages
       ansible.builtin.import_tasks: packages.yml
       when: zukunft_manage_packages | bool
+      tags: [zukunft, zukunft_packages]
+
+    - name: Remember the packages for the uninstall
+      ansible.builtin.import_tasks: remember_packages.yml
       tags: [zukunft, zukunft_packages]
 
     - name: Create the database user and the database
@@ -58,6 +70,10 @@
       ansible.builtin.import_tasks: certbot.yml
       when: zukunft_manage_certbot | bool
       tags: [zukunft, zukunft_certbot]
+
+    - name: Remember the packages of the firewall and of certbot for the uninstall
+      ansible.builtin.import_tasks: remember_packages.yml
+      tags: [zukunft, zukunft_apache, zukunft_waf, zukunft_certbot]
 
     - name: Create the tables and the initial users
       ansible.builtin.import_tasks: setup.yml
@@ -131,6 +147,10 @@
       tags: [always]
 
   rescue:
+    - name: Remember the packages of a stopped install for the uninstall
+      ansible.builtin.import_tasks: remember_packages.yml
+      tags: [always]
+
     # the failed task counts as one error, like a stop of script/install.sh; fails the play as before the rescue
     - name: Name the task that has stopped the install
       ansible.builtin.fail:

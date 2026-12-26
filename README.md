@@ -44,41 +44,42 @@ More in the detailed [object description](docs/code_objects.md) and [functions](
 To install this version 0.0.3 on a [debian](https://wiki.debian.org/) 13 system (needed for PHP 8.4) do as root
 e.g. in /home/your_user/:
 
-1. Clone the repository with the branch of the environment: `develop` for dev, `release` for test, `master` for prod:
-   ```bash
-   git clone -b develop https://github.com/zukunft/zukunft.com.git
-   ```
+Download only `install.sh` from the branch of the environment (`develop` for dev, `release` for test, `master` for prod),
+read it and start it:
+```bash
+wget https://raw.githubusercontent.com/zukunft/zukunft.com/develop/script/install.sh
+less install.sh
+sudo bash install.sh
+```
+It asks for the settings and downloads the program. An empty answer selects the default, which is in brackets:
+- how to install: `[direct]`, `docker` or `ansible`
+- database: `[postgres]` or, only with `ansible`, `MySQL`
+- environment: `[dev]`, `test` or `prod`, which also sets the branch
+- each other setting that the pod needs e.g. `THIS_URL`; an empty answer creates a password
 
-2. Create the `.env` with the passwords:
-   ```bash
-   bash zukunft.com/script/set_env.sh
-   ```
-   It starts from `.env.example`, asks for each placeholder e.g. `THIS_URL`, creates a password or the pod secret for
-   an empty answer and writes the `.env` only readable for root. Set the environment and its branch in the `.env`
-   e.g. with `nano zukunft.com/.env` (samples below).
+An existing `.env` (samples below), e.g. `/var/www/.env` of an installed pod, is used instead. Its missing keys are added
+from `.env.example` and only its placeholders are asked.
 
-3. Install the pod, either with the steps of `install.sh`:
-   ```bash
-   sudo ./zukunft.com/script/install.sh
-   ```
-   or with the [ansible role](deploy/ansible/README.md), which uses the playbook `test.yml` for `ENV=test` and
-   `prod.yml` for `ENV=prod`, on this server:
-   ```bash
-   sudo ./zukunft.com/script/install.sh ansible
-   ```
-   or from this computer by ssh on another server:
-   ```bash
-   sudo ./zukunft.com/script/install.sh ansible --host=pod.example.org
-   ```
+With the [ansible role](deploy/ansible/README.md) from this computer by ssh on another server:
+```bash
+sudo bash install.sh ansible --host=pod.example.org
+```
 
-The install ends with e.g. "zukunft.com installation finished with 0 error(s)". On a dev pod the start page is at
+At the end the install repeats the settings with the created passwords in clear text. Save them, because the `.env` has
+only the hash of the server admin password and none of the other login passwords.
+The last line is e.g. "zukunft.com installation finished successfully". On a dev pod the start page is at
 [localhost/http/view.php](http://localhost/http/view.php). More in [install](docs/install.md), also for docker.
+
+To remove the pod, but not its database and its `.env` (more in [uninstall](docs/install.md#uninstall)):
+```bash
+sudo /var/www/html/script/uninstall.sh
+```
 
 ### Upgrade from 0.0.2
 
 Only once, for the release 0.0.3: the last step of `install.sh` that changes the pod imports the users and their data
 of zukunft.com 0.0.2 from `/var/lib/zukunft/import_v0.0.2/`, the users json before the data json of each user. Before
-step 3, copy the files of `php bin/convert_v0.0.2.php --out=...` e.g. `zukunft_v0.0.2_users.json` and
+the start of `install.sh`, copy the files of `php bin/convert_v0.0.2.php --out=...` e.g. `zukunft_v0.0.2_users.json` and
 `zukunft_v0.0.2_data_justus.json` there:
 ```bash
 install -d -m 0750 -o root -g www-data /var/lib/zukunft/import_v0.0.2
@@ -124,7 +125,7 @@ SERVER_ADMIN_IP=203.0.113.10
 SERVER_ADMIN_MAIL=admin@example.org
 ```
 
-The passwords e.g. `PGSQL_PASSWORD`, `POD_SECRET` and `ADMIN_PW` come from `set_env.sh`. The login passwords are used only for
+The passwords e.g. `PGSQL_PASSWORD`, `POD_SECRET` and `ADMIN_PW` come from `install.sh`. The login passwords are used only for
 the setup, so the install removes them from the deployed `.env`; the database admin password stays for a later
 setup of the database.
 `SERVER_ADMIN_IP` is the fixed ip of the admin who may open the server admin page.

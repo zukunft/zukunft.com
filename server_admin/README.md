@@ -137,5 +137,5 @@ permitted to run \"sudo -n server_admin.sh\" without a password."*
 If the `safe.directory` exception is missing, the **Output** box shows
 *"fatal: detected dubious ownership in repository at '/var/www/html'"* — run the
 `git config --system` line above. Once sudo is allowed, any remaining failure
-(git, composer, php) is reported with the script's last output line and the full
+(git, php) is reported with the script's last output line and the full
 log in the **Output** box.

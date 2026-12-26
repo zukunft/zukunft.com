@@ -397,6 +397,8 @@ class files
     // the install of a pod on the server itself and its twin, the main tasks of the ansible role, which import the
     // other task files of the role; both run the same scripts of the program (see install_steps_tests)
     CONST string INSTALL_SCRIPT = test_paths::SHELL_SCRIPTS . 'install.sh';
+    // removes what the install has written to its list, run in a test only with commands that change nothing
+    CONST string UNINSTALL_SCRIPT = test_paths::SHELL_SCRIPTS . 'uninstall.sh';
     // the update of the program by the admin page and the sudoers entry of the web user, which install.sh and
     // update.sh write by the same function
     CONST string UPDATE_SCRIPT = test_paths::SHELL_SCRIPTS . 'update.sh';
@@ -658,6 +660,7 @@ class files
     CONST string IMPORT_INCENTIVE_AND_TRUST = test_paths::IMPORT . 'incentive_and_trust' . self::JSON;
     CONST string IMPORT_INNER_CONFLICTS = test_paths::IMPORT . 'inner_conflicts' . self::JSON;
     CONST string IMPORT_INTERNET_SOLUTION_PROBLEM_MATRIX = test_paths::IMPORT . 'internet_solution_problem_matrix' . self::JSON;
+    CONST string IMPORT_LIDAR = test_paths::IMPORT . 'lidar' . self::JSON;
     // declares CO2-eq as the triple {equivalent of CO2} like the main data
     CONST string IMPORT_METHANE_CLIMATE_METRICS = test_paths::IMPORT . 'methane_climate_metrics' . self::JSON;
     CONST string IMPORT_NPP_CH_COST_CALC = test_paths::IMPORT . 'npp_ch_cost_calc' . self::JSON;
@@ -925,6 +928,7 @@ class files
         self::IMPORT_OWN_FORUM_COMMENTS_MODERATION,
         self::IMPORT_PRESS_CODE_ONLINE_COVERAGE,
         self::IMPORT_SOLAR_VS_HUMAN_ENERGY_USE,
+        self::IMPORT_LIDAR,
     ];
 
 
