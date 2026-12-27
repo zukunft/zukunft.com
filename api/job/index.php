@@ -88,9 +88,14 @@ if ($db_con->is_open()) {
         if ($job_id <= 0) {
             $msg->add(msg_id::JOB_ROW_MISSING, [msg_id::VAR_NAME => (string)$job_id]);
         } elseif ($method !== rest_ctrl::PUT) {
-            $job = new job($usr);
+            $load_usr = $usr->data_user($_GET[url_var::USER] ?? 0, $msg, server_guard::from_own_frontend());
+            $job = new job($load_usr);
             $job->load_by_id($job_id, $msg);
-            $result = $job->api_json([], $msg);
+            if ($job->id() > 0 and ($load_usr->is_admin() or $load_usr->is_system() or $job->owner?->id == $load_usr->id)) {
+                $result = $job->api_json([], $msg);
+            } else {
+                $msg->add(msg_id::JOB_ROW_MISSING, [msg_id::VAR_NAME => (string)$job_id]);
+            }
         } else {
             $permitted = $ctrl->change_permitted($msg);
             if ($permitted) {
