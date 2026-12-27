@@ -39,9 +39,17 @@ env_value() {
 while [[ "$#" -gt 0 ]]; do
     case $1 in
         --env=*) ENV="${1#*=}" ;;
-        --env) ENV="$2"; shift ;;
+        --env)
+            [[ "$#" -ge 2 ]] || die "missing value for --env"
+            ENV="$2"
+            shift
+            ;;
         --branch=*) BRANCH="${1#*=}" ;;
-        --branch) BRANCH="$2"; shift ;;
+        --branch)
+            [[ "$#" -ge 2 ]] || die "missing value for --branch"
+            BRANCH="$2"
+            shift
+            ;;
         *) echo "Updating with default environment";;
     esac
     shift
@@ -164,20 +172,20 @@ if [[ "$ENV" == "docker" ]]; then
     echo "Updating docker env ..."
 
     # Stop and remove containers and networks, but never the volumes (-v), because they have the database
-    docker-compose down --remove-orphans
+    docker compose down --remove-orphans
 
     # delete not tagged images, appeared after rebuild
     docker image prune -f
 
     # docker image prune
-    docker image prune --filter "label=com.docker.compose.project=$(basename "$PWD")" -f
+    docker image prune --filter "label=com.docker.compose.project=$(basename "$ROOT")" -f
 
     # check deleting
-    docker images --filter "label=com.docker.compose.project=$(basename "$PWD")"
+    docker images --filter "label=com.docker.compose.project=$(basename "$ROOT")"
 
     # build
-    docker-compose build
+    docker compose build
 
     # run containers
-    docker-compose up -d
+    docker compose up -d
 fi
