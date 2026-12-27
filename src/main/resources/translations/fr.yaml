@@ -755,6 +755,8 @@ messages:
   reset_mail_key_intro: "Veuillez utiliser la clé d'activation suivante pour réinitialiser votre mot de passe :"
   reset_mail_link_intro: "Ou utilisez ce lien :"
   reset_mail_ignore: "Si vous n'avez pas demandé récemment de réinitialisation du mot de passe, veuillez ignorer cet e-mail."
+  reset_password_not_moved: "Votre mot de passe n'a pas été repris dans la nouvelle version, veuillez donc le réinitialiser. Il est très probable que votre mot de passe n'a pas été volé : la réinitialisation sert uniquement à éviter de futurs problèmes."
+  login_failed_upgrade_hint: "Si vous avez utilisé la version précédente, veuillez réinitialiser votre mot de passe."
   signup_mail_subject: "veuillez confirmer votre adresse e-mail"
   signup_mail_key_intro: "Merci pour votre inscription. Veuillez confirmer votre adresse e-mail avec la clé d'activation suivante :"
   signup_mail_ignore: "Si vous ne vous êtes pas inscrit récemment, veuillez ignorer cet e-mail."

@@ -755,6 +755,8 @@ messages:
   reset_mail_key_intro: "Bitte verwenden Sie den folgenden Aktivierungsschlüssel, um Ihr Passwort zurückzusetzen:"
   reset_mail_link_intro: "Oder verwenden Sie diesen Link:"
   reset_mail_ignore: "Wenn Sie kürzlich keine Passwortzurücksetzung angefordert haben, ignorieren Sie diese E-Mail bitte."
+  reset_password_not_moved: "Ihr Passwort wurde nicht in die neue Version übernommen, bitte setzen Sie es deshalb zurück. Sehr wahrscheinlich wurde Ihr Passwort nicht gestohlen: das Zurücksetzen soll nur künftigen Problemen vorbeugen."
+  login_failed_upgrade_hint: "Wenn Sie die vorherige Version genutzt haben, setzen Sie bitte Ihr Passwort zurück."
   signup_mail_subject: "Bitte bestätigen Sie Ihre E-Mail-Adresse"
   signup_mail_key_intro: "Vielen Dank für Ihre Registrierung. Bitte bestätigen Sie Ihre E-Mail-Adresse mit dem folgenden Aktivierungsschlüssel:"
   signup_mail_ignore: "Wenn Sie sich nicht kürzlich registriert haben, ignorieren Sie diese E-Mail bitte."

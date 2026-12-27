@@ -9,11 +9,11 @@ browser: librewolf, timer resolution: 0.02 ms
 | | sample | generated page |
 |---|---:|---:|
 | html size (kB) | 99 | 734 |
-| load until the test script (ms) | 32.20 | 84.12 |
-| - calc page build (ms) |  | 47.16 |
-| test call of the page load (ms) | 66.75 | 98.46 |
-| test call of the edits (ms) | 363.78 | 527.59 |
-| test call of the parts of an edit (ms) | 92.53 | 217.60 |
+| load until the test script (ms) | 40.76 | 80.44 |
+| - calc page build (ms) |  | 45.48 |
+| test call of the page load (ms) | 59.64 | 94.44 |
+| test call of the edits (ms) | 427.03 | 414.59 |
+| test call of the parts of an edit (ms) | 66.01 | 203.76 |
 | fields measured | 10 | 10 |
 | fields not measured | 14 | 14 |
 
@@ -21,17 +21,17 @@ browser: librewolf, timer resolution: 0.02 ms
 
 | field | sample (ms) | generated page (ms) | generated / sample |
 |---|---:|---:|---:|
-| Share price | 1.55 | 16.97 | 10.9 |
-| Earnings per share 2027 (estimate) | 1.51 | 16.01 | 10.6 |
-| Fair price-earnings ratio | 1.69 | 15.54 | 9.2 |
-| Free cash flow 2026 | 1.56 | 15.41 | 9.9 |
-| Cash flow growth over the next ten years | 1.57 | 14.65 | 9.3 |
-| Required return (discount rate) | 1.44 | 14.51 | 10.1 |
-| Fair EV/EBITA multiple | 1.55 | 14.20 | 9.2 |
-| Analyst consensus target | 1.45 | 12.46 | 8.6 |
-| Margin of safety (decision threshold) | 1.37 | 12.05 | 8.8 |
-| Earnings per share 2026 (estimate) | 1.33 | 12.05 | 9.1 |
-| mean | 1.50 | 14.38 | 9.6 |
+| Share price | 1.52 | 14.81 | 9.7 |
+| Earnings per share 2027 (estimate) | 1.45 | 13.88 | 9.6 |
+| Fair price-earnings ratio | 1.49 | 13.71 | 9.2 |
+| Free cash flow 2026 | 1.42 | 13.56 | 9.6 |
+| Required return (discount rate) | 1.44 | 13.35 | 9.2 |
+| Cash flow growth over the next ten years | 1.40 | 13.18 | 9.4 |
+| Analyst consensus target | 1.40 | 13.03 | 9.3 |
+| Fair EV/EBITA multiple | 1.41 | 12.98 | 9.2 |
+| Earnings per share 2026 (estimate) | 1.47 | 12.87 | 8.8 |
+| Margin of safety (decision threshold) | 1.45 | 12.83 | 8.8 |
+| mean | 1.45 | 13.42 | 9.3 |
 
 ## Most time consuming parts of the generated page by an edit of Share price
 
@@ -39,32 +39,32 @@ The steps that the page measures, each with the parts that it calls (4):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| calc result panel | step | 2.00 | 26.16 |
-| calc recalculate | step | 2.00 | 2.64 |
-| calc read only fields | step | 2.00 | 1.04 |
-| calc warnings | step | 2.00 | 0.12 |
+| calc result panel | step | 2.00 | 21.82 |
+| calc recalculate | step | 2.00 | 2.18 |
+| calc read only fields | step | 2.00 | 0.96 |
+| calc warnings | step | 2.00 | 0.16 |
 
 The functions and the html by their own time without the functions that they call (10 of 133):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| decimalsOf | function | 98.00 | 3.04 |
-| property | function | 3892.00 | 1.92 |
-| sorted | function | 1114.00 | 1.90 |
-| allKinds | function | 64.00 | 1.86 |
-| hasAll | function | 9062.00 | 1.54 |
-| lowerChemicalDigits | function | 2.00 | 1.50 |
-| subItems | function | 1050.00 | 1.24 |
-| set outerHTML | html | 4.00 | 1.06 |
-| triplesFrom | function | 5392.00 | 1.04 |
-| resultTable | function | 2.00 | 1.02 |
+| decimalsOf | function | 98.00 | 2.98 |
+| allKinds | function | 64.00 | 1.94 |
+| sorted | function | 1114.00 | 1.56 |
+| property | function | 3892.00 | 1.52 |
+| lowerChemicalDigits | function | 2.00 | 1.52 |
+| set outerHTML | html | 4.00 | 1.12 |
+| hintNamesUnit | function | 26.00 | 0.88 |
+| hasAll | function | 9062.00 | 0.84 |
+| hasFlag | function | 742.00 | 0.80 |
+| subItems | function | 1050.00 | 0.78 |
 
-## Most time consuming parts of the sample by an edit of Fair price-earnings ratio
+## Most time consuming parts of the sample by an edit of Share price
 
 The functions and the html by their own time without the functions that they call (1 of 1):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| set innerHTML | html | 38.00 | 0.20 |
+| set innerHTML | html | 38.00 | 0.19 |
 
 ## Measured fields of only one page (0)

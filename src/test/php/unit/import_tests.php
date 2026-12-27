@@ -54,6 +54,7 @@ include_once paths::SHARED_ENUM . 'languages.php';
 include_once paths::SHARED_ENUM . 'user_profiles.php';
 include_once paths::SHARED_CONST . 'refs.php';
 include_once paths::SHARED_CONST . 'triples.php';
+include_once paths::SHARED_CONST . 'users.php';
 include_once paths::SHARED_CONST . 'values.php';
 include_once paths::SHARED_CONST . 'views.php';
 include_once paths::SHARED_TYPES . 'phrase_types.php';
@@ -90,6 +91,7 @@ use Zukunft\ZukunftCom\main\php\shared\enum\user_profiles;
 use Zukunft\ZukunftCom\main\php\shared\const\components;
 use Zukunft\ZukunftCom\main\php\shared\const\refs;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
+use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\shared\const\values;
 use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
@@ -152,6 +154,13 @@ class import_tests
     const string V002_IMPORT_FOLDER_PREFIX = 'zukunft_import_v002_';
     const string V002_USER_WITHOUT_DATA = 'timon';
     const string V002_STRAY_FILE = 'zukunft_v0.0.2_data_linus.json';
+    // the csv with the new password hashes, the second row with a missing hash; the hash is the dummy of the login
+    const string V002_HASH_CSV = "user_name,password_hash\r\n" . self::V002_USER_WITHOUT_DATA . ','
+        . user::DUMMY_PW_HASH . "\r\n\"" . self::V002_FILE_USER . "\"\r\n";
+    const array V002_HASHES = [
+        [self::V002_USER_WITHOUT_DATA, user::DUMMY_PW_HASH],
+        [self::V002_FILE_USER, ''],
+    ];
 
     // the group id of a value as the calculator editor sends it and as the database uses it, e.g. of word 289
     // and the triples 1997 and 1999; a prime id is at most group_id::JS_INT_MAX, so javascript reads it exactly
@@ -2459,6 +2468,22 @@ class import_tests
         unlink($imp_dir . self::V002_STRAY_FILE);
         $not_imported = $ivf->files_not_imported($imp_dir);
         $t->assert($test_name, $not_imported, []);
+        $test_name = 'the csv with the new password hashes is read without its header';
+        $t->assert($test_name, $ivf->user_hashes(self::V002_HASH_CSV), self::V002_HASHES);
+        $test_name = '... and may be missing';
+        $t->assert($test_name, $ivf->user_hashes(''), []);
+        $test_name = 'the new password hash of a user of 0.0.2 is used';
+        $problem = $ivf->user_hash_problem(self::V002_USER_WITHOUT_DATA, user::DUMMY_PW_HASH, $imp_dir);
+        $t->assert($test_name, $problem, '');
+        // negative: e.g. the sha256 hash of 0.0.2 and the system user
+        $test_name = '... but not a hash that the login cannot check';
+        foreach (['', hash('sha256', self::V002_FILE_USER)] as $pw_hash) {
+            $problem = $ivf->user_hash_problem(self::V002_FILE_USER, $pw_hash, $imp_dir);
+            $t->assert_text_contains($test_name, $problem, 'bcrypt');
+        }
+        $test_name = '... nor a password of another user';
+        $problem = $ivf->user_hash_problem(users::SYSTEM_NAME, user::DUMMY_PW_HASH, $imp_dir);
+        $t->assert_text_contains($test_name, $problem, 'users json');
         $test_name = 'a pod without the folder has nothing to import';
         array_map(unlink(...), glob($imp_dir . '*'));
         rmdir($imp_dir);

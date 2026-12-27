@@ -755,6 +755,8 @@ messages:
   reset_mail_key_intro: "Use la siguiente clave de activación para restablecer su contraseña:"
   reset_mail_link_intro: "O use este enlace:"
   reset_mail_ignore: "Si no ha solicitado recientemente un restablecimiento de la contraseña, ignore este correo."
+  reset_password_not_moved: "Su contraseña no se ha trasladado a la nueva versión, por lo que debe restablecerla. Lo más probable es que su contraseña no haya sido robada: el restablecimiento solo sirve para evitar problemas futuros."
+  login_failed_upgrade_hint: "Si ha utilizado la versión anterior, restablezca su contraseña."
   signup_mail_subject: "confirme su dirección de correo electrónico"
   signup_mail_key_intro: "Gracias por registrarse. Confirme su dirección de correo electrónico con la siguiente clave de activación:"
   signup_mail_ignore: "Si no se ha registrado recientemente, ignore este correo electrónico."

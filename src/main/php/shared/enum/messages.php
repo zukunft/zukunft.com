@@ -1383,6 +1383,8 @@ enum messages: string
     case PASSWORD_WRONG_TITLE = 'Request to reset the password';
     case SIGN_UP = 'Sign Up';
     case LOGIN_FAILED = 'Login failed';
+    // shown at each failed login, so that it does not reveal which users of 0.0.2 exist
+    case LOGIN_FAILED_UPGRADE_HINT = 'login_failed_upgrade_hint';
     case USERNAME_MISSING = 'username missing for '
         . self::VAR_START . self::VAR_NAME . self::VAR_END;
     case USERNAME_TOO_LONG = 'username must not exceed '
@@ -3041,6 +3043,8 @@ enum messages: string
     case RESET_MAIL_KEY_INTRO = 'reset_mail_key_intro';
     case RESET_MAIL_LINK_INTRO = 'reset_mail_link_intro';
     case RESET_MAIL_IGNORE = 'reset_mail_ignore';
+    // added to RESET_MAIL_SENT for a user of 0.0.2 who has confirmed the name and the email
+    case RESET_PASSWORD_NOT_MOVED = 'reset_password_not_moved';
     // the mail with the link that confirms the email address of a new account
     case SIGNUP_MAIL_SUBJECT = 'signup_mail_subject';
     case SIGNUP_MAIL_KEY_INTRO = 'signup_mail_key_intro';

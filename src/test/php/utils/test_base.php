@@ -6274,7 +6274,10 @@ class test_base
                 log_warning('Unexpected cleanup of ' . $usr->dsp_id());
             }
         }
-        $usr->del($msg);
+        // a user with a code id is a fixed row of the setup e.g. localhost, which has the name of an ip
+        if (($usr->get_code_id() ?? '') == '') {
+            $usr->del($msg);
+        }
     }
 
     /**

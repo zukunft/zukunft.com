@@ -105,6 +105,8 @@ use Zukunft\ZukunftCom\test\php\const\files as test_files;
 
 class import_write_tests
 {
+    // the environment variable with the home folder of the developer
+    const string ENV_HOME = 'HOME';
     // the type of the phraseData answer e.g. of the export of the calculator editor, which is no import data
     const string EXPORT_TYPE = 'phraseData';
     // a cached answer of the config api, which only needs to be found again
@@ -464,6 +466,34 @@ class import_write_tests
             $test_name = 'each file of the 0.0.2 sample is imported';
             $not_imported = $ivf->files_not_imported(test_paths::IMPORT_V002);
             $t->assert($test_name, $not_imported, []);
+        }
+    }
+
+    /**
+     * set the new passwords of the users of the 0.0.2 sample, so that the developer can log in as one of them; called as
+     * the last step of a run, because the change log rows would else shift the ids of the expected files of the tests on
+     * a computer with the csv; without the csv e.g. in an install these users have no password
+     *
+     * @param test_cleanup $t the test environment
+     * @return void
+     */
+    function run_v002_user_hash(test_cleanup $t): void
+    {
+        $file = getenv(self::ENV_HOME) . DIRECTORY_SEPARATOR . test_files::IMPORT_V002_USER_HASH;
+        if (is_readable($file)) {
+            $t->subheader('db write passwords of the 0.0.2 sample');
+            $names = array_column(new convert_v002_sample()->sample_users(), json_fields::NAME);
+            $ivf = new import_v002_files();
+            $rows = $ivf->user_hashes(file_get_contents($file));
+            // the csv of the prod install may have more users than the sample
+            foreach (array_filter($rows, fn(array $row) => in_array($row[0], $names, true)) as [$usr_name, $pw_hash]) {
+                $test_name = 'the new password of ' . $usr_name . ' is set';
+                $problem = $ivf->save_user_hash(
+                    $usr_name, $pw_hash, test_paths::IMPORT_V002, new user_message(user::system()));
+                $t->assert($test_name, $problem, '', $t::TIMEOUT_LIMIT_DB);
+            }
+        } else {
+            $t->subheader('the users of the 0.0.2 sample have no password, because ' . $file . ' cannot be read');
         }
     }
 

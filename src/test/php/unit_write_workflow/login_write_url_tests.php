@@ -37,10 +37,14 @@ namespace Zukunft\ZukunftCom\test\php\unit_write_workflow;
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
+include_once paths::MODEL_USER . 'user.php';
+include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::SHARED_CONST . 'users.php';
 include_once test_paths::CONST . 'workflows.php';
 include_once test_paths::UNIT_WORKFLOW . 'login_url_tests.php';
 
+use Zukunft\ZukunftCom\main\php\cfg\user\user;
+use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\test\php\const\workflows;
 use Zukunft\ZukunftCom\test\php\unit_workflow\login_url_tests;
@@ -55,13 +59,49 @@ class login_write_url_tests extends login_url_tests
         // load the shared frontend run state and print the section header
         $this->init($t, 'login url write->', 'url write login ');
 
-        // the login of the workflow uses the fixed test password
-        $this->ensure_test_password($t, users::SYSTEM_TEST_NAME);
+        // a user with the default ip only profile, whose id is not in the page urls, so that the snapshot is the same as
+        // without the login; removed first, because a previous run may have left it over
+        $t->cleanup_test_user(users::TEST_SIGNUP_NAME);
+        $usr = new user(users::TEST_SIGNUP_NAME, users::TEST_SIGNUP_EMAIL);
+        $add_msg = new user_message($t->usr_system);
+        $usr->set_password(users::TEST_USER_PASSWORD, $add_msg);
+        $usr->save($add_msg);
+        $test_name = 'the user for the login is added';
+        $t->assert_msg($test_name, $add_msg);
+        $this->ensure_test_password($t, users::TEST_SIGNUP_NAME);
 
         // run the same workflow as login_url_tests but with do_it true
         // so the user really logs in and returns to the static start page
         $this->login_start_page_workflow(workflows::WF_LOGIN_START_PAGE_NBR, true);
 
+        // without the page, because the workflow above checks the login view
+        $test_name = 'the user can log in with the password';
+        $t->assert_true($test_name, $this->can_log_in(users::TEST_SIGNUP_NAME, users::TEST_USER_PASSWORD));
+        $test_name = '... but not with a wrong password';
+        $t->assert_false($test_name, $this->can_log_in(users::TEST_SIGNUP_NAME, strrev(users::TEST_USER_PASSWORD)));
+        $test_name = '... and a system user not even with the right password';
+        $this->ensure_test_password($t, users::SYSTEM_TEST_NAME);
+        $t->assert_false($test_name, $this->can_log_in(users::SYSTEM_TEST_NAME, users::TEST_USER_PASSWORD));
+
+        $t->subheader($this->ts . 'cleanup');
+        // each refused login has written a failed login to the system log, which would sum up over the test runs
+        $t->cleanup_login_fail_log(users::TEST_SIGNUP_NAME);
+        $t->cleanup_login_fail_log(users::SYSTEM_TEST_NAME);
+        $t->cleanup_test_user(users::TEST_SIGNUP_NAME);
+
+    }
+
+    /**
+     * @param string $usr_name the name of the user as typed in the login view
+     * @param string $pw the password as typed in the login view
+     * @return bool true if the login accepts the user
+     */
+    private function can_log_in(string $usr_name, string $pw): bool
+    {
+        $result = new user()->login($usr_name, $pw, new user_message());
+        // the bcrypt password check is intentionally slow, so it is not charged to the assert timing
+        $this->t->reset_section_timer();
+        return $result;
     }
 
 }
