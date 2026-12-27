@@ -2171,7 +2171,18 @@ class phrase_list extends sandbox_list_named
      */
     private function InitCap(): string
     {
-        return strtoupper(substr($this->plural(), 0, 1)) . substr($this->plural(), 1);
+        $result = $this->plural();
+        // capitalize the first visible character instead of a leading HTML tag's '<'
+        $updated = preg_replace_callback(
+            '/^(?:\s|<[^>]*>)*(\p{L})/u',
+            fn(array $match): string => mb_substr($match[0], 0, -mb_strlen($match[1])) . mb_strtoupper($match[1], 'UTF-8'),
+            $result,
+            1
+        );
+        if (is_string($updated)) {
+            $result = $updated;
+        }
+        return $result;
     }
 
     /**
