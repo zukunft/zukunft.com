@@ -2742,6 +2742,8 @@ class frontend
             $login_msg = new backend_user_message();
             $logged_in = $db_usr->login($usr_name, $pw, $login_msg);
             if ($logged_in) {
+                // reject before starting the session if a user whitelist is active and this user is not on it
+                server_guard::enforce_user((string)$db_usr->id(), $db_usr->name());
                 $this->start_user_session($db_usr->id(), $db_usr->name());
                 $usr_ui->set_from_json($db_usr->api_json([], $login_msg), $msg_ui);
             } else {
@@ -2752,8 +2754,6 @@ class frontend
         }
 
         if ($logged_in) {
-            // reject at once if a user whitelist is active and this user is not on it
-            server_guard::enforce_user((string)$usr_ui->id(), $usr_name);
             // without a back target show the start view after the login, not the login view again
             $back_array = html_base::url_par_from_back_part($url_array);
             $next_url = empty($back_array) ? self::start_view_url() : $back_array;
@@ -3025,9 +3025,9 @@ class frontend
                             $usr_by_id = new user_backend();
                             $usr_by_id->load_by_id($usr_id, new backend_user_message());
                             if ($usr_by_id->has_db_id()) {
-                                $this->start_user_session($usr_id, $usr_by_id->name());
-                                // reject at once if a user whitelist is active and this user is not on it
+                                // reject before starting the session if a user whitelist is active and this user is not on it
                                 server_guard::enforce_user((string)$usr_id, $usr_by_id->name());
+                                $this->start_user_session($usr_id, $usr_by_id->name());
                                 $usr_ui->set_from_json($usr_by_id->api_json([], $activate_msg), $msg_ui);
                                 $activated = true;
                             } else {
