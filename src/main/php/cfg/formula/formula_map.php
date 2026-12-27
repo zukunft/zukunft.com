@@ -410,7 +410,7 @@ class formula_map extends sandbox_code_id
 
         if (key_exists(json_fields::TYPE_NAME, $in_ex_json)) {
             $this->type_id = $sys->typ_lst->frm_typ->id($in_ex_json[json_fields::TYPE_NAME]);
-        } else {
+        } elseif ($this->type_id <= 0) {
             $this->type_id = $sys->typ_lst->frm_typ->default_id();
         }
 

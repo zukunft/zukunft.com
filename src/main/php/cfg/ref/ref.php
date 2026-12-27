@@ -287,7 +287,11 @@ class ref extends sandbox_link
             }
             if (array_key_exists(fields::FLD_LAST_UPDATE, $db_row)
                 and $db_row[fields::FLD_LAST_UPDATE] != null) {
-                $this->set_last_update(new DateTime($db_row[fields::FLD_LAST_UPDATE]));
+                try {
+                    $this->set_last_update(new DateTime((string)$db_row[fields::FLD_LAST_UPDATE]));
+                } catch (\Throwable $exc) {
+                    log_err_msg('Invalid last_update "' . $db_row[fields::FLD_LAST_UPDATE] . '" for ' . $this->dsp_id() . ': ' . $exc->getMessage(), $msg);
+                }
             }
             if ($this->reload_objects($msg)) {
                 $result = true;
@@ -345,8 +349,13 @@ class ref extends sandbox_link
             $this->impact = $api_json[json_fields::IMPACT];
         }
         if (array_key_exists(json_fields::LAST_UPDATE, $api_json)) {
-            if ($api_json[json_fields::LAST_UPDATE] != '') {
-                $this->set_last_update(new DateTime($api_json[json_fields::LAST_UPDATE]));
+            $last_upd = $api_json[json_fields::LAST_UPDATE];
+            if ($last_upd !== null and $last_upd != '') {
+                try {
+                    $this->set_last_update(new DateTime((string)$last_upd));
+                } catch (\Throwable $exc) {
+                    log_err_msg('Invalid last_update "' . $last_upd . '" for ' . $this->dsp_id() . ': ' . $exc->getMessage(), $msg);
+                }
             }
         }
 

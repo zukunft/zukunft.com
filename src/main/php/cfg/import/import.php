@@ -561,7 +561,7 @@ class import
         $this->step_end($size, $decode_per_sec);
         $this->step_main_end();
 
-        if ($json_array == null) {
+        if (!is_array($json_array)) {
             $imp_msg->add(msg_id::JSON_DECODE,
                 [msg_id::VAR_JSON_TEXT => $json_str]);
         } else {
@@ -753,7 +753,7 @@ class import
         $sys->times->switch(system_time_type::IMPORT);
         $imp_msg = $this->import_message($msg);
         $json_array = json_decode($json_str, true);
-        if ($json_array == null) {
+        if (!is_array($json_array)) {
             if ($json_str != '') {
                 $imp_msg->add(msg_id::JSON_DECODE_FAILED, [msg_id::VAR_JSON_TEXT => $json_str]);
             } else {
