@@ -170,6 +170,7 @@ fi
 
 if [[ "$ENV" == "docker" ]]; then
     echo "Updating docker env ..."
+    cd "$ROOT" || die "cannot change directory to $ROOT"
 
     # Stop and remove containers and networks, but never the volumes (-v), because they have the database
     docker compose down --remove-orphans
