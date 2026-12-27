@@ -44,6 +44,7 @@ const ENV_CODE_VERSION = 'CODE_VERSION';
 const ENV_UI_VERSION = 'UI_VERSION';
 const ENV_POD_NAME = 'POD_NAME';
 const ENV_THIS_URL = 'THIS_URL';
+const ENV_PARENT_URL = 'PARENT_URL';
 const ENV_SYS_LOG_URL = 'SYS_LOG_URL';
 const ENV_SOURCE_REPO_URL = 'SOURCE_REPO_URL'; // the git repository the program updates are pulled from
 const ENV_PGSQL_DATABASE = 'PGSQL_DATABASE';
@@ -143,6 +144,7 @@ const ENV_PROD_DB_SSH = 'PROD_DB_SSH';
 const SIGNUP_MAIL_PORT_FALLBACK = 587;
 const POD_NAME_FALLBACK = 'zukunft.com';  // the default pod name if not defined
 const THIS_URL_FALLBACK = 'http://localhost/';  // the default pod url if not defined
+const PARENT_URL_FALLBACK = 'https://api.zukunft.com/';  // the default parent pod url if not defined
 const SOURCE_REPO_URL_FALLBACK = 'https://github.com/zukunft/zukunft.com';  // the default source repository for program updates
 
 const ENV_VARS = [
@@ -154,6 +156,7 @@ const ENV_VARS = [
     ENV_UI_VERSION,
     ENV_POD_NAME,
     ENV_THIS_URL,
+    ENV_PARENT_URL,
     ENV_SYS_LOG_URL,
     ENV_SOURCE_REPO_URL,
     ENV_PGSQL_DATABASE,
@@ -400,6 +403,7 @@ define('SYSTEM_MINOR_VERSION', implode('.', array_slice(explode('.', SYSTEM_CODE
 define('SYSTEM_PAGE_VERSION', defined('SYSTEM_TEST_RUN') ? SYSTEM_MINOR_VERSION : SYSTEM_CODE_VERSION);
 define('POD_NAME', getenv(ENV_POD_NAME) ?: POD_NAME_FALLBACK);
 define('THIS_URL', getenv(ENV_THIS_URL) ?: THIS_URL_FALLBACK);
+define('PARENT_URL', getenv(ENV_PARENT_URL) ?: PARENT_URL_FALLBACK);
 define('SYS_LOG_URL', getenv(ENV_SYS_LOG_URL) ?: '');
 define('SOURCE_REPO_URL', getenv(ENV_SOURCE_REPO_URL) ?: SOURCE_REPO_URL_FALLBACK);
 
