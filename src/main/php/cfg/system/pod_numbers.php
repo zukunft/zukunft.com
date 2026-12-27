@@ -325,7 +325,7 @@ class pod_numbers
     private function sql_number(sql_creator $sc, msg_id $id, int $api_type_id): string
     {
         global $sys;
-        return match ($id) {
+        $result = match ($id) {
             msg_id::STATUS_NEW_ERRORS => $this->sql_count(sys_log::class, [
                 $this->sql_since($sc, sys_log_db::FLD_TIME),
                 $this->sql_compare($sc, sys_log_level::FLD_ID, sys_log_levels::ERROR_ID, sql_par_type::INT_HIGHER)
@@ -368,7 +368,12 @@ class pod_numbers
             msg_id::ADMIN_HEAD_UPDATES => $this->sql_user_log_sum($sc, user_log::FLD_UPDATED),
             msg_id::STATUS_CRITICAL_USERS => $this->sql_critical_users($sc),
             msg_id::STATUS_DATABASE_SIZE => $this->sql_database_size($sc),
+            default => '',
         };
+        if ($result == '') {
+            log_err('Unsupported pod number id ' . $id->name);
+        }
+        return $result;
     }
 
     /**
