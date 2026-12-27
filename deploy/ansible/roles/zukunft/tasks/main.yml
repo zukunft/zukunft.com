@@ -14,6 +14,7 @@
       - "{{ zukunft_v002_run | default({}) }}"
       - "{{ zukunft_installation_run | default({}) }}"
       - "{{ zukunft_pod_check_run | default({}) }}"
+      - "{{ zukunft_job_check_run | default({}) }}"
     zukunft_php_outputs: "{{ zukunft_php_runs | map(attribute='stdout', default='') }}"
     zukunft_php_found: "{{ zukunft_php_outputs | map('regex_findall', '^([0-9]+) (?:test|internal) errors$', multiline=True) }}"
     # and one error for each script with another exit code than 0 e.g. of reset_db.php if the setup has failed
@@ -136,6 +137,15 @@
       ansible.builtin.command: runuser -u {{ zukunft_web_user }} -- php {{ zukunft_www_root }}/bin/pod_check.php {{ zukunft_this_url }} {{ zukunft_waf if zukunft_manage_apache | bool else '' }}
       register: zukunft_pod_check_run
       changed_when: false
+      tags: [zukunft, zukunft_check]
+
+    # the last step, like the end of script/install.sh, and in every run, also on prod, because the job is only a
+    # cleanup of the database and its row is removed; the timer has been started by jobs.yml
+    - name: Check that the timer executes a new job, which takes up to five minutes
+      ansible.builtin.command: runuser -u {{ zukunft_web_user }} -- php {{ zukunft_www_root }}/bin/job_check.php
+      register: zukunft_job_check_run
+      changed_when: false
+      when: zukunft_manage_jobs | bool
       tags: [zukunft, zukunft_check]
 
     # the last message, so that an error in the long output of the tests is not missed

@@ -13,7 +13,6 @@ from the log of a direct install with `ENV=dev`, `DB=postgres` and `POD_NAME=dev
 
 - developer: check the names of the real 0.0.2 data that are not in the sample and add each proper name without an "is a"
   triple to `import_v002_file::PROPER_NAMES`
-- developer: run `reset_db.php` and renew the fixtures, because the ids of the 0.0.2 sample and later objects shift
 - the reset imports the sample before `country-ISO-3166.json`, so "South Sudan" and "Democratic Republic of the Congo"
   are words of the sample and triples of this file; llm: check the log of the next reset for these two names
 

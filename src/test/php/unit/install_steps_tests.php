@@ -7,9 +7,9 @@
 
     script/install.sh installs a pod on the server itself and the ansible role of deploy/ansible from another computer,
     so both run the same scripts of the program in the same order e.g. the update of the pinned pages as the last step
-    that changes the pod and the check of the installed pod (test/test_installation.php) and of its pages
-    (bin/pod_check.php) as the last steps; the check names each row with a code id that differs from the list.csv of
-    its class
+    that changes the pod and the check of the installed pod (test/test_installation.php), of its pages
+    (bin/pod_check.php) and of its job scheduler (bin/job_check.php) as the last steps; the check names each row with a
+    code id that differs from the list.csv of its class
 
 
     This file is part of zukunft.com - calc with words
@@ -131,8 +131,13 @@ class install_steps_tests
     const string INSTALLATION_CHECK_STEP = 'test/test_installation.php';
     const string POD_CHECK_STEP = 'bin/pod_check.php';
     // the last steps of an install, because they check the pod as the install has left it: first its database, then
-    // its pages, whose call may write e.g. a session or the page cache
-    const array CHECK_STEPS = [self::INSTALLATION_CHECK_STEP, self::POD_CHECK_STEP];
+    // its pages, whose call may write e.g. a session or the page cache, and then a job that the scheduler must execute
+    const string JOB_CHECK_STEP = 'bin/job_check.php';
+    const array CHECK_STEPS = [self::INSTALLATION_CHECK_STEP, self::POD_CHECK_STEP, self::JOB_CHECK_STEP];
+    // the functions of install.sh that start the scheduler and that check the pod, and the condition of the role
+    const string INSTALL_JOBS = 'installBackendJobScheduler';
+    const string INSTALL_CHECK = 'testInstallation';
+    const string WHEN_JOBS = 'zukunft_manage_jobs | bool';
     const string TEST_STEP = 'test/test.php';
     const string FULL_LOAD_STEP = 'test/test_full_load.php';
     // the one-time import of the users and the data of 0.0.2 for the release 0.0.3 (docs/install.md)
@@ -307,7 +312,7 @@ class install_steps_tests
     // the function of install.sh that calls the steps of the install
     const string INSTALL_MAIN = 'main';
     // a function of install.sh that runs a script of the program, whose call in main is switched off by a comment
-    const string INSTALL_FUNCTION_UNCALLED = 'testInstallation';
+    const string INSTALL_FUNCTION_UNCALLED = self::INSTALL_CHECK;
     const string INSTALL_FUNCTION_COMMENTED = "main() {\n    #" . self::INSTALL_FUNCTION_UNCALLED . "\n}\n\n"
         . self::INSTALL_FUNCTION_UNCALLED . "() {\n"
         . '    runAndCountErrors php "$WWW_ROOT/' . self::INSTALLATION_CHECK_STEP . '"' . "\n}\n";
@@ -765,9 +770,21 @@ class install_steps_tests
         $prod_steps = $this->install_steps((string)end($load_parts));
         $t->assert($test_name, $prod_steps, [self::IMPORT_V002_STEP, self::PINNED_PAGES_STEP]);
         // e.g. the ids of the views and the pages that the update of the pinned pages has written are checked after it
-        $test_name = '... followed by the check of the installed pod and of its pages as the last steps';
+        $test_name = '... followed by the check of the installed pod, its pages and its job scheduler as the last steps';
         $check_steps = array_slice($role_steps, -count(self::CHECK_STEPS));
         $t->assert($test_name, $check_steps, self::CHECK_STEPS);
+        // e.g. a job would else wait in vain, because the timer is started only after the check
+        $test_name = '... after the start of the job scheduler';
+        $main_lines = $this->install_function($install_text, self::INSTALL_MAIN);
+        $jobs_pos = strpos($main_lines, self::INSTALL_JOBS);
+        $t->assert_true($test_name, $jobs_pos !== false and $jobs_pos < strpos($main_lines, self::INSTALL_CHECK));
+        $test_name = '... and by the role only if it has started the timer';
+        $condition = $this->step_condition(test_files::ANSIBLE_MAIN_TASKS, self::JOB_CHECK_STEP);
+        $t->assert($test_name, $condition, self::WHEN_JOBS);
+        // negative: the pages are checked in every run
+        $test_name = '... but the pages always';
+        $condition = $this->step_condition(test_files::ANSIBLE_MAIN_TASKS, self::POD_CHECK_STEP);
+        $t->assert($test_name, $condition, '');
         // e.g. the check of the installed pod, whose call was switched off, still counted as a step of install.sh
         $test_name = 'main of install.sh calls each function that runs a script of the program';
         $uncalled = $this->uncalled_step_functions($install_text);
@@ -1742,6 +1759,12 @@ class install_steps_tests
         // negative: an install that only resets the database is found
         $test_name = '... but not an install that only resets the database';
         $t->assert($test_name, $this->docker_steps(self::SAMPLE_DOCKER_RESET_ONLY), [self::RESET_STEP]);
+        $test_name = 'the checks at the end of the install run also in docker';
+        $t->assert($test_name, $this->docker_steps($install_text, self::INSTALL_CHECK), self::CHECK_STEPS);
+        // negative: the checks of a server without docker run in no container
+        $test_name = '... but not those of a server without docker';
+        $steps = $this->docker_steps(self::INSTALL_FUNCTION_COMMENTED, self::INSTALL_CHECK);
+        $t->assert($test_name, $steps, []);
         // e.g. docker would else create a folder for the mount of the missing .env
         $test_name = 'the docker install checks and copies the .env before the start of the container';
         $t->assert($test_name, $this->docker_env_steps_missing_before_up($install_text), []);
@@ -2639,12 +2662,13 @@ class install_steps_tests
 
     /**
      * @param string $script the text of install.sh
-     * @return array the scripts of the program that the docker install runs in the container, each with its
+     * @param string $function the function of install.sh, by default the one that installs the pod in docker
+     * @return array the scripts of the program that the function runs in the container, each with its
      *               sub-command, in the order of the lines e.g. ["test/reset_db.php"]
      */
-    private function docker_steps(string $script): array
+    private function docker_steps(string $script, string $function = self::INSTALL_DOCKER): array
     {
-        $body = $this->install_function($script, self::INSTALL_DOCKER);
+        $body = $this->install_function($script, $function);
         preg_match_all(self::DOCKER_SCRIPT_PATTERN, $body, $matches, PREG_SET_ORDER);
         return array_map(fn(array $match) => $match[1] . ($match[2] ?? ''), $matches);
     }

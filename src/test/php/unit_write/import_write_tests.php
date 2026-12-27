@@ -37,6 +37,7 @@ use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
 include_once paths::API_OBJECT . 'ui_config.php';
+include_once paths::DB . 'sql_db.php';
 include_once paths::MODEL_IMPORT . 'import.php';
 include_once paths::MODEL_IMPORT . 'convert_wikipedia_table.php';
 include_once paths::MODEL_SYSTEM . 'ip_range.php';
@@ -58,6 +59,7 @@ include_once test_paths::UTILS . 'convert_v002_sample.php';
 use DateTime;
 use Zukunft\ZukunftCom\main\php\api\ui_config;
 use Zukunft\ZukunftCom\main\php\cfg\const\files as cfg_files;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\value\value;
 use Zukunft\ZukunftCom\main\php\shared\const\rest_ctrl;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
@@ -118,6 +120,10 @@ class import_write_tests
     const float V002_IMPORT_SEC_PER_OBJECT = 0.02;
     // the end of the description that another user imports e.g. for the user sandbox of an import
     const string OTHER_USER_EXT = ' of another user';
+    // the state of the password of a user of the 0.0.2 sample, because the log never shows the hash
+    const string PW_OF_CSV = 'has the password of the csv';
+    const string PW_OTHER = 'has another password';
+    const string PW_NONE = 'has no password';
 
     function run(test_cleanup $t): void
     {
@@ -488,15 +494,54 @@ class import_write_tests
             $ivf = new import_v002_files();
             $rows = $ivf->user_hashes(file_get_contents($file));
             // the csv of the prod install may have more users than the sample
-            foreach (array_filter($rows, fn(array $row) => in_array($row[0], $names, true)) as [$usr_name, $pw_hash]) {
+            $smp_rows = array_filter($rows, fn(array $row) => in_array($row[0], $names, true));
+            echo_timestamped(count($smp_rows) . ' of ' . count($rows) . ' rows of ' . $file . ' are sample users');
+            $hashes = array_column($smp_rows, 1, 0);
+            $this->log_v002_passwords('before', $names, $hashes);
+            foreach ($smp_rows as [$usr_name, $pw_hash]) {
                 $test_name = 'the new password of ' . $usr_name . ' is set';
                 $problem = $ivf->save_user_hash(
                     $usr_name, $pw_hash, test_paths::IMPORT_V002, new user_message(user::system()));
                 $t->assert($test_name, $problem, '', $t::TIMEOUT_LIMIT_DB);
             }
+            $test_name = 'only the users of the csv have a password in the database';
+            $target = array_map(fn(string $nam) => isset($hashes[$nam]) ? self::PW_OF_CSV : self::PW_NONE, $names);
+            $t->assert($test_name, $this->log_v002_passwords('after', $names, $hashes), $target, $t::TIMEOUT_LIMIT_DB);
         } else {
             $t->subheader('the users of the 0.0.2 sample have no password, because ' . $file . ' cannot be read');
         }
+    }
+
+    /**
+     * write to the log which users of the 0.0.2 sample have a password in the database, but never the hash itself
+     *
+     * @param string $when the text for the log e.g. before
+     * @param array $names the names of the users of the sample
+     * @param array $hashes the password hash of the csv by the name of the user
+     * @return array the state of the password of each user in the order of the names e.g. PW_OF_CSV
+     */
+    private function log_v002_passwords(string $when, array $names, array $hashes): array
+    {
+        global $db_con;
+        $result = [];
+        $texts = [];
+        foreach ($names as $usr_name) {
+            $usr = new user();
+            $usr->load_by_name($usr_name, new user_message(user::system()));
+            $pw_hash = $usr->get_password() ?? '';
+            $state = ($pw_hash == '') ? self::PW_NONE : self::PW_OTHER;
+            if ($pw_hash != '' and $pw_hash === ($hashes[$usr_name] ?? '')) {
+                $state = self::PW_OF_CSV;
+            }
+            $result[] = $state;
+            $texts[] = $usr_name . ' (id ' . $usr->id() . ') ' . $state;
+        }
+        // the changes of a transaction that is still open are lost at the end of the run
+        $is_open = ($db_con->db_type == sql_db::POSTGRES
+            and pg_transaction_status($db_con->postgres_link) != PGSQL_TRANSACTION_IDLE);
+        echo_timestamped('passwords ' . $when . ' the save: ' . implode(', ', $texts)
+            . ($is_open ? '; not committed' : '; committed'));
+        return $result;
     }
 
     /**
