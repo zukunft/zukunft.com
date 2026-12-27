@@ -13,9 +13,12 @@ services:
       # hide the repo copy of the env file inside the docroot, so the secrets
       # can never be served even if the web server config is broken
       - /dev/null:/var/www/html/.env:ro
-      - ./docker/apache-config.conf:/etc/apache2/sites-enabled/000-default.conf
+      - ./docker/apache-config.conf:/etc/apache2/sites-enabled/000-default.conf:ro
+      # share and persist archived session logs between app and jobs (paths::USER_LOG_ARCHIVE)
+      - user_log:/var/log/zukunft/user_log
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     environment: &app_environment
       - PGSQL_HOST=${PGSQL_HOST:-db}
       - PGSQL_PORT=${PGSQL_PORT:-5432}
@@ -40,7 +43,8 @@ services:
     restart: always
     volumes: *app_volumes
     depends_on:
-      - db
+      db:
+        condition: service_healthy
     environment: *app_environment
     networks:
       - zukunft_network
@@ -56,6 +60,11 @@ services:
       POSTGRES_PASSWORD: ${PGSQL_PASSWORD:?set PGSQL_PASSWORD in the .env file}
     volumes:
       - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${PGSQL_USERNAME:-zukunft} -d ${PGSQL_DATABASE:-zukunft}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
     networks:
       - zukunft_network
 
@@ -75,6 +84,8 @@ services:
 
 volumes:
   pgdata:
+    driver: local
+  user_log:
     driver: local
 
 networks:
