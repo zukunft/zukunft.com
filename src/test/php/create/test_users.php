@@ -381,12 +381,13 @@ class test_users
     }
 
     /**
-     * @return array the fields that the login form posts for the system test user of the login_start_page workflow
+     * @return array the fields that the login form posts for the test user of the login_start_page workflow, which is no
+     *               system user, because these never log in (see user::can_login)
      */
     static function login_url_array(): array
     {
         return [
-            url_var::USERNAME_HUMAN => users::SYSTEM_TEST_NAME,
+            url_var::USERNAME_HUMAN => users::TEST_SIGNUP_NAME,
             url_var::USER_PASSWORD_HUMAN => users::TEST_USER_PASSWORD,
         ];
     }

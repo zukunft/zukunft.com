@@ -40091,7 +40091,7 @@
                 "class": "triple"
             },
             {
-                "id": 13555,
+                "id": 13539,
                 "name": "$ is alias of US-Dollar",
                 "from_id": 545,
                 "from_phrase": {
@@ -40233,7 +40233,7 @@
                 "class": "triple"
             },
             {
-                "id": 13560,
+                "id": 13542,
                 "name": "m2 is alias of square metre",
                 "from_id": 116,
                 "from_phrase": {
@@ -40258,15 +40258,16 @@
                     "impact": null,
                     "id": 19
                 },
-                "to_id": 3761,
+                "to_id": -44,
                 "to_phrase": {
-                    "id": 3761,
+                    "id": 44,
+                    "protection": 3,
                     "name": "square metre",
-                    "description": null,
-                    "type_id": 1,
-                    "plural": null,
+                    "description": "The square metre is the unit of area in the International System of Units (SI). It is the area of a square with sides measuring one metre in length.",
+                    "type_id": 2,
+                    "usage": null,
                     "impact": null,
-                    "class": "word"
+                    "class": "triple"
                 },
                 "class": "triple"
             },
@@ -40511,17 +40512,17 @@
                 "class": "triple"
             },
             {
-                "id": 13572,
-                "name": "Net Income is alias of Net profit reported",
-                "from_id": 4044,
+                "id": 13549,
+                "name": "net income is alias of net profit reported",
+                "from_id": -6349,
                 "from_phrase": {
-                    "id": 4044,
-                    "name": "Net Income",
+                    "id": 6349,
+                    "name": "net income",
                     "description": null,
-                    "type_id": 1,
-                    "plural": null,
+                    "type_id": null,
+                    "usage": null,
                     "impact": null,
-                    "class": "word"
+                    "class": "triple"
                 },
                 "verb_id": {
                     "name": "is alias of",
@@ -40535,10 +40536,10 @@
                     "impact": null,
                     "id": 19
                 },
-                "to_id": 3708,
+                "to_id": 3704,
                 "to_phrase": {
-                    "id": 3708,
-                    "name": "Net profit reported",
+                    "id": 3704,
+                    "name": "net profit reported",
                     "description": null,
                     "type_id": 1,
                     "plural": null,
@@ -40747,12 +40748,6 @@
                 "class": "triple"
             },
             {
-                "id": 3761,
-                "name": "square metre",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
                 "id": 119,
                 "protection": 3,
                 "name": "cubic metre per second",
@@ -40804,14 +40799,13 @@
                 "class": "word"
             },
             {
-                "id": 4044,
-                "name": "Net Income",
-                "type_id": 1,
-                "class": "word"
+                "id": 6349,
+                "name": "net income",
+                "class": "triple"
             },
             {
-                "id": 3708,
-                "name": "Net profit reported",
+                "id": 3704,
+                "name": "net profit reported",
                 "type_id": 1,
                 "class": "word"
             },
@@ -41454,6 +41448,14 @@
                 "latex": "\\text{one} = \\text{tn} \\cdot 1000000000000"
             },
             {
+                "id": 553,
+                "name": "scale mio to one",
+                "type_id": 1,
+                "user_text": "\"one\"=\"million\"*1000000",
+                "ref_text": "{w4}={w225}*1000000",
+                "latex": "\\text{one}=\\text{m}*1000000"
+            },
+            {
                 "id": 466,
                 "name": "US DOT cap formula",
                 "description": "the US DOT value of a statistical life of 2024 in EUR at the ECB rate of 2024",
@@ -41506,14 +41508,6 @@
                 "user_text": "\"wealth cap level\",\"CHF\" = \"wealth cap level\",\"EUR\" * \"exchange rate\",\"CHF per EUR\"",
                 "ref_text": "{t11862},{w556}={t11862},{w369}*{t430},{t535}",
                 "latex": "\\text{wealth cap level},\\text{CHF} = \\text{wealth cap level},\\text{EUR} \\cdot \\text{exchange rate},\\text{CHF per EUR}"
-            },
-            {
-                "id": 553,
-                "name": "scale mio to one",
-                "type_id": 1,
-                "user_text": "\"one\"=\"million\"*1000000",
-                "ref_text": "{w4}={w225}*1000000",
-                "latex": "\\text{one}=\\text{m}*1000000"
             }
         ]
     }

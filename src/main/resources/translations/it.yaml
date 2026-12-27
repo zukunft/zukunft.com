@@ -755,6 +755,8 @@ messages:
   reset_mail_key_intro: "Usi la seguente chiave di attivazione per reimpostare la password:"
   reset_mail_link_intro: "Oppure usi questo link:"
   reset_mail_ignore: "Se non ha richiesto di recente il ripristino della password, ignori questa e-mail."
+  reset_password_not_moved: "La sua password non è stata trasferita nella nuova versione, quindi la reimposti. Molto probabilmente la sua password non è stata rubata: la reimpostazione serve solo a prevenire problemi futuri."
+  login_failed_upgrade_hint: "Se ha utilizzato la versione precedente, reimposti la password."
   signup_mail_subject: "confermi il Suo indirizzo e-mail"
   signup_mail_key_intro: "Grazie per la registrazione. Confermi il Suo indirizzo e-mail con la seguente chiave di attivazione:"
   signup_mail_ignore: "Se non si è registrato di recente, ignori questa e-mail."

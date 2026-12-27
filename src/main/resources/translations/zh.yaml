@@ -755,6 +755,8 @@ messages:
   reset_mail_key_intro: "请使用以下激活码重置您的密码："
   reset_mail_link_intro: "或使用此链接："
   reset_mail_ignore: "如果您最近没有申请密码重置，请忽略此电子邮件。"
+  reset_password_not_moved: "您的密码没有迁移到升级后的版本，因此请重置密码。您的密码很可能没有被盗：重置只是为了防止今后出现问题。"
+  login_failed_upgrade_hint: "如果您使用过以前的版本，请重置密码。"
   signup_mail_subject: "请确认您的电子邮件地址"
   signup_mail_key_intro: "感谢您的注册。请使用以下激活码确认您的电子邮件地址："
   signup_mail_ignore: "如果您最近没有注册，请忽略此电子邮件。"

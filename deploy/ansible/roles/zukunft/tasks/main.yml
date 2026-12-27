@@ -11,8 +11,10 @@
       - "{{ zukunft_reset_db_run | default({}) }}"
       - "{{ zukunft_test_run | default({}) }}"
       - "{{ zukunft_full_load_run | default({}) }}"
+      - "{{ zukunft_v002_run | default({}) }}"
       - "{{ zukunft_installation_run | default({}) }}"
       - "{{ zukunft_pod_check_run | default({}) }}"
+      - "{{ zukunft_job_check_run | default({}) }}"
     zukunft_php_outputs: "{{ zukunft_php_runs | map(attribute='stdout', default='') }}"
     zukunft_php_found: "{{ zukunft_php_outputs | map('regex_findall', '^([0-9]+) (?:test|internal) errors$', multiline=True) }}"
     # and one error for each script with another exit code than 0 e.g. of reset_db.php if the setup has failed
@@ -105,12 +107,11 @@
       when: zukunft_initial_install | bool and zukunft_run_tests | bool
       tags: [zukunft, zukunft_tests]
 
-    # the one-time import of the users and their data of 0.0.2 for the release 0.0.3 (README.md), also on prod; without
-    # files in its folder (paths::UPGRADE_IMPORT_V002) it imports nothing
+    # also on prod; without files of 0.0.2 it imports nothing; the own tag repeats only the import
     - name: Import the users and the data of zukunft.com 0.0.2
-      ansible.builtin.command: runuser -u {{ zukunft_web_user }} -- php {{ zukunft_www_root }}/bin/import_v0.0.2.php
+      ansible.builtin.import_tasks: import_v002.yml
       when: zukunft_initial_install | bool
-      tags: [zukunft, zukunft_setup]
+      tags: [zukunft, zukunft_setup, zukunft_import_v002]
 
     # the last step that changes the pod, because the start pages and the short urls e.g. /pv of the repository link
     # the ids of the developer pod; the program update writes them again (see bin/pinned_pages.php)
@@ -136,6 +137,15 @@
       ansible.builtin.command: runuser -u {{ zukunft_web_user }} -- php {{ zukunft_www_root }}/bin/pod_check.php {{ zukunft_this_url }} {{ zukunft_waf if zukunft_manage_apache | bool else '' }}
       register: zukunft_pod_check_run
       changed_when: false
+      tags: [zukunft, zukunft_check]
+
+    # the last step, like the end of script/install.sh, and in every run, also on prod, because the job is only a
+    # cleanup of the database and its row is removed; the timer has been started by jobs.yml
+    - name: Check that the timer executes a new job, which takes up to five minutes
+      ansible.builtin.command: runuser -u {{ zukunft_web_user }} -- php {{ zukunft_www_root }}/bin/job_check.php
+      register: zukunft_job_check_run
+      changed_when: false
+      when: zukunft_manage_jobs | bool
       tags: [zukunft, zukunft_check]
 
     # the last message, so that an error in the long output of the tests is not missed

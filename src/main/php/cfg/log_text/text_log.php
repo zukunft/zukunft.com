@@ -62,6 +62,8 @@ class text_log
     // the json field names of the sys_log throttle state file
     const string THROTTLE_START = 'start';
     const string THROTTLE_COUNT = 'count';
+    // the shell exit code of a script with an uncaught exception, which is the one of php without an exception handler
+    const int EXIT_UNCAUGHT = 255;
 
 
     /*

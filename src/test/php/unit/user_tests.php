@@ -34,7 +34,9 @@ namespace Zukunft\ZukunftCom\test\php\unit;
 
 use DateTime;
 use Zukunft\ZukunftCom\main\php\cfg\const\def;
+use Zukunft\ZukunftCom\main\php\cfg\const\files;
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
@@ -274,6 +276,9 @@ class user_tests
             $sc->reset($db_type);
             $qp = $usr_test->load_sql_without_critical($sc, users::SYSTEM_TEST_ID);
             $t->assert_qp($qp, $db_type);
+            $sc->reset($db_type);
+            $qp = $usr_test->load_sql_by_code_id_without_critical($sc, users::LOCALHOST_CODE_ID);
+            $t->assert_qp($qp, $db_type);
         }
         $qp = $usr_test->load_sql_ids_by_ip(users::TEST_USER_IP);
         $t->assert_qp($qp, sql_db::POSTGRES);
@@ -300,6 +305,32 @@ class user_tests
         $usr_changed->created = $usr_test->created;
         $t->assert_sql_update($sc, $usr_changed, $usr_test, [sql_type::LOG]);
         $t->assert_sql_update($sc, $usr_changed, $usr_test);
+        // the admin changes the own row
+        $usr_own = clone $usr_test;
+        $usr_own->id = $t->usr_admin->id();
+        $usr_own_changed = clone $usr_changed;
+        $usr_own_changed->id = $usr_own->id();
+        $t->assert_sql_update($sc, $usr_own_changed, $usr_own, [sql_type::LOG]);
+        $log_lst = new sql_type_list([sql_type::LOG]);
+        $where_id = 'WHERE ' . user_db::FLD_ID . ' = ' . sql::PAR_PREFIX . user_db::FLD_ID . ';';
+        $req_par = sql::PAR_PREFIX . sql::FLD_LOG_REQ_USER;
+        foreach (sql_db::DB_LIST as $db_type) {
+            $sc->reset($db_type);
+            $qp = $usr_changed->sql_update($sc, $usr_test, new user_message($t->usr_admin), $log_lst);
+            $test_name = 'the change of a user by the admin selects the row of the user in ' . $db_type;
+            $t->assert_text_contains($test_name, $qp->sql, $where_id);
+            $test_name = '... with the id of the user';
+            $t->assert_true($test_name, in_array($usr_changed->id(), $qp->par, true));
+            $test_name = '... and the change log names the admin';
+            $t->assert_text_contains($test_name, $qp->sql, 'SELECT  ' . $req_par . ',');
+            // negative: a user who changes the own row needs no second id
+            $sc->reset($db_type);
+            $qp = $usr_changed->sql_update($sc, $usr_test, new user_message($usr_test), $log_lst);
+            $test_name = '... but a user who changes the own row is also the user of the change log';
+            $t->assert_text_not_contains($test_name, $qp->sql, $req_par);
+            $test_name = '... and is selected by the own id';
+            $t->assert($test_name, (string)$qp->par[0], (string)$usr_changed->id());
+        }
 
         $t->subheader($ts . 'sql write delete');
         $t->assert_sql_delete($sc, $usr_test, [sql_type::LOG]);
@@ -623,6 +654,34 @@ class user_tests
         $t->assert_false($test_name, $usr->uses_sandbox);
 
 
+        $t->subheader($ts . 'the password of a user of 0.0.2 is not moved');
+
+        $name = users::TEST_USER_NAME;
+        $mail = users::SYSTEM_TEST_EMAIL;
+        $test_name = 'a user without a password is told why the reset is needed if the name and the email match';
+        $old_usr = new user();
+        $old_usr->set(users::SYSTEM_TEST_ID, $name, $mail);
+        $t->assert_true($test_name, $old_usr->is_password_not_moved($name, $mail));
+        // negative: the reset loads the account also by the name or the email alone, which must not confirm the account
+        $test_name = '... but not with the email of another user';
+        $t->assert_false($test_name, $old_usr->is_password_not_moved($name, users::SYSTEM_TEST_PARTNER_EMAIL));
+        $test_name = '... nor with the name of another user';
+        $t->assert_false($test_name, $old_usr->is_password_not_moved(users::TEST_USER_NAME_UPDATED, $mail));
+        $test_name = '... nor with the name only';
+        $t->assert_false($test_name, $old_usr->is_password_not_moved($name, ''));
+        $test_name = '... nor with the email only';
+        $t->assert_false($test_name, $old_usr->is_password_not_moved('', $mail));
+        $test_name = '... nor for an unknown user';
+        $t->assert_false($test_name, new user()->is_password_not_moved($name, $mail));
+        $test_name = '... nor for a system user';
+        $code_usr = clone $old_usr;
+        $code_usr->code_id = users::SYSTEM_TEST_CODE_ID;
+        $t->assert_false($test_name, $code_usr->is_password_not_moved($name, $mail));
+        $test_name = '... nor after the password reset';
+        $old_usr->set_password_hash(user::DUMMY_PW_HASH);
+        $t->assert_false($test_name, $old_usr->is_password_not_moved($name, $mail));
+
+
         $t->subheader($ts . 'logon secrets preserved on save');
 
         // the api json never carries the logon secrets, so in a user rebuilt from it the
@@ -865,6 +924,23 @@ class user_tests
         $test_name = '... and not the anonymous user of another ip';
         $t->assert_false($test_name, $t_usr->user_anonymous()->is_anonymous_of(users::TEST_IP));
 
+        // the pod itself is one fixed visitor, so that no user is added for e.g. the ip ::1
+        $test_name = 'the user localhost is the visitor for the requests of the pod itself';
+        $pod_usr = new user();
+        $pod_usr->set(users::TEST_USER_ID, users::LOCALHOST_NAME);
+        $pod_usr->code_id = users::LOCALHOST_CODE_ID;
+        $pod_usr->profile_id = user_profiles::NORMAL_ID;
+        $t->assert_true($test_name, $pod_usr->is_pod_visitor());
+        $test_name = '... but not with the profile of an admin';
+        $pod_usr->profile_id = user_profiles::ADMIN_ID;
+        $t->assert_false($test_name, $pod_usr->is_pod_visitor());
+        $test_name = '... nor another anonymous user';
+        $t->assert_false($test_name, $t_usr->user_anonymous()->is_pod_visitor());
+        $test_name = 'the setup creates the user localhost only with the rights of an anonymous user';
+        $sys_users = json_decode(file_get_contents(files::SYSTEM_USERS), true)[json_fields::USERS];
+        $pod_rows = array_filter($sys_users, fn(array $row) => $row[json_fields::CODE_ID] == users::LOCALHOST_CODE_ID);
+        $t->assert($test_name, array_column($pod_rows, json_fields::PROFILE), [user_profiles::IP_ONLY]);
+
 
         $t->subheader($ts . 'call of the own frontend');
 
@@ -1041,6 +1117,32 @@ class user_tests
         $t->assert_false($test_name, $usr_key->has_active_activation_key());
         $test_name = 'the correct key is rejected once expired';
         $t->assert_false($test_name, $usr_key->activation_key_valid($key));
+
+
+        $t->subheader($ts . 'a system user never logs in');
+
+        $log_usr = new user();
+        $log_usr->set(users::TEST_USER_ID, users::TEST_SIGNUP_NAME, users::TEST_SIGNUP_EMAIL);
+        $log_usr->set_activation_key($key);
+        $test_name = 'an admin can log in';
+        $log_usr->profile_id = user_profiles::ADMIN_ID;
+        $t->assert_true($test_name, $log_usr->can_login());
+        $test_name = '... and use the key of a password reset';
+        $t->assert_true($test_name, $log_usr->activation_key_valid($key));
+        $test_name = '... but not a user with a profile above the admin';
+        $log_usr->profile_id = user_profiles::ADMIN_ID + 1;
+        $t->assert_false($test_name, $log_usr->can_login());
+        $test_name = '... also not with a valid key';
+        $t->assert_false($test_name, $log_usr->activation_key_valid($key));
+        $log_usr->profile_id = user_profiles::NORMAL_ID;
+        foreach ([users::SYSTEM_ADMIN_NAME, strtoupper(users::SYSTEM_NAME), users::LOCALHOST_NAME] as $sys_name) {
+            $test_name = '... nor the system user ' . $sys_name . ' with any profile';
+            $log_usr->name = $sys_name;
+            $t->assert_false($test_name, $log_usr->can_login());
+        }
+        $test_name = '... but a user with the pod name within the name';
+        $log_usr->name = 'fan of ' . users::SYSTEM_NAME_PREFIX;
+        $t->assert_true($test_name, $log_usr->can_login());
 
 
         $t->subheader($ts . 'activation key expiry without db_now');

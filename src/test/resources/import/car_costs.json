@@ -329,9 +329,9 @@
     },
     {
       "name": "electricity consumption",
-      "from": "electricity",
-      "verb": "can be",
-      "to": "consumed"
+      "from": "consumption",
+      "verb": "of",
+      "to": "electricity"
     },
     {
       "name": "km (unit symbol)",

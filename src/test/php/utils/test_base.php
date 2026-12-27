@@ -1028,6 +1028,8 @@ class test_base
             $result = '';
             $comment .= 'result of test ' . $test_name . ' has been null';
         }
+        $result = $this->pod_neutral($result);
+        $target = $this->pod_neutral($target);
 
         // do the compare depending on the type; a mismatch of a large html snapshot
         // triggers an expensive diff, so book the compare time to its own section
@@ -1061,6 +1063,30 @@ class test_base
         }
 
         return $this->assert_dsp($test_name, $test_result, $target, $result, $msg, $exe_max_time);
+    }
+
+    /**
+     * replace the name of this pod by the default name, which the expected files have, so that the tests can run on a
+     * pod with any name and never write the name of this pod to an expected file
+     *
+     * @param string|bool|array|null $value a test result e.g. the html code of a page or an api message
+     * @param string $pod_name the name of the pod that has created the result
+     * @return string|bool|array|null the result as a pod with the default name creates it
+     */
+    function pod_neutral(string|bool|array|null $value, string $pod_name = POD_NAME): string|bool|array|null
+    {
+        if ($pod_name != POD_NAME_FALLBACK) {
+            if (is_string($value)) {
+                $value = str_replace($pod_name, POD_NAME_FALLBACK, $value);
+            } elseif (is_array($value)) {
+                array_walk_recursive($value, function (mixed &$item) use ($pod_name): void {
+                    if (is_string($item)) {
+                        $item = str_replace($pod_name, POD_NAME_FALLBACK, $item);
+                    }
+                });
+            }
+        }
+        return $value;
     }
 
     /**
@@ -1375,6 +1401,8 @@ class test_base
         string $comment = '',
         string $test_type = ''): bool
     {
+        $haystack = $this->pod_neutral($haystack);
+        $needle = $this->pod_neutral($needle);
         $pos = strpos($haystack, $needle);
         if ($pos !== false) {
             $needle = $haystack;
@@ -2179,6 +2207,8 @@ class test_base
     function assert_json(string $test_name, array|null $result, array $target): bool
     {
         $lib = new library();
+        $result = $this->pod_neutral($result);
+        $target = $this->pod_neutral($target);
         $diff = '';
         if ($result == null) {
             $diff = 'json is empty';
@@ -2616,6 +2646,10 @@ class test_base
     ): bool
     {
         $expected = $this->path_file($file_path);
+        // the bytes of a pdf are kept, because the positions within the file would no longer fit
+        if ($file_type != test_files::PDF) {
+            $actual = $this->pod_neutral($actual);
+        }
         if ($session_token != '') {
             $lib = new library();
             $actual = $lib->fix_volatile_in_html($actual, $session_token);
@@ -4148,6 +4182,7 @@ class test_base
             // format the created sql the same way as the existing test resource files
             // and write it to the resource path (assert_sql_file_path is relative to it)
             $lib = new library();
+            $created = $this->pod_neutral($created);
             $this->update_file($this->assert_sql_file_path($name, $dialect), $lib->sql_format($created));
         }
         return $result;
@@ -6274,7 +6309,10 @@ class test_base
                 log_warning('Unexpected cleanup of ' . $usr->dsp_id());
             }
         }
-        $usr->del($msg);
+        // a user with a code id is a fixed row of the setup e.g. localhost, which has the name of an ip
+        if (($usr->get_code_id() ?? '') == '') {
+            $usr->del($msg);
+        }
     }
 
     /**
@@ -8195,11 +8233,27 @@ class test_base
         // TODO Prio 3 always set a breakpoint here
         // the first snapshot of a new object type is written to a folder that does not exist yet
         $dir = dirname($filepath);
-        if (!is_dir($dir) and !mkdir($dir, 0775, true) and !is_dir($dir)) {
+        if (!test_files::AUTO_UPDATE_TEST_FILES and !$this->can_write($filepath)) {
+            // e.g. an installed pod, whose program belongs to root, so that the web user cannot change it
+            $this->step('not written ' . $filepath . ', because this user may not change it');
+        } elseif (!is_dir($dir) and !mkdir($dir, 0775, true) and !is_dir($dir)) {
             log_err('Cannot create the target folder ' . $dir);
         } elseif (file_put_contents($filepath, $result) === false) {
             log_err('Cannot write target file ' . $filepath);
         }
+    }
+
+    /**
+     * @param string $filepath the path of a file that may not exist yet, also not its folder
+     * @return bool true if the user of this process can change or create the file
+     */
+    function can_write(string $filepath): bool
+    {
+        $target = $filepath;
+        while (!file_exists($target)) {
+            $target = dirname($target);
+        }
+        return (is_writable($target) and ($target == $filepath or is_dir($target)));
     }
 
     /**

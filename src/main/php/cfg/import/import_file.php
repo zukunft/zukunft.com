@@ -147,7 +147,7 @@ class import_file
         // read the import file
         $imp->step_main_start(msg_id::READ, $imp->est_time_read);
         $imp->step_start(msg_id::READ, self::FILE, $size, $imp->est_time_read);
-        $json_str = file_get_contents($filename);
+        $json_str = $this->json_text($filename, $usr, $msg);
         $imp->step_end($size, $read_bytes_per_sec);
         $imp->step_main_end();
 
@@ -205,6 +205,19 @@ class import_file
         }
 
         return $msg->is_ok();
+    }
+
+    /**
+     * the text of the import file, which a child class can change before the import e.g. import_v002_file
+     *
+     * @param string $filename the import file
+     * @param user $usr the user who has requested the import
+     * @param user_message $msg to report a problem of the child class
+     * @return string|false the json text or false if the file cannot be read
+     */
+    protected function json_text(string $filename, user $usr, user_message $msg): string|false
+    {
+        return file_get_contents($filename);
     }
 
     /**

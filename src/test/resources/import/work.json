@@ -56,9 +56,9 @@
   "triples": [
     {
       "name": "cash flow",
-      "from": "flow",
-      "verb": "of",
-      "to": "cash"
+      "from": "cash",
+      "verb": "can",
+      "to": "flow"
     },
     {
       "name": "cash flow statement",

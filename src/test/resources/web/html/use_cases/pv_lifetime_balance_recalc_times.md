@@ -2,18 +2,18 @@
 
 How long a page takes until it shows its results again after a changed field, measured in a headless browser with a precise timer (utils/recalc_times.php and recalc_times.js): each of the first number fields and selections of a page gets the next step or option and then its number again, each with an input and a change event like a user who types and leaves the field, and the time of a field is the mean of its edits until the browser has laid out the page with the new results. The parts are measured in a page load of their own with the edits of the slowest field: the steps that the page measures itself, which include the parts that they call, and by their own time the functions of the page scripts, also the inner ones, and the html that the page sets, whose time is the time that the browser needs to build the elements; the profiler makes each call of a function slower, so a function with many short calls looks slower than it is. The times change from run to run, so the test writes the report again by each run and never compares it.
 
-browser: firefox, timer resolution: 0.02 ms
+browser: librewolf, timer resolution: 0.02 ms
 
 ## Page load
 
 | | sample | generated page |
 |---|---:|---:|
-| html size (kB) | 39 | 672 |
-| load until the test script (ms) | 27.16 | 99.58 |
-| - calc page build (ms) |  | 68.92 |
-| test call of the page load (ms) | 45.40 | 121.38 |
-| test call of the edits (ms) | 352.80 | 479.91 |
-| test call of the parts of an edit (ms) | 71.96 | 248.22 |
+| html size (kB) | 39 | 673 |
+| load until the test script (ms) | 32.48 | 125.26 |
+| - calc page build (ms) |  | 94.78 |
+| test call of the page load (ms) | 70.88 | 145.31 |
+| test call of the edits (ms) | 348.34 | 645.25 |
+| test call of the parts of an edit (ms) | 138.57 | 350.57 |
 | fields measured | 10 | 10 |
 | fields not measured | 7 | 6 |
 
@@ -21,17 +21,17 @@ browser: firefox, timer resolution: 0.02 ms
 
 | field | sample (ms) | generated page (ms) | generated / sample |
 |---|---:|---:|---:|
-| System size | 2.80 | 17.15 | 6.1 |
-| Battery capacity (usable) | 2.90 | 16.53 | 5.7 |
-| Orientation | 2.98 | 16.39 | 5.5 |
-| Local electricity consumption | 2.80 | 16.24 | 5.8 |
-| Lifetime | 3.05 | 15.30 | 5.0 |
-| Specific yield, south 30° | 3.60 | 15.29 | 4.2 |
-| Swiss hydropower | 2.68 | 15.25 | 5.7 |
-| PV life-cycle emissions | 2.72 | 15.13 | 5.6 |
-| Replacement mix | 2.69 | 14.65 | 5.5 |
-| Swiss consumer mix, annual | 2.66 | 14.56 | 5.5 |
-| mean | 2.89 | 15.65 | 5.4 |
+| System size | 4.03 | 23.32 | 5.8 |
+| PV life-cycle emissions | 3.61 | 22.30 | 6.2 |
+| Orientation | 4.28 | 21.60 | 5.0 |
+| Swiss hydropower | 3.84 | 21.54 | 5.6 |
+| Replacement mix | 3.78 | 21.50 | 5.7 |
+| Battery capacity (usable) | 3.78 | 21.38 | 5.7 |
+| Local electricity consumption | 3.82 | 21.34 | 5.6 |
+| Swiss consumer mix, annual | 3.65 | 20.94 | 5.7 |
+| Specific yield, south 30° | 3.66 | 20.84 | 5.7 |
+| Lifetime | 3.86 | 20.40 | 5.3 |
+| mean | 3.83 | 21.52 | 5.6 |
 
 ## Most time consuming parts of the generated page by an edit of System size
 
@@ -39,41 +39,41 @@ The steps that the page measures, each with the parts that it calls (4):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| calc result panel | step | 2.00 | 32.70 |
-| calc recalculate | step | 2.00 | 4.94 |
-| calc read only fields | step | 2.00 | 0.18 |
-| calc warnings | step | 2.00 | 0.06 |
+| calc result panel | step | 2.00 | 60.90 |
+| calc recalculate | step | 2.00 | 8.48 |
+| calc read only fields | step | 2.00 | 0.32 |
+| calc warnings | step | 2.00 | 0.10 |
 
 The functions and the html by their own time without the functions that they call (10 of 138):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| decimalsOf | function | 490.00 | 3.08 |
-| allKinds | function | 240.00 | 2.70 |
-| isPercent | function | 8608.00 | 1.78 |
-| hasType | function | 21194.00 | 1.72 |
-| unitOf | function | 1152.00 | 1.70 |
-| sorted | function | 1740.00 | 1.46 |
-| property | function | 4920.00 | 1.40 |
-| calculated | function | 890.00 | 1.34 |
-| hasAll | function | 14690.00 | 1.26 |
-| generalEntry | function | 24.00 | 1.16 |
+| decimalsOf | function | 490.00 | 5.82 |
+| allKinds | function | 240.00 | 5.40 |
+| hasType | function | 21194.00 | 4.88 |
+| isPercent | function | 8608.00 | 3.54 |
+| hasAll | function | 14690.00 | 3.52 |
+| unitOf | function | 1152.00 | 2.76 |
+| sorted | function | 1740.00 | 2.70 |
+| property | function | 4920.00 | 2.36 |
+| scaledUnit | function | 1328.00 | 2.26 |
+| calculated | function | 890.00 | 2.02 |
 
-## Most time consuming parts of the sample by an edit of Specific yield, south 30°
+## Most time consuming parts of the sample by an edit of Orientation
 
 The functions and the html by their own time without the functions that they call (10 of 12):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| fmt | function | 135.00 | 1.50 |
-| set innerHTML | html | 2.00 | 0.22 |
-| num | function | 14.00 | 0.03 |
+| fmt | function | 135.00 | 2.09 |
+| set innerHTML | html | 2.00 | 0.32 |
+| num | function | 14.00 | 0.02 |
 | simulate | function | 2.00 | 0.02 |
+| readParams | function | 1.00 | 0.02 |
+| energyFormat | function | 2.00 | 0.02 |
 | columnDecimals | function | 4.00 | 0.01 |
+| energy | function | 12.00 | 0.01 |
 | row | function | 15.00 | 0.01 |
-| readParams | function | 1.00 | 0.01 |
-| tonnes | function | 7.00 | 0.01 |
-| signed | function | 10.00 | 0.01 |
-| section | function | 3.00 | 0.01 |
+| signed | function | 10.00 | 0.00 |
 
 ## Measured fields of only one page (0)

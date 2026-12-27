@@ -75,6 +75,7 @@ include_once paths::MODEL_VIEW . 'view.php';
 include_once paths::MODEL_WORD . 'triple.php';
 include_once paths::MODEL_WORD . 'word.php';
 include_once paths::MODEL_WORD . 'word_list.php';
+include_once paths::SHARED_CONST_FIELDS . 'fields.php';
 include_once paths::SHARED_CONST . 'refs.php';
 include_once paths::SHARED_CONST . 'sources.php';
 include_once paths::SHARED_CONST . 'users.php';
@@ -137,6 +138,7 @@ use Zukunft\ZukunftCom\main\php\cfg\view\view;
 use Zukunft\ZukunftCom\main\php\cfg\word\triple;
 use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\cfg\word\word_list;
+use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 use Zukunft\ZukunftCom\main\php\shared\const\refs;
 use Zukunft\ZukunftCom\main\php\shared\const\sources;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
@@ -1605,7 +1607,7 @@ class test_db_load
         foreach ($this->fixed_row_files() as $class => $csv_file_path) {
             $csv_db = $this->csv_of_class($class, $msg);
             $this->rows_after_reset[$class] = $csv_db;
-            if (!$this->csv_check_of_class($class, $csv_db, $csv_file_path)) {
+            if (!$this->csv_check_of_class($class, $csv_db, $csv_file_path, $msg)) {
                 $result = false;
             }
         }
@@ -1757,15 +1759,26 @@ class test_db_load
      * @param string $class the class whose rows are checked e.g. component_type
      * @param array $csv_db the csv lines of the class as read from the database
      * @param string $csv_file_path the resource file with the expected rows
+     * @param user_message $msg to collect a problem of the database read
      * @return bool true if the database rows match the resource file
      */
-    private function csv_check_of_class(string $class, array $csv_db, string $csv_file_path): bool
+    private function csv_check_of_class(string $class, array $csv_db, string $csv_file_path, user_message $msg): bool
     {
         $lib = new library();
         $csv_text = implode('', $csv_db);
         $test_name = 'the ' . $lib->class_to_name($class) . 's of the database match ' . $csv_file_path;
         $exists = file_exists($csv_file_path);
         if ($exists) {
+            // the auto update writes the rows of the database, so it never uses the translated rows
+            if (!test_files::AUTO_UPDATE_TEST_FILES) {
+                $sample_users = json_decode(file_get_contents(test_files::IMPORT_V002_SAMPLE_USERS), true);
+                $csv_text = implode('', $this->csv_env_neutral(
+                    $class, $csv_db,
+                    $this->csv_of_class(user::class, $msg),
+                    file($lib->class_csv_file_path(user::class)),
+                    [ADMIN_USER, CO_ADMIN_USER, USER_NAME, CO_USER_NAME],
+                    array_column($sample_users[json_fields::USERS], json_fields::NAME)));
+            }
             $result = $this->env->assert_file($test_name, $csv_text, $csv_file_path, test_files::CSV);
         } else {
             // a class that is checked for the first time has no expected file yet, which is reported
@@ -1777,6 +1790,82 @@ class test_db_load
             }
         }
         return $result;
+    }
+
+    /**
+     * the rows of a class as a pod with the .env of the expected files has them: the ids of the users depend on the
+     * number of the users of the .env, so an owner is compared by the user name, and the users of the .env and the ip
+     * of the local admin are not compared
+     *
+     * @param string $class the class of the rows e.g. word
+     * @param array $csv_db the csv lines of the class as read from the database, starting with the header line
+     * @param array $usr_db the csv lines of the users as read from the database
+     * @param array $usr_file the csv lines of the expected users
+     * @param array $env_names the names of the users that this pod has created from its .env
+     * @param array $sample_names the names of the users of the sample data, which each pod with the test data has
+     * @return array the csv lines, where an owner that no expected user is has its name instead of the id
+     */
+    function csv_env_neutral(
+        string $class,
+        array  $csv_db,
+        array  $usr_db,
+        array  $usr_file,
+        array  $env_names,
+        array  $sample_names
+    ): array
+    {
+        $lib = new library();
+        $header = $lib->csv_line_to_array($csv_db[0] ?? '');
+        $owner_pos = array_search(user_db::FLD_ID, $header);
+        if ($owner_pos !== false) {
+            $file_ids = $this->csv_user_col($usr_file, user_db::FLD_NAME, user_db::FLD_ID);
+            $names = $this->csv_user_col($usr_db, user_db::FLD_ID, user_db::FLD_NAME);
+            $rows = array_slice($csv_db, 1);
+            if ($class == user::class) {
+                $env_names = array_diff($env_names, $sample_names);
+                $rows = array_filter($rows,
+                    fn(string $row) => !in_array($lib->csv_line_to_array($row)[array_search(user_db::FLD_NAME, $header)], $env_names));
+            }
+            foreach ($rows as $pos => $row) {
+                // only the ids before the owner are split, because a later text may contain the delimiter
+                $cells = explode(library::CSV_DELIMITER, $row, $owner_pos + 2);
+                $name = $names[$cells[$owner_pos]] ?? '';
+                if ($name != '') {
+                    $cells[$owner_pos] = $file_ids[$name] ?? $name;
+                    $rows[$pos] = implode(library::CSV_DELIMITER, $cells);
+                }
+            }
+            if ($class == user::class) {
+                $rows = str_replace(library::CSV_DELIMITER . SYSTEM_ADMIN_IP . library::CSV_DELIMITER,
+                    library::CSV_DELIMITER . SYSTEM_ADMIN_IP_FALLBACK . library::CSV_DELIMITER, $rows);
+                // the expected users that are neither fixed nor of the sample data are from the .env of another pod
+                $code_ids = $this->csv_user_col($usr_file, user_db::FLD_NAME, fields::FLD_CODE_ID);
+                foreach (array_slice($usr_file, 1) as $row) {
+                    $name = $lib->csv_line_to_array($row)[array_search(user_db::FLD_NAME, $header)];
+                    if ($code_ids[$name] == '' and !in_array($name, $sample_names)) {
+                        $rows[] = $row;
+                    }
+                }
+                usort($rows, fn(string $row, string $next) => (int)$row <=> (int)$next);
+            }
+            $csv_db = [$csv_db[0], ...array_values($rows)];
+        }
+        return $csv_db;
+    }
+
+    /**
+     * @param array $csv the csv lines of the users starting with the header line
+     * @param string $key_col the name of the column that selects the user e.g. user_name
+     * @param string $value_col the name of the column with the value e.g. user_id
+     * @return array the value of each user by the key
+     */
+    private function csv_user_col(array $csv, string $key_col, string $value_col): array
+    {
+        $lib = new library();
+        $rows = array_map($lib->csv_line_to_array(...), $csv);
+        $header = $rows[0] ?? [];
+        return array_column(
+            array_slice($rows, 1), array_search($value_col, $header), array_search($key_col, $header));
     }
 
     /**

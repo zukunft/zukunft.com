@@ -137,7 +137,8 @@ function log_php_error_timestamped(int $errno, string $errstr, string $errfile =
 
 /**
  * exception handler installed during the test run so that an uncaught exception and its stack trace
- * are written through the timestamped log writer with a timestamp on every line
+ * are written through the timestamped log writer with a timestamp on every line;
+ * ends the script with an exit code, because php ends a script with an exception handler as if it were fine
  * @param Throwable $e the uncaught exception or error
  * @return void
  */
@@ -151,6 +152,7 @@ function log_php_exception_timestamped(Throwable $e): void
         . $e->getTraceAsString();
     echo_timestamped($text);
     //log_fatal_db($text);
+    exit(text_log::EXIT_UNCAUGHT);
 }
 
 /**

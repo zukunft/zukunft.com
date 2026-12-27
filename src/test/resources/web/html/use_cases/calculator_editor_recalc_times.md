@@ -2,17 +2,17 @@
 
 How long a page takes until it shows its results again after a changed field, measured in a headless browser with a precise timer (utils/recalc_times.php and recalc_times.js): each of the first number fields and selections of a page gets the next step or option and then its number again, each with an input and a change event like a user who types and leaves the field, and the time of a field is the mean of its edits until the browser has laid out the page with the new results. The parts are measured in a page load of their own with the edits of the slowest field: the steps that the page measures itself, which include the parts that they call, and by their own time the functions of the page scripts, also the inner ones, and the html that the page sets, whose time is the time that the browser needs to build the elements; the profiler makes each call of a function slower, so a function with many short calls looks slower than it is. The times change from run to run, so the test writes the report again by each run and never compares it.
 
-browser: firefox, timer resolution: 0.02 ms
+browser: librewolf, timer resolution: 0.02 ms
 
 ## Page load
 
 | | sample | generated page |
 |---|---:|---:|
-| html size (kB) | 550 | 831 |
-| load until the test script (ms) | 87.62 | 127.22 |
-| test call of the page load (ms) | 102.50 | 143.34 |
-| test call of the edits (ms) | 63.69 | 540.94 |
-| test call of the parts of an edit (ms) |  | 280.53 |
+| html size (kB) | 550 | 832 |
+| load until the test script (ms) | 115.32 | 176.02 |
+| test call of the page load (ms) | 138.45 | 192.56 |
+| test call of the edits (ms) | 101.00 | 790.12 |
+| test call of the parts of an edit (ms) |  | 353.60 |
 | fields measured | 0 | 10 |
 | fields not measured | 0 | 6 |
 
@@ -24,25 +24,25 @@ The steps that the page measures, each with the parts that it calls (4):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| calc result panel | step | 2.00 | 36.60 |
-| calc recalculate | step | 2.00 | 4.90 |
-| calc read only fields | step | 2.00 | 0.22 |
-| calc warnings | step | 2.00 | 0.08 |
+| calc result panel | step | 2.00 | 50.22 |
+| calc recalculate | step | 2.00 | 6.36 |
+| calc read only fields | step | 2.00 | 0.28 |
+| calc warnings | step | 2.00 | 0.10 |
 
 The functions and the html by their own time without the functions that they call (10 of 139):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| decimalsOf | function | 490.00 | 3.80 |
-| allKinds | function | 240.00 | 3.28 |
-| hasType | function | 21194.00 | 2.06 |
-| isPercent | function | 8608.00 | 1.98 |
-| unitOf | function | 1152.00 | 1.86 |
-| sorted | function | 1740.00 | 1.68 |
-| scaledUnit | function | 1328.00 | 1.40 |
-| hasAll | function | 14690.00 | 1.28 |
-| generalEntry | function | 24.00 | 1.24 |
-| triplesFrom | function | 7450.00 | 1.24 |
+| decimalsOf | function | 490.00 | 5.82 |
+| allKinds | function | 240.00 | 5.18 |
+| unitOf | function | 1152.00 | 2.92 |
+| hasType | function | 21194.00 | 2.86 |
+| sorted | function | 1740.00 | 2.16 |
+| scaledUnit | function | 1328.00 | 2.14 |
+| isPercent | function | 8608.00 | 2.14 |
+| calculated | function | 890.00 | 1.96 |
+| generalEntry | function | 24.00 | 1.80 |
+| property | function | 4920.00 | 1.70 |
 
 ## Most time consuming parts of the sample
 

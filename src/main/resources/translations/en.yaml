@@ -131,6 +131,8 @@ messages:
   reset_mail_key_intro: "Please use the following activation key to reset your password:"
   reset_mail_link_intro: "Or use this link:"
   reset_mail_ignore: "If you did not request a password reset recently, please ignore it."
+  reset_password_not_moved: "Your password has not been moved to the upgraded version, so please reset your password. Most likely your password has not been stolen: the reset is just to prevent any future issues."
+  login_failed_upgrade_hint: "If you have used the previous version, please reset your password."
   signup_mail_subject: "please confirm your email address"
   signup_mail_key_intro: "Thank you for signing up. Please confirm your email address with the following activation key:"
   signup_mail_ignore: "If you did not sign up recently, please ignore this email."

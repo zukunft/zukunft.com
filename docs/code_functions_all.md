@@ -408,8 +408,10 @@
     \-- log_object - section for function log_object is expected to be log in /user/user.php
     \-- has_active_activation_key - section for function has_active_activation_key not yet defined that it should be set
              and get in /user/user.php
+    \-- can_login - section for function can_login not yet defined that it should be set and get in /user/user.php
     \-- activation_key_valid - section for function activation_key_valid not yet defined that it should be set and get i
             n /user/user.php
+    \-- is_password_not_moved - section for function is_password_not_moved is expected to be info in /user/user.php
     \-- login - section for function login not yet defined that it should be set and get in /user/user.php
     \-- name - section for function name is expected to be debug in /user/user.php
     \-- name_or_null - section for function name_or_null not yet defined that it should be set and get in /user/user.php
@@ -444,6 +446,7 @@
     \-- needs_ip_update - section for function needs_ip_update not yet defined that it should be load sql in /user/user.
             php
     \-- get - section for function get not yet defined that it should be load sql in /user/user.php
+    \-- is_pod_visitor - section for function is_pod_visitor is expected to be info in /user/user.php
     \-- is_anonymous_of - section for function is_anonymous_of is expected to be info in /user/user.php
     \-- create_system_user - section for function create_system_user not yet defined that it should be load sql in /user
             /user.php
@@ -2765,11 +2768,19 @@
     \-- import_xbrl_data - section for function import_xbrl_data not yet defined that it should be set and get in /impor
             t/import_file.php
     \-- echo - section for function echo not yet defined that it should be set and get in /import/import_file.php
+\-- import_v002_file
+    \-- converted_from_db - section for function converted_from_db not yet defined that it should be convert in /import/
+            import_v002_file.php
+    \-- converted - section for function converted not yet defined that it should be convert in /import/import_v002_file
+            .php
 \-- import_v002_files
     \-- data_file - section for function data_file missing in /import/import_v002_files.php
     \-- users_files - section for function users_files missing in /import/import_v002_files.php
     \-- data_files - section for function data_files missing in /import/import_v002_files.php
     \-- files_not_imported - section for function files_not_imported missing in /import/import_v002_files.php
+    \-- user_hashes - section for function user_hashes missing in /import/import_v002_files.php
+    \-- user_hash_problem - section for function user_hash_problem missing in /import/import_v002_files.php
+    \-- save_user_hash - section for function save_user_hash is expected to be save in /import/import_v002_files.php
 \-- import_wikidata
     \-- __construct - section for function __construct is expected to be construct and map in /import/import_wikidata.ph
             p
@@ -4299,6 +4310,7 @@
     \-- apply_change - section for function apply_change not yet defined that it should be modify in /system/job.php
     \-- exe_val_upd - section for function exe_val_upd not yet defined that it should be modify in /system/job.php
     \-- has_row_id - section for function has_row_id not yet defined that it should be modify in /system/job.php
+    \-- is_row_missing - section for function is_row_missing is expected to be info in /system/job.php
     \-- exe - section for function exe not yet defined that it should be modify in /system/job.php
     \-- del - section for function del is expected to be del in /system/job.php
     \-- order error - order of section set and get has difference at set_type should be before type_id
@@ -4323,10 +4335,12 @@
 \-- job_list
     \-- load_by_type - section for function load_by_type is expected to be load in /system/job_list.php
     \-- load_by_status - section for function load_by_status is expected to be load in /system/job_list.php
+    \-- load_next - section for function load_next is expected to be load in /system/job_list.php
     \-- load_by_user - section for function load_by_user is expected to be load in /system/job_list.php
     \-- load_all - section for function load_all is expected to be load in /system/job_list.php
     \-- load_sql_by_type - section for function load_sql_by_type is expected to be load sql in /system/job_list.php
     \-- load_sql_by_status - section for function load_sql_by_status is expected to be load sql in /system/job_list.php
+    \-- load_sql_next - section for function load_sql_next is expected to be load sql in /system/job_list.php
     \-- load_sql_by_user - section for function load_sql_by_user is expected to be load sql in /system/job_list.php
     \-- load_sql_all - section for function load_sql_all is expected to be load sql in /system/job_list.php
     \-- add - section for function add not yet defined that it should be modify in /system/job_list.php
@@ -5113,6 +5127,13 @@
         \-- import_v002_files - @param string $imp_dir the folder of the import with a separator at the end
     \-- files_not_imported
         \-- import_v002_files - @param string $imp_dir the folder of the import with a separator at the end
+    \-- user_hashes
+        \-- import_v002_files - @param string $csv the text of the csv with the new password hashes,
+                 '' if the admin has given none
+    \-- user_hash_problem
+        \-- import_v002_files - @param string $usr_name the name of a row of the csv
+    \-- save_user_hash
+        \-- import_v002_files - set the new password of one row of the csv
     \-- for_page
         \-- import_wikidata - read wikidata for a page that the user waits for e.g. the groups of the add word suggestio
                 ns: each
@@ -6932,6 +6953,10 @@
         \-- convert_csv - convert the rows of a csv to the import json by the format of set_format
         \-- import_wikidata - create a zukunft.com import json array from a wikidata entity json and a wikidata property
                  json
+    \-- converted_from_db
+        \-- import_v002_file - @param array $json the decoded data json
+    \-- converted
+        \-- import_v002_file - @param array $json the decoded data json
     \-- entity_id
         \-- import_wikidata - @param string $entity_json the wikidata json of the entity e.g. the content of Q72.json
     \-- property_ids
@@ -7216,6 +7241,9 @@
         \-- job_list - prepare sql to get all open jobs of one type
     \-- load_sql_by_status
         \-- job_list - prepare sql to get all open jobs of one status
+    \-- load_sql_next
+        \-- job_list - prepare sql to get the new jobs in the order of the job runner (job_runner::due_jobs),
+                 so that a job with a high
     \-- load_sql_by_user
         \-- job_list - prepare sql to get the jobs requested by the user of this list, the newest request first,
                  so that the page
@@ -7344,6 +7372,8 @@
         \-- job_list - load a list of batch jobs of the given type
     \-- load_by_status
         \-- job_list - load a list of batch jobs of the given status
+    \-- load_next
+        \-- job_list - load the new batch jobs that the job runner executes next
     \-- load_by_user
         \-- job_list - load the batch jobs that the user of this list has requested
     \-- load_all

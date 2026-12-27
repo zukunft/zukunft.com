@@ -217,6 +217,14 @@ journalctl -u zukunft-jobs                 # the start, end and errors of the pa
 journalctl -u zukunft-jobs -f              # follow the output of the next run live
 ```
 
+To check that the scheduler executes a new job, which takes up to five minutes (also the last step of each install):
+
+```bash
+sudo -u www-data php /var/www/html/bin/job_check.php              # use your WEB_USER and WWW_ROOT
+docker compose exec -u www-data app php bin/job_check.php         # docker, whose scheduler is the service jobs
+docker compose logs jobs                                          # docker, the output of the past job runs
+```
+
 ### run the dispatcher once by hand
 
 ```bash

@@ -103,6 +103,14 @@ global $db_con;
 
 class lib_tests
 {
+
+    // the shell commands that replace a browser: one that ends at once and one that is found
+    const string BROWSER_FAILING = 'false';
+    const string BROWSER_NEXT = 'echo';
+    // the name of a pod that is not the default name of the expected files
+    const string POD_OTHER = 'dev.zukunft.com';
+    const string FILE_PREFIX = 'zukunft_test_lib_';
+
     function run(test_cleanup $t): void
     {
         global $debug;
@@ -616,6 +624,44 @@ class lib_tests
         $text = str_repeat('{"a": "x"}', 200000);
         $dom = '<pre id="' . $id . '">' . $text . '</pre>';
         $t->assert($test_name, $brw->element_text($dom, $id) === $text, true);
+
+        // the expected files have the default pod name; compared by ===, because assert() itself replaces the pod name
+        $test_name = 'the page of a pod with another name is like the expected page';
+        $page = '<title>login - ' . self::POD_OTHER . '</title>';
+        $expected = '<title>login - ' . POD_NAME_FALLBACK . '</title>';
+        $t->assert_true($test_name, $t->pod_neutral($page, self::POD_OTHER) === $expected);
+        $test_name = '... also in the sub fields of an api message';
+        $api_json = [json_fields::POD => self::POD_OTHER, json_fields::WORDS => [[json_fields::DESCRIPTION => $page, json_fields::ID => 1]]];
+        $target = [json_fields::POD => POD_NAME_FALLBACK, json_fields::WORDS => [[json_fields::DESCRIPTION => $expected, json_fields::ID => 1]]];
+        $t->assert_true($test_name, $t->pod_neutral($api_json, self::POD_OTHER) === $target);
+        // negative: any other difference of the page is still reported
+        $test_name = '... but a page with another text differs';
+        $page = '<title>logout - ' . self::POD_OTHER . '</title>';
+        $t->assert_true($test_name, $t->pod_neutral($page, self::POD_OTHER) !== $expected);
+
+        // the user of an installed pod cannot change the program, so the tests write no file there
+        $test_name = 'a new file in a new folder can be written';
+        $file = tempnam(sys_get_temp_dir(), self::FILE_PREFIX);
+        $t->assert_true($test_name, $t->can_write($file . '_new' . DIRECTORY_SEPARATOR . self::POD_OTHER));
+        $test_name = '... and an existing file';
+        $t->assert_true($test_name, $t->can_write($file));
+        // a path below a file can never be written, also not by root, because the file is no directory
+        $test_name = '... but not a file below another file';
+        $t->assert_false($test_name, $t->can_write($file . DIRECTORY_SEPARATOR . self::POD_OTHER));
+        unlink($file);
+
+        // a browser that ends at once e.g. because www-data cannot write its home; the shell command is no browser
+        $test_name = 'a browser that does not start is not used';
+        $brw = new headless_browser(true);
+        $browser_name = $brw->start([self::BROWSER_FAILING => headless_browser::MARIONETTE]);
+        $t->assert($test_name, $browser_name, '');
+        $test_name = '... so no page is measured with it';
+        $t->assert_false($test_name, $brw->has_precise_time());
+        // the dump of the page is started only with the page, so any command can be the browser
+        $test_name = '... but the next browser is used';
+        $browser_name = $brw->start([
+            self::BROWSER_FAILING => headless_browser::MARIONETTE, self::BROWSER_NEXT => headless_browser::DUMP_DOM]);
+        $t->assert($test_name, $browser_name, self::BROWSER_NEXT);
 
         // replace volatile CSRF token with a fixed dummy value for snapshot tests
         $token = test_const::DUMMY_SESSION_TOKEN;

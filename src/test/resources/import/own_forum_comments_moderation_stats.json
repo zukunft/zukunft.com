@@ -71,7 +71,7 @@
     {"name": "rule"}
   ],
   "triples": [
-    {"name": "forum comment", "from": "comment", "verb": "in", "to": "forum"},
+    {"name": "forum comment", "from": "comment", "verb": "of", "to": "forum"},
     {"name": "own forum comment", "description": "a comment that the author of this file has written in a newspaper forum", "from": "forum comment", "verb": "kind of", "to": "own"},
     {"name": "total comment", "description": "all comments of an export, also the ones that show only a note of the moderation", "from": "comment", "verb": "kind of", "to": "total"},
     {"name": "full removal", "description": "the complete text of a comment is replaced by a note of the moderation", "from": "removal", "verb": "kind of", "to": "full"},

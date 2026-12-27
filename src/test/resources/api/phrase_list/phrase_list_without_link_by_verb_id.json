@@ -7,20 +7,20 @@
         "class": "word"
     },
     {
-        "id": 4001,
-        "name": "Asset Class",
+        "id": 8956,
+        "name": "asset class",
+        "description": "a group of investments with the same kind of risk and return that a bank lists together e.g. equities or bonds",
+        "class": "triple"
+    },
+    {
+        "id": 2592,
+        "name": "bank",
         "type_id": 1,
         "class": "word"
     },
     {
-        "id": 3777,
-        "name": "Bank",
-        "type_id": 1,
-        "class": "word"
-    },
-    {
-        "id": 4009,
-        "name": "Banks",
+        "id": 3953,
+        "name": "banks",
         "type_id": 1,
         "class": "word"
     },
@@ -61,8 +61,8 @@
         "class": "triple"
     },
     {
-        "id": 3782,
-        "name": "Brand",
+        "id": 717,
+        "name": "brand",
         "type_id": 1,
         "class": "word"
     },
@@ -70,12 +70,6 @@
         "id": 268,
         "name": "canton",
         "description": "a member state of the Swiss federation",
-        "type_id": 1,
-        "class": "word"
-    },
-    {
-        "id": 3758,
-        "name": "Canton",
         "type_id": 1,
         "class": "word"
     },
@@ -142,17 +136,10 @@
         "class": "word"
     },
     {
-        "id": 3957,
-        "name": "Company",
-        "type_id": 1,
-        "class": "word"
-    },
-    {
-        "id": 3732,
-        "name": "Company main ratio",
-        "description": "The main ratio relevant for a company",
-        "type_id": 1,
-        "class": "word"
+        "id": 825,
+        "name": "company main ratio",
+        "description": "the ratios that are shown for every company e.g. in the column of the company list",
+        "class": "triple"
     },
     {
         "id": 417,
@@ -182,12 +169,6 @@
         "class": "word"
     },
     {
-        "id": 4004,
-        "name": "Country",
-        "type_id": 1,
-        "class": "word"
-    },
-    {
         "id": 3040,
         "name": "country code",
         "description": "the two-letter ISO 3166-1 alpha-2 code of a country, used as the prefix of its postal codes",
@@ -197,12 +178,6 @@
         "id": 495,
         "name": "currency",
         "description": "A currency is a system of money in common use within a specific environment over time, especially for people in a nation state. It is typically issued and controlled by a central bank or monetary authority and serves as a medium of exchange, unit of account, and store of value.",
-        "type_id": 1,
-        "class": "word"
-    },
-    {
-        "id": 3961,
-        "name": "Currency",
         "type_id": 1,
         "class": "word"
     },
@@ -462,8 +437,9 @@
         "class": "triple"
     },
     {
-        "id": 3784,
-        "name": "Product",
+        "id": 1100,
+        "name": "product",
+        "description": "the goods and services that are produced",
         "type_id": 1,
         "class": "word"
     },
@@ -504,12 +480,6 @@
         "id": 1074,
         "name": "region",
         "description": "an area of land larger than a city and its surroundings",
-        "type_id": 1,
-        "class": "word"
-    },
-    {
-        "id": 4005,
-        "name": "Region",
         "type_id": 1,
         "class": "word"
     },
@@ -564,12 +534,6 @@
         "id": 714,
         "name": "sector",
         "description": "a distinct part of a whole",
-        "type_id": 1,
-        "class": "word"
-    },
-    {
-        "id": 4003,
-        "name": "Sector",
         "type_id": 1,
         "class": "word"
     },
@@ -644,12 +608,6 @@
         "name": "year",
         "description": "A year is a unit of time equal to the orbital period of the Earth around the Sun, about 365.25 days.",
         "type_id": 11,
-        "class": "word"
-    },
-    {
-        "id": 3701,
-        "name": "Year",
-        "type_id": 1,
         "class": "word"
     },
     {

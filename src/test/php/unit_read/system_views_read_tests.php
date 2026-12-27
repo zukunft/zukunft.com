@@ -2023,6 +2023,7 @@ class system_views_read_tests
         $file = test_paths::RESOURCE . test_paths::HTML . test_paths::USE_CASES . test_files::NPP_CH_VOTE_EDITOR;
         $test_name = 'the editor pdf of the NPP vote with its scenarios is unchanged';
         $rpt = new calculator_definition_report();
+        $rpt->pod_name = POD_NAME_FALLBACK;
         $writer = $rpt->writer($json, new DateTime(self::NPP_PDF_TIME), $msg);
         // read before the assert books them
         $pdf_steps = [ui_list::STEP_PDF_CACHE, ui_list::STEP_PDF_LEAD, ui_list::STEP_CALC_INPUT, ui_list::STEP_PDF_HTML,
@@ -2143,28 +2144,44 @@ class system_views_read_tests
         // negative: a function without inner functions and the code outside of a function stay as they are
         $test_name = '... but not a function without inner functions';
         $t->assert($test_name, $rct->profiled_script(self::RECALC_SCRIPT_FLAT), self::RECALC_SCRIPT_FLAT);
+        $dir = test_paths::RESOURCE . test_paths::HTML . test_paths::USE_CASES;
+        $test_name = 'the page of a sample is the one that the browser builds';
+        $name = basename($sample_file, test_files::SAMPLE_SUFFIX . test_files::HTML);
+        $t->assert($test_name, $this->page_of_sample($dir, $name), $page_file);
+        // negative: a name without a generated page
+        $test_name = '... but a sample without a generated page has none, so it is not measured';
+        $t->assert($test_name, $this->page_of_sample($dir, $name . test_files::RECALC_TIMES_SUFFIX), '');
 
         $brw = new headless_browser(true);
         $browser_name = $brw->start();
         if (!$brw->has_precise_time()) {
             $t->dsp_warning('no headless browser with a precise timer found, so the recalc times are not measured');
         } else {
-            $dir = test_paths::RESOURCE . test_paths::HTML . test_paths::USE_CASES;
             foreach (glob($dir . '*' . test_files::SAMPLE_SUFFIX . test_files::HTML) as $sample_path) {
                 $name = basename($sample_path, test_files::SAMPLE_SUFFIX . test_files::HTML);
-                $page_name = $name . test_files::JS_PAGE_SUFFIX;
-                if (!is_file($dir . $page_name . test_files::HTML)) {
-                    $page_name = $name;
-                }
                 $sample_file = basename($sample_path);
-                $page_file = $page_name . test_files::HTML;
-                $sample = $this->recalc_measure($t, $brw, $rct, $sample_file, $t->path_file($sample_path));
-                $page = $this->recalc_measure($t, $brw, $rct, $page_file, $t->path_file($dir . $page_file));
-                $t->update_path_file($dir . $name . test_files::RECALC_TIMES_SUFFIX . test_files::MD,
-                    $rct->report($sample_file, $page_file, $sample, $page, $browser_name));
+                $page_file = $this->page_of_sample($dir, $name);
+                // a sample can be the design of a page that no view creates yet e.g. npp_ch_vote_simple_sample.html
+                if ($page_file != '') {
+                    $sample = $this->recalc_measure($t, $brw, $rct, $sample_file, $t->path_file($sample_path));
+                    $page = $this->recalc_measure($t, $brw, $rct, $page_file, $t->path_file($dir . $page_file));
+                    $t->update_path_file($dir . $name . test_files::RECALC_TIMES_SUFFIX . test_files::MD,
+                        $rct->report($sample_file, $page_file, $sample, $page, $browser_name));
+                }
             }
         }
         $brw->stop();
+    }
+
+    /**
+     * @param string $dir the folder of the use case pages with a separator at the end
+     * @param string $name the name of the sample without the suffix e.g. portfolio_split_calculator
+     * @return string the file name of the page that the browser builds, else of the one of the server, '' without a page
+     */
+    private function page_of_sample(string $dir, string $name): string
+    {
+        $files = [$name . test_files::JS_PAGE_SUFFIX . test_files::HTML, $name . test_files::HTML];
+        return current(array_filter($files, fn(string $file) => is_file($dir . $file))) ?: '';
     }
 
     /**
