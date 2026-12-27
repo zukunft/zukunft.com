@@ -3214,7 +3214,7 @@ class sql_db
             if (str_starts_with($qp->sql, sql::PREPARE)) {
                 $result = pg_query($this->postgres_link, $qp->sql);
             } else {
-                $result = pg_prepare($this->postgres_link, $qp->sql);
+                $result = pg_prepare($this->postgres_link, $qp->name, $qp->sql);
                 log_warning('SQL ' . $qp->sql . ' is expected to start with ' . sql::PREPARE);
             }
 
@@ -3684,7 +3684,7 @@ class sql_db
                             $trace_link = $this->log_db_exception('create prepared call query', $e, $sql_call, $log_level);
                         }
                         if ($result === false) {
-                            throw new Exception('Database error ' . pg_last_error($this->postgres_link) . ' when preparing ' . $sql);
+                            throw new Exception('Database error ' . pg_last_error($this->postgres_link) . ' when preparing ' . $sql_call);
                         } else {
                             $this->prepared_sql_names[] = $sql_call_name;
                         }
@@ -3797,7 +3797,7 @@ class sql_db
         string $sql_name = '',
         array  $sql_array = array(),
         string $sql_call = '',
-        int    $log_level = sys_log_levels::ERROR_ID): mysqli_result
+        int    $log_level = sys_log_levels::ERROR_ID): mysqli_result|bool
     {
         $result = null;
 
@@ -3828,10 +3828,12 @@ class sql_db
                     $stmt = $this->prepared_stmt[$sql_name];
                 } else {
                     $stmt = mysqli_prepare($this->mysql, $sql);
-                    $this->prepared_sql_names[] = $sql_name;
-                    $this->prepared_stmt[$sql_name] = $stmt;
+                    if ($stmt !== false and $stmt !== null) {
+                        $this->prepared_sql_names[] = $sql_name;
+                        $this->prepared_stmt[$sql_name] = $stmt;
+                    }
                 }
-                if ($stmt == null) {
+                if ($stmt == null or $stmt === false) {
                     throw new Exception('Database error ' . mysqli_error($this->mysql) . ' when executing ' . $sql);
                 } else {
                     if (!$this->mysql_bind_values($stmt, $sql_array)) {
@@ -5692,8 +5694,7 @@ class sql_db
                 if (!isset($this->mysql)) {
                     $result = $this->sql_escape($result);
                 } else {
-                    //$result = mysqli_real_escape_string($this->mysql, $result);
-                    $result = str_replace("'", "\'", $result);
+                    $result = mysqli_real_escape_string($this->mysql, (string)$result);
                 }
 
                 // undo the double high quote escape char, because this is not needed if the string is capsuled by single high quote
@@ -5785,9 +5786,8 @@ class sql_db
             $sql_check = 'SELECT' . " TRUE FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = '"
                 . SQL_DB_NAME_MYSQL . "' AND TABLE_NAME = '" . $table_name . "';";
         } else {
-            $msg = 'Unknown database type "' . $this->db_type . '"';
-            log_err($msg, 'sql_db->has_column');
-            $result .= $msg;
+            $err_msg = 'Unknown database type "' . $this->db_type . '"';
+            log_err($err_msg, 'sql_db->has_column');
         }
         if ($sql_check != '') {
             $sql_result = $this->get1_internal($sql_check, $msg, $debug_txt);
@@ -5831,9 +5831,8 @@ class sql_db
         } elseif ($this->db_type == sql_db::MYSQL) {
             $sql_check = "SELECT TRUE FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = '" . SQL_DB_NAME_MYSQL . "' AND TABLE_NAME = '" . $table_name . "' AND COLUMN_NAME = '" . $column_name . "';";
         } else {
-            $msg = 'Unknown database type "' . $this->db_type . '"';
-            log_err($msg, 'sql_db->has_column');
-            $result .= $msg;
+            $err_msg = 'Unknown database type "' . $this->db_type . '"';
+            log_err($err_msg, 'sql_db->has_column');
         }
         if ($sql_check != '') {
             $sql_result = $this->get1_internal($sql_check, $msg);
@@ -5854,7 +5853,7 @@ class sql_db
         if ($this->db_type == sql_db::POSTGRES) {
             $sql = "select table_name from information_schema.tables where table_schema not in ('pg_catalog', 'information_schema') and table_schema not like 'pg_toast%'";
         } else {
-            $sql = 'SELECT TABLE_NAME FROM INFORMATION_SCHEMA.COLUMNS;';
+            $sql = "SELECT DISTINCT TABLE_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = '" . SQL_DB_NAME_MYSQL . "';";
         }
         $sql_result = $this->get_internal($sql, $msg);
         foreach ($sql_result as $row) {
@@ -5873,9 +5872,9 @@ class sql_db
         if ($this->db_type == sql_db::POSTGRES) {
             $sql = "SELECT column_name FROM information_schema.columns WHERE table_name   = '" . $tbl_name . "';";
         } elseif ($this->db_type == sql_db::MYSQL) {
-            $sql = "SELECT TRUE FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = '" . SQL_DB_NAME_MYSQL . "' AND TABLE_NAME = '" . $tbl_name . "';";
+            $sql = "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = '" . SQL_DB_NAME_MYSQL . "' AND TABLE_NAME = '" . $tbl_name . "';";
         } else {
-            $sql = "SELECT TRUE FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = '" . SQL_DB_NAME_MYSQL . "' AND TABLE_NAME = '" . $tbl_name . "';";
+            $sql = "SELECT COLUMN_NAME FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_SCHEMA = '" . SQL_DB_NAME_MYSQL . "' AND TABLE_NAME = '" . $tbl_name . "';";
         }
         $sql_result = $this->get_internal($sql, $msg);
         foreach ($sql_result as $row) {

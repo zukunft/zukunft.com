@@ -4342,7 +4342,7 @@ class sql_creator
             } elseif ($typ == sql_par_type::TIME_LOWER) {
                 $sql_where .= $tbl . $fld . ' < ' . $par->name;
             } elseif ($typ == sql_par_type::INT_LOWER) {
-                $sql_where .= $tbl . $fld . ' =< ' . $par->name;
+                $sql_where .= $tbl . $fld . ' <= ' . $par->name;
             } elseif ($typ == sql_par_type::INT_SAME
                 or $typ == sql_par_type::INT_SAME_OR) {
                 $sql_where .= $tbl . $fld . ' = ' . $par->name;
