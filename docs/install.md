@@ -137,6 +137,8 @@ justus,$2y$12$...
 A hash is created with `php -r 'echo password_hash(readline("password: "), PASSWORD_BCRYPT), PHP_EOL;'`, the password has
 8 to 72 characters.
 
+The import changes the names to small letters, but not proper names and symbols, and uses the existing words and triples.
+
 Delete the folder after the check of the new pod, because it holds personal data.
 
 ## Environment file (.env) location

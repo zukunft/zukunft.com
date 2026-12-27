@@ -13,7 +13,7 @@ src/main/php, api, http or src/test/php calls, for the developer to decide per
 function whether it is removed or kept; a function whose name appears as a quoted
 text may be called by name e.g. as a callable or a property hook and is marked
 
-2226 of 7058 public functions have at least 2 unit test calls; the 4607 functions below do not; the 225 functions of the last section are called nowhere
+2227 of 7060 public functions have at least 2 unit test calls; the 4608 functions below do not; the 225 functions of the last section are called nowhere
 
 ## 1765 functions of main backend have no test at all
 
@@ -24,7 +24,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- end - 0 unit test calls shared by 3 classes
     \-- end_api - 0 unit test calls
     \-- open_db - 0 unit test calls
-    \-- start - 0 unit test calls shared by 2 classes
     \-- start_api - 0 unit test calls
     \-- start_api_core - 0 unit test calls
 \-- change
@@ -542,6 +541,8 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- import_use_case_data - 0 unit test calls
     \-- import_xbrl_data - 0 unit test calls
     \-- yaml_file - 0 unit test calls
+\-- import_v002_file
+    \-- converted_from_db - 0 unit test calls
 \-- import_wikidata
     \-- cleanup_file - 0 unit test calls
     \-- entity_id - 0 unit test calls
@@ -2039,7 +2040,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- code_id_to_id - 0 unit test calls
 ```
 
-## 883 functions of frontend have no test at all
+## 882 functions of frontend have no test at all
 
 ```
 \-- ListBase
@@ -2258,7 +2259,6 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- set_cache - 0 unit test calls
     \-- set_type_cache - 0 unit test calls
     \-- set_view_cache - 0 unit test calls
-    \-- start - 0 unit test calls shared by 2 classes
     \-- start_cache - 0 unit test calls
     \-- url_to_html_cached - 0 unit test calls
     \-- url_with_wikidata_refresh - 0 unit test calls
@@ -3024,11 +3024,13 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- time_lst - 0 unit test calls shared by 3 classes
 ```
 
-## 1272 functions of main backend have incomplete tests
+## 1273 functions of main backend have incomplete tests
 
 ```
 \-- access_log
     \-- is_readable - 1 unit test calls
+\-- application
+    \-- start - 2 unit test calls shared by 2 classes
 \-- change
     \-- dsp - 6 unit test calls shared by 4 classes
     \-- row_mapper - 15 unit test calls shared by 23 classes
@@ -4541,7 +4543,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- table_extension - 5 unit test calls shared by 7 classes
 ```
 
-## 576 functions of frontend have incomplete tests
+## 577 functions of frontend have incomplete tests
 
 ```
 \-- ListBase
@@ -4719,6 +4721,7 @@ text may be called by name e.g. as a callable or a property hook and is marked
     \-- calculator_saved_new_text - 1 unit test calls
     \-- get_user - 4 unit test calls shared by 17 classes
     \-- save_html_page - 1 unit test calls
+    \-- start - 2 unit test calls shared by 2 classes
 \-- group
     \-- api_array - 22 unit test calls shared by 37 classes
     \-- is_id_set - 5 unit test calls shared by 6 classes

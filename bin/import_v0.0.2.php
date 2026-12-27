@@ -6,7 +6,7 @@
     bin/import_v0.0.2.php - import the real users and their data of the 0.0.2 database once at the end of the upgrade
     ---------------------
 
-    the normal import of the files of bin/convert_v0.0.2.php --out, only the user who imports each file is set here:
+    the import of the files of bin/convert_v0.0.2.php --out with the names of 0.0.3 (import_v002_file):
     the system user imports the users json and then each user its data json next to it, so each new object is owned
     by the user who has created it in 0.0.2; test.php does the same with the sample (run_v002_sample)
 
@@ -48,6 +48,7 @@
 use Zukunft\ZukunftCom\main\php\cfg\application;
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 use Zukunft\ZukunftCom\main\php\cfg\import\import_file;
+use Zukunft\ZukunftCom\main\php\cfg\import\import_v002_file;
 use Zukunft\ZukunftCom\main\php\cfg\import\import_v002_files;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
@@ -67,6 +68,7 @@ const ROOT_PATH = __DIR__ . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR;
 const PHP_PATH = ROOT_PATH . 'src' . DIRECTORY_SEPARATOR . 'main' . DIRECTORY_SEPARATOR . 'php' . DIRECTORY_SEPARATOR;
 include_once PHP_PATH . 'init.php';
 include_once paths::MODEL . 'application.php';
+include_once paths::MODEL_IMPORT . 'import_v002_file.php';
 include_once paths::MODEL_IMPORT . 'import_v002_files.php';
 
 const OPT_USER_HASH = 'user-hash';
@@ -111,7 +113,8 @@ foreach ($ivf->data_files($imp_dir) as $file => $usr_name) {
         $usr->load_by_name($usr_name, $msg);
         if ($usr->id() > 0) {
             $imp_msg = new user_message($usr);
-            $is_ok = new import_file()->json_file($file, $usr, $imp_msg, false);
+            // with the names in small letters and the existing triples
+            $is_ok = new import_v002_file()->json_file($file, $usr, $imp_msg, false);
             $msg->merge($imp_msg);
             echo $file . ($is_ok ? ' imported' : ' failed') . PHP_EOL;
         } else {

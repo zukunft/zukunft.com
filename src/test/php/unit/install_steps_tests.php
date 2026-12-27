@@ -425,6 +425,8 @@ class install_steps_tests
         . 'askSettings; initEnvironment; FINISHED=true; showSettings; '
         . 'if [[ -n "$ENV_DIR" ]]; then cp "$ENV_FILE" .env; fi';
     const string SETTINGS_TITLE = 'The settings of this install';
+    // the end of the hint of install.sh to the mails that have the placeholder of .env.example
+    const string OPEN_MAILS_TITLE = 'placeholder address get lost: ';
     const array INSTALL_DEFAULTS = ['DEFAULT_WWW_ROOT' => 'WWW_ROOT', 'DEFAULT_GIT_DIR' => 'ZUKUNFT_GIT_DIR',
         'DEFAULT_DATABASE' => ENV_PGSQL_DATABASE, 'REPO_URL' => 'SOURCE_REPO_URL'];
     const string SAMPLE_PROD_ENV = "OS=debian\nDB=postgres\nENV=prod\nBRANCH=master\n";
@@ -575,11 +577,12 @@ class install_steps_tests
     const array APT_GET_OPTIONS = ['C.UTF-8 ', '-o APT::Get::HideAutoRemove=1'];
     // uninstall.sh with all its paths in the temp folder and with commands that only write their parameters; the file
     // dpkg has the installed packages, postgresql needs postgresql-17, FOREIGN is a package that apt would remove too
-    // and SQL_EXIT the exit code of a sql command
+    // and SQL_EXIT the exit code of a sql command; an apache runs only if APACHE is set, whatever this server has
     const string UNINSTALL_STUBS = 'source "$1"; shift; FOLDER=$PWD; STATE_DIR=$PWD/state' . "\n"
         . 'PACKAGES_FILE=$STATE_DIR/installed_packages; POD_FILE=$STATE_DIR/installed_pod; LOG_DIR=$PWD/log' . "\n"
         . 'DB_SETUP_ENV=$PWD/etc/db_setup.env; APACHE_CONF=$PWD/zukunft.conf; CONFIG_FILES=("$APACHE_CONF")' . "\n"
-        . 'systemctl() { :; }; a2disconf() { echo "a2disconf $*"; }; git() { :; }; mariadb() { return 1; }' . "\n"
+        . 'systemctl() { [[ "$1" != is-active || -n "$APACHE" ]]; }; apache2ctl() { :; }' . "\n"
+        . 'a2disconf() { echo "a2disconf $*"; }; git() { :; }; mariadb() { return 1; }' . "\n"
         . 'dpkg-query() { sed "s/^/ii  /" "$FOLDER/dpkg"; }' . "\n"
         . 'apt-cache() { printf "%s\n" "${@:5}"; case "$*" in *postgresql*) echo postgresql-17 ;; esac; }' . "\n"
         . 'apt-get() { if [[ "$1" == "-s" ]]; then printf "Remv %s [1]\n" "${@:3}" $FOREIGN; else'
@@ -593,6 +596,7 @@ class install_steps_tests
     const array UNINSTALL_LIST = ['apache2', 'php-cli', 'php-zip', 'postgresql', 'postgresql-17'];
     const array UNINSTALL_DPKG_DATA_KEPT = ['git', 'postgresql', 'postgresql-17', 'sudo'];
     const array UNINSTALL_DPKG_BEFORE = ['git', 'sudo'];
+    const string UNINSTALL_APACHE = 'APACHE=1';
     const string UNINSTALL_WITH_DATA = '--with-data';
     const string UNINSTALL_YES = "yes\n";
     const string UNINSTALL_DB_NAME = "zukunft\n";
@@ -1219,6 +1223,9 @@ class install_steps_tests
             // negative: the pod secret is no login of the admin
             $test_name = '... but not the pod secret';
             $t->assert_text_not_contains($test_name, $output, $env[ENV_POD_SECRET]);
+            $test_name = '... and names the mails that are still to be set';
+            $open_mails = [ENV_SERVER_ADMIN_MAIL, ENV_ADMIN_MAIL, ENV_SIGNUP_MAIL];
+            $t->assert_text_contains($test_name, $output, self::OPEN_MAILS_TITLE . implode(' ', $open_mails) . "\n");
         }
         $test_name = 'the settings do not show a password that the admin has entered';
         [, $output] = $this->run_install($folder, 'source ' . self::SET_ENV . '; askValue ' . self::ENV_FILE . ' '
@@ -1261,6 +1268,9 @@ class install_steps_tests
         $env = $this->env_values((string)file_get_contents($folder . self::ENV_FILE));
         $t->assert($test_name, array_diff_assoc(self::SAMPLE_REINSTALL_KEPT, $env), [], $t::TIMEOUT_LIMIT_LONG);
         $t->assert_text_contains($test_name, $output, 'ADMIN_MAIL is "admin@pod.example.org"');
+        $test_name = '... and does not name a mail that is set as still to be set';
+        $open_mails = explode(' ', trim(explode(self::OPEN_MAILS_TITLE, $output)[1] ?? ''));
+        $t->assert($test_name, array_intersect([ENV_SERVER_ADMIN_MAIL, ENV_ADMIN_MAIL], $open_mails), [ENV_SERVER_ADMIN_MAIL]);
         $test_name = '... without showing a password';
         $t->assert_text_contains($test_name, $output, ENV_PGSQL_PASSWORD . ' is set');
         $t->assert_text_not_contains($test_name, $output, self::SAMPLE_KEPT_PW);
@@ -2101,6 +2111,15 @@ class install_steps_tests
         $t->assert($test_name, $exit_code, self::EXIT_STOPPED);
         $this->remove_folder($folder);
 
+        // e.g. an apache that was there before the install, which needs its web root to start
+        $test_name = 'the uninstall leaves an empty web root for an apache that is still running';
+        $folder = $this->uninstall_folder();
+        [$exit_code] = $this->uninstall($folder, [], self::UNINSTALL_YES, self::UNINSTALL_APACHE);
+        $t->assert($test_name, $exit_code, 0);
+        $t->assert($test_name, $this->uninstall_left($folder), ['.env', 'etc/db_setup.env', 'html']);
+        $t->assert($test_name, glob($folder . 'html/*'), []);
+        $this->remove_folder($folder);
+
         // negative: nothing is changed without the exact answer or if apt would remove a package of the admin
         $folder = $this->uninstall_folder();
         $all_files = $this->uninstall_left($folder);
@@ -2230,7 +2249,7 @@ class install_steps_tests
     private function uninstall(string $folder, array $arguments, string $answer, string $setting = ''): array
     {
         // not by the pipe of run_bash, because the script may stop before it reads the answer
-        $code = 'FOREIGN=; SQL_EXIT=0; ANSWER=' . escapeshellarg(trim($answer)) . '; ' . $setting . "\n"
+        $code = 'FOREIGN=; SQL_EXIT=0; APACHE=; ANSWER=' . escapeshellarg(trim($answer)) . '; ' . $setting . "\n"
             . self::UNINSTALL_STUBS;
         return $this->run_bash($folder, ['-c', $code, 'bash', test_files::UNINSTALL_SCRIPT, ...$arguments]);
     }

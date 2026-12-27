@@ -75,10 +75,10 @@
       "name": "yield"
     },
     {
-      "name": "quantity"
+      "name": "capita"
     },
     {
-      "name": "inhabitant"
+      "name": "per"
     },
     {
       "name": "remaining",
@@ -282,9 +282,9 @@
     },
     {
       "name": "per capita",
-      "from": "quantity",
-      "verb": "per",
-      "to": "inhabitant",
+      "from": "capita",
+      "verb": "kind of",
+      "to": "per",
       "description": "per inhabitant and year"
     },
     {

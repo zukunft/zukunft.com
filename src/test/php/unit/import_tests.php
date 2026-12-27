@@ -65,6 +65,7 @@ include_once paths::SHARED_TYPES . 'view_styles.php';
 include_once test_paths::CONST . 'files.php';
 include_once test_paths::CONST . 'triple_names.php';
 include_once test_paths::CONST . 'word_names.php';
+include_once paths::MODEL_IMPORT . 'import_v002_file.php';
 include_once paths::MODEL_IMPORT . 'import_v002_files.php';
 include_once test_paths::CREATE . 'test_users.php';
 include_once test_paths::CREATE . 'test_values.php';
@@ -77,6 +78,7 @@ use Zukunft\ZukunftCom\main\php\cfg\helper\data_object;
 use Zukunft\ZukunftCom\main\php\cfg\import\convert_wikipedia_table;
 use Zukunft\ZukunftCom\main\php\cfg\import\import;
 use Zukunft\ZukunftCom\main\php\cfg\import\import_convert_xbrl;
+use Zukunft\ZukunftCom\main\php\cfg\import\import_v002_file;
 use Zukunft\ZukunftCom\main\php\cfg\import\import_v002_files;
 use Zukunft\ZukunftCom\main\php\cfg\import\known_phrases;
 use Zukunft\ZukunftCom\main\php\cfg\import\convert_csv;
@@ -119,6 +121,7 @@ use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 use Zukunft\ZukunftCom\main\php\cfg\const\files as cfg_files;
 use Zukunft\ZukunftCom\main\php\shared\const\files as files_shared;
 use Zukunft\ZukunftCom\test\php\const\files as test_files;
+use ReflectionMethod;
 
 class import_tests
 {
@@ -161,6 +164,88 @@ class import_tests
         [self::V002_USER_WITHOUT_DATA, user::DUMMY_PW_HASH],
         [self::V002_FILE_USER, ''],
     ];
+    // import files of the full load with a calc validation that needs only the values of the file
+    const array CALC_FILES = [
+        test_files::IMPORT_CBAM_SETUP,
+        test_files::IMPORT_TRUE_COSTS_CLIMATE_CHANGE,
+        test_files::IMPORT_CARBON_LEAKAGE_EFFECT,
+        test_files::IMPORT_OSTRACISM,
+    ];
+    // a data json of 0.0.2 and the names of the database: the country and the company keep the capital letter, "Water"
+    // is the name of another formula, "Planck" of an existing word and "tesla" of a unit; the ref of the year must stay
+    const array V002_NAMES = [
+        json_fields::WORDS => [
+            [json_fields::NAME => 'Country'],
+            [json_fields::NAME => 'Peru'],
+            [json_fields::NAME => 'South Africa', json_fields::PLURAL => 'x'],
+            [json_fields::NAME => 'Siemens'],
+            [json_fields::NAME => 'Company'],
+            [json_fields::NAME => 'GDP per Capita'],
+            [json_fields::NAME => 'Planck Constant'],
+            [json_fields::NAME => 'Water'],
+            [json_fields::NAME => 'Tesla'],
+            [json_fields::NAME => 'Macau'],
+            [json_fields::NAME => '2018', json_fields::REFS => []],
+            [json_fields::NAME => 'Sales', json_fields::PLURAL => 'Sales'],
+            [json_fields::NAME => 'Rating'],
+            [json_fields::NAME => 'rating'],
+        ],
+        json_fields::TRIPLES => [
+            [json_fields::EX_FROM => 'Peru', json_fields::EX_VERB => verbs::IS_NAME, json_fields::EX_TO => 'Country'],
+            [json_fields::EX_FROM => 'South Africa', json_fields::EX_VERB => verbs::IS_NAME, json_fields::EX_TO => 'Country'],
+            [json_fields::EX_FROM => 'Siemens', json_fields::EX_VERB => verbs::IS_NAME, json_fields::EX_TO => 'Company'],
+        ],
+        json_fields::FORMULAS => [
+            [json_fields::NAME => 'Water formula', json_fields::EXPRESSION => '="Water"/"Sales"', json_fields::ASSIGNED_WORD => 'Company'],
+            [json_fields::NAME => 'Net Sales', json_fields::EXPRESSION => '="Water formula"', json_fields::ASSIGNED => ['Sales', '2018']],
+        ],
+        json_fields::VALUES => [
+            [json_fields::WORDS => ['Sales', 'Peru (Country)', '2018'], json_fields::NUMBER => '1'],
+        ],
+    ];
+    const array V002_NAMES_DB = [
+        json_fields::WORDS => ['country', 'south', 'Africa', 'Planck', 'tesla', 'water'],
+        json_fields::TRIPLES => [
+            'South Africa' => [json_fields::EX_FROM => 'south', json_fields::EX_VERB => 'of', json_fields::EX_TO => 'Africa'],
+        ],
+        json_fields::FORMULAS => ['water'],
+        import_v002_file::TAKEN => ['tesla', 'water', verbs::IS_NAME],
+    ];
+    const array V002_NAMES_NEW = [
+        json_fields::WORDS => [
+            [json_fields::NAME => 'country'],
+            [json_fields::NAME => 'Peru'],
+            [json_fields::NAME => 'south'],
+            [json_fields::NAME => 'Africa'],
+            [json_fields::NAME => 'Siemens'],
+            [json_fields::NAME => 'company'],
+            [json_fields::NAME => 'GDP per capita'],
+            [json_fields::NAME => 'Planck constant'],
+            [json_fields::NAME => 'Water'],
+            [json_fields::NAME => 'Tesla'],
+            [json_fields::NAME => 'Macao'],
+            [json_fields::NAME => '2018', json_fields::REFS => []],
+            [json_fields::NAME => 'sales', json_fields::PLURAL => 'sales'],
+            [json_fields::NAME => 'Rating'],
+            [json_fields::NAME => 'rating'],
+        ],
+        json_fields::TRIPLES => [
+            [json_fields::NAME => 'South Africa', json_fields::PLURAL => 'x',
+                json_fields::EX_FROM => 'south', json_fields::EX_VERB => 'of', json_fields::EX_TO => 'Africa'],
+            [json_fields::EX_FROM => 'Peru', json_fields::EX_VERB => verbs::IS_NAME, json_fields::EX_TO => 'country'],
+            [json_fields::EX_FROM => 'South Africa', json_fields::EX_VERB => verbs::IS_NAME, json_fields::EX_TO => 'country'],
+            [json_fields::EX_FROM => 'Siemens', json_fields::EX_VERB => verbs::IS_NAME, json_fields::EX_TO => 'company'],
+        ],
+        json_fields::FORMULAS => [
+            [json_fields::NAME => 'water formula', json_fields::EXPRESSION => '="Water"/"sales"', json_fields::ASSIGNED_WORD => 'company'],
+            [json_fields::NAME => 'net sales', json_fields::EXPRESSION => '="water formula"', json_fields::ASSIGNED => ['sales', '2018']],
+        ],
+        json_fields::VALUES => [
+            [json_fields::WORDS => ['sales', 'Peru (country)', '2018'], json_fields::NUMBER => '1'],
+        ],
+    ];
+    // a data json with a key that is used twice
+    const string V002_DOUBLE_KEY = '{"words": [{"name": "Country", "name": "Company"}]}';
 
     // the group id of a value as the calculator editor sends it and as the database uses it, e.g. of word 289
     // and the triples 1997 and 1999; a prime id is at most group_id::JS_INT_MAX, so javascript reads it exactly
@@ -1166,6 +1251,23 @@ class import_tests
         $t->assert($test_name, $msg->all_message_text(), '');
         $test_name = '... and its calc validation reproduces every result of the chain';
         $t->assert($test_name, $dto->result_check_list()->count(), count($json_array[json_fields::CALC_VALIDATION]));
+
+        // the files of the full load that calculate their results from their own values
+        foreach (self::CALC_FILES as $file) {
+            $test_name = 'the import of ' . basename($file) . ' reports no problem';
+            $msg = new user_message($t->usr1);
+            $json_array = json_decode(file_get_contents($file), true);
+            $dto = $imp->get_data_object($json_array, $msg);
+            $t->assert($test_name, $msg->all_message_text(), '', $t::TIMEOUT_LIMIT_FILE);
+            $test_name = '... and its calc validation reproduces every result';
+            $t->assert($test_name, $dto->result_check_list()->count(), count($json_array[json_fields::CALC_VALIDATION]));
+            // negative: another expected number is reported
+            $test_name = '... but not a wrong result';
+            $msg = new user_message($t->usr1);
+            $json_array[json_fields::CALC_VALIDATION][0][json_fields::NUMBER] = '-1';
+            $imp->get_data_object($json_array, $msg);
+            $t->assert_text_contains($test_name, $msg->all_message_text(), 'does not match', $t::TIMEOUT_LIMIT_FILE);
+        }
 
         // the CBAM calculator use case chains the embedded emission, the free allocation
         // adjustment, the carbon price deduction, the obligation and the cost of an import, so
@@ -2435,7 +2537,50 @@ class import_tests
         $this->v002_sample_owner_tests($t);
         $this->v002_sample_file_tests($t, $ts);
         $this->v002_import_folder_tests($t);
+        $this->v002_name_tests($t);
 
+    }
+
+    /**
+     * the names of 0.0.2 in small letters and the existing triples (import_v002_file)
+     * @param test_cleanup $t the test environment
+     */
+    private function v002_name_tests(test_cleanup $t): void
+    {
+        $ivn = new import_v002_file();
+        $new_json = $ivn->converted(self::V002_NAMES, self::V002_NAMES_DB);
+        foreach (self::V002_NAMES_NEW as $sec => $expected) {
+            $test_name = 'the import of 0.0.2 uses the small letters and the existing phrases for the ' . $sec;
+            $t->assert($test_name, $new_json[$sec], $expected);
+        }
+        $test_name = '... and changes nothing if it is repeated';
+        $t->assert($test_name, $ivn->converted($new_json, self::V002_NAMES_DB), $new_json);
+        $test_name = '... nor if the same file is imported again';
+        $db = self::V002_NAMES_DB;
+        $frm_names = array_column($new_json[json_fields::FORMULAS], json_fields::NAME);
+        $wrd_names = array_column($new_json[json_fields::WORDS], json_fields::NAME);
+        array_push($db[json_fields::FORMULAS], ...$frm_names);
+        // each formula has also a word with its name
+        array_push($db[json_fields::WORDS], ...$wrd_names, ...$frm_names);
+        $t->assert($test_name, $ivn->converted(self::V002_NAMES, $db), $new_json);
+        // negative: the formula of another user can have another expression
+        $test_name = '... but does not use the formula of another user';
+        array_push($db[import_v002_file::TAKEN], ...$frm_names);
+        $formulas = $ivn->converted(self::V002_NAMES, $db)[json_fields::FORMULAS];
+        $old_names = array_column(self::V002_NAMES[json_fields::FORMULAS], json_fields::NAME);
+        $t->assert($test_name, array_column($formulas, json_fields::NAME), $old_names);
+        // negative: json_file reports a key that is used twice, so it must still be in the text
+        $test_name = '... and keeps a double key to be reported';
+        $file = tempnam(sys_get_temp_dir(), self::V002_IMPORT_FOLDER_PREFIX);
+        file_put_contents($file, self::V002_DOUBLE_KEY);
+        $json_text = new ReflectionMethod($ivn, 'json_text');
+        $text = $json_text->invoke($ivn, $file, $t->usr1, new user_message($t->usr1));
+        unlink($file);
+        $t->assert($test_name, $text, self::V002_DOUBLE_KEY);
+        // negative: without the database the word stays a word
+        $test_name = '... and adds no triple that the database does not have';
+        $triples = $ivn->converted(self::V002_NAMES)[json_fields::TRIPLES];
+        $t->assert($test_name, count($triples), count(self::V002_NAMES[json_fields::TRIPLES]));
     }
 
     /**

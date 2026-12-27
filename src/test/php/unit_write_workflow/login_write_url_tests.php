@@ -40,12 +40,16 @@ use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 include_once paths::MODEL_USER . 'user.php';
 include_once paths::MODEL_USER . 'user_message.php';
 include_once paths::SHARED_CONST . 'users.php';
+include_once paths::SHARED_ENUM . 'user_profiles.php';
+include_once paths::SHARED . 'url_var.php';
 include_once test_paths::CONST . 'workflows.php';
 include_once test_paths::UNIT_WORKFLOW . 'login_url_tests.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
+use Zukunft\ZukunftCom\main\php\shared\enum\user_profiles;
+use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\test\php\const\workflows;
 use Zukunft\ZukunftCom\test\php\unit_workflow\login_url_tests;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
@@ -53,19 +57,24 @@ use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 class login_write_url_tests extends login_url_tests
 {
 
+    // the database id of the user who logs in
+    private int $login_id = 0;
+
     function run(test_cleanup $t): void
     {
 
         // load the shared frontend run state and print the section header
         $this->init($t, 'login url write->', 'url write login ');
 
-        // a user with the default ip only profile, whose id is not in the page urls, so that the snapshot is the same as
-        // without the login; removed first, because a previous run may have left it over
+        // a user with the profile after a confirmed signup, because the page shows a user with the default ip only profile
+        // as not logged in; removed first, because a previous run may have left it over
         $t->cleanup_test_user(users::TEST_SIGNUP_NAME);
         $usr = new user(users::TEST_SIGNUP_NAME, users::TEST_SIGNUP_EMAIL);
         $add_msg = new user_message($t->usr_system);
+        $usr->raise_signup_profile(user_profiles::EMAIL, $t->usr_system, $add_msg);
         $usr->set_password(users::TEST_USER_PASSWORD, $add_msg);
         $usr->save($add_msg);
+        $this->login_id = $usr->id();
         $test_name = 'the user for the login is added';
         $t->assert_msg($test_name, $add_msg);
         $this->ensure_test_password($t, users::TEST_SIGNUP_NAME);
@@ -89,6 +98,21 @@ class login_write_url_tests extends login_url_tests
         $t->cleanup_login_fail_log(users::SYSTEM_TEST_NAME);
         $t->cleanup_test_user(users::TEST_SIGNUP_NAME);
 
+    }
+
+    /**
+     * show the fixed test id of the user, because the user gets another id in each run; only in the user field of the
+     * links and the forms, because other fields of the page can have the same number e.g. the 20 rows of "dls=20"
+     *
+     * @param string $test_name the description and snapshot file path of the step
+     * @param string $html the rendered html of the step
+     * @param array $url_arr array of the url parameter
+     */
+    protected function assert_html(string $test_name, string $html, array $url_arr): void
+    {
+        $pattern = '/([?&;]' . url_var::USER . '=|name="' . url_var::USER . '" value=")' . $this->login_id . '\b/';
+        $html = preg_replace($pattern, '${1}' . users::TEST_SIGNUP_ID, $html);
+        parent::assert_html($test_name, $html, $url_arr);
     }
 
     /**

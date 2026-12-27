@@ -140,7 +140,10 @@ use Zukunft\ZukunftCom\test\php\unit_workflow\url_test_base;
 use Zukunft\ZukunftCom\test\php\create\test_db_load;
 use Zukunft\ZukunftCom\test\php\const\word_names;
 use Zukunft\ZukunftCom\test\php\const\triple_names;
+use Zukunft\ZukunftCom\main\php\cfg\user\user;
+use Zukunft\ZukunftCom\main\php\cfg\verb\verb;
 use Zukunft\ZukunftCom\main\php\cfg\verb\verb_list;
+use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\cfg\view\term_view;
 use ReflectionClass;
 use ReflectionClassConstant;
@@ -158,6 +161,8 @@ class coding_rule_tests
     // never cut, because the file is the complete list of the function order errors and a cut line
     // would hide the function that has to be moved (see md_wrap)
     const int MD_MAX_LINE_LEN = 120;
+    // a command that no server has
+    const string MISSING_COMMAND = 'zukunft_missing_command';
     // a language without a translation file and a message id that no translation file has, for the negative tests
     const string TRANSLATION_NO_FILE = 'system_test_no_file';
     const string TRANSLATION_NO_TEXT = 'system_test_no_text';
@@ -376,8 +381,17 @@ class coding_rule_tests
 
         $test_name = 'check that the docs with the math functions is updated';
         $mth = new math_function_report();
-        $md_txt = $mth->md();
-        $t->assert_file($test_name, $md_txt, test_files::DOCS_MATH, '', '', $t::TIMEOUT_LIMIT_LONG);
+        if ($mth->has_node()) {
+            $md_txt = $mth->md();
+            $t->assert_file($test_name, $md_txt, test_files::DOCS_MATH, '', '', $t::TIMEOUT_LIMIT_LONG);
+        } else {
+            $t->dsp_warning('node is not installed, so the docs with the math functions are not checked');
+        }
+        // php always exists here, a command with this name never
+        $test_name = 'an installed command is found';
+        $t->assert_true($test_name, $mth->has_node(PHP_BINARY));
+        $test_name = '... but not a missing one';
+        $t->assert_false($test_name, $mth->has_node(self::MISSING_COMMAND));
 
         // the report names the evaluator without a function and the text with a different result
         $test_name = 'a function without the expected result in an evaluator is reported as missing there';
@@ -672,6 +686,52 @@ class coding_rule_tests
         $t->subheader($ts . 'test value registration');
         $this->test_word_name_tests($t);
 
+        $t->subheader($ts . 'database lists of a pod with other users');
+        $this->csv_env_neutral_tests($t);
+
+    }
+
+    /**
+     * check that the rows of a pod whose .env creates fewer users match the expected rows, but not a row of another
+     * owner or the row of a user that a test has left behind (see test_db_load::csv_env_neutral)
+     *
+     * @param test_cleanup $t the test harness used for the assertion
+     */
+    function csv_env_neutral_tests(test_cleanup $t): void
+    {
+        $t_db = new test_db_load($t);
+        $local = 'zukunft.com local admin';
+        $usr_header = "user_id,user_name,ip_address,description,code_id\n";
+        $usr_fixed = ["1,system,,\"setup, never login\",system\n"];
+        $usr_file = [$usr_header, ...$usr_fixed, '2,' . $local . ',' . SYSTEM_ADMIN_IP_FALLBACK . ",,admin\n",
+            "3,admin,,,\n", "4,vr,,,\n", "5,timon,,,\n"];
+        $usr_db = [$usr_header, ...$usr_fixed, '2,' . $local . ',' . SYSTEM_ADMIN_IP . ",,admin\n",
+            "3,root,,,\n", "4,timon,,,\n"];
+        $env_names = ['root', ''];
+        $sample_names = ['timon'];
+        $wrd_header = "word_id,user_id,word_name\n";
+        $wrd_file = [$wrd_header, "1,1,mathematics\n", "2,5,\"a, b\"\n"];
+        $wrd_db = [$wrd_header, "1,1,mathematics\n", "2,4,\"a, b\"\n"];
+
+        $test_name = 'the users of the .env are not compared';
+        $csv = $t_db->csv_env_neutral(user::class, $usr_db, $usr_db, $usr_file, $env_names, $sample_names);
+        $t->assert($test_name, $csv, $usr_file);
+        $test_name = '... and the owner of a word is compared by the name';
+        $csv = $t_db->csv_env_neutral(word::class, $wrd_db, $usr_db, $usr_file, $env_names, $sample_names);
+        $t->assert($test_name, $csv, $wrd_file);
+        // negative: the owner has the id of the expected owner, but is another user
+        $test_name = '... so another owner with the same id is reported';
+        $usr_other = [...$usr_db, "5,other,,,\n"];
+        $wrd_other = [$wrd_header, "1,1,mathematics\n", "2,5,\"a, b\"\n"];
+        $csv = $t_db->csv_env_neutral(word::class, $wrd_other, $usr_other, $usr_file, $env_names, $sample_names);
+        $t->assert($test_name, $csv, [$wrd_header, "1,1,mathematics\n", "2,other,\"a, b\"\n"]);
+        // negative: e.g. a user that a test has left behind
+        $test_name = '... and a user that is neither expected nor from the .env';
+        $csv = $t_db->csv_env_neutral(user::class, $usr_other, $usr_other, $usr_file, $env_names, $sample_names);
+        $t->assert($test_name, array_values(array_diff($csv, $usr_file)), ["other,other,,,\n"]);
+        $test_name = '... but the rows of a class without owner stay as they are';
+        $csv = $t_db->csv_env_neutral(verb::class, ["verb_id\n", "1\n"], $usr_db, $usr_file, $env_names, $sample_names);
+        $t->assert($test_name, $csv, ["verb_id\n", "1\n"]);
     }
 
     /**

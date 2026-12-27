@@ -63,9 +63,9 @@
   "triples": [
     {
       "name": "discrete automation",
-      "from": "automation",
-      "verb": "kind of",
-      "to": "discrete",
+      "from": "discrete",
+      "verb": "and",
+      "to": "automation",
       "description": "automation of discrete manufacturing processes (parts, assemblies) as opposed to continuous process control"
     },
     {
@@ -100,9 +100,9 @@
     },
     {
       "name": "process automation",
-      "from": "automation",
-      "verb": "kind of",
-      "to": "process",
+      "from": "process",
+      "verb": "and",
+      "to": "automation",
       "description": "continuous-process automation for industries such as oil & gas, pulp & paper, mining and chemicals",
       "refs": [
         {
@@ -113,16 +113,16 @@
     },
     {
       "name": "power products",
-      "from": "products",
-      "verb": "of",
-      "to": "power",
+      "from": "power",
+      "verb": "and",
+      "to": "products",
       "description": "ABB business division (until 2014) for transformers, high-voltage breakers and other power-grid equipment"
     },
     {
       "name": "power systems",
-      "from": "systems",
-      "verb": "of",
-      "to": "power",
+      "from": "power",
+      "verb": "and",
+      "to": "systems",
       "description": "ABB business division (until 2014) for grid integration, substations and FACTS / HVDC systems"
     },
     {

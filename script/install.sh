@@ -61,6 +61,8 @@ ENV_DIR=""
 IMPORT_DIR=""
 # the answers and the created passwords for the last message (set_env.sh)
 SELECTED_SETTINGS=""
+# the mail settings that still have the placeholder of .env.example
+OPEN_MAILS=""
 # what script/uninstall.sh may remove; the ansible role writes the same files (tasks/remember_*.yml)
 STATE_DIR="/var/lib/zukunft"
 PACKAGES_FILE="$STATE_DIR/installed_packages"
@@ -334,6 +336,9 @@ showSettings() {
     printf '%s' "$SELECTED_SETTINGS"
     if [[ -n "$SELECTED_SETTINGS" ]]; then
         echo "Save the created passwords now, because they are shown only here."
+    fi
+    if [[ -n "$OPEN_MAILS" ]]; then
+        echo "Still to set in the .env, because mails with the placeholder address get lost: $OPEN_MAILS"
     fi
     if [[ "$FINISHED" != true ]]; then
         echo "The install has stopped, so a login works only if the database has been set up before."
@@ -837,6 +842,7 @@ initEnvironment() {
         stopInstall "\nthe .env is not complete, see the message above"
     fi
     readVar "$ENV_FILE"
+    OPEN_MAILS=$(sed -n 's/^\([A-Z_]*MAIL\)=.*@your-server-name\.tld.*/\1/p' "$ENV_FILE" | paste -sd ' ')
     sleep 3
 }
 

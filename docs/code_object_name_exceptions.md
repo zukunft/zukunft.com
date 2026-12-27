@@ -82,7 +82,7 @@ RecursiveDirectoryIterator: $dir, $dir_iterator
 RecursiveIteratorIterator: $entries, $iter
 ReflectionClass: $ref
 ReflectionClassConstant: $edit_const
-ReflectionMethod: $dummy, $method
+ReflectionMethod: $dummy, $json_text, $method
 ZipArchive: $zip
 a_selected_test: $t_sel
 all_api_tests: $t_api
@@ -97,7 +97,7 @@ button_dsp: $btn
 calc_internal: $calc
 calculator: $btn_calc, $calc, $calc_base, $calc_be, $calc_empty, $calc_in, $calc_no, $calc_word, $chk_calc, $fld_calc, $in_calc, $ins_calc, $js_calc, $no_btn_calc, $no_chk_calc, $num_calc, $one_calc, $ro_calc, $row_calc, $unit_calc, $wrn_calc
 calculator_definition_report: $def_rpt, $rpt
-calculator_report: $rpt
+calculator_report: $rpt, $three_rpt
 change_action: $act, $typ
 change_field: $fld, $tbl, $typ, $type
 change_field_list: $cac_fld_lst, $cng_fld_cac, $cng_fld_lst

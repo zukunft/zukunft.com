@@ -8,12 +8,12 @@ browser: librewolf, timer resolution: 0.02 ms
 
 | | sample | generated page |
 |---|---:|---:|
-| html size (kB) | 87 | 1491 |
-| load until the test script (ms) | 51.60 | 1329.64 |
-| - calc page build (ms) |  | 1299.64 |
-| test call of the page load (ms) | 69.14 | 1348.75 |
-| test call of the edits (ms) | 573.32 | 5716.30 |
-| test call of the parts of an edit (ms) | 100.44 | 6323.78 |
+| html size (kB) | 87 | 1492 |
+| load until the test script (ms) | 55.04 | 1333.36 |
+| - calc page build (ms) |  | 1303.70 |
+| test call of the page load (ms) | 77.33 | 1356.68 |
+| test call of the edits (ms) | 599.21 | 5581.63 |
+| test call of the parts of an edit (ms) | 93.15 | 5339.54 |
 | fields measured | 10 | 3 |
 | fields not measured | 112 | 126 |
 
@@ -21,10 +21,10 @@ browser: librewolf, timer resolution: 0.02 ms
 
 | field | sample (ms) | generated page (ms) | generated / sample |
 |---|---:|---:|---:|
-| Walk order | 19.64 | 1522.02 | 77.5 |
-| Target weight second child | 20.36 | 368.64 | 18.1 |
-| Target weight first child | 18.84 | 362.06 | 19.2 |
-| mean | 19.61 | 750.91 | 38.3 |
+| Walk order | 20.80 | 1229.18 | 59.1 |
+| Target weight first child | 20.76 | 421.82 | 20.3 |
+| Target weight second child | 20.66 | 419.08 | 20.3 |
+| mean | 20.74 | 690.03 | 33.3 |
 
 ## Most time consuming parts of the generated page by an edit of Walk order
 
@@ -32,25 +32,25 @@ The steps that the page measures, each with the parts that it calls (4):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| calc recalculate | step | 2.00 | 1983.96 |
-| calc result panel | step | 2.00 | 1183.04 |
-| calc read only fields | step | 2.00 | 1.38 |
-| calc warnings | step | 2.00 | 1.18 |
+| calc recalculate | step | 2.00 | 1673.08 |
+| calc result panel | step | 2.00 | 1014.38 |
+| calc read only fields | step | 2.00 | 1.26 |
+| calc warnings | step | 2.00 | 1.02 |
 
 The functions and the html by their own time without the functions that they call (10 of 171):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| searchOperandEntry | function | 2045.00 | 1240.12 |
-| hasAll | function | 4342549.00 | 660.72 |
-| generalEntry | function | 1348.00 | 411.16 |
-| searchCellCandidates | function | 491.00 | 149.66 |
-| withKinds | function | 106210.00 | 141.12 |
-| decimalsOf | function | 2436.00 | 91.88 |
-| searchListEntries | function | 103.00 | 58.56 |
-| followerLinks | function | 352.00 | 50.48 |
-| hasAllKinds | function | 106210.00 | 46.60 |
-| followTriples | function | 34552.00 | 38.22 |
+| searchOperandEntry | function | 2045.00 | 1060.36 |
+| hasAll | function | 4342549.00 | 552.18 |
+| generalEntry | function | 1348.00 | 352.72 |
+| searchCellCandidates | function | 491.00 | 126.22 |
+| withKinds | function | 106210.00 | 121.40 |
+| decimalsOf | function | 2436.00 | 81.22 |
+| searchListEntries | function | 103.00 | 49.48 |
+| followerLinks | function | 352.00 | 39.82 |
+| hasAllKinds | function | 106210.00 | 38.70 |
+| followTriples | function | 34552.00 | 32.18 |
 
 ## Most time consuming parts of the sample by an edit of GBP
 
@@ -58,16 +58,16 @@ The functions and the html by their own time without the functions that they cal
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| fmt | function | 844.00 | 13.18 |
-| set innerHTML | html | 12.00 | 2.18 |
-| renderWalk | function | 2.00 | 0.66 |
+| fmt | function | 844.00 | 14.10 |
+| set innerHTML | html | 12.00 | 2.16 |
+| renderWalk | function | 2.00 | 0.54 |
 | renderChart | function | 2.00 | 0.44 |
-| split | function | 2.00 | 0.36 |
-| renderSummary | function | 2.00 | 0.30 |
-| fmtQty | function | 336.00 | 0.22 |
-| syncInputs | function | 2.00 | 0.22 |
-| num | function | 240.00 | 0.18 |
-| totals | function | 2.00 | 0.12 |
+| split | function | 2.00 | 0.38 |
+| renderSummary | function | 2.00 | 0.24 |
+| syncInputs | function | 2.00 | 0.24 |
+| signed | function | 92.00 | 0.16 |
+| renderCheck | function | 2.00 | 0.16 |
+| num | function | 240.00 | 0.14 |
 
 ## Measured fields of only one page (7)
 

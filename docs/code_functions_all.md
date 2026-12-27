@@ -2768,6 +2768,9 @@
     \-- import_xbrl_data - section for function import_xbrl_data not yet defined that it should be set and get in /impor
             t/import_file.php
     \-- echo - section for function echo not yet defined that it should be set and get in /import/import_file.php
+\-- import_v002_file
+    \-- converted_from_db - section for function converted_from_db missing in /import/import_v002_file.php
+    \-- converted - section for function converted missing in /import/import_v002_file.php
 \-- import_v002_files
     \-- data_file - section for function data_file missing in /import/import_v002_files.php
     \-- users_files - section for function users_files missing in /import/import_v002_files.php
@@ -5109,6 +5112,10 @@
         \-- import_convert_xbrl - convert XBRL facts into the zukunft.com import JSON
     \-- convert_facts_to_file
         \-- import_convert_xbrl - convert an XBRL facts file into an import JSON file saved in the same folder
+    \-- converted_from_db
+        \-- import_v002_file - @param array $json the decoded data json
+    \-- converted
+        \-- import_v002_file - @param array $json the decoded data json
     \-- data_file
         \-- import_v002_files - the name is url encoded,
                  so that two users never share a file e.g. "Jörg" and "Jürg"; only the case is ignored,

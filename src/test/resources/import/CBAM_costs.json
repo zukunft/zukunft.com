@@ -172,10 +172,16 @@
       "to": "carbon"
     },
     {
-      "name": "social cost of carbon",
-      "from": "carbon cost",
+      "name": "social cost",
+      "from": "cost",
       "verb": "kind of",
-      "to": "social",
+      "to": "social"
+    },
+    {
+      "name": "social cost of carbon",
+      "from": "social cost",
+      "verb": "of",
+      "to": "carbon",
       "description": "EPA 2023 central estimate, 2020 USD per metric ton CO2, 2% near-term discount rate"
     },
     {

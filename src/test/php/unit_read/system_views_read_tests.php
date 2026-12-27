@@ -2023,6 +2023,7 @@ class system_views_read_tests
         $file = test_paths::RESOURCE . test_paths::HTML . test_paths::USE_CASES . test_files::NPP_CH_VOTE_EDITOR;
         $test_name = 'the editor pdf of the NPP vote with its scenarios is unchanged';
         $rpt = new calculator_definition_report();
+        $rpt->pod_name = POD_NAME_FALLBACK;
         $writer = $rpt->writer($json, new DateTime(self::NPP_PDF_TIME), $msg);
         // read before the assert books them
         $pdf_steps = [ui_list::STEP_PDF_CACHE, ui_list::STEP_PDF_LEAD, ui_list::STEP_CALC_INPUT, ui_list::STEP_PDF_HTML,

@@ -15,7 +15,7 @@
       "name": "CO2"
     },
     {
-      "name": "consumed"
+      "name": "consumption"
     },
     {
       "name": "electricity"
@@ -43,9 +43,9 @@
   "triples": [
     {
       "name": "electricity consumption",
-      "from": "electricity",
-      "verb": "can be",
-      "to": "consumed"
+      "from": "consumption",
+      "verb": "of",
+      "to": "electricity"
     },
     {
       "name": "solar power",
@@ -61,9 +61,9 @@
     },
     {
       "name": "per kWh",
-      "from": "gram",
       "verb": "per",
-      "to": "kWh"
+      "to": "kWh",
+      "type": "measure_divisor"
     }
   ],
   "formulas": [],

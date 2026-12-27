@@ -45,6 +45,7 @@ include_once paths::MODEL_CONST . 'files.php';
 include_once paths::MODEL_HELPER . 'config_numbers.php';
 include_once paths::MODEL_HELPER . 'db_cache.php';
 include_once paths::MODEL_HELPER . 'db_cache_page.php';
+include_once paths::MODEL_IMPORT . 'import_v002_file.php';
 include_once paths::MODEL_IMPORT . 'import_v002_files.php';
 include_once paths::SHARED_TYPES . 'db_cache_types.php';
 include_once paths::SHARED_ENUM . 'languages.php';
@@ -72,6 +73,7 @@ use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache_page;
 use Zukunft\ZukunftCom\main\php\cfg\helper\type_object;
 use Zukunft\ZukunftCom\main\php\cfg\import\import;
 use Zukunft\ZukunftCom\main\php\cfg\import\import_file;
+use Zukunft\ZukunftCom\main\php\cfg\import\import_v002_file;
 use Zukunft\ZukunftCom\main\php\cfg\import\import_v002_files;
 use Zukunft\ZukunftCom\main\php\cfg\ref\source;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_link_named;
@@ -528,11 +530,12 @@ class import_write_tests
     private function assert_v002_data_import(test_cleanup $t, string $file, user $usr): void
     {
         $json = json_decode(file_get_contents($file), true) ?? [];
+        $json = new import_v002_file()->converted_from_db($json, $usr, new user_message($usr));
         $wrd_names = array_column($json[json_fields::WORDS] ?? [], json_fields::NAME);
         $new_names = array_values(array_filter($wrd_names, fn(string $nam) => $this->word_id($nam, $usr) == 0));
         $test_name = '... and imports its data ' . basename($file) . ' as this user';
         $imp_msg = new user_message($usr);
-        $imported = new import_file()->json_file($file, $usr, $imp_msg, false);
+        $imported = new import_v002_file()->json_file($file, $usr, $imp_msg, false);
         $max_sec = max($t::TIMEOUT_LIMIT_IMPORT, $this->v002_objects($json) * self::V002_IMPORT_SEC_PER_OBJECT);
         $t->assert($test_name, $imported, true, $max_sec, $imp_msg->all_message_text());
         $test_name = '... and owns each word of it that has not existed before';
