@@ -171,6 +171,7 @@ import_wikidata: $fix_imp, $imp, $imp_no_file, $page_imp, $pod_imp, $saved_imp, 
 import_wikidata_preview: $preview
 ip_range: $ip, $ip_off, $ip_on, $ip_range, $ipr
 ip_range_list: $db_lst, $ip_lst, $ip_range_lst
+job_check: $job_chk
 job_list: $dash_lst, $empty_lst, $job_lst, $jobs, $no_job_lst, $result
 job_status: $job_sta
 job_time: $job_tim

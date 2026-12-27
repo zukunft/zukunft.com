@@ -9,40 +9,40 @@ browser: librewolf, timer resolution: 0.02 ms
 | | sample | generated page |
 |---|---:|---:|
 | html size (kB) | 550 | 832 |
-| load until the test script (ms) | 96.24 | 181.72 |
-| test call of the page load (ms) | 119.17 | 200.01 |
-| test call of the edits (ms) | 79.62 | 1042.96 |
-| test call of the parts of an edit (ms) |  | 494.43 |
+| load until the test script (ms) | 115.32 | 176.02 |
+| test call of the page load (ms) | 138.45 | 192.56 |
+| test call of the edits (ms) | 101.00 | 790.12 |
+| test call of the parts of an edit (ms) |  | 353.60 |
 | fields measured | 0 | 10 |
 | fields not measured | 0 | 6 |
 
 ## Time of an edit (0 fields of both pages)
 
-## Most time consuming parts of the generated page by an edit of Lifetime
+## Most time consuming parts of the generated page by an edit of System size
 
 The steps that the page measures, each with the parts that it calls (4):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| calc result panel | step | 2.00 | 64.22 |
-| calc recalculate | step | 2.00 | 8.28 |
-| calc read only fields | step | 2.00 | 0.36 |
-| calc warnings | step | 2.00 | 0.14 |
+| calc result panel | step | 2.00 | 50.22 |
+| calc recalculate | step | 2.00 | 6.36 |
+| calc read only fields | step | 2.00 | 0.28 |
+| calc warnings | step | 2.00 | 0.10 |
 
 The functions and the html by their own time without the functions that they call (10 of 139):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| allKinds | function | 240.00 | 7.22 |
-| decimalsOf | function | 490.00 | 7.02 |
-| hasType | function | 21192.00 | 3.38 |
-| unitOf | function | 1152.00 | 3.22 |
-| isPercent | function | 8606.00 | 3.06 |
-| sorted | function | 1740.00 | 2.66 |
-| hasAll | function | 14690.00 | 2.48 |
-| scaledUnit | function | 1328.00 | 2.26 |
-| isPercentEntry | function | 1172.00 | 2.16 |
-| property | function | 4920.00 | 2.14 |
+| decimalsOf | function | 490.00 | 5.82 |
+| allKinds | function | 240.00 | 5.18 |
+| unitOf | function | 1152.00 | 2.92 |
+| hasType | function | 21194.00 | 2.86 |
+| sorted | function | 1740.00 | 2.16 |
+| scaledUnit | function | 1328.00 | 2.14 |
+| isPercent | function | 8608.00 | 2.14 |
+| calculated | function | 890.00 | 1.96 |
+| generalEntry | function | 24.00 | 1.80 |
+| property | function | 4920.00 | 1.70 |
 
 ## Most time consuming parts of the sample
 

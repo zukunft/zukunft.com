@@ -9,11 +9,11 @@ browser: librewolf, timer resolution: 0.02 ms
 | | sample | generated page |
 |---|---:|---:|
 | html size (kB) | 115 | 679 |
-| load until the test script (ms) | 81.90 | 181.50 |
-| - calc page build (ms) |  | 95.02 |
-| test call of the page load (ms) | 135.18 | 233.19 |
-| test call of the edits (ms) | 400.38 | 566.27 |
-| test call of the parts of an edit (ms) | 152.40 | 214.24 |
+| load until the test script (ms) | 33.78 | 84.32 |
+| - calc page build (ms) |  | 45.94 |
+| test call of the page load (ms) | 47.77 | 107.87 |
+| test call of the edits (ms) | 344.58 | 430.44 |
+| test call of the parts of an edit (ms) | 72.24 | 193.83 |
 | fields measured | 10 | 10 |
 | fields not measured | 27 | 27 |
 
@@ -21,17 +21,17 @@ browser: librewolf, timer resolution: 0.02 ms
 
 | field | sample (ms) | generated page (ms) | generated / sample |
 |---|---:|---:|---:|
-| Construction cost (overnight) | 1.88 | 21.12 | 11.3 |
-| Construction time | 1.81 | 17.34 | 9.6 |
-| Cost of capital (WACC, real) | 1.87 | 16.94 | 9.1 |
-| Operating cost incl. fuel, decommissioning, waste | 1.70 | 16.66 | 9.8 |
-| Capacity factor | 1.72 | 16.50 | 9.6 |
-| Economic lifetime | 1.75 | 16.50 | 9.4 |
-| Winter share of the renewable alternative | 2.40 | 13.28 | 5.5 |
-| Electricity demand 2050 | 6.58 | 13.23 | 2.0 |
-| Interest-during-construction factor | 2.51 | 13.20 | 5.3 |
-| Winter share of nuclear output | 4.10 | 13.17 | 3.2 |
-| mean | 2.63 | 15.79 | 6.0 |
+| Construction cost (overnight) | 1.49 | 14.86 | 10.0 |
+| Construction time | 1.58 | 14.34 | 9.1 |
+| Cost of capital (WACC, real) | 1.59 | 13.75 | 8.7 |
+| Capacity factor | 1.44 | 12.93 | 9.0 |
+| Economic lifetime | 1.43 | 12.76 | 9.0 |
+| Operating cost incl. fuel, decommissioning, waste | 1.41 | 12.70 | 9.0 |
+| Interest-during-construction factor | 1.34 | 12.65 | 9.4 |
+| Electricity demand 2050 | 1.33 | 12.60 | 9.4 |
+| Winter share of the renewable alternative | 1.31 | 12.40 | 9.4 |
+| Winter share of nuclear output | 1.35 | 12.30 | 9.1 |
+| mean | 1.43 | 13.13 | 9.2 |
 
 ## Most time consuming parts of the generated page by an edit of Construction cost (overnight)
 
@@ -39,32 +39,32 @@ The steps that the page measures, each with the parts that it calls (4):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| calc result panel | step | 2.00 | 18.20 |
+| calc result panel | step | 2.00 | 18.46 |
 | calc recalculate | step | 2.00 | 2.10 |
-| calc read only fields | step | 2.00 | 1.14 |
+| calc read only fields | step | 2.00 | 1.32 |
 | calc warnings | step | 2.00 | 0.12 |
 
 The functions and the html by their own time without the functions that they call (10 of 126):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| lowerChemicalDigits | function | 2.00 | 1.80 |
-| sorted | function | 952.00 | 1.20 |
-| allKinds | function | 48.00 | 1.20 |
-| set outerHTML | html | 4.00 | 1.10 |
-| property | function | 3318.00 | 1.04 |
-| unitOf | function | 370.00 | 0.92 |
-| subItems | function | 904.00 | 0.72 |
-| calculated | function | 148.00 | 0.72 |
-| decimalsOf | function | 24.00 | 0.70 |
-| isPercent | function | 2026.00 | 0.60 |
+| lowerChemicalDigits | function | 2.00 | 1.94 |
+| sorted | function | 952.00 | 1.46 |
+| property | function | 3318.00 | 1.44 |
+| allKinds | function | 48.00 | 1.14 |
+| set outerHTML | html | 4.00 | 1.12 |
+| unitOf | function | 370.00 | 0.84 |
+| isPercent | function | 2026.00 | 0.80 |
+| symbolOf | function | 1006.00 | 0.76 |
+| triplesFrom | function | 4672.00 | 0.72 |
+| hasType | function | 4892.00 | 0.70 |
 
-## Most time consuming parts of the sample by an edit of Electricity demand 2050
+## Most time consuming parts of the sample by an edit of Cost of capital (WACC, real)
 
 The functions and the html by their own time without the functions that they call (1 of 1):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| set innerHTML | html | 30.00 | 0.28 |
+| set innerHTML | html | 30.00 | 0.16 |
 
 ## Measured fields of only one page (0)

@@ -1361,7 +1361,8 @@ installBackendJobScheduler() {
 
 # the last step, like the end of the ansible role: the check of the installed pod without a change of its database,
 # so that the result of the install names e.g. a view with another id than the pinned one, and then the check of its
-# pages by http GET without a form, after the check of the database, because a page call may write e.g. the page cache
+# pages by http GET without a form, after the check of the database, because a page call may write e.g. the page cache;
+# at the end a job that the timer or the docker service jobs must execute, so the scheduler is started before
 testInstallation() {
     show "\n${GREEN}Check the installed zukunft.com ...${NC}"
 
@@ -1371,10 +1372,12 @@ testInstallation() {
         # inside the container the pod answers on localhost and not on the port of the host of THIS_URL
         local docker_url="http://localhost/"
         runAndCountErrors docker compose exec -u www-data app php bin/pod_check.php "$docker_url"
+        runAndCountErrors docker compose exec -u www-data app php bin/job_check.php
     else
         runAndCountErrors runPhp "$WWW_ROOT/test/test_installation.php"
         # the url of the pod of the .env (readVar), so that also e.g. the https and the dns of the pod are checked
         runAndCountErrors runPhp "$WWW_ROOT/bin/pod_check.php" "$THIS_URL"
+        runAndCountErrors runPhp "$WWW_ROOT/bin/job_check.php"
     fi
 }
 

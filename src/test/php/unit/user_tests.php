@@ -36,6 +36,7 @@ use DateTime;
 use Zukunft\ZukunftCom\main\php\cfg\const\def;
 use Zukunft\ZukunftCom\main\php\cfg\const\files;
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_type;
@@ -301,6 +302,32 @@ class user_tests
         $usr_changed->created = $usr_test->created;
         $t->assert_sql_update($sc, $usr_changed, $usr_test, [sql_type::LOG]);
         $t->assert_sql_update($sc, $usr_changed, $usr_test);
+        // the admin changes the own row
+        $usr_own = clone $usr_test;
+        $usr_own->id = $t->usr_admin->id();
+        $usr_own_changed = clone $usr_changed;
+        $usr_own_changed->id = $usr_own->id();
+        $t->assert_sql_update($sc, $usr_own_changed, $usr_own, [sql_type::LOG]);
+        $log_lst = new sql_type_list([sql_type::LOG]);
+        $where_id = 'WHERE ' . user_db::FLD_ID . ' = ' . sql::PAR_PREFIX . user_db::FLD_ID . ';';
+        $req_par = sql::PAR_PREFIX . sql::FLD_LOG_REQ_USER;
+        foreach (sql_db::DB_LIST as $db_type) {
+            $sc->reset($db_type);
+            $qp = $usr_changed->sql_update($sc, $usr_test, new user_message($t->usr_admin), $log_lst);
+            $test_name = 'the change of a user by the admin selects the row of the user in ' . $db_type;
+            $t->assert_text_contains($test_name, $qp->sql, $where_id);
+            $test_name = '... with the id of the user';
+            $t->assert_true($test_name, in_array($usr_changed->id(), $qp->par, true));
+            $test_name = '... and the change log names the admin';
+            $t->assert_text_contains($test_name, $qp->sql, 'SELECT  ' . $req_par . ',');
+            // negative: a user who changes the own row needs no second id
+            $sc->reset($db_type);
+            $qp = $usr_changed->sql_update($sc, $usr_test, new user_message($usr_test), $log_lst);
+            $test_name = '... but a user who changes the own row is also the user of the change log';
+            $t->assert_text_not_contains($test_name, $qp->sql, $req_par);
+            $test_name = '... and is selected by the own id';
+            $t->assert($test_name, (string)$qp->par[0], (string)$usr_changed->id());
+        }
 
         $t->subheader($ts . 'sql write delete');
         $t->assert_sql_delete($sc, $usr_test, [sql_type::LOG]);

@@ -4159,6 +4159,11 @@ class user extends db_id_object_non_sandbox
             // make the query name unique based on the changed fields
             $lib = new library();
             $ext = sql::NAME_SEP . $lib->sql_field_ext($fvt_lst, $fld_lst_all, $msg);
+            // else the id of the requesting user would also select the row, so e.g. the admin would be changed
+            if ($sc_par_lst->incl_log() and $msg->usr->id() != $this->id) {
+                $sc_par_lst_used->add(sql_type::REQUESTING_USER);
+                $ext .= sql::NAME_EXT_REQ_USER;
+            }
 
             // TODO Prio 2 check if the prepared function already exists and if yes, skip the query recreation
 

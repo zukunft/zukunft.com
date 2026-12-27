@@ -90,6 +90,11 @@ class import_v002_file extends import_file
     // a name in the expression of a formula
     const string EXPRESSION_NAME = '/"([^"]+)"/';
 
+
+    /*
+     * convert
+     */
+
     /**
      * the data json with the names of 0.0.3
      *
@@ -256,6 +261,11 @@ class import_v002_file extends import_file
         return $result;
     }
 
+
+    /*
+     * names
+     */
+
     /**
      * @param array $names the names of the data json
      * @param array $keep the names that are not changed, because they exist in the database or are proper names
@@ -338,6 +348,11 @@ class import_v002_file extends import_file
     {
         return array_column($json[$sec] ?? [], json_fields::NAME);
     }
+
+
+    /*
+     * load
+     */
 
     /**
      * @param array $names the names to search in the database
