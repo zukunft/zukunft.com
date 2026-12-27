@@ -292,7 +292,9 @@ class server_guard
      */
     public static function from_own_pod(): bool
     {
-        $forwarded = isset($_SERVER['HTTP_X_FORWARDED_FOR']) || isset($_SERVER['HTTP_X_REAL_IP']);
+        $forwarded = isset($_SERVER['HTTP_X_FORWARDED_FOR'])
+            || isset($_SERVER['HTTP_X_REAL_IP'])
+            || isset($_SERVER['HTTP_FORWARDED']);
         return self::is_own_pod_call(
             $_SERVER['REMOTE_ADDR'] ?? '',
             $_SERVER['SERVER_ADDR'] ?? '',
@@ -509,7 +511,14 @@ class server_guard
             if ($bin_net === false || strlen($bin_net) !== strlen($bin_ip)) {
                 return false;
             }
+            if (!ctype_digit((string)$bits)) {
+                return false;
+            }
             $bits = (int)$bits;
+            $max_bits = strlen($bin_ip) * 8;
+            if ($bits < 0 || $bits > $max_bits) {
+                return false;
+            }
             $bytes = intdiv($bits, 8);
             $rem = $bits % 8;
             if ($bytes > 0 && substr($bin_ip, 0, $bytes) !== substr($bin_net, 0, $bytes)) {
