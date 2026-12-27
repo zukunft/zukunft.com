@@ -147,7 +147,9 @@ rootCheck() {
 }
 
 displayIntro() {
-    clear > "$(tty)"
+    if [[ -t 1 ]]; then
+        clear > "$(tty)"
+    fi
 
     # Initial prompt
     echo -e "${GREEN}ZUKUNFT INSTALLER${NC}"
@@ -170,7 +172,11 @@ countErrors() {
 startLog() {
     install -d -m 0755 "$(dirname "$LOG_FILE")"
     # the mode also for the log of an earlier install, which is continued
-    if ! touch "$LOG_FILE" || ! chmod 0600 "$LOG_FILE"; then
+    if [[ ! -e "$LOG_FILE" ]]; then
+        if ! install -m 0600 /dev/null "$LOG_FILE"; then
+            stopInstall "the log $LOG_FILE cannot be written"
+        fi
+    elif ! chmod 0600 "$LOG_FILE"; then
         stopInstall "the log $LOG_FILE cannot be written"
     fi
     echo -e "\nThe complete output is in $LOG_FILE, to follow it use in another terminal: sudo tail -f $LOG_FILE"
@@ -376,7 +382,13 @@ parseArguments() {
     while [[ "$#" -gt 0 ]]; do
         case $1 in
             --os=*) OS="${1#*=}" ;;
-            --os) OS="$2"; shift ;;
+            --os)
+                if [[ "$#" -lt 2 ]]; then
+                    stopInstall "missing value for --os"
+                fi
+                OS="$2"
+                shift
+                ;;
             # the install by the ansible role (deploy/ansible) on this server or e.g. with --host=pod.example.org by ssh
             ansible) ANSIBLE=true ;;
             --host=*) TARGET_HOST="${1#*=}" ;;
@@ -861,13 +873,13 @@ checkEnv() {
         if [[ "$ENV" == "test" ]]; then
             echo -e "\n${GREEN}user acceptance test install of zukunft.com on${NC}"
             if [[ "$BRANCH" != "release" ]]; then
-               stopInstall "branch $BRANCH not expected for a production instance"
+               stopInstall "branch $BRANCH not expected for a test instance"
             fi
         else
             if [[ "$ENV" == "dev" ]]; then
                 echo -e "\n${GREEN}development install of zukunft.com on${NC}"
                 if [[ "$BRANCH" != "develop" ]]; then
-                    stopInstall "branch $BRANCH not expected for a production instance"
+                    stopInstall "branch $BRANCH not expected for a development instance"
                 fi
             else
                 stopInstall "\nenvironment $ENV not yet supported by zukunft.com"
@@ -958,6 +970,9 @@ updateDebian() {
 # the ansible role does
 setPostgresUser() {
     local password quote="'"
+    if [[ ! "$1" =~ ^[a-z_][a-z0-9_]*$ ]]; then
+        stopInstall "invalid postgres role name: $1"
+    fi
     read -r password
     # sql reads a doubled quote as one
     password="${password//$quote/$quote$quote}"
@@ -1039,6 +1054,9 @@ installAndConfigurePostgresql() {
         if [[ -n "${PGSQL_POD_ADMIN_PASSWORD:-}" ]]; then
             setPostgresUser "${PGSQL_USERNAME}_admin" <<< "$PGSQL_POD_ADMIN_PASSWORD"
         fi
+    fi
+    if [[ ! "$PGSQL_DATABASE" =~ ^[a-z_][a-z0-9_]*$ ]]; then
+        stopInstall "invalid postgres database name: $PGSQL_DATABASE"
     fi
     # drop any old database with the same name; if exists, because a new server has none, which is no error
     if [[ "$ENV" == "dev" ]]; then
@@ -1151,8 +1169,13 @@ prepareWwwRoot() {
     # server_guard::from_own_frontend); created per pod unless the .env sets one, so it is never part of
     # the repository; hex, because the .env reads everything from a # as a comment
     if ! grep -qE '^POD_SECRET=[^#[:space:]]' "${WWW_ROOT%/}/../.env"; then
-        sed -i '/^POD_SECRET=/d' "${WWW_ROOT%/}/../.env"
-        printf '\nPOD_SECRET=%s\n' "$(php -r 'echo bin2hex(random_bytes(32));')" >> "${WWW_ROOT%/}/../.env"
+        local env_target="${WWW_ROOT%/}/../.env"
+        local env_tmp
+        env_tmp=$(mktemp "${env_target}.XXXXXX")
+        grep -v '^POD_SECRET=' "$env_target" > "$env_tmp" || true
+        printf '\nPOD_SECRET=%s\n' "$(php -r 'echo bin2hex(random_bytes(32));')" >> "$env_tmp"
+        install -m 0640 -o root -g "$WEB_USER" "$env_tmp" "$env_target"
+        rm -f "$env_tmp"
     fi
 
 }

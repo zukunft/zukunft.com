@@ -26,6 +26,12 @@
 
 # reset_db.php recreates the database only in the dev environment; in the others the db check sets up a database
 # that has no config table, so the tables have to be removed here for a real reset
+- name: Validate postgres role name before DDL
+  ansible.builtin.assert:
+    that: zukunft_db_user is match('^[a-z_][a-z0-9_]*$')
+    fail_msg: "zukunft_db_user must match ^[a-z_][a-z0-9_]*$"
+  when: zukunft_initial_install | bool and zukunft_reset_existing_db | bool and zukunft_db == 'postgres'
+
 - name: Remove all tables of the postgres database that is to be recreated
   become: true
   become_user: postgres
@@ -52,8 +58,9 @@
 - name: Create the database tables and the initial users, which the db check fills with the system data
   # as the web user like the php scripts of main.yml; only this script gets the login of the owner of the tables
   ansible.builtin.command: >-
-    bash -c 'if [ -f {{ zukunft_db_setup_env }} ]; then set -a; . {{ zukunft_db_setup_env }}; fi; exec "$@"' bash
-    runuser -u {{ zukunft_web_user }} -- php {{ zukunft_www_root }}/test/reset_db.php
+    bash -c 'if [ -f "$1" ]; then set -a; . "$1"; fi; shift; exec "$@"' bash
+    {{ zukunft_db_setup_env | quote }}
+    runuser -u {{ zukunft_web_user | quote }} -- php {{ (zukunft_www_root ~ '/test/reset_db.php') | quote }}
   # the errors of its summary are counted at the end of the install (main.yml)
   register: zukunft_reset_db_run
   # also a failed setup, so that the passwords are blanked; the check of the installed pod stops without a database
