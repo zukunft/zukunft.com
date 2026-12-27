@@ -4,8 +4,8 @@
             "pageid": 28625,
             "ns": 0,
             "title": "Q25224",
-            "lastrevid": 2575172748,
-            "modified": "2026-11-26T15:05:34Z",
+            "lastrevid": 2588698339,
+            "modified": "2026-12-26T18:49:46Z",
             "type": "item",
             "id": "Q25224",
             "labels": {
@@ -4877,6 +4877,23 @@
                             "P2047"
                         ],
                         "id": "Q25224$06fad528-49bd-613a-7ea4-b3cb52901516",
+                        "rank": "normal"
+                    }
+                ],
+                "P15156": [
+                    {
+                        "mainsnak": {
+                            "snaktype": "value",
+                            "property": "P15156",
+                            "hash": "d5cfaf77a67c58fc51c0cfb0163572adcc911b32",
+                            "datavalue": {
+                                "value": "スターリング・ポンド",
+                                "type": "string"
+                            },
+                            "datatype": "external-id"
+                        },
+                        "type": "statement",
+                        "id": "Q25224$FEF6B4B9-0ED1-4BE8-894D-A6D88296AE37",
                         "rank": "normal"
                     }
                 ]

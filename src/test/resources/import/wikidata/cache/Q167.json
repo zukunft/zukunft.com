@@ -4,8 +4,8 @@
             "pageid": 305,
             "ns": 0,
             "title": "Q167",
-            "lastrevid": 2582947636,
-            "modified": "2026-12-15T10:25:26Z",
+            "lastrevid": 2588325201,
+            "modified": "2026-12-26T09:27:25Z",
             "type": "item",
             "id": "Q167",
             "labels": {
@@ -5834,6 +5834,23 @@
                                 ]
                             }
                         ]
+                    }
+                ],
+                "P15156": [
+                    {
+                        "mainsnak": {
+                            "snaktype": "value",
+                            "property": "P15156",
+                            "hash": "2e0751c9ee1a4cc7c013725b0c5441db0df00932",
+                            "datavalue": {
+                                "value": "円周率",
+                                "type": "string"
+                            },
+                            "datatype": "external-id"
+                        },
+                        "type": "statement",
+                        "id": "Q167$820E03E2-301A-4233-896A-23474A180FCB",
+                        "rank": "normal"
                     }
                 ]
             },

@@ -57,8 +57,12 @@ ENV_COPY=""
 # the .env of this install and its folder that only root can read
 ENV_FILE=""
 ENV_DIR=""
+# the copy of the json files of 0.0.2 for the web user
+IMPORT_DIR=""
 # the answers and the created passwords for the last message (set_env.sh)
 SELECTED_SETTINGS=""
+# the mail settings that still have the placeholder of .env.example
+OPEN_MAILS=""
 # what script/uninstall.sh may remove; the ansible role writes the same files (tasks/remember_*.yml)
 STATE_DIR="/var/lib/zukunft"
 PACKAGES_FILE="$STATE_DIR/installed_packages"
@@ -152,7 +156,7 @@ displayIntro() {
     # Initial prompt
     echo -e "${GREEN}ZUKUNFT INSTALLER${NC}"
     printf "\n"
-    echo "This script will install a debian based LAPP stack and a zukunft.com pod"
+    echo "This script will install a debian based LAPP / LAMP stack and a zukunft.com pod"
     printf "\n"
     echo "If a pod is installed already, it asks whether to upgrade or to reinstall it"
     printf "\n\n"
@@ -333,6 +337,9 @@ showSettings() {
     if [[ -n "$SELECTED_SETTINGS" ]]; then
         echo "Save the created passwords now, because they are shown only here."
     fi
+    if [[ -n "$OPEN_MAILS" ]]; then
+        echo "Still to set in the .env, because mails with the placeholder address get lost: $OPEN_MAILS"
+    fi
     if [[ "$FINISHED" != true ]]; then
         echo "The install has stopped, so a login works only if the database has been set up before."
     fi
@@ -343,6 +350,9 @@ showResult() {
     stopProgress
     if [[ -n "$ENV_DIR" ]]; then
         rm -rf "$ENV_DIR"
+    fi
+    if [[ -n "$IMPORT_DIR" ]]; then
+        rm -rf "$IMPORT_DIR"
     fi
     # e.g. after a CTRL+C during the uninstall or an apt-get install
     restoreEnv
@@ -832,6 +842,7 @@ initEnvironment() {
         stopInstall "\nthe .env is not complete, see the message above"
     fi
     readVar "$ENV_FILE"
+    OPEN_MAILS=$(sed -n 's/^\([A-Z_]*MAIL\)=.*@your-server-name\.tld.*/\1/p' "$ENV_FILE" | paste -sd ' ')
     sleep 3
 }
 
@@ -1260,6 +1271,16 @@ testZukunft() {
     sleep 3
 }
 
+# the folder with the files of 0.0.2 (docs/install.md): zukunft_0_0_2_data in the folder in which install.sh is started,
+# or without it the start folder itself
+dataFolderV002() {
+    if [[ -d "$CURRENT_DIR/zukunft_0_0_2_data" ]]; then
+        echo "$CURRENT_DIR/zukunft_0_0_2_data"
+    else
+        echo "$CURRENT_DIR"
+    fi
+}
+
 # the same steps as the end of the ansible role (deploy/ansible/roles/zukunft/tasks/main.yml)
 loadZukunft() {
     show "\n${GREEN}Load the full initial setup data of zukunft.com ...${NC}"
@@ -1270,9 +1291,26 @@ loadZukunft() {
         runAndCountErrors runPhp "$WWW_ROOT/test/test_full_load.php"
     fi
 
-    # the one-time import of the users and their data of 0.0.2 for the release 0.0.3 (README.md), also on prod; without
-    # files in its folder (paths::UPGRADE_IMPORT_V002) it imports nothing
-    runAndCountErrors runPhp "$WWW_ROOT/bin/import_v0.0.2.php"
+    # the one-time import of the users and their data of 0.0.2 for the release 0.0.3 (docs/install.md), also on prod and
+    # additional to the sample of the full load; the web user cannot read the folder of the files, so it gets a copy
+    # of the json files until the end of the install and the hashes by stdin; without json files there the folder
+    # paths::UPGRADE_IMPORT_V002 is used
+    local data_dir
+    data_dir=$(dataFolderV002)
+    local import_dir="/var/lib/zukunft/import_v0.0.2" user_hash="$data_dir/zukunft_v0.0.2_user_hash.csv"
+    if compgen -G "$data_dir/zukunft_v0.0.2_*.json" > /dev/null; then
+        show "import the users and the data of 0.0.2 from $data_dir"
+        IMPORT_DIR=$(mktemp -d)
+        import_dir="$IMPORT_DIR"
+        if ! install -d -m 0750 -o root -g "$WEB_USER" "$import_dir" \
+            || ! install -m 0640 -o root -g "$WEB_USER" "$data_dir"/zukunft_v0.0.2_*.json "$import_dir/"; then
+            stopInstall "the json files of 0.0.2 cannot be copied from $data_dir, so they are not imported"
+        fi
+    fi
+    if [[ ! -f "$user_hash" ]]; then
+        user_hash="/dev/null"
+    fi
+    runAndCountErrors runPhp "$WWW_ROOT/bin/import_v0.0.2.php" "--user-hash=php://stdin" "$import_dir" < "$user_hash"
 
     # the last step that changes the pod, because the start pages and the short urls e.g. /pv of the repository link
     # the ids of the developer pod; the program update writes them again (see bin/pinned_pages.php)
@@ -1402,8 +1440,9 @@ runAnsible() {
     writeAnsibleInventory "$ANSIBLE_INVENTORY" "$playbook" "$TARGET_HOST"
     writeAnsibleVars .env "$ANSIBLE_VARS"
     writeVault .env "$ANSIBLE_VAULT"
+    # the folder of 0.0.2 as json, because the path may have a blank
     runAndCountErrors ansible-playbook -i "$ANSIBLE_INVENTORY" -e "@$ANSIBLE_VARS" -e "@$ANSIBLE_VAULT" \
-        "$ANSIBLE_DIR/$playbook.yml"
+        -e "{\"zukunft_v002_dir\": \"$(dataFolderV002)\"}" "$ANSIBLE_DIR/$playbook.yml"
     # like the role in the .env of the pod; after an error both files keep the logins for the next try
     if [[ "$LAST_EXIT_CODE" -eq 0 ]]; then
         blankLogins .env

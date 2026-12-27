@@ -5,6 +5,34 @@
 from the log of `script/install.sh` on a debian 13 with `ENV=dev`; one task after the other, each tested on a debian 13
 vm (`docs/deployment.md`, "new pod")
 
+### fix the errors of the install log
+
+from the log of a direct install with `ENV=dev`, `DB=postgres` and `POD_NAME=dev.zukunft.com`
+
+#### names of the 0.0.2 data
+
+- developer: check the names of the real 0.0.2 data that are not in the sample and add each proper name without an "is a"
+  triple to `import_v002_file::PROPER_NAMES`
+- developer: run `reset_db.php` and renew the fixtures, because the ids of the 0.0.2 sample and later objects shift
+- the reset imports the sample before `country-ISO-3166.json`, so "South Sudan" and "Democratic Republic of the Congo"
+  are words of the sample and triples of this file; llm: check the log of the next reset for these two names
+
+#### test_installation.php expects the database of the reset
+
+- about 30 errors only of this run, e.g. the page of the value "mathematics" instead of "Bq (unit symbol)", the types of
+  the words "assumed" and "retracted", the price in USD and the year 1900: it runs after the full load, which has
+  changed the database
+- 15 views have a shorter selection list than expected both here and in `reset_db.php`, e.g. "add ref"; the log does not
+  show the missing entries
+- developer: run the install again; llm: check which of these errors are left, before anything is changed
+
+#### smaller points
+
+- the test runs take most of the install; `test.php` runs twice and each run repeats the unit tests; llm: remove the
+  first run as soon as a new pod has no error in it (the TODO in `testZukunft`)
+- `pod_check.php` has waited up to 38 sec for a triple page; one page has 6 hours, probably because the computer has
+  slept; llm: measure the slow pages again before anything is changed
+
 ### test the install
 
 - developer: run `test/test_unit.php`, merge to `develop`, because `install.sh` clones the branch from github, then copy

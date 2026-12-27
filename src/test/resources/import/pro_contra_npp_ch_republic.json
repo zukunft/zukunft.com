@@ -586,8 +586,10 @@
       ]
     },
     {
-      "name": "warming",
-      "description": "the rise of global average temperature."
+      "name": "climate"
+    },
+    {
+      "name": "warmer"
     },
     {
       "name": "waste",
@@ -912,9 +914,9 @@
       "name": "radiation exposure"
     },
     {
-      "from": "warming",
-      "verb": "kind of",
-      "to": "global",
+      "from": "climate",
+      "verb": "can get",
+      "to": "warmer",
       "name": "global warming"
     },
     {
@@ -981,13 +983,13 @@
       "from": "tonne",
       "verb": "of",
       "to": "CO2",
-      "name": "CO2 tonne"
+      "name": "tonne CO2"
     },
     {
       "name": "EUR per tonne CO2",
       "from": "EUR",
       "verb": "per",
-      "to": "CO2 tonne",
+      "to": "tonne CO2",
       "description": "euros per tonne of CO2, a carbon price."
     },
     {

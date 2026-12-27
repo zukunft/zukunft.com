@@ -45,6 +45,7 @@ include_once paths::MODEL_CONST . 'files.php';
 include_once paths::MODEL_HELPER . 'config_numbers.php';
 include_once paths::MODEL_HELPER . 'db_cache.php';
 include_once paths::MODEL_HELPER . 'db_cache_page.php';
+include_once paths::MODEL_IMPORT . 'import_v002_file.php';
 include_once paths::MODEL_IMPORT . 'import_v002_files.php';
 include_once paths::SHARED_TYPES . 'db_cache_types.php';
 include_once paths::SHARED_ENUM . 'languages.php';
@@ -72,6 +73,7 @@ use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache_page;
 use Zukunft\ZukunftCom\main\php\cfg\helper\type_object;
 use Zukunft\ZukunftCom\main\php\cfg\import\import;
 use Zukunft\ZukunftCom\main\php\cfg\import\import_file;
+use Zukunft\ZukunftCom\main\php\cfg\import\import_v002_file;
 use Zukunft\ZukunftCom\main\php\cfg\import\import_v002_files;
 use Zukunft\ZukunftCom\main\php\cfg\ref\source;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_link_named;
@@ -105,6 +107,8 @@ use Zukunft\ZukunftCom\test\php\const\files as test_files;
 
 class import_write_tests
 {
+    // the environment variable with the home folder of the developer
+    const string ENV_HOME = 'HOME';
     // the type of the phraseData answer e.g. of the export of the calculator editor, which is no import data
     const string EXPORT_TYPE = 'phraseData';
     // a cached answer of the config api, which only needs to be found again
@@ -468,6 +472,34 @@ class import_write_tests
     }
 
     /**
+     * set the new passwords of the users of the 0.0.2 sample, so that the developer can log in as one of them; called as
+     * the last step of a run, because the change log rows would else shift the ids of the expected files of the tests on
+     * a computer with the csv; without the csv e.g. in an install these users have no password
+     *
+     * @param test_cleanup $t the test environment
+     * @return void
+     */
+    function run_v002_user_hash(test_cleanup $t): void
+    {
+        $file = getenv(self::ENV_HOME) . DIRECTORY_SEPARATOR . test_files::IMPORT_V002_USER_HASH;
+        if (is_readable($file)) {
+            $t->subheader('db write passwords of the 0.0.2 sample');
+            $names = array_column(new convert_v002_sample()->sample_users(), json_fields::NAME);
+            $ivf = new import_v002_files();
+            $rows = $ivf->user_hashes(file_get_contents($file));
+            // the csv of the prod install may have more users than the sample
+            foreach (array_filter($rows, fn(array $row) => in_array($row[0], $names, true)) as [$usr_name, $pw_hash]) {
+                $test_name = 'the new password of ' . $usr_name . ' is set';
+                $problem = $ivf->save_user_hash(
+                    $usr_name, $pw_hash, test_paths::IMPORT_V002, new user_message(user::system()));
+                $t->assert($test_name, $problem, '', $t::TIMEOUT_LIMIT_DB);
+            }
+        } else {
+            $t->subheader('the users of the 0.0.2 sample have no password, because ' . $file . ' cannot be read');
+        }
+    }
+
+    /**
      * check the imported user of the 0.0.2 sample and import its data json as this user
      *
      * @param test_cleanup $t the test environment with the system user
@@ -498,11 +530,12 @@ class import_write_tests
     private function assert_v002_data_import(test_cleanup $t, string $file, user $usr): void
     {
         $json = json_decode(file_get_contents($file), true) ?? [];
+        $json = new import_v002_file()->converted_from_db($json, $usr, new user_message($usr));
         $wrd_names = array_column($json[json_fields::WORDS] ?? [], json_fields::NAME);
         $new_names = array_values(array_filter($wrd_names, fn(string $nam) => $this->word_id($nam, $usr) == 0));
         $test_name = '... and imports its data ' . basename($file) . ' as this user';
         $imp_msg = new user_message($usr);
-        $imported = new import_file()->json_file($file, $usr, $imp_msg, false);
+        $imported = new import_v002_file()->json_file($file, $usr, $imp_msg, false);
         $max_sec = max($t::TIMEOUT_LIMIT_IMPORT, $this->v002_objects($json) * self::V002_IMPORT_SEC_PER_OBJECT);
         $t->assert($test_name, $imported, true, $max_sec, $imp_msg->all_message_text());
         $test_name = '... and owns each word of it that has not existed before';

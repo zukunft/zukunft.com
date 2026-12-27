@@ -711,6 +711,11 @@ class system_view_ui_tests
         $expected_msg = msg_id::PASSWORD_WRONG->value;
         $test_name = 'login page notification contains password wrong message';
         $t->assert_text_contains($test_name, $login_html, $expected_msg);
+        $test_name = '... and the hint for the users of the previous version';
+        $upgrade_hint = $mtr->txt(msg_id::LOGIN_FAILED_UPGRADE_HINT);
+        $t->assert_text_contains($test_name, $login_html, $upgrade_hint);
+        $test_name = '... which another message does not have';
+        $t->assert_text_not_contains($test_name, $ui->user_msg_html($request_msg), $upgrade_hint);
         // the label of a login field is linked to the field, so a click on the label focuses the field
         $test_name = 'login page links the username label to its field';
         $t->assert_text_contains($test_name, $login_html, 'for="username_or_email"');

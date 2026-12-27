@@ -975,7 +975,7 @@ class user extends db_id_object_non_sandbox
 
     /**
      * set the password has directly
-     * should only be called for internal system testing
+     * should only be called for internal system testing and by import_v002_files::save_user_hash
      *
      * @param string $pw_hash the password already hashed
      * @return void
@@ -1022,8 +1022,22 @@ class user extends db_id_object_non_sandbox
         $now = $this->db_now ?? new DateTime();
         $stored = $this->activation_key ?? '';
         $unexpired = $this->activation_timeout !== null && $this->activation_timeout > $now;
-        $result = $stored !== '' && $unexpired;
+        // a key logs in without the password, so a user who can never log in has no active key
+        $result = $stored !== '' && $unexpired && $this->can_login();
         return $result;
+    }
+
+    /**
+     * the second line of defence for the system users, which have no password: even with a password or a key they never
+     * log in by the login view, the activation link or the password reset; http/server_admin.php does not use it,
+     * because it has its own passwords in the .env and its own ip filter
+     *
+     * @return bool false for a system user by the name and for each profile above the admin
+     */
+    function can_login(): bool
+    {
+        return (!users::is_system_name($this->name ?? '')
+            and ($this->profile_id ?? 0) <= user_profiles::ADMIN_ID);
     }
 
     /**
@@ -1043,6 +1057,24 @@ class user extends db_id_object_non_sandbox
     }
 
     /**
+     * the import of the users of 0.0.2 has no passwords (bin/import_v0.0.2.php) and every other user with an email has
+     * one since the signup, except the system users, which have a code id and never log in
+     *
+     * @param string $usr_name the username as typed by the user
+     * @param string $usr_mail the email as typed by the user, because only the name and the email together confirm to
+     *                         the visitor that the account exists (user enumeration)
+     * @return bool true if this is most likely a user of 0.0.2 who has not yet reset the password
+     */
+    function is_password_not_moved(string $usr_name, string $usr_mail): bool
+    {
+        return ($this->has_db_id()
+            and $usr_name != '' and $usr_name === $this->name
+            and $usr_mail != '' and strcasecmp($usr_mail, $this->email ?? '') == 0
+            and ($this->get_password() ?? '') == ''
+            and ($this->get_code_id() ?? '') == '');
+    }
+
+    /**
      * verify the credentials; the session of the browser is started by the caller
      * (frontend::start_user_session), like after the signup and the activation
      *
@@ -1058,7 +1090,9 @@ class user extends db_id_object_non_sandbox
         // response time does not reveal whether the user exists (timing oracle); the result is stored
         // first so the '||' below cannot short-circuit the verify away for an unknown user
         $pw_hash = $this->get_password() ?? self::DUMMY_PW_HASH;
-        $pw_ok = password_verify($pw, $pw_hash);
+        // the password of the dummy hash never logs in a user without a password
+        // and a system user is refused after the verify, so that the response time does not reveal it
+        $pw_ok = (password_verify($pw, $pw_hash) and $this->get_password() !== null and $this->can_login());
         // report the same generic message for an unknown user and for a wrong password, so the login
         // does not confirm which usernames or emails exist (user enumeration)
         if (!$this->has_db_id() || !$pw_ok) {
@@ -1629,6 +1663,23 @@ class user extends db_id_object_non_sandbox
 
     /**
      * public only for the unit test
+     * @param sql_creator $sc with the target db_type set
+     * @param string $code_id the code id of the user
+     * @return sql_par the sql to load a user without the fields that the read user of the database cannot read
+     */
+    function load_sql_by_code_id_without_critical(sql_creator $sc, string $code_id): sql_par
+    {
+        $qp = $this->load_sql($sc, 'code_id_without_critical');
+        $sc->set_fields(array_values(array_diff(user_db::FLD_NAMES, user_db::FLD_NAMES_CRITICAL)));
+        $sc->add_where(fields::FLD_CODE_ID, $code_id);
+        $qp->sql = $sc->sql();
+        $qp->par = $sc->get_par();
+
+        return $qp;
+    }
+
+    /**
+     * public only for the unit test
      * @param string $ip the ip of the request
      * @return sql_par the sql to get the ids of the users with the ip, only for postgres (db_grants_read.sql)
      */
@@ -1922,6 +1973,10 @@ class user extends db_id_object_non_sandbox
         if ($this->id <= 0 and $result == '') {
             $this->load_frontend_visitor($msg);
         }
+        // e.g. a page opened with http://localhost/ or by bin/pod_check.php adds no user "::1"
+        if ($this->id <= 0 and $result == '' and !$from_cli and server_guard::from_own_pod()) {
+            $this->load_pod_visitor($msg);
+        }
         if ($this->id <= 0 and $result == '') {
             // else use the IP address (for testing don't overwrite any testing ip)
             log_debug('load by ip addr ' . $this->ip_addr);
@@ -1984,6 +2039,41 @@ class user extends db_id_object_non_sandbox
     }
 
     /**
+     * use the fixed user localhost of users.json for a request without login of the pod itself; without this user, e.g.
+     * on a pod of an earlier setup, get() continues with the anonymous user of the ip
+     *
+     * @param user_message $msg to report a failed load
+     * @return void
+     */
+    private function load_pod_visitor(user_message $msg): void
+    {
+        global $db_con;
+
+        $req_ip = $this->ip_addr;
+        // never by a fixed database id, which can be e.g. an admin on a pod of an earlier setup, and without the critical
+        // fields, so that the request keeps the read user of the database until its first write
+        $qp = $this->load_sql_by_code_id_without_critical($db_con->sql_creator(), users::LOCALHOST_CODE_ID);
+        $this->load_row($qp, $msg);
+        $this->has_critical = false;
+        if (!$this->is_pod_visitor()) {
+            $this->reset();
+            $this->profile_id = user_profiles::NORMAL_ID;
+        }
+        $this->ip_addr = $req_ip;
+    }
+
+    /**
+     * @return bool true if this is the user localhost with only the rights of an anonymous user, so that a changed
+     *              profile never gives a request without login more rights
+     */
+    function is_pod_visitor(): bool
+    {
+        return ($this->id > 0
+            and $this->code_id === users::LOCALHOST_CODE_ID
+            and $this->profile_id == user_profiles::NORMAL_ID);
+    }
+
+    /**
      * continue as the anonymous user of the ip after the row found by the ip has been dropped, because it has a
      * login e.g. the local admin: the anonymous user has its own row with the ip as its name, which is used as it
      * is, because save_user refuses a new copy of it as the change of a foreign row; without such a row get() adds it
@@ -1996,7 +2086,8 @@ class user extends db_id_object_non_sandbox
     {
         $this->reset();
         $this->load_by_name($req_ip, $msg);
-        if (!$this->is_anonymous_of($req_ip)) {
+        // the ip "localhost" e.g. of SERVER_ADMIN_IP is the name of the fixed visitor, so no second user can have it
+        if (!$this->is_anonymous_of($req_ip) and !$this->is_pod_visitor()) {
             $this->reset();
             $this->ip_addr = $req_ip;
             // reset clears the profile that the constructor gives a new user, and the profile

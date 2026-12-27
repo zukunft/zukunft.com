@@ -524,10 +524,16 @@
       "to": "sovereign"
     },
     {
-      "name": "sovereign wealth fund",
+      "name": "wealth fund",
       "from": "fund",
       "verb": "of",
-      "to": "sovereign wealth",
+      "to": "wealth"
+    },
+    {
+      "name": "sovereign wealth fund",
+      "from": "wealth fund",
+      "verb": "kind of",
+      "to": "sovereign",
       "description": "a state-owned investment fund that invests in real and financial assets, often funded by commodity revenue.",
       "refs": [
         {

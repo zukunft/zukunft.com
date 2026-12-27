@@ -139,6 +139,11 @@ that changes the pod it writes the start pages e.g. `index_de.html` and the shor
 e.g. `/pv` of the pinned views with the ids of the new database (`script/server_admin.sh
 update-pinned-pages`); a program update via the server admin page writes them again. `script/install.sh` does the same steps on the server itself.
 
+Before these pages it imports the users and the data of 0.0.2 from the folder `zukunft_v002_dir` of the computer that runs
+ansible, by default `~/zukunft_0_0_2_data` ([upgrade from 0.0.2](../../docs/install.md#upgrade-from-002)). An error of this
+import is counted and does not stop the install; add `--tags zukunft_import_v002` to the command above to repeat only the
+import.
+
 Every run, also on prod and without `zukunft_initial_install`, ends with `test/test_installation.php`, which checks
 the installed pod without a change of its database: the pinned ids and the rows with a code id, the unit tests and
 the database read tests that need no test row, and then with `bin/pod_check.php` of `zukunft_this_url`, which calls

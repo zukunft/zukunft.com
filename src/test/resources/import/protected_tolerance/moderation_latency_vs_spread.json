@@ -129,7 +129,7 @@
     {
       "name": "minute",
       "description": "SI-accepted unit of time, 60 seconds",
-      "type": "measure",
+      "type": "measure_unit",
       "refs": [
         {
           "name": "Minute",
@@ -140,7 +140,7 @@
     {
       "name": "hour",
       "description": "unit of time, 60 minutes",
-      "type": "measure",
+      "type": "measure_unit",
       "refs": [
         {
           "name": "Hour",
@@ -151,7 +151,7 @@
     {
       "name": "day",
       "description": "unit of time, 24 hours",
-      "type": "measure",
+      "type": "measure_unit",
       "refs": [
         {
           "name": "Day",
@@ -162,7 +162,7 @@
     {
       "name": "percent",
       "description": "one hundredth; a value tagged with percent is stored as the decimal ratio",
-      "type": "measure",
+      "type": "percent",
       "refs": [
         {
           "name": "Percentage",
@@ -173,7 +173,7 @@
     {
       "name": "count",
       "description": "the number of items",
-      "type": "measure"
+      "type": "measure_unit"
     },
     {
       "name": "share",
@@ -1118,7 +1118,7 @@
       "description": "the time between a post and the publication of the fact-checking article that debunks it"
     },
     {
-      "name": "response time",
+      "name": "note response time",
       "from": "time",
       "verb": "of",
       "to": "response",
@@ -1394,10 +1394,10 @@
     {
       "name": "latency to half-life ratio formula",
       "description": "the median response time of a community note divided by the repost half-life of the misleading posts; above one the note arrives after more than half of the spread",
-      "expression": "\"latency to half-life ratio\" = \"response time\" / \"repost half-life\"",
-      "latex": "\\text{latency to half-life ratio} = \\frac{\\text{response time}}{\\text{repost half-life}}",
+      "expression": "\"latency to half-life ratio\" = \"note response time\" / \"repost half-life\"",
+      "latex": "\\text{latency to half-life ratio} = \\frac{\\text{note response time}}{\\text{repost half-life}}",
       "assigned": [
-        "response time",
+        "note response time",
         "repost half-life"
       ]
     },
@@ -1728,7 +1728,7 @@
         "community note",
         "X (platform)",
         "2022 to 2024",
-        "response time",
+        "note response time",
         "mean",
         "hour"
       ],
@@ -1741,7 +1741,7 @@
         "community note",
         "X (platform)",
         "2022 to 2024",
-        "response time",
+        "note response time",
         "median",
         "hour"
       ],
@@ -2342,7 +2342,7 @@
         "community note",
         "X (platform)",
         "2022 to 2024",
-        "response time",
+        "note response time",
         "median",
         "hour",
         "misleading post",
