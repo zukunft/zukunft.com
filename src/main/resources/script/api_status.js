@@ -46,7 +46,13 @@ var apiStatus = apiStatus || (function () {
     /* the status line as the text of the page e.g. "db_read (3 sec)" */
     function statusText(line) {
         const texts = JSON.parse(document.getElementById(TEXTS_ID)?.textContent || "{}");
-        const status = JSON.parse(line)[STATUS_FIELD] || {};
+        let parsed = {};
+        try {
+            parsed = JSON.parse(line);
+        } catch (e) {
+            parsed = {};
+        }
+        const status = parsed[STATUS_FIELD] || {};
         return String(status[STATUS_STEP] || "") + " (" + Number(status[STATUS_SEC] || 0) + " " + (texts[SECONDS] || "") + ")";
     }
 
