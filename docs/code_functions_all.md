@@ -6587,7 +6587,7 @@
     \-- is_delete
         \-- sql_type_list - @return bool true if a delete sql statement should be created
     \-- is_select
-        \-- sql_type_list - @return bool true if a delete sql statement should be created
+        \-- sql_type_list - @return bool true if a select sql statement should be created
 \-- info for value table selection
     \-- is_most
         \-- sql_type_list - @return bool true to select the table for values and results linked to an average number of 

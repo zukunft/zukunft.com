@@ -2184,11 +2184,13 @@ class user extends db_id_object_non_sandbox
      */
 
     /**
-     * true if the login user is in general allowed to insert anything in this user
+     * true if the login user is in general allowed to insert anything in this user;
+     * the profile of a new user is already capped to what the requester may set (see enforce_critical_fields
+     * in save_user), so a normal requester cannot add a user with a higher profile by this check
      * TODO Prio 2 review and add mor profiles
      *
      * @param user $usr_req the user who has request the user adding
-     * @return bool true if the logged-in user is the user itself or an admin
+     * @return bool true for an admin, system or normal requester or if the added user has the normal profile
      */
     function can_add(user $usr_req): bool
     {

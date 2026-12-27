@@ -131,7 +131,7 @@ component_link_type: $cmp_lnk_typ, $lnk_typ_ui
 component_list: $add_lst, $cmp_lst, $cmp_lst_empty, $db_lst, $db_lst_all, $lst, $phr_lst, $wrd_lst
 component_type: $cmp_typ
 component_type_list: $cmp_lst
-config: $cfg, $cfg_all, $cfg_db, $cfg_digits, $cfg_high, $cfg_none, $cfg_sys, $conf, $start_cfg, $sys_cfg
+config: $cfg, $cfg_all, $cfg_dark, $cfg_db, $cfg_digits, $cfg_high, $cfg_none, $cfg_sys, $conf, $start_cfg, $sys_cfg
 controller: $ctrl
 convert_v002_sample: $smp
 csv_table_diff: $ctd

@@ -547,11 +547,12 @@ class install_steps_tests
     const array APT_GET_OPTIONS = ['C.UTF-8 ', '-o APT::Get::HideAutoRemove=1'];
     // uninstall.sh with all its paths in the temp folder and with commands that only write their parameters; the file
     // dpkg has the installed packages, postgresql needs postgresql-17, FOREIGN is a package that apt would remove too
-    // and SQL_EXIT the exit code of a sql command
+    // SQL_EXIT the exit code of a sql command and APACHE_ACTIVE if an apache runs after the uninstall of the packages
     const string UNINSTALL_STUBS = 'source "$1"; shift; FOLDER=$PWD; STATE_DIR=$PWD/state' . "\n"
         . 'PACKAGES_FILE=$STATE_DIR/installed_packages; POD_FILE=$STATE_DIR/installed_pod; LOG_DIR=$PWD/log' . "\n"
         . 'DB_SETUP_ENV=$PWD/etc/db_setup.env; APACHE_CONF=$PWD/zukunft.conf; CONFIG_FILES=("$APACHE_CONF")' . "\n"
-        . 'systemctl() { :; }; a2disconf() { echo "a2disconf $*"; }; git() { :; }; mariadb() { return 1; }' . "\n"
+        . 'systemctl() { [[ "$1" != is-active || -n "$APACHE_ACTIVE" ]]; }; apache2ctl() { :; };'
+        . ' a2disconf() { echo "a2disconf $*"; }; git() { :; }; mariadb() { return 1; }' . "\n"
         . 'dpkg-query() { sed "s/^/ii  /" "$FOLDER/dpkg"; }' . "\n"
         . 'apt-cache() { printf "%s\n" "${@:5}"; case "$*" in *postgresql*) echo postgresql-17 ;; esac; }' . "\n"
         . 'apt-get() { if [[ "$1" == "-s" ]]; then printf "Remv %s [1]\n" "${@:3}" $FOREIGN; else'
@@ -563,6 +564,8 @@ class install_steps_tests
     // git and sudo have been there before; the list also has a package that the admin has removed since
     const array UNINSTALL_DPKG = ['apache2', 'git', 'php-cli', 'postgresql', 'postgresql-17', 'sudo'];
     const array UNINSTALL_LIST = ['apache2', 'php-cli', 'php-zip', 'postgresql', 'postgresql-17'];
+    // the list of an install on a server that has had its apache before
+    const array UNINSTALL_LIST_NO_APACHE = ['php-cli', 'php-zip', 'postgresql', 'postgresql-17'];
     const array UNINSTALL_DPKG_DATA_KEPT = ['git', 'postgresql', 'postgresql-17', 'sudo'];
     const array UNINSTALL_DPKG_BEFORE = ['git', 'sudo'];
     const string UNINSTALL_WITH_DATA = '--with-data';
@@ -2033,6 +2036,23 @@ class install_steps_tests
         $t->assert($test_name, file_exists($folder . self::WWW_PAGE), true);
         $this->remove_folder($folder);
 
+        // e.g. the default site of an apache that was there before the install needs its web root for the reload
+        $test_name = 'an apache that was there before gets back an empty web root';
+        $folder = $this->uninstall_folder();
+        file_put_contents($folder . 'state/installed_packages', implode("\n", self::UNINSTALL_LIST_NO_APACHE) . "\n");
+        $this->uninstall($folder, [], self::UNINSTALL_YES, 'APACHE_ACTIVE=1');
+        $t->assert($test_name, $this->uninstall_left($folder), ['.env', 'etc/db_setup.env', 'html']);
+        $test_name = '... without the program';
+        $t->assert($test_name, file_exists($folder . self::WWW_PAGE), false);
+        $this->remove_folder($folder);
+        // negative: a stopped apache reads no web root
+        $test_name = '... but not if the apache is stopped';
+        $folder = $this->uninstall_folder();
+        file_put_contents($folder . 'state/installed_packages', implode("\n", self::UNINSTALL_LIST_NO_APACHE) . "\n");
+        $this->uninstall($folder, [], self::UNINSTALL_YES);
+        $t->assert($test_name, $this->uninstall_left($folder), ['.env', 'etc/db_setup.env']);
+        $this->remove_folder($folder);
+
         // e.g. on the computer that has installed another server with ansible
         $test_name = 'without a pod the uninstall removes the log of the install';
         $folder = $this->uninstall_folder();
@@ -2126,7 +2146,7 @@ class install_steps_tests
     private function uninstall(string $folder, array $arguments, string $answer, string $setting = ''): array
     {
         // not by the pipe of run_bash, because the script may stop before it reads the answer
-        $code = 'FOREIGN=; SQL_EXIT=0; ANSWER=' . escapeshellarg(trim($answer)) . '; ' . $setting . "\n"
+        $code = 'FOREIGN=; SQL_EXIT=0; APACHE_ACTIVE=; ANSWER=' . escapeshellarg(trim($answer)) . '; ' . $setting . "\n"
             . self::UNINSTALL_STUBS;
         return $this->run_bash($folder, ['-c', $code, 'bash', test_files::UNINSTALL_SCRIPT, ...$arguments]);
     }

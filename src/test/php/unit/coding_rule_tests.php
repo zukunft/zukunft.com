@@ -435,6 +435,15 @@ class coding_rule_tests
         $test_name = '... and a quoted name is not counted as a call either';
         $t->assert_key_not_exists($test_name, 'reset', $cnt_lst);
 
+        // the modifier of a function can be on the line before, which must not make a private function public
+        $test_name = 'a function with the private modifier on the line before is not listed as public';
+        $fnc_lst = $cov->public_functions(["    private\n", "    function db_insert(): void\n", "    function save(): bool\n"]);
+        $t->assert($test_name, $fnc_lst, ['save']);
+        // negative: a line with other code before the function does not hide it
+        $test_name = '... but a function after a line with other code stays public';
+        $fnc_lst = $cov->public_functions(["    private int \$id = 0;\n", "    function load(): void\n"]);
+        $t->assert($test_name, $fnc_lst, ['load']);
+
         // the report lists the functions without any test before the functions with too few tests
         $test_name = 'a function without a test call is listed as without any test';
         $cls_lst = ['word' => ['load', 'save']];

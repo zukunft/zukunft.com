@@ -204,7 +204,7 @@ class phrase_list_tests
         $phr_lst = $t_phr->years();
         $phr_lst->add($t_wrd->word_2022()->phrase());
         $fix_now = new DateTime(test_const::DUMMY_DATETIME);
-        $msg = new user_message();
+        $msg = new user_message($t->usr1);
         $phr = $phr_lst->best_matching_time($t_wrd->word_year()->phrase(), $msg, $fix_now);
         $t->assert($test_name, $phr?->name(), $t_wrd->word_2022()->name());
         // negative: a phrase that only contains the year in its name is no time phrase
@@ -266,6 +266,90 @@ class phrase_list_tests
         $phr_lst->add($this->get_phrase($t, 0, word_names::PI));
         $t->assert($test_name, $phr_lst->id_lst(), []);
 
+        // e.g. the values of a result are only loaded for a list with phrases
+        $test_name = 'empty';
+        $is_empty = $t_phr->list_empty()->empty();
+        $t->assert_true($test_name, $is_empty);
+
+        // negative: a list with phrases is not empty
+        $test_name = 'empty of a filled list';
+        $is_empty = $t_phr->phrase_list()->empty();
+        $t->assert_false($test_name, $is_empty);
+
+        // the result id of phrases with ids of up to 16 bit is an integer key
+        $test_name = 'prime_only';
+        $is_prime = $t_phr->phrase_list_prime()->prime_only();
+        $t->assert_true($test_name, $is_prime);
+
+        // negative: one phrase id that needs more than 16 bit
+        $test_name = 'prime_only with a big id';
+        $is_prime = $t_phr->phrase_list_16()->prime_only();
+        $t->assert_false($test_name, $is_prime);
+
+        // the year is the time phrase e.g. the word "2022" and not the triple "2022 (year)" without phrase type
+        $test_name = 'get_year';
+        $phr_lst = $t_phr->years();
+        $phr_lst->add($t_wrd->word_2022()->phrase());
+        $year = $phr_lst->get_year(word_names::YEAR_2022);
+        $year_name = $year?->name();
+        $t->assert($test_name, $year_name, word_names::YEAR_2022);
+
+        // negative: a phrase that only contains the year in its name is no time phrase
+        $test_name = 'get_year without a time phrase';
+        $phr_lst = $t_phr->years();
+        $year = $phr_lst->get_year(word_names::YEAR_2022);
+        $year_name = $year?->name();
+        $t->assert_null($test_name, $year_name);
+
+        // e.g. the import of a wikipedia table gets the symbols by their type; "one" is a hidden scaling
+        $test_name = 'get_names_by_type';
+        $phr_lst = $t_phr->phrase_list_long();
+        $scl_names = $phr_lst->get_names_by_type(phrase_type_shared::SCALING);
+        $t->assert($test_name, $scl_names, [word_names::MIO_SHORT]);
+
+        // negative: a type that no phrase of the list has selects no name
+        $test_name = 'get_names_by_type without the type';
+        $msr_names = $phr_lst->get_names_by_type(phrase_type_shared::MEASURE);
+        $t->assert($test_name, $msr_names, []);
+
+        // the words of a phrase list are the phrases that are no triple
+        $test_name = 'words';
+        $phr_lst = $t_phr->phrase_list();
+        $wrd_names = $phr_lst->words()->names();
+        $t->assert($test_name, $wrd_names, [word_names::MATH, word_names::CONST_NAME, word_names::PI]);
+
+        // negative: a list of triples has no word
+        $test_name = 'words of a triple list';
+        $trp_only_lst = $t_phr->phrase_list_math_const();
+        $wrd_names = $trp_only_lst->words()->names();
+        $t->assert($test_name, $wrd_names, []);
+
+        // the triples of a phrase list are the phrases that are no word, each added by its name
+        $test_name = 'triples_by_name';
+        $phr_lst = $t_phr->phrase_list();
+        $trp_names = $phr_lst->triples_by_name()->names();
+        $t->assert($test_name, $trp_names, [triple_names::MATH_CONST, triple_names::PI_SYMBOL_NAME]);
+
+        // negative: a list of words has no triple
+        $test_name = 'triples_by_name of a word list';
+        $wrd_only_lst = $t_phr->phrase_list_const();
+        $trp_names = $wrd_only_lst->triples_by_name()->names();
+        $t->assert($test_name, $trp_names, []);
+
+        // the time words are e.g. removed from a phrase list to get the phrases without time
+        $test_name = 'time_word_list';
+        $phr_lst = $t_phr->zh_inhabitants_2020();
+        $time_names = $phr_lst->time_word_list($msg)->names();
+        $t->assert($test_name, $time_names, [word_names::YEAR_2020]);
+        $msg->reset();
+
+        // negative: a list without a time word
+        $test_name = 'time_word_list without time';
+        $phr_lst = $t_phr->phrase_list();
+        $time_names = $phr_lst->time_word_list($msg)->names();
+        $t->assert($test_name, $time_names, []);
+        $msg->reset();
+
 
         $t->subheader($ts . 'remove_terms');
 
@@ -292,6 +376,80 @@ class phrase_list_tests
         $phr_lst->remove_terms($del_lst);
         $t->assert($test_name, $phr_lst->count(), 2);
 
+        $t->subheader($ts . 'modify');
+
+        // a triple of the given list that is not yet in the phrase list is added
+        $test_name = 'add_trp_lst';
+        $phr_lst = $t_phr->phrase_list_const();
+        $added = $phr_lst->add_trp_lst($t_trp->triple_list_one());
+        $t->assert_true($test_name, $added);
+        $test_name = '... and the triple is in the list';
+        $phr_names = $phr_lst->names();
+        $t->assert($test_name, $phr_names, [word_names::CONST_NAME, triple_names::PI_SYMBOL_NAME]);
+
+        // negative: a triple that is already in the list is not added again
+        $test_name = 'add_trp_lst of a triple in the list';
+        $phr_lst = $t_phr->phrase_list();
+        $added = $phr_lst->add_trp_lst($t_trp->triple_list_one());
+        $t->assert_false($test_name, $added);
+
+        // only the phrases that are also in the filter are kept e.g. the differentiators of interest
+        $test_name = 'del_list';
+        $phr_lst = $t_phr->phrase_list();
+        $flt_lst = $t_phr->phrase_list_small();
+        $kept_names = $phr_lst->del_list($flt_lst)->names();
+        $t->assert($test_name, $kept_names, [word_names::PI, triple_names::MATH_CONST]);
+
+        // negative: a filter without a phrase of the list keeps no phrase
+        $test_name = 'del_list without a common phrase';
+        $phr_lst = $t_phr->phrase_list();
+        $flt_lst = $t_phr->phrase_list_cities();
+        $kept_names = $phr_lst->del_list($flt_lst)->names();
+        $t->assert($test_name, $kept_names, []);
+
+        // e.g. the export selects the phrases that the exported values use by their ids
+        $test_name = 'filter_by_ids';
+        $phr_lst = $t_phr->phrase_list();
+        $phr_ids = new phr_ids([word_names::PI_ID, -triple_names::MATH_CONST_ID]);
+        $kept_names = $phr_lst->filter_by_ids($phr_ids)->names();
+        $t->assert($test_name, $kept_names, [word_names::PI, triple_names::MATH_CONST]);
+
+        // negative: an empty id list selects no phrase
+        $test_name = 'filter_by_ids without ids';
+        $kept_names = $phr_lst->filter_by_ids(new phr_ids([]))->names();
+        $t->assert($test_name, $kept_names, []);
+
+        // the phrases of the given list are removed from this list
+        $test_name = 'not_in';
+        $phr_lst = $t_phr->phrase_list();
+        $phr_lst->not_in($t_phr->phrase_list_small());
+        $rest_names = $phr_lst->names();
+        $t->assert($test_name, $rest_names, [word_names::MATH, word_names::CONST_NAME, triple_names::PI_SYMBOL_NAME]);
+
+        // negative: a list without a phrase of this list removes nothing
+        $test_name = 'not_in without a common phrase';
+        $phr_lst = $t_phr->phrase_list();
+        $phr_lst->not_in($t_phr->phrase_list_cities());
+        $rest_names = $phr_lst->names();
+        $all_names = [word_names::MATH, word_names::CONST_NAME, word_names::PI,
+            triple_names::MATH_CONST, triple_names::PI_SYMBOL_NAME];
+        $t->assert($test_name, $rest_names, $all_names);
+
+        // the phrases of the given list are added to a copy of this list
+        $test_name = 'concat_unique';
+        $phr_lst = $t_phr->phrase_list_const();
+        $cmb_names = $phr_lst->concat_unique($t_phr->phrase_list_small())->names();
+        $t->assert($test_name, $cmb_names, [word_names::CONST_NAME, word_names::PI, triple_names::MATH_CONST]);
+        $test_name = '... without changing this list';
+        $own_names = $phr_lst->names();
+        $t->assert($test_name, $own_names, [word_names::CONST_NAME]);
+
+        // negative: a phrase that is already in this list is not added a second time
+        $test_name = 'concat_unique of phrases that are in the list';
+        $phr_lst = $t_phr->phrase_list();
+        $cmb_names = $phr_lst->concat_unique($t_phr->phrase_list_small())->names();
+        $t->assert($test_name, $cmb_names, $all_names);
+
         $t->subheader($ts . 'sort');
 
         // a triple has a negative phrase id, so it comes before the words
@@ -314,6 +472,21 @@ class phrase_list_tests
         $test_name = 'sort by id in reverse order of an empty list gives an empty list';
         $sorted_ids = $empty_lst->sort_rev_by_id($msg)->obj_id_lst();
         $t->assert($test_name, $sorted_ids, []);
+        $msg->reset();
+
+        // the phrases sorted by name e.g. "one" behind "inhabitants" although it has been added first
+        $test_name = 'name_sort';
+        $phr_lst = $t_phr->phrase_list_one();
+        $sorted = $phr_lst->name_sort($msg);
+        $sorted_names = array_map(fn($phr) => $phr->name(), $sorted);
+        $t->assert($test_name, $sorted_names, [word_names::INHABITANTS, word_names::ONE]);
+        $msg->reset();
+
+        // negative: an empty list gives no phrase
+        $test_name = 'name_sort of an empty list';
+        $empty_lst = $t_phr->list_empty();
+        $sorted = $empty_lst->name_sort($msg);
+        $t->assert($test_name, $sorted, []);
         $msg->reset();
 
 
@@ -749,6 +922,27 @@ class phrase_list_tests
         // the phrases of an import have no id yet, so they are added to the list by their name
         $test_name = 'both names of the import are in the phrase list';
         $t->assert($test_name, $phr_lst->count(), 2);
+
+        // e.g. the context of a wikipedia table names the phrases that the conversion assumes, for the user of the message
+        $test_name = 'the words of an import context are mapped';
+        $phr_lst = $t_phr->list_empty();
+        $ctx = [json_fields::WORDS => [[json_fields::NAME => word_names::MATH], [json_fields::NAME => word_names::CONST_NAME]]];
+        $mapped = $phr_lst->import_context($ctx, $msg);
+        $t->assert_true($test_name, $mapped);
+        $test_name = '... and are in the phrase list';
+        $ctx_names = $phr_lst->names();
+        $t->assert($test_name, $ctx_names, [word_names::MATH, word_names::CONST_NAME]);
+        $msg->reset();
+
+        // negative: a word without name is reported, because the context would silently miss one phrase;
+        // the plural shows that the message names the json part of the word
+        $test_name = 'a word without name in an import context is reported';
+        $phr_lst = $t_phr->list_empty();
+        $ctx = [json_fields::WORDS => [
+            [json_fields::NAME => word_names::MATH],
+            [json_fields::NAME => '', json_fields::PLURAL => word_names::MATH_PLURAL]]];
+        $phr_lst->import_context($ctx, $msg);
+        $t->assert_msg_false($test_name, $msg, word_names::MATH_PLURAL);
 
         // the add updates the name hash table without a rebuild, so it must add the plural like the rebuild
         $test_name = 'a word added to a phrase list is found by its plural';

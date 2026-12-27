@@ -46,9 +46,16 @@ include_once html_paths::REF . 'ref.php';
 include_once test_paths::CONST . 'files.php';
 include_once test_paths::UTILS . 'headless_browser.php';
 include_once paths::SHARED_CONST . 'users.php';
+include_once paths::SHARED_CONST . 'views.php';
 include_once paths::SHARED_CONST_FIELDS . 'fields.php';
 include_once paths::SHARED_CONST_FIELDS . 'word_fields.php';
+include_once paths::SHARED_ENUM . 'change_log_actions.php';
+include_once paths::SHARED_ENUM . 'chart_types.php';
 include_once paths::SHARED_ENUM . 'messages.php';
+include_once paths::SHARED_ENUM . 'table_forms.php';
+include_once paths::SHARED_ENUM . 'table_orders.php';
+include_once test_paths::CONST . 'triple_names.php';
+include_once test_paths::CONST . 'word_names.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\component\component;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_field_type;
@@ -70,15 +77,22 @@ use Zukunft\ZukunftCom\main\php\shared\const\fields\fields;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\group_fields;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\word_fields;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
+use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
+use Zukunft\ZukunftCom\main\php\shared\enum\change_log_actions;
 use Zukunft\ZukunftCom\main\php\shared\enum\change_tables;
+use Zukunft\ZukunftCom\main\php\shared\enum\chart_types;
 use Zukunft\ZukunftCom\main\php\shared\enum\language_codes;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
+use Zukunft\ZukunftCom\main\php\shared\enum\table_forms;
+use Zukunft\ZukunftCom\main\php\shared\enum\table_orders;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\web\ref\ref as ref_ui;
 use Zukunft\ZukunftCom\main\php\web\verb\verb as verb_ui;
+use Zukunft\ZukunftCom\test\php\const\triple_names;
+use Zukunft\ZukunftCom\test\php\const\word_names;
 use Zukunft\ZukunftCom\test\php\utils\headless_browser;
 use Zukunft\ZukunftCom\test\php\create\test_const;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
@@ -1171,6 +1185,16 @@ class lib_tests
         $result = $lib->csv_field(null);
         $t->assert($test_name, $result, '');
 
+        // a text that a spreadsheet would run as a formula is marked as text
+        $test_name = 'csv_text marks a formula';
+        $result = $lib->csv_text([['=1+2', 'a,b']]);
+        $t->assert($test_name, $result, "'=1+2,\"a,b\"\n");
+
+        // negative: a negative number is no formula and stays a number
+        $test_name = 'csv_text keeps a negative number';
+        $result = $lib->csv_text([['-5', 'x']]);
+        $t->assert($test_name, $result, "-5,x\n");
+
         // dots and slashes are removed and commas replaced
         $test_name = 'str_to_file';
         $result = $lib->str_to_file('a.b/c,d');
@@ -2183,6 +2207,29 @@ class lib_tests
         $result = $lib->trim_json($json_compact);
         $t->assert($test_name, $result, $json_compact);
 
+        // the spaces between the json tokens are removed
+        $test_name = 'compact_json_text removes the spaces';
+        $result = $lib->compact_json_text('{ "a": [ 1, 2 ] }');
+        $t->assert($test_name, $result, '{"a":[1,2]}');
+
+        // negative: a space and an escaped quote within a json string are kept
+        $test_name = 'compact_json_text keeps the text of a string';
+        $json_text = '{"a":"x \" y"}';
+        $result = $lib->compact_json_text($json_text);
+        $t->assert($test_name, $result, $json_text);
+
+        // the phrase id of a triple is negative like in the phrase ids of a value
+        $test_name = 'phrase_id_of_json of a triple';
+        $phr_json = [json_fields::ID => triple_names::PI_ID, json_fields::OBJECT_CLASS => json_fields::CLASS_TRIPLE];
+        $result = library::phrase_id_of_json($phr_json);
+        $t->assert_same($test_name, $result, -triple_names::PI_ID);
+
+        // negative: the phrase id of a word is the word id
+        $test_name = 'phrase_id_of_json of a word';
+        $phr_json = [json_fields::ID => word_names::PI_ID, json_fields::OBJECT_CLASS => json_fields::CLASS_WORD];
+        $result = library::phrase_id_of_json($phr_json);
+        $t->assert_same($test_name, $result, word_names::PI_ID);
+
 
         $t->subheader($ts . 'json remove volatile fields');
 
@@ -2479,6 +2526,186 @@ class lib_tests
         $test_name = 'is_older_than_cache_max_age of a future time';
         $future_time = $lib->get_datetime('2999-01-01 00:00:00');
         $result = $lib->is_older_than_cache_max_age($future_time);
+        $t->assert_false($test_name, $result);
+
+
+        $t->subheader($ts . 'env');
+
+        // the environment of a test run is logged with the name of each var
+        $test_name = 'env_to_log starts with the os';
+        $result = $lib->env_to_log();
+        $t->assert_text_starts($test_name, $result, ENV_OS . '=');
+
+        // negative: a secret e.g. the database password is never logged
+        $test_name = 'env_to_log without the database password';
+        $result = $lib->env_to_log();
+        $t->assert_text_not_contains($test_name, $result, ENV_PGSQL_PASSWORD . '=');
+
+
+        $t->subheader($ts . 'url');
+
+        // the back part of a url is the part with the back prefix
+        $test_name = 'back_par';
+        $url_array = [url_var::MASK => views::START_ID, url_var::BACK . url_var::MASK => views::WORD_ID];
+        $result = url_var::back_par($url_array);
+        $t->assert($test_name, $result, [url_var::BACK . url_var::MASK => views::WORD_ID]);
+
+        // negative: a url without back prefix has no back part
+        $test_name = 'back_par without back';
+        $url_array = [url_var::MASK => views::START_ID];
+        $result = url_var::back_par($url_array);
+        $t->assert($test_name, $result, []);
+
+        // a page is cached without its back part, because the page is the same for every page that links to it
+        $test_name = 'without_back';
+        $url_array = [url_var::MASK => views::START_ID, url_var::BACK . url_var::MASK => views::WORD_ID];
+        $result = url_var::without_back($url_array);
+        $t->assert($test_name, $result, [url_var::MASK => views::START_ID]);
+
+        // negative: a url without back prefix stays as it is
+        $test_name = 'without_back without back';
+        $url_array = [url_var::MASK => views::START_ID];
+        $result = url_var::without_back($url_array);
+        $t->assert($test_name, $result, [url_var::MASK => views::START_ID]);
+
+        // the vars of the back part are returned without the prefix
+        $test_name = 'prefixed_vars of the back part';
+        $url_array = [
+            url_var::MASK => views::START_ID,
+            url_var::BACK . url_var::MASK => views::WORD_ID,
+            url_var::BACK . url_var::ID => word_names::PI_ID];
+        $result = url_var::prefixed_vars($url_array, url_var::BACK);
+        $t->assert($test_name, $result, [url_var::MASK => views::WORD_ID, url_var::ID => word_names::PI_ID]);
+
+        // negative: the part without prefix has none of the prefixed vars
+        $test_name = 'prefixed_vars without prefix';
+        $url_array = [url_var::MASK => views::START_ID, url_var::BACK . url_var::MASK => views::WORD_ID];
+        $result = url_var::prefixed_vars($url_array, '');
+        $t->assert($test_name, $result, [url_var::MASK => views::START_ID]);
+
+        // the opening value of a reference row field has the compound prefix of the pre and the row char
+        $test_name = 'split_ref_row of a pre value of a reference row';
+        $key = url_var::PRE . url_var::REF_ROW . url_var::EXTERNAL_KEY . '2';
+        $result = url_var::split_ref_row($key);
+        $t->assert($test_name, $result, [url_var::PRE . url_var::REF_ROW, url_var::EXTERNAL_KEY, '2']);
+
+        // negative: a back key has no row number
+        $test_name = 'split_ref_row of a back key';
+        $result = url_var::split_ref_row(url_var::BACK . url_var::MASK);
+        $t->assert($test_name, $result, [url_var::BACK, url_var::MASK, '']);
+
+        // the csv download is requested by the url
+        $test_name = 'is_csv_export';
+        $result = url_var::is_csv_export([url_var::DISPLAY_LIST_CSV => url_var::TRUE]);
+        $t->assert_true($test_name, $result);
+
+        // negative: a url without the csv var shows the page
+        $test_name = 'is_csv_export without csv var';
+        $result = url_var::is_csv_export([]);
+        $t->assert_false($test_name, $result);
+
+        // the export button requests the file
+        $test_name = 'is_file_export';
+        $result = url_var::is_file_export([url_var::EXPORT_FILE => url_var::TRUE]);
+        $t->assert_true($test_name, $result);
+
+        // negative: a url without the export var shows the view
+        $test_name = 'is_file_export without export var';
+        $result = url_var::is_file_export([]);
+        $t->assert_false($test_name, $result);
+
+        // the values that fit no column are shown on request
+        $test_name = 'show_unmatched';
+        $result = url_var::show_unmatched([url_var::DISPLAY_LIST_UNMATCHED => url_var::TRUE]);
+        $t->assert_true($test_name, $result);
+
+        // negative: by default the values that fit no column are hidden
+        $test_name = 'show_unmatched by default';
+        $result = url_var::show_unmatched([]);
+        $t->assert_false($test_name, $result);
+
+
+        $t->subheader($ts . 'enum');
+
+        // a numeric order sorts by the number of the cell
+        $test_name = 'table order is_numeric';
+        $result = table_orders::NUMERIC_DESC->is_numeric();
+        $t->assert_true($test_name, $result);
+
+        // negative: an alphabetic order sorts by the text
+        $test_name = 'table order is_numeric of alpha';
+        $result = table_orders::ALPHA_ASC->is_numeric();
+        $t->assert_false($test_name, $result);
+
+        // the parent order adds the names of the parent phrases
+        $test_name = 'table order with_parent';
+        $result = table_orders::ALPHA_PARENT_ASC->with_parent();
+        $t->assert_true($test_name, $result);
+
+        // negative: the alphabetic order uses only the name of the phrase
+        $test_name = 'table order with_parent of alpha';
+        $result = table_orders::ALPHA_ASC->with_parent();
+        $t->assert_false($test_name, $result);
+
+        // the descending parent order shows the last name first
+        $test_name = 'table order is_desc';
+        $result = table_orders::ALPHA_PARENT_DESC->is_desc();
+        $t->assert_true($test_name, $result);
+
+        // negative: an ascending order shows the smallest number first
+        $test_name = 'table order is_desc of numeric asc';
+        $result = table_orders::NUMERIC_ASC->is_desc();
+        $t->assert_false($test_name, $result);
+
+        // the url selects the chart form of a table
+        $test_name = 'table form by_url';
+        $url_array = [url_var::DISPLAY_LIST_AS => table_forms::CHART->value];
+        $result = table_forms::by_url($url_array)->value;
+        $t->assert($test_name, $result, table_forms::CHART->value);
+
+        // negative: a url without form shows the table
+        $test_name = 'table form by_url without form';
+        $result = table_forms::by_url([])->value;
+        $t->assert($test_name, $result, table_forms::TABLE->value);
+
+        // the table and chart form shows the table
+        $test_name = 'table form with_table';
+        $result = table_forms::TABLE_AND_CHART->with_table();
+        $t->assert_true($test_name, $result);
+
+        // negative: the chart form shows no table
+        $test_name = 'table form with_table of chart';
+        $result = table_forms::CHART->with_table();
+        $t->assert_false($test_name, $result);
+
+        // the table and chart form shows the charts
+        $test_name = 'table form with_chart';
+        $result = table_forms::TABLE_AND_CHART->with_chart();
+        $t->assert_true($test_name, $result);
+
+        // negative: the table form shows no chart
+        $test_name = 'table form with_chart of table';
+        $result = table_forms::TABLE->with_chart();
+        $t->assert_false($test_name, $result);
+
+        // a scatter chart plots two numbers per row
+        $test_name = 'chart column_count of scatter';
+        $result = chart_types::SCATTER->column_count();
+        $t->assert_same($test_name, $result, 2);
+
+        // negative: a range bar chart plots one number per row
+        $test_name = 'chart column_count of range bars';
+        $result = chart_types::RANGE_BARS->column_count();
+        $t->assert_same($test_name, $result, 1);
+
+        // the undo icon adds a column right of the what column
+        $test_name = 'change log is_action_column of undo';
+        $result = change_log_actions::UNDO->is_action_column();
+        $t->assert_true($test_name, $result);
+
+        // negative: the object type is a column left of the what column
+        $test_name = 'change log is_action_column of object type';
+        $result = change_log_actions::OBJECT_TYPE->is_action_column();
         $t->assert_false($test_name, $result);
     }
 

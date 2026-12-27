@@ -750,7 +750,15 @@ class phrase_list extends sandbox_list_named
                 foreach ($json_obj as $word) {
                     $wrd = new word($msg->usr);
                     if ($wrd->import_mapper($word, $msg)) {
-                        $this->add_by_key($wrd->phrase());
+                        // the context is used by the phrase names, so a word without name is reported instead of dropped
+                        $name = $wrd->name();
+                        if ($name === null or $name === '') {
+                            $msg->add(msg_id::IMPORT_PHRASE_NAME_EMPTY, [
+                                msg_id::VAR_JSON_PART => library::dsp_array($word, true)
+                            ]);
+                        } else {
+                            $this->add_by_key($wrd->phrase());
+                        }
                     }
                 }
             } elseif ($key == json_fields::TRIPLES) {
@@ -1756,12 +1764,12 @@ class phrase_list extends sandbox_list_named
     }
 
     /**
-     * remove a list of phrases from this phrase list
+     * keep only the phrases of this list that are also in the filter list
      * e.g. out of "2014", "2015", "2016", "2017"
      *      with the filter "2016", "2017","2018"
      *      the result is "2016", "2017"
-     * @param phrase_list $filter_lst a phrase list with the phrases that should be removed from this list
-     * @returns phrase_list list a phrase excluding the given phrases
+     * @param phrase_list $filter_lst a phrase list with the phrases that should be kept
+     * @returns phrase_list a copy of this list with only the phrases that are also in the filter list
      */
     function del_list(phrase_list $filter_lst): phrase_list
     {
@@ -1800,7 +1808,7 @@ class phrase_list extends sandbox_list_named
      *      with the filter 2, 3
      *      the result is "2015 (2)", "2016 (3)"
      * @param phr_ids $id_lst a list with the phrase ids that should be used from this list
-     * @returns phrase_list list a phrase excluding the given phrases
+     * @returns phrase_list a copy of this list with only the phrases of the given ids
      */
     function filter_by_ids(phr_ids $id_lst): phrase_list
     {
@@ -2408,7 +2416,7 @@ class phrase_list extends sandbox_list_named
         log_debug();
         $lib = new library();
         $result = clone $this;
-        foreach ($join_phr_lst->lst as $phr) {
+        foreach ($join_phr_lst->lst() as $phr) {
             if (!in_array($phr, $result->lst())) {
                 $result->add_by_key($phr);
             }

@@ -2596,6 +2596,8 @@ class frontend
         // the answer of the config api is built from the cached config values (api/config)
         if ($cfg_outdated) {
             $cac_page->del_api(config_numbers::class, $del_msg, $del_usr_id);
+            // the files have no user selection, so the config of every user is read again
+            config_numbers::del_file_cache($del_msg);
         }
         if (!$del_msg->is_ok()) {
             log_warning('removing the cached pages after a change of user ' . $usr_id
@@ -3892,6 +3894,7 @@ class frontend
             $del_msg = new backend_user_message(user_backend::system());
             new db_cache_page()->del_all($del_msg);
             new db_cache(user_backend::system())->del_all($del_msg);
+            config_numbers::del_file_cache($del_msg);
             if ($del_msg->is_ok()) {
                 $msg_ui->add_info($mtr->txt(msg_id::CONFIG_CACHE_CLEARED));
             } else {

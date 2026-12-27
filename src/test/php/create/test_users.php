@@ -263,6 +263,18 @@ class test_users
     }
 
     /**
+     * @return user a user from e.g. the json of the user edit page without the profile (see user::api_mapper),
+     *              whose profile is not specified, so that a save keeps the stored profile
+     */
+    function without_profile(): user
+    {
+        $usr = new user();
+        $usr->name = users::TEST_USER_NAME;
+        $usr->profile_id = null;
+        return $usr;
+    }
+
+    /**
      * @return user a user that can be used for database write testing and that will be removed after testing
      */
     function user_add(): user

@@ -81,6 +81,9 @@ class code_test_coverage
     // a function declaration with the optional modifiers
     private const string FUNCTION_PATTERN
         = '/^\s*((?:(?:public|private|protected|static|abstract|final)\s+)*)function\s+(\w+)\s*\(/';
+    // a line with only the modifiers of the function declared on the next line
+    private const string MODIFIER_LINE_PATTERN
+        = '/^\s*(?:(?:public|private|protected|static|abstract|final)\s*)+$/';
     // the callers of the test harness that are not source function calls
     private const array HARNESS_VARS = ['$t', '$this'];
     // the static callers that are not a class name
@@ -368,21 +371,26 @@ class code_test_coverage
      * collect the public function names declared in one php file;
      * private and protected functions are skipped because a unit test cannot call them
      * and the magic functions e.g. __construct because they are never called with '->name('
+     * public, because the modifier on the line before the function is easily missed, so it is unit tested
      *
      * @param array $lines the code lines of the php file
      * @return array list of the public function names
      */
-    private function public_functions(array $lines): array
+    function public_functions(array $lines): array
     {
         $result = [];
+        // the modifiers of a function can be on the line before e.g. "private" and then "function db_insert("
+        $mod_before = '';
         foreach ($lines as $line) {
             $hit = [];
             if (preg_match(self::FUNCTION_PATTERN, $line, $hit)) {
-                $hidden = str_contains($hit[1], 'private') || str_contains($hit[1], 'protected');
+                $mod = $mod_before . ' ' . $hit[1];
+                $hidden = (str_contains($mod, 'private') or str_contains($mod, 'protected'));
                 if (!$hidden and !str_starts_with($hit[2], '__')) {
                     $result[] = $hit[2];
                 }
             }
+            $mod_before = preg_match(self::MODIFIER_LINE_PATTERN, $line) ? $line : '';
         }
         return $result;
     }

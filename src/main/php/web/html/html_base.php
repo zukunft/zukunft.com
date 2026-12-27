@@ -1307,7 +1307,7 @@ class html_base
         // a submit that reads like the links of the menu, named so that the entry point runs the save
         $txt .= '<' . self::BUTTON . ' ' . self::TYPE . '="' . self::INPUT_SUBMIT . '" '
             . self::CLASS_HTML . '="' . styles::TEXT_BUTTON . '" ' . self::NAME . '="' . url_var::POST_SUBMIT . '" '
-            . self::TITLE_HTML . '="' . $this->esc($tip->text()) . '">' . $this->esc($name->text())
+            . self::TITLE_HTML . '="' . htmlspecialchars($tip->text(), ENT_QUOTES) . '">' . $this->esc($name->text())
             . '</' . self::BUTTON . '>';
         // the page is shown again after the save, so the post carries it as the back target
         $url = $this->url_with_back(api::MAIN_SCRIPT, self::normal_page_array($url_array));
@@ -1451,7 +1451,7 @@ class html_base
     function frame(string $name, string $title): string
     {
         return '<' . self::IFRAME . ' ' . self::NAME . '="' . $name . '" ' . self::CLASS_HTML . '="' . $name . '" '
-            . self::TITLE_HTML . '="' . $this->esc($title) . '"></' . self::IFRAME . '>';
+            . self::TITLE_HTML . '="' . htmlspecialchars($title, ENT_QUOTES) . '"></' . self::IFRAME . '>';
     }
 
     /**
@@ -3874,7 +3874,7 @@ class html_base
     function input_checkbox(string $name, bool $checked, string $form_name, string $value = '1'): string
     {
         $attr = ' ' . self::TYPE . '="' . self::INPUT_CHECKBOX . '" ' . self::NAME . '="' . $name . '" ' . self::ID . '="' . $name . '"';
-        $form = ' ' . html_names::VALUE . '="' . $this->esc($value) . '" ' . self::FORM . '="' . $this->esc($form_name) . '"';
+        $form = ' ' . html_names::VALUE . '="' . htmlspecialchars($value, ENT_QUOTES) . '" ' . self::FORM . '="' . htmlspecialchars($form_name, ENT_QUOTES) . '"';
         $state = $checked ? ' checked' : '';
         return '<' . self::INPUT . $attr . $form . $state . '>';
     }
@@ -4755,7 +4755,8 @@ class html_base
      */
     function button_icon(string $icon, string $title, string $class): string
     {
-        $esc_title = $this->esc($title);
+        // the title goes into two attributes, so the quotes are escaped too
+        $esc_title = htmlspecialchars($title, ENT_QUOTES);
         return '<' . self::BUTTON . ' ' . self::TYPE . '="' . self::BUTTON . '" ' . self::CLASS_HTML . '="' . self::CLASS_BUTTON . ' ' . $class . '"'
             . ' title="' . $esc_title . '" aria-label="' . $esc_title . '">' . $icon . '</' . self::BUTTON . '>';
     }

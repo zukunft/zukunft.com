@@ -5768,7 +5768,8 @@ class ui_list extends ui_base
         $inputs = $calc->group(triples::CALCULATOR_INPUT);
         if ($calc->has_base() and $inputs != null and $calc->has_flag($inputs, triples::CALCULATOR_CASE)) {
             $input = '<' . html_base::INPUT . ' ' . html_base::TYPE . '="' . html_base::INPUT_TEXT . '" ' . html_base::ID . '="' . self::CALC_CASE_FIELD_ID
-                . '" ' . html_base::VALUE . '="' . $html->esc($calc->case_name()) . '" title="' . $html->esc($mtr->txt(msg_id::CALCULATOR_CASE_NO_JS)) . '" disabled>';
+                . '" ' . html_base::VALUE . '="' . htmlspecialchars($calc->case_name(), ENT_QUOTES)
+                . '" title="' . htmlspecialchars($mtr->txt(msg_id::CALCULATOR_CASE_NO_JS), ENT_QUOTES) . '" disabled>';
             $label = $html->label($html->esc($mtr->txt(msg_id::CALCULATOR_CASE_NAME)), self::CALC_CASE_FIELD_ID);
             $result = $html->div($label . $input, styles::INPUT_FIELD);
         }
