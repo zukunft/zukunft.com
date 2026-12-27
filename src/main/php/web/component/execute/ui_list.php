@@ -817,7 +817,7 @@ class ui_list extends ui_base
      * @return string the linked triple names or the message that the verb is not used for triples
      */
     function triple_list(
-        ?db_object   $dbo = null,
+        ?db_object   $dbo,
         user_message $msg,
         ?data_object $cfg = null,
         array        $url_arr = [],
@@ -8062,7 +8062,7 @@ class ui_list extends ui_base
      * @param data_object|null $cfg the request cache with the preloaded results
      * @return string the linked result names or the message that the formula has no results
      */
-    function result_list(?db_object $dbo = null, user_message $msg, ?data_object $cfg = null): string
+    function result_list(?db_object $dbo, user_message $msg, ?data_object $cfg = null): string
     {
         global $mtr;
 
