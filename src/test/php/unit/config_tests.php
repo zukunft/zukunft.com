@@ -198,6 +198,16 @@ class config_tests
         config_numbers::del_file_cache($msg, $folder);
         $t->assert_msg($test_name, $msg);
         $msg->reset();
+        // negative: a cached config that stays would be read instead of the imported one
+        $test_name = 'a cached config that cannot be removed is reported';
+        $usr_cfg_file = $cfg_files[0];
+        file_put_contents($folder . $usr_cfg_file, '');
+        // a read only folder, because the tests never run as root, who could remove the file anyway
+        chmod($folder, 0500);
+        config_numbers::del_file_cache($msg, $folder);
+        $t->assert_msg_false($test_name, $msg, $usr_cfg_file);
+        chmod($folder, 0700);
+        unlink($folder . $usr_cfg_file);
         unlink($folder . files::CACHE_KNOWN_PHRASES);
         rmdir($folder);
 

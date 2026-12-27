@@ -750,22 +750,14 @@ class phrase_list extends sandbox_list_named
                 foreach ($json_obj as $word) {
                     $wrd = new word($msg->usr);
                     if ($wrd->import_mapper($word, $msg)) {
-                        // the context is used by the phrase names, so a word without name is reported instead of dropped
-                        $name = $wrd->name();
-                        if ($name === null or $name === '') {
-                            $msg->add(msg_id::IMPORT_PHRASE_NAME_EMPTY, [
-                                msg_id::VAR_JSON_PART => library::dsp_array($word, true)
-                            ]);
-                        } else {
-                            $this->add_by_key($wrd->phrase());
-                        }
+                        $this->add_context_phrase($wrd->phrase(), $word, $msg);
                     }
                 }
             } elseif ($key == json_fields::TRIPLES) {
                 foreach ($json_obj as $triple) {
                     $trp = new triple($msg->usr);
                     if ($trp->import_mapper($triple, $msg)) {
-                        $this->add_by_key($trp->phrase());
+                        $this->add_context_phrase($trp->phrase(), $triple, $msg);
                     }
                 }
             }
@@ -792,6 +784,28 @@ class phrase_list extends sandbox_list_named
             }
         }
         return $phr_lst;
+    }
+
+    /**
+     * add a phrase of an import context; the context is used by the phrase names,
+     * so a phrase without name is reported instead of dropped
+     *
+     * @param phrase $phr the mapped word or triple of the context
+     * @param array $json the json part of the phrase, which the message shows to find it
+     * @param user_message $msg to report a phrase without name
+     * @return void
+     */
+    private function add_context_phrase(phrase $phr, array $json, user_message $msg): void
+    {
+        // incl. the excluded, because only a missing name is reported here
+        $name = $phr->name(true);
+        if ($name == '') {
+            $msg->add(msg_id::IMPORT_PHRASE_NAME_EMPTY, [
+                msg_id::VAR_JSON_PART => library::dsp_array($json, true)
+            ]);
+        } else {
+            $this->add_by_key($phr, false, $msg);
+        }
     }
 
 

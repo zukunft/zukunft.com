@@ -41448,14 +41448,6 @@
                 "latex": "\\text{one} = \\text{tn} \\cdot 1000000000000"
             },
             {
-                "id": 553,
-                "name": "scale mio to one",
-                "type_id": 1,
-                "user_text": "\"one\"=\"million\"*1000000",
-                "ref_text": "{w4}={w225}*1000000",
-                "latex": "\\text{one}=\\text{m}*1000000"
-            },
-            {
                 "id": 466,
                 "name": "US DOT cap formula",
                 "description": "the US DOT value of a statistical life of 2024 in EUR at the ECB rate of 2024",
@@ -41508,6 +41500,14 @@
                 "user_text": "\"wealth cap level\",\"CHF\" = \"wealth cap level\",\"EUR\" * \"exchange rate\",\"CHF per EUR\"",
                 "ref_text": "{t11862},{w556}={t11862},{w369}*{t430},{t535}",
                 "latex": "\\text{wealth cap level},\\text{CHF} = \\text{wealth cap level},\\text{EUR} \\cdot \\text{exchange rate},\\text{CHF per EUR}"
+            },
+            {
+                "id": 553,
+                "name": "scale mio to one",
+                "type_id": 1,
+                "user_text": "\"one\"=\"million\"*1000000",
+                "ref_text": "{w4}={w225}*1000000",
+                "latex": "\\text{one}=\\text{m}*1000000"
             }
         ]
     }

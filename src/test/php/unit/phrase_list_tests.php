@@ -38,6 +38,7 @@ include_once paths::MODEL_PHRASE . 'term_list.php';
 include_once paths::SHARED_TYPES . 'phrase_types.php';
 include_once paths::SHARED_CONST . 'triples.php';
 include_once paths::SHARED_CONST . 'words.php';
+include_once paths::SHARED_ENUM . 'messages.php';
 include_once paths::SHARED_TYPES . 'verbs.php';
 include_once test_paths::CONST . 'word_names.php';
 
@@ -54,6 +55,7 @@ use Zukunft\ZukunftCom\main\php\cfg\word\word;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list as phrase_list_ui;
 use Zukunft\ZukunftCom\main\php\web\user\user_message as user_message_ui;
 use Zukunft\ZukunftCom\main\php\shared\enum\foaf_direction;
+use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\const\fields\triple_fields;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\const\words;
@@ -943,6 +945,32 @@ class phrase_list_tests
             [json_fields::NAME => '', json_fields::PLURAL => word_names::MATH_PLURAL]]];
         $phr_lst->import_context($ctx, $msg);
         $t->assert_msg_false($test_name, $msg, word_names::MATH_PLURAL);
+
+        $test_name = 'the triples of an import context are mapped';
+        $phr_lst = $t_phr->list_empty();
+        $ctx = [json_fields::TRIPLES => [[
+            json_fields::NAME => triple_names::MATH_CONST,
+            json_fields::EX_FROM => word_names::CONST_NAME,
+            json_fields::EX_VERB => verbs::PART_NAME,
+            json_fields::EX_TO => word_names::MATH]]];
+        $phr_lst->import_context($ctx, $msg);
+        $ctx_names = $phr_lst->names();
+        $t->assert($test_name, $ctx_names, [triple_names::MATH_CONST]);
+        $msg->reset();
+
+        // negative: without from and to the triple has no generated name either
+        $test_name = 'a triple without name in an import context is reported';
+        $phr_lst = $t_phr->list_empty();
+        $ctx = [json_fields::TRIPLES => [[json_fields::NAME => '', json_fields::DESCRIPTION => triple_names::MATH_CONST_COM]]];
+        $phr_lst->import_context($ctx, $msg);
+        $t->assert_msg_false($test_name, $msg, triple_names::MATH_CONST_COM);
+
+        // negative: the list refuses a named triple without from and to, which the message must show
+        $test_name = 'a triple without from and to in an import context is reported';
+        $phr_lst = $t_phr->list_empty();
+        $ctx = [json_fields::TRIPLES => [[json_fields::NAME => triple_names::MATH_CONST]]];
+        $phr_lst->import_context($ctx, $msg);
+        $t->assert_msg_false($test_name, $msg, msg_id::TRIPLE_PHRASE_TO_NAME_MISSING->value);
 
         // the add updates the name hash table without a rebuild, so it must add the plural like the rebuild
         $test_name = 'a word added to a phrase list is found by its plural';

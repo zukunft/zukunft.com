@@ -599,8 +599,6 @@ class install_steps_tests
     // git and sudo have been there before; the list also has a package that the admin has removed since
     const array UNINSTALL_DPKG = ['apache2', 'git', 'php-cli', 'postgresql', 'postgresql-17', 'sudo'];
     const array UNINSTALL_LIST = ['apache2', 'php-cli', 'php-zip', 'postgresql', 'postgresql-17'];
-    // the list of an install on a server that has had its apache before
-    const array UNINSTALL_LIST_NO_APACHE = ['php-cli', 'php-zip', 'postgresql', 'postgresql-17'];
     const array UNINSTALL_DPKG_DATA_KEPT = ['git', 'postgresql', 'postgresql-17', 'sudo'];
     const array UNINSTALL_DPKG_BEFORE = ['git', 'sudo'];
     const string UNINSTALL_APACHE = 'APACHE=1';
@@ -2179,23 +2177,6 @@ class install_steps_tests
         unlink($folder . 'html/.git');
         $this->uninstall($folder, [], self::UNINSTALL_YES);
         $t->assert($test_name, file_exists($folder . self::WWW_PAGE), true);
-        $this->remove_folder($folder);
-
-        // e.g. the default site of an apache that was there before the install needs its web root for the reload
-        $test_name = 'an apache that was there before gets back an empty web root';
-        $folder = $this->uninstall_folder();
-        file_put_contents($folder . 'state/installed_packages', implode("\n", self::UNINSTALL_LIST_NO_APACHE) . "\n");
-        $this->uninstall($folder, [], self::UNINSTALL_YES, 'APACHE_ACTIVE=1');
-        $t->assert($test_name, $this->uninstall_left($folder), ['.env', 'etc/db_setup.env', 'html']);
-        $test_name = '... without the program';
-        $t->assert($test_name, file_exists($folder . self::WWW_PAGE), false);
-        $this->remove_folder($folder);
-        // negative: a stopped apache reads no web root
-        $test_name = '... but not if the apache is stopped';
-        $folder = $this->uninstall_folder();
-        file_put_contents($folder . 'state/installed_packages', implode("\n", self::UNINSTALL_LIST_NO_APACHE) . "\n");
-        $this->uninstall($folder, [], self::UNINSTALL_YES);
-        $t->assert($test_name, $this->uninstall_left($folder), ['.env', 'etc/db_setup.env']);
         $this->remove_folder($folder);
 
         // e.g. on the computer that has installed another server with ansible

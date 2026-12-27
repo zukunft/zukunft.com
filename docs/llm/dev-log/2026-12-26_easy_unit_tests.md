@@ -32,6 +32,15 @@ the plan; "Unexpected changes" stays empty until the developer has run the tests
 
 - only the new tests and this log are changed, the main code stays as it is
 
+### Follow-up request of 2026-12-27: the second review
+
+"see /docs/llm/coding.md and review the uncomitted changes and suggest a short commit message", then
+"yes, fix the three points", then "yes, pass $msg to add_by_key with the test"
+
+- the triple branch of `import_context` gets the check of the word branch
+- a named triple without from and to was dropped without a message too, because `import_context` called
+  `add_by_key` without `$msg`; only this call gets the `$msg`, the `new Message()` default of `add_by_key` stays
+
 ## Expected changes
 
 | file                                                                                          | old → new                       | reason                                                                                                                                                                                                                                                                                       |
@@ -59,10 +68,12 @@ the plan; "Unexpected changes" stays empty until the developer has run the tests
 | `web/html/html_base.php`, `web/component/execute/ui_list.php` | `esc()` → `htmlspecialchars(…, ENT_QUOTES)` for the attribute values of four functions of `html_base` and one of `ui_list` | follow-up of 2026-12-27: `esc()` keeps the quotes, so a quote in a title ended the attribute |
 | `cfg/user/user.php` | docblock of `can_add` | follow-up of 2026-12-27: the docblock said "the user itself or an admin", which the code does not check |
 | `test/php/utils/code_test_coverage.php` | `public_functions` private and only the modifiers of the same line → public and also the modifier on the line before | follow-up of 2026-12-27: a private function with its modifier on the line before was listed as a public function without test |
-| `docs/code_object_name_exceptions.md` | + `$usr_no_pro`, `$cfg_dark`, `$ctx_msg` | written again by the run: the new tests hold two users resp. two configs in one scope; `$ctx_msg` goes with the review fix below |
+| `docs/code_object_name_exceptions.md` | + `$cfg_dark` | written again by the run: the new config test holds two configs in one scope |
 | `test/php/unit/phrase_list_tests.php` | `import_context` tests with `$ctx_msg` and `new phrase_list` → `$msg` with the test user and `list_empty`, the negative test checks the message | review of 2026-12-27: one message per block, test objects from a factory and the negative test proves which error is reported; the `$msg` of the following tests has the test user too |
 | `test/php/unit_ui/base_ui_tests.php` | url vars as literals in the expected urls → `url_var::*` consts; two asserts under one name → a `...` name for the second | review of 2026-12-27: no magic literals and a unique name for each assert |
 | `test/php/create/test_users.php`, `test/php/unit/user_tests.php` | `new user()` with `api_mapper` in the test → the new factory `without_profile` | review of 2026-12-27: test objects come from a factory; the json mapping without profile is tested in `critical_field_tests` |
+| `cfg/phrase/phrase_list.php`, `test/php/unit/phrase_list_tests.php` | the name check of the word branch of `import_context` → the private `add_context_phrase` for words and triples, which passes `$msg` to `add_by_key`; + a positive and two negative tests of the triples | second review: a triple without name, from and to and a named triple without from and to were dropped without a message |
+| `test/php/unit/config_tests.php` | + the negative test of `config_numbers::del_file_cache` with a read only folder | second review: the report of a cached config that cannot be removed had no test |
 
 ## Lessons learned by llm
 
