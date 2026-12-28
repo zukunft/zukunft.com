@@ -819,7 +819,7 @@ class component extends sandbox_code_id
         if ($this->row_phrase != null) {
             return $this->row_phrase->name();
         } else {
-            return 0;
+            return '';
         }
     }
 
@@ -847,7 +847,7 @@ class component extends sandbox_code_id
         if ($this->col_phrase != null) {
             return $this->col_phrase->name();
         } else {
-            return 0;
+            return '';
         }
     }
 
@@ -877,7 +877,7 @@ class component extends sandbox_code_id
         if ($this->col_sub_phrase != null) {
             return $this->col_sub_phrase->name();
         } else {
-            return 0;
+            return '';
         }
     }
 
@@ -1263,8 +1263,8 @@ class component extends sandbox_code_id
      */
     function reload_phrases(user_message $msg): bool
     {
-        $this->reload_row_phrase($msg);
-        $this->reload_col_phrase($msg);
+        $this->reload_row_phrase($msg, $this->get_row_phrase_id() > 0 ? $this->get_row_phrase_id() : null);
+        $this->reload_col_phrase($msg, $this->get_col_phrase_id() > 0 ? $this->get_col_phrase_id() : null);
         $this->reload_wrd_col2($msg);
         $this->reload_formula($msg);
         log_debug('done for ' . $this->dsp_id());
@@ -1472,7 +1472,7 @@ class component extends sandbox_code_id
         if ($this->col_sub_phrase === null and $obj->col_sub_phrase != null) {
             $this->col_sub_phrase = $obj->col_sub_phrase;
         }
-        if ($this->get_formula_id() === null and $obj->get_formula_id() != null) {
+        if ($this->get_formula_id() === 0 and $obj->get_formula_id() > 0) {
             $this->set_formula($obj->get_formula());
         }
         if ($this->get_style_id() === null and $obj->get_style_id() != null) {

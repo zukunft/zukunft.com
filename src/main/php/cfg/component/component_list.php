@@ -383,11 +383,11 @@ class component_list extends sandbox_list_named
 
                 // load the components by name from the database that does not yet have a database id
                 $step_time = $load_lst->count() / $load_per_sec;
-                $imp->step_start(msg_id::LOAD, component::class, $load_lst->count(), $step_time);
+                $imp?->step_start(msg_id::LOAD, component::class, $load_lst->count(), $step_time);
                 // force to load all names including the components excluded by the user to potential include the components due to the import
                 // TODO Prio 2 add load_all = true also to the other objects
                 $db_lst->load_by_names( $load_lst->names(true), $msg, true );
-                $imp->step_end($load_lst->count(), $load_per_sec);
+                $imp?->step_end($load_lst->count(), $load_per_sec);
 
                 // fill up the overall db list with db value for later detection of the components that needs to be updated
                 $db_lst_all->merge($db_lst);
@@ -396,7 +396,7 @@ class component_list extends sandbox_list_named
                 $load_lst->fill_by_name($db_lst, $msg, true);
 
                 // select the components that are ready to be added to the database
-                $load_lst = $load_lst->get_ready($msg, $imp->file_name);
+                $load_lst = $load_lst->get_ready($msg, $imp?->file_name ?? '');
 
                 // get the components that still needs to be added
                 // TODO Prio 2 check if other list save function are using the cache instead of this here
@@ -406,13 +406,13 @@ class component_list extends sandbox_list_named
                 if (!$add_lst->is_empty()) {
 
                     $step_time = $add_lst->count() / $save_per_sec;
-                    $imp->step_start(msg_id::SAVE, component::class, $add_lst->count(), $step_time);
+                    $imp?->step_start(msg_id::SAVE, component::class, $add_lst->count(), $step_time);
                     $add_lst->insert($db_lst_all, $msg, $imp, component::class);
                     if ($add_lst->count() > 0) {
                         $msg->set_added_depending();
                         $frm_added = true;
                     }
-                    $imp->step_end($add_lst->count(), $save_per_sec);
+                    $imp?->step_end($add_lst->count(), $save_per_sec);
                 }
 
                 $level++;

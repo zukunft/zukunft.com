@@ -407,12 +407,10 @@ class component_link_list extends sandbox_link_list
         foreach ($this->lst() as $lnk) {
             $id = $lnk->get_view()->id();
             if ($id <> 0) {
-                if (!in_array($id, $result)) {
-                    $result[] = $id;
-                }
+                $result[$id] = $id;
             }
         }
-        return $result;
+        return array_values($result);
     }
 
     /**
@@ -442,12 +440,10 @@ class component_link_list extends sandbox_link_list
         foreach ($this->lst() as $lnk) {
             $id = $lnk->get_component()->id();
             if ($id <> 0) {
-                if (!in_array($id, $result)) {
-                    $result[] = $id;
-                }
+                $result[$id] = $id;
             }
         }
-        return $result;
+        return array_values($result);
     }
 
     /**
@@ -460,13 +456,11 @@ class component_link_list extends sandbox_link_list
             if ($lnk->get_component() != null) {
                 $name = $lnk->get_component()->name($ignore_excluded);
                 if ($name <> '') {
-                    if (!in_array($name, $result)) {
-                        $result[] = $name;
-                    }
+                    $result[$name] = $name;
                 }
             }
         }
-        return $result;
+        return array_values($result);
     }
 
 
