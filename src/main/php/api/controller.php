@@ -94,9 +94,12 @@ class controller
      *
      * @return array the decoded json body or an empty array for a missing or malformed body
      */
+    // upper bound for JSON request bodies read from php://input (10 MiB)
+    const int MAX_REQUEST_BYTES = 10 * 1024 * 1024;
+
     function request_json(): array
     {
-        $result = json_decode($this->request_text(), true);
+        $result = json_decode($this->request_text(self::MAX_REQUEST_BYTES), true);
         // an empty or malformed body decodes to null; return an empty array so the : array return
         // type never fatals and the caller (a write with no/invalid body) maps nothing
         return is_array($result) ? $result : [];

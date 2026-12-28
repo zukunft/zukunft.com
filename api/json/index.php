@@ -119,7 +119,7 @@ if ($db_con->is_open()) {
         }
 
         // a json answer goes through the controller, an xml or csv answer is sent with its own content type
-        if ($format == url_var::EXPORT_FORMAT_JSON or !$msg->is_ok()) {
+        if ($format == url_var::EXPORT_FORMAT_JSON or !$msg->is_ok() or !array_key_exists($format, rest_ctrl::EXPORT_MIME_TYPES)) {
             $ctrl->get_json($result, $msg);
         } else {
             if (!headers_sent()) {
