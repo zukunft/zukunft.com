@@ -11,6 +11,7 @@
     {"name": "portfolio"},
     {"name": "original"},
     {"name": "share"},
+    {"name": "equity"},
     {"name": "price"},
     {"name": "round"},
     {"name": "lot"},
@@ -48,7 +49,8 @@
     {"name": "TreasuryUS27"}
   ],
   "triples": [
-    {"name": "share price",     "from": "price", "verb": "of",      "to": "share"},
+    {"name": "share (equity)",  "from": "share", "verb": "must be one of", "to": "equity"},
+    {"name": "share price",     "from": "price", "verb": "of",      "to": "share (equity)"},
     {"name": "round lot",       "from": "lot",   "verb": "kind of", "to": "round"},
     {"name": "nominal value",   "from": "value", "verb": "kind of", "to": "nominal"},
     {"name": "portfolio value", "from": "value", "verb": "of",      "to": "portfolio"},

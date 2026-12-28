@@ -50,6 +50,9 @@ RedirectMatch 404 ^/server_admin/
 # whole folder as well). Return 404 so it looks non-existent.
 RedirectMatch 404 ^/script/
 
+# The /bin folder holds CLI-only scripts; hide the whole folder over the web as defense-in-depth.
+RedirectMatch 404 ^/bin/
+
 # The /vendor folder holds the composer packages that are only used by the backend
 # php code; direct web access could execute library code out of context, so the
 # whole folder is hidden (composer.json at the root is blocked by the allow-list)

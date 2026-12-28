@@ -1,5 +1,136 @@
 # pending - list of planned llm prompts with prio 1
 
+## check of the copy of the prod database
+
+- developer: run `script/copy_prod_db.sh` once on the test pod, whose copy is used only if `bin/pod_check.php` finds no
+  wrong page, and check the result
+
+## simple calculator for the Swiss NPP vote
+
+Target: `npp_ch_vote_simple_sample.html` gets the setup of `npp_ch_vote_sample.html` (`docs/deployment.md`, "use case
+pages and their samples"). All files are in `src/test/resources/web/html/use_cases/`:
+
+| file | content |
+|---|---|
+| npp_ch_vote_simple.html, npp_ch_vote_simple_js.html | the page of the server and of the browser |
+| npp_ch_vote_simple_de.html | the page of the pod in German, like npp_ch_vote_de.html |
+| npp_ch_vote_simple_editor.html, npp_ch_vote_simple_editor_diff.md | the editor, its preview compared with the page |
+| npp_ch_vote_simple_diff.md | the page of the server compared with the sample |
+| npp_ch_vote_simple_diff_base.md, _recent.md, _pessimistic.md | the presets economiesuisse (BAK), ETH/PSI, Academies |
+| npp_ch_vote_simple_recalc_times.md | the time of a changed slider of the sample and of the page of the browser |
+
+Design:
+
+- the view "Simple calculator" is for each phrase with a calculator, not only for the vote; it shows the same page
+  phrase `new NPP vote 2027` as the view "Calculator", because all numbers and formulas belong to this phrase
+- it shows the items with a triple to the keyword `calculator simple` (`docs/json_structure.md`) and has no save, no
+  assumption fields, no sensitivity table and no detail tables
+
+### 2. pages of the test run
+
+- developer: run `test.php` twice with `AUTO_UPDATE_TEST_FILES = true`, because the first run loads the new views into the
+  database after its read tests; the second run writes the files of the table and the `update_put_simple_*.json`; check
+  the new files, set it back to `false` and run `test.php` again
+
+## fix and simplify the install
+
+from the log of `script/install.sh` on a debian 13 with `ENV=dev`; one task after the other, each tested on a debian 13
+vm (`docs/deployment.md`, "new pod")
+
+### fix the errors of the install log
+
+from `docs/llm/exe-log/2026-12-27_install_log.txt`, a direct install with `ENV=dev`, `DB=postgres` and
+`POD_NAME=dev.zukunft.com`
+
+| run | errors | tasks |
+|---|---|---|
+| `reset_db.php` | 18 | 1 |
+| `test.php`, first and second run | 9 and 8 | 2, 3, 4 |
+| `test_full_load.php` | 15: 13 imports, 2 pages | 5, 6, 2 |
+| `test_installation.php` | 47 | 1; the others by its run after the full load, so check them in the next log |
+| `pod_check.php` | 0 of 392 pages | |
+
+#### 1. page tests without the phrases of the pod
+
+- cause: the pages of `system_view_ui_tests` get the phrase data (e.g. of "math const") by the api of the pod, so the
+  selection lists of 15 views, e.g. "add ref" and "export_json", have the phrases that the database has at this moment
+- llm: give these pages a fixed phrase list of the test resources and no api request; check with a test that a page of a
+  unit test sends no request
+- developer: renew the pages, which get much smaller, because each has now about 17'500 phrases
+- this solves the 18 errors of the reset and the same views of `test_installation.php`
+
+#### 2. user ids in the expected pages
+
+- `signup_confirm_wf36`: the id of the new user is replaced in every id field, so the view id 14 and the list size 20
+  change if the user has the same number; llm: replace it only in the user fields like `login_write_url_tests`
+- `word_default` (CHF) and `formula_default` (increase): the link to the user of a change (`ue=`) has the id of the pod,
+  which depends on the number of users of the `.env`; llm: compare it by the user name like
+  `test_db_load::csv_env_neutral`
+
+#### 3. name of the pod and files of the pod
+
+- `dsp_header`: the title has the name of the pod; llm: use `POD_NAME` in `system_views_read_tests::run_web_frontend`
+- wikidata: the web user may not write to `src/test/resources/import/wikidata`, because the program belongs to root;
+  llm: skip the write and its two checks in `wikidata_write_tests` with `test_base::can_write`, not a wider permission
+
+#### 4. log entries of the setup
+
+- `sys_log_list` fails only in the first `test.php`: `reset_db.php` sets up the database twice and `log_msg` writes each
+  text only once per process, so the new database probably has no entry of the setup
+- llm: empty `$sys->log_msg_lst` when the database is recreated, with a test for the entries after a second setup
+
+#### 5. full load: a triple without a name
+
+- 6 files fail with "already exists": `ABB_2013`, `ABB_2017`, `ABB_2019`, `pro_contra_npp_ch`,
+  `pro_contra_npp_ch_republic`, `climate_damage_attribution_by_wealth`, e.g. "gram" per "kWh"
+- all these triples have no name, but another description than the triple in the database, which belongs to another
+  user; the same link with a name is imported without error
+- llm: reproduce it with an import test, then use the existing triple in `triple_list::rename_link_conflicts` and save
+  the description for the user; no change of the json files
+
+#### 6. full load: data of the import files
+
+- "South Sudan" (`country-ISO-3166`, `travel_scoring`, `travel_scoring_value_list`) and "sauce hollandaise"
+  (`THOMY_test`) are words of the 0.0.2 sample, but triples of these files; llm: let `import_v002_file` create the
+  triples "south" of "Sudan" and "sauce" kind of "hollandaise"
+- `true_costs_climate_change`: "total cost" is "cost" of "total", but "kind of" in `economics.json`; llm: use "kind of"
+- `v_dem_sample` and `wtw_sample`: llm: remove the system verbs "is a" and "kind of" from the list of new verbs
+- not counted as an error, but in the summary of the import: five source types of `v_dem`, e.g. "meta-analysis", are not
+  found, and the word "percent" already exists, so words like "Afghanistan" are not saved; llm: name the file in this
+  summary, find the cause and count it as an error
+
+#### names of the 0.0.2 data
+
+- developer: check the names of the real 0.0.2 data that are not in the sample and add each proper name without an "is a"
+  triple to `import_v002_file::PROPER_NAMES`
+
+#### smaller points
+
+- llm: remove the first run of `test.php` as soon as a new pod has no error in it (the TODO in `testZukunft`); the
+  second run takes more than two hours
+- `pod_check.php` waits up to 40 sec for a page with a calculator, e.g. `view.php?m=16&id=-4823`; llm: measure what
+  takes the time before anything is changed
+- the login of the web tests requests `http://localhost//http/view.php` and stops after one second; llm: remove the
+  double slash and allow more time
+- developer: after the tasks 1 to 6 run the install again; llm: check the new log
+
+### test the install
+
+- developer: run `test/test_unit.php`, merge to `develop`, because `install.sh` clones the branch from github, then copy
+  only `install.sh` to a debian 13 vm and start it:
+    - direct with all default answers; log in with the passwords of the last message, which must not be in
+      `/var/log/zukunft/install.log`
+    - again on the same server with `upgrade`, which must keep the data
+    - again with `reinstall` and all default answers, which must ask for the name of the database and keep the settings
+    - again with `reinstall` and `docker`, then `upgrade`
+    - stop an install with CTRL+C after the download, start it again and confirm the removal of the old installation
+    - on a new server with `docker`
+    - on a new server with `ansible` and `MySQL`
+- developer: on each of these vms, never on a server with real data, after the install:
+    - `script/uninstall.sh`; compare `dpkg -l` with the list before the install; only the database server is left
+    - `uninstall.sh --with-data` (downloaded); the database, its users and `/var/www/.env` are removed
+    - stop an install with CTRL+C during the php packages and remove it with the downloaded `uninstall.sh`
+
 ## the installation on zukunft.com
 
 - llm: after the installation (`docs/deployment.md`, "new pod") run `bin/pod_check.php https://www.zukunft.com/` and fix
@@ -56,7 +187,6 @@ Possible sources of error:
 
 #### Populism
 
-
 €5.86 trillion in benefits equals 100% of the estimated damage. Assuming the entire damage can be eliminated is a very strong assumption.
 
 #### Health
@@ -76,11 +206,9 @@ The proposed solution is assumed to compensate for 10% of the damage. The justif
 
 #### GDP measurement errors
 
-
 €280 billion in benefits with only 590,000 person-years of effort. This implies very high productivity of the proposed measure.
 
 #### Proprietary software
-
 
 €50 billion in benefits with only 110,000 person-years of effort. The transition costs included in the calculation should be checked.
 
@@ -496,16 +624,13 @@ open points of the review:
 
 ### load the phrase data once per step
 
-`cfg/export/phrase_data.php` collects the data by the phrase ids and loads it once per step, but two
-places load per object:
-- `value_phrase_ids` calls `load_phrases()` for each value; take the phrase ids from the group key
-  (`$val->grp()->id_lst()`) like `result_phrase_ids`, because `complete_phrases` loads them once with
-  all other phrases
-- `with_ids` calls `export_json($msg)` with the default `$do_load = true`, which reloads each value and
-  result by its id and loads its phrases; set the phrase lists of the value and result groups (incl. the
-  source group of a result, whose names `result::export_json` exports as context) from the completed
-  phrase list and export with `$do_load = false`; `phrase_list::get_by_ids` returns the phrases of the list
-  selected by their ids
+`cfg/export/phrase_data.php` collects the data by the phrase ids and loads it once per step, but one
+place still loads per object (the values and results are already exported without their reload):
+- `value_phrase_ids` calls `load_phrases()` for each value, and for the from walk twice; take the phrase
+  ids from the group key (`$val->grp()->id_lst()`) like `result_phrase_ids`, because `complete_phrases`
+  loads them once with all other phrases; but the export of the values (`with_ids` with `$do_load = false`)
+  takes the group name, the description and the phrases of each value from this load, so set them first
+  with one query each e.g. the phrases by `value_list::load_phrases`
 
 if done remove this prompt from pending.md
 

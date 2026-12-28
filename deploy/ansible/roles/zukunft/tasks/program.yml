@@ -32,6 +32,15 @@
     state: absent
   when: not zukunft_checkout.stat.exists
 
+- name: Remember the paths of the pod for the uninstall
+  ansible.builtin.import_tasks: remember_pod.yml
+  vars:
+    zukunft_pod_settings:
+      INSTALL_TYPE: ansible
+      WWW_ROOT: "{{ zukunft_www_root }}"
+      ZUKUNFT_GIT_DIR: "{{ zukunft_git_dir }}"
+      ENV_FILE: "{{ zukunft_www_root | dirname }}/.env"
+
 # only the first clone: later program updates go via the server admin page (script/update.sh),
 # which also upgrades the database
 - name: Clone zukunft.com with the git repository outside the docroot, so that /.git cannot be downloaded
@@ -41,16 +50,6 @@
     separate_git_dir: "{{ zukunft_git_dir }}"
     version: "{{ zukunft_branch }}"
     update: false
-
-# as root, so that the web user cannot change the code of vendor, but without the plugins and scripts of the packages
-- name: Install the php libraries, because vendor is not part of the repository
-  ansible.builtin.command:
-    cmd: composer install --no-dev --no-interaction --no-plugins --no-scripts
-    chdir: "{{ zukunft_www_root }}"
-  environment:
-    COMPOSER_ALLOW_SUPERUSER: "1"
-  register: zukunft_composer
-  changed_when: "'Nothing to install' not in zukunft_composer.stderr"
 
 # above the docroot, so that it can never be served; written only on the first run, because the
 # role blanks the login passwords in it after the initial install
@@ -62,7 +61,19 @@
     group: "{{ zukunft_web_user }}"
     mode: "0640"
     force: "{{ zukunft_initial_install | bool }}"
+    # a replaced .env has the only password of its database
+    backup: true
+  register: zukunft_env_file
   no_log: true
+
+# the copy of a stopped install may still have the login passwords
+- name: Let only root read the copy of a replaced .env
+  ansible.builtin.file:
+    path: "{{ zukunft_env_file.backup_file }}"
+    owner: root
+    group: root
+    mode: "0600"
+  when: zukunft_env_file.backup_file is defined
 
 - name: Let the web user write the cache e.g. of the config and the known phrases
   ansible.builtin.file:

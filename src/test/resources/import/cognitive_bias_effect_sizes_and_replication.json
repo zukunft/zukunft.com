@@ -100,7 +100,7 @@
     {"name": "availability heuristic replication status", "description": "the letter position judgement is replicated by Many Labs 3; that the ease of recall causes it is a separate question", "from": "availability heuristic", "verb": "is a", "to": "replicated finding"},
     {"name": "Dunning-Kruger effect replication status", "description": "the pattern is found again with thousands of participants, but it is disputed how much of it is a statistical artefact", "from": "Dunning-Kruger effect", "verb": "is a", "to": "mixed finding"},
     {"name": "factual correction", "from": "correction", "verb": "kind of", "to": "factual"},
-    {"name": "survey experiment", "description": "an experiment in which randomly chosen groups of a survey get different texts", "from": "experiment", "verb": "of", "to": "survey"},
+    {"name": "survey experiment", "description": "an experiment in which randomly chosen groups of a survey get different texts", "from": "experiment", "verb": "kind of", "to": "survey"},
     {"name": "monetary incentive", "from": "incentive", "verb": "kind of", "to": "monetary"},
     {"name": "electricity choice", "description": "the choice of an electricity product by a household", "from": "choice", "verb": "of", "to": "electricity"},
     {"name": "study recommendation", "description": "the link to a study in a forum with the request to draw a consequence", "from": "recommendation", "verb": "of", "to": "study"},

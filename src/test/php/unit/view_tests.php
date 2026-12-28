@@ -344,6 +344,16 @@ class view_tests
         $test_name = 'a view that is no change mask has no base view';
         $t->assert($test_name, new views()->system_to_base(views::WORD), '');
 
+        // the edit view of an object is selected by its class
+        $test_name = 'class_to_edit of a view';
+        $result = new views()->class_to_edit(view::class);
+        $t->assert($test_name, $result, views::VIEW_EDIT);
+
+        // negative: a list has no edit view
+        $test_name = 'class_to_edit of a view list';
+        $result = new views()->class_to_edit(view_list::class);
+        $t->assert($test_name, $result, '');
+
         $t->subheader($ts . 'with components api');
         $msk = $t_msk->view_with_components();
         $t->assert_api($msk, 'view_with_component_id');

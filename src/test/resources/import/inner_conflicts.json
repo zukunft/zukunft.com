@@ -529,7 +529,7 @@
     {
       "name": "gender role",
       "from": "role",
-      "verb": "kind of",
+      "verb": "of",
       "to": "gender"
     },
     {

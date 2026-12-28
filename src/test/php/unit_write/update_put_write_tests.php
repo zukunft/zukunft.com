@@ -152,8 +152,10 @@ class update_put_write_tests
     ];
     // the triples of the Swiss NPP vote (npp_ch_vote.json) that the remove actions remove, in the order of the delete list
     const array NPP_REMOVE_ARGUMENT_TRIPLES = [
-        'new NPP argument supply gap',
-        'new NPP argument competitiveness pro order'
+        'new NPP argument supply gap simple hint',
+        'new NPP argument competitiveness pro order',
+        'new NPP argument supply gap simple',
+        'new NPP argument supply gap'
     ];
     const array NPP_REMOVE_PRESET_TRIPLES = [
         'new NPP preset ETH low label',
@@ -161,11 +163,17 @@ class update_put_write_tests
         'new NPP preset ETH low',
         'new NPP preset BAK base order'
     ];
+    const array NPP_SIMPLE_HIDE_TRIPLES = [
+        'new NPP preset Academies simple hint',
+        'new NPP preset Academies simple'
+    ];
     // the triples of the Swiss NPP vote that the actions with another link remove, because a triple with another
     // link is another triple, together with the triples that name them, in the order of the delete list
     const string NPP_ARGUMENT_SUPPLY_GAP = 'supply gap supports lifting the NPP ban';
     const array NPP_ARGUMENT_SIDE_TRIPLES = [
+        'new NPP argument supply gap simple hint',
         'new NPP argument competitiveness pro order',
+        'new NPP argument supply gap simple',
         'supply gap argument label',
         'new NPP argument supply gap',
         self::NPP_ARGUMENT_SUPPLY_GAP
@@ -424,6 +432,7 @@ class update_put_write_tests
             test_files::SCENARIO_VERDICT_LABEL => 'verdict label',
             test_files::SCENARIO_VERDICT_SCALE_NOTE => 'verdict scale and note',
             test_files::SCENARIO_PRESET_LABEL => 'preset label',
+            test_files::SCENARIO_SIMPLE_LABEL => 'short label of the simple page',
         ];
         foreach ($descriptions as $scenario => $section) {
             $t->subheader($ts . $section);
@@ -445,6 +454,8 @@ class update_put_write_tests
             test_files::SCENARIO_PRESET_NEW_VALUE => [],
             test_files::SCENARIO_ADD_PRESET => [],
             test_files::SCENARIO_REMOVE_PRESET => self::NPP_REMOVE_PRESET_TRIPLES,
+            test_files::SCENARIO_SIMPLE_SHOW => [],
+            test_files::SCENARIO_SIMPLE_HIDE => self::NPP_SIMPLE_HIDE_TRIPLES,
             // another link is a removed and an added triple
             test_files::SCENARIO_ARGUMENT_SIDE => self::NPP_ARGUMENT_SIDE_TRIPLES,
             test_files::SCENARIO_VERDICT_RESULT => self::NPP_VERDICT_RESULT_TRIPLES,

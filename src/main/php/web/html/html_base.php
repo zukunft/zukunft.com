@@ -99,6 +99,8 @@ class html_base
     const string INPUT_SUBMIT = 'submit';
     const string INPUT_SEARCH = 'search';
     const string INPUT_CHECKBOX = 'checkbox';
+    const string INPUT_NUMERIC = 'number'; // with the limits and the step that the browser enforces
+    const string INPUT_RANGE = 'range'; // a slider
     const string INPUT_FILE = 'file';
     const string INPUT_HIDDEN = 'hidden';
     const string INPUT_PASSWORD = 'password';
@@ -201,6 +203,7 @@ class html_base
     const string ENCTYPE = 'enctype';
     const string INPUT = 'input';
     const string LABEL = 'label';
+    const string OUTPUT = 'output'; // the number of a slider
     // the size of a line diagram (line_diagram), the same in calculator_json.js
     // TODO Prio 1 size the diagram relative to the column size and make the column width a parameter
     const int DIAGRAM_WIDTH = 760;
@@ -1307,7 +1310,7 @@ class html_base
         // a submit that reads like the links of the menu, named so that the entry point runs the save
         $txt .= '<' . self::BUTTON . ' ' . self::TYPE . '="' . self::INPUT_SUBMIT . '" '
             . self::CLASS_HTML . '="' . styles::TEXT_BUTTON . '" ' . self::NAME . '="' . url_var::POST_SUBMIT . '" '
-            . self::TITLE_HTML . '="' . $this->esc($tip->text()) . '">' . $this->esc($name->text())
+            . self::TITLE_HTML . '="' . htmlspecialchars($tip->text(), ENT_QUOTES) . '">' . $this->esc($name->text())
             . '</' . self::BUTTON . '>';
         // the page is shown again after the save, so the post carries it as the back target
         $url = $this->url_with_back(api::MAIN_SCRIPT, self::normal_page_array($url_array));
@@ -1451,7 +1454,7 @@ class html_base
     function frame(string $name, string $title): string
     {
         return '<' . self::IFRAME . ' ' . self::NAME . '="' . $name . '" ' . self::CLASS_HTML . '="' . $name . '" '
-            . self::TITLE_HTML . '="' . $this->esc($title) . '"></' . self::IFRAME . '>';
+            . self::TITLE_HTML . '="' . htmlspecialchars($title, ENT_QUOTES) . '"></' . self::IFRAME . '>';
     }
 
     /**
@@ -3874,7 +3877,7 @@ class html_base
     function input_checkbox(string $name, bool $checked, string $form_name, string $value = '1'): string
     {
         $attr = ' ' . self::TYPE . '="' . self::INPUT_CHECKBOX . '" ' . self::NAME . '="' . $name . '" ' . self::ID . '="' . $name . '"';
-        $form = ' ' . html_names::VALUE . '="' . $this->esc($value) . '" ' . self::FORM . '="' . $this->esc($form_name) . '"';
+        $form = ' ' . html_names::VALUE . '="' . htmlspecialchars($value, ENT_QUOTES) . '" ' . self::FORM . '="' . htmlspecialchars($form_name, ENT_QUOTES) . '"';
         $state = $checked ? ' checked' : '';
         return '<' . self::INPUT . $attr . $form . $state . '>';
     }
@@ -4069,6 +4072,7 @@ class html_base
      * @param float|null $step the increment of the number, null for any number
      * @param string $form_name the form that the input joins by its form attribute, '' for the surrounding form
      * @param int|null $decimals the minimum decimals of the shown number e.g. 2 for a share, null for the number as it is
+     * @param string $type the type of the input e.g. self::INPUT_RANGE for a slider (input_range)
      * @return string the html code of the number input
      */
     function input_number(
@@ -4078,10 +4082,11 @@ class html_base
         ?float $max,
         ?float $step,
         string $form_name = '',
-        ?int   $decimals = null
+        ?int   $decimals = null,
+        string $type = self::INPUT_NUMERIC
     ): string
     {
-        $attr = ' ' . self::TYPE . '="number" ' . self::NAME . '="' . $name . '" ' . self::ID . '="' . $name . '"';
+        $attr = ' ' . self::TYPE . '="' . $type . '" ' . self::NAME . '="' . $name . '" ' . self::ID . '="' . $name . '"';
         foreach (['value' => $value, 'min' => $min, 'max' => $max, 'step' => $step] as $key => $num) {
             if ($num !== null) {
                 // only the shown number gets the decimals e.g. 0.90 for a share
@@ -4092,6 +4097,26 @@ class html_base
             $attr .= ' ' . self::FORM . '="' . $form_name . '"';
         }
         return '<' . self::INPUT . $attr . '>';
+    }
+
+    /**
+     * a slider that sends its number with the surrounding form without a script
+     * the browser moves a number between two steps to the next step, so the lowest number moves up by less than a step
+     * to have the shown number on a step, e.g. 3026 to 20000 in steps of 100 for 8826, which a not moved slider sends
+     *
+     * @param string $name the url var of the number e.g. url_var::NUMERIC_VALUE with the phrase id
+     * @param float $value the number shown
+     * @param float $min the lowest number of the slider
+     * @param float $max the highest number of the slider
+     * @param float|null $step the increment of the number, null for the 1 that the browser uses
+     * @return string the html code of the slider
+     */
+    function input_range(string $name, float $value, float $min, float $max, ?float $step): string
+    {
+        $step = $step ?: 1;
+        // rounded, because e.g. 1.13 / 0.01 is a bit less than 113; a number below the slider keeps the lowest number
+        $from = $value < $min ? $min : $value - floor(round(($value - $min) / $step, 6)) * $step;
+        return $this->input_number($name, $value, $from, $max, $step, '', null, self::INPUT_RANGE);
     }
 
     /**
@@ -4755,7 +4780,8 @@ class html_base
      */
     function button_icon(string $icon, string $title, string $class): string
     {
-        $esc_title = $this->esc($title);
+        // the title goes into two attributes, so the quotes are escaped too
+        $esc_title = htmlspecialchars($title, ENT_QUOTES);
         return '<' . self::BUTTON . ' ' . self::TYPE . '="' . self::BUTTON . '" ' . self::CLASS_HTML . '="' . self::CLASS_BUTTON . ' ' . $class . '"'
             . ' title="' . $esc_title . '" aria-label="' . $esc_title . '">' . $icon . '</' . self::BUTTON . '>';
     }

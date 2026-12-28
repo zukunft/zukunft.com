@@ -408,8 +408,10 @@
     \-- log_object - section for function log_object is expected to be log in /user/user.php
     \-- has_active_activation_key - section for function has_active_activation_key not yet defined that it should be set
              and get in /user/user.php
+    \-- can_login - section for function can_login not yet defined that it should be set and get in /user/user.php
     \-- activation_key_valid - section for function activation_key_valid not yet defined that it should be set and get i
             n /user/user.php
+    \-- is_password_not_moved - section for function is_password_not_moved is expected to be info in /user/user.php
     \-- login - section for function login not yet defined that it should be set and get in /user/user.php
     \-- name - section for function name is expected to be debug in /user/user.php
     \-- name_or_null - section for function name_or_null not yet defined that it should be set and get in /user/user.php
@@ -444,6 +446,7 @@
     \-- needs_ip_update - section for function needs_ip_update not yet defined that it should be load sql in /user/user.
             php
     \-- get - section for function get not yet defined that it should be load sql in /user/user.php
+    \-- is_pod_visitor - section for function is_pod_visitor is expected to be info in /user/user.php
     \-- is_anonymous_of - section for function is_anonymous_of is expected to be info in /user/user.php
     \-- create_system_user - section for function create_system_user not yet defined that it should be load sql in /user
             /user.php
@@ -2765,11 +2768,19 @@
     \-- import_xbrl_data - section for function import_xbrl_data not yet defined that it should be set and get in /impor
             t/import_file.php
     \-- echo - section for function echo not yet defined that it should be set and get in /import/import_file.php
+\-- import_v002_file
+    \-- converted_from_db - section for function converted_from_db not yet defined that it should be convert in /import/
+            import_v002_file.php
+    \-- converted - section for function converted not yet defined that it should be convert in /import/import_v002_file
+            .php
 \-- import_v002_files
     \-- data_file - section for function data_file missing in /import/import_v002_files.php
     \-- users_files - section for function users_files missing in /import/import_v002_files.php
     \-- data_files - section for function data_files missing in /import/import_v002_files.php
     \-- files_not_imported - section for function files_not_imported missing in /import/import_v002_files.php
+    \-- user_hashes - section for function user_hashes missing in /import/import_v002_files.php
+    \-- user_hash_problem - section for function user_hash_problem missing in /import/import_v002_files.php
+    \-- save_user_hash - section for function save_user_hash is expected to be save in /import/import_v002_files.php
 \-- import_wikidata
     \-- __construct - section for function __construct is expected to be construct and map in /import/import_wikidata.ph
             p
@@ -4299,6 +4310,7 @@
     \-- apply_change - section for function apply_change not yet defined that it should be modify in /system/job.php
     \-- exe_val_upd - section for function exe_val_upd not yet defined that it should be modify in /system/job.php
     \-- has_row_id - section for function has_row_id not yet defined that it should be modify in /system/job.php
+    \-- is_row_missing - section for function is_row_missing is expected to be info in /system/job.php
     \-- exe - section for function exe not yet defined that it should be modify in /system/job.php
     \-- del - section for function del is expected to be del in /system/job.php
     \-- order error - order of section set and get has difference at set_type should be before type_id
@@ -4323,10 +4335,12 @@
 \-- job_list
     \-- load_by_type - section for function load_by_type is expected to be load in /system/job_list.php
     \-- load_by_status - section for function load_by_status is expected to be load in /system/job_list.php
+    \-- load_next - section for function load_next is expected to be load in /system/job_list.php
     \-- load_by_user - section for function load_by_user is expected to be load in /system/job_list.php
     \-- load_all - section for function load_all is expected to be load in /system/job_list.php
     \-- load_sql_by_type - section for function load_sql_by_type is expected to be load sql in /system/job_list.php
     \-- load_sql_by_status - section for function load_sql_by_status is expected to be load sql in /system/job_list.php
+    \-- load_sql_next - section for function load_sql_next is expected to be load sql in /system/job_list.php
     \-- load_sql_by_user - section for function load_sql_by_user is expected to be load sql in /system/job_list.php
     \-- load_sql_all - section for function load_sql_all is expected to be load sql in /system/job_list.php
     \-- add - section for function add not yet defined that it should be modify in /system/job_list.php
@@ -4910,7 +4924,8 @@
         \-- component_type_list - fill the list for the unit tests from db_code_links/component_types.csv like every typ
                 e list with a csv,
         \-- position_type_list - adding the view component position types used for unit tests to the dummy list
-        \-- view_style_list - adding the view component types used for unit tests to the dummy list
+        \-- view_style_list - fill the list for the unit tests with the styles of the csv file that also fills the datab
+                ase
         \-- element_type_list - adding the view component types used for unit tests to the dummy list
         \-- formula_link_type_list - adding the formula link types used for unit tests to the dummy list
         \-- formula_type_list - adding the formula types used for unit tests to the dummy list
@@ -5113,6 +5128,13 @@
         \-- import_v002_files - @param string $imp_dir the folder of the import with a separator at the end
     \-- files_not_imported
         \-- import_v002_files - @param string $imp_dir the folder of the import with a separator at the end
+    \-- user_hashes
+        \-- import_v002_files - @param string $csv the text of the csv with the new password hashes,
+                 '' if the admin has given none
+    \-- user_hash_problem
+        \-- import_v002_files - @param string $usr_name the name of a row of the csv
+    \-- save_user_hash
+        \-- import_v002_files - set the new password of one row of the csv
     \-- for_page
         \-- import_wikidata - read wikidata for a page that the user waits for e.g. the groups of the add word suggestio
                 ns: each
@@ -6587,7 +6609,7 @@
     \-- is_delete
         \-- sql_type_list - @return bool true if a delete sql statement should be created
     \-- is_select
-        \-- sql_type_list - @return bool true if a delete sql statement should be created
+        \-- sql_type_list - @return bool true if a select sql statement should be created
 \-- info for value table selection
     \-- is_most
         \-- sql_type_list - @return bool true to select the table for values and results linked to an average number of 
@@ -6932,6 +6954,10 @@
         \-- convert_csv - convert the rows of a csv to the import json by the format of set_format
         \-- import_wikidata - create a zukunft.com import json array from a wikidata entity json and a wikidata property
                  json
+    \-- converted_from_db
+        \-- import_v002_file - @param array $json the decoded data json
+    \-- converted
+        \-- import_v002_file - @param array $json the decoded data json
     \-- entity_id
         \-- import_wikidata - @param string $entity_json the wikidata json of the entity e.g. the content of Q72.json
     \-- property_ids
@@ -7216,6 +7242,9 @@
         \-- job_list - prepare sql to get all open jobs of one type
     \-- load_sql_by_status
         \-- job_list - prepare sql to get all open jobs of one status
+    \-- load_sql_next
+        \-- job_list - prepare sql to get the new jobs in the order of the job runner (job_runner::due_jobs),
+                 so that a job with a high
     \-- load_sql_by_user
         \-- job_list - prepare sql to get the jobs requested by the user of this list, the newest request first,
                  so that the page
@@ -7344,6 +7373,8 @@
         \-- job_list - load a list of batch jobs of the given type
     \-- load_by_status
         \-- job_list - load a list of batch jobs of the given status
+    \-- load_next
+        \-- job_list - load the new batch jobs that the job runner executes next
     \-- load_by_user
         \-- job_list - load the batch jobs that the user of this list has requested
     \-- load_all
@@ -7526,6 +7557,14 @@
     \-- page_label - section for function page_label not yet defined that it should be page in /component/execute/calcul
             ator.php
     \-- lead - section for function lead not yet defined that it should be page in /component/execute/calculator.php
+    \-- simple_page - section for function simple_page not yet defined that it should be simple page in /component/execu
+            te/calculator.php
+    \-- simple_items - section for function simple_items not yet defined that it should be simple page in /component/exe
+            cute/calculator.php
+    \-- simple_label - section for function simple_label not yet defined that it should be simple page in /component/exe
+            cute/calculator.php
+    \-- simple_hint - section for function simple_hint not yet defined that it should be simple page in /component/execu
+            te/calculator.php
     \-- more - section for function more not yet defined that it should be lists in /component/execute/calculator.php
     \-- tag - section for function tag not yet defined that it should be lists in /component/execute/calculator.php
     \-- arguments - section for function arguments not yet defined that it should be lists in /component/execute/calcula
@@ -7958,6 +7997,12 @@
             ponent/execute/system_page.php
     \-- calculator_input - section for function calculator_input not yet defined that it should be process catch in /com
             ponent/execute/system_page.php
+    \-- simple_calculator_title - section for function simple_calculator_title not yet defined that it should be process
+             catch in /component/execute/system_page.php
+    \-- simple_calculator_input - section for function simple_calculator_input not yet defined that it should be process
+             catch in /component/execute/system_page.php
+    \-- simple_calculation_result - section for function simple_calculation_result not yet defined that it should be pro
+            cess catch in /component/execute/system_page.php
     \-- calculator_editor - section for function calculator_editor not yet defined that it should be process catch in /c
             omponent/execute/system_page.php
     \-- table_editor - section for function table_editor not yet defined that it should be process catch in /component/e
@@ -7976,6 +8021,8 @@
             d be process catch in /component/execute/system_page.php
     \-- calculator_json - section for function calculator_json not yet defined that it should be process catch in /compo
             nent/execute/system_page.php
+    \-- simple_calculator_json - section for function simple_calculator_json not yet defined that it should be process c
+            atch in /component/execute/system_page.php
     \-- api_status_script - section for function api_status_script not yet defined that it should be process catch in /c
             omponent/execute/system_page.php
     \-- process_catch_fields - section for function process_catch_fields not yet defined that it should be process catch
@@ -8104,6 +8151,9 @@
     \-- calculator_buttons - section for function calculator_buttons missing in /component/execute/ui_list.php
     \-- calculator_case_field - section for function calculator_case_field missing in /component/execute/ui_list.php
     \-- calculator_presets - section for function calculator_presets missing in /component/execute/ui_list.php
+    \-- simple_arguments - section for function simple_arguments missing in /component/execute/ui_list.php
+    \-- simple_inputs - section for function simple_inputs missing in /component/execute/ui_list.php
+    \-- simple_results - section for function simple_results missing in /component/execute/ui_list.php
     \-- calculator_scenario - section for function calculator_scenario missing in /component/execute/ui_list.php
     \-- calculator_report_url - section for function calculator_report_url missing in /component/execute/ui_list.php
     \-- calculator_check - section for function calculator_check missing in /component/execute/ui_list.php
@@ -8424,6 +8474,8 @@
             config.php
     \-- load - section for function load not yet defined that it should be load in /helper/config.php
     \-- get_by - section for function get_by is expected to be set and get in /helper/config.php
+    \-- links_simple_calculator - section for function links_simple_calculator is expected to be link in /helper/config.
+            php
     \-- text_by - section for function text_by not yet defined that it should be load in /helper/config.php
     \-- value_by - section for function value_by not yet defined that it should be load in /helper/config.php
 \-- config_node
@@ -8830,6 +8882,8 @@
             ents used in zukunft.com in /html/html_base.php
     \-- input_number - section for function input_number not yet defined that it should be base elements - functions for
              all html elements used in zukunft.com in /html/html_base.php
+    \-- input_range - section for function input_range not yet defined that it should be base elements - functions for a
+            ll html elements used in zukunft.com in /html/html_base.php
     \-- input_number_cell - section for function input_number_cell not yet defined that it should be base elements - fun
             ctions for all html elements used in zukunft.com in /html/html_base.php
     \-- number_value - section for function number_value not yet defined that it should be base elements - functions for
@@ -10366,7 +10420,7 @@
     \-- own_view_id
         \-- phrase - the default view of the phrase e.g. the calculator of example PV installation, which a link
     \-- is_calculator_refinement
-        \-- phrase - @return bool true if this phrase is a triple by which a phrase with the calculator view refines
+        \-- phrase - @return bool true if this phrase is a triple by which a phrase with a calculator view refines
     \-- view_id
         \-- phrase - @return int|string the view that name_link uses for this phrase class as html_base::view_for_url na
                 mes it, also the
@@ -10632,6 +10686,9 @@
                  which sends them only to an admin
     \-- get_by
         \-- config - get a frontend config value selected by the phrase names
+    \-- links_simple_calculator
+        \-- config - @return bool true if a link to a phrase with a simple calculator opens the simple page,
+                 false for the full page
     \-- text_by
         \-- config - the raw text of a frontend config value e.g. a font or a colour of the page head, because
     \-- value_by
@@ -11416,6 +11473,15 @@
     \-- calculator_presets
         \-- ui_list - the presets of the page of the server as links like buttons: the server page has no script,
                  so a preset sends
+    \-- simple_arguments
+        \-- ui_list - the arguments of the simple page: one box per side with the short label and the short text of its 
+                arguments
+    \-- simple_inputs
+        \-- ui_list - the input panel of the simple page of the server: the presets as links,
+                 the sliders with the button that shows
+    \-- simple_results
+        \-- ui_list - the result panel of the simple page: one row per simple row with both scenarios in one cell and th
+                e verdict
     \-- calculator_scenario
         \-- ui_list - a scenario of a page: the page calculated with the numbers of a preset in place of the numbers of 
                 its fields,
@@ -11736,6 +11802,16 @@
                  the texts of the start page and the links to the pinned views between
     \-- static_page
         \-- html_base - write the font and the colours of config.yaml between the markers in the head of a static
+\-- simple page
+    \-- simple_page
+        \-- calculator - @return phrase|null the page phrase, else the phrase it is built from,
+                 if it is shown on the simple page
+    \-- simple_items
+        \-- calculator - @param phrase[] $items the items of a list or of a row group
+    \-- simple_label
+        \-- calculator - @param phrase|null $item an item or a list e.g. new NPP input WACC
+    \-- simple_hint
+        \-- calculator - @param phrase|null $item an item or a list e.g. new NPP preset BAK base
 \-- lists
     \-- more
         \-- calculator - @return string the collapsed lead text of the page phrase, else of the phrase it is built from,
@@ -12199,6 +12275,14 @@
         \-- system_page - the title of a calculator page: the calculator label of the page phrase, or of the phrase it
     \-- calculator_input
         \-- system_page - the input panel of a calculator page (docs/llm/new_view_sample_pv_balance.md section 3.1):
+    \-- simple_calculator_title
+        \-- system_page - the title of the simple calculator page with the short texts of the page phrase and one argume
+                nt box per side
+    \-- simple_calculator_input
+        \-- system_page - the input panel of the simple calculator page of the server: links for the presets and the num
+                bers of the
+    \-- simple_calculation_result
+        \-- system_page - the result panel of the simple calculator page of the server with the link to the full page
     \-- calculator_editor
         \-- system_page - the calculator editor of the page phrase (docs/llm/new_view_sample_pv_balance.md section 6):
     \-- table_editor
@@ -12220,6 +12304,9 @@
         \-- system_page - @param db_object|type_object|combine_named|sandbox_list|null $dbo the object of the page
     \-- calculator_json
         \-- system_page - the calculator page that the browser builds from the phraseData answer of the page
+    \-- simple_calculator_json
+        \-- system_page - the simple calculator page that the browser builds with the script and the data of the calcula
+                tor page, but
     \-- api_status_script
         \-- system_page - @return string the html code that loads the script of the status lines of a slow api call with
                  its texts,
@@ -12883,6 +12970,8 @@
         \-- html_base - create the HTML code for an input field
     \-- input_number
         \-- html_base - a number input with the limits and the step that the browser enforces, e.g. an input field
+    \-- input_range
+        \-- html_base - a slider that sends its number with the surrounding form without a script
     \-- input_number_cell
         \-- html_base - a number field in a table cell, which has no label of its own (calculator_json.js inputCell)
     \-- number_value

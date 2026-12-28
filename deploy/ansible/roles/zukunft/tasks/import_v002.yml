@@ -1,0 +1,68 @@
+---
+# the one-time import of the users and their data of 0.0.2 for the release 0.0.3 (docs/install.md), like loadZukunft of
+# script/install.sh: the files are on the computer that runs ansible, and the server has a copy only during the import
+- name: Import the files of zukunft.com 0.0.2
+  vars:
+    zukunft_v002_path: "{{ zukunft_v002_dir | expanduser }}"
+    zukunft_v002_json: "{{ query('ansible.builtin.fileglob', zukunft_v002_path ~ '/zukunft_v0.0.2_*.json') if zukunft_v002_path is directory else [] }}"
+    # the new password hashes of the users of 0.0.2
+    zukunft_v002_csv: "{{ zukunft_v002_path }}/zukunft_v0.0.2_user_hash.csv"
+    # also with the csv only, so that the import names each password that it cannot set
+    zukunft_v002_found: "{{ zukunft_v002_json != [] or zukunft_v002_csv is file }}"
+  block:
+    # also without files, because the wrong folder would else only be noticed by the missing users
+    - name: Show from where the users and the data of 0.0.2 are imported
+      ansible.builtin.debug:
+        msg: "{{ zukunft_v002_json | length }} json files of 0.0.2 in {{ zukunft_v002_path }}, the csv with the passwords is {{ 'found' if zukunft_v002_csv is file else 'missing' }}"
+
+    - name: Create the temporary folder for the files of 0.0.2
+      ansible.builtin.tempfile:
+        state: directory
+      register: zukunft_v002_tmp
+      when: zukunft_v002_found | bool
+
+    - name: Let only root and the web user read the temporary folder
+      ansible.builtin.file:
+        path: "{{ zukunft_v002_tmp.path }}"
+        state: directory
+        owner: root
+        group: "{{ zukunft_web_user }}"
+        mode: "0750"
+      when: zukunft_v002_found | bool
+
+    # without the diff of ansible.cfg, which would show the personal data
+    - name: Copy the json files of 0.0.2
+      ansible.builtin.copy:
+        src: "{{ item }}"
+        dest: "{{ zukunft_v002_tmp.path }}/"
+        owner: root
+        group: "{{ zukunft_web_user }}"
+        mode: "0640"
+      loop: "{{ zukunft_v002_json }}"
+      loop_control:
+        label: "{{ item | basename }}"
+      diff: false
+
+    # no_log because of the hashes; an error of the import is counted by its exit code in the result of the install and
+    # does not stop it, because an initial install cannot be repeated with the tables of this one; without an exit code
+    # the import has not been started, which would else be counted as no error
+    - name: Import the users and the data of 0.0.2
+      ansible.builtin.command:
+        cmd: runuser -u {{ zukunft_web_user }} -- php {{ zukunft_www_root }}/bin/import_v0.0.2.php {{ '--user-hash=php://stdin' if zukunft_v002_csv is file else '' }} {{ zukunft_v002_tmp.path }}
+        stdin: "{{ lookup('ansible.builtin.file', zukunft_v002_csv) if zukunft_v002_csv is file else omit }}"
+      register: zukunft_v002_run
+      failed_when: zukunft_v002_run.rc is not defined
+      no_log: true
+      when: zukunft_v002_found | bool
+
+    - name: Show the result of the import of 0.0.2, which never names a hash
+      ansible.builtin.debug:
+        msg: "{{ zukunft_v002_run.stdout_lines | default([]) }}"
+      when: zukunft_v002_found | bool
+  always:
+    - name: Remove the temporary folder with the personal data
+      ansible.builtin.file:
+        path: "{{ zukunft_v002_tmp.path }}"
+        state: absent
+      diff: false
+      when: zukunft_v002_tmp.path is defined

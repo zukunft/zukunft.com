@@ -1564,6 +1564,64 @@ a:hover {
     font-size: .76rem;
     color: var(--page-grey);
 }
+/* simple calculator (view style use-case simple): narrow, the results below the inputs, three sliders side by side */
+/* and the verdict in one line; the button of the active preset is blue */
+.use-case.simple {
+    max-width: 760px;
+}
+.use-case.simple .grid {
+    grid-template-columns: minmax(0, 1fr);
+}
+.use-case.simple .sliders {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 14px 24px;
+}
+@media (max-width: 700px) {
+    .use-case.simple .sliders {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+.use-case.simple .sliders label {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0 12px;
+}
+.use-case.simple .verdict {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: baseline;
+}
+/* the sliders of the server page and their button have the same space as the other parts of the panel */
+.use-case.simple .panel form {
+    display: contents;
+}
+.use-case.simple .panel form .btn {
+    width: auto;
+    justify-self: start;
+}
+/* the same space above the arguments as between the panels, also if they are part of the header */
+.use-case.simple header .arguments {
+    margin-top: 36px;
+}
+/* the link to the full page is part of the result panel of the server page, but shown below its box */
+.use-case.simple section.panel:has(> .text-center) {
+    position: relative;
+    margin-bottom: 48px;
+}
+.use-case.simple section.panel > .text-center {
+    position: absolute;
+    top: calc(100% + 24px);
+    left: 0;
+    right: 0;
+    margin: 0;
+}
+.use-case.simple .presets .btn.active {
+    background: var(--page-link);
+    border-color: var(--page-link);
+    color: var(--btn-main-ink) !important; /* also in the page preview of the editor, whose buttons have a dark text */
+}
 /* the sign of a number of a signed row group; red is the bootstrap danger colour */
 .use-case .pos {
     color: var(--page-deep);
