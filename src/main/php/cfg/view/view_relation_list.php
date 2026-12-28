@@ -310,20 +310,19 @@ class view_relation_list extends sandbox_link_list
      */
 
     /**
-     * @return array with all view ids
+     * @return array with all parent and child view ids referenced by this relation list
      */
     function view_ids(): array
     {
         $result = array();
         foreach ($this->lst() as $lnk) {
-            $id = $lnk->get_view()->id();
-            if ($id <> 0) {
-                if (!in_array($id, $result)) {
-                    $result[] = $id;
+            foreach ([$lnk->parent()?->id() ?? 0, $lnk->child()?->id() ?? 0] as $id) {
+                if ($id <> 0) {
+                    $result[$id] = $id;
                 }
             }
         }
-        return $result;
+        return array_values($result);
     }
 
     /**
@@ -347,22 +346,20 @@ class view_relation_list extends sandbox_link_list
     }
 
     /**
-     * @return array with all component names linked usually to one view
+     * @return array with all unique child view names in this relation list
      */
     function names(bool $ignore_excluded = false, ?int $limit = null): array
     {
         $result = array();
         foreach ($this->lst() as $lnk) {
-            if ($lnk->get_component() != null) {
-                $name = $lnk->get_component()->name($ignore_excluded);
+            if ($lnk->child() != null) {
+                $name = $lnk->child()->name($ignore_excluded);
                 if ($name <> '') {
-                    if (!in_array($name, $result)) {
-                        $result[] = $name;
-                    }
+                    $result[$name] = $name;
                 }
             }
         }
-        return $result;
+        return array_values($result);
     }
 
 
