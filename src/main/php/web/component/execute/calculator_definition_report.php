@@ -407,7 +407,8 @@ class calculator_definition_report
      */
     function page_name(array $doc): string
     {
-        $sel = $doc[json_fields::SELECTION][0] ?? '';
+        $sel_list = $doc[json_fields::SELECTION] ?? null;
+        $sel = (is_array($sel_list) and array_key_exists(0, $sel_list)) ? $sel_list[0] : '';
         return is_array($sel) ? (string)($sel[json_fields::NAME] ?? '') : (string)$sel;
     }
 
@@ -439,7 +440,7 @@ class calculator_definition_report
     function with_ids(array $doc): array
     {
         foreach (self::OBJECT_LISTS as $fld) {
-            $objects = $doc[$fld] ?? [];
+            $objects = is_array($doc[$fld] ?? null) ? $doc[$fld] : [];
             $next = $this->max_id($this->objects_of_same_ids($doc, $fld)) + 1;
             foreach ($objects as $pos => $obj) {
                 if (is_array($obj) and $this->has_no_id($obj)) {
@@ -464,7 +465,10 @@ class calculator_definition_report
         }
         $result = [];
         foreach ($lists as $lst_fld) {
-            $result = array_merge($result, $doc[$lst_fld] ?? []);
+            $list_items = $doc[$lst_fld] ?? null;
+            if (is_array($list_items)) {
+                array_push($result, ...$list_items);
+            }
         }
         return $result;
     }

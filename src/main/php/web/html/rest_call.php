@@ -749,9 +749,10 @@ class rest_call
         }
         $url = $this->url_with_language($url, $msg);
 
-        // send the anti csrf token of the session so that the api write calls pass
-        // the csrf check of the backend (see server_guard::csrf_token_valid)
-        if (self::$session_token != '') {
+        // send the anti csrf token of the session only to this pod so that the api write calls pass
+        // the csrf check of the backend (see server_guard::csrf_token_valid) without leaking it externally
+        $own_pod = self::is_own_pod($url);
+        if (self::$session_token != '' and $own_pod) {
             $headers[] = api::CSRF_TOKEN_HEADER . ': ' . self::$session_token;
         }
         // the api acts for the visitor of the page and not for the ip of this pod (see server_guard::from_own_frontend)
@@ -771,10 +772,14 @@ class rest_call
         curl_setopt($curl, CURLOPT_URL, $url);
         curl_setopt($curl, CURLOPT_RETURNTRANSFER, true);
         curl_setopt($curl, CURLOPT_FOLLOWLOCATION, true);
+        curl_setopt($curl, CURLOPT_MAXREDIRS, 3);
+        curl_setopt($curl, CURLOPT_PROTOCOLS, CURLPROTO_HTTP | CURLPROTO_HTTPS);
+        curl_setopt($curl, CURLOPT_REDIR_PROTOCOLS, CURLPROTO_HTTP | CURLPROTO_HTTPS);
+        curl_setopt($curl, CURLOPT_CONNECTTIMEOUT, 15);
 
-        // use the session of a logged in user if a session cookie file has been set
+        // use the session of a logged in user only for calls to this pod
         // e.g. so that the api calls of a test run are permitted like a logged in user
-        if (self::$session_cookie_file != '') {
+        if (self::$session_cookie_file != '' and $own_pod) {
             curl_setopt($curl, CURLOPT_COOKIEFILE, self::$session_cookie_file);
             curl_setopt($curl, CURLOPT_COOKIEJAR, self::$session_cookie_file);
         }

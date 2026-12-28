@@ -126,7 +126,7 @@ class wikidata_import
         if ($msg->usr == null) {
             $msg->add(msg_id::USER_MISSING, [msg_id::VAR_NAME => self::class]);
         } elseif ($this->load($url_arr, $msg)) {
-            if ($this->checksum() != (string)($url_arr[url_var::IMPORT_CHECKSUM] ?? '')) {
+            if (!hash_equals($this->checksum(), (string)($url_arr[url_var::IMPORT_CHECKSUM] ?? ''))) {
                 $msg->add_id(msg_id::IMPORT_PREVIEW_CHANGED);
             } else {
                 $result = $this->import_json();
