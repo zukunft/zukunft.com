@@ -158,7 +158,7 @@ class ListOfIdObjects extends ListOf
             $result = array();
             $pos = 0;
             foreach ($this->lst() as $sbx_obj) {
-                if ($pos <= $limit or $limit == null) {
+                if ($limit == null or $pos < $limit) {
                     // use only valid ids
                     if ($sbx_obj->id() <> 0) {
                         $result[] = $sbx_obj->id();
@@ -220,7 +220,7 @@ class ListOfIdObjects extends ListOf
     {
         $result = $this->clone_reset();
         foreach ($this->lst() as $obj) {
-            if (!$lst->get($obj->id())) {
+            if (!$lst->has_id($obj->id())) {
                 $result->add_obj($obj);
             }
         }
