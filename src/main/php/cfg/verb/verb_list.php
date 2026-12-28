@@ -208,17 +208,18 @@ class verb_list extends type_list
             $qp = $this->load_by_linked_phrases_sql($db_con, $phr, $direction, $msg);
             if ($qp->name != '') {
                 $vrb_lst = array(); // rebuild also the id list (actually only needed if loaded via word group id)
-                $vrb_id_lst = array(); // tmp solution to prevent double entry utils query has nice distinct
+                $seen_ids = array(); // tmp solution to prevent double entry utils query has nice distinct
                 $db_vrb_lst = $db_con->get($qp, $msg, 'verb list');
                 if ($db_vrb_lst != null) {
                     foreach ($db_vrb_lst as $db_vrb) {
-                        if (!in_array($db_vrb[verb_db::FLD_ID], $vrb_id_lst)) {
+                        $vrb_id = $db_vrb[verb_db::FLD_ID];
+                        if (!isset($seen_ids[$vrb_id])) {
                             $vrb = new verb;
                             $row_msg = new user_message($msg->usr); // a buffer per row, merged below, see docs/llm/dependent-errors.md
                             if ($vrb->row_mapper_verb($db_vrb, $row_msg)) {
                                 $vrb->set_user($this->usr);
                                 $vrb_lst[] = $vrb;
-                                $vrb_id_lst[] = $vrb->id;
+                                $seen_ids[$vrb_id] = true;
                                 log_debug('verb_list->load added (' . $vrb->name() . ')');
                             }
                             $msg->merge($row_msg);
@@ -883,33 +884,25 @@ class verb_list extends type_list
 
             // put the three most used on the top
             $n = 3;
-            $use_sorted = array();
             $use_sorted_id = array();
             $most_used_id = array();
             foreach ($combined_list as $row) {
-                $use_sorted[] = $row[2];
                 $use_sorted_id[$row[0]] = $row[2];
             }
-            rsort($use_sorted);
-            $most_used = array_slice($use_sorted, 0, $n);
-            foreach ($most_used as $top_usage) {
-                $id = array_search($top_usage, $use_sorted_id);
+            arsort($use_sorted_id);
+            foreach (array_slice($use_sorted_id, 0, $n, true) as $id => $top_usage) {
                 $result[] = $combined_list[$id];
-                unset($use_sorted_id[$id]);
-                $most_used_id[] = $id;
+                $most_used_id[$id] = true;
             }
 
-            // add the others sorted by select name
+            // add the others sorted by select name, preserving keys so duplicate names keep every entry
             $name_sorted = array();
-            $name_sorted_id = array();
             foreach ($combined_list as $row) {
                 $name_sorted[$row[0]] = $row[1];
-                $name_sorted_id[$row[0]] = $row[1];
             }
-            sort($name_sorted);
-            foreach ($name_sorted as $next_name) {
-                $id = array_search($next_name, $name_sorted_id);
-                if (!in_array($id, $most_used_id)) {
+            asort($name_sorted);
+            foreach ($name_sorted as $id => $next_name) {
+                if (!isset($most_used_id[$id])) {
                     $result[] = $combined_list[$id];
                 }
             }

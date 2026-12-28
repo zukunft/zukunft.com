@@ -823,17 +823,53 @@ class word extends sandbox_code_id
     {
         $msk_lst = new view_list($this->get_user());
         $this->add_default_view_to($msk_lst, $msg);
-        foreach ($this->parents($msg)->lst() as $phr) {
-            if ($phr->is_word()) {
-                $par_wrd = new word($this->get_user());
-                $par_wrd->load_by_id($phr->id(), $msg);
-                $par_wrd->add_default_view_to($msk_lst, $msg);
-            } elseif ($phr->is_triple()) {
-                $par_trp = new triple($this->get_user());
-                $par_trp->load_by_id($phr->triple()->id(), $msg);
-                $msk_lst->add_by_id($par_trp->get_view_id(), $msg);
+
+        // batch-load parent words and triples instead of querying each parent and its view one by one
+        $parents = $this->parents($msg)->lst();
+        $par_wrd_ids = [];
+        $par_trp_ids = [];
+        foreach ($parents as $phr) {
+            if ($phr->is_word() and $phr->id() > 0) {
+                $par_wrd_ids[] = $phr->id();
+            } elseif ($phr->is_triple() and $phr->triple()?->id() > 0) {
+                $par_trp_ids[] = $phr->triple()->id();
             }
         }
+        $wrd_lst = new word_list($this->get_user());
+        if ($par_wrd_ids != []) {
+            $wrd_lst->load_by_ids(array_values(array_unique($par_wrd_ids)), $msg);
+        }
+        $trp_lst = new triple_list($this->get_user());
+        if ($par_trp_ids != []) {
+            $trp_lst->load_by_ids(array_values(array_unique($par_trp_ids)), $msg);
+        }
+
+        // collect unique view ids in parent order, then load them in a single query
+        $view_ids = [];
+        $seen_views = array_flip($msk_lst->ids());
+        foreach ($parents as $phr) {
+            $view_id = 0;
+            if ($phr->is_word() and $phr->id() > 0) {
+                $view_id = (int)($wrd_lst->get($phr->id())?->get_view_id() ?? 0);
+            } elseif ($phr->is_triple() and $phr->triple()?->id() > 0) {
+                $view_id = (int)($trp_lst->get($phr->triple()->id())?->get_view_id() ?? 0);
+            }
+            if ($view_id > 0 and !isset($seen_views[$view_id])) {
+                $seen_views[$view_id] = true;
+                $view_ids[] = $view_id;
+            }
+        }
+        if ($view_ids != []) {
+            $views = new view_list($this->get_user());
+            $views->load_by_ids($view_ids, $msg);
+            foreach ($view_ids as $view_id) {
+                $view = $views->get($view_id);
+                if ($view != null) {
+                    $msk_lst->add($view);
+                }
+            }
+        }
+
         // a word without an own default view and without parent views is shown with the system
         // default word view, so the edit menu of the word page offers at least this view
         if ($msk_lst->is_empty()) {

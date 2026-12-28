@@ -393,7 +393,12 @@ class triple_list extends sandbox_list_named
                 if ($trp != null) {
                     $trp_lst[] = $trp;
                     // the from is null e.g. if a symbol is assigned to a triple
-                    $phr_lst = array_merge($phr_lst, array_filter([$trp->get_from(), $trp->get_to()]));
+                    if ($trp->get_from() != null) {
+                        $phr_lst[] = $trp->get_from();
+                    }
+                    if ($trp->get_to() != null) {
+                        $phr_lst[] = $trp->get_to();
+                    }
                 }
             }
             $wrd_lst = new word_list($this->get_user());

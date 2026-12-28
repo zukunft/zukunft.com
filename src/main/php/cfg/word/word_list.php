@@ -525,7 +525,7 @@ class word_list extends sandbox_list_named
                 log_debug('got ' . $lib->dsp_count($db_wrd_lst));
                 foreach ($db_wrd_lst as $db_wrd) {
                     if (is_null($db_wrd[fields::FLD_EXCLUDED]) or $db_wrd[fields::FLD_EXCLUDED] == 0) {
-                        if ($db_wrd[word_fields::FLD_ID] > 0 and !in_array($db_wrd[word_fields::FLD_ID], $this->ids())) {
+                        if ($db_wrd[word_fields::FLD_ID] > 0 and !$this->has_id((string)$db_wrd[word_fields::FLD_ID])) {
                             $new_word = new word($this->get_user());
                             $row_msg = new user_message($msg->usr); // a buffer per row, merged below, see docs/llm/dependent-errors.md
                             if ($new_word->row_mapper_sandbox($db_wrd, $row_msg)) {
@@ -969,9 +969,8 @@ class word_list extends sandbox_list_named
 
         if (count($this->lst()) > 0) {
             $result = array();
-            $lst_ids = $del_wrd_lst->ids();
             foreach ($this->lst() as $wrd) {
-                if (!in_array($wrd->id(), $lst_ids)) {
+                if (!$del_wrd_lst->has_id((string)$wrd->id())) {
                     $result[] = $wrd;
                 }
             }
@@ -1053,10 +1052,8 @@ class word_list extends sandbox_list_named
         $lib = new library();
         $name_lst = array();
         $result = array();
-        $pos = 0;
-        foreach ($this->lst() as $wrd) {
-            $name_lst[$pos] = $wrd->name();
-            $pos++;
+        foreach ($this->lst() as $key => $wrd) {
+            $name_lst[$key] = $wrd->name();
         }
         asort($name_lst);
         log_debug('sorted "' . implode('","', $name_lst) . '" (' . $lib->dsp_array(array_keys($name_lst)) . ')');
@@ -1106,9 +1103,8 @@ class word_list extends sandbox_list_named
 
         if (count($result->lst()) > 0) {
             $wrd_lst = array();
-            $lst_ids = $filter_lst->ids();
             foreach ($result->lst() as $wrd) {
-                if (in_array($wrd->id(), $lst_ids)) {
+                if ($filter_lst->has_id((string)$wrd->id())) {
                     $wrd_lst[] = $wrd;
                 }
             }
