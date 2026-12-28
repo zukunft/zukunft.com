@@ -134,16 +134,65 @@ class server_guard
     }
 
     /**
-     * true if the current request reaches this pod over https, directly or via a tls terminating
+     * true if the given remote address is a trusted local or explicitly configured reverse proxy
+     * @param string $remote_addr the client IP seen by the web server
+     * @return bool true if X-Forwarded-Proto may be trusted from this address
+     */
+    private static function is_trusted_proxy(string $remote_addr): bool
+    {
+        $trusted = ['127.0.0.1', '::1'];
+        $extra = getenv('TRUSTED_PROXIES') ?: '';
+        if ($extra !== '') {
+            foreach (explode(',', $extra) as $ip) {
+                $ip = trim($ip);
+                if ($ip !== '') {
+                    $trusted[] = $ip;
+                }
+            }
+        }
+        return in_array($remote_addr, $trusted, true);
+    }
+
+    /**
+     * canonical host (with optional port) for TLS redirects: prefers THIS_URL, else validates HTTP_HOST
+     * @return string a safe host[:port] value or '' if none is valid
+     */
+    private static function redirect_host(): string
+    {
+        $host = '';
+        $this_url = getenv(THIS_URL) ?: '';
+        if ($this_url !== '') {
+            $parts = parse_url($this_url);
+            $scheme = strtolower((string)($parts['scheme'] ?? ''));
+            if (($scheme === 'http' || $scheme === 'https') && !empty($parts['host'])) {
+                $host = (string)$parts['host'];
+                if (!empty($parts['port'])) {
+                    $host .= ':' . (int)$parts['port'];
+                }
+            }
+        }
+        if ($host === '') {
+            $raw_host = $_SERVER['HTTP_HOST'] ?? '';
+            if (is_string($raw_host) && preg_match('/^[A-Za-z0-9.\-]+(?::\d{1,5})?$/', $raw_host) === 1) {
+                $host = $raw_host;
+            }
+        }
+        return $host;
+    }
+
+    /**
+     * true if the current request reaches this pod over https, directly or via a trusted tls terminating
      * proxy; $_SERVER is read here because this is the request bootstrap, like enforce() above
      * @return bool true if the request scheme is https
      */
     public static function request_is_https(): bool
     {
         $https_flag = $_SERVER['HTTPS'] ?? '';
+        $forwarded_https = ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https'
+            && self::is_trusted_proxy((string)($_SERVER['REMOTE_ADDR'] ?? ''));
         $result = ($https_flag !== '' && $https_flag !== 'off')
             || ($_SERVER['SERVER_PORT'] ?? '') === '443'
-            || ($_SERVER['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
+            || $forwarded_https;
         return $result;
     }
 
@@ -171,8 +220,13 @@ class server_guard
     {
         $env = getenv(ENVIRONMENT) ?: '';
         if (self::tls_required($env) && !self::request_is_https() && !headers_sent()) {
-            $host = $_SERVER['HTTP_HOST'] ?? '';
-            $uri = $_SERVER['REQUEST_URI'] ?? '';
+            $host = self::redirect_host();
+            if ($host === '') {
+                http_response_code(400);
+                exit;
+            }
+            $raw_uri = str_replace(["\r", "\n"], '', (string)($_SERVER['REQUEST_URI'] ?? '/'));
+            $uri = '/' . ltrim($raw_uri, '/');
             header('Location: https://' . $host . $uri, true, 301);
             exit;
         }

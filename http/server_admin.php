@@ -368,7 +368,27 @@ function pod_subtitle(string $pod_name, string $pod_url): string
 }
 
 /**
- * true if the request reaches this pod over https, directly or via a tls terminating proxy
+ * true if the given remote address is a trusted local or explicitly configured reverse proxy
+ * @param string $remote_addr the client IP seen by the web server
+ * @return bool true if X-Forwarded-Proto may be trusted from this address
+ */
+function is_trusted_proxy(string $remote_addr): bool
+{
+    $trusted = ['127.0.0.1', '::1'];
+    $extra = getenv('TRUSTED_PROXIES') ?: '';
+    if ($extra !== '') {
+        foreach (explode(',', $extra) as $ip) {
+            $ip = trim($ip);
+            if ($ip !== '') {
+                $trusted[] = $ip;
+            }
+        }
+    }
+    return in_array($remote_addr, $trusted, true);
+}
+
+/**
+ * true if the request reaches this pod over https, directly or via a trusted tls terminating proxy
  * (same rule as server_guard::request_is_https, which this page cannot load)
  * @param array $server the server variables of the request
  * @return bool true if the request scheme is https
@@ -376,9 +396,11 @@ function pod_subtitle(string $pod_name, string $pod_url): string
 function request_is_https(array $server): bool
 {
     $https_flag = $server['HTTPS'] ?? '';
+    $forwarded_https = (($server['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https'
+        and is_trusted_proxy((string)($server['REMOTE_ADDR'] ?? '')));
     return ($https_flag !== '' and $https_flag !== 'off')
         or ($server['SERVER_PORT'] ?? '') === '443'
-        or ($server['HTTP_X_FORWARDED_PROTO'] ?? '') === 'https';
+        or $forwarded_https;
 }
 
 /**
@@ -394,7 +416,29 @@ function tls_redirect(string $env_level, array $server): string
     $url = '';
     $tls_required = in_array($env_level, ['prod', 'test'], true);
     if ($tls_required and !request_is_https($server)) {
-        $url = 'https://' . ($server['HTTP_HOST'] ?? '') . ($server['REQUEST_URI'] ?? '');
+        $host = '';
+        $this_url = getenv('THIS_URL') ?: '';
+        if ($this_url !== '') {
+            $parts = parse_url($this_url);
+            $scheme = strtolower((string)($parts['scheme'] ?? ''));
+            if (($scheme === 'http' or $scheme === 'https') and !empty($parts['host'])) {
+                $host = (string)$parts['host'];
+                if (!empty($parts['port'])) {
+                    $host .= ':' . (int)$parts['port'];
+                }
+            }
+        }
+        if ($host === '') {
+            $raw_host = $server['HTTP_HOST'] ?? '';
+            if (is_string($raw_host) and preg_match('/^[A-Za-z0-9.\-]+(?::\d{1,5})?$/', $raw_host) === 1) {
+                $host = $raw_host;
+            }
+        }
+        if ($host !== '') {
+            $raw_uri = str_replace(["\r", "\n"], '', (string)($server['REQUEST_URI'] ?? '/'));
+            $uri = '/' . ltrim($raw_uri, '/');
+            $url = 'https://' . $host . $uri;
+        }
     }
     return $url;
 }
@@ -546,11 +590,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $error = 'Invalid credentials.';
             usleep(500000);
         }
-    } elseif ($action === 'logout') {
-        $_SESSION = [];
-        session_regenerate_id(true);
-        $authed = false;
-        $notice = 'Logged out.';
     } elseif ($authed) {
         // all authenticated actions require a valid CSRF token
         if (!hash_equals($_SESSION['csrf'] ?? '', $_POST['csrf'] ?? '')) {
@@ -558,6 +597,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         } else {
             $state = read_state();
             switch ($action) {
+                case 'logout':
+                    $_SESSION = [];
+                    session_regenerate_id(true);
+                    $authed = false;
+                    $notice = 'Logged out.';
+                    break;
                 case 'toggle_user_wl':
                     $state['user_whitelist_active'] = !$state['user_whitelist_active'];
                     $notice = write_state($state)
@@ -666,6 +711,7 @@ echo page_head('Server admin');
             <strong><?= h($_SESSION['srv_admin_id'] ?? '') ?></strong><?= $restricted ? ' (restricted)' : '' ?>
             from <?= h(client_ip()) ?> &middot;
             <span class="auth-links"><form method="post" style="display:inline">
+                <input type="hidden" name="csrf" value="<?= h($csrf) ?>">
                 <input type="hidden" name="action" value="logout">
                 <input type="submit" value="log out" class="<?= BTN_SWITCH ?>">
             </form></span>

@@ -2899,12 +2899,11 @@ class frontend
             if (session_status() === PHP_SESSION_ACTIVE and !headers_sent()) {
                 session_regenerate_id(true);
             }
-            if (empty($_SESSION[url_var::SESSION_TOKEN])) {
-                try {
-                    $_SESSION[url_var::SESSION_TOKEN] = bin2hex(random_bytes(32));
-                } catch (RandomException $e) {
-                    log_err('RandomException ' . $e->getMessage());
-                }
+            // always rotate the CSRF token on login/signup/activation so a pre-auth token cannot persist
+            try {
+                $_SESSION[url_var::SESSION_TOKEN] = bin2hex(random_bytes(32));
+            } catch (RandomException $e) {
+                log_err('RandomException ' . $e->getMessage());
             }
             $_SESSION[url_var::SESSION_USER_ID] = $usr_id;
             $_SESSION[url_var::USERNAME_HUMAN] = $usr_name;
