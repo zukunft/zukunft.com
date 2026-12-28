@@ -117,7 +117,16 @@ endLogins() {
     local session_path
     session_path=$(runuser -u "$WEB_USER" -- php -r 'echo session_save_path();')
     session_path="${session_path##*;}"
-    find "${session_path:-/tmp}" -maxdepth 1 -type f -name 'sess_*' -user "$WEB_USER" -delete
+    if [[ -z "$session_path" || ! -d "$session_path" ]]; then
+        # Debian apache/fpm often uses /var/lib/php/sessions even when CLI php.ini leaves session.save_path empty
+        if [[ -d /var/lib/php/sessions ]]; then
+            session_path=/var/lib/php/sessions
+        else
+            echo "ERROR: cannot determine web session directory to invalidate logins" >&2
+            return 1
+        fi
+    fi
+    find "$session_path" -maxdepth 1 -type f -name 'sess_*' -user "$WEB_USER" -delete
 }
 
 # use the new database and keep the current one
