@@ -1,41 +1,36 @@
 # Recalc times of table_editor.html and table_editor_sample.html
 
-How long a page takes until it shows its results again after a changed field, measured in a headless browser with a precise timer (utils/recalc_times.php and recalc_times.js): each of the first number fields and selections of a page gets the next step or option and then its number again, each with an input and a change event like a user who types and leaves the field, and the time of a field is the mean of its edits until the browser has laid out the page with the new results. The parts are measured in a page load of their own with the edits of the slowest field: the steps that the page measures itself, which include the parts that they call, and by their own time the functions of the page scripts, also the inner ones, and the html that the page sets, whose time is the time that the browser needs to build the elements; the profiler makes each call of a function slower, so a function with many short calls looks slower than it is. The times change from run to run, so the test never compares the report, but writes it again only if a number of the page load or of the edits has changed by more than a factor of 10 or another text except the parts has changed; the previous generated is the number of the generated page in the written report and the change factor of a row the biggest one of its numbers against it, with ! if the row has changed by more or is new.
+How long a page takes until it shows its results again after a changed field, measured in a headless browser with a precise timer (utils/recalc_times.php and recalc_times.js): each of the first number fields and selections of a page gets the next step or option and then its number again, each with an input and a change event like a user who types and leaves the field, and the time of a field is the mean of its edits until the browser has laid out the page with the new results. The parts are measured in a page load of their own with the edits of the slowest field: the steps that the page measures itself, which include the parts that they call, and by their own time the functions of the page scripts, also the inner ones, and the html that the page sets, whose time is the time that the browser needs to build the elements; the profiler makes each call of a function slower, so a function with many short calls looks slower than it is. The times change from run to run, so the test writes the report again by each run and never compares it.
 
-browser: firefox, timer resolution: 0.02 ms
+browser: librewolf, timer resolution: 0.02 ms
 
 ## Page load
 
-| | sample | generated page | previous generated | change factor |
-|---|---:|---:|---:|---:|
-| html size (kB) | 109 | 242 | 242 | 1.0 |
-| load until the test script (ms) | 48.20 | 51.66 | 35.28 | 1.5 |
-| test call of the page load (ms) | 68.67 | 68.42 | 49.85 | 1.4 |
-| test call of the edits (ms) | 387.73 | 434.99 | 358.66 | 1.2 |
-| test call of the parts of an edit (ms) | 102.76 | 125.50 | 87.00 | 1.4 |
-| fields measured | 10 | 10 | 10 | 1.0 |
-| fields not measured | 24 | 24 | 24 | 1.0 |
+| | sample | generated page |
+|---|---:|---:|
+| html size (kB) | 109 | 242 |
+| load until the test script (ms) | 169.68 | 75.46 |
+| test call of the page load (ms) | 231.10 | 115.06 |
+| test call of the edits (ms) | 511.10 | 466.89 |
+| test call of the parts of an edit (ms) | 159.55 | 138.86 |
+| fields measured | 10 | 10 |
+| fields not measured | 24 | 24 |
 
 ## Time of an edit (10 fields of both pages)
 
-| field | sample (ms) | generated page (ms) | generated / sample | previous generated | change factor |
-|---|---:|---:|---:|---:|---:|
-| Level shown | 8.08 | 8.44 | 1.0 | 5.21 | 1.6 |
-| Row limit | 6.89 | 8.34 | 1.2 | 3.59 | 2.3 |
-| Direction | 5.86 | 7.94 | 1.4 | 3.84 | 2.1 |
-| Row verb | 5.54 | 7.71 | 1.4 | 5.95 | 1.5 |
-| Empty rows | 5.31 | 7.62 | 1.4 | 4.09 | 1.9 |
-| Frozen columns | 6.19 | 7.59 | 1.2 | 4.08 | 1.9 |
-| Page size | 5.61 | 7.59 | 1.4 | 3.75 | 2.0 |
-| Header label | 8.65 | 7.31 | 0.8 | 4.65 | 2.3 |
-| Row label | 5.01 | 7.19 | 1.4 | 4.62 | 1.6 |
-| Order rule | 6.06 | 7.15 | 1.2 | 4.11 | 1.7 |
-
-## Mean time of an edit of these fields
-
-| field | sample (ms) | generated page (ms) | generated / sample | previous generated | change factor |
-|---|---:|---:|---:|---:|---:|
-| mean | 6.32 | 7.69 | 1.2 | | ! |
+| field | sample (ms) | generated page (ms) | generated / sample |
+|---|---:|---:|---:|
+| Level shown | 15.09 | 10.57 | 0.7 |
+| Row label | 7.19 | 9.04 | 1.3 |
+| Page size | 7.55 | 8.21 | 1.1 |
+| Empty rows | 7.42 | 7.94 | 1.1 |
+| Header label | 7.63 | 7.73 | 1.0 |
+| Order rule | 8.95 | 7.68 | 0.9 |
+| Row limit | 7.43 | 7.59 | 1.0 |
+| Direction | 7.30 | 7.49 | 1.0 |
+| Frozen columns | 7.79 | 7.47 | 1.0 |
+| Row verb | 7.05 | 7.41 | 1.1 |
+| mean | 8.34 | 8.11 | 1.0 |
 
 ## Most time consuming parts of the generated page by an edit of Level shown
 
@@ -43,32 +38,32 @@ The functions and the html by their own time without the functions that they cal
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| fmtNumber | function | 174.00 | 7.24 |
-| set innerHTML | html | 10.00 | 2.84 |
-| groupOf | function | 290.00 | 0.52 |
-| escapeHtml | function | 336.00 | 0.40 |
-| cellHtml | function | 84.00 | 0.38 |
-| yearValue | function | 152.00 | 0.34 |
-| paintTable | function | 2.00 | 0.30 |
-| fieldsWith | function | 8.00 | 0.28 |
-| isChanged | function | 536.00 | 0.28 |
-| childrenOf | function | 184.00 | 0.24 |
+| fmtNumber | function | 145.00 | 3.18 |
+| set innerHTML | html | 10.00 | 0.76 |
+| isChanged | function | 536.00 | 0.38 |
+| groupOf | function | 288.00 | 0.30 |
+| cellHtml | function | 70.00 | 0.26 |
+| fieldsWith | function | 8.00 | 0.20 |
+| paintJson | function | 2.00 | 0.17 |
+| escapeHtml | function | 327.00 | 0.17 |
+| txt | function | 171.00 | 0.16 |
+| bodyRow | function | 28.00 | 0.16 |
 
-## Most time consuming parts of the sample by an edit of Header label
+## Most time consuming parts of the sample by an edit of Level shown
 
-The functions and the html by their own time without the functions that they call (10 of 100):
+The functions and the html by their own time without the functions that they call (10 of 101):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| fmtNumber | function | 92.00 | 1.69 |
-| set innerHTML | html | 10.00 | 0.64 |
-| groupOf | function | 288.67 | 0.33 |
-| isChanged | function | 536.00 | 0.29 |
-| fieldsWith | function | 8.00 | 0.23 |
-| cellHtml | function | 48.00 | 0.19 |
-| escapeHtml | function | 308.67 | 0.13 |
-| putBody | function | 2.00 | 0.13 |
-| txt | function | 156.67 | 0.12 |
-| paintTable | function | 2.00 | 0.09 |
+| fmtNumber | function | 140.00 | 3.66 |
+| set innerHTML | html | 10.00 | 0.87 |
+| groupOf | function | 288.00 | 0.53 |
+| isChanged | function | 536.00 | 0.37 |
+| changeListHtml | function | 14.00 | 0.35 |
+| cellHtml | function | 72.00 | 0.33 |
+| escapeHtml | function | 322.00 | 0.29 |
+| childrenOf | function | 147.00 | 0.25 |
+| txt | function | 165.00 | 0.24 |
+| bodyRow | function | 24.00 | 0.21 |
 
 ## Measured fields of only one page (0)
