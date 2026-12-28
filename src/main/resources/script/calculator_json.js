@@ -3507,7 +3507,7 @@ function renderCalculatorPage(host, seed, settings, recalculateAll) {
             }
         }
         const title = report ? titleAttr(buttonHint(item, KW.report)) : '';
-        const link = report ? '<a href="' + esc(settings.report) + '" target="' + STYLE.reportFrame + '" class="' + STYLE.button + '"' + title + '>' + iconText(ICON.report, report) + '</a>' : '';
+        const link = report ? '<a href="' + esc(safeUrl(settings.report)) + '" target="' + STYLE.reportFrame + '" class="' + STYLE.button + '"' + title + '>' + iconText(ICON.report, report) + '</a>' : '';
         const frame = report ? '<iframe name="' + STYLE.reportFrame + '" class="' + STYLE.reportFrame + '" title="' + esc(report) + '"></iframe>' : '';
         // the copy buttons in one line on the right (ui_list::calculator_buttons)
         const copyRow = copyHtml === '' ? '' : block('div', copyHtml, STYLE.copyActions);

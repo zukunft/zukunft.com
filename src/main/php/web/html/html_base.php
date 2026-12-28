@@ -4853,9 +4853,9 @@ class html_base
         $type = ' ' . self::TYPE . '="' . $type . '"';
         // a named submit button posts its name as a url key (e.g. POST_SUBMIT) so the entry point can
         // tell a data-changing submit apart from a plain navigation and run url_to_action
-        $name = $name == '' ? '' : ' ' . self::NAME . '="' . $name . '"';
+        $name = $name == '' ? '' : ' ' . self::NAME . '="' . htmlspecialchars($name, ENT_QUOTES) . '"';
         if ($value != '') {
-            $name .= ' ' . self::VALUE . '="' . $value . '"';
+            $name .= ' ' . self::VALUE . '="' . htmlspecialchars($value, ENT_QUOTES) . '"';
         }
         // a screen reader has no text to read on an icon, so the label names the action
         $label_attr = '';
