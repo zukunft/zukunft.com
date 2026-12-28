@@ -40,7 +40,7 @@ PW_LEN=20
 # the vars of the role (deploy/ansible/roles/zukunft/templates/env.j2) and the key of the .env of each, without the
 # database and the secrets
 ROLE_VAR_KEYS=(zukunft_env=ENV zukunft_branch=BRANCH zukunft_www_root=WWW_ROOT zukunft_git_dir=ZUKUNFT_GIT_DIR
-    zukunft_pod_name=POD_NAME zukunft_this_url=THIS_URL zukunft_sys_log_url=SYS_LOG_URL zukunft_repo=SOURCE_REPO_URL
+    zukunft_pod_name=POD_NAME zukunft_this_url=THIS_URL zukunft_parent_url=PARENT_URL zukunft_sys_log_url=SYS_LOG_URL zukunft_repo=SOURCE_REPO_URL
     zukunft_cache=CACHE zukunft_cache_time=CACHE_TIME zukunft_web_user=WEB_USER
     zukunft_server_admin_ip=SERVER_ADMIN_IP zukunft_server_admin_user=SERVER_ADMIN_USER
     zukunft_server_admin_2_user=SERVER_ADMIN_2_USER zukunft_server_admin_2_ip_from=SERVER_ADMIN_2_IP_FROM
