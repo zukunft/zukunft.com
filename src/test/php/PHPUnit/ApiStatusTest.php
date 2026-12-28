@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+namespace Zukunft\ZukunftCom\test\php\PHPUnit;
+
 use PHPUnit\Framework\TestCase;
 use Zukunft\ZukunftCom\main\php\shared\api;
 use Zukunft\ZukunftCom\main\php\shared\helper\api_status;

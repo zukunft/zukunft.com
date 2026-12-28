@@ -26,6 +26,11 @@ jobs:
       - name: Validate composer.json
         run: composer validate --no-check-publish
 
+      - name: Install dev dependencies and run PHPUnit
+        run: |
+          composer install --ignore-platform-reqs --no-interaction --no-progress
+          vendor/bin/phpunit
+
       - name: Lint PHP files (PHP 8.4)
         run: |
           find . -path ./.git -prune -o -name '*.php' -print0 \

@@ -2,13 +2,13 @@
 
 /*
 
-    test/phpunit/bootstrap.php - standalone bootstrap for DB-free PHPUnit tests
-    --------------------------
+    src/test/php/PHPUnit/bootstrap.php - standalone bootstrap for DB-free PHPUnit tests
+    ----------------------------------
 
 */
 
 if (!defined('ROOT_PATH')) {
-    define('ROOT_PATH', dirname(__DIR__, 2) . DIRECTORY_SEPARATOR);
+    define('ROOT_PATH', dirname(__DIR__, 4) . DIRECTORY_SEPARATOR);
 }
 
 $vendor_autoload = ROOT_PATH . 'vendor' . DIRECTORY_SEPARATOR . 'autoload.php';

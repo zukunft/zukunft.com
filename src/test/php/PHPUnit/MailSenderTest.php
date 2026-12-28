@@ -2,6 +2,8 @@
 
 declare(strict_types=1);
 
+namespace Zukunft\ZukunftCom\test\php\PHPUnit;
+
 use PHPUnit\Framework\TestCase;
 use Zukunft\ZukunftCom\main\php\shared\helper\mail_sender;
 
