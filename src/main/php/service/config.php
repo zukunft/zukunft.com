@@ -270,13 +270,16 @@ class config extends db_object_seq_id
         global $debug;
 
         // init
-        $db_value = '';
+        $db_value = null;
 
         // the config table is existing since 0.0.2, so it does not need to be checked, if the config table itself exists
         $qp = $this->get_sql($db_con, $code_id);
         // trace the read at '&debug=7' with a readable text instead of the raw sql
         $db_row = $db_con->get1($qp, $msg, $debug_txt != '' ? $debug_txt : 'get config ' . $code_id);
-        if ($db_row == null) {
+        if ($db_row === false) {
+            // read error is already reported on $msg; do not auto-insert a default row
+            $db_value = null;
+        } elseif ($db_row === null or $db_row === []) {
             // TODO Prio 1 review
             // automatically create the config entry
             // and return the created default, because a configuration value should never be empty
@@ -292,7 +295,7 @@ class config extends db_object_seq_id
             }
         }
 
-        log_debug('"' . $code_id . '": ' . $db_value);
+        log_debug('"' . $code_id . '": ' . ($db_value ?? 'null'));
         return $db_value;
     }
 
@@ -341,7 +344,10 @@ class config extends db_object_seq_id
         // trace the read at '&debug=7' with a readable text instead of the raw sql
         $db_row = $db_con->get1($qp, $msg, $debug_txt != '' ? $debug_txt : 'check config ' . $code_id);
 
-        if ($db_row == null) {
+        if ($db_row === false) {
+            // read error is already reported on $msg; do not attempt to insert a duplicate row
+            $result = false;
+        } elseif ($db_row === null or $db_row === []) {
             // automatically add the config entry
             $sys->typ_lst->load_log_if_empty($db_con, $msg);
             $result = $cfg->db_add($msg, $db_con, $sc_par_lst);
@@ -386,7 +392,7 @@ class config extends db_object_seq_id
         $result = false;
 
         $cfg_value = $this->get_db($code_id, $db_con, $msg, $debug_txt);
-        if ($cfg_value != $target_value) {
+        if ($cfg_value !== null and $cfg_value != $target_value) {
             $result = $this->set($code_id, $target_value, $db_con, $msg, $description, [], $debug_txt);
         }
         return $result;

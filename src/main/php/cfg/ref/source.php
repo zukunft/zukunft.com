@@ -760,8 +760,7 @@ class source extends sandbox_code_id
         } else {
             $qp = $this->not_changed_sql($db_con->sql_creator());
             $db_row = $db_con->get1($qp, $msg);
-            $change_user_id = $db_row[user_db::FLD_ID];
-            if ($change_user_id > 0) {
+            if (is_array($db_row) and ($db_row[user_db::FLD_ID] ?? 0) > 0) {
                 $result = false;
             }
         }
