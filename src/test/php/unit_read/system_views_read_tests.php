@@ -249,7 +249,11 @@ class system_views_read_tests
     // without an earlier one, which is new and has no previous time
     const string RECALC_SLOW_ROW = '| load until the test script (ms) | 1.00 | 33.00 | 3.00 | 11.0 ! |';
     const string RECALC_NOISE_ROW = '| Target weight first child | 1.00 | 3.50 | 3.5 | 3.00 | 1.2 |';
-    const string RECALC_NEW_ROW = '| html size (kB) | 50 | 51 |  | ! |';
+    const string RECALC_NEW_ROW = '| html size (kB) | 50 | 51 | | ! |';
+    // the row of the mean of the fields, how often a report has it and how often if a field has the label of the mean
+    const string RECALC_MEAN_ROW = '| mean | 1.00 | 3.00 | 3.0 |';
+    const int RECALC_MEAN_ROWS = 1;
+    const int RECALC_MEAN_ROWS_WITH_FIELD = 2;
     // a step of the page load that the generated page no longer measures and the intro of an older report
     const string RECALC_LOAD_STEP = 'calc load';
     const string RECALC_INTRO_OLD = 'How long a page takes.';
@@ -2337,6 +2341,16 @@ class system_views_read_tests
         $test_name = '... but not of a field of only one page, which is listed apart';
         $t->assert_text_not_contains($test_name, $rpt, '| ' . self::LABEL_THIRD_CHILD . ' |');
         $t->assert_text_contains($test_name, $rpt, '- ' . recalc_times::ONLY_SAMPLE . self::LABEL_THIRD_CHILD);
+        // the mean in a table of its own, so that a field may have any label
+        $test_name = '... and the mean of the fields once';
+        $mean_rows = substr_count($rpt, self::RECALC_MEAN_ROW);
+        $t->assert($test_name, $mean_rows, self::RECALC_MEAN_ROWS);
+        $test_name = '... also beside the row of a field with the label of the mean';
+        $mean_sample = $this->recalc_result([recalc_times::MEAN_ROW], self::RECALC_SAMPLE_MS);
+        $mean_page = $this->recalc_result([recalc_times::MEAN_ROW], self::RECALC_PAGE_MS);
+        $mean_rpt = $rct->report($sample_file, $page_file, $mean_sample, $mean_page, self::RECALC_BROWSER);
+        $mean_rows = substr_count($mean_rpt, self::RECALC_MEAN_ROW);
+        $t->assert($test_name, $mean_rows, self::RECALC_MEAN_ROWS_WITH_FIELD);
         // negative: a measurement that has not ended is named, not left out
         $test_name = '... and names a measurement that has not ended';
         $page_res[recalc_times::CASE_TIMES] = null;
