@@ -86,6 +86,27 @@ Decisions:
   committed report, empty for a new row
 - the column is left out of the compare like the change factor, because it comes from the committed report
 
+### Follow-up request of 2026-12-28 after the review
+
+"yes, fix the mean row collision and the docblock and the other two small issues"
+
+Decisions:
+- the mean of the fields gets a table of its own, because a field can have any label and in the same table a field
+  labelled `mean` would lose its row, its previous time and its compare
+- an empty cell is written with one space, so that the head of the page load starts with `| |` as before
+
+### Follow-up request of 2026-12-28 for the threshold
+
+"for the *_times.md files set the threshold for the 'change factor' to 7 so that much less changes are reported", then
+after the question that 7 reports more changes than the 10 of now: "raise to 20"
+
+Decisions:
+- `RELEVANT_FACTOR` is 20, so that only a change of more than twenty times writes a report again; the intro names the
+  factor, so the next run writes all reports once
+
+Then: "set the factor back to 10 because the reason for the report is an empty previous"; `RELEVANT_FACTOR` is 10
+again, so in the end this follow-up changes nothing
+
 ## Expected changes
 
 | file | old lines | new lines | target / reason |
@@ -116,6 +137,8 @@ Decisions:
 | `src/test/php/unit_read/system_views_read_tests.php` | the tests of `relevant_change`, of the tolerance and of the line of the change | the tests of `is_relevant_change` and of the change factor column; one report for the compare and the write | follow-up request for the change factor column |
 | `src/test/php/utils/recalc_times.php` | `change_table` with the change factor, `summary_cells` without it | `change_table` also with the previous time, `summary_cells` without both, the `*_PAGE` and `NOT_COMPARED_TITLES` consts, `INTRO` | follow-up request for the previous time |
 | `src/test/php/unit_read/system_views_read_tests.php` | the rows of the change factor tests | the rows with the previous time | follow-up request for the previous time |
+| `src/test/php/utils/recalc_times.php` | the mean row in the table of the fields, `row` with two spaces for an empty cell, docblock of `summary_cells` | `MEAN_SECTION`, `MEAN_ROW`, the table of the mean, `row` with one space, docblock | follow-up request after the review |
+| `src/test/php/unit_read/system_views_read_tests.php` | `RECALC_NEW_ROW` with two spaces | the tests of the mean row and `RECALC_NEW_ROW` with one space | follow-up request after the review |
 
 Lessons learned:
 - the committed reports had been written by a busy run, so a compare with them shows the noise of two runs at once

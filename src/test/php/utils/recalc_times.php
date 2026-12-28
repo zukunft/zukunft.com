@@ -101,6 +101,9 @@ class recalc_times
     const array LOAD_TITLES = ['', 'sample', self::LOAD_PAGE];
     const string FIELD_PAGE = 'generated page (ms)';
     const array FIELD_TITLES = ['field', 'sample (ms)', self::FIELD_PAGE, 'generated / sample'];
+    // the section and the row of the mean of the fields, apart from the fields, because a field may have any label
+    const string MEAN_SECTION = 'Mean time of an edit of these fields';
+    const string MEAN_ROW = 'mean';
     // the kind of a part that the page measures itself and that includes the parts that it calls (recalc_times.js)
     const string KIND_STEP = 'step';
     // the start of a script, before which the script of the measurement is added, and its end, which a script that is
@@ -394,7 +397,7 @@ class recalc_times
      * @param array $page the result of times() of the generated page
      * @param array $old_cells the summary_cells() of the written report, empty if there is none
      * @return string the table of the time of an edit of each field that both pages have, the slowest of the
-     *                generated page first, so that the field that makes the page slow is on top
+     *                generated page first, so that the field that makes the page slow is on top, and of their mean
      */
     private function field_section(array $sample, array $page, array $old_cells): string
     {
@@ -411,8 +414,11 @@ class recalc_times
             }
             $sample_mean = array_sum(array_intersect_key($sample_ms, $both)) / count($both);
             $page_mean = array_sum($both) / count($both);
-            $rows['mean'] = [$this->ms($sample_mean), $this->ms($page_mean), $this->ratio($page_mean, $sample_mean)];
-            $result .= "\n" . $this->change_table($old_cells, $section, self::FIELD_TITLES, self::FIELD_PAGE, $rows);
+            $mean = [self::MEAN_ROW => [
+                $this->ms($sample_mean), $this->ms($page_mean), $this->ratio($page_mean, $sample_mean)]];
+            $result .= "\n" . $this->change_table($old_cells, $section, self::FIELD_TITLES, self::FIELD_PAGE, $rows)
+                . "\n" . self::SECTION_START . self::MEAN_SECTION . "\n\n"
+                . $this->change_table($old_cells, self::MEAN_SECTION, self::FIELD_TITLES, self::FIELD_PAGE, $mean);
         }
         return $result;
     }
@@ -478,11 +484,16 @@ class recalc_times
 
     /**
      * @param array $cells the cells of a table row
-     * @return string the markdown line of the row
+     * @return string the markdown line of the row, an empty cell with one space e.g. the title of the row names
      */
     private function row(array $cells): string
     {
-        return '| ' . implode(' | ', $cells) . ' |' . "\n";
+        $result = self::CELL_SEPARATOR;
+        foreach ($cells as $cell) {
+            $result .= rtrim(' ' . $cell) . ' ' . self::CELL_SEPARATOR;
+        }
+        $result .= "\n";
+        return $result;
     }
 
     /**
@@ -554,7 +565,8 @@ class recalc_times
      * @return array the cells of the head, the page load and the edits in the order of the report by the title of the
      *               section, the first cell of the row and the title of the column, and the titles and the other lines
      *               by the section, so that the order of the rows by their time does not count; without the parts,
-     *               because which parts take the most time changes by each run, and without the change factor
+     *               because which parts take the most time changes by each run, and without the columns of
+     *               NOT_COMPARED_TITLES, which come from the written report
      */
     private function summary_cells(string $rpt): array
     {
