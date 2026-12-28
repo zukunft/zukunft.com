@@ -51,8 +51,8 @@ frontend: /value/value.php:604 - $msg = new user_message(); // a local buffer, t
 frontend: /value/value.php:661 - $warning = new user_message();
 main backend: /formula/expression.php:1166 - $msg = new user_message();
 main backend: /import/import_v002_file.php:111 - if (is_array($json) and $this->has_unique_keys($filename, $result, new user_message($usr))) {
-main backend: /import/import_wikidata_preview.php:172 - $claim_msg = new user_message($this->usr);
-main backend: /ref/ref_link_wikipedia.php:195 - $cpn_msg = new user_message($msg->usr); // why conceptnet cannot be read, a step and no error of the api answer
+main backend: /import/import_wikidata_preview.php:179 - $claim_msg = new user_message($this->usr);
+main backend: /ref/ref_link_wikipedia.php:199 - $cpn_msg = new user_message($msg->usr); // why conceptnet cannot be read, a step and no error of the api answer
 main backend: /sandbox/sandbox_list_named.php:1540 - $msg = new user_message();
 ```
 

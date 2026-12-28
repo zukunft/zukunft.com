@@ -201,7 +201,8 @@ class test_values extends test_objects
     {
         $t_src = new test_sources($this->env);
         $val = $this->value($msg);
-        $val->set_source($t_src->source_filled_included());
+        // public, because the api sends a source only to a user who may read it (see sandbox::is_readable_by)
+        $val->set_source($t_src->source());
         return new value_ui($val->api_json([api_types::INCL_RELATED, api_types::TEST_MODE], $msg));
     }
 

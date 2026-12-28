@@ -1,5 +1,13 @@
 # pending prio 2
 
+## the user in the api json of the result list
+
+`api/resultList/index.php` calls `$lst->api_json(...)` twice without the requesting user, unlike `api/valueList`, which
+passes `$usr` since #562; no answer changes yet, because `result::api_json_array` checks the readable formula, the used
+values, results and formulas and the expression parts only for a page (`incl_related`); pass `$usr` to both calls, so
+that a list that asks for these parts later sends a non-public one to the users who may read it
+(`sandbox::is_readable_by`)
+
 ## the types cache after a change of a unit outside an import
 
 to review: a word with a unit or scaling type or a symbol triple that is saved or deleted outside an import (e.g. by
