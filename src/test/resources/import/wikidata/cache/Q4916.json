@@ -4,8 +4,8 @@
             "pageid": 5867,
             "ns": 0,
             "title": "Q4916",
-            "lastrevid": 2588500932,
-            "modified": "2026-12-26T13:51:18Z",
+            "lastrevid": 2590440737,
+            "modified": "2026-12-28T20:37:14Z",
             "type": "item",
             "id": "Q4916",
             "labels": {
@@ -852,6 +852,10 @@
                 "es": {
                     "language": "es",
                     "value": "Euro"
+                },
+                "fr": {
+                    "language": "fr",
+                    "value": "euro"
                 }
             },
             "descriptions": {

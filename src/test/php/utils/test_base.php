@@ -457,6 +457,12 @@ class test_base
     // files from the first differing byte, because a char diff of a large binary file can take hours
     const string BINARY_SAME = 'the same bytes';
     const int BINARY_DIFF_CONTEXT = 60;
+    // the command that shows a file as git has committed it: the folder of the file, from which git finds the
+    // repository, and the commit before the path of the file relative to that folder
+    const string GIT = 'git';
+    const string GIT_FOLDER = '-C';
+    const string GIT_SHOW = 'show';
+    const string GIT_COMMITTED = 'HEAD:./';
     // the id of a user that no database has, to test a refused owner change
     const int UNKNOWN_USER_ID = 2147483647;
     // the result of assert_page_complete for a complete page and the start of the result for a page that the pod has cut
@@ -8255,6 +8261,45 @@ class test_base
             $target = dirname($target);
         }
         return (is_writable($target) and ($target == $filepath or is_dir($target)));
+    }
+
+    /**
+     * write the text that git has committed back to a file that a test writes, e.g. a recalc times report of an
+     * earlier run, so that the test compares its result with the committed one; written by update_path_file, so that
+     * git never changes the working tree, and a file that git does not know or a folder without git stays as it is
+     *
+     * @param string $filepath the full path of the file, which may have been deleted
+     * @return void
+     */
+    function rollback_path_file(string $filepath): void
+    {
+        $committed = $this->committed_file($filepath);
+        if ($committed !== null and (!is_file($filepath) or $this->path_file($filepath) != $committed)) {
+            $this->update_path_file($filepath, $committed);
+        }
+    }
+
+    /**
+     * @param string $filepath the full path of the file
+     * @return string|null the text of the file as git has committed it or null if git does not know the file, e.g. a
+     *                     new file, or cannot read it, e.g. on a pod without git or whose git refuses the user
+     */
+    private function committed_file(string $filepath): ?string
+    {
+        $result = null;
+        $command = [self::GIT, self::GIT_FOLDER, dirname($filepath), self::GIT_SHOW,
+            self::GIT_COMMITTED . basename($filepath)];
+        // the error of git e.g. for a new file is no error of the test
+        $process = proc_open($command, [1 => ['pipe', 'w'], 2 => ['pipe', 'w']], $pipes);
+        if ($process !== false) {
+            $text = (string)stream_get_contents($pipes[1]);
+            fclose($pipes[1]);
+            fclose($pipes[2]);
+            if (proc_close($process) == 0) {
+                $result = $text;
+            }
+        }
+        return $result;
     }
 
     /**
