@@ -111,7 +111,8 @@ class button
     private function html(string $icon): string
     {
         $html = new html_base();
-        $inner = '<' . html_base::IMG . ' ' . html_base::SRC . '="' . $icon . '" ' . html_base::ALT . '="' . $this->title . '">';
+        $inner = '<' . html_base::IMG . ' ' . html_base::SRC . '="' . htmlspecialchars($icon, ENT_QUOTES)
+            . '" ' . html_base::ALT . '="' . htmlspecialchars($this->title, ENT_QUOTES) . '">';
         return $html->ref($this->call, $inner, $this->title, '', true);
     }
 
@@ -223,8 +224,8 @@ class button
     {
         $html = new html_base();
         global $mtr;
-        $result = $html->dsp_text_h3($title);
-        $result .= $description . '<br><br>';
+        $result = $html->dsp_text_h3($html->esc($title));
+        $result .= $html->esc($description) . '<br><br>';
         $result .= $html->ref($call . '&' . url_var::STEP_CONFIRM_HUMAN . url_var::EQ . url_var::STEP_CONFIRM, $mtr->txt(msg_id::YES))
             . ' / '
             . $html->ref($call . '&' . url_var::STEP_CONFIRM_HUMAN . url_var::EQ . url_var::STEP_CANCEL, $mtr->txt(msg_id::NO));

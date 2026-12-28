@@ -4818,7 +4818,22 @@ async function boot() {
     SOURCE.online = (location.protocol === "http:" || location.protocol === "https:") && cut >= 0;
     SOURCE.root = cut >= 0 ? path.slice(0, cut + 1) : "/";
     const rawApi = params.get("api");
-    SOURCE.base = (rawApi ? rawApi.replace(/\/?$/, "/") : (SOURCE.root + "api/"));
+    let apiBase = SOURCE.root + "api/";
+    if (rawApi) {
+        if (!SOURCE.online) {
+            apiBase = rawApi.replace(/\/?$/, "/");
+        } else {
+            try {
+                const parsedApi = new URL(rawApi, location.href);
+                if (parsedApi.origin === location.origin) {
+                    apiBase = parsedApi.href.replace(/\/?$/, "/");
+                }
+            } catch (ignore) {
+                // ignore malformed ?api= override and keep the default same-origin API base
+            }
+        }
+    }
+    SOURCE.base = apiBase;
     let loaded = false;
     if (SOURCE.online && id !== 0) {
         SOURCE.mode = "api";

@@ -70,6 +70,10 @@ RedirectMatch 404 ^/cache/
 # even if a broken or missing nested .htaccess would otherwise expose it.
 RedirectMatch 404 ^/test/
 
+# The /deploy and /docker folders hold deployment/container configs and must not be served.
+RedirectMatch 404 ^/deploy/
+RedirectMatch 404 ^/docker/
+
 # The install/update flow keeps the docroot a git working tree (for the in-place
 # update-program mechanism). The .git repository itself is moved outside the
 # docroot via --separate-git-dir, but block the whole /.git path here as a second

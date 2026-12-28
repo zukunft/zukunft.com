@@ -1015,7 +1015,7 @@ class phrase extends combine_named
     {
         $html = new html_base();
         return $html->ref(api::MAIN_SCRIPT . '?' . url_var::MASK . '=' . views::PHRASE . '&'
-            . url_var::ID . '=' . $this->id(), $html->esc($this->name()), $this->obj()->description, $style);
+            . url_var::ID . '=' . $this->id(), $this->name(), $this->obj()->description, $style);
     }
 
     /**
@@ -1033,14 +1033,14 @@ class phrase extends combine_named
     {
         $html = new html_base();
         return $html->ref(api::MAIN_SCRIPT . '?' . url_var::MASK . '=' . views::PHRASE . '&'
-            . url_var::ID . '=' . $this->id(), $html->esc($this->name()), $this->obj()->description);
+            . url_var::ID . '=' . $this->id(), $this->name(), $this->obj()->description);
     }
 
     function name_linked(): string
     {
         $html = new html_base();
         return $html->ref(api::MAIN_SCRIPT . '?' . url_var::MASK . '=' . views::PHRASE . '&'
-            . url_var::ID . '=' . $this->id(), $html->esc($this->name()), $this->obj()->description);
+            . url_var::ID . '=' . $this->id(), $this->name(), $this->obj()->description);
     }
 
     /**
