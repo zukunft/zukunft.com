@@ -160,8 +160,8 @@
     },
     {"name": "kg CO2-eq", "from": "kg", "verb": "of", "to": "CO2-eq"},
     {"name": "kgCO2eq/t", "from": "kg CO2-eq", "verb": "per", "to": "tonne", "description": "Kilograms of CO2 equivalent per tonne of aluminium output"},
-    {"name": "t CO2-eq", "from": "t", "verb": "of", "to": "CO2-eq"},
-    {"name": "tCO2eq/t", "from": "t CO2-eq", "verb": "per", "to": "tonne", "description": "Tonnes of CO2 equivalent per tonne of aluminium output"},
+    {"name": "t CO2eq", "from": "t", "verb": "of", "to": "CO2-eq"},
+    {"name": "tCO2eq/t", "from": "t CO2eq", "verb": "per", "to": "t", "description": "Tonnes of CO2 equivalent per tonne of aluminium output"},
     {"name": "MWh/t", "from": "MWh", "verb": "per", "to": "tonne", "description": "Megawatt-hours of electricity per tonne of output"},
     {"name": "g CO2-eq", "from": "g", "verb": "of", "to": "CO2-eq"},
     {

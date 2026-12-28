@@ -7,7 +7,8 @@ RUN apt-get update && apt-get install -y \
     libpq-dev \
     libyaml-dev \
     libcurl4-openssl-dev \
-    && docker-php-ext-install pdo pdo_pgsql pgsql curl \
+    libzip-dev \
+    && docker-php-ext-install pdo pdo_pgsql pgsql curl zip \
     && pecl install yaml \
     && docker-php-ext-enable yaml
 
@@ -21,6 +22,6 @@ RUN a2enmod headers
 # the archive of the user sessions (paths::USER_LOG_ARCHIVE), which the job runner writes as www-data
 RUN install -d -o www-data -g www-data -m 0750 /var/log/zukunft/user_log
     
-# Expose port 8080 and Start the Apache server
-EXPOSE 8080
+# Expose port 80 (matching docker/apache-config.conf) and start the Apache server
+EXPOSE 80
 CMD ["apache2-foreground"]

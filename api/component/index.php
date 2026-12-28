@@ -76,19 +76,21 @@ if ($db_con->is_open()) {
         $cmp = new component($load_usr);
         if ($cmp_id > 0) {
             $cmp->load_by_id($cmp_id, $msg);
-            $result = $cmp->api_json($typ_lst, $msg, $load_usr);
+            if ($cmp->is_readable_by($usr)) {
+                $result = $cmp->api_json($typ_lst, $msg, $load_usr);
+            } else {
+                $msg->add_message_text('component id or name is missing');
+            }
         } elseif ($cmp_name != '') {
             $cmp->load_by_name($cmp_name, $msg);
-            $result = $cmp->api_json($typ_lst, $msg, $load_usr);
+            if ($cmp->is_readable_by($usr)) {
+                $result = $cmp->api_json($typ_lst, $msg, $load_usr);
+            } else {
+                $msg->add_message_text('component id or name is missing');
+            }
         } else {
             $msg->add_message_text('component id or name is missing');
         }
-    }
-
-    // do not disclose another user's private component loaded by id/name (idor); neutral message
-    if ($result != '' and !$cmp->is_readable_by($usr)) {
-        $result = '';
-        $msg->add_message_text('component id or name is missing');
     }
 
     $ctrl = new controller();

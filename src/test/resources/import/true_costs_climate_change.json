@@ -225,7 +225,8 @@
     },
     {
       "words": [
-        "mitigation cost of unabated scenario",
+        "mitigation cost",
+        "unabated scenario",
         "trillion",
         "usd"
       ],
@@ -234,7 +235,8 @@
     },
     {
       "words": [
-        "damage and adaptation cost of unabated scenario",
+        "damage and adaptation cost",
+        "unabated scenario",
         "trillion",
         "usd"
       ],
@@ -243,7 +245,8 @@
     },
     {
       "words": [
-        "mitigation cost of cap and dividend scenario",
+        "mitigation cost",
+        "cap and dividend scenario",
         "trillion",
         "usd"
       ],
@@ -252,7 +255,8 @@
     },
     {
       "words": [
-        "damage and adaptation cost of cap and dividend scenario",
+        "damage and adaptation cost",
+        "cap and dividend scenario",
         "trillion",
         "usd"
       ],
@@ -261,7 +265,8 @@
     },
     {
       "words": [
-        "mitigation cost of regulatory mix scenario",
+        "mitigation cost",
+        "regulatory mix scenario",
         "trillion",
         "usd"
       ],
@@ -270,7 +275,8 @@
     },
     {
       "words": [
-        "damage and adaptation cost of regulatory mix scenario",
+        "damage and adaptation cost",
+        "regulatory mix scenario",
         "trillion",
         "usd"
       ],
@@ -290,7 +296,8 @@
       ],
       "formula": "total climate cost formula",
       "words": [
-        "total cost of unabated scenario",
+        "total cost",
+        "unabated scenario",
         "trillion",
         "usd"
       ],
@@ -308,7 +315,8 @@
       ],
       "formula": "total climate cost formula",
       "words": [
-        "total cost of cap and dividend scenario",
+        "total cost",
+        "cap and dividend scenario",
         "trillion",
         "usd"
       ],
@@ -326,7 +334,8 @@
       ],
       "formula": "total climate cost formula",
       "words": [
-        "total cost of regulatory mix scenario",
+        "total cost",
+        "regulatory mix scenario",
         "trillion",
         "usd"
       ],

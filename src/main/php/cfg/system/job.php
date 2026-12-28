@@ -812,6 +812,16 @@ class job extends db_object_seq_id_user
     }
 
     /**
+     * @return bool true if the job needs a row, but names none, neither in the row id nor, like a job of an import, in
+     *              the list of row ids
+     */
+    function is_row_missing(): bool
+    {
+        return (!in_array($this->type_code_id(), job_types::NO_ROW)
+            and !$this->has_row_id() and $this->row_ids == []);
+    }
+
+    /**
      * @param int|string|null $row_id the row id of a job or one of its row ids
      * @return bool true if the id names a row e.g. the int or text group id of a value
      */
@@ -1158,13 +1168,10 @@ class job extends db_object_seq_id_user
             $msg->add_err(msg_id::JOB_TYPE_INVALID, [
                 msg_id::VAR_NAME => $this->dsp_id()
             ]);
-        } elseif ($this->type_code_id() != job_types::BASE_IMPORT) {
-            // a job of an import names its rows in the list of row ids
-            if (!$this->has_row_id() and $this->row_ids == []) {
-                $msg->add_err(msg_id::JOB_ROW_MISSING, [
-                    msg_id::VAR_NAME => $this->dsp_id()
-                ]);
-            }
+        } elseif ($this->is_row_missing()) {
+            $msg->add_err(msg_id::JOB_ROW_MISSING, [
+                msg_id::VAR_NAME => $this->dsp_id()
+            ]);
         }
         return $msg->is_ok();
     }

@@ -1383,6 +1383,8 @@ enum messages: string
     case PASSWORD_WRONG_TITLE = 'Request to reset the password';
     case SIGN_UP = 'Sign Up';
     case LOGIN_FAILED = 'Login failed';
+    // shown at each failed login, so that it does not reveal which users of 0.0.2 exist
+    case LOGIN_FAILED_UPGRADE_HINT = 'login_failed_upgrade_hint';
     case USERNAME_MISSING = 'username missing for '
         . self::VAR_START . self::VAR_NAME . self::VAR_END;
     case USERNAME_TOO_LONG = 'username must not exceed '
@@ -2292,6 +2294,7 @@ enum messages: string
     // the page structure
     case CALC_EDITOR_KEY_ROW_TIP = 'calc_editor_key_row_tip';
     case CALC_EDITOR_CHIP_KEY = 'calc_editor_chip_key';
+    case CALC_EDITOR_CHIP_SIMPLE = 'calc_editor_chip_simple';
     case CALC_EDITOR_SIGN_TIP = 'calc_editor_sign_tip';
     case CALC_EDITOR_CHIP_SELECT = 'calc_editor_chip_select';
     case CALC_EDITOR_PHRASE_SELECTOR = 'calc_editor_phrase_selector';
@@ -2328,6 +2331,11 @@ enum messages: string
     case CALC_EDITOR_KEY_ROW_PAGE = 'calc_editor_key_row_page';
     case CALC_EDITOR_SHOW_SIGN = 'calc_editor_show_sign';
     case CALC_EDITOR_SIGN_NOTE = 'calc_editor_sign_note';
+    case CALC_EDITOR_SIMPLE_PAGE = 'calc_editor_simple_page';
+    case CALC_EDITOR_SIMPLE_SHOW = 'calc_editor_simple_show';
+    case CALC_EDITOR_SIMPLE_NOTE = 'calc_editor_simple_note';
+    case CALC_EDITOR_SIMPLE_LABEL = 'calc_editor_simple_label';
+    case CALC_EDITOR_SIMPLE_TEXT = 'calc_editor_simple_text';
     case CALC_EDITOR_TRIPLE_NAME = 'calc_editor_triple_name';
     case CALC_EDITOR_FOLLOWS_PHRASE = 'calc_editor_follows_phrase';
     case CALC_EDITOR_TRIPLE_NAME_NOTE = 'calc_editor_triple_name_note';
@@ -2784,6 +2792,11 @@ enum messages: string
     case CALCULATOR_CHECK_STATUS = 'calculator_check_status';
     case CALCULATOR_CHECK_MATCH = 'calculator_check_match';
     case CALCULATOR_CHECK_DIFFERS = 'calculator_check_differs';
+    // the simple calculator page: the name of its preset buttons, the text behind the labels of the sliders whose
+    // numbers are of no preset and the text between the numbers of the two scenarios of a row
+    case CALCULATOR_SCENARIOS = 'calculator_scenarios';
+    case CALCULATOR_OWN_NUMBERS = 'calculator_own_numbers';
+    case CALCULATOR_INSTEAD_OF = 'calculator_instead_of';
 
     // text to be shown in buttons
     case ADD = 'add';
@@ -3041,6 +3054,8 @@ enum messages: string
     case RESET_MAIL_KEY_INTRO = 'reset_mail_key_intro';
     case RESET_MAIL_LINK_INTRO = 'reset_mail_link_intro';
     case RESET_MAIL_IGNORE = 'reset_mail_ignore';
+    // added to RESET_MAIL_SENT for a user of 0.0.2 who has confirmed the name and the email
+    case RESET_PASSWORD_NOT_MOVED = 'reset_password_not_moved';
     // the mail with the link that confirms the email address of a new account
     case SIGNUP_MAIL_SUBJECT = 'signup_mail_subject';
     case SIGNUP_MAIL_KEY_INTRO = 'signup_mail_key_intro';

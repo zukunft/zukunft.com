@@ -40,6 +40,7 @@ include_once paths::MODEL_HELPER . 'config_numbers.php';
 include_once paths::MODEL_PHRASE . 'phrase.php';
 include_once paths::MODEL_PHRASE . 'phrase_list.php';
 include_once paths::MODEL_USER . 'user_message.php';
+include_once paths::SHARED_CONST . 'views.php';
 include_once paths::SHARED_TYPES . 'api_types.php';
 include_once paths::SHARED . 'json_fields.php';
 include_once html_paths::USER . 'user_message.php';
@@ -52,6 +53,7 @@ use Zukunft\ZukunftCom\main\php\cfg\helper\config_numbers;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase;
 use Zukunft\ZukunftCom\main\php\cfg\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message as backend_user_message;
+use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\json_fields;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list as phrase_list_ui;
@@ -1573,17 +1575,20 @@ class test_phrases
     }
 
     /**
-     * @param bool $with_calculator false if the phrase that refines global warming has no calculator view
+     * @param int $msk_id the id of the default view of the phrase that refines global warming, 0 if it has none
      * @param bool $with_gain true to add the gain calculator, which refines "global warming" and "potential gain"
      * @return phrase_list_ui the global problems with "global climate change cost 2026" that refines
      *         only "global warming", so that the cost calculator explains every number of the row of
      *         global warming that no other calculator explains better
      */
-    function list_global_warming_calculator_ui(bool $with_calculator = true, bool $with_gain = false): phrase_list_ui
+    function list_global_warming_calculator_ui(
+        int  $msk_id = views::CALCULATOR_ID,
+        bool $with_gain = false
+    ): phrase_list_ui
     {
         $t_trp = new test_triples($this->env);
         $lst = $this->list_global_problems();
-        $lst->add($t_trp->global_warming_cost_calculator($with_calculator)->phrase());
+        $lst->add($t_trp->global_warming_cost_calculator($msk_id)->phrase());
         if ($with_gain) {
             $this->add_gain_calculator($lst);
         }
@@ -2264,6 +2269,16 @@ class test_phrases
     {
         $t_trp = new test_triples($this->env);
         return $this->calculator_input_ui([...$t_trp->calculator_zh_result(), ...$t_trp->calculator_zh_decision()]);
+    }
+
+    /**
+     * @return phrase_list_ui the request cache of the simple page test: the decision test with test_triples::calculator_zh_simple
+     */
+    function list_calculator_simple_ui(): phrase_list_ui
+    {
+        $t_trp = new test_triples($this->env);
+        return $this->calculator_input_ui([...$t_trp->calculator_zh_result(),
+            ...$t_trp->calculator_zh_decision(), ...$t_trp->calculator_zh_simple()]);
     }
 
     /**

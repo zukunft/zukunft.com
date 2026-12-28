@@ -181,12 +181,14 @@ class update_put
         $put_msg = $msg->clone_reset(); // the problems of this put in the language of the request, merged into $msg below, so that only a problem of the put stops it
         $this->check_user($json, $put_msg);
         $skipped = 0;
+        $changed_any = false;
         $result = [];
         foreach (self::SECTION_CLASSES as $section => $class) {
             $result[$section] = [];
             foreach ($body[$section] ?? [] as $obj_json) {
                 if ($put_msg->is_ok()) {
                     $result[$section][] = $this->save_object($class, $obj_json, $put_msg);
+                    $changed_any = true;
                 } else {
                     $skipped++;
                 }
@@ -196,6 +198,7 @@ class update_put
         foreach ($body[json_fields::DELETE] ?? [] as $del_json) {
             if ($put_msg->is_ok()) {
                 $result[json_fields::DELETE][] = $this->delete_object($del_json, $put_msg);
+                $changed_any = true;
             } else {
                 $skipped++;
             }
@@ -203,8 +206,10 @@ class update_put
         if ($skipped > 0) {
             $put_msg->add(msg_id::UPDATE_PUT_SKIPPED, [msg_id::VAR_COUNTER => (string)$skipped]);
         }
-        // also after a problem, because the objects before the problem are saved
-        $this->drop_cached_answers();
+        // only drop cached answers if at least one save or delete actually ran
+        if ($changed_any) {
+            $this->drop_cached_answers();
+        }
         // the api sends the messages only for a refused put, so the warnings of a done put are part
         // of the body, and only the ones of this put, not the messages of the request before it
         $warnings = $put_msg->all_message_text();
@@ -319,30 +324,32 @@ class update_put
             $std_msg = $this->in_default_language($msg); // the reads of the standard row, merged into $msg below
             $class = $dbo::class;
             $std = new $class($msg->usr);
-            $std->load_by_id($id, $std_msg);
+            $std_found = $std->load_by_id($id, $std_msg) != 0;
             $seen = new $class($msg->usr);
-            $seen->load_by_id($id, $msg);
-            // without the translations, because the standard row has only the texts in the default language
-            $std_json = $std->export_json($std_msg, [export_type::EXCL_TRANSLATIONS], false);
-            $seen_json = $seen->api_json_array([api_types::WITH_EXCLUDED], $msg);
-            $changed = [];
-            foreach ($dbo->translation_fields() as $fld) {
-                if (array_key_exists($fld, $api_json)) {
-                    $txt = $api_json[$fld];
-                    if (is_string($txt) and $txt !== ($seen_json[$fld] ?? '')) {
-                        $changed[$fld] = $txt;
-                    }
-                    // a text that the standard row does not have stays unset, so that the save does not add it
-                    if (array_key_exists($fld, $std_json)) {
-                        $result[$fld] = $std_json[$fld];
-                    } else {
-                        unset($result[$fld]);
+            $seen_found = $seen->load_by_id($id, $msg) != 0;
+            if ($std_found and $seen_found and $std->is_readable_by($msg->usr) and $seen->is_readable_by($msg->usr)) {
+                // without the translations, because the standard row has only the texts in the default language
+                $std_json = $std->export_json($std_msg, [export_type::EXCL_TRANSLATIONS], false);
+                $seen_json = $seen->api_json_array([api_types::WITH_EXCLUDED], $msg);
+                $changed = [];
+                foreach ($dbo->translation_fields() as $fld) {
+                    if (array_key_exists($fld, $api_json)) {
+                        $txt = $api_json[$fld];
+                        if (is_string($txt) and $txt !== ($seen_json[$fld] ?? '')) {
+                            $changed[$fld] = $txt;
+                        }
+                        // a text that the standard row does not have stays unset, so that the save does not add it
+                        if (array_key_exists($fld, $std_json)) {
+                            $result[$fld] = $std_json[$fld];
+                        } else {
+                            unset($result[$fld]);
+                        }
                     }
                 }
-            }
-            // a missing object is reported by the save
-            if ($changed != [] and $seen->id() != 0) {
-                $trl_lst->add($this->changed_translation($seen, $changed, $msg->lan_id, $std_msg));
+                // a missing object is reported by the save
+                if ($changed != [] and $seen->id() != 0) {
+                    $trl_lst->add($this->changed_translation($seen, $changed, $msg->lan_id, $std_msg));
+                }
             }
             $msg->merge($std_msg);
         }
@@ -520,7 +527,7 @@ class update_put
         $class = $dbo::class;
         $db_obj = new $class($msg->usr);
         // the returned id, because a value keeps its id, which is the id of its group, also if no row is found
-        $found = $db_obj->load_by_id($dbo->id(), $msg) != 0;
+        $found = ($db_obj->load_by_id($dbo->id(), $msg) != 0 and $db_obj->is_readable_by($msg->usr));
         // only if the load has not reported another reason
         if (!$found and $msg->is_ok()) {
             $msg->add(msg_id::OBJECT_NOT_FOUND, [
@@ -559,7 +566,7 @@ class update_put
         $found = false;
         if ($dbo != null and $id != 0) {
             // the returned id, see fill_from_db
-            $found = $dbo->load_by_id($id, $msg) != 0;
+            $found = ($dbo->load_by_id($id, $msg) != 0 and $dbo->is_readable_by($msg->usr));
         }
         // only if the load has not reported another reason
         if (!$found and $msg->is_ok()) {

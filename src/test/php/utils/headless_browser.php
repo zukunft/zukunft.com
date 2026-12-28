@@ -79,6 +79,9 @@ class headless_browser
     // on each machine and with each browser; LibreWolf reports UTC anyway, because it resists fingerprinting
     const string TIME_ZONE = 'TZ=UTC';
 
+    // the browsers that have failed to start in this run, because each failed start may wait TIMEOUT
+    private static array $failed = [];
+
     private string $cmd = '';
     private string $kind = '';
     private string $profile = '';
@@ -107,26 +110,31 @@ class headless_browser
     }
 
     /**
-     * start the first browser found, which for Marionette starts the browser with a temporary profile
+     * start the first browser that can be started, which for Marionette starts the browser with a temporary profile
      *
-     * @return string the name of the started browser e.g. librewolf or an empty string if none is found
+     * @param array $browsers the names of the browsers in the order of use with the way they are driven
+     * @return string the name of the started browser e.g. librewolf or an empty string if none can be started
      */
-    function start(): string
+    function start(array $browsers = self::BROWSERS): string
     {
         $result = '';
-        foreach (self::BROWSERS as $name => $kind) {
+        foreach ($browsers as $name => $kind) {
             if ($result == '') {
                 $cmd = trim(shell_exec('command -v ' . escapeshellarg($name)) ?? '');
-                if ($cmd != '') {
+                if ($cmd != '' and !in_array($cmd, self::$failed)) {
                     $this->cmd = $cmd;
                     $this->kind = $kind;
-                    $result = $name;
+                    if ($kind != self::MARIONETTE or $this->start_marionette()) {
+                        $result = $name;
+                    } else {
+                        // without the kind no test uses the browser that has not started
+                        $this->stop();
+                        $this->cmd = '';
+                        $this->kind = '';
+                        self::$failed[] = $cmd;
+                    }
                 }
             }
-        }
-        if ($this->kind == self::MARIONETTE and !$this->start_marionette()) {
-            $this->stop();
-            $result = '';
         }
         return $result;
     }
@@ -242,14 +250,18 @@ class headless_browser
         mkdir($this->profile);
         file_put_contents($this->profile . DIRECTORY_SEPARATOR . 'user.js',
             self::MARIONETTE_PREFS . ($this->precise_time ? self::PRECISE_TIME_PREFS : ''));
-        $cmd = self::TIME_ZONE . ' ' . escapeshellarg($this->cmd) . ' --headless --marionette --no-remote --profile '
+        // the profile is also the home, because the home of www-data is not writable, so the browser would not start
+        $cmd = self::TIME_ZONE . ' HOME=' . escapeshellarg($this->profile) . ' ' . escapeshellarg($this->cmd)
+            . ' --headless --marionette --no-remote --profile '
             . escapeshellarg($this->profile) . ' > /dev/null 2>&1 & echo $!';
         $this->pid = (int)shell_exec($cmd);
         $port_file = $this->profile . DIRECTORY_SEPARATOR . self::MARIONETTE_PORT_FILE;
         $port = 0;
         $start = microtime(true);
-        while ($port == 0 and microtime(true) - $start < self::TIMEOUT) {
+        $is_running = true;
+        while ($port == 0 and $is_running and microtime(true) - $start < self::TIMEOUT) {
             usleep(self::POLL);
+            $is_running = file_exists('/proc/' . $this->pid);
             if (is_file($port_file)) {
                 $port = (int)file_get_contents($port_file);
             }

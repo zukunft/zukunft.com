@@ -1178,6 +1178,8 @@ class test_api extends test_base
         if ($from_file) {
             $expected = json_decode($this->api_json_expected($class_for_file, $filename), true);
         }
+        $actual = $this->pod_neutral($actual);
+        $expected = $this->pod_neutral($expected);
 
         // remove the change time
         $actual_file = $actual;

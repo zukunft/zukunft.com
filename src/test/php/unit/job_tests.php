@@ -46,6 +46,7 @@ include_once paths::SHARED_TYPES . 'job_statuum.php';
 include_once paths::SHARED_TYPES . 'job_types.php';
 include_once test_paths::CREATE . 'test_log.php';
 include_once test_paths::UNIT . 'sys_log_tests.php';
+include_once test_paths::UTILS . 'job_check.php';
 
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_creator;
 use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
@@ -67,6 +68,7 @@ use Zukunft\ZukunftCom\main\php\shared\types\job_types;
 use Zukunft\ZukunftCom\test\php\create\test_jobs;
 use Zukunft\ZukunftCom\test\php\create\test_log;
 use Zukunft\ZukunftCom\test\php\create\test_users;
+use Zukunft\ZukunftCom\test\php\utils\job_check;
 use Zukunft\ZukunftCom\test\php\utils\test_cleanup;
 use DateTime;
 use DateTimeInterface;
@@ -126,6 +128,12 @@ class job_tests
         $t->assert_qp($job_lst->load_sql_all($sc), $sc->db_type);
         $sc->reset(sql_db::MYSQL);
         $t->assert_qp($job_lst->load_sql_all($sc), $sc->db_type);
+
+        // sql to load the new jobs for the job runner, the highest priority first
+        $sc->reset(sql_db::POSTGRES);
+        $t->assert_qp($job_lst->load_sql_next($sc), $sc->db_type);
+        $sc->reset(sql_db::MYSQL);
+        $t->assert_qp($job_lst->load_sql_next($sc), $sc->db_type);
 
         $t->subheader($ts . 'sql write');
         $job = $t_job->job();
@@ -406,6 +414,34 @@ class job_tests
         $empty_lst = new job_list($sys_usr);
         $due = $job_run->due_jobs($empty_lst, $now);
         $t->assert_true($test_name, count($due) == 0);
+
+
+        // the check at the end of an install that the scheduler executes a job (bin/job_check.php)
+        $t->subheader($ts . 'scheduler check');
+        $job_chk = new job_check();
+        $test_name = 'the job of the scheduler check needs no row';
+        $job = $job_chk->job($sys_usr);
+        $t->assert_false($test_name, $job->is_row_missing());
+        // negative: a job without the changed row has nothing to calculate
+        $test_name = '... but the update of a value does';
+        $job = $t_job->job_value_update();
+        $t->assert_true($test_name, $job->is_row_missing());
+        $test_name = 'an executed job is fine';
+        $t->assert($test_name, $job_chk->issue(job_statuum::STATUS_DONE, job_check::POLL_SEC), '');
+        // negative: e.g. the timer has not been enabled
+        $test_name = '... but a job that is still new is named';
+        $issue = $job_chk->issue(job_statuum::STATUS_NEW, job_check::WAIT_SEC);
+        $t->assert($test_name, $issue, sprintf(job_check::ISSUE_NOT_STARTED, job_check::WAIT_SEC));
+        $test_name = '... and a failed job';
+        $issue = $job_chk->issue(job_statuum::STATUS_FAILED, job_check::POLL_SEC);
+        $expected = sprintf(job_check::ISSUE_NOT_DONE, job_check::POLL_SEC, job_statuum::STATUS_FAILED);
+        $t->assert($test_name, $issue, $expected);
+        $test_name = 'the check waits for a running job';
+        $t->assert_true($test_name, $job_chk->is_waiting(job_statuum::STATUS_WORKING, job_check::POLL_SEC));
+        $test_name = '... but not for a failed job';
+        $t->assert_false($test_name, $job_chk->is_waiting(job_statuum::STATUS_FAILED, job_check::POLL_SEC));
+        $test_name = '... and not without an end';
+        $t->assert_false($test_name, $job_chk->is_waiting(job_statuum::STATUS_NEW, job_check::WAIT_SEC));
 
 
         $t->subheader($ts . 'debug id');

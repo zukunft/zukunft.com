@@ -117,7 +117,7 @@ class phrase_list_write_tests
         $wrd_lst->load_by_names(array(word_names::ABB), $msg);
         $phr_lst = $wrd_lst->phrase_list();
         $lst_parents = $phr_lst->foaf_parents($msg, $sys->verb(verbs::IS));
-        // contains, because e.g. the 0.0.2 sample adds "ABB" is a "Company", which is another word than "company"
+        // contains, because an import can add another parent
         $target = word_names::COMPANY;
         $t->assert_contains('phrase_list->foaf_parents for ' . $phr_lst->dsp_name() . ' up', $lst_parents->names(), $target);
 

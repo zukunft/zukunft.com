@@ -1988,6 +1988,18 @@ class test_values extends test_objects
     }
 
     /**
+     * @return value_list_ui the values of the calculator input test with the highest number of the inhabitants field, so
+     *                       that the simple page shows it as a slider
+     */
+    function value_list_calculator_slider_ui(): value_list_ui
+    {
+        $lst = $this->calculator_values(false);
+        $lst->add($this->value_for_phrases([new test_words($this->env)->word_inhabitant()->phrase(),
+            new test_triples($this->env)->field_limit_up()->phrase()], values::CITY_ZH_INHABITANTS_2019 * 2));
+        return new test_lib()->list_to_ui($lst, [api_types::INCL_PHRASES]);
+    }
+
+    /**
      * @return value_list_ui two different numbers of the option 2020 that rank the same, which are numbers of other phrases
      */
     function value_list_calculator_option_tie_ui(): value_list_ui
@@ -2199,6 +2211,26 @@ class test_values extends test_objects
         $lst = new value_list($this->env->usr1);
         $lst->add($this->value_for_phrases([$t_trp->config_use_javascript()->phrase(),
             $t_trp->config_for_calculator()->phrase()], 0));
+        return $lst;
+    }
+
+    /**
+     * the config of a user with the view that a link opens for a phrase with a simple calculator
+     * (config.yaml user > default > frontend > for calculator > view name)
+     *
+     * @param string $msk_name the name of the view e.g. views::CALCULATOR_NAME for the full page
+     * @return value_list the config values, which the frontend config reads from their api message
+     */
+    function value_list_config_calculator_view(string $msk_name): value_list
+    {
+        $msg = new user_message(); // a test builder is an entry point, so it creates the message the conversion reports into
+        $t_phr = new test_phrases($this->env);
+        $path = [words::USER, words::DEFAULT, words::FRONTEND, triples::FOR_CALCULATOR, triples::VIEW_NAME];
+        $lst = new value_list($this->env->usr1);
+        // set directly like value_list_config_digits, because add() skips a value without a group name
+        $lst->set_lst([
+            new value_text($this->env->usr1, $msk_name, $t_phr->list_cache_switch($path)->get_grp_id($msg, false)),
+        ]);
         return $lst;
     }
 

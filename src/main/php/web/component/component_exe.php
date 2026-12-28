@@ -66,6 +66,7 @@ include_once html_paths::WORD . 'triple.php';
 include_once html_paths::WORD . 'word.php';
 include_once html_paths::SHARED . 'url_var.php';
 include_once html_paths::SHARED_CONST . 'def.php';
+include_once html_paths::SHARED_CONST . 'views.php';
 include_once html_paths::SHARED_ENUM . 'messages.php';
 include_once html_paths::SHARED_TYPES . 'component_types.php';
 include_once html_paths::SHARED_TYPES . 'view_styles.php';
@@ -85,6 +86,7 @@ use Zukunft\ZukunftCom\main\php\web\helper\data_object;
 use Zukunft\ZukunftCom\main\php\web\log\change_log_list;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list;
 use Zukunft\ZukunftCom\main\php\shared\const\def;
+use Zukunft\ZukunftCom\main\php\shared\const\views;
 use Zukunft\ZukunftCom\main\php\shared\enum\messages as msg_id;
 use Zukunft\ZukunftCom\main\php\shared\url_var;
 use Zukunft\ZukunftCom\main\php\web\sandbox\combine_named;
@@ -444,10 +446,15 @@ class component_exe extends component
                 $dbo, $msg, $cfg, $form_name, $adm_dto->view_code_id($msk_id) ?: $msk_id, $url_arr),
             // the page of the server fills the cells of the sensitivity, because its script calculator.js does not
             component_types::CALCULATION_RESULT => $page->calculation_result($dbo, $msg, $cfg, true, $form_name),
-            component_types::CALCULATOR_EDITOR => $page->calculator_editor($dbo, $msg, $cfg, $url_arr),
+            component_types::CALCULATOR_EDITOR => $page->calculator_editor(
+                $dbo, $msg, $cfg, $url_arr, $adm_dto->view_code_id($msk_id) == views::SIMPLE_CALCULATOR_EDITOR),
             component_types::FORMULA_EDITOR => $page->formula_editor($dbo, $msg, $cfg),
             component_types::FORMULA_SELECTOR => $page->formula_editor_selector($dbo, $msg),
             component_types::FORMULA_RESULT_COMPARE => $page->formula_result_compare($dbo, $msg),
+            // simple calculator page - the same with only the items that have a calculator simple triple
+            component_types::SIMPLE_CALCULATOR_TITLE => $page->simple_calculator_title($dbo, $msg, $cfg),
+            component_types::SIMPLE_CALCULATOR_INPUT => $page->simple_calculator_input($dbo, $msg, $cfg, $url_arr),
+            component_types::SIMPLE_CALCULATION_RESULT => $page->simple_calculation_result($dbo, $msg, $cfg, $url_arr),
             // the versions of the view are offered by the edit menu of the navbar (sandbox::menu_views_ui)
             component_types::RELATED_SYSTEM_VIEW_SELECTOR => '',
             component_types::SYSTEM_BODY_ABOUT => $page->about_body(),

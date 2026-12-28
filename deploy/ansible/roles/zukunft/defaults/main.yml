@@ -72,6 +72,9 @@ zukunft_cache_time: "'-1 day'"
 
 # true only for the first run: writes the .env and creates the tables and the initial users
 zukunft_initial_install: false
+# the folder with the files of 0.0.2 on the computer that runs ansible, imported once by the initial install
+# (docs/install.md); script/install.sh sets it to the folder beside it, because its home is the one of root
+zukunft_v002_dir: ~/zukunft_0_0_2_data
 # true to allow the initial install on a database that already has tables, which are removed and created again;
 # only in dev, the role stops for prod and test
 zukunft_reset_existing_db: false

@@ -82,17 +82,19 @@ $msg_ui = new user_message_ui();
 $db_con = $app->start('calculator pdf', $msg_ui, $url_arr);
 
 $usr_id = 0;
+$is_ip_user = true;
 if ($db_con->is_open()) {
     $usr = new user;
     $msg = new user_message();
     $usr->get($msg);
     $usr_id = $usr->id();
+    $is_ip_user = $usr->is_ip_user();
 }
 $doc = null;
 if (strlen($body) <= calculator_definition_report::MAX_BYTES) {
     $doc = json_decode($body, true);
 }
-if ($usr_id <= 0 or $url_arr[url_var::SESSION_TOKEN] == '' or !$app->session_token_valid) {
+if ($usr_id <= 0 or $is_ip_user or $url_arr[url_var::SESSION_TOKEN] == '' or !$app->session_token_valid) {
     http_response_code(403);
     header('Content-Type: text/plain; charset=utf-8');
     echo $mtr->txt(msg_id::CALCULATOR_DEFINITION_NO_LOGIN);

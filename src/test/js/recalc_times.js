@@ -170,10 +170,12 @@
         return result;
     }
 
-    /* the number fields and the selections of the page by their label, the first one of a label */
+    /* the number fields, the selections and the sliders without a number field of the page by their label, the first
+       one of a label */
     function fieldsByLabel() {
         const result = new Map();
-        document.querySelectorAll("main input[type=number], main select").forEach(function (field) {
+        const fields = "main input[type=number], main select, main input[type=range]:only-child";
+        document.querySelectorAll(fields).forEach(function (field) {
             const label = labelOf(field);
             if (!field.disabled && !field.readOnly && label !== "" && !result.has(label)) {
                 result.set(label, field);

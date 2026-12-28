@@ -122,6 +122,9 @@ class styles
     const string CALC_PRESET = 'btn btn-outline-primary btn-sm';
     // the block of the presets below the heading of the inputs (calculator_json.js STYLE.presets)
     const string CALC_PRESETS = 'presets';
+    // the preset of the simple page whose numbers the page has, and the frame of its sliders
+    const string CALC_PRESET_ACTIVE = 'active';
+    const string CALC_SLIDERS = 'inputs sliders';
     // a button of a list or a detail table of a calculator page e.g. download
     const string CALC_BUTTON = 'btn-outline-primary';
     // the same for a link e.g. the pdf report, and the two buttons per line of the input list (style_html.css)

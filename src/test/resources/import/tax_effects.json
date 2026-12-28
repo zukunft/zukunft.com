@@ -879,9 +879,9 @@
     {
       "name": "Laffer curve",
       "description": "a theoretical relationship between rates of taxation and the resulting levels of the government's tax revenue",
-      "from": "Laffer",
-      "verb": "name of",
-      "to": "curve",
+      "from": "curve",
+      "verb": "of",
+      "to": "Laffer",
       "refs": [
         {
           "name": "Laffer_curve",
@@ -1017,7 +1017,7 @@
     {
       "name": "income tax",
       "from": "tax",
-      "verb": "on",
+      "verb": "of",
       "to": "income",
       "refs": [
         {

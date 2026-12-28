@@ -419,13 +419,13 @@
     {
       "name": "nuclear reactor",
       "from": "reactor",
-      "verb": "of",
+      "verb": "kind of",
       "to": "nuclear"
     },
     {
       "name": "nuclear power",
       "from": "power",
-      "verb": "of",
+      "verb": "kind of",
       "to": "nuclear"
     },
     {
@@ -568,9 +568,9 @@
     },
     {
       "name": "billion CHF",
-      "from": "CHF",
-      "verb": "scaled by",
-      "to": "billion"
+      "from": "billion",
+      "verb": "of",
+      "to": "CHF"
     },
     {
       "from": "Rappen",
