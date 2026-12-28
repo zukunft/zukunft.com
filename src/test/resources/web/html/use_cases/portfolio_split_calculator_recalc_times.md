@@ -9,27 +9,30 @@ browser: firefox, timer resolution: 0.02 ms
 | | sample | generated page | previous generated | change factor |
 |---|---:|---:|---:|---:|
 | html size (kB) | 87 | 1492 | 1492 | 1.0 |
-| load until the test script (ms) | 90.88 | 1179.42 | 1230.14 | 2.4 |
-| - calc page build (ms) | | 1124.42 | 1188.16 | 1.1 |
-| test call of the page load (ms) | 131.23 | 1208.03 | 1249.26 | 2.5 |
-| test call of the edits (ms) | 832.46 | 4630.58 | 4870.00 | 1.9 |
-| test call of the parts of an edit (ms) | 166.11 | 3949.95 | 4065.60 | 1.6 |
-| fields measured | 10 | 3 | 3 | 1.0 |
-| fields not measured | 112 | 126 | 126 | 1.0 |
+| load until the test script (ms) | 36.58 | 871.60 | 1179.42 | 2.5 |
+| - calc page build (ms) | | 845.48 | 1124.42 | 1.3 |
+| test call of the page load (ms) | 54.81 | 886.55 | 1208.03 | 2.4 |
+| test call of the edits (ms) | 441.10 | 4515.84 | 4630.58 | 1.9 |
+| test call of the parts of an edit (ms) | 97.01 | 3484.12 | 3949.95 | 1.7 |
+| fields measured | 10 | 6 | 3 | 2.0 |
+| fields not measured | 112 | 123 | 126 | 1.0 |
 
-## Time of an edit (3 fields of both pages)
+## Time of an edit (6 fields of both pages)
 
 | field | sample (ms) | generated page (ms) | generated / sample | previous generated | change factor |
 |---|---:|---:|---:|---:|---:|
-| Walk order | 33.16 | 981.56 | 29.6 | 1087.38 | 2.2 |
-| Target weight first child | 27.56 | 382.76 | 13.9 | 344.50 | 1.7 |
-| Target weight second child | 35.76 | 368.18 | 10.3 | 332.38 | 2.0 |
+| Walk order | 17.51 | 759.32 | 43.4 | | ! |
+| Target weight first child | 16.64 | 250.32 | 15.0 | | ! |
+| DKK | 15.12 | 244.72 | 16.2 | | ! |
+| Target weight second child | 17.62 | 239.56 | 13.6 | | ! |
+| EUR | 15.64 | 236.84 | 15.1 | | ! |
+| Portfolio currency | 13.48 | 0.01 | 0.0 | | ! |
 
 ## Mean time of an edit of these fields
 
 | field | sample (ms) | generated page (ms) | generated / sample | previous generated | change factor |
 |---|---:|---:|---:|---:|---:|
-| mean | 32.16 | 577.50 | 18.0 | | ! |
+| mean | 16.00 | 288.46 | 18.0 | 577.50 | 2.0 |
 
 ## Most time consuming parts of the generated page by an edit of Walk order
 
@@ -37,49 +40,46 @@ The steps that the page measures, each with the parts that it calls (4):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| calc recalculate | step | 2.00 | 1253.82 |
-| calc result panel | step | 2.00 | 675.28 |
-| calc read only fields | step | 2.00 | 0.86 |
-| calc warnings | step | 2.00 | 0.66 |
+| calc recalculate | step | 2.00 | 1094.90 |
+| calc result panel | step | 2.00 | 626.10 |
+| calc read only fields | step | 2.00 | 0.88 |
+| calc warnings | step | 2.00 | 0.78 |
 
 The functions and the html by their own time without the functions that they call (10 of 175):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| searchOperandEntry | function | 2045.00 | 790.22 |
-| hasAll | function | 4343893.00 | 407.30 |
-| generalEntry | function | 1348.00 | 242.20 |
-| searchCellCandidates | function | 491.00 | 85.26 |
-| withKinds | function | 106210.00 | 83.00 |
-| decimalsOf | function | 2484.00 | 47.74 |
-| searchListEntries | function | 103.00 | 37.44 |
-| hasAllKinds | function | 106210.00 | 28.50 |
-| followerLinks | function | 352.00 | 28.06 |
-| followTriples | function | 34552.00 | 24.26 |
+| searchOperandEntry | function | 2045.00 | 685.84 |
+| hasAll | function | 4343893.00 | 358.28 |
+| generalEntry | function | 1348.00 | 228.62 |
+| searchCellCandidates | function | 491.00 | 82.10 |
+| withKinds | function | 106210.00 | 72.50 |
+| decimalsOf | function | 2484.00 | 45.22 |
+| searchListEntries | function | 103.00 | 33.64 |
+| hasAllKinds | function | 106210.00 | 25.76 |
+| followerLinks | function | 352.00 | 24.04 |
+| followTriples | function | 34552.00 | 21.94 |
 
-## Most time consuming parts of the sample by an edit of Target weight second child
+## Most time consuming parts of the sample by an edit of JPY
 
 The functions and the html by their own time without the functions that they call (10 of 25):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| fmt | function | 844.00 | 16.10 |
-| set innerHTML | html | 12.00 | 3.42 |
-| renderWalk | function | 2.00 | 1.02 |
-| renderChart | function | 2.00 | 0.86 |
-| split | function | 2.00 | 0.78 |
-| syncInputs | function | 2.00 | 0.44 |
-| renderSummary | function | 2.00 | 0.42 |
-| num | function | 240.00 | 0.42 |
-| totals | function | 2.00 | 0.36 |
-| fmtQty | function | 336.00 | 0.28 |
+| fmt | function | 844.00 | 10.96 |
+| set innerHTML | html | 12.00 | 1.89 |
+| renderWalk | function | 2.00 | 0.62 |
+| renderChart | function | 2.00 | 0.36 |
+| split | function | 2.00 | 0.31 |
+| num | function | 240.00 | 0.20 |
+| syncInputs | function | 2.00 | 0.14 |
+| renderCheck | function | 2.00 | 0.13 |
+| fmtQty | function | 336.00 | 0.13 |
+| unitValue | function | 554.00 | 0.08 |
 
-## Measured fields of only one page (7)
+## Measured fields of only one page (4)
 
-- sample: Portfolio currency
-- sample: EUR
 - sample: USD
 - sample: GBP
 - sample: JPY
-- sample: DKK
 - sample: SEK
