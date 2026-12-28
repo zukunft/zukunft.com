@@ -542,16 +542,13 @@ open points of the review:
 
 ### load the phrase data once per step
 
-`cfg/export/phrase_data.php` collects the data by the phrase ids and loads it once per step, but two
-places load per object:
-- `value_phrase_ids` calls `load_phrases()` for each value; take the phrase ids from the group key
-  (`$val->grp()->id_lst()`) like `result_phrase_ids`, because `complete_phrases` loads them once with
-  all other phrases
-- `with_ids` calls `export_json($msg)` with the default `$do_load = true`, which reloads each value and
-  result by its id and loads its phrases; set the phrase lists of the value and result groups (incl. the
-  source group of a result, whose names `result::export_json` exports as context) from the completed
-  phrase list and export with `$do_load = false`; `phrase_list::get_by_ids` returns the phrases of the list
-  selected by their ids
+`cfg/export/phrase_data.php` collects the data by the phrase ids and loads it once per step, but one
+place still loads per object (the values and results are already exported without their reload):
+- `value_phrase_ids` calls `load_phrases()` for each value, and for the from walk twice; take the phrase
+  ids from the group key (`$val->grp()->id_lst()`) like `result_phrase_ids`, because `complete_phrases`
+  loads them once with all other phrases; but the export of the values (`with_ids` with `$do_load = false`)
+  takes the group name, the description and the phrases of each value from this load, so set them first
+  with one query each e.g. the phrases by `value_list::load_phrases`
 
 if done remove this prompt from pending.md
 

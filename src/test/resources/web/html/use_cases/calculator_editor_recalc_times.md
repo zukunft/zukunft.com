@@ -9,10 +9,10 @@ browser: firefox, timer resolution: 0.02 ms
 | | sample | generated page |
 |---|---:|---:|
 | html size (kB) | 550 | 832 |
-| load until the test script (ms) | 82.30 | 142.44 |
-| test call of the page load (ms) | 97.34 | 162.03 |
-| test call of the edits (ms) | 74.56 | 538.65 |
-| test call of the parts of an edit (ms) |  | 266.37 |
+| load until the test script (ms) | 81.14 | 123.76 |
+| test call of the page load (ms) | 104.69 | 148.41 |
+| test call of the edits (ms) | 73.67 | 505.70 |
+| test call of the parts of an edit (ms) |  | 255.05 |
 | fields measured | 0 | 10 |
 | fields not measured | 0 | 6 |
 
@@ -24,25 +24,25 @@ The steps that the page measures, each with the parts that it calls (4):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| calc result panel | step | 2.00 | 36.50 |
-| calc recalculate | step | 2.00 | 4.92 |
-| calc read only fields | step | 2.00 | 0.20 |
-| calc warnings | step | 2.00 | 0.08 |
+| calc result panel | step | 2.00 | 33.92 |
+| calc recalculate | step | 2.00 | 4.90 |
+| calc read only fields | step | 2.00 | 0.18 |
+| calc warnings | step | 2.00 | 0.06 |
 
 The functions and the html by their own time without the functions that they call (10 of 139):
 
 | part | kind | calls per edit | ms per edit |
 |---|---|---:|---:|
-| decimalsOf | function | 490.00 | 3.50 |
-| allKinds | function | 240.00 | 3.26 |
-| hasType | function | 21194.00 | 2.14 |
-| isPercent | function | 8608.00 | 2.04 |
-| unitOf | function | 1152.00 | 2.00 |
-| generalEntry | function | 24.00 | 1.52 |
-| scaledUnit | function | 1328.00 | 1.42 |
-| hasAll | function | 14690.00 | 1.40 |
-| sorted | function | 1740.00 | 1.38 |
-| calculated | function | 890.00 | 1.34 |
+| decimalsOf | function | 490.00 | 3.60 |
+| allKinds | function | 240.00 | 2.96 |
+| unitOf | function | 1152.00 | 1.94 |
+| isPercent | function | 8608.00 | 1.78 |
+| sorted | function | 1740.00 | 1.66 |
+| hasType | function | 21194.00 | 1.64 |
+| isPercentEntry | function | 1172.00 | 1.42 |
+| calculated | function | 890.00 | 1.38 |
+| scaledUnit | function | 1328.00 | 1.32 |
+| generalEntry | function | 24.00 | 1.32 |
 
 ## Most time consuming parts of the sample
 
