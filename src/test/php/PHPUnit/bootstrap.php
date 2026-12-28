@@ -20,5 +20,8 @@ include_once ROOT_PATH . 'src/main/php/cfg/const/paths.php';
 include_once ROOT_PATH . 'src/main/php/shared/const/def.php';
 include_once ROOT_PATH . 'src/main/php/shared/group_id_url.php';
 include_once ROOT_PATH . 'src/main/php/shared/calc/arithmetic.php';
+include_once ROOT_PATH . 'src/main/php/shared/calc/phrase_kinds.php';
+include_once ROOT_PATH . 'src/main/php/shared/calc/prior_operand.php';
+include_once ROOT_PATH . 'src/main/php/shared/enum/table_orders.php';
 include_once ROOT_PATH . 'src/main/php/shared/helper/api_status.php';
 include_once ROOT_PATH . 'src/main/php/shared/helper/mail_sender.php';
