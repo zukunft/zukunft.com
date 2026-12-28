@@ -181,7 +181,7 @@ class sql_type_list
     }
 
     /**
-     * @return bool true if
+     * @return bool true if the log of an exclusion is created, which skips the empty new value in the update part
      */
     public function exclude_name_only(): bool
     {
@@ -189,7 +189,7 @@ class sql_type_list
     }
 
     /**
-     * @return bool true if a delete sql statement should be created
+     * @return bool true if a select sql statement should be created
      */
     function is_select(): bool
     {
@@ -575,10 +575,8 @@ class sql_type_list
             } elseif ($this->get_all()) {
                 $ext .= sql::NAME_SEP;
             } else {
-                $sc = new sql_creator();
-                if (!$this->is_cur_not_l()) {
-                    $ext .= sql::NAME_SEP . sql::NAME_BY . sql::NAME_SEP;
-                }
+                // is_select excludes an insert, update or delete, so a select always gets the "by"
+                $ext .= sql::NAME_SEP . sql::NAME_BY . sql::NAME_SEP;
             }
         }
         return $ext;

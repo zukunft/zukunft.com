@@ -6,13 +6,19 @@
     bin/import_v0.0.2.php - import the real users and their data of the 0.0.2 database once at the end of the upgrade
     ---------------------
 
-    the normal import of the files of bin/convert_v0.0.2.php --out, only the user who imports each file is set here:
+    the import of the files of bin/convert_v0.0.2.php --out with the names of 0.0.3 (import_v002_file):
     the system user imports the users json and then each user its data json next to it, so each new object is owned
     by the user who has created it in 0.0.2; test.php does the same with the sample (run_v002_sample)
 
-    started once by install.sh for the release 0.0.3 with the files in paths::UPGRADE_IMPORT_V002 outside the docroot,
-    because the users json holds personal data (README.md), or by hand with another folder e.g.
+    started once by install.sh and by the ansible role for the release 0.0.3 with a copy of the files of the folder
+    zukunft_0_0_2_data, else with the files in paths::UPGRADE_IMPORT_V002, both outside the docroot, because the users
+    json holds personal data (docs/install.md), or by hand with another folder e.g.
     runuser -u www-data -- php bin/import_v0.0.2.php /path/
+
+    the last step sets the new password hashes of the csv --user-hash=, which install.sh sends by php://stdin, because
+    the web user cannot read the folder of the admin; a user without a hash sets a new password by the password reset;
+    the option is before the folder e.g.
+    runuser -u www-data -- php bin/import_v0.0.2.php --user-hash=php://stdin /path/ < zukunft_v0.0.2_user_hash.csv
 
 
     This file is part of zukunft.com - calc with words
@@ -42,6 +48,7 @@
 use Zukunft\ZukunftCom\main\php\cfg\application;
 use Zukunft\ZukunftCom\main\php\cfg\const\paths;
 use Zukunft\ZukunftCom\main\php\cfg\import\import_file;
+use Zukunft\ZukunftCom\main\php\cfg\import\import_v002_file;
 use Zukunft\ZukunftCom\main\php\cfg\import\import_v002_files;
 use Zukunft\ZukunftCom\main\php\cfg\user\user;
 use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
@@ -61,14 +68,26 @@ const ROOT_PATH = __DIR__ . DIRECTORY_SEPARATOR . '..' . DIRECTORY_SEPARATOR;
 const PHP_PATH = ROOT_PATH . 'src' . DIRECTORY_SEPARATOR . 'main' . DIRECTORY_SEPARATOR . 'php' . DIRECTORY_SEPARATOR;
 include_once PHP_PATH . 'init.php';
 include_once paths::MODEL . 'application.php';
+include_once paths::MODEL_IMPORT . 'import_v002_file.php';
 include_once paths::MODEL_IMPORT . 'import_v002_files.php';
 
+const OPT_USER_HASH = 'user-hash';
+$opt = getopt('', [OPT_USER_HASH . ':'], $dir_pos);
 // the folder of the files of bin/convert_v0.0.2.php --out
-$imp_dir = rtrim($argv[1] ?? paths::UPGRADE_IMPORT_V002, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR;
+$imp_dir = rtrim($argv[$dir_pos] ?? paths::UPGRADE_IMPORT_V002, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR;
+$hash_csv = '';
+if (array_key_exists(OPT_USER_HASH, $opt)) {
+    $hash_csv = file_get_contents($opt[OPT_USER_HASH]);
+    if ($hash_csv === false) {
+        echo 'the password hashes cannot be read from ' . $opt[OPT_USER_HASH] . PHP_EOL;
+        exit(1);
+    }
+}
 $ivf = new import_v002_files();
 $usr_files = $ivf->users_files($imp_dir);
+$usr_hashes = $ivf->user_hashes($hash_csv);
 // e.g. every pod but the one of zukunft.com, which has no 0.0.2 data
-if ($usr_files == [] and $ivf->files_not_imported($imp_dir) == []) {
+if ($usr_files == [] and $ivf->files_not_imported($imp_dir) == [] and $usr_hashes == []) {
     echo 'no files of 0.0.2 to import in ' . $imp_dir . PHP_EOL;
     exit(0);
 }
@@ -94,7 +113,8 @@ foreach ($ivf->data_files($imp_dir) as $file => $usr_name) {
         $usr->load_by_name($usr_name, $msg);
         if ($usr->id() > 0) {
             $imp_msg = new user_message($usr);
-            $is_ok = new import_file()->json_file($file, $usr, $imp_msg, false);
+            // with the names in small letters and the existing triples
+            $is_ok = new import_v002_file()->json_file($file, $usr, $imp_msg, false);
             $msg->merge($imp_msg);
             echo $file . ($is_ok ? ' imported' : ' failed') . PHP_EOL;
         } else {
@@ -109,6 +129,20 @@ foreach ($ivf->data_files($imp_dir) as $file => $usr_name) {
 foreach ($ivf->files_not_imported($imp_dir) as $file) {
     echo $file . ' not imported, because it is no users json and no data json of its users' . PHP_EOL;
     $is_ok = false;
+}
+// also after a problem of the data, because the login needs only the user
+if ($usr_hashes == []) {
+    echo 'no new password hashes, so each user of 0.0.2 sets a new password by the password reset' . PHP_EOL;
+}
+foreach ($usr_hashes as $pos => [$usr_name, $pw_hash]) {
+    $problem = $ivf->save_user_hash($usr_name, $pw_hash, $imp_dir, $msg);
+    if ($problem == '') {
+        echo 'new password of ' . $usr_name . ' set' . PHP_EOL;
+    } else {
+        // by the position, because the name of a wrong row may be the hash e.g. if the columns are swapped
+        echo 'new password of user ' . ($pos + 1) . ' of the csv not set, because ' . $problem . PHP_EOL;
+        $is_ok = false;
+    }
 }
 echo $msg->all_message_text() . PHP_EOL;
 

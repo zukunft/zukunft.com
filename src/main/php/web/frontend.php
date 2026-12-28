@@ -2430,6 +2430,8 @@ class frontend
      */
     function user_msg_html(user_message_ui $msg_ui): string
     {
+        global $mtr;
+
         $result = '';
         $html = new html_base();
         if ($msg_ui->has_info()) {
@@ -2451,10 +2453,11 @@ class frontend
                 if ($msg_ui->has_msg_id(msg_id::PASSWORD_WRONG)) {
                     $reset_link = $html->ref(
                         $html->view_url(views::LOGIN_RESET),
-                        msg_id::PASSWORD_WRONG->value,
-                        msg_id::PASSWORD_WRONG_TITLE->value
+                        $mtr->txt(msg_id::PASSWORD_WRONG),
+                        $mtr->txt(msg_id::PASSWORD_WRONG_TITLE)
                     );
-                    $notification_html = htmlspecialchars(msg_id::LOGIN_FAILED->value . '. ') . $reset_link;
+                    $notification_html = htmlspecialchars($mtr->txt(msg_id::LOGIN_FAILED) . '. ') . $reset_link
+                        . htmlspecialchars(' ' . $mtr->txt(msg_id::LOGIN_FAILED_UPGRADE_HINT));
                     $result = $html->dsp_notification_html($notification_html);
                 } else {
                     $result = $html->dsp_notification($msg_txt, $is_success);
@@ -2596,6 +2599,8 @@ class frontend
         // the answer of the config api is built from the cached config values (api/config)
         if ($cfg_outdated) {
             $cac_page->del_api(config_numbers::class, $del_msg, $del_usr_id);
+            // the files have no user selection, so the config of every user is read again
+            config_numbers::del_file_cache($del_msg);
         }
         if (!$del_msg->is_ok()) {
             log_warning('removing the cached pages after a change of user ' . $usr_id
@@ -2737,6 +2742,8 @@ class frontend
             $login_msg = new backend_user_message();
             $logged_in = $db_usr->login($usr_name, $pw, $login_msg);
             if ($logged_in) {
+                // reject before starting the session if a user whitelist is active and this user is not on it
+                server_guard::enforce_user((string)$db_usr->id(), $db_usr->name());
                 $this->start_user_session($db_usr->id(), $db_usr->name());
                 $usr_ui->set_from_json($db_usr->api_json([], $login_msg), $msg_ui);
             } else {
@@ -2747,8 +2754,6 @@ class frontend
         }
 
         if ($logged_in) {
-            // reject at once if a user whitelist is active and this user is not on it
-            server_guard::enforce_user((string)$usr_ui->id(), $usr_name);
             // without a back target show the start view after the login, not the login view again
             $back_array = html_base::url_par_from_back_part($url_array);
             $next_url = empty($back_array) ? self::start_view_url() : $back_array;
@@ -2809,7 +2814,8 @@ class frontend
             $signup_msg = new backend_user_message($this->signup_user($sgn_load_msg)); // a backend buffer, merged into $msg_ui below
             $signup_msg->merge($sgn_load_msg);
             $existing->load_by_name($usr_name, $signup_msg);
-            if ($existing->has_db_id()) {
+            // the name of a system user is never free, because the signup logs in the new user (see user::can_login)
+            if ($existing->has_db_id() or users::is_system_name($usr_name)) {
                 // the distinct message reveals that the name is taken (user enumeration), unlike
                 // the neutral reset flow (see action_login_reset); a conscious trade-off because
                 // without it the user cannot pick a free name, so signup would be impossible;
@@ -3019,9 +3025,9 @@ class frontend
                             $usr_by_id = new user_backend();
                             $usr_by_id->load_by_id($usr_id, new backend_user_message());
                             if ($usr_by_id->has_db_id()) {
-                                $this->start_user_session($usr_id, $usr_by_id->name());
-                                // reject at once if a user whitelist is active and this user is not on it
+                                // reject before starting the session if a user whitelist is active and this user is not on it
                                 server_guard::enforce_user((string)$usr_id, $usr_by_id->name());
+                                $this->start_user_session($usr_id, $usr_by_id->name());
                                 $usr_ui->set_from_json($usr_by_id->api_json([], $activate_msg), $msg_ui);
                                 $activated = true;
                             } else {
@@ -3217,7 +3223,8 @@ class frontend
         if ($do_it) {
             // only a matching account gets a reset mail, but the user is told the same either way
             // (see the neutral message below), so the reset never reveals whether the account exists
-            if ($db_usr->load_by_name_or_email($usr_name, $usr_mail, new backend_user_message())) {
+            if ($db_usr->load_by_name_or_email($usr_name, $usr_mail, new backend_user_message())
+                and $db_usr->can_login()) {
                 $key = $this->new_activation_key();
                 if ($key != '') {
                     // store only the sha256 hash of the key with a short validity; the cleartext
@@ -3241,7 +3248,12 @@ class frontend
                 }
             }
             // the same neutral confirmation for a found and a not-found account (user enumeration)
-            $msg_ui->add_message($mtr->txt(msg_id::RESET_MAIL_SENT));
+            $reset_txt = $mtr->txt(msg_id::RESET_MAIL_SENT);
+            // only a user of 0.0.2 who knows the name and the email of the account is told why the reset is needed
+            if ($db_usr->is_password_not_moved($usr_name, $usr_mail)) {
+                $reset_txt .= ' ' . $mtr->txt(msg_id::RESET_PASSWORD_NOT_MOVED);
+            }
+            $msg_ui->add_message($reset_txt);
         }
 
         // the same next page in both cases; a real account received the reset link (with its id and
@@ -3892,6 +3904,7 @@ class frontend
             $del_msg = new backend_user_message(user_backend::system());
             new db_cache_page()->del_all($del_msg);
             new db_cache(user_backend::system())->del_all($del_msg);
+            config_numbers::del_file_cache($del_msg);
             if ($del_msg->is_ok()) {
                 $msg_ui->add_info($mtr->txt(msg_id::CONFIG_CACHE_CLEARED));
             } else {

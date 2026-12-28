@@ -1148,14 +1148,14 @@
     },
     {
       "name": "license sovereignty",
-      "from": "software sovereignty",
+      "from": "sovereignty",
       "verb": "kind of",
       "to": "license",
       "description": "axis 1: whether the code/model is freely licensed and forkable, hence cannot be switched off by any single (US) party. Near-100% for any open-source artefact regardless of origin."
     },
     {
       "name": "governance sovereignty",
-      "from": "software sovereignty",
+      "from": "sovereignty",
       "verb": "kind of",
       "to": "governance",
       "description": "axis 2: whether stewardship, roadmap and funding sit in EU/EFTA hands. Can be near-zero even when license sovereignty is full (e.g. PyTorch, Gecko, Kubernetes, Keycloak)."

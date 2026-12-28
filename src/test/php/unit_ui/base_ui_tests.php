@@ -54,6 +54,9 @@ include_once paths::SHARED_HELPER . 'api_status.php';
 include_once paths::SHARED_TYPES . 'component_types.php';
 include_once paths::SHARED_TYPES . 'formula_types.php';
 include_once paths::SHARED_TYPES . 'system_time_type.php';
+include_once paths::SHARED_TYPES . 'ref_types.php';
+include_once paths::SHARED_TYPES . 'view_styles.php';
+include_once paths::SHARED_CONST . 'refs.php';
 include_once paths::SHARED_CONST . 'views.php';
 include_once paths::SHARED_CONST . 'rest_ctrl.php';
 include_once paths::SHARED_HELPER . 'Config.php';
@@ -127,6 +130,7 @@ use Zukunft\ZukunftCom\main\php\web\word\word;
 use Zukunft\ZukunftCom\main\php\shared\library;
 use Zukunft\ZukunftCom\main\php\shared\const\components;
 use Zukunft\ZukunftCom\main\php\shared\const\files as files_shared;
+use Zukunft\ZukunftCom\main\php\shared\const\refs;
 use Zukunft\ZukunftCom\main\php\shared\const\triples;
 use Zukunft\ZukunftCom\main\php\shared\const\users;
 use Zukunft\ZukunftCom\main\php\shared\const\values;
@@ -143,7 +147,9 @@ use Zukunft\ZukunftCom\main\php\shared\types\system_time_type;
 use Zukunft\ZukunftCom\main\php\shared\types\api_types;
 use Zukunft\ZukunftCom\main\php\shared\types\component_types as comp_type_shared;
 use Zukunft\ZukunftCom\main\php\shared\types\formula_types;
+use Zukunft\ZukunftCom\main\php\shared\types\ref_types;
 use Zukunft\ZukunftCom\main\php\shared\types\verbs;
+use Zukunft\ZukunftCom\main\php\shared\types\view_styles;
 use Zukunft\ZukunftCom\test\php\const\files as test_files;
 use Zukunft\ZukunftCom\test\php\const\formula_names;
 use Zukunft\ZukunftCom\test\php\const\triple_names;
@@ -226,6 +232,8 @@ class base_ui_tests
     const string CHEMICAL_JOINED = word_names::CO2 . 'eq';
     // no real session token
     const string DUMMY_TOKEN = 'dummy token of the unit test';
+    // no real password; with quotes that must not end the value attribute
+    const string DUMMY_PASSWORD = 'dummy "password"';
 
     function run(test_cleanup $t): void
     {
@@ -1682,6 +1690,15 @@ class base_ui_tests
         $t->assert_text_not_contains($test_name, $free_input, html_base::VALUE . '=');
         $t->assert_text_not_contains($test_name, $free_input, 'min=');
         $t->assert_text_not_contains($test_name, $free_input, html_base::FORM . '=');
+        // a slider that is not moved would else send 8800, because the browser only offers full steps
+        $test_name = 'the steps of a slider include the shown number';
+        $t->assert_text_contains($test_name, $html->input_range(url_var::NUMERIC_VALUE, 8826, 3000, 20000, 100),
+            'type="range" name="n" id="n" value="8826" min="3026" max="20000" step="100"');
+        // negative: a number on a step keeps the limit, also if the division has a rounding error
+        $test_name = '... but the lowest number stays for a number on a step';
+        $t->assert_text_contains($test_name, $html->input_range(url_var::NUMERIC_VALUE, 1.63, 0.5, 5, 0.01), 'min="0.5"');
+        $test_name = '... and for a number below it';
+        $t->assert_text_contains($test_name, $html->input_range(url_var::NUMERIC_VALUE, 0, 0.5, 5, 0.01), 'min="0.5"');
 
         // the link to an object escapes the name, so a name with a tag cannot inject html
         $test_name = 'the link to an object shows the name';
@@ -1717,6 +1734,454 @@ class base_ui_tests
         $t->assert_text_contains($test_name, $html->text_h2('names'), '>names</');
         $test_name = '... without a style class if none is given';
         $t->assert_text_not_contains($test_name, $html->text_h2('names'), html_base::CLASS_HTML . '=');
+
+
+        $t->subheader($ts . 'base helpers');
+
+        // only the vars that name the page travel with a link, so the form state e.g. the name is dropped
+        $test_name = 'page_url_array keeps the page vars';
+        $page_par = [url_var::MASK => views::WORD_ID, url_var::ID => word_names::MATH_ID, url_var::NAME => word_names::MATH];
+        $page_only = html_base::page_url_array($page_par);
+        $t->assert($test_name, $page_only, [url_var::MASK => views::WORD_ID, url_var::ID => word_names::MATH_ID]);
+
+        // negative: the id 0 of a page without an object names nothing, so no page var is left
+        $test_name = 'page_url_array of a page without object';
+        $no_page_par = [url_var::ID => 0, url_var::NAME => word_names::MATH];
+        $no_page = html_base::page_url_array($no_page_par);
+        $t->assert($test_name, $no_page, []);
+
+        // an edit view sends the db value of each field with the pre prefix to detect what the user has changed
+        $test_name = 'pre_url_array prefixes a field';
+        $pre_arr = html_base::pre_url_array([url_var::NAME => word_names::MATH]);
+        $t->assert($test_name, $pre_arr, [url_var::PRE . url_var::NAME => word_names::MATH]);
+
+        // negative: a link var is never prefixed a second time, because '87p' names no url var
+        $test_name = 'pre_url_array skips a prefixed var';
+        $link_pre_arr = html_base::pre_url_array([url_var::LINK . url_var::PHRASE => word_names::MATH_ID]);
+        $t->assert($test_name, $link_pre_arr, []);
+
+        // the db values of an edit view as url part with each value encoded for the url
+        $test_name = 'pre_url_part of two fields';
+        $pre_part = $html->pre_url_part([url_var::NAME => word_names::MIO_SHORT, url_var::DESCRIPTION => word_names::MIO_SHORT_COM]);
+        $expected = url_var::PRE . url_var::NAME . url_var::EQ . word_names::MIO_SHORT . url_var::ADD
+            . url_var::PRE . url_var::DESCRIPTION . url_var::EQ . str_replace(' ', '%20', word_names::MIO_SHORT_COM);
+        $t->assert($test_name, $pre_part, $expected);
+
+        // negative: without a field no url part
+        $test_name = 'pre_url_part without field';
+        $no_pre_part = $html->pre_url_part([]);
+        $t->assert($test_name, $no_pre_part, '');
+
+        // each var of the calling page gets the back prefix, so that the called page can return to it
+        $test_name = 'prefixed_url_array adds the prefix';
+        $back_par = [url_var::MASK => views::WORD_ID, url_var::ID => word_names::MATH_ID];
+        $back_arr = html_base::prefixed_url_array($back_par, url_var::BACK);
+        $t->assert($test_name, $back_arr, [url_var::BACK . url_var::MASK => views::WORD_ID, url_var::BACK . url_var::ID => word_names::MATH_ID]);
+
+        // negative: a db value of an edit view is never prefixed again, because '98k' names no url var
+        $test_name = 'prefixed_url_array skips a prefixed var';
+        $pre_back_arr = html_base::prefixed_url_array([url_var::PRE . url_var::NAME => word_names::MATH], url_var::BACK);
+        $t->assert($test_name, $pre_back_arr, []);
+
+        // a url var that the url carries already is replaced in front of the anchor, so the anchor stays last
+        $test_name = 'url_set_par replaces the value';
+        $mask_url = api::MAIN_SCRIPT . url_var::PAR . url_var::MASK . url_var::EQ . views::WORD_ID . url_var::ADD;
+        $anchor = url_var::ANCHOR . words::CHANGES;
+        $old_tab_url = $mask_url . url_var::TAB . url_var::EQ . '1' . $anchor;
+        $tab_url = html_base::url_set_par($old_tab_url, url_var::TAB, '2');
+        $t->assert($test_name, $tab_url, $mask_url . url_var::TAB . url_var::EQ . '2' . $anchor);
+
+        // negative: the back key '9tb' is not the key 'tb', so the value is added and the back key kept
+        $test_name = 'url_set_par keeps a back key';
+        $back_url = api::MAIN_SCRIPT . url_var::PAR . url_var::BACK . url_var::TAB . url_var::EQ . '1';
+        $back_tab_url = html_base::url_set_par($back_url, url_var::TAB, '2');
+        $t->assert($test_name, $back_tab_url, $back_url . url_var::ADD . url_var::TAB . url_var::EQ . '2');
+
+        // a url without parameters gets the value as its first parameter, encoded for the url
+        $test_name = 'url_set_par adds the first parameter';
+        $pattern_url = html_base::url_set_par(api::MAIN_SCRIPT, url_var::PATTERN, 'a b&c');
+        $t->assert($test_name, $pattern_url, api::MAIN_SCRIPT . url_var::PAR . url_var::PATTERN . url_var::EQ . 'a%20b%26c');
+
+        // the session token of a get action link is the first parameter of a url without one
+        $test_name = 'url_with_token starts the parameters';
+        $token_url = $html->url_with_token(api::MAIN_SCRIPT);
+        $t->assert_text_starts($test_name, $token_url, api::MAIN_SCRIPT . url_var::PAR . url_var::SESSION_TOKEN . url_var::EQ);
+
+        // negative: a url with parameters gets the token as one more parameter and never a second '?'
+        $test_name = 'url_with_token adds to the parameters';
+        $logout_url = $html->url_with_token(api::LOGOUT_SCRIPT);
+        $t->assert_text_starts($test_name, $logout_url, api::LOGOUT_SCRIPT . url_var::ADD . url_var::SESSION_TOKEN . url_var::EQ);
+
+        // the link to an external page shows the name and the description as its tooltip
+        $test_name = 'url_ex links the external key';
+        $ext_url = ref_types::WIKIDATA_ITEM_URL . refs::MATH_KEY;
+        $ext_link = $html->url_ex(ref_types::WIKIDATA_ITEM_URL, refs::MATH_KEY, word_names::MATH, refs::MATH_COM);
+        $t->assert($test_name, $ext_link, '<a href="' . $ext_url . '" title="' . refs::MATH_COM . '">' . word_names::MATH . '</a>');
+
+        // negative: the name is escaped exactly once, so a tag of the name is shown as text
+        $test_name = 'url_ex shows a tag of the name as text';
+        $tag_ext_link = $html->url_ex(ref_types::WIKIDATA_ITEM_URL, refs::MATH_KEY, '<b>' . word_names::MATH . '</b>', '');
+        $t->assert_text_contains($test_name, $tag_ext_link, '>&lt;b&gt;' . word_names::MATH . '&lt;/b&gt;</a>');
+
+        // the id of a tab is also the url fragment that selects the tab, so it has neither a blank nor a capital
+        $test_name = 'tab_id of a label with a blank';
+        $tab_id = $html->tab_id('User Changes');
+        $t->assert($test_name, $tab_id, 'user_changes');
+
+        // negative: a label that is an id already stays as it is
+        $test_name = 'tab_id of a plain label';
+        $plain_tab_id = $html->tab_id('changes');
+        $t->assert($test_name, $plain_tab_id, 'changes');
+
+        // two texts are joined by the separator
+        $test_name = 'concat_text of two texts';
+        $both_txt = $html->concat_text(word_names::MATH, word_names::CO2, ' / ');
+        $t->assert($test_name, $both_txt, word_names::MATH . ' / ' . word_names::CO2);
+
+        // negative: without the first text the second text is shown without the separator
+        $test_name = 'concat_text without the first text';
+        $right_txt = $html->concat_text('', word_names::CO2, ' / ');
+        $t->assert($test_name, $right_txt, word_names::CO2);
+
+        // negative: without the second text the first text is shown without the separator
+        $test_name = 'concat_text without the second text';
+        $left_txt = $html->concat_text(word_names::MATH, '', ' / ');
+        $t->assert($test_name, $left_txt, word_names::MATH);
+
+        // the entries of a list are joined by the entry separator, which is the fallback in the empty test config
+        $test_name = 'concat_entry_text of two texts';
+        $entry_txt = $html->concat_entry_text(word_names::MATH, word_names::CO2, $msg_ui);
+        $t->assert($test_name, $entry_txt, word_names::MATH . def::FALLBACK_ENTRY_SEPARATOR . word_names::CO2);
+
+        // negative: a single entry gets no separator
+        $test_name = 'concat_entry_text of one text';
+        $one_entry_txt = $html->concat_entry_text(word_names::MATH, '', $msg_ui);
+        $t->assert($test_name, $one_entry_txt, word_names::MATH);
+
+        // two categories are joined by the category separator, which is the fallback in the empty test config
+        $test_name = 'concat_category_text of two texts';
+        $category_txt = $html->concat_category_text(word_names::MATH, word_names::CO2, $msg_ui);
+        $t->assert($test_name, $category_txt, word_names::MATH . def::FALLBACK_CATEGORY_SEPARATOR . word_names::CO2);
+
+        // negative: a single category gets no separator
+        $test_name = 'concat_category_text of one text';
+        $one_category_txt = $html->concat_category_text('', word_names::CO2, $msg_ui);
+        $t->assert($test_name, $one_category_txt, word_names::CO2);
+
+        // the parts of a page title are joined by the title separator, which is the fallback in the empty test config
+        $test_name = 'concat_title_text of two texts';
+        $title_txt = $html->concat_title_text(word_names::MATH, POD_NAME, $msg_ui);
+        $t->assert($test_name, $title_txt, word_names::MATH . def::FALLBACK_TITLE_SEPARATOR . POD_NAME);
+
+        // negative: a title of one part gets no separator
+        $test_name = 'concat_title_text of one text';
+        $one_title_txt = $html->concat_title_text('', POD_NAME, $msg_ui);
+        $t->assert($test_name, $one_title_txt, POD_NAME);
+
+        // a user who has chosen the dark mode e.g. to check the mode and the colours of the page
+        $dark_lst = $t_val->value_list_config_number([triples::COLOUR_MODE], def::MODE_DARK);
+        $cfg_dark = new config_ui($dark_lst->api_json([api_types::INCL_PHRASES]));
+
+        // the mode that the user has chosen is the mode of every page
+        $test_name = 'theme_mode of a user in the dark mode';
+        $ui_sys->cfg = $cfg_dark;
+        $dark_mode = $html->theme_mode();
+        $ui_sys->cfg = $cfg_keep;
+        $t->assert_same($test_name, $dark_mode, def::MODE_DARK);
+
+        // negative: a configured mode that is neither the browser, the light nor the dark mode is the light mode
+        $test_name = 'theme_mode of an unknown mode';
+        $unknown_lst = $t_val->value_list_config_number([triples::COLOUR_MODE], 9);
+        $ui_sys->cfg = new config_ui($unknown_lst->api_json([api_types::INCL_PHRASES]));
+        $unknown_mode = $html->theme_mode();
+        $ui_sys->cfg = $cfg_keep;
+        $t->assert_same($test_name, $unknown_mode, def::FALLBACK_MODE);
+
+        // a user without a configured mode gets the light colours only, so a page looks the same for every user
+        $test_name = 'theme_css without a configured mode';
+        $light_css = $html->theme_css('--bg: #fff;', '--bg: #000;');
+        $t->assert($test_name, $light_css, ':root { --bg: #fff; color-scheme: light; }' . "\n");
+
+        // negative: a user in the dark mode gets the dark colours only and the browser is not asked
+        $test_name = 'theme_css of a user in the dark mode';
+        $ui_sys->cfg = $cfg_dark;
+        $dark_css = $html->theme_css('--bg: #fff;', '--bg: #000;');
+        $ui_sys->cfg = $cfg_keep;
+        $t->assert($test_name, $dark_css, ':root { --bg: #000; color-scheme: dark; }' . "\n");
+
+        // the table design of config.yaml is the design of every table whose url names none
+        $test_name = 'table_design_configured';
+        $design_lst = $t_val->value_list_config_text([words::TABLE, words::DESIGN], words::BORDERED);
+        $ui_sys->cfg = new config_ui($design_lst->api_json([api_types::INCL_PHRASES]));
+        $design = $html->table_design_configured();
+        $ui_sys->cfg = $cfg_keep;
+        $t->assert($test_name, $design, words::BORDERED);
+
+        // negative: without a configured design a table has the default design
+        $test_name = 'table_design_configured without config';
+        $default_design = $html->table_design_configured();
+        $t->assert($test_name, $default_design, def::TABLE_DESIGN_DEFAULT);
+
+        // a column of a side by side row wraps below the previous one on a small screen; four fit at the max width
+        $test_name = 'div_row_wrapping_cols wraps a column';
+        $cols_html = $html->div_row_wrapping_cols([word_names::MATH], $msg_ui);
+        $t->assert_text_contains($test_name, $cols_html, '<div class="col" style="min-width: min(700px, 100%)">' . word_names::MATH . '</div>');
+
+        // negative: an empty column is skipped, so it takes no place on the screen
+        $test_name = 'div_row_wrapping_cols skips an empty column';
+        $no_cols_html = $html->div_row_wrapping_cols([''], $msg_ui);
+        $t->assert_text_not_contains($test_name, $no_cols_html, 'class="col"');
+
+        // a font icon is an empty pair of tags with the icon class
+        $test_name = 'icon';
+        $edit_icon = $html->icon(icons::EDIT);
+        $t->assert($test_name, $edit_icon, '<i class="' . icons::EDIT . '"></i>');
+
+        // negative: a plain icon has no tooltip, which icon_with_title adds
+        $test_name = 'icon without tooltip';
+        $del_icon = $html->icon(icons::DEL);
+        $t->assert_text_not_contains($test_name, $del_icon, html_base::TITLE_HTML . '=');
+
+        // the text behind the icon of a button or a link
+        $test_name = 'icon_and_text';
+        $icon_txt = $html->icon_and_text(icons::CALC_REPORT, word_names::MATH);
+        $t->assert($test_name, $icon_txt, '<i class="' . icons::CALC_REPORT . '"></i> ' . word_names::MATH);
+
+        // negative: the text is escaped exactly once, so a tag of the text is shown as text
+        $test_name = 'icon_and_text shows a tag as text';
+        $tag_icon_txt = $html->icon_and_text(icons::CALC_REPORT, '<b>' . word_names::MATH . '</b>');
+        $t->assert_text_ends($test_name, $tag_icon_txt, '</i> &lt;b&gt;' . word_names::MATH . '&lt;/b&gt;');
+
+        // the icon of the show password toggle has an additional class and a tooltip with the quotes escaped
+        $test_name = 'icon_with_title';
+        $show_icon = $html->icon_with_title(icons::PASSWORD_SHOW, html_base::CLASS_PASSWORD_ICON_SHOW, '"' . word_names::MATH . '"');
+        $t->assert($test_name, $show_icon, '<i class="' . icons::PASSWORD_SHOW . ' ' . html_base::CLASS_PASSWORD_ICON_SHOW . '" title="&quot;' . word_names::MATH . '&quot;"></i>');
+
+        // negative: without an additional class and a tooltip only the icon class
+        $test_name = 'icon_with_title without class and title';
+        $plain_show_icon = $html->icon_with_title(icons::PASSWORD_SHOW);
+        $t->assert($test_name, $plain_show_icon, '<i class="' . icons::PASSWORD_SHOW . '"></i>');
+
+        // a button that shows only an icon names what it does as its tooltip and for a screen reader
+        $test_name = 'button_icon names what it does';
+        $icon_btn = $html->button_icon($del_icon, word_names::MATH, styles::CALC_BUTTON_REMOVE);
+        $t->assert_text_contains($test_name, $icon_btn, 'title="' . word_names::MATH . '" aria-label="' . word_names::MATH . '"><i class="' . icons::DEL . '"></i></button>');
+
+        // negative: a tag of the title is escaped, so it cannot add html
+        $test_name = 'button_icon shows a tag of the title as text';
+        $tag_icon_btn = $html->button_icon($del_icon, '<b>' . word_names::MATH . '</b>', styles::CALC_BUTTON_REMOVE);
+        $t->assert_text_not_contains($test_name, $tag_icon_btn, '<b>');
+
+        // negative: a quote of the title is escaped, so it cannot end the attribute and add another one
+        $test_name = 'button_icon escapes a quote of the title';
+        $quote_icon_btn = $html->button_icon($del_icon, '"' . word_names::MATH . '"', styles::CALC_BUTTON_REMOVE);
+        $t->assert_text_contains($test_name, $quote_icon_btn, 'aria-label="&quot;' . word_names::MATH . '&quot;"');
+
+        // the frame of e.g. the pdf report is the target of a link by its name and has a title for a screen reader
+        $test_name = 'frame';
+        $frame_html = $html->frame(styles::CALC_REPORT_FRAME, word_names::MATH);
+        $t->assert($test_name, $frame_html, '<iframe name="' . styles::CALC_REPORT_FRAME . '" class="' . styles::CALC_REPORT_FRAME . '" title="' . word_names::MATH . '"></iframe>');
+
+        // negative: a tag of the title is escaped, so it cannot add html
+        $test_name = 'frame shows a tag of the title as text';
+        $tag_frame_html = $html->frame(styles::CALC_REPORT_FRAME, '<b>' . word_names::MATH . '</b>');
+        $t->assert_text_not_contains($test_name, $tag_frame_html, '<b>');
+
+        // negative: a quote of the title is escaped, so it cannot end the attribute and add another one
+        $test_name = 'frame escapes a quote of the title';
+        $quote_frame_html = $html->frame(styles::CALC_REPORT_FRAME, '"' . word_names::MATH . '"');
+        $t->assert_text_contains($test_name, $quote_frame_html, 'title="&quot;' . word_names::MATH . '&quot;"');
+
+        // an image with its class and the alt text with the quotes escaped, because it is an attribute value
+        $test_name = 'img';
+        $logo_img = $html->img(files_shared::LOGO, '"' . word_names::MATH . '"', html_base::CLASS_LOGO_BIG);
+        $t->assert($test_name, $logo_img, '<img src="' . files_shared::LOGO . '" alt="&quot;' . word_names::MATH . '&quot;" class="' . html_base::CLASS_LOGO_BIG . '">');
+
+        // negative: an image without a class has no class attribute
+        $test_name = 'img without class';
+        $plain_img = $html->img(files_shared::LOGO, word_names::MATH);
+        $t->assert($test_name, $plain_img, '<img src="' . files_shared::LOGO . '" alt="' . word_names::MATH . '">');
+
+        // a text with a mouseover text whose quotes are escaped, because it is an attribute value
+        $test_name = 'with_title';
+        $math_title = $html->with_title(word_names::MATH, '"' . word_names::MATH . '"');
+        $t->assert($test_name, $math_title, '<span title="&quot;' . word_names::MATH . '&quot;">' . word_names::MATH . '</span>');
+
+        // negative: the text is html that the caller has escaped, so it is not escaped a second time
+        $test_name = 'with_title keeps an escaped text';
+        $esc_title = $html->with_title('&lt;b&gt;', word_names::MATH);
+        $t->assert_text_contains($test_name, $esc_title, '>&lt;b&gt;</span>');
+
+        // one row of a description list with the mouseover text of the term
+        $test_name = 'definition';
+        $math_def = $html->definition(word_names::MATH, word_names::CO2, '"' . word_names::MATH . '"');
+        $t->assert($test_name, $math_def, '<dl><dt title="&quot;' . word_names::MATH . '&quot;">' . word_names::MATH . '</dt><dd>' . word_names::CO2 . '</dd></dl>');
+
+        // negative: a term without a mouseover text has no title
+        $test_name = 'definition without title';
+        $plain_def = $html->definition(word_names::MATH, word_names::CO2);
+        $t->assert($test_name, $plain_def, '<dl><dt>' . word_names::MATH . '</dt><dd>' . word_names::CO2 . '</dd></dl>');
+
+        // the part of a text that matches the search is highlighted
+        $test_name = 'mark';
+        $math_mark = $html->mark(word_names::MATH);
+        $t->assert($test_name, $math_mark, '<mark>' . word_names::MATH . '</mark>');
+
+        // negative: the text is escaped by the caller, so it is not escaped a second time
+        $test_name = 'mark keeps an escaped text';
+        $esc_mark = $html->mark('&lt;b&gt;');
+        $t->assert($test_name, $esc_mark, '<mark>&lt;b&gt;</mark>');
+
+        // the browser suggests each given text without javascript
+        $test_name = 'search_input suggests the texts';
+        $suggest_html = $html->search_input(url_var::PATTERN, '', 'settings', [word_names::MATH]);
+        $t->assert_text_contains($test_name, $suggest_html, '<datalist id="settings"><option value="' . word_names::MATH . '"></option></datalist>');
+
+        // negative: a search with quotes is shown again escaped and without suggestions the list is empty
+        $test_name = 'search_input without suggestions';
+        $no_suggest_html = $html->search_input(url_var::PATTERN, '"' . word_names::MATH . '"', 'settings', []);
+        $t->assert_text_contains($test_name, $no_suggest_html, 'value="&quot;' . word_names::MATH . '&quot;"><datalist id="settings"></datalist>');
+
+        // a list with its style
+        $test_name = 'list_unsorted';
+        $value_lst = $html->list_unsorted('<li>' . word_names::MATH . '</li>', styles::VALUE_ITEMS);
+        $t->assert($test_name, $value_lst, '<ul class="' . styles::VALUE_ITEMS . '"><li>' . word_names::MATH . '</li></ul>');
+
+        // negative: a list without a style has no class attribute
+        $test_name = 'list_unsorted without style';
+        $plain_lst = $html->list_unsorted('<li>' . word_names::MATH . '</li>');
+        $t->assert($test_name, $plain_lst, '<ul><li>' . word_names::MATH . '</li></ul>');
+
+        // a text to copy e.g. a table as csv is escaped exactly once, so the user copies the text as it is
+        $test_name = 'text_area_read_only';
+        $csv_area = $html->text_area_read_only('<b>' . word_names::MATH . '</b>', word_names::CO2);
+        $t->assert($test_name, $csv_area, '<textarea readonly rows="' . html_base::TEXTAREA_ROWS . '" aria-label="' . word_names::CO2 . '">&lt;b&gt;' . word_names::MATH . '&lt;/b&gt;</textarea>');
+
+        // negative: with a style the text area gets the class
+        $test_name = 'text_area_read_only with style';
+        $wide_area = $html->text_area_read_only(word_names::MATH, word_names::CO2, styles::STYLE_GREY);
+        $t->assert_text_contains($test_name, $wide_area, 'aria-label="' . word_names::CO2 . '" class="' . styles::STYLE_GREY . '">');
+
+        // a number in a table cell has no label of its own, so the label is the accessible name
+        $test_name = 'input_number_cell';
+        $num_cell = $html->input_number_cell(url_var::NUMERIC_VALUE, '0.5', word_names::MATH, 'calc');
+        $expected = '<input type="number" name="' . url_var::NUMERIC_VALUE . '" id="' . url_var::NUMERIC_VALUE
+            . '" value="0.5" step="any" aria-label="' . word_names::MATH . '" form="calc">';
+        $t->assert($test_name, $num_cell, $expected);
+
+        // negative: a label with quotes is escaped, so it cannot end the attribute
+        $test_name = 'input_number_cell escapes the label';
+        $quote_cell = $html->input_number_cell(url_var::NUMERIC_VALUE, '0.5', '"' . word_names::MATH . '"', 'calc');
+        $t->assert_text_contains($test_name, $quote_cell, 'aria-label="&quot;' . word_names::MATH . '&quot;"');
+
+        // a label without a form field with its style
+        $test_name = 'label_no_for';
+        $grey_label = $html->label_no_for(word_names::MATH, styles::STYLE_GREY);
+        $t->assert($test_name, $grey_label, '<label class="' . styles::STYLE_GREY . '">' . word_names::MATH . '</label>');
+
+        // negative: a label without a style has no class attribute
+        $test_name = 'label_no_for without style';
+        $plain_label = $html->label_no_for(word_names::MATH);
+        $t->assert($test_name, $plain_label, '<label>' . word_names::MATH . '</label>');
+
+        // a heading with its style
+        $test_name = 'h2';
+        $grey_h2 = html_base::h2(word_names::MATH, styles::STYLE_GREY);
+        $t->assert($test_name, $grey_h2, '<h2 class="' . styles::STYLE_GREY . '">' . word_names::MATH . '</h2>');
+
+        // negative: a heading without a style has no class attribute
+        $test_name = 'h2 without style';
+        $plain_h2 = html_base::h2(word_names::MATH);
+        $t->assert($test_name, $plain_h2, '<h2>' . word_names::MATH . '</h2>');
+
+        // a block with the given style
+        $test_name = 'div_bs';
+        $grey_div = $html->div_bs(word_names::MATH, styles::STYLE_GREY);
+        $t->assert($test_name, $grey_div, '<div class="' . styles::STYLE_GREY . '">' . word_names::MATH . '</div>');
+
+        // negative: without a style the block is the default bootstrap column
+        $test_name = 'div_bs without style';
+        $default_div = $html->div_bs(word_names::MATH);
+        $t->assert($test_name, $default_div, '<div class="' . view_styles::DEFAULT . '">' . word_names::MATH . '</div>');
+
+        // a done action is confirmed in green and the html of the caller e.g. a link is kept
+        $test_name = 'dsp_notification_html of a success';
+        $ok_note = $html->dsp_notification_html('<b>' . word_names::MATH . '</b>', true);
+        $t->assert($test_name, $ok_note, '<div class="' . html_base::CLASS_NOTIFICATION_SUCCESS . '"><b>' . word_names::MATH . '</b></div>' . "\n");
+
+        // negative: an issue is shown in the warning colour
+        $test_name = 'dsp_notification_html of an issue';
+        $issue_note = $html->dsp_notification_html(word_names::MATH);
+        $t->assert($test_name, $issue_note, '<div class="' . html_base::CLASS_NOTIFICATION . '">' . word_names::MATH . '</div>' . "\n");
+
+        // one header cell for each column name
+        $test_name = 'th_row';
+        $head_row = $html->th_row([word_names::MATH, word_names::CO2]);
+        $t->assert($test_name, $head_row, '<th>' . word_names::MATH . '</th><th>' . word_names::CO2 . '</th>');
+
+        // negative: no column no header cell
+        $test_name = 'th_row without column';
+        $no_head_row = $html->th_row([]);
+        $t->assert($test_name, $no_head_row, '');
+
+        // a password that may be overwritten is shown with the quotes escaped and has the css-only show toggle
+        $test_name = 'form_input_password with value';
+        $pw_html = $html->form_input_password(url_var::USER_PASSWORD, word_names::MATH, html_base::AUTOCOMPLETE_NEW_PW, self::DUMMY_PASSWORD);
+        $t->assert_text_contains($test_name, $pw_html, 'value="dummy &quot;password&quot;" autocomplete="' . html_base::AUTOCOMPLETE_NEW_PW . '"');
+        $test_name = '... and has the show toggle';
+        $t->assert_text_contains($test_name, $pw_html, 'id="' . html_base::SHOW_PASSWORD_PREFIX . url_var::USER_PASSWORD . '"');
+
+        // negative: without a value the field has no value attribute, so no password is sent to the browser
+        $test_name = 'form_input_password without value';
+        $no_pw_html = $html->form_input_password(url_var::USER_PASSWORD, word_names::MATH);
+        $t->assert_text_not_contains($test_name, $no_pw_html, html_base::VALUE . '=');
+
+        // a form that only shows the page again is a get to the main script
+        $test_name = 'form_get';
+        $get_form = $html->form_get('catch_refresh', word_names::MATH);
+        $t->assert_text_starts($test_name, $get_form, '<form action="' . api::HOST_SAME . api::MAIN_SCRIPT_EXT . '" id="catch_refresh">');
+
+        // negative: it never changes data, so it neither posts nor sends the session token
+        $test_name = 'form_get has no session token';
+        $refresh_form = $html->form_get('catch_refresh', word_names::MATH);
+        $t->assert_text_not_contains($test_name, $refresh_form, html_base::NAME . '="' . url_var::SESSION_TOKEN . '"');
+        $test_name = '... and is no post';
+        $t->assert_text_not_contains($test_name, $refresh_form, html_base::METHOD . '=');
+
+        // the form end shows the given text on the submit button and the cancel link returns to the calling page
+        $test_name = 'form_end_with_submit';
+        $calling_page = [url_var::MASK => views::WORD_ID, url_var::ID => word_names::MATH_ID];
+        $form_end = $html->form_end_with_submit(word_names::MATH, $calling_page);
+        $t->assert_text_contains($test_name, $form_end, '>' . word_names::MATH . '</button>');
+        $test_name = '... and the cancel link returns to the calling page';
+        $cancel_par = url_var::MASK . url_var::EQ . views::WORD_ID . '&amp;' . url_var::ID . url_var::EQ . word_names::MATH_ID;
+        $t->assert_text_contains($test_name, $form_end, $cancel_par);
+
+        // negative: without a calling page there is no cancel link
+        $test_name = 'form_end_with_submit without calling page';
+        $no_cancel_end = $html->form_end_with_submit(word_names::MATH, []);
+        $t->assert_text_not_contains($test_name, $no_cancel_end, html_base::BS_BTN_CANCEL);
+
+        // the id of a form field is its translated label, so that the label of a neighbour column can point to it
+        $test_name = 'form_field_id';
+        $name_fld_id = $html->form_field_id(url_var::NAME, msg_id::FORM_FIELD_NAME);
+        $t->assert($test_name, $name_fld_id, $name_id);
+
+        // negative: the suffix of the url var of a second form is kept, so that the id stays unique on the page
+        $test_name = 'form_field_id of a suffixed url var';
+        $add_fld_id = $html->form_field_id(url_var::NAME . '_add', msg_id::FORM_FIELD_NAME);
+        $t->assert($test_name, $add_fld_id, $name_id . '_add');
+
+        // a tooltip names the examples behind its text
+        $test_name = 'tip_with_names names the examples';
+        $names_tip_txt = $html->tip_with_names(msg_id::NAVBAR_MORE_VIEWS_TIP, msg_id::NAVBAR_MORE_VIEWS_NAMES_TIP, word_names::MATH);
+        $t->assert_text_contains($test_name, $names_tip_txt, word_names::MATH);
+
+        // negative: without names the tooltip has no addition
+        $test_name = 'tip_with_names without names';
+        $more_tip_txt = $mtr->txt(msg_id::NAVBAR_MORE_VIEWS_TIP);
+        $no_names_tip_txt = $html->tip_with_names(msg_id::NAVBAR_MORE_VIEWS_TIP, msg_id::NAVBAR_MORE_VIEWS_NAMES_TIP, '');
+        $t->assert($test_name, $no_names_tip_txt, $more_tip_txt);
 
 
         $t->subheader($ts . 'chemical formula');

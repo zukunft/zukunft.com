@@ -37,6 +37,7 @@ use Zukunft\ZukunftCom\main\php\cfg\user\user_message;
 use Zukunft\ZukunftCom\test\php\const\paths as test_paths;
 
 include_once paths::API_OBJECT . 'ui_config.php';
+include_once paths::DB . 'sql_db.php';
 include_once paths::MODEL_IMPORT . 'import.php';
 include_once paths::MODEL_IMPORT . 'convert_wikipedia_table.php';
 include_once paths::MODEL_SYSTEM . 'ip_range.php';
@@ -45,6 +46,7 @@ include_once paths::MODEL_CONST . 'files.php';
 include_once paths::MODEL_HELPER . 'config_numbers.php';
 include_once paths::MODEL_HELPER . 'db_cache.php';
 include_once paths::MODEL_HELPER . 'db_cache_page.php';
+include_once paths::MODEL_IMPORT . 'import_v002_file.php';
 include_once paths::MODEL_IMPORT . 'import_v002_files.php';
 include_once paths::SHARED_TYPES . 'db_cache_types.php';
 include_once paths::SHARED_ENUM . 'languages.php';
@@ -57,6 +59,7 @@ include_once test_paths::UTILS . 'convert_v002_sample.php';
 use DateTime;
 use Zukunft\ZukunftCom\main\php\api\ui_config;
 use Zukunft\ZukunftCom\main\php\cfg\const\files as cfg_files;
+use Zukunft\ZukunftCom\main\php\cfg\db\sql_db;
 use Zukunft\ZukunftCom\main\php\cfg\value\value;
 use Zukunft\ZukunftCom\main\php\shared\const\rest_ctrl;
 use Zukunft\ZukunftCom\main\php\shared\enum\languages;
@@ -72,6 +75,7 @@ use Zukunft\ZukunftCom\main\php\cfg\helper\db_cache_page;
 use Zukunft\ZukunftCom\main\php\cfg\helper\type_object;
 use Zukunft\ZukunftCom\main\php\cfg\import\import;
 use Zukunft\ZukunftCom\main\php\cfg\import\import_file;
+use Zukunft\ZukunftCom\main\php\cfg\import\import_v002_file;
 use Zukunft\ZukunftCom\main\php\cfg\import\import_v002_files;
 use Zukunft\ZukunftCom\main\php\cfg\ref\source;
 use Zukunft\ZukunftCom\main\php\cfg\sandbox\sandbox_link_named;
@@ -105,6 +109,8 @@ use Zukunft\ZukunftCom\test\php\const\files as test_files;
 
 class import_write_tests
 {
+    // the environment variable with the home folder of the developer
+    const string ENV_HOME = 'HOME';
     // the type of the phraseData answer e.g. of the export of the calculator editor, which is no import data
     const string EXPORT_TYPE = 'phraseData';
     // a cached answer of the config api, which only needs to be found again
@@ -114,6 +120,10 @@ class import_write_tests
     const float V002_IMPORT_SEC_PER_OBJECT = 0.02;
     // the end of the description that another user imports e.g. for the user sandbox of an import
     const string OTHER_USER_EXT = ' of another user';
+    // the state of the password of a user of the 0.0.2 sample, because the log never shows the hash
+    const string PW_OF_CSV = 'has the password of the csv';
+    const string PW_OTHER = 'has another password';
+    const string PW_NONE = 'has no password';
 
     function run(test_cleanup $t): void
     {
@@ -468,6 +478,73 @@ class import_write_tests
     }
 
     /**
+     * set the new passwords of the users of the 0.0.2 sample, so that the developer can log in as one of them; called as
+     * the last step of a run, because the change log rows would else shift the ids of the expected files of the tests on
+     * a computer with the csv; without the csv e.g. in an install these users have no password
+     *
+     * @param test_cleanup $t the test environment
+     * @return void
+     */
+    function run_v002_user_hash(test_cleanup $t): void
+    {
+        $file = getenv(self::ENV_HOME) . DIRECTORY_SEPARATOR . test_files::IMPORT_V002_USER_HASH;
+        if (is_readable($file)) {
+            $t->subheader('db write passwords of the 0.0.2 sample');
+            $names = array_column(new convert_v002_sample()->sample_users(), json_fields::NAME);
+            $ivf = new import_v002_files();
+            $rows = $ivf->user_hashes(file_get_contents($file));
+            // the csv of the prod install may have more users than the sample
+            $smp_rows = array_filter($rows, fn(array $row) => in_array($row[0], $names, true));
+            echo_timestamped(count($smp_rows) . ' of ' . count($rows) . ' rows of ' . $file . ' are sample users');
+            $hashes = array_column($smp_rows, 1, 0);
+            $this->log_v002_passwords('before', $names, $hashes);
+            foreach ($smp_rows as [$usr_name, $pw_hash]) {
+                $test_name = 'the new password of ' . $usr_name . ' is set';
+                $problem = $ivf->save_user_hash(
+                    $usr_name, $pw_hash, test_paths::IMPORT_V002, new user_message(user::system()));
+                $t->assert($test_name, $problem, '', $t::TIMEOUT_LIMIT_DB);
+            }
+            $test_name = 'only the users of the csv have a password in the database';
+            $target = array_map(fn(string $nam) => isset($hashes[$nam]) ? self::PW_OF_CSV : self::PW_NONE, $names);
+            $t->assert($test_name, $this->log_v002_passwords('after', $names, $hashes), $target, $t::TIMEOUT_LIMIT_DB);
+        } else {
+            $t->subheader('the users of the 0.0.2 sample have no password, because ' . $file . ' cannot be read');
+        }
+    }
+
+    /**
+     * write to the log which users of the 0.0.2 sample have a password in the database, but never the hash itself
+     *
+     * @param string $when the text for the log e.g. before
+     * @param array $names the names of the users of the sample
+     * @param array $hashes the password hash of the csv by the name of the user
+     * @return array the state of the password of each user in the order of the names e.g. PW_OF_CSV
+     */
+    private function log_v002_passwords(string $when, array $names, array $hashes): array
+    {
+        global $db_con;
+        $result = [];
+        $texts = [];
+        foreach ($names as $usr_name) {
+            $usr = new user();
+            $usr->load_by_name($usr_name, new user_message(user::system()));
+            $pw_hash = $usr->get_password() ?? '';
+            $state = ($pw_hash == '') ? self::PW_NONE : self::PW_OTHER;
+            if ($pw_hash != '' and $pw_hash === ($hashes[$usr_name] ?? '')) {
+                $state = self::PW_OF_CSV;
+            }
+            $result[] = $state;
+            $texts[] = $usr_name . ' (id ' . $usr->id() . ') ' . $state;
+        }
+        // the changes of a transaction that is still open are lost at the end of the run
+        $is_open = ($db_con->db_type == sql_db::POSTGRES
+            and pg_transaction_status($db_con->postgres_link) != PGSQL_TRANSACTION_IDLE);
+        echo_timestamped('passwords ' . $when . ' the save: ' . implode(', ', $texts)
+            . ($is_open ? '; not committed' : '; committed'));
+        return $result;
+    }
+
+    /**
      * check the imported user of the 0.0.2 sample and import its data json as this user
      *
      * @param test_cleanup $t the test environment with the system user
@@ -498,11 +575,12 @@ class import_write_tests
     private function assert_v002_data_import(test_cleanup $t, string $file, user $usr): void
     {
         $json = json_decode(file_get_contents($file), true) ?? [];
+        $json = new import_v002_file()->converted_from_db($json, $usr, new user_message($usr));
         $wrd_names = array_column($json[json_fields::WORDS] ?? [], json_fields::NAME);
         $new_names = array_values(array_filter($wrd_names, fn(string $nam) => $this->word_id($nam, $usr) == 0));
         $test_name = '... and imports its data ' . basename($file) . ' as this user';
         $imp_msg = new user_message($usr);
-        $imported = new import_file()->json_file($file, $usr, $imp_msg, false);
+        $imported = new import_v002_file()->json_file($file, $usr, $imp_msg, false);
         $max_sec = max($t::TIMEOUT_LIMIT_IMPORT, $this->v002_objects($json) * self::V002_IMPORT_SEC_PER_OBJECT);
         $t->assert($test_name, $imported, true, $max_sec, $imp_msg->all_message_text());
         $test_name = '... and owns each word of it that has not existed before';

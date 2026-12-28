@@ -147,13 +147,13 @@
     {
       "name": "domestic usage",
       "from": "usage",
-      "verb": "kind of",
+      "verb": "can be",
       "to": "domestic"
     },
     {
       "name": "gross domestic usage",
       "from": "domestic usage",
-      "verb": "kind of",
+      "verb": "can be",
       "to": "gross",
       "description": "GDU: period-over-period change in usage/benefit, measuring prevention of unhappiness rather than market turnover"
     },
@@ -174,7 +174,7 @@
     {
       "name": "willingness to accept",
       "from": "willingness",
-      "verb": "to",
+      "verb": "of",
       "to": "acceptance",
       "description": "compensation demanded to give up access to a good; welfare measure for zero-price goods"
     },
@@ -269,7 +269,7 @@
     {
       "name": "percentage point",
       "from": "point",
-      "verb": "of",
+      "verb": "kind of",
       "to": "percentage"
     },
     {

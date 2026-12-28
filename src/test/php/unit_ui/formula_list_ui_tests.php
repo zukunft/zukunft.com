@@ -83,6 +83,23 @@ class formula_list_ui_tests
         $lst = new formula_list_ui();
         $api_json = [[json_fields::NAME => formula_names::SCALE_TO_SEC]];
         $t->assert_false($test_name, $lst->api_mapper($api_json)->is_ok());
+
+        $t->subheader($ts . 'order');
+        // the name of the later formula starts with a capital letter, so by name it would be the first
+        $test_name = 'a base formula is shown before a similar formula that a user has added later';
+        $base = [json_fields::ID => 1, json_fields::NAME => formula_names::SCALE_TO_SEC];
+        $added = [json_fields::ID => 2, json_fields::NAME => ucfirst(formula_names::SCALE_TO_SEC)];
+        $lst = new formula_list_ui();
+        $lst->api_mapper([$added, $base]);
+        $lst->sort_by_impact();
+        $t->assert($test_name, $lst->ids(), [$base[json_fields::ID], $added[json_fields::ID]]);
+        // negative: the id is used only for the same impact
+        $test_name = '... but not before a formula with a higher impact';
+        $added[json_fields::IMPACT] = 1;
+        $lst = new formula_list_ui();
+        $lst->api_mapper([$base, $added]);
+        $lst->sort_by_impact();
+        $t->assert($test_name, $lst->ids(), [$added[json_fields::ID], $base[json_fields::ID]]);
     }
 
 }

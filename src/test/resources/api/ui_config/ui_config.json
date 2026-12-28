@@ -10892,6 +10892,12 @@
                 "code_id": "col-md-1",
                 "description": "use 1\/12 of the width (col-md-1)",
                 "id": 10
+            },
+            {
+                "name": "simple use case page",
+                "code_id": "use-case simple",
+                "description": "a narrow use case page with the inputs and the results below each other",
+                "id": 11
             }
         ],
         "view_link_types": [
@@ -12696,6 +12702,24 @@
                 "code_id": "system_form_triple_rows",
                 "description": "the triples of a new word as rows of its add form, which the confirm of the word adds too",
                 "id": 298
+            },
+            {
+                "name": "simple calculator title",
+                "code_id": "simple_calculator_title",
+                "description": "the short title, the short lead text and one argument per side of the page phrase",
+                "id": 299
+            },
+            {
+                "name": "simple calculator input",
+                "code_id": "simple_calculator_input",
+                "description": "the presets and the sliders of the inputs that the calculator simple triples of the page phrase select, without a save",
+                "id": 300
+            },
+            {
+                "name": "simple calculation result",
+                "code_id": "simple_calculation_result",
+                "description": "the results and the verdict that the calculator simple triples of the page phrase select, in one column and without details",
+                "id": 301
             }
         ],
         "component_link_types": [
@@ -31530,6 +31554,65 @@
                         "position_type": 7
                     }
                 ]
+            },
+            {
+                "id": 202,
+                "name": "Simple calculator",
+                "description": "the short version of the calculator of a word or triple with the few inputs and results that its calculator simple triples select",
+                "type_id": 28,
+                "code_id": "simple_calculator",
+                "style": 11,
+                "editor_id": 203,
+                "components": [
+                    {
+                        "link_id": 1629,
+                        "id": 489,
+                        "name": "simple calculator title",
+                        "description": "the short title, the short lead text and the short arguments that the calculator simple triples of the phrase select",
+                        "type_id": 299,
+                        "code_id": "simple_calculator_title",
+                        "position": 1,
+                        "position_type": 1
+                    },
+                    {
+                        "link_id": 1630,
+                        "id": 490,
+                        "name": "simple calculator input",
+                        "description": "the presets and the sliders that the calculator simple triples of the phrase select, without a save button",
+                        "type_id": 300,
+                        "code_id": "simple_calculator_input",
+                        "position": 2,
+                        "position_type": 1
+                    },
+                    {
+                        "link_id": 1631,
+                        "id": 491,
+                        "name": "simple calculation result",
+                        "description": "the results and the verdict that the calculator simple triples of the phrase select, without the detail tables",
+                        "type_id": 301,
+                        "code_id": "simple_calculation_result",
+                        "position": 3,
+                        "position_type": 7
+                    }
+                ]
+            },
+            {
+                "id": 203,
+                "name": "Simple calculator editor",
+                "description": "the calculator editor of a word or triple with the simple calculator as its page preview",
+                "type_id": 26,
+                "code_id": "simple_calculator_editor",
+                "components": [
+                    {
+                        "link_id": 1632,
+                        "id": 446,
+                        "name": "calculator editor",
+                        "description": "the editor of the calculator page of the phrase with its own phrase selector, built by a script from the phrase data of the phrase",
+                        "type_id": 290,
+                        "position": 1,
+                        "position_type": 1
+                    }
+                ]
             }
         ],
         "system_phrases": [
@@ -32202,7 +32285,7 @@
                 "class": "triple"
             },
             {
-                "id": 5494,
+                "id": 5522,
                 "name": "ABBN (ticker)",
                 "description": "the ticker symbol under which the ABB share is traded on SIX",
                 "from_id": 2650,
@@ -32560,7 +32643,7 @@
                 "class": "triple"
             },
             {
-                "id": 5570,
+                "id": 5598,
                 "name": "%\/a is symbol for percent per year",
                 "from_id": 2838,
                 "from_phrase": {
@@ -32597,7 +32680,7 @@
                 "class": "triple"
             },
             {
-                "id": 3935,
+                "id": 3936,
                 "name": "a is symbol for year (duration unit)",
                 "from_id": 1270,
                 "from_phrase": {
@@ -32621,9 +32704,9 @@
                     "impact": null,
                     "id": 18
                 },
-                "to_id": -3893,
+                "to_id": -3894,
                 "to_phrase": {
-                    "id": 3893,
+                    "id": 3894,
                     "name": "year (duration unit)",
                     "description": "the year as the unit of a duration e.g. the lifetime of a PV system or the payback time, in contrast to a year as a period of time",
                     "type_id": 2,
@@ -32784,7 +32867,7 @@
                 "class": "triple"
             },
             {
-                "id": 3842,
+                "id": 3843,
                 "name": "a (year)",
                 "description": "a as the symbol of the year in a unit per year e.g. kWh\/kWp\u00b7a",
                 "from_id": 1270,
@@ -33306,7 +33389,7 @@
                 "class": "word"
             },
             {
-                "id": 3893,
+                "id": 3894,
                 "name": "year (duration unit)",
                 "description": "the year as the unit of a duration e.g. the lifetime of a PV system or the payback time, in contrast to a year as a period of time",
                 "type_id": 2,
@@ -33930,7 +34013,7 @@
                 "class": "triple"
             },
             {
-                "id": 4079,
+                "id": 4080,
                 "name": "ETH (Ethiopia)",
                 "description": "ETH as the ISO 3166 alpha-3 code of Ethiopia",
                 "from_id": 2521,
@@ -33968,7 +34051,7 @@
                 "class": "triple"
             },
             {
-                "id": 4080,
+                "id": 4081,
                 "name": "ETH (university)",
                 "description": "ETH as the abbreviation of the Eidgen\u00f6ssische Technische Hochschule",
                 "from_id": 2521,
@@ -38111,7 +38194,7 @@
                 "class": "triple"
             },
             {
-                "id": 4038,
+                "id": 4039,
                 "name": "Rp (Swiss Rappen)",
                 "description": "Rp as the symbol for the Swiss Rappen",
                 "from_id": 585,
@@ -38552,7 +38635,7 @@
                 "class": "word"
             },
             {
-                "id": 3894,
+                "id": 3895,
                 "name": "share is symbol for share (ratio)",
                 "from_id": 398,
                 "from_phrase": {
@@ -38576,9 +38659,9 @@
                     "impact": null,
                     "id": 18
                 },
-                "to_id": -3843,
+                "to_id": -3844,
                 "to_phrase": {
-                    "id": 3843,
+                    "id": 3844,
                     "name": "share (ratio)",
                     "description": "a part of a whole as the ratio from 0 to 1 e.g. the day share of the consumption or the efficiency of the battery, stored like a percent",
                     "type_id": 9,
@@ -39323,7 +39406,7 @@
                 "class": "word"
             },
             {
-                "id": 3843,
+                "id": 3844,
                 "name": "share (ratio)",
                 "description": "a part of a whole as the ratio from 0 to 1 e.g. the day share of the consumption or the efficiency of the battery, stored like a percent",
                 "type_id": 9,
@@ -40091,7 +40174,7 @@
                 "class": "triple"
             },
             {
-                "id": 13555,
+                "id": 13567,
                 "name": "$ is alias of US-Dollar",
                 "from_id": 545,
                 "from_phrase": {
@@ -40233,7 +40316,7 @@
                 "class": "triple"
             },
             {
-                "id": 13560,
+                "id": 13570,
                 "name": "m2 is alias of square metre",
                 "from_id": 116,
                 "from_phrase": {
@@ -40258,15 +40341,16 @@
                     "impact": null,
                     "id": 19
                 },
-                "to_id": 3761,
+                "to_id": -44,
                 "to_phrase": {
-                    "id": 3761,
+                    "id": 44,
+                    "protection": 3,
                     "name": "square metre",
-                    "description": null,
-                    "type_id": 1,
-                    "plural": null,
+                    "description": "The square metre is the unit of area in the International System of Units (SI). It is the area of a square with sides measuring one metre in length.",
+                    "type_id": 2,
+                    "usage": null,
                     "impact": null,
-                    "class": "word"
+                    "class": "triple"
                 },
                 "class": "triple"
             },
@@ -40299,7 +40383,7 @@
                 "class": "triple"
             },
             {
-                "id": 13150,
+                "id": 13178,
                 "name": "million is alias of mio",
                 "from_id": 225,
                 "from_phrase": {
@@ -40337,7 +40421,7 @@
                 "class": "triple"
             },
             {
-                "id": 13151,
+                "id": 13179,
                 "name": "mio is alias of million",
                 "from_id": 366,
                 "from_phrase": {
@@ -40511,17 +40595,17 @@
                 "class": "triple"
             },
             {
-                "id": 13572,
-                "name": "Net Income is alias of Net profit reported",
-                "from_id": 4044,
+                "id": 13577,
+                "name": "net income is alias of net profit reported",
+                "from_id": -6377,
                 "from_phrase": {
-                    "id": 4044,
-                    "name": "Net Income",
+                    "id": 6377,
+                    "name": "net income",
                     "description": null,
-                    "type_id": 1,
-                    "plural": null,
+                    "type_id": null,
+                    "usage": null,
                     "impact": null,
-                    "class": "word"
+                    "class": "triple"
                 },
                 "verb_id": {
                     "name": "is alias of",
@@ -40535,10 +40619,10 @@
                     "impact": null,
                     "id": 19
                 },
-                "to_id": 3708,
+                "to_id": 3704,
                 "to_phrase": {
-                    "id": 3708,
-                    "name": "Net profit reported",
+                    "id": 3704,
+                    "name": "net profit reported",
                     "description": null,
                     "type_id": 1,
                     "plural": null,
@@ -40747,12 +40831,6 @@
                 "class": "triple"
             },
             {
-                "id": 3761,
-                "name": "square metre",
-                "type_id": 1,
-                "class": "word"
-            },
-            {
                 "id": 119,
                 "protection": 3,
                 "name": "cubic metre per second",
@@ -40804,14 +40882,13 @@
                 "class": "word"
             },
             {
-                "id": 4044,
-                "name": "Net Income",
-                "type_id": 1,
-                "class": "word"
+                "id": 6377,
+                "name": "net income",
+                "class": "triple"
             },
             {
-                "id": 3708,
-                "name": "Net profit reported",
+                "id": 3704,
+                "name": "net profit reported",
                 "type_id": 1,
                 "class": "word"
             },
@@ -40843,45 +40920,8 @@
                 "class": "triple"
             },
             {
-                "id": 4130,
-                "name": "ETH can be symbol for ETH (Ethiopia)",
-                "from_id": 2521,
-                "from_phrase": {
-                    "id": 2521,
-                    "name": "ETH",
-                    "description": null,
-                    "type_id": 1,
-                    "plural": null,
-                    "impact": null,
-                    "class": "word"
-                },
-                "verb_id": {
-                    "name": "can be symbol for",
-                    "code_id": "can_be_symbol",
-                    "description": "to link an ambiguous symbol to each of its meanings, each a symbol triple with a unique name e.g. tn can be symbol for tn (scaling) and for tn (weight)",
-                    "plural": "can be symbols for",
-                    "reverse": "has the ambiguous symbol",
-                    "rev_plural": "have the ambiguous symbol",
-                    "name_in_formula": null,
-                    "usage": null,
-                    "impact": null,
-                    "id": 21
-                },
-                "to_id": -4079,
-                "to_phrase": {
-                    "id": 4079,
-                    "name": "ETH (Ethiopia)",
-                    "description": "ETH as the ISO 3166 alpha-3 code of Ethiopia",
-                    "type_id": null,
-                    "usage": null,
-                    "impact": null,
-                    "class": "triple"
-                },
-                "class": "triple"
-            },
-            {
                 "id": 4131,
-                "name": "ETH can be symbol for ETH (university)",
+                "name": "ETH can be symbol for ETH (Ethiopia)",
                 "from_id": 2521,
                 "from_phrase": {
                     "id": 2521,
@@ -40907,6 +40947,43 @@
                 "to_id": -4080,
                 "to_phrase": {
                     "id": 4080,
+                    "name": "ETH (Ethiopia)",
+                    "description": "ETH as the ISO 3166 alpha-3 code of Ethiopia",
+                    "type_id": null,
+                    "usage": null,
+                    "impact": null,
+                    "class": "triple"
+                },
+                "class": "triple"
+            },
+            {
+                "id": 4132,
+                "name": "ETH can be symbol for ETH (university)",
+                "from_id": 2521,
+                "from_phrase": {
+                    "id": 2521,
+                    "name": "ETH",
+                    "description": null,
+                    "type_id": 1,
+                    "plural": null,
+                    "impact": null,
+                    "class": "word"
+                },
+                "verb_id": {
+                    "name": "can be symbol for",
+                    "code_id": "can_be_symbol",
+                    "description": "to link an ambiguous symbol to each of its meanings, each a symbol triple with a unique name e.g. tn can be symbol for tn (scaling) and for tn (weight)",
+                    "plural": "can be symbols for",
+                    "reverse": "has the ambiguous symbol",
+                    "rev_plural": "have the ambiguous symbol",
+                    "name_in_formula": null,
+                    "usage": null,
+                    "impact": null,
+                    "id": 21
+                },
+                "to_id": -4081,
+                "to_phrase": {
+                    "id": 4081,
                     "name": "ETH (university)",
                     "description": "ETH as the abbreviation of the Eidgen\u00f6ssische Technische Hochschule",
                     "type_id": null,
@@ -40917,7 +40994,7 @@
                 "class": "triple"
             },
             {
-                "id": 4039,
+                "id": 4040,
                 "name": "Rp can be symbol for Rp (Indonesian rupiah)",
                 "from_id": 585,
                 "from_phrase": {
@@ -40954,7 +41031,7 @@
                 "class": "triple"
             },
             {
-                "id": 4106,
+                "id": 4107,
                 "name": "Rp can be symbol for Rp (Swiss Rappen)",
                 "from_id": 585,
                 "from_phrase": {
@@ -40978,9 +41055,9 @@
                     "impact": null,
                     "id": 21
                 },
-                "to_id": -4038,
+                "to_id": -4039,
                 "to_phrase": {
-                    "id": 4038,
+                    "id": 4039,
                     "name": "Rp (Swiss Rappen)",
                     "description": "Rp as the symbol for the Swiss Rappen",
                     "type_id": null,
@@ -41459,7 +41536,7 @@
                 "description": "the US DOT value of a statistical life of 2024 in EUR at the ECB rate of 2024",
                 "type_id": 1,
                 "user_text": "\"US DOT VSL\",\"wealth cap level\",\"EUR\" = \"US DOT VSL\",\"USD\" \/ \"exchange rate\",\"USD per EUR\"",
-                "ref_text": "{t11863},{t11862},{w369}={t11863},{w543}\/{t430},{t527}",
+                "ref_text": "{t11891},{t11890},{w369}={t11891},{w543}\/{t430},{t527}",
                 "latex": "\\text{US DOT VSL},\\text{wealth cap level},\\text{EUR} = \\text{US DOT VSL},\\text{USD} \/ \\text{exchange rate},\\text{USD per EUR}"
             },
             {
@@ -41468,7 +41545,7 @@
                 "description": "the US EPA value of a statistical life in USD of 2006, inflated to 2024 by the US consumer prices and converted to EUR",
                 "type_id": 1,
                 "user_text": "\"US EPA VSL\",\"wealth cap level\",\"EUR\" = \"US EPA VSL\",\"USD\" * \"US price ratio\" \/ \"exchange rate\",\"USD per EUR\"",
-                "ref_text": "{t11864},{t11862},{w369}={t11864},{w543}*{t11928}\/{t430},{t527}",
+                "ref_text": "{t11892},{t11890},{w369}={t11892},{w543}*{t11956}\/{t430},{t527}",
                 "latex": "\\text{US EPA VSL},\\text{wealth cap level},\\text{EUR} = \\text{US EPA VSL},\\text{USD} \\cdot \\text{US price ratio} \/ \\text{exchange rate},\\text{USD per EUR}"
             },
             {
@@ -41477,7 +41554,7 @@
                 "description": "the OECD base value of a statistical life in USD of 2005, inflated to 2024 by the US consumer prices and converted to EUR",
                 "type_id": 1,
                 "user_text": "\"OECD VSL\",\"wealth cap level\",\"EUR\" = \"OECD VSL\",\"USD\" * \"US price ratio\" \/ \"exchange rate\",\"USD per EUR\"",
-                "ref_text": "{t11865},{t11862},{w369}={t11865},{w543}*{t11928}\/{t430},{t527}",
+                "ref_text": "{t11893},{t11890},{w369}={t11893},{w543}*{t11956}\/{t430},{t527}",
                 "latex": "\\text{OECD VSL},\\text{wealth cap level},\\text{EUR} = \\text{OECD VSL},\\text{USD} \\cdot \\text{US price ratio} \/ \\text{exchange rate},\\text{USD per EUR}"
             },
             {
@@ -41486,7 +41563,7 @@
                 "description": "the Swiss value of a statistical life in EUR at the ECB rate of 2024",
                 "type_id": 1,
                 "user_text": "\"Swiss VOSL\",\"wealth cap level\",\"EUR\" = \"Swiss VOSL\",\"CHF\" \/ \"exchange rate\",\"CHF per EUR\"",
-                "ref_text": "{t11866},{t11862},{w369}={t11866},{w556}\/{t430},{t535}",
+                "ref_text": "{t11894},{t11890},{w369}={t11894},{w556}\/{t430},{t535}",
                 "latex": "\\text{Swiss VOSL},\\text{wealth cap level},\\text{EUR} = \\text{Swiss VOSL},\\text{CHF} \/ \\text{exchange rate},\\text{CHF per EUR}"
             },
             {
@@ -41495,7 +41572,7 @@
                 "description": "the minimum cover of the German motor liability insurance for personal injury taken as the cap",
                 "type_id": 1,
                 "user_text": "\"motor liability minimum cover\",\"wealth cap level\",\"EUR\" = \"motor liability minimum cover\",\"personal injury\",\"EUR\"",
-                "ref_text": "{t11966},{t11862},{w369}={t11966},{t11867},{w369}",
+                "ref_text": "{t11994},{t11890},{w369}={t11994},{t11895},{w369}",
                 "latex": "\\text{motor liability minimum cover},\\text{wealth cap level},\\text{EUR} = \\text{motor liability minimum cover},\\text{personal injury},\\text{EUR}"
             },
             {
@@ -41504,7 +41581,7 @@
                 "description": "the cap in CHF at the ECB rate of 2024 for the Swiss wealth bins",
                 "type_id": 1,
                 "user_text": "\"wealth cap level\",\"CHF\" = \"wealth cap level\",\"EUR\" * \"exchange rate\",\"CHF per EUR\"",
-                "ref_text": "{t11862},{w556}={t11862},{w369}*{t430},{t535}",
+                "ref_text": "{t11890},{w556}={t11890},{w369}*{t430},{t535}",
                 "latex": "\\text{wealth cap level},\\text{CHF} = \\text{wealth cap level},\\text{EUR} \\cdot \\text{exchange rate},\\text{CHF per EUR}"
             },
             {

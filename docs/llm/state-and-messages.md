@@ -699,8 +699,10 @@ id of the visitor, and `user::get` takes this visitor only if
 `server_guard::from_own_frontend` finds the call from the own pod with the same
 secret; such a call needs no anti csrf token, because the frontend has checked the
 token of the form of the visitor before. Without the secret, e.g. on a pod whose
-`.env` has none, a call of the pod is answered for the anonymous user of the ip of
-the pod, which over the web is never the local admin of the same ip
+`.env` has none, a call of the pod is answered for the fixed user `localhost` of
+`users.json`, which has only the rights of an anonymous user
+(`user::load_pod_visitor`), or on a pod without this user for the anonymous user of
+the ip of the pod, which over the web is never the local admin of the same ip
 (`user::reset_to_anonymous`). The secret is sent only to the server of `THIS_URL`,
 the same scheme, host and port (`rest_call::frontend_headers`), which must
 therefore be the pod itself and never a proxy of another host

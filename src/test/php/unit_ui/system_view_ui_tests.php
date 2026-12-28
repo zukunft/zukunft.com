@@ -127,6 +127,7 @@ use Zukunft\ZukunftCom\main\php\web\system\sys_log_list;
 use Zukunft\ZukunftCom\main\php\web\frontend;
 use Zukunft\ZukunftCom\main\php\web\helper\data_object;
 use Zukunft\ZukunftCom\main\php\web\phrase\phrase_list as phrase_list_ui;
+use Zukunft\ZukunftCom\main\php\web\word\triple as triple_ui;
 use Zukunft\ZukunftCom\main\php\web\types\type_lists;
 use Zukunft\ZukunftCom\main\php\cfg\helper\server_guard;
 use Zukunft\ZukunftCom\main\php\shared\api;
@@ -302,6 +303,17 @@ class system_view_ui_tests
         $menu_ids = $trp_menu->menu_views_ui($ui_sys->typ_lst_cache, $msg)->id_lst();
         $t->assert_contains_not($test_name, $menu_ids, views::WORD_DEFAULT_DETAIL_ID);
         $msg->reset();
+        // so that a user can switch the links of the phrase to the full page
+        $test_name = 'the edit menu of a phrase with a simple calculator offers the full calculator';
+        $trp_simple = new test_triples($t)->global_climate_change_cost(views::SIMPLE_CALCULATOR_ID);
+        $simple_ui = new triple_ui($trp_simple->api_json());
+        $menu_ids = $simple_ui->menu_views_ui($ui_sys->typ_lst_cache, $msg)->id_lst();
+        $t->assert_contains($test_name, $menu_ids, views::CALCULATOR_ID);
+        $msg->reset();
+        $test_name = '... but the menu of a phrase without a calculator does not';
+        $menu_ids = $trp_menu->menu_views_ui($ui_sys->typ_lst_cache, $msg)->id_lst();
+        $t->assert_contains_not($test_name, $menu_ids, views::CALCULATOR_ID);
+        $msg->reset();
         // switch usr1 to the system test profile user (needed for the ui cache imports)
         // and remember the normal usr1 so the end of this run can restore it - otherwise every
         // later test would see a system-tier usr1 instead of the normal email profile user
@@ -440,6 +452,10 @@ class system_view_ui_tests
         // the editors are blocked like the edit views, because their save changes the database
         $test_name = 'the calculator editor is blocked for an ip user';
         $t->assert_true($test_name, frontend::view_blocked_for_ip(views::CALCULATOR_EDITOR_ID));
+        $test_name = 'the simple calculator editor is blocked for an ip user';
+        $t->assert_true($test_name, frontend::view_blocked_for_ip(views::SIMPLE_CALCULATOR_EDITOR_ID));
+        $test_name = 'the simple calculator is not blocked for an ip user';
+        $t->assert_false($test_name, frontend::view_blocked_for_ip(views::SIMPLE_CALCULATOR_ID));
         $test_name = 'the table editor is blocked for an ip user';
         $t->assert_true($test_name, frontend::view_blocked_for_ip(views::TABLE_EDITOR_ID));
         $test_name = 'the formula editor is blocked for an ip user';
@@ -484,6 +500,8 @@ class system_view_ui_tests
         // the calculator editor of a triple e.g. the example PV installation gets the phrase of the url
         $test_name = 'the calculator editor shows a word or a triple';
         $t->assert_true($test_name, in_array(views::CALCULATOR_EDITOR, views::PHRASE_MASKS_CODE_IDS, true));
+        $test_name = 'the simple calculator editor shows a word or a triple';
+        $t->assert_true($test_name, in_array(views::SIMPLE_CALCULATOR_EDITOR, views::PHRASE_MASKS_CODE_IDS, true));
         $test_name = 'the formula editor shows a word or a triple';
         $t->assert_true($test_name, in_array(views::FORMULA_EDITOR, views::PHRASE_MASKS_CODE_IDS, true));
 
@@ -517,6 +535,8 @@ class system_view_ui_tests
         $t->assert($test_name, $msk->change_to_show(views::VIEW_RELATION_EDIT), views::VIEW_RELATION_DEFAULT);
         $test_name = 'a blocked calculator editor shows the calculator of the phrase';
         $t->assert($test_name, $msk->change_to_show(views::CALCULATOR_EDITOR), views::CALCULATOR);
+        $test_name = 'a blocked simple calculator editor shows the simple calculator of the phrase';
+        $t->assert($test_name, $msk->change_to_show(views::SIMPLE_CALCULATOR_EDITOR), views::SIMPLE_CALCULATOR);
         $test_name = 'a blocked formula editor shows the calculator of the phrase';
         $t->assert($test_name, $msk->change_to_show(views::FORMULA_EDITOR), views::CALCULATOR);
         $test_name = 'a blocked table editor shows the table of the phrase';
@@ -711,6 +731,11 @@ class system_view_ui_tests
         $expected_msg = msg_id::PASSWORD_WRONG->value;
         $test_name = 'login page notification contains password wrong message';
         $t->assert_text_contains($test_name, $login_html, $expected_msg);
+        $test_name = '... and the hint for the users of the previous version';
+        $upgrade_hint = $mtr->txt(msg_id::LOGIN_FAILED_UPGRADE_HINT);
+        $t->assert_text_contains($test_name, $login_html, $upgrade_hint);
+        $test_name = '... which another message does not have';
+        $t->assert_text_not_contains($test_name, $ui->user_msg_html($request_msg), $upgrade_hint);
         // the label of a login field is linked to the field, so a click on the label focuses the field
         $test_name = 'login page links the username label to its field';
         $t->assert_text_contains($test_name, $login_html, 'for="username_or_email"');
@@ -1057,7 +1082,8 @@ class system_view_ui_tests
             'the start page' => [url_var::MASK => views::START_CODE],
             'the page to add a word' => [url_var::MASK => views::WORD_ADD],
             'the table editor without a phrase' => [url_var::MASK => views::TABLE_EDITOR],
-            'the calculator editor without a phrase' => [url_var::MASK => views::CALCULATOR_EDITOR]
+            'the calculator editor without a phrase' => [url_var::MASK => views::CALCULATOR_EDITOR],
+            'the simple calculator editor without a phrase' => [url_var::MASK => views::SIMPLE_CALCULATOR_EDITOR]
         ];
         foreach ($no_hint_urls as $name => $url) {
             $page = $ui->url_to_html($url, new user_message(), $ui->dto, true);

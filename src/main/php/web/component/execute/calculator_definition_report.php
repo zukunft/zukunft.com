@@ -95,6 +95,8 @@ class calculator_definition_report
         json_fields::VALUES,
         json_fields::RESULTS
     ];
+    // the name of the pod in the footer of each page
+    public string $pod_name = POD_NAME;
 
     /**
      * @param array $doc the data of the page as the calculator editor exports it (the format of the phraseData api)
@@ -120,6 +122,7 @@ class calculator_definition_report
         $title = $this->txt(msg_id::CALCULATOR_DEFINITION_FOOTER, [msg_id::VAR_NAME => $name]);
         $pdf = new pdf_writer($msg, true);
         $rpt = new calculator_report();
+        $rpt->pod_name = $this->pod_name;
         $rpt->add_footer($pdf, $title, $time_txt);
         $rpt->add_logo($pdf);
         $pdf->title($title);

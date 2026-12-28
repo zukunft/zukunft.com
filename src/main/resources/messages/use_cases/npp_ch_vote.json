@@ -1924,7 +1924,8 @@
     {"name": "x"},
     {"name": "other"},
     {"name": "read"},
-    {"name": "only"}
+    {"name": "only"},
+    {"name": "simple"}
   ],
   "triples": [
     {"name": "process catch", "from": "catch", "verb": "kind of", "to": "process"},
@@ -2331,7 +2332,7 @@
       "from": "new NPP",
       "verb": "kind of",
       "to": "example",
-      "view": "Calculator",
+      "view": "Simple calculator",
       "translations": {
         "de": {
           "name": "Abstimmung über neue KKW 2027",
@@ -17394,6 +17395,763 @@
         },
         "ar": {
           "name": "ترتيب مدخل قيمة الأمن للمحطة النووية الجديدة"
+        }
+      }
+    },
+    {"name": "calculator simple", "from": "calculator (system)", "verb": "has a", "to": "simple"},
+    {"name": "new NPP simple", "description": "New nuclear power plants in Switzerland?", "from": "new NPP", "verb": "has a", "to": "calculator simple",
+      "translations": {
+        "de": {
+          "name": "Kurztext des neuen KKW",
+          "description": "Neue Kernkraftwerke in der Schweiz?"
+        },
+        "it": {
+          "name": "testo breve della nuova centrale nucleare",
+          "description": "Nuove centrali nucleari in Svizzera?"
+        },
+        "fr": {
+          "name": "texte court de la nouvelle centrale nucléaire",
+          "description": "De nouvelles centrales nucléaires en Suisse ?"
+        },
+        "es": {
+          "name": "texto corto de la nueva central nuclear",
+          "description": "¿Nuevas centrales nucleares en Suiza?"
+        },
+        "zh": {
+          "name": "新核电站简短文本",
+          "description": "瑞士新建核电站？"
+        },
+        "ar": {
+          "name": "النص المختصر للمحطة النووية الجديدة",
+          "description": "محطات نووية جديدة في سويسرا؟"
+        }
+      }
+    },
+    {"name": "new NPP simple hint", "description": "Vote of 28 February 2027: should the construction ban be lifted?", "from": "new NPP simple", "verb": "has a", "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis des Kurztexts des neuen KKW",
+          "description": "Abstimmung vom 28. Februar 2027: Soll das Bauverbot aufgehoben werden?"
+        },
+        "it": {
+          "name": "suggerimento del testo breve della nuova centrale nucleare",
+          "description": "Votazione del 28 febbraio 2027: il divieto di costruzione va revocato?"
+        },
+        "fr": {
+          "name": "indication du texte court de la nouvelle centrale nucléaire",
+          "description": "Votation du 28 février 2027 : faut-il lever l'interdiction de construire ?"
+        },
+        "es": {
+          "name": "indicación del texto corto de la nueva central nuclear",
+          "description": "Votación del 28 de febrero de 2027: ¿debe levantarse la prohibición de construir?"
+        },
+        "zh": {
+          "name": "新核电站简短文本提示",
+          "description": "2027 年 2 月 28 日的公投：是否应解除建设禁令？"
+        },
+        "ar": {
+          "name": "تلميح النص المختصر للمحطة النووية الجديدة",
+          "description": "التصويت الشعبي في 28 فبراير 2027: هل ينبغي رفع حظر البناء؟"
+        }
+      }
+    },
+    {"name": "new NPP arguments simple", "description": "For | Against", "from": "new NPP arguments", "verb": "has a", "to": "calculator simple",
+      "translations": {
+        "de": {
+          "name": "Kurztext der Argumente des neuen KKW",
+          "description": "Pro | Kontra"
+        },
+        "it": {
+          "name": "testo breve degli argomenti della nuova centrale nucleare",
+          "description": "A favore | Contro"
+        },
+        "fr": {
+          "name": "texte court des arguments de la nouvelle centrale nucléaire",
+          "description": "Pour | Contre"
+        },
+        "es": {
+          "name": "texto corto de los argumentos de la nueva central nuclear",
+          "description": "A favor | En contra"
+        },
+        "zh": {
+          "name": "新核电站论据简短文本",
+          "description": "支持 | 反对"
+        },
+        "ar": {
+          "name": "النص المختصر لحجج المحطة النووية الجديدة",
+          "description": "مع | ضد"
+        }
+      }
+    },
+    {"name": "new NPP argument supply gap simple", "description": "More electricity in winter", "from": "new NPP argument supply gap", "verb": "has a", "to": "calculator simple",
+      "translations": {
+        "de": {
+          "name": "Kurztext des Arguments Versorgungslücke des neuen KKW",
+          "description": "Mehr Strom im Winter"
+        },
+        "it": {
+          "name": "testo breve dell'argomento deficit di approvvigionamento della nuova centrale nucleare",
+          "description": "Più elettricità in inverno"
+        },
+        "fr": {
+          "name": "texte court de l'argument déficit d'approvisionnement de la nouvelle centrale nucléaire",
+          "description": "Plus d'électricité en hiver"
+        },
+        "es": {
+          "name": "texto corto del argumento déficit de suministro de la nueva central nuclear",
+          "description": "Más electricidad en invierno"
+        },
+        "zh": {
+          "name": "新核电站供应缺口论据简短文本",
+          "description": "冬季电力更多"
+        },
+        "ar": {
+          "name": "النص المختصر لحجة فجوة الإمداد للمحطة النووية الجديدة",
+          "description": "مزيد من الكهرباء في الشتاء"
+        }
+      }
+    },
+    {"name": "new NPP argument supply gap simple hint", "description": "A new nuclear power plant reduces the electricity imports in winter.", "from": "new NPP argument supply gap simple", "verb": "has a", "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis des Kurztexts des Arguments Versorgungslücke des neuen KKW",
+          "description": "Ein neues Kernkraftwerk senkt den Stromimport im Winter."
+        },
+        "it": {
+          "name": "suggerimento del testo breve dell'argomento deficit di approvvigionamento della nuova centrale nucleare",
+          "description": "Una nuova centrale nucleare riduce le importazioni di elettricità in inverno."
+        },
+        "fr": {
+          "name": "indication du texte court de l'argument déficit d'approvisionnement de la nouvelle centrale nucléaire",
+          "description": "Une nouvelle centrale nucléaire réduit les importations d'électricité en hiver."
+        },
+        "es": {
+          "name": "indicación del texto corto del argumento déficit de suministro de la nueva central nuclear",
+          "description": "Una nueva central nuclear reduce las importaciones de electricidad en invierno."
+        },
+        "zh": {
+          "name": "新核电站供应缺口论据简短文本提示",
+          "description": "新核电站会减少冬季的电力进口。"
+        },
+        "ar": {
+          "name": "تلميح النص المختصر لحجة فجوة الإمداد للمحطة النووية الجديدة",
+          "description": "تخفض محطة نووية جديدة واردات الكهرباء في الشتاء."
+        }
+      }
+    },
+    {"name": "new NPP argument subsidy need simple", "description": "Too expensive", "from": "new NPP argument subsidy need", "verb": "has a", "to": "calculator simple",
+      "translations": {
+        "de": {
+          "name": "Kurztext des Arguments Subventionsbedarf des neuen KKW",
+          "description": "Zu teuer"
+        },
+        "it": {
+          "name": "testo breve dell'argomento fabbisogno di sussidi della nuova centrale nucleare",
+          "description": "Troppo cara"
+        },
+        "fr": {
+          "name": "texte court de l'argument besoin de subventions de la nouvelle centrale nucléaire",
+          "description": "Trop chère"
+        },
+        "es": {
+          "name": "texto corto del argumento necesidad de subvenciones de la nueva central nuclear",
+          "description": "Demasiado cara"
+        },
+        "zh": {
+          "name": "新核电站补贴需求论据简短文本",
+          "description": "过于昂贵"
+        },
+        "ar": {
+          "name": "النص المختصر لحجة الحاجة إلى الإعانة للمحطة النووية الجديدة",
+          "description": "باهظة التكلفة"
+        }
+      }
+    },
+    {"name": "new NPP argument subsidy need simple hint", "description": "A new nuclear power plant does not pay off without state aid.", "from": "new NPP argument subsidy need simple", "verb": "has a", "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis des Kurztexts des Arguments Subventionsbedarf des neuen KKW",
+          "description": "Ein neues Kernkraftwerk rechnet sich nicht ohne Staatshilfe."
+        },
+        "it": {
+          "name": "suggerimento del testo breve dell'argomento fabbisogno di sussidi della nuova centrale nucleare",
+          "description": "Una nuova centrale nucleare non è redditizia senza aiuti di Stato."
+        },
+        "fr": {
+          "name": "indication du texte court de l'argument besoin de subventions de la nouvelle centrale nucléaire",
+          "description": "Une nouvelle centrale nucléaire n'est pas rentable sans aide de l'État."
+        },
+        "es": {
+          "name": "indicación del texto corto del argumento necesidad de subvenciones de la nueva central nuclear",
+          "description": "Una nueva central nuclear no es rentable sin ayuda estatal."
+        },
+        "zh": {
+          "name": "新核电站补贴需求论据简短文本提示",
+          "description": "没有国家援助，新核电站无法盈利。"
+        },
+        "ar": {
+          "name": "تلميح النص المختصر لحجة الحاجة إلى الإعانة للمحطة النووية الجديدة",
+          "description": "لا تكون محطة نووية جديدة مجدية اقتصاديًا دون مساعدة من الدولة."
+        }
+      }
+    },
+    {"name": "new NPP inputs simple", "description": "Your assumptions", "from": "new NPP inputs", "verb": "has a", "to": "calculator simple",
+      "translations": {
+        "de": {
+          "name": "Kurztext der Eingaben des neuen KKW",
+          "description": "Ihre Annahmen"
+        },
+        "it": {
+          "name": "testo breve degli input della nuova centrale nucleare",
+          "description": "Le Sue ipotesi"
+        },
+        "fr": {
+          "name": "texte court des saisies de la nouvelle centrale nucléaire",
+          "description": "Vos hypothèses"
+        },
+        "es": {
+          "name": "texto corto de las entradas de la nueva central nuclear",
+          "description": "Sus supuestos"
+        },
+        "zh": {
+          "name": "新核电站输入项简短文本",
+          "description": "您的假设"
+        },
+        "ar": {
+          "name": "النص المختصر لمدخلات المحطة النووية الجديدة",
+          "description": "افتراضاتك"
+        }
+      }
+    },
+    {"name": "new NPP input overnight construction cost simple", "description": "Construction cost", "from": "new NPP input overnight construction cost", "verb": "has a", "to": "calculator simple",
+      "translations": {
+        "de": {
+          "name": "Kurztext der Eingabe Overnight-Baukosten des neuen KKW",
+          "description": "Baukosten"
+        },
+        "it": {
+          "name": "testo breve dell'input costo di costruzione overnight della nuova centrale nucleare",
+          "description": "Costo di costruzione"
+        },
+        "fr": {
+          "name": "texte court de la saisie coût de construction overnight de la nouvelle centrale nucléaire",
+          "description": "Coût de construction"
+        },
+        "es": {
+          "name": "texto corto de la entrada coste de construcción overnight de la nueva central nuclear",
+          "description": "Coste de construcción"
+        },
+        "zh": {
+          "name": "新核电站隔夜建设成本输入项简短文本",
+          "description": "建设成本"
+        },
+        "ar": {
+          "name": "النص المختصر لمدخل تكلفة التشييد الآنية للمحطة النووية الجديدة",
+          "description": "تكلفة التشييد"
+        }
+      }
+    },
+    {"name": "new NPP input WACC simple", "description": "Interest rate", "from": "new NPP input WACC", "verb": "has a", "to": "calculator simple",
+      "translations": {
+        "de": {
+          "name": "Kurztext der Eingabe WACC des neuen KKW",
+          "description": "Zins"
+        },
+        "it": {
+          "name": "testo breve dell'input WACC della nuova centrale nucleare",
+          "description": "Tasso d'interesse"
+        },
+        "fr": {
+          "name": "texte court de la saisie WACC de la nouvelle centrale nucléaire",
+          "description": "Taux d'intérêt"
+        },
+        "es": {
+          "name": "texto corto de la entrada WACC de la nueva central nuclear",
+          "description": "Tipo de interés"
+        },
+        "zh": {
+          "name": "新核电站 WACC 输入项简短文本",
+          "description": "利率"
+        },
+        "ar": {
+          "name": "النص المختصر لمدخل WACC للمحطة النووية الجديدة",
+          "description": "سعر الفائدة"
+        }
+      }
+    },
+    {"name": "new NPP input capacity simple", "description": "Capacity", "from": "new NPP input capacity", "verb": "has a", "to": "calculator simple",
+      "translations": {
+        "de": {
+          "name": "Kurztext der Eingabe Kapazität des neuen KKW",
+          "description": "Leistung"
+        },
+        "it": {
+          "name": "testo breve dell'input capacità della nuova centrale nucleare",
+          "description": "Potenza"
+        },
+        "fr": {
+          "name": "texte court de la saisie capacité de la nouvelle centrale nucléaire",
+          "description": "Puissance"
+        },
+        "es": {
+          "name": "texto corto de la entrada capacidad de la nueva central nuclear",
+          "description": "Potencia"
+        },
+        "zh": {
+          "name": "新核电站容量输入项简短文本",
+          "description": "装机容量"
+        },
+        "ar": {
+          "name": "النص المختصر لمدخل السعة للمحطة النووية الجديدة",
+          "description": "القدرة"
+        }
+      }
+    },
+    {"name": "new NPP assumptions simple", "description": "Other assumptions of this page", "from": "new NPP assumptions", "verb": "has a", "to": "calculator simple",
+      "translations": {
+        "de": {
+          "name": "Kurztext der Annahmen des neuen KKW",
+          "description": "Weitere Annahmen dieser Seite"
+        },
+        "it": {
+          "name": "testo breve delle ipotesi della nuova centrale nucleare",
+          "description": "Altre ipotesi di questa pagina"
+        },
+        "fr": {
+          "name": "texte court des hypothèses de la nouvelle centrale nucléaire",
+          "description": "Autres hypothèses de cette page"
+        },
+        "es": {
+          "name": "texto corto de los supuestos de la nueva central nuclear",
+          "description": "Otros supuestos de esta página"
+        },
+        "zh": {
+          "name": "新核电站假设简短文本",
+          "description": "本页的其他假设"
+        },
+        "ar": {
+          "name": "النص المختصر لافتراضات المحطة النووية الجديدة",
+          "description": "افتراضات أخرى لهذه الصفحة"
+        }
+      }
+    },
+    {"name": "new NPP assumptions simple hint", "description": "construction time {result:construction time:0} years; in CHF/MWh: storage and grid for renewables {result:system cost:1}, reserve for nuclear power {result:reserve cost:1}, value of the winter security {result:security value:0}.", "from": "new NPP assumptions simple", "verb": "has a", "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis des Kurztexts der Annahmen des neuen KKW",
+          "description": "Bauzeit {result:Bauzeit:0} Jahre; in CHF/MWh: Speicher und Netz für Erneuerbare {result:Systemkosten:1}, Reserve für Kernkraft {result:Reservekosten:1}, Wert der Wintersicherheit {result:Sicherheitswert:0}."
+        },
+        "it": {
+          "name": "suggerimento del testo breve delle ipotesi della nuova centrale nucleare",
+          "description": "tempo di costruzione {result:tempo di costruzione:0} anni; in CHF/MWh: stoccaggio e rete per le rinnovabili {result:costo di sistema:1}, riserva per il nucleare {result:costo della riserva:1}, valore della sicurezza invernale {result:valore della sicurezza:0}."
+        },
+        "fr": {
+          "name": "indication du texte court des hypothèses de la nouvelle centrale nucléaire",
+          "description": "durée de construction {result:durée de construction:0} ans ; en CHF/MWh : stockage et réseau pour les renouvelables {result:coût système:1}, réserve pour le nucléaire {result:coût de la réserve:1}, valeur de la sécurité hivernale {result:valeur de sécurité:0}."
+        },
+        "es": {
+          "name": "indicación del texto corto de los supuestos de la nueva central nuclear",
+          "description": "tiempo de construcción {result:tiempo de construcción:0} años; en CHF/MWh: almacenamiento y red para las renovables {result:coste del sistema:1}, reserva para la nuclear {result:coste de la reserva:1}, valor de la seguridad invernal {result:valor de seguridad:0}."
+        },
+        "zh": {
+          "name": "新核电站假设简短文本提示",
+          "description": "建设工期 {result:建设工期:0} 年；以 CHF/MWh 计：可再生能源的储能和电网 {result:系统成本:1}，核电的储备 {result:储备成本:1}，冬季安全的价值 {result:安全价值:0}。"
+        },
+        "ar": {
+          "name": "تلميح النص المختصر لافتراضات المحطة النووية الجديدة",
+          "description": "مدة التشييد {result:مدة التشييد:0} سنوات؛ بوحدة CHF/MWh: التخزين والشبكة للطاقات المتجددة {result:تكلفة النظام:1}، والاحتياطي للطاقة النووية {result:تكلفة الاحتياطي:1}، وقيمة الأمن الشتوي {result:قيمة الأمن:0}."
+        }
+      }
+    },
+    {"name": "new NPP preset BAK base simple", "description": "economiesuisse", "from": "new NPP preset BAK base", "verb": "has a", "to": "calculator simple",
+      "translations": {
+        "de": {
+          "name": "Kurztext der Voreinstellung BAK-Basis des neuen KKW",
+          "description": "economiesuisse"
+        },
+        "it": {
+          "name": "testo breve della preimpostazione base BAK della nuova centrale nucleare",
+          "description": "economiesuisse"
+        },
+        "fr": {
+          "name": "texte court du préréglage base BAK de la nouvelle centrale nucléaire",
+          "description": "economiesuisse"
+        },
+        "es": {
+          "name": "texto corto del preajuste base de BAK de la nueva central nuclear",
+          "description": "economiesuisse"
+        },
+        "zh": {
+          "name": "新核电站 BAK 基准预设简短文本",
+          "description": "economiesuisse"
+        },
+        "ar": {
+          "name": "النص المختصر للإعداد المسبق الأساسي لـ BAK للمحطة النووية الجديدة",
+          "description": "economiesuisse"
+        }
+      }
+    },
+    {"name": "new NPP preset BAK base simple hint", "description": "Construction cost and interest rate: BAK Economics for economiesuisse 2026.", "from": "new NPP preset BAK base simple", "verb": "has a", "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis des Kurztexts der Voreinstellung BAK-Basis des neuen KKW",
+          "description": "Baukosten und Zins: BAK Economics für economiesuisse 2026."
+        },
+        "it": {
+          "name": "suggerimento del testo breve della preimpostazione base BAK della nuova centrale nucleare",
+          "description": "Costo di costruzione e tasso d'interesse: BAK Economics per economiesuisse 2026."
+        },
+        "fr": {
+          "name": "indication du texte court du préréglage base BAK de la nouvelle centrale nucléaire",
+          "description": "Coût de construction et taux d'intérêt : BAK Economics pour economiesuisse 2026."
+        },
+        "es": {
+          "name": "indicación del texto corto del preajuste base de BAK de la nueva central nuclear",
+          "description": "Coste de construcción y tipo de interés: BAK Economics para economiesuisse 2026."
+        },
+        "zh": {
+          "name": "新核电站 BAK 基准预设简短文本提示",
+          "description": "建设成本和利率：BAK Economics 受 economiesuisse 委托，2026 年。"
+        },
+        "ar": {
+          "name": "تلميح النص المختصر للإعداد المسبق الأساسي لـ BAK للمحطة النووية الجديدة",
+          "description": "تكلفة التشييد وسعر الفائدة: BAK Economics لصالح economiesuisse 2026."
+        }
+      }
+    },
+    {"name": "new NPP preset ETH high simple", "description": "Recent projects", "from": "new NPP preset ETH high", "verb": "has a", "to": "calculator simple",
+      "translations": {
+        "de": {
+          "name": "Kurztext der Voreinstellung ETH hoch des neuen KKW",
+          "description": "Neuere Projekte"
+        },
+        "it": {
+          "name": "testo breve della preimpostazione PF alto della nuova centrale nucleare",
+          "description": "Progetti recenti"
+        },
+        "fr": {
+          "name": "texte court du préréglage EPF élevé de la nouvelle centrale nucléaire",
+          "description": "Projets récents"
+        },
+        "es": {
+          "name": "texto corto del preajuste ETH alto de la nueva central nuclear",
+          "description": "Proyectos recientes"
+        },
+        "zh": {
+          "name": "新核电站苏黎世联邦理工学院高情景预设简短文本",
+          "description": "近期项目"
+        },
+        "ar": {
+          "name": "النص المختصر للإعداد المسبق المرتفع للمعهد الفدرالي السويسري للتكنولوجيا في زيورخ للمحطة النووية الجديدة",
+          "description": "مشاريع حديثة"
+        }
+      }
+    },
+    {"name": "new NPP preset ETH high simple hint", "description": "Construction cost and interest rate: ETH/PSI 2026.", "from": "new NPP preset ETH high simple", "verb": "has a", "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis des Kurztexts der Voreinstellung ETH hoch des neuen KKW",
+          "description": "Baukosten und Zins: ETH/PSI 2026."
+        },
+        "it": {
+          "name": "suggerimento del testo breve della preimpostazione PF alto della nuova centrale nucleare",
+          "description": "Costo di costruzione e tasso d'interesse: PF/PSI 2026."
+        },
+        "fr": {
+          "name": "indication du texte court du préréglage EPF élevé de la nouvelle centrale nucléaire",
+          "description": "Coût de construction et taux d'intérêt : EPF/PSI 2026."
+        },
+        "es": {
+          "name": "indicación del texto corto del preajuste ETH alto de la nueva central nuclear",
+          "description": "Coste de construcción y tipo de interés: ETH/PSI 2026."
+        },
+        "zh": {
+          "name": "新核电站苏黎世联邦理工学院高情景预设简短文本提示",
+          "description": "建设成本和利率：苏黎世联邦理工学院/PSI，2026 年。"
+        },
+        "ar": {
+          "name": "تلميح النص المختصر للإعداد المسبق المرتفع للمعهد الفدرالي السويسري للتكنولوجيا في زيورخ للمحطة النووية الجديدة",
+          "description": "تكلفة التشييد وسعر الفائدة: المعهد الفدرالي السويسري للتكنولوجيا في زيورخ/PSI 2026."
+        }
+      }
+    },
+    {"name": "new NPP preset Academies simple", "description": "Academies", "from": "new NPP preset Academies", "verb": "has a", "to": "calculator simple",
+      "translations": {
+        "de": {
+          "name": "Kurztext der Voreinstellung Akademien des neuen KKW",
+          "description": "Akademien"
+        },
+        "it": {
+          "name": "testo breve della preimpostazione Accademie della nuova centrale nucleare",
+          "description": "Accademie"
+        },
+        "fr": {
+          "name": "texte court du préréglage Académies de la nouvelle centrale nucléaire",
+          "description": "Académies"
+        },
+        "es": {
+          "name": "texto corto del preajuste Academias de la nueva central nuclear",
+          "description": "Academias"
+        },
+        "zh": {
+          "name": "新核电站瑞士科学院预设简短文本",
+          "description": "瑞士科学院"
+        },
+        "ar": {
+          "name": "النص المختصر للإعداد المسبق للأكاديميات السويسرية للمحطة النووية الجديدة",
+          "description": "الأكاديميات"
+        }
+      }
+    },
+    {"name": "new NPP preset Academies simple hint", "description": "Construction cost and interest rate: derived from the 43 billion CHF of the Swiss Academies of Sciences 2026.", "from": "new NPP preset Academies simple", "verb": "has a", "to": "calculator hint",
+      "translations": {
+        "de": {
+          "name": "Hinweis des Kurztexts der Voreinstellung Akademien des neuen KKW",
+          "description": "Baukosten und Zins: abgeleitet aus den 43 Mrd. CHF der Akademien der Wissenschaften Schweiz 2026."
+        },
+        "it": {
+          "name": "suggerimento del testo breve della preimpostazione Accademie della nuova centrale nucleare",
+          "description": "Costo di costruzione e tasso d'interesse: ricavati dai 43 miliardi di CHF delle Accademie svizzere delle scienze 2026."
+        },
+        "fr": {
+          "name": "indication du texte court du préréglage Académies de la nouvelle centrale nucléaire",
+          "description": "Coût de construction et taux d'intérêt : dérivés des 43 milliards de CHF des Académies suisses des sciences 2026."
+        },
+        "es": {
+          "name": "indicación del texto corto del preajuste Academias de la nueva central nuclear",
+          "description": "Coste de construcción y tipo de interés: derivados de los 43 mil millones de CHF de las Academias Suizas de las Ciencias 2026."
+        },
+        "zh": {
+          "name": "新核电站瑞士科学院预设简短文本提示",
+          "description": "建设成本和利率：由瑞士科学院 2026 年的 430 亿 CHF 推算得出。"
+        },
+        "ar": {
+          "name": "تلميح النص المختصر للإعداد المسبق للأكاديميات السويسرية للمحطة النووية الجديدة",
+          "description": "تكلفة التشييد وسعر الفائدة: مشتقان من مبلغ 43 مليار CHF للأكاديميات السويسرية للعلوم 2026."
+        }
+      }
+    },
+    {"name": "new NPP scenario columns simple", "description": "Result for 2050 with a new nuclear power plant", "from": "new NPP scenario columns", "verb": "has a", "to": "calculator simple",
+      "translations": {
+        "de": {
+          "name": "Kurztext der Szenariospalten des neuen KKW",
+          "description": "Ergebnis für 2050 mit neuem Kernkraftwerk"
+        },
+        "it": {
+          "name": "testo breve delle colonne degli scenari della nuova centrale nucleare",
+          "description": "Risultato per il 2050 con una nuova centrale nucleare"
+        },
+        "fr": {
+          "name": "texte court des colonnes de scénario de la nouvelle centrale nucléaire",
+          "description": "Résultat pour 2050 avec une nouvelle centrale nucléaire"
+        },
+        "es": {
+          "name": "texto corto de las columnas de escenario de la nueva central nuclear",
+          "description": "Resultado para 2050 con una nueva central nuclear"
+        },
+        "zh": {
+          "name": "新核电站情景列简短文本",
+          "description": "有新核电站时 2050 年的结果"
+        },
+        "ar": {
+          "name": "النص المختصر لأعمدة السيناريوهات للمحطة النووية الجديدة",
+          "description": "النتيجة لعام 2050 مع محطة نووية جديدة"
+        }
+      }
+    },
+    {"name": "new NPP row investment simple", "description": "Investment", "from": "new NPP row investment", "verb": "has a", "to": "calculator simple",
+      "translations": {
+        "de": {
+          "name": "Kurztext der Zeile Investition des neuen KKW",
+          "description": "Investition"
+        },
+        "it": {
+          "name": "testo breve della riga investimento della nuova centrale nucleare",
+          "description": "Investimento"
+        },
+        "fr": {
+          "name": "texte court de la ligne investissement de la nouvelle centrale nucléaire",
+          "description": "Investissement"
+        },
+        "es": {
+          "name": "texto corto de la fila inversión de la nueva central nuclear",
+          "description": "Inversión"
+        },
+        "zh": {
+          "name": "新核电站投资行简短文本",
+          "description": "投资"
+        },
+        "ar": {
+          "name": "النص المختصر لصف الاستثمار للمحطة النووية الجديدة",
+          "description": "الاستثمار"
+        }
+      }
+    },
+    {"name": "new NPP row winter net import simple", "description": "Electricity imports in winter", "from": "new NPP row winter net import", "verb": "has a", "to": "calculator simple",
+      "translations": {
+        "de": {
+          "name": "Kurztext der Zeile Winter-Nettoimport des neuen KKW",
+          "description": "Stromimport im Winter"
+        },
+        "it": {
+          "name": "testo breve della riga importazione netta invernale della nuova centrale nucleare",
+          "description": "Importazioni di elettricità in inverno"
+        },
+        "fr": {
+          "name": "texte court de la ligne importation nette hivernale de la nouvelle centrale nucléaire",
+          "description": "Importations d'électricité en hiver"
+        },
+        "es": {
+          "name": "texto corto de la fila importación neta invernal de la nueva central nuclear",
+          "description": "Importaciones de electricidad en invierno"
+        },
+        "zh": {
+          "name": "新核电站冬季净进口行简短文本",
+          "description": "冬季电力进口"
+        },
+        "ar": {
+          "name": "النص المختصر لصف صافي الاستيراد الشتوي للمحطة النووية الجديدة",
+          "description": "واردات الكهرباء في الشتاء"
+        }
+      }
+    },
+    {"name": "new NPP row household bill simple", "description": "Electricity bill per household and year", "from": "new NPP row household bill", "verb": "has a", "to": "calculator simple",
+      "translations": {
+        "de": {
+          "name": "Kurztext der Zeile Haushaltsrechnung des neuen KKW",
+          "description": "Stromrechnung pro Haushalt und Jahr"
+        },
+        "it": {
+          "name": "testo breve della riga bolletta delle economie domestiche della nuova centrale nucleare",
+          "description": "Bolletta elettrica per economia domestica e anno"
+        },
+        "fr": {
+          "name": "texte court de la ligne facture des ménages de la nouvelle centrale nucléaire",
+          "description": "Facture d'électricité par ménage et par an"
+        },
+        "es": {
+          "name": "texto corto de la fila factura de los hogares de la nueva central nuclear",
+          "description": "Factura eléctrica por hogar y año"
+        },
+        "zh": {
+          "name": "新核电站住户账单行简短文本",
+          "description": "每户每年的电费账单"
+        },
+        "ar": {
+          "name": "النص المختصر لصف فاتورة الأسرة المعيشية للمحطة النووية الجديدة",
+          "description": "فاتورة الكهرباء لكل أسرة معيشية في السنة"
+        }
+      }
+    },
+    {"name": "new NPP verdict simple", "description": "Decision based on cost only", "from": "new NPP verdict", "verb": "has a", "to": "calculator simple",
+      "translations": {
+        "de": {
+          "name": "Kurztext des Fazits des neuen KKW",
+          "description": "Entscheid nur nach Kosten"
+        },
+        "it": {
+          "name": "testo breve del verdetto della nuova centrale nucleare",
+          "description": "Decisione basata solo sui costi"
+        },
+        "fr": {
+          "name": "texte court du verdict de la nouvelle centrale nucléaire",
+          "description": "Décision fondée uniquement sur les coûts"
+        },
+        "es": {
+          "name": "texto corto del veredicto de la nueva central nuclear",
+          "description": "Decisión basada solo en el coste"
+        },
+        "zh": {
+          "name": "新核电站结论简短文本",
+          "description": "仅按成本的决定"
+        },
+        "ar": {
+          "name": "النص المختصر لخلاصة المحطة النووية الجديدة",
+          "description": "القرار بناءً على التكلفة فقط"
+        }
+      }
+    },
+    {"name": "new NPP verdict yes simple", "description": "Yes", "from": "new NPP verdict yes", "verb": "has a", "to": "calculator simple",
+      "translations": {
+        "de": {
+          "name": "Kurztext des Fazits Ja des neuen KKW",
+          "description": "Ja"
+        },
+        "it": {
+          "name": "testo breve del verdetto sì della nuova centrale nucleare",
+          "description": "Sì"
+        },
+        "fr": {
+          "name": "texte court du verdict oui de la nouvelle centrale nucléaire",
+          "description": "Oui"
+        },
+        "es": {
+          "name": "texto corto del veredicto sí de la nueva central nuclear",
+          "description": "Sí"
+        },
+        "zh": {
+          "name": "新核电站赞成结论简短文本",
+          "description": "赞成"
+        },
+        "ar": {
+          "name": "النص المختصر لخلاصة نعم للمحطة النووية الجديدة",
+          "description": "نعم"
+        }
+      }
+    },
+    {"name": "new NPP verdict no simple", "description": "No", "from": "new NPP verdict no", "verb": "has a", "to": "calculator simple",
+      "translations": {
+        "de": {
+          "name": "Kurztext des Fazits Nein des neuen KKW",
+          "description": "Nein"
+        },
+        "it": {
+          "name": "testo breve del verdetto no della nuova centrale nucleare",
+          "description": "No"
+        },
+        "fr": {
+          "name": "texte court du verdict non de la nouvelle centrale nucléaire",
+          "description": "Non"
+        },
+        "es": {
+          "name": "texto corto del veredicto no de la nueva central nuclear",
+          "description": "No"
+        },
+        "zh": {
+          "name": "新核电站反对结论简短文本",
+          "description": "反对"
+        },
+        "ar": {
+          "name": "النص المختصر لخلاصة لا للمحطة النووية الجديدة",
+          "description": "لا"
+        }
+      }
+    },
+    {"name": "new NPP verdict undecided simple", "description": "Undecided", "from": "new NPP verdict undecided", "verb": "has a", "to": "calculator simple",
+      "translations": {
+        "de": {
+          "name": "Kurztext des Fazits unentschieden des neuen KKW",
+          "description": "Unentschieden"
+        },
+        "it": {
+          "name": "testo breve del verdetto indeciso della nuova centrale nucleare",
+          "description": "Indeciso"
+        },
+        "fr": {
+          "name": "texte court du verdict indécis de la nouvelle centrale nucléaire",
+          "description": "Indécis"
+        },
+        "es": {
+          "name": "texto corto del veredicto indeciso de la nueva central nuclear",
+          "description": "Indeciso"
+        },
+        "zh": {
+          "name": "新核电站未定结论简短文本",
+          "description": "未定"
+        },
+        "ar": {
+          "name": "النص المختصر للخلاصة غير المحسومة للمحطة النووية الجديدة",
+          "description": "غير محسوم"
         }
       }
     }

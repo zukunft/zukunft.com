@@ -574,7 +574,7 @@ class sandbox_value extends sandbox
      *
      * @param user_message $msg to report a problem while formatting the number
      * @param array $url_arr with the url vars of the calling page for the back link
-     * @param array $calc_refines per phrase id of a calculator the ids of the phrases that it refines (phrase_list::calculator_refines), [] for the page of the number
+     * @param array $calc_refines per phrase id of a calculator its view and the phrases that it refines (phrase_list::calculator_refines), [] for the page of the number
      * @return string the html code of the linked number with its quality mark
      */
     function value_edit(user_message $msg, array $url_arr = [], array $calc_refines = []): string
@@ -591,7 +591,7 @@ class sandbox_value extends sandbox
      *
      * @param user_message $msg to report a problem while formatting the number
      * @param array $url_arr with the url vars of the calling page for the back link
-     * @param array $calc_refines per phrase id of a calculator the ids of the phrases that it refines (phrase_list::calculator_refines), so that the number opens the calculator that explains it best, [] for the page of the number
+     * @param array $calc_refines per phrase id of a calculator its view and the phrases that it refines (phrase_list::calculator_refines), so that the number opens the calculator that explains it best, [] for the page of the number
      * @param string $mark_html the quality mark behind the number, '' for none
      * @return string the html code of the linked number
      */
